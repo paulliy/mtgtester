@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "card": "Feed the Pack",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "feed-the-pack-three-wolves",
+      "title": "Feed the Pack: one Wolf for each point of toughness",
+      "clauses": [1],
+      "instructions": ["At your end step, sacrifice Scenario Ogre."],
+      "expectedOutcome": "P1 creates three 2/2 Wolves.",
+      "continue": {
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Feed the Pack", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Yes|Accept|Use/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Wolf", "Wolf", "Wolf"],
+            "lacks": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

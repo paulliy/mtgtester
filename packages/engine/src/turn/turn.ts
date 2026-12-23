@@ -164,6 +164,7 @@ function* untapStep(ctx: GameContext, skipped: boolean): GameGen<void> {
     }
   }
 
+  delete ap.noMaximumHandSizeUntilNextTurn;
   // "Until your next turn" (Kardur) ends as that player's next turn begins.
   if (ctx.state.attackRequirements !== undefined)
     ctx.state.attackRequirements = ctx.state.attackRequirements.filter(

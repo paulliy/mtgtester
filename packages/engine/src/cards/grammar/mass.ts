@@ -8,7 +8,7 @@
 
 import type { OracleCard } from '@mtg/shared';
 import type { Effect, MassLimits } from '../ability';
-import { anyOf, NONLAND, type Selector } from '../selector';
+import { allOf, anyOf, NONLAND, type Selector } from '../selector';
 
 import { parseDynamicCountValue } from './amount';
 import { knowsX, type PlayerVerbOptions } from './player-verb';
@@ -85,11 +85,19 @@ function parseScopedMass(
     limits.maxToughness = { kind: 'xValue' };
   }
 
-  const selector =
+  // "Each creature with odd mana value" (Extinction Event).
+  const parity = noun.match(/^(.+) with (odd|even) mana value$/);
+  if (parity !== null) noun = parity[1] as string;
+
+  const plain =
     noun === 'nonland permanents' || noun === 'nonland permanent'
       ? NONLAND
       : parseMassSubject(noun, card);
-  if (selector === null) return null;
+  if (plain === null) return null;
+  const selector =
+    parity === null
+      ? plain
+      : allOf(plain, { kind: 'manaValueParity', parity: parity[2] as 'odd' | 'even' });
   if (whose !== undefined)
     limits[whose.field] = alloc('player', undefined, whose.opponent ? 'opponent' : undefined);
   const op = VERBS[verb];

@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "card": "Extinction Event",
+  "supportCards": [
+    {
+      "name": "Scenario Titan",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{4}{G}",
+      "power": "5",
+      "toughness": "5"
+    },
+    {
+      "name": "Scenario Ghoul",
+      "typeLine": "Creature — Zombie",
+      "manaCost": "{B}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Mammoth",
+      "typeLine": "Creature — Elephant",
+      "manaCost": "{3}{G}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "extinction-event-odd",
+      "title": "Extinction Event: creatures with odd mana value",
+      "clauses": [1],
+      "instructions": ["Cast Extinction Event and choose odd."],
+      "expectedOutcome": "Scenario Titan (5) and Scenario Ghoul (1) are exiled. Scenario Mammoth (4) stays.",
+      "seats": {
+        "P1": {
+          "hand": ["Extinction Event"],
+          "battlefield": ["Scenario Mammoth", "Swamp", "Swamp", "Swamp", "Swamp"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Titan", "Scenario Ghoul"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Extinction Event/"
+        },
+        {
+          "player": "P1",
+          "choose": "/odd/i"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "exile",
+            "has": ["Scenario Titan", "Scenario Ghoul"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Mammoth"]
+          }
+        }
+      ]
+    }
+  ]
+}

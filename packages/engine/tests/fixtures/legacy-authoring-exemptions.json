@@ -238,11 +238,6 @@
     },
     {
       "file": "packages/engine/src/cards/overrides/living-energy.ts",
-      "sha256": "25dfd1651b2670c7488a39aa590ebcd3d90792dd307eb406d0b959aa94aaa91d",
-      "description": "DISALLOW_DEF"
-    },
-    {
-      "file": "packages/engine/src/cards/overrides/living-energy.ts",
       "sha256": "44b1ac423815aa948bc1d82bd7d03b73491a227399fdabcebc92b690ca98aaa8",
       "description": "Glimmer of Genius"
     },
@@ -268,7 +263,7 @@
     },
     {
       "file": "packages/engine/src/cards/overrides/living-energy.ts",
-      "sha256": "844befed1dafe7f515fd3d7c71f370a8ca45c2bcbde9e38f7e66177e814f85fd",
+      "sha256": "c65af5ac50f8ab59c0e7b29843c0c1cbb2a10131fe419b608cc4742335e50e89",
       "description": "registerLIVING_ENERGYOverrides"
     },
     {
@@ -360,11 +355,6 @@
       "file": "packages/engine/src/cards/overrides/living-energy.ts",
       "sha256": "ffed3d8dd903a5b7a2f7ea34b40059a9bc68982687afa2aaa090a69251cf2ab6",
       "description": "Midnight Clock"
-    },
-    {
-      "file": "packages/engine/src/cards/overrides/living-energy.ts",
-      "sha256": "e660a6f4cb8dabc8f5c900c9bf70a7c741192ada88f9f77ce6de8c86995bbb86",
-      "description": "Disallow"
     },
     {
       "file": "packages/engine/src/cards/overrides/marchesa-the-black-rose.ts",
@@ -738,11 +728,6 @@
     },
     {
       "file": "packages/engine/src/cards/overrides/w1-remaining.ts",
-      "sha256": "a2caf6de5094b3f4fe082e4a03d58cc0d432337f02efac2f47b2ee7b8db30aa0",
-      "description": "Nova Flame"
-    },
-    {
-      "file": "packages/engine/src/cards/overrides/w1-remaining.ts",
       "sha256": "8063c304703e2e36141c0dde9c3adca8f44e6ea6284ead9c15e738b1ba5d4e71",
       "description": "Sage's Reverie"
     },
@@ -763,7 +748,7 @@
     },
     {
       "file": "packages/engine/src/cards/overrides/w1-remaining.ts",
-      "sha256": "22798c87d21f695ffa57921616ab3d940bc8e93788896b4882d3b8a7a7fedee1",
+      "sha256": "452c2c732dafa160bfc692ae8c6ca9b23133e560a152cf5a778af40a9ca3b061",
       "description": "registerW1RemainingOverrides"
     },
     {

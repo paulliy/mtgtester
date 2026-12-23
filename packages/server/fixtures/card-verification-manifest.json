@@ -38985,6 +38985,346 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "8e356df5-ca92-4be2-871e-8965c2510fbe": {
+      "name": "Tempt with Vengeance",
+      "oracleSha256": "fec5ff77301bdc9d5e3a2452195b1d3b309e27aff14ae010d55f3b02067496ea",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Tempting offer — Create X 1/1 red Elemental creature tokens with haste. Each opponent may create X 1/1 red Elemental creature tokens with haste. For each opponent who does, create X 1/1 red Elemental creature tokens with haste.",
+          "implementation": [
+            "interpreter: createToken X; opponentsMay: the same offer, and the reward for each who accepts"
+          ],
+          "engineTestIds": ["cards/tempt-with-vengeance.test.ts::tempt-with-vengeance-one-accepts"],
+          "viewerScenarioIds": ["tempt-with-vengeance-one-accepts"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a3643f66-dfa2-4275-a093-23e162496354": {
+      "name": "Perforating Artist",
+      "oracleSha256": "76449b81031cf1f9920b161b6e4257c598774a5d699d9084809f9f7ea72a7c7d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)",
+          "implementation": ["static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Raid — At the beginning of your end step, if you attacked this turn, each opponent loses 3 life unless that player sacrifices a nonland permanent of their choice or discards a card.",
+          "implementation": [
+            "interpreter: playersMayAvoid: sacrifice a nonland permanent or discard, else lose 3 life"
+          ],
+          "engineTestIds": ["cards/perforating-artist.test.ts::perforating-artist-three-ways"],
+          "viewerScenarioIds": ["perforating-artist-three-ways"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "11cd0c42-4148-4d82-9172-b1a1967fe319": {
+      "name": "Browbeat",
+      "oracleSha256": "424109806108d7746bb46dba43684f29d5661ec503f81d5c3e0df92bb1016438",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Any player may have Browbeat deal 5 damage to them. If no one does, target player draws three cards.",
+          "implementation": [
+            "interpreter: anyPlayerMayTakeDamage 5; otherwise the target draws three"
+          ],
+          "engineTestIds": [
+            "cards/browbeat.test.ts::browbeat-nobody-pays",
+            "batch63.test.ts::browbeat-taken"
+          ],
+          "viewerScenarioIds": ["browbeat-nobody-pays"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "7a3569a0-a55f-40c9-9588-92db35e26567": {
+      "name": "Slaughter the Strong",
+      "oracleSha256": "4a03adf7ff610b40392505a39d6af70a03268db2a612b955e2f723030cc1bab0",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each player chooses any number of creatures they control with total power 4 or less, then sacrifices all other creatures they control.",
+          "implementation": ["interpreter: keepTotalPowerSacrificeRest 4"],
+          "engineTestIds": [
+            "cards/slaughter-the-strong.test.ts::slaughter-the-strong-total-power-four"
+          ],
+          "viewerScenarioIds": ["slaughter-the-strong-total-power-four"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "dcd65c9b-4aaa-42af-869f-de179ae57c9f": {
+      "name": "Harsh Mercy",
+      "oracleSha256": "08d069e0c3494bf7882be07f3847f61787fa8d1ed4005c12d9ffe03ea42f8b73",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each player chooses a creature type. Destroy all creatures that aren't of a type chosen this way. They can't be regenerated.",
+          "implementation": [
+            "interpreter: chooseCreatureTypeThen each player; destroyEach not of a chosen type"
+          ],
+          "engineTestIds": ["cards/harsh-mercy.test.ts::harsh-mercy-types-saved"],
+          "viewerScenarioIds": ["harsh-mercy-types-saved"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "bd6b02f9-277e-4f6a-b0a4-d893a939cf73": {
+      "name": "Peer Pressure",
+      "oracleSha256": "437d5545da2f304b3e31cca6d1493c76d24da7a2d5a5ca7299c7f10340a3ab18",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Choose a creature type. If you control more creatures of that type than each other player, you gain control of all creatures of that type. (This effect lasts indefinitely.)",
+          "implementation": [
+            "interpreter: chooseCreatureTypeThen; gainControl while no opponent has as many"
+          ],
+          "engineTestIds": [
+            "cards/peer-pressure.test.ts::peer-pressure-steals-the-type",
+            "batch63.test.ts::peer-pressure-tied"
+          ],
+          "viewerScenarioIds": ["peer-pressure-steals-the-type"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "0a11a3a8-ee5f-4caf-bf84-c8248e07c825": {
+      "name": "Extinction Event",
+      "oracleSha256": "b6c949d69de77a996778d8428554ce06aa33e42d7c18cc6b89e21dd163d0b925",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Choose odd or even. Exile each creature with mana value of the chosen quality. (Zero is even.)",
+          "implementation": ["interpreter: chooseOne odd or even; exileEach by mana value parity"],
+          "engineTestIds": ["cards/extinction-event.test.ts::extinction-event-odd"],
+          "viewerScenarioIds": ["extinction-event-odd"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f6ed46e2-08f9-4e89-aae3-e5dd7f30f007": {
+      "name": "Brought Back",
+      "oracleSha256": "cbf7a18dbef10b4335fd469e47da4375ca7f5866b39a7d032b7a77843cb65541",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Choose up to two target permanent cards in your graveyard that were put there from the battlefield this turn. Return them to the battlefield tapped.",
+          "implementation": [
+            "interpreter: up to two targets put there from the battlefield this turn; returned tapped"
+          ],
+          "engineTestIds": ["cards/brought-back.test.ts::brought-back-died-this-turn"],
+          "viewerScenarioIds": ["brought-back-died-this-turn"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "24cd8f54-c1d4-4040-93bf-a7b9b719ac30": {
+      "name": "Consuming Tide",
+      "oracleSha256": "431b23d5699c2a85901b15f1b611fe306d94e207a5a0401574d9f3998d070eb5",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each player chooses a nonland permanent they control. Return all nonland permanents not chosen this way to their owners' hands. Then you draw a card for each opponent who has more cards in their hand than you.",
+          "implementation": [
+            "interpreter: destroyAllButChosen, returned to hand; draw for each opponent with more cards"
+          ],
+          "engineTestIds": ["cards/consuming-tide.test.ts::consuming-tide-keep-one-each"],
+          "viewerScenarioIds": ["consuming-tide-keep-one-each"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ee3d1f44-e0ca-4ce9-be76-4b675a115156": {
+      "name": "Desertion",
+      "oracleSha256": "580591a396b098091348f72a7de5779bb9403d1185e6e4403d98bd7517317f8e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Counter target spell. If an artifact or creature spell is countered this way, put that card onto the battlefield under your control instead of into its owner's graveyard.",
+          "implementation": ["interpreter: counter with ontoBattlefieldIf artifact or creature"],
+          "engineTestIds": [
+            "cards/desertion.test.ts::desertion-steals-a-creature",
+            "batch63.test.ts::desertion-noncreature"
+          ],
+          "viewerScenarioIds": ["desertion-steals-a-creature"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c6b26c1f-121f-4b7c-921e-429b623ca934": {
+      "name": "Breakthrough",
+      "oracleSha256": "6b8b55e24bcf5c9cf2a0b313ca80cac45adcc96f78ec42923ccd89a55e095f82",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Draw four cards, then choose X cards in your hand and discard the rest.",
+          "implementation": ["interpreter: draw four; discardDownTo X"],
+          "engineTestIds": ["cards/breakthrough.test.ts::breakthrough-keeps-x"],
+          "viewerScenarioIds": ["breakthrough-keeps-x"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "102b0a65-f2e0-4ef3-a9dc-4a85557b852e": {
+      "name": "Valduk, Keeper of the Flame",
+      "oracleSha256": "322cbdda0166e512690cf736545e81e3c3ccae5f68ac27fa05f9256cdbfb4560",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of combat on your turn, for each Aura and Equipment attached to Valduk, create a 3/1 red Elemental creature token with trample and haste. Exile those tokens at the beginning of the next end step.",
+          "implementation": [
+            "interpreter: a token for each Aura and Equipment attached; exiled at the next end step"
+          ],
+          "engineTestIds": [
+            "cards/valduk-keeper-of-the-flame.test.ts::valduk-keeper-of-the-flame-two-equipment"
+          ],
+          "viewerScenarioIds": ["valduk-keeper-of-the-flame-two-equipment"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ec1e69b1-f664-494b-8da2-c7199872b08b": {
+      "name": "Canopy Gargantuan",
+      "oracleSha256": "df626e9ad4de360aff51df3f2953d8a99d05c2021bd23a0a26739f6f126dd2a0",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying, ward {2}",
+          "implementation": ["static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "At the beginning of your upkeep, put a number of +1/+1 counters on each other creature you control equal to that creature's toughness.",
+          "implementation": [
+            "interpreter: putCountersEach other creature, times its own toughness"
+          ],
+          "engineTestIds": ["cards/canopy-gargantuan.test.ts::canopy-gargantuan-own-toughness"],
+          "viewerScenarioIds": ["canopy-gargantuan-own-toughness"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "dc1711cf-c62b-436b-ba35-56bef8ef14d0": {
+      "name": "Baneful Omen",
+      "oracleSha256": "42d0ee47826f0ce04f26672ff325dbbf2807f8b124ad090c2cef1ac9ff1367a9",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of your end step, you may reveal the top card of your library. If you do, each opponent loses life equal to that card's mana value.",
+          "implementation": [
+            "interpreter: optional revealTopThen; each opponent loses revealedManaValue"
+          ],
+          "engineTestIds": ["cards/baneful-omen.test.ts::baneful-omen-reveals-five"],
+          "viewerScenarioIds": ["baneful-omen-reveals-five"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "2e3cc9b6-7849-4385-a487-c8f5364174e7": {
+      "name": "Cruel Reality",
+      "oracleSha256": "8b7afc05a68171e71b1ff85afca16c3aa16a7d1bd4a9121210de8a4469439043",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Enchant player",
+          "implementation": ["enchant player"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "At the beginning of enchanted player's upkeep, that player sacrifices a creature or planeswalker of their choice. If the player can't, they lose 5 life.",
+          "implementation": [
+            "interpreter: enchanted player sacrifices, or loses 5 life when unable"
+          ],
+          "engineTestIds": ["cards/cruel-reality.test.ts::cruel-reality-cannot-sacrifice"],
+          "viewerScenarioIds": ["cruel-reality-cannot-sacrifice"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "43a6de3e-152e-4af1-acec-53405742425c": {
+      "name": "Otterball Antics",
+      "oracleSha256": "5c276aa942299b27f20666a12e8c13fb4780530857b0eeed665cbbc9ff7455da",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Create a 1/1 blue and red Otter creature token with prowess. If this spell was cast from anywhere other than your hand, put a +1/+1 counter on that creature. (Whenever you cast a noncreature spell, a creature with prowess gets +1/+1 until end of turn.)",
+          "implementation": [
+            "interpreter: Otter token with prowess; a counter when castFromElsewhereThanHand"
+          ],
+          "engineTestIds": [
+            "cards/otterball-antics.test.ts::otterball-antics-from-the-graveyard",
+            "batch63.test.ts::otterball-antics-from-hand"
+          ],
+          "viewerScenarioIds": ["otterball-antics-from-the-graveyard"]
+        },
+        {
+          "oracleText": "Flashback {3}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+          "implementation": ["flashback"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "726dbbce-cd5e-4605-aa1d-ae5ec80cc8cf": {
+      "name": "Priest of the Blessed Graf",
+      "oracleSha256": "96f145078fdf9aa8f4bdabb8e9995ac68130511410dd021d820d6f541bfff5ea",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of your end step, create X 1/1 white Spirit creature tokens with flying, where X is the number of opponents who control more lands than you.",
+          "implementation": ["interpreter: tokens for opponentsControllingMore lands"],
+          "engineTestIds": [
+            "cards/priest-of-the-blessed-graf.test.ts::priest-of-the-blessed-graf-two-opponents",
+            "batch63.test.ts::priest-of-the-blessed-graf-even"
+          ],
+          "viewerScenarioIds": ["priest-of-the-blessed-graf-two-opponents"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "48981194-6465-4900-8cea-206f8ab5d00e": {
+      "name": "Feed the Pack",
+      "oracleSha256": "56cd008835c63cbd92250c0afcff74118e53ec8b210ffa963de7cd3b9f2d3ace",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of your end step, you may sacrifice a nontoken creature. If you do, create X 2/2 green Wolf creature tokens, where X is the sacrificed creature's toughness.",
+          "implementation": [
+            "interpreter: optional sacrificeOneThen; tokens for sacrificedToughness"
+          ],
+          "engineTestIds": ["cards/feed-the-pack.test.ts::feed-the-pack-three-wolves"],
+          "viewerScenarioIds": ["feed-the-pack-three-wolves"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "2adbb56a-45e9-4fbe-b586-3488ef8014a3": {
+      "name": "Enter the Infinite",
+      "oracleSha256": "3a93eeb3e0620d3ca7e9a714d7dc4177fdffcfd2c20eb25b0378c36ee15985b1",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Draw cards equal to the number of cards in your library, then put a card from your hand on top of your library. You have no maximum hand size until your next turn.",
+          "implementation": [
+            "interpreter: draw the library; one card put back; no maximum hand size until your next turn"
+          ],
+          "engineTestIds": [
+            "cards/enter-the-infinite.test.ts::enter-the-infinite-no-maximum",
+            "batch63.test.ts::enter-the-infinite-limit"
+          ],
+          "viewerScenarioIds": ["enter-the-infinite-no-maximum"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

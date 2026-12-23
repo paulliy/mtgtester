@@ -48448,7 +48448,6 @@
     "ruleStatics": [],
     "scryfallId": "25f05814-a5a5-460f-9d29-0ab03efecf4c",
     "spellAbility": {
-      "description": "Counter target spell, activated ability, or triggered ability",
       "effects": [
         {
           "op": "counter",
@@ -87844,7 +87843,6 @@
     "ruleStatics": [],
     "scryfallId": "1b5f713f-6ad9-445e-ae4c-56250bb3aecb",
     "spellAbility": {
-      "description": "Put X counters on your creature; it deals its power to each other creature",
       "effects": [
         {
           "count": {

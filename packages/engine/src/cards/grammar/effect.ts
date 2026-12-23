@@ -113,11 +113,12 @@ import {
 } from './follow-ups';
 import { parseCounterListSentence } from './counter-lists';
 import { parseEachPlayerSentence } from './each-player';
+import { parseChoiceSentence, parseTemptingOffer } from './choices';
 import { parseInstruction } from './instructions';
 import { parseSharedChoice } from './shared-choices';
 import { parseMassEffect } from './mass';
 import { knowsX, parsePlayerVerbSentence } from './player-verb';
-import { firebendingAbility, parseSetMechanicSentence } from './set-mechanics';
+import { firebendingAbility, prowessAbility, parseSetMechanicSentence } from './set-mechanics';
 import { parseActivatedSentence } from './activated-sentences';
 import { parseStackTargetSentence } from './stack-targets';
 import { parseDamageSentence } from './damage';
@@ -899,13 +900,18 @@ export function parseCreateTokenSentence(
     }
   }
   // "… Soldier creature tokens with firebending 1" (Fire Nation Attacks): a triggered ability.
-  const firebending = s.match(/^(create .+? tokens?) with firebending (\d+)$/);
+  // "… Otter creature token with prowess" (Otterball Antics): the same.
+  const firebending = s.match(/^(create .+? tokens?) with (?:firebending (\d+)|prowess)$/);
   if (firebending !== null) {
     const created = parseCreateTokenSentence(firebending[1] as string, card, opts);
     const only = created?.length === 1 ? created[0] : undefined;
     if (only === undefined || only.op !== 'createToken') return null;
     const n = Number(firebending[2]);
-    const triggers = [firebendingAbility(constant(n), `Firebending ${n}`)];
+    const triggers = [
+      firebending[2] === undefined
+        ? prowessAbility()
+        : firebendingAbility(constant(n), `Firebending ${n}`),
+    ];
     return [{ ...only, spec: { ...only.spec, triggers } }];
   }
   // "… Dragon creature token with flying and devour 2" (Dragon Broodmother).
@@ -917,7 +923,7 @@ export function parseCreateTokenSentence(
     return [{ ...only, spec: { ...only.spec, devour: Number(devouring[2]) } }];
   }
   const m = s.match(
-    /^create (an|a|two|three|four|five|\d+|x|that many|a number of [^,]+ equal to [^,]+)?\s*(tapped )?(?:([a-z\s]+),\s+(?:a|an)\s+)?(.+?)(?: with (?:(?:toxic (\d+) and )?"(.+)"|([a-z]+(?:,\s*[a-z]+)*(?:\s+and\s+[a-z]+)*)))?$/i,
+    /^create (an|a|two|three|four|five|six|seven|eight|nine|ten|\d+|x|that many|a number of [^,]+ equal to [^,]+)?\s*(tapped )?(?:([a-z\s]+),\s+(?:a|an)\s+)?(.+?)(?: with (?:(?:toxic (\d+) and )?"(.+)"|([a-z]+(?:,\s*[a-z]+)*(?:\s+and\s+[a-z]+)*)))?$/i,
   );
   if (m === null) return null;
 
@@ -1759,7 +1765,13 @@ export function parseSacrificeSelfIfYouDoBlock(
   if (self !== null) sentence = self[1] as string;
   else if (other !== null) {
     sentence = other[2] as string;
-    if (/\b(?:that creature|that permanent|sacrificed|its|it)\b/.test(sentence)) return null;
+    // "… where X is the sacrificed creature's toughness" (Feed the Pack) is read from the
+    // sacrifice itself; any other mention of the object isn't.
+    const unbound = sentence.replace(
+      /, where x is the sacrificed creature's (?:power|toughness)$/,
+      '',
+    );
+    if (/\b(?:that creature|that permanent|sacrificed|its|it)\b/.test(unbound)) return null;
     const noun = other[1] as string;
     const base = noun.replace(/^(?:another|an?) /, '');
     const parsed = parseSubject(base, card) ?? parseTriggerSubject(base, card);
@@ -2900,6 +2912,14 @@ function parseEffectSentenceUntraced(
   // your hand" (Sword of Light and Shadow): the target is chosen as the ability is put on the
   // stack, but whether to return it is still the controller's choice as it resolves (CR 608.2d).
   {
+    // "… and you return up to one target …" (Witch of the Moors) leaves no such choice.
+    const always = s.match(/^(.+) and you (return up to one target .+)$/);
+    if (always !== null) {
+      const first = parseEffectSentence(always[1] as string, alloc, card, opts);
+      const second =
+        first === null ? null : parseEffectSentence(always[2] as string, alloc, card, opts);
+      return first === null || second === null ? null : [...first, ...second];
+    }
     const m = s.match(/^(.+) and you may (return up to one target .+)$/);
     if (m !== null && opts.allocCount !== undefined) {
       const first = parseEffectSentence(m[1] as string, alloc, card, opts);
@@ -3181,7 +3201,7 @@ function parseEffectSentenceUntraced(
     // the number of cards in your library" (Body of Research), "… a +1/+1 counter on it for each
     // creature your opponents control" (Match the Odds): the token, not an earlier target.
     const put = s.match(
-      /^(?:then )?put (\w+|a number of) ([+-]\d+\/[+-]\d+|[a-z]+) counters? on (?:it|them|each of them|that token|those tokens)(?:, where x is (.+)| equal to (.+)| for each (.+))?$/,
+      /^(?:then )?put (\w+|a number of) ([+-]\d+\/[+-]\d+|[a-z]+) counters? on (?:it|them|each of them|that token|that creature|those tokens)(?:, where x is (.+)| equal to (.+)| for each (.+))?$/,
     );
     if (put !== null) {
       const word = put[1] as string;
@@ -7391,12 +7411,18 @@ export function parseEffectSentence(
   // Money): the same instruction as "you create … for each …", with the count fronted.
   // "For each spell you've cast this turn, create …" (Murmuration): the same.
   const fronted = lower.match(
-    /^for each ([^,]+ destroyed this way|spell you've cast this turn), (.+)$/,
+    /^for each ([^,]+ destroyed this way|spell you've cast this turn|aura and equipment attached to ~), (.+)$/,
   );
   if (fronted !== null) {
     const rewritten = `${fronted[2] as string} for each ${fronted[1] as string}`;
     return parseEffectSentence(rewritten, args[1], args[2], args[3]);
   }
+  // A tempting offer's reward may itself be "you draw a card and you create …" (Tempt with
+  // Bunnies): both halves are for each opponent who took it, so read it before any "and" split.
+  if (/; for each opponent who does, /.test(lower))
+    return parseTemptingOffer(lower.replace(/\.$/, ''), (text) =>
+      parseEffectSentence(text, args[1], args[2], args[3]),
+    );
   // "Target player draws three cards, then discards three cards" (Cephalid Coliseum) has one
   // target. Splitting it at ", then" first would allocate a slot for a half that can't stand alone.
   const oneTarget = /^target (?:player|opponent) .+, then /.test(lower)
@@ -7429,6 +7455,14 @@ export function parseEffectSentence(
     ) ??
     parseInstruction(plainLower, args[1], args[2], args[3] ?? {}, (text) =>
       parseEffectSentence(text, args[1], args[2], args[3]),
+    ) ??
+    parseChoiceSentence(
+      plainLower,
+      args[1],
+      args[2],
+      args[3] ?? {},
+      (text) => parseEffectSentence(text, args[1], args[2], args[3]),
+      (clause) => parseConditionClause(clause, args[2]),
     ) ??
     parseCharacteristicSentence(...args) ??
     parseBecomesCopySentence(...args) ??

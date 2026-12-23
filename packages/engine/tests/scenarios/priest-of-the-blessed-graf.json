@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "card": "Priest of the Blessed Graf",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "priest-of-the-blessed-graf-two-opponents",
+      "title": "Priest of the Blessed Graf: two opponents have more lands",
+      "clauses": [1],
+      "instructions": ["Move to your end step. P2 and P3 control more lands than you."],
+      "expectedOutcome": "P1 creates two Spirits.",
+      "continue": {
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Priest of the Blessed Graf", "Plains"]
+        },
+        "P2": {
+          "battlefield": ["Island", "Island"]
+        },
+        "P3": {
+          "battlefield": ["Island", "Island", "Island"]
+        },
+        "P4": {
+          "battlefield": ["Island"]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Spirit", "Spirit"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Priest of the Blessed Graf",
+            "player": "P1",
+            "power": 1,
+            "toughness": 2
+          }
+        }
+      ]
+    }
+  ]
+}

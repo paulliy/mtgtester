@@ -141,6 +141,8 @@ const selectorShapes = {
   manaValueAtMostSourcePower: {},
   manaValueIsX: {},
   manaValueAtMostX: {},
+  toughnessAtMostX: {},
+  manaValueParity: { parity: oneOf('odd', 'even') },
   isModified: {},
   powerEqualsToughness: {},
   hasAdventure: {},
@@ -244,7 +246,7 @@ const valueShapes = {
   },
   exiledThisWay: { creature: optional(flag) },
   turnHistoryCount: {
-    event: oneOf('died'),
+    event: oneOf('died', 'entered'),
     selector: selector,
     who: oneOf('yourControl', 'yourGraveyard'),
   },
@@ -281,6 +283,10 @@ const valueShapes = {
   cardsInTargetHand: { target: reference },
   cardsInTargetGraveyard: { target: reference },
   cardsDrawnThisTurnByTarget: { target: reference },
+  opponentsControllingMore: { selector: selector, orAsMany: optional(flag) },
+  colorsOfTarget: { target: reference },
+  cursesOnEventPlayer: {},
+  revealedManaValue: {},
   tappedCreaturesControlledByTarget: { target: reference },
   attackingCreatures: {},
   spellsCastThisTurn: { player: optional(oneOf('eventPlayer')), filter: optional(selector) },
@@ -332,6 +338,7 @@ const conditionShapes = {
     scope: oneOf('you', 'opponents', 'all'),
     cmp: oneOf('>=', '<='),
     n: finite,
+    stat: optional(oneOf('toughness')),
   },
   isUntapped: {},
   wasKicked: {},
@@ -344,6 +351,7 @@ const conditionShapes = {
   evolves: {},
   castDuringYourMainPhase: {},
   castFromGraveyard: {},
+  castFromElsewhereThanHand: {},
   controlledSinceLastUpkeep: {},
   hasCounters: { selector: selector, counter: text, cmp: oneOf('>=', '<='), n: finite },
   enteredThisTurn: {},
@@ -662,13 +670,7 @@ const effectExpressions = {
   exileCard: {},
   exileWithTimeCounters: { count: finite },
   counter: {
-    manaSpentAtNextMainPhase: optional((value, path, issues) => {
-      if (value === null || typeof value !== 'object' || Array.isArray(value)) {
-        issue(path, issues, 'expected object');
-        return;
-      }
-      condition((value as { condition?: unknown }).condition, path + '.condition', issues);
-    }),
+    ontoBattlefieldIf: optional(selector),
   },
   counterAndCreateTokenForController: { count: numberValue },
   sacrifice: {},
@@ -680,6 +682,14 @@ const effectExpressions = {
   },
   mayPayXThen: { max: optional(numberValue) },
   lockXThen: { x: numberValue },
+  opponentsMay: { description: text },
+  playersMayAvoid: {
+    loses: optional(numberValue),
+  },
+  anyPlayerMayTakeDamage: { amount: finite },
+  keepTotalPowerSacrificeRest: { max: finite },
+  discardDownTo: { keep: numberValue },
+  noMaximumHandSizeUntilYourNextTurn: {},
   reflexiveTrigger: {},
   sacrificeSourceThenReflexive: {},
   maySacrificeThenReflexive: { selector: selector },
@@ -1049,6 +1059,15 @@ const effectExpressions = {
  * Malformed payloads surface as authoring issues, never silently pass.
  */
 const effectExtraFields: Partial<Record<Effect['op'], Record<string, Check>>> = {
+  counter: {
+    manaSpentAtNextMainPhase: optional((value, path, issues) => {
+      if (value === null || typeof value !== 'object' || Array.isArray(value)) {
+        issue(path, issues, 'expected object');
+        return;
+      }
+      condition((value as { condition?: unknown }).condition, path + '.condition', issues);
+    }),
+  },
   createDamageShield: {
     player: optional(oneOf('you')),
     target: optional(reference),

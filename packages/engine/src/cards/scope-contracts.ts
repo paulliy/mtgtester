@@ -20,6 +20,7 @@ export type ScopeField =
   | 'dieRolled'
   | 'damageDealtThisWay'
   | 'excessDamageDealtThisWay'
+  | 'revealedManaValue'
   | 'destroyedThisWay'
   | 'exiledThisWay'
   | 'stationPower'
@@ -110,6 +111,10 @@ export const VALUE_SCOPE_NEEDS: Record<Value['kind'], ScopeField | null> = {
   cardsInTargetHand: null,
   cardsInTargetGraveyard: null,
   cardsDrawnThisTurnByTarget: null,
+  opponentsControllingMore: null,
+  colorsOfTarget: null,
+  cursesOnEventPlayer: null,
+  revealedManaValue: 'revealedManaValue',
   tappedCreaturesControlledByTarget: null,
   attackingCreatures: null,
   spellsCastThisTurn: null,

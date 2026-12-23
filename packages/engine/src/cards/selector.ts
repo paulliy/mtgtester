@@ -241,6 +241,10 @@ export type Selector =
    */
   | { kind: 'manaValueIsX' }
   | { kind: 'manaValueAtMostX' }
+  /** "With toughness X or less" (Finale of Eternity), X announced: bound like the two above. */
+  | { kind: 'toughnessAtMostX' }
+  /** "With odd mana value" (Extinction Event); zero is even. */
+  | { kind: 'manaValueParity'; parity: 'odd' | 'even' }
   /**
    * "with mana cost {0} or {1}" (Urza's Saga): the printed mana cost itself, not its mana value,
    * so {X} or no mana cost at all never matches. Not event-only, as for the mana value.
@@ -418,7 +422,7 @@ const readsAnnouncedX = new WeakMap<object, boolean>();
 export function bindAnnouncedX<T extends object>(value: T, x: number): T {
   let reads = readsAnnouncedX.get(value);
   if (reads === undefined) {
-    reads = JSON.stringify(value).match(/"manaValue(IsX|AtMostX)"/) !== null;
+    reads = JSON.stringify(value).match(/"(manaValue(IsX|AtMostX)|toughnessAtMostX)"/) !== null;
     readsAnnouncedX.set(value, reads);
   }
   if (!reads) return value;
@@ -427,10 +431,18 @@ export function bindAnnouncedX<T extends object>(value: T, x: number): T {
     if (node === null || typeof node !== 'object') return node;
     const record = node as Record<string, unknown>;
     if (record['kind'] === 'manaValueAtMostX') return manaValueAtMost(x);
+    if (record['kind'] === 'toughnessAtMostX') return { kind: 'toughnessAtMost', n: x };
     if (record['kind'] === 'manaValueIsX') return allOf(manaValueAtMost(x), manaValueAtLeast(x));
     return Object.fromEntries(Object.entries(record).map(([key, each]) => [key, bind(each)]));
   };
   return bind(value) as T;
+}
+
+/** `definition` with its spell's "X or less" targets fixed at the announced `x` (CR 601.2b-c). */
+export function bindSpellX<T extends { spellAbility: object | null }>(definition: T, x: number): T {
+  if (definition.spellAbility === null) return definition;
+  const spellAbility = bindAnnouncedX(definition.spellAbility, x);
+  return spellAbility === definition.spellAbility ? definition : { ...definition, spellAbility };
 }
 
 export const allOf = (...of: Selector[]): Selector => ({ kind: 'allOf', of });
@@ -543,6 +555,8 @@ export function selectorIsEventOnly(selector: Selector): boolean {
     case 'manaValueAtLeast':
     case 'manaValueIsX':
     case 'manaValueAtMostX':
+    case 'toughnessAtMostX':
+    case 'manaValueParity':
     case 'manaCostIs':
     case 'hasAnyCounter':
     case 'hasCounter':
@@ -679,8 +693,14 @@ export function selectMatches(
       return candidate.manaValue !== undefined && candidate.manaValue <= selector.n;
     case 'manaValueAtLeast':
       return candidate.manaValue !== undefined && candidate.manaValue >= selector.n;
+    case 'manaValueParity':
+      return (
+        candidate.manaValue !== undefined &&
+        candidate.manaValue % 2 === (selector.parity === 'odd' ? 1 : 0)
+      );
     case 'manaValueIsX':
     case 'manaValueAtMostX':
+    case 'toughnessAtMostX':
       return false;
     case 'manaCostIs':
       return (

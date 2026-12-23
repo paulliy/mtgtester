@@ -407,9 +407,34 @@ export function parseCountPhrase(
 export function parseDynamicCountValue(
   ...args: Parameters<typeof parseDynamicCountValueUntraced>
 ): ReturnType<typeof parseDynamicCountValueUntraced> {
-  const result = parseDynamicCountValueUntraced(...args);
+  const result = parseDynamicCountValueUntraced(...args) ?? parseMoreCounts(args[0], args[1]);
   if (result === null) noteSlotFailure('amount', args[0]);
   return result;
+}
+
+/** Counted phrases tried once the readings above fail. */
+function parseMoreCounts(text: string, card: OracleCard): Value | null {
+  const more = text.match(/^the number of opponents who control more (.+) than you$/);
+  if (more !== null) {
+    const selector = parseSubject(more[1] as string, card);
+    return selector === null ? null : { kind: 'opponentsControllingMore', selector };
+  }
+  const plus = text.match(/^(the number of .+) plus (one|two|three)$/);
+  if (plus !== null) {
+    const of = parseDynamicCountValue(plus[1] as string, card);
+    const n = parseAmount(plus[2] as string);
+    return of === null || n === null ? null : { kind: 'plus', of, n };
+  }
+  if (/^the number of tokens you(?:'ve)? created this turn$/.test(text))
+    return {
+      kind: 'turnHistoryCount',
+      event: 'entered',
+      selector: { kind: 'isToken' },
+      who: 'yourControl',
+    };
+  if (/^the number of equipment attached to (?:~|this creature)$/.test(text))
+    return { kind: 'aurasAttachedToSource', subtype: 'Equipment' };
+  return null;
 }
 
 /** `parseDamageAmountUntraced`, recording a failure for slot diagnostics (ADR 0038 decision 2). */

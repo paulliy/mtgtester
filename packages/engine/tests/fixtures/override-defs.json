@@ -10442,96 +10442,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "2fb13687-0518-4ba0-a5ae-dd609464b026",
-    "name": "Roadside Reliquary",
-    "handledLines": [
-      "{2}, {T}, Sacrifice this land: Draw a card if you control an artifact. Draw a card if you control an enchantment."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{2}, {T}, Sacrifice this land: Draw a card if you control an artifact. Draw a card if you control an enchantment.",
-            "effects": [
-              {
-                "condition": {
-                  "cmp": ">=",
-                  "kind": "countPermanents",
-                  "n": 1,
-                  "scope": "you",
-                  "selector": {
-                    "kind": "type",
-                    "value": "Artifact"
-                  }
-                },
-                "else": [],
-                "op": "conditionalEffect",
-                "then": [
-                  {
-                    "count": {
-                      "kind": "const",
-                      "n": 1
-                    },
-                    "op": "draw"
-                  }
-                ]
-              },
-              {
-                "condition": {
-                  "cmp": ">=",
-                  "kind": "countPermanents",
-                  "n": 1,
-                  "scope": "you",
-                  "selector": {
-                    "kind": "type",
-                    "value": "Enchantment"
-                  }
-                },
-                "else": [],
-                "op": "conditionalEffect",
-                "then": [
-                  {
-                    "count": {
-                      "kind": "const",
-                      "n": 1
-                    },
-                    "op": "draw"
-                  }
-                ]
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 2
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            },
-            {
-              "kind": "sacrificeSelf"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "2fc070dc-f2f7-4648-8069-31d74790a39c",
     "name": "Hall of Heliod's Generosity",
     "handledLines": [
@@ -27721,51 +27631,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "83b9a734-ee92-44c8-bf47-ca69b6d6405e",
-    "name": "Jhoira, Ageless Innovator",
-    "handledLines": [
-      "{T}: Put two ingenuity counters on ~, then you may put an artifact card with mana value X or less from your hand onto the battlefield, where X is the number of ingenuity counters on ~."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{T}: Put two ingenuity counters on ~, then you may put an artifact card with mana value X or less from your hand onto the battlefield, where X is the number of ingenuity counters on ~.",
-            "effects": [
-              {
-                "count": 2,
-                "counter": "ingenuity",
-                "op": "putCounters",
-                "target": "source"
-              },
-              {
-                "count": "one",
-                "filter": {
-                  "kind": "type",
-                  "value": "Artifact"
-                },
-                "maxManaValue": {
-                  "counter": "ingenuity",
-                  "kind": "countersOnSelf"
-                },
-                "op": "handToBattlefield"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "kind": "tap"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "8430ae03-2d4c-4031-aa29-4d53815ded78",
     "name": "Negative Zone Portal",
     "handledLines": [
@@ -28658,30 +28523,6 @@
       ]
     },
     "compose": "append"
-  },
-  {
-    "oracleId": "88b51e15-6630-4e14-a6b8-db0aa12e34ef",
-    "name": "Disallow",
-    "handledLines": [
-      "Counter target spell, activated ability, or triggered ability."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Counter target spell, activated ability, or triggered ability",
-        "effects": [
-          {
-            "op": "counter",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "stackObject"
-          }
-        ]
-      }
-    }
   },
   {
     "oracleId": "89078485-c438-4035-95dc-dbe37fb13e50",
@@ -34963,51 +34804,6 @@
           "kind": "discardCard"
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "a6e720a2-9819-40ec-a811-7812898b531a",
-    "name": "Necrotic Hex",
-    "handledLines": [
-      "Each player sacrifices six creatures of their choice. You create six tapped 2/2 black Zombie creature tokens."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Each player sacrifices six creatures of their choice. You create six tapped 2/2 black Zombie creature tokens.",
-        "effects": [
-          {
-            "count": 6,
-            "filter": "creature",
-            "op": "sacrificeEachPlayer"
-          },
-          {
-            "count": {
-              "kind": "const",
-              "n": 6
-            },
-            "op": "createToken",
-            "spec": {
-              "colors": [
-                "B"
-              ],
-              "name": "Zombie",
-              "power": 2,
-              "subtypes": [
-                "Zombie"
-              ],
-              "toughness": 2,
-              "typeLine": "Creature — Zombie",
-              "types": [
-                "Creature"
-              ]
-            },
-            "tapped": true
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
     },
     "compose": "append"
   },
@@ -42209,31 +42005,6 @@
           }
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "c4851768-e210-4aaf-935e-715942e198f9",
-    "name": "Voidslime",
-    "handledLines": [
-      "Counter target spell, activated ability, or triggered ability."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Counter target spell, activated ability, or triggered ability.",
-        "effects": [
-          {
-            "op": "counter",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "stackObject"
-          }
-        ]
-      }
     },
     "compose": "append"
   },
@@ -52773,48 +52544,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "f4310dfd-52eb-4c1f-b1ad-bfbc9b50fe7b",
-    "name": "Nova Flame",
-    "handledLines": [
-      "Put X +1/+1 counters on target creature you control. It deals damage equal to its power to each other creature."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Put X counters on your creature; it deals its power to each other creature",
-        "effects": [
-          {
-            "count": {
-              "kind": "xValue"
-            },
-            "counter": "+1/+1",
-            "op": "putCounters",
-            "target": 0
-          },
-          {
-            "amount": {
-              "kind": "powerOfTarget",
-              "target": 0
-            },
-            "exceptSource": true,
-            "op": "damageEach",
-            "selector": {
-              "kind": "type",
-              "value": "Creature"
-            },
-            "source": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "controller": "you",
-            "kind": "creature"
-          }
-        ]
-      }
-    }
-  },
-  {
     "oracleId": "f43f5855-f297-4433-984b-18263b734cfc",
     "name": "Eriette of the Charmed Apple",
     "handledLines": [
@@ -52894,71 +52623,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "f4b3ee43-fc01-425f-8322-29bf6d16cb3f",
-    "name": "Stormbeacon Blade",
-    "handledLines": [
-      "Whenever equipped creature attacks, draw a card if you control three or more attacking creatures."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever equipped creature attacks, draw a card if you control three or more attacking creatures.",
-          "effects": [
-            {
-              "condition": {
-                "cmp": ">=",
-                "kind": "countPermanents",
-                "n": 3,
-                "scope": "you",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "controller",
-                      "who": "you"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Creature"
-                    },
-                    {
-                      "kind": "combatRole",
-                      "role": "attacking"
-                    }
-                  ]
-                }
-              },
-              "else": [],
-              "op": "conditionalEffect",
-              "then": [
-                {
-                  "count": {
-                    "kind": "const",
-                    "n": 1
-                  },
-                  "op": "draw"
-                }
-              ]
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "attachedToSource"
-              }
-            },
-            "when": "attacks"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "f4e32fc1-1b8d-441e-8e76-71f19f98e925",
@@ -66994,30 +66658,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-disallow",
-    "name": "Disallow",
-    "handledLines": [
-      "Counter target spell, activated ability, or triggered ability."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Counter target spell, activated ability, or triggered ability",
-        "effects": [
-          {
-            "op": "counter",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "stackObject"
-          }
-        ]
-      }
-    }
-  },
-  {
     "oracleId": "oracle-disciple-of-bolas",
     "name": "Disciple of Bolas",
     "handledLines": [
@@ -79547,51 +79187,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-jhoira-ageless-innovator",
-    "name": "Jhoira, Ageless Innovator",
-    "handledLines": [
-      "{T}: Put two ingenuity counters on ~, then you may put an artifact card with mana value X or less from your hand onto the battlefield, where X is the number of ingenuity counters on ~."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{T}: Put two ingenuity counters on ~, then you may put an artifact card with mana value X or less from your hand onto the battlefield, where X is the number of ingenuity counters on ~.",
-            "effects": [
-              {
-                "count": 2,
-                "counter": "ingenuity",
-                "op": "putCounters",
-                "target": "source"
-              },
-              {
-                "count": "one",
-                "filter": {
-                  "kind": "type",
-                  "value": "Artifact"
-                },
-                "maxManaValue": {
-                  "counter": "ingenuity",
-                  "kind": "countersOnSelf"
-                },
-                "op": "handToBattlefield"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "kind": "tap"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-jinxed-idol",
     "name": "Jinxed Idol",
     "handledLines": [
@@ -87047,51 +86642,6 @@
     }
   },
   {
-    "oracleId": "oracle-necrotic-hex",
-    "name": "Necrotic Hex",
-    "handledLines": [
-      "Each player sacrifices six creatures of their choice. You create six tapped 2/2 black Zombie creature tokens."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Each player sacrifices six creatures of their choice. You create six tapped 2/2 black Zombie creature tokens.",
-        "effects": [
-          {
-            "count": 6,
-            "filter": "creature",
-            "op": "sacrificeEachPlayer"
-          },
-          {
-            "count": {
-              "kind": "const",
-              "n": 6
-            },
-            "op": "createToken",
-            "spec": {
-              "colors": [
-                "B"
-              ],
-              "name": "Zombie",
-              "power": 2,
-              "subtypes": [
-                "Zombie"
-              ],
-              "toughness": 2,
-              "typeLine": "Creature — Zombie",
-              "types": [
-                "Creature"
-              ]
-            },
-            "tapped": true
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-negative-zone-portal",
     "name": "Negative Zone Portal",
     "handledLines": [
@@ -87931,48 +87481,6 @@
           "phyrexianColor": "W"
         }
       ]
-    }
-  },
-  {
-    "oracleId": "oracle-nova-flame",
-    "name": "Nova Flame",
-    "handledLines": [
-      "Put X +1/+1 counters on target creature you control. It deals damage equal to its power to each other creature."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Put X counters on your creature; it deals its power to each other creature",
-        "effects": [
-          {
-            "count": {
-              "kind": "xValue"
-            },
-            "counter": "+1/+1",
-            "op": "putCounters",
-            "target": 0
-          },
-          {
-            "amount": {
-              "kind": "powerOfTarget",
-              "target": 0
-            },
-            "exceptSource": true,
-            "op": "damageEach",
-            "selector": {
-              "kind": "type",
-              "value": "Creature"
-            },
-            "source": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "controller": "you",
-            "kind": "creature"
-          }
-        ]
-      }
     }
   },
   {
@@ -93396,96 +92904,6 @@
             },
             "when": "enters"
           }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-roadside-reliquary",
-    "name": "Roadside Reliquary",
-    "handledLines": [
-      "{2}, {T}, Sacrifice this land: Draw a card if you control an artifact. Draw a card if you control an enchantment."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{2}, {T}, Sacrifice this land: Draw a card if you control an artifact. Draw a card if you control an enchantment.",
-            "effects": [
-              {
-                "condition": {
-                  "cmp": ">=",
-                  "kind": "countPermanents",
-                  "n": 1,
-                  "scope": "you",
-                  "selector": {
-                    "kind": "type",
-                    "value": "Artifact"
-                  }
-                },
-                "else": [],
-                "op": "conditionalEffect",
-                "then": [
-                  {
-                    "count": {
-                      "kind": "const",
-                      "n": 1
-                    },
-                    "op": "draw"
-                  }
-                ]
-              },
-              {
-                "condition": {
-                  "cmp": ">=",
-                  "kind": "countPermanents",
-                  "n": 1,
-                  "scope": "you",
-                  "selector": {
-                    "kind": "type",
-                    "value": "Enchantment"
-                  }
-                },
-                "else": [],
-                "op": "conditionalEffect",
-                "then": [
-                  {
-                    "count": {
-                      "kind": "const",
-                      "n": 1
-                    },
-                    "op": "draw"
-                  }
-                ]
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 2
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            },
-            {
-              "kind": "sacrificeSelf"
-            }
-          ],
-          "timing": "any"
         }
       ]
     },
@@ -99662,71 +99080,6 @@
         "kind": "spell",
         "targets": []
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-stormbeacon-blade",
-    "name": "Stormbeacon Blade",
-    "handledLines": [
-      "Whenever equipped creature attacks, draw a card if you control three or more attacking creatures."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever equipped creature attacks, draw a card if you control three or more attacking creatures.",
-          "effects": [
-            {
-              "condition": {
-                "cmp": ">=",
-                "kind": "countPermanents",
-                "n": 3,
-                "scope": "you",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "controller",
-                      "who": "you"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Creature"
-                    },
-                    {
-                      "kind": "combatRole",
-                      "role": "attacking"
-                    }
-                  ]
-                }
-              },
-              "else": [],
-              "op": "conditionalEffect",
-              "then": [
-                {
-                  "count": {
-                    "kind": "const",
-                    "n": 1
-                  },
-                  "op": "draw"
-                }
-              ]
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "attachedToSource"
-              }
-            },
-            "when": "attacks"
-          }
-        }
-      ]
     },
     "compose": "append"
   },
@@ -107485,31 +106838,6 @@
           }
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-voidslime",
-    "name": "Voidslime",
-    "handledLines": [
-      "Counter target spell, activated ability, or triggered ability."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Counter target spell, activated ability, or triggered ability.",
-        "effects": [
-          {
-            "op": "counter",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "stackObject"
-          }
-        ]
-      }
     },
     "compose": "append"
   },

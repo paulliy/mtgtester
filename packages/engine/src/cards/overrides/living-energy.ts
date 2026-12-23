@@ -544,15 +544,6 @@ const MIDNIGHT_CLOCK_DEF: Partial<CardDefinition> = {
   ],
 };
 
-const DISALLOW_DEF: Partial<CardDefinition> = {
-  spellAbility: {
-    kind: 'spell',
-    targets: [{ kind: 'stackObject' }],
-    effects: [{ op: 'counter', target: 0 }],
-    description: 'Counter target spell, activated ability, or triggered ability',
-  },
-};
-
 export function registerLIVING_ENERGYOverrides(): void {
   // Catalog audit living-energy-batch-2: reflexive copy target is chosen before payment.
   unsupportedCard(
@@ -1087,13 +1078,6 @@ export function registerLIVING_ENERGYOverrides(): void {
       'When the twelfth hour counter is put on this artifact, shuffle your hand and graveyard into your library, then draw seven cards. Exile this artifact.',
     ],
     MIDNIGHT_CLOCK_DEF,
-  );
-
-  defineCard(
-    '88b51e15-6630-4e14-a6b8-db0aa12e34ef',
-    'Disallow',
-    ['Counter target spell, activated ability, or triggered ability.'],
-    DISALLOW_DEF,
   );
 
   // Final exact-text registrations for the Unicode-sensitive oracle lines. These re-register

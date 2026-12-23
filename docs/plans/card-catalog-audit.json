@@ -5572,7 +5572,7 @@
     },
     {
       "sourceFile": "packages/engine/src/cards/overrides/living-energy.ts",
-      "uniqueOracleIds": 44,
+      "uniqueOracleIds": 43,
       "reviewedOracleIds": 54,
       "grandfatheredOracleIds": 0,
       "status": "reviewed"
@@ -5635,7 +5635,7 @@
     },
     {
       "sourceFile": "packages/engine/src/cards/overrides/w1-remaining.ts",
-      "uniqueOracleIds": 5,
+      "uniqueOracleIds": 4,
       "reviewedOracleIds": 7,
       "grandfatheredOracleIds": 0,
       "status": "reviewed"
@@ -5774,6 +5774,20 @@
     }
   ],
   "interpreterRestored": [
+    {
+      "oracleId": "f4310dfd-52eb-4c1f-b1ad-bfbc9b50fe7b",
+      "name": "Nova Flame",
+      "sourceFile": "packages/engine/src/cards/overrides/w1-remaining.ts",
+      "restoredIn": "coverage-batch63",
+      "note": "Registration deleted: the interpreter reads the whole paragraph as the same two instructions; its tests in packages/engine/tests/w1-remaining-engine-batch1.test.ts still pass."
+    },
+    {
+      "oracleId": "88b51e15-6630-4e14-a6b8-db0aa12e34ef",
+      "name": "Disallow",
+      "sourceFile": "packages/engine/src/cards/overrides/living-energy.ts",
+      "restoredIn": "coverage-batch63",
+      "note": "Registration deleted: the interpreter reads 'target spell, activated ability, or triggered ability' as the same stack target; its test in packages/engine/tests/living-energy-engine-batch2.test.ts still passes."
+    },
     {
       "oracleId": "fb220f46-f8b8-4804-baa4-e7d50b4871f7",
       "name": "Aether Channeler",

@@ -14,6 +14,8 @@ export interface SourceCastState {
   /** Addendum: the resolving spell was cast during its caster's main phase. */
   castDuringOwnMainPhase?: boolean;
   castFromGraveyard?: boolean;
+  /** Cast, from a zone that is not its owner's hand (Otterball Antics). */
+  castFromElsewhereThanHand?: boolean;
 }
 
 /** Private rules facts for one incarnation; never exposed by player/spectator projections. */

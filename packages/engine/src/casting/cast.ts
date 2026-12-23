@@ -1,6 +1,7 @@
 import { targetingSourceFields } from '../targets/context';
 import type { TargetingSource } from '../targets/context';
 import { supportsAdditionalXAnnouncement } from '../cards/cost-contracts';
+import { bindSpellX } from '../cards/selector';
 import { selectedSpellDefinition } from '../cards/spell-faces';
 import { castingPreviewContext } from './preview';
 import { castingCheckpoint } from './checkpoint';
@@ -1080,6 +1081,8 @@ function* proposeCast(
   // commander tax (CR 118.9d, 601.2b/f). Only the printed mana-cost component is replaced.
   if (resolutionPermission !== undefined || plotCast) cost = emptyCost();
   if (airbendCast) cost = AIRBEND_COST;
+  // "Toughness X or less" (Finale of Eternity) is measured against the X announced here.
+  abilityDef = bindSpellX(abilityDef, payload.x ?? 0);
   if ((payload.x ?? 0) > 0 && (cost.x ?? 0) === 0 && abilityDef.announcesX !== true)
     throw new Error('this spell does not announce X');
   cost = withX(

@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "card": "Enter the Infinite",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "enter-the-infinite-no-maximum",
+      "title": "Enter the Infinite: no discard down to seven",
+      "clauses": [1],
+      "instructions": ["Cast Enter the Infinite, put a card back, and end the turn."],
+      "expectedOutcome": "P1 keeps the whole library in hand past the cleanup step, except the one card put back.",
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "end": {
+        "turn": 5
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Enter the Infinite"],
+          "battlefield": [
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island"
+          ],
+          "libraryTop": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Enter the Infinite/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "library",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "lacks": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

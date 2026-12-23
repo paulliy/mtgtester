@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "card": "Valduk, Keeper of the Flame",
+  "supportCards": [
+    {
+      "name": "Scenario Blade",
+      "typeLine": "Artifact — Equipment",
+      "manaCost": "{1}",
+      "oracleText": "Equipped creature gets +1/+0.\nEquip {1}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "valduk-keeper-of-the-flame-two-equipment",
+      "title": "Valduk, Keeper of the Flame: one Elemental for each Equipment",
+      "clauses": [1],
+      "instructions": ["Move to combat with two Equipment attached to Valduk, and don't attack."],
+      "expectedOutcome": "P1 creates two 3/1 Elementals. They are exiled at the next end step.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Valduk, Keeper of the Flame",
+            {
+              "card": "Scenario Blade",
+              "attachedTo": {
+                "player": "P1",
+                "card": "Valduk, Keeper of the Flame"
+              }
+            },
+            {
+              "card": "Scenario Blade",
+              "attachedTo": {
+                "player": "P1",
+                "card": "Valduk, Keeper of the Flame"
+              }
+            }
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "P2", "P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 29
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "lacks": ["Elemental"]
+          }
+        }
+      ]
+    }
+  ]
+}

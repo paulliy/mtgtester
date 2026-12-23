@@ -138,111 +138,6 @@
       }
     },
     {
-      "id": "descend-upon-the-sinful",
-      "name": "Descend upon the Sinful",
-      "expected": "same",
-      "origin": "trial 01 audit: correct",
-      "def": {
-        "spellAbility": {
-          "kind": "spell",
-          "targets": [],
-          "effects": [
-            {
-              "op": "exileEach",
-              "selector": {
-                "kind": "type",
-                "value": "Creature"
-              }
-            },
-            {
-              "op": "conditionalEffect",
-              "condition": {
-                "kind": "compareValues",
-                "left": {
-                  "kind": "cardTypesInYourGraveyard"
-                },
-                "cmp": ">=",
-                "right": {
-                  "kind": "const",
-                  "n": 4
-                }
-              },
-              "then": [
-                {
-                  "op": "createToken",
-                  "spec": {
-                    "name": "Angel",
-                    "typeLine": "Token Creature — Angel",
-                    "types": ["Creature"],
-                    "subtypes": ["Angel"],
-                    "colors": ["W"],
-                    "power": 4,
-                    "toughness": 4,
-                    "keywords": ["flying"]
-                  },
-                  "count": {
-                    "kind": "const",
-                    "n": 1
-                  }
-                }
-              ],
-              "else": []
-            }
-          ],
-          "description": "Delirium — Create a 4/4 white Angel creature token with flying if there are four or more card types among cards in your graveyard."
-        }
-      }
-    },
-    {
-      "id": "descend-upon-the-sinful~drop-effect-n",
-      "name": "Descend upon the Sinful",
-      "expected": "different",
-      "origin": "broken variant of the trial 01 audit's correct patch: spellAbility: drop effect 0",
-      "def": {
-        "spellAbility": {
-          "kind": "spell",
-          "targets": [],
-          "effects": [
-            {
-              "op": "conditionalEffect",
-              "condition": {
-                "kind": "compareValues",
-                "left": {
-                  "kind": "cardTypesInYourGraveyard"
-                },
-                "cmp": ">=",
-                "right": {
-                  "kind": "const",
-                  "n": 4
-                }
-              },
-              "then": [
-                {
-                  "op": "createToken",
-                  "spec": {
-                    "name": "Angel",
-                    "typeLine": "Token Creature — Angel",
-                    "types": ["Creature"],
-                    "subtypes": ["Angel"],
-                    "colors": ["W"],
-                    "power": 4,
-                    "toughness": 4,
-                    "keywords": ["flying"]
-                  },
-                  "count": {
-                    "kind": "const",
-                    "n": 1
-                  }
-                }
-              ],
-              "else": []
-            }
-          ],
-          "description": "Delirium — Create a 4/4 white Angel creature token with flying if there are four or more card types among cards in your graveyard."
-        }
-      }
-    },
-    {
       "id": "on-thin-ice",
       "name": "On Thin Ice",
       "expected": "same",
@@ -390,10 +285,10 @@
       }
     },
     {
-      "id": "thundering-raiju~widen-target-n-to-its-kind-drop-controller-",
+      "id": "thundering-raiju~drop-effect-n",
       "name": "Thundering Raiju",
       "expected": "different",
-      "origin": "broken variant of the trial 01 audit's correct patch: triggers[0]: widen target 0 to its kind (drop controller)",
+      "origin": "broken variant of the trial 01 audit's correct patch: triggers[0]: drop effect 0",
       "def": {
         "triggers": [
           {
@@ -407,16 +302,11 @@
             "optional": false,
             "targets": [
               {
-                "kind": "creature"
+                "kind": "creature",
+                "controller": "you"
               }
             ],
             "effects": [
-              {
-                "op": "putCounters",
-                "target": 0,
-                "counter": "+1/+1",
-                "count": 1
-              },
               {
                 "op": "eachOpponentDamage",
                 "amount": {
@@ -1607,10 +1497,10 @@
       }
     },
     {
-      "id": "host-of-the-hereafter~drop-trigger-condition",
+      "id": "host-of-the-hereafter~widen-target-n-to-its-kind-drop-controller-",
       "name": "Host of the Hereafter",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: drop trigger condition",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: widen target 0 to its kind (drop controller)",
       "def": {
         "triggers": [
           {
@@ -1643,6 +1533,12 @@
                     }
                   ]
                 }
+              },
+              "condition": {
+                "kind": "triggerObjectMatches",
+                "selector": {
+                  "kind": "hasAnyCounter"
+                }
               }
             },
             "optional": false,
@@ -1652,8 +1548,7 @@
                 "count": {
                   "min": 0,
                   "max": 1
-                },
-                "controller": "you"
+                }
               }
             ],
             "effects": [
@@ -1809,10 +1704,10 @@
       }
     },
     {
-      "id": "gatewatch-beacon~flip-optional-to-false",
+      "id": "gatewatch-beacon~drop-trigger-condition",
       "name": "Gatewatch Beacon",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: flip optional to false",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: drop trigger condition",
       "def": {
         "triggers": [
           {
@@ -1834,14 +1729,9 @@
                     }
                   ]
                 }
-              },
-              "condition": {
-                "kind": "sourceHasCounters",
-                "counter": "loyalty",
-                "cmp": ">=",
-                "n": 1
               }
             },
+            "optional": true,
             "targets": [],
             "effects": [
               {

@@ -812,6 +812,8 @@ export interface EnginePlayerState extends PlayerState {
   additionalLandPlays?: { turn: number; count: number };
   /** "You have no maximum hand size for the rest of the game" (Ancient Silver Dragon). */
   noMaximumHandSizeForRestOfGame?: true;
+  /** "You have no maximum hand size until your next turn" (Enter the Infinite). */
+  noMaximumHandSizeUntilNextTurn?: true;
   /** How many times the Ring has tempted this player (CR 701.54c); absent before the first. */
   ringTemptations?: number;
   /**

@@ -91,6 +91,18 @@ function mergeSharedChoices(line: string, fragments: Fragments): string {
   };
   return line
     .replace(
+      /\b(copy target instant or sorcery spell you control)\. If this spell was cast from a graveyard, copy that spell twice instead\. You may choose new targets for the copies(?=\.|$)/i,
+      (whole, copy: string) =>
+        merge(
+          whole,
+          `${copy}, twice if cast from a graveyard, choosing new targets for the copies`,
+        ),
+    )
+    .replace(
+      /\b(gain control of all [^."]+? until end of turn)\. Untap them\. They gain haste until end of turn(?=\.|$)/i,
+      (whole, gain: string) => merge(whole, `${gain}, untapping them with haste`),
+    )
+    .replace(
       /\b(any opponent may sacrifice [^."]+)\. If a player does, ([^."]+)(?=\.|$)/i,
       (whole, first: string, then: string) => merge(whole, `${first}; if a player does, ${then}`),
     )
@@ -282,6 +294,15 @@ const PAIRS: readonly RegExp[] = [
   /\b((?:up to|tap one or two|tap up to) [^."\n]*\btarget creatures [^."\n]+)\. (Goad them|Put a stun counter on each of them)(?=\.|$)/i,
   /\b(choose target creature you control)\. (Destroy all creatures with power (?:less|greater) than that creature's power)(?=\.|$)/i,
   /\b(target (?:player|opponent) reveals their hand)\. (You choose an? [^."\n]+ card from it\. That player discards that card)(?=\.|$)/i,
+  /\b((?:then )?each opponent may [^."\n]+)\. (For each opponent who does, [^."\n]+)(?=\.|$)/i,
+  /\b(any player may have ~ deal \d+ damage to them)\. (If no one does, [^."\n]+)(?=\.|$)/i,
+  /\b(each player chooses an? [^."\n]+ they control)\. (Return all [^."\n]+ not chosen this way to their owners' hands)(?=\.|$)/i,
+  /\b(each other player sacrifices [^."\n]+)\. (You create [^."\n]+ for each creature sacrificed this way)(?=\.|$)/i,
+  /\b(choose (?:up to \w+ )?target [^."\n]+ put there from the battlefield this turn)\. ((?:Return them to|Put that card onto) the battlefield(?: tapped| under your control)?)(?=\.|$)/i,
+  /\b(destroy all lands or all creatures)\. (Creatures destroyed this way can't be regenerated)(?=\.|$)/i,
+  /\b(counter target spell)\. (If an artifact or creature spell is countered this way, [^."\n]+)(?=\.|$)/i,
+  /\b((?:you may )?reveal the top card of your library)\. (If you do, [^."\n]+ equal to that card's mana value)(?=\.|$)/i,
+  /\b(that player sacrifices [^."\n]+ of their choice)\. (If the player can't, they lose \d+ life)(?=\.|$)/i,
   /\b(count the number of cards in your library)\. (Your life total becomes that number)(?=\.|$)/i,
 ];
 
@@ -389,9 +410,11 @@ export function parseRevealUntilVerb(
   );
   if (m === null) return null;
   const noun = (m[1] as string).match(/^(an?|x|two|three|four|five) (.+)$/);
-  // The chosen type and "shares a creature type with it" are read off the source or the event,
-  // which this effect does not carry.
-  if (noun === null || /\bchosen\b|\bshares?\b/.test(noun[2] as string)) return null;
+  // A permanent's chosen type and "shares a creature type with it" are read off the source or the
+  // event, which this effect does not carry. A spell's own choice is bound in (Kindred Summons).
+  const spell = card.types.includes('Instant') || card.types.includes('Sorcery');
+  if (noun === null || /\bshares?\b/.test(noun[2] as string)) return null;
+  if (!spell && /\bchosen\b/.test(noun[2] as string)) return null;
   const word = noun[1] as string;
   if (word === 'x' && !knownX) return null;
   const n = /^an?$/.test(word) ? 1 : word === 'x' ? null : parseAmount(word);

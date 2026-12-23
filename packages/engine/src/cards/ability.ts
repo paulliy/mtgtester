@@ -871,6 +871,10 @@ export interface TemporaryStay {
   exileIfLeaves?: true;
 }
 
+/** One way out of a `playersMayAvoid` penalty. */
+export type AvoidWay =
+  { how: 'sacrifice'; filter: Selector } | { how: 'discard' } | { how: 'payLife'; amount: number };
+
 /**
  * One atomic mechanical primitive. Targeted primitives carry `target`: an `EffectRef` naming
  * the object they act on. Untargeted primitives affect the ability's controller / each
@@ -1135,7 +1139,13 @@ export type Effect =
    * "Target player sacrifices a creature of their choice"; `filter` replaces "creature" ("that
    * player sacrifices an artifact, creature, or land of their choice", Braids, Cabal Minion).
    */
-  | { op: 'sacrificeTargetPlayerCreature'; target: EffectRef; filter?: Selector }
+  | {
+      op: 'sacrificeTargetPlayerCreature';
+      target: EffectRef;
+      filter?: Selector;
+      /** "If the player can't, they lose 5 life" (Cruel Reality). */
+      unableLosesLife?: number;
+    }
   | { op: 'eachPlayerKeepsCreatureWithVow' }
   | { op: 'separatePermanentsIntoPilesThenSacrifice'; target: EffectRef }
   /**
@@ -1326,7 +1336,12 @@ export type Effect =
   | { op: 'millHalfLibraryTargetPlayer'; target: EffectRef; round: 'up' | 'down' }
   | { op: 'millAndChooseArtifact' }
   | { op: 'dealDamageNonbasicLands'; target: EffectRef }
-  | { op: 'sacrificeOneEachOpponent'; filter: 'creature' | 'nonland' | Selector }
+  | {
+      op: 'sacrificeOneEachOpponent';
+      filter: 'creature' | 'nonland' | Selector;
+      /** "… for each creature sacrificed this way" (Syphon Flesh): X is how many there were. */
+      thenX?: Effect[];
+    }
   | {
       op: 'sacrificeEachPlayer';
       /** `you`: "sacrifice two lands" (Lotus Field). */ scope?: 'you';
@@ -1615,6 +1630,11 @@ export type Effect =
        */
       counteredTo?: 'libraryTop' | 'libraryBottom' | 'libraryTopOrBottom' | 'hand';
       /**
+       * "If an artifact or creature spell is countered this way, put that card onto the battlefield
+       * under your control instead of into its owner's graveyard" (Desertion).
+       */
+      ontoBattlefieldIf?: Selector;
+      /**
        * Delay: "exile it with N time counters on it instead of putting it into its owner's
        * graveyard. If it doesn't have suspend, it gains suspend."
        */
@@ -1669,6 +1689,38 @@ export type Effect =
    * once, before `then` begins, so an effect in `then` can't change it (CR 608.2h).
    */
   | { op: 'lockXThen'; x: Value; then: Effect[] }
+  /**
+   * A tempting offer: "Each opponent may [offer]. For each opponent who does, [reward]." (Tempt
+   * with Vengeance, Tempting Contract). Opponents answer in turn order (CR 101.4), those who
+   * accepted follow `offer` as its "you", then the controller follows `reward` once with its
+   * count multiplied by how many did.
+   */
+  | { op: 'opponentsMay'; offer: Effect[]; description: string; reward: Effect[] }
+  /**
+   * "[Player] loses 3 life unless they sacrifice a nonland permanent of their choice or discard a
+   * card" (Perforating Artist), "draw a card unless target opponent sacrifices a creature of their
+   * choice or pays 3 life" (Indulgent Tormentor). Each player picks one of `ways` or accepts
+   * what follows: `loses` life themselves, and `otherwise` for the ability's controller.
+   */
+  | {
+      op: 'playersMayAvoid';
+      /** The player asked; each opponent, in turn order, when absent. */
+      target?: EffectRef;
+      ways: AvoidWay[];
+      loses?: Value;
+      otherwise?: Effect[];
+    }
+  /** "Any player may have ~ deal 5 damage to them. If no one does, …" (Browbeat). */
+  | { op: 'anyPlayerMayTakeDamage'; amount: number; otherwise: Effect[] }
+  /**
+   * "Each player chooses any number of creatures they control with total power 4 or less, then
+   * sacrifices all other creatures they control" (Slaughter the Strong).
+   */
+  | { op: 'keepTotalPowerSacrificeRest'; max: number }
+  /** "Choose X cards in your hand and discard the rest" (Breakthrough). */
+  | { op: 'discardDownTo'; keep: Value }
+  /** "You have no maximum hand size until your next turn" (Enter the Infinite, CR 402.2). */
+  | { op: 'noMaximumHandSizeUntilYourNextTurn' }
   /**
    * "… When you do, …" after an action that was just done: `then` triggers now and goes on the
    * stack as its own ability, announcing its own targets (CR 603.12). It keeps an X paid by the
@@ -1744,7 +1796,14 @@ export type Effect =
       /** "If it's a creature, put a +1/+1 counter on it" (Angelic Intervention). */
       onlyIf?: Selector;
     }
-  | { op: 'putCountersEach'; selector: Selector; counter: string; count: Value | number }
+  | {
+      op: 'putCountersEach';
+      selector: Selector;
+      counter: string;
+      count: Value | number;
+      /** "… equal to that creature's toughness" (Canopy Gargantuan): `count` times its own. */
+      timesOwn?: 'power' | 'toughness';
+    }
   | {
       op: 'putCountersOnCreaturesTargetPlayerControls';
       target: EffectRef;
@@ -2006,7 +2065,12 @@ export type Effect =
   /** "Each player gains N life", in APNAP order (CR 101.4). */
   | { op: 'eachPlayerGainsLife'; amount: Value }
   /** "Each player loses N life", in APNAP order (CR 101.4). */
-  | { op: 'eachPlayerLosesLife'; amount: Value }
+  | {
+      op: 'eachPlayerLosesLife';
+      amount: Value;
+      /** The amount is counted for each player ("creatures they controlled", Deadly Tempest). */
+      perPlayer?: true;
+    }
   /**
    * "Each player looks at the top N cards of their library and may reveal a land card and/or an
    * instant or sorcery card from among them. Each player puts the cards they revealed this way
@@ -2767,7 +2831,13 @@ export type Effect =
    * destroy the rest" (Last One Standing). `selector` is the group; the choices are made in turn
    * order (CR 101.4) and target nothing.
    */
-  | { op: 'destroyAllButChosen'; selector: Selector; chooser: 'you' | 'eachPlayer' | 'random' }
+  | {
+      op: 'destroyAllButChosen';
+      selector: Selector;
+      chooser: 'you' | 'eachPlayer' | 'random';
+      /** "Return all … not chosen this way to their owners' hands" (Consuming Tide). */
+      how?: 'returnToHand';
+    }
   /**
    * "If that creature would die this turn, exile it instead" (Bleed Dry): a replacement effect on
    * that object for the rest of the turn (CR 614.1a).
@@ -2782,7 +2852,12 @@ export type Effect =
    * "Choose a creature type. <effects>" (Kindred Dominance): the controller names a creature type
    * as the spell resolves, then `then` runs with every "of the chosen type" bound to it.
    */
-  | { op: 'chooseCreatureTypeThen'; then: Effect[] }
+  | {
+      op: 'chooseCreatureTypeThen';
+      /** "Each player chooses a creature type" (Harsh Mercy): `then` reads any type chosen. */
+      who?: 'eachPlayer';
+      then: Effect[];
+    }
   | { op: 'untapAttackingPlayerNonlandPermanents' }
   /**
    * "X damage divided as you choose among any number of target creatures…" (Ureni, the Song
