@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "card": "Ensnaring Bridge",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{4}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "ensnaring-bridge-small-attacker",
+      "title": "Ensnaring Bridge: power equal to the hand",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "With two cards in hand, attack P2 with Scenario Bear, a 2/2."
+      ],
+      "expectedOutcome": "P2 has 38 life. Scenario Ogre, a 4/4, couldn't attack and is untapped.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Ensnaring Bridge",
+            "Scenario Bear",
+            "Scenario Ogre"
+          ],
+          "hand": [
+            "Island",
+            "Island"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": [
+            "P2"
+          ]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Ogre",
+            "equals": false,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

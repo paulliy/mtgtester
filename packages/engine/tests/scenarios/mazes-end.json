@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "card": "Maze's End",
+  "supportCards": [
+    {
+      "name": "Scenario Gate",
+      "typeLine": "Land — Gate",
+      "oracleText": "{T}: Add {W}."
+    },
+    {
+      "name": "Scenario Gizmo",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "mazes-end-fetches-a-gate",
+      "title": "Maze's End: find a Gate",
+      "clauses": [
+        3
+      ],
+      "instructions": [
+        "Activate Maze's End with three Plains and find Scenario Gate."
+      ],
+      "expectedOutcome": "Scenario Gate is on the battlefield and Maze's End is in P1's hand.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Maze's End",
+            "Plains",
+            "Plains",
+            "Plains"
+          ],
+          "libraryTop": [
+            "Scenario Gate"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Maze's End.*[Ss]earch/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Gate/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": [
+              "Scenario Gate"
+            ],
+            "lacks": [
+              "Maze's End"
+            ]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": [
+              "Maze's End"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mazes-end-enters-tapped",
+      "title": "Maze's End: enters tapped",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "Play Maze's End."
+      ],
+      "expectedOutcome": "It is tapped.",
+      "seats": {
+        "P1": {
+          "hand": [
+            "Maze's End"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Play Maze's End/"
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Maze's End",
+            "equals": true,
+            "player": "P1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mazes-end-mana",
+      "title": "Maze's End: mana",
+      "clauses": [
+        2
+      ],
+      "instructions": [
+        "Cast Scenario Gizmo for {1} with Maze's End."
+      ],
+      "expectedOutcome": "Scenario Gizmo is on the battlefield.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Maze's End"
+          ],
+          "hand": [
+            "Scenario Gizmo"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Gizmo/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": [
+              "Scenario Gizmo"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

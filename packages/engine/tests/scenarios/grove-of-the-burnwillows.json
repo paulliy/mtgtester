@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "card": "Grove of the Burnwillows",
+  "supportCards": [
+    {
+      "name": "Scenario Archer",
+      "typeLine": "Creature — Elf Archer",
+      "manaCost": "{G}",
+      "oracleText": "",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Gizmo",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "grove-of-the-burnwillows-colored",
+      "title": "Grove of the Burnwillows: colored mana",
+      "clauses": [
+        2
+      ],
+      "instructions": [
+        "Cast Scenario Archer for {G} with Grove of the Burnwillows."
+      ],
+      "expectedOutcome": "Each opponent has 41 life, and P1 still has 40.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Grove of the Burnwillows"
+          ],
+          "hand": [
+            "Scenario Archer"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Archer/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": [
+              "Scenario Archer"
+            ]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 41
+          }
+        },
+        {
+          "life": {
+            "player": "P4",
+            "equals": 41
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        }
+      ]
+    },
+    {
+      "id": "grove-of-the-burnwillows-colorless",
+      "title": "Grove of the Burnwillows: colorless mana",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "Cast Scenario Gizmo for {1} with Grove of the Burnwillows."
+      ],
+      "expectedOutcome": "The colorless ability pays, so P2 still has 40 life.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Grove of the Burnwillows"
+          ],
+          "hand": [
+            "Scenario Gizmo"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Gizmo/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": [
+              "Scenario Gizmo"
+            ]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "card": "Temur Sabertooth",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Rite",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "temur-sabertooth-survives",
+      "title": "Temur Sabertooth: in response to removal",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "P2 casts Scenario Rite on Temur Sabertooth. In response, activate it and return Scenario Bear."
+      ],
+      "expectedOutcome": "Scenario Bear is in P1's hand, and the indestructible Temur Sabertooth survives.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Temur Sabertooth",
+            "Scenario Bear",
+            "Forest",
+            "Forest"
+          ]
+        },
+        "P2": {
+          "battlefield": [
+            "Swamp"
+          ],
+          "hand": [
+            "Scenario Rite"
+          ]
+        }
+      },
+      "turn": {
+        "player": "P2"
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "/^Cast Scenario Rite/",
+          "targets": [
+            "Temur Sabertooth"
+          ]
+        },
+        {
+          "player": "P1",
+          "choose": "/Temur Sabertooth/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": [
+              "Temur Sabertooth"
+            ]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": [
+              "Scenario Bear"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

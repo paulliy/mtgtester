@@ -172,7 +172,6 @@ function parseSubjectUntraced(phrase: string, card: OracleCard): Selector | null
     parts.push({ kind: 'enchantedByAuraYouControl' });
     noun = enchantedByYours[1] as string;
   }
-  // "attacking modified creature" (Goro-Goro, Disciple of Ryusei).
   const combat = noun.match(/^(attacking|blocking) (.+)$/);
   if (combat !== null) {
     parts.push({ kind: 'combatRole', role: combat[1] as 'attacking' | 'blocking' });

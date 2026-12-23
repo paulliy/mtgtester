@@ -2254,19 +2254,9 @@ export function landPlayLimitFor(ctx: GameContext, playerId: PlayerId): number {
       (total, entry) =>
         entry.controllerId === playerId && entry.static.kind === 'additionalLandDrops'
           ? total +
-            evaluateValue(ctx, entry.static.count, {
+            evaluateValueIn(ctx, entry.static.count, {
               controllerId: entry.controllerId,
-              countPermanents: (selector, scope) =>
-                selectPermanents(ctx, selector, {
-                  cardId: entry.sourceCardId,
-                  controllerId: entry.controllerId,
-                }).filter(
-                  (permanent) =>
-                    scope === 'all' ||
-                    (scope === 'you'
-                      ? permanent.controllerId === entry.controllerId
-                      : permanent.controllerId !== entry.controllerId),
-                ).length,
+              sourceCardId: entry.sourceCardId,
             })
           : total,
       0,

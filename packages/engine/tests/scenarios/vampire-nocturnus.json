@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "card": "Vampire Nocturnus",
+  "supportCards": [
+    {
+      "name": "Scenario Fledgling",
+      "typeLine": "Creature — Vampire",
+      "manaCost": "{1}{B}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "vampire-nocturnus-black-card",
+      "title": "Vampire Nocturnus: a black card on top",
+      "clauses": [
+        1,
+        2
+      ],
+      "instructions": [
+        "Look at the board with Scenario Fledgling, a black card, on top of the library."
+      ],
+      "expectedOutcome": "Vampire Nocturnus is 5/4 and Scenario Fledgling is 4/3, both with flying. Scenario Bear, not a Vampire, is 2/2.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Vampire Nocturnus",
+            "Scenario Fledgling",
+            "Scenario Bear"
+          ],
+          "libraryTop": [
+            "Scenario Fledgling"
+          ]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "stats": {
+            "card": "Vampire Nocturnus",
+            "power": 5,
+            "toughness": 4
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Fledgling",
+            "power": 4,
+            "toughness": 3
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 2,
+            "toughness": 2
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Fledgling",
+            "player": "P1",
+            "has": [
+              "flying"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "vampire-nocturnus-land-on-top",
+      "title": "Vampire Nocturnus: a land on top",
+      "clauses": [
+        2
+      ],
+      "instructions": [
+        "Look at the board with Swamp, a colorless card, on top of the library."
+      ],
+      "expectedOutcome": "Vampire Nocturnus is 3/3 without flying.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Vampire Nocturnus"
+          ],
+          "libraryTop": [
+            "Swamp"
+          ]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "stats": {
+            "card": "Vampire Nocturnus",
+            "power": 3,
+            "toughness": 3
+          }
+        },
+        {
+          "keywords": {
+            "card": "Vampire Nocturnus",
+            "player": "P1",
+            "lacks": [
+              "flying"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

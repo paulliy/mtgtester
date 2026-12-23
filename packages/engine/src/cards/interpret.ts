@@ -2059,7 +2059,7 @@ function parseQuotedGrant(
   if (names && quoted.includes('~')) return null;
   const at = card.oracleText.toLowerCase().indexOf(quoted);
   const printed = at < 0 ? quoted : card.oracleText.slice(at, at + quoted.length);
-  const mana = parseManaAbilityLines(printed, card);
+  const mana = parseManaAbilityLines(printed.toLowerCase(), card);
   if (mana !== null && mana.length === 1)
     return [{ layer: 6, addManaAbility: mana[0] as ManaAbilitySpec }];
   const activated = parseActivatedLine(printed, card);
@@ -2619,7 +2619,7 @@ function parseStaticLineShapes(lower: string, card: OracleCard): StaticEffect[] 
       const text = (m[3] as string).replace(/\.$/, '');
       // A granted mana ability (Karametra's Favor's "{T}: Add one mana of any color"): the
       // enchanted creature taps for it, so summoning sickness applies to it (CR 302.6).
-      const mana = parseManaAbilityLines(text, card);
+      const mana = parseManaAbilityLines(text.toLowerCase(), card);
       if (mana !== null && mana.length === 1)
         return [
           ...keywordGrants,
@@ -2651,7 +2651,7 @@ function parseStaticLineShapes(lower: string, card: OracleCard): StaticEffect[] 
       const printed = at < 0 ? quoted : card.oracleText.slice(at, at + quoted.length);
       // "{2}, Sacrifice an artifact: Put a +1/+1 counter on this creature and draw a card"
       // (Clan Crafter): an activated ability the commander has, "this creature" being it.
-      const mana = parseManaAbilityLines(printed, card);
+      const mana = parseManaAbilityLines(printed.toLowerCase(), card);
       if (mana !== null && mana.length === 1)
         return [{ affects, op: { layer: 6, addManaAbility: mana[0] as ManaAbilitySpec } }];
       const act = parseActivatedLine(printed, card);

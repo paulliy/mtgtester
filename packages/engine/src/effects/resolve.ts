@@ -9946,7 +9946,7 @@ function* executeAbilityEffects(
             source,
             player,
             effect.filter,
-            undefined,
+            {},
           );
           while (eligible.length > 0) {
             const card = yield* chooseCard(ctx, {

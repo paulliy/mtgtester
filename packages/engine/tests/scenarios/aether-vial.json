@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "card": "Aether Vial",
+  "supportCards": [
+    {
+      "name": "Scenario Cub",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "aether-vial-exact-mana-value",
+      "title": "Aether Vial: two counters",
+      "clauses": [
+        2
+      ],
+      "instructions": [
+        "With two charge counters, activate Aether Vial and put in Scenario Cub, which costs {1}{G}."
+      ],
+      "expectedOutcome": "Scenario Cub is on the battlefield. Scenario Ogre, with mana value 3, was not offered.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "Aether Vial",
+              "counters": {
+                "charge": 2
+              }
+            }
+          ],
+          "hand": [
+            "Scenario Cub",
+            "Scenario Ogre"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Aether Vial/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Cub/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": [
+              "Scenario Cub"
+            ]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": [
+              "Scenario Ogre"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "aether-vial-upkeep",
+      "title": "Aether Vial: your upkeep",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "Go to P1's next main phase, putting a charge counter on Aether Vial."
+      ],
+      "expectedOutcome": "It has one charge counter.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Aether Vial"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Put)/"
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true,
+        "throughPrecombatMains": 4
+      },
+      "end": {
+        "turn": 8
+      },
+      "expect": [
+        {
+          "counters": {
+            "card": "Aether Vial",
+            "counter": "charge",
+            "equals": 1
+          }
+        }
+      ]
+    }
+  ]
+}
