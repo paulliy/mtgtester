@@ -44,6 +44,7 @@ const spell = (name: string, typeLine: string, oracleText: string, manaCost = '{
 const SUPPORT = [
   creature('Scenario Bear', 'Bear'),
   creature('Scenario Ogre', 'Ogre', '3'),
+  creature('Scenario Mourner', 'Human', '1', 'Whenever a creature dies, you gain 1 life.'),
   creature('Scenario Giant', 'Giant', '5'),
   creature('Scenario Citizen', 'Human', '1'),
   creature('Scenario Rogue', 'Villain', '1'),
@@ -151,6 +152,25 @@ describe('batch 61', () => {
       );
       expect(
         run([P2("Don't sacrifice"), P3("Don't sacrifice"), P1('Declare attackers', ['P2'])], 6, 34),
+      ).toEqual([]);
+    });
+
+    it('Desecration Demon — the opponents sacrifice together, so each one sees the other die', () => {
+      expect(
+        play('Desecration Demon', {
+          seats: {
+            P1: { battlefield: ['Desecration Demon'] },
+            P2: { battlefield: ['Scenario Mourner'] },
+            P3: { battlefield: ['Scenario Ogre'] },
+          },
+          script: [
+            P2('Sacrifice Scenario Mourner'),
+            { player: 'P3', choose: 'Sacrifice Scenario Ogre' },
+            P2('Scenario Mourner: Whenever a creature dies, you gain 1 life.'),
+          ],
+          continue: { throughCombat: true },
+          expect: [stats('Desecration Demon', 7, 7), life('P2', 42)],
+        }),
       ).toEqual([]);
     });
 

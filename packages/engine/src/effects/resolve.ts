@@ -6691,7 +6691,7 @@ function* executeAbilityEffects(
         break;
       }
       case 'anyOpponentMaySacrifice': {
-        let sacrificed = false;
+        const offered: EnginePermanent[] = [];
         for (const opponent of opponentsOf(ctx, controller.id)) {
           const chosen = yield* chooseCard(ctx, {
             player: opponent.id,
@@ -6699,17 +6699,18 @@ function* executeAbilityEffects(
             cards: ctx.state.battlefield.filter(
               (perm) =>
                 perm.controllerId === opponent.id &&
+                canBeSacrificed(ctx, perm) &&
                 matchesSelector(ctx, perm, effect.filter, source),
             ),
             type: 'sacrifice',
             verb: 'Sacrifice',
             decline: { type: 'decline', description: "Don't sacrifice", verb: 'Decline' },
           });
-          if (chosen === null) continue;
-          sacrificed = true;
-          yield* moveObject(ctx, chosen, { zone: 'graveyard', reason: 'sacrifice' });
+          if (chosen !== null) offered.push(chosen);
         }
-        if (sacrificed)
+        // Chosen in APNAP order, then sacrificed together (CR 101.4, 608.2e).
+        yield* movePermanentsToGraveyard(ctx, offered, 'sacrifice');
+        if (offered.length > 0)
           yield* executeAbility(
             ctx,
             source,
