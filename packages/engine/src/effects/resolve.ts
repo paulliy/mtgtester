@@ -227,6 +227,7 @@ import {
   spellHasConvoke,
   sacrificeCandidateAllowed,
   canBeSacrificed,
+  canBeSacrificedAsCost,
   payingCosts,
   selfMayTap,
   resolveProduction,
@@ -13651,7 +13652,7 @@ function* counterUnlessPays(
               cardId: source.cardId,
               controllerId: controller.id,
             }) &&
-            canBeSacrificed(ctx, perm),
+            canBeSacrificedAsCost(ctx, perm),
         )
       : [];
   const canAfford =
@@ -13685,17 +13686,23 @@ function* counterUnlessPays(
       if (cost.kind === 'mana') yield* payManaCost(ctx, controller, cost.cost);
       else if (cost.kind === 'life') payLife(ctx, controller, cost.amount);
       else if (cost.kind === 'discard')
-        yield* discardCards(ctx, controller, 1, undefined, undefined, 'cost');
+        yield* payingCosts(ctx, discardCards(ctx, controller, 1, undefined, undefined, 'cost'));
       else {
-        const chosen = yield* chooseCard(ctx, {
-          player: controller.id,
-          prompt: `${source.name}: choose ${cost.noun} to sacrifice`,
-          cards: sacrifices,
-          type: 'sacrifice',
-          verb: 'Sacrifice',
-        });
+        const chosen = yield* payingCosts(
+          ctx,
+          chooseCard(ctx, {
+            player: controller.id,
+            prompt: `${source.name}: choose ${cost.noun} to sacrifice`,
+            cards: sacrifices,
+            type: 'sacrifice',
+            verb: 'Sacrifice',
+          }),
+        );
         if (chosen === null) throw new Error('engine bug: a ward sacrifice became unpayable');
-        yield* moveObject(ctx, chosen, { zone: 'graveyard', reason: 'sacrifice' });
+        yield* payingCosts(
+          ctx,
+          moveObject(ctx, chosen, { zone: 'graveyard', reason: 'sacrifice' }),
+        );
       }
       emit(ctx, 'wardPaid', { source: source.name, spell: entry.description }, controller.id);
       return true;
