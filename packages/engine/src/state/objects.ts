@@ -39,7 +39,7 @@ import type {
   TriggerSpec,
 } from '../cards/ability';
 import { captureObjectFacts, eventObjectScope } from '../cards/source-identity';
-import type { ObjectFacts } from '../cards/source-identity';
+import type { ObjectFacts, SourceCastState } from '../cards/source-identity';
 import { evaluateCondition, resolveCondition } from '../cards/condition';
 import type { BackFace, CardDefinition } from '../cards/definition';
 import type { DoubledTriggerEvent, RuleStatic } from '../cards/rule-statics';
@@ -767,6 +767,19 @@ export function* chooseEnteringCounterTotals(
   return Object.keys(totals).length === 0 ? undefined : totals;
 }
 
+/** How the spell that becomes an entering permanent was cast; nothing of it when it wasn't cast. */
+function enteringCastState(obj: EngineObject): SourceCastState {
+  const card = obj as EngineCardObject;
+  return {
+    wasKicked: (card.optionalCostCounts?.kicker ?? 0) > 0,
+    announcedX: card.announcedX ?? 0,
+    escaped: obj.escaped === true,
+    ...(obj.evoked === true ? { evoked: true } : {}),
+    ...(obj.impended === true ? { impended: true as const } : {}),
+    convoked: card.creaturesConvokedToCast ?? 0,
+  };
+}
+
 /** What a face-down permanent is called while face down (CR 708.2a). */
 export const FACE_DOWN_PERMANENT_NAME = 'Face-down permanent';
 
@@ -822,13 +835,7 @@ export function makePermanent(
     treasureManaSpent: (obj as EngineCardObject).treasureManaSpentToCast ?? 0,
     // How the spell that becomes it was cast (impending's time counters, CR 702.176a): the spell
     // has left the stack, and the permanent isn't on the battlefield yet.
-    sourceCastState: {
-      wasKicked: ((obj as EngineCardObject).optionalCostCounts?.kicker ?? 0) > 0,
-      announcedX: (obj as EngineCardObject).announcedX ?? 0,
-      escaped: obj.escaped === true,
-      ...(obj.evoked === true ? { evoked: true } : {}),
-      ...(obj.impended === true ? { impended: true as const } : {}),
-    },
+    sourceCastState: enteringCastState(obj),
     // "enters with a charge counter on it for each time it was kicked" (Everflowing Chalice):
     // the spell has left the stack, so its paid optional costs ride on the entering card.
     ...((obj as EngineCardObject).optionalCostCounts !== undefined
@@ -1837,7 +1844,7 @@ export function* moveObject(
       const met = yield* resolveCondition(
         ctx,
         entersTappedUnless,
-        { cardId: obj.cardId, controllerId },
+        { cardId: obj.cardId, controllerId, sourceCastState: enteringCastState(obj) },
         landFace?.name ?? obj.name,
       );
       entersTappedOverride = !met;
@@ -3416,6 +3423,27 @@ function* chooseAsItEnters(
       const chosen = options[outcome.index]?.key;
       if (chosen !== undefined) perm.chosenOption = chosen;
     }
+  }
+
+  // "Enters with a fellowship counter on it for each creature you control of the chosen type"
+  // (Banner of Kinship): part of the same entry, counted once the type is known.
+  const byChoice = chars.loseAbilities ? undefined : def?.entersWithCountersAfterChoice;
+  for (const [counter, value] of Object.entries(byChoice ?? {})) {
+    const amount = evaluateValueIn(ctx, value, {
+      controllerId: perm.controllerId,
+      sourceCardId: perm.cardId,
+    });
+    if (amount <= 0) continue;
+    const count = yield* chooseCounterReplacementOrder(
+      ctx,
+      perm.controllerId,
+      perm.name,
+      counter,
+      amount,
+      counterReplacementsFor(ctx, perm, counter),
+    );
+    setCounterCount(perm.counters, counter, counterCount(perm.counters, counter) + count);
+    emit(ctx, 'putCounter', { target: perm.name, counter, count });
   }
 }
 

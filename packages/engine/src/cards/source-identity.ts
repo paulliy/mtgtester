@@ -11,6 +11,8 @@ export interface SourceCastState {
   /** Evoke (CR 702.74a): the spell that became it was cast for its evoke cost. */
   evoked?: boolean;
   impended?: true;
+  /** How many creatures were tapped for convoke to cast it (CR 702.51). */
+  convoked?: number;
   /** Addendum: the resolving spell was cast during its caster's main phase. */
   castDuringOwnMainPhase?: boolean;
   castFromGraveyard?: boolean;

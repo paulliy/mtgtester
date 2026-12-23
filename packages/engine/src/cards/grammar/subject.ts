@@ -179,6 +179,11 @@ function parseSubjectUntraced(phrase: string, card: OracleCard): Selector | null
     parts.push({ kind: 'enchantedByAuraYouControl' });
     noun = enchantedByYours[1] as string;
   }
+  // "Unblocked attacking Ninjas you control" (Throatseeker): an unblocked creature is attacking.
+  if (noun.startsWith('unblocked attacking ')) {
+    parts.push({ kind: 'combatRole', role: 'unblocked' });
+    noun = noun.slice('unblocked attacking '.length);
+  }
   const combat = noun.match(/^(attacking|blocking) (.+)$/);
   if (combat !== null) {
     parts.push({ kind: 'combatRole', role: combat[1] as 'attacking' | 'blocking' });
@@ -750,7 +755,7 @@ function parseMassSubjectUntraced(phrase: string, card: OracleCard): Selector | 
   // "destroy all creatures with mana value 3 or less" / "…4 or greater" (Austere Command).
   const announced = noun.match(ANNOUNCED_MANA_VALUE_RE);
   if (announced !== null) {
-    parts.push(announcedManaValue(announced[2]));
+    parts.push(announcedManaValue(announced));
     noun = announced[1] as string;
   }
   const manaValueClause = noun.match(/^(.+) with mana value (\d+) or (less|greater)$/i);
@@ -862,10 +867,33 @@ const HISTORIC: Selector = anyOf(ofType('Artifact'), ofSupertype('Legendary'), o
  * spell's, a trigger's or a "where X is …" X never reads as one.
  */
 export const ANNOUNCED_X = 'the announced x';
-const ANNOUNCED_MANA_VALUE_RE = new RegExp(`^(.+) with mana value ${ANNOUNCED_X}( or less)?$`);
-const announcedManaValue = (orLess: string | undefined): Selector => ({
-  kind: orLess === undefined ? 'manaValueIsX' : 'manaValueAtMostX',
+const ANNOUNCED_MANA_VALUE_RE = new RegExp(
+  `^(.+) with mana value ${ANNOUNCED_X}(?: (plus|minus) (\\d+))?( or less)?$`,
+);
+const announcedManaValue = (m: RegExpMatchArray): Selector => ({
+  kind: m[4] === undefined ? 'manaValueIsX' : 'manaValueAtMostX',
+  ...(m[3] === undefined ? {} : { plus: m[2] === 'minus' ? -Number(m[3]) : Number(m[3]) }),
 });
+
+/** The announced bound on a phrase's " with mana value …" clause, and the phrase without it. */
+export function splitAnnouncedManaValue(text: string): { text: string; bound: Selector } | null {
+  const clause = text.match(
+    new RegExp(` with mana value ${ANNOUNCED_X}(?: (?:plus|minus) \\d+)?(?: or less)?(?= from )`),
+  );
+  const m = clause === null ? null : `x${clause[0]}`.match(ANNOUNCED_MANA_VALUE_RE);
+  if (clause === null || m === null) return null;
+  return { text: text.replace(clause[0], ''), bound: announcedManaValue(m) };
+}
+
+/**
+ * The effect text of an ability whose cost announces X, with the printed "mana value X" and "power
+ * X" phrases rewritten so the readers here know which X it is. "Less than X" is X minus 1 or less.
+ */
+export function markAnnouncedX(text: string): string {
+  return text
+    .replace(/\bwith mana value less than x\b(?!.*\bwhere x\b)/g, `with mana value ${ANNOUNCED_X} minus 1 or less`)
+    .replace(/\bwith (mana value|power) x\b(?!.*\bwhere x\b)/g, `with $1 ${ANNOUNCED_X}`);
+}
 
 /** "… that was put there from the battlefield this turn", after a phrase naming the graveyard. */
 const PUT_THERE_RE =
@@ -888,7 +916,7 @@ function parseCardFilterPhraseUntraced(phrase: string, card: OracleCard): Select
   const announced = phrase.match(ANNOUNCED_MANA_VALUE_RE);
   if (announced !== null) {
     const base = parseCardFilterPhrase(announced[1] as string, card);
-    return base === null ? null : allOf(base, announcedManaValue(announced[2]));
+    return base === null ? null : allOf(base, announcedManaValue(announced));
   }
   // "a Dragon creature card or Ugin planeswalker card" / "a Dragon spell or an Omen spell" —
   // alternatives, any of which qualifies. Split before anything else so each side is read whole.
@@ -1215,7 +1243,8 @@ function parseCompoundSpellFilter(phrase: string, noun: string, card: OracleCard
     );
     return base === null ? null : base === ANY_SPELL ? quality : allOf(base, quality);
   }
-  const keyword = phrase.match(/^(.+ spells?) with ([a-z ]+)$/);
+  // "spells with flash" (Cunning Nightbonder): any spell that has the keyword.
+  const keyword = phrase.match(/^((?:.+ )?spells?) with ([a-z ]+)$/);
   if (keyword !== null && KEYWORD_SET.has(keyword[2] as string)) {
     const base = parseSpellFilter(keyword[1] as string, card);
     if (base === null) return null;
@@ -1400,7 +1429,7 @@ function parseTargetClauseUntraced(
   // identical clause for the untargeted "destroy all …" form.
   const announced = cleaned.match(ANNOUNCED_MANA_VALUE_RE);
   if (announced !== null) {
-    const bound = announcedManaValue(announced[2]);
+    const bound = announcedManaValue(announced);
     filter = filter === undefined ? bound : allOf(filter, bound);
     cleaned = announced[1] as string;
   }
@@ -1419,6 +1448,14 @@ function parseTargetClauseUntraced(
     const damaged: Selector = { kind: 'dealtDamageThisTurn' };
     filter = filter === undefined ? damaged : allOf(filter, damaged);
     cleaned = damagedClause[1] as string;
+  }
+
+  // "target creature that dealt damage to you this turn" (Spear of Heliod).
+  const hurtYou = cleaned.match(/^(.+) that dealt damage to you this turn$/);
+  if (hurtYou !== null) {
+    const dealt: Selector = { kind: 'dealtDamageToYouThisTurn' };
+    filter = filter === undefined ? dealt : allOf(filter, dealt);
+    cleaned = hurtYou[1] as string;
   }
 
   // "target permanent card in your graveyard that was put there from the battlefield this turn".
@@ -1625,6 +1662,12 @@ function parseQualifiedTargetNoun(text: string): { kind: TargetKind; filter?: Se
         { kind: 'toughnessAtMost', n: t },
       ),
     };
+  }
+  // "target creature with power X or less" (Aryel), X announced for the ability.
+  const announcedPower = ` with power ${ANNOUNCED_X} or less`;
+  if (rest.endsWith(announcedPower)) {
+    filters.push({ kind: 'powerAtMostX' });
+    rest = rest.slice(0, -announcedPower.length);
   }
   // A trailing "with power N or greater/less" or "with <keyword>".
   const power = rest.match(/^(.+) with power (\d+) or (greater|less)$/);
