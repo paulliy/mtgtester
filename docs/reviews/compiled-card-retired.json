@@ -506,6 +506,13 @@
       "reason": "The grammar now reads this line itself (changeCharacteristics and the shared characteristic grammar)."
     },
     {
+      "name": "Chakra Meditation",
+      "oracleId": "12c57ebe-35a7-4cb3-936b-99c148a3cfed",
+      "patchSha256": "034277838e84aa55369f012a0f3fa79057d54a63eb6816120d19c5997c49db68",
+      "batch": "chunk-011",
+      "reason": "The grammar reads this line now (batch 54)."
+    },
+    {
       "name": "Chitterspitter",
       "oracleId": "4a338863-d599-46e7-9c30-e11b898ae1b0",
       "patchSha256": "f11892d413441eda0fd87cc61b803a61cbe6ddf0f40a8ab7e93bb3003e326bdd",
