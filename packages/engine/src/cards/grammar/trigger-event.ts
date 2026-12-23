@@ -206,7 +206,8 @@ function parseTriggerHeadUntraced(firstLine: string, card: OracleCard): ParsedTr
   // "When you cast this spell" (Desolation Twin): its own cast, from the stack.
   const castSelf = firstLine.match(/^when you cast (?:this spell|~), (.*)$/);
   // "Whenever you commit a crime" (CR 700.13).
-  const crime = firstLine.match(/^whenever you commit a crime, (.*)$/);
+  const crime = firstLine.match(/^whenever (you commit|an opponent commits) a crime, (.*)$/);
+  const proliferate = firstLine.match(/^whenever you proliferate, (.*)$/);
   // "Whenever you gain life" (Ajani's Pridemate) / "Whenever an opponent loses life" (Exquisite
   // Blood): one event per life gain or loss, with the amount (CR 119.9, 119.10).
   // "Whenever a source you control deals noncombat damage to an opponent" (Niv-Mizzet,
@@ -497,8 +498,11 @@ function parseTriggerHeadUntraced(firstLine: string, card: OracleCard): ParsedTr
     heads = [{ when: 'castsSpell', caster: 'you', filter: { kind: 'self' } }];
     body = castSelf[1] as string;
   } else if (crime !== null) {
-    heads = [{ when: 'commitsCrime', player: 'you' }];
-    body = crime[1] as string;
+    heads = [{ when: 'commitsCrime', player: crime[1] === 'you commit' ? 'you' : 'opponent' }];
+    body = crime[2] as string;
+  } else if (proliferate !== null) {
+    heads = [{ when: 'proliferates', player: 'you' }];
+    body = proliferate[1] as string;
   } else if (drawCount !== null || draw !== null) {
     const match = drawCount ?? draw;
     if (match === null) return null;

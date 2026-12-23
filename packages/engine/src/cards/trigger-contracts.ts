@@ -65,6 +65,7 @@ export function triggerEventFamily(
     case 'drawsCard':
     case 'foretells':
     case 'scries':
+    case 'proliferates':
     case 'surveils':
     case 'activatesAbility':
     case 'damagePreventedToPlayer':
@@ -115,6 +116,7 @@ export function triggerProvidesEventPlayer(when: TriggerHead['when']): boolean {
     case 'drawsCard':
     case 'foretells':
     case 'scries':
+    case 'proliferates':
     case 'surveils':
     case 'activatesAbility':
     case 'damagePreventedToPlayer':
@@ -520,25 +522,27 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
         ? ['you', 'each', 'opponent']
         : head['when'] === 'foretells' ||
             head['when'] === 'scries' ||
+            head['when'] === 'proliferates' ||
             head['when'] === 'surveils' ||
             head['when'] === 'activatesAbility' ||
-            head['when'] === 'commitsCrime' ||
             head['when'] === 'fullyUnlocksRoom'
           ? ['you']
-          : family === 'step' && !['mainPhase', 'precombatMain'].includes(head['when'] as string)
-            ? [
-                'you',
-                'each',
-                'enchanted',
-                // "At the beginning of each opponent's upkeep / end step / combat".
-                ...(head['when'] === 'upkeep' ? ['enchantedController'] : []),
-                ...(head['when'] === 'upkeep' ||
-                head['when'] === 'endStep' ||
-                head['when'] === 'beginningOfCombat'
-                  ? ['opponent']
-                  : []),
-              ]
-            : ['you', 'each']
+          : head['when'] === 'commitsCrime'
+            ? ['you', 'opponent']
+            : family === 'step' && !['mainPhase', 'precombatMain'].includes(head['when'] as string)
+              ? [
+                  'you',
+                  'each',
+                  'enchanted',
+                  // "At the beginning of each opponent's upkeep / end step / combat".
+                  ...(head['when'] === 'upkeep' ? ['enchantedController'] : []),
+                  ...(head['when'] === 'upkeep' ||
+                  head['when'] === 'endStep' ||
+                  head['when'] === 'beginningOfCombat'
+                    ? ['opponent']
+                    : []),
+                ]
+              : ['you', 'each']
     ).includes(head['player'] as string)
   )
     issues.push({ path: `${path}.player`, message: 'trigger requires a supported player scope' });

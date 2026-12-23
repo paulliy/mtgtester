@@ -8,7 +8,16 @@
 import type { OracleCard } from '@mtg/shared';
 import type { Effect, RevealedCardMove } from '../ability';
 import type { Condition } from '../condition';
-import { allOf, anyOf, manaValueAtMost, not, ofType, YOURS, type Selector } from '../selector';
+import {
+  allOf,
+  anyOf,
+  manaValueAtLeast,
+  manaValueAtMost,
+  not,
+  ofType,
+  YOURS,
+  type Selector,
+} from '../selector';
 import { constant, type Value } from '../value';
 
 import { parseConditionClause } from './condition';
@@ -252,12 +261,24 @@ function parseIfNow(
   opts: FollowUpOptions,
   sentence: Sentence,
 ): Effect[] | null {
-  const m = s.match(/^if (it's (?:not )?your turn|you control(?:led)? [^,]+), (.+)$/);
+  const m = s.match(
+    /^if (it's (?:not )?your turn|you control(?:led)? [^,]+|that (?:permanent|creature|artifact|enchantment) had mana value \d+ or (?:less|greater)), (.+)$/,
+  );
   // "Instead" replaces an earlier instruction, which this only adds to.
   if (m === null || /\b(?:instead|end the turn)\b/.test(m[2] as string)) return null;
   const clause = m[1] as string;
   let condition: Condition | null;
-  if (clause.startsWith('you controlled ')) {
+  // "If that permanent had mana value 3 or less, …" (Serum Snare): the same earlier facts.
+  const manaValue = clause.match(/ had mana value (\d+) or (less|greater)$/);
+  if (manaValue !== null) {
+    if (typeof opts.lastTarget !== 'number') return null;
+    const n = Number(manaValue[1]);
+    condition = {
+      kind: 'targetWas',
+      target: opts.lastTarget,
+      selector: manaValue[2] === 'less' ? manaValueAtMost(n) : manaValueAtLeast(n),
+    };
+  } else if (clause.startsWith('you controlled ')) {
     if (
       !/^you controlled that (?:artifact|creature|enchantment|land|permanent)$/.test(clause) ||
       typeof opts.lastTarget !== 'number'

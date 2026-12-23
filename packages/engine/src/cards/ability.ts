@@ -305,6 +305,11 @@ export interface ManaRestriction {
   filter?: Selector;
   /** "…that shares a creature type with your commander" (Path of Ancestry). */
   sharesCreatureTypeWithCommander?: boolean;
+  /**
+   * "This mana can't be spent to cast a nonartifact spell" (Powerstone, CR 111.10h): `filter` is
+   * about spells alone, and any other payment (an ability, a ward tax) may use the mana.
+   */
+  limitsSpellsOnly?: true;
   /** Printed text, for prompts and the event log. */
   description: string;
 }
@@ -410,7 +415,7 @@ export interface ManaEntry {
   /** This mana was produced by a permanent with the Treasure subtype. */
   fromTreasure?: true;
   /** Survives `emptyManaPools` at the end of a step/phase (CR 500.4 exception — Klauth). */
-  persistent?: boolean;
+  persistent?: boolean | 'combat';
   /**
    * Stands for a creature tapped for convoke, not real mana (CR 702.51b): it pays the spell's
    * cost like mana but is never counted as mana spent.
@@ -819,7 +824,39 @@ export type Effect =
    * isn't one. The token is created before the counters, so state-based actions never see it
    * as 0/0.
    */
-  | { op: 'amass'; subtype: string; count: Value }
+  | {
+      op: 'amass';
+      subtype: string;
+      count: Value;
+      /** "When you do, …": a reflexive trigger (CR 603.12) whose trigger object is that Army. */
+      then?: Ability;
+      /** Later instructions of the same ability about "the amassed Army", their trigger object. */
+      thenWithArmy?: Effect[];
+    }
+  /**
+   * Earthbend N (CR 701.66a): the target land you control becomes a 0/0 land creature with haste
+   * in addition to its other types and gets N +1/+1 counters. When that land dies or is put into
+   * exile, it returns to the battlefield tapped under your control.
+   */
+  | { op: 'earthbend'; target: EffectRef; count: Value }
+  /** Earthbend's delayed return of the exact land that left, from the zone it went to. */
+  | { op: 'returnEarthbentLand' }
+  /**
+   * Airbend (CR 701.65a): exile the permanent. For as long as the card remains exiled, its owner
+   * may cast it by paying {2} rather than its mana cost. `targetSlot`: "up to one target …".
+   */
+  | { op: 'airbend'; target?: EffectRef; targetSlot?: number }
+  /**
+   * Exchange control of two permanents (CR 701.12b): all or nothing, so nothing happens unless
+   * both are still there under different controllers. It lasts indefinitely.
+   */
+  | { op: 'exchangeControl'; first: EffectRef; second: EffectRef }
+  /**
+   * Cumulative upkeep with a cost other than mana (CR 702.24a): put an age counter on the source,
+   * then its controller may pay the cost once for each age counter, all or nothing, or sacrifices
+   * it.
+   */
+  | { op: 'cumulativeUpkeep'; pay: CumulativeUpkeepCost }
   /**
    * "Choose two cards in your hand drawn this turn. For each of those cards, pay 4 life or put the
    * card on top of your library." (Sylvan Library): the controller chooses `count` cards in hand
@@ -1891,7 +1928,8 @@ export type Effect =
   | { op: 'scry'; count: Value | number }
   | { op: 'surveil'; count: number }
   /** Choose any number of eligible players and permanents, then add one of each counter they have. */
-  | { op: 'proliferate' }
+  /** `times`: "Proliferate twice" / "Proliferate X times": that many keyword actions in a row. */
+  | { op: 'proliferate'; times?: Value }
   /**
    * Ward's payoff (CR 702.21b): counter the spell or ability that triggered this, unless its
    * controller pays. Not `counter`, which targets — this acts on the object below it on the
@@ -2503,8 +2541,11 @@ export type Effect =
       fixedSymbols?: (Color | 'C')[];
       /** "Spend this mana only to cast spells" — rides on the mana produced (CR 106.6). */
       restriction?: ManaRestriction;
-      /** "Until end of turn, you don't lose this mana as steps and phases end." */
-      persistent?: boolean;
+      /**
+       * "Until end of turn, you don't lose this mana as steps and phases end." `'combat'`: only
+       * until end of combat (firebending, CR 702.189a).
+       */
+      persistent?: boolean | 'combat';
       /** "that player adds {G}{G}" (Eladamri's Vineyard): the trigger's event player gets it. */
       player?: 'eventPlayer';
     }
@@ -3156,6 +3197,17 @@ export type Effect =
  * Pest has a dies trigger and Old Gnawbone's Treasure has a mana ability. Modeling those as
  * properties of the *creating* card instead would put the trigger on the wrong object.
  */
+/** What cumulative upkeep asks for each age counter, when it is not mana. */
+export type CumulativeUpkeepCost =
+  /** "Add {R}" (Braid of Fire). */
+  | 'addRed'
+  /** "Sacrifice a creature" (Phyrexian Soulgorger). */
+  | 'sacrificeCreature'
+  /** "An opponent gains 1 life" (Wall of Shards). */
+  | 'opponentGainsLife'
+  /** "Put a +1/+1 counter on a creature an opponent controls" (Sheltering Ancient). */
+  | 'counterOnOpposingCreature';
+
 export interface TokenSpec {
   name: string;
   typeLine: string;
@@ -3479,7 +3531,7 @@ export type TriggerHead =
    * triggered ability on the stack that targets an opponent, anything an opponent controls, or a
    * card in an opponent's graveyard. `oncePerTurn`: "This ability triggers only once each turn."
    */
-  | { when: 'commitsCrime'; player: 'you'; oncePerTurn?: true }
+  | { when: 'commitsCrime'; player: 'you' | 'opponent'; oncePerTurn?: true }
   /** "Whenever an opponent plays a land" (Burgeoning): the special action, not an entry (CR 305.4). */
   | { when: 'playsLand'; player: 'you' | 'each' | 'opponent' }
   /** "Whenever you fully unlock a Room" (CR 709.5i): a Room you control gains its second door. */
@@ -3502,6 +3554,8 @@ export type TriggerHead =
   | { when: 'foretells'; player: 'you' }
   /** "Whenever you scry" / "Whenever you surveil" (CR 701.22, 701.25): one event per keyword action. */
   | { when: 'scries'; player: 'you' }
+  /** "Whenever you proliferate" (CR 701.34): once per action, even with nothing chosen. */
+  | { when: 'proliferates'; player: 'you' }
   | { when: 'surveils'; player: 'you' }
   /**
    * "Whenever you activate an ability that isn't a mana ability" (Verrak, Rowan Kenrith's emblem):

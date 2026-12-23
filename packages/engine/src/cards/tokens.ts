@@ -26,6 +26,7 @@
 
 import type { Color, ManaCostString } from '@mtg/shared';
 import type { Effect, KeywordAbility, ManaAbilitySpec, TokenSpec } from './ability';
+import { ofType } from './selector';
 import type { Value } from './value';
 import type { ParsedManaCost } from '../mana/cost';
 import { parseManaCost } from '../mana/cost';
@@ -620,6 +621,27 @@ export const CLUE: TokenSpec = {
     },
   ],
 };
+
+/**
+ * Powerstone (CR 111.10h) — "{T}: Add {C}. This mana can't be spent to cast a nonartifact spell."
+ * The mana pays for anything else, so the restriction is about spells alone.
+ */
+export const POWERSTONE: TokenSpec = artifactToken({
+  name: 'Powerstone',
+  subtypes: ['Powerstone'],
+  manaAbilities: [
+    {
+      units: [['C']],
+      costs: [{ kind: 'tap' }],
+      restriction: {
+        purposes: ['castSpell'],
+        filter: ofType('Artifact'),
+        limitsSpellsOnly: true,
+        description: "This mana can't be spent to cast a nonartifact spell",
+      },
+    },
+  ],
+});
 
 /** Gold (CR 111.10c) — "Sacrifice this token: Add one mana of any color." No tap, unlike Treasure. */
 export const GOLD: TokenSpec = artifactToken({

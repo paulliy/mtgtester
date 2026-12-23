@@ -215,6 +215,19 @@ export function parseInsteadSentence(
   return [{ op: 'conditionalEffect', condition: when, then, else: otherwise }];
 }
 
+/** "Earthbend 2. When you do, …" / "Amass Orcs 2. When you do, … the amassed Army …". */
+function mergeWhenYouDo(line: string, fragments: Fragments): string {
+  return line.replace(
+    /\b(earthbend \w+|amass \w+ \w+)\. When you do, ([^."\n]+)(?=\.|$)/gi,
+    (whole, action: string, then: string) => {
+      if (/^amass/i.test(action) && !/the amassed Army's power$/.test(then)) return whole;
+      const merged = `${action}; when you do, ${then}`;
+      fragments.push([merged, whole]);
+      return merged;
+    },
+  );
+}
+
 /** Merge every linked form in `text`; `fragments` records each merged form with its printed one. */
 export function mergeLinkedSentences(text: string, fragments: Fragments): string {
   return text
@@ -222,7 +235,10 @@ export function mergeLinkedSentences(text: string, fragments: Fragments): string
     .map((line) =>
       mergeInstead(
         mergeOtherwise(
-          mergeTopCard(mergeCoinFlip(mergeRevealUntil(line, fragments), fragments), fragments),
+          mergeTopCard(
+            mergeCoinFlip(mergeRevealUntil(mergeWhenYouDo(line, fragments), fragments), fragments),
+            fragments,
+          ),
           fragments,
         ),
         fragments,

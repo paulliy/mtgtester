@@ -6,20 +6,20 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| line | 2246 | 11.99% |
-| subject | 1502 | 6.91% |
-| effect | 1415 | 6.24% |
-| trigger event | 176 | 0.74% |
+| line | 2285 | 12.14% |
+| subject | 1495 | 6.89% |
+| effect | 1386 | 6.13% |
 | cost | 174 | 0.73% |
-| target | 145 | 0.64% |
+| trigger event | 174 | 0.73% |
+| target | 146 | 0.64% |
 | condition | 135 | 0.54% |
-| amount | 91 | 0.33% |
-| card filter | 22 | 0.07% |
+| amount | 90 | 0.34% |
+| card filter | 21 | 0.07% |
 | spell filter | 11 | 0.09% |
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## line (2246)
+## line (2285)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -37,7 +37,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `suspend n—{m}` (Search for Tomorrow, Sol Talisman, Ancestral Vision)
 - 5 × `prowess` (Stormcatch Mentor, Queen Brahne, Monastery Swiftspear)
 
-## subject (1502)
+## subject (1495)
 
 - 28 × `~` (Yahenni, Undying Partisan, Marvin, Murderous Mimic, Paradise Druid)
 - 27 × `target creature you control` (Bridgeworks Battle, Tyvar's Stand, Sylvan Safekeeper)
@@ -50,19 +50,18 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 8 × `until end of turn, target creature` (Fake Your Own Death, Supernatural Stamina, Return to Action)
 - 8 × `another target creature you control` (Giver of Runes, Selfless Savior, Pippin, Guard of the Citadel)
 - 8 × `this creature` (Temur Sabertooth, Roil Elemental, Mind Flayer)
-- 8 × `when this creature` (Willbender, Market Gnome, Chromeshell Crab)
 - 7 × `players` (Everybody Lives!, Winter Moon, Winter Orb)
 - 7 × `whenever you` (Echoing Assault, Soaring Lightbringer, Shriekwood Devourer)
 - 7 × `you` (Absolute Virtue, Aegis of the Gods, Localized Destruction)
+- 7 × `when this creature` (Willbender, Market Gnome, Bane of the Living)
 
-## effect (1415)
+## effect (1386)
 
 - 23 × `look at the top n cards of your library` (Experimental Augury, Lim-Dûl's Vault, Heroes' Podium)
 - 9 × `reveal the top n cards of your library` (Fact or Fiction, Genesis Wave, Genesis Hydra)
 - 9 × `exile the top card of your library` (Cori Mountain Monastery, Tavern Brawler, Rundvelt Hordemaster)
 - 8 × `exile the top n cards of your library` (Bonehoard Dracosaur, Sword of Forge and Frontier, Ignite the Future)
 - 8 × `attach it to target creature you control` (Celestial Armor, Maul of the Skyclaves, Cliffhaven Kitesail)
-- 7 × `discover n` (Hidden Nursery, Hidden Volcano, Hidden Cataract)
 - 7 × `ninjutsu {m}{m}` (Ingenious Infiltrator, Ninja of the Deep Hours, Moonsnare Specialist)
 - 6 × `venture into the dungeon` (Dungeon Map, Dungeon Descent, Fly)
 - 5 × `regenerate target creature` (Asceticism, Goblin Chirurgeon, Yavimaya Hollow)
@@ -72,24 +71,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `choose target creature you control` (Nibelheim Aflame, Mandate of Abaddon, Gatta and Luzzu)
 - 5 × `exile it` (Patron of the Vein, Nightmare Shepherd, Moldgraf Monstrosity)
 - 4 × `eternalize {m}{m}{m}` (Fanatic of Rhonas, Timeless Witness, Adorned Pouncer)
-
-## trigger event (176)
-
-- 4 × `whenever enchanted land is tapped for mana, its controller adds an additional n mana of any color` (Fertile Ground, Trace of Abundance, Buried in the Garden)
-- 4 × `whenever a player taps a land for mana, that player adds n mana of any type that land produced` (Mana Flare, Heartbeat of Spring, Dictate of Karametra)
-- 2 × `whenever a creature you control becomes blocked, you may return it to its owner's hand` (Grazilaxx, Illithid Scholar, Cunning Evasion)
-- 2 × `whenever this equipment becomes unattached from a permanent, sacrifice that permanent` (Grafted Exoskeleton, Grafted Wargear)
-- 2 × `~ crews vehicles as though its power were n greater` (Shorikai, Genesis Engine, Prodigy's Prototype)
-- 2 × `whenever you discard n or more cards, put that many +n/+n counters on this creature` (Marauding Mako, Scrounging Skyray)
-- 2 × `whenever enchanted land is tapped for mana, its controller adds an additional n mana in any combination of colors` (Dawn's Reflection, Market Festival)
-- 1 × `at the beginning of your next upkeep, pay {m}{m}{m}. if you don't, you lose the game` (Pact of Negation)
-- 1 × `whenever an opponent searches their library, you gain n life and draw a card` (Archivist of Oghma)
-- 1 × `whenever you tap this land for mana, target opponent creates a p/t colorless spirit creature token` (Forbidden Orchard)
-- 1 × `whenever you put n or more +n/+n counters on a creature you control, you may draw that many cards. do this only once each turn` (Terrasymbiosis)
-- 1 × `whenever an artifact or creature an opponent controls enters untapped, they may tap that permanent. if they don't, you create a p/t white vampire creature token with lifelink` (Charismatic Conqueror)
-- 1 × `when you play another land, sacrifice this land` (City of Traitors)
-- 1 × `whenever you activate an ability, if it isn't a mana ability, you may pay {m}. if you do, copy that ability. you may choose new targets for the copy` (Rings of Brighthearth)
-- 1 × `whenever a spell or ability you control counters a spell, you may draw a card. if you do, discard a card` (Baral, Chief of Compliance)
+- 4 × `adapt n` (Evolution Witness, Benthic Biomancer, Zegana, Utopian Speaker)
 
 ## cost (174)
 
@@ -109,7 +91,25 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `{m}, {m}, exert this land` (Arena of Glory)
 - 1 × `discard your hand, sacrifice this artifact` (Lion's Eye Diamond)
 
-## target (145)
+## trigger event (174)
+
+- 4 × `whenever enchanted land is tapped for mana, its controller adds an additional n mana of any color` (Fertile Ground, Trace of Abundance, Buried in the Garden)
+- 4 × `whenever a player taps a land for mana, that player adds n mana of any type that land produced` (Mana Flare, Heartbeat of Spring, Dictate of Karametra)
+- 2 × `whenever a creature you control becomes blocked, you may return it to its owner's hand` (Grazilaxx, Illithid Scholar, Cunning Evasion)
+- 2 × `whenever this equipment becomes unattached from a permanent, sacrifice that permanent` (Grafted Exoskeleton, Grafted Wargear)
+- 2 × `~ crews vehicles as though its power were n greater` (Shorikai, Genesis Engine, Prodigy's Prototype)
+- 2 × `whenever you discard n or more cards, put that many +n/+n counters on this creature` (Marauding Mako, Scrounging Skyray)
+- 2 × `whenever enchanted land is tapped for mana, its controller adds an additional n mana in any combination of colors` (Dawn's Reflection, Market Festival)
+- 1 × `at the beginning of your next upkeep, pay {m}{m}{m}. if you don't, you lose the game` (Pact of Negation)
+- 1 × `whenever an opponent searches their library, you gain n life and draw a card` (Archivist of Oghma)
+- 1 × `whenever you tap this land for mana, target opponent creates a p/t colorless spirit creature token` (Forbidden Orchard)
+- 1 × `whenever you put n or more +n/+n counters on a creature you control, you may draw that many cards. do this only once each turn` (Terrasymbiosis)
+- 1 × `whenever an artifact or creature an opponent controls enters untapped, they may tap that permanent. if they don't, you create a p/t white vampire creature token with lifelink` (Charismatic Conqueror)
+- 1 × `when you play another land, sacrifice this land` (City of Traitors)
+- 1 × `whenever you activate an ability, if it isn't a mana ability, you may pay {m}. if you do, copy that ability. you may choose new targets for the copy` (Rings of Brighthearth)
+- 1 × `whenever a spell or ability you control counters a spell, you may draw a card. if you do, discard a card` (Baral, Chief of Compliance)
+
+## target (146)
 
 - 7 × `creatures` (Protection Magic, Armaggon, Future Shark, Quickbeam, Upstart Ent)
 - 5 × `creature card from a graveyard` (Cemetery Reaper, Ardyn, the Usurper, Summoner's Sending)
@@ -145,25 +145,25 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `~ remains on the battlefield` (The Wondrous Wasp, Intet, the Dreamer)
 - 1 × `it's your first, second, or third turn of the game` (Starting Town)
 
-## amount (91)
+## amount (90)
 
 - 15 × `its power` (Threefold Thunderhulk, Murderous Redcap, Caldera Pyremaw)
 - 5 × `that many` (Elder Brain, Hex Magic, Illuminate History)
 - 3 × `the result` (Ancient Brass Dragon, Ancient Bronze Dragon, Bucknard's Everfull Purse)
+- 3 × `the difference` (Hit the Mother Lode, Sovereign Okinec Ahau, Shadow of Mortality)
 - 3 × `n` (Arabella, Abandoned Doll, Crypt Rats, Silklash Spider)
 - 3 × `that creature's power` (Ziatora, the Incinerator, Brightmare, Infested Thrinax)
 - 3 × `the amount of mana spent to cast that spell` (Manaform Hellkite, Smoldering Egg, Uncover the Moon-Letters)
 - 3 × `its mana value` (Sister Hospitaller, Graywater's Fixer, Enchanter's Bane)
 - 3 × `that creature's mana value` (Industrial Advancement, Radagast the Brown, Monkey Cage)
 - 2 × `the power of target creature you control` (Soul's Majesty, Wall of Reverence)
-- 2 × `the difference` (Sovereign Okinec Ahau, Shadow of Mortality)
 - 2 × `that card's mana value` (Phyrexian Delver, Volcanic Vision)
 - 2 × `that creature's toughness` (Canopy Gargantuan, Consuming Vapors)
 - 2 × `all` (Coalition Relic, Bounty of the Luxa)
-- 2 × `the amassed army's power` (Foray of Orcs, Surrounded by Orcs)
 - 2 × `half their` (Fraying Omnipotence, Pox Plague)
+- 2 × `that much` (Foul-Tongue Shriek, Amazing Alliance)
 
-## card filter (22)
+## card filter (21)
 
 - 3 × `nonland permanent` (Emeria Shepherd, Return to the Light Realms, Pull Through the Weft)
 - 2 × `historic` (Abstergo Entertainment, Samwise Gamgee)

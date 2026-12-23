@@ -467,6 +467,15 @@ function parseTriggerSubjectUntraced(phrase: string, card: OracleCard): Selector
     parts.push(not(IS_TOKEN));
     noun = noun.slice('nontoken '.length);
   }
+  // "a **nonland** creature you control" (Beifong's Bounty Hunters): one negated card type.
+  {
+    const m = noun.match(/^non(land|creature|artifact|enchantment) (.+)$/);
+    const type = m === null ? undefined : CARD_TYPE_SINGULARS[m[1] as string];
+    if (m !== null && type !== undefined && !/^permanents?\b/.test(m[2] as string)) {
+      parts.push(not(ofType(type)));
+      noun = m[2] as string;
+    }
+  }
   // "another **non-Hydra** creature you control" (Hydra Trainer's kin): a hyphenated negated tribe.
   {
     const m = noun.match(/^non-([a-z]+) (.+)$/);
@@ -510,6 +519,12 @@ function parseTriggerSubjectUntraced(phrase: string, card: OracleCard): Selector
         : powerAtLeast(Number(powerMatch[2])),
     );
     noun = powerMatch[1] as string;
+  }
+  // "Whenever a creature you control with power or toughness 1 or less dies" (Arnyn).
+  const eitherMatch = noun.match(/^(.+) with power or toughness (\d+) or (greater|less)$/);
+  if (eitherMatch !== null) {
+    parts.push(powerOrToughness(Number(eitherMatch[2]), eitherMatch[3] as string));
+    noun = eitherMatch[1] as string;
   }
   // "Whenever a creature you control with toughness 4 or greater dies" (Ulvenwald Observer): the
   // same event-time check on toughness, last-known for a leaving creature (CR 603.10a).
@@ -1224,6 +1239,13 @@ function parseTargetClauseUntraced(
   };
 }
 
+/** "with power or toughness 4 or greater": either number is enough. */
+function powerOrToughness(n: number, bound: string): Selector {
+  return bound === 'greater'
+    ? anyOf(powerAtLeast(n), toughnessAtLeast(n))
+    : anyOf(powerAtMost(n), { kind: 'toughnessAtMost', n });
+}
+
 const QUALIFIER_SUPERTYPES: Record<string, string> = {
   legendary: 'Legendary',
   basic: 'Basic',
@@ -1308,13 +1330,22 @@ function parseQualifiedTargetNoun(text: string): { kind: TargetKind; filter?: Se
   const filters: Selector[] = [];
   // A trailing "with power N or greater/less" or "with <keyword>".
   const power = rest.match(/^(.+) with power (\d+) or (greater|less)$/);
-  const toughness = rest.match(/^(.+) with toughness (\d+) or less$/);
-  if (power !== null) {
+  const toughness = rest.match(/^(.+) with toughness (\d+) or (greater|less)$/);
+  const either = rest.match(/^(.+) with power or toughness (\d+) or (greater|less)$/);
+  const total = rest.match(/^(.+) with total power and toughness (\d+) or less$/);
+  if (either !== null) {
+    filters.push(powerOrToughness(Number(either[2]), either[3] as string));
+    rest = either[1] as string;
+  } else if (total !== null) {
+    filters.push({ kind: 'powerPlusToughnessAtMost', n: Number(total[2]) });
+    rest = total[1] as string;
+  } else if (power !== null) {
     const n = Number(power[2]);
     filters.push(power[3] === 'greater' ? powerAtLeast(n) : { kind: 'powerAtMost', n });
     rest = power[1] as string;
   } else if (toughness !== null) {
-    filters.push({ kind: 'toughnessAtMost', n: Number(toughness[2]) });
+    const n = Number(toughness[2]);
+    filters.push(toughness[3] === 'greater' ? toughnessAtLeast(n) : { kind: 'toughnessAtMost', n });
     rest = toughness[1] as string;
   } else {
     const keyword = rest.match(/^(.+) with ([a-z ]+)$/);

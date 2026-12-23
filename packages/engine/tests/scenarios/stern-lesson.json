@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "card": "Stern Lesson",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Trinket",
+      "typeLine": "Artifact",
+      "manaCost": "{1}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "stern-lesson-draw-discard-powerstone",
+      "title": "Stern Lesson: draw two, discard one, and get a tapped Powerstone",
+      "clauses": [1],
+      "instructions": ["Cast Stern Lesson and discard Forest."],
+      "expectedOutcome": "P1 keeps Plains and gets a tapped Powerstone.",
+      "seats": {
+        "P1": {
+          "hand": ["Stern Lesson"],
+          "battlefield": ["Island", "Island", "Island"],
+          "libraryTop": ["Forest", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Stern Lesson/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Forest/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Plains"],
+            "lacks": ["Forest"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Forest"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Powerstone",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}

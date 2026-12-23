@@ -989,6 +989,13 @@
       "reason": "the grammar now reads variable-count target slots on spells and triggers (\"up to N target …\")"
     },
     {
+      "name": "Etali's Favor",
+      "oracleId": "df98b93b-0aa6-4bea-9d8d-798ebc795b0b",
+      "patchSha256": "9623550ce9a3ac45280d17488653d11ff5aa0789c7e26619cc10e23c1d14d91b",
+      "batch": "chunk-008",
+      "reason": "The grammar reads this line now (batch 55)."
+    },
+    {
       "name": "Experimental Synthesizer",
       "oracleId": "11db299a-0918-46a3-b39b-16acc3f4e281",
       "patchSha256": "18011a8574ee8629fd53d9b40fb746cdeeafca5b4fbcde8bfe17dcfb708c331c",
@@ -1477,6 +1484,41 @@
       "patchSha256": "3a6420be3bf5a721acbddafae8ab423174ecc4d9ec6dca239a1973a3a16f44eb",
       "batch": "chunk-006",
       "reason": "The rules-text grammar reads this line now (batch 51)."
+    },
+    {
+      "name": "Hidden Cataract",
+      "oracleId": "927979d7-9b5c-4448-aef0-baf2907a89f1",
+      "patchSha256": "62b3bb30a5fe982a9c3faa025b17a4b22b24e3810013bbce7ec8e6847248c258",
+      "batch": "chunk-006",
+      "reason": "The grammar reads this line now (batch 55)."
+    },
+    {
+      "name": "Hidden Courtyard",
+      "oracleId": "e19d5071-4ea1-4883-b067-a21e553f96e0",
+      "patchSha256": "dbb7b125aa26de9e43a0454366c34f4c1fb4813f2bd10ba57d0bfc50bf74275b",
+      "batch": "chunk-007",
+      "reason": "The grammar reads this line now (batch 55)."
+    },
+    {
+      "name": "Hidden Necropolis",
+      "oracleId": "f780ee53-62b0-4c32-b5b7-047651f48e5f",
+      "patchSha256": "9f4f53abc6289b558dd9c505d25a1892fed648452f28c6f219ca2089088faa8b",
+      "batch": "chunk-007",
+      "reason": "The grammar reads this line now (batch 55)."
+    },
+    {
+      "name": "Hidden Nursery",
+      "oracleId": "1a26e2d6-6bfc-4cdc-9bd6-8b37a9be2961",
+      "patchSha256": "3db5f900d2268a0ee251632a08bbf57f0a51b3c558ce305381aac34b6b728b72",
+      "batch": "chunk-004",
+      "reason": "The grammar reads this line now (batch 55)."
+    },
+    {
+      "name": "Hidden Volcano",
+      "oracleId": "a1c7cd7a-0795-4135-b787-effeb981d95b",
+      "patchSha256": "02b1caf3156b00fd4c2af6ec2a7729ac6c6561fc98dc14c3b8e91f29aa6eedcc",
+      "batch": "chunk-005",
+      "reason": "The grammar reads this line now (batch 55)."
     },
     {
       "name": "High Score",

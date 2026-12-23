@@ -1534,6 +1534,13 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
       owningScope !== undefined
     ) {
       visit(entry, `${path}.${key}`, issues, { ...owningScope, eventObject: 'permanent' });
+    } else if ((key === 'then' || key === 'thenWithArmy') && record['op'] === 'amass') {
+      // Both are about the Army that was amassed, their trigger object.
+      visit(entry, `${path}.${key}`, issues, {
+        ...(owningScope ?? { targets: [] }),
+        eventObject: 'permanent',
+        providedEventObject: 'permanent',
+      });
     } else if (key === 'ability' && record['op'] === 'registerDelayedTrigger') {
       const target = record['target'];
       let providedEventObject: Scope['providedEventObject'];

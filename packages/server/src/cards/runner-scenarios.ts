@@ -231,6 +231,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'airbending-lesson.json',
+    file: scenarioFile(
+      'airbending-lesson.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/airbending-lesson.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'ajanis-pridemate.json',
     file: scenarioFile(
       'ajanis-pridemate.json',
@@ -1336,6 +1349,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'cut-down.json',
+    file: scenarioFile(
+      'cut-down.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/cut-down.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'cyan-vengeful-samurai.json',
     file: scenarioFile(
       'cyan-vengeful-samurai.json',
@@ -1483,6 +1506,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/denethor-ruling-steward.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'deranged-hermit.json',
+    file: scenarioFile(
+      'deranged-hermit.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/deranged-hermit.json',
           import.meta.url,
         ),
         'utf8',
@@ -1813,6 +1849,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'dwarven-grunt.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/dwarven-grunt.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'earthbending-lesson.json',
+    file: scenarioFile(
+      'earthbending-lesson.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/earthbending-lesson.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),
@@ -2162,6 +2211,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'fire-sages.json',
+    file: scenarioFile(
+      'fire-sages.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/fire-sages.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'fleshbag-marauder.json',
     file: scenarioFile(
       'fleshbag-marauder.json',
@@ -2200,6 +2259,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'fog.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/fog.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'foray-of-orcs.json',
+    file: scenarioFile(
+      'foray-of-orcs.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/foray-of-orcs.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -4240,6 +4309,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'patrolling-peacemaker.json',
+    file: scenarioFile(
+      'patrolling-peacemaker.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/patrolling-peacemaker.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'pearl-of-wisdom.json',
     file: scenarioFile(
       'pearl-of-wisdom.json',
@@ -4367,6 +4449,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/phyrexian-metamorph.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'phyrexian-soulgorger.json',
+    file: scenarioFile(
+      'phyrexian-soulgorger.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/phyrexian-soulgorger.json',
           import.meta.url,
         ),
         'utf8',
@@ -4944,6 +5039,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/saved-by-the-shell.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'scheming-aspirant.json',
+    file: scenarioFile(
+      'scheming-aspirant.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/scheming-aspirant.json',
           import.meta.url,
         ),
         'utf8',
@@ -5543,6 +5651,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/steelburr-champion.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'stern-lesson.json',
+    file: scenarioFile(
+      'stern-lesson.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/stern-lesson.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -6349,6 +6467,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'vedalken-plotter.json',
+    file: scenarioFile(
+      'vedalken-plotter.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/vedalken-plotter.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'vendetta.json',
     file: scenarioFile(
       'vendetta.json',
@@ -6480,6 +6611,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/wake-the-reflections.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'walk-with-the-ancestors.json',
+    file: scenarioFile(
+      'walk-with-the-ancestors.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/walk-with-the-ancestors.json',
           import.meta.url,
         ),
         'utf8',

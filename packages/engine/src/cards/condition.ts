@@ -156,6 +156,8 @@ export type Condition =
   | { kind: 'castDuringYourMainPhase' }
   /** "If this spell was cast from a graveyard" (Increasing Devotion). A copy was not cast. */
   | { kind: 'castFromGraveyard' }
+  /** Echo: "if this came under your control since the beginning of your last upkeep". */
+  | { kind: 'controlledSinceLastUpkeep' }
   | { kind: 'hasCounters'; selector: Selector; counter: string; cmp: '>=' | '<='; n: number }
   | { kind: 'enteredThisTurn' }
   | { kind: 'createdTokenThisTurn' }
@@ -409,6 +411,7 @@ export function isChoiceCondition(condition: Condition): boolean {
     case 'evolves':
     case 'castDuringYourMainPhase':
     case 'castFromGraveyard':
+    case 'controlledSinceLastUpkeep':
     case 'hasCounters':
     case 'enteredThisTurn':
     case 'putCounterOnCreatureThisTurn':
@@ -740,6 +743,18 @@ export function evaluateCondition(
       if (source?.cardId === undefined) return false;
       const perm = sourceState();
       return perm !== undefined && perm.enteredTurnNumber === ctx.state.turnNumber;
+    }
+    case 'controlledSinceLastUpkeep': {
+      if (source?.cardId === undefined) return false;
+      const perm = ctx.state.battlefield.find((candidate) =>
+        source.objectId === undefined
+          ? candidate.cardId === source.cardId
+          : candidate.id === source.objectId,
+      );
+      if (perm?.controlledFromUpkeep === undefined) return false;
+      const begun = ctx.state.players.find((p) => p.id === perm.controllerId)?.upkeepsBegun ?? 0;
+      // This upkeep has begun, so the last one is the one before it.
+      return perm.controlledFromUpkeep >= begun - 1;
     }
     case 'hadToAttackThisCombat': {
       if (source?.cardId === undefined) return false;

@@ -32,6 +32,7 @@ import type { ParsedManaCost } from '../mana/cost';
 import {
   addGeneric,
   describeManaCost,
+  AIRBEND_COST,
   emptyCost,
   manaValueOf,
   subtractColored,
@@ -510,6 +511,22 @@ function* proposeCast(
     !['adventure', 'omen', 'mdfc', 'split'].includes(payload.alternativeCast)
   )
     throw new Error('plot cannot combine alternative costs');
+  const airbendCast = payload.airbendCast === true;
+  if (
+    airbendCast &&
+    (resolutionPermission !== undefined ||
+      plotCast ||
+      payload.fromExile !== true ||
+      obj.ownerId !== player.id ||
+      obj.airbent !== true)
+  )
+    throw new Error('airbend casting permission is not legal');
+  if (
+    airbendCast &&
+    payload.alternativeCast !== undefined &&
+    !['adventure', 'omen', 'mdfc', 'split'].includes(payload.alternativeCast)
+  )
+    throw new Error('airbend cannot combine alternative costs');
   if (
     resolutionPermission === undefined &&
     payload.fromCommand &&
@@ -523,6 +540,7 @@ function* proposeCast(
     resolutionPermission === undefined &&
     payload.alternativeCast === undefined &&
     !plotCast &&
+    !airbendCast &&
     def.manaCost === null
   ) {
     throw new Error('a spell with no mana cost requires an alternative cost');
@@ -604,7 +622,7 @@ function* proposeCast(
   if (selectedAlternative !== undefined) {
     const from = selectedAlternative.from;
     const freeSpellFace =
-      (resolutionPermission !== undefined || plotCast) &&
+      (resolutionPermission !== undefined || plotCast || airbendCast) &&
       (selectedAlternative.kind === 'adventure' ||
         selectedAlternative.kind === 'omen' ||
         selectedAlternative.kind === 'mdfc' ||
@@ -675,7 +693,7 @@ function* proposeCast(
   // Without paying the mana cost, an X in the mana cost is 0 (CR 107.3b); an X announced only
   // for an additional cost ("pay X life", Toxic Deluge) is still chosen (CR 601.2b).
   if (
-    (resolutionPermission !== undefined || plotCast) &&
+    (resolutionPermission !== undefined || plotCast || airbendCast) &&
     (payload.x ?? 0) !== 0 &&
     (printedSpellDef.manaCost?.x !== undefined || printedSpellDef.announcesX !== true)
   ) {
@@ -781,6 +799,7 @@ function* proposeCast(
   ];
   // A foretold card is cast on a later turn for its foretell cost (CR 702.143a).
   const foretold =
+    !airbendCast &&
     resolutionPermission === undefined &&
     payload.fromExile === true &&
     obj.ownerId === player.id &&
@@ -795,6 +814,7 @@ function* proposeCast(
     obj.playableUntilEotBy !== player.id &&
     preparedCopyHolder(ctx, obj)?.controllerId !== player.id &&
     !plotCast &&
+    !airbendCast &&
     foretold === null
   ) {
     throw new Error('exile cast permission is not legal');
@@ -941,6 +961,7 @@ function* proposeCast(
     // only for an additional cost is still chosen (CR 601.2b).
     if (
       plotCast ||
+      airbendCast ||
       resolutionPermission !== undefined ||
       selectedAlternative !== undefined ||
       !mayCastWithoutPayingManaCost(ctx, player.id, { def: printedSpellDef, cardId: obj.cardId })
@@ -1012,6 +1033,7 @@ function* proposeCast(
   // Every alternative cost still announces modes, pays additional costs, and includes the
   // commander tax (CR 118.9d, 601.2b/f). Only the printed mana-cost component is replaced.
   if (resolutionPermission !== undefined || plotCast) cost = emptyCost();
+  if (airbendCast) cost = AIRBEND_COST;
   if ((payload.x ?? 0) > 0 && (cost.x ?? 0) === 0 && abilityDef.announcesX !== true)
     throw new Error('this spell does not announce X');
   cost = withX(

@@ -95,6 +95,7 @@ import {
   LANDER,
   MAP,
   MUTAGEN,
+  POWERSTONE,
   TREASURE,
 } from '../tokens';
 import { noteSlotFailure } from './diagnostics';
@@ -109,6 +110,7 @@ import { parseCounterListSentence } from './counter-lists';
 import { parseEachPlayerSentence } from './each-player';
 import { parseMassEffect } from './mass';
 import { knowsX, parsePlayerVerbSentence } from './player-verb';
+import { firebendingAbility, parseSetMechanicSentence } from './set-mechanics';
 import { parseStackTargetSentence } from './stack-targets';
 import { parseDamageSentence } from './damage';
 import { CREATURE_TYPE_BY_LOWER } from '../creature-types';
@@ -415,6 +417,14 @@ function parseEmblemStatics(text: string, card: OracleCard): StaticEffect[] | nu
   return out.some(({ op }) => selectorIsEventOnlyInLayer(affects, op.layer)) ? null : out;
 }
 
+/** "Goblins and Orcs you control" (Assault on Osgiliath): creatures of either type, once each. */
+function parseTwoTribes(subject: string, card: OracleCard): Selector | null {
+  const m = subject.match(/^([a-z]+) and ([a-z]+) you control$/);
+  if (m === null) return null;
+  const tribes = [m[1], m[2]].map((tribe) => parseSubject(`${tribe as string} you control`, card));
+  return tribes.some((tribe) => tribe === null) ? null : anyOf(...(tribes as Selector[]));
+}
+
 /** The spell form of `ANTHEM_RE` — "Creatures you control get +3/+3 … until end of turn". */
 export const MASS_UNTIL_EOT_RE =
   /^(.+?) (?:gets? ([+-]\d+)\/([+-]\d+)(?: and gains? (.+?))?|gains? (.+?)) until end of turn$/;
@@ -436,6 +446,7 @@ export const PREDEFINED_TOKENS: Record<string, TokenSpec> = {
   gold: GOLD,
   lander: LANDER,
   map: MAP,
+  powerstone: POWERSTONE,
 };
 
 /** "1/1 black and green Pest creature token" → a `TokenSpec`, or null if any part is unread. */
@@ -825,6 +836,16 @@ export function parseCreateTokenSentence(
       const spec = parseTokenFace((forEach[1] as string) + ' token', card);
       if (count !== null && spec !== null) return [{ op: 'createToken', spec, count }];
     }
+  }
+  // "… Soldier creature tokens with firebending 1" (Fire Nation Attacks): a triggered ability.
+  const firebending = s.match(/^(create .+? tokens?) with firebending (\d+)$/);
+  if (firebending !== null) {
+    const created = parseCreateTokenSentence(firebending[1] as string, card, opts);
+    const only = created?.length === 1 ? created[0] : undefined;
+    if (only === undefined || only.op !== 'createToken') return null;
+    const n = Number(firebending[2]);
+    const triggers = [firebendingAbility(constant(n), `Firebending ${n}`)];
+    return [{ ...only, spec: { ...only.spec, triggers } }];
   }
   const m = s.match(
     /^create (a|an|two|three|four|five|\d+|x|that many|a number of [^,]+ equal to [^,]+)?\s*(tapped )?(?:([a-z\s]+),\s+(?:a|an)\s+)?(.+?)(?: with (?:(?:toxic (\d+) and )?"(.+)"|([a-z]+(?:,\s*[a-z]+)*(?:\s+and\s+[a-z]+)*)))?$/i,
@@ -4234,12 +4255,14 @@ function parseEffectSentenceUntraced(
         ];
     }
     const m = s.match(MASS_UNTIL_EOT_RE);
-    if (m) {
+    // "Amass Orcs X, then Goblins and Orcs you control gain …": the ", then " split reads it.
+    if (m && !(m[1] as string).includes(', then ')) {
       // "All creatures get -4/-4 until end of turn" (Languish): "all" adds nothing to the subject.
       const subject = m[1] as string;
       const selector =
         parseSubject(subject, card) ??
-        (subject.startsWith('all ') ? parseSubject(subject.slice('all '.length), card) : null);
+        (subject.startsWith('all ') ? parseSubject(subject.slice('all '.length), card) : null) ??
+        parseTwoTribes(subject, card);
       if (selector === null) return null;
       const effects: Effect[] = [];
       if (m[2] !== undefined) {
@@ -5672,6 +5695,7 @@ const GRAVEYARD_TRIGGER_EVENTS: ReadonlySet<TriggerHead['when']> = new Set([
   'gainsLife',
   'losesLife',
   'scries',
+  'proliferates',
   'surveils',
   'commitsCrime',
   'fullyUnlocksRoom',
@@ -6446,6 +6470,9 @@ export function parseEffectSentence(
   const xTargets = parseXTargetsSentence(...args);
   if (xTargets !== undefined) return xTargets;
   const lower = args[0].toLowerCase().replace(/’/g, "'");
+  // "Its controller investigates" (Fateful Absence): that player creates a Clue (CR 701.16a).
+  if (/^its controller investigates\.?$/.test(lower))
+    return parseEffectSentence('its controller creates a Clue token', args[1], args[2], args[3]);
   // "If excess damage was dealt to a permanent this way, create that many tapped Treasure
   // tokens" (Bottle-Cap Blast): with no excess, "that many" is zero tokens.
   const excess = lower.match(
@@ -6679,6 +6706,9 @@ export function parseEffectSentence(
     parseBatch4Forms(lower, args[1], args[2], args[3] ?? {}) ??
     parseMassEffect(plainLower, args[1], args[2], args[3] ?? {}) ??
     parseStackTargetSentence(plainLower, args[1], args[2]) ??
+    parseSetMechanicSentence(plainLower, args[1], args[2], args[3] ?? {}, (text) =>
+      parseReflexiveAbility(text, args[2]),
+    ) ??
     parseCounterListSentence(plainLower, args[1], args[2]) ??
     parseEachPlayerSentence(plainLower, args[2], args[3] ?? {}, (text) =>
       parseEffectSentence(text, args[1], args[2], args[3]),

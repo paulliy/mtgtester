@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "card": "Phyrexian Soulgorger",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Elf",
+      "typeLine": "Creature — Elf",
+      "manaCost": "{G}",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "phyrexian-soulgorger-second-upkeep",
+      "title": "Phyrexian Soulgorger: two age counters cost two creatures",
+      "clauses": [1],
+      "instructions": [
+        "Phyrexian Soulgorger has one age counter. On your next upkeep, pay by sacrificing Scenario Bear and Scenario Elf."
+      ],
+      "expectedOutcome": "It gets a second age counter, so it costs two creatures. Both are sacrificed and it stays.",
+      "continue": {
+        "throughUpkeeps": 4
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "Phyrexian Soulgorger",
+              "counters": {
+                "age": 1
+              }
+            },
+            "Scenario Bear",
+            "Scenario Elf"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Pay/"
+        },
+        {
+          "player": "P1",
+          "choose": "Sacrifice Scenario Bear"
+        },
+        {
+          "player": "P1",
+          "choose": "Sacrifice Scenario Elf"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Phyrexian Soulgorger"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear", "Scenario Elf"]
+          }
+        },
+        {
+          "counters": {
+            "card": "Phyrexian Soulgorger",
+            "counter": "age",
+            "equals": 2
+          }
+        }
+      ]
+    }
+  ]
+}

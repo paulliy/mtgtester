@@ -489,6 +489,10 @@ export function retainAttackDefender(perm: EnginePermanent): void {
   if (perm.attacking !== null) perm.lastAttackingDefendingPlayerId = perm.attacking;
 }
 
+function upkeepsBegunBy(ctx: GameContext, playerId: PlayerId): number {
+  return ctx.state.players.find((player) => player.id === playerId)?.upkeepsBegun ?? 0;
+}
+
 /** Both a new effect and an expired effect can cause a controller transition (CR 302.6, 506.4). */
 function applyControllerTransition(
   ctx: GameContext,
@@ -502,6 +506,7 @@ function applyControllerTransition(
   perm.controllerId = controllerId;
   if (!transition) return;
   perm.summoningSick = true;
+  perm.controlledFromUpkeep = upkeepsBegunBy(ctx, controllerId);
   // Another player gaining control ends the Ring-bearer designation (CR 701.54a).
   delete perm.ringBearer;
   retainAttackDefender(perm);
@@ -888,6 +893,7 @@ export function makePermanent(
     timestamp: ctx.state.nextTimestamp++,
     activationsThisTurn: [],
     enteredTurnNumber: ctx.state.turnNumber,
+    controlledFromUpkeep: upkeepsBegunBy(ctx, controllerId),
     // A token stub or permanent-spell copy is built in the battlefield zone: it entered from
     // nowhere, so no origin-zone trigger condition can match it.
     ...(obj.zone === 'battlefield' ? {} : { enteredFromZone: obj.zone }),
@@ -4409,6 +4415,7 @@ function queueObjectEventTriggers(
         : subjects[0];
 
     if (matchingSubject === undefined) continue;
+    if (delayed.leavesTo !== undefined && matchingSubject.toZone !== delayed.leavesTo) continue;
 
     const scope: TriggerScope = {
       ...eventObjectScope(ctx, matchingSubject.permanent),
@@ -5768,6 +5775,7 @@ export function queuePlayerTriggersForEvent(
     | 'drawsCard'
     | 'foretells'
     | 'scries'
+    | 'proliferates'
     | 'surveils'
     | 'damagePreventedToPlayer'
     | 'playerDealtDamage'

@@ -636,6 +636,18 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
     await confirmButton(page).click();
   }
 
+  /** Answer a proliferate choice on the P1 permanent `name` with yes. */
+  async function proliferateOne(page: Page, name: string): Promise<void> {
+    const chosen = permanent(page, 'P1', name).and(actionable(page));
+    await passUntil(page, chosen);
+    await chosen.click();
+    await page
+      .locator('.source-actions .source-action-row button')
+      .filter({ hasText: /^Proliferate/ })
+      .click();
+    await confirmButton(page).click();
+  }
+
   /** Activate the P1 permanent `name`'s only ability at the player `seat`. */
   async function activateAtPlayer(page: Page, name: string, seat: string): Promise<void> {
     const source = permanent(page, 'P1', name).first();
@@ -5428,6 +5440,122 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
     'match-the-odds-counts-opposing-creatures': async (page) => {
       await castOnly(page, 'Match the Odds');
       await passStackUntil(page, powerToughness(page, 'P1', 'Ally', '4/4'));
+    },
+    'earthbending-lesson-land-becomes-a-creature': async (page) => {
+      await castTargeting(page, 'Earthbending Lesson', ['P1', 'Wastes']);
+      await passStackUntil(page, powerToughness(page, 'P1', 'Wastes', '4/4'));
+      await expect(permanent(page, 'P1', 'Wastes').locator('.keywords')).toContainText(/haste/i);
+    },
+    'earthbending-lesson-dies-and-returns': async (page) => {
+      await castTargeting(page, 'Earthbending Lesson', ['P1', 'Wastes']);
+      await passStackUntil(page, powerToughness(page, 'P1', 'Wastes', '4/4'));
+      await castTargeting(page, 'Scenario Bolt', ['P1', 'Wastes']);
+      await passStackUntil(page, tapBadge(page, 'P1', 'Wastes'));
+      await expect(powerToughness(page, 'P1', 'Wastes', '4/4')).toHaveCount(0);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Wastes')).toHaveCount(0);
+    },
+    'airbending-lesson-cast-for-two': async (page) => {
+      await castTargeting(page, 'Airbending Lesson', ['P1', 'Scenario Titan']);
+      const exiled = inZone(page, 'P1', 'Exile', 'Scenario Titan');
+      await passStackUntil(page, exiled);
+      await expect(permanent(page, 'P1', 'Scenario Titan')).toHaveCount(0);
+      await expect(hand(page, 'Island')).toHaveCount(1);
+      await exiled.click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Titan'));
+    },
+    'fire-sages-firebending-pays-in-combat': async (page) => {
+      await attack(page, [['Fire Sages', 'P2']]);
+      await activateOnly(page, 'Fire Sages');
+      await passUntil(page, life(page, 'P2').filter({ hasText: '37' }));
+      await expect(powerToughness(page, 'P1', 'Fire Sages', '3/3')).toHaveCount(1);
+    },
+    'deranged-hermit-echo-paid': async (page) => {
+      await castOnly(page, 'Deranged Hermit');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Squirrel', '2/2').first());
+      const pay = page.getByRole('button', { name: /^Pay/ });
+      await passUntil(page, pay);
+      await pay.click();
+      await settled(page);
+      await expect(permanent(page, 'P1', 'Deranged Hermit')).toHaveCount(1);
+    },
+    'deranged-hermit-echo-unpaid': async (page) => {
+      await castOnly(page, 'Deranged Hermit');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Squirrel', '2/2').first());
+      const decline = page.getByRole('button', { name: /^(Decline|Don't|Do not)/ });
+      await passUntil(page, decline);
+      await decline.click();
+      await passUntil(page, inZone(page, 'P1', 'Graveyard', 'Deranged Hermit'));
+      await expect(powerToughness(page, 'P1', 'Squirrel', '1/1').first()).toBeVisible();
+    },
+    'phyrexian-soulgorger-second-upkeep': async (page) => {
+      const pay = page.getByRole('button', { name: /^Pay/ });
+      await passUntil(page, pay);
+      await pay.click();
+      await cardChoice(page, 'Scenario Bear', 'Sacrifice').click();
+      const elf = cardChoice(page, 'Scenario Elf', 'Sacrifice');
+      if (await visibleSoon(elf)) await elf.click();
+      await passUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Elf'));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Phyrexian Soulgorger')).toHaveCount(1);
+    },
+    'stern-lesson-draw-discard-powerstone': async (page) => {
+      await castOnly(page, 'Stern Lesson');
+      const forest = cardChoice(page, 'Forest', 'Discard');
+      await passStackUntil(page, forest);
+      await forest.click();
+      await passStackUntil(page, tapBadge(page, 'P1', 'Powerstone'));
+      await expect(hand(page, 'Plains')).toHaveCount(1);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Forest')).toHaveCount(1);
+    },
+    'walk-with-the-ancestors-discover-four': async (page) => {
+      await castChoosing(page, 'Walk with the Ancestors', ['Scenario Elf'], false);
+      const free = page.getByRole('button', { name: /^Cast Scenario Ogre|^Cast for free/ }).first();
+      await passStackUntil(page, free);
+      await free.click();
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Ogre'));
+      await expect(hand(page, 'Scenario Elf')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Scenario Titan')).toHaveCount(0);
+    },
+    'scheming-aspirant-proliferate-twice': async (page) => {
+      await castWithX(page, 'Expansion Algorithm', 2);
+      for (let time = 0; time < 2; time++) {
+        await proliferateOne(page, 'Scenario Bear');
+        await expect(
+          powerToughness(page, 'P1', 'Scenario Bear', time === 0 ? '4/4' : '5/5'),
+        ).toHaveCount(1);
+      }
+      const order = page.getByRole('button', { name: /^Scheming Aspirant/ }).first();
+      if (await visibleSoon(order)) await order.click();
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '44' }));
+      await expect(life(page, 'P2').filter({ hasText: '36' })).toHaveCount(1);
+      await expect(powerToughness(page, 'P1', 'Scenario Bear', '5/5')).toHaveCount(1);
+    },
+    'patrolling-peacemaker-opponent-crime': async (page) => {
+      await proliferateOne(page, 'Patrolling Peacemaker');
+      await passUntil(page, powerToughness(page, 'P1', 'Patrolling Peacemaker', '3/3'));
+      await passUntil(page, life(page, 'P1').filter({ hasText: '35' }));
+    },
+    'vedalken-plotter-swaps-two-lands': async (page) => {
+      await castOnly(page, 'Vedalken Plotter');
+      const wastes = permanent(page, 'P1', 'Wastes');
+      await passStackUntil(page, wastes.and(page.locator('.targetable')));
+      await wastes.click();
+      const mountain = permanent(page, 'P2', 'Mountain');
+      if (await visibleSoon(mountain.and(page.locator('.targetable')))) await mountain.click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, permanent(page, 'P1', 'Mountain'));
+      await expect(permanent(page, 'P2', 'Wastes')).toHaveCount(1);
+    },
+    'foray-of-orcs-army-power-damage': async (page) => {
+      await castOnly(page, 'Foray of Orcs');
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Bear'));
+      await expect(powerToughness(page, 'P1', 'Orc Army', '2/2')).toHaveCount(1);
+    },
+    'cut-down-total-five': async (page) => {
+      await castTargeting(page, 'Cut Down', ['P2', 'Scenario Boar']);
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Boar'));
+      await expect(permanent(page, 'P2', 'Scenario Ogre')).toHaveCount(1);
     },
     'gaze-of-granite-x-two': async (page) => {
       await castWithX(page, 'Gaze of Granite', 2);

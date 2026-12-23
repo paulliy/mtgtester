@@ -62761,7 +62761,7 @@
     "toughness": 6,
     "triggers": [
       {
-        "description": "If you cast a noncreature spell this turn, discover six",
+        "description": "At the beginning of combat on your turn, if you've cast a noncreature spell this turn, discover 6.",
         "effects": [
           {
             "count": {
@@ -62772,6 +62772,7 @@
           }
         ],
         "kind": "triggered",
+        "optional": false,
         "targets": [],
         "trigger": {
           "condition": {
@@ -87349,7 +87350,7 @@
     "activatedAbilities": [
       {
         "ability": {
-          "description": "Discard this card and pay {2}{R}: deal three to target creature or planeswalker",
+          "description": "{2}{R}, Discard this card: It deals 3 damage to target creature or planeswalker.",
           "effects": [
             {
               "amount": {
@@ -87443,7 +87444,7 @@
     "toughness": 6,
     "triggers": [
       {
-        "description": "Discover five",
+        "description": "When this creature enters, discover 5.",
         "effects": [
           {
             "count": {
@@ -87454,6 +87455,7 @@
           }
         ],
         "kind": "triggered",
+        "optional": false,
         "targets": [],
         "trigger": {
           "subject": {

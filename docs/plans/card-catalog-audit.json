@@ -5775,6 +5775,20 @@
   ],
   "interpreterRestored": [
     {
+      "oracleId": "af20f452-5cb9-47cc-9a81-71f23204ddd0",
+      "name": "Franklin Richards, Ascendant",
+      "sourceFile": "packages/engine/src/cards/overrides/coverage-pr09.ts",
+      "restoredIn": "coverage-batch55",
+      "note": "Registration deleted: the interpreter reads 'discover 6' behind the same condition the override authored; its tests in packages/engine/tests/pr09-library-composition-contract.test.ts still pass."
+    },
+    {
+      "oracleId": "f2ef8bda-373d-4387-900d-0f1b6ccf72e9",
+      "name": "Trumpeting Carnosaur",
+      "sourceFile": "packages/engine/src/cards/overrides/coverage-pr09.ts",
+      "restoredIn": "coverage-batch55",
+      "note": "Registration deleted: the interpreter reads 'discover 5' and the discard ability as the same IR the override authored; its tests in packages/engine/tests/pr09-discover-explore.test.ts still pass."
+    },
+    {
       "oracleId": "d1deba03-b26a-4a0d-b242-24bb3a3f9ea6",
       "name": "Bootleggers' Stash",
       "sourceFile": "packages/engine/src/cards/overrides/living-energy.ts",

@@ -9147,60 +9147,6 @@ const BATCH_CHUNK_004: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '1a26e2d6-6bfc-4cdc-9bd6-8b37a9be2961',
-    name: 'Hidden Nursery',
-    handledLines: ['{4}{G}, {T}, Sacrifice this land: Discover 4. Activate only as a sorcery.'],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 4,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 0,
-                  R: 0,
-                  G: 1,
-                },
-                colorless: 0,
-              },
-            },
-            {
-              kind: 'tap',
-            },
-            {
-              kind: 'sacrificeSelf',
-            },
-          ],
-          timing: 'sorcery',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'discover',
-                count: {
-                  kind: 'const',
-                  n: 4,
-                },
-              },
-            ],
-            description:
-              '{4}{G}, {T}, Sacrifice this land: Discover 4. Activate only as a sorcery.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-004',
-    patchSha256: '3db5f900d2268a0ee251632a08bbf57f0a51b3c558ce305381aac34b6b728b72',
-    behaviorSha256: '17a716c576f7c3e1691fb00314abec396a70947382792961cb674d561e0cc825',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'babeeaf6-0fe4-491f-bbf5-63a0568b3d6e',
     name: 'Honor-Worn Shaku',
     handledLines: ['Tap an untapped legendary permanent you control: Untap this artifact.'],
@@ -11184,60 +11130,6 @@ const BATCH_CHUNK_005: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-005',
     patchSha256: '5b9438cb4cfdb5b6a128cb4b74ff05dac5aa98210cfe259793bf3855ac6cbf3e',
     behaviorSha256: 'f84e84ff2d4a3e09421948aa460fa6714ac633cdd08a3def12de17edb62e6d0a',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'a1c7cd7a-0795-4135-b787-effeb981d95b',
-    name: 'Hidden Volcano',
-    handledLines: ['{4}{R}, {T}, Sacrifice this land: Discover 4. Activate only as a sorcery.'],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 4,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 0,
-                  R: 1,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-            {
-              kind: 'tap',
-            },
-            {
-              kind: 'sacrificeSelf',
-            },
-          ],
-          timing: 'sorcery',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'discover',
-                count: {
-                  kind: 'const',
-                  n: 4,
-                },
-              },
-            ],
-            description:
-              '{4}{R}, {T}, Sacrifice this land: Discover 4. Activate only as a sorcery.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-005',
-    patchSha256: '02b1caf3156b00fd4c2af6ec2a7729ac6c6561fc98dc14c3b8e91f29aa6eedcc',
-    behaviorSha256: '77307145b3b6418767194755cfaef2e1bc29af0feac1330e530d0cc041c966e7',
     acceptedBy: 'main-thread',
   },
   {
@@ -14189,60 +14081,6 @@ const BATCH_CHUNK_006: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-006',
     patchSha256: 'f06b48c8b4558efbd54a51e0b2f59df99cc67bc34924dc74caaf4b0dbd6d2792',
     behaviorSha256: '1e7a46e7d83c1557fc43a7cf3b1ab8d8c332930d16f78f2dd7638cd006c29ddc',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '927979d7-9b5c-4448-aef0-baf2907a89f1',
-    name: 'Hidden Cataract',
-    handledLines: ['{4}{U}, {T}, Sacrifice this land: Discover 4. Activate only as a sorcery.'],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 4,
-                colored: {
-                  W: 0,
-                  U: 1,
-                  B: 0,
-                  R: 0,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-            {
-              kind: 'tap',
-            },
-            {
-              kind: 'sacrificeSelf',
-            },
-          ],
-          timing: 'sorcery',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'discover',
-                count: {
-                  kind: 'const',
-                  n: 4,
-                },
-              },
-            ],
-            description:
-              '{4}{U}, {T}, Sacrifice this land: Discover 4. Activate only as a sorcery.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-006',
-    patchSha256: '62b3bb30a5fe982a9c3faa025b17a4b22b24e3810013bbce7ec8e6847248c258',
-    behaviorSha256: '6e257e4ce75e8eb11bef84fa80264c382a18bb7c79d70b45b7ea4c24e020f539',
     acceptedBy: 'main-thread',
   },
   {
@@ -17236,60 +17074,6 @@ const BATCH_CHUNK_007: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'e19d5071-4ea1-4883-b067-a21e553f96e0',
-    name: 'Hidden Courtyard',
-    handledLines: ['{4}{W}, {T}, Sacrifice this land: Discover 4. Activate only as a sorcery.'],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 4,
-                colored: {
-                  W: 1,
-                  U: 0,
-                  B: 0,
-                  R: 0,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-            {
-              kind: 'tap',
-            },
-            {
-              kind: 'sacrificeSelf',
-            },
-          ],
-          timing: 'sorcery',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'discover',
-                count: {
-                  kind: 'const',
-                  n: 4,
-                },
-              },
-            ],
-            description:
-              '{4}{W}, {T}, Sacrifice this land: Discover 4. Activate only as a sorcery.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-007',
-    patchSha256: 'dbb7b125aa26de9e43a0454366c34f4c1fb4813f2bd10ba57d0bfc50bf74275b',
-    behaviorSha256: 'efe91839aada625c852c83b7bde7249dd79f4d31f3e07dd79489c1deb07a97ba',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '7069d241-4e66-40bf-afd1-551a4a5457f0',
     name: 'Hidden Lair',
     handledLines: [
@@ -17336,60 +17120,6 @@ const BATCH_CHUNK_007: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-007',
     patchSha256: '38724d0fc6ed227efa0b2514c7ca1112a7b0136d8b9eccd4afbb52b01db41c24',
     behaviorSha256: 'e99fdb04bf35f8affdbde49850414a5c58143508be087b3ef8be6ca0030c6b8e',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'f780ee53-62b0-4c32-b5b7-047651f48e5f',
-    name: 'Hidden Necropolis',
-    handledLines: ['{4}{B}, {T}, Sacrifice this land: Discover 4. Activate only as a sorcery.'],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 4,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 1,
-                  R: 0,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-            {
-              kind: 'tap',
-            },
-            {
-              kind: 'sacrificeSelf',
-            },
-          ],
-          timing: 'sorcery',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'discover',
-                count: {
-                  kind: 'const',
-                  n: 4,
-                },
-              },
-            ],
-            description:
-              '{4}{B}, {T}, Sacrifice this land: Discover 4. Activate only as a sorcery.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-007',
-    patchSha256: '9f4f53abc6289b558dd9c505d25a1892fed648452f28c6f219ca2089088faa8b',
-    behaviorSha256: '1f695d4b5d9182159a089e84206b118107d95f854b4ed49755e5d416358c4f4b',
     acceptedBy: 'main-thread',
   },
   {
@@ -19135,41 +18865,6 @@ const BATCH_CHUNK_008: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-008',
     patchSha256: '0c67cf108431b55c2f5b8f6cb3d3e3107b61a0701c5ab9c93193a8a4f567d5a4',
     behaviorSha256: '36df66eaefa06f21ce4937f939bfe21a287c890167c2b09197ac92b8dcdf5ec2',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'df98b93b-0aa6-4bea-9d8d-798ebc795b0b',
-    name: "Etali's Favor",
-    handledLines: ['When this Aura enters, discover 3.'],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'discover',
-              count: {
-                kind: 'const',
-                n: 3,
-              },
-            },
-          ],
-          description: 'When this Aura enters, discover 3.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-008',
-    patchSha256: '9623550ce9a3ac45280d17488653d11ff5aa0789c7e26619cc10e23c1d14d91b',
-    behaviorSha256: '0f817f71fa62edb0f3da6470db73a5f1d629c67959b1b5b66b0b82c60ceae290',
     acceptedBy: 'main-thread',
   },
   {

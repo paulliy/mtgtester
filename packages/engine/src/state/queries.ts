@@ -416,6 +416,7 @@ export function manaRestrictionAllows(
   /** Whose "your commander" this is — the player making the payment. */
   playerId: PlayerId,
 ): boolean {
+  if (restriction.limitsSpellsOnly === true && purpose.kind !== 'castSpell') return true;
   if (purpose.kind === 'other') return false;
   if (!restriction.purposes.includes(purpose.kind)) return false;
 

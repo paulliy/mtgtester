@@ -199,6 +199,8 @@ export type Selector =
    * is unknown (a "*" card outside the battlefield) never matches.
    */
   | { kind: 'toughnessAtMost'; n: number }
+  /** EVENT-ONLY: "with total power and toughness 5 or less" (Cut Down): the two added together. */
+  | { kind: 'powerPlusToughnessAtMost'; n: number }
   /**
    * EVENT-ONLY: "with base power and toughness 1/1" (Bess, Soul Nourisher) — power and toughness
    * after characteristic-defining and setting effects (layers 7a-7b), before counters and
@@ -441,6 +443,7 @@ export function selectorIsEventOnly(selector: Selector): boolean {
     case 'powerAtMostSource':
     case 'toughnessAtLeast':
     case 'toughnessAtMost':
+    case 'powerPlusToughnessAtMost':
     case 'basePowerToughness':
     case 'powerGreaterThanBase':
     case 'hasKeyword':
@@ -575,6 +578,12 @@ export function selectMatches(
       return candidate.toughness !== undefined && candidate.toughness >= selector.n;
     case 'toughnessAtMost':
       return candidate.toughness !== undefined && candidate.toughness <= selector.n;
+    case 'powerPlusToughnessAtMost':
+      return (
+        candidate.powerUnknown !== true &&
+        candidate.toughness !== undefined &&
+        candidate.power + candidate.toughness <= selector.n
+      );
     case 'basePowerToughness':
       return (
         candidate.basePower === selector.power && candidate.baseToughness === selector.toughness

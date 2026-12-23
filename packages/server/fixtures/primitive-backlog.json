@@ -1259,34 +1259,6 @@
     },
     {
       "rank": 36,
-      "feature": "Count of objects affected by the previous effect",
-      "description": "Add a Value for 'for each creature destroyed/sacrificed this way' counting results of the preceding effect.",
-      "cards": 2,
-      "weightedCards": 2,
-      "weightedDecks": 32816,
-      "slotShare": 0.00003903,
-      "xmageKnown": 0,
-      "members": [
-        {
-          "name": "Voracious Fell Beast",
-          "rank": 6730,
-          "decks": 22163,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema has no value for the number of creatures sacrificed this way, so one Food token per sacrificed creature cannot be stated."
-        },
-        {
-          "name": "Surrounded by Orcs",
-          "rank": 10847,
-          "decks": 10653,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-01",
-          "reason": "The schema has no reference to the amassed Army's power (amass returns no object reference), and the targeted mill op takes only a fixed number, so 'mills X cards where X is the Army's power' cannot be said."
-        }
-      ]
-    },
-    {
-      "rank": 37,
       "feature": "Damage-would-kill replacement: exile instead",
       "description": "Add a this-turn replacement exiling creatures damaged by the effect that would die.",
       "cards": 2,
@@ -1314,7 +1286,7 @@
       ]
     },
     {
-      "rank": 38,
+      "rank": 37,
       "feature": "Modern keyword actions (venture, ring tempts, suspect, crime)",
       "description": "Add venture, the Ring tempts you, suspect state and commit-a-crime trigger.",
       "cards": 3,
@@ -1346,6 +1318,26 @@
           "xmageBucket": "xmage-custom-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
           "reason": "The schema has no suspected or suspect state, so 'If it's suspected, exile it. Otherwise, suspect it' cannot be said."
+        }
+      ]
+    },
+    {
+      "rank": 38,
+      "feature": "Count of objects affected by the previous effect",
+      "description": "Add a Value for 'for each creature destroyed/sacrificed this way' counting results of the preceding effect.",
+      "cards": 1,
+      "weightedCards": 1,
+      "weightedDecks": 22163,
+      "slotShare": 0.00002636,
+      "xmageKnown": 0,
+      "members": [
+        {
+          "name": "Voracious Fell Beast",
+          "rank": 6730,
+          "decks": 22163,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The schema has no value for the number of creatures sacrificed this way, so one Food token per sacrificed creature cannot be stated."
         }
       ]
     },
@@ -1614,14 +1606,6 @@
       "xmageBucket": "xmage-custom-classes",
       "trial": "docs/reviews/card-compiler-trial-02",
       "reason": "The schema can put searched cards on top of the library but cannot shuffle the library before placing them, so it cannot say shuffle then put the found cards on top in any order."
-    },
-    {
-      "name": "Wall of Shards",
-      "rank": 8557,
-      "decks": 15617,
-      "xmageBucket": "xmage-known-classes",
-      "trial": "docs/reviews/card-compiler-trial-02",
-      "reason": "The schema has no cumulative upkeep whose per-counter cost is an opponent gaining life."
     },
     {
       "name": "Bill the Pony",
@@ -1991,6 +1975,10 @@
       "by": "modeled"
     },
     {
+      "name": "Surrounded by Orcs",
+      "by": "modeled"
+    },
+    {
       "name": "Sword Coast Sailor",
       "by": "modeled"
     },
@@ -2032,6 +2020,10 @@
     },
     {
       "name": "Umbra Mystic",
+      "by": "modeled"
+    },
+    {
+      "name": "Wall of Shards",
       "by": "modeled"
     }
   ],
