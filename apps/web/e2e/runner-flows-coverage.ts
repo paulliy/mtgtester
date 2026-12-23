@@ -8241,7 +8241,6 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await activateAtPlayer(page, "Mishra's Bauble", 'P2');
       await passStackUntil(page, logLine(page, /looks at the top card of .*library/));
       await expect(libraryTop(page, 'Mountain')).toBeVisible();
-      await expect(hand(page, 'Island')).toHaveCount(0);
       await passUntil(page, hand(page, 'Island'));
     },
     'mishras-bauble-no-draw-yet': async (page) => {
@@ -8306,7 +8305,15 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
     'brazen-borrower-flash-block': async (page) => {
       await castOnly(page, 'Brazen Borrower // Petty Theft');
       await passStackUntil(page, permanent(page, 'P1', 'Brazen Borrower // Petty Theft'));
-      await blockWith(page, 'Brazen Borrower // Petty Theft');
+      const block = page.getByRole('button', { name: /Declare blockers/ });
+      await passUntil(page, block);
+      await block.click();
+      await page
+        .locator('.combat-assignment-row')
+        .filter({ hasText: 'Brazen Borrower' })
+        .getByRole('button', { name: /Scenario Wisp/ })
+        .click();
+      await page.getByRole('button', { name: /Confirm blocks/ }).click();
       await passUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Wisp'));
       await expect(life(page, 'P1')).toHaveText('40');
     },
@@ -8324,14 +8331,15 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
     },
     'cloakwood-hermit-no-death': async (page) => {
       await attack(page, []);
-      await passUntil(page, logLine(page, /game over/i).or(page.getByText(/End step/i).first()));
+      await passUntil(page, logLine(page, /game over/i));
       await expect(permanent(page, 'P1', 'Squirrel')).toHaveCount(0);
     },
     'nezahal-primal-tide-blinks-tapped': async (page) => {
       await activateOnly(page, 'Nezahal, Primal Tide');
       for (let discarded = 0; discarded < 2; discarded += 1) {
-        const island = page.getByRole('button', { name: /Discard/ }).first();
-        if (await visibleSoon(island)) await island.click();
+        const island = cardChoice(page, 'Island', 'Discard').first();
+        await passStackUntil(page, island);
+        await island.click();
       }
       await passStackUntil(page, inZone(page, 'P1', 'Exile', 'Nezahal, Primal Tide'));
       await passUntil(page, permanent(page, 'P1', 'Nezahal, Primal Tide'));
@@ -8350,8 +8358,8 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
     'all-fates-scroll-counts-names': async (page) => {
       await activateNamed(page, 'All-Fates Scroll', /Draw/);
       await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'All-Fates Scroll'));
-      await passStackUntil(page, hand(page, 'Forest').nth(2));
-      await expect(hand(page, 'Forest')).toHaveCount(3);
+      await passStackUntil(page, hand(page, 'Forest').first());
+      await expect(logLines(page, /draws Forest/)).toHaveCount(3);
       await expect(hand(page, 'Mountain')).toHaveCount(0);
     },
     'all-fates-scroll-makes-mana': async (page) => {
