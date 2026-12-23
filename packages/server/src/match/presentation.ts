@@ -40,9 +40,17 @@ const isStep = (value: string): value is Step => (STEPS as readonly string[]).in
  * The engine's priority prompt names the turn position with its internal identifiers
  * ("You have priority (precombatMain)."). Rewrite only a parenthetical made of real phase/step
  * names, so any other prompt text passes through untouched.
+ *
+ * A resolving ability is named with its rules text, which ends with a period, so what it asks
+ * starts its own sentence: "X — When X enters, scry 1.: scry — keep Forest" reads "X — When X
+ * enters, scry 1. Scry — keep Forest". A card name alone ("M.O.D.O.K.: choose one") stays.
  */
 export function playerFacingPrompt(prompt: string): string {
-  return prompt.replace(/\((\w+)(?:, (\w+))?\)/g, (match, phase: string, step?: string) => {
+  const sentences = prompt.replace(
+    /^(.+ — .+[.!?]["”)]*): (\S)/,
+    (_, ability: string, first: string) => `${ability} ${first.toUpperCase()}`,
+  );
+  return sentences.replace(/\((\w+)(?:, (\w+))?\)/g, (match, phase: string, step?: string) => {
     if (!isPhase(phase)) return match;
     if (step === undefined) return `(${turnPositionLabel(phase, null)})`;
     return isStep(step) ? `(${turnPositionLabel(phase, step)})` : match;

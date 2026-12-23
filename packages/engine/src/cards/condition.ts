@@ -388,6 +388,49 @@ export const countPermanents = (
 export const allOfConditions = (...of: Condition[]): Condition => ({ kind: 'allOf', of });
 export const anyOfConditions = (...of: Condition[]): Condition => ({ kind: 'anyOf', of });
 
+/**
+ * A condition on the board that the layer engine answers itself, from the characteristics its pass
+ * has produced so far (CR 613.8a), when it decides whether a continuous effect exists.
+ */
+export type BoardCondition = Extract<Condition, { kind: 'countPermanents' | 'anOpponentControls' }>;
+
+export function boardConditionOf(condition: Condition | undefined): BoardCondition | undefined {
+  return condition?.kind === 'countPermanents' || condition?.kind === 'anOpponentControls'
+    ? condition
+    : undefined;
+}
+
+/**
+ * Can a static ability carry this condition? Any other condition that reads permanents' current
+ * characteristics would ask for the layer pass that is asking it, without end.
+ */
+export function staticConditionSupported(condition: Condition): boolean {
+  switch (condition.kind) {
+    case 'countPermanents':
+      return true;
+    // Read from the permanents alone: "at most N" would also depend on who is still playing.
+    case 'anOpponentControls':
+      return condition.cmp === '>=' && condition.n > 0;
+    case 'allOf':
+    case 'anyOf':
+      return condition.of.every(
+        (each) => boardConditionOf(each) === undefined && staticConditionSupported(each),
+      );
+    case 'not':
+      return boardConditionOf(condition.of) === undefined && staticConditionSupported(condition.of);
+    case 'hasCounters':
+      return condition.selector.kind === 'self';
+    case 'opponentControlsMore':
+    case 'controlsLandsWithSameName':
+    case 'controlsGreatest':
+    case 'totalCreaturePower':
+    case 'sourceMatches':
+      return false;
+    default:
+      return true;
+  }
+}
+
 /** True when answering `condition` requires asking a player (so it needs `resolveCondition`). */
 export function isChoiceCondition(condition: Condition): boolean {
   switch (condition.kind) {
@@ -472,7 +515,7 @@ export function isChoiceCondition(condition: Condition): boolean {
   }
 }
 
-function compare(actual: number, cmp: Comparison, n: number): boolean {
+export function compare(actual: number, cmp: Comparison, n: number): boolean {
   switch (cmp) {
     case '>=':
       return actual >= n;

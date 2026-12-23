@@ -298,7 +298,8 @@ export function* chooseCountTargets(
   ctx: GameContext,
   ability: Ability,
   playerId: PlayerId,
-  sourceCardId: string,
+  /** The card asking, by name for a spell whose ability has no description of its own. */
+  { cardId: sourceCardId, name: sourceName }: { cardId: string; name: string },
   ordinaryTargets: readonly ObjectId[],
   activeSlots?: readonly number[],
   /** The spell or ability source, for protection (CR 702.16). */
@@ -378,7 +379,7 @@ export function* chooseCountTargets(
       const outcome = yield {
         decisionType: 'general',
         player: playerId,
-        prompt: `Choose target ${picked.length + 1} for ${ability.description ?? 'ability'}`,
+        prompt: `Choose target ${picked.length + 1} for ${ability.description ?? sourceName}`,
         options: [
           ...candidates.map((id) => ({
             type: 'pickTarget',
@@ -1178,7 +1179,7 @@ function* proposeCast(
     ctx,
     ability,
     player.id,
-    obj.cardId,
+    { cardId: obj.cardId, name: abilityDef.name },
     targets,
     selectedModeTargetSlots(abilityDef, selectedModes),
     targetingFromDefinition(abilityDef, 'spell'),

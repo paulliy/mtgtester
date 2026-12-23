@@ -295,7 +295,9 @@ describe('batch 13: counters to library or hand, targeted extra turns, wheels, T
     expect(offered()).toBe(true);
     pump(
       cast(ctx, 'P1', sundering.id, new Map([[0, 'P2']])),
-      script([{ prompt: 'Choose target 1', choose: 'Target Test Bear' }]),
+      script([
+        { prompt: "Choose target 1 for Karn's Temporal Sundering", choose: 'Target Test Bear' },
+      ]),
     );
     pumpStrict(resolveTopOfStack(ctx));
     expect(ctx.state.extraTurns).toEqual(['P2']);
