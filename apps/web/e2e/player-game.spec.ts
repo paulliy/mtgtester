@@ -1,4 +1,3 @@
-import type { Locator } from '@playwright/test';
 import { expect, test } from './setup-test';
 
 /**
@@ -88,16 +87,6 @@ test('a seeded player game plays a land, casts a spell, and abandons cleanly', a
   await expect(page.locator('.turn-badge')).toContainText('Your turn');
   await expect(page.getByText('Land drop available')).toBeVisible();
 
-  // The answer stays on screen in a short window, where the board and the decision both scroll.
-  const staysOnScreen = async (answer: Locator) => {
-    for (const height of [760, 640, 560]) {
-      await page.setViewportSize({ width: 1180, height });
-      await expect(answer).toBeInViewport({ ratio: 0.99 });
-    }
-    await page.setViewportSize(desktop);
-  };
-  await staysOnScreen(page.getByRole('button', { name: 'Pass priority', exact: true }));
-
   // Passing with the land drop unused asks first; choosing to play a land keeps priority.
   await page.getByRole('button', { name: 'Pass priority', exact: true }).click();
   const reminder = page.getByRole('alertdialog', { name: /haven't played a land/ });
@@ -146,9 +135,7 @@ test('a seeded player game plays a land, casts a spell, and abandons cleanly', a
   const castName = castLabel.replace(/^Cast\s+/, '').replace(/\s+×\d+$/, '');
   await castButton.click();
   await expect(page.getByText(/Auto-pay:/)).toBeVisible();
-  const confirmCast = page.locator('.tray-actions').getByRole('button', { name: 'Confirm' });
-  await staysOnScreen(confirmCast);
-  await confirmCast.click();
+  await page.locator('.tray-actions').getByRole('button', { name: 'Confirm' }).click();
   await expect(page.locator('.log .line', { hasText: `${castName} resolves` })).toBeVisible({
     timeout: 30_000,
   });

@@ -243,6 +243,18 @@ function mergeWhenYouDo(line: string, fragments: Fragments): string {
   );
 }
 
+/** "Each player who can't discards a card." (Plaguecrafter) depends on the sentence before it. */
+function mergeWhoCant(line: string, fragments: Fragments): string {
+  return line.replace(
+    /\b(each player sacrifices [^."]+)\. Each player who can't discards a card(?=\.|$)/i,
+    (whole, first: string) => {
+      const merged = `${first}; each player who can't discards a card`;
+      fragments.push([merged, whole]);
+      return merged;
+    },
+  );
+}
+
 /** Merge every linked form in `text`; `fragments` records each merged form with its printed one. */
 export function mergeLinkedSentences(text: string, fragments: Fragments): string {
   return text
@@ -253,7 +265,10 @@ export function mergeLinkedSentences(text: string, fragments: Fragments): string
           mergeOtherwise(
             mergeTopCard(
               mergeCoinFlip(
-                mergeRevealUntil(mergeWhenYouDo(line, fragments), fragments),
+                mergeRevealUntil(
+                  mergeWhenYouDo(mergeWhoCant(line, fragments), fragments),
+                  fragments,
+                ),
                 fragments,
               ),
               fragments,

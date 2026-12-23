@@ -17,32 +17,11 @@ import { formatClock } from './clockFormat';
 const table = useTableStore();
 const now = ref(Date.now());
 let ticker: ReturnType<typeof setInterval> | null = null;
-
-/**
- * This bar shows above the opening-hand screen, which covers the page and so cannot tell where the
- * bar ends. Its lower edge is published for that screen to keep its title clear of it.
- */
-const bar = ref<HTMLElement | null>(null);
-const BAR_BOTTOM = '--table-bar-bottom';
-let barSize: ResizeObserver | null = null;
-function publishBarBottom(): void {
-  const bottom = Math.max(0, Math.round(bar.value?.getBoundingClientRect().bottom ?? 0));
-  document.documentElement.style.setProperty(BAR_BOTTOM, `${bottom}px`);
-}
-
 onMounted(() => {
   ticker = setInterval(() => (now.value = Date.now()), 250);
-  publishBarBottom();
-  if (typeof ResizeObserver === 'undefined') return;
-  barSize = new ResizeObserver(publishBarBottom);
-  // The page header above the bar moves it when it wraps.
-  for (const element of [bar.value, document.querySelector('.topbar')])
-    if (element !== null) barSize.observe(element);
 });
 onUnmounted(() => {
   if (ticker !== null) clearInterval(ticker);
-  barSize?.disconnect();
-  document.documentElement.style.removeProperty(BAR_BOTTOM);
 });
 
 const seats = computed(() =>
@@ -118,7 +97,7 @@ const myFallback = computed(() => {
 </script>
 
 <template>
-  <div ref="bar" class="table-bar" data-testid="table-bar">
+  <div class="table-bar" data-testid="table-bar">
     <p v-if="table.insecureLan" class="insecure" role="alert" data-testid="insecure-banner">
       This table runs without encryption on the host's network. Anyone on that network could read
       it.

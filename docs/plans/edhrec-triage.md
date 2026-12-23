@@ -6,20 +6,20 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| line | 2500 | 13.48% |
-| subject | 1396 | 6.35% |
-| effect | 1343 | 5.73% |
+| line | 2541 | 13.61% |
+| subject | 1384 | 6.30% |
+| effect | 1315 | 5.67% |
 | cost | 165 | 0.70% |
-| target | 144 | 0.61% |
+| target | 145 | 0.61% |
 | trigger event | 125 | 0.43% |
-| condition | 121 | 0.48% |
+| condition | 119 | 0.47% |
 | amount | 91 | 0.33% |
 | card filter | 22 | 0.07% |
 | spell filter | 10 | 0.09% |
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## line (2500)
+## line (2541)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -37,7 +37,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `suspend n—{m}` (Search for Tomorrow, Sol Talisman, Ancestral Vision)
 - 5 × `prowess` (Stormcatch Mentor, Queen Brahne, Monastery Swiftspear)
 
-## subject (1396)
+## subject (1384)
 
 - 27 × `target creature you control` (Bridgeworks Battle, Tyvar's Stand, Sylvan Safekeeper)
 - 27 × `~` (Yahenni, Undying Partisan, Marvin, Murderous Mimic, Paradise Druid)
@@ -55,7 +55,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 6 × `as long as there` (Dragon's Rage Channeler, Quest for Renewal, The Swarmweaver)
 - 6 × `whenever this creature` (Screaming Nemesis, Pugnacious Hammerskull, Owlbear Cub)
 
-## effect (1343)
+## effect (1315)
 
 - 23 × `look at the top n cards of your library` (Experimental Augury, Lim-Dûl's Vault, Heroes' Podium)
 - 9 × `reveal the top n cards of your library` (Fact or Fiction, Genesis Wave, Genesis Hydra)
@@ -91,7 +91,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `{m}, sacrifice n treasures` (Grim Hireling)
 - 1 × `you may sacrifice n or more creatures. when you do, copy this spell for each creature sacrificed this way` (Plumb the Forbidden)
 
-## target (144)
+## target (145)
 
 - 7 × `creatures` (Protection Magic, Armaggon, Future Shark, Quickbeam, Upstart Ent)
 - 5 × `creature card from a graveyard` (Cemetery Reaper, Ardyn, the Usurper, Summoner's Sending)
@@ -127,7 +127,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `whenever this creature becomes tapped during your turn, untap it and put a +n/+n counter on it. this ability triggers only once each turn` (Dionus, Elvish Archdruid)
 - 1 × `whenever equipped creature deals combat damage to a player or battle, create a treasure token` (Beamtown Beatstick)
 
-## condition (121)
+## condition (119)
 
 - 5 × `this land entered this turn or if you control a basic land` (Dark Fortress, Gleaming Bastion, Hidden Lair)
 - 3 × `it was a creature` (Enduring Vitality, Enduring Curiosity, Harold and Bob, First Numens)

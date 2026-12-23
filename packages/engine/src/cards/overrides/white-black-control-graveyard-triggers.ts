@@ -1,6 +1,4 @@
-import { OPPONENTS, SELF } from '../selector';
 import { triggered } from '../templates';
-import { constant } from '../value';
 import { replaceCard } from './index';
 
 export function registerWhiteBlackControlGraveyardTriggerOverrides(): void {
@@ -26,33 +24,5 @@ export function registerWhiteBlackControlGraveyardTriggerOverrides(): void {
       ],
     },
     'Queues a real trigger after any card enters a graveyard; remembers its exact incarnation and excludes itself and tokens.',
-  );
-  replaceCard(
-    'e70f5520-1b9c-4351-8484-30f0dc692e01',
-    'The Haunt of Hightower',
-    ['unrecognized rules text: "Whenever ~ attacks, defending player discards a card."'],
-    {
-      triggers: [
-        triggered(
-          { when: 'attacks', subject: { kind: 'self' }, defendingPlayerIsEventPlayer: true },
-          {
-            effects: [{ op: 'discardTarget', target: 'eventPlayer', count: constant(1) }],
-            description: 'Defending player discards a card',
-          },
-        ),
-        triggered(
-          {
-            when: 'putIntoGraveyardFromAnywhere',
-            fromAnyOrigin: true,
-            subject: { kind: 'permanent', selector: OPPONENTS },
-          },
-          {
-            effects: [{ op: 'putCountersEach', selector: SELF, counter: '+1/+1', count: 1 }],
-            description: 'Put a +1/+1 counter on this creature',
-          },
-        ),
-      ],
-    },
-    'Uses defending player attack binding and actual all-origin opponent-owned graveyard card events, preserving flying and lifelink.',
   );
 }

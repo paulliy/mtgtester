@@ -137,20 +137,6 @@ export function poolCards(stride = 1): OracleCard[] {
     .filter((card) => interpretCard(card).modeled);
 }
 
-/**
- * `map`, handing the event loop a turn after each item. The probe runs for about a minute: without
- * the turns a Vitest worker cannot answer its runner within 60 seconds, and the whole run fails
- * although every test passed.
- */
-async function mapYielding<T, R>(items: readonly T[], measure: (item: T) => R): Promise<R[]> {
-  const results: R[] = [];
-  for (const item of items) {
-    results.push(measure(item));
-    await new Promise<void>((resolve) => setImmediate(resolve));
-  }
-  return results;
-}
-
 export interface ReferenceCard {
   authoring: CardAuthoring;
   /** Mutants the committed scenario file kills, and how many of them the scaffold kills too. */
@@ -159,12 +145,11 @@ export interface ReferenceCard {
 }
 
 /** Every card with a committed scenario file: the scaffold's kills against the hand-written ones. */
-export async function measureReference(): Promise<ReferenceCard[]> {
-  const names = readdirSync(SCENARIO_DIR)
+export function measureReference(): ReferenceCard[] {
+  return readdirSync(SCENARIO_DIR)
     .filter((name) => name.endsWith('.json'))
-    .sort();
-  return (
-    await mapYielding(names, (name) => {
+    .sort()
+    .flatMap((name) => {
       const file = loadScenarioFile(
         new URL(`../../../../${SCENARIO_DIR}/${name}`, import.meta.url),
       );
@@ -180,8 +165,7 @@ export async function measureReference(): Promise<ReferenceCard[]> {
           reproduced: authoring.killedIndexes.filter((index) => committed.has(index)).length,
         },
       ];
-    })
-  ).flat();
+    });
 }
 
 const exact = (value: number, unit: string, better: Metric['better']): Metric => ({
@@ -197,16 +181,16 @@ const pct = (part: number, whole: number) =>
  * The probe's metrics. `poolStride` samples the pool (1 = every modeled EDHREC card); the quick
  * profile samples, the standard profile measures all of it.
  */
-export async function authoringProbe(poolStride: number, log: (line: string) => void = () => {}) {
+export function authoringProbe(poolStride: number, log: (line: string) => void = () => {}) {
   const pool = poolCards(poolStride);
   const resolve = poolResolver(
     JSON.parse(readFileSync(PINNED_ORACLE_PATH, 'utf8')) as PinnedCard[],
   );
-  const poolSummary = summarize(await mapYielding(pool, (card) => measureCard(card, resolve)));
+  const poolSummary = summarize(pool.map((card) => measureCard(card, resolve)));
   log(
     `  authoring pool: ${poolSummary.cards} cards, ${poolSummary.killed}/${poolSummary.mutants} mutants killed by scaffolds`,
   );
-  const reference = await measureReference();
+  const reference = measureReference();
   const committed = reference.reduce((sum, card) => sum + card.committedKilled, 0);
   const reproduced = reference.reduce((sum, card) => sum + card.reproduced, 0);
   const referenceSummary = summarize(reference.map((card) => card.authoring));

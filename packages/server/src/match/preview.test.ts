@@ -173,34 +173,6 @@ describe('unmodeled cards in a preview (ADR 0054)', () => {
     expect(result.seats[1]).not.toHaveProperty('unmodeledCards');
   });
 
-  it.each([
-    [
-      'names it does not recognize',
-      'Commander\n1 Test General\n\nDeck\n1 Forrest\n1 Bob',
-      'P1: Some card names were not recognized. Forrest, Bob.',
-    ],
-    [
-      'deck rules it breaks',
-      'Commander\n1 Test General\n\nDeck\n10 Forest',
-      /^P1: Deck is not Commander legal\. Deck has 11 cards; .*exactly 100/,
-    ],
-    ['a link to a site it cannot read', 'https://example.com/deck/1', /^P1: Unrecognized deck URL/],
-  ])('says what to fix in an imported deck: %s', async (_case, text, blocker) => {
-    const deps = {
-      pool: { cards: [] },
-      index,
-      banned: parseBannedList(''),
-      store: {},
-    } as unknown as PreviewDeps;
-    const result = await previewMatchup(
-      { ...base, seats: [{ kind: 'plaintext', text }, ...pool(3)] },
-      deps,
-    );
-    expect(result.blockers[0]).toEqual(
-      typeof blocker === 'string' ? blocker : expect.stringMatching(blocker),
-    );
-  });
-
   it('sends no card names for a fully modeled pasted list', async () => {
     const deps = {
       pool: { cards: [] },

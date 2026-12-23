@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "card": "Stonehorn Dignitary",
+  "supportCards": [
+    {
+      "name": "Scenario Berserker",
+      "typeLine": "Creature — Orc",
+      "manaCost": "{2}",
+      "power": "3",
+      "toughness": "3",
+      "oracleText": "This creature attacks each combat if able."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "stonehorn-dignitary-no-combat",
+      "title": "Stonehorn Dignitary: an opponent skips a combat phase",
+      "clauses": [1],
+      "instructions": ["Cast Stonehorn Dignitary and target P2. Let P2 take a turn."],
+      "expectedOutcome": "P2 skips combat, so Scenario Berserker, which attacks each combat if able, never attacks.",
+      "continue": {
+        "throughPrecombatMains": 2
+      },
+      "end": {
+        "turn": 6
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Stonehorn Dignitary"],
+          "battlefield": ["Plains", "Plains", "Plains", "Plains"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Berserker"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Stonehorn Dignitary/"
+        },
+        {
+          "player": "P1",
+          "choose": "Targets for Stonehorn Dignitary",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 40
+          }
+        },
+        {
+          "life": {
+            "player": "P4",
+            "equals": 40
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Berserker"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -659,6 +659,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'bane-of-bala-ged.json',
+    file: scenarioFile(
+      'bane-of-bala-ged.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/bane-of-bala-ged.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'banisher-priest.json',
     file: scenarioFile(
       'banisher-priest.json',
@@ -770,11 +783,34 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'biovisionary.json',
+    file: scenarioFile(
+      'biovisionary.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/biovisionary.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'birthing-pod.json',
     file: scenarioFile(
       'birthing-pod.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/birthing-pod.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'black-market-tycoon.json',
+    file: scenarioFile(
+      'black-market-tycoon.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/black-market-tycoon.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),
@@ -1241,6 +1277,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'chrome-mox.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/chrome-mox.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'citadel-of-pain.json',
+    file: scenarioFile(
+      'citadel-of-pain.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/citadel-of-pain.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),
@@ -2458,6 +2507,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'fecundity.json',
+    file: scenarioFile(
+      'fecundity.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/fecundity.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'feline-sovereign.json',
     file: scenarioFile(
       'feline-sovereign.json',
@@ -3107,6 +3166,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'gudul-lurker.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/gudul-lurker.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'guilty-conscience.json',
+    file: scenarioFile(
+      'guilty-conscience.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/guilty-conscience.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),
@@ -4016,6 +4088,26 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'mana-breach.json',
+    file: scenarioFile(
+      'mana-breach.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/mana-breach.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'mana-cannons.json',
+    file: scenarioFile(
+      'mana-cannons.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/mana-cannons.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'mana-flare.json',
     file: scenarioFile(
       'mana-flare.json',
@@ -4054,6 +4146,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'manglehorn.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/manglehorn.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'marching-duodrone.json',
+    file: scenarioFile(
+      'marching-duodrone.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/marching-duodrone.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),
@@ -4622,6 +4727,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'niv-mizzet-ghost-counsel.json',
+    file: scenarioFile(
+      'niv-mizzet-ghost-counsel.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/niv-mizzet-ghost-counsel.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'niv-mizzet-visionary.json',
     file: scenarioFile(
       'niv-mizzet-visionary.json',
@@ -5054,6 +5172,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'plaguecrafter.json',
+    file: scenarioFile(
+      'plaguecrafter.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/plaguecrafter.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'plea-for-power.json',
     file: scenarioFile(
       'plea-for-power.json',
@@ -5131,6 +5259,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/preston-the-vanisher.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'price-of-glory.json',
+    file: scenarioFile(
+      'price-of-glory.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/price-of-glory.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -5477,6 +5615,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'resolute-archangel.json',
+    file: scenarioFile(
+      'resolute-archangel.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/resolute-archangel.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'retrofitted-transmogrant.json',
     file: scenarioFile(
       'retrofitted-transmogrant.json',
@@ -5668,6 +5819,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'sardian-avenger.json',
+    file: scenarioFile(
+      'sardian-avenger.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/sardian-avenger.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'sarkhan-dragon-ascendant.json',
     file: scenarioFile(
       'sarkhan-dragon-ascendant.json',
@@ -5749,6 +5913,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/scion-of-the-ur-dragon.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'scytheclaw-raptor.json',
+    file: scenarioFile(
+      'scytheclaw-raptor.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/scytheclaw-raptor.json',
           import.meta.url,
         ),
         'utf8',
@@ -6445,6 +6622,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'stonehorn-dignitary.json',
+    file: scenarioFile(
+      'stonehorn-dignitary.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/stonehorn-dignitary.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'stony-silence.json',
     file: scenarioFile(
       'stony-silence.json',
@@ -6742,6 +6932,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'teapot-slinger.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/teapot-slinger.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'terisian-mindbreaker.json',
+    file: scenarioFile(
+      'terisian-mindbreaker.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/terisian-mindbreaker.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),

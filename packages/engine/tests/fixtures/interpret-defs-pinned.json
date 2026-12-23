@@ -39544,14 +39544,18 @@
     "toughness": null,
     "triggers": [
       {
-        "description": "Each other player sacrifices a creature",
+        "description": "Whenever a creature you control dies, each other player sacrifices a creature of their choice.",
         "effects": [
           {
-            "filter": "creature",
+            "filter": {
+              "kind": "type",
+              "value": "Creature"
+            },
             "op": "sacrificeOneEachOpponent"
           }
         ],
         "kind": "triggered",
+        "optional": false,
         "targets": [],
         "trigger": {
           "subject": {
@@ -39560,12 +39564,12 @@
               "kind": "allOf",
               "of": [
                 {
-                  "kind": "type",
-                  "value": "Creature"
-                },
-                {
                   "kind": "controller",
                   "who": "you"
+                },
+                {
+                  "kind": "type",
+                  "value": "Creature"
                 }
               ]
             }
@@ -68722,7 +68726,7 @@
     "toughness": 5,
     "triggers": [
       {
-        "description": "You may have it deal that much damage to target creature that player controls",
+        "description": "Whenever this creature deals combat damage to a player, you may have it deal that much damage to target creature that player controls.",
         "effects": [
           {
             "amount": {
@@ -82762,7 +82766,7 @@
     "toughness": 3,
     "triggers": [
       {
-        "description": "Defending player discards a card",
+        "description": "Whenever The Haunt of Hightower attacks, defending player discards a card.",
         "effects": [
           {
             "count": {
@@ -82774,6 +82778,7 @@
           }
         ],
         "kind": "triggered",
+        "optional": false,
         "targets": [],
         "trigger": {
           "defendingPlayerIsEventPlayer": true,
@@ -82784,7 +82789,7 @@
         }
       },
       {
-        "description": "Put a +1/+1 counter on this creature",
+        "description": "Whenever a card is put into an opponent's graveyard from anywhere, put a +1/+1 counter on The Haunt of Hightower.",
         "effects": [
           {
             "count": 1,
@@ -82796,6 +82801,7 @@
           }
         ],
         "kind": "triggered",
+        "optional": false,
         "targets": [],
         "trigger": {
           "fromAnyOrigin": true,

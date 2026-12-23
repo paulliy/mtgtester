@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "card": "Marching Duodrone",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "marching-duodrone-treasure-for-all",
+      "title": "Marching Duodrone: each player creates a Treasure",
+      "clauses": [1],
+      "instructions": ["Attack P2 with Marching Duodrone."],
+      "expectedOutcome": "All four players create a Treasure token.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Marching Duodrone"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Treasure"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Treasure"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P3",
+            "zone": "battlefield",
+            "has": ["Treasure"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P4",
+            "zone": "battlefield",
+            "has": ["Treasure"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        }
+      ]
+    }
+  ]
+}

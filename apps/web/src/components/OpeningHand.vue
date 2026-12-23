@@ -180,9 +180,7 @@ function fanStyle(index: number): Record<string, string> {
   align-items: center;
   justify-content: center;
   gap: 2.2rem;
-  /* A table's seats bar stays above this screen (TableStatusBar.vue): start below it. */
-  --top: var(--table-bar-bottom, 0px);
-  padding: calc(var(--top) + 1.5rem) 1rem 2rem;
+  padding: 1.5rem 1rem 2rem;
   box-sizing: border-box;
   overflow: hidden;
   /* Decktank (ADR 0052): the page dimmed under a paper wash, not a dark stage. */
@@ -207,7 +205,7 @@ function fanStyle(index: number): Record<string, string> {
 .fan {
   /* n cards overlapping by a quarter span 0.75n + 0.25 widths; the margin leaves room for the
      outer cards' tilt. */
-  --w: min(14rem, calc((100vw - 9rem) / (var(--n) * 0.75 + 0.25)), (100vh - var(--top)) * 0.3);
+  --w: min(14rem, calc((100vw - 9rem) / (var(--n) * 0.75 + 0.25)), 30vh);
   display: flex;
   justify-content: center;
   padding-top: 2rem;
@@ -333,25 +331,14 @@ function fanStyle(index: number): Record<string, string> {
 .waiting-note {
   max-width: 24rem;
 }
-/* Below a table's bar a small phone can still run out of room: then it scrolls from the title. */
-@media (max-height: 700px) {
-  .opening-hand {
-    justify-content: safe center;
-    gap: 1rem;
-    overflow-y: auto;
-  }
-}
 /* A phone on its side: tighter spacing keeps the title and both buttons on screen. */
 @media (max-height: 480px) {
   .opening-hand {
-    gap: 0.75rem;
-    padding-block: calc(var(--top) + 0.75rem) 0.75rem;
+    gap: 1rem;
+    padding-block: 0.75rem;
   }
   .title {
     font-size: 1.6rem;
-  }
-  .fan {
-    padding-top: 1rem;
   }
 }
 </style>

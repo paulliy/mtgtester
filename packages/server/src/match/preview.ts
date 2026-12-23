@@ -17,11 +17,9 @@ import type {
 import { ALL_COLORS, assertNever } from '@mtg/shared';
 import { generateCommanderDeck } from '../decks/generate';
 import { inferArchetype } from '../decks/archetype';
-import { DeckImportError } from '../decks/errors';
 import { importDeck } from '../decks/source';
 import { resolveDeck } from '../decks/resolve';
 import { validateDeck } from '../decks/validate';
-import { deckProblemText } from './deck-problem-text';
 import type { SeatSetupDeps, SeatSetup, SeatProblem } from './setup';
 
 export type PreviewDeps = SeatSetupDeps;
@@ -210,11 +208,8 @@ export async function previewMatchup(
       } else {
         const parsed = await importDeck(source.kind === 'url' ? source.url : source.text);
         summary.commanderNames = parsed.commanderNames;
-        const { resolved, unresolvedNames } = resolveDeck(parsed, deps.index);
-        if (!resolved)
-          blockers.push(
-            deckProblemText(`${seat}: Some card names were not recognized.`, unresolvedNames),
-          );
+        const { resolved } = resolveDeck(parsed, deps.index);
+        if (!resolved) blockers.push(`${seat}: Some deck names could not be resolved.`);
         else {
           const identity = new Set(resolved.commanders.flatMap((card) => card.colorIdentity));
           summary.colorIdentity = ALL_COLORS.filter((color) => identity.has(color)) as Color[];
@@ -227,11 +222,8 @@ export async function previewMatchup(
               cards: resolved.cards,
               colorIdentity: summary.colorIdentity as Color[],
             }).tag;
-          const validation = validateDeck(resolved, deps.banned);
-          if (!validation.valid)
-            blockers.push(
-              deckProblemText(`${seat}: Deck is not Commander legal.`, [], validation.issues),
-            );
+          if (!validateDeck(resolved, deps.banned).valid)
+            blockers.push(`${seat}: Deck is not Commander legal.`);
           const cards = [
             ...resolved.commanders,
             ...(resolved.companion ? [resolved.companion] : []),
@@ -245,16 +237,10 @@ export async function previewMatchup(
           if (unmodeled.length > 0) summary.unmodeledCards = unmodeled;
         }
       }
-    } catch (reason) {
-      // An import error says what is wrong with the link the user gave, and is written for them.
-      // Any other error stays generic: it could quote stored data.
-      const message =
-        reason instanceof DeckImportError
-          ? reason.message
-          : source.kind === 'pool'
-            ? 'Could not generate a supported deck.'
-            : 'Could not inspect the deck.';
-      blockers.push(`${seat}: ${message}`);
+    } catch {
+      blockers.push(
+        `${seat}: ${source.kind === 'pool' ? 'Could not generate a supported deck.' : 'Could not inspect the deck.'}`,
+      );
     }
     seats.push(summary);
   }

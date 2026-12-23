@@ -26,6 +26,7 @@ import {
   runBeginningAndPrecombatMain,
   runTurn,
   runEndingPhase,
+  takeSkip,
 } from '../turn/turn';
 
 /** Exported for tests that step from one turn to the next without running a whole game. */
@@ -36,7 +37,10 @@ export function advanceToNextTurnPlayer(ctx: GameContext): void {
     const ids = s.extraTurnIds ?? [];
     const id = ids.length === s.extraTurns!.length ? ids.shift() : undefined;
     const candidate = s.extraTurns!.shift()!;
-    if (s.players.some((player) => player.id === candidate && !player.hasLost)) {
+    if (
+      s.players.some((player) => player.id === candidate && !player.hasLost) &&
+      !takeSkip(ctx, candidate, 'turn')
+    ) {
       if (id !== undefined) s.currentExtraTurnId = id;
       s.normalTurnResumeAfter ??= s.currentTurnPlayer;
       s.currentTurnPlayer = candidate;
@@ -48,12 +52,13 @@ export function advanceToNextTurnPlayer(ctx: GameContext): void {
   let i = seating.indexOf(s.normalTurnResumeAfter ?? s.currentTurnPlayer);
   delete s.normalTurnResumeAfter;
   const skippedPlayers: PlayerId[] = [];
-  for (let hops = 0; hops < seating.length; hops++) {
+  // A skipped turn moves on to the next seat, more than once around if everyone skips.
+  while (s.players.some((player) => !player.hasLost)) {
     i = (i + 1) % seating.length;
     const candidate = seating[i] as PlayerId;
     const player = ctx.state.players.find((p) => p.id === candidate);
     if (player?.hasLost === true) skippedPlayers.push(candidate);
-    if (player !== undefined && !player.hasLost) {
+    if (player !== undefined && !player.hasLost && !takeSkip(ctx, candidate, 'turn')) {
       for (const record of s.phasedOut ?? []) {
         if (skippedPlayers.includes(record.phaseInPlayerId)) record.phaseInPlayerId = candidate;
       }

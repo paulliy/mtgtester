@@ -112,7 +112,12 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
         tappedState(permanent),
       ).length;
     case 'countPermanentsControlledByTarget': {
-      const targetId = typeof value.target === 'number' ? scope.targets?.[value.target] : undefined;
+      const targetId =
+        typeof value.target === 'number'
+          ? scope.targets?.[value.target]
+          : value.target === 'eventPlayer'
+            ? scope.eventPlayerId
+            : undefined;
       if (targetId === undefined) return 0;
       const source = { cardId: scope.sourceCardId ?? '', controllerId: scope.controllerId };
       return selectPermanents(ctx, value.selector, source).filter(

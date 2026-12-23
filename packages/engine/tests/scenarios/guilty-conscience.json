@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "card": "Guilty Conscience",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "guilty-conscience-damages-itself",
+      "title": "Guilty Conscience: the enchanted creature deals damage",
+      "clauses": [2],
+      "instructions": ["Attack P2 with the enchanted Scenario Ogre."],
+      "expectedOutcome": "Scenario Ogre deals 3 damage to P2, then Guilty Conscience deals 3 damage to it and it dies.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Scenario Ogre",
+            {
+              "card": "Guilty Conscience",
+              "attachedTo": {
+                "player": "P1",
+                "card": "Scenario Ogre"
+              }
+            }
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre", "Guilty Conscience"]
+          }
+        }
+      ]
+    }
+  ]
+}

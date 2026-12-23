@@ -6726,5 +6726,126 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Pact'));
       await expect(life(page, 'P1')).toHaveText('40');
     },
+    'stonehorn-dignitary-no-combat': async (page) => {
+      await castOnly(page, 'Stonehorn Dignitary');
+      const p2 = page.locator('.opponent[data-seat="P2"] > header');
+      await passStackUntil(page, page.getByText(/Targets for Stonehorn Dignitary/i).first());
+      await p2.click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P2', 'Scenario Berserker')).toHaveCount(1);
+      await expect(life(page, 'P1').filter({ hasText: '40' })).toHaveCount(1);
+    },
+    'niv-mizzet-ghost-counsel-pays-life': async (page) => {
+      await castOnly(page, 'Scenario Feast');
+      const pay = page.getByRole('button', { name: /^Pay/ });
+      await passStackUntil(page, pay);
+      await pay.click();
+      await passStackUntil(page, hand(page, 'Forest'));
+      await expect(life(page, 'P1').filter({ hasText: '40' })).toHaveCount(1);
+      await expect(hand(page, 'Island')).toHaveCount(1);
+      await expect(hand(page, 'Swamp')).toHaveCount(1);
+    },
+    'terisian-mindbreaker-mills-half': async (page) => {
+      await attack(page, [['Terisian Mindbreaker', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '34' }));
+      await expect(inZone(page, 'P2', 'Graveyard', 'Island').first()).toBeAttached();
+    },
+    'bane-of-bala-ged-exiles-two': async (page) => {
+      await attack(page, [['Bane of Bala Ged', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '33' }));
+      await expect(permanent(page, 'P2', 'Scenario Bear')).toHaveCount(1);
+      await expect(permanent(page, 'P2', 'Scenario Trinket')).toHaveCount(0);
+      await expect(permanent(page, 'P2', 'Forest')).toHaveCount(0);
+    },
+    'price-of-glory-other-turn': async (page) => {
+      await castOnly(page, 'Scenario Study');
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Mountain'));
+      await expect(permanent(page, 'P2', 'Mountain')).toHaveCount(0);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Island')).toHaveCount(0);
+    },
+    'scytheclaw-raptor-other-turn': async (page) => {
+      await castOnly(page, 'Scenario Study');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '41' }));
+      await expect(life(page, 'P2').filter({ hasText: '36' })).toHaveCount(1);
+    },
+    'plaguecrafter-sacrifice-or-discard': async (page) => {
+      await castOnly(page, 'Plaguecrafter');
+      const bear = cardChoice(page, 'Scenario Bear', 'Sacrifice');
+      await passStackUntil(page, bear);
+      await bear.click();
+      await passStackUntil(page, inZone(page, 'P3', 'Graveyard', 'Scenario Trinket'));
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Ogre')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Plaguecrafter')).toHaveCount(1);
+    },
+    'mana-breach-returns-a-land': async (page) => {
+      await castOnly(page, 'Scenario Study');
+      const swamp = cardChoice(page, 'Swamp', 'Return');
+      await passStackUntil(page, swamp);
+      await swamp.click();
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '43' }));
+      await expect(hand(page, 'Swamp')).toHaveCount(1);
+    },
+    'marching-duodrone-treasure-for-all': async (page) => {
+      await attack(page, [['Marching Duodrone', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+      for (const seat of ['P1', 'P2', 'P3', 'P4'])
+        await expect(permanent(page, seat, 'Treasure')).toHaveCount(1);
+    },
+    'citadel-of-pain-untapped-lands': async (page) => {
+      await castOnly(page, 'Scenario Study');
+      await passUntil(page, logLine(page, /Citadel of Pain[^]*deals 3 to P1/));
+      await expect(life(page, 'P1')).toHaveText('40');
+    },
+    'black-market-tycoon-two-treasures': async (page) => {
+      await activateOnly(page, 'Black Market Tycoon');
+      await passUntil(page, life(page, 'P1').filter({ hasText: '36' }));
+    },
+    'biovisionary-four-named': async (page) => {
+      await attack(page, []);
+      const won = page.getByText(/P1 wins/).first();
+      const next = page
+        .locator('.decision-panel')
+        .getByRole('button', { name: /Biovisionary/ })
+        .first();
+      await passUntil(page, next.or(won).first());
+      while (await visibleSoon(next)) await next.click();
+      await passUntil(page, won);
+    },
+    'resolute-archangel-restores-life': async (page) => {
+      await expect(life(page, 'P1').filter({ hasText: '12' })).toHaveCount(1);
+      await castOnly(page, 'Resolute Archangel');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '40' }));
+    },
+    'guilty-conscience-damages-itself': async (page) => {
+      await attack(page, [['Scenario Ogre', 'P2']]);
+      await passUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Ogre'));
+      await expect(life(page, 'P2').filter({ hasText: '37' })).toHaveCount(1);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Guilty Conscience')).toHaveCount(1);
+    },
+    'mana-cannons-two-colors': async (page) => {
+      await castOnly(page, 'Scenario Accord');
+      const p2 = page.locator('.opponent[data-seat="P2"] > header');
+      await passStackUntil(page, page.getByText(/Targets for Mana Cannons/i).first());
+      await p2.click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '41' }));
+      await expect(life(page, 'P2').filter({ hasText: '38' })).toHaveCount(1);
+    },
+    'sardian-avenger-artifact-dies': async (page) => {
+      await castTargeting(page, 'Scenario Smash', ['P2', 'Scenario Trinket']);
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '39' }));
+      await expect(life(page, 'P3').filter({ hasText: '40' })).toHaveCount(1);
+    },
+    'fecundity-controller-draws': async (page) => {
+      await castTargeting(page, 'Scenario Doom', ['P2', 'Scenario Bear']);
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Bear'));
+      await expect(
+        page
+          .locator('.opponent[data-seat="P2"]')
+          .getByText(/hand 1/)
+          .first(),
+      ).toBeVisible();
+    },
   };
 }

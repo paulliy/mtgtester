@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "card": "Plaguecrafter",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Trinket",
+      "typeLine": "Artifact",
+      "manaCost": "{1}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "plaguecrafter-sacrifice-or-discard",
+      "title": "Plaguecrafter: sacrifice a creature, or discard a card",
+      "clauses": [1],
+      "instructions": [
+        "Cast Plaguecrafter. Sacrifice Scenario Bear and keep Plaguecrafter. P2 has a creature, P3 does not."
+      ],
+      "expectedOutcome": "P2 sacrifices Scenario Ogre. P3 can't sacrifice, so P3 discards Scenario Trinket.",
+      "seats": {
+        "P1": {
+          "hand": ["Plaguecrafter"],
+          "battlefield": ["Scenario Bear", "Swamp", "Swamp", "Swamp"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        },
+        "P3": {
+          "hand": ["Scenario Trinket"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Plaguecrafter/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Sacrifice Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Plaguecrafter"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P3",
+            "zone": "graveyard",
+            "has": ["Scenario Trinket"]
+          }
+        }
+      ]
+    }
+  ]
+}

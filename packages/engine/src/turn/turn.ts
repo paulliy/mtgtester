@@ -33,7 +33,13 @@ import {
   maximumHandSizeOf,
   triggersOf,
 } from '../state/queries';
-import type { EffectExpiry, EngineCardObject, ExtraCombat, GameContext } from '../state/types';
+import type {
+  EffectExpiry,
+  EngineCardObject,
+  ExtraCombat,
+  GameContext,
+  SkippedPart,
+} from '../state/types';
 import { allOf, ofType, YOURS } from '../cards/selector';
 import { emptyManaPools, runPrioritySequence } from './priority';
 
@@ -86,10 +92,22 @@ export function expireDepartedPlayerEffects(ctx: GameContext): void {
   }
 }
 
-function* untapStep(ctx: GameContext): GameGen<void> {
+/** Uses up one "skips their next …" for a part that is about to begin; true if there was one. */
+export function takeSkip(ctx: GameContext, playerId: PlayerId, part: SkippedPart): boolean {
+  const skips = ctx.state.skips?.[playerId];
+  const left = skips?.[part] ?? 0;
+  if (skips === undefined || left <= 0) return false;
+  if (left === 1) delete skips[part];
+  else skips[part] = left - 1;
+  emit(ctx, 'skipped', { player: playerId, part }, playerId);
+  return true;
+}
+
+function* untapStep(ctx: GameContext, skipped: boolean): GameGen<void> {
   const ap = playerById(ctx, ctx.state.currentTurnPlayer);
   setPhase(ctx, 'beginning', 'untap');
-  phaseInAtUntap(ctx, ap.id);
+  // Phasing in happens during the untap step (CR 502.1), so a skipped step has none.
+  if (!skipped) phaseInAtUntap(ctx, ap.id);
   for (const player of ctx.state.players) {
     player.landsPlayedThisTurn = 0;
     player.cardsDrawnThisTurn = 0;
@@ -191,6 +209,14 @@ function* untapStep(ctx: GameContext): GameGen<void> {
   ]) {
     const since = shields?.[ap.id];
     if (since !== undefined && since < ctx.state.turnNumber) delete shields![ap.id];
+  }
+
+  if (skipped) {
+    // The turn still began with them under this player's control (CR 302.6). "Doesn't untap during
+    // its controller's next untap step" waits for a step that isn't skipped.
+    for (const perm of ctx.state.battlefield)
+      if (perm.controllerId === ap.id) perm.summoningSick = false;
+    return;
   }
 
   let untapped = 0;
@@ -629,6 +655,11 @@ export function* runCombatAndExtraCombats(ctx: GameContext): GameGen<void> {
  * effects that last "that combat".
  */
 function* runOneCombat(ctx: GameContext, id: string, extra?: ExtraCombat): GameGen<void> {
+  // A skipped phase never begins (CR 614.10), but phases made to follow it still do.
+  if (takeSkip(ctx, ctx.state.currentTurnPlayer, 'combatPhase')) {
+    yield* runInsertedPhases(ctx, 'combat');
+    return;
+  }
   setPhase(ctx, 'combat', null);
   ctx.state.currentCombatId = id;
   queueStepTriggers(ctx, 'beginningOfCombat');
@@ -687,8 +718,9 @@ export function* runBeginningAndPrecombatMain(ctx: GameContext): GameGen<void> {
   debug(ctx, 'turn', `--- turn ${s.turnNumber}: ${ap.id} ---`);
 
   // Beginning phase.
-  queueStepTriggers(ctx, 'untapStep');
-  yield* untapStep(ctx);
+  const skipsUntap = takeSkip(ctx, ap.id, 'untapStep');
+  if (!skipsUntap) queueStepTriggers(ctx, 'untapStep');
+  yield* untapStep(ctx, skipsUntap);
 
   delete ctx.state.declareAttackersReachedThisTurn;
   delete ctx.state.putCounterOnCreatureThisTurn;

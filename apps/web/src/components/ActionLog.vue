@@ -10,7 +10,7 @@
  * Table talk (ADR 0035) renders the same way: deals, answers, breaches and threat calls under the
  * play they came with. It is public, so its toggle is a view preference, on by default.
  */
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { computed, nextTick, ref, watch } from 'vue';
 import type { AiAnnotation, SpectatorLogLine, TableTalkLine } from '@mtg/shared';
 
 const props = defineProps<{
@@ -86,29 +86,6 @@ watch(
     el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   },
 );
-
-/**
- * A log in a closed panel has no size, so nothing above can scroll it, and it would open at the
- * first line of the game. Catch up when it is shown: to the end while following, or else to the
- * line being looked at.
- */
-let shownObserver: ResizeObserver | null = null;
-let shown = false;
-function onResize(): void {
-  const el = scroller.value;
-  const visible = el !== null && el.clientHeight > 0;
-  if (el !== null && visible && !shown) {
-    if (props.follow) el.scrollTop = el.scrollHeight;
-    else el.querySelector('.line.active')?.scrollIntoView({ block: 'center' });
-  }
-  shown = visible;
-}
-onMounted(() => {
-  if (typeof ResizeObserver === 'undefined' || scroller.value === null) return;
-  shownObserver = new ResizeObserver(onResize);
-  shownObserver.observe(scroller.value);
-});
-onBeforeUnmount(() => shownObserver?.disconnect());
 </script>
 
 <template>

@@ -658,6 +658,20 @@ export function formatSpectatorLine(event: GameEvent): SpectatorLogLine | null {
         text: `will take an extra turn after this one (${str(p, 'source') ?? 'an effect'})`,
       };
 
+    // "Skips their next untap step" (Yosei), as the effect resolves and as it applies.
+    case 'willSkip':
+    case 'skipped': {
+      const part = { untapStep: 'untap step', combatPhase: 'combat phase', turn: 'turn' }[
+        str(p, 'part') as 'untapStep' | 'combatPhase' | 'turn'
+      ];
+      const count = typeof p['count'] === 'number' ? p['count'] : 1;
+      if (event.type === 'skipped') return { ...base, text: `skips their ${part}` };
+      return {
+        ...base,
+        text: `will skip their next ${count === 1 ? part : `${count} ${part}s`} (${str(p, 'source') ?? 'an effect'})`,
+      };
+    }
+
     // "You lose the game" from an effect (Final Fortune's end step, an unpaid Pact).
     case 'loseGame':
       return { ...base, text: `loses the game (${str(p, 'source') ?? 'an effect'})` };

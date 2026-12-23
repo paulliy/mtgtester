@@ -98,11 +98,6 @@
     },
     {
       "file": "packages/engine/src/cards/overrides/draconic-destruction.ts",
-      "sha256": "407b93d95802b2c4cbd981038514617472bebf91f5ef65cffe5fb251577bfd22",
-      "description": "Mordant Dragon"
-    },
-    {
-      "file": "packages/engine/src/cards/overrides/draconic-destruction.ts",
       "sha256": "7e08d35336cf6453fb0d11d6e35adf5616d95669e7deb25b176c778b069e8e32",
       "description": "Savage Ventmaw"
     },
@@ -113,7 +108,7 @@
     },
     {
       "file": "packages/engine/src/cards/overrides/draconic-destruction.ts",
-      "sha256": "07d203471261243eaf265af73a1c9054727f20b2ac19cb64cb623dee629a8bee",
+      "sha256": "9c3e55b556f5563db305e58548f64a31c49f5fa96d06f2b372c368784f70f47e",
       "description": "registerDRACONIC_DESTRUCTIONOverrides"
     },
     {
@@ -405,11 +400,6 @@
       "file": "packages/engine/src/cards/overrides/marchesa-the-black-rose.ts",
       "sha256": "ee4b4d9c3ffd3ae91af70aeb2321f42834da2ff08b309b6e7420f0d202ccdd75",
       "description": "Forge of Heroes"
-    },
-    {
-      "file": "packages/engine/src/cards/overrides/marchesa-the-black-rose.ts",
-      "sha256": "b6aa97f36f72a6a0ede226bad6a60189b6e6e446167ea22edff0c59fe99963ae",
-      "description": "Grave Pact"
     },
     {
       "file": "packages/engine/src/cards/overrides/marchesa-the-black-rose.ts",
