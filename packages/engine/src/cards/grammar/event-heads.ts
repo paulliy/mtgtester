@@ -6,7 +6,7 @@
 import type { OracleCard } from '@mtg/shared';
 import type { Condition } from '../condition';
 import { SELF_SUBJECT, type TriggerHead, type TriggerSubject } from '../ability';
-import { allOf, anyOf, ofSupertype, ofType, type Selector } from '../selector';
+import { allOf, anyOf, ofSupertype, ofType, SELF, type Selector } from '../selector';
 import { parseTriggerSubject } from './subject';
 import { parseAmount } from './words';
 
@@ -289,14 +289,17 @@ function parseCompound(line: string, parseHead: ParseHead): EventHead | null {
   // "When you cast this spell and whenever this creature attacks" (Cityscape Leveler).
   const two = line.match(/^(when(?:ever)? [^,]+?) and (when(?:ever)? [^,]+), (.*)$/);
   if (two !== null) return both(two[1] as string, two[2] as string, two[3] as string);
-  // "Whenever this creature or a commander you control attacks alone" (Ironsoul Enforcer).
-  const alone = line.match(/^whenever (~|this creature) or (an? [^,]+?) (attacks alone), (.*)$/);
-  if (alone !== null)
-    return both(
-      `whenever ${alone[1] as string} ${alone[3] as string}`,
-      `whenever ${alone[2] as string} ${alone[3] as string}`,
-      alone[4] as string,
-    );
+  // "Whenever this creature or a commander you control attacks alone" (Ironsoul Enforcer): one
+  // event with two ways to match, so a source that is also a commander triggers once.
+  const alone = line.match(/^whenever (?:~|this creature) or (an? [^,]+?) attacks alone, (.*)$/);
+  if (alone !== null) {
+    const other = parseHead(`whenever ${alone[1] as string} attacks alone, ${alone[2] as string}`);
+    const [head] = other?.heads ?? [];
+    if (other === null || !isPlain(other) || other.heads.length !== 1) return null;
+    if (head?.when !== 'attacks' || head.subject.kind !== 'permanent') return null;
+    const selector = anyOf(SELF, head.subject.selector);
+    return { heads: [{ ...head, subject: { ...head.subject, selector } }], body: other.body };
+  }
   // "Whenever Raph & Mikey attack": a card whose name is plural.
   const plural = line.match(/^whenever ~ attack, (.*)$/);
   return plural === null ? null : parseHead(`whenever ~ attacks, ${plural[1] as string}`);

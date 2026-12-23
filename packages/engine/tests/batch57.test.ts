@@ -325,6 +325,29 @@ describe('batch 57', () => {
     ).toEqual([]);
   });
 
+  it('ironsoul-commander — Ironsoul Enforcer that is a commander itself triggers once, not twice', () => {
+    expect(
+      play('Ironsoul Enforcer', {
+        commanders: { P1: ['Ironsoul Enforcer'] },
+        seats: {
+          P1: {
+            battlefield: ['Ironsoul Enforcer'],
+            graveyard: ['Scenario Trinket', 'Ruby Medallion'],
+          },
+        },
+        script: [
+          P1('Declare attackers', ['P2']),
+          P1('Targets for Ironsoul Enforcer', ['Scenario Trinket']),
+        ],
+        expect: [
+          zone('P1', 'battlefield', ['Scenario Trinket']),
+          zone('P1', 'graveyard', ['Ruby Medallion']),
+        ],
+        ...COMBAT,
+      }),
+    ).toEqual([]);
+  });
+
   it('three-tree-scribe-dies — dying is not leaving "without dying"; its own departure counts', () => {
     const remove = (spellName: string, target: string) =>
       play('Three Tree Scribe', {

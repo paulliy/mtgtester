@@ -2721,6 +2721,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'gaeas-herald.json',
+    file: scenarioFile(
+      'gaeas-herald.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/gaeas-herald.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'gargos-vicious-watcher.json',
     file: scenarioFile(
       'gargos-vicious-watcher.json',
@@ -2729,16 +2739,6 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/gargos-vicious-watcher.json',
           import.meta.url,
         ),
-        'utf8',
-      ),
-    ),
-  },
-  {
-    name: 'gaeas-herald.json',
-    file: scenarioFile(
-      'gaeas-herald.json',
-      readFileSync(
-        new URL('../../../../packages/engine/tests/scenarios/gaeas-herald.json', import.meta.url),
         'utf8',
       ),
     ),
