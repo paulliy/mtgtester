@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "card": "Heartless Hidetsugu",
+  "scenarios": [
+    {
+      "id": "heartless-hidetsugu-halves",
+      "title": "Heartless Hidetsugu: half of each life total",
+      "clauses": [1],
+      "instructions": ["Activate Heartless Hidetsugu with P1 at 7 life and P2 at 40."],
+      "expectedOutcome": "P1 is dealt 3 and has 4 life. P2 is dealt 20.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Heartless Hidetsugu"],
+          "life": 7
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Heartless Hidetsugu/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 4
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 20
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 20
+          }
+        }
+      ]
+    }
+  ]
+}

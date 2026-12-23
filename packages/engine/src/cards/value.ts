@@ -445,8 +445,10 @@ export type Value =
   /** "that creature's toughness" in a trigger watching another object, as it last existed. */
   | { kind: 'toughnessOfTriggerObject' }
   | { kind: 'cardsInTargetHand'; target: EffectRef }
-  /** "The number of cards in their graveyard" of a targeted player (Eldritch Pact). */
+  /** "The number of cards in that player's graveyard" (Keening Stone). */
   | { kind: 'cardsInTargetGraveyard'; target: EffectRef }
+  /** "The total life lost by all players this turn" (Tainted Sigil). */
+  | { kind: 'totalLifeLostThisTurn' }
   /** "The number of cards they've drawn this turn" of a targeted player (Cerebral Vortex). */
   | { kind: 'cardsDrawnThisTurnByTarget'; target: EffectRef }
   | { kind: 'tappedCreaturesControlledByTarget'; target: EffectRef }
@@ -572,6 +574,7 @@ export function isDynamicValue(value: Value): boolean {
     case 'toughnessOfTriggerObject':
     case 'cardsInTargetHand':
     case 'cardsInTargetGraveyard':
+    case 'totalLifeLostThisTurn':
     case 'cardsDrawnThisTurnByTarget':
     case 'opponentsControllingMore':
     case 'colorsOfTarget':
@@ -761,6 +764,7 @@ export function needsScope(value: Value): boolean {
     case 'toughnessOfTriggerObject':
     case 'cardsInTargetHand':
     case 'cardsInTargetGraveyard':
+    case 'totalLifeLostThisTurn':
     case 'cardsDrawnThisTurnByTarget':
     case 'opponentsControllingMore':
     case 'colorsOfTarget':
@@ -1043,6 +1047,7 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
     case 'toughnessOfTriggerObject':
     case 'cardsInTargetHand':
     case 'cardsInTargetGraveyard':
+    case 'totalLifeLostThisTurn':
     case 'cardsDrawnThisTurnByTarget':
     case 'opponentsControllingMore':
     case 'colorsOfTarget':

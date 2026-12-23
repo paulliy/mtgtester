@@ -48,6 +48,7 @@ const SUPPORT = [
   creature('Scenario Giant', 'Giant', '5'),
   { ...creature('Scenario Elf', 'Elf', '1'), manaCost: '{G}' },
   creature('Scenario Vampire', 'Vampire'),
+  creature('Scenario Rogue', 'Rogue'),
   { ...creature('Scenario Hybrid', 'Beast'), manaCost: '{R}{G}' },
   creature('Scenario Seer', 'Wizard', '1', '{0}: Draw a card.'),
   { ...creature('Scenario Mammoth', 'Elephant', '4'), manaCost: '{3}{G}' },
@@ -626,6 +627,23 @@ describe('batch 63', () => {
         }),
       ).toEqual([]);
       expect([count('Soldier'), count('Spirit')]).toEqual([2, 2]);
+    });
+
+    it('thalisse-spell-copy — a copied creature spell’s token was not created (CR 608.3f)', () => {
+      expect(
+        play('Thalisse, Reverent Medium', {
+          seats: {
+            P1: {
+              battlefield: ['Thalisse, Reverent Medium', 'Double Down', 'Island'],
+              hand: ['Scenario Rogue'],
+            },
+          },
+          script: [cast('Scenario Rogue')],
+          continue: END_STEP,
+          expect: [{ event: { type: 'spellCopied', count: 1 } }],
+        }),
+      ).toEqual([]);
+      expect([count('Scenario Rogue'), count('Spirit')]).toEqual([2, 0]);
     });
 
     it('priest-of-the-blessed-graf-even — Priest of the Blessed Graf makes none when nobody has more', () => {

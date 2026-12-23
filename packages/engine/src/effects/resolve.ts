@@ -633,6 +633,7 @@ function* gainLifeFromLifelink(
 const SIMULTANEOUS_DAMAGE_OPS: ReadonlySet<Effect['op']> = new Set<Effect['op']>([
   'damageEach',
   'damageEachPlayer',
+  'damageEachPlayerHalfLife',
   'damageEachOtherOpponent',
   'eachOpponentDamage',
   'dealDamageEachChosen',
@@ -3572,7 +3573,13 @@ function* executeAbilityEffects(
       }
       case 'becomePrepared': {
         // Only a permanent with a prepare spell, and not one already prepared (CR 722.3a).
-        const current = sourcePermanent();
+        const preparedId = effect.target === undefined ? null : ref(effect.target);
+        const current =
+          effect.target === undefined
+            ? sourcePermanent()
+            : preparedId === null
+              ? undefined
+              : findPermanent(ctx, preparedId);
         if (current === undefined || current.prepared === true) break;
         if (getDefByOracleId(ctx, current.oracleId, current.name).prepareSpell === undefined) break;
         current.prepared = true;
@@ -5905,6 +5912,7 @@ function* executeAbilityEffects(
         yield* moveObject(ctx, selected, {
           zone: 'battlefield',
           controllerId: source.controllerId,
+          ...(effect.tapped === true ? { entersTapped: true } : {}),
         });
         break;
       }
@@ -9037,6 +9045,15 @@ function* executeAbilityEffects(
         }
         break;
       }
+      case 'damageEachPlayerHalfLife':
+        yield* dealDamageToPlayersTogether(
+          ctx,
+          source,
+          ctx.state.players
+            .filter((player) => !player.hasLost)
+            .map((player) => ({ player, amount: Math.max(0, Math.floor(player.life / 2)) })),
+        );
+        break;
       case 'damageEachPlayer': {
         // Earthquake's second half. Split from `damageEach` rather than folded in, because a
         // `Selector` describes permanents and players are not permanents.
@@ -9439,6 +9456,9 @@ function* executeAbilityEffects(
         for (const player of playersInApnapOrder(ctx)) yield* gainLife(ctx, player, amount);
         break;
       }
+      case 'eachOpponentGainsLife':
+        yield* eachOpponentGainsLife(ctx, controller.id, amountOf(effect.amount));
+        break;
       case 'eachPlayerLosesLife': {
         const amounts = playersInApnapOrder(ctx).map((player) => ({
           player,
@@ -10103,13 +10123,7 @@ function* executeAbilityEffects(
               : effect.scope === 'opponents' && player.id === controller.id
           )
             continue;
-          const eligible = handToBattlefieldCandidates(
-            ctx,
-            source,
-            player,
-            effect.filter,
-            undefined,
-          );
+          const eligible = handToBattlefieldCandidates(ctx, source, player, effect.filter, {});
           while (eligible.length > 0) {
             const card = yield* chooseCard(ctx, {
               player: player.id,
@@ -10967,13 +10981,17 @@ function* executeAbilityEffects(
         break;
       }
       case 'handToBattlefield': {
-        const maxMv = effect.maxManaValue === undefined ? undefined : amountOf(effect.maxManaValue);
         yield* handToBattlefield(
           ctx,
           source,
           controller,
           effect.filter,
-          maxMv,
+          {
+            ...(effect.maxManaValue === undefined ? {} : { max: amountOf(effect.maxManaValue) }),
+            ...(effect.exactManaValue === undefined
+              ? {}
+              : { exact: amountOf(effect.exactManaValue) }),
+          },
           effect.count,
           effect.tapped === true,
           effect.stay,
@@ -11356,6 +11374,81 @@ function* executeAbilityEffects(
         if (diff > 0) {
           yield* drawCards(ctx, controller, diff);
         }
+        break;
+      }
+      case 'eachPlayerMayDraw': {
+        // Everyone chooses in turn order first, then the cards are drawn (CR 101.4).
+        const drawers: EnginePlayerState[] = [];
+        for (const player of playersInApnapOrder(ctx)) {
+          if (player.hasLost) continue;
+          const outcome = yield {
+            decisionType: 'general',
+            player: player.id,
+            prompt: `${source.name}: draw a card?`,
+            options: [
+              plainOption({
+                type: 'draw',
+                description: 'Draw a card',
+                verb: 'Draw',
+                role: 'affirm',
+              }),
+              plainOption({
+                type: 'decline',
+                description: 'Do not draw',
+                verb: 'Decline',
+                role: 'decline',
+              }),
+            ],
+          };
+          if (outcome.index === 0) drawers.push(player);
+        }
+        const drew: EnginePlayerState[] = [];
+        for (const player of drawers) {
+          const before = player.cardsDrawnThisTurn;
+          yield* drawCards(ctx, player, 1);
+          if (player.cardsDrawnThisTurn > before) drew.push(player);
+        }
+        if (effect.drewGainLife !== undefined) {
+          const amount = amountOf(effect.drewGainLife);
+          yield* gainLifeForPlayers(
+            ctx,
+            drew.map((player) => ({ player, amount })),
+          );
+        }
+        break;
+      }
+      case 'exileChosenPlayersGraveyards': {
+        const chosen = new Set(chosenReferents(effect.targetSlot));
+        yield* moveObjects(
+          ctx,
+          ctx.state.players.flatMap((player) => (chosen.has(player.id) ? player.graveyard : [])),
+          { zone: 'exile' },
+        );
+        break;
+      }
+      case 'targetPlayerExilesFromGraveyard': {
+        const playerId = ref(effect.target);
+        const player = ctx.state.players.find((candidate) => candidate.id === playerId);
+        if (player === undefined || player.hasLost) break;
+        const card = yield* chooseCard(ctx, {
+          player: player.id,
+          prompt: `${source.name}: exile a card from your graveyard.`,
+          cards: player.graveyard,
+          type: 'exile',
+          verb: 'Exile',
+        });
+        if (card === null) break;
+        emit(ctx, 'exile', { player: player.id, name: card.name, cardId: card.cardId }, player.id);
+        yield* moveObject(ctx, card, { zone: 'exile' });
+        break;
+      }
+      case 'shuffleTargetIntoLibrary': {
+        const targetId = ref(effect.target);
+        const target = targetId === null ? undefined : findPermanent(ctx, targetId);
+        if (target === undefined) break;
+        const owner = playerById(ctx, target.ownerId);
+        yield* moveObject(ctx, target, { zone: 'library', libraryPosition: 'top' });
+        shuffleLibrary(ctx, owner);
         break;
       }
       case 'eventPlayerMayDraw': {
@@ -12282,16 +12375,19 @@ function* executeAbilityEffects(
         });
         break;
       }
-      case 'loseGame':
-        if (controller.hasLost) break;
-        if (playerCantLose(ctx, controller.id)) {
-          debug(ctx, 'effect', `${source.name}: ${controller.id} can't lose the game`);
+      case 'loseGame': {
+        const loserId = effect.target === undefined ? controller.id : ref(effect.target);
+        const loser = ctx.state.players.find((player) => player.id === loserId);
+        if (loser === undefined || loser.hasLost) break;
+        if (playerCantLose(ctx, loser.id)) {
+          debug(ctx, 'effect', `${source.name}: ${loser.id} can't lose the game`);
           break;
         }
-        controller.hasLost = true;
-        controller.lossReason = 'other';
-        emit(ctx, 'loseGame', { player: controller.id, source: source.name }, controller.id);
+        loser.hasLost = true;
+        loser.lossReason = 'other';
+        emit(ctx, 'loseGame', { player: loser.id, source: source.name }, loser.id);
         break;
+      }
       case 'councilVote': {
         const tally = [0, 0];
         for (const voterId of playersInTurnOrderFrom(ctx, controller.id)) {
@@ -12440,6 +12536,12 @@ function* executeAbilityEffects(
           payerId = scope.eventPlayerId;
         } else if (effect.payer === 'controller') {
           payerId = controller.id;
+        } else if (effect.payer === 'targetController') {
+          // An illegal target is no longer there to be affected, so nobody is asked (CR 608.2b).
+          const t = effect.target === undefined ? null : ref(effect.target);
+          const permanent = t === null ? undefined : findPermanent(ctx, t);
+          if (permanent === undefined) break;
+          payerId = permanent.controllerId;
         } else {
           // 'eventObjectController' — ask the CURRENT controller of the exact original event
           // permanent; once it has departed, the controller it last had (departure LKI,
@@ -13118,10 +13220,10 @@ function* executeAbilityEffects(
         for (const owner of ctx.state.players) {
           const owned = cards.filter((card) => card.ownerId === owner.id);
           if (owned.length === 0) continue;
-          const ordered = yield* orderForLibrary(ctx, source, owner, owned, 'top');
-          yield* moveObjects(ctx, [...ordered].reverse(), {
+          const ordered = yield* orderForLibrary(ctx, source, owner, owned, effect.position);
+          yield* moveObjects(ctx, effect.position === 'top' ? [...ordered].reverse() : ordered, {
             zone: 'library',
-            libraryPosition: 'top',
+            libraryPosition: effect.position,
           });
         }
         break;
@@ -14474,17 +14576,27 @@ function* executeAbilityEffects(
         }
         const chosen = yield* chooseCard(ctx, {
           player: controller.id,
-          prompt: `${source.name}: return a card from your graveyard to your hand`,
+          prompt:
+            effect.to === 'libraryTop'
+              ? `${source.name}: put a card from your graveyard on top of your library`
+              : `${source.name}: return a card from your graveyard to your hand`,
           cards: eligible,
-          type: 'returnToHand',
-          verb: 'Return',
+          type: effect.to === 'libraryTop' ? 'putOnLibrary' : 'returnToHand',
+          verb: effect.to === 'libraryTop' ? 'Put on top' : 'Return',
           ...(effect.optional === true
             ? {
                 decline: { type: 'decline', description: "Don't return a card", verb: 'Decline' },
               }
             : {}),
         });
-        if (chosen !== null) yield* moveObject(ctx, chosen, { zone: 'hand' });
+        if (chosen !== null)
+          yield* moveObject(
+            ctx,
+            chosen,
+            effect.to === 'libraryTop'
+              ? { zone: 'library', libraryPosition: 'top' }
+              : { zone: 'hand' },
+          );
         break;
       }
 
@@ -14786,24 +14898,31 @@ function applyTemporaryStay(
     });
 }
 
+/** The mana values `handToBattlefield` accepts; an empty bound accepts every one. */
+interface ManaValueBound {
+  max?: number;
+  exact?: number;
+}
+
 /** The cards in `player`'s hand `handToBattlefield` would offer right now. */
 function handToBattlefieldCandidates(
   ctx: GameContext,
   source: Pick<EffectSource, 'cardId'>,
   player: EnginePlayerState,
   filter: Selector,
-  maxManaValue: number | undefined,
+  { max, exact }: ManaValueBound,
 ): EngineCardObject[] {
   const selectorSource = { cardId: source.cardId, controllerId: player.id };
   return player.hand.filter((card) => {
     if (!selectMatches(offBattlefieldCandidate(ctx, card, player.id), filter, selectorSource)) {
       return false;
     }
-    if (maxManaValue === undefined) return true;
+    if (max === undefined && exact === undefined) return true;
     const def = getDefByOracleId(ctx, card.oracleId, card.name);
     // Off the stack, X counts as 0 (CR 202.3b) — exactly what `spellManaValue(def, undefined)`
     // answers.
-    return spellManaValue(def, undefined) <= maxManaValue;
+    const manaValue = spellManaValue(def, undefined);
+    return (max === undefined || manaValue <= max) && (exact === undefined || manaValue === exact);
   });
 }
 
@@ -14829,11 +14948,15 @@ export function optionalAbilityHasNothingToDo(
   const player = playerById(ctx, source.controllerId);
   return ability.effects.every((effect) => {
     if (effect.op !== 'handToBattlefield') return false;
-    const maxMv =
-      effect.maxManaValue === undefined
-        ? undefined
-        : evaluateValueIn(ctx, effect.maxManaValue, scope);
-    return handToBattlefieldCandidates(ctx, source, player, effect.filter, maxMv).length === 0;
+    const bound: ManaValueBound = {
+      ...(effect.maxManaValue === undefined
+        ? {}
+        : { max: evaluateValueIn(ctx, effect.maxManaValue, scope) }),
+      ...(effect.exactManaValue === undefined
+        ? {}
+        : { exact: evaluateValueIn(ctx, effect.exactManaValue, scope) }),
+    };
+    return handToBattlefieldCandidates(ctx, source, player, effect.filter, bound).length === 0;
   });
 }
 
@@ -14851,13 +14974,13 @@ function* handToBattlefield(
   source: EffectSource,
   player: EnginePlayerState,
   filter: Selector,
-  maxManaValue: number | undefined,
+  manaValue: ManaValueBound,
   count: 'one' | 'any',
   tapped = false,
   stay?: TemporaryStay,
 ): GameGen<void> {
   for (;;) {
-    const eligible = handToBattlefieldCandidates(ctx, source, player, filter, maxManaValue);
+    const eligible = handToBattlefieldCandidates(ctx, source, player, filter, manaValue);
     if (eligible.length === 0) break;
 
     const outcome = yield {
@@ -17416,6 +17539,16 @@ function withTokenCharacteristicsFixed(
   } as Effect;
 }
 
+/** "Each opponent gains N life", in APNAP order (CR 101.4). */
+function* eachOpponentGainsLife(
+  ctx: GameContext,
+  controllerId: PlayerId,
+  amount: number,
+): GameGen<void> {
+  for (const player of playersInApnapOrder(ctx))
+    if (player.id !== controllerId && !player.hasLost) yield* gainLife(ctx, player, amount);
+}
+
 /**
  * Apply a mana ability's `onActivate` rider — a painland's "This land deals 1 damage to you".
  *
@@ -17448,6 +17581,9 @@ export function* applyManaRider(
     case 'gainLife':
       // A mana rider has no ability scope, so its amount must be board-answerable.
       yield* gainLife(ctx, controller, evaluateValue(ctx, effect.amount));
+      return;
+    case 'eachOpponentGainsLife':
+      yield* eachOpponentGainsLife(ctx, controller.id, evaluateValue(ctx, effect.amount));
       return;
     case 'putCounters': {
       if (effect.target !== 'source') {

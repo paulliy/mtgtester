@@ -213,35 +213,7 @@ export function registerTOKEN_TRIUMPHOverrides(): void {
       ],
     },
   );
-  // Slate of Ancestry
-  defineCard(
-    'a07483b4-c04f-42a4-b979-8b77c11fa8f5',
-    'Slate of Ancestry',
-    ['{4}, {T}, Discard your hand: Draw a card for each creature you control.'],
-    {
-      activatedAbilities: [
-        {
-          costs: [mana('{4}'), TAP, { kind: 'discardHand' }],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'draw',
-                count: {
-                  kind: 'countPermanents',
-                  selector: allOf(ofType('Creature'), YOURS),
-                  scope: 'you',
-                },
-              },
-            ],
-            description: '{4}, {T}, Discard your hand: Draw a card for each creature you control.',
-          },
-        },
-      ],
-    },
-  );
+  // Slate of Ancestry: interpreted, including the "Discard your hand" cost.
   // Scavenging Ooze: restored in coverage PR03. The interpreter reads the graveyard exile with its
   // creature-card rider, a real zone change, so no override remains.
   // Felidar Retreat

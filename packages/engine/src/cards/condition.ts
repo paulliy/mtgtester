@@ -38,6 +38,7 @@ import { emit } from '../log/log';
 import {
   allowanceFor,
   attackedPlaneswalker,
+  cardZoneCandidate,
   getDefByOracleId,
   manaSourcesFor,
   opponentsOf,
@@ -146,6 +147,10 @@ export type Condition =
       stat?: 'toughness';
     }
   | { kind: 'isUntapped' }
+  /** "As long as the top card of your library is black" (Vampire Nocturnus). */
+  | { kind: 'libraryTopMatches'; selector: Selector }
+  /** "It's your first, second, or third turn of the game" (Starting Town). */
+  | { kind: 'yourEarlyTurn'; n: number }
   | { kind: 'wasKicked' }
   /**
    * "if you cast it" (Shard of the Nightbringer): the source permanent is the spell its
@@ -490,6 +495,8 @@ export function isChoiceCondition(condition: Condition): boolean {
     case 'opponentDiscardedThisTurn':
     case 'totalCreaturePower':
     case 'isUntapped':
+    case 'libraryTopMatches':
+    case 'yourEarlyTurn':
     case 'giftPromised':
     case 'sourceClassLevel':
     case 'eventPlayerHandSize':
@@ -838,6 +845,19 @@ export function evaluateCondition(
       const perm = sourceState();
       return perm !== undefined && !tappedState(perm);
     }
+    case 'libraryTopMatches': {
+      const top = ctx.state.players.find((player) => player.id === source.controllerId)?.library[0];
+      return (
+        top !== undefined &&
+        selectMatches(cardZoneCandidate(ctx, top, source.controllerId), condition.selector, source)
+      );
+    }
+    case 'yourEarlyTurn':
+      return (
+        ctx.state.currentTurnPlayer === source.controllerId &&
+        (ctx.state.turnsBegun?.[source.controllerId] ??
+          Math.ceil(ctx.state.turnNumber / Math.max(1, ctx.state.turnOrder.length))) <= condition.n
+      );
     case 'giftPromised':
       return source.giftPromised === true;
     case 'sourceClassLevel': {

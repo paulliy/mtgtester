@@ -23632,7 +23632,7 @@
     "activatedAbilities": [
       {
         "ability": {
-          "description": "This creature fights another target creature",
+          "description": "{2}{R}, {T}: Brash Taunter fights another target creature.",
           "effects": [
             {
               "first": "source",
@@ -49271,7 +49271,7 @@
     "activatedAbilities": [
       {
         "ability": {
-          "description": "Return target Human you control to its owner's hand; Kogla gains indestructible until end of turn",
+          "description": "{1}{G}: Return target Human you control to its owner's hand. Kogla, the Titan Ape gains indestructible until end of turn.",
           "effects": [
             {
               "op": "returnToHand",
@@ -54144,7 +54144,7 @@
     "activatedAbilities": [
       {
         "ability": {
-          "description": "Mill four cards, then return a creature card from your graveyard to the battlefield",
+          "description": "{2}{B}{B}{B}, {T}, Exile this land: Mill four cards, then return a creature card from your graveyard to the battlefield. Activate only as a sorcery.",
           "effects": [
             {
               "count": {
@@ -56783,12 +56783,12 @@
                   "kind": "allOf",
                   "of": [
                     {
-                      "kind": "type",
-                      "value": "Creature"
-                    },
-                    {
                       "kind": "controller",
                       "who": "you"
+                    },
+                    {
+                      "kind": "type",
+                      "value": "Creature"
                     }
                   ]
                 }
@@ -63232,13 +63232,15 @@
     "activatedAbilities": [
       {
         "ability": {
-          "description": "Put an indestructible counter on Zopandrel",
+          "description": "{G/P}{G/P}, Sacrifice two other creatures: Put an indestructible counter on Zopandrel, Hunger Dominus.",
           "effects": [
             {
               "count": 1,
               "counter": "indestructible",
-              "op": "putCounters",
-              "target": "source"
+              "op": "putCountersEach",
+              "selector": {
+                "kind": "self"
+              }
             }
           ],
           "kind": "activated",
@@ -63270,7 +63272,8 @@
               "kind": "allOf",
               "of": [
                 {
-                  "kind": "other"
+                  "kind": "controller",
+                  "who": "you"
                 },
                 {
                   "kind": "type",
