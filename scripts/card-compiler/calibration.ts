@@ -189,6 +189,18 @@ const CAMPAIGN_AUDITED: { slug: string; trial: string }[] = [
     slug,
     trial: 'docs/reviews/card-compiler-trial-chunk-016',
   })),
+  // Accepted in review, on wordings the grammar is slow to reach.
+  ...[
+    { slug: 'eumidian-hatchery', chunk: '004' },
+    { slug: 'vincent-vengeful-atoner', chunk: '005' },
+    { slug: 'stormsurge-kraken', chunk: '007' },
+    { slug: 'haldir-l-rien-lieutenant', chunk: '008' },
+    { slug: 'bello-bard-of-the-brambles', chunk: '009' },
+    { slug: 'popular-entertainer', chunk: '011' },
+  ].map(({ slug, chunk }) => ({
+    slug,
+    trial: `docs/reviews/card-compiler-trial-chunk-${chunk}`,
+  })),
 ];
 
 interface PatchFile {

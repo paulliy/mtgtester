@@ -702,16 +702,16 @@ describe('Will of the Mardu Card Test Lab scenario', () => {
 describe('Aether Channeler Card Test Lab scenario', () => {
   const steps: Step[] = [
     { action: 'Cast Aether Channeler' },
-    { action: 'Return another target nonland permanent' },
+    { action: 'return another target nonland permanent' },
     { action: 'Targets for Aether Channeler', targets: ['Lab Ox'] },
   ];
 
   it('aether-channeler-viewer-bounce-another — the return mode bounces the targeted permanent', () => {
     const { seat, onBattlefield, offered } = run('aether-channeler-viewer-bounce-another', steps);
     expect(offered).toContainEqual([
-      'Create a 1/1 white Bird creature token with flying',
-      "Return another target nonland permanent to its owner's hand",
-      'Draw a card',
+      'create a 1/1 white bird creature token with flying',
+      "return another target nonland permanent to its owner's hand",
+      'draw a card',
     ]);
     expect(seat('P2').hand.map((card) => card.name)).toEqual(['Lab Ox']);
     expect(onBattlefield('Lab Hex')).toHaveLength(1);
@@ -722,7 +722,7 @@ describe('Aether Channeler Card Test Lab scenario', () => {
   it('aether-channeler-viewer-bird — the Bird mode creates a 1/1 white flier and nothing else', () => {
     const birdSteps: Step[] = [
       { action: 'Cast Aether Channeler' },
-      { action: 'Create a 1/1 white Bird creature token with flying' },
+      { action: 'create a 1/1 white bird creature token with flying' },
     ];
     const { seat, onBattlefield } = run('aether-channeler-viewer-bird', birdSteps);
     const birds = onBattlefield('Bird');
@@ -735,7 +735,7 @@ describe('Aether Channeler Card Test Lab scenario', () => {
   });
 
   it('aether-channeler-viewer-draw — the draw mode draws a card and nothing else', () => {
-    const drawSteps: Step[] = [{ action: 'Cast Aether Channeler' }, { action: 'Draw a card' }];
+    const drawSteps: Step[] = [{ action: 'Cast Aether Channeler' }, { action: 'draw a card' }];
     const { seat, onBattlefield } = run('aether-channeler-viewer-draw', drawSteps);
     expect(seat('P1').hand.map((card) => card.name)).toEqual(['Channeler Drawn Card']);
     expect(onBattlefield('Bird')).toHaveLength(0);

@@ -65437,7 +65437,6 @@
     "ruleStatics": [],
     "scryfallId": "ab9dbf0b-2c1d-463c-b675-ff711c282e56",
     "spellAbility": {
-      "description": "You may play an additional land this turn. Draw a card",
       "effects": [
         {
           "count": {
@@ -90691,7 +90690,7 @@
     "toughness": 1,
     "triggers": [
       {
-        "description": "When Aether Channeler enters, choose one",
+        "description": "When this creature enters, choose one —\n• Create a 1/1 white Bird creature token with flying.\n• Return another target nonland permanent to its owner's hand.\n• Draw a card.",
         "effects": [],
         "kind": "triggered",
         "modes": {
@@ -90699,7 +90698,7 @@
           "minChoices": 1,
           "options": [
             {
-              "description": "Create a 1/1 white Bird creature token with flying",
+              "description": "create a 1/1 white bird creature token with flying",
               "effects": [
                 {
                   "count": {
@@ -90730,7 +90729,7 @@
               "targetSlots": []
             },
             {
-              "description": "Return another target nonland permanent to its owner's hand",
+              "description": "return another target nonland permanent to its owner's hand",
               "effects": [
                 {
                   "op": "returnToHand",
@@ -90742,7 +90741,7 @@
               ]
             },
             {
-              "description": "Draw a card",
+              "description": "draw a card",
               "effects": [
                 {
                   "count": {
@@ -90756,24 +90755,13 @@
             }
           ]
         },
+        "optional": false,
         "targets": [
           {
             "filter": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "not",
-                  "of": {
-                    "kind": "type",
-                    "value": "Land"
-                  }
-                },
-                {
-                  "kind": "other"
-                }
-              ]
+              "kind": "other"
             },
-            "kind": "permanent"
+            "kind": "nonlandPermanent"
           }
         ],
         "trigger": {

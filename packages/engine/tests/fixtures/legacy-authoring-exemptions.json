@@ -368,11 +368,6 @@
     },
     {
       "file": "packages/engine/src/cards/overrides/marchesa-the-black-rose.ts",
-      "sha256": "f4c15dea37e88c8441b42ac7fbae2a01a6ae4e3944060f15343ed0a6258fdebe",
-      "description": "Aether Channeler"
-    },
-    {
-      "file": "packages/engine/src/cards/overrides/marchesa-the-black-rose.ts",
       "sha256": "3f03d1038e4b4181e2b8b797eeee757c9c632687b1b5416de6888ef6310b980f",
       "description": "Anathemancer"
     },

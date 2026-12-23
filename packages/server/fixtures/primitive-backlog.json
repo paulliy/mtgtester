@@ -269,34 +269,6 @@
     },
     {
       "rank": 7,
-      "feature": "Division/halving Value",
-      "description": "Add Value division with round-down (half the Zombies, half the non-God creatures).",
-      "cards": 2,
-      "weightedCards": 2,
-      "weightedDecks": 107615,
-      "slotShare": 0.000128,
-      "xmageKnown": 1,
-      "members": [
-        {
-          "name": "Endless Ranks of the Dead",
-          "rank": 2310,
-          "decks": 71655,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema has no division value, so 'half the number of Zombies you control, rounded down' cannot be expressed (Value offers only plus, negate and times)."
-        },
-        {
-          "name": "Zodiark, Umbral God",
-          "rank": 4471,
-          "decks": 35960,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema has no value for half the non-God creatures a player controls, rounded down, so the sacrifice count cannot be stated."
-        }
-      ]
-    },
-    {
-      "rank": 8,
       "feature": "Ability and spell copying with source filters",
       "description": "Allow copying activated and triggered abilities filtered by source (enchantment, other legendary non-commander) and a copied permanent spell rider.",
       "cards": 2,
@@ -324,7 +296,7 @@
       ]
     },
     {
-      "rank": 9,
+      "rank": 8,
       "feature": "Devour",
       "description": "Add devour N: choose creatures to sacrifice on entry and count them for counters.",
       "cards": 2,
@@ -352,7 +324,7 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 9,
       "feature": "Per-player scope and chooser on effects",
       "description": "Add player-scope/chooser fields so each player (or the event player/chosen opponent) performs hand-shuffle, sacrifice choice, return-to-hand, draw, mana and graveyard returns.",
       "cards": 4,
@@ -396,7 +368,7 @@
       ]
     },
     {
-      "rank": 11,
+      "rank": 10,
       "feature": "Voting generalization",
       "description": "Add per-vote effects for council's dilemma and a players-finish-voting trigger.",
       "cards": 2,
@@ -424,7 +396,7 @@
       ]
     },
     {
-      "rank": 12,
+      "rank": 11,
       "feature": "Grant landwalk, horsemanship and afflict keywords",
       "description": "Add landwalk (forestwalk, mountainwalk), horsemanship and afflict to IMPLEMENTED_KEYWORDS so addKeyword/static grants work.",
       "cards": 2,
@@ -452,7 +424,7 @@
       ]
     },
     {
-      "rank": 13,
+      "rank": 12,
       "feature": "Exile-and-return with delayed riders",
       "description": "Add exile with a delayed return including optional immediate return, attached Auras and returning all cards exiled by the source.",
       "cards": 3,
@@ -488,7 +460,7 @@
       ]
     },
     {
-      "rank": 14,
+      "rank": 13,
       "feature": "Conditions on the triggering object or event player",
       "description": "Add conditions on the trigger object/event player: power equals toughness, 'other than the entering permanent', event player's own turn, defending player poisoned, cast from hand.",
       "cards": 2,
@@ -517,7 +489,7 @@
       ]
     },
     {
-      "rank": 15,
+      "rank": 14,
       "feature": "Turn-history conditions",
       "description": "Add conditions for this-turn history: attacked, descended, any player (incl. you) lost N life, nonland permanent left battlefield / spell warped, Pirates dealt combat damage, creatures died under your control.",
       "cards": 4,
@@ -561,7 +533,7 @@
       ]
     },
     {
-      "rank": 16,
+      "rank": 15,
       "feature": "Random selection of permanent, player or card",
       "description": "Add random-choice ops: random one of chosen permanents, random player per permanent with control change, random card from hand to reveal/cast.",
       "cards": 4,
@@ -605,7 +577,7 @@
       ]
     },
     {
-      "rank": 17,
+      "rank": 16,
       "feature": "Reveal/exile/mill-until loops with leftovers handling",
       "description": "Add a repeat-until-predicate reveal/exile/mill op (until creature/land/instant card or N cards) with rest to bottom/graveyard and optional cast or hand.",
       "cards": 4,
@@ -650,7 +622,7 @@
       ]
     },
     {
-      "rank": 18,
+      "rank": 17,
       "feature": "Mana spend restrictions by spell/cost predicate",
       "description": "Extend ManaRestriction with predicates: costs containing X, colored spells without X, nonartifact spells only (abilities/artifact spells allowed).",
       "cards": 4,
@@ -695,7 +667,7 @@
       ]
     },
     {
-      "rank": 19,
+      "rank": 18,
       "feature": "Announced X where a fixed number is required",
       "description": "Allow announced X (or a Value) for look-at-top counts, target counts and repeat counts (populate X times).",
       "cards": 2,
@@ -723,7 +695,7 @@
       ]
     },
     {
-      "rank": 20,
+      "rank": 19,
       "feature": "Damage prevention variants",
       "description": "Add permanent prevent combat damage dealt by self and colored-source damage shields.",
       "cards": 1,
@@ -743,7 +715,7 @@
       ]
     },
     {
-      "rank": 21,
+      "rank": 20,
       "feature": "Shares-a-creature-type selector",
       "description": "Add a selector for cards sharing a creature type with the source or dying creature.",
       "cards": 2,
@@ -771,7 +743,7 @@
       ]
     },
     {
-      "rank": 22,
+      "rank": 21,
       "feature": "Enter-with-counters rider on blink, reanimation and copy",
       "description": "Let blink/graveyardToBattlefield/copy-as-enters ops place (variable) +1/+1 counters on the returned object.",
       "cards": 2,
@@ -799,7 +771,7 @@
       ]
     },
     {
-      "rank": 23,
+      "rank": 22,
       "feature": "Variable-count target slots and chosen-count value",
       "description": "Support 'any number of target' slots, distributing counters among them, and a Value counting the cards/targets chosen.",
       "cards": 3,
@@ -835,7 +807,7 @@
       ]
     },
     {
-      "rank": 24,
+      "rank": 23,
       "feature": "Counterspell riders",
       "description": "Add counter variants: counter then put on battlefield under your control, counter unless pay X with tap-lands penalty, lose life per creature for countered object's controller.",
       "cards": 3,
@@ -871,7 +843,7 @@
       ]
     },
     {
-      "rank": 25,
+      "rank": 24,
       "feature": "Grant retrace and umbra armor",
       "description": "Add static grants of retrace (cast from graveyard by discarding a land) and umbra armor to cards/Auras.",
       "cards": 2,
@@ -899,7 +871,7 @@
       ]
     },
     {
-      "rank": 26,
+      "rank": 25,
       "feature": "Conditional spell cost modification",
       "description": "Extend costReduction/tax with conditions: spell cast from graveyard, target is tapped, spells targeting this creature, spells the drawing player casts.",
       "cards": 3,
@@ -936,7 +908,7 @@
       ]
     },
     {
-      "rank": 27,
+      "rank": 26,
       "feature": "Cross-player hand and graveyard comparison values",
       "description": "Add Values for hand-size difference vs a chosen opponent, opponents with more cards in hand, and a single opponent's graveyard count.",
       "cards": 1,
@@ -956,7 +928,7 @@
       ]
     },
     {
-      "rank": 28,
+      "rank": 27,
       "feature": "Protection from creature types and players",
       "description": "Let protection name a creature type (Dogs) or a player set (each of your opponents), not only a color, multicolored or creatures.",
       "cards": 1,
@@ -976,7 +948,7 @@
       ]
     },
     {
-      "rank": 29,
+      "rank": 28,
       "feature": "Hand-size rule changes",
       "description": "Add maximum-hand-size reduction and time-limited no-maximum-hand-size.",
       "cards": 1,
@@ -996,7 +968,7 @@
       ]
     },
     {
-      "rank": 30,
+      "rank": 29,
       "feature": "Trigger events and filters that do not exist yet",
       "description": "Add trigger events/filters for combat damage to a planeswalker or creature, playing a land, a permanent entering tapped, cycling a card, and a land-entering filter on trigger doubling.",
       "cards": 2,
@@ -1020,6 +992,26 @@
           "xmageBucket": "xmage-known-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
           "reason": "No trigger fires when a Sliver deals combat damage to a creature; the only combat-damage trigger covers damage to a player."
+        }
+      ]
+    },
+    {
+      "rank": 30,
+      "feature": "Division/halving Value",
+      "description": "Add Value division with round-down (half the Zombies, half the non-God creatures).",
+      "cards": 1,
+      "weightedCards": 1,
+      "weightedDecks": 35960,
+      "slotShare": 0.00004277,
+      "xmageKnown": 0,
+      "members": [
+        {
+          "name": "Zodiark, Umbral God",
+          "rank": 4471,
+          "decks": 35960,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The schema has no value for half the non-God creatures a player controls, rounded down, so the sacrifice count cannot be stated."
         }
       ]
     },
@@ -1614,6 +1606,10 @@
     },
     {
       "name": "Emmara Tandris",
+      "by": "modeled"
+    },
+    {
+      "name": "Endless Ranks of the Dead",
       "by": "modeled"
     },
     {

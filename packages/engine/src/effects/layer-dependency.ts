@@ -87,6 +87,7 @@ export function valueReads(value: number | Value): number {
     case 'plus':
     case 'negate':
     case 'times':
+    case 'half':
       return valueReads(value.of);
     case 'countPermanents':
       return selectorReads(value.selector);

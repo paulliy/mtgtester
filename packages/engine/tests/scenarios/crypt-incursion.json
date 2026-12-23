@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "card": "Crypt Incursion",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "crypt-incursion-exiles-creatures",
+      "title": "Crypt Incursion: only creature cards are exiled",
+      "clauses": [1],
+      "instructions": ["Cast Crypt Incursion on P2."],
+      "expectedOutcome": "Two creature cards are exiled and P1 gains 6 life. The land stays.",
+      "seats": {
+        "P1": {
+          "hand": ["Crypt Incursion"],
+          "battlefield": ["Swamp", "Swamp", "Swamp"]
+        },
+        "P2": {
+          "graveyard": ["Scenario Bear", "Scenario Ogre", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Crypt Incursion/",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 46
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "exile",
+            "has": ["Scenario Bear", "Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

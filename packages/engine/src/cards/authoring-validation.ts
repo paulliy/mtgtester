@@ -566,6 +566,16 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
           ...currentScope,
           scopeFields: new Set([...(currentScope.scopeFields ?? []), 'destroyedThisWay']),
         };
+      // So does an exile, for "the number of creature cards exiled this way".
+      if (
+        ['exileEach', 'exileEachChosen', 'exileTargetPlayerGraveyard'].includes(
+          String(effect['op']),
+        )
+      )
+        currentScope = {
+          ...currentScope,
+          scopeFields: new Set([...(currentScope.scopeFields ?? []), 'exiledThisWay']),
+        };
       if (
         ['commandZoneToBattlefield', 'graveyardToBattlefield'].includes(String(effect['op'])) &&
         typeof effect['target'] === 'number'

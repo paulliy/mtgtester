@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "card": "Ancestral Blade",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "ancestral-blade-arms-a-soldier",
+      "title": "Ancestral Blade: the Soldier enters equipped",
+      "clauses": [1, 2],
+      "instructions": ["Cast Ancestral Blade."],
+      "expectedOutcome": "The Soldier token is equipped, so it is 2/2.",
+      "seats": {
+        "P1": {
+          "hand": ["Ancestral Blade"],
+          "battlefield": ["Plains", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Ancestral Blade/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Soldier",
+            "power": 2,
+            "toughness": 2,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

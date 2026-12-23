@@ -5,6 +5,7 @@ import { selectedSpellDefinition } from '../cards/spell-faces';
 import { castingPreviewContext } from './preview';
 import { castingCheckpoint } from './checkpoint';
 import { countBounds, isCountSlot } from '../targets/count-bounds';
+import { describeTargetForLog, dividedOver } from '../targets/division';
 import { countTargetsCanComplete, type CountedTargetChoices } from '../targets/announcement';
 import { chooseSpellPayment, planSpellPayment } from '../mana/spell-payment';
 /**
@@ -330,10 +331,7 @@ export function* chooseCountTargets(
   for (const [slot, spec] of ability.targets.entries()) {
     if (!isCountSlot(spec) || (activeSlots !== undefined && !activeSlots.includes(slot))) continue;
     const bounds = countBounds(spec, x);
-    const divided = ability.effects.find(
-      (effect): effect is Extract<import('../cards/ability').Effect, { op: 'dealDamageDivided' }> =>
-        effect.op === 'dealDamageDivided' && effect.targetSlot === slot,
-    );
+    const divided = dividedOver(ability, slot);
     const total =
       divided === undefined
         ? undefined
@@ -406,7 +404,7 @@ export function* chooseCountTargets(
       throw new Error(`missing required counted targets for slot ${slot}`);
     }
     countTargets[slot] = picked;
-    if (total !== undefined && picked.length > 0) {
+    if (divided !== undefined && total !== undefined && picked.length > 0) {
       let remaining = total;
       for (const [index, targetId] of picked.entries()) {
         const left = picked.length - index;
@@ -418,11 +416,11 @@ export function* chooseCountTargets(
         const outcome = yield {
           decisionType: 'general',
           player: playerId,
-          prompt: `Assign damage to ${targetId}`,
-          options: choices.map((amount) => ({ type: 'assignDamage', description: `${amount}` })),
+          prompt: `${sourceName}: ${divided.ask(remaining)} ${describeTargetForLog(ctx, targetId)}?`,
+          options: choices.map((amount) => ({ type: divided.type, description: `${amount}` })),
         };
         const assigned = choices[outcome.index];
-        if (assigned === undefined) throw new Error('invalid damage division');
+        if (assigned === undefined) throw new Error('invalid division among targets');
         divisionAmounts[targetId] = assigned;
         remaining -= assigned;
       }

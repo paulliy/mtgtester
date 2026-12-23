@@ -202,6 +202,7 @@ import {
   queuePlayerTriggersForEvent,
   liveKnownHandCard,
   queueTriggersForEvent,
+  departedPermanent,
   queueTriggersForObject,
   removeFromCurrentZone,
   spellManaValue,
@@ -2988,6 +2989,7 @@ function* executeAbilityEffects(
         creature: computeCharacteristics(ctx, permanent).types.includes('Creature'),
       })),
     };
+    scope.exiledThisWay = removedThisWay.objects;
   };
   /** The cards that effect put into exile, for "return those cards"; a token is not one. */
   let exiledCardIds: string[] = [];
@@ -4549,6 +4551,20 @@ function* executeAbilityEffects(
         }
         break;
       }
+      case 'targetToLibraryBottom': {
+        const id = ref(effect.target);
+        const perm = id === null ? undefined : findPermanent(ctx, id);
+        if (perm !== undefined)
+          yield* moveObject(ctx, perm, { zone: 'library', libraryPosition: 'bottom' });
+        break;
+      }
+      case 'putCountersDivided': {
+        for (const permanent of legalChosenPermanents(effect.targetSlot)) {
+          const amount = divisionAmounts?.[permanent.id] ?? 0;
+          if (amount > 0) yield* addCounters(ctx, source, permanent, effect.counter, amount);
+        }
+        break;
+      }
       case 'destroy': {
         const t = ref(effect.target);
         if (t === null) break;
@@ -4654,9 +4670,17 @@ function* executeAbilityEffects(
         if (targetId === null) break;
         const player = ctx.state.players.find((candidate) => candidate.id === targetId);
         if (player === undefined) break;
+        const exiled = player.graveyard.filter(
+          (card) =>
+            effect.filter === undefined ||
+            selectMatches(cardZoneCandidate(ctx, card, player.id), effect.filter, {
+              cardId: source.cardId,
+              controllerId: controller.id,
+            }),
+        );
         removedThisWay = {
           how: 'exiled',
-          objects: player.graveyard.map((card) => ({
+          objects: exiled.map((card) => ({
             controllerId: player.id,
             creature: offBattlefieldTypes(
               ctx,
@@ -4665,7 +4689,8 @@ function* executeAbilityEffects(
             ).includes('Creature'),
           })),
         };
-        yield* moveObjects(ctx, [...player.graveyard], { zone: 'exile' });
+        scope.exiledThisWay = removedThisWay.objects;
+        yield* moveObjects(ctx, exiled, { zone: 'exile' });
         break;
       }
       case 'exileAllGraveyards': {
@@ -5812,7 +5837,12 @@ function* executeAbilityEffects(
           yield* addCounters(ctx, source, conniver, '+1/+1', nonland);
         // Connived once the whole process is complete, whatever parts of it were impossible
         // (CR 701.50f), and as it last existed if it has left (CR 701.50b).
-        if (conniver !== undefined) queueTriggersForObject(ctx, 'connives', conniver);
+        const connived =
+          conniver ??
+          (source.lastKnownFacts === undefined
+            ? undefined
+            : departedPermanent(source.lastKnownFacts));
+        if (connived !== undefined) queueTriggersForObject(ctx, 'connives', connived);
         break;
       }
       case 'putAnyFromHandOnBottomThenDraw':
@@ -6658,6 +6688,38 @@ function* executeAbilityEffects(
         }
         // Choices are made in APNAP order, then all selected permanents leave together.
         yield* movePermanentsToGraveyard(ctx, selected, 'sacrifice');
+        break;
+      }
+      case 'anyOpponentMaySacrifice': {
+        let sacrificed = false;
+        for (const opponent of opponentsOf(ctx, controller.id)) {
+          const chosen = yield* chooseCard(ctx, {
+            player: opponent.id,
+            prompt: `${source.name}: you may sacrifice a permanent`,
+            cards: ctx.state.battlefield.filter(
+              (perm) =>
+                perm.controllerId === opponent.id &&
+                matchesSelector(ctx, perm, effect.filter, source),
+            ),
+            type: 'sacrifice',
+            verb: 'Sacrifice',
+            decline: { type: 'decline', description: "Don't sacrifice", verb: 'Decline' },
+          });
+          if (chosen === null) continue;
+          sacrificed = true;
+          yield* moveObject(ctx, chosen, { zone: 'graveyard', reason: 'sacrifice' });
+        }
+        if (sacrificed)
+          yield* executeAbility(
+            ctx,
+            source,
+            { ...ability, effects: effect.then },
+            targets,
+            triggerObjectCardId,
+            extraScope,
+            countTargets,
+            divisionAmounts,
+          );
         break;
       }
       case 'mayPayManaThenReflexive':
@@ -8076,9 +8138,12 @@ function* executeAbilityEffects(
       case 'revealCreatureOrBottom':
         yield* revealCreatureOrBottom(ctx, source, controller.id);
         break;
-      case 'incubate':
-        yield* incubate(ctx, controller.id, Math.max(0, amountOf(effect.count)));
+      case 'incubate': {
+        const creator = effect.player === undefined ? controller.id : ref(effect.player);
+        if (creator === null) break;
+        yield* incubate(ctx, creator as unknown as PlayerId, Math.max(0, amountOf(effect.count)));
         break;
+      }
       case 'explore': {
         const times = effect.times === undefined ? 1 : amountOf(effect.times);
         for (let explored = 0; explored < times; explored++) {
@@ -9582,6 +9647,51 @@ function* executeAbilityEffects(
           ctx,
           chosen.map(({ moving }) => moving),
           { zone: effect.to },
+        );
+        break;
+      }
+      case 'playersPutFromHand': {
+        // CR 101.4: chosen in turn order, then every chosen card enters at the same time.
+        const playerId = effect.player === undefined ? null : ref(effect.player);
+        const chosen: { player: EnginePlayerState; card: EngineCardObject }[] = [];
+        for (const player of playersInApnapOrder(ctx)) {
+          if (
+            effect.player !== undefined
+              ? player.id !== playerId
+              : effect.scope === 'opponents' && player.id === controller.id
+          )
+            continue;
+          const eligible = handToBattlefieldCandidates(
+            ctx,
+            source,
+            player,
+            effect.filter,
+            undefined,
+          );
+          while (eligible.length > 0) {
+            const card = yield* chooseCard(ctx, {
+              player: player.id,
+              prompt: `${source.name}: you may put a card from your hand onto the battlefield`,
+              cards: eligible,
+              type: 'putFromHand',
+              verb: 'Put onto the battlefield',
+              decline:
+                effect.count === 'one'
+                  ? { type: 'decline', description: "Don't put a card", verb: 'Decline' }
+                  : { type: 'decline', description: 'Put no more cards', verb: 'Done' },
+            });
+            if (card === null) break;
+            chosen.push({ player, card });
+            eligible.splice(eligible.indexOf(card), 1);
+            if (effect.count === 'one') break;
+          }
+        }
+        for (const { player, card } of chosen)
+          emit(ctx, 'handToBattlefield', { player: player.id, name: card.name });
+        yield* moveObjects(
+          ctx,
+          chosen.map(({ card }) => card),
+          { zone: 'battlefield' },
         );
         break;
       }
@@ -13596,16 +13706,36 @@ function* executeAbilityEffects(
       }
       case 'returnCardFromGraveyardToHand': {
         const selectorSource = { cardId: source.cardId, controllerId: controller.id };
+        const eligible = controller.graveyard.filter((card) =>
+          selectMatches(cardZoneCandidate(ctx, card, controller.id), effect.filter, selectorSource),
+        );
+        if (effect.random === true) {
+          if (eligible.length === 0) break;
+          const card = eligible[ctx.rng.nextInt(eligible.length)] as EngineCardObject;
+          yield* moveObject(ctx, card, { zone: 'hand' });
+          break;
+        }
+        if (effect.upTo !== undefined) {
+          const returned: EngineCardObject[] = [];
+          while (returned.length < effect.upTo && returned.length < eligible.length) {
+            const card = yield* chooseCard(ctx, {
+              player: controller.id,
+              prompt: `${source.name}: return up to ${effect.upTo} cards from your graveyard to your hand`,
+              cards: eligible.filter((candidate) => !returned.includes(candidate)),
+              type: 'returnToHand',
+              verb: 'Return',
+              decline: { type: 'decline', description: 'Return no more cards', verb: 'Done' },
+            });
+            if (card === null) break;
+            returned.push(card);
+          }
+          yield* moveObjects(ctx, returned, { zone: 'hand' });
+          break;
+        }
         const chosen = yield* chooseCard(ctx, {
           player: controller.id,
           prompt: `${source.name}: return a card from your graveyard to your hand`,
-          cards: controller.graveyard.filter((card) =>
-            selectMatches(
-              cardZoneCandidate(ctx, card, controller.id),
-              effect.filter,
-              selectorSource,
-            ),
-          ),
+          cards: eligible,
           type: 'returnToHand',
           verb: 'Return',
           ...(effect.optional === true

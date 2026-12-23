@@ -1213,6 +1213,13 @@
       "reason": "superseded by the interpreter: gain-control-of-target and anaphoric 'it gains … until end of turn' sentences now parse"
     },
     {
+      "name": "End the Festivities",
+      "oracleId": "09618da4-6e2d-4047-96d7-0576c0754e7d",
+      "patchSha256": "8247568cdad8eeabf5391181c5114b6aad6d4f207b5fe1dc8812e0c3623de33d",
+      "batch": "chunk-002",
+      "reason": "The card grammar now reads this card's text (coverage batch 61)."
+    },
+    {
       "name": "Enslaved Dwarf",
       "oracleId": "ff052137-2ffd-4399-8fdd-906f8e2041f8",
       "patchSha256": "6707baa810539bcc9b8daed0b5c93f4e1c86d2140eca91df10eebcd7773b5e25",
@@ -1759,6 +1766,13 @@
       "reason": "The grammar reads the whole card since batch 60."
     },
     {
+      "name": "Hearthhull, the Worldseed",
+      "oracleId": "8d6f82d9-5c5b-4c41-8857-c0936f2d894c",
+      "patchSha256": "09cea8ffab1e63cfef0fe3b356e99a2f9b18524ff63bd9abfd9eb5136d66d068",
+      "batch": "chunk-010",
+      "reason": "The card grammar now reads this card's text (coverage batch 61)."
+    },
+    {
       "name": "Heliod's Pilgrim",
       "oracleId": "0fe01c7d-f435-44c1-82f1-0ec2c47d4704",
       "patchSha256": "f799c3afc405ddf900c118e8379360fdba09f84f453656d05637deeb573dfc32",
@@ -1960,6 +1974,13 @@
       "patchSha256": "c88faa497e02b488cfbf4ec30c8c7fe97cd58b5195f75ea73bd714aa5d0e5e91",
       "batch": "chunk-014",
       "reason": "The interpreter now reads the conditional static line (As long as <condition>, <static>)."
+    },
+    {
+      "name": "Icefeather Aven",
+      "oracleId": "9fb901db-1ff7-4a8d-8233-fe7e3dee7fd1",
+      "patchSha256": "22b0e853adbe5a569bb14ac8a6eb018fefb25a00ee11692eab8cb4fc7315f61b",
+      "batch": "chunk-016",
+      "reason": "The card grammar now reads this card's text (coverage batch 61)."
     },
     {
       "name": "Idolized",
@@ -2212,6 +2233,13 @@
       "patchSha256": "e7672e3da794c5cb4bc6cbc22756692ffe1ffa909f196e422e1069c63261b258",
       "batch": "chunk-012",
       "reason": "The grammar now reads this line itself (changeCharacteristics and the shared characteristic grammar)."
+    },
+    {
+      "name": "Kyoshi Battle Fan",
+      "oracleId": "849e54f9-7662-4186-859c-e4f52afbccac",
+      "patchSha256": "e7995d27608658edb98266d315f7f68bf0dbfa71b5bf3defc78fc9940d7a19d2",
+      "batch": "chunk-015",
+      "reason": "The card grammar now reads this card's text (coverage batch 61)."
     },
     {
       "name": "Lavabelly Sliver",
@@ -2772,6 +2800,13 @@
       "patchSha256": "5b8aa0ffa08ec0694bcd43bd94a70b80695cbc10edbc74b99b8e73dce9d94dd7",
       "batch": "chunk-009",
       "reason": "PR #89's grammar now parses the claimed line; the interpreter's reading was checked equivalent to the patch (filter factoring and redundant scope only)"
+    },
+    {
+      "name": "Overwhelming Stampede",
+      "oracleId": "e1e96802-fd0c-41f1-aa21-3287d75a0e88",
+      "patchSha256": "5e11ddab8930d36ea771e8c5be927591ea9614fb6ea6bc3e95dce9d7dce509a4",
+      "batch": "chunk-001",
+      "reason": "The card grammar now reads this card's text (coverage batch 61)."
     },
     {
       "name": "Pack Rat",
@@ -3754,6 +3789,13 @@
       "reason": "The shared grammar reads this line now."
     },
     {
+      "name": "Sword of Truth and Justice",
+      "oracleId": "7a8baaf9-e21f-41a0-9f15-80764f6e5e68",
+      "patchSha256": "eaac95f933f2abe111811c4647b790a29c0db8713ddffbe26d74f893ffa36f10",
+      "batch": "chunk-002",
+      "reason": "The card grammar now reads this card's text (coverage batch 61)."
+    },
+    {
       "name": "Sword of War and Peace",
       "oracleId": "b10ad415-0aae-4d70-82e6-a4055a40cbe4",
       "patchSha256": "841fc45f7dcdacff45521e1bc82b6849bdf4ffbb57badbf32d819a124a38fa4c",
@@ -3787,6 +3829,13 @@
       "patchSha256": "ca23418de0b835095c7fd000946b3c93d95988cbedcd7d45f4aa1663a84859b9",
       "batch": "chunk-015",
       "reason": "The rules-text grammar reads this line now (batch 49)."
+    },
+    {
+      "name": "Tectonic Hazard",
+      "oracleId": "9097243a-39fa-4e18-8316-c0e57699c783",
+      "patchSha256": "c61204a4635634cde140ddae857742d9852a6467caba8c950c947a7bd71604f8",
+      "batch": "chunk-003",
+      "reason": "The card grammar now reads this card's text (coverage batch 61)."
     },
     {
       "name": "Tempered in Solitude",
@@ -4053,6 +4102,13 @@
       "patchSha256": "951b2417b72af0428faba30545e33040b73346ae922380519b420f281706bfb7",
       "batch": "chunk-002",
       "reason": "PR #89's grammar now parses the claimed line; the interpreter's reading was checked equivalent to the patch (filter factoring and redundant scope only)"
+    },
+    {
+      "name": "Urban Evolution",
+      "oracleId": "c715e525-fc3a-4cab-94a0-04e0a22a5013",
+      "patchSha256": "4270b9722bb586b75281fa0e8af6ec0d0e1afecf85ffbebb55fa7c71c6af112a",
+      "batch": "chunk-003",
+      "reason": "The card grammar now reads this card's text (coverage batch 61)."
     },
     {
       "name": "Urza's Tower",

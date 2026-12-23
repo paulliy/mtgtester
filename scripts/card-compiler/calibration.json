@@ -138,50 +138,6 @@
       }
     },
     {
-      "id": "charmbreaker-devils",
-      "name": "Charmbreaker Devils",
-      "expected": "different",
-      "origin": "trial 01 audit: the random graveyard card is made a target; the real card does not target",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "upkeep",
-              "player": "you"
-            },
-            "optional": false,
-            "targets": [
-              {
-                "kind": "cardInGraveyard",
-                "filter": {
-                  "kind": "anyOf",
-                  "of": [
-                    {
-                      "kind": "type",
-                      "value": "Instant"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Sorcery"
-                    }
-                  ]
-                },
-                "random": true
-              }
-            ],
-            "effects": [
-              {
-                "op": "graveyardToHand",
-                "target": 0
-              }
-            ],
-            "description": "At the beginning of your upkeep, return an instant or sorcery card at random from your graveyard to your hand."
-          }
-        ]
-      }
-    },
-    {
       "id": "descend-upon-the-sinful",
       "name": "Descend upon the Sinful",
       "expected": "same",
@@ -284,126 +240,6 @@
           ],
           "description": "Delirium — Create a 4/4 white Angel creature token with flying if there are four or more card types among cards in your graveyard."
         }
-      }
-    },
-    {
-      "id": "goblin-chainwhirler",
-      "name": "Goblin Chainwhirler",
-      "expected": "same",
-      "origin": "trial 01 audit: correct",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "enters",
-              "subject": {
-                "kind": "self"
-              }
-            },
-            "optional": false,
-            "targets": [],
-            "effects": [
-              {
-                "op": "eachOpponentDamage",
-                "amount": {
-                  "kind": "const",
-                  "n": 1
-                }
-              },
-              {
-                "op": "damageEach",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "controller",
-                      "who": "opponents"
-                    },
-                    {
-                      "kind": "anyOf",
-                      "of": [
-                        {
-                          "kind": "type",
-                          "value": "Creature"
-                        },
-                        {
-                          "kind": "type",
-                          "value": "Planeswalker"
-                        }
-                      ]
-                    }
-                  ]
-                },
-                "amount": {
-                  "kind": "const",
-                  "n": 1
-                }
-              }
-            ],
-            "description": "When this creature enters, it deals 1 damage to each opponent and each creature and planeswalker they control."
-          }
-        ]
-      }
-    },
-    {
-      "id": "goblin-chainwhirler~flip-optional-to-true",
-      "name": "Goblin Chainwhirler",
-      "expected": "different",
-      "origin": "broken variant of the trial 01 audit's correct patch: triggers[0]: flip optional to true",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "enters",
-              "subject": {
-                "kind": "self"
-              }
-            },
-            "optional": true,
-            "targets": [],
-            "effects": [
-              {
-                "op": "eachOpponentDamage",
-                "amount": {
-                  "kind": "const",
-                  "n": 1
-                }
-              },
-              {
-                "op": "damageEach",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "controller",
-                      "who": "opponents"
-                    },
-                    {
-                      "kind": "anyOf",
-                      "of": [
-                        {
-                          "kind": "type",
-                          "value": "Creature"
-                        },
-                        {
-                          "kind": "type",
-                          "value": "Planeswalker"
-                        }
-                      ]
-                    }
-                  ]
-                },
-                "amount": {
-                  "kind": "const",
-                  "n": 1
-                }
-              }
-            ],
-            "description": "When this creature enters, it deals 1 damage to each opponent and each creature and planeswalker they control."
-          }
-        ]
       }
     },
     {
@@ -620,321 +456,6 @@
               }
             ],
             "description": "Whenever this creature attacks, put a +1/+1 counter on target creature you control. Then this creature deals X damage to each opponent, where X is the number of modified creatures you control other than this creature."
-          }
-        ]
-      }
-    },
-    {
-      "id": "treeguard-duo",
-      "name": "Treeguard Duo",
-      "expected": "same",
-      "origin": "trial 01 audit: correct",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "enters",
-              "subject": {
-                "kind": "self"
-              }
-            },
-            "optional": false,
-            "targets": [
-              {
-                "kind": "creature",
-                "controller": "you"
-              }
-            ],
-            "effects": [
-              {
-                "op": "grantKeywordUntilEot",
-                "target": 0,
-                "keyword": "vigilance"
-              },
-              {
-                "op": "pumpUntilEot",
-                "target": 0,
-                "power": {
-                  "kind": "countPermanents",
-                  "selector": {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "controller",
-                        "who": "you"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Creature"
-                      }
-                    ]
-                  },
-                  "scope": "you"
-                },
-                "toughness": {
-                  "kind": "countPermanents",
-                  "selector": {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "controller",
-                        "who": "you"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Creature"
-                      }
-                    ]
-                  },
-                  "scope": "you"
-                }
-              }
-            ],
-            "description": "When this creature enters, until end of turn, target creature you control gains vigilance and gets +X/+X, where X is the number of creatures you control."
-          }
-        ]
-      }
-    },
-    {
-      "id": "treeguard-duo~drop-effect-n",
-      "name": "Treeguard Duo",
-      "expected": "different",
-      "origin": "broken variant of the trial 01 audit's correct patch: triggers[0]: drop effect 0",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "enters",
-              "subject": {
-                "kind": "self"
-              }
-            },
-            "optional": false,
-            "targets": [
-              {
-                "kind": "creature",
-                "controller": "you"
-              }
-            ],
-            "effects": [
-              {
-                "op": "pumpUntilEot",
-                "target": 0,
-                "power": {
-                  "kind": "countPermanents",
-                  "selector": {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "controller",
-                        "who": "you"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Creature"
-                      }
-                    ]
-                  },
-                  "scope": "you"
-                },
-                "toughness": {
-                  "kind": "countPermanents",
-                  "selector": {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "controller",
-                        "who": "you"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Creature"
-                      }
-                    ]
-                  },
-                  "scope": "you"
-                }
-              }
-            ],
-            "description": "When this creature enters, until end of turn, target creature you control gains vigilance and gets +X/+X, where X is the number of creatures you control."
-          }
-        ]
-      }
-    },
-    {
-      "id": "scale-the-heights",
-      "name": "Scale the Heights",
-      "expected": "same",
-      "origin": "trial 02 audit: correct",
-      "def": {
-        "spellAbility": {
-          "kind": "spell",
-          "targets": [
-            {
-              "kind": "creature",
-              "count": {
-                "min": 0,
-                "max": 1
-              }
-            }
-          ],
-          "effects": [
-            {
-              "op": "putCountersEachChosen",
-              "targetSlot": 0,
-              "counter": "+1/+1",
-              "count": 1
-            },
-            {
-              "op": "gainLife",
-              "amount": {
-                "kind": "const",
-                "n": 2
-              }
-            },
-            {
-              "op": "additionalLandPlaysThisTurn",
-              "count": {
-                "kind": "const",
-                "n": 1
-              }
-            },
-            {
-              "op": "draw",
-              "count": {
-                "kind": "const",
-                "n": 1
-              }
-            }
-          ],
-          "description": "Put a +1/+1 counter on up to one target creature. You gain 2 life. You may play an additional land this turn. Draw a card."
-        }
-      }
-    },
-    {
-      "id": "scale-the-heights~const-n-n",
-      "name": "Scale the Heights",
-      "expected": "different",
-      "origin": "broken variant of the trial 02 audit's correct patch: spellAbility.effects[1].amount: const 2 - 1",
-      "def": {
-        "spellAbility": {
-          "kind": "spell",
-          "targets": [
-            {
-              "kind": "creature",
-              "count": {
-                "min": 0,
-                "max": 1
-              }
-            }
-          ],
-          "effects": [
-            {
-              "op": "putCountersEachChosen",
-              "targetSlot": 0,
-              "counter": "+1/+1",
-              "count": 1
-            },
-            {
-              "op": "gainLife",
-              "amount": {
-                "kind": "const",
-                "n": 1
-              }
-            },
-            {
-              "op": "additionalLandPlaysThisTurn",
-              "count": {
-                "kind": "const",
-                "n": 1
-              }
-            },
-            {
-              "op": "draw",
-              "count": {
-                "kind": "const",
-                "n": 1
-              }
-            }
-          ],
-          "description": "Put a +1/+1 counter on up to one target creature. You gain 2 life. You may play an additional land this turn. Draw a card."
-        }
-      }
-    },
-    {
-      "id": "guardian-of-faith",
-      "name": "Guardian of Faith",
-      "expected": "same",
-      "origin": "trial 02 audit: correct",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "enters",
-              "subject": {
-                "kind": "self"
-              }
-            },
-            "optional": false,
-            "targets": [
-              {
-                "kind": "creature",
-                "controller": "you",
-                "filter": {
-                  "kind": "other"
-                },
-                "count": {
-                  "min": 0,
-                  "max": 1000
-                }
-              }
-            ],
-            "effects": [
-              {
-                "op": "phaseOutEachChosen",
-                "targetSlot": 0
-              }
-            ],
-            "description": "When this creature enters, any number of other target creatures you control phase out."
-          }
-        ]
-      }
-    },
-    {
-      "id": "guardian-of-faith~widen-target-n-to-its-kind-drop-filter-controller-",
-      "name": "Guardian of Faith",
-      "expected": "different",
-      "origin": "broken variant of the trial 02 audit's correct patch: triggers[0]: widen target 0 to its kind (drop filter, controller)",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "enters",
-              "subject": {
-                "kind": "self"
-              }
-            },
-            "optional": false,
-            "targets": [
-              {
-                "kind": "creature",
-                "count": {
-                  "min": 0,
-                  "max": 1000
-                }
-              }
-            ],
-            "effects": [
-              {
-                "op": "phaseOutEachChosen",
-                "targetSlot": 0
-              }
-            ],
-            "description": "When this creature enters, any number of other target creatures you control phase out."
           }
         ]
       }
@@ -1329,7 +850,7 @@
       "id": "curse-of-opulence~const-n-n",
       "name": "Curse of Opulence",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0].effects[0].count: const 1 + 1",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0].effects[0].count: const 1 - 1",
       "def": {
         "triggers": [
           {
@@ -1366,7 +887,7 @@
                 },
                 "count": {
                   "kind": "const",
-                  "n": 2
+                  "n": 0
                 }
               },
               {
@@ -1830,10 +1351,10 @@
       }
     },
     {
-      "id": "reyav-master-smith~widen-trigger-subject-drop-condition-n-",
+      "id": "reyav-master-smith~flip-optional-to-true",
       "name": "Reyav, Master Smith",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: widen trigger subject (drop condition 0)",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: flip optional to true",
       "def": {
         "triggers": [
           {
@@ -1845,6 +1366,10 @@
                 "selector": {
                   "kind": "allOf",
                   "of": [
+                    {
+                      "kind": "controller",
+                      "who": "you"
+                    },
                     {
                       "kind": "type",
                       "value": "Creature"
@@ -1864,7 +1389,7 @@
                 }
               }
             },
-            "optional": false,
+            "optional": true,
             "targets": [],
             "effects": [
               {
@@ -2065,7 +1590,7 @@
       "id": "mary-read-and-anne-bonny~const-n-n",
       "name": "Mary Read and Anne Bonny",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0].effects[0].count: const 1 - 1",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0].effects[0].count: const 1 + 1",
       "def": {
         "triggers": [
           {
@@ -2119,7 +1644,7 @@
                 },
                 "count": {
                   "kind": "const",
-                  "n": 0
+                  "n": 2
                 },
                 "tapped": true
               }
@@ -2653,10 +2178,10 @@
       }
     },
     {
-      "id": "termination-facilitator~flip-optional-to-true",
+      "id": "termination-facilitator~widen-trigger-subject-drop-condition-n-",
       "name": "Termination Facilitator",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: flip optional to true",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: widen trigger subject (drop condition 0)",
       "def": {
         "triggers": [
           {
@@ -2668,10 +2193,6 @@
                 "selector": {
                   "kind": "allOf",
                   "of": [
-                    {
-                      "kind": "controller",
-                      "who": "opponents"
-                    },
                     {
                       "kind": "anyOf",
                       "of": [
@@ -2693,7 +2214,7 @@
                 }
               }
             },
-            "optional": true,
+            "optional": false,
             "targets": [],
             "effects": [
               {
@@ -2908,6 +2429,1214 @@
               }
             ],
             "description": "At the beginning of your upkeep, create a colorless artifact token named Land Mine with \"{R}, Sacrifice this token: This token deals 2 damage to target attacking creature without flying.\" Then flip a coin. If you lose the flip, this creature deals 2 damage to itself."
+          }
+        ]
+      }
+    },
+    {
+      "id": "eumidian-hatchery",
+      "name": "Eumidian Hatchery",
+      "expected": "same",
+      "origin": "pilot chunk audit: correct",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "leavesBattlefield",
+              "subject": {
+                "kind": "self"
+              },
+              "leavesTo": ["graveyard"]
+            },
+            "optional": false,
+            "targets": [],
+            "effects": [
+              {
+                "op": "createToken",
+                "spec": {
+                  "name": "Insect",
+                  "typeLine": "Token Creature — Insect",
+                  "types": ["Creature"],
+                  "subtypes": ["Insect"],
+                  "colors": ["B"],
+                  "power": 1,
+                  "toughness": 1,
+                  "keywords": ["flying"]
+                },
+                "count": {
+                  "kind": "countersOnSelf",
+                  "counter": "hatchling"
+                }
+              }
+            ],
+            "description": "When this land is put into a graveyard from the battlefield, for each hatchling counter on it, create a 1/1 black Insect creature token with flying."
+          }
+        ]
+      }
+    },
+    {
+      "id": "eumidian-hatchery~drop-effect-n",
+      "name": "Eumidian Hatchery",
+      "expected": "different",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: drop effect 0",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "leavesBattlefield",
+              "subject": {
+                "kind": "self"
+              },
+              "leavesTo": ["graveyard"]
+            },
+            "optional": false,
+            "targets": [],
+            "effects": [],
+            "description": "When this land is put into a graveyard from the battlefield, for each hatchling counter on it, create a 1/1 black Insect creature token with flying."
+          }
+        ]
+      }
+    },
+    {
+      "id": "vincent-vengeful-atoner",
+      "name": "Vincent, Vengeful Atoner",
+      "expected": "same",
+      "origin": "pilot chunk audit: correct",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "dealsCombatDamageToPlayer",
+              "subject": {
+                "kind": "self"
+              },
+              "condition": {
+                "kind": "compareValues",
+                "left": {
+                  "kind": "powerOfSource"
+                },
+                "cmp": ">=",
+                "right": {
+                  "kind": "const",
+                  "n": 7
+                }
+              }
+            },
+            "optional": false,
+            "targets": [],
+            "effects": [
+              {
+                "op": "damageEachOtherOpponent",
+                "amount": {
+                  "kind": "damageDealt"
+                }
+              }
+            ],
+            "description": "Chaos — Whenever Vincent deals combat damage to an opponent, it deals that much damage to each other opponent if Vincent's power is 7 or greater."
+          }
+        ]
+      }
+    },
+    {
+      "id": "vincent-vengeful-atoner~const-n-n",
+      "name": "Vincent, Vengeful Atoner",
+      "expected": "different",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0].trigger.condition.right: const 7 - 1",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "dealsCombatDamageToPlayer",
+              "subject": {
+                "kind": "self"
+              },
+              "condition": {
+                "kind": "compareValues",
+                "left": {
+                  "kind": "powerOfSource"
+                },
+                "cmp": ">=",
+                "right": {
+                  "kind": "const",
+                  "n": 6
+                }
+              }
+            },
+            "optional": false,
+            "targets": [],
+            "effects": [
+              {
+                "op": "damageEachOtherOpponent",
+                "amount": {
+                  "kind": "damageDealt"
+                }
+              }
+            ],
+            "description": "Chaos — Whenever Vincent deals combat damage to an opponent, it deals that much damage to each other opponent if Vincent's power is 7 or greater."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stormsurge-kraken",
+      "name": "Stormsurge Kraken",
+      "expected": "same",
+      "origin": "pilot chunk audit: correct",
+      "def": {
+        "staticEffects": [
+          {
+            "affects": {
+              "kind": "self"
+            },
+            "op": {
+              "layer": 7,
+              "sublayer": "d",
+              "power": 2,
+              "toughness": 2
+            },
+            "condition": {
+              "kind": "controlsYourCommander"
+            }
+          },
+          {
+            "affects": {
+              "kind": "self"
+            },
+            "op": {
+              "layer": 6,
+              "addTrigger": {
+                "kind": "triggered",
+                "trigger": {
+                  "when": "becomesBlocked",
+                  "subject": {
+                    "kind": "self"
+                  }
+                },
+                "optional": true,
+                "targets": [],
+                "effects": [
+                  {
+                    "op": "draw",
+                    "count": {
+                      "kind": "const",
+                      "n": 2
+                    }
+                  }
+                ],
+                "description": "Whenever this creature becomes blocked, you may draw two cards."
+              }
+            },
+            "condition": {
+              "kind": "controlsYourCommander"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "stormsurge-kraken~flip-optional-to-false",
+      "name": "Stormsurge Kraken",
+      "expected": "different",
+      "origin": "broken variant of the pilot chunk audit's correct patch: staticEffects[1].op.addTrigger: flip optional to false",
+      "def": {
+        "staticEffects": [
+          {
+            "affects": {
+              "kind": "self"
+            },
+            "op": {
+              "layer": 7,
+              "sublayer": "d",
+              "power": 2,
+              "toughness": 2
+            },
+            "condition": {
+              "kind": "controlsYourCommander"
+            }
+          },
+          {
+            "affects": {
+              "kind": "self"
+            },
+            "op": {
+              "layer": 6,
+              "addTrigger": {
+                "kind": "triggered",
+                "trigger": {
+                  "when": "becomesBlocked",
+                  "subject": {
+                    "kind": "self"
+                  }
+                },
+                "targets": [],
+                "effects": [
+                  {
+                    "op": "draw",
+                    "count": {
+                      "kind": "const",
+                      "n": 2
+                    }
+                  }
+                ],
+                "description": "Whenever this creature becomes blocked, you may draw two cards."
+              }
+            },
+            "condition": {
+              "kind": "controlsYourCommander"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "haldir-l-rien-lieutenant",
+      "name": "Haldir, Lórien Lieutenant",
+      "expected": "same",
+      "origin": "pilot chunk audit: correct",
+      "def": {
+        "activatedAbilities": [
+          {
+            "costs": [
+              {
+                "kind": "mana",
+                "cost": {
+                  "generic": 5,
+                  "colored": {
+                    "W": 0,
+                    "U": 0,
+                    "B": 0,
+                    "R": 0,
+                    "G": 1
+                  },
+                  "colorless": 0
+                }
+              }
+            ],
+            "timing": "any",
+            "ability": {
+              "kind": "activated",
+              "targets": [],
+              "effects": [
+                {
+                  "op": "grantKeywordEachUntilEot",
+                  "selector": {
+                    "kind": "allOf",
+                    "of": [
+                      {
+                        "kind": "other"
+                      },
+                      {
+                        "kind": "controller",
+                        "who": "you"
+                      },
+                      {
+                        "kind": "subtype",
+                        "value": "Elf"
+                      }
+                    ]
+                  },
+                  "keyword": "vigilance"
+                },
+                {
+                  "op": "pumpEachUntilEot",
+                  "selector": {
+                    "kind": "allOf",
+                    "of": [
+                      {
+                        "kind": "other"
+                      },
+                      {
+                        "kind": "controller",
+                        "who": "you"
+                      },
+                      {
+                        "kind": "subtype",
+                        "value": "Elf"
+                      }
+                    ]
+                  },
+                  "power": {
+                    "kind": "countersOnSelf",
+                    "counter": "+1/+1"
+                  },
+                  "toughness": {
+                    "kind": "countersOnSelf",
+                    "counter": "+1/+1"
+                  }
+                }
+              ],
+              "description": "{5}{G}: Until end of turn, other Elves you control gain vigilance and get +1/+1 for each +1/+1 counter on Haldir."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "haldir-l-rien-lieutenant~drop-effect-n",
+      "name": "Haldir, Lórien Lieutenant",
+      "expected": "different",
+      "origin": "broken variant of the pilot chunk audit's correct patch: activatedAbilities[0].ability: drop effect 0",
+      "def": {
+        "activatedAbilities": [
+          {
+            "costs": [
+              {
+                "kind": "mana",
+                "cost": {
+                  "generic": 5,
+                  "colored": {
+                    "W": 0,
+                    "U": 0,
+                    "B": 0,
+                    "R": 0,
+                    "G": 1
+                  },
+                  "colorless": 0
+                }
+              }
+            ],
+            "timing": "any",
+            "ability": {
+              "kind": "activated",
+              "targets": [],
+              "effects": [
+                {
+                  "op": "pumpEachUntilEot",
+                  "selector": {
+                    "kind": "allOf",
+                    "of": [
+                      {
+                        "kind": "other"
+                      },
+                      {
+                        "kind": "controller",
+                        "who": "you"
+                      },
+                      {
+                        "kind": "subtype",
+                        "value": "Elf"
+                      }
+                    ]
+                  },
+                  "power": {
+                    "kind": "countersOnSelf",
+                    "counter": "+1/+1"
+                  },
+                  "toughness": {
+                    "kind": "countersOnSelf",
+                    "counter": "+1/+1"
+                  }
+                }
+              ],
+              "description": "{5}{G}: Until end of turn, other Elves you control gain vigilance and get +1/+1 for each +1/+1 counter on Haldir."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "bello-bard-of-the-brambles",
+      "name": "Bello, Bard of the Brambles",
+      "expected": "same",
+      "origin": "pilot chunk audit: correct",
+      "def": {
+        "staticEffects": [
+          {
+            "affects": {
+              "kind": "allOf",
+              "of": [
+                {
+                  "kind": "controller",
+                  "who": "you"
+                },
+                {
+                  "kind": "anyOf",
+                  "of": [
+                    {
+                      "kind": "allOf",
+                      "of": [
+                        {
+                          "kind": "type",
+                          "value": "Artifact"
+                        },
+                        {
+                          "kind": "not",
+                          "of": {
+                            "kind": "subtype",
+                            "value": "Equipment"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "allOf",
+                      "of": [
+                        {
+                          "kind": "type",
+                          "value": "Enchantment"
+                        },
+                        {
+                          "kind": "not",
+                          "of": {
+                            "kind": "subtype",
+                            "value": "Aura"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "manaValueAtLeast",
+                  "n": 4
+                }
+              ]
+            },
+            "op": {
+              "layer": 4,
+              "addTypes": ["Creature"],
+              "addSubtypes": ["Elemental"]
+            },
+            "condition": {
+              "kind": "yourTurn"
+            }
+          },
+          {
+            "affects": {
+              "kind": "allOf",
+              "of": [
+                {
+                  "kind": "controller",
+                  "who": "you"
+                },
+                {
+                  "kind": "anyOf",
+                  "of": [
+                    {
+                      "kind": "allOf",
+                      "of": [
+                        {
+                          "kind": "type",
+                          "value": "Artifact"
+                        },
+                        {
+                          "kind": "not",
+                          "of": {
+                            "kind": "subtype",
+                            "value": "Equipment"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "allOf",
+                      "of": [
+                        {
+                          "kind": "type",
+                          "value": "Enchantment"
+                        },
+                        {
+                          "kind": "not",
+                          "of": {
+                            "kind": "subtype",
+                            "value": "Aura"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "manaValueAtLeast",
+                  "n": 4
+                }
+              ]
+            },
+            "op": {
+              "layer": 7,
+              "sublayer": "b",
+              "power": {
+                "kind": "const",
+                "n": 4
+              },
+              "toughness": {
+                "kind": "const",
+                "n": 4
+              }
+            },
+            "condition": {
+              "kind": "yourTurn"
+            }
+          },
+          {
+            "affects": {
+              "kind": "allOf",
+              "of": [
+                {
+                  "kind": "controller",
+                  "who": "you"
+                },
+                {
+                  "kind": "anyOf",
+                  "of": [
+                    {
+                      "kind": "allOf",
+                      "of": [
+                        {
+                          "kind": "type",
+                          "value": "Artifact"
+                        },
+                        {
+                          "kind": "not",
+                          "of": {
+                            "kind": "subtype",
+                            "value": "Equipment"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "allOf",
+                      "of": [
+                        {
+                          "kind": "type",
+                          "value": "Enchantment"
+                        },
+                        {
+                          "kind": "not",
+                          "of": {
+                            "kind": "subtype",
+                            "value": "Aura"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "manaValueAtLeast",
+                  "n": 4
+                }
+              ]
+            },
+            "op": {
+              "layer": 6,
+              "addKeyword": "indestructible"
+            },
+            "condition": {
+              "kind": "yourTurn"
+            }
+          },
+          {
+            "affects": {
+              "kind": "allOf",
+              "of": [
+                {
+                  "kind": "controller",
+                  "who": "you"
+                },
+                {
+                  "kind": "anyOf",
+                  "of": [
+                    {
+                      "kind": "allOf",
+                      "of": [
+                        {
+                          "kind": "type",
+                          "value": "Artifact"
+                        },
+                        {
+                          "kind": "not",
+                          "of": {
+                            "kind": "subtype",
+                            "value": "Equipment"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "allOf",
+                      "of": [
+                        {
+                          "kind": "type",
+                          "value": "Enchantment"
+                        },
+                        {
+                          "kind": "not",
+                          "of": {
+                            "kind": "subtype",
+                            "value": "Aura"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "manaValueAtLeast",
+                  "n": 4
+                }
+              ]
+            },
+            "op": {
+              "layer": 6,
+              "addKeyword": "haste"
+            },
+            "condition": {
+              "kind": "yourTurn"
+            }
+          },
+          {
+            "affects": {
+              "kind": "allOf",
+              "of": [
+                {
+                  "kind": "controller",
+                  "who": "you"
+                },
+                {
+                  "kind": "anyOf",
+                  "of": [
+                    {
+                      "kind": "allOf",
+                      "of": [
+                        {
+                          "kind": "type",
+                          "value": "Artifact"
+                        },
+                        {
+                          "kind": "not",
+                          "of": {
+                            "kind": "subtype",
+                            "value": "Equipment"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "allOf",
+                      "of": [
+                        {
+                          "kind": "type",
+                          "value": "Enchantment"
+                        },
+                        {
+                          "kind": "not",
+                          "of": {
+                            "kind": "subtype",
+                            "value": "Aura"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "manaValueAtLeast",
+                  "n": 4
+                }
+              ]
+            },
+            "op": {
+              "layer": 6,
+              "addTrigger": {
+                "kind": "triggered",
+                "trigger": {
+                  "when": "dealsCombatDamageToPlayer",
+                  "subject": {
+                    "kind": "self"
+                  }
+                },
+                "optional": false,
+                "targets": [],
+                "effects": [
+                  {
+                    "op": "draw",
+                    "count": {
+                      "kind": "const",
+                      "n": 1
+                    }
+                  }
+                ],
+                "description": "Whenever this creature deals combat damage to a player, draw a card."
+              }
+            },
+            "condition": {
+              "kind": "yourTurn"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "bello-bard-of-the-brambles~const-n-n",
+      "name": "Bello, Bard of the Brambles",
+      "expected": "different",
+      "origin": "broken variant of the pilot chunk audit's correct patch: staticEffects[1].op.power: const 4 + 1",
+      "def": {
+        "staticEffects": [
+          {
+            "affects": {
+              "kind": "allOf",
+              "of": [
+                {
+                  "kind": "controller",
+                  "who": "you"
+                },
+                {
+                  "kind": "anyOf",
+                  "of": [
+                    {
+                      "kind": "allOf",
+                      "of": [
+                        {
+                          "kind": "type",
+                          "value": "Artifact"
+                        },
+                        {
+                          "kind": "not",
+                          "of": {
+                            "kind": "subtype",
+                            "value": "Equipment"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "allOf",
+                      "of": [
+                        {
+                          "kind": "type",
+                          "value": "Enchantment"
+                        },
+                        {
+                          "kind": "not",
+                          "of": {
+                            "kind": "subtype",
+                            "value": "Aura"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "manaValueAtLeast",
+                  "n": 4
+                }
+              ]
+            },
+            "op": {
+              "layer": 4,
+              "addTypes": ["Creature"],
+              "addSubtypes": ["Elemental"]
+            },
+            "condition": {
+              "kind": "yourTurn"
+            }
+          },
+          {
+            "affects": {
+              "kind": "allOf",
+              "of": [
+                {
+                  "kind": "controller",
+                  "who": "you"
+                },
+                {
+                  "kind": "anyOf",
+                  "of": [
+                    {
+                      "kind": "allOf",
+                      "of": [
+                        {
+                          "kind": "type",
+                          "value": "Artifact"
+                        },
+                        {
+                          "kind": "not",
+                          "of": {
+                            "kind": "subtype",
+                            "value": "Equipment"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "allOf",
+                      "of": [
+                        {
+                          "kind": "type",
+                          "value": "Enchantment"
+                        },
+                        {
+                          "kind": "not",
+                          "of": {
+                            "kind": "subtype",
+                            "value": "Aura"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "manaValueAtLeast",
+                  "n": 4
+                }
+              ]
+            },
+            "op": {
+              "layer": 7,
+              "sublayer": "b",
+              "power": {
+                "kind": "const",
+                "n": 5
+              },
+              "toughness": {
+                "kind": "const",
+                "n": 4
+              }
+            },
+            "condition": {
+              "kind": "yourTurn"
+            }
+          },
+          {
+            "affects": {
+              "kind": "allOf",
+              "of": [
+                {
+                  "kind": "controller",
+                  "who": "you"
+                },
+                {
+                  "kind": "anyOf",
+                  "of": [
+                    {
+                      "kind": "allOf",
+                      "of": [
+                        {
+                          "kind": "type",
+                          "value": "Artifact"
+                        },
+                        {
+                          "kind": "not",
+                          "of": {
+                            "kind": "subtype",
+                            "value": "Equipment"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "allOf",
+                      "of": [
+                        {
+                          "kind": "type",
+                          "value": "Enchantment"
+                        },
+                        {
+                          "kind": "not",
+                          "of": {
+                            "kind": "subtype",
+                            "value": "Aura"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "manaValueAtLeast",
+                  "n": 4
+                }
+              ]
+            },
+            "op": {
+              "layer": 6,
+              "addKeyword": "indestructible"
+            },
+            "condition": {
+              "kind": "yourTurn"
+            }
+          },
+          {
+            "affects": {
+              "kind": "allOf",
+              "of": [
+                {
+                  "kind": "controller",
+                  "who": "you"
+                },
+                {
+                  "kind": "anyOf",
+                  "of": [
+                    {
+                      "kind": "allOf",
+                      "of": [
+                        {
+                          "kind": "type",
+                          "value": "Artifact"
+                        },
+                        {
+                          "kind": "not",
+                          "of": {
+                            "kind": "subtype",
+                            "value": "Equipment"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "allOf",
+                      "of": [
+                        {
+                          "kind": "type",
+                          "value": "Enchantment"
+                        },
+                        {
+                          "kind": "not",
+                          "of": {
+                            "kind": "subtype",
+                            "value": "Aura"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "manaValueAtLeast",
+                  "n": 4
+                }
+              ]
+            },
+            "op": {
+              "layer": 6,
+              "addKeyword": "haste"
+            },
+            "condition": {
+              "kind": "yourTurn"
+            }
+          },
+          {
+            "affects": {
+              "kind": "allOf",
+              "of": [
+                {
+                  "kind": "controller",
+                  "who": "you"
+                },
+                {
+                  "kind": "anyOf",
+                  "of": [
+                    {
+                      "kind": "allOf",
+                      "of": [
+                        {
+                          "kind": "type",
+                          "value": "Artifact"
+                        },
+                        {
+                          "kind": "not",
+                          "of": {
+                            "kind": "subtype",
+                            "value": "Equipment"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "allOf",
+                      "of": [
+                        {
+                          "kind": "type",
+                          "value": "Enchantment"
+                        },
+                        {
+                          "kind": "not",
+                          "of": {
+                            "kind": "subtype",
+                            "value": "Aura"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "manaValueAtLeast",
+                  "n": 4
+                }
+              ]
+            },
+            "op": {
+              "layer": 6,
+              "addTrigger": {
+                "kind": "triggered",
+                "trigger": {
+                  "when": "dealsCombatDamageToPlayer",
+                  "subject": {
+                    "kind": "self"
+                  }
+                },
+                "optional": false,
+                "targets": [],
+                "effects": [
+                  {
+                    "op": "draw",
+                    "count": {
+                      "kind": "const",
+                      "n": 1
+                    }
+                  }
+                ],
+                "description": "Whenever this creature deals combat damage to a player, draw a card."
+              }
+            },
+            "condition": {
+              "kind": "yourTurn"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "popular-entertainer",
+      "name": "Popular Entertainer",
+      "expected": "same",
+      "origin": "pilot chunk audit: correct",
+      "def": {
+        "staticEffects": [
+          {
+            "affects": {
+              "kind": "allOf",
+              "of": [
+                {
+                  "kind": "isCommander"
+                },
+                {
+                  "kind": "type",
+                  "value": "Creature"
+                },
+                {
+                  "kind": "owner",
+                  "who": "you"
+                }
+              ]
+            },
+            "op": {
+              "layer": 6,
+              "addTrigger": {
+                "kind": "triggered",
+                "trigger": {
+                  "when": "dealsCombatDamageToPlayer",
+                  "subject": {
+                    "kind": "permanent",
+                    "selector": {
+                      "kind": "allOf",
+                      "of": [
+                        {
+                          "kind": "controller",
+                          "who": "you"
+                        },
+                        {
+                          "kind": "type",
+                          "value": "Creature"
+                        }
+                      ]
+                    }
+                  },
+                  "aggregate": "byEventPlayer"
+                },
+                "optional": false,
+                "targets": [
+                  {
+                    "kind": "creature",
+                    "controller": "eventPlayer"
+                  }
+                ],
+                "effects": [
+                  {
+                    "op": "goad",
+                    "target": 0
+                  }
+                ],
+                "description": "Whenever one or more creatures you control deal combat damage to a player, goad target creature that player controls."
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "popular-entertainer~widen-target-n-to-its-kind-drop-controller-",
+      "name": "Popular Entertainer",
+      "expected": "different",
+      "origin": "broken variant of the pilot chunk audit's correct patch: staticEffects[0].op.addTrigger: widen target 0 to its kind (drop controller)",
+      "def": {
+        "staticEffects": [
+          {
+            "affects": {
+              "kind": "allOf",
+              "of": [
+                {
+                  "kind": "isCommander"
+                },
+                {
+                  "kind": "type",
+                  "value": "Creature"
+                },
+                {
+                  "kind": "owner",
+                  "who": "you"
+                }
+              ]
+            },
+            "op": {
+              "layer": 6,
+              "addTrigger": {
+                "kind": "triggered",
+                "trigger": {
+                  "when": "dealsCombatDamageToPlayer",
+                  "subject": {
+                    "kind": "permanent",
+                    "selector": {
+                      "kind": "allOf",
+                      "of": [
+                        {
+                          "kind": "controller",
+                          "who": "you"
+                        },
+                        {
+                          "kind": "type",
+                          "value": "Creature"
+                        }
+                      ]
+                    }
+                  },
+                  "aggregate": "byEventPlayer"
+                },
+                "optional": false,
+                "targets": [
+                  {
+                    "kind": "creature"
+                  }
+                ],
+                "effects": [
+                  {
+                    "op": "goad",
+                    "target": 0
+                  }
+                ],
+                "description": "Whenever one or more creatures you control deal combat damage to a player, goad target creature that player controls."
+              }
+            }
           }
         ]
       }

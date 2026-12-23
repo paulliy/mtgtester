@@ -29,9 +29,9 @@ const cardNamed = (name: string): OracleCard => {
   return row.card;
 };
 
-/** A real checked patch from the queue: Ancestral Blade's compiled ETB trigger. */
-const BLADE = 'Ancestral Blade';
-const BLADE_PATCH = 'docs/reviews/card-compiler-trial-02/patches/ancestral-blade.json';
+/** A real checked patch from the queue: Dragonwing Glider's compiled For Mirrodin! trigger. */
+const GLIDER = 'Dragonwing Glider';
+const GLIDER_PATCH = 'docs/reviews/card-compiler-trial-02/patches/dragonwing-glider.json';
 
 const sha = (text: string): string => createHash('sha256').update(text).digest('hex');
 
@@ -49,23 +49,23 @@ interface Entry {
 
 /** A temporary repository root holding a queue, its patch files and an optional demotion list. */
 function fixtureRoot(
-  build: (blade: Entry, patchText: string) => { entries: Entry[]; demoted?: unknown },
+  build: (glider: Entry, patchText: string) => { entries: Entry[]; demoted?: unknown },
 ): string {
   const root = mkdtempSync(join(tmpdir(), 'provisional-'));
-  const patchText = readFileSync(join(REPO, BLADE_PATCH), 'utf8');
+  const patchText = readFileSync(join(REPO, GLIDER_PATCH), 'utf8');
   mkdirSync(join(root, 'patches'), { recursive: true });
-  writeFileSync(join(root, 'patches/blade.json'), patchText);
-  const blade: Entry = {
-    name: BLADE,
-    oracleId: cardNamed(BLADE).oracleId,
+  writeFileSync(join(root, 'patches/glider.json'), patchText);
+  const glider: Entry = {
+    name: GLIDER,
+    oracleId: cardNamed(GLIDER).oracleId,
     source: 'compiler@test',
     status: 'compiled-checked',
     handledLines: (JSON.parse(patchText) as { handledLines: string[] }).handledLines,
-    patch: 'patches/blade.json',
+    patch: 'patches/glider.json',
     patchSha256: sha(patchText),
     review: null,
   };
-  const { entries, demoted } = build(blade, patchText);
+  const { entries, demoted } = build(glider, patchText);
   mkdirSync(join(root, 'docs/reviews'), { recursive: true });
   writeFileSync(
     join(root, 'docs/reviews/compiled-card-queue.json'),
@@ -76,22 +76,22 @@ function fixtureRoot(
   return root;
 }
 
-const cards = (): OracleCard[] => [cardNamed(BLADE)];
+const cards = (): OracleCard[] => [cardNamed(GLIDER)];
 
 describe('loadProvisionalCatalog', () => {
   it('admits a checked entry whose patch bytes still match, marked provisional', () => {
-    expect(interpretCard(cardNamed(BLADE)).modeled).toBe(false);
+    expect(interpretCard(cardNamed(GLIDER)).modeled).toBe(false);
     const catalog = loadProvisionalCatalog(cards(), {
       root: fixtureRoot((b) => ({ entries: [b] })),
     });
-    expect(catalog.admitted.map((a) => a.name)).toEqual([BLADE]);
-    const def = catalog.definitions.get(cardNamed(BLADE).oracleId);
+    expect(catalog.admitted.map((a) => a.name)).toEqual([GLIDER]);
+    const def = catalog.definitions.get(cardNamed(GLIDER).oracleId);
     expect(def?.modeled).toBe(true);
     expect(def?.trust).toBe('provisional');
     expect(def?.trustSource).toBe('compiler@test');
     expect(catalog.admitted[0]?.source).toBe(def?.trustSource);
     // The registry is left as it was: the card is still unmodeled for everyone else.
-    expect(interpretCard(cardNamed(BLADE)).modeled).toBe(false);
+    expect(interpretCard(cardNamed(GLIDER)).modeled).toBe(false);
   });
 
   it.each<[string, (b: Entry) => Partial<Entry>]>([
@@ -177,21 +177,21 @@ describe('opting in', () => {
     loadProvisionalCatalog(cards(), { root: fixtureRoot((b) => ({ entries: [b] })) });
 
   it('adds provisional cards to the pool only when a catalog is given, and marks them', () => {
-    const blade = cardNamed(BLADE);
-    expect(buildSupportedPool([blade]).cards).toHaveLength(0);
-    expect(buildSupportedPool([blade]).provisional).toBeUndefined();
-    const pool = buildSupportedPool([blade], catalog());
-    expect(pool.cards.map((c) => [c.card.name, c.provisional])).toEqual([[BLADE, true]]);
+    const glider = cardNamed(GLIDER);
+    expect(buildSupportedPool([glider]).cards).toHaveLength(0);
+    expect(buildSupportedPool([glider]).provisional).toBeUndefined();
+    const pool = buildSupportedPool([glider], catalog());
+    expect(pool.cards.map((c) => [c.card.name, c.provisional])).toEqual([[GLIDER, true]]);
   });
 
   it('pre-flights a deck as playable only with the catalog', () => {
-    const blade = cardNamed(BLADE);
-    expect(unmodeledCardNames([blade])).toEqual([BLADE]);
-    expect(unmodeledCardNames([blade], catalog())).toEqual([]);
+    const glider = cardNamed(GLIDER);
+    expect(unmodeledCardNames([glider])).toEqual([GLIDER]);
+    expect(unmodeledCardNames([glider], catalog())).toEqual([]);
   });
 
   it('opts a game in only for the provisional cards its decks hold', () => {
-    const blade = cardNamed(BLADE);
+    const glider = cardNamed(GLIDER);
     const player = (cardsInDeck: OracleCard[]) => ({
       id: 'P1',
       deckId: 'd',
@@ -199,12 +199,12 @@ describe('opting in', () => {
       cards: cardsInDeck,
     });
     expect(provisionalGameConfig(catalog(), [player([])])).toEqual({});
-    expect(provisionalGameConfig(undefined, [player([blade])])).toEqual({});
-    const config = provisionalGameConfig(catalog(), [player([blade])]);
+    expect(provisionalGameConfig(undefined, [player([glider])])).toEqual({});
+    const config = provisionalGameConfig(catalog(), [player([glider])]);
     expect(config.allowProvisional).toBe(true);
-    expect(config.provisionalDefinitions?.map((d) => d.name)).toEqual([BLADE]);
-    expect(provisionalReplayPins(catalog(), [player([blade])])).toEqual([
-      expect.objectContaining({ oracleId: blade.oracleId, source: 'compiler@test' }),
+    expect(config.provisionalDefinitions?.map((d) => d.name)).toEqual([GLIDER]);
+    expect(provisionalReplayPins(catalog(), [player([glider])])).toEqual([
+      expect.objectContaining({ oracleId: glider.oracleId, source: 'compiler@test' }),
     ]);
   });
 });

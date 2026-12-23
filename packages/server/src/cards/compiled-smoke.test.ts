@@ -93,8 +93,8 @@ describe('smoke games for a patch', () => {
   }, 60_000);
 
   it('still pass for a patch that means the wrong thing: smoke is a crash net', () => {
-    // Trial 01's audit found this patch wrong (it targets the random graveyard card).
-    const runs = smokeTest(targetOf('Charmbreaker Devils'), patchOf('charmbreaker-devils').def);
+    // Trial 01's audit found this patch wrong (its mana may only activate abilities).
+    const runs = smokeTest(targetOf('Thran Turbine'), patchOf('thran-turbine').def);
     expect(runs.every((result) => result.ok)).toBe(true);
   }, 60_000);
 });

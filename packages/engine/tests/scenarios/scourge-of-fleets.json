@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "card": "Scourge of Fleets",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Colossus",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{4}{G}",
+      "power": "3",
+      "toughness": "5"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "scourge-of-fleets-small-toughness",
+      "title": "Scourge of Fleets: toughness up to your Islands",
+      "clauses": [1],
+      "instructions": ["Cast Scourge of Fleets with four Islands."],
+      "expectedOutcome": "P2's Scenario Bear returns to hand. Scenario Colossus has toughness 5 and stays.",
+      "seats": {
+        "P1": {
+          "hand": ["Scourge of Fleets"],
+          "battlefield": ["Island", "Island", "Island", "Island", "Swamp", "Swamp", "Swamp"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear", "Scenario Colossus"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scourge of Fleets/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "hand",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Colossus"]
+          }
+        }
+      ]
+    }
+  ]
+}

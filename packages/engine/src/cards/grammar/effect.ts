@@ -113,6 +113,7 @@ import {
 } from './follow-ups';
 import { parseCounterListSentence } from './counter-lists';
 import { parseEachPlayerSentence } from './each-player';
+import { parseSharedChoice } from './shared-choices';
 import { parseMassEffect } from './mass';
 import { knowsX, parsePlayerVerbSentence } from './player-verb';
 import { firebendingAbility, parseSetMechanicSentence } from './set-mechanics';
@@ -3797,7 +3798,7 @@ function parseEffectSentenceUntraced(
     // the clause parser already composes those (and any "you control" / "an opponent controls"
     // suffix) into a kind plus a filter.
     const m = s.match(
-      /^return (?:up to (\w+) )?(other )?target (.+?)s?(?: from the battlefield)? to (?:its owner's hand|their owners' hands)$/,
+      /^return (?:up to (\w+) )?(other |another )?target (.+?)s?(?: from the battlefield)? to (?:its owner's hand|their owners' hands)$/,
     );
     if (m) {
       // The optional "s" is a plural noun's, but "an opponent controls" ends in one too.
@@ -7202,10 +7203,12 @@ export function parseEffectSentence(
   const frontedDuration = lower.match(/^until end of turn, ([^"]+? (?:gets?|gains?) [^"]+?)\.?$/);
   if (
     frontedDuration !== null &&
-    !/\b(?:whenever|until|when|where)\b/.test(frontedDuration[1] as string)
+    !/\b(?:whenever|until|when)\b/.test(frontedDuration[1] as string)
   ) {
+    // "… gets +X/+X, where X is …" (Treeguard Duo) keeps its definition last.
+    const [action, defined] = (frontedDuration[1] as string).split(/(?=, where x is )/);
     return parseEffectSentence(
-      `${frontedDuration[1] as string} until end of turn`,
+      `${action as string} until end of turn${defined ?? ''}`,
       args[1],
       args[2],
       args[3],
@@ -7254,6 +7257,9 @@ export function parseEffectSentence(
     parseCounterListSentence(plainLower, args[1], args[2]) ??
     parseDoublePower(plainLower, args[1], args[2], args[3] ?? {}, (text, alloc, card) =>
       parseEffectSentence(text, alloc, card, args[3]),
+    ) ??
+    parseSharedChoice(plainLower, args[2], args[3] ?? {}, (text) =>
+      parseEffectSentence(text, args[1], args[2], args[3]),
     ) ??
     parseEachPlayerSentence(plainLower, args[2], args[3] ?? {}, (text) =>
       parseEffectSentence(text, args[1], args[2], args[3]),
