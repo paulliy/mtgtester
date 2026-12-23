@@ -2086,7 +2086,12 @@ function abandon(): void {
       <button type="button" @click="store.cancelYield()">Take priority back</button>
     </div>
 
-    <main v-if="state" class="player-layout" :class="{ 'info-open': infoOpen }">
+    <main
+      v-if="state"
+      class="player-layout"
+      :class="{ 'info-open': infoOpen }"
+      :style="{ '--decision-height': `${zoneSizes.get('decision')?.height ?? 0}px` }"
+    >
       <section
         ref="tableRef"
         class="table"
@@ -2772,7 +2777,12 @@ function abandon(): void {
             </div>
 
             <!-- The one decision you owe: a kicker and a title, its buttons, then what it means. -->
-            <section class="decision" :data-request-id="request?.requestId" aria-live="polite">
+            <section
+              :ref="zoneRef('decision')"
+              class="decision"
+              :data-request-id="request?.requestId"
+              aria-live="polite"
+            >
               <div class="decide-head">
                 <span class="decide-kicker">
                   <svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true">
@@ -5490,10 +5500,22 @@ button.selected,
   .human-zone.no-hand .hand-wrap {
     height: auto;
   }
+  /* The decision stays at the bottom of the screen while the boards scroll above it, so what is
+     asked, its answers and the card it is about can be seen together. A long list scrolls in it. */
   .decision {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 12;
+    max-height: 42vh;
+    box-sizing: border-box;
     border-left: 0;
     border-top: 1px solid var(--ink);
     padding: 0.75rem 1rem;
+    background: var(--paper);
+  }
+  /* Room to scroll the last of your hand clear of it: its content, padding and border. */
+  .player-layout {
+    padding-bottom: calc(var(--decision-height) + 1.5rem + 1px);
   }
   .info-drawer {
     flex-shrink: 0;
@@ -5511,6 +5533,29 @@ button.selected,
   }
   .bar-links {
     gap: 0.75rem;
+  }
+}
+
+/* A phone on its side has no height to spare: the bar stays on one line, with the current phase by
+   name instead of the whole ruler, and the general hint gives its lines to the board. */
+@media (max-width: 900px) and (max-height: 480px) {
+  .turn-ruler {
+    align-self: center;
+    margin: 0;
+  }
+  .turn-ruler::before,
+  .turn-ruler::after,
+  .turn-ruler li::before,
+  .turn-ruler li.on::after,
+  .turn-ruler li:not(.on) {
+    display: none;
+  }
+  .turn-ruler li {
+    flex: none;
+    padding: 0;
+  }
+  .decision .tray-hint {
+    display: none;
   }
 }
 </style>

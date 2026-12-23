@@ -2,6 +2,7 @@ import type { ManaAbilitySpec } from '../cards/ability';
 import type { Condition } from '../cards/condition';
 import type { CardDefinition } from '../cards/definition';
 import type { Selector } from '../cards/selector';
+import type { PlayerId } from '@mtg/shared';
 import { selectedPermanentDefinition } from '../cards/spell-faces';
 import type { EnginePermanent, GameContext } from '../state/types';
 import type { ParsedManaCost } from './cost';
@@ -249,6 +250,46 @@ type StaticHolder = {
   backFace?: { staticEffects: readonly unknown[]; ruleStatics: readonly unknown[] };
 };
 
+/** Counters that change what a permanent is (CR 122.1a, 122.1b): power and toughness, keywords. */
+const COUNTERS_THAT_CHANGE_PERMANENTS =
+  /^([+-]\d+\/[+-]\d+|flying|first strike|double strike|deathtouch|decayed|exalted|haste|hexproof|indestructible|lifelink|menace|reach|shadow|trample|vigilance)$/;
+
+function readsCounter(value: unknown, counter: string): boolean {
+  if (Array.isArray(value)) return value.some((entry) => readsCounter(entry, counter));
+  if (value === null || typeof value !== 'object') return false;
+  const { kind, counter: named } = value as { kind?: unknown; counter?: unknown };
+  if (typeof kind === 'string' && /counter(?!ed)/i.test(kind)) {
+    // "For each charge counter on this" does not read nest counters; "with a counter on it" does.
+    if (typeof named !== 'string' || named === counter) return true;
+  }
+  return Object.values(value).some((entry) => readsCounter(entry, counter));
+}
+
+/**
+ * Nothing a payment looks at changes when a mana ability puts `counter` on its source ("{T}: Add
+ * one mana of any color. Put a nest counter on this", Twitching Doll): the counter changes no
+ * characteristic by itself, and no static in play and none of the payer's mana abilities reads it.
+ */
+export function counterIsInert(
+  counter: string,
+  definitions: readonly StaticHolder[],
+  manaAbilities: readonly ManaAbilitySpec[],
+): boolean {
+  return (
+    !COUNTERS_THAT_CHANGE_PERMANENTS.test(counter) &&
+    !readsCounter(manaAbilities, counter) &&
+    definitions.every(
+      ({ staticEffects, ruleStatics, graveyardStatics, backFace }) =>
+        !readsCounter([staticEffects, ruleStatics, graveyardStatics, backFace], counter),
+    )
+  );
+}
+
+/** A gate that reads power or toughness, so a static that moves only those can open it. */
+export function gateReadsPower(condition: Condition | undefined): boolean {
+  return condition !== undefined && /power|toughness/i.test(JSON.stringify(condition));
+}
+
 /** Definitions are replaced whole, never edited (`ctx.defs.set`), so one answer per object. */
 const fixedByDefinition = new WeakMap<object, boolean>();
 /** The same answer for a payment that changes no player's life. */
@@ -380,39 +421,72 @@ function sleepsOnDevotion(effect: CardDefinition['staticEffects'][number]): bool
   );
 }
 
-const awakeStatics = new WeakMap<CardDefinition, CardDefinition>();
+/**
+ * "Enchanted creature loses all other abilities" (Darksteel Mutation), with no condition and no
+ * computed value: it holds as long as the Aura is on the battlefield, whatever else leaves.
+ */
+function fixedOnHost(effect: CardDefinition['staticEffects'][number]): boolean {
+  const { affects, condition, op } = effect;
+  const fixed = (value: unknown): boolean =>
+    typeof value === 'number' || (value as { kind?: unknown } | undefined)?.kind === 'const';
+  return (
+    affects.kind === 'attachedToSource' &&
+    condition === undefined &&
+    (op.layer !== 7 ||
+      ('power' in op && fixed(op.power) && 'toughness' in op && fixed(op.toughness)))
+  );
+}
+
+/** A definition without the statics `kept` refuses, one object per answer so the caches below hold. */
+const withoutStatics = new WeakMap<CardDefinition, Map<string, CardDefinition>>();
+function keepStatics(
+  definition: CardDefinition,
+  kept: (effect: CardDefinition['staticEffects'][number]) => boolean,
+): CardDefinition {
+  const answers = definition.staticEffects.map(kept);
+  if (answers.every(Boolean)) return definition;
+  let variants = withoutStatics.get(definition);
+  if (variants === undefined) withoutStatics.set(definition, (variants = new Map()));
+  const key = answers.map(Number).join('');
+  let variant = variants.get(key);
+  if (variant === undefined) {
+    variant = {
+      ...definition,
+      staticEffects: definition.staticEffects.filter((_, index) => answers[index]),
+    };
+    variants.set(key, variant);
+  }
+  return variant;
+}
 
 /**
- * `definitionsInPlay`, without the one static no departure can move: a Theros God that isn't a
- * creature now (Xenagos, God of Revels). A permanent leaving only lowers its controller's devotion,
- * so the God stays asleep, and the static reaches nothing but the God itself. With it, a sleeping
- * God beside Phyrexian Altar dropped the sacrifice bounds and halted the game (league b21-20). A God
- * that is a creature keeps its static here: a departure can put it to sleep, and then it can no
- * longer be sacrificed.
+ * `definitionsInPlay`, without the statics no departure in `payerId`'s payment can move. Every
+ * permanent that leaves is one the payer controls and sacrifices.
+ *
+ * - A Theros God that isn't a creature now (Xenagos, God of Revels). A permanent leaving only lowers
+ *   its controller's devotion, so the God stays asleep, and the static reaches nothing but the God
+ *   itself. A God that is a creature keeps its static here: a departure can put it to sleep, and
+ *   then it can no longer be sacrificed. (League b21-20: it halted beside Phyrexian Altar.)
+ * - What another player's Aura or Equipment does to its host (Darksteel Mutation). The payer cannot
+ *   sacrifice it, so it goes on taking the host's abilities away; if the host is sacrificed, nothing
+ *   is left to get them back. The payer's own keeps its static: sacrificing it frees the host.
+ *   (League b22-8.)
  */
 export function definitionsDeparturesCanMove(
   ctx: GameContext,
+  payerId: PlayerId,
   isCreature: (permanent: EnginePermanent) => boolean,
 ): CardDefinition[] {
-  return ctx.state.battlefield.flatMap((permanent) => {
-    const definitions = definitionsOf(ctx, permanent);
-    if (
-      !definitions.some((def) => def.staticEffects.some(sleepsOnDevotion)) ||
-      isCreature(permanent)
-    )
-      return definitions;
-    return definitions.map((definition) => {
-      let rest = awakeStatics.get(definition);
-      if (rest === undefined) {
-        rest = {
-          ...definition,
-          staticEffects: definition.staticEffects.filter((effect) => !sleepsOnDevotion(effect)),
-        };
-        awakeStatics.set(definition, rest);
-      }
-      return rest;
-    });
-  });
+  return ctx.state.battlefield.flatMap((permanent) =>
+    definitionsOf(ctx, permanent).map((definition) =>
+      keepStatics(
+        definition,
+        (effect) =>
+          !(sleepsOnDevotion(effect) && !isCreature(permanent)) &&
+          !(permanent.controllerId !== payerId && fixedOnHost(effect)),
+      ),
+    ),
+  );
 }
 
 /** Layer-4 keys that replace or strip what a permanent is, so that ending them can give it back. */

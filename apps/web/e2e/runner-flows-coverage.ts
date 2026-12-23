@@ -8083,6 +8083,31 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await passStackUntil(page, life(page, 'P1').filter({ hasText: '45' }));
       await passStackUntil(page, permanent(page, 'P1', 'Ninja'));
     },
+    'heritage-druid-pays-twice': async (page) => {
+      await startCast(page, 'Scenario Titan');
+      // Three Elves for the first activation and two for the second; its third is the only one left.
+      const elves = ['Heritage Druid', ...Array.from({ length: 4 }, () => 'Scenario Elf')];
+      for (const [index, elf] of elves.entries()) {
+        // Until the cast is confirmed and asks, a click on the Druid would activate it by hand.
+        const question = page.getByText(
+          new RegExp(`choose permanent ${(index % 3) + 1} of 3 to tap`),
+        );
+        const confirm = confirmButton(page);
+        await expect(question.or(confirm).first()).toBeVisible({ timeout: 30_000 });
+        if (!(await question.first().isVisible())) await confirm.click();
+        await expect(question.first()).toBeVisible({ timeout: 30_000 });
+        await permanent(page, 'P1', elf).and(actionable(page)).first().click();
+        await confirm.click();
+      }
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Titan'));
+      expect(await tappedCopies(page, 'P1', 'Heritage Druid')).toBe(1);
+      expect(await tappedCopies(page, 'P1', 'Scenario Elf')).toBe(5);
+    },
+    'heritage-druid-five-elves-pay-once': async (page) => {
+      await expect(hand(page, 'Scenario Titan')).toHaveCount(1);
+      await expect(hand(page, 'Scenario Titan')).not.toHaveClass(/actionable/);
+      expect(await tappedCopies(page, 'P1', 'Scenario Elf')).toBe(0);
+    },
     'pernicious-deed-x-two': async (page) => {
       await activateWithX(page, 'Pernicious Deed', 2);
       await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Pernicious Deed'));
