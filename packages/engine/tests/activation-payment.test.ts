@@ -83,3 +83,93 @@ describe('joint mana and creature tap payment', () => {
     expect(second.tapped).toBe(true);
   });
 });
+
+describe('an ability that sacrifices or exiles its own source, beside a sacrifice for mana', () => {
+  // Nettle Guard's Oracle text; Phyrexian Altar paid its {1} by sacrificing it (random deck 884).
+  const guardCard = (cost: string) =>
+    oracle({
+      name: 'Nettle Guard',
+      typeLine: 'Creature — Mouse Soldier',
+      manaCost: '{1}{W}',
+      oracleText: `{1}, ${cost} this creature: Destroy target artifact or enchantment.`,
+    });
+  const altarCard = () =>
+    oracle({
+      name: 'Phyrexian Altar',
+      typeLine: 'Artifact',
+      manaCost: '{3}',
+      oracleText: 'Sacrifice a creature: Add one mana of any color.',
+      power: null,
+      toughness: null,
+    });
+  function guardBeside(cost: string) {
+    const { ctx, player, horn, elf } = setup();
+    // Only the Altar can make mana here.
+    ctx.state.battlefield = ctx.state.battlefield.filter((p) => p !== horn && p !== elf);
+    const guard = spawn(ctx, 'P1', guardCard(cost));
+    const altar = spawn(ctx, 'P1', altarCard());
+    const activation = () =>
+      computePriorityOptions(ctx, player).find((option) => {
+        const payload = option.payload as PriorityActionPayload;
+        return payload.kind === 'activateAbility' && payload.objectId === guard.id;
+      });
+    return { ctx, player, guard, altar, activation };
+  }
+
+  it('does not sacrifice for mana the creature its own cost taps, which would be gone (CR 601.2h)', () => {
+    const { ctx, player, activation } = guardBeside('{T}, Sacrifice');
+    ctx.state.battlefield = ctx.state.battlefield.filter((p) => p.name === 'Phyrexian Altar');
+    const tapper = spawn(
+      ctx,
+      'P1',
+      oracle({ name: 'Test Tapper', oracleText: '{1}, {T}: You gain 1 life.' }),
+    );
+    const option = () =>
+      computePriorityOptions(ctx, player).find((one) => {
+        const payload = one.payload as PriorityActionPayload;
+        return payload.kind === 'activateAbility' && payload.objectId === tapper.id;
+      });
+    expect(activation()).toBeUndefined();
+    expect(option()).toBeUndefined();
+    spawn(ctx, 'P1', bear());
+    const choice = option();
+    expect(choice).toBeDefined();
+    pump(
+      applyPriorityAction(ctx, player, choice!.payload as PriorityActionPayload, {
+        index: 0,
+        targets: new Map(),
+      }),
+      () => undefined,
+      { strict: true },
+    );
+    expect(tapper.tapped).toBe(true);
+    expect(ctx.state.battlefield).toContain(tapper);
+    expect(player.graveyard).toHaveLength(1);
+  });
+
+  it.each(['Sacrifice', 'Exile'])('is not payable with the source alone (%s)', (cost) => {
+    expect(guardBeside(cost).activation()).toBeUndefined();
+  });
+
+  it.each([
+    ['Sacrifice', ['Grizzly Bears', 'Nettle Guard'], []],
+    ['Exile', ['Grizzly Bears'], ['Nettle Guard']],
+  ])('spends another creature for the mana (%s)', (cost, graveyard, exile) => {
+    const { ctx, player, altar, activation } = guardBeside(cost);
+    const fodder = spawn(ctx, 'P1', oracle({ ...bear(), name: 'Grizzly Bears' }));
+    const choice = activation();
+    expect(choice).toBeDefined();
+    pump(
+      applyPriorityAction(ctx, player, choice!.payload as PriorityActionPayload, {
+        index: 0,
+        targets: new Map([[0, altar.id]]),
+      }),
+      () => undefined,
+      { strict: true },
+    );
+    expect(ctx.state.battlefield).not.toContain(fodder);
+    expect(player.graveyard.map((card) => card.name).sort()).toEqual(graveyard);
+    expect(ctx.state.exile.map((card) => card.name)).toEqual(exile);
+    expect(ctx.state.stack).toHaveLength(1);
+  });
+});

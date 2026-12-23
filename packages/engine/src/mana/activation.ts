@@ -49,7 +49,7 @@ export function withoutReserved(
 interface ActivationPlan {
   /** Mana sources the payment may use once the tap and sacrifice costs are assigned. */
   sources: ReturnType<typeof manaSourcesFor>;
-  /** Object ids the ability's own sacrifice costs take; no mana ability may use them. */
+  /** Object ids the ability's own costs take off the battlefield; no mana ability may use them. */
   reservedForSacrifice: ReadonlySet<string>;
 }
 
@@ -98,7 +98,14 @@ function planActivation(
     sourceOracleId: source.oracleId,
   });
   const scope = costSource(source);
-  const reserved = new Set<string>();
+  // "{1}, Sacrifice this creature" (Nettle Guard): it leaves for this cost, so no other part of it
+  // may take it. Phyrexian Altar did, and the one card reached the graveyard twice.
+  const reserved = new Set<string>(
+    costs.some((c) => c.kind === 'sacrificeSelf' || c.kind === 'exileSelf') ? [source.id] : [],
+  );
+  // "{1}, {T}": mana abilities come before any cost is paid (CR 601.2g), so a source sacrificed for
+  // mana is gone when it has to tap. Its own cost may still sacrifice it once it is tapped.
+  const tapsSource = costs.some((c) => c.kind === 'tap');
 
   function leaf(): ActivationPlan | null {
     // A mana source's own tap cost (Springleaf Drum) may not tap a permanent the ability's tap
@@ -111,7 +118,7 @@ function planActivation(
         const taps = s.taps.map((group) => group.filter((id) => !excluded.has(id)));
         return taps.some((group) => group.length === 0) ? [] : [{ ...s, taps }];
       }),
-      reserved,
+      tapsSource ? new Set([...reserved, source.id]) : reserved,
     );
     return planPayment(mana, player.manaEntries, usable, allows, lifeBudget(ctx, player)) === null
       ? null

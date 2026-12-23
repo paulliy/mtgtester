@@ -157,7 +157,8 @@ function* payActivationCosts(
           ...(aid === undefined ? {} : { aid }),
         },
         spendsSource || spareSource ? [perm.cardId] : [],
-        reserved ?? new Set(),
+        // The source itself too, when this cost taps it or takes it off the battlefield.
+        new Set([...(reserved ?? []), ...(spendsSource ? [perm.id] : [])]),
       );
     }
   };
