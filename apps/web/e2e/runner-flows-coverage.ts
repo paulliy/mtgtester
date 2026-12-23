@@ -9099,18 +9099,12 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await expect(tapBadge(page, 'P1', 'Ominous Cemetery')).toHaveCount(1);
     },
     'scrabbling-claws-player-chooses': async (page) => {
-      await permanent(page, 'P1', 'Scrabbling Claws').first().click();
-      await page
-        .locator('.source-actions')
-        .getByRole('button', { name: /player exiles/ })
-        .first()
-        .click();
-      await page.locator('.opponent[data-seat="P2"] > header').click();
-      await confirmButton(page).click();
+      await activateAtPlayer(page, 'Scrabbling Claws', 'P2');
       await passStackUntil(
         page,
-        page.locator('.opponent[data-seat="P2"]').getByText(/Exile/).first(),
+        page.locator('.opponent[data-seat="P2"]').getByRole('button', { name: /Exile 1/ }),
       );
+      await expect(tapBadge(page, 'P1', 'Scrabbling Claws')).toHaveCount(1);
     },
     'scrabbling-claws-targets-a-card': async (page) => {
       await permanent(page, 'P1', 'Scrabbling Claws').first().click();

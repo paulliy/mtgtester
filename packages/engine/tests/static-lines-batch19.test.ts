@@ -95,7 +95,6 @@ const zone = (name: string, rule: { has?: string[]; lacks?: string[] }, player =
 });
 const life = (player: string, equals: number) => ({ life: { player, equals } });
 const combat = { throughCombat: true, toPostcombatMain: true };
-const none = p1('Declare attackers', ['__no_attack__']);
 /** Whether the script can be played out: a step no option matches is an error. */
 const offered = (name: string, scenario: Record<string, unknown>): boolean => {
   try {

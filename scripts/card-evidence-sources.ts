@@ -186,6 +186,7 @@ export const SOURCE_FILES = [
   'packages/engine/src/cards/grammar/copy.ts',
   'packages/engine/src/cards/grammar/ability-gifts.ts',
   'packages/engine/src/cards/grammar/crew.ts',
+  'packages/engine/src/cards/grammar/one-shot-sentences.ts',
   'packages/engine/src/cards/grammar/zone-grants.ts',
   'packages/engine/src/state/zone-grants.ts',
   'packages/engine/src/cards/grammar/cost.ts',

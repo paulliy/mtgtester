@@ -1570,6 +1570,13 @@
       "reason": "The interpreter now reads token copies of the card itself (batch 35)."
     },
     {
+      "name": "Gift of Paradise",
+      "oracleId": "43a86d36-9653-4498-a533-8b30b919cdbf",
+      "patchSha256": "6c78d7906a75fa7549db652f9c1d0652ace70b0b06ca91e639921c34396f7c6b",
+      "batch": "chunk-008",
+      "reason": "The interpreter reads the same mana ability on the enchanted land."
+    },
+    {
       "name": "Gimli of the Glittering Caves",
       "oracleId": "f6747295-d21d-40d7-bc70-baa4a37ae668",
       "patchSha256": "5fce2d9d3b05c1919c58d023e294e5ab23f83ae7e0e54251a29a8cb195efe1ef",
@@ -2751,6 +2758,13 @@
       "patchSha256": "6a5be245cf302326638a369c8ae66a0ce28a16f7a2495a522e86ef3753f730ef",
       "batch": "chunk-016",
       "reason": "The interpreter reads this line itself since batch 56."
+    },
+    {
+      "name": "New Horizons",
+      "oracleId": "8834d3c9-cdb5-423b-bc78-94a94add5e74",
+      "patchSha256": "03fafc97a253fc36d5585bc3e2854b23618ef730667e023017098899659a05d2",
+      "batch": "chunk-008",
+      "reason": "The interpreter reads the same mana ability on the enchanted land."
     },
     {
       "name": "Nin, the Pain Artist",

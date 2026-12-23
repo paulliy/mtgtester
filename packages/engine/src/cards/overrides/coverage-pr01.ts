@@ -6,7 +6,7 @@
  */
 
 import { allOf, anyOf, ENTERED_THIS_TURN, ofSubtype, ofSupertype, ofType } from '../selector';
-import { activated, mana } from '../templates';
+import { targetSlots, triggered } from '../templates';
 import { constant } from '../value';
 import { defineCard } from './index';
 
@@ -117,6 +117,12 @@ export function registerCoveragePr01Overrides(): void {
 
   // Kogla, the Titan Ape: the enters fight is "up to one" (a 0..1 slot), the attack trigger
   // reads the DEFENDING player. The activated ability is interpreted.
+  const fought = targetSlots({
+    creature: { kind: 'creature', controller: 'opponent', count: { min: 0, max: 1 } },
+  });
+  const destroyed = targetSlots({
+    permanent: { kind: 'artifactOrEnchantment', controller: 'eventPlayer' },
+  });
   defineCard(
     '8b21062e-97b0-4967-96df-30e8309f4fba',
     'Kogla, the Titan Ape',
@@ -126,24 +132,22 @@ export function registerCoveragePr01Overrides(): void {
     ],
     {
       triggers: [
-        {
-          kind: 'triggered',
-          trigger: { when: 'enters', subject: { kind: 'self' } },
-          targets: [{ kind: 'creature', controller: 'opponent', count: { min: 0, max: 1 } }],
-          effects: [{ op: 'fightUpToOneChosen', a: 'source', bSlot: 0 }],
-          description: "It fights up to one target creature you don't control",
-        },
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'attacks',
-            subject: { kind: 'self' },
-            defendingPlayerIsEventPlayer: true,
+        triggered(
+          { when: 'enters', subject: { kind: 'self' } },
+          {
+            targets: fought.targets,
+            effects: [{ op: 'fightUpToOneChosen', a: 'source', bSlot: fought.slot.creature }],
+            description: "It fights up to one target creature you don't control",
           },
-          targets: [{ kind: 'artifactOrEnchantment', controller: 'eventPlayer' }],
-          effects: [{ op: 'destroy', target: 0 }],
-          description: 'Destroy target artifact or enchantment defending player controls',
-        },
+        ),
+        triggered(
+          { when: 'attacks', subject: { kind: 'self' }, defendingPlayerIsEventPlayer: true },
+          {
+            targets: destroyed.targets,
+            effects: [{ op: 'destroy', target: destroyed.slot.permanent }],
+            description: 'Destroy target artifact or enchantment defending player controls',
+          },
+        ),
       ],
     },
   );

@@ -387,13 +387,13 @@ export function registerW2RemainingOverrides(): void {
     ],
     {
       triggers: [
-        {
-          kind: 'triggered',
-          trigger: { when: 'beginningOfCombat', player: 'each' },
-          targets: [],
-          effects: [{ op: 'doublePowerAndToughnessEachUntilEot', selector: YOUR_CREATURES }],
-          description: 'Each combat — double the power and toughness of your creatures',
-        },
+        triggered(
+          { when: 'beginningOfCombat', player: 'each' },
+          {
+            effects: [{ op: 'doublePowerAndToughnessEachUntilEot', selector: YOUR_CREATURES }],
+            description: 'Each combat — double the power and toughness of your creatures',
+          },
+        ),
       ],
     },
   );

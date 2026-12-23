@@ -1,8 +1,8 @@
 /** Remaining authored overrides for queen-marchesa-queens-gambit.txt. */
 
 import type { CardDefinition } from '../definition';
-import { activated, mana, manaCost, TAP, targetSlots, triggered, whenAttacks } from '../templates';
-import { OTHER, ofType } from '../selector';
+import { activated, manaCost, TAP, targetSlots, triggered, whenAttacks } from '../templates';
+import { ofType } from '../selector';
 import { TREASURE } from '../tokens';
 import { constant } from '../value';
 import { defineCard, unsupportedCard } from './index';

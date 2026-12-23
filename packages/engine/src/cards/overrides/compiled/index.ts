@@ -15439,35 +15439,6 @@ const BATCH_CHUNK_008: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '43a86d36-9653-4498-a533-8b30b919cdbf',
-    name: 'Gift of Paradise',
-    handledLines: ['Enchanted land has "{T}: Add two mana of any one color."'],
-    def: {
-      staticEffects: [
-        {
-          affects: {
-            kind: 'attachedToSource',
-          },
-          op: {
-            layer: 6,
-            addManaAbility: {
-              units: [
-                ['W', 'U', 'B', 'R', 'G'],
-                ['W', 'U', 'B', 'R', 'G'],
-              ],
-              linked: true,
-            },
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-008',
-    patchSha256: '6c78d7906a75fa7549db652f9c1d0652ace70b0b06ca91e639921c34396f7c6b',
-    behaviorSha256: '0a4638f1673073bbcbbeec89f1636fc840796209e90eb6992e32ded9d14f0cd0',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '20aecb7b-7e37-4efe-ac27-f9f9042203f4',
     name: 'Goblin Grenade',
     handledLines: ['As an additional cost to cast this spell, sacrifice a Goblin.'],
@@ -15941,35 +15912,6 @@ const BATCH_CHUNK_008: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-008',
     patchSha256: 'c28845423246637160ca5fbb3e95823d8ef3e39e0834dad306d36c41c13876b4',
     behaviorSha256: 'b3a47659a846ec991d02cb81f33ec28bfd58f72462766e44b4a4754156f9d8c8',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '8834d3c9-cdb5-423b-bc78-94a94add5e74',
-    name: 'New Horizons',
-    handledLines: ['Enchanted land has "{T}: Add two mana of any one color."'],
-    def: {
-      staticEffects: [
-        {
-          affects: {
-            kind: 'attachedToSource',
-          },
-          op: {
-            layer: 6,
-            addManaAbility: {
-              units: [
-                ['W', 'U', 'B', 'R', 'G'],
-                ['W', 'U', 'B', 'R', 'G'],
-              ],
-              linked: true,
-            },
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-008',
-    patchSha256: '03fafc97a253fc36d5585bc3e2854b23618ef730667e023017098899659a05d2',
-    behaviorSha256: '2d8cf46e0c7bcb95b677a8ffa32a446ed01aa397b142e5c0e454de73c4a482e4',
     acceptedBy: 'main-thread',
   },
   {

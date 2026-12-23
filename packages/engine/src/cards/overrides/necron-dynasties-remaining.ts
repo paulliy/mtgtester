@@ -1,15 +1,6 @@
 /** Remaining authored overrides for necron-dynasties.txt. */
 
-import {
-  EXILE_SELF,
-  TAP,
-  activated,
-  mana,
-  manaCost,
-  onCombatDamageToPlayer,
-  triggered,
-} from '../templates';
-import { constant } from '../value';
+import { TAP, mana, manaCost, onCombatDamageToPlayer, triggered } from '../templates';
 import type { TokenSpec } from '../ability';
 import { allOf, ofType, SELF, YOURS } from '../selector';
 import { defineCard, unsupportedCard } from './index';
