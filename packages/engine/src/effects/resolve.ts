@@ -195,6 +195,7 @@ import {
   movePermanentsTogether,
   playerById,
   noteManaSpent,
+  queueLandPlayed,
   queuePlayerTriggersForEvent,
   liveKnownHandCard,
   queueTriggersForEvent,
@@ -2339,8 +2340,9 @@ function* resolveSuspendPlay(
       { player: controllerId, name: card.name, cardId: card.cardId },
       controllerId,
     );
-    yield* moveObject(ctx, card, { zone: 'battlefield', controllerId });
-    queuePlayerTriggersForEvent(ctx, 'playsLand', controllerId);
+    const from = card.zone;
+    const played = yield* moveObject(ctx, card, { zone: 'battlefield', controllerId });
+    queueLandPlayed(ctx, controllerId, played, from);
     return;
   }
   if (!freeCardIsCastable(ctx, card, controllerId)) return;
@@ -4051,8 +4053,9 @@ function* executeAbilityEffects(
         const found: { card: EngineCardObject; playerId: PlayerId }[] = [];
         for (const player of playersInApnapOrder(ctx)) {
           if (player.hasLost) continue;
+          // Several cards found before one shuffle are one search of that library (CR 701.23h).
+          if ((searches.get(player.id) ?? 0) > 0) noteLibrarySearch(ctx, player);
           for (let search = 0; search < (searches.get(player.id) ?? 0); search++) {
-            noteLibrarySearch(ctx, player);
             const candidates = player.library.filter((card) => {
               const def = getDefByOracleId(ctx, card.oracleId, card.name);
               return (
@@ -4134,19 +4137,33 @@ function* executeAbilityEffects(
           emit(ctx, 'exile', { target: perm.name, source: source.name });
           yield* moveObject(ctx, perm, { zone: 'exile' });
         }
-        noteLibrarySearch(ctx, beneficiary);
         const basics = beneficiary.library.filter((card) => {
           const candidate = getDefByOracleId(ctx, card.oracleId, card.name);
           return candidate.types.includes('Land') && candidate.supertypes.includes('Basic');
         });
-        const chosen = yield* chooseCard(ctx, {
+        // "Its controller may search": one decision covers whether to search and what to find.
+        // Declining is not a search, so nothing is recorded or shuffled; searching and finding
+        // nothing still is one (CR 701.23a-b).
+        const answer = yield {
+          decisionType: 'general' as const,
           player: beneficiary.id,
-          prompt: `${source.name}: you may search for a basic land`,
-          cards: basics,
-          type: 'search',
-          verb: 'Find',
-          decline: { type: 'decline', description: "Don't find a card", verb: 'Skip' },
-        });
+          prompt: `${source.name}: find a basic?`,
+          options: [
+            ...basics.map((card) =>
+              cardOption(ctx, card, {
+                viewerId: beneficiary.id,
+                type: 'search',
+                description: `Find ${card.name}`,
+                verb: 'Find',
+              }),
+            ),
+            { type: 'search', description: 'Find none' },
+            { type: 'decline', description: 'No search' },
+          ],
+        };
+        if (answer.index > basics.length) break;
+        noteLibrarySearch(ctx, beneficiary);
+        const chosen = basics[answer.index] ?? null;
         if (chosen !== null) {
           yield* moveObject(ctx, chosen, {
             zone: 'battlefield',
@@ -12779,8 +12796,12 @@ function* executeAbilityEffects(
             { player: controller.id, name: card.name, cardId: card.cardId },
             controller.id,
           );
-          yield* moveObject(ctx, card, { zone: 'battlefield', controllerId: controller.id });
-          queuePlayerTriggersForEvent(ctx, 'playsLand', controller.id);
+          const from = card.zone;
+          const played = yield* moveObject(ctx, card, {
+            zone: 'battlefield',
+            controllerId: controller.id,
+          });
+          queueLandPlayed(ctx, controller.id, played, from);
         } else {
           yield* resolveFreeCard(ctx, card, controller.id);
         }

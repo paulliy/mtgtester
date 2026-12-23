@@ -200,6 +200,50 @@ describe('batch 58', () => {
       ).toEqual([]);
     });
 
+    it('archivist-path-to-exile — Archivist of Oghma ignores the search Path to Exile was declined', () => {
+      const path = (answer: string, total: number, landed: boolean) =>
+        expect(
+          play('Archivist of Oghma', {
+            seats: {
+              P1: { hand: ['Path to Exile'], battlefield: ['Archivist of Oghma', 'Plains'] },
+              P2: { battlefield: ['Scenario Bear'], libraryTop: ['Island'] },
+            },
+            script: [P1('/^Cast Path to Exile/', ['Scenario Bear']), P2(answer)],
+            expect: [
+              life('P1', total),
+              zone('P2', 'exile', ['Scenario Bear']),
+              landed
+                ? zone('P2', 'battlefield', ['Island'])
+                : zone('P2', 'battlefield', [], ['Island']),
+            ],
+          }),
+          answer,
+        ).toEqual([]);
+      path('No search', 40, false);
+      path('Find Island', 41, true);
+      // Searching and failing to find is still a search (CR 701.23b).
+      path('Find none', 41, false);
+    });
+
+    it('archivist-winds-of-abandon — Archivist of Oghma triggers once for a player who fetches two lands with Winds of Abandon', () => {
+      expect(
+        play('Archivist of Oghma', {
+          seats: {
+            P1: {
+              hand: ['Winds of Abandon'],
+              battlefield: ['Archivist of Oghma', ...lands('Plains', 6)],
+            },
+            P2: {
+              battlefield: ['Scenario Bear', 'Scenario Wolf'],
+              libraryTop: ['Island', 'Swamp'],
+            },
+          },
+          script: [P1('/^Cast Winds of Abandon.*overload/i'), P2('Find Island'), P2('Find Swamp')],
+          expect: [life('P1', 41), zone('P2', 'battlefield', ['Island', 'Swamp'])],
+        }),
+      ).toEqual([]);
+    });
+
     it('ob-nixilis-search — Ob Nixilis, Unshackled costs the searching player a creature and 10 life', () => {
       expect(
         play('Ob Nixilis, Unshackled', {

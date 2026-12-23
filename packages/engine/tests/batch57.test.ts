@@ -261,6 +261,35 @@ describe('batch 57', () => {
       ).toEqual([]);
     });
 
+    // A hideaway card is played while an ability resolves, not as a priority action.
+    it('hideaway-land-play — Pia Nalaar, Consul of Revival and City of Traitors see a land played from hideaway', () => {
+      const failures = play('Pia Nalaar, Consul of Revival', {
+        seats: {
+          P1: {
+            hand: ['Rabble Rousing'],
+            battlefield: [
+              'Pia Nalaar, Consul of Revival',
+              'City of Traitors',
+              ...lands('Plains', 5),
+              ...lands('Scenario Bear', 8),
+            ],
+            libraryTop: ['Forest', ...lands('Scenario Trinket', 4)],
+          },
+        },
+        script: [
+          P1('/^Cast Rabble Rousing/'),
+          P1('/Forest/'),
+          P1('Declare attackers', ['P2', ...lands('__no_attack__', 8)]),
+          P1('Play Forest'),
+          P1('/^Pia Nalaar/'),
+        ],
+        continue: { throughCombat: true },
+        expect: [zone('P1', 'battlefield', ['Forest', 'Citizen', 'Thopter'], ['City of Traitors'])],
+      });
+      expect(failures).toEqual([]);
+      expect(count('Thopter')).toBe(1);
+    });
+
     it('shanid-lands — Shanid, Sleepers’ Scourge sees a legendary land, not a basic', () => {
       const drop = (land: string) =>
         play("Shanid, Sleepers' Scourge", {
