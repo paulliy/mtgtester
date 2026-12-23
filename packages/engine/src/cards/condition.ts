@@ -813,8 +813,7 @@ export function evaluateCondition(
     }
     case 'opponentCombatDamagedByLegendaryThisTurn':
       return opponentsOf(ctx, source.controllerId).some(
-        (player) =>
-          ctx.state.turnHistory?.combatDamagedByLegendaryCreature?.[player.id] === true,
+        (player) => ctx.state.turnHistory?.combatDamagedByLegendaryCreature?.[player.id] === true,
       );
     case 'extraTurn':
       return ctx.state.currentExtraTurnId !== undefined;

@@ -891,7 +891,10 @@ export function splitAnnouncedManaValue(text: string): { text: string; bound: Se
  */
 export function markAnnouncedX(text: string): string {
   return text
-    .replace(/\bwith mana value less than x\b(?!.*\bwhere x\b)/g, `with mana value ${ANNOUNCED_X} minus 1 or less`)
+    .replace(
+      /\bwith mana value less than x\b(?!.*\bwhere x\b)/g,
+      `with mana value ${ANNOUNCED_X} minus 1 or less`,
+    )
     .replace(/\bwith (mana value|power) x\b(?!.*\bwhere x\b)/g, `with $1 ${ANNOUNCED_X}`);
 }
 

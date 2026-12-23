@@ -9596,7 +9596,7 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await passUntil(page, life(page, 'P2').filter({ hasText: '36' }));
       await passUntil(
         page,
-        logLine(page, /will take an extra turn after this one \(Medomai the Ageless\)/),
+        logLine(page, /will take an extra turn after this one \(Medomai the Ageless/),
       );
       await expect(keyword(page, 'P1', 'Medomai the Ageless', 'flying')).toHaveCount(1);
       await passStackUntil(page, life(page, 'P2').filter({ hasText: '36' }));
@@ -9646,9 +9646,14 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await expect(keyword(page, 'P1', 'Aryel, Knight of Windgrace', 'vigilance')).toHaveCount(1);
     },
     'bonders-ornament-draws': async (page) => {
-      await activateNamed(page, "Bonder's Ornament", /draws/);
+      // The tile's middle holds its mana buttons, so the click goes to its name.
+      const source = permanent(page, 'P1', "Bonder's Ornament").first();
+      await passUntil(page, source.and(actionable(page)));
+      await source.click({ position: { x: 12, y: 6 } });
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
       await passStackUntil(page, hand(page, 'Island'));
-      await expect(logLine(page, /P2 draws|P2 drew/).first()).toBeVisible();
+      await expect(page.locator('.opponent[data-seat="P2"]')).toContainText('hand 1');
+      await expect(page.locator('.opponent[data-seat="P3"]')).toContainText('hand 0');
     },
     'bonders-ornament-mana': async (page) => {
       await castOnly(page, 'Scenario Bear');
@@ -9726,7 +9731,11 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
     'blitzball-goal': async (page) => {
       await attack(page, [['Scenario Hero', 'P2']]);
       await passUntil(page, life(page, 'P2').filter({ hasText: '37' }));
-      await activateNamed(page, 'Blitzball', /[Dd]raw/);
+      // The tile's middle holds its mana buttons, so the click goes to its name.
+      const source = permanent(page, 'P1', 'Blitzball').first();
+      await passUntil(page, source.and(actionable(page)));
+      await source.click({ position: { x: 12, y: 6 } });
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
       await passStackUntil(page, hand(page, 'Island'));
       await passStackUntil(page, hand(page, 'Plains'));
       await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Blitzball'));

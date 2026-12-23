@@ -12,11 +12,6 @@ import { runScenario, scenarioFailures } from './scenario/runner';
 const fixture = JSON.parse(
   readFileSync(new URL('./fixtures/static-lines-batch21-oracle.json', import.meta.url), 'utf8'),
 ) as { cards: { card: OracleCard }[] };
-const pinned = (name: string): OracleCard => {
-  const entry = fixture.cards.find((candidate) => candidate.card.name === name);
-  if (entry === undefined) throw new Error(`missing pin for ${name}`);
-  return entry.card;
-};
 
 const card = (
   name: string,

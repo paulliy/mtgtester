@@ -171,9 +171,7 @@ function parseDynamicCountValueUntraced(
       ? null
       : { kind: 'differentAmong', by: 'creatureType', selector, scope: 'you' };
   }
-  const graveyardPower = text.match(
-    /^the greatest power among (.+ cards) in your graveyard$/,
-  );
+  const graveyardPower = text.match(/^the greatest power among (.+ cards) in your graveyard$/);
   if (graveyardPower !== null) {
     const selector = parseCardFilterPhrase(graveyardPower[1] as string, card);
     return selector === null ? null : { kind: 'greatestPowerInYourGraveyard', selector };
