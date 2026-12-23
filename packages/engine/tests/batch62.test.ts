@@ -48,6 +48,7 @@ const SUPPORT = [
   creature('Scenario Giant', 'Giant', '5'),
   { ...creature('Scenario Elf', 'Elf', '1'), manaCost: '{G}' },
   creature('Scenario Vampire', 'Vampire'),
+  creature('Scenario Dredger', 'Zombie', '1', 'Dredge 5'),
   spell('Scenario Idol', 'Artifact', ''),
   spell('Scenario Study', 'Instant', 'Draw a card.'),
   spell('Scenario Doom', 'Instant', 'Destroy target creature.'),
@@ -682,6 +683,19 @@ describe('batch 62', () => {
         .filter((perm) => stopped.includes(perm.id))
         .map((perm) => perm.name);
       expect(limited.sort()).toEqual(['Scenario Bear', 'Scenario Ogre']);
+    });
+
+    it('eldritch-pact — Eldritch Pact works X out before the draw, whatever dredge adds', () => {
+      expect(
+        play('Eldritch Pact', {
+          seats: {
+            P1: { hand: ['Eldritch Pact'], battlefield: lands('Swamp', 7) },
+            P2: { graveyard: ['Scenario Dredger'] },
+          },
+          script: [cast('Eldritch Pact', 'P2'), { player: 'P2', choose: '/^Dredge 5/' }],
+          expect: [life('P2', 39), zone('P2', 'hand', ['Scenario Dredger'])],
+        }),
+      ).toEqual([]);
     });
 
     it('invincible-hymn — Invincible Hymn sets your life to your library size', () => {

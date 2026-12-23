@@ -211,6 +211,7 @@ const shapes = {
     slotGroup: leaf,
   } satisfies Fields<Objects<TargetSpec>>,
   Effect: {
+    x: { node: 'Value' },
     onlyBy: { node: 'Selector' },
     part: leaf,
     chosenColor: leaf,
@@ -1397,6 +1398,7 @@ const families = {
       chooseCreatureTypeThen: true,
       doThen: true,
       mayPayXThen: true,
+      lockXThen: true,
       reflexiveTrigger: true,
       sacrificeSourceThenReflexive: true,
       maySacrificeThenReflexive: true,

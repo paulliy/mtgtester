@@ -1655,6 +1655,11 @@ export type Effect =
    */
   | { op: 'mayPayXThen'; cost: ParsedManaCost; max?: Value; then: Effect[] }
   /**
+   * "Target player draws X cards and loses X life, where X is …" (Eldritch Pact): X is worked out
+   * once, before `then` begins, so an effect in `then` can't change it (CR 608.2h).
+   */
+  | { op: 'lockXThen'; x: Value; then: Effect[] }
+  /**
    * "… When you do, …" after an action that was just done: `then` triggers now and goes on the
    * stack as its own ability, announcing its own targets (CR 603.12). It keeps an X paid by the
    * action.

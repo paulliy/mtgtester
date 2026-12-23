@@ -253,6 +253,7 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   chooseCreatureTypeThen: {},
   doThen: {},
   mayPayXThen: {},
+  lockXThen: {},
   reflexiveTrigger: {},
   sacrificeSourceThenReflexive: {},
   maySacrificeThenReflexive: {},

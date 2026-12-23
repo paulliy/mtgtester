@@ -7335,6 +7335,18 @@ function* executeAbilityEffects(
         );
         break;
       }
+      case 'lockXThen':
+        yield* executeAbility(
+          ctx,
+          source,
+          { ...ability, effects: effect.then },
+          targets,
+          triggerObjectCardId,
+          { ...extraScope, x: Math.max(0, amountOf(effect.x)) },
+          countTargets,
+          divisionAmounts,
+        );
+        break;
       case 'reflexiveTrigger':
         ctx.state.pendingTriggers.push({
           controllerId: source.controllerId,

@@ -347,8 +347,14 @@ function parseAmounts(
     const target = alloc('player');
     const count: Value = { kind: 'cardsInTargetGraveyard', target };
     return [
-      { op: 'drawTarget', target, count },
-      { op: 'loseLifeTarget', target, amount: count },
+      {
+        op: 'lockXThen',
+        x: count,
+        then: [
+          { op: 'drawTarget', target, count: X },
+          { op: 'loseLifeTarget', target, amount: X },
+        ],
+      },
     ];
   }
   if (s === 'count the number of cards in your library; your life total becomes that number') {

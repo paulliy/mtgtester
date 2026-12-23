@@ -679,6 +679,7 @@ const effectExpressions = {
     selector: optional(selector),
   },
   mayPayXThen: { max: optional(numberValue) },
+  lockXThen: { x: numberValue },
   reflexiveTrigger: {},
   sacrificeSourceThenReflexive: {},
   maySacrificeThenReflexive: { selector: selector },
