@@ -104,7 +104,6 @@ const counters = (name: string, equals: number) => ({
   counters: { card: name, counter: 'storage', equals },
 });
 const stored = (name: string, storage: number) => ({ card: name, counters: { storage } });
-const down = (name: string) => ({ card: name, tapped: true });
 const combat = { continue: { throughCombat: true, toPostcombatMain: true } };
 
 /** Cast one spell from this board; true when the engine offers and pays for it. */

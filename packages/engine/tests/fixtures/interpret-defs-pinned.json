@@ -77905,6 +77905,54 @@
             "G"
           ]
         ]
+      },
+      {
+        "costs": [
+          {
+            "cost": {
+              "colored": {
+                "B": 0,
+                "G": 0,
+                "R": 0,
+                "U": 0,
+                "W": 0
+              },
+              "colorless": 0,
+              "generic": 1
+            },
+            "kind": "mana"
+          },
+          {
+            "kind": "tap"
+          }
+        ],
+        "restriction": {
+          "description": "cast dragon spells or activate abilities of dragons",
+          "filter": {
+            "kind": "subtype",
+            "value": "Dragon"
+          },
+          "purposes": [
+            "castSpell",
+            "activateAbility"
+          ]
+        },
+        "units": [
+          [
+            "W",
+            "U",
+            "B",
+            "R",
+            "G"
+          ],
+          [
+            "W",
+            "U",
+            "B",
+            "R",
+            "G"
+          ]
+        ]
       }
     ],
     "manaCost": {

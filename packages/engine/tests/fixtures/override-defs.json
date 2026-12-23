@@ -22660,84 +22660,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "614c3f71-e231-4c12-9e6b-cb8ea1d100bf",
-    "name": "Howlpack Resurgence",
-    "handledLines": [
-      "Each creature you control that's a Wolf or a Werewolf gets +1/+1 and has trample."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "controller",
-                "who": "you"
-              },
-              {
-                "kind": "type",
-                "value": "Creature"
-              },
-              {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "subtype",
-                    "value": "Wolf"
-                  },
-                  {
-                    "kind": "subtype",
-                    "value": "Werewolf"
-                  }
-                ]
-              }
-            ]
-          },
-          "op": {
-            "layer": 7,
-            "power": 1,
-            "sublayer": "d",
-            "toughness": 1
-          }
-        },
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "controller",
-                "who": "you"
-              },
-              {
-                "kind": "type",
-                "value": "Creature"
-              },
-              {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "subtype",
-                    "value": "Wolf"
-                  },
-                  {
-                    "kind": "subtype",
-                    "value": "Werewolf"
-                  }
-                ]
-              }
-            ]
-          },
-          "op": {
-            "addKeyword": "trample",
-            "layer": 6
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "61849685-b407-4ed0-aafc-ec3a003200b9",
     "name": "Canoptek Wraith",
     "handledLines": [
@@ -36928,51 +36850,6 @@
             },
             "when": "enters"
           }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "a15b83df-91b7-49f0-9bec-5776a3dac8bd",
-    "name": "Arlinn, Voice of the Pack",
-    "handledLines": [
-      "Each creature you control that's a Wolf or a Werewolf enters with an additional +1/+1 counter on it."
-    ],
-    "def": {
-      "additionalCountersOnEntry": [
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "controller",
-                "who": "you"
-              },
-              {
-                "kind": "type",
-                "value": "Creature"
-              },
-              {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "subtype",
-                    "value": "Wolf"
-                  },
-                  {
-                    "kind": "subtype",
-                    "value": "Werewolf"
-                  }
-                ]
-              }
-            ]
-          },
-          "count": {
-            "kind": "const",
-            "n": 1
-          },
-          "counter": "+1/+1"
         }
       ]
     },
@@ -63241,51 +63118,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-arlinn-voice-of-the-pack",
-    "name": "Arlinn, Voice of the Pack",
-    "handledLines": [
-      "Each creature you control that's a Wolf or a Werewolf enters with an additional +1/+1 counter on it."
-    ],
-    "def": {
-      "additionalCountersOnEntry": [
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "controller",
-                "who": "you"
-              },
-              {
-                "kind": "type",
-                "value": "Creature"
-              },
-              {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "subtype",
-                    "value": "Wolf"
-                  },
-                  {
-                    "kind": "subtype",
-                    "value": "Werewolf"
-                  }
-                ]
-              }
-            ]
-          },
-          "count": {
-            "kind": "const",
-            "n": 1
-          },
-          "counter": "+1/+1"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-armored-skyhunter",
     "name": "Armored Skyhunter",
     "handledLines": [
@@ -84573,84 +84405,6 @@
           }
         ]
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-howlpack-resurgence",
-    "name": "Howlpack Resurgence",
-    "handledLines": [
-      "Each creature you control that's a Wolf or a Werewolf gets +1/+1 and has trample."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "controller",
-                "who": "you"
-              },
-              {
-                "kind": "type",
-                "value": "Creature"
-              },
-              {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "subtype",
-                    "value": "Wolf"
-                  },
-                  {
-                    "kind": "subtype",
-                    "value": "Werewolf"
-                  }
-                ]
-              }
-            ]
-          },
-          "op": {
-            "layer": 7,
-            "power": 1,
-            "sublayer": "d",
-            "toughness": 1
-          }
-        },
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "controller",
-                "who": "you"
-              },
-              {
-                "kind": "type",
-                "value": "Creature"
-              },
-              {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "subtype",
-                    "value": "Wolf"
-                  },
-                  {
-                    "kind": "subtype",
-                    "value": "Werewolf"
-                  }
-                ]
-              }
-            ]
-          },
-          "op": {
-            "addKeyword": "trample",
-            "layer": 6
-          }
-        }
-      ]
     },
     "compose": "append"
   },
