@@ -223,6 +223,14 @@ function parseConditionClauseUntraced(clause: string, card: OracleCard): Conditi
       return { kind: 'sourceHasCounters', counter, cmp: direction === 'more' ? '>=' : '<=', n };
     }
   }
+  // "if there are no charge counters on this Vehicle" (Reckoner Bankbuster).
+  {
+    const none = clause.match(
+      /^there are no ([a-z]+|\+1\/\+1|-1\/-1) counters on (?:it|~|this (?:artifact|creature|enchantment|land|permanent|vehicle))$/,
+    );
+    if (none !== null)
+      return { kind: 'sourceHasCounters', counter: none[1] as string, cmp: '<=', n: 0 };
+  }
   // "if you have seven or more cards in your graveyard" (Search for Azcanta).
   {
     const graveyard = clause.match(/^you have (\w+) or more cards in your graveyard$/);

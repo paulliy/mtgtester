@@ -49,6 +49,7 @@ import { evaluateValueIn } from '../effects/values';
 import { payLife, payManaCost } from '../effects/resolve';
 import { canPay, emptyCost, totalPips } from '../mana/cost';
 import type { ManaSource, ParsedManaCost } from '../mana/cost';
+import { plainOption } from '../present';
 import { emit, debug } from '../log/log';
 import { counterCount } from '../state/counters';
 import { playerLifeLocked } from '../state/phasing';
@@ -57,6 +58,7 @@ import {
   queueAttackDeclarationTriggers,
   queueTriggersForEvent,
   type TriggerEventSubject,
+  exertPermanent,
   queueTriggersForObject,
   retainAttackDefender,
 } from '../state/objects';
@@ -1395,7 +1397,42 @@ function* applyAttackDeclaration(
         ap.id,
         hadToAttack.get(creature.id) === true,
       );
+  yield* offerExert(
+    ctx,
+    ap.id,
+    groups.flatMap(({ creatures }) => creatures),
+  );
   yield* payAttackCosts(ctx, ap.id, groups);
+}
+
+/** "You may exert ~ as it attacks" (CR 508.1g): asked once for each such declared attacker. */
+function* offerExert(
+  ctx: GameContext,
+  attackingPlayerId: PlayerId,
+  attacking: readonly EnginePermanent[],
+): GameGen<void> {
+  for (const creature of attacking) {
+    const offers = gatherRuleStatics(ctx).flatMap((entry) =>
+      entry.static.kind === 'mayExertAsItAttacks' && entry.sourceCardId === creature.cardId
+        ? [entry.static]
+        : [],
+    );
+    for (const offer of offers) {
+      if (offer.firstEachTurn === true && creature.exertedThisTurn === true) continue;
+      const outcome = yield {
+        decisionType: 'general',
+        player: attackingPlayerId,
+        prompt: `Exert ${creature.name} as it attacks? It won't untap during your next untap step.`,
+        options: [
+          plainOption({ type: 'exert', description: `Exert ${creature.name}`, verb: 'Exert' }),
+          plainOption({ type: 'decline', description: `Don't exert it`, verb: 'Decline' }),
+        ],
+      };
+      if (outcome.index !== 0) continue;
+      exertPermanent(ctx, creature, attackingPlayerId);
+      queueTriggersForObject(ctx, 'exertedAsItAttacks', creature);
+    }
+  }
 }
 
 /**

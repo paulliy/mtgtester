@@ -60,6 +60,7 @@ import {
   creatureTypeChoicesFor,
   newObjectId,
   stackAbilitySnapshot,
+  exertPermanent,
   untapPermanent,
 } from '../state/objects';
 import {
@@ -215,6 +216,7 @@ import {
   cardZoneCandidate,
   counterReplacementsFor,
   tokenCreationMultiplierFor,
+  crewPower,
   effectivePT,
   findPermanent,
   getDefByOracleId,
@@ -3621,6 +3623,10 @@ function* executeAbilityEffects(
       }
       case 'playersCantGainLifeThisTurn': {
         ctx.state.lifeGainProhibitedTurn = ctx.state.turnNumber;
+        break;
+      }
+      case 'legendRuleOffThisTurn': {
+        (ctx.state.legendRuleOffTurn ??= {})[controller.id] = ctx.state.turnNumber;
         break;
       }
       case 'damageCantBePreventedThisTurn': {
@@ -9172,6 +9178,16 @@ function* executeAbilityEffects(
       case 'counterUnlessPays':
         yield* counterUnlessPays(ctx, source, effect.stackObjectId, effect.cost);
         break;
+      case 'unattachSource': {
+        const attached = ctx.state.battlefield.find(
+          (p) => p.cardId === source.cardId && (source.id === undefined || p.id === source.id),
+        );
+        if (attached === undefined || attached.attachedTo === null) break;
+        const hostName = findPermanent(ctx, attached.attachedTo)?.name;
+        attached.attachedTo = null;
+        emit(ctx, 'unattach', { equipment: attached.name, from: hostName }, controller.id);
+        break;
+      }
       case 'attachSelfTo': {
         const t = ref(effect.target);
         const equipment = ctx.state.battlefield.find(
@@ -15698,6 +15714,7 @@ export function endUntilEotEffects(ctx: GameContext): void {
   delete ctx.state.spellsProhibitedTurn;
   delete ctx.state.damageCantBePreventedTurn;
   delete ctx.state.lifeGainProhibitedTurn;
+  delete ctx.state.legendRuleOffTurn;
   delete ctx.state.spellsProhibitedPlayers;
   delete ctx.state.nextSpellUncounterable;
   delete ctx.state.nextSpellPaymentAids;
@@ -16467,6 +16484,9 @@ function* payAbilityCostsNow(
         );
         break;
       }
+      case 'exertSelf':
+        exertPermanent(ctx, perm, player.id);
+        break;
       case 'putCounterOnSelf':
         // Counters put as a cost aren't put by an effect, so "if an effect would put" (Doubling
         // Season) doesn't apply to them.
@@ -16647,10 +16667,7 @@ function* payAbilityCostsNow(
               (canTap?.(candidate, [
                 {
                   kind: 'tapCreaturesTotalPower',
-                  minPower: Math.max(
-                    0,
-                    cost.minPower - tappedPower - effectivePT(ctx, candidate).power,
-                  ),
+                  minPower: Math.max(0, cost.minPower - tappedPower - crewPower(ctx, candidate)),
                 },
                 ...costs.slice(costIndex + 1),
               ]) ??
@@ -16670,7 +16687,7 @@ function* payAbilityCostsNow(
               ...withReadScope(ctx, () =>
                 options.map((candidate) => ({
                   type: 'tapCost',
-                  description: `Tap ${candidate.name} (${effectivePT(ctx, candidate).power} power)`,
+                  description: `Tap ${candidate.name} (${crewPower(ctx, candidate)} power)`,
                   payload: candidate.id,
                 })),
               ),
@@ -16680,7 +16697,7 @@ function* payAbilityCostsNow(
           if (outcome.index >= options.length) break;
           const chosen = options[outcome.index];
           if (chosen === undefined) throw new Error('engine bug: crew tap choice was invalid');
-          tappedPower += effectivePT(ctx, chosen).power;
+          tappedPower += crewPower(ctx, chosen);
           chosen.tapped = true;
           queueTriggersForObject(ctx, 'becomesTapped', chosen);
           emit(ctx, tapEvent, { name: chosen.name, cardId: chosen.cardId }, player.id);

@@ -63,7 +63,9 @@ import type {
 import type { Condition } from './condition';
 import type { StaticEffect } from './continuous-types';
 import type { RuleStatic } from './rule-statics';
+import { allOf, ofType } from './selector';
 import type { Selector } from './selector';
+import { constant } from './value';
 import type { Value } from './value';
 
 // ---------------------------------------------------------------------------
@@ -379,6 +381,61 @@ export function vanishingUpkeepTrigger(count: number): Ability {
       description: `Vanishing ${count} — remove a time counter`,
     },
   );
+}
+
+/** "If this permanent's impending cost was paid and it has a time counter on it" (CR 702.176a). */
+export const IMPENDING_HOLDS: Condition = {
+  kind: 'allOf',
+  of: [{ kind: 'impended' }, { kind: 'sourceHasCounters', counter: 'time', cmp: '>=', n: 1 }],
+};
+
+/** Impending's "At the beginning of your end step, … remove a time counter from it." */
+export function impendingEndStepTrigger(): Ability {
+  return triggered(
+    { when: 'endStep', player: 'you' },
+    {
+      condition: IMPENDING_HOLDS,
+      effects: [{ op: 'removeCounters', target: 'source', counter: 'time', count: constant(1) }],
+      description: 'Impending — remove a time counter',
+    },
+  );
+}
+
+/** Reconfigure's two activated abilities (CR 702.151a). */
+export function reconfigureAbilities(cost: ParsedManaCost, text: string): ActivatedAbility[] {
+  const costs: AbilityCost[] = [{ kind: 'mana', cost }];
+  return [
+    {
+      costs,
+      timing: 'sorcery',
+      ability: {
+        kind: 'activated',
+        targets: [{ kind: 'creature', controller: 'you', filter: { kind: 'other' } }],
+        effects: [{ op: 'attachSelfTo', target: 0 }],
+        description: `Reconfigure ${text}: attach to target creature you control`,
+      },
+    },
+    {
+      costs,
+      timing: 'sorcery',
+      condition: {
+        kind: 'compareValues',
+        left: {
+          kind: 'countPermanents',
+          selector: allOf({ kind: 'attachedToSource' }, ofType('Creature')),
+          scope: 'all',
+        },
+        cmp: '>=',
+        right: constant(1),
+      },
+      ability: {
+        kind: 'activated',
+        targets: [],
+        effects: [{ op: 'unattachSource' }],
+        description: `Reconfigure ${text}: unattach`,
+      },
+    },
+  ];
 }
 
 /**

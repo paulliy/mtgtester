@@ -329,6 +329,7 @@ const conditionShapes = {
   announcedXAtLeast: { n: finite },
   escaped: {},
   evoked: {},
+  impended: {},
   evolves: {},
   castDuringYourMainPhase: {},
   castFromGraveyard: {},
@@ -500,6 +501,7 @@ const effectExpressions = {
   creaturesCantBeBlockedThisTurn: { who: optional(oneOf('you')) },
   damageCantBePreventedThisTurn: {},
   playersCantGainLifeThisTurn: {},
+  legendRuleOffThisTurn: {},
   chooseOne: {},
   fight: {},
   fightUpToOne: {},
@@ -781,6 +783,7 @@ const effectExpressions = {
   proliferate: { times: optional(numberValue) },
   counterUnlessPays: {},
   attachSelfTo: {},
+  unattachSource: {},
   createToken: {
     count: numberValue,
     powerOverride: optional(numericExpression),

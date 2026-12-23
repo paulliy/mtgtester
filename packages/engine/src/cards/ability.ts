@@ -96,6 +96,11 @@ export type AbilityCost =
   /** "Put a -1/-1 counter on this creature" (Devoted Druid): one counter, on the source. */
   | { kind: 'putCounterOnSelf'; counter: string }
   /**
+   * "Exert this creature" (Pride Sovereign, Arena of Glory): it won't untap during its exerter's
+   * next untap step (CR 701.43a). A battlefield activation cost only.
+   */
+  | { kind: 'exertSelf' }
+  /**
    * "Return a land you control to its owner's hand" (Meloku): one controlled permanent matching
    * `selector`, the source included when it matches. A battlefield activation cost only.
    */
@@ -169,6 +174,11 @@ export interface AlternativeCast {
    * sacrificed by its own "when this enters, if its evoke cost was paid" trigger.
    */
   evoked?: true;
+  /**
+   * Impending (CR 702.176a): the spell was cast for its impending cost, so the permanent it becomes
+   * enters with its time counters and isn't a creature while it has one.
+   */
+  impended?: true;
   /**
    * The keyword this alternative comes from, where the keyword does more than set a price.
    * `warp` (CR 702.185a): the permanent is exiled at the next end step, and its owner may cast it
@@ -997,6 +1007,8 @@ export type Effect =
   | { op: 'damageCantBePreventedThisTurn' }
   /** "Players can't gain life this turn" (Skullcrack): every player, for the turn (CR 119.7). */
   | { op: 'playersCantGainLifeThisTurn' }
+  /** 'The "legend rule" doesn't apply to permanents you control this turn' (Hall of Echoes). */
+  | { op: 'legendRuleOffThisTurn' }
   /** A resolution-time choice between effects (for example Pemmin's Aura's two stat modes). */
   | { op: 'chooseOne'; options: { effects: Effect[]; description: string }[] }
   /** Two creatures deal damage equal to their power to each other simultaneously (CR 701.12). */
@@ -1535,6 +1547,7 @@ export type Effect =
         warped?: true;
         escaped?: true;
         dashed?: true;
+        impended?: true;
         alternativeCastKind?: 'bestow';
         sneakAttack?: { defenderId: PlayerId; planeswalkerId: ObjectId | null };
         targetNames?: Record<string, string>;
@@ -2159,6 +2172,8 @@ export type Effect =
   | { op: 'counterUnlessPays'; cost: WardCost; stackObjectId: string }
   /** Equip (CR 702.6): attach the ability's source to the target permanent. */
   | { op: 'attachSelfTo'; target: EffectRef }
+  /** "Unattach this permanent" (reconfigure, CR 702.151a). */
+  | { op: 'unattachSource' }
   /**
    * "Create a … token. When you do, …" (Forum Filibuster): the reflexive trigger (CR 603.12)
    * fires only if a token was created, and "that token" is the one this ability just created
@@ -3589,6 +3604,8 @@ export type ObjectTriggerWhen =
   | 'becomesUntapped'
   /** "Whenever this Vehicle becomes crewed": a crew ability of it resolves (CR 702.122e). */
   | 'becomesCrewed'
+  /** "You may exert this creature as it attacks. When you do, …" (Glorybringer; CR 607.2h). */
+  | 'exertedAsItAttacks'
   | 'fights'
   | 'becomesTargeted'
   | 'enchantedPlayerAttacked'

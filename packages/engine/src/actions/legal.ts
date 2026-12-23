@@ -206,6 +206,8 @@ export type PriorityActionPayload =
   | ActivateManaAbilityPayload
   /** Foretell (CR 702.143a): pay {2} and exile this hand card face down. */
   | { kind: 'foretell'; objectId: ObjectId }
+  /** Plot (CR 702.170a): pay the plot cost and exile this hand card, plotted. */
+  | { kind: 'plot'; objectId: ObjectId }
   /** Suspend (CR 702.62a): pay the suspend cost and exile this hand card with time counters. */
   | { kind: 'suspend'; objectId: ObjectId }
   /**
@@ -2021,7 +2023,9 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
                 ? ' (dash)'
                 : alt.evoked === true
                   ? ' (evoke)'
-                  : ` (${alt.mechanic ?? 'alternate cost'})`,
+                  : alt.impended === true
+                    ? ' (impending)'
+                    : ` (${alt.mechanic ?? 'alternate cost'})`,
               0,
               instantSpeed || alt.instantTiming === true,
             );
@@ -2640,6 +2644,33 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
           interaction: { kind: 'source', sourceId: card.id, sourceCardId: card.cardId },
         });
       }
+    }
+  }
+
+  // Plot (CR 702.170a-b, 116.2k): during your main phase while the stack is empty, pay the plot
+  // cost and exile the card from your hand face up. A special action, so it isn't casting.
+  if (sorcerySpeed) {
+    const allows = allowanceFor(ctx, player.id, { kind: 'other' });
+    for (const card of player.hand) {
+      const { plotCost } = getDefByOracleId(ctx, card.oracleId, card.name);
+      if (
+        plotCost === undefined ||
+        !canPay(plotCost, player.manaEntries, baseCastSources, allows, lifeBudget(ctx, player))
+      )
+        continue;
+      options.push({
+        type: 'activateAbility',
+        description: `Plot ${card.name} (${describeManaCost(plotCost)})`,
+        payload: { kind: 'plot', objectId: card.id },
+        data: {
+          sourceName: card.name,
+          sourceZone: 'hand',
+          abilityDescription: 'Plot',
+          manaCost: describeManaCost(plotCost),
+          ...paymentPreview(ctx, player, plotCost, baseCastSources, allows),
+        },
+        interaction: { kind: 'source', sourceId: card.id, sourceCardId: card.cardId },
+      });
     }
   }
 

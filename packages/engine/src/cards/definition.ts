@@ -310,6 +310,13 @@ export interface CardDefinition {
    */
   foretellCost?: ParsedManaCost;
   /**
+   * Printed "Plot [cost]" (CR 702.170a): during your main phase with an empty stack, pay it and
+   * exile this card from your hand; cast it for free on a later turn as a sorcery.
+   */
+  plotCost?: ParsedManaCost;
+  /** It has reconfigure: attached to a creature, it isn't a creature itself (CR 702.151b). */
+  reconfigure?: true;
+  /**
    * Printed "Suspend N—[cost]" (CR 702.62a): any time you could cast this card, pay `cost` and
    * exile it from your hand with `timeCounters` time counters on it (a special action).
    */

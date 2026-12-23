@@ -203,15 +203,15 @@ export function parseCopyExceptions(
     }
     if (clause === 'loses all other card types' && single.setTypes !== undefined) continue;
     // "it has vanishing 3 if that creature doesn't have vanishing" (Flesh Duplicate).
-    const vanishing = clause.match(
-      /^has vanishing (\d+) if that creature doesn't have vanishing$/,
-    );
+    const vanishing = clause.match(/^has vanishing (\d+) if that creature doesn't have vanishing$/);
     if (vanishing !== null) {
       single.vanishingIfNone = Number(vanishing[1]);
       continue;
     }
     // "he's a 4/4 Spider Human Hero in addition to his other types": a size and types at once.
-    const sized = clause.match(/^is an? (\d+)\/(\d+) (.+ in addition to (?:its|his|her) other types)$/);
+    const sized = clause.match(
+      /^is an? (\d+)\/(\d+) (.+ in addition to (?:its|his|her) other types)$/,
+    );
     if (sized !== null) {
       single.power = Number(sized[1]);
       single.toughness = Number(sized[2]);
@@ -330,7 +330,9 @@ export function parseEntersAsCopy(
   );
   if (ifCreature !== null && ifCreature !== undefined) except = ifCreature[1] as string;
   // "it enters with a shield counter on it if you control that creature" (Undercover Operative).
-  const ifYours = except?.match(/^it enters with an? ([a-z]+) counter on it if you control that creature$/);
+  const ifYours = except?.match(
+    /^it enters with an? ([a-z]+) counter on it if you control that creature$/,
+  );
   const counters =
     ifCreature !== null && ifCreature !== undefined
       ? parseEntryCounters(ifCreature[2] as string, card)
@@ -341,7 +343,9 @@ export function parseEntersAsCopy(
           : parseEntryCounters(except, card);
   if (ifCreature !== null && ifCreature !== undefined && counters === null) return null;
   const exceptions =
-    except === undefined || (counters !== null && !ifCreature) ? {} : parseCopyExceptions(except, card, readers);
+    except === undefined || (counters !== null && !ifCreature)
+      ? {}
+      : parseCopyExceptions(except, card, readers);
   // "this ability" is not one an entering copy can name.
   if (exceptions === null || exceptions.hasThisAbility === true) {
     noteSlotFailure('effect', except as string);

@@ -150,6 +150,8 @@ export type Condition =
   | { kind: 'escaped' }
   /** Evoke (CR 702.74a): "if its evoke cost was paid" — the permanent's spell was evoked. */
   | { kind: 'evoked' }
+  /** Impending (CR 702.176a): "if this permanent's impending cost was paid". */
+  | { kind: 'impended' }
   /**
    * Evolve's intervening-if (CR 702.100a): the creature that entered (last known information if
    * it left) has greater power or toughness than this creature, both being creatures (702.100c).
@@ -485,6 +487,7 @@ export function isChoiceCondition(condition: Condition): boolean {
     case 'announcedXAtLeast':
     case 'escaped':
     case 'evoked':
+    case 'impended':
     case 'evolves':
     case 'castDuringYourMainPhase':
     case 'castFromGraveyard':
@@ -1075,6 +1078,8 @@ export function evaluateCondition(
             : candidate.id === source.objectId) && candidate.escaped === true,
       );
     }
+    case 'impended':
+      return source.cardId !== undefined && sourceState()?.impended === true;
     case 'evoked': {
       if (source.cardId === undefined) return false;
       const permanent = sourceState();

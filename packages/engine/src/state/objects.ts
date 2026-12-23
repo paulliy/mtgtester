@@ -438,6 +438,7 @@ function reincarnate(ctx: GameContext, obj: EngineObject, zone: Zone): EngineCar
       : {}),
     ...(zone === 'battlefield' && obj.escaped === true ? { escaped: true } : {}),
     ...(zone === 'battlefield' && obj.evoked === true ? { evoked: true } : {}),
+    ...(zone === 'battlefield' && obj.impended === true ? { impended: true } : {}),
     // How a spell was cast — its X and any kicker-style payments — describes the permanent that
     // spell becomes (CR 107.3m, 702.33d), and nothing after: a kicked creature that dies and is
     // reanimated was not kicked, and an X creature put onto the battlefield later has X = 0.
@@ -998,6 +999,14 @@ export function removeShieldCounter(
   return true;
 }
 
+/** Exert a permanent (CR 701.43a): it won't untap during `playerId`'s next untap step. */
+export function exertPermanent(ctx: GameContext, perm: EnginePermanent, playerId: PlayerId): void {
+  if (perm.exertedBy?.includes(playerId) !== true)
+    perm.exertedBy = [...(perm.exertedBy ?? []), playerId];
+  perm.exertedThisTurn = true;
+  emit(ctx, 'exerted', { name: perm.name, cardId: perm.cardId }, playerId);
+}
+
 /**
  * Untap a permanent, honoring stun counters (CR 122.1d): "If a permanent with a stun counter on it
  * would become untapped, instead remove a stun counter from it." An untapped permanent can't become
@@ -1279,7 +1288,12 @@ function withCopyExceptions(base: CardDefinition, opts: ApplyCopyOptions): CardD
       ...copiedStatics,
       ...(opts.addStaticEffects ?? []),
       ...(changeling
-        ? [{ affects: { kind: 'self' as const }, op: { layer: 4 as const, addAllCreatureTypes: true as const } }]
+        ? [
+            {
+              affects: { kind: 'self' as const },
+              op: { layer: 4 as const, addAllCreatureTypes: true as const },
+            },
+          ]
         : []),
     ],
     ...(changeling ? { keywords: [...new Set([...base.keywords, 'changeling' as const])] } : {}),
@@ -3038,6 +3052,15 @@ function createPlannedTokens(
   return { created, named, effects };
 }
 
+/** It has reconfigure now: a permanent that lost its abilities lost it too (CR 702.151a). */
+function hasReconfigure(ctx: GameContext, perm: EnginePermanent): boolean {
+  return (
+    getDefByOracleId(ctx, perm.oracleId, perm.name).reconfigure === true &&
+    perm.faceDown !== true &&
+    computeCharacteristics(ctx, perm).loseAbilities !== true
+  );
+}
+
 /**
  * Whether `attachment` could be attached to `host` (CR 701.3a): an Aura to what its enchant ability
  * allows, chosen without targeting (CR 303.4), and not while it is a creature (CR 303.4d); an
@@ -3052,7 +3075,7 @@ export function canAttach(
   if (host.id === attachment.id || attachment.attachedTo === host.id) return false;
   if (!ctx.state.battlefield.includes(host)) return false;
   const chars = computeCharacteristics(ctx, attachment);
-  if (chars.types.includes('Creature')) return false;
+  if (chars.types.includes('Creature') && !hasReconfigure(ctx, attachment)) return false;
   // Protection: can't be Enchanted or Equipped by something it is protected from (CR 702.16d).
   if (hasProtectionFrom(ctx, host, chars)) return false;
   if (chars.subtypes.includes('Aura')) return enchantAllows(ctx, attachment, host) === true;
@@ -3113,8 +3136,13 @@ export function attachPermanent(
   host: EnginePermanent,
 ): boolean {
   if (!canAttach(ctx, attachment, host)) return false;
+  // An Equipment that lost reconfigure while it was attached stays what that made it only until it
+  // moves; one that has it stops being a creature (CR 702.151b).
+  const reconfigures = hasReconfigure(ctx, attachment) || attachment.reconfigured === true;
   attachment.attachedTo = host.id;
   attachment.timestamp = ctx.state.nextTimestamp++;
+  if (reconfigures) attachment.reconfigured = true;
+  else delete attachment.reconfigured;
   emit(ctx, 'attach', { equipment: attachment.name, to: host.name });
   return true;
 }

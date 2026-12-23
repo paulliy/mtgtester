@@ -786,6 +786,22 @@ function* applyPriorityActionBody(
       return;
     }
 
+    case 'plot': {
+      // Plot (CR 702.170a): pay the plot cost and exile the card from your hand. It becomes
+      // plotted: its owner may cast it for free, as a sorcery, on a later turn (CR 702.170d).
+      const card = player.hand.find((candidate) => candidate.id === payload.objectId);
+      const plotCost =
+        card === undefined ? undefined : getDefByOracleId(ctx, card.oracleId, card.name).plotCost;
+      if (card === undefined || s.currentTurnPlayer !== player.id || plotCost === undefined)
+        throw new Error('illegal action: this card cannot be plotted');
+      yield* payManaCost(ctx, player, plotCost);
+      const exiled = yield* moveObject(ctx, card, { zone: 'exile' });
+      if (exiled !== null && exiled.zone === 'exile')
+        (exiled as EngineCardObject).plottedTurn = s.turnNumber;
+      emit(ctx, 'plotted', { name: card.name, cardId: card.cardId }, player.id);
+      return;
+    }
+
     case 'suspend': {
       // Suspend (CR 702.62a, 116.2f): a special action — pay the suspend cost and exile the card
       // from your hand face up with its time counters. From then on it is suspended (702.62b).

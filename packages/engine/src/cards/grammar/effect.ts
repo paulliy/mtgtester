@@ -123,6 +123,7 @@ import { parseDoublePower } from './double-power';
 import { parseDig } from './dig';
 import { triggered } from '../templates';
 import { parseCopyExceptions } from './copy';
+import { parseCrewPower } from './crew';
 import { parseCharacteristicPredicates } from './characteristics';
 import { triggerProvidesEventPlayer } from '../trigger-contracts';
 
@@ -707,6 +708,15 @@ export function parseCreateTokenSentence(
   card: OracleCard,
   opts: { triggerObject?: boolean; thatMany?: Value; departedSelf?: boolean },
 ): Effect[] | null {
+  // "Create a Treasure token and a 1/1 colorless Pilot creature token with "…"" (Reckoner
+  // Bankbuster): two creations, one after the other.
+  const both = s.match(/^(create an? [^"]+? token) and (an? (?:[^" ]+ )+token(?: with ".+")?)$/);
+  if (both !== null) {
+    const made = [both[1] as string, `create ${both[2] as string}`].map((each) =>
+      parseCreateTokenSentence(each, card, opts),
+    );
+    return made.some((each) => each === null) ? null : made.flatMap((each) => each as Effect[]);
+  }
   // The copy form first: it shares the "create a token" prefix but nothing else.
   // Per-opponent attacking tokens (Adeline, Ainok Strike Leader, Endless Foot Assault).
   {
@@ -989,6 +999,21 @@ export function parseCreateTokenSentence(
       },
     ];
   }
+  // "… Pilot creature token with "This token crews Vehicles as though its power were 2 greater.""
+  const crewing = granted === undefined ? null : parseCrewPower(granted);
+  if (crewing !== null)
+    return [
+      {
+        op: 'createToken',
+        spec: {
+          ...spec,
+          ...(m[5] === undefined ? {} : { toxic: Number(m[5]) }),
+          ruleStatics: [crewing],
+        },
+        count,
+        ...(tapped ? { tapped: true } : {}),
+      },
+    ];
   // Toxic beside any other quoted ability (a mana ability above, a trigger here) isn't read.
   if (granted !== undefined && m[5] !== undefined) return null;
   if (granted !== undefined) {
@@ -2159,6 +2184,14 @@ export function parseExileReturnAtNextEndStepBlock(
         ...(self[1] === undefined ? {} : { tapped: true as const }),
       },
     ];
+  // "[You may] exile this enchantment. If you do, return it to the battlefield under its owner's
+  // control." (Estrid's Invocation): at once, as a new object (CR 400.7).
+  if (
+    /^exile (?:~|this (?:creature|enchantment|artifact|permanent))(?:\. if you do, |, then )return it to the battlefield under its owner's control\.?$/.test(
+      body.trim(),
+    )
+  )
+    return [{ op: 'blinkTarget', target: 'source', returnUnder: 'owner' }];
   // "Return ~ to its owner's hand at the beginning of the next end step." (Sakashima the Impostor):
   // only this object, while it is still on the battlefield.
   if (
@@ -2175,7 +2208,7 @@ export function parseExileReturnAtNextEndStepBlock(
         expiry: 'onFire',
         ability: triggered(undefined, {
           effects: [{ op: 'returnToHand', target: 'triggerObject' }],
-          description: 'Return it to its owner\'s hand',
+          description: "Return it to its owner's hand",
         }),
       },
     ];
@@ -2688,9 +2721,13 @@ function parseEffectSentenceUntraced(
   // battlefield" (Conclave Tribunal): it returns when the source leaves (CR 610.3).
   {
     const until = s.match(
-      /^exile target (.+) until (?:~|this (?:enchantment|artifact|creature|permanent|aura)) leaves the battlefield$/,
+      /^exile (another )?target (.+) until (?:~|this (?:enchantment|artifact|creature|permanent|aura)) leaves the battlefield$/,
     );
-    const clause = until === null ? null : parseTargetClause(until[1] as string);
+    // "Exile another target creature" (Angel of Condemnation): any but the source.
+    const clause =
+      until === null
+        ? null
+        : parseTargetClause(`${until[1] === undefined ? '' : 'another '}${until[2] as string}`);
     if (clause !== null) {
       const slot = alloc(clause.kind, clause.filter, clause.controller);
       if (typeof slot === 'number') return [{ op: 'exileUntilSourceLeaves', targetSlot: slot }];
@@ -4155,6 +4192,9 @@ function parseEffectSentenceUntraced(
   if (s === "players can't gain life this turn") {
     return [{ op: 'playersCantGainLifeThisTurn' }];
   }
+  // 'The "legend rule" doesn't apply to permanents you control this turn.' (Hall of Echoes).
+  if (s === 'the "legend rule" doesn\'t apply to permanents you control this turn')
+    return [{ op: 'legendRuleOffThisTurn' }];
   if (s === "damage can't be prevented this turn") {
     return [{ op: 'damageCantBePreventedThisTurn' }];
   }

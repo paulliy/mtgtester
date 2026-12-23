@@ -45,6 +45,7 @@ import { SELF_SUBJECT } from './ability';
 import type { Ability, Effect, KeywordAbility, TargetSpec } from './ability';
 import { linkExileAndReturn } from './grammar/linked-abilities';
 import { parseEntersAsCopy } from './grammar/copy';
+import { parseCrewPower } from './grammar/crew';
 import { knowsX } from './grammar/player-verb';
 import {
   CARD_TYPE_SINGULARS,
@@ -159,6 +160,9 @@ import {
   whenEnters,
   whenPermanent,
   crewAbility,
+  IMPENDING_HOLDS,
+  impendingEndStepTrigger,
+  reconfigureAbilities,
   vanishingUpkeepTrigger,
 } from './templates';
 import { TREASURE, WARRIOR_1_1_RED } from './tokens';
@@ -1218,7 +1222,7 @@ function parseManaProduction(effectText: string, card: OracleCard): ManaAbilityS
   // Lord): the mana itself is unrestricted, and no ability triggers (CR 106.6).
   {
     const m = effectText.match(
-      /^(add [^.]+)\. if that mana is spent on (an? .+? spell), (?:that spell can't be countered|it gains haste( until end of turn)?)$/,
+      /^(add [^.]+)\. if (?:that mana|any of that mana) is spent on (an? .+? spell), (?:that spell can't be countered|it gains haste( until end of turn)?)$/,
     );
     if (m !== null) {
       const base = parseManaProduction(m[1] as string, card);
@@ -3712,6 +3716,8 @@ function parseGraveyardStaticLine(lower: string, card: OracleCard): StaticEffect
 
 function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | null {
   // "You control enchanted creature." (Control Magic) / "enchanted permanent" (Confiscate).
+  const crewPower = parseCrewPower(lower);
+  if (crewPower !== null) return [crewPower];
   if (lower === 'you control enchanted creature' || lower === 'you control enchanted permanent')
     return [{ kind: 'controlsAttached' }];
   if (lower.startsWith('if ') && lower.endsWith(' triggers an additional time'))
@@ -5250,6 +5256,8 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
   let optionalAdditionalCost: CardDefinition['optionalAdditionalCost'];
   let morphCost: ParsedManaCost | undefined;
   let foretellCost: ParsedManaCost | undefined;
+  let plotCost: ParsedManaCost | undefined;
+  let reconfigure = false;
   let suspend: { timeCounters: number; cost: ParsedManaCost } | undefined;
   let dredge: number | undefined;
   let madness: ParsedManaCost | undefined;
@@ -5465,6 +5473,8 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     // Add {C}."": the quoted ability belongs to the tokens just created, so read it as the
     // one-sentence "… tokens with "…"" form the token grammar already handles.
     .replace(/(tokens?)\. (?:It has|They have|They each have) ("[^"\n]+")/g, '$1 with $2')
+    // "Create X … tokens, where X is …. The tokens have "…"" (Cloudspire Coordinator).
+    .replace(/( tokens)(, where X is [^."\n]+)\. The tokens have ("[^"\n]+")/g, '$1 with $3$2')
     // "… gains flashback until end of turn. The flashback cost is equal to its mana cost."
     // (Snapcaster Mage): the second sentence only sets the first one's cost.
     .replace(
@@ -6162,6 +6172,60 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         continue;
       }
     }
+    // Plot [cost] (CR 702.170a): the plot special action, and a free cast on a later turn.
+    {
+      const m = lower.match(/^plot ((?:\{[^}]+\})+)$/);
+      if (m !== null && !card.types.includes('Land')) {
+        const cost = parseManaCost((m[1] as string).toUpperCase() as never);
+        if (cost.cost !== null && cost.unsupportedSymbols.length === 0) {
+          plotCost = cost.cost;
+          continue;
+        }
+      }
+    }
+    // Reconfigure [cost] (CR 702.151a): attach it to another creature you control, or unattach it,
+    // each as a sorcery. While attached it isn't a creature (`Permanent.reconfigured`).
+    {
+      const m = lower.match(/^reconfigure ((?:\{[^}]+\})+)$/);
+      if (m !== null && card.subtypes.includes('Equipment')) {
+        const text = (m[1] as string).toUpperCase();
+        const cost = parseManaCost(text as never);
+        if (cost.cost !== null && cost.unsupportedSymbols.length === 0) {
+          reconfigure = true;
+          activatedAbilities.push(...reconfigureAbilities(cost.cost, text));
+          continue;
+        }
+      }
+    }
+    // Impending N—[cost] (CR 702.176a): an alternative cost, the time counters it enters with, no
+    // creature while it has one, and the counter that comes off at your end step.
+    {
+      const m = lower.match(/^impending (\d+)—((?:\{[^}]+\})+)$/);
+      if (m !== null && card.types.includes('Creature')) {
+        const text = (m[2] as string).toUpperCase();
+        const cost = parseManaCost(text as never);
+        if (cost.cost !== null && cost.unsupportedSymbols.length === 0) {
+          (alternativeCasts ??= []).push({
+            kind: 'nonMana',
+            manaCost: cost.cost,
+            impended: true,
+            description: `Impending ${m[1] as string}—${text}`,
+          });
+          entersWithCounters['time'] = {
+            kind: 'ifCondition',
+            condition: { kind: 'impended' },
+            of: constant(Number(m[1])),
+          };
+          staticEffects.push({
+            affects: SELF,
+            op: { layer: 4, removeCreatureType: true },
+            condition: IMPENDING_HOLDS,
+          });
+          triggers.push(impendingEndStepTrigger());
+          continue;
+        }
+      }
+    }
     // Foretell [cost] (CR 702.143a): the foretell special action (pay {2}, exile it from your hand
     // face down during your turn) and the right to cast it on a later turn for this cost.
     {
@@ -6763,6 +6827,31 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         attackers: allOf(ofType('Creature'), { kind: 'hasKeyword', keyword: 'flying' }),
       });
       continue;
+    }
+    // "You may exert ~ as it attacks. When you do, …" (Glorybringer): an optional attack cost and
+    // its linked trigger (CR 508.1g, 607.2h).
+    {
+      const m = line.match(
+        /^(if (?:~|this creature) hasn't been exerted this turn, )?you may exert (?:~|this creature|it) as it attacks(?:\. when you do, (.+))?$/is,
+      );
+      if (m !== null) {
+        const body = m[2];
+        const parsed =
+          body === undefined ? [] : parseTriggerLine(`Whenever ~ attacks, ${body}`, card);
+        if (parsed !== null) {
+          ruleStatics.push({
+            kind: 'mayExertAsItAttacks',
+            ...(m[1] === undefined ? {} : { firstEachTurn: true as const }),
+          });
+          for (const ability of parsed)
+            triggers.push({
+              ...ability,
+              trigger: { when: 'exertedAsItAttacks', subject: { kind: 'self' } },
+              description: `When you exert ~, ${body as string}`,
+            });
+          continue;
+        }
+      }
     }
     // "~ can't attack or block unless you control seven or more lands" (Topiary Stomper). A
     // condition about the defending player ("unless defending player controls an Island") is a
@@ -7910,6 +7999,8 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       ...(optionalAdditionalCost !== undefined ? { optionalAdditionalCost } : {}),
       ...(morphCost !== undefined ? { morphCost } : {}),
       ...(foretellCost !== undefined ? { foretellCost } : {}),
+      ...(plotCost !== undefined ? { plotCost } : {}),
+      ...(reconfigure ? { reconfigure: true as const } : {}),
       ...(suspend !== undefined ? { suspend } : {}),
       ...(dredge !== undefined ? { dredge } : {}),
       ...(madness !== undefined ? { madness } : {}),

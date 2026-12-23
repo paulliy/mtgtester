@@ -146,6 +146,7 @@ function* untapStep(ctx: GameContext, skipped: boolean): GameGen<void> {
     if (perm.triggeredOnceThisTurn !== undefined) delete perm.triggeredOnceThisTurn;
     if (perm.attackedThisTurn === true) perm.attackedThisTurn = false;
     if (perm.timesAttackedThisTurn !== undefined) delete perm.timesAttackedThisTurn;
+    if (perm.exertedThisTurn !== undefined) delete perm.exertedThisTurn;
     if (perm.damagedByThisTurn !== undefined) delete perm.damagedByThisTurn;
     if (perm.targetedByControllerThisTurn !== undefined) delete perm.targetedByControllerThisTurn;
     perm.mustBlockThisTurn = false;
@@ -273,6 +274,7 @@ function* untapStep(ctx: GameContext, skipped: boolean): GameGen<void> {
         perm.controllerId === ap.id &&
         perm.tapped &&
         perm.skipsNextUntap !== true &&
+        perm.exertedBy?.includes(ap.id) !== true &&
         !heldTapped.has(perm.id) &&
         !staysTappedItself(perm) &&
         matchesSelector(ctx, perm, limit.filter, ruleStaticView(ctx, entry)),
@@ -295,6 +297,14 @@ function* untapStep(ctx: GameContext, skipped: boolean): GameGen<void> {
     for (const perm of left) heldTapped.add(perm.id);
   }
   for (const perm of ctx.state.battlefield) {
+    // An exerted permanent won't untap in this step, and the step uses that up even when the
+    // permanent is untapped already or somebody else controls it now (CR 701.43a-b).
+    const exerted = perm.exertedBy?.includes(ap.id) === true;
+    if (exerted) {
+      const left = perm.exertedBy?.filter((playerId) => playerId !== ap.id) ?? [];
+      if (left.length > 0) perm.exertedBy = left;
+      else delete perm.exertedBy;
+    }
     if (perm.controllerId !== ap.id) continue;
     // CR 302.6: controlled continuously since the turn began → no longer summoning sick.
     perm.summoningSick = false;
@@ -304,7 +314,7 @@ function* untapStep(ctx: GameContext, skipped: boolean): GameGen<void> {
       delete perm.skipsNextUntap;
       continue;
     }
-    if (heldTapped.has(perm.id) || staysTappedItself(perm)) continue;
+    if (exerted || heldTapped.has(perm.id) || staysTappedItself(perm)) continue;
     if (untapPermanent(ctx, perm, untappedTogether)) untapped += 1;
   }
   emit(ctx, 'untap', { player: ap.id, count: untapped }, ap.id);
