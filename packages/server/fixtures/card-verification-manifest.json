@@ -31840,9 +31840,14 @@
           ],
           "engineTestIds": [
             "cards/winter-orb.test.ts::winter-orb-one-land-untaps",
+            "cards/winter-orb.test.ts::winter-orb-cast",
             "cards/winter-orb.test.ts::winter-orb-tapped-does-nothing"
           ],
-          "viewerScenarioIds": ["winter-orb-one-land-untaps", "winter-orb-tapped-does-nothing"]
+          "viewerScenarioIds": [
+            "winter-orb-one-land-untaps",
+            "winter-orb-cast",
+            "winter-orb-tapped-does-nothing"
+          ]
         }
       ],
       "gameplayAiScenarioIds": []

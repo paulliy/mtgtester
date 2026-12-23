@@ -47,6 +47,13 @@ const support = [
   card('Scenario Counter', 'Instant', '{U}', 'Counter target spell.'),
   card('Scenario Horde', 'Sorcery', '{G}', 'Create two 1/1 green Saproling creature tokens.'),
   card('Scenario Grove', 'Enchantment', '{G}', 'Dryads you control get +2/+2.'),
+  card(
+    'Scenario Storm Twin',
+    'Creature — Elemental',
+    '{3}{U}{U}',
+    'Spells you cast with mana value 5 or greater cost {1} less to cast.',
+    ['4', '5'],
+  ),
   card('Scenario Census', 'Sorcery', '{G}', 'You gain 1 life for each Saproling you control.'),
 ];
 
@@ -236,6 +243,25 @@ describe('mana value of a spell being cast', () => {
       });
     if (cast) expect(run()).toEqual([]);
     else expect(run).toThrow(/unused step/);
+  });
+
+  it('offers a larger X that the discounts make cheaper than a smaller one', () => {
+    // {X}{G} with three lands: X = 3 costs 4, X = 4 costs 5 less 2.
+    const run = (x: number) => () =>
+      play('Kher Keep', {
+        seats: {
+          P1: {
+            battlefield: ['Scenario Storm', 'Scenario Storm Twin', ...n('Forest', 3)],
+            hand: ['Scenario Tide'],
+          },
+        },
+        script: [p1(`/^Cast Scenario Tide.*X=${x}\\b/`)],
+        expect: [life('P1', 40 + x)],
+      });
+    expect(run(2)()).toEqual([]);
+    expect(run(3)).toThrow(/unused step/);
+    expect(run(4)()).toEqual([]);
+    expect(run(5)).toThrow(/unused step/);
   });
 });
 

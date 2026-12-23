@@ -563,6 +563,34 @@ export function costReductionFor(
   return { generic, ...(colored !== undefined ? { colored } : {}) };
 }
 
+/** The highest "mana value N or greater" a selector asks for, 0 with none. */
+function manaValueFloorIn(selector: Selector): number {
+  if (selector.kind === 'manaValueAtLeast') return selector.n;
+  if (selector.kind === 'allOf' || selector.kind === 'anyOf')
+    return Math.max(0, ...selector.of.map(manaValueFloorIn));
+  return 0;
+}
+
+/**
+ * The first X from which a larger X never costs less. A discount for spells with a high mana value
+ * (Thryx, the Sudden Storm) can make X = 4 cheaper than X = 3, so X values can't be ruled out by a
+ * smaller one that is unpayable until every such discount has started to apply.
+ */
+function xWhereDiscountsSettle(ctx: GameContext, def: CardDefinition): number {
+  if (def.manaCost?.x === undefined) return 0;
+  const floor = Math.max(
+    0,
+    ...gatherRuleStatics(ctx).map(({ static: rule }) =>
+      rule.kind === 'costReduction' && rule.filter !== undefined
+        ? manaValueFloorIn(rule.filter)
+        : 0,
+    ),
+  );
+  let x = 0;
+  while (spellManaValue(def, x) < floor) x++;
+  return x;
+}
+
 /** An active "spells you cast that target a <filter> cost {N} less" reduction (Killian). */
 export interface TargetedCostReduction {
   generic: number;
@@ -1298,6 +1326,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
           return subtractGeneric(colored, reduction.generic);
         };
         const costWithX = (x: number): ParsedManaCost => withX(unreduced, x);
+        const settledX = xWhereDiscountsSettle(castCtx, castingDef);
         // "Spells you cast that target a creature cost {2} less" (Killian): the price depends on
         // the targets, so affordability pre-checks use the best case and each option is priced
         // exactly below, per target variant.
@@ -1316,11 +1345,16 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
         // life; each of those only adds), so a spell whose floor exceeds the most mana the player
         // could make is ruled out here at the same verdict. Convoke adds creatures as sources and an
         // additional X is enumerated (and refused) differently, so those take the full path.
+        // A discount that starts at a higher X breaks "each of those only adds", so it does too.
         // `MTG_VERIFY_MANA_CAPACITY=1` runs the full check anyway and throws if it offers the spell.
         // Inside the option's read scope, so the bound and the sources share its layer digest.
         let ruledOutAt: number | null = null;
         const castSources = ((): ManaSource[] | null => {
-          if (!spellHasConvoke(castCtx, player.id, castingDef) && castingDef.announcesX !== true) {
+          if (
+            settledX === 0 &&
+            !spellHasConvoke(castCtx, player.id, castingDef) &&
+            castingDef.announcesX !== true
+          ) {
             const floor = reduceBest(addManaCosts(costWithX(0), additionalManaCost), 0);
             const capacity = fixedManaCapacity(castCtx, paymentPlayer);
             if (capacity !== null && totalPips(floor) - (floor.phyrexian?.length ?? 0) > capacity) {
@@ -1393,8 +1427,10 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
                 0,
                 energyCost,
               )
-            )
-              break;
+            ) {
+              if (x >= settledX) break;
+              continue;
+            }
             xChoices.push(x);
           }
           if (xChoices.length === 0) return;
