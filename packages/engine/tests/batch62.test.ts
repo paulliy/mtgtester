@@ -53,6 +53,12 @@ const SUPPORT = [
   spell('Scenario Study', 'Instant', 'Draw a card.'),
   spell('Scenario Doom', 'Instant', 'Destroy target creature.'),
   spell('Scenario Shock', 'Instant', 'Scenario Shock deals 2 damage to any target.'),
+  spell('Scenario Theft', 'Sorcery', 'Gain control of target creature.'),
+  spell(
+    'Scenario Muse',
+    'Enchantment',
+    "Untap all permanents you control during each other player's untap step.",
+  ),
   { name: 'Scenario Grove', typeLine: 'Land', oracleText: '{T}: Add {G}.' },
 ];
 
@@ -314,6 +320,30 @@ describe('batch 62', () => {
           expect: [{ tapped: { card: 'Scenario Bear', equals: false, player: 'P2' } }],
         }),
       ).toEqual([]);
+    });
+
+    it('sleep-stolen-creature — Sleep also stops an extra untap in that step after the creature changes hands', () => {
+      const steal = (before: unknown[]) =>
+        play('Sleep', {
+          seats: {
+            P1: {
+              hand: ['Sleep', 'Scenario Theft'],
+              battlefield: [...lands('Island', 5), 'Scenario Muse'],
+            },
+            P2: { battlefield: [{ card: 'Scenario Bear', tapped: true }] },
+          },
+          script: [...before, cast('Scenario Theft', 'Scenario Bear')],
+          continue: { throughPrecombatMains: 2 },
+          end: { turn: 5 },
+          expect: [
+            {
+              tapped: { card: 'Scenario Bear', equals: before.length > 0, player: 'P1' },
+            },
+          ],
+        });
+      expect(steal([cast('Sleep', 'P2')])).toEqual([]);
+      // Without Sleep the same creature untaps with its new controller's permanents.
+      expect(steal([])).toEqual([]);
     });
 
     it("permission-denied-creatures — Permission Denied and Calamity's Wake still allow creature spells", () => {

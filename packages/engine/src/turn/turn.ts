@@ -297,6 +297,9 @@ function* untapStep(ctx: GameContext, skipped: boolean): GameGen<void> {
     }
     for (const perm of left) heldTapped.add(perm.id);
   }
+  // Permanents barred from untapping during this player's untap step, whoever controls them now
+  // (Sleep, exert): the bar also covers the extra untap that Seedborn Muse gives below.
+  const barredThisStep = new Set<string>();
   for (const perm of ctx.state.battlefield) {
     // An exerted permanent won't untap in this step, and the step uses that up even when the
     // permanent is untapped already or somebody else controls it now (CR 701.43a-b).
@@ -306,6 +309,7 @@ function* untapStep(ctx: GameContext, skipped: boolean): GameGen<void> {
       if (left.length > 0) perm.exertedBy = left;
       else delete perm.exertedBy;
     }
+    if (exerted || perm.skipsNextUntap === ap.id) barredThisStep.add(perm.id);
     if (perm.controllerId !== ap.id) {
       // "During that player's next untap step" (Sleep) passes even if they lost control of it.
       if (perm.skipsNextUntap === ap.id) delete perm.skipsNextUntap;
@@ -332,6 +336,7 @@ function* untapStep(ctx: GameContext, skipped: boolean): GameGen<void> {
     let count = 0;
     for (const perm of ctx.state.battlefield) {
       if (perm.controllerId !== controllerId || !perm.tapped || others.has(perm.id)) continue;
+      if (barredThisStep.has(perm.id)) continue;
       if (
         rule.filter !== undefined &&
         !matchesSelector(ctx, perm, rule.filter, { cardId: sourceCardId, controllerId })
