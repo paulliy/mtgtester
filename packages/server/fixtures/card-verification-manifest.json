@@ -33014,6 +33014,36 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "bbdb731d-c533-48ef-b82a-cf1a8ba36208": {
+      "name": "The Sibsig Ceremony",
+      "oracleSha256": "d6d2699b51beaf9ce405ec2d81ecf59e339746c31da1aac9d6cd3c8eb01747f5",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Creature spells you cast cost {2} less to cast.",
+          "implementation": ["interpreter: cost reduction static for your creature spells"],
+          "engineTestIds": [
+            "cards/the-sibsig-ceremony.test.ts::sibsig-ceremony-destroys-a-cast-creature"
+          ],
+          "viewerScenarioIds": ["sibsig-ceremony-destroys-a-cast-creature"]
+        },
+        {
+          "oracleText": "Whenever a creature you control enters, if you cast it, destroy that creature, then create a 2/2 black Zombie Druid creature token.",
+          "implementation": [
+            "interpreter: enters trigger with the intervening if triggerObjectWasCast (CR 603.4), read from the creature that entered; destroy it, then create the token"
+          ],
+          "engineTestIds": [
+            "cards/the-sibsig-ceremony.test.ts::sibsig-ceremony-destroys-a-cast-creature",
+            "cards/the-sibsig-ceremony.test.ts::sibsig-ceremony-ignores-a-reanimated-creature"
+          ],
+          "viewerScenarioIds": [
+            "sibsig-ceremony-destroys-a-cast-creature",
+            "sibsig-ceremony-ignores-a-reanimated-creature"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

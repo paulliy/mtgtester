@@ -1,5 +1,5 @@
 ﻿import { describe, expect, it } from 'vitest';
-import { validateBatch, MAX_BATCH_GAMES } from './manager';
+import { setupProblemText, validateBatch, MAX_BATCH_GAMES } from './manager';
 
 const seats = Array.from({ length: 4 }, () => ({ kind: 'pool' as const }));
 
@@ -60,5 +60,38 @@ describe('batch seed derivation', () => {
     expect(deriveBatchGameSeed('batch', 0, 0)).toBe('batch:s1:g1');
     expect(deriveBatchGameSeed('batch', 0, 0)).not.toBe(deriveBatchGameSeed('batch', 0, 1));
     expect(deriveBatchGameSeed('batch', 0, 1)).not.toBe(deriveBatchGameSeed('batch', 1, 0));
+  });
+});
+
+describe('why a batch could not set up its decks', () => {
+  const problem = {
+    seat: 'P2' as const,
+    message: 'Some card names could not be resolved against Scryfall oracle data.',
+    issues: [],
+    unresolvedNames: [] as string[],
+    unmodeledCards: [] as string[],
+  };
+
+  it('names the seat as the batch form does, and the cards to fix', () => {
+    expect(setupProblemText({ ...problem, unresolvedNames: ['Sol Rign', 'Bob'] })).toBe(
+      'Seat B: Some card names could not be resolved against Scryfall oracle data. Sol Rign, Bob.',
+    );
+  });
+
+  it('lists each broken deck rule', () => {
+    expect(
+      setupProblemText({
+        ...problem,
+        message: 'Deck is not a legal Commander deck.',
+        issues: [{ code: 'commanderLegality', message: 'No commander was designated.' }],
+      }),
+    ).toBe('Seat B: Deck is not a legal Commander deck. No commander was designated.');
+  });
+
+  it('cuts a long list short and says how many are left', () => {
+    const names = Array.from({ length: 12 }, (_, index) => `Card ${index + 1}`);
+    const text = setupProblemText({ ...problem, unresolvedNames: names });
+    expect(text).toContain('Card 10, and 2 more.');
+    expect(text).not.toContain('Card 11');
   });
 });
