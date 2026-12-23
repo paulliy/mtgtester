@@ -62,6 +62,37 @@ async function assertOtherOpponentsStayedAtForty(page: Page): Promise<void> {
   await expect(life(page, 'P4')).toHaveText('40');
 }
 
+test('an attack is declared and confirmed from the bottom of a phone screen', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await runScenario(page, 'Breena: flying attacker connects past a ground blocker');
+  const declare = page.getByRole('button', { name: /Declare attackers/ });
+  await passUntil(page, declare);
+  await declare.click();
+  const confirm = page.getByRole('button', { name: 'Confirm attacks', exact: true });
+  const leave = page.getByRole('button', { name: 'Leave game', exact: true });
+  await expect(confirm).toBeInViewport({ ratio: 1 });
+
+  // Hiding the lane adds a "Combat" link to the bar, which still holds Leave game.
+  await page.getByRole('button', { name: 'Hide the combat lane' }).click();
+  await expect(page.getByRole('button', { name: 'Combat', exact: true })).toBeInViewport({
+    ratio: 1,
+  });
+  await expect(leave).toBeInViewport({ ratio: 1 });
+
+  await page
+    .locator('.combat-assignment-row')
+    .filter({ hasText: 'Breena' })
+    .getByRole('button', { name: 'P2', exact: true })
+    .click();
+  // The boards scroll; the answer does not go with them.
+  await page.locator('.player-layout').evaluate((layout) => (layout.scrollTop = 0));
+  await expect(confirm).toBeInViewport({ ratio: 1 });
+  await expect(confirm).toContainText('1');
+  await confirm.click();
+  await passUntil(page, page.getByText(/game over/i).first());
+  await expect(life(page, 'P2')).toHaveText('39');
+});
+
 test('Breena: flying connects, while equal opponent life prevents her attack trigger', async ({
   page,
 }) => {
