@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "card": "Foray of Orcs",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "foray-of-orcs-army-power-damage",
+      "title": "Foray of Orcs: the Army's power is the damage",
+      "clauses": [1],
+      "instructions": ["Cast Foray of Orcs. Aim its triggered ability at P2's Scenario Bear."],
+      "expectedOutcome": "P1 gets a 2/2 Orc Army, and 2 damage destroys Scenario Bear.",
+      "seats": {
+        "P1": {
+          "hand": ["Foray of Orcs"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Foray of Orcs/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Orc Army"]
+          }
+        }
+      ]
+    }
+  ]
+}

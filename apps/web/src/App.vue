@@ -189,12 +189,17 @@ onUnmounted(() => {
   min-height: 3.6rem;
   padding: 0 1.25rem;
   border-top: 0;
-  flex-wrap: nowrap;
-  gap: 1rem;
+  /* One line where it fits; a window too narrow for it wraps rather than losing Leave game. */
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+}
+@media (max-width: 955px) {
+  .topbar.board-mode .status-slot:not(:empty) {
+    padding-block: 0.35rem;
+  }
 }
 @media (max-width: 760px) {
   .topbar.board-mode .status-slot:not(:empty) {
-    flex-wrap: wrap;
     padding: 0.5rem 1rem;
     margin: 0 -1rem;
   }

@@ -4,13 +4,11 @@ import { allOf, anyOf, not, ofColor, ofType, ofSubtype, SELF, YOURS } from '../s
 import {
   activated,
   targetSlots,
-  mana,
   TAP,
   spell,
   ATTACHED,
   onCast,
   onEtb,
-  onBeginCombat,
   onEndStep,
   onUpkeep,
   triggered,
@@ -42,9 +40,6 @@ export function registerCoveragePr09Overrides(): void {
   );
 
   const duelist = targetSlots({ opponent: { kind: 'player', controller: 'opponent' } });
-  const carnosaur = targetSlots({
-    permanent: { kind: 'permanent', filter: anyOf(ofType('Creature'), ofType('Planeswalker')) },
-  });
   const celebrate = targetSlots({
     permanents: {
       kind: 'nonlandPermanent',
@@ -341,23 +336,6 @@ export function registerCoveragePr09Overrides(): void {
     'PR09 composes exact library, casting, and keyword instructions through the production engine.',
   );
   replaceCard(
-    'af20f452-5cb9-47cc-9a81-71f23204ddd0',
-    'Franklin Richards, Ascendant',
-    [
-      'unrecognized rules text: "At the beginning of combat on your turn, if you\'ve cast a noncreature spell this turn, discover 6."',
-    ],
-    {
-      triggers: [
-        triggered(onBeginCombat(), {
-          condition: { kind: 'castSpellThisTurn', category: 'noncreature', cmp: '>=', n: 1 },
-          effects: [{ op: 'discover', count: constant(6) }],
-          description: 'If you cast a noncreature spell this turn, discover six',
-        }),
-      ],
-    },
-    'PR09 composes exact library, casting, and keyword instructions through the production engine.',
-  );
-  replaceCard(
     '06f42f49-32f0-413b-8437-b8efa4d647c2',
     'Genesis Ultimatum',
     [
@@ -452,40 +430,13 @@ export function registerCoveragePr09Overrides(): void {
   replaceCard(
     '119d9671-61ba-4629-89b1-f94bdec5cb74',
     'Chimil, the Inner Sun',
-    [
-      'unrecognized rules text: "Spells you control can\'t be countered."',
-      'unrecognized rules text: "At the beginning of your end step, discover 5."',
-    ],
+    ['unrecognized rules text: "Spells you control can\'t be countered."'],
     {
       ruleStatics: [{ kind: 'cantBeCountered' }],
       triggers: [
         triggered(onEndStep(), {
           effects: [{ op: 'discover', count: constant(5) }],
           description: 'At your end step, discover five',
-        }),
-      ],
-    },
-    'PR09 composes exact library, casting, and keyword instructions through the production engine.',
-  );
-  replaceCard(
-    'f2ef8bda-373d-4387-900d-0f1b6ccf72e9',
-    'Trumpeting Carnosaur',
-    ['unrecognized rules text: "When this creature enters, discover 5."'],
-    {
-      triggers: [
-        triggered(onEtb(), {
-          effects: [{ op: 'discover', count: constant(5) }],
-          description: 'Discover five',
-        }),
-      ],
-      activatedAbilities: [
-        activated({
-          zone: 'hand',
-          costs: [mana('{2}{R}'), { kind: 'discardSelf' }],
-          targets: carnosaur.targets,
-          effects: [{ op: 'dealDamage', target: carnosaur.slot.permanent, amount: constant(3) }],
-          description:
-            'Discard this card and pay {2}{R}: deal three to target creature or planeswalker',
         }),
       ],
     },

@@ -100,10 +100,16 @@ const numberValue: Check = (value, path, issues) =>
   validateExpression('value', value, path, issues);
 const condition: Check = (value, path, issues) =>
   validateExpression('condition', value, path, issues);
-/** Gain-control duration union — 'permanent' | 'untilEndOfTurn' | 'whileSourceOnBattlefield'. */
+/** Gain-control duration union (`GainControlIRDuration`). */
 const controlDuration: Check = (value, path, issues) => {
-  if (!['permanent', 'untilEndOfTurn', 'whileSourceOnBattlefield'].includes(value as string))
-    issue(path, issues, 'expected permanent | untilEndOfTurn | whileSourceOnBattlefield');
+  const durations = [
+    'permanent',
+    'untilEndOfTurn',
+    'whileSourceOnBattlefield',
+    'whileYouControlSource',
+  ];
+  if (!durations.includes(value as string))
+    issue(path, issues, `expected ${durations.join(' | ')}`);
 };
 
 /** A mass effect's group and the limits printed on it (`MassLimits`). */
@@ -130,8 +136,13 @@ const selectorShapes = {
   powerAtLeast: { n: finite },
   powerAtMost: { n: finite },
   powerAtMostSource: {},
+  manaValueAtMostSourcePower: {},
+  isModified: {},
+  powerEqualsToughness: {},
+  hasAdventure: {},
   toughnessAtLeast: { n: finite },
   toughnessAtMost: { n: finite },
+  powerPlusToughnessAtMost: { n: finite },
   basePowerToughness: { power: finite, toughness: finite },
   powerGreaterThanBase: {},
   manaValueAtMost: { n: finite },
@@ -197,6 +208,13 @@ const valueShapes = {
   countOpponents: {},
   greatestToughnessAmong: { selector: selector, scope: oneOf('you', 'opponents', 'all') },
   greatestPowerAmong: { selector: selector, scope: oneOf('you', 'opponents', 'all') },
+  differentAmong: {
+    by: oneOf('power', 'name'),
+    selector: selector,
+    scope: oneOf('you', 'opponents', 'all'),
+  },
+  poisonCountersOfOpponents: {},
+  opponentsWithCardsInHand: { n: optional(finite) },
   greatestManaValueAmong: { selector: selector, scope: oneOf('you', 'opponents', 'all') },
   totalPowerOfAttackers: {},
   totalPowerAmong: { selector: selector, scope: oneOf('you', 'opponents', 'all') },
@@ -247,7 +265,7 @@ const valueShapes = {
   cardsInTargetHand: { target: reference },
   tappedCreaturesControlledByTarget: { target: reference },
   attackingCreatures: {},
-  spellsCastThisTurn: {},
+  spellsCastThisTurn: { player: optional(oneOf('eventPlayer')), filter: optional(selector) },
   partySize: {},
   manaValueOfOtherSpellsCastThisTurn: {},
   countersOnTriggerObject: { counter: text },
@@ -305,11 +323,13 @@ const conditionShapes = {
   evolves: {},
   castDuringYourMainPhase: {},
   castFromGraveyard: {},
+  controlledSinceLastUpkeep: {},
   hasCounters: { selector: selector, counter: text, cmp: oneOf('>=', '<='), n: finite },
   enteredThisTurn: {},
   createdTokenThisTurn: {},
   putCounterOnCreatureThisTurn: {},
   triggerObjectWasNotCast: {},
+  triggerObjectWasCast: { fromZone: optional(oneOf('hand')) },
   exiledWithSourceAtLeast: { n: finite, cardType: text },
   hadToAttackThisCombat: {},
   triggerObjectHadToAttackThisCombat: {},
@@ -446,6 +466,13 @@ const effectExpressions = {
   winGame: {},
   rollDie: { sides: positiveInteger },
   amass: { count: numberValue },
+  earthbend: { count: numberValue },
+  returnEarthbentLand: {},
+  airbend: {},
+  exchangeControl: {},
+  cumulativeUpkeep: {
+    pay: oneOf('addRed', 'sacrificeCreature', 'opponentGainsLife', 'counterOnOpposingCreature'),
+  },
   payLifeOrTopDrawnCards: { count: numberValue, life: numberValue },
   returnCardFromGraveyardToHand: { filter: selector },
   pumpUntilEot: { power: numericExpression, toughness: numericExpression },
@@ -663,6 +690,8 @@ const effectExpressions = {
   ninjutsu: {},
   suspendRemoveTimeCounter: {},
   removeCreatedObjects: {},
+  returnExiledThisWayAtNextEndStep: {},
+  returnExiledCards: {},
   suspendPlay: {},
   madnessCast: {},
   fabricate: { count: finite },
@@ -704,6 +733,7 @@ const effectExpressions = {
   cascade: {},
   reboundCastFromExile: {},
   eachOpponentLosesLife: { amount: numericExpression },
+  eachOpponentLosesLifeLostThisTurn: {},
   gainLifeEqualToLifeLostThisWay: {},
   eachOpponentDamage: { amount: numericExpression },
   damageController: {},
@@ -721,7 +751,7 @@ const effectExpressions = {
   shuffle: {},
   scry: { count: numericExpression },
   surveil: {},
-  proliferate: {},
+  proliferate: { times: optional(numberValue) },
   counterUnlessPays: {},
   attachSelfTo: {},
   createToken: {

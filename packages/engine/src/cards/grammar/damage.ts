@@ -10,15 +10,19 @@
 
 import type { OracleCard } from '@mtg/shared';
 import type { Effect, EffectRef } from '../ability';
+import { playerFilterAlwaysTrue } from '../effect-reference-contracts';
+import { not } from '../selector';
 import type { Value } from '../value';
 import { parseCountPhrase } from './amount';
 import type { SlotAllocator } from './subject';
-import { parseTargetClause } from './subject';
+import { parseTargetClause, parseTriggerSubject } from './subject';
 import { knowsX } from './player-verb';
 
 export interface DamageOptions {
   triggerObject?: boolean;
   eventPlayer?: boolean;
+  selfSubject?: boolean;
+  subjectController?: boolean;
   thatMany?: Value;
   xBound?: boolean;
   lastPlayerTarget?: number;
@@ -95,6 +99,19 @@ export function parseDamageSentence(
   switch (recipient) {
     case 'any target':
       return one(alloc('anyTarget'));
+    case 'each other opponent':
+      // "It deals that much damage to each other opponent" (Hydra Omnivore): the source is the
+      // ability's own, and the event names the opponent left out.
+      return opts.eventPlayer === true && (source.source === undefined || opts.selfSubject === true)
+        ? [{ op: 'eachOpponentDamage', amount, exceptEventPlayer: true }]
+        : null;
+    case 'any other target':
+      return source.source === undefined || opts.selfSubject === true
+        ? one(alloc('anyTarget', not({ kind: 'self' })))
+        : null;
+    case "that creature's controller":
+    case "that permanent's controller":
+      return opts.subjectController === true ? one('eventPlayer') : null;
     case 'each opponent':
       return source.source === undefined ? [{ op: 'eachOpponentDamage', amount }] : null;
     case 'each player':
@@ -113,6 +130,14 @@ export function parseDamageSentence(
     case 'target player or planeswalker':
       return one(alloc('playerOrPlaneswalker'));
     default: {
+      // "any target that isn't a Dinosaur" (Wrathful Raptors): players always qualify.
+      const except = recipient.match(/^any target that isn't an? ([a-z]+)$/);
+      if (except !== null) {
+        const subject = parseTriggerSubject(`a ${except[1] as string}`, card);
+        return subject === null || !playerFilterAlwaysTrue(not(subject))
+          ? null
+          : one(alloc('anyTarget', not(subject)));
+      }
       const t = recipient.match(/^target (.+)$/);
       const clause = t === null ? null : parseTargetClause(t[1] as string);
       if (clause === null) return null;

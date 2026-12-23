@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "card": "Rug of Smothering",
+  "supportCards": [
+    {
+      "name": "Scenario Rally",
+      "typeLine": "Sorcery",
+      "manaCost": "{W}",
+      "oracleText": "Create a 1/1 white Soldier creature token."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "rug-of-smothering-second-spell",
+      "title": "Rug of Smothering: each spell costs more life",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Rally twice."],
+      "expectedOutcome": "P1 loses 1 life for the first spell and 2 life for the second.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Rally", "Scenario Rally"],
+          "battlefield": ["Rug of Smothering", "Plains", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Rally/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Rally/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 37
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "card": "Field of the Dead",
+  "supportCards": [
+    {
+      "name": "Scenario Grove",
+      "typeLine": "Land",
+      "oracleText": "This land enters tapped.\n{T}: Add {G}."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "field-of-the-dead-seven-names",
+      "title": "Field of the Dead: the seventh land name",
+      "clauses": [3],
+      "instructions": ["Play Scenario Grove with six lands of different names on the battlefield."],
+      "expectedOutcome": "P1 controls seven lands with different names, so P1 creates a Zombie.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Grove"],
+          "battlefield": ["Field of the Dead", "Plains", "Island", "Swamp", "Mountain", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Play Scenario Grove"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Grove", "Zombie"]
+          }
+        }
+      ]
+    }
+  ]
+}

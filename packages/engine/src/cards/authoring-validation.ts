@@ -664,7 +664,9 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
               (trigger as { forMana?: unknown }).forMana === true) ||
             // "That creature's controller" / "that player": the dying or entering permanent's
             // controller.
-            ((trigger.when === 'dies' || trigger.when === 'enters') &&
+            ((trigger.when === 'dies' ||
+              trigger.when === 'enters' ||
+              trigger.when === 'dealtDamage') &&
               (trigger as { subjectControllerIsEventPlayer?: unknown })
                 .subjectControllerIsEventPlayer === true);
         } catch {
@@ -1548,6 +1550,13 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
       owningScope !== undefined
     ) {
       visit(entry, `${path}.${key}`, issues, { ...owningScope, eventObject: 'permanent' });
+    } else if ((key === 'then' || key === 'thenWithArmy') && record['op'] === 'amass') {
+      // Both are about the Army that was amassed, their trigger object.
+      visit(entry, `${path}.${key}`, issues, {
+        ...(owningScope ?? { targets: [] }),
+        eventObject: 'permanent',
+        providedEventObject: 'permanent',
+      });
     } else if (key === 'ability' && record['op'] === 'registerDelayedTrigger') {
       const target = record['target'];
       let providedEventObject: Scope['providedEventObject'];

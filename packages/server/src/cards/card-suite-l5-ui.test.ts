@@ -104,7 +104,7 @@ describe.skipIf(SKIP)('L5: Human UI Reachability Tests', () => {
 
     const { decisions } = pump(
       executeAbility(ctx, perm, def.spellAbility!, [target.id]),
-      script([{ prompt: /search/i, choose: "Don't find a card" }]),
+      script([{ prompt: /find a basic/i, choose: 'No search' }]),
     );
 
     expect(ctx.state.exile.map((c) => c.cardId)).toContain(target.cardId);

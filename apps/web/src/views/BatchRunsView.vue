@@ -315,7 +315,7 @@ function barWidth(value: number): string {
           </div>
 
           <p v-if="cancelError" class="dt-note danger" role="alert">{{ cancelError }}</p>
-          <p v-if="progress.failure" class="dt-note danger">
+          <p v-if="progress.failure" class="dt-note danger stopped">
             Stopped: {{ progress.failure.reason }}
           </p>
 
@@ -498,6 +498,10 @@ function barWidth(value: number): string {
 </template>
 
 <style scoped>
+/* One line per seat whose deck failed. */
+.stopped {
+  white-space: pre-line;
+}
 .runs-page {
   max-width: 1440px;
   margin: 0 auto;

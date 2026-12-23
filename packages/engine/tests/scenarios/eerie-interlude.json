@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "card": "Eerie Interlude",
+  "supportCards": [
+    {
+      "name": "Scenario Sage",
+      "typeLine": "Creature — Human",
+      "manaCost": "{1}{W}",
+      "power": "2",
+      "toughness": "2",
+      "oracleText": "When Scenario Sage enters, you gain 3 life."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "eerie-interlude-returns-together",
+      "title": "Eerie Interlude: exile two creatures until the end step",
+      "clauses": [1],
+      "instructions": [
+        "Cast Eerie Interlude on Scenario Sage and Scenario Bear, then go to the end step."
+      ],
+      "expectedOutcome": "Both return at the beginning of the end step. Scenario Sage enters again, so P1 gains 3 life.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Eerie Interlude"],
+          "battlefield": [
+            "Plains",
+            "Plains",
+            "Plains",
+            "Scenario Sage",
+            {
+              "card": "Scenario Bear",
+              "tapped": true
+            }
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Eerie Interlude/"
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Sage"
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Bear"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Sage", "Scenario Bear"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Bear",
+            "equals": false
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        }
+      ]
+    }
+  ]
+}

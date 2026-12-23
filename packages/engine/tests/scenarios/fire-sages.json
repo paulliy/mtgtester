@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "card": "Fire Sages",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "fire-sages-firebending-pays-in-combat",
+      "title": "Fire Sages: firebending mana pays for its ability",
+      "clauses": [1, 2],
+      "instructions": [
+        "Attack P2 with Fire Sages. Use the red mana from firebending and your two Mountains to activate it."
+      ],
+      "expectedOutcome": "Fire Sages gets a +1/+1 counter and deals 3 damage.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Mountain", "Mountain", "Fire Sages"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Fire Sages/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        },
+        {
+          "stats": {
+            "card": "Fire Sages",
+            "power": 3,
+            "toughness": 3,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

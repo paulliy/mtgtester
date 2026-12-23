@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "card": "Dragonborn Champion",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "dragonborn-champion-five-damage",
+      "title": "Dragonborn Champion: 5 damage from one source draws a card",
+      "clauses": [2],
+      "instructions": ["Attack P2 with Dragonborn Champion."],
+      "expectedOutcome": "It deals 5 damage to P2, so P1 draws Island.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Dragonborn Champion"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 35
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "card": "Viridian Revel",
+  "supportCards": [
+    {
+      "name": "Scenario Trinket",
+      "typeLine": "Artifact",
+      "manaCost": "{1}"
+    },
+    {
+      "name": "Scenario Smash",
+      "typeLine": "Instant",
+      "manaCost": "{R}",
+      "oracleText": "Destroy target artifact."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "viridian-revel-opponent-artifact",
+      "title": "Viridian Revel: an opponent's artifact is destroyed",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Smash on P2's Scenario Trinket. Draw the card."],
+      "expectedOutcome": "Scenario Trinket goes to P2's graveyard, and P1 draws Island.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Smash"],
+          "battlefield": ["Mountain", "Viridian Revel"],
+          "libraryTop": ["Island"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Trinket"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Smash/",
+          "targets": ["Scenario Trinket"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Accept)/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Trinket"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

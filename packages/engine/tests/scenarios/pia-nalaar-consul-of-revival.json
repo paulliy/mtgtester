@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "card": "Pia Nalaar, Consul of Revival",
+  "supportCards": [
+    {
+      "name": "Scenario Glimpse",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Exile the top card of your library. You may play that card this turn."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "pia-nalaar-consul-of-revival-land-from-exile",
+      "title": "Pia Nalaar, Consul of Revival: a land played from exile",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Glimpse, then play Forest from exile."],
+      "expectedOutcome": "Playing Forest from exile creates a Thopter.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Glimpse"],
+          "battlefield": ["Pia Nalaar, Consul of Revival", "Mountain"],
+          "libraryTop": ["Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Glimpse/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Play Forest/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Forest", "Thopter"]
+          }
+        }
+      ]
+    }
+  ]
+}

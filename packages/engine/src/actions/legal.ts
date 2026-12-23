@@ -68,6 +68,7 @@ import {
   addGeneric,
   canPay,
   describeManaCost,
+  AIRBEND_COST,
   emptyCost,
   manaValueOf,
   planPayment,
@@ -145,6 +146,8 @@ export type PriorityActionPayload =
       /** Rebound's free cast permission from exile. */
       reboundCast?: boolean;
       plotCast?: true;
+      /** Cast from exile for {2} rather than its mana cost, after being airbent (CR 701.65a). */
+      airbendCast?: true;
       x?: number;
       /** Which modal option was chosen (CR 601.2b), when `spellAbility.modes` is present. */
       mode?: number;
@@ -932,6 +935,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
     fromExile = false,
     fromGraveyard = false,
     plotCast = false,
+    airbendCast = false,
   ): void => {
     if (fromCommand && !mayCastCommanderFromCommand(player, obj)) return;
     const printedDef = getDefByOracleId(ctx, obj.oracleId, obj.name);
@@ -991,7 +995,8 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
           : {};
       if (permission === null) return;
       // Lands are played, not cast -- one per turn plus active additional-land statics.
-      if (sorcerySpeed && player.landsPlayedThisTurn < landPlayLimit) {
+      // Airbend lets its owner cast the card, never play it as a land (CR 701.65a, 305.1).
+      if (!airbendCast && sorcerySpeed && player.landsPlayedThisTurn < landPlayLimit) {
         const producesMana = previewLandManaSymbols(ctx, def, player.id);
         const baseData: Record<string, unknown> = {
           producesMana,
@@ -1203,7 +1208,12 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
     // A foretold card is cast on a later turn for the foretell cost it was exiled with
     // (CR 702.143a), never for its mana cost or another alternative cost.
     const foretold =
-      fromExile && obj.ownerId === player.id && obj.foretold !== undefined ? obj.foretold : null;
+      fromExile && !airbendCast && obj.ownerId === player.id && obj.foretold !== undefined
+        ? obj.foretold
+        : null;
+    // Plot and airbend are themselves the way the card is cast (CR 118.9a): each replaces the
+    // mana cost of whichever face is chosen, and no other alternative cost applies.
+    const exilePermissionCost = plotCast ? emptyCost() : airbendCast ? AIRBEND_COST : null;
     const ownGraveyardCast = fromGraveyard && castsItselfFromGraveyard(ctx, obj, def);
     const spellAdditionalCosts = [
       ...(def.spellAdditionalCosts ?? []),
@@ -1280,12 +1290,12 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
     ): void => {
       if ((plotCast || !familyInstantSpeed) && !sorcerySpeed) return;
       if (
-        plotCast &&
+        exilePermissionCost !== null &&
         variant.alternativeCast !== undefined &&
         !['adventure', 'omen', 'mdfc', 'split'].includes(variant.alternativeCast)
       )
         return;
-      if (plotCast) baseCost = emptyCost();
+      if (exilePermissionCost !== null) baseCost = exilePermissionCost;
       if (castingSpellsBlockedFor(ctx, player.id, castingDef)) return;
       const castCtx = castingPreviewContext(ctx, obj, player.id, castingDef);
       // Pricing the spell, bounding its payment, gathering its sources and building its options
@@ -1620,6 +1630,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
                     fromCommand,
                     ...variant,
                     ...(plotCast ? { plotCast: true } : {}),
+                    ...(airbendCast ? { airbendCast: true } : {}),
                     ...(fromLibraryTop ? { fromLibraryTop: true } : {}),
                     ...(fromGraveyard ? { fromGraveyard: true } : {}),
                     ...(fromExile
@@ -1705,9 +1716,11 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
     };
     // A split card is cast as one half or both, never as the combined card (CR 709.3).
     const splitCard = def.alternativeCasts?.some((alt) => alt.kind === 'split') === true;
-    if ((def.manaCost !== null || plotCast) && !splitCard)
+    if ((def.manaCost !== null || exilePermissionCost !== null) && !splitCard)
       offerCast(
-        plotCast || reboundCast ? emptyCost() : foretold !== null ? foretold.cost : def.manaCost!,
+        reboundCast
+          ? emptyCost()
+          : (exilePermissionCost ?? (foretold !== null ? foretold.cost : def.manaCost!)),
         spellAdditionalCosts,
       );
     const energyAlternativeCost = ctx.state.battlefield
@@ -1751,10 +1764,10 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
     // "You may cast Dragon spells without paying their mana costs" (Dracogenesis), "you may pay
     // {W}{U}{B}{R}{G} rather than pay the mana cost for spells you cast" (Fist of Suns): an
     // alternative cost (CR 118.9) offered wherever the card's normal cast is, so a zone permission
-    // below still decides whether it may be cast from there. It cannot combine with plot, rebound
+    // below still decides whether it may be cast from there. It cannot combine with plot, airbend, rebound
     // or foretell, which are themselves the way the card is cast.
     const offerStaticAlternatives = (face: CardDefinition, altIndex?: number): void => {
-      if (plotCast || reboundCast || foretold !== null) return;
+      if (exilePermissionCost !== null || reboundCast || foretold !== null) return;
       const flash = hasInstantTiming(
         ctx,
         player.id,
@@ -1946,7 +1959,10 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
     // Adventure's own exile permission allows only the permanent face. A broad temporary
     // play permission also permits choosing a spell face or paying bestow (CR 118.9); other
     // alternate costs are not offered from exile.
-    if ((!fromExile || obj.playableUntilEotBy === player.id || plotCast) && !fromLibraryTop) {
+    if (
+      (!fromExile || obj.playableUntilEotBy === player.id || exilePermissionCost !== null) &&
+      !fromLibraryTop
+    ) {
       for (const [index, alt] of (def.alternativeCasts ?? []).entries()) {
         if (
           fromExile &&
@@ -2132,6 +2148,8 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
       sorcerySpeed
     )
       considerCast(obj, false, false, true, false, true);
+    if (obj.ownerId === player.id && obj.airbent === true)
+      considerCast(obj, false, false, true, false, false, true);
     // One pass per card even when both permissions apply, or every option is offered twice.
     if (
       (obj.ownerId === player.id && obj.onAdventure === true) ||

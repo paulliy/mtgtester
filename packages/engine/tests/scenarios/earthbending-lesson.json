@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "card": "Earthbending Lesson",
+  "supportCards": [
+    {
+      "name": "Scenario Bolt",
+      "typeLine": "Instant",
+      "manaCost": "{R}",
+      "oracleText": "Scenario Bolt deals 5 damage to any target."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "earthbending-lesson-dies-and-returns",
+      "title": "Earthbending Lesson: the land dies and comes back tapped",
+      "clauses": [1],
+      "instructions": [
+        "Cast Earthbending Lesson on Wastes, then deal 5 damage to Wastes with Scenario Bolt."
+      ],
+      "expectedOutcome": "Wastes is a 4/4 creature that is still a land. When it dies, it returns tapped as a plain land.",
+      "seats": {
+        "P1": {
+          "hand": ["Earthbending Lesson", "Scenario Bolt"],
+          "battlefield": ["Forest", "Forest", "Forest", "Forest", "Mountain", "Wastes"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Earthbending Lesson/",
+          "targets": ["Wastes"]
+        },
+        {
+          "player": "P1",
+          "choose": "Pass priority"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bolt/",
+          "targets": ["Wastes"]
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Wastes",
+            "equals": true
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "lacks": ["Wastes"]
+          }
+        },
+        {
+          "event": {
+            "type": "returnToBattlefield",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "earthbending-lesson-land-becomes-a-creature",
+      "title": "Earthbending Lesson: the land becomes a 4/4 with haste",
+      "clauses": [1],
+      "instructions": ["Cast Earthbending Lesson on Wastes."],
+      "expectedOutcome": "Wastes is a 4/4 creature with haste.",
+      "seats": {
+        "P1": {
+          "hand": ["Earthbending Lesson"],
+          "battlefield": ["Forest", "Forest", "Forest", "Forest", "Wastes"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Earthbending Lesson/",
+          "targets": ["Wastes"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Wastes",
+            "power": 4,
+            "toughness": 4,
+            "player": "P1"
+          }
+        },
+        {
+          "keywords": {
+            "card": "Wastes",
+            "has": ["haste"]
+          }
+        }
+      ]
+    }
+  ]
+}
