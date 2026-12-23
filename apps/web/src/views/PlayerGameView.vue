@@ -2845,7 +2845,7 @@ function abandon(): void {
                       {{ selectedTargetLabel(slot, choice) }}
                     </span>
                   </div>
-                  <div class="tray-actions">
+                  <div class="tray-actions pinned">
                     <button
                       ref="confirmButtonRef"
                       type="button"
@@ -3017,12 +3017,18 @@ function abandon(): void {
                   <p class="prompt" :class="{ 'dt-sr': isPlainPriority(request) }">
                     {{ promptOf(request) }}
                   </p>
-                  <div v-if="immediateActions.length > 0" class="quick-actions">
+                  <!-- Pinned while there are few of them: a long list would cover the question. -->
+                  <div
+                    v-if="immediateActions.length > 0"
+                    class="quick-actions"
+                    :class="{ pinned: immediateActions.length <= 3 }"
+                  >
                     <button
                       v-for="(action, i) in immediateActions"
                       :key="action.id"
                       type="button"
                       :class="i === 0 ? 'primary' : 'secondary'"
+                      :title="i === 0 ? undefined : action.description"
                       @click="chooseAction(action)"
                     >
                       {{ action.description }}
@@ -5067,6 +5073,41 @@ button.primary {
 }
 .decision :deep(.decision-panel) {
   margin-top: 0;
+}
+/* On a short screen the stack and the hint fill the decision's share. Its answer stays in view at
+   the bottom, on one line, while the rest scrolls behind it. */
+@media (min-width: 901px) and (max-height: 860px) {
+  /* With the combat strip open the board is taller than the window and scrolls. Your hand and the
+     decision stay at the bottom of it. `clip` keeps this zone from becoming their scroller. */
+  .human-zone {
+    overflow: clip;
+  }
+  .hand-band {
+    position: sticky;
+    bottom: 0;
+    z-index: 11;
+    background: var(--paper);
+  }
+  .decision .pinned {
+    position: sticky;
+    bottom: -0.5rem;
+    z-index: 10;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+    padding-block: 0.35rem 0.5rem;
+    background: var(--paper);
+  }
+  .decision .pinned button {
+    flex: 0 0 auto;
+  }
+  /* The last one is the long one: "Yield to this ability (…)". Its title has the full text. */
+  .decision .pinned button.secondary:last-child {
+    flex: 0 1 auto;
+    min-width: 6rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 }
 /* The tray inside the decision: no box of its own, the decision's buttons and lists. */
 .interaction-tray {
