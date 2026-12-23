@@ -417,7 +417,8 @@ export function digestOf(
       perm.attacking !== null
         ? 1 +
             (perm.attackingPlaneswalker !== null ? 2 : 0) +
-            (perm.attackedPlaneswalkerRemoved ? 4 : 0)
+            (perm.attackedPlaneswalkerRemoved ? 4 : 0) +
+            (perm.blockedByOrdered.length > 0 ? 16 : 0)
         : perm.blocking !== null
           ? 8
           : 0,

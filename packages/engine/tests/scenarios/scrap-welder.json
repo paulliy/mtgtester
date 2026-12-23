@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "card": "Scrap Welder",
+  "supportCards": [
+    {
+      "name": "Scenario Bauble",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Engine",
+      "typeLine": "Artifact",
+      "manaCost": "{3}",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Construct",
+      "typeLine": "Artifact Creature — Construct",
+      "manaCost": "{1}",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "scrap-welder-trades-down",
+      "title": "Scrap Welder: three for one",
+      "clauses": [1],
+      "instructions": [
+        "Sacrifice Scenario Engine, with mana value 3, and return Scenario Construct, with mana value 1. Attack P2 with it."
+      ],
+      "expectedOutcome": "P2 has 39 life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Scrap Welder", "Scenario Engine"],
+          "graveyard": ["Scenario Construct"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Scrap Welder/",
+          "targets": ["Scenario Construct"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 39
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Engine"]
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Construct",
+            "player": "P1",
+            "has": ["haste"]
+          }
+        }
+      ]
+    }
+  ]
+}

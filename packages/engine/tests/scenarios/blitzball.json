@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "card": "Blitzball",
+  "supportCards": [
+    {
+      "name": "Scenario Hero",
+      "typeLine": "Legendary Creature — Human",
+      "manaCost": "{W}",
+      "oracleText": "",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "blitzball-goal",
+      "title": "Blitzball: a legendary creature connects",
+      "clauses": [2],
+      "instructions": ["Attack P2 with Scenario Hero, a legendary 3/3, then sacrifice Blitzball."],
+      "expectedOutcome": "P2 has 37 life and P1 draws Island and Plains.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Blitzball", "Scenario Hero"],
+          "libraryTop": ["Island", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Blitzball/"
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island", "Plains"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Blitzball"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "blitzball-mana",
+      "title": "Blitzball: mana",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Bear for {G} with Blitzball."],
+      "expectedOutcome": "Scenario Bear is on the battlefield.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Blitzball"],
+          "hand": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -16901,7 +16901,7 @@ function* payAbilityCostsNow(
           const outcome = yield {
             decisionType: 'general',
             player: player.id,
-            prompt: `${perm.name}: choose artifact ${i + 1} of ${announcedX} to tap as an activation cost.`,
+            prompt: `${perm.name}: choose permanent ${i + 1} of ${announcedX} to tap as an activation cost.`,
             options: options.map((candidate) => ({
               type: 'tapCost',
               description: `Tap ${candidate.name}`,

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "card": "Shadow of Mortality",
+  "scenarios": [
+    {
+      "id": "shadow-of-mortality-discount",
+      "title": "Shadow of Mortality: 13 life below 40",
+      "clauses": [1],
+      "instructions": ["With P1 at 27 life, cast Shadow of Mortality with two Swamps."],
+      "expectedOutcome": "Shadow of Mortality is on the battlefield.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Swamp", "Swamp"],
+          "hand": ["Shadow of Mortality"],
+          "life": 27
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Shadow of Mortality/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Shadow of Mortality"]
+          }
+        }
+      ]
+    }
+  ]
+}

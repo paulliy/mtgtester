@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "card": "Oath of Gideon",
+  "scenarios": [
+    {
+      "id": "oath-of-gideon-tokens",
+      "title": "Oath of Gideon: two tokens",
+      "clauses": [1],
+      "instructions": ["Cast Oath of Gideon with three Plains."],
+      "expectedOutcome": "P1 controls Kor Ally tokens.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Plains", "Plains", "Plains"],
+          "hand": ["Oath of Gideon"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Oath of Gideon/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Kor Ally"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "oath-of-gideon-loyalty",
+      "title": "Oath of Gideon: a planeswalker",
+      "clauses": [2],
+      "instructions": ["Cast Ob Nixilis Reignited, which has loyalty 5, with five Swamps."],
+      "expectedOutcome": "It has six loyalty counters.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Oath of Gideon", "Swamp", "Swamp", "Swamp", "Swamp", "Swamp"],
+          "hand": ["Ob Nixilis Reignited"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Ob Nixilis Reignited/"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Ob Nixilis Reignited",
+            "counter": "loyalty",
+            "equals": 6
+          }
+        }
+      ]
+    }
+  ]
+}

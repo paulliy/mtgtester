@@ -7001,9 +7001,6 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         }
       }
     }
-    // "~ can't attack or block unless you control seven or more lands" (Topiary Stomper). A
-    // condition about the defending player ("unless defending player controls an Island") is a
-    // different rule (it depends on whom it attacks), so it stays unparsed.
     // "~ can't attack during extra turns" (Medomai the Ageless).
     if (lower === "~ can't attack during extra turns") {
       ruleStatics.push({
@@ -7014,6 +7011,9 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       });
       continue;
     }
+    // "~ can't attack or block unless you control seven or more lands" (Topiary Stomper). A
+    // condition about the defending player ("unless defending player controls an Island") is a
+    // different rule (it depends on whom it attacks), so it stays unparsed.
     // "You can't cast ~ during your first, second, or third turns of the game" (Serra Avenger).
     if (lower === "you can't cast ~ during your first, second, or third turns of the game") {
       castRestriction = { kind: 'not', of: { kind: 'yourEarlyTurn', n: 3 } };

@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "card": "Locket of Yesterdays",
+  "supportCards": [
+    {
+      "name": "Scenario Echo",
+      "typeLine": "Sorcery",
+      "manaCost": "{3}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "locket-of-yesterdays-two-copies",
+      "title": "Locket of Yesterdays: two copies",
+      "clauses": [1],
+      "instructions": [
+        "With two copies of Scenario Echo in the graveyard, cast a third, which costs {1}, with one Plains."
+      ],
+      "expectedOutcome": "P1 has 43 life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Locket of Yesterdays", "Plains"],
+          "hand": ["Scenario Echo"],
+          "graveyard": ["Scenario Echo", "Scenario Echo"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Echo/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        }
+      ]
+    }
+  ]
+}

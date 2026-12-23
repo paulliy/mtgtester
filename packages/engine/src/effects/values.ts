@@ -13,7 +13,13 @@ import type { ScopeField } from '../cards/scope-contracts';
  */
 
 import { evaluateCondition } from '../cards/condition';
-import { cardsInCountedZone, halfOf, lifeBelowStarting, type Value, type ValueScope } from '../cards/value';
+import {
+  cardsInCountedZone,
+  halfOf,
+  lifeBelowStarting,
+  type Value,
+  type ValueScope,
+} from '../cards/value';
 import {
   assertNumericReference,
   cardTypesInAllGraveyards,
@@ -69,7 +75,14 @@ function scopedPermanents(
   selector: Selector,
   who: 'you' | 'opponents' | 'all',
 ): EnginePermanent[] {
-  const source = { cardId: scope.sourceCardId ?? '', controllerId: scope.controllerId };
+  const cardId = scope.sourceCardId ?? '';
+  // "Creatures you control of the chosen type" (Banner of Kinship) asks what the source chose.
+  const chosenOption = ctx.state.battlefield.find((perm) => perm.cardId === cardId)?.chosenOption;
+  const source = {
+    cardId,
+    controllerId: scope.controllerId,
+    ...(chosenOption === undefined ? {} : { chosenOption }),
+  };
   return selectPermanents(ctx, selector, source).filter((perm) => {
     if (who === 'you') return perm.controllerId === scope.controllerId;
     if (who === 'opponents') return perm.controllerId !== scope.controllerId;
@@ -261,7 +274,7 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
                   ),
                 )
               : // A face-down permanent has no name (CR 708.2a), and so none in common (CR 201.2b).
-              group.filter((perm) => !perm.faceDown).map((perm) => perm.name),
+                group.filter((perm) => !perm.faceDown).map((perm) => perm.name),
       ).size;
     }
     case 'countersAmong': {

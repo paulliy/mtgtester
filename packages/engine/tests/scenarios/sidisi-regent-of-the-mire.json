@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "card": "Sidisi, Regent of the Mire",
+  "supportCards": [
+    {
+      "name": "Scenario Whelp",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Cub",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "sidisi-regent-of-the-mire-upgrade",
+      "title": "Sidisi, Regent of the Mire: one to two",
+      "clauses": [1],
+      "instructions": [
+        "Sacrifice Scenario Whelp, with mana value 1. Return Scenario Cub, with mana value 2."
+      ],
+      "expectedOutcome": "Scenario Cub is on the battlefield. Scenario Ogre, with mana value 3, stays in the graveyard.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Sidisi, Regent of the Mire", "Scenario Whelp"],
+          "graveyard": ["Scenario Cub", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Sidisi/",
+          "targets": ["Scenario Cub"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Cub"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Whelp", "Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

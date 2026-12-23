@@ -748,7 +748,11 @@ export function selectMatches(
     case 'inCombat':
       return candidate.inCombat === true;
     case 'combatRole':
-      if (selector.role === 'unblocked') return candidate.unblocked === true;
+      if (selector.role === 'unblocked') {
+        // An attacker becomes unblocked as the step changes, with nothing else about it changed.
+        gameStateRead();
+        return candidate.unblocked === true;
+      }
       return selector.role === 'blocked'
         ? candidate.blocked === true
         : candidate.combatRole === selector.role;

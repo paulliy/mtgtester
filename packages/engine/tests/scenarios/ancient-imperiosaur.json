@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "card": "Ancient Imperiosaur",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Cub",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "ancient-imperiosaur-convoked",
+      "title": "Ancient Imperiosaur: two creatures convoke",
+      "clauses": [1, 2, 3],
+      "instructions": [
+        "Cast Ancient Imperiosaur with five Forests, tapping Scenario Bear and Scenario Cub for convoke."
+      ],
+      "expectedOutcome": "It has four +1/+1 counters, so it is 10/10 with trample.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Scenario Bear",
+            "Scenario Cub",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest"
+          ],
+          "hand": ["Ancient Imperiosaur"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Ancient Imperiosaur/"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Ancient Imperiosaur",
+            "counter": "+1/+1",
+            "equals": 4
+          }
+        },
+        {
+          "stats": {
+            "card": "Ancient Imperiosaur",
+            "power": 10,
+            "toughness": 10
+          }
+        },
+        {
+          "keywords": {
+            "card": "Ancient Imperiosaur",
+            "player": "P1",
+            "has": ["trample"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Bear",
+            "equals": true,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}
