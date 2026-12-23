@@ -852,6 +852,23 @@ const announcedManaValue = (orLess: string | undefined): Selector => ({
   kind: orLess === undefined ? 'manaValueIsX' : 'manaValueAtMostX',
 });
 
+/** "… that was put there from the battlefield this turn", after a phrase naming the graveyard. */
+const PUT_THERE_RE =
+  /^(.+ graveyards?) that (?:was|were) put there (?:from (the battlefield|anywhere) )?this turn$/;
+
+function putThere(from: string | undefined): Selector {
+  return {
+    kind: 'putIntoGraveyardThisTurn',
+    from: from === 'the battlefield' ? 'battlefield' : 'anywhere',
+  };
+}
+
+/** "creature card in a graveyard that was put there …": the arrival, and the phrase without it. */
+export function splitPutThereThisTurn(phrase: string): { phrase: string; arrival?: Selector } {
+  const m = phrase.match(PUT_THERE_RE);
+  return m === null ? { phrase } : { phrase: m[1] as string, arrival: putThere(m[2]) };
+}
+
 function parseCardFilterPhraseUntraced(phrase: string, card: OracleCard): Selector | null {
   const announced = phrase.match(ANNOUNCED_MANA_VALUE_RE);
   if (announced !== null) {
@@ -1376,6 +1393,13 @@ function parseTargetClauseUntraced(
     const damaged: Selector = { kind: 'dealtDamageThisTurn' };
     filter = filter === undefined ? damaged : allOf(filter, damaged);
     cleaned = damagedClause[1] as string;
+  }
+
+  // "target permanent card in your graveyard that was put there from the battlefield this turn".
+  const arrived = splitPutThereThisTurn(cleaned);
+  if (arrived.arrival !== undefined) {
+    filter = filter === undefined ? arrived.arrival : allOf(filter, arrived.arrival);
+    cleaned = arrived.phrase;
   }
 
   // "target colorless creature that entered this turn" (Ruins of Oran-Rief).

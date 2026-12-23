@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "card": "Reckoner Bankbuster",
+  "supportCards": [
+    {
+      "name": "Scenario Skiff",
+      "typeLine": "Artifact — Vehicle",
+      "manaCost": "{1}",
+      "oracleText": "Crew 3",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{4}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "reckoner-bankbuster-draws",
+      "title": "Reckoner Bankbuster: the first counter",
+      "clauses": [1, 2],
+      "instructions": ["Cast Reckoner Bankbuster, then activate it."],
+      "expectedOutcome": "P1 draws Island. Two charge counters are left, so there is no Pilot.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain"],
+          "hand": ["Reckoner Bankbuster"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Reckoner Bankbuster/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Reckoner Bankbuster.*Draw/"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Reckoner Bankbuster",
+            "counter": "charge",
+            "equals": 2
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "lacks": ["Pilot", "Treasure"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "reckoner-bankbuster-last-counter",
+      "title": "Reckoner Bankbuster: the last counter makes a Pilot",
+      "clauses": [2],
+      "instructions": [
+        "Activate Reckoner Bankbuster with one charge counter left, then crew Scenario Skiff (crew 3) with the 1/1 Pilot alone and attack P2."
+      ],
+      "expectedOutcome": "P1 has a Treasure and a Pilot. The Pilot crews as though its power were 3, so P2 has 38 life.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "Reckoner Bankbuster",
+              "counters": {
+                "charge": 1
+              }
+            },
+            "Mountain",
+            "Mountain",
+            "Scenario Skiff"
+          ],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Reckoner Bankbuster.*Draw/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Skiff.*Crew/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Treasure", "Pilot"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Pilot",
+            "equals": true,
+            "player": "P1"
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "reckoner-bankbuster-crewed",
+      "title": "Reckoner Bankbuster: crew 3",
+      "clauses": [3],
+      "instructions": ["Crew Reckoner Bankbuster with Scenario Ogre and attack P2."],
+      "expectedOutcome": "P2 has 36 life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Reckoner Bankbuster", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Reckoner Bankbuster.*Crew/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Ogre",
+            "equals": true,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -84,7 +84,11 @@ export function hasPermanentOnlyCost(costs: readonly AbilityCost[]): boolean {
 
 /** `costs` for a spell or a graveyard cast, or null when one of them only a permanent can pay. */
 function spellPayable(costs: AbilityCost[] | null): AbilityCost[] | null {
-  return costs === null || hasPermanentOnlyCost(costs) ? null : costs;
+  return costs === null ||
+    hasPermanentOnlyCost(costs) ||
+    costs.some((cost) => cost.kind === 'exertSelf')
+    ? null
+    : costs;
 }
 
 /**
@@ -189,6 +193,13 @@ function parseActivationCostsUntraced(costText: string, card?: OracleCard): Abil
     if (putCounter !== null) {
       if (!SELF_OBJECT_RE.test(putCounter[2] as string)) return null;
       costs.push({ kind: 'putCounterOnSelf', counter: putCounter[1] as string });
+      continue;
+    }
+    // "Exert this creature" (Pride Sovereign).
+    const exert = part.match(/^exert (.+)$/);
+    if (exert !== null) {
+      if (!SELF_OBJECT_RE.test(exert[1] as string)) return null;
+      costs.push({ kind: 'exertSelf' });
       continue;
     }
     // "Remove a counter from a creature you control" (Fain, the Broker): any kind of counter.

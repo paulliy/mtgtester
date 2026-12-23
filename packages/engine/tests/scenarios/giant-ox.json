@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "card": "Giant Ox",
+  "supportCards": [
+    {
+      "name": "Scenario Barge",
+      "typeLine": "Artifact — Vehicle",
+      "manaCost": "{3}",
+      "oracleText": "Crew 6",
+      "power": "5",
+      "toughness": "5"
+    },
+    {
+      "name": "Scenario Ark",
+      "typeLine": "Artifact — Vehicle",
+      "manaCost": "{3}",
+      "oracleText": "Crew 7",
+      "power": "5",
+      "toughness": "5"
+    },
+    {
+      "name": "Scenario Rat",
+      "typeLine": "Creature — Rat",
+      "manaCost": "{B}",
+      "oracleText": "",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "giant-ox-crews-with-toughness",
+      "title": "Giant Ox: crew 6 on its own",
+      "clauses": [1],
+      "instructions": ["Crew Scenario Barge (crew 6) with Giant Ox, a 0/6, and attack P2."],
+      "expectedOutcome": "P2 has 35 life, and Giant Ox is tapped.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Giant Ox", "Scenario Barge"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Scenario Barge.*Crew/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 35
+          }
+        },
+        {
+          "tapped": {
+            "card": "Giant Ox",
+            "equals": true,
+            "player": "P1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "giant-ox-crews-with-help",
+      "title": "Giant Ox: crew 7 with a 1/1",
+      "clauses": [1],
+      "instructions": ["Crew Scenario Ark (crew 7) with Giant Ox and Scenario Rat, and attack P2."],
+      "expectedOutcome": "Six toughness and one power make seven, so P2 has 35 life and both creatures are tapped.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Giant Ox", "Scenario Rat", "Scenario Ark"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Scenario Ark.*Crew/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Tap Giant Ox/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 35
+          }
+        },
+        {
+          "tapped": {
+            "card": "Giant Ox",
+            "equals": true,
+            "player": "P1"
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Rat",
+            "equals": true,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

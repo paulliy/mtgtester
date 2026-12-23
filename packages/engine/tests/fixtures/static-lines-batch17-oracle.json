@@ -1,0 +1,1143 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-23",
+  "cards": [
+    {
+      "sha256": "883fd10990ca4bca039e7ef6a1d05ccc389d42442f65b6efad9c74a6f6d9cd54",
+      "card": {
+        "oracleId": "e12da2a1-e390-4487-b154-69e439cb7b05",
+        "scryfallId": "343d01cf-9806-4c2d-a993-ddc9ed248d7f",
+        "name": "Activated Sleeper",
+        "manaCost": "{2}{B}",
+        "cmc": 3,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Phyrexian Shapeshifter",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Phyrexian",
+          "Shapeshifter"
+        ],
+        "oracleText": "Flash\nYou may have this creature enter as a copy of any creature card in a graveyard that was put there from the battlefield this turn, except it's a Phyrexian in addition to its other types.",
+        "power": "0",
+        "toughness": "0",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flash"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "15dd6a2e7fb78e5b40504e300d66e389fcf25e6373d316fdde40e1ed6aa771d5",
+      "card": {
+        "oracleId": "2317a33f-665e-4cbc-bb5c-16b912ac2eef",
+        "scryfallId": "90dad070-e41d-419b-ae27-ace82b9ab2c5",
+        "name": "Angel of Condemnation",
+        "manaCost": "{2}{W}{W}",
+        "cmc": 4,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Angel",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Angel"
+        ],
+        "oracleText": "Flying, vigilance\n{2}{W}, {T}: Exile another target creature. Return that card to the battlefield under its owner's control at the beginning of the next end step.\n{2}{W}, {T}, Exert this creature: Exile another target creature until this creature leaves the battlefield. (An exerted creature won't untap during your next untap step.)",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Vigilance",
+          "Exert"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "8043c413fe1a082b781d386df8e70c4f5b4150385ad61e4f2bba4a8c1b38bbd2",
+      "card": {
+        "oracleId": "63dfe794-5f56-41ec-9883-5523b41cc3e0",
+        "scryfallId": "dd148edc-9e43-41aa-bb50-f912115d3e72",
+        "name": "Arena of Glory",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "This land enters tapped unless you control a Mountain.\n{T}: Add {R}.\n{R}, {T}, Exert this land: Add {R}{R}. If any of that mana is spent on a creature spell, it gains haste until end of turn. (An exerted permanent won't untap during your next untap step.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Exert"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b792d490c14e71491aeb2a58416dfe545860403af5fc4b7cf9af315b64f46afb",
+      "card": {
+        "oracleId": "4240dab9-ace7-490d-97c3-489a9fd52038",
+        "scryfallId": "18a5e38a-6c8c-427f-9143-59212e711f1c",
+        "name": "Callidus Assassin",
+        "manaCost": "{4}{U}{B}",
+        "cmc": 6,
+        "colors": [
+          "B",
+          "U"
+        ],
+        "colorIdentity": [
+          "B",
+          "U"
+        ],
+        "typeLine": "Creature — Human Shapeshifter Assassin",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Shapeshifter",
+          "Assassin"
+        ],
+        "oracleText": "Flash\nPolymorphine — You may have this creature enter tapped as a copy of any creature on the battlefield, except it has \"When this creature enters, destroy up to one other target creature with the same name as this creature.\"",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Polymorphine",
+          "Flash"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "d9ef75953986823ea624d303d636a855970cd1eb03b4d44f7311c202defbc579",
+      "card": {
+        "oracleId": "65d8b481-ebe9-4029-98a8-dd4693340bff",
+        "scryfallId": "eef16cda-9150-4e7d-8490-d9f287b81b62",
+        "name": "Cloudspire Coordinator",
+        "manaCost": "{R}{W}",
+        "cmc": 2,
+        "colors": [
+          "R",
+          "W"
+        ],
+        "colorIdentity": [
+          "R",
+          "W"
+        ],
+        "typeLine": "Creature — Human Pilot",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Pilot"
+        ],
+        "oracleText": "When this creature enters, scry 2.\n{T}: Create X 1/1 colorless Pilot creature tokens, where X is the number of Mounts and/or Vehicles that entered the battlefield under your control this turn. The tokens have \"This token saddles Mounts and crews Vehicles as though its power were 2 greater.\"",
+        "power": "3",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Scry"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ff30d7e754e92bf41cddb67b4bebe20346a4b7309ab56b66dfdad4ae79e8d348",
+      "card": {
+        "oracleId": "5e15ff93-99a0-4000-918e-4bd2c257188d",
+        "scryfallId": "ee9d77bb-ed05-49d9-8ced-d956101d3c65",
+        "name": "Combat Celebrant",
+        "manaCost": "{2}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Human Warrior",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Warrior"
+        ],
+        "oracleText": "If this creature hasn't been exerted this turn, you may exert it as it attacks. When you do, untap all other creatures you control and after this phase, there is an additional combat phase. (An exerted creature won't untap during your next untap step.)",
+        "power": "4",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Exert"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "bf06526400e40f03e9b42c8a8b5570bf3316d20506091f2c4b91475eb026d0bc",
+      "card": {
+        "oracleId": "28c0fd21-a88a-4a40-853f-2c1810517bc3",
+        "scryfallId": "a73c630c-c98d-4f8a-9e6a-2576d5fec4ee",
+        "name": "Cryptic Trilobite",
+        "manaCost": "{X}{X}",
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Creature — Trilobite",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Trilobite"
+        ],
+        "oracleText": "This creature enters with X +1/+1 counters on it.\nRemove a +1/+1 counter from this creature: Add {C}{C}. Spend this mana only to activate abilities.\n{1}, {T}: Put a +1/+1 counter on this creature.",
+        "power": "0",
+        "toughness": "0",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "489d0201dbae0bd37d25fa2dcf1a9acabd58303298dfec9f77cf4165625f7bf2",
+      "card": {
+        "oracleId": "a861ee41-a2c6-4530-9974-82f55ce712b1",
+        "scryfallId": "5b491d11-d00a-4541-8389-2785a455eeee",
+        "name": "Demonic Ruckus",
+        "manaCost": "{1}{R}",
+        "cmc": 2,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant creature\nEnchanted creature gets +1/+1 and has menace and trample.\nWhen this Aura is put into a graveyard from the battlefield, draw a card.\nPlot {R} (You may pay {R} and exile this card from your hand. Cast it as a sorcery on a later turn without paying its mana cost. Plot only as a sorcery.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Plot",
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "790500bd3ff03103fb82f1f4e1ab0de7be12274490680a3cc76d5dd4f2ae8a57",
+      "card": {
+        "oracleId": "7f5f10ee-6428-4053-8824-3bc70420ec2c",
+        "scryfallId": "8920e7e4-d89e-4ff9-8922-27fdc2f8ed6e",
+        "name": "Estrid's Invocation",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "You may have this enchantment enter as a copy of an enchantment you control, except it has \"At the beginning of your upkeep, you may exile this enchantment. If you do, return it to the battlefield under its owner's control.\"",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "71f12ac6adc0c20a83abfdedb5a9912c8fcaa5e6c14ef577958c5f8cc905b8a1",
+      "card": {
+        "oracleId": "1869eb1e-7786-4fea-8a92-2bd839de47df",
+        "scryfallId": "512e9bd2-77b9-4c1c-8d30-e6249dbd930e",
+        "name": "Flesh Duplicate",
+        "manaCost": "{U}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Shapeshifter Rebel",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Shapeshifter",
+          "Rebel"
+        ],
+        "oracleText": "You may have this creature enter as a copy of any creature on the battlefield, except it has vanishing 3 if that creature doesn't have vanishing. (A permanent with vanishing 3 enters with three time counters on it. At the beginning of your upkeep, remove a time counter from it. When the last is removed, sacrifice it.)",
+        "power": "0",
+        "toughness": "0",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "56190b159642efd4b8693c139bb119b68388506ffddd52e8045c5cd8b83d491e",
+      "card": {
+        "oracleId": "68ac061a-e4a3-46df-9169-62f6a8481584",
+        "scryfallId": "5ea15262-c00f-4865-bb6a-37ccb2ef62bd",
+        "name": "Generator Servant",
+        "manaCost": "{1}{R}",
+        "cmc": 2,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Elemental",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elemental"
+        ],
+        "oracleText": "{T}, Sacrifice this creature: Add {C}{C}. If any of that mana is spent on a creature spell, it gains haste until end of turn. (That creature can attack and {T} as soon as it comes under your control.)",
+        "power": "2",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "5fde9f9b10d2e78ed2374ed59bbec644f1504ec998df43ca648831f5902bca92",
+      "card": {
+        "oracleId": "b42bdf54-9055-405c-87e6-0912dbe2bd68",
+        "scryfallId": "fc71d8ca-c613-4534-bc9d-bc1e13202a2c",
+        "name": "Giant Ox",
+        "manaCost": "{1}{W}",
+        "cmc": 2,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Ox",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Ox"
+        ],
+        "oracleText": "This creature crews Vehicles using its toughness rather than its power.",
+        "power": "0",
+        "toughness": "6",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "92b2cf8436e54d0b392aeac9f6f25c8d50ad54ef2f6383362c33aa7e2426eb35",
+      "card": {
+        "oracleId": "b75c3902-633e-4d24-acde-d7a9cc8f466e",
+        "scryfallId": "06f90d62-6d21-47b1-a427-eb25a42f4dcb",
+        "name": "Glorybringer",
+        "manaCost": "{3}{R}{R}",
+        "cmc": 5,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Dragon",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Dragon"
+        ],
+        "oracleText": "Flying, haste\nYou may exert this creature as it attacks. When you do, it deals 4 damage to target non-Dragon creature an opponent controls. (An exerted creature won't untap during your next untap step.)",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Haste",
+          "Exert"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f76f9f3f62a8c3e3a6d49ccc584201542b69b970bf3fde382a78e79408a569da",
+      "card": {
+        "oracleId": "dc0a51d4-5b7e-4987-b1fe-349fd118a625",
+        "scryfallId": "4a771010-b397-4849-ac9b-08e4dd5d6a72",
+        "name": "Hall of Echoes",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: Add {C}.\n{5}: This land becomes a copy of target creature you control until end of turn. The \"legend rule\" doesn't apply to permanents you control this turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "189bd8e766e4299c56d51cb14a4663e22e1b7cddc7ee222879c18d910010b396",
+      "card": {
+        "oracleId": "8576201b-186d-4e28-97d4-deb344f14436",
+        "scryfallId": "5a70e8fa-b71d-441e-b049-dacb09a9a7af",
+        "name": "Hotshot Mechanic",
+        "manaCost": "{W}",
+        "cmc": 1,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Artifact Creature — Fox Pilot",
+        "supertypes": [],
+        "types": [
+          "Artifact",
+          "Creature"
+        ],
+        "subtypes": [
+          "Fox",
+          "Pilot"
+        ],
+        "oracleText": "This creature crews Vehicles as though its power were 2 greater.",
+        "power": "2",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "863f6da3b51c086ca2a319c8b688add8d5f3986f3f27c8568a410a72ba85000e",
+      "card": {
+        "oracleId": "f434e266-d9d6-4058-96ff-a1bd4029d8dc",
+        "scryfallId": "59b7450c-3163-4f12-9af1-2e998a6c36cf",
+        "name": "Imposter Mech",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Artifact — Vehicle",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Vehicle"
+        ],
+        "oracleText": "You may have this Vehicle enter as a copy of a creature an opponent controls, except it's a Vehicle artifact with crew 3 and it loses all other card types.\nCrew 3",
+        "power": "3",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Crew"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "22bedade928ba508d77b90bc51f5f667f5318ee4e538163e632d9d1992f43c51",
+      "card": {
+        "oracleId": "f6314e50-a610-4fff-8f60-803d23460ff0",
+        "scryfallId": "a747e6cf-c687-4c4f-8e07-d51165d6cb62",
+        "name": "Lizard Blades",
+        "manaCost": "{1}{R}",
+        "cmc": 2,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Artifact Creature — Equipment Lizard",
+        "supertypes": [],
+        "types": [
+          "Artifact",
+          "Creature"
+        ],
+        "subtypes": [
+          "Equipment",
+          "Lizard"
+        ],
+        "oracleText": "Double strike\nEquipped creature has double strike.\nReconfigure {2} ({2}: Attach to target creature you control; or unattach from a creature. Reconfigure only as a sorcery. While attached, this isn't a creature.)",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Double strike",
+          "Reconfigure"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "45542bade8d3881a15a54b9814e2693f9d193618cb4c6de1513e02ca57a76b2f",
+      "card": {
+        "oracleId": "64ebdd6f-acde-4aab-a86b-2798bad5f70c",
+        "scryfallId": "637f69c2-ba24-42d1-9345-8ebdb04b6904",
+        "name": "Machine God's Effigy",
+        "manaCost": "{4}",
+        "cmc": 4,
+        "colors": [],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "You may have this artifact enter as a copy of any creature on the battlefield, except it's an artifact and it has \"{T}: Add {U}.\" (It's not a creature.)\n{T}: Add {U}.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e5f4fc67e378c4d6bfdd909ed857e1b02e7a9a206a226615628021f8e01370ca",
+      "card": {
+        "oracleId": "78699161-fc14-4a44-8a15-0f7c08be0343",
+        "scryfallId": "22fdbe71-abca-4e48-99b2-1cb6b35d930b",
+        "name": "Moritte of the Frost",
+        "manaCost": "{2}{G}{U}{U}",
+        "cmc": 5,
+        "colors": [
+          "G",
+          "U"
+        ],
+        "colorIdentity": [
+          "G",
+          "U"
+        ],
+        "typeLine": "Legendary Snow Creature — Shapeshifter",
+        "supertypes": [
+          "Legendary",
+          "Snow"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Shapeshifter"
+        ],
+        "oracleText": "Changeling (This card is every creature type.)\nYou may have Moritte enter as a copy of a permanent you control, except it's legendary and snow in addition to its other types and, if it's a creature, it enters with two additional +1/+1 counters on it and has changeling.",
+        "power": "0",
+        "toughness": "0",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Changeling"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "bf25af29e09ee2c612efbe664082ab046f3317c7bcc80e5bad664cce3d1b188e",
+      "card": {
+        "oracleId": "31196f0b-33ee-4981-ac97-24226e8b405f",
+        "scryfallId": "5fca5de8-9cda-4370-9f72-4462f8cfd696",
+        "name": "Overlord of the Floodpits",
+        "manaCost": "{3}{U}{U}",
+        "cmc": 5,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Enchantment Creature — Avatar Horror",
+        "supertypes": [],
+        "types": [
+          "Enchantment",
+          "Creature"
+        ],
+        "subtypes": [
+          "Avatar",
+          "Horror"
+        ],
+        "oracleText": "Impending 4—{1}{U}{U} (If you cast this spell for its impending cost, it enters with four time counters and isn't a creature until the last is removed. At the beginning of your end step, remove a time counter from it.)\nFlying\nWhenever this permanent enters or attacks, draw two cards, then discard a card.",
+        "power": "5",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Impending"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f70674cb7df3a8af68296d9199f3d1fe0ad19003bffcb6b42bd3bcf7ae866c33",
+      "card": {
+        "oracleId": "7e64b1dc-a238-4bff-98ff-2bea44340568",
+        "scryfallId": "152d9e61-40f4-489a-b94d-af17a3674441",
+        "name": "Overlord of the Mistmoors",
+        "manaCost": "{5}{W}{W}",
+        "cmc": 7,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Enchantment Creature — Avatar Horror",
+        "supertypes": [],
+        "types": [
+          "Enchantment",
+          "Creature"
+        ],
+        "subtypes": [
+          "Avatar",
+          "Horror"
+        ],
+        "oracleText": "Impending 4—{2}{W}{W} (If you cast this spell for its impending cost, it enters with four time counters and isn't a creature until the last is removed. At the beginning of your end step, remove a time counter from it.)\nWhenever this permanent enters or attacks, create two 2/1 white Insect creature tokens with flying.",
+        "power": "6",
+        "toughness": "6",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Impending"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "1449172f8ac65f3a2804ff5e3a857ce202e7fc4617390bfe4d480f26912d7c21",
+      "card": {
+        "oracleId": "a131c32d-2b4f-4ee4-aab2-ab05ab010978",
+        "scryfallId": "dd3d32b7-672f-4ceb-a1c9-17daefd2cb0c",
+        "name": "Pride Sovereign",
+        "manaCost": "{2}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G",
+          "W"
+        ],
+        "typeLine": "Creature — Cat",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Cat"
+        ],
+        "oracleText": "This creature gets +1/+1 for each other Cat you control.\n{W}, {T}, Exert this creature: Create two 1/1 white Cat creature tokens with lifelink. (An exerted creature won't untap during your next untap step.)",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Exert"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "633624b4748a5d006b40d9e2fdd96e2441cb915988bae0a2f05f7318b501fecc",
+      "card": {
+        "oracleId": "405a54b3-fb9f-4503-a4fc-3ba6a5e58205",
+        "scryfallId": "be046e0a-6509-450b-b34f-29d5a5e3472e",
+        "name": "Prodigy's Prototype",
+        "manaCost": "{1}{W}{U}",
+        "cmc": 3,
+        "colors": [
+          "U",
+          "W"
+        ],
+        "colorIdentity": [
+          "U",
+          "W"
+        ],
+        "typeLine": "Artifact — Vehicle",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Vehicle"
+        ],
+        "oracleText": "Whenever one or more Vehicles you control attack, create a 1/1 colorless Pilot creature token with \"This token crews Vehicles as though its power were 2 greater.\"\nCrew 2 (Tap any number of creatures you control with total power 2 or more: This Vehicle becomes an artifact creature until end of turn.)",
+        "power": "3",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Crew"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ad2c08732ff00e134acb6eff0d345aaa2040e53cac7efaaf2deabee830e0f4b5",
+      "card": {
+        "oracleId": "c739e180-2f14-41ed-8e7e-50b7df985f35",
+        "scryfallId": "5d33a5b7-797b-4079-8d62-edd124c0fb5a",
+        "name": "Rabbit Battery",
+        "manaCost": "{R}",
+        "cmc": 1,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Artifact Creature — Equipment Rabbit",
+        "supertypes": [],
+        "types": [
+          "Artifact",
+          "Creature"
+        ],
+        "subtypes": [
+          "Equipment",
+          "Rabbit"
+        ],
+        "oracleText": "Haste\nEquipped creature gets +1/+1 and has haste.\nReconfigure {R} ({R}: Attach to target creature you control; or unattach from a creature. Reconfigure only as a sorcery. While attached, this isn't a creature.)",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Haste",
+          "Reconfigure"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "2163df7122848742d8dc4fbe11e6ff6df469bc60c103e309628437110a90b606",
+      "card": {
+        "oracleId": "b6be94dc-7162-4887-b959-3bda709724eb",
+        "scryfallId": "279acd17-6c17-427b-a69d-fc02442ff4a3",
+        "name": "Reckoner Bankbuster",
+        "manaCost": "{2}",
+        "cmc": 2,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact — Vehicle",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Vehicle"
+        ],
+        "oracleText": "This Vehicle enters with three charge counters on it.\n{2}, {T}, Remove a charge counter from this Vehicle: Draw a card. Then if there are no charge counters on this Vehicle, create a Treasure token and a 1/1 colorless Pilot creature token with \"This token crews Vehicles as though its power were 2 greater.\"\nCrew 3",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Treasure",
+          "Crew"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "99a13a2c370bf22279235303c0264f2cbb39baa20206b74b9fff7dcea90805c5",
+      "card": {
+        "oracleId": "a7243d25-22a2-4df5-adaf-1f40f5330ec1",
+        "scryfallId": "61dc2f54-3637-4caa-9741-36ff14dc5527",
+        "name": "Sakashima the Impostor",
+        "manaCost": "{2}{U}{U}",
+        "cmc": 4,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Legendary Creature — Human Rogue",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Rogue"
+        ],
+        "oracleText": "You may have Sakashima the Impostor enter as a copy of any creature on the battlefield, except its name is Sakashima the Impostor, it's legendary in addition to its other types, and it has \"{2}{U}{U}: Return Sakashima the Impostor to its owner's hand at the beginning of the next end step.\"",
+        "power": "3",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "26f101a3d513d7e90c4b15f5b79d5700075fd976691cd88191d3138230acb6ed",
+      "card": {
+        "oracleId": "e2962883-6daf-4a84-af73-917afc73092c",
+        "scryfallId": "969ac7dd-f3aa-4888-9ff0-d16a31b5e7a9",
+        "name": "Shorikai, Genesis Engine",
+        "manaCost": "{2}{W}{U}",
+        "cmc": 4,
+        "colors": [
+          "U",
+          "W"
+        ],
+        "colorIdentity": [
+          "U",
+          "W"
+        ],
+        "typeLine": "Legendary Artifact — Vehicle",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Vehicle"
+        ],
+        "oracleText": "{1}, {T}: Draw two cards, then discard a card. Create a 1/1 colorless Pilot creature token with \"This token crews Vehicles as though its power were 2 greater.\"\nCrew 8 (Tap any number of creatures you control with total power 8 or more: This Vehicle becomes an artifact creature until end of turn.)",
+        "power": "8",
+        "toughness": "8",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Crew"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "bfead198ad5dd8dbe7866615ccdf8de3177d804a74f28f47bbd4dbe95c8767a4",
+      "card": {
+        "oracleId": "74c7a029-59aa-4511-8e4c-f8f167cda4e2",
+        "scryfallId": "7054012b-4f9d-44a0-aaf9-7fd3bddc7b2d",
+        "name": "Slickshot Show-Off",
+        "manaCost": "{1}{R}",
+        "cmc": 2,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Bird Wizard",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Bird",
+          "Wizard"
+        ],
+        "oracleText": "Flying, haste\nWhenever you cast a noncreature spell, this creature gets +2/+0 until end of turn.\nPlot {1}{R} (You may pay {1}{R} and exile this card from your hand. Cast it as a sorcery on a later turn without paying its mana cost. Plot only as a sorcery.)",
+        "power": "1",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Plot",
+          "Haste"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "7cf0e75e362b70556190c8ce90fdce679bddb4e14b122927c3f42e04199d002e",
+      "card": {
+        "oracleId": "636cc915-9d1b-4ffe-9e74-795b78663911",
+        "scryfallId": "ad4adc3e-ec41-4406-8ff2-59ba8067cf4e",
+        "name": "Superior Spider-Man",
+        "manaCost": "{2}{U}{B}",
+        "cmc": 4,
+        "colors": [
+          "B",
+          "U"
+        ],
+        "colorIdentity": [
+          "B",
+          "U"
+        ],
+        "typeLine": "Legendary Creature — Spider Human Hero",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Spider",
+          "Human",
+          "Hero"
+        ],
+        "oracleText": "Mind Swap — You may have Superior Spider-Man enter as a copy of any creature card in a graveyard, except his name is Superior Spider-Man and he's a 4/4 Spider Human Hero in addition to his other types. When you do, exile that card.",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Mind Swap"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "247fdb0979e37f9ae9df2511f8297d99eba46f5c122577fdc092a0d9effd327f",
+      "card": {
+        "oracleId": "0bd57503-b544-45f8-bcd2-f5b2170010f6",
+        "scryfallId": "4ecec953-ab86-409b-b618-04bb07ff3eac",
+        "name": "Undercover Operative",
+        "manaCost": "{2}{U}{U}",
+        "cmc": 4,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Shapeshifter Rogue",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Shapeshifter",
+          "Rogue"
+        ],
+        "oracleText": "You may have this creature enter as a copy of any creature on the battlefield, except it enters with a shield counter on it if you control that creature. (If it would be dealt damage or destroyed, remove a shield counter from it instead.)",
+        "power": "0",
+        "toughness": "0",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "5d11767faef7423212ad49a0574235b7727f6f8e38b508b6b8c4a54ef9347969",
+      "card": {
+        "oracleId": "a3023de2-61e7-4f46-aa4a-09d08ee7d939",
+        "scryfallId": "8af1dddf-6c95-448b-acc8-df5a99202e9a",
+        "name": "Valor's Flagship",
+        "manaCost": "{4}{W}{W}{W}",
+        "cmc": 7,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Legendary Artifact — Vehicle",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Vehicle"
+        ],
+        "oracleText": "Flying, first strike, lifelink\nCrew 3\nCycling {X}{2}{W} ({X}{2}{W}, Discard this card: Draw a card.)\nWhen you cycle this card, create X 1/1 colorless Pilot creature tokens with \"This token saddles Mounts and crews Vehicles as though its power were 2 greater.\"",
+        "power": "7",
+        "toughness": "7",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Lifelink",
+          "First strike",
+          "Crew",
+          "Cycling"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "3cdd2c44ccef387755814ce5fc0e2775435f1098cbf317fc8d5aafe26b89f29b",
+      "card": {
+        "oracleId": "92c58354-e106-402f-8348-6c7cdb67c6df",
+        "scryfallId": "359cc32c-ba90-43e0-b584-09efd321a672",
+        "name": "Wall of Stolen Identity",
+        "manaCost": "{3}{U}",
+        "cmc": 4,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Shapeshifter Wall",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Shapeshifter",
+          "Wall"
+        ],
+        "oracleText": "You may have this creature enter as a copy of any creature on the battlefield, except it's a Wall in addition to its other types and has defender. When you do, tap the copied creature and it doesn't untap during its controller's untap step for as long as you control this creature.",
+        "power": "0",
+        "toughness": "0",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

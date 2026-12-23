@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "card": "Activated Sleeper",
+  "supportCards": [
+    {
+      "name": "Scenario Martyr",
+      "typeLine": "Creature — Human Cleric",
+      "manaCost": "{W}",
+      "oracleText": "Sacrifice this creature: You gain 3 life.",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{4}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "activated-sleeper-copies-the-dead",
+      "title": "Activated Sleeper: a creature that died this turn",
+      "clauses": [1, 2],
+      "instructions": [
+        "On P2's turn, sacrifice Scenario Martyr, then cast Activated Sleeper with flash and copy the Martyr."
+      ],
+      "expectedOutcome": "P1 has 43 life and a 2/2 Scenario Martyr again. The original is still in the graveyard.",
+      "turn": {
+        "player": "P2"
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Scenario Martyr"],
+          "hand": ["Activated Sleeper"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Scenario Martyr/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Activated Sleeper/"
+        },
+        {
+          "player": "P1",
+          "choose": "Copy Scenario Martyr"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Martyr",
+            "power": 2,
+            "toughness": 2
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Martyr"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "activated-sleeper-ignores-old-cards",
+      "title": "Activated Sleeper: a card that was already there",
+      "clauses": [2],
+      "instructions": [
+        "Cast Activated Sleeper with Scenario Ogre in the graveyard since an earlier turn."
+      ],
+      "expectedOutcome": "There is nothing to copy, so Activated Sleeper is a 0/0 and dies.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Swamp", "Swamp", "Swamp"],
+          "hand": ["Activated Sleeper"],
+          "graveyard": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Activated Sleeper/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Activated Sleeper", "Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

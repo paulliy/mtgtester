@@ -289,6 +289,16 @@ export interface CardDefinition {
     maxManaValueSpent?: true;
     /** "except it enters with X additional +1/+1 counters on it" (Altered Ego). */
     entersWithCounters?: Record<string, number | import('./value').Value>;
+    /**
+     * Those counters only "if you control that creature" (Undercover Operative), or "if it's a
+     * creature" as it enters (Moritte of the Frost).
+     */
+    countersOnlyIf?: 'youControlCopied' | 'creature';
+    /**
+     * "When you do, …" (Superior Spider-Man, Wall of Stolen Identity): a reflexive trigger
+     * (CR 603.12) whose event object is the copied object.
+     */
+    whenYouDo?: import('./ability').Ability;
     /** A counter added on entry, chosen by the copy's own resulting type (Spark Double). */
     addCounterByType?: { creatureCounter: string; planeswalkerCounter: string; count: number };
   };
@@ -299,6 +309,13 @@ export interface CardDefinition {
    * your hand face down; cast it on a later turn for this cost.
    */
   foretellCost?: ParsedManaCost;
+  /**
+   * Printed "Plot [cost]" (CR 702.170a): during your main phase with an empty stack, pay it and
+   * exile this card from your hand; cast it for free on a later turn as a sorcery.
+   */
+  plotCost?: ParsedManaCost;
+  /** It has reconfigure: attached to a creature, it isn't a creature itself (CR 702.151b). */
+  reconfigure?: true;
   /**
    * Printed "Suspend N—[cost]" (CR 702.62a): any time you could cast this card, pay `cost` and
    * exile it from your hand with `timeCounters` time counters on it (a special action).

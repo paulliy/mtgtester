@@ -401,6 +401,8 @@ export function digestOf(
     feed(perm.transformed ? 1 : 0);
     // A bestowed Aura's type-changing effect ends as it becomes unattached (CR 702.103f).
     feed(perm.bestowed === true ? 1 : 0);
+    feed(perm.reconfigured === true ? 1 : 0);
+    feed(perm.impended === true ? 1 : 0);
     // A Ring-bearer is legendary (CR 701.54c); designating or moving it changes no other input.
     feed(perm.ringBearer === undefined ? 0 : perm.ringBearer === perm.controllerId ? 2 : 1);
     // A static ability can be conditional on being untapped (Iymrith's ward {4}), so tapping is

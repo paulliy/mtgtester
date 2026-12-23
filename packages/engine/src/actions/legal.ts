@@ -206,6 +206,8 @@ export type PriorityActionPayload =
   | ActivateManaAbilityPayload
   /** Foretell (CR 702.143a): pay {2} and exile this hand card face down. */
   | { kind: 'foretell'; objectId: ObjectId }
+  /** Plot (CR 702.170a): pay the plot cost and exile this hand card, plotted. */
+  | { kind: 'plot'; objectId: ObjectId }
   /** Suspend (CR 702.62a): pay the suspend cost and exile this hand card with time counters. */
   | { kind: 'suspend'; objectId: ObjectId }
   /**
@@ -753,8 +755,10 @@ export function handActivationCost(
   activated: ActivatedAbility,
   playerId: PlayerId,
   cardId: string,
+  /** The X announced for it (CR 602.2b, 601.2b): it is part of the total before a reduction. */
+  x = 0,
 ): ParsedManaCost {
-  const base = manaPortionOf(activated.costs);
+  const base = withX(manaPortionOf(activated.costs), x);
   let reduction =
     activated.costReduction === undefined
       ? 0
@@ -2021,7 +2025,9 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
                 ? ' (dash)'
                 : alt.evoked === true
                   ? ' (evoke)'
-                  : ` (${alt.mechanic ?? 'alternate cost'})`,
+                  : alt.impended === true
+                    ? ' (impending)'
+                    : ` (${alt.mechanic ?? 'alternate cost'})`,
               0,
               instantSpeed || alt.instantTiming === true,
             );
@@ -2464,54 +2470,67 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
         unblockedAttackersOf(ctx, player.id).length === 0
       )
         continue;
-      const manaCost = handActivationCost(ctx, def, activated, player.id, card.cardId);
-      if (!canPay(manaCost, player.manaEntries, sources, allows, lifeBudget(ctx, player))) continue;
+      // Every affordable X is its own option ("Cycling {X}{2}{W}", Valor's Flagship).
+      const xSymbols = manaPortionOf(activated.costs).x ?? 0;
+      for (let x = 0; x === 0 || xSymbols > 0; x++) {
+        const manaCost = handActivationCost(ctx, def, activated, player.id, card.cardId, x);
+        if (!canPay(manaCost, player.manaEntries, sources, allows, lifeBudget(ctx, player))) break;
+        const ability = bindAnnouncedX(activated.ability, x);
 
-      // CR 602.2b — an ability with no legal target for a slot cannot be activated at all.
-      // Channel lands (Otawara) target; cycling does not.
-      const slots: { slot: number; options: ObjectId[] }[] = [];
-      let missingTarget = false;
-      for (const [slot, spec] of activated.ability.targets.entries()) {
-        const targetOptions = computeTargetOptions(
-          ctx,
-          spec,
-          player.id,
-          targetingFromDefinition(ctx, def, player.id, 'ability'),
-        );
-        if (spec.count !== undefined) {
-          if (completingGroup(ctx, spec, [], targetOptions).length < spec.count.min)
+        // CR 602.2b — an ability with no legal target for a slot cannot be activated at all.
+        // Channel lands (Otawara) target; cycling does not.
+        const slots: { slot: number; options: ObjectId[] }[] = [];
+        let missingTarget = false;
+        for (const [slot, spec] of ability.targets.entries()) {
+          const targetOptions = computeTargetOptions(
+            ctx,
+            spec,
+            player.id,
+            targetingFromDefinition(ctx, def, player.id, 'ability'),
+          );
+          if (spec.count !== undefined) {
+            if (completingGroup(ctx, spec, [], targetOptions).length < spec.count.min)
+              missingTarget = true;
+            continue;
+          }
+          if (targetOptions.length === 0) {
             missingTarget = true;
-          continue;
+            break;
+          }
+          slots.push({ slot, options: targetOptions });
         }
-        if (targetOptions.length === 0) {
-          missingTarget = true;
-          break;
-        }
-        slots.push({ slot, options: targetOptions });
-      }
-      if (missingTarget) continue;
+        if (missingTarget) continue;
 
-      const option: EngineActionOption = {
-        type: 'activateAbility',
-        description: `${card.name} (hand): ${activated.ability.description ?? 'activate ability'}`,
-        payload: { kind: 'activateAbility', objectId: card.id, index, fromHand: true },
-        data: {
-          sourceName: card.name,
-          sourceZone: 'hand',
-          abilityDescription: activated.ability.description ?? 'activate ability',
-          manaCost: describeManaCost(manaCost),
-          ...paymentPreview(ctx, player, manaCost, sources, allows),
-          abilityCosts: activated.costs,
-        },
-        interaction: {
-          kind: 'source',
-          sourceId: card.id,
-          sourceCardId: card.cardId,
-          abilityIndex: index,
-        },
-      };
-      if (slots.length > 0) option.targets = slots;
-      options.push(option);
+        const option: EngineActionOption = {
+          type: 'activateAbility',
+          description:
+            `${card.name} (hand): ${ability.description ?? 'activate ability'}` +
+            (xSymbols > 0 ? ` with X=${x}` : ''),
+          payload: {
+            kind: 'activateAbility',
+            objectId: card.id,
+            index,
+            fromHand: true,
+            ...(xSymbols > 0 ? { x } : {}),
+          },
+          data: {
+            sourceName: card.name,
+            sourceZone: 'hand',
+            abilityDescription: ability.description ?? 'activate ability',
+            manaCost: describeManaCost(manaCost),
+            ...paymentPreview(ctx, player, manaCost, sources, allows),
+            abilityCosts: activated.costs,
+          },
+          interaction: {
+            kind: 'source',
+            sourceId: card.id,
+            sourceCardId: card.cardId,
+            abilityIndex: index,
+          },
+        };
+        if (slots.length > 0) option.targets = slots;
+        options.push(option);
+      }
     }
   }
 
@@ -2640,6 +2659,33 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
           interaction: { kind: 'source', sourceId: card.id, sourceCardId: card.cardId },
         });
       }
+    }
+  }
+
+  // Plot (CR 702.170a-b, 116.2k): during your main phase while the stack is empty, pay the plot
+  // cost and exile the card from your hand face up. A special action, so it isn't casting.
+  if (sorcerySpeed) {
+    const allows = allowanceFor(ctx, player.id, { kind: 'other' });
+    for (const card of player.hand) {
+      const { plotCost } = getDefByOracleId(ctx, card.oracleId, card.name);
+      if (
+        plotCost === undefined ||
+        !canPay(plotCost, player.manaEntries, baseCastSources, allows, lifeBudget(ctx, player))
+      )
+        continue;
+      options.push({
+        type: 'activateAbility',
+        description: `Plot ${card.name} (${describeManaCost(plotCost)})`,
+        payload: { kind: 'plot', objectId: card.id },
+        data: {
+          sourceName: card.name,
+          sourceZone: 'hand',
+          abilityDescription: 'Plot',
+          manaCost: describeManaCost(plotCost),
+          ...paymentPreview(ctx, player, plotCost, baseCastSources, allows),
+        },
+        interaction: { kind: 'source', sourceId: card.id, sourceCardId: card.cardId },
+      });
     }
   }
 

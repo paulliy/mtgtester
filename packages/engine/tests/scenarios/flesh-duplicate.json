@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "card": "Flesh Duplicate",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{4}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Fader",
+      "typeLine": "Creature — Spirit",
+      "manaCost": "{1}",
+      "oracleText": "Vanishing 2 (This creature enters with two time counters on it. At the beginning of your upkeep, remove a time counter from it. When the last is removed, sacrifice it.)",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "flesh-duplicate-gains-vanishing",
+      "title": "Flesh Duplicate: the copy gets vanishing 3",
+      "clauses": [1],
+      "instructions": ["Cast Flesh Duplicate as a copy of P2's Scenario Ogre."],
+      "expectedOutcome": "P1 has a 4/4 Scenario Ogre with three time counters.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Island", "Island"],
+          "hand": ["Flesh Duplicate"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Flesh Duplicate/"
+        },
+        {
+          "player": "P1",
+          "choose": "Copy Scenario Ogre"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Scenario Ogre",
+            "counter": "time",
+            "equals": 3,
+            "player": "P1"
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Ogre",
+            "power": 4,
+            "toughness": 4,
+            "player": "P1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "flesh-duplicate-keeps-its-own-vanishing",
+      "title": "Flesh Duplicate: a creature that already has vanishing",
+      "clauses": [1],
+      "instructions": [
+        "Cast Flesh Duplicate as a copy of P2's Scenario Fader, which has vanishing 2."
+      ],
+      "expectedOutcome": "The copy has only the two time counters of vanishing 2.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Island", "Island"],
+          "hand": ["Flesh Duplicate"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Fader"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Flesh Duplicate/"
+        },
+        {
+          "player": "P1",
+          "choose": "Copy Scenario Fader"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Scenario Fader",
+            "counter": "time",
+            "equals": 2,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

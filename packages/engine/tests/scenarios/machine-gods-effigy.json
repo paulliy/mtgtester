@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "card": "Machine God's Effigy",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{4}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Sweep",
+      "typeLine": "Sorcery",
+      "manaCost": "{U}",
+      "oracleText": "Destroy all creatures."
+    },
+    {
+      "name": "Scenario Peek",
+      "typeLine": "Sorcery",
+      "manaCost": "{U}",
+      "oracleText": "Draw a card."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "machine-gods-effigy-is-not-a-creature",
+      "title": "Machine God's Effigy: a copy that isn't a creature",
+      "clauses": [1],
+      "instructions": [
+        "Cast Machine God's Effigy as a copy of P2's Scenario Ogre, then cast Scenario Sweep with the copy's {U}."
+      ],
+      "expectedOutcome": "Scenario Sweep destroys P2's Scenario Ogre. The copy isn't a creature, so it stays, tapped for mana.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain"],
+          "hand": ["Machine God's Effigy", "Scenario Sweep"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Machine God's Effigy/"
+        },
+        {
+          "player": "P1",
+          "choose": "Copy Scenario Ogre"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Sweep/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Ogre",
+            "equals": true,
+            "player": "P1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "machine-gods-effigy-copies-nothing",
+      "title": "Machine God's Effigy: nothing to copy",
+      "clauses": [2],
+      "instructions": [
+        "Cast Machine God's Effigy with no creature on the battlefield, then cast Scenario Peek with its {U}."
+      ],
+      "expectedOutcome": "Machine God's Effigy enters as itself, and P1 draws Island.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain"],
+          "hand": ["Machine God's Effigy", "Scenario Peek"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Machine God's Effigy/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Peek/"
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Machine God's Effigy",
+            "equals": true,
+            "player": "P1"
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        }
+      ]
+    }
+  ]
+}
