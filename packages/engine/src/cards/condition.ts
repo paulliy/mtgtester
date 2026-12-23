@@ -150,6 +150,10 @@ export type Condition =
   | { kind: 'escaped' }
   /** Evoke (CR 702.74a): "if its evoke cost was paid" — the permanent's spell was evoked. */
   | { kind: 'evoked' }
+  /** Impending (CR 702.176a): "if this permanent's impending cost was paid". */
+  | { kind: 'impended' }
+  /** "If this permanent is attached to a creature" (reconfigure, CR 702.151a). */
+  | { kind: 'sourceAttachedToCreature' }
   /**
    * Evolve's intervening-if (CR 702.100a): the creature that entered (last known information if
    * it left) has greater power or toughness than this creature, both being creatures (702.100c).
@@ -485,6 +489,8 @@ export function isChoiceCondition(condition: Condition): boolean {
     case 'announcedXAtLeast':
     case 'escaped':
     case 'evoked':
+    case 'impended':
+    case 'sourceAttachedToCreature':
     case 'evolves':
     case 'castDuringYourMainPhase':
     case 'castFromGraveyard':
@@ -1063,16 +1069,27 @@ export function evaluateCondition(
         (candidate) =>
           candidate.id === source.objectId && candidate.castDuringOwnMainPhase === true,
       );
-    case 'escaped': {
+    case 'sourceAttachedToCreature': {
+      const attached = ctx.state.battlefield.find((perm) => perm.cardId === source.cardId);
+      return ctx.state.battlefield.some(
+        (perm) =>
+          perm.id === attached?.attachedTo &&
+          computeCharacteristics(ctx, perm).types.includes('Creature'),
+      );
+    }
+    case 'escaped':
+    case 'impended': {
       if (source.cardId === undefined) return false;
+      const { kind } = condition;
       const permanent = sourceState();
-      if (permanent !== undefined) return permanent.escaped === true;
-      if (source.sourceCastState !== undefined) return source.sourceCastState.escaped;
+      if (permanent !== undefined) return permanent[kind] === true;
+      if (source.sourceCastState !== undefined) return source.sourceCastState[kind] === true;
+      // As the permanent enters ("escapes with", impending's time counters) its spell is still here.
       return ctx.state.stack.some(
         (candidate) =>
           (source.objectId === undefined
             ? candidate.sourceCardId === source.cardId || candidate.card?.cardId === source.cardId
-            : candidate.id === source.objectId) && candidate.escaped === true,
+            : candidate.id === source.objectId) && candidate[kind] === true,
       );
     }
     case 'evoked': {

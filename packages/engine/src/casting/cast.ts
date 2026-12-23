@@ -956,6 +956,7 @@ function* proposeCast(
   let escaped = false;
   let dashed = false;
   let evoked = false;
+  let impended = false;
   let warped = false;
   let energyAlternativeCostToPay = 0;
   if (payload.alternativeCast === 'energy') {
@@ -1032,6 +1033,7 @@ function* proposeCast(
     escaped = alt.escaped === true;
     dashed = alt.dashed === true;
     evoked = alt.evoked === true;
+    impended = alt.impended === true;
     warped = alt.mechanic === 'warp';
   } else if (payload.alternativeCast === 'overload') {
     const alt = selectedAlternative;
@@ -1323,6 +1325,7 @@ function* proposeCast(
       : {}),
     ...(escaped ? { escaped: true } : {}),
     ...(evoked ? { evoked: true } : {}),
+    ...(impended ? { impended: true } : {}),
     manaSpentToCast: manaPayment.manaSpent,
   });
   Object.assign(spellEntry, {
@@ -1364,6 +1367,7 @@ function* proposeCast(
     ...(escaped ? { escaped: true } : {}),
     ...(dashed ? { dashed: true } : {}),
     ...(evoked ? { evoked: true } : {}),
+    ...(impended ? { impended: true } : {}),
     ...(warped ? { warped: true } : {}),
     ...(returnedAttacker === undefined ? {} : { sneakAttack: returnedAttacker }),
     ...(resolutionPermission === undefined &&

@@ -452,6 +452,7 @@ function validateCost(cost: AbilityCost, path: string, issues: AuthoringIssue[])
     case 'returnUnblockedAttacker':
     case 'removeAnyCounterFromAmong':
     case 'putCounterOnSelf':
+    case 'exertSelf':
     case 'returnPermanentToHand':
       break;
     case 'mana':
@@ -1589,6 +1590,14 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
         ...(owningScope ?? { targets: [] }),
         eventObject: 'permanent',
         providedEventObject: 'permanent',
+      });
+    } else if (key === 'whenYouDo') {
+      // `entersAsCopy.whenYouDo` is about the copied object: a graveyard card or a permanent.
+      const eventObject = record['from'] === 'graveyards' ? 'card' : 'permanent';
+      visit(entry, `${path}.${key}`, issues, {
+        targets: [],
+        eventObject,
+        providedEventObject: eventObject,
       });
     } else if (key === 'ability' && record['op'] === 'registerDelayedTrigger') {
       const target = record['target'];

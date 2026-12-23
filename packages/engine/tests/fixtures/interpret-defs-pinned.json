@@ -42086,7 +42086,7 @@
           "minChoices": 1,
           "options": [
             {
-              "description": "create a tapped and attacking x/x green dinosaur creature token with trample, where x is the greatest power among other attacking creatures",
+              "description": "Create a tapped and attacking X/X green Dinosaur creature token with trample, where X is the greatest power among other attacking creatures",
               "effects": [
                 {
                   "count": {
@@ -42215,7 +42215,7 @@
               "targetSlots": []
             },
             {
-              "description": "create x 1/1 white vampire creature tokens with lifelink, where x is the number of other attacking creatures",
+              "description": "Create X 1/1 white Vampire creature tokens with lifelink, where X is the number of other attacking creatures",
               "effects": [
                 {
                   "count": {
@@ -76032,7 +76032,7 @@
           "minChoices": 0,
           "options": [
             {
-              "description": "return target spell you don't control to its owner's hand",
+              "description": "Return target spell you don't control to its owner's hand",
               "effects": [
                 {
                   "op": "returnToHand",
@@ -76044,7 +76044,7 @@
               ]
             },
             {
-              "description": "return target nonland permanent to its owner's hand",
+              "description": "Return target nonland permanent to its owner's hand",
               "effects": [
                 {
                   "op": "returnToHand",
@@ -90699,7 +90699,7 @@
           "minChoices": 1,
           "options": [
             {
-              "description": "create a 1/1 white bird creature token with flying",
+              "description": "Create a 1/1 white Bird creature token with flying",
               "effects": [
                 {
                   "count": {
@@ -90730,7 +90730,7 @@
               "targetSlots": []
             },
             {
-              "description": "return another target nonland permanent to its owner's hand",
+              "description": "Return another target nonland permanent to its owner's hand",
               "effects": [
                 {
                   "op": "returnToHand",
@@ -90742,7 +90742,7 @@
               ]
             },
             {
-              "description": "draw a card",
+              "description": "Draw a card",
               "effects": [
                 {
                   "count": {

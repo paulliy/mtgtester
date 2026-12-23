@@ -592,7 +592,9 @@ function findBattlefieldSba(ctx: GameContext): BattlefieldSba | undefined {
     // Equipment illegally attached becomes unattached (CR 704.5n).
     if (chars.subtypes.includes('Equipment') && perm.attachedTo !== null) {
       const host = s.battlefield.find((p) => p.id === perm.attachedTo);
-      if (host === undefined || !isCreaturePermanent(ctx, host))
+      // So does an Equipment that is itself a creature (CR 301.5c, 704.5p): one animated while it
+      // is attached.
+      if (host === undefined || !isCreaturePermanent(ctx, host) || chars.types.includes('Creature'))
         return { kind: 'equipmentUnattached', perm };
     }
 
@@ -634,6 +636,8 @@ function findBattlefieldSba(ctx: GameContext): BattlefieldSba | undefined {
     (entry) => entry.static.kind === 'legendRuleDoesntApply',
   );
   for (const player of playersInApnapOrder(ctx)) {
+    // Hall of Echoes: "this turn" ends during cleanup, as the copy it made does (CR 514.2).
+    if (s.legendRuleOffTurn?.[player.id] === s.turnNumber) continue;
     const byName = new Map<string, EnginePermanent[]>();
     for (const perm of s.battlefield) {
       if (perm.controllerId !== player.id) continue;

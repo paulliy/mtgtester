@@ -60,6 +60,7 @@ import {
   creatureTypeChoicesFor,
   newObjectId,
   stackAbilitySnapshot,
+  exertPermanent,
   untapPermanent,
 } from '../state/objects';
 import {
@@ -216,6 +217,7 @@ import {
   cardZoneCandidate,
   counterReplacementsFor,
   tokenCreationMultiplierFor,
+  crewPower,
   effectivePT,
   findPermanent,
   getDefByOracleId,
@@ -3623,6 +3625,10 @@ function* executeAbilityEffects(
       }
       case 'playersCantGainLifeThisTurn': {
         ctx.state.lifeGainProhibitedTurn = ctx.state.turnNumber;
+        break;
+      }
+      case 'legendRuleOffThisTurn': {
+        (ctx.state.legendRuleOffTurn ??= {})[controller.id] = ctx.state.turnNumber;
         break;
       }
       case 'damageCantBePreventedThisTurn': {
@@ -9238,6 +9244,16 @@ function* executeAbilityEffects(
       case 'counterUnlessPays':
         yield* counterUnlessPays(ctx, source, effect.stackObjectId, effect.cost);
         break;
+      case 'unattachSource': {
+        const attached = ctx.state.battlefield.find(
+          (p) => p.cardId === source.cardId && (source.id === undefined || p.id === source.id),
+        );
+        if (attached === undefined || attached.attachedTo === null) break;
+        const hostName = findPermanent(ctx, attached.attachedTo)?.name;
+        attached.attachedTo = null;
+        emit(ctx, 'unattach', { equipment: attached.name, from: hostName }, controller.id);
+        break;
+      }
       case 'attachSelfTo': {
         const t = ref(effect.target);
         const equipment = ctx.state.battlefield.find(
@@ -13468,6 +13484,24 @@ function* executeAbilityEffects(
         if (perm) perm.skipsNextUntap = true;
         break;
       }
+      case 'holdTappedWhileYouControlSource': {
+        const t = ref(effect.target);
+        const perm = t === null ? undefined : findPermanent(ctx, t);
+        const sourceObjectId = source.id ?? source.lastKnownFacts?.objectId;
+        // The duration never starts once the source is gone or someone else's (CR 611.2b).
+        if (
+          perm === undefined ||
+          !ctx.state.battlefield.some(
+            (p) => p.id === sourceObjectId && p.controllerId === source.controllerId,
+          )
+        )
+          break;
+        (perm.heldTappedBy ??= []).push({
+          sourceObjectId: sourceObjectId as ObjectId,
+          controllerId: source.controllerId,
+        });
+        break;
+      }
       case 'overloadBounceAllNonlandOpponents': {
         const toBounce = ctx.state.battlefield.filter((p) => {
           if (p.controllerId === source.controllerId) return false;
@@ -15811,6 +15845,7 @@ export function endUntilEotEffects(ctx: GameContext): void {
   delete ctx.state.spellsProhibitedTurn;
   delete ctx.state.damageCantBePreventedTurn;
   delete ctx.state.lifeGainProhibitedTurn;
+  delete ctx.state.legendRuleOffTurn;
   delete ctx.state.spellsProhibitedPlayers;
   delete ctx.state.nextSpellUncounterable;
   delete ctx.state.nextSpellPaymentAids;
@@ -16062,6 +16097,10 @@ export function* payManaCost(
                   : 0),
             0,
           );
+          // The plan may leave this cost fewer permanents than it could take: one it has to tap
+          // for the spell's own cost (web-slinging paid with Springleaf Drum).
+          const planned = source.taps?.[source.taps.length - ownLeft - 1];
+          if (planned !== undefined && !planned.includes(candidate.cardId)) return false;
           const own = ownLeft === 0 ? [] : (source.taps ?? []).slice(-ownLeft);
           const groups = [...own, ...future.flatMap((s) => [...(s.taps ?? [])])].map((group) =>
             group.filter((id) => untapped.has(id)),
@@ -16580,6 +16619,9 @@ function* payAbilityCostsNow(
         );
         break;
       }
+      case 'exertSelf':
+        exertPermanent(ctx, perm, player.id);
+        break;
       case 'putCounterOnSelf':
         // Counters put as a cost aren't put by an effect, so "if an effect would put" (Doubling
         // Season) doesn't apply to them.
@@ -16760,10 +16802,7 @@ function* payAbilityCostsNow(
               (canTap?.(candidate, [
                 {
                   kind: 'tapCreaturesTotalPower',
-                  minPower: Math.max(
-                    0,
-                    cost.minPower - tappedPower - effectivePT(ctx, candidate).power,
-                  ),
+                  minPower: Math.max(0, cost.minPower - tappedPower - crewPower(ctx, candidate)),
                 },
                 ...costs.slice(costIndex + 1),
               ]) ??
@@ -16783,7 +16822,7 @@ function* payAbilityCostsNow(
               ...withReadScope(ctx, () =>
                 options.map((candidate) => ({
                   type: 'tapCost',
-                  description: `Tap ${candidate.name} (${effectivePT(ctx, candidate).power} power)`,
+                  description: `Tap ${candidate.name} (${crewPower(ctx, candidate)} power)`,
                   payload: candidate.id,
                 })),
               ),
@@ -16793,7 +16832,7 @@ function* payAbilityCostsNow(
           if (outcome.index >= options.length) break;
           const chosen = options[outcome.index];
           if (chosen === undefined) throw new Error('engine bug: crew tap choice was invalid');
-          tappedPower += effectivePT(ctx, chosen).power;
+          tappedPower += crewPower(ctx, chosen);
           chosen.tapped = true;
           queueTriggersForObject(ctx, 'becomesTapped', chosen);
           emit(ctx, tapEvent, { name: chosen.name, cardId: chosen.cardId }, player.id);

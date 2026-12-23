@@ -174,7 +174,7 @@ describe('copy effects: grammar', () => {
       `${enters}, except it has "Creatures can't attack."`,
       `${enters}, except it's a Vehicle artifact with crew 3.`,
       'You may have ~ enter as a copy of any creature card in a library.',
-      'You may have ~ enter as a copy of any creature card in a graveyard that was put there from the battlefield this turn.',
+      'You may have ~ enter as a copy of any creature card in a graveyard that was put there from a library this turn.',
       '{1}: ~ becomes a copy of target creature until your next turn.',
       '{1}: ~ becomes a copy of target player.',
       '{1}: Each other creature becomes a copy of that creature until end of turn.',

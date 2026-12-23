@@ -3,6 +3,7 @@ import { computeCharacteristics, matchesSelector } from '../effects/continuous';
 import {
   allowanceFor,
   costSource,
+  crewPower,
   manaSourcesFor,
   sacrificeCandidateAllowed,
   selfMayTap,
@@ -166,7 +167,7 @@ function planActivation(
       if (remaining <= 0) return visitTap(index + 1);
       for (let i = start; i < options.length; i++) {
         const p = options[i]!;
-        const value = crew ? Math.max(0, computeCharacteristics(ctx, p).power ?? 0) : 1;
+        const value = crew ? Math.max(0, crewPower(ctx, p)) : 1;
         if (value === 0) continue;
         excluded.add(p.cardId);
         const result = choose(i + 1, remaining - value);

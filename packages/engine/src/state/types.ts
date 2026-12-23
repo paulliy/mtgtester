@@ -241,6 +241,8 @@ export interface EngineObject extends GameObject {
   escaped?: boolean;
   /** This object entered the stack/battlefield through its Evoke cost (CR 702.74a). */
   evoked?: boolean;
+  /** This object entered the stack/battlefield through its Impending cost (CR 702.176a). */
+  impended?: true;
 }
 
 /**
@@ -403,6 +405,24 @@ export interface EnginePermanent extends PermanentState, EngineObject, CastRecor
    * the next untap step of whoever controls it then skips untapping it, and clears this.
    */
   skipsNextUntap?: true;
+  /**
+   * The players who exerted it: it won't untap during each one's next untap step, and that step
+   * uses the entry up whoever controls it then (CR 701.43a-b).
+   */
+  exertedBy?: PlayerId[];
+  /**
+   * An Equipment with reconfigure that became attached to a creature: it isn't a creature until it
+   * becomes unattached, even if it loses reconfigure meanwhile (CR 702.151b).
+   */
+  reconfigured?: true;
+  /** It was exerted this turn ("if this creature hasn't been exerted this turn"). */
+  exertedThisTurn?: true;
+  /**
+   * "It doesn't untap during its controller's untap step for as long as you control ~": the sources
+   * holding it. An entry is dropped for good once its source leaves or changes controller
+   * (CR 611.2b, `expireSourceControlEffects`).
+   */
+  heldTappedBy?: { sourceObjectId: ObjectId; controllerId: PlayerId }[];
   /** Printed/static restriction: this creature cannot block. */
   cantBlock?: boolean;
   /** Printed/static evasion: this creature cannot be blocked. */
@@ -542,6 +562,8 @@ export interface EngineCardObject extends EngineObject, CastRecord {
   treasureManaSpentToCast?: number;
   /** When this card arrived in the graveyard, for a static ability that works there (Anger). */
   graveyardTimestamp?: number;
+  /** The turn this card was put into the graveyard it is in, and whether from the battlefield. */
+  enteredGraveyard?: { turn: number; fromBattlefield: boolean };
   /** Counters last held while this card was a permanent, for death-triggered effects. */
   rememberedCounters?: Record<string, number>;
   /**
@@ -751,6 +773,8 @@ export interface EngineStackObject extends StackObject {
   dashed?: boolean;
   /** This spell was announced for its Evoke cost (CR 702.74a). */
   evoked?: boolean;
+  /** Cast for its Impending cost (CR 702.176a). */
+  impended?: true;
   /** This spell was announced for its Warp cost (CR 702.185a). */
   warped?: true;
   /** What the creature returned for its Sneak cost was attacking (CR 702.190b). */
@@ -1194,6 +1218,8 @@ export interface EngineState extends GameState {
   damageCantBePreventedTurn?: number;
   /** "Players can't gain life this turn" (Skullcrack): the turn it applies to (CR 119.7). */
   lifeGainProhibitedTurn?: number;
+  /** The "legend rule" doesn't apply to this player's permanents until the turn ends. */
+  legendRuleOffTurn?: Record<PlayerId, number>;
   /** Players who can't cast spells this turn, by the turn it applies to (Silence). */
   spellsProhibitedPlayers?: Record<PlayerId, number>;
   /** Players whose next spell this turn can't be countered, by the turn it applies to. */

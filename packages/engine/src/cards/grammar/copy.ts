@@ -15,6 +15,7 @@ import {
   type ActivatedAbility,
   type CopyExceptions,
   type KeywordAbility,
+  type ManaAbilitySpec,
 } from '../ability';
 import type { CardDefinition } from '../definition';
 import type { Selector } from '../selector';
@@ -25,8 +26,10 @@ import {
   parseCardFilterPhrase,
   parseCompoundPermanentTypeNoun,
   parseTriggerSubject,
+  splitPutThereThisTurn,
 } from './subject';
 import { parseAmount, resolveSubtype } from './words';
+import { crewAbility, triggered } from '../templates';
 import { myriadAbility, parseTriggerLine } from './effect';
 
 type EntersAsCopy = NonNullable<CardDefinition['entersAsCopy']>;
@@ -45,6 +48,7 @@ const BECOMES_COPY_AS_ENTERS_RE = new RegExp(
 /** Readers for the quoted abilities whose grammar sits above this module. */
 export interface QuotedAbilityReaders {
   activated?: ((text: string) => ActivatedAbility | null) | null;
+  mana?: (text: string) => ManaAbilitySpec[] | null;
 }
 
 const CARD_TYPES: Record<string, string> = {
@@ -93,7 +97,9 @@ export function parseCopyExceptions(
     return `"#${quoted.length - 1}"`;
   });
   const clauses = masked
-    .split(/,? and (?=(?:its?|is|has|isn't)\b)|, (?=(?:its?|is|has|isn't)\b)/)
+    .split(
+      /,? and (?=(?:its?|he|she|his|her|is|has|isn't|loses)\b)|, (?=(?:its?|he|she|is|has|isn't)\b)/,
+    )
     // "it has flying and this ability": two things it has.
     .flatMap((clause) => {
       const both = clause.match(/^((?:it )?has .+) and (this ability|"#\d+")$/);
@@ -102,8 +108,8 @@ export function parseCopyExceptions(
     .map((clause) =>
       clause
         .trim()
-        .replace(/^it's /, 'is ')
-        .replace(/^it (?=is |has |isn't )/, ''),
+        .replace(/^(?:it|he|she)'s /, 'is ')
+        .replace(/^(?:it|he|she) (?=is |has |isn't |loses )/, ''),
     );
   const addTypes: string[] = [];
   const addKeywords: KeywordAbility[] = [];
@@ -112,6 +118,7 @@ export function parseCopyExceptions(
   const addSubtypes: string[] = [];
   const addTriggers: Ability[] = [];
   const addActivatedAbilities: ActivatedAbility[] = [];
+  const addManaAbilities: ManaAbilitySpec[] = [];
   const single: CopyExceptions = {};
   for (const clause of clauses) {
     const quotedAbility = clause.match(/^has "#(\d+)"$/);
@@ -131,6 +138,11 @@ export function parseCopyExceptions(
           : card.oracleText.slice(at, at + inner.length);
       if (!/^(?:when|whenever|at) /i.test(printed)) {
         // 'it has "{U}{B}, {T}: Destroy target creature with the same name as this creature."'
+        const mana = readers.mana?.(printed.replace(/\.$/, '')) ?? null;
+        if (mana !== null) {
+          addManaAbilities.push(...mana);
+          continue;
+        }
         const activated = readers.activated?.(printed) ?? null;
         if (activated === null) return null;
         // An untargeted ability that adds mana is a mana ability (CR 605.1a), which never uses the
@@ -156,7 +168,9 @@ export function parseCopyExceptions(
       addTriggers.push(ability);
       continue;
     }
-    if (clause === 'its name is ~') {
+    // "its name is Sakashima the Impostor", "his name is Superior Spider-Man": the card's own.
+    const named = clause.match(/^(?:its|his|her|their) name is (.+)$/);
+    if (named !== null && (named[1] === '~' || named[1] === card.name.toLowerCase())) {
       single.nameOverride = card.name;
       continue;
     }
@@ -174,14 +188,45 @@ export function parseCopyExceptions(
       single.toughness = Number(size[2]);
       continue;
     }
-    const types = clause.match(/^is (?:an? )?(.+) in addition to its other types$/);
+    // "it's an artifact" (Machine God's Effigy): that is all it is now (CR 205.1a). "It's a Vehicle
+    // artifact with crew 3 and it loses all other card types" (Imposter Mech) says so outright.
+    if (clause === 'is an artifact') {
+      single.setTypes = ['Artifact'];
+      continue;
+    }
+    const vehicle = clause.match(/^is a vehicle artifact with crew (\d+)$/);
+    if (vehicle !== null && clauses.includes('loses all other card types')) {
+      single.setTypes = ['Artifact'];
+      addSubtypes.push('Vehicle');
+      addActivatedAbilities.push(crewAbility(Number(vehicle[1])));
+      continue;
+    }
+    if (clause === 'loses all other card types' && single.setTypes !== undefined) continue;
+    // "it has vanishing 3 if that creature doesn't have vanishing" (Flesh Duplicate).
+    const vanishing = clause.match(/^has vanishing (\d+) if that creature doesn't have vanishing$/);
+    if (vanishing !== null) {
+      single.vanishingIfNone = Number(vanishing[1]);
+      continue;
+    }
+    // "he's a 4/4 Spider Human Hero in addition to his other types": a size and types at once.
+    const sized = clause.match(
+      /^is an? (\d+)\/(\d+) (.+ in addition to (?:its|his|her) other types)$/,
+    );
+    if (sized !== null) {
+      single.power = Number(sized[1]);
+      single.toughness = Number(sized[2]);
+    }
+    const types = (sized === null ? clause : `is ${sized[3] as string}`).match(
+      /^is (?:an? )?(.+) in addition to (?:its|his|her) other types$/,
+    );
     if (types !== null) {
       // "it's a Shapeshifter Rogue in addition to its other types" (Glasspool Mimic), "a Synth
       // artifact creature …" (Synth Infiltrator): card types and creature types alike.
       for (const word of (types[1] as string).split(/ and | /)) {
         const type = CARD_TYPES[word];
         const subtype = type === undefined ? resolveSubtype(word, card) : null;
-        if (word === 'legendary') addSupertypes.push('Legendary');
+        if (word === 'legendary' || word === 'snow')
+          addSupertypes.push(word === 'snow' ? 'Snow' : 'Legendary');
         else if (type !== undefined) addTypes.push(type);
         else if (subtype !== null) addSubtypes.push(subtype);
         else return null;
@@ -212,6 +257,7 @@ export function parseCopyExceptions(
     ...(addSupertypes.length > 0 ? { addSupertypes } : {}),
     ...(addTriggers.length > 0 ? { addTriggers } : {}),
     ...(addActivatedAbilities.length > 0 ? { addActivatedAbilities } : {}),
+    ...(addManaAbilities.length > 0 ? { addManaAbilities } : {}),
     ...single,
   };
 }
@@ -226,32 +272,80 @@ function parseEntryCounters(text: string, card: OracleCard): Record<string, numb
   return count === null ? null : { [m[2] as string]: count };
 }
 
+/**
+ * "When you do, exile that card" (Superior Spider-Man), "When you do, tap the copied creature and it
+ * doesn't untap … for as long as you control this creature" (Wall of Stolen Identity).
+ */
+function parseWhenYouDo(text: string): Ability | null {
+  const description = `When you do, ${text}.`;
+  if (text === 'exile that card')
+    return triggered(undefined, { effects: [{ op: 'exileGraveyardEventCard' }], description });
+  if (
+    /^tap the copied creature and it doesn't untap during its controller's untap step for as long as you control (?:~|this creature)$/.test(
+      text,
+    )
+  )
+    return triggered(undefined, {
+      effects: [
+        { op: 'tapTarget', target: 'triggerObject' },
+        { op: 'holdTappedWhileYouControlSource', target: 'triggerObject' },
+      ],
+      description,
+    });
+  return null;
+}
+
 /** The `entersAsCopy` replacement a line describes, or null when it is not one this reads. */
 export function parseEntersAsCopy(
   lower: string,
   card: OracleCard,
   readers: QuotedAbilityReaders = {},
 ): EntersAsCopy | null {
-  const text = lower.replace(/^[a-z' ]+ \u2014 (?=you may have )/, '');
+  const whole = lower.replace(/^[a-z' ]+ \u2014 (?=you may have )/, '');
+  const [text, then] = whole.split(/\. when you do, /) as [string, string | undefined];
+  const whenYouDo = then === undefined ? undefined : parseWhenYouDo(then);
+  if (whenYouDo === null) return null;
   const temporary = text.match(BECOMES_COPY_AS_ENTERS_RE);
   const m = text.match(ENTERS_AS_COPY_RE);
   if (m === null && temporary === null) return null;
   let phrase = (temporary?.[1] ?? m?.[2]) as string;
-  const except = temporary === null ? m?.[3] : temporary[2];
+  let except = temporary === null ? m?.[3] : temporary[2];
   // "with mana value less than or equal to the amount of mana spent to cast this creature".
   const spent = phrase.match(
     /^(.+) with mana value less than or equal to the amount of mana spent to cast (?:~|this creature)$/,
   );
   if (spent !== null) phrase = spent[1] as string;
-  const inGraveyard = phrase.match(/^(.+ card) in a graveyard$/);
-  const selector =
+  const arrived = splitPutThereThisTurn(phrase);
+  const inGraveyard = arrived.phrase.match(/^(.+ card) in a graveyard$/);
+  const named =
     inGraveyard === null
       ? parseCopyCandidates(phrase, card)
       : parseCardFilterPhrase(inGraveyard[1] as string, card);
-  if (selector === null) return null;
-  const counters = except === undefined ? null : parseEntryCounters(except, card);
+  if (named === null) return null;
+  const selector = arrived.arrival === undefined ? named : allOf(named, arrived.arrival);
+  // "… and, if it's a creature, it enters with two additional +1/+1 counters on it and has
+  // changeling" (Moritte of the Frost).
+  const ifCreature = except?.match(
+    /^(.+) and, if it's a creature, (it enters with .+ on it) and has changeling$/,
+  );
+  if (ifCreature !== null && ifCreature !== undefined) except = ifCreature[1] as string;
+  // "it enters with a shield counter on it if you control that creature" (Undercover Operative).
+  const ifYours = except?.match(
+    /^it enters with an? ([a-z]+) counter on it if you control that creature$/,
+  );
+  const counters =
+    ifCreature !== null && ifCreature !== undefined
+      ? parseEntryCounters(ifCreature[2] as string, card)
+      : ifYours !== null && ifYours !== undefined
+        ? { [ifYours[1] as string]: 1 }
+        : except === undefined
+          ? null
+          : parseEntryCounters(except, card);
+  if (ifCreature !== null && ifCreature !== undefined && counters === null) return null;
   const exceptions =
-    except === undefined || counters !== null ? {} : parseCopyExceptions(except, card, readers);
+    except === undefined || (counters !== null && !ifCreature)
+      ? {}
+      : parseCopyExceptions(except, card, readers);
   // "this ability" is not one an entering copy can name.
   if (exceptions === null || exceptions.hasThisAbility === true) {
     noteSlotFailure('effect', except as string);
@@ -265,6 +359,12 @@ export function parseEntersAsCopy(
     ...(temporary === null ? {} : { untilEot: true as const }),
     ...(spent === null ? {} : { maxManaValueSpent: true as const }),
     ...(counters === null ? {} : { entersWithCounters: counters }),
+    ...(ifCreature
+      ? { countersOnlyIf: 'creature' as const, changelingIfCreature: true as const }
+      : ifYours
+        ? { countersOnlyIf: 'youControlCopied' as const }
+        : {}),
+    ...(whenYouDo === undefined ? {} : { whenYouDo }),
     ...carried,
   };
 }

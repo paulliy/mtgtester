@@ -299,6 +299,13 @@ function gatherEffects(ctx: GameContext): LayerEffect[] {
         op: { layer: 4, setTypes: ['Enchantment'], setSubtypes: ['Aura'] },
         timestamp: source.timestamp,
       });
+    // An attached Equipment with reconfigure isn't a creature until it is unattached (CR 702.151b).
+    if (source.reconfigured === true && source.attachedTo !== null)
+      out.push({
+        applies: { kind: 'fixed', cardIds: [source.cardId], objectIds: [source.id] },
+        op: { layer: 4, removeCreatureType: true },
+        timestamp: source.timestamp,
+      });
     const printedStatics =
       source.transformed && def.backFace !== undefined
         ? def.backFace.staticEffects

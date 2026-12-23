@@ -12,6 +12,7 @@
     "Accursed Marauder": "270479e15673d0bad201ee5138816522a6e7c4ad590e2c28a8ef8f6900de9c15",
     "Achilles Davenport": "bcb99c610032ee278d04e09fa4039e55007593ff31d4aeceb3c52da9ffb0c573",
     "Acrobatic Leap": "fcfacb70bc721c6162126f36d5c5e017cf01518bcfbede8a3c901ae0b55252d1",
+    "Activated Sleeper": "883fd10990ca4bca039e7ef6a1d05ccc389d42442f65b6efad9c74a6f6d9cd54",
     "Adaptive Omnitool": "23f49352f91de30d07f418f38b2658e0e346bf1088ec63c1210be8b44f438b12",
     "Adept Watershaper": "dca75f78895d247cf20afd67290f1a0ce53a8c1719ce60e6d8490a6852614b9d",
     "Adorned Pouncer": "2badd5ea3c919f1680c7b72ad4941e6e688425fe7ad9dc72f99512ecee8097c5",
@@ -63,6 +64,7 @@
     "Ancient Lumberknot": "8e9861accbef2bc6c8f5c95436d8fc96b3e8eae1ed6c6252b3f58e7a1b5b72c7",
     "Ancient Silver Dragon": "13f825319a4d0e286d4865c6f4dad89867dab14c4b49dea01b935f4e4c56e987",
     "Ancient Stone Idol": "fd947f301fafab8790c3b7ba73f3869f1ea25031eeb408593121b8cc1914f2e5",
+    "Angel of Condemnation": "15dd6a2e7fb78e5b40504e300d66e389fcf25e6373d316fdde40e1ed6aa771d5",
     "Angel of Finality": "788c7e800f24c49d52a2d79b839fbac8cbe89c12af07554a995d71e4edd502f9",
     "Angel of Sanctions": "79dba78f990f57bf72066aab47b7d501977f5f234602d716c2d6692844985416",
     "Angel of Suffering": "1ccd7d311c121e0305bf307f2c1e811d226ce629f502be2425a22d140d23690d",
@@ -100,6 +102,7 @@
     "Archon of Emeria": "621a6663ea180829baaabb0673010fe7177bbd7976d0d5f7099cb9beb4ad9a7f",
     "Archway of Innovation": "914f165e8306b0f36ac0476ff3bb661128d3a2d61e4fe9a926e91567820477de",
     "Ardenvale Tactician // Dizzying Swoop": "7237cbc8573c2438b73cf9f66ffec61e5e293680e778104f3cffa7e969563c8f",
+    "Arena of Glory": "8043c413fe1a082b781d386df8e70c4f5b4150385ad61e4f2bba4a8c1b38bbd2",
     "Armored Skyhunter": "1efd23c5a6a2393adcc2ab4c4ae0514eb36fc0719a0ec6b04533dbf42dc4ef16",
     "Arnyn, Deathbloom Botanist": "f5d3d1e923747128c2d7a230c64b52eb484c0bb9971975c2e0b1171f737289a8",
     "Arrest": "04ff7a52cc7aae26dc0b4af66504b7e32b18c0413872ef244176196628f36453",
@@ -233,6 +236,7 @@
     "Call Forth the Tempest": "c48b93c22b22cbd4fc9fdac7bb9504e1651e7a9025e5e3bf58d675be756241f6",
     "Call the Spirit Dragons": "762adb698ed8afe8f0b0a1d2f2d91d61c68f7f8bdcb79ea73873a07ec3d8236e",
     "Caller of the Claw": "a862ded34d7c32ca93f665ad17ee4ee0841cb92a9962a7af00876475d131cc7b",
+    "Callidus Assassin": "b792d490c14e71491aeb2a58416dfe545860403af5fc4b7cf9af315b64f46afb",
     "Candlekeep Sage": "0ed0ff30dcf72ddcda8b2faa9628978ea65b1f7de653a344e84259b1890f052e",
     "Canoptek Spyder": "53b215a10a556d1e72d4f977805f0cb972b18a035e0e0e3e8d4a9e928b9c5e20",
     "Canoptek Tomb Sentinel": "8b3b2b8d9dc4c7bc3c7dfa002de18cdd021d265cd16a45096e01e7e9ae29b87a",
@@ -286,6 +290,7 @@
     "Cloakwood Hermit": "0e99ba0d2f894875d2fffc50d2b3d283d57474657a248922799159ab439e89f5",
     "Cloudfin Raptor": "6059a642929cb3b6fe15c12369161e9532d34032ad41b5a2aa9c945d3abdcf9a",
     "Cloudshift": "f395c17bce6ec6a28a8660e3e654a9000472994865f503c606bf0994b6ce4977",
+    "Cloudspire Coordinator": "d9ef75953986823ea624d303d636a855970cd1eb03b4d44f7311c202defbc579",
     "Coat of Arms": "fdc45ad96cfdeb87d8e0bf48152b29b7639bd5297c6a788ed6fd6cd9394d2f83",
     "Coercive Portal": "0e8d3f5950c9e0188d416adc24a8abb6b713021ab09b216c2f614f6a2aa25cc8",
     "Coiling Oracle": "6a7ede4a200e490515953dda07bc468faa20aff040aa93de0c88ad1eaa5af3ca",
@@ -296,6 +301,7 @@
     "Collector Ouphe": "85cbd6dd67d5c09b876ec1c932fd418e9c78414ed3f263612a7499c2817adbf2",
     "Colossal Badger // Dig Deep": "e2de0bea44b3ebe4fcbc504727825bd38da4c3ee45e6262a40957a50cf32a070",
     "Combat Calligrapher": "14ed62e99aefd29f2bdb7438445b5787d32bdb14c528e3a05d8e02154c55bc25",
+    "Combat Celebrant": "ff30d7e754e92bf41cddb67b4bebe20346a4b7309ab56b66dfdad4ae79e8d348",
     "Combat Research": "449093e28a67d3cda71010a8ec6e9c3c5588fab87f4d48d2dd1e6b768acbd572",
     "Comeuppance": "c51d55e7df204a7b74f5ccfe5f5a58b4349adecad02f0c0fe15b2b1940059d75",
     "Commissar Severina Raine": "9200ae6af242ab73ae0e623ff9b94302f168dd1b4719c05f7d6ba950f7777933",
@@ -340,6 +346,7 @@
     "Crypt Incursion": "c8660c6cbc197a820b1a93b9f771428e5acde0d77cc5216bf92efbe7f9294e4f",
     "Crypt of Agadeem": "f2964099c1a735a365dae0b73c4bad062035cc2596e1def1bb9917c1c62ab22b",
     "Cryptek": "0e2e938f02e241942dfec466a4126d540bde0e05bf063a6dcfadfec206b85666",
+    "Cryptic Trilobite": "bf06526400e40f03e9b42c8a8b5570bf3316d20506091f2c4b91475eb026d0bc",
     "Cryptoplasm": "975a5cdd9afcd96a4bd7c37b4e64cbf468f0f4b5dbc8e996499bfe7a6a6ec2df",
     "Crystal Dragon // Rob the Hoard": "01325c8dd9bb53ff36a07f8d7adebb407a75f90fc3da63121683d0ba8f78fbab",
     "Crystal, Inhuman Princess": "8a355e5c6a459e628aff3fb7c22a648424b60a76abf57295153c83289528c385",
@@ -388,6 +395,7 @@
     "Deflecting Swat": "86d8f5d8bf34253fc713b8bf935e1c6e32f8ea805d57df0a112f54344f26f9fe",
     "Delirium": "7f67096386be6374ad6079171689a2ceec128353a3e0e2abe544784ad5181573",
     "Demolition Field": "2503247b24bfeed4e14979a45f01e42b3f211897394ee4d34a580b71a15a4a3e",
+    "Demonic Ruckus": "489d0201dbae0bd37d25fa2dcf1a9acabd58303298dfec9f77cf4165625f7bf2",
     "Demonic Taskmaster": "94ef98450492580963814e8646feb5459f0bfabc59cdd58a135b49a700af082d",
     "Denethor, Ruling Steward": "7bf5b8c0401d28ea29c92c036decde9394813d7baf6e17778caeea6c925d87e8",
     "Deranged Assistant": "2122e5fa3bff8c0333d8bfc3f41406f092add81c444a2c0b8caa4fac18307bd8",
@@ -513,6 +521,7 @@
     "Escape from Orthanc": "82bad50387182e151dbc5d48f8ed6425f58ad0068f66c6dd2790c931900048dd",
     "Esika's Chariot": "e95587af8b88b8daa747e07608e8deb321742ff6acc3dbae7cdc4f666c50cf13",
     "Essence Sliver": "a3ecdc6e25a9958a415f6b1b38baf89fa0a1c473b1035f13ed28d9618655b4b1",
+    "Estrid's Invocation": "790500bd3ff03103fb82f1f4e1ab0de7be12274490680a3cc76d5dd4f2ae8a57",
     "Etali, Primal Conqueror // Etali, Primal Sickness": "e3b73f76b96885e3818faa7986a9265e04bbd1552cdf623b944dca2ae51976fa",
     "Etali, Primal Storm": "4169c3079879b8b42cda02c825e23d42a1b67b2ece0219ba140acba425bec157",
     "Etched Champion": "135b00aa4943e65dffa3bb4ed8eabb9ae0570b7ddc23efe5cbe2b762c5bd3936",
@@ -579,6 +588,7 @@
     "Flare of Malice": "d358e361fe29eb5d7bb7a2b7150da42213f3ec722749868738013cf835d87ec0",
     "Flayer of the Hatebound": "83e8fbc4e2f4fd410df3e650ed4506fd40c65570897c3e5d7af777e88d35c7bc",
     "Fleet Swallower": "327919e63d87d7ebb37ff9834e7651019a3e584794195abae6008ed8cf25630f",
+    "Flesh Duplicate": "71f12ac6adc0c20a83abfdedb5a9912c8fcaa5e6c14ef577958c5f8cc905b8a1",
     "Fleshbag Marauder": "6d6605fa8f52c7f96aae4a3fea46a03522819a45ee7fffe136271320b349b183",
     "Flickerwisp": "2c5047d9ba2f69bc11fae70409c7de721dce424a456f595cdd7c9705b7830404",
     "Flopsie, Bumi's Buddy": "9311cca5852592d504fa83b65cee27438a1e39d18243c83376effefe7aa1f101",
@@ -628,6 +638,7 @@
     "Gempalm Polluter": "419c05856befbde1548e72863cd6382186ca991694c9a294cf7b962b8c474948",
     "Gemstone Caverns": "dae3d703ffc51a500bb39e219e9d6c8251e68bd1f636f75cd4d3e5d24a22fad1",
     "General's Enforcer": "bd66dcc8fa5b3037de118e4254d5a740d4195745f3a72ed185e8b2fb35fca243",
+    "Generator Servant": "56190b159642efd4b8693c139bb119b68388506ffddd52e8045c5cd8b83d491e",
     "Genesis": "fb5b328230e46239f34364f9d35cb13b00f7310f191e07a061bcb01d90b76540",
     "Genesis Chamber": "1cdf53828282284913426afd2f840233485861e928d22217d99116550bff1c8c",
     "Genesis Ultimatum": "4e63fe81fc6953ad87c5b9a63b600f8854de58debbd9701cf4e53ddc11250573",
@@ -645,6 +656,7 @@
     "Ghostway": "da610fac8cf86cb7e8104515c5c173618513ea910c58bebb28f0b433982f6060",
     "Ghoulish Impetus": "b0089bf388f7bbd729e9d11a028905de8849348049dff454e450cbd4183d9fdd",
     "Ghoultree": "a2422145a492c43c7e6824692f9f4e0689387f6ad575f437ccbb7f3f0b8f6de1",
+    "Giant Ox": "5fde9f9b10d2e78ed2374ed59bbec644f1504ec998df43ca648831f5902bca92",
     "Gift of Immortality": "668461ed4abe26b27771a49c7c5347b67dc7fddf9aa4e4ff49d3373b1936c781",
     "Gift of the Viper": "5e5f8eaf99d43b3ce661d0b017f59fb495b3e8f9050358ccfabd269cd6d9707b",
     "Gigantoplasm": "ab46f8e517477c22bcfc993b8ffdb80acbbb6d12f890e5663b46ec7a03a3954b",
@@ -662,6 +674,7 @@
     "Glóin the Mighty // Easy Pickings": "1a3fa5186e45225f7060aa55ad0db47276957869b58714f870f621af6f4915ad",
     "Glorious Gale": "065f57bd0f5532a9917ece23a7b4bc2f3d338584178e89d29c16b1b1d4109baa",
     "Glory": "27ec9eec94905064b717e390a2d16a8e3758af0f6f7473bd0114fc89907031e5",
+    "Glorybringer": "92b2cf8436e54d0b392aeac9f6f25c8d50ad54ef2f6383362c33aa7e2426eb35",
     "Gnat Miser": "9b2993104c9a38182eefcde5a87773a19ace2e8e75bac131ff1a115e29b1a9dd",
     "Goblin Arsonist": "22a6e24ae793619e810ce6aaa1e43dc55edc51f4a0a24115921b823e4ca6214b",
     "Goblin Burrows": "25adee7d621df03162d3d943a6ca5853f94721b8d73f700c5a8c86c93f75d5de",
@@ -709,6 +722,7 @@
     "Gut, True Soul Zealot": "57480a490d28aa07da41e084c8f776cafc6e85a4b1aeffc5d3446ca56da46c47",
     "Gutterbones": "03ecb574fc46c53999aa3a2439a20847f9bf270ad91815feb09cdd88cc32da04",
     "Haliya, Ascendant Cadet": "8b0d34bf72e1751892bdbd958ab2c2250b132fff1f0f89a931c0b9eb796d7c86",
+    "Hall of Echoes": "f76f9f3f62a8c3e3a6d49ccc584201542b69b970bf3fde382a78e79408a569da",
     "Hall of the Bandit Lord": "578eaaefe3f86773874a48d0dbc37ad6de786f45dacd04dba414897caf57b8a5",
     "Hancock, Ghoulish Mayor": "4d7fda07d544c07000802fb0a5b06e4bc17c38664cbe4e64333c6f52ee5dd292",
     "Hapatra, Vizier of Poisons": "0ff9508f7fa51379aff0afe9f516519337ac4f3d6f70060cfe1dbd9b3a32e830",
@@ -753,6 +767,7 @@
     "Horn of Valhalla // Ysgard's Call": "83286b713c5253e0aea484b73a6f065021a0e7f1918c63194f6369a7824f147f",
     "Horobi, Death's Wail": "fff14d1efb84a65ef7e6aa1804d155c51aaa707b2e47d5a947de0e6ecb9ae7d3",
     "Horrific Assault": "7ce928eac14d81dc037c45aaca549e1b1ed99bd3987a136a6cb861b3d522bc57",
+    "Hotshot Mechanic": "189bd8e766e4299c56d51cb14a4663e22e1b7cddc7ee222879c18d910010b396",
     "Hour of Reckoning": "5eb44a788bb619b66c8ba3006f639178af53b512c0aedf77cbbbcee0c0e8c135",
     "Howling Golem": "f6f0bbb7aec743f8598ccd586e4e39bfb23e3611a1df0261e8c4db351794b0a7",
     "Howling Moon": "b1e603fe80ec111c72ee49b078cb6c906e1111e7c414e037dd094b7628011d41",
@@ -783,6 +798,7 @@
     "Imperial Recruiter": "f3624c38b84ba95cc801236d4a1485e37e062462cd9be5dafd60c1ea21202a95",
     "Imperial Subduer": "e19bcf937ebaecc3d3d3e01cc953240f71fbfcfe08d2e381ac6f5cfb67066248",
     "Imposing Sovereign": "adcbacd49fd89bb012b74e6f7bfcfd2ebf9a3b832f07eb6bf8f444f032a1932b",
+    "Imposter Mech": "863f6da3b51c086ca2a319c8b688add8d5f3986f3f27c8568a410a72ba85000e",
     "Improvisation Capstone": "ed0c8fbc3615cff301866d51874c3a7c0c12fe681f0fc5ef55ed72b419609c62",
     "Incandescent Soulstoke": "e52de4dab5e0f9d17cfe6e50cf3622b31d97b8f5453d315cf9964e3d2146383b",
     "Increasing Confusion": "5a491e7329778286297a0401ece5ec8c47461ccb414dba2c8e8557c15a2fab84",
@@ -899,6 +915,7 @@
     "Linvala, Keeper of Silence": "fe1b89613557f18fce9d46ea5303500f5732f835a1de7268d7654929195c7c7e",
     "Liquimetal Coating": "7a8c3a4537ab5447c4f8559a82769e71bcdc0ee602b41c0883ce29b1fb786892",
     "Living Death": "9fdd5ecd5f37f4bd7362e93fbe6039b728aff07668f041473a208860ece1a1e5",
+    "Lizard Blades": "22bedade928ba508d77b90bc51f5f667f5318ee4e538163e632d9d1992f43c51",
     "Lockjaw, Slobbering Teleporter": "c6552c5158eb975d6f921d85bb1c65dc4428f800b2d7d96d1cf753bb8060052a",
     "Lofty Denial": "8efa10ebb83e3e944b4112dc241d28a1373bb600bddda95b7214bbebcfaecb74",
     "Loki, Lord of Misrule": "45026316d86b6ed94130808f55e091ebea0633d0d65ba3d704d965e266220e65",
@@ -918,6 +935,7 @@
     "Lure": "bfb7083b10059b53d98e5a1b918c2fdb97732af651fae5a653b419d7c91bd383",
     "Lurking Predators": "c8e0377f7eee329c48107ab2ea4931f08562c81696cbdf6470863fa619c848d1",
     "M.O.D.O.K.": "193e3b8a647d87b25b5c230985a59d89fdb1a91b9eeb6ca85a4155f630828e55",
+    "Machine God's Effigy": "45542bade8d3881a15a54b9814e2693f9d193618cb4c6de1513e02ca57a76b2f",
     "Madame Null, Power Broker": "3fd679e8d950b507d99a4a070fcc8d785e9eaae1ffc54f74694a0460a67e32ed",
     "Maelstrom Nexus": "e99cb6012cff78502a283b4f77600d10542e37a6f9e08927b269c98005c6653c",
     "Maelstrom Pulse": "863e45c5d7554dbfde58b42500053f0f32b003ae7e0371c2f54a5c0d810e8790",
@@ -1019,6 +1037,7 @@
     "Morbid Opportunist": "52b40b5cc1baa57d9e37eb5ab165546a80470be365e384b94bd17e2f88704905",
     "Morcant's Loyalist": "0c848b70751346c7e5f1a366ffdef12be6f44fd3513dd4b99aae6680663ee904",
     "Mordant Dragon": "5f4a39ae0545bf5d50bac488bb58ac3101bb6ac10eeb19f289e2159a39d40552",
+    "Moritte of the Frost": "e5f4fc67e378c4d6bfdd909ed857e1b02e7a9a206a226615628021f8e01370ca",
     "Mortality Spear": "c0920e4fef7145b41a7caacecccf3822f2862bed9c14b4fcd5c2688644e3f369",
     "Mother of Runes": "9a9f376d70f688a3c9319ffc71697a0a397d659b9e681f89327d93112211dbe1",
     "Mox Diamond": "d992ed712f925955e57609fb1112798f56a60155c3020de23df503a080759465",
@@ -1100,6 +1119,8 @@
     "Otherworldly Journey": "36556fb4e104d2a0464de07f35e322f36bc3a6fc7ddf588465ace7eaaee2de7b",
     "Ouroboroid": "91723a2e362c15bf12a37a3b34e156131ed3a6b10a9580b2829759a972b3f1d4",
     "Out of the Tombs": "8d816e435c5897d424a7ac741fafa1b74a906e68f1e06201b0c9a853940fe0ff",
+    "Overlord of the Floodpits": "bf25af29e09ee2c612efbe664082ab046f3317c7bcc80e5bad664cce3d1b188e",
+    "Overlord of the Mistmoors": "f70674cb7df3a8af68296d9199f3d1fe0ad19003bffcb6b42bd3bcf7ae866c33",
     "Overprotect": "b817d95daccb9a0d8b4cf6b95dc8cd2e54654febe9488bc5141ac84285158858",
     "Oversold Cemetery": "6eb1e8822d09f254adfc34ccc8c94d4c2a569047ba26ac1d3994a2be849de0a6",
     "Overwhelming Forces": "aa00955b9d25097e3d73c25c888e509ec901f8c31f67b38666f520a24100a035",
@@ -1171,9 +1192,11 @@
     "Predator Ooze": "f146cd11a02d86cf15511c75b6f7665d89ba2630b0674578bf293380715c4eb3",
     "Preston, the Vanisher": "0ab5519016d526565eab23ab8a8c9f7a2ff014428b1b309343154bd3f3f6bf9d",
     "Price of Glory": "759b9de8428d87d764153806523440a44f5d0395705ff62a58d61570e562d368",
+    "Pride Sovereign": "1449172f8ac65f3a2804ff5e3a857ce202e7fc4617390bfe4d480f26912d7c21",
     "Priest of the Crossing": "b98cba346853ca24902a057a0ce6243ab5324d4013aff04b15291b01bc76dc45",
     "Primeval Protector": "651be5738f3a1d4a8a7204725ccf709068510eb003e892ee77b186c075cc41fa",
     "Procrastinate": "95284b1e02e36cdd6f96556b1b2ab69ced1033e1fb82915ac66075c7e85abe0a",
+    "Prodigy's Prototype": "633624b4748a5d006b40d9e2fdd96e2441cb915988bae0a2f05f7318b501fecc",
     "Profane Memento": "77464a803e11817235f626cb0723afbaddc291643d06d190a46f2c87b9e29cf3",
     "Professional Face-Breaker": "7ff1be0d60a259e5c662c128d0e177fda06a929189549c760de547ff27ae3658",
     "Proft's Eidetic Memory": "913b037184d06d9508d208891520e2cd2dbbe03989d771273075ebc7ae57ad15",
@@ -1192,6 +1215,7 @@
     "Quickling": "67c26ebe1a01baa1ac5a63c574702f3ffb59e76b4e9e505d2f688460b3bff39a",
     "Quintorius, Field Historian": "0ee69cc4ac5155c6265d5cc0b3d98ebf89f177ddbc51232899a5c41f3a618c5d",
     "Quirion Beastcaller": "4868db76ce95cd84289c310c5d04e319f629c4b3c13c25399118f96df438f1fa",
+    "Rabbit Battery": "ad2c08732ff00e134acb6eff0d345aaa2040e53cac7efaaf2deabee830e0f4b5",
     "Rabble Rousing": "1f38ae0c31db3230f52fa616257d866895a1e898fa8d214fdbaa722b674b3872",
     "Rabid Bite": "70193f9d92e000e0013b64336c06c4bf1f2b1616507d1bb329c6987b191e3817",
     "Radagast of Rhosgobel": "56a7d383dc614af2177d149e11436e8e1c7c10fd325e3d7633fc7fbfd6837bfc",
@@ -1223,6 +1247,7 @@
     "Reassembling Skeleton": "edd9602c1ce6d7ea533de8c08c9feb60f99b43a607d2df9e5b674d9946b61630",
     "Rebuff the Wicked": "e071417dfbbacce2cd007719b51c66433b5cb3fbf85cd829a9f3cc366e9a237e",
     "Reckless Impulse": "138889d629b8beaad0055e395741896d1f4a611a7c3774246f6eed8b8fc4b2d3",
+    "Reckoner Bankbuster": "2163df7122848742d8dc4fbe11e6ff6df469bc60c103e309628437110a90b606",
     "Reconnaissance": "25d8ff74e9d08163352b3b30119a64f37f8efa949c5972df50aba63b3e39fc68",
     "Redemption Arc": "c7576127ac9961bc64db1cf2b1cb4072c6d6e9944b6fa4c88f77c01e96d67638",
     "Redemption Choir": "55ea0cec34303c8223897b1fbdbfe9ccff56520e42002ce219c9d2d0d77219a6",
@@ -1288,6 +1313,7 @@
     "Saheeli, Radiant Creator": "5fcdbdb1b0038c993dbfaa0905e47e68330a156d06911f6f550ed0be28799102",
     "Saheeli, Sublime Artificer": "22041222bc7cfde403035d47087197fba7f989d871488b4dcf41108c33aa408b",
     "Sail into the West": "026e83682a1ec7bbf9fd97a7bdeeca88206da7a6d641f92350052bc19f353d7b",
+    "Sakashima the Impostor": "99a13a2c370bf22279235303c0264f2cbb39baa20206b74b9fff7dcea90805c5",
     "Saltcrusted Steppe": "d6d507221a3ff2fbc4a9cd04925d7f86f319fba5e866f1c02835ee04cae27d7e",
     "Samut, Vizier of Naktamun": "f2b301b7609b9221ada9eda92edea8889b2904fc9a80889ae1ebb05260781183",
     "Samwise Gamgee": "ae955bae2d7609e83234fed8e74f624e674c8784f6f012e94a86d5f1dfbb51e1",
@@ -1364,6 +1390,7 @@
     "Shifting Sliver": "895a2798289adc25e704e8e2988832695e5ed40469c1e788943eb0cf27954fb1",
     "Shifting Woodland": "5f4a06bc5a22390978633b9f14852dce53c5041caf652df8961358c19e777fe5",
     "Shizo, Death's Storehouse": "a6f8768e853f777cf675bfb89242acc8423dd0c15b3433ed8e9abf17c8793acb",
+    "Shorikai, Genesis Engine": "26f101a3d513d7e90c4b15f5b79d5700075fd976691cd88191d3138230acb6ed",
     "Show and Tell": "d4019c18487a2c7716dbc2eec086f123f1b91bed74f1066230705f66b5636f60",
     "Shuri, Wakandan Inventor": "a245970d50597f05578458f2052bdeb9c281e5a39b84ab628f04319fb23564c0",
     "Sigarda, Host of Herons": "db45f8bca2c6583bcbccad9b40cdfe7c8662c721997343b413f0ca7f0e1a8d13",
@@ -1392,6 +1419,7 @@
     "Slagstone Refinery": "436f3c49f5ddad52dda1fed3890ebe01bfd229f4e756b89028d987768385b99f",
     "Sledge-Class Seedship": "fa527c9c6e0a64daecd125d7206bc26117657dddd3bc3ed62b6091c8bc7e30e7",
     "Slice from the Shadows": "ce2464a3882db8857ed50e61b813990bbfbbc82b0cda664ed31c27f3306b84dc",
+    "Slickshot Show-Off": "bfead198ad5dd8dbe7866615ccdf8de3177d804a74f28f47bbd4dbe95c8767a4",
     "Slitherwisp": "87a3d27320e217b8454fd018d7346f448bd85cd6678e069c525f8caa36e0bb39",
     "Sliver Hive": "c5483126aac0e7b80a9938ced20fc298d4b7ba06186b1d88d6e4079cd9b3c484",
     "Sliver Legion": "62b255e876c00fec805d6e831a38f40b2fcb33ad1cdd75dc22001f6f711d3662",
@@ -1480,6 +1508,7 @@
     "Sunfall": "e11ece9f7c4af7f6aad733309227e600a4649acbe2adbebdcd21cc491909e3e1",
     "Sunforger": "0ae447b31437ff4e3964e1bf8803b551ef7725ee95a31e9d6b168e860bb57b0e",
     "Sunfrill Imitator": "dbd5865e84d9541a22c8699cb247d9530c837c79e61117ad74f04cab733ceb7b",
+    "Superior Spider-Man": "7cf0e75e362b70556190c8ce90fdce679bddb4e14b122927c3f42e04199d002e",
     "Surrounded by Orcs": "e1d2ee6b38fb794044c6cd9de2e391d955b5591460a2c32fb9a3da1962ac60c6",
     "Survival of the Fittest": "8b5faf09cc59b4cf1e4fa24d8910ab627fb23f4664fdffbcbd8a8079bbccacc1",
     "Suspend": "09929ddc35290c95e1e2b5a2aa29ad208b77900e7720d1fd632aa2978a8828a4",
@@ -1640,6 +1669,7 @@
     "Ulvenwald Observer": "3510d38b12bf33a8a7bae9b5fec8f84f8d8e14d3846c20f8876b9b9ec799cd3c",
     "Umbra Mystic": "d0fd40f7b9dcf44f2adaebe94c3a4ee11c241d9eac66eab27ce0b0b3c5e119cc",
     "Unbreakable Formation": "c0032b5882eac2dab751071f0e153e44f6a893f674fca87ab09b69e8ff7ecc22",
+    "Undercover Operative": "247fdb0979e37f9ae9df2511f8297d99eba46f5c122577fdc092a0d9effd327f",
     "Undying Evil": "e85d22daba594e2bf861ff3a8ca6639051e0b13b640feff67a743e46284d1762",
     "Unlicensed Disintegration": "3d5c48085a0bbf07a7c345b4f75b7695e7cd568f6d93dc51354b0e9026a1d0a3",
     "Unquestioned Authority": "5d0e89744f57d1bf4d94be83fcbcb618da89c0cd6c207d13a9fda6543b080e57",
@@ -1659,6 +1689,7 @@
     "Uthros Psionicist": "53ce4897043831e824e5b0746c900f3e85c87a0ae107fb808182e4aeced6874d",
     "Valakut Awakening // Valakut Stoneforge": "2e683a7ba9875b006532bca335c30b7a298b97b5f42738a0c93a6e1149953c7c",
     "Valakut, the Molten Pinnacle": "bbe4c863ebad4e3d48b11d71df32f8008d0e5ac7a339a60f20e0f3046eb90caf",
+    "Valor's Flagship": "5d11767faef7423212ad49a0574235b7727f6f8e38b508b6b8c4a54ef9347969",
     "Vampire Cutthroat": "45aa4c537d62ec06a1aa9d2d68a554c6e8a11c1e2833833979f691e23777770a",
     "Vampire Hexmage": "2180116f1bf4f56057eb80de1c97cf76a2e6cdaad5b3c6155cc2e14be33c87d7",
     "Vandalblast": "939b8ed66d5dbaf542fffb63c75bf1731472c8b7a57754627419c4e7c35b25e9",
@@ -1705,6 +1736,7 @@
     "Wake the Reflections": "69c359857b5d9662aa41e4b792d9b685aff77adb6162c500fa01055aaa4fe97f",
     "Walk with the Ancestors": "8843aa1bf341160f2fb9d039b6fda1e3716fa27337de14e3d35f921ab3ff32e9",
     "Wall of Shards": "d383b0355b524db717ca0e1af2a0cdd19f3c8da9788a1159f4535292882d2a6f",
+    "Wall of Stolen Identity": "3cdd2c44ccef387755814ce5fc0e2775435f1098cbf317fc8d5aafe26b89f29b",
     "Wall of Tears": "00f50e798f0e2fb5bc6f144abb87651c501e511007b14a3c2c99ad434e1aa9cd",
     "Wand of the Worldsoul": "3da52f0e320b38616471c652374ecc0a38f59f18a6188177458b14c06a537ef9",
     "Wandering Archaic // Explore the Vastlands": "c94c5d90da630eecadefc1d848d8d6b5ff17143dcc0cc52e96628bf3172ab308",
@@ -6215,6 +6247,39 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "1449172f8ac65f3a2804ff5e3a857ce202e7fc4617390bfe4d480f26912d7c21": {
+      "oracleId": "a131c32d-2b4f-4ee4-aab2-ab05ab010978",
+      "scryfallId": "dd3d32b7-672f-4ceb-a1c9-17daefd2cb0c",
+      "name": "Pride Sovereign",
+      "manaCost": "{2}{G}",
+      "cmc": 3,
+      "colors": [
+        "G"
+      ],
+      "colorIdentity": [
+        "G",
+        "W"
+      ],
+      "typeLine": "Creature — Cat",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Cat"
+      ],
+      "oracleText": "This creature gets +1/+1 for each other Cat you control.\n{W}, {T}, Exert this creature: Create two 1/1 white Cat creature tokens with lifelink. (An exerted creature won't untap during your next untap step.)",
+      "power": "2",
+      "toughness": "2",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Exert"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "146d72b8e678921fad84434578e02fd647a18c6cf2733a55c2df2d45080cf066": {
       "oracleId": "994e27e1-0bff-47c9-a1e6-b9e3ae4ffb1e",
       "scryfallId": "b035c718-ac11-4c97-a9bb-0cd88dc71904",
@@ -6602,6 +6667,40 @@
       "defense": null,
       "keywords": [
         "Modular"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "15dd6a2e7fb78e5b40504e300d66e389fcf25e6373d316fdde40e1ed6aa771d5": {
+      "oracleId": "2317a33f-665e-4cbc-bb5c-16b912ac2eef",
+      "scryfallId": "90dad070-e41d-419b-ae27-ace82b9ab2c5",
+      "name": "Angel of Condemnation",
+      "manaCost": "{2}{W}{W}",
+      "cmc": 4,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Creature — Angel",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Angel"
+      ],
+      "oracleText": "Flying, vigilance\n{2}{W}, {T}: Exile another target creature. Return that card to the battlefield under its owner's control at the beginning of the next end step.\n{2}{W}, {T}, Exert this creature: Exile another target creature until this creature leaves the battlefield. (An exerted creature won't untap during your next untap step.)",
+      "power": "3",
+      "toughness": "3",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flying",
+        "Vigilance",
+        "Exert"
       ],
       "layout": "normal",
       "commanderLegality": "legal",
@@ -7227,6 +7326,38 @@
         "loyalty": null,
         "defense": null
       }
+    },
+    "189bd8e766e4299c56d51cb14a4663e22e1b7cddc7ee222879c18d910010b396": {
+      "oracleId": "8576201b-186d-4e28-97d4-deb344f14436",
+      "scryfallId": "5a70e8fa-b71d-441e-b049-dacb09a9a7af",
+      "name": "Hotshot Mechanic",
+      "manaCost": "{W}",
+      "cmc": 1,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Artifact Creature — Fox Pilot",
+      "supertypes": [],
+      "types": [
+        "Artifact",
+        "Creature"
+      ],
+      "subtypes": [
+        "Fox",
+        "Pilot"
+      ],
+      "oracleText": "This creature crews Vehicles as though its power were 2 greater.",
+      "power": "2",
+      "toughness": "1",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
     },
     "193e3b8a647d87b25b5c230985a59d89fdb1a91b9eeb6ca85a4155f630828e55": {
       "oracleId": "fe7cc414-42d0-4dad-8516-7a0be0860a67",
@@ -8846,6 +8977,35 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "2163df7122848742d8dc4fbe11e6ff6df469bc60c103e309628437110a90b606": {
+      "oracleId": "b6be94dc-7162-4887-b959-3bda709724eb",
+      "scryfallId": "279acd17-6c17-427b-a69d-fc02442ff4a3",
+      "name": "Reckoner Bankbuster",
+      "manaCost": "{2}",
+      "cmc": 2,
+      "colors": [],
+      "colorIdentity": [],
+      "typeLine": "Artifact — Vehicle",
+      "supertypes": [],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Vehicle"
+      ],
+      "oracleText": "This Vehicle enters with three charge counters on it.\n{2}, {T}, Remove a charge counter from this Vehicle: Draw a card. Then if there are no charge counters on this Vehicle, create a Treasure token and a 1/1 colorless Pilot creature token with \"This token crews Vehicles as though its power were 2 greater.\"\nCrew 3",
+      "power": "4",
+      "toughness": "4",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Treasure",
+        "Crew"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "2180116f1bf4f56057eb80de1c97cf76a2e6cdaad5b3c6155cc2e14be33c87d7": {
       "oracleId": "fcb2a95b-cef0-4b29-8b2b-538f380aff2b",
       "scryfallId": "97ec2e55-fa60-4ee1-b9c0-e6b84939697b",
@@ -9128,6 +9288,41 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "22bedade928ba508d77b90bc51f5f667f5318ee4e538163e632d9d1992f43c51": {
+      "oracleId": "f6314e50-a610-4fff-8f60-803d23460ff0",
+      "scryfallId": "a747e6cf-c687-4c4f-8e07-d51165d6cb62",
+      "name": "Lizard Blades",
+      "manaCost": "{1}{R}",
+      "cmc": 2,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Artifact Creature — Equipment Lizard",
+      "supertypes": [],
+      "types": [
+        "Artifact",
+        "Creature"
+      ],
+      "subtypes": [
+        "Equipment",
+        "Lizard"
+      ],
+      "oracleText": "Double strike\nEquipped creature has double strike.\nReconfigure {2} ({2}: Attach to target creature you control; or unattach from a creature. Reconfigure only as a sorcery. While attached, this isn't a creature.)",
+      "power": "1",
+      "toughness": "1",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Double strike",
+        "Reconfigure"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "22f0cda446afa15f7a11bf5f911ad32c3d310fb4b6e441fecf58d48b725420ab": {
       "oracleId": "c387f46f-ad91-4964-8dc6-acefe537fe3c",
       "scryfallId": "2dc0bafd-debc-4b62-9fe0-56b4aad02484",
@@ -9383,6 +9578,37 @@
       "oracleText": "Counter target spell. You get an amount of {E} (energy counters) equal to its mana value.",
       "power": null,
       "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "247fdb0979e37f9ae9df2511f8297d99eba46f5c122577fdc092a0d9effd327f": {
+      "oracleId": "0bd57503-b544-45f8-bcd2-f5b2170010f6",
+      "scryfallId": "4ecec953-ab86-409b-b618-04bb07ff3eac",
+      "name": "Undercover Operative",
+      "manaCost": "{2}{U}{U}",
+      "cmc": 4,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Creature — Shapeshifter Rogue",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Shapeshifter",
+        "Rogue"
+      ],
+      "oracleText": "You may have this creature enter as a copy of any creature on the battlefield, except it enters with a shield counter on it if you control that creature. (If it would be dealt damage or destroyed, remove a shield counter from it instead.)",
+      "power": "0",
+      "toughness": "0",
       "loyalty": null,
       "defense": null,
       "keywords": [],
@@ -9985,6 +10211,42 @@
       "keywords": [
         "Flash",
         "Defender"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "26f101a3d513d7e90c4b15f5b79d5700075fd976691cd88191d3138230acb6ed": {
+      "oracleId": "e2962883-6daf-4a84-af73-917afc73092c",
+      "scryfallId": "969ac7dd-f3aa-4888-9ff0-d16a31b5e7a9",
+      "name": "Shorikai, Genesis Engine",
+      "manaCost": "{2}{W}{U}",
+      "cmc": 4,
+      "colors": [
+        "U",
+        "W"
+      ],
+      "colorIdentity": [
+        "U",
+        "W"
+      ],
+      "typeLine": "Legendary Artifact — Vehicle",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Vehicle"
+      ],
+      "oracleText": "{1}, {T}: Draw two cards, then discard a card. Create a 1/1 colorless Pilot creature token with \"This token crews Vehicles as though its power were 2 greater.\"\nCrew 8 (Tap any number of creatures you control with total power 8 or more: This Vehicle becomes an artifact creature until end of turn.)",
+      "power": "8",
+      "toughness": "8",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Crew"
       ],
       "layout": "normal",
       "commanderLegality": "legal",
@@ -14601,6 +14863,37 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "3cdd2c44ccef387755814ce5fc0e2775435f1098cbf317fc8d5aafe26b89f29b": {
+      "oracleId": "92c58354-e106-402f-8348-6c7cdb67c6df",
+      "scryfallId": "359cc32c-ba90-43e0-b584-09efd321a672",
+      "name": "Wall of Stolen Identity",
+      "manaCost": "{3}{U}",
+      "cmc": 4,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Creature — Shapeshifter Wall",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Shapeshifter",
+        "Wall"
+      ],
+      "oracleText": "You may have this creature enter as a copy of any creature on the battlefield, except it's a Wall in addition to its other types and has defender. When you do, tap the copied creature and it doesn't untap during its controller's untap step for as long as you control this creature.",
+      "power": "0",
+      "toughness": "0",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "3ce31ea519774646789dc1b1d4327135f344b35248ec34024a4c7d3c594f1d6d": {
       "oracleId": "b01d61cc-9844-4191-86a0-f2db6d42d6e5",
       "scryfallId": "84056124-1a6f-4274-bee2-74cf0debddb5",
@@ -16664,6 +16957,32 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "45542bade8d3881a15a54b9814e2693f9d193618cb4c6de1513e02ca57a76b2f": {
+      "oracleId": "64ebdd6f-acde-4aab-a86b-2798bad5f70c",
+      "scryfallId": "637f69c2-ba24-42d1-9345-8ebdb04b6904",
+      "name": "Machine God's Effigy",
+      "manaCost": "{4}",
+      "cmc": 4,
+      "colors": [],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Artifact",
+      "supertypes": [],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [],
+      "oracleText": "You may have this artifact enter as a copy of any creature on the battlefield, except it's an artifact and it has \"{T}: Add {U}.\" (It's not a creature.)\n{T}: Add {U}.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "457ad00920a376b792eba29b002a43e219073030f9b32f34e160565dd346ef88": {
       "oracleId": "e8d0accc-b320-4c07-8a71-a09db860351e",
       "scryfallId": "62b3f560-262b-4bc3-9aef-535fd7082c28",
@@ -17312,6 +17631,39 @@
       "loyalty": null,
       "defense": null,
       "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "489d0201dbae0bd37d25fa2dcf1a9acabd58303298dfec9f77cf4165625f7bf2": {
+      "oracleId": "a861ee41-a2c6-4530-9974-82f55ce712b1",
+      "scryfallId": "5b491d11-d00a-4541-8389-2785a455eeee",
+      "name": "Demonic Ruckus",
+      "manaCost": "{1}{R}",
+      "cmc": 2,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Enchantment — Aura",
+      "supertypes": [],
+      "types": [
+        "Enchantment"
+      ],
+      "subtypes": [
+        "Aura"
+      ],
+      "oracleText": "Enchant creature\nEnchanted creature gets +1/+1 and has menace and trample.\nWhen this Aura is put into a graveyard from the battlefield, draw a card.\nPlot {R} (You may pay {R} and exile this card from your hand. Cast it as a sorcery on a later turn without paying its mana cost. Plot only as a sorcery.)",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Plot",
+        "Enchant"
+      ],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -19820,6 +20172,36 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "56190b159642efd4b8693c139bb119b68388506ffddd52e8045c5cd8b83d491e": {
+      "oracleId": "68ac061a-e4a3-46df-9169-62f6a8481584",
+      "scryfallId": "5ea15262-c00f-4865-bb6a-37ccb2ef62bd",
+      "name": "Generator Servant",
+      "manaCost": "{1}{R}",
+      "cmc": 2,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Creature — Elemental",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Elemental"
+      ],
+      "oracleText": "{T}, Sacrifice this creature: Add {C}{C}. If any of that mana is spent on a creature spell, it gains haste until end of turn. (That creature can attack and {T} as soon as it comes under your control.)",
+      "power": "2",
+      "toughness": "1",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "56224c3eee30826e556aaeb9460b34744364028fc31f33642a2e638182b084c2": {
       "oracleId": "d3f7095a-b287-4858-9d08-242cf18e87cb",
       "scryfallId": "2cde79eb-91c3-4a42-a2d3-e733e3b56846",
@@ -21301,6 +21683,44 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "5d11767faef7423212ad49a0574235b7727f6f8e38b508b6b8c4a54ef9347969": {
+      "oracleId": "a3023de2-61e7-4f46-aa4a-09d08ee7d939",
+      "scryfallId": "8af1dddf-6c95-448b-acc8-df5a99202e9a",
+      "name": "Valor's Flagship",
+      "manaCost": "{4}{W}{W}{W}",
+      "cmc": 7,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Legendary Artifact — Vehicle",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Vehicle"
+      ],
+      "oracleText": "Flying, first strike, lifelink\nCrew 3\nCycling {X}{2}{W} ({X}{2}{W}, Discard this card: Draw a card.)\nWhen you cycle this card, create X 1/1 colorless Pilot creature tokens with \"This token saddles Mounts and crews Vehicles as though its power were 2 greater.\"",
+      "power": "7",
+      "toughness": "7",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flying",
+        "Lifelink",
+        "First strike",
+        "Crew",
+        "Cycling"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "5d53d2b4ca5672a92adcdd13910143ee6e01eb4244c4dc0316dada113c20fa91": {
       "oracleId": "12a6cad9-eb42-43bd-9e68-aaf862cd83db",
       "scryfallId": "b9c11061-bb34-4904-b9f1-ea106b517bbe",
@@ -21956,6 +22376,36 @@
       "oracleText": "Target creature gets +1/+3 and gains flying until end of turn. Untap it.",
       "power": null,
       "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "5fde9f9b10d2e78ed2374ed59bbec644f1504ec998df43ca648831f5902bca92": {
+      "oracleId": "b42bdf54-9055-405c-87e6-0912dbe2bd68",
+      "scryfallId": "fc71d8ca-c613-4534-bc9d-bc1e13202a2c",
+      "name": "Giant Ox",
+      "manaCost": "{1}{W}",
+      "cmc": 2,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Creature — Ox",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Ox"
+      ],
+      "oracleText": "This creature crews Vehicles using its toughness rather than its power.",
+      "power": "0",
+      "toughness": "6",
       "loyalty": null,
       "defense": null,
       "keywords": [],
@@ -22924,6 +23374,40 @@
       "loyalty": null,
       "defense": null,
       "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "633624b4748a5d006b40d9e2fdd96e2441cb915988bae0a2f05f7318b501fecc": {
+      "oracleId": "405a54b3-fb9f-4503-a4fc-3ba6a5e58205",
+      "scryfallId": "be046e0a-6509-450b-b34f-29d5a5e3472e",
+      "name": "Prodigy's Prototype",
+      "manaCost": "{1}{W}{U}",
+      "cmc": 3,
+      "colors": [
+        "U",
+        "W"
+      ],
+      "colorIdentity": [
+        "U",
+        "W"
+      ],
+      "typeLine": "Artifact — Vehicle",
+      "supertypes": [],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Vehicle"
+      ],
+      "oracleText": "Whenever one or more Vehicles you control attack, create a 1/1 colorless Pilot creature token with \"This token crews Vehicles as though its power were 2 greater.\"\nCrew 2 (Tap any number of creatures you control with total power 2 or more: This Vehicle becomes an artifact creature until end of turn.)",
+      "power": "3",
+      "toughness": "4",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Crew"
+      ],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -25495,6 +25979,37 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "71f12ac6adc0c20a83abfdedb5a9912c8fcaa5e6c14ef577958c5f8cc905b8a1": {
+      "oracleId": "1869eb1e-7786-4fea-8a92-2bd839de47df",
+      "scryfallId": "512e9bd2-77b9-4c1c-8d30-e6249dbd930e",
+      "name": "Flesh Duplicate",
+      "manaCost": "{U}{U}",
+      "cmc": 2,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Creature — Shapeshifter Rebel",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Shapeshifter",
+        "Rebel"
+      ],
+      "oracleText": "You may have this creature enter as a copy of any creature on the battlefield, except it has vanishing 3 if that creature doesn't have vanishing. (A permanent with vanishing 3 enters with three time counters on it. At the beginning of your upkeep, remove a time counter from it. When the last is removed, sacrifice it.)",
+      "power": "0",
+      "toughness": "0",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "721dbf7cde3634c197fc3353c980ae9b0bd5ba0bfc635d24518ed6b90d2fb4f4": {
       "oracleId": "288da486-393c-4995-ad02-c5093a71970d",
       "scryfallId": "804589b7-3ef9-473d-97cc-c61a2d41f70d",
@@ -27205,6 +27720,34 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "790500bd3ff03103fb82f1f4e1ab0de7be12274490680a3cc76d5dd4f2ae8a57": {
+      "oracleId": "7f5f10ee-6428-4053-8824-3bc70420ec2c",
+      "scryfallId": "8920e7e4-d89e-4ff9-8922-27fdc2f8ed6e",
+      "name": "Estrid's Invocation",
+      "manaCost": "{2}{U}",
+      "cmc": 3,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Enchantment",
+      "supertypes": [],
+      "types": [
+        "Enchantment"
+      ],
+      "subtypes": [],
+      "oracleText": "You may have this enchantment enter as a copy of an enchantment you control, except it has \"At the beginning of your upkeep, you may exile this enchantment. If you do, return it to the battlefield under its owner's control.\"",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "792b86d26e4d318d7e33d3b939958d1623c525a6f1210fc96820e50306572e8e": {
       "oracleId": "dbdd0963-b395-4cb8-ad9a-ed85a3e9f2e5",
       "scryfallId": "9f7a6dfb-a8f8-4899-b2db-c48d542dfd55",
@@ -28027,6 +28570,44 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "7cf0e75e362b70556190c8ce90fdce679bddb4e14b122927c3f42e04199d002e": {
+      "oracleId": "636cc915-9d1b-4ffe-9e74-795b78663911",
+      "scryfallId": "ad4adc3e-ec41-4406-8ff2-59ba8067cf4e",
+      "name": "Superior Spider-Man",
+      "manaCost": "{2}{U}{B}",
+      "cmc": 4,
+      "colors": [
+        "B",
+        "U"
+      ],
+      "colorIdentity": [
+        "B",
+        "U"
+      ],
+      "typeLine": "Legendary Creature — Spider Human Hero",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Spider",
+        "Human",
+        "Hero"
+      ],
+      "oracleText": "Mind Swap — You may have Superior Spider-Man enter as a copy of any creature card in a graveyard, except his name is Superior Spider-Man and he's a 4/4 Spider Human Hero in addition to his other types. When you do, exile that card.",
+      "power": "4",
+      "toughness": "4",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Mind Swap"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "7d49b4a305963db938ffbbf0229a4528ca68bf8a22a1ebe6dacde8b1b61c9d3c": {
       "oracleId": "ab0aea13-1dbc-424a-ab7e-cdb303036a56",
       "scryfallId": "09c8cf4b-8e65-4a1c-b458-28b5ab56b390",
@@ -28820,6 +29401,34 @@
       "loyalty": null,
       "defense": null,
       "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "8043c413fe1a082b781d386df8e70c4f5b4150385ad61e4f2bba4a8c1b38bbd2": {
+      "oracleId": "63dfe794-5f56-41ec-9883-5523b41cc3e0",
+      "scryfallId": "dd148edc-9e43-41aa-bb50-f912115d3e72",
+      "name": "Arena of Glory",
+      "manaCost": null,
+      "cmc": 0,
+      "colors": [],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Land",
+      "supertypes": [],
+      "types": [
+        "Land"
+      ],
+      "subtypes": [],
+      "oracleText": "This land enters tapped unless you control a Mountain.\n{T}: Add {R}.\n{R}, {T}, Exert this land: Add {R}{R}. If any of that mana is spent on a creature spell, it gains haste until end of turn. (An exerted permanent won't untap during your next untap step.)",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Exert"
+      ],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -30259,6 +30868,38 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "863f6da3b51c086ca2a319c8b688add8d5f3986f3f27c8568a410a72ba85000e": {
+      "oracleId": "f434e266-d9d6-4058-96ff-a1bd4029d8dc",
+      "scryfallId": "59b7450c-3163-4f12-9af1-2e998a6c36cf",
+      "name": "Imposter Mech",
+      "manaCost": "{1}{U}",
+      "cmc": 2,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Artifact — Vehicle",
+      "supertypes": [],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Vehicle"
+      ],
+      "oracleText": "You may have this Vehicle enter as a copy of a creature an opponent controls, except it's a Vehicle artifact with crew 3 and it loses all other card types.\nCrew 3",
+      "power": "3",
+      "toughness": "1",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Crew"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "8648fe2a34f3c095f7a8a8697b2d9aa7992a8fbcba2e70c9a491d0829276ef7e": {
       "oracleId": "5f4138e9-5471-467f-a15e-89e9e7929f0c",
       "scryfallId": "88244522-1cf3-40a6-9ff7-bb78f2151b60",
@@ -30616,6 +31257,39 @@
       "loyalty": null,
       "defense": null,
       "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "883fd10990ca4bca039e7ef6a1d05ccc389d42442f65b6efad9c74a6f6d9cd54": {
+      "oracleId": "e12da2a1-e390-4487-b154-69e439cb7b05",
+      "scryfallId": "343d01cf-9806-4c2d-a993-ddc9ed248d7f",
+      "name": "Activated Sleeper",
+      "manaCost": "{2}{B}",
+      "cmc": 3,
+      "colors": [
+        "B"
+      ],
+      "colorIdentity": [
+        "B"
+      ],
+      "typeLine": "Creature — Phyrexian Shapeshifter",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Phyrexian",
+        "Shapeshifter"
+      ],
+      "oracleText": "Flash\nYou may have this creature enter as a copy of any creature card in a graveyard that was put there from the battlefield this turn, except it's a Phyrexian in addition to its other types.",
+      "power": "0",
+      "toughness": "0",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flash"
+      ],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -32817,6 +33491,40 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "92b2cf8436e54d0b392aeac9f6f25c8d50ad54ef2f6383362c33aa7e2426eb35": {
+      "oracleId": "b75c3902-633e-4d24-acde-d7a9cc8f466e",
+      "scryfallId": "06f90d62-6d21-47b1-a427-eb25a42f4dcb",
+      "name": "Glorybringer",
+      "manaCost": "{3}{R}{R}",
+      "cmc": 5,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Creature — Dragon",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Dragon"
+      ],
+      "oracleText": "Flying, haste\nYou may exert this creature as it attacks. When you do, it deals 4 damage to target non-Dragon creature an opponent controls. (An exerted creature won't untap during your next untap step.)",
+      "power": "4",
+      "toughness": "4",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flying",
+        "Haste",
+        "Exert"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "9311cca5852592d504fa83b65cee27438a1e39d18243c83376effefe7aa1f101": {
       "oracleId": "a8966245-501c-47e4-8ce0-849dcb532eb2",
       "scryfallId": "082f4abc-c09f-42cf-977f-060875dfd411",
@@ -34051,6 +34759,39 @@
       "oracleText": "{W}, Sacrifice this enchantment: Exile target creature that's attacking you or a planeswalker you control.",
       "power": null,
       "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "99a13a2c370bf22279235303c0264f2cbb39baa20206b74b9fff7dcea90805c5": {
+      "oracleId": "a7243d25-22a2-4df5-adaf-1f40f5330ec1",
+      "scryfallId": "61dc2f54-3637-4caa-9741-36ff14dc5527",
+      "name": "Sakashima the Impostor",
+      "manaCost": "{2}{U}{U}",
+      "cmc": 4,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Legendary Creature — Human Rogue",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Rogue"
+      ],
+      "oracleText": "You may have Sakashima the Impostor enter as a copy of any creature on the battlefield, except its name is Sakashima the Impostor, it's legendary in addition to its other types, and it has \"{2}{U}{U}: Return Sakashima the Impostor to its owner's hand at the beginning of the next end step.\"",
+      "power": "3",
+      "toughness": "1",
       "loyalty": null,
       "defense": null,
       "keywords": [],
@@ -38525,6 +39266,41 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "ad2c08732ff00e134acb6eff0d345aaa2040e53cac7efaaf2deabee830e0f4b5": {
+      "oracleId": "c739e180-2f14-41ed-8e7e-50b7df985f35",
+      "scryfallId": "5d33a5b7-797b-4079-8d62-edd124c0fb5a",
+      "name": "Rabbit Battery",
+      "manaCost": "{R}",
+      "cmc": 1,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Artifact Creature — Equipment Rabbit",
+      "supertypes": [],
+      "types": [
+        "Artifact",
+        "Creature"
+      ],
+      "subtypes": [
+        "Equipment",
+        "Rabbit"
+      ],
+      "oracleText": "Haste\nEquipped creature gets +1/+1 and has haste.\nReconfigure {R} ({R}: Attach to target creature you control; or unattach from a creature. Reconfigure only as a sorcery. While attached, this isn't a creature.)",
+      "power": "1",
+      "toughness": "1",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Haste",
+        "Reconfigure"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "ad36b5b3520fdbcece214bf09ffe5c416003629aae1b647bc023a8ffb639eff2": {
       "oracleId": "bd513d9d-5aa2-4860-bd86-8b5d9430f133",
       "scryfallId": "98b2d5b5-f85b-4c42-a0f5-a76f6af304ba",
@@ -41153,6 +41929,43 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "b792d490c14e71491aeb2a58416dfe545860403af5fc4b7cf9af315b64f46afb": {
+      "oracleId": "4240dab9-ace7-490d-97c3-489a9fd52038",
+      "scryfallId": "18a5e38a-6c8c-427f-9143-59212e711f1c",
+      "name": "Callidus Assassin",
+      "manaCost": "{4}{U}{B}",
+      "cmc": 6,
+      "colors": [
+        "B",
+        "U"
+      ],
+      "colorIdentity": [
+        "B",
+        "U"
+      ],
+      "typeLine": "Creature — Human Shapeshifter Assassin",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Shapeshifter",
+        "Assassin"
+      ],
+      "oracleText": "Flash\nPolymorphine — You may have this creature enter tapped as a copy of any creature on the battlefield, except it has \"When this creature enters, destroy up to one other target creature with the same name as this creature.\"",
+      "power": "3",
+      "toughness": "3",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Polymorphine",
+        "Flash"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "b79db6c984d0f95c15ac24a169e1ecd5a99e111e55d268361d76ce30e76bc3d7": {
       "oracleId": "2bd81743-84c8-43ec-86f5-68230036827b",
       "scryfallId": "59bf371a-164c-4db8-9207-197c2e7c3c10",
@@ -42826,6 +43639,67 @@
         "defense": null
       }
     },
+    "bf06526400e40f03e9b42c8a8b5570bf3316d20506091f2c4b91475eb026d0bc": {
+      "oracleId": "28c0fd21-a88a-4a40-853f-2c1810517bc3",
+      "scryfallId": "a73c630c-c98d-4f8a-9e6a-2576d5fec4ee",
+      "name": "Cryptic Trilobite",
+      "manaCost": "{X}{X}",
+      "cmc": 0,
+      "colors": [],
+      "colorIdentity": [],
+      "typeLine": "Creature — Trilobite",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Trilobite"
+      ],
+      "oracleText": "This creature enters with X +1/+1 counters on it.\nRemove a +1/+1 counter from this creature: Add {C}{C}. Spend this mana only to activate abilities.\n{1}, {T}: Put a +1/+1 counter on this creature.",
+      "power": "0",
+      "toughness": "0",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "bf25af29e09ee2c612efbe664082ab046f3317c7bcc80e5bad664cce3d1b188e": {
+      "oracleId": "31196f0b-33ee-4981-ac97-24226e8b405f",
+      "scryfallId": "5fca5de8-9cda-4370-9f72-4462f8cfd696",
+      "name": "Overlord of the Floodpits",
+      "manaCost": "{3}{U}{U}",
+      "cmc": 5,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Enchantment Creature — Avatar Horror",
+      "supertypes": [],
+      "types": [
+        "Enchantment",
+        "Creature"
+      ],
+      "subtypes": [
+        "Avatar",
+        "Horror"
+      ],
+      "oracleText": "Impending 4—{1}{U}{U} (If you cast this spell for its impending cost, it enters with four time counters and isn't a creature until the last is removed. At the beginning of your end step, remove a time counter from it.)\nFlying\nWhenever this permanent enters or attacks, draw two cards, then discard a card.",
+      "power": "5",
+      "toughness": "3",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flying",
+        "Impending"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "bf2b48653701608f7cd081357bccad6a95ae8127597042346b72439a9ca9600a": {
       "oracleId": "70dc830e-d05b-4fc7-88dd-879e140b3fbf",
       "scryfallId": "920bb44e-aa7f-4ee9-ab19-30114f55ec9b",
@@ -42944,6 +43818,41 @@
       "defense": null,
       "keywords": [
         "Enchant"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "bfead198ad5dd8dbe7866615ccdf8de3177d804a74f28f47bbd4dbe95c8767a4": {
+      "oracleId": "74c7a029-59aa-4511-8e4c-f8f167cda4e2",
+      "scryfallId": "7054012b-4f9d-44a0-aaf9-7fd3bddc7b2d",
+      "name": "Slickshot Show-Off",
+      "manaCost": "{1}{R}",
+      "cmc": 2,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Creature — Bird Wizard",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Bird",
+        "Wizard"
+      ],
+      "oracleText": "Flying, haste\nWhenever you cast a noncreature spell, this creature gets +2/+0 until end of turn.\nPlot {1}{R} (You may pay {1}{R} and exile this card from your hand. Cast it as a sorcery on a later turn without paying its mana cost. Plot only as a sorcery.)",
+      "power": "1",
+      "toughness": "2",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flying",
+        "Plot",
+        "Haste"
       ],
       "layout": "normal",
       "commanderLegality": "legal",
@@ -48785,6 +49694,41 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "d9ef75953986823ea624d303d636a855970cd1eb03b4d44f7311c202defbc579": {
+      "oracleId": "65d8b481-ebe9-4029-98a8-dd4693340bff",
+      "scryfallId": "eef16cda-9150-4e7d-8490-d9f287b81b62",
+      "name": "Cloudspire Coordinator",
+      "manaCost": "{R}{W}",
+      "cmc": 2,
+      "colors": [
+        "R",
+        "W"
+      ],
+      "colorIdentity": [
+        "R",
+        "W"
+      ],
+      "typeLine": "Creature — Human Pilot",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Pilot"
+      ],
+      "oracleText": "When this creature enters, scry 2.\n{T}: Create X 1/1 colorless Pilot creature tokens, where X is the number of Mounts and/or Vehicles that entered the battlefield under your control this turn. The tokens have \"This token saddles Mounts and crews Vehicles as though its power were 2 greater.\"",
+      "power": "3",
+      "toughness": "1",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Scry"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "da145238bbeea432e62e31c2c69797a989c5c42eb5b263189b0155e03ae70384": {
       "oracleId": "9df37d14-89fa-4a28-98ee-426062b5740d",
       "scryfallId": "1fdaf6b6-aca7-49e5-a4da-bf8c08b4a055",
@@ -51677,6 +52621,43 @@
       "loyalty": null,
       "defense": null,
       "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "e5f4fc67e378c4d6bfdd909ed857e1b02e7a9a206a226615628021f8e01370ca": {
+      "oracleId": "78699161-fc14-4a44-8a15-0f7c08be0343",
+      "scryfallId": "22fdbe71-abca-4e48-99b2-1cb6b35d930b",
+      "name": "Moritte of the Frost",
+      "manaCost": "{2}{G}{U}{U}",
+      "cmc": 5,
+      "colors": [
+        "G",
+        "U"
+      ],
+      "colorIdentity": [
+        "G",
+        "U"
+      ],
+      "typeLine": "Legendary Snow Creature — Shapeshifter",
+      "supertypes": [
+        "Legendary",
+        "Snow"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Shapeshifter"
+      ],
+      "oracleText": "Changeling (This card is every creature type.)\nYou may have Moritte enter as a copy of a permanent you control, except it's legendary and snow in addition to its other types and, if it's a creature, it enters with two additional +1/+1 counters on it and has changeling.",
+      "power": "0",
+      "toughness": "0",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Changeling"
+      ],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -55535,6 +56516,40 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "f70674cb7df3a8af68296d9199f3d1fe0ad19003bffcb6b42bd3bcf7ae866c33": {
+      "oracleId": "7e64b1dc-a238-4bff-98ff-2bea44340568",
+      "scryfallId": "152d9e61-40f4-489a-b94d-af17a3674441",
+      "name": "Overlord of the Mistmoors",
+      "manaCost": "{5}{W}{W}",
+      "cmc": 7,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Enchantment Creature — Avatar Horror",
+      "supertypes": [],
+      "types": [
+        "Enchantment",
+        "Creature"
+      ],
+      "subtypes": [
+        "Avatar",
+        "Horror"
+      ],
+      "oracleText": "Impending 4—{2}{W}{W} (If you cast this spell for its impending cost, it enters with four time counters and isn't a creature until the last is removed. At the beginning of your end step, remove a time counter from it.)\nWhenever this permanent enters or attacks, create two 2/1 white Insect creature tokens with flying.",
+      "power": "6",
+      "toughness": "6",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Impending"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "f7084e023b7f7911ab1837a2fc4c4de80ba41589685fb61a456bfff6a10beeea": {
       "oracleId": "faa085c3-705f-465d-9290-0e22276ad06d",
       "scryfallId": "d8531643-5657-44b6-89d1-9cdf67ed09c4",
@@ -55652,6 +56667,30 @@
       "keywords": [
         "Enchant"
       ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "f76f9f3f62a8c3e3a6d49ccc584201542b69b970bf3fde382a78e79408a569da": {
+      "oracleId": "dc0a51d4-5b7e-4987-b1fe-349fd118a625",
+      "scryfallId": "4a771010-b397-4849-ac9b-08e4dd5d6a72",
+      "name": "Hall of Echoes",
+      "manaCost": null,
+      "cmc": 0,
+      "colors": [],
+      "colorIdentity": [],
+      "typeLine": "Land",
+      "supertypes": [],
+      "types": [
+        "Land"
+      ],
+      "subtypes": [],
+      "oracleText": "{T}: Add {C}.\n{5}: This land becomes a copy of target creature you control until end of turn. The \"legend rule\" doesn't apply to permanents you control this turn.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -57732,6 +58771,39 @@
       "loyalty": null,
       "defense": null,
       "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "ff30d7e754e92bf41cddb67b4bebe20346a4b7309ab56b66dfdad4ae79e8d348": {
+      "oracleId": "5e15ff93-99a0-4000-918e-4bd2c257188d",
+      "scryfallId": "ee9d77bb-ed05-49d9-8ced-d956101d3c65",
+      "name": "Combat Celebrant",
+      "manaCost": "{2}{R}",
+      "cmc": 3,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Creature — Human Warrior",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Warrior"
+      ],
+      "oracleText": "If this creature hasn't been exerted this turn, you may exert it as it attacks. When you do, untap all other creatures you control and after this phase, there is an additional combat phase. (An exerted creature won't untap during your next untap step.)",
+      "power": "4",
+      "toughness": "1",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Exert"
+      ],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
