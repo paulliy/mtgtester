@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "card": "Edgewall Innkeeper",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "edgewall-innkeeper-adventurer",
+      "title": "Edgewall Innkeeper: a creature spell with an Adventure",
+      "clauses": [1],
+      "instructions": ["Cast Foulmire Knight."],
+      "expectedOutcome": "Foulmire Knight has an Adventure, so P1 draws Island.",
+      "seats": {
+        "P1": {
+          "hand": ["Foulmire Knight // Profane Insight"],
+          "battlefield": ["Edgewall Innkeeper", "Swamp"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Foulmire Knight/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

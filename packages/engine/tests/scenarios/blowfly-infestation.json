@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "card": "Blowfly Infestation",
+  "supportCards": [
+    {
+      "name": "Scenario Wither",
+      "typeLine": "Sorcery",
+      "manaCost": "{B}",
+      "oracleText": "Put two -1/-1 counters on target creature."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Elf",
+      "typeLine": "Creature — Elf",
+      "manaCost": "{G}",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "blowfly-infestation-spreads",
+      "title": "Blowfly Infestation: a creature with a -1/-1 counter dies",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Wither on P2's Scenario Bear."],
+      "expectedOutcome": "Scenario Bear dies with -1/-1 counters on it, so a -1/-1 counter goes on Scenario Elf, which dies too.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Wither"],
+          "battlefield": ["Blowfly Infestation", "Swamp"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear", "Scenario Elf"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Wither/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Bear", "Scenario Elf"]
+          }
+        }
+      ]
+    }
+  ]
+}

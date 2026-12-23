@@ -93,6 +93,7 @@ function* untapStep(ctx: GameContext): GameGen<void> {
   for (const player of ctx.state.players) {
     player.landsPlayedThisTurn = 0;
     player.cardsDrawnThisTurn = 0;
+    delete player.manaSpentThisTurn;
     player.cardsDrawnThisDrawStep = 0;
     player.spellsCastThisTurn = 0;
     player.noncreatureSpellsCastThisTurn = 0;
@@ -320,6 +321,10 @@ export function queueStepTriggers(
 ): void {
   assertTriggerEventFamily(when, 'step');
   const apId = ctx.state.currentTurnPlayer;
+  if (when === 'upkeep') {
+    const active = ctx.state.players.find((player) => player.id === apId);
+    if (active !== undefined) active.upkeepsBegun = (active.upkeepsBegun ?? 0) + 1;
+  }
   // One read scope for the scan, which only queues triggers: the board is digested once rather
   // than once per permanent.
   withReadScope(ctx, () => {

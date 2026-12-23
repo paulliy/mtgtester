@@ -18267,7 +18267,7 @@
     "toughness": 3,
     "triggers": [
       {
-        "description": "Whenever one or more other creatures die, draw a card",
+        "description": "Whenever one or more other creatures die, draw a card. This ability triggers only once each turn.",
         "effects": [
           {
             "count": {
@@ -18278,6 +18278,7 @@
           }
         ],
         "kind": "triggered",
+        "optional": false,
         "targets": [],
         "trigger": {
           "aggregate": true,
@@ -18288,11 +18289,11 @@
               "kind": "allOf",
               "of": [
                 {
-                  "kind": "type",
-                  "value": "Creature"
+                  "kind": "other"
                 },
                 {
-                  "kind": "other"
+                  "kind": "type",
+                  "value": "Creature"
                 }
               ]
             }
@@ -31353,7 +31354,7 @@
         }
       },
       {
-        "description": "When this or another creature you control dies with a +1/+1 counter, create a 2/2 white Knight with vigilance",
+        "description": "Whenever this creature or another creature you control dies, if it had a +1/+1 counter on it, create a 2/2 white Knight creature token with vigilance.",
         "effects": [
           {
             "count": {
@@ -31374,7 +31375,7 @@
                 "Knight"
               ],
               "toughness": 2,
-              "typeLine": "Creature — Knight",
+              "typeLine": "Token Creature — Knight",
               "types": [
                 "Creature"
               ]
@@ -31382,6 +31383,7 @@
           }
         ],
         "kind": "triggered",
+        "optional": false,
         "targets": [],
         "trigger": {
           "condition": {
@@ -31394,15 +31396,26 @@
           "subject": {
             "kind": "permanent",
             "selector": {
-              "kind": "allOf",
+              "kind": "anyOf",
               "of": [
                 {
-                  "kind": "type",
-                  "value": "Creature"
+                  "kind": "self"
                 },
                 {
-                  "kind": "controller",
-                  "who": "you"
+                  "kind": "allOf",
+                  "of": [
+                    {
+                      "kind": "other"
+                    },
+                    {
+                      "kind": "controller",
+                      "who": "you"
+                    },
+                    {
+                      "kind": "type",
+                      "value": "Creature"
+                    }
+                  ]
                 }
               ]
             }
@@ -62746,7 +62759,7 @@
     "toughness": 6,
     "triggers": [
       {
-        "description": "If you cast a noncreature spell this turn, discover six",
+        "description": "At the beginning of combat on your turn, if you've cast a noncreature spell this turn, discover 6.",
         "effects": [
           {
             "count": {
@@ -62757,6 +62770,7 @@
           }
         ],
         "kind": "triggered",
+        "optional": false,
         "targets": [],
         "trigger": {
           "condition": {
@@ -77038,7 +77052,7 @@
                 "flying"
               ],
               "legendary": true,
-              "name": "karox bladewing",
+              "name": "Karox Bladewing",
               "power": 4,
               "subtypes": [
                 "Dragon"
@@ -87382,7 +87396,7 @@
     "activatedAbilities": [
       {
         "ability": {
-          "description": "Discard this card and pay {2}{R}: deal three to target creature or planeswalker",
+          "description": "{2}{R}, Discard this card: It deals 3 damage to target creature or planeswalker.",
           "effects": [
             {
               "amount": {
@@ -87476,7 +87490,7 @@
     "toughness": 6,
     "triggers": [
       {
-        "description": "Discover five",
+        "description": "When this creature enters, discover 5.",
         "effects": [
           {
             "count": {
@@ -87487,6 +87501,7 @@
           }
         ],
         "kind": "triggered",
+        "optional": false,
         "targets": [],
         "trigger": {
           "subject": {

@@ -97,7 +97,7 @@
         },
         {
           "player": "P2",
-          "choose": "Don't find a card"
+          "choose": "No search"
         }
       ],
       "expect": [

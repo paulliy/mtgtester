@@ -27,11 +27,13 @@ import {
   SELF,
   YOURS,
   allOf,
+  hasCounter,
   anyOf,
   not,
   ofType,
 } from '../selector';
 import { noteSlotFailure } from './diagnostics';
+import { parseEventHead } from './event-heads';
 
 /**
  * "When ~ enters" / "Whenever a Dragon you control attacks" — one shape covering both, because
@@ -50,7 +52,7 @@ export const STEP_TRIGGER_HEAD_RE =
  * selector.
  */
 export const AGGREGATE_TRIGGER_HEAD_RE =
-  /^whenever (?:(~) and\/or )?one or more (.+?) (attack|enter|deals? combat damage to a player), (.*)$/;
+  /^whenever (?:(~) and\/or )?one or more (.+?) (attack|enter|die|deals? combat damage to a player), (.*)$/;
 
 /**
  * "Whenever you cast a Dragon spell" (CR 603.2) / "Whenever you cast OR COPY an instant or
@@ -116,7 +118,12 @@ export interface ParsedTriggerHead {
  * Null means the head is not one the grammar knows, which leaves the card unmodeled.
  */
 type TargetedBy =
-  'anySpell' | 'anySpellOrAbility' | 'yourSpellOrAbility' | 'yourSpell' | 'opponentSpell';
+  | 'instantOrSorcerySpell'
+  | 'anySpell'
+  | 'anySpellOrAbility'
+  | 'yourSpellOrAbility'
+  | 'yourSpell'
+  | 'opponentSpell';
 
 /**
  * Who and what must target the subject for a "becomes the target of …" head. `undefined` is the
@@ -130,6 +137,8 @@ function becomesTargetedHeadKind(
     if (controller === 'an opponent controls') return undefined;
     return controller === 'you control' ? 'yourSpellOrAbility' : 'anySpellOrAbility';
   }
+  if (what === 'an instant or sorcery spell')
+    return controller === undefined ? 'instantOrSorcerySpell' : null;
   if (controller === undefined) return 'anySpell';
   return controller === 'you control' ? 'yourSpell' : 'opponentSpell';
 }
@@ -162,7 +171,7 @@ function parseTriggerHeadUntraced(firstLine: string, card: OracleCard): ParsedTr
   // spell" (Bonecrusher Giant), "of a spell or ability" (Horobi), "of a spell you control"
   // (Stormchaser Drake), "of a spell an opponent controls" (Reality Smasher).
   const becomesTargetedMatch = firstLine.match(
-    /^(?:when|whenever) (.+?) becomes the target of (a spell or ability|a spell)(?: (you control|an opponent controls))?, (.*)$/,
+    /^(?:when|whenever) (.+?) becomes the target of (a spell or ability|a spell|an instant or sorcery spell)(?: (you control|an opponent controls))?, (.*)$/,
   );
   const becomesTargetedBy: TargetedBy | null | undefined =
     becomesTargetedMatch === null
@@ -206,7 +215,8 @@ function parseTriggerHeadUntraced(firstLine: string, card: OracleCard): ParsedTr
   // "When you cast this spell" (Desolation Twin): its own cast, from the stack.
   const castSelf = firstLine.match(/^when you cast (?:this spell|~), (.*)$/);
   // "Whenever you commit a crime" (CR 700.13).
-  const crime = firstLine.match(/^whenever you commit a crime, (.*)$/);
+  const crime = firstLine.match(/^whenever (you commit|an opponent commits) a crime, (.*)$/);
+  const proliferate = firstLine.match(/^whenever you proliferate, (.*)$/);
   // "Whenever you gain life" (Ajani's Pridemate) / "Whenever an opponent loses life" (Exquisite
   // Blood): one event per life gain or loss, with the amount (CR 119.9, 119.10).
   // "Whenever a source you control deals noncombat damage to an opponent" (Niv-Mizzet,
@@ -222,7 +232,7 @@ function parseTriggerHeadUntraced(firstLine: string, card: OracleCard): ParsedTr
   // aggregate event per batch of cards leaving (CR 603.2c); a card is in its owner's graveyard,
   // so "your" is the card's owner.
   const leaveGraveyard = firstLine.match(
-    /^whenever (one or more|an?) (artifact|creature|land|enchantment) cards? leaves? your graveyard, (.*)$/,
+    /^whenever (one or more|an?) (?:(artifact|creature|land|enchantment) )?cards? leaves? your graveyard( during your turn)?, (.*)$/,
   );
   // "Whenever one or more +1/+1 counters are put on this creature" (Pensive Professor): one
   // event per placement, entering with counters included (CR 122.6).
@@ -240,7 +250,7 @@ function parseTriggerHeadUntraced(firstLine: string, card: OracleCard): ParsedTr
   // "Whenever you put a counter on a creature you control" (Mikey & Leo): any kind, placed by
   // you (CR 122.6a: an entering permanent's counters are put on it by its controller).
   const countersPutByYou = firstLine.match(
-    /^whenever you put (?:a|one or more) counters? on (.+?), (.*)$/,
+    /^whenever you put (?:a|one or more) (?:([+-]\d+\/[+-]\d+|[a-z]+) )?counters? on (.+?), (.*)$/,
   );
   // Heroic (Hero of Iroas, Akroan Crusader): "Whenever you cast a spell that targets this
   // creature" — any of the spell's announced targets is this permanent (CR 115.1, 601.2c).
@@ -256,10 +266,19 @@ function parseTriggerHeadUntraced(firstLine: string, card: OracleCard): ParsedTr
     ];
     body = valiant[1] as string;
   } else if (countersPutByYou !== null) {
-    const selector = parseTriggerSubject(countersPutByYou[1] as string, card);
+    const selector = parseTriggerSubject(countersPutByYou[2] as string, card);
     if (selector === null) return null;
-    heads = [{ when: 'countersPut', subject: { kind: 'permanent', selector }, byYou: true }];
-    body = countersPutByYou[2] as string;
+    // "Whenever you put one or more -1/-1 counters on a creature" (Hapatra) names the kind.
+    const counter = countersPutByYou[1];
+    heads = [
+      {
+        when: 'countersPut',
+        subject: { kind: 'permanent', selector },
+        ...(counter === undefined ? {} : { counter }),
+        byYou: true,
+      },
+    ];
+    body = countersPutByYou[3] as string;
   } else if (countersPutOnOther !== null) {
     const selector = parseTriggerSubject(countersPutOnOther[2] as string, card);
     if (selector === null) return null;
@@ -352,15 +371,20 @@ function parseTriggerHeadUntraced(firstLine: string, card: OracleCard): ParsedTr
         body = body.replace(/\bthat spell's controller\b/g, 'that player');
     }
   } else if (leaveGraveyard !== null) {
-    const type = CARD_TYPE_SINGULARS[leaveGraveyard[2] as string] as string;
+    const type = CARD_TYPE_SINGULARS[leaveGraveyard[2] ?? ''];
+    // "During your turn" (Kishla Skimmer) is part of the event.
+    if (leaveGraveyard[3] !== undefined) eventCondition = { kind: 'yourTurn' };
     heads = [
       {
         when: 'leavesGraveyard',
-        subject: { kind: 'permanent', selector: allOf(ofType(type), YOURS) },
+        subject: {
+          kind: 'permanent',
+          selector: type === undefined ? YOURS : allOf(ofType(type), YOURS),
+        },
         ...(leaveGraveyard[1] === 'one or more' ? { aggregate: true } : {}),
       },
     ];
-    body = leaveGraveyard[3] as string;
+    body = leaveGraveyard[4] as string;
   } else if (graveyardCrossing !== null) {
     heads = [
       {
@@ -497,8 +521,11 @@ function parseTriggerHeadUntraced(firstLine: string, card: OracleCard): ParsedTr
     heads = [{ when: 'castsSpell', caster: 'you', filter: { kind: 'self' } }];
     body = castSelf[1] as string;
   } else if (crime !== null) {
-    heads = [{ when: 'commitsCrime', player: 'you' }];
-    body = crime[1] as string;
+    heads = [{ when: 'commitsCrime', player: crime[1] === 'you commit' ? 'you' : 'opponent' }];
+    body = crime[2] as string;
+  } else if (proliferate !== null) {
+    heads = [{ when: 'proliferates', player: 'you' }];
+    body = proliferate[1] as string;
   } else if (drawCount !== null || draw !== null) {
     const match = drawCount ?? draw;
     if (match === null) return null;
@@ -528,8 +555,13 @@ function parseTriggerHeadUntraced(firstLine: string, card: OracleCard): ParsedTr
   } else if (aggregate !== null) {
     // The subject is plural here ("Dragons you control"), so it reads through `parseSubject`
     // rather than `parseTriggerSubject`.
-    const plural = parseSubject(aggregate[2] as string, card);
-    if (plural === null) return null;
+    // "… with +1/+1 counters on them" (Haliya, Ascendant Cadet).
+    const counters = (aggregate[2] as string).match(
+      /^(.+) with ([+-]\d+\/[+-]\d+) counters on them$/,
+    );
+    const noun = parseSubject((counters?.[1] ?? aggregate[2]) as string, card);
+    if (noun === null) return null;
+    const plural = counters === null ? noun : allOf(noun, hasCounter(counters[2] as string));
     // "Whenever Satoru and/or one or more other nontoken creatures you control enter" — the
     // source itself joins the same aggregate event.
     const selector = aggregate[1] === undefined ? plural : anyOf(SELF, plural);
@@ -540,7 +572,9 @@ function parseTriggerHeadUntraced(firstLine: string, card: OracleCard): ParsedTr
             ? 'attacks'
             : aggregate[3] === 'enter'
               ? 'enters'
-              : 'dealsCombatDamageToPlayer',
+              : aggregate[3] === 'die'
+                ? 'dies'
+                : 'dealsCombatDamageToPlayer',
         subject: { kind: 'permanent', selector },
         // "… deal combat damage to a player" fires once for EACH player dealt damage, "that
         // damage" being the damage to that player — the same grouping as Pia Nalaar's override.
@@ -855,7 +889,7 @@ function parseMoreTriggerHeads(firstLine: string, card: OracleCard): ParsedTrigg
   }
   // "Whenever a creature deals [combat] damage to you" (No Mercy, Teysa).
   const damagesYou = firstLine.match(/^whenever (an? .+?) deals (combat )?damage to you, (.*)$/);
-  if (damagesYou !== null) {
+  if (damagesYou !== null && damagesYou[1] !== 'a permanent') {
     const selector = parseTriggerSubject(damagesYou[1] as string, card);
     if (selector === null) return null;
     return {
@@ -1043,7 +1077,8 @@ function parseMoreTriggerHeads(firstLine: string, card: OracleCard): ParsedTrigg
                 ];
     return { heads, body: compound[3] as string, ...none };
   }
-  return null;
+  const event = parseEventHead(firstLine, card, (line) => parseTriggerHead(line, card));
+  return event === null ? null : { ...none, ...event };
 }
 
 /** `parseTriggerHeadUntraced`, recording a failure for slot diagnostics (ADR 0038 decision 2). */

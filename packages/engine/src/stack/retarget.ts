@@ -2,7 +2,7 @@ import type { ObjectId, PlayerId } from '@mtg/shared';
 import { queueBecomesTargetedTriggers, queueWardTriggers } from '../actions/apply';
 import type { GameGen } from '../decisions';
 import { emit } from '../log/log';
-import { findPermanent, stackSourceTraits } from '../state/queries';
+import { findPermanent, spellDefinitionOf, stackSourceTraits } from '../state/queries';
 import { targetingSourceFields } from '../targets/context';
 import type { EngineStackObject, GameContext } from '../state/types';
 import { targetDomainCandidates, targetIsLegal, withinTotalManaValue } from '../targets/legality';
@@ -12,6 +12,11 @@ import { spellTargetOccurrences } from './target-occurrences';
 /** Whether `entry`'s targets are a spell's (a cast spell or a copy of one) or an ability's. */
 function targetingKindOf(entry: EngineStackObject): 'spell' | 'ability' {
   return entry.kind === 'spell' ? 'spell' : 'ability';
+}
+
+/** The card types of a spell on the stack; none for an ability. */
+function spellTypesOf(ctx: GameContext, entry: EngineStackObject): readonly string[] {
+  return entry.kind === 'spell' ? spellDefinitionOf(ctx, entry).types : [];
 }
 
 /**
@@ -58,7 +63,13 @@ export function* chooseNewStackTargets(
   const changed = after.filter((id, index) => id !== before[index]);
   const announced = newCopy ? after : changed;
   queueWardTriggers(ctx, entry.controllerId, entry.id, announced);
-  queueBecomesTargetedTriggers(ctx, entry.controllerId, announced, targetingKindOf(entry));
+  queueBecomesTargetedTriggers(
+    ctx,
+    entry.controllerId,
+    announced,
+    targetingKindOf(entry),
+    spellTypesOf(ctx, entry),
+  );
   if (changed.length === 0) return;
   emit(
     ctx,
@@ -129,7 +140,13 @@ export function* changeSingleStackTarget(
     delete entry.divisionAmounts[position.id];
   }
   queueWardTriggers(ctx, entry.controllerId, entry.id, [chosen]);
-  queueBecomesTargetedTriggers(ctx, entry.controllerId, [chosen], targetingKindOf(entry));
+  queueBecomesTargetedTriggers(
+    ctx,
+    entry.controllerId,
+    [chosen],
+    targetingKindOf(entry),
+    spellTypesOf(ctx, entry),
+  );
   emit(
     ctx,
     'spellTargetChanged',

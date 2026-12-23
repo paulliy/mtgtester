@@ -4,8 +4,18 @@ import { validateExpression } from './expression-validation';
 import { assertNever } from '../utils/assert-never';
 
 /** The `becomesTargeted` targeting-source restrictions. */
+/** Where a permanent can go as it leaves the battlefield. */
+const LEAVES_TO_ZONES: ReadonlySet<string> = new Set([
+  'graveyard',
+  'exile',
+  'hand',
+  'library',
+  'command',
+]);
+
 const TARGETED_BY_VALUES: ReadonlySet<string> = new Set([
   'anySpell',
+  'instantOrSorcerySpell',
   'yoursFirstTimeEachTurn',
   'anySpellOrAbility',
   'yourSpellOrAbility',
@@ -65,12 +75,17 @@ export function triggerEventFamily(
     case 'drawsCard':
     case 'foretells':
     case 'scries':
+    case 'searchesLibrary':
+    case 'countersSpell':
+    case 'proliferates':
     case 'surveils':
     case 'activatesAbility':
     case 'damagePreventedToPlayer':
     case 'playerDealtDamage':
     case 'commitsCrime':
     case 'playsLand':
+    case 'expends':
+    case 'rollsDice':
     case 'fullyUnlocksRoom':
       return 'player';
     case 'attackDeclared':
@@ -115,12 +130,17 @@ export function triggerProvidesEventPlayer(when: TriggerHead['when']): boolean {
     case 'drawsCard':
     case 'foretells':
     case 'scries':
+    case 'searchesLibrary':
+    case 'countersSpell':
+    case 'proliferates':
     case 'surveils':
     case 'activatesAbility':
     case 'damagePreventedToPlayer':
     case 'playerDealtDamage':
     case 'commitsCrime':
     case 'playsLand':
+    case 'expends':
+    case 'rollsDice':
     case 'fullyUnlocksRoom':
     case 'attackDeclared':
     case 'upkeep':
@@ -175,7 +195,12 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
   const allowed = [
     'when',
     'condition',
-    ...(head['when'] === 'attacks' ? ['eventCondition'] : []),
+    // "During your turn" (Kishla Skimmer) is part of a graveyard event, as an attack's are.
+    ...(head['when'] === 'attacks' ||
+    head['when'] === 'leavesGraveyard' ||
+    head['when'] === 'putIntoGraveyardFromAnywhere'
+      ? ['eventCondition']
+      : []),
     ...(family === 'object'
       ? [
           'subject',
@@ -210,12 +235,16 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
             ? ['player', 'filter', 'cycled']
             : [
                 'player',
-                ...(head['when'] === 'playerDealtDamage' ? ['sourceController', 'noncombat'] : []),
-                ...(head['when'] === 'activatesAbility' ? ['lifePaid'] : []),
+                ...(head['when'] === 'playerDealtDamage'
+                  ? ['sourceController', 'noncombat', 'minAmount']
+                  : []),
+                ...(head['when'] === 'activatesAbility' ? ['lifePaid', 'sourceFilter'] : []),
                 ...(head['when'] === 'losesLife' || head['when'] === 'gainsLife'
                   ? ['firstTimeEachTurn']
                   : []),
                 ...(head['when'] === 'drawsCard' ? ['ordinalThisTurn'] : []),
+                ...(head['when'] === 'playsLand' ? ['filter', 'playedFrom'] : []),
+                ...(head['when'] === 'expends' ? ['threshold'] : []),
                 ...(head['when'] === 'commitsCrime' ? ['oncePerTurn'] : []),
               ]),
   ];
@@ -338,7 +367,7 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
         head['when'] !== 'leavesBattlefield' ||
         !Array.isArray(zones) ||
         zones.length === 0 ||
-        zones.some((zone) => zone !== 'graveyard' && zone !== 'exile')
+        zones.some((zone) => !LEAVES_TO_ZONES.has(String(zone)))
       )
         issues.push({
           path: `${path}.leavesTo`,
@@ -388,13 +417,14 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
     if (
       head['subjectControllerIsEventPlayer'] !== undefined &&
       (head['subjectControllerIsEventPlayer'] !== true ||
-        (head['when'] !== 'dies' && head['when'] !== 'enters') ||
+        !['dies', 'enters', 'dealtDamage'].includes(head['when'] as string) ||
         (head['subject'] as { kind?: string } | undefined)?.kind !== 'permanent' ||
         head['aggregate'] !== undefined)
     )
       issues.push({
         path: `${path}.subjectControllerIsEventPlayer`,
-        message: "the permanent's controller binding requires a per-permanent dies or enters event",
+        message:
+          "the permanent's controller binding requires a per-permanent dies, enters or dealt-damage event",
       });
     if (
       head['counter'] !== undefined &&
@@ -516,29 +546,34 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
       head['when'] === 'gainsLife' ||
       head['when'] === 'losesLife' ||
       head['when'] === 'playerDealtDamage' ||
-      head['when'] === 'playsLand'
+      head['when'] === 'playsLand' ||
+      head['when'] === 'searchesLibrary'
         ? ['you', 'each', 'opponent']
         : head['when'] === 'foretells' ||
             head['when'] === 'scries' ||
+            head['when'] === 'countersSpell' ||
+            head['when'] === 'proliferates' ||
             head['when'] === 'surveils' ||
-            head['when'] === 'activatesAbility' ||
-            head['when'] === 'commitsCrime' ||
+            head['when'] === 'expends' ||
+            head['when'] === 'rollsDice' ||
             head['when'] === 'fullyUnlocksRoom'
           ? ['you']
-          : family === 'step' && !['mainPhase', 'precombatMain'].includes(head['when'] as string)
-            ? [
-                'you',
-                'each',
-                'enchanted',
-                // "At the beginning of each opponent's upkeep / end step / combat".
-                ...(head['when'] === 'upkeep' ? ['enchantedController'] : []),
-                ...(head['when'] === 'upkeep' ||
-                head['when'] === 'endStep' ||
-                head['when'] === 'beginningOfCombat'
-                  ? ['opponent']
-                  : []),
-              ]
-            : ['you', 'each']
+          : head['when'] === 'commitsCrime' || head['when'] === 'activatesAbility'
+            ? ['you', 'opponent']
+            : family === 'step' && !['mainPhase', 'precombatMain'].includes(head['when'] as string)
+              ? [
+                  'you',
+                  'each',
+                  'enchanted',
+                  // "At the beginning of each opponent's upkeep / end step / combat".
+                  ...(head['when'] === 'upkeep' ? ['enchantedController'] : []),
+                  ...(head['when'] === 'upkeep' ||
+                  head['when'] === 'endStep' ||
+                  head['when'] === 'beginningOfCombat'
+                    ? ['opponent']
+                    : []),
+                ]
+              : ['you', 'each']
     ).includes(head['player'] as string)
   )
     issues.push({ path: `${path}.player`, message: 'trigger requires a supported player scope' });

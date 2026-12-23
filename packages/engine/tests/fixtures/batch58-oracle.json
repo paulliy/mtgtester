@@ -1,0 +1,1239 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-13",
+  "cards": [
+    {
+      "sha256": "0332543fdca7dedc9baf0fb3ad19c254d87fb9ffd97e4c24e372b76fa52ee976",
+      "card": {
+        "oracleId": "aa959340-c869-4caa-92c7-572bd8d23eef",
+        "scryfallId": "470ca3f4-29aa-4c4c-8ff2-8cdd70c69943",
+        "name": "Field of the Dead",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "This land enters tapped.\n{T}: Add {C}.\nWhenever this land or another land you control enters, if you control seven or more lands with different names, create a 2/2 black Zombie creature token.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "55ea0cec34303c8223897b1fbdbfe9ccff56520e42002ce219c9d2d0d77219a6",
+      "card": {
+        "oracleId": "90c62b27-027a-44a3-8d21-3c62701b18a8",
+        "scryfallId": "981dcacb-24a3-43bb-bb64-2b227f31dc3e",
+        "name": "Redemption Choir",
+        "manaCost": "{2}{W}{W}",
+        "cmc": 4,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Vampire Cleric",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Vampire",
+          "Cleric"
+        ],
+        "oracleText": "Lifelink\nCoven — Whenever this creature enters or attacks, if you control three or more creatures with different powers, return target permanent card with mana value 3 or less from your graveyard to the battlefield.",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Lifelink",
+          "Coven"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "68d998be53358e8f71ba8ba0b365c92a36ea9ac329ae98494179c7d7370bd603",
+      "card": {
+        "oracleId": "08b13e1f-27ca-40a8-b5ed-88ac933d24bf",
+        "scryfallId": "f6589e02-8c84-4069-88d1-ebcc8520cae1",
+        "name": "Archivist of Oghma",
+        "manaCost": "{1}{W}",
+        "cmc": 2,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Halfling Cleric",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Halfling",
+          "Cleric"
+        ],
+        "oracleText": "Flash\nWhenever an opponent searches their library, you gain 1 life and draw a card.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flash"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "73cb58663a836954c93e8fc3e1987d2bd0d12cb37bff47c49746650774cd9732",
+      "card": {
+        "oracleId": "baf80db7-2ca8-4bfc-b5b6-25ed51878dd7",
+        "scryfallId": "60e16d94-1166-4050-8554-686e153a7f80",
+        "name": "Baral, Chief of Compliance",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Legendary Creature — Human Wizard",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Wizard"
+        ],
+        "oracleText": "Instant and sorcery spells you cast cost {1} less to cast.\nWhenever a spell or ability you control counters a spell, you may draw a card. If you do, discard a card.",
+        "power": "1",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "6eb1e8822d09f254adfc34ccc8c94d4c2a569047ba26ac1d3994a2be849de0a6",
+      "card": {
+        "oracleId": "ed4cd3a1-688b-4c05-948d-39d3336e00c0",
+        "scryfallId": "06b7312a-c775-4fa8-ba62-c84ff38459e8",
+        "name": "Oversold Cemetery",
+        "manaCost": "{1}{B}",
+        "cmc": 2,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "At the beginning of your upkeep, if you have four or more creature cards in your graveyard, you may return target creature card from your graveyard to your hand.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "9c5dcd31ff2355036a548ccf567ca99e0571ffce1d845d218356d0ea9cc159a5",
+      "card": {
+        "oracleId": "b09206a4-8b73-4125-8b79-53f6fd511b16",
+        "scryfallId": "2b14a82c-877a-445f-8910-33aaa6fe3d15",
+        "name": "Wound Reflection",
+        "manaCost": "{5}{B}",
+        "cmc": 6,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "At the beginning of each end step, each opponent loses life equal to the life they lost this turn. (Damage causes loss of life.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "d2556877a63fc56238a2a625822703ac1edf425c230494c48f87754476b8d9a8",
+      "card": {
+        "oracleId": "44581d4f-746b-43b8-a34d-16dc383ab70e",
+        "scryfallId": "9ee837b8-c280-4a5b-acdf-71247ab096f5",
+        "name": "Dragonlord Silumgar",
+        "manaCost": "{4}{U}{B}",
+        "cmc": 6,
+        "colors": [
+          "B",
+          "U"
+        ],
+        "colorIdentity": [
+          "B",
+          "U"
+        ],
+        "typeLine": "Legendary Creature — Elder Dragon",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elder",
+          "Dragon"
+        ],
+        "oracleText": "Flying, deathtouch\nWhen Dragonlord Silumgar enters, gain control of target creature or planeswalker for as long as you control Dragonlord Silumgar.",
+        "power": "3",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Deathtouch",
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ff7184a5458dc2d0cbd7aa4749af270423b3a9ddd8eb17beb24bd9c5218b7835",
+      "card": {
+        "oracleId": "904b2603-00c3-44d2-a43c-c25439dd8038",
+        "scryfallId": "f2b22b32-be24-48e3-aa81-9256190df02c",
+        "name": "Kellogg, Dangerous Mind",
+        "manaCost": "{1}{B}{R}",
+        "cmc": 3,
+        "colors": [
+          "B",
+          "R"
+        ],
+        "colorIdentity": [
+          "B",
+          "R"
+        ],
+        "typeLine": "Legendary Creature — Human Mercenary",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Mercenary"
+        ],
+        "oracleText": "First strike, haste\nWhenever Kellogg attacks, create a Treasure token.\nSacrifice five Treasures: Gain control of target creature for as long as you control Kellogg. Activate only as a sorcery.",
+        "power": "3",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "First strike",
+          "Treasure",
+          "Haste"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "72a9d2fc115d3b4880bf9f671b91c1a2297cc48fd1641308916ed946b41fef7d",
+      "card": {
+        "oracleId": "ed7300f4-831a-4ba4-b5e6-ceba8d079eaa",
+        "scryfallId": "6bf084fe-7762-49c5-974a-cdecc10666b3",
+        "name": "Cosmos Elixir",
+        "manaCost": "{4}",
+        "cmc": 4,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "At the beginning of your end step, draw a card if your life total is greater than your starting life total. Otherwise, you gain 2 life.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "9f5af5c4bb2e110e924df8c4851a479d7000ea15a0da32f21d4be80904cdd40c",
+      "card": {
+        "oracleId": "3969d1d6-0aed-4fa8-aa09-d9be50576fb4",
+        "scryfallId": "1c5974dd-78fc-4bfb-8678-72041c797584",
+        "name": "Geode Rager",
+        "manaCost": "{4}{R}{R}",
+        "cmc": 6,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Elemental",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elemental"
+        ],
+        "oracleText": "First strike\nLandfall — Whenever a land you control enters, goad each creature target player controls. (Until your next turn, those creatures attack each combat if able and attack a player other than you if able.)",
+        "power": "4",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Goad",
+          "First strike",
+          "Landfall"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "6235bb38b7966d296625fff21022e5e160d77b8d70858febb7cdf744447f9c59",
+      "card": {
+        "oracleId": "3859873f-2a0f-463b-8ed9-7f2ab5ed393a",
+        "scryfallId": "77e5dc0c-f4db-4540-b8d1-a07d7c96a374",
+        "name": "Blowfly Infestation",
+        "manaCost": "{2}{B}",
+        "cmc": 3,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Whenever a creature dies, if it had a -1/-1 counter on it, put a -1/-1 counter on target creature.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f2b5588ed7d10343a4e0f1206cdadb1e047f959a6b9dfd20aec4fe3df9c755c7",
+      "card": {
+        "oracleId": "c53b7602-5e36-4900-896c-844bf6eac22e",
+        "scryfallId": "6a5d8fad-2ffd-4645-8c49-907999b6cecf",
+        "name": "Smaug the Magnificent",
+        "manaCost": "{2}{R}{R}",
+        "cmc": 4,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Legendary Creature — Dragon",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Dragon"
+        ],
+        "oracleText": "Flying, haste\nWhenever Smaug attacks, he deals damage equal to the number of Treasures you control to any target.\nAt the beginning of your upkeep, create a Treasure token.",
+        "power": "4",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Treasure",
+          "Haste"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "1dcea34d11ec7840f0f5c0a0c8360d483db35250db65bdcfd81ab599f3ddac24",
+      "card": {
+        "oracleId": "7e0d2965-bbcd-4214-b1b6-c0d2601ce078",
+        "scryfallId": "66139c73-8e14-433d-bcb6-ae3e518bcdfb",
+        "name": "Roil Elemental",
+        "manaCost": "{3}{U}{U}{U}",
+        "cmc": 6,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Elemental",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elemental"
+        ],
+        "oracleText": "Flying\nLandfall — Whenever a land you control enters, you may gain control of target creature for as long as you control this creature.",
+        "power": "3",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Landfall",
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "fb5cd832bde289567ea8843748282dab04a99d4d4ac402f457843e94c9cf7372",
+      "card": {
+        "oracleId": "da1035c4-bafe-434e-b1bd-5b08960d4c91",
+        "scryfallId": "a73d1cb0-d0dc-4f2a-9cf2-954d5889dd08",
+        "name": "Rug of Smothering",
+        "manaCost": "{3}",
+        "cmc": 3,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact Creature — Construct",
+        "supertypes": [],
+        "types": [
+          "Artifact",
+          "Creature"
+        ],
+        "subtypes": [
+          "Construct"
+        ],
+        "oracleText": "Flying\nWhenever a player casts a spell, they lose 1 life for each spell they've cast this turn.",
+        "power": "1",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "67cf20cbea2de52c6234553cf34b614fb535cc233c7deed7182cc87ee31f749c",
+      "card": {
+        "oracleId": "73021bd2-3b60-4fe4-8858-6eb525be1422",
+        "scryfallId": "6c727f49-833a-4b79-9946-bfbc6b06999c",
+        "name": "Ob Nixilis, Unshackled",
+        "manaCost": "{4}{B}{B}",
+        "cmc": 6,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Legendary Creature — Demon",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Demon"
+        ],
+        "oracleText": "Flying, trample\nWhenever an opponent searches their library, that player sacrifices a creature of their choice and loses 10 life.\nWhenever another creature dies, put a +1/+1 counter on Ob Nixilis.",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Trample"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "4938372b72a646a7374652260925de540d6177ad18eec2d3d1ac4e12b9a2b15d",
+      "card": {
+        "oracleId": "6858702a-e563-4dcb-a50d-65406cea7c86",
+        "scryfallId": "750e6246-c28d-46ed-9966-26706f6d3172",
+        "name": "Liliana's Contract",
+        "manaCost": "{3}{B}{B}",
+        "cmc": 5,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "When this enchantment enters, you draw four cards and you lose 4 life.\nAt the beginning of your upkeep, if you control four or more Demons with different names, you win the game.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b7a9981705690e235e48c774ec626a3dc92934d29468ca0c6e5069ea0ebcfb53",
+      "card": {
+        "oracleId": "84e7be36-b8cd-4111-a91b-3628f421d5d5",
+        "scryfallId": "561c9c4e-942e-40e8-b5f2-ac709a502f18",
+        "name": "Murmuration",
+        "manaCost": "{4}{W}",
+        "cmc": 5,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Birds you control get +1/+1 and have vigilance.\nAt the beginning of your end step, for each spell you've cast this turn, create a 1/2 blue Bird creature token with flying named Storm Crow.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f4087bf0757a6b29586e77bf33e8ecda8f200198289eb37c4f13b0623372976a",
+      "card": {
+        "oracleId": "ab41243d-b178-4ebe-a7ac-bea37427be99",
+        "scryfallId": "296574c6-3933-4ab3-b591-72514b244da9",
+        "name": "Wojek Investigator",
+        "manaCost": "{2}{W}",
+        "cmc": 3,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Angel Detective",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Angel",
+          "Detective"
+        ],
+        "oracleText": "Flying, vigilance\nAt the beginning of your upkeep, investigate once for each opponent who has more cards in hand than you. (To investigate, create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
+        "power": "2",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Investigate",
+          "Vigilance"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "756fcea5424d9945837d7f91fbc5a66e0ec970208d4f92da42c420e1b4670802",
+      "card": {
+        "oracleId": "8dd473c7-afd9-40f1-bb8e-0a00f4687318",
+        "scryfallId": "a6cb10f5-ee9f-49e6-826a-a2a2395daa92",
+        "name": "Mind Flayer",
+        "manaCost": "{3}{U}{U}",
+        "cmc": 5,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Horror",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Horror"
+        ],
+        "oracleText": "Dominate Monster — When this creature enters, gain control of target creature for as long as you control this creature.",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c34d4f011d161a0ec2690715d65545498e3edb4882d0e6eb29525b1021ab9bfa",
+      "card": {
+        "oracleId": "4fc2755c-ae7b-4147-a573-b33679a461e8",
+        "scryfallId": "8a91dea7-9792-4714-82b0-ba2c06cef304",
+        "name": "Phyrexian Swarmlord",
+        "manaCost": "{4}{G}{G}",
+        "cmc": 6,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Phyrexian Insect Horror",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Phyrexian",
+          "Insect",
+          "Horror"
+        ],
+        "oracleText": "Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)\nAt the beginning of your upkeep, create a 1/1 green Phyrexian Insect creature token with infect for each poison counter your opponents have.",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Infect"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "3e0331587e689345a77412e707b734293a3c51e9490f59b49bf1ba6010cf3ec3",
+      "card": {
+        "oracleId": "0c38f159-367b-4e4b-94cd-bf1b0721c3a8",
+        "scryfallId": "62e12566-375f-4f31-aa91-1b13a96d9ece",
+        "name": "Magebane Lizard",
+        "manaCost": "{1}{R}",
+        "cmc": 2,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Lizard",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Lizard"
+        ],
+        "oracleText": "Whenever a player casts a noncreature spell, this creature deals damage to that player equal to the number of noncreature spells they've cast this turn.",
+        "power": "1",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "50998df2b5902888661bd1c20974df701ae6fc7d69d35afc1422bdcf69b6a3ad",
+      "card": {
+        "oracleId": "378fcd0f-1096-4769-9149-55b4a889ff56",
+        "scryfallId": "4e446e90-6e31-43ed-bcb1-a01422b503c0",
+        "name": "Gargos, Vicious Watcher",
+        "manaCost": "{3}{G}{G}{G}",
+        "cmc": 6,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Legendary Creature — Hydra",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Hydra"
+        ],
+        "oracleText": "Vigilance\nHydra spells you cast cost {4} less to cast.\nWhenever a creature you control becomes the target of a spell, Gargos fights up to one target creature you don't control.",
+        "power": "8",
+        "toughness": "7",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Vigilance",
+          "Fight"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "bddbafb73c3c4d6cd6e58397e529b99cde1f6573ab75eb5b79fc0d0981b46a28",
+      "card": {
+        "oracleId": "7c365041-806f-42d6-a2ff-40e20dd8e9f0",
+        "scryfallId": "2465eafc-453c-4e4f-b369-0951b8a4b7bf",
+        "name": "Willbreaker",
+        "manaCost": "{3}{U}{U}",
+        "cmc": 5,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Human Wizard",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Wizard"
+        ],
+        "oracleText": "Whenever a creature an opponent controls becomes the target of a spell or ability you control, gain control of that creature for as long as you control this creature.",
+        "power": "2",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "facb44a4686952531be6f5992a3adc8ffe02ca1134b42cb63963c50ab2dc1cc7",
+      "card": {
+        "oracleId": "cd47eedd-57cb-460d-b339-4785f63a5475",
+        "scryfallId": "bd7e1645-ea8f-41c4-b3ee-58f44fc5c574",
+        "name": "Leinore, Autumn Sovereign",
+        "manaCost": "{2}{G}{W}",
+        "cmc": 4,
+        "colors": [
+          "G",
+          "W"
+        ],
+        "colorIdentity": [
+          "G",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Human Noble",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Noble"
+        ],
+        "oracleText": "Coven — At the beginning of combat on your turn, put a +1/+1 counter on up to one target creature you control. Then if you control three or more creatures with different powers, draw a card.",
+        "power": "0",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Coven"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "7f48737dd393865a7ddfcd1ca690d27bde3691d741b8bd8e17fb5aedf6549b9d",
+      "card": {
+        "oracleId": "08e2fead-53e9-445b-8fd1-c108bb09d81c",
+        "scryfallId": "a5356b11-e505-4838-aecb-327689eeead1",
+        "name": "Cavalier of Gales",
+        "manaCost": "{2}{U}{U}{U}",
+        "cmc": 5,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Elemental Knight",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elemental",
+          "Knight"
+        ],
+        "oracleText": "Flying\nWhen this creature enters, draw three cards, then put two cards from your hand on top of your library in any order.\nWhen this creature dies, shuffle it into its owner's library, then scry 2. (Look at the top two cards of your library, then put any number of them on the bottom and the rest on top in any order.)",
+        "power": "5",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Scry",
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "cbdc71ea7b8b208c292fd8aa340cbec323692d3ff8bc8293e065680ccc5fcfd5",
+      "card": {
+        "oracleId": "b85d54e9-4f21-4440-9fd4-7b73b560c99d",
+        "scryfallId": "b5adb509-6ad3-4838-925d-1cafa926b83a",
+        "name": "Phyrexian Atlas",
+        "manaCost": "{3}",
+        "cmc": 3,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: Add one mana of any color.\nCorrupted — Whenever this artifact becomes tapped, each opponent who has three or more poison counters loses 1 life.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Corrupted"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "fbbe59671dd82688e7c292f04ed4fcf97dae4136b15e7ecccf5743d0baf3a274",
+      "card": {
+        "oracleId": "dfeb239b-8904-4ef0-9a91-edc901b0c49a",
+        "scryfallId": "a20f5392-5cde-4326-a322-7463ec4b0515",
+        "name": "Silverfur Partisan",
+        "manaCost": "{2}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Wolf Warrior",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Wolf",
+          "Warrior"
+        ],
+        "oracleText": "Trample\nWhenever a Wolf or Werewolf you control becomes the target of an instant or sorcery spell, create a 2/2 green Wolf creature token.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Trample"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "23092b95ce1e3dac0613ba216f44783d75d747b7d03f456a91fcf59ec1d8cc7c",
+      "card": {
+        "oracleId": "e4383685-04e2-4516-b089-863c8d309250",
+        "scryfallId": "47f3f7bc-1dea-4c84-88b6-a36b23af82ff",
+        "name": "Wolfcaller's Howl",
+        "manaCost": "{3}{G}",
+        "cmc": 4,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "At the beginning of your upkeep, create X 2/2 green Wolf creature tokens, where X is the number of your opponents with four or more cards in hand.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ab6b4c9ad7418bc4620f81290f83384865dafacc80ff57766701be9c3adae974",
+      "card": {
+        "oracleId": "af7db15c-93af-4c7e-a028-42181d91a923",
+        "scryfallId": "317744d1-ed78-4b53-a4d8-8c7ecfd9c4ae",
+        "name": "Runescale Stormbrood // Chilling Screech",
+        "manaCost": "{3}{R}",
+        "cmc": 4,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R",
+          "U"
+        ],
+        "typeLine": "Creature — Dragon",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Dragon"
+        ],
+        "oracleText": "Flying\nWhenever you cast a noncreature spell or a Dragon spell, this creature gets +2/+0 until end of turn.",
+        "power": "2",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "adventure",
+        "commanderLegality": "legal",
+        "isBasicLand": false,
+        "backFace": {
+          "name": "Chilling Screech",
+          "typeLine": "Instant — Omen",
+          "oracleText": "Counter target spell with mana value 2 or less. (Then shuffle this card into its owner's library.)",
+          "manaCost": "{1}{U}",
+          "colors": [
+            "U"
+          ],
+          "power": null,
+          "toughness": null,
+          "loyalty": null,
+          "defense": null
+        }
+      }
+    },
+    {
+      "sha256": "12b18b2a2cf096789a4da04b9d364b852aa80120700cfbc2a9a86b59d19b84df",
+      "card": {
+        "oracleId": "405a2cf9-62a0-460c-bf2a-ce4c351b61ce",
+        "scryfallId": "9f013a1a-d4b9-4380-9802-c299ee6c4492",
+        "name": "Feed the Infection",
+        "manaCost": "{3}{B}",
+        "cmc": 4,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "You draw three cards and you lose 3 life.\nCorrupted — Each opponent who has three or more poison counters loses 3 life.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Corrupted"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ab78b18e1e75b7623a37041e9d6a10a02351b8cba4bce635ed911150815e4e00",
+      "card": {
+        "oracleId": "76703951-f42f-4e1d-af51-e1e06a89bd5e",
+        "scryfallId": "7eaa6be7-2c6f-4442-85d1-ae31ad87fd98",
+        "name": "Wild Defiance",
+        "manaCost": "{2}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Whenever a creature you control becomes the target of an instant or sorcery spell, that creature gets +3/+3 until end of turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "d1ea76d933c2b95528fe658eebf8b8f86d991b078f7324a479dad028cb608f8a",
+      "card": {
+        "oracleId": "88ba283d-2d03-4455-a4a3-a2a5622209bd",
+        "scryfallId": "a5bf9336-80d6-4751-9630-1d28e24cc0cf",
+        "name": "Stalwart Pathlighter",
+        "manaCost": "{2}{W}",
+        "cmc": 3,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Human Soldier",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Soldier"
+        ],
+        "oracleText": "Vigilance\nCoven — At the beginning of combat on your turn, if you control three or more creatures with different powers, creatures you control gain indestructible until end of turn.",
+        "power": "3",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Vigilance",
+          "Coven"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f84c5cbfdd09212de6f39b726c9ea0f66c33f5e19c7eda1923c83d7f177faaba",
+      "card": {
+        "oracleId": "24919141-82d2-42ad-963c-e53511a868b3",
+        "scryfallId": "5c6cf357-c231-4512-aa9a-ab4a60007136",
+        "name": "Sigarda, Champion of Light",
+        "manaCost": "{1}{G}{W}{W}",
+        "cmc": 4,
+        "colors": [
+          "G",
+          "W"
+        ],
+        "colorIdentity": [
+          "G",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Angel",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Angel"
+        ],
+        "oracleText": "Flying, trample\nHumans you control get +1/+1.\nCoven — Whenever Sigarda attacks, if you control three or more creatures with different powers, look at the top five cards of your library. You may reveal a Human creature card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Trample",
+          "Coven"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "a72423b896cc0210dd56c1b70f31676fd1aa14a6903b58b9d2df7e1673e6e343",
+      "card": {
+        "oracleId": "e3d7cea4-0d4c-4320-966d-17ef69b5e433",
+        "scryfallId": "7c5d0560-f9e6-4c70-8cce-cae61e4e74bc",
+        "name": "Edgewall Innkeeper",
+        "manaCost": "{G}",
+        "cmc": 1,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Human Peasant",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Peasant"
+        ],
+        "oracleText": "Whenever you cast a creature spell that has an Adventure, draw a card. (It doesn't need to have gone on the adventure first.)",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "87a3d27320e217b8454fd018d7346f448bd85cd6678e069c525f8caa36e0bb39",
+      "card": {
+        "oracleId": "ccc4f21f-cf8c-40bb-a6d6-1f624320c5b2",
+        "scryfallId": "8067f195-8b6e-4329-a34e-43e52f67c571",
+        "name": "Slitherwisp",
+        "manaCost": "{U}{B}{B}",
+        "cmc": 3,
+        "colors": [
+          "B",
+          "U"
+        ],
+        "colorIdentity": [
+          "B",
+          "U"
+        ],
+        "typeLine": "Creature — Elemental Nightmare",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elemental",
+          "Nightmare"
+        ],
+        "oracleText": "Flash\nWhenever you cast another spell that has flash, you draw a card and each opponent loses 1 life.",
+        "power": "3",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flash"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

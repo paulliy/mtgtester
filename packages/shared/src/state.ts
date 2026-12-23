@@ -29,6 +29,8 @@ export interface PlayerState {
   /** Energy counters are public player counters (CR 122.8). */
   energy: number;
   landsPlayedThisTurn: number;
+  /** All mana this player spent this turn, on anything (expend, CR 700.14). */
+  manaSpentThisTurn?: number;
   /** Poison counters; 10+ loses (brief §5.6). Added to the brief's struct to support the SBA. */
   poisonCounters: number;
   /** Named global counters such as experience or other card-defined resources. */

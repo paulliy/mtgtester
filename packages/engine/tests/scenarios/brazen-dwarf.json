@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "card": "Brazen Dwarf",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "brazen-dwarf-rolls-a-die",
+      "title": "Brazen Dwarf: rolling a die deals damage",
+      "clauses": [1],
+      "instructions": ["Attack P2 with Ancient Copper Dragon."],
+      "expectedOutcome": "The Dragon deals 6 damage and rolls a d20. Brazen Dwarf then deals 1 damage to each opponent.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Brazen Dwarf", "Ancient Copper Dragon"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__", "P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 33
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 39
+          }
+        },
+        {
+          "life": {
+            "player": "P4",
+            "equals": 39
+          }
+        }
+      ]
+    }
+  ]
+}

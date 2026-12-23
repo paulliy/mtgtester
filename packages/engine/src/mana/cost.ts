@@ -180,6 +180,9 @@ export function manaValueOf(cost: ParsedManaCost | null): number {
   );
 }
 
+/** Airbend's "rather than its mana cost" (CR 701.65a). */
+export const AIRBEND_COST: ParsedManaCost = { ...emptyCost(), generic: 2 };
+
 export function totalPips(cost: ParsedManaCost): number {
   return (
     cost.generic +

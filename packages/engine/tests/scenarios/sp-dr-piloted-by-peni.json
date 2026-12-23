@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "card": "SP//dr, Piloted by Peni",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "sp-dr-piloted-by-peni-modified-draws",
+      "title": "SP//dr, Piloted by Peni: a modified creature deals damage",
+      "clauses": [3],
+      "instructions": ["Attack P2 with Scenario Bear, which has a +1/+1 counter."],
+      "expectedOutcome": "Scenario Bear is modified, so P1 draws Island.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "SP//dr, Piloted by Peni",
+              "tapped": true
+            },
+            {
+              "card": "Scenario Bear",
+              "counters": {
+                "+1/+1": 1
+              }
+            }
+          ],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        }
+      ]
+    }
+  ]
+}
