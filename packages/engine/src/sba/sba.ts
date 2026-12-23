@@ -118,6 +118,11 @@ function outlastDepartedPlayer(s: GameContext['state'], departedId: PlayerId): v
   remap(s.attackDirections);
   remap(s.attackLifeTaxes);
   remap(s.blockRestrictions);
+  remap(
+    s.effects.filter(
+      (entry): entry is typeof entry & { expires: EffectExpiry } => entry.expires !== undefined,
+    ),
+  );
   for (const perm of [...s.battlefield, ...(s.phasedOut ?? []).map((record) => record.permanent)]) {
     for (const goad of perm.goadedBy ?? []) {
       if (goad.permanent === true) continue;

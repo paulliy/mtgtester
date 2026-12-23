@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "card": "Dark Deal",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "dark-deal-each-counts-own-hand",
+      "title": "Dark Deal: each player draws one fewer than they discarded",
+      "clauses": [1],
+      "instructions": ["Cast Dark Deal. P1 has two other cards in hand, and P2 has three."],
+      "expectedOutcome": "P1 draws one card and P2 draws two.",
+      "seats": {
+        "P1": {
+          "hand": ["Dark Deal", "Island", "Island"],
+          "battlefield": ["Swamp", "Swamp", "Swamp"],
+          "libraryTop": ["Mountain", "Forest"]
+        },
+        "P2": {
+          "hand": ["Island", "Island", "Island"],
+          "libraryTop": ["Mountain", "Forest", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Dark Deal/"
+        },
+        {
+          "player": "P1",
+          "choose": "Discard Island"
+        },
+        {
+          "player": "P2",
+          "choose": "Discard Island"
+        },
+        {
+          "player": "P2",
+          "choose": "Discard Island"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Mountain"],
+            "lacks": ["Forest", "Island"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "hand",
+            "has": ["Mountain", "Forest"],
+            "lacks": ["Plains", "Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -11,6 +11,7 @@ import type { Phase, PlayerId, Step } from '@mtg/shared';
 import { evaluateCondition } from '../cards/condition';
 import { computeCharacteristics, matchesSelector } from '../effects/continuous';
 import { runCombatPhase } from '../combat/combat';
+import type { EnginePermanent } from '../state/types';
 import type { GameGen } from '../decisions';
 import { addSagaLoreCounters, drawCards, endUntilEotEffects } from '../effects/resolve';
 import { emit, debug } from '../log/log';
@@ -21,6 +22,7 @@ import {
   expireRegenerationShields,
   graveyardWatchers,
   playerById,
+  queueBecameUntapped,
   untapPermanent,
 } from '../state/objects';
 import {
@@ -72,6 +74,7 @@ export function expireDepartedPlayerEffects(ctx: GameContext): void {
     s.attackLifeTaxes = s.attackLifeTaxes.filter((entry) => !ends(entry.expires));
   if (s.blockRestrictions !== undefined)
     s.blockRestrictions = s.blockRestrictions.filter((entry) => !ends(entry.expires));
+  s.effects = s.effects.filter((entry) => entry.expires === undefined || !ends(entry.expires));
   for (const perm of [...s.battlefield, ...(s.phasedOut ?? []).map((record) => record.permanent)]) {
     if (perm.goadedBy === undefined) continue;
     const remaining = perm.goadedBy.filter(
@@ -145,6 +148,15 @@ function untapStep(ctx: GameContext): void {
         entry.expires.setTurn >= ctx.state.turnNumber,
     );
 
+  // "Until your next turn, all lands you control become 2/2 Elemental creatures" (Sylvan Awakening).
+  if (ctx.state.effects.some((entry) => entry.expires !== undefined))
+    ctx.state.effects = ctx.state.effects.filter(
+      (entry) =>
+        entry.expires?.kind !== 'untilNextTurn' ||
+        entry.expires.playerId !== ap.id ||
+        entry.expires.setTurn >= ctx.state.turnNumber,
+    );
+
   if (ctx.state.attackDirections !== undefined)
     ctx.state.attackDirections = ctx.state.attackDirections.filter(
       (entry) =>
@@ -180,6 +192,8 @@ function untapStep(ctx: GameContext): void {
   }
 
   let untapped = 0;
+  // The untap step untaps everything at once (CR 502.3): one event for "becomes untapped".
+  const untappedTogether: EnginePermanent[] = [];
   // Which permanents untap is determined before any of them does (CR 502.3).
   const staysTapped = gatherRuleStatics(ctx).flatMap((entry) =>
     entry.static.kind === 'doesntUntapMatching'
@@ -215,7 +229,7 @@ function untapStep(ctx: GameContext): void {
       computeCharacteristics(ctx, perm).loseAbilities !== true
     )
       continue;
-    if (untapPermanent(ctx, perm)) untapped += 1;
+    if (untapPermanent(ctx, perm, untappedTogether)) untapped += 1;
   }
   emit(ctx, 'untap', { player: ap.id, count: untapped }, ap.id);
   // Seedborn Muse (CR 502.3): its controller's permanents untap in another player's untap step
@@ -233,10 +247,11 @@ function untapStep(ctx: GameContext): void {
       )
         continue;
       others.add(perm.id);
-      if (untapPermanent(ctx, perm)) count += 1;
+      if (untapPermanent(ctx, perm, untappedTogether)) count += 1;
     }
     if (count > 0) emit(ctx, 'untap', { player: controllerId, count }, controllerId);
   }
+  queueBecameUntapped(ctx, untappedTogether);
 }
 
 /**
@@ -271,6 +286,11 @@ export function queueStepTriggers(
         if (ability.functionsInGraveyard === true) continue;
         if (spec.player === 'you' && perm.controllerId !== apId) continue;
         if (spec.player === 'enchanted' && perm.attachedTo !== apId) continue;
+        if (
+          spec.player === 'enchantedController' &&
+          ctx.state.battlefield.find((host) => host.id === perm.attachedTo)?.controllerId !== apId
+        )
+          continue;
         if (spec.player === 'opponent' && perm.controllerId === apId) continue;
         const source = {
           cardId: perm.cardId,
@@ -300,7 +320,7 @@ export function queueStepTriggers(
       for (const ability of card.abilities) {
         const spec = ability.trigger;
         if (spec === undefined || spec.when !== when) continue;
-        if (spec.player === 'enchanted') continue;
+        if (spec.player === 'enchanted' || spec.player === 'enchantedController') continue;
         if (spec.player === 'you' && card.controllerId !== apId) continue;
         if (spec.player === 'opponent' && card.controllerId === apId) continue;
         if (
@@ -622,6 +642,7 @@ export function* runBeginningAndPrecombatMain(ctx: GameContext): GameGen<void> {
   untapStep(ctx);
 
   delete ctx.state.declareAttackersReachedThisTurn;
+  delete ctx.state.putCounterOnCreatureThisTurn;
   if (ctx.state.createdTokenThisTurn) {
     for (const player of ctx.state.players) ctx.state.createdTokenThisTurn[player.id] = false;
   }

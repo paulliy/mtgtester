@@ -8598,19 +8598,18 @@
     "09f09d0a-6054-4545-b81e-0295773cc5f0": {
       "name": "The Arkenstone // Seek the Heart",
       "oracleSha256": "e0502f8d5121134d8f7045ff4780abfe7fe98efaba83cf9db6b984784d16d68f",
-      "implementationStatus": "unsupported",
+      "implementationStatus": "implemented-unreviewed",
       "clauses": [
         {
           "oracleText": "Search your library for a legendary creature card, reveal it, put it into your hand, then shuffle. (Then exile this card. You may cast the artifact later from exile.)",
           "implementation": [
-            "explicit unsupported spell clause: Seek the Heart: unrecognized rules text: \"Search your library for a legendary creature card, reveal it, put it into your hand, then shuffle.\""
+            "interpreter: Adventure face; search for a legendary creature card, reveal it, put it into hand, then shuffle"
           ],
-          "engineTestIds": ["face-unparsed-clause-contained"],
+          "engineTestIds": ["batch53.test.ts::seek-the-heart-finds-a-legendary-creature"],
           "viewerScenarioIds": []
         }
       ],
-      "gameplayAiScenarioIds": [],
-      "unsupportedReason": "Seek the Heart: unrecognized rules text: \"Search your library for a legendary creature card, reveal it, put it into your hand, then shuffle.\""
+      "gameplayAiScenarioIds": []
     },
     "0f222f3d-f02b-42b9-aedf-fb7ed92d4889": {
       "name": "Two-Headed Hunter // Twice the Rage",
@@ -8977,19 +8976,18 @@
     "4f4358cb-59df-46d9-be27-69929f5a615c": {
       "name": "Ishgard, the Holy See // Faith & Grief",
       "oracleSha256": "ef44e30f600f256db46e08f62fb1105de5fff5f2affbfe630e424aee16b7f5fb",
-      "implementationStatus": "unsupported",
+      "implementationStatus": "implemented-unreviewed",
       "clauses": [
         {
           "oracleText": "Return up to two target artifact and/or enchantment cards from your graveyard to your hand. (Then exile this card. You may play the land later from exile.)",
           "implementation": [
-            "explicit unsupported spell clause: Faith & Grief: unrecognized rules text: \"Return up to two target artifact and/or enchantment cards from your graveyard to your hand.\""
+            "adventure face: graveyardToHandEachChosen on a 0..2 slot of artifact and enchantment cards (choosing fewer is legal, CR 115.1d)"
           ],
-          "engineTestIds": ["face-unparsed-clause-contained"],
+          "engineTestIds": ["batch51.test.ts::ishgard-faith-and-grief"],
           "viewerScenarioIds": []
         }
       ],
-      "gameplayAiScenarioIds": [],
-      "unsupportedReason": "Faith & Grief: unrecognized rules text: \"Return up to two target artifact and/or enchantment cards from your graveyard to your hand.\""
+      "gameplayAiScenarioIds": []
     },
     "5005df36-a100-492d-89b9-e221793cfb56": {
       "name": "Tempest Hart // Scan the Clouds",
@@ -9115,19 +9113,18 @@
     "5f2b3ea8-99ee-47a4-8a1c-4b27478d524c": {
       "name": "Zanarkand, Ancient Metropolis // Lasting Fayth",
       "oracleSha256": "7df6a6321a1f34d6c704cba92922a1920876521d88dd4961582a566511308503",
-      "implementationStatus": "unsupported",
+      "implementationStatus": "implemented-unreviewed",
       "clauses": [
         {
           "oracleText": "Create a 1/1 colorless Hero creature token. Put a +1/+1 counter on it for each land you control. (Then exile this card. You may play the land later from exile.)",
           "implementation": [
-            "explicit unsupported spell clause: Lasting Fayth: unrecognized rules text: \"Create a 1/1 colorless Hero creature token. Put a +1/+1 counter on it for each land you control.\""
+            "interpreter: Adventure face; createToken, then putCountersOnCreatedTokens with a counted amount"
           ],
-          "engineTestIds": ["face-unparsed-clause-contained"],
+          "engineTestIds": ["batch53.test.ts::lasting-fayth-counts-your-lands"],
           "viewerScenarioIds": []
         }
       ],
-      "gameplayAiScenarioIds": [],
-      "unsupportedReason": "Lasting Fayth: unrecognized rules text: \"Create a 1/1 colorless Hero creature token. Put a +1/+1 counter on it for each land you control.\""
+      "gameplayAiScenarioIds": []
     },
     "639a8804-8513-4ba4-8683-ea1e2e5a9530": {
       "name": "Rosethorn Acolyte // Seasonal Ritual",
@@ -9715,19 +9712,18 @@
     "db6fbdc9-1c45-416f-a08e-2082f65adb65": {
       "name": "Animating Faerie // Bring to Life",
       "oracleSha256": "0e082f2ccac593bc7e6d19f66b24c116a69406f52a6f3fff7dd3139837c2f1a6",
-      "implementationStatus": "unsupported",
+      "implementationStatus": "implemented-unreviewed",
       "clauses": [
         {
           "oracleText": "Target noncreature artifact you control becomes a 0/0 artifact creature. Put four +1/+1 counters on it.",
           "implementation": [
-            "explicit unsupported spell clause: Bring to Life: unrecognized rules text: \"Target noncreature artifact you control becomes a 0/0 artifact creature. Put four +1/+1 counters on it.\""
+            "adventure face: changeCharacteristics (0/0 artifact creature, no duration) on a noncreature artifact you control, then putCounters four +1/+1"
           ],
-          "engineTestIds": ["face-unparsed-clause-contained"],
+          "engineTestIds": ["characteristic-changes.test.ts::bring-to-life-animates-an-artifact"],
           "viewerScenarioIds": []
         }
       ],
-      "gameplayAiScenarioIds": [],
-      "unsupportedReason": "Bring to Life: unrecognized rules text: \"Target noncreature artifact you control becomes a 0/0 artifact creature. Put four +1/+1 counters on it.\""
+      "gameplayAiScenarioIds": []
     },
     "dba1d231-6b03-44ad-ab8c-be0c8fe1b6db": {
       "name": "Lake-town Mariners // Gone Fishing",
@@ -10397,15 +10393,16 @@
     "65410f7a-c749-4b23-ad61-8a7136efcad2": {
       "name": "Blur of Blades",
       "oracleSha256": "ea522ddfaffffbcb02069421f8a25bba4867265aa0281ac0b9b4bfcb76e80dc7",
-      "implementationStatus": "unsupported",
-      "unsupportedReason": "The ordinary spell does not bind the chosen creature controller for its second damage instruction.",
+      "implementationStatus": "implemented-unreviewed",
       "clauses": [
         {
           "oracleText": "Put a -1/-1 counter on target creature. Blur of Blades deals 2 damage to that creature's controller.",
           "implementation": [
-            "unsupported: The ordinary spell does not bind the chosen creature controller for its second damage instruction."
+            "interpreter: putCounters -1/-1 on the target, then 2 damage to that creature's controller"
           ],
-          "engineTestIds": ["blur-of-blades-event-player-contained"],
+          "engineTestIds": [
+            "unsupported-event-player-containment.test.ts::blur-of-blades-damages-the-targets-controller"
+          ],
           "viewerScenarioIds": []
         }
       ],
@@ -10414,15 +10411,16 @@
     "b0c50079-5376-47ff-82c5-d52dbf49afdf": {
       "name": "Consign to the Pit",
       "oracleSha256": "432ac6b2fdf0e5ca024d50ffc83ff7c4678a76afc4d1f3126d4c9a3d5fef3f06",
-      "implementationStatus": "unsupported",
-      "unsupportedReason": "The ordinary spell does not retain the destroyed creature controller for its second damage instruction.",
+      "implementationStatus": "implemented-unreviewed",
       "clauses": [
         {
           "oracleText": "Destroy target creature. Consign to the Pit deals 2 damage to that creature's controller.",
           "implementation": [
-            "unsupported: The ordinary spell does not retain the destroyed creature controller for its second damage instruction."
+            "interpreter: destroy on the target, then 2 damage to that creature's controller"
           ],
-          "engineTestIds": ["consign-to-the-pit-event-player-contained"],
+          "engineTestIds": [
+            "unsupported-event-player-containment.test.ts::consign-to-the-pit-damages-the-targets-controller"
+          ],
           "viewerScenarioIds": []
         }
       ],
@@ -30222,6 +30220,335 @@
       ],
       "gameplayAiScenarioIds": []
     },
+    "6b3cc59a-7ea5-4eb5-9bf9-5a9c07f80e2b": {
+      "name": "Mutavault",
+      "oracleSha256": "46cdd250d218f4e699ba48b8abf637dc3161bcac5c57956b9e2ee34129f3820f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {C}.",
+          "implementation": ["interpreter: mana ability"],
+          "engineTestIds": ["cards/mutavault.test.ts::mutavault-taps-for-mana"],
+          "viewerScenarioIds": ["mutavault-taps-for-mana"]
+        },
+        {
+          "oracleText": "{1}: This land becomes a 2/2 creature with all creature types until end of turn. It's still a land.",
+          "implementation": [
+            "interpreter: changeCharacteristics (2/2, every creature type, still a land) until end of turn"
+          ],
+          "engineTestIds": [
+            "cards/mutavault.test.ts::mutavault-becomes-every-creature-type",
+            "cards/mutavault.test.ts::mutavault-played-this-turn-cannot-attack"
+          ],
+          "viewerScenarioIds": [
+            "mutavault-becomes-every-creature-type",
+            "mutavault-played-this-turn-cannot-attack"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a34a70b8-02e5-4e8c-a9e7-b21c5a11dddf": {
+      "name": "Svogthos, the Restless Tomb",
+      "oracleSha256": "8915786e522f97aef646e4ec45f3b4a62ba1016ea10d9ef7e326edcc34820762",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {C}.",
+          "implementation": ["interpreter: mana ability"],
+          "engineTestIds": [
+            "cards/svogthos-the-restless-tomb.test.ts::svogthos-counts-only-your-graveyard"
+          ],
+          "viewerScenarioIds": ["svogthos-counts-only-your-graveyard"]
+        },
+        {
+          "oracleText": "{3}{B}{G}: Until end of turn, this land becomes a black and green Plant Zombie creature with \"This creature's power and toughness are each equal to the number of creature cards in your graveyard.\" It's still a land.",
+          "implementation": [
+            "interpreter: changeCharacteristics with a live power and toughness (a granted ability)"
+          ],
+          "engineTestIds": [
+            "cards/svogthos-the-restless-tomb.test.ts::svogthos-grows-with-the-graveyard",
+            "cards/svogthos-the-restless-tomb.test.ts::svogthos-counts-only-your-graveyard"
+          ],
+          "viewerScenarioIds": [
+            "svogthos-grows-with-the-graveyard",
+            "svogthos-counts-only-your-graveyard"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a492a323-df8a-40fd-bff0-50091baa7700": {
+      "name": "Kenrith's Transformation",
+      "oracleSha256": "fa2e21872b337d264f91bb321a7265703a1f3f21ecf2be1184bdf878b445c658",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Enchant creature",
+          "implementation": ["interpreter: Enchant creature"],
+          "engineTestIds": ["cards/kenriths-transformation.test.ts::kenriths-transformation-elk"],
+          "viewerScenarioIds": ["kenriths-transformation-elk"]
+        },
+        {
+          "oracleText": "When this Aura enters, draw a card.",
+          "implementation": ["interpreter: enters trigger (draw)"],
+          "engineTestIds": ["cards/kenriths-transformation.test.ts::kenriths-transformation-elk"],
+          "viewerScenarioIds": ["kenriths-transformation-elk"]
+        },
+        {
+          "oracleText": "Enchanted creature loses all abilities and is a green Elk creature with base power and toughness 3/3. (It loses all other card types and creature types.)",
+          "implementation": [
+            "interpreter: loses all abilities, green Elk creature, base 3/3 (layers 4, 5, 6 and 7b)"
+          ],
+          "engineTestIds": [
+            "cards/kenriths-transformation.test.ts::kenriths-transformation-elk",
+            "cards/kenriths-transformation.test.ts::kenriths-transformation-ends-with-the-aura"
+          ],
+          "viewerScenarioIds": [
+            "kenriths-transformation-elk",
+            "kenriths-transformation-ends-with-the-aura"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "17e905ca-c0bd-473d-95a7-e180ba5fea43": {
+      "name": "Mirror Entity",
+      "oracleSha256": "addd8d49f16a139a2a67b2315597436fa0c0c6ec77b73db3234f867759bebcf0",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Changeling (This card is every creature type.)",
+          "implementation": ["interpreter: changeling (layer 4, every creature type)"],
+          "engineTestIds": ["cards/mirror-entity.test.ts::mirror-entity-changes-your-creatures"],
+          "viewerScenarioIds": ["mirror-entity-changes-your-creatures"]
+        },
+        {
+          "oracleText": "{X}: Until end of turn, creatures you control have base power and toughness X/X and gain all creature types.",
+          "implementation": [
+            "interpreter: changeCharacteristics over creatures you control, X announced on activation"
+          ],
+          "engineTestIds": [
+            "cards/mirror-entity.test.ts::mirror-entity-changes-your-creatures",
+            "cards/mirror-entity.test.ts::mirror-entity-misses-later-creatures"
+          ],
+          "viewerScenarioIds": [
+            "mirror-entity-changes-your-creatures",
+            "mirror-entity-misses-later-creatures"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "3a3fd911-b71c-49eb-aadb-cfa80b9e3a3a": {
+      "name": "Mass Diminish",
+      "oracleSha256": "c0660823885f307fca783d05839b8cb4efe97955403ea72d71863bb3c15d0c7e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Until your next turn, creatures target player controls have base power and toughness 1/1.",
+          "implementation": [
+            "interpreter: changeCharacteristics over the target player's creatures, until your next turn"
+          ],
+          "engineTestIds": [
+            "cards/mass-diminish.test.ts::mass-diminish-lasts-through-their-turn",
+            "cards/mass-diminish.test.ts::mass-diminish-only-that-player-until-your-turn"
+          ],
+          "viewerScenarioIds": [
+            "mass-diminish-lasts-through-their-turn",
+            "mass-diminish-only-that-player-until-your-turn"
+          ]
+        },
+        {
+          "oracleText": "Flashback {3}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+          "implementation": ["interpreter: flashback"],
+          "engineTestIds": [
+            "cards/mass-diminish.test.ts::mass-diminish-only-that-player-until-your-turn"
+          ],
+          "viewerScenarioIds": ["mass-diminish-only-that-player-until-your-turn"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "4001b868-ada1-43f4-92e2-27ab0e80c913": {
+      "name": "Vesuva",
+      "oracleSha256": "0ce5fb53ffb4af209eec9cb99d37f8611d5e4a96544b54513e63518292a64052",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "You may have this land enter tapped as a copy of any land on the battlefield.",
+          "implementation": [
+            "interpreter: entersAsCopy (any land on the battlefield), tapped when it copies"
+          ],
+          "engineTestIds": [
+            "cards/vesuva.test.ts::vesuva-enters-tapped-as-a-copy",
+            "cards/vesuva.test.ts::vesuva-copies-enters-with-counters",
+            "cards/vesuva.test.ts::vesuva-declined-enters-untapped"
+          ],
+          "viewerScenarioIds": [
+            "vesuva-enters-tapped-as-a-copy",
+            "vesuva-copies-enters-with-counters",
+            "vesuva-declined-enters-untapped"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "895527a6-e3b2-454d-a3be-c0036630ec73": {
+      "name": "Body Double",
+      "oracleSha256": "90cf3e5fc115e6b71682926e0a4b5a9f364dad27c7b0522a09fcdcf31d0a8f38",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "You may have this creature enter as a copy of any creature card in a graveyard.",
+          "implementation": ["interpreter: entersAsCopy (a creature card in any graveyard)"],
+          "engineTestIds": [
+            "cards/body-double.test.ts::body-double-copies-a-graveyard-creature",
+            "cards/body-double.test.ts::body-double-ignores-other-cards"
+          ],
+          "viewerScenarioIds": [
+            "body-double-copies-a-graveyard-creature",
+            "body-double-ignores-other-cards"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b01e698b-608a-4fc7-8073-b01d044743ec": {
+      "name": "Thespian's Stage",
+      "oracleSha256": "02740259af8bb90bc2e383f5af004f22c1e0f00dfd6311d5017e296ea11cccdb",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {C}.",
+          "implementation": ["interpreter: mana ability"],
+          "engineTestIds": ["cards/thespians-stage.test.ts::thespians-stage-becomes-a-copy"],
+          "viewerScenarioIds": ["thespians-stage-becomes-a-copy"]
+        },
+        {
+          "oracleText": "{2}, {T}: This land becomes a copy of target land, except it has this ability.",
+          "implementation": ["interpreter: becomeCopyOf the target land, keeping this ability"],
+          "engineTestIds": [
+            "cards/thespians-stage.test.ts::thespians-stage-becomes-a-copy",
+            "cards/thespians-stage.test.ts::thespians-stage-keeps-this-ability"
+          ],
+          "viewerScenarioIds": [
+            "thespians-stage-becomes-a-copy",
+            "thespians-stage-keeps-this-ability"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b9df2cdf-397c-458d-89cf-911568737ffa": {
+      "name": "Mockingbird",
+      "oracleSha256": "9cf07ada76f13cf7e38946267d315bc961039b2b4e74037e79b17ec1e99862cf",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: flying"],
+          "engineTestIds": [
+            "cards/mockingbird.test.ts::mockingbird-cannot-copy-above-the-mana-spent"
+          ],
+          "viewerScenarioIds": ["mockingbird-cannot-copy-above-the-mana-spent"]
+        },
+        {
+          "oracleText": "You may have this creature enter as a copy of any creature on the battlefield with mana value less than or equal to the amount of mana spent to cast this creature, except it's a Bird in addition to its other types and it has flying.",
+          "implementation": [
+            "interpreter: entersAsCopy bounded by the mana spent to cast it, a Bird with flying too"
+          ],
+          "engineTestIds": [
+            "cards/mockingbird.test.ts::mockingbird-copies-within-the-mana-spent",
+            "cards/mockingbird.test.ts::mockingbird-cannot-copy-above-the-mana-spent"
+          ],
+          "viewerScenarioIds": [
+            "mockingbird-copies-within-the-mana-spent",
+            "mockingbird-cannot-copy-above-the-mana-spent"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "4d67e2a7-4aa7-44cc-853b-500d7aac046d": {
+      "name": "Cursed Mirror",
+      "oracleSha256": "62376b698ef26d74194eb4dd571f55c754ea2a223413ea5a12320de2c3c3c93b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {R}.",
+          "implementation": ["interpreter: mana ability"],
+          "engineTestIds": [
+            "cards/cursed-mirror.test.ts::cursed-mirror-is-itself-again-next-turn",
+            "cards/cursed-mirror.test.ts::cursed-mirror-taps-for-red"
+          ],
+          "viewerScenarioIds": [
+            "cursed-mirror-is-itself-again-next-turn",
+            "cursed-mirror-taps-for-red"
+          ]
+        },
+        {
+          "oracleText": "As this artifact enters, you may have it become a copy of any creature on the battlefield until end of turn, except it has haste.",
+          "implementation": ["interpreter: entersAsCopy until end of turn, with haste"],
+          "engineTestIds": [
+            "cards/cursed-mirror.test.ts::cursed-mirror-attacks-as-a-copy",
+            "cards/cursed-mirror.test.ts::cursed-mirror-is-itself-again-next-turn"
+          ],
+          "viewerScenarioIds": [
+            "cursed-mirror-attacks-as-a-copy",
+            "cursed-mirror-is-itself-again-next-turn"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "da17da9b-f300-4613-978b-ba3026d4e275": {
+      "name": "Evil Twin",
+      "oracleSha256": "b2127c24449ab18da8084e44eec0395bbeae7a90b624ea1d8bdcce63ec13c9c2",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "You may have this creature enter as a copy of any creature on the battlefield, except it has \"{U}{B}, {T}: Destroy target creature with the same name as this creature.\"",
+          "implementation": [
+            "interpreter: entersAsCopy with an activated ability, which targets a creature with the same name"
+          ],
+          "engineTestIds": [
+            "cards/evil-twin.test.ts::evil-twin-destroys-the-original",
+            "cards/evil-twin.test.ts::evil-twin-declined-dies"
+          ],
+          "viewerScenarioIds": ["evil-twin-destroys-the-original", "evil-twin-declined-dies"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a4f8012e-9880-45b0-9eba-d74c207d3242": {
+      "name": "Naga Fleshcrafter",
+      "oracleSha256": "f87023fb4203b867458a26b5d741d494b4cf050879f811dedc6f43937905e02d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "You may have this creature enter as a copy of any creature on the battlefield.",
+          "implementation": ["interpreter: entersAsCopy (any creature)"],
+          "engineTestIds": ["cards/naga-fleshcrafter.test.ts::naga-fleshcrafter-enters-as-a-copy"],
+          "viewerScenarioIds": ["naga-fleshcrafter-enters-as-a-copy"]
+        },
+        {
+          "oracleText": "Renew — {2}{U}, Exile this card from your graveyard: Put a +1/+1 counter on target nonlegendary creature you control. Each other creature you control becomes a copy of that creature until end of turn. Activate only as a sorcery.",
+          "implementation": [
+            "interpreter: renew (exile from the graveyard), a counter, then becomeCopyEach until end of turn"
+          ],
+          "engineTestIds": [
+            "cards/naga-fleshcrafter.test.ts::naga-fleshcrafter-renew-copies-each",
+            "cards/naga-fleshcrafter.test.ts::naga-fleshcrafter-renew-ends"
+          ],
+          "viewerScenarioIds": [
+            "naga-fleshcrafter-renew-copies-each",
+            "naga-fleshcrafter-renew-ends"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
     "039115f2-6322-4674-bc64-f21883ed375a": {
       "name": "Polymorph",
       "oracleSha256": "497e7de6eae87e77009cd6c0337495a4a2dacb6d4178d0622e0d1d1a63acfc90",
@@ -30557,6 +30884,619 @@
             "batch50.test.ts::essence-sliver-controller"
           ],
           "viewerScenarioIds": ["edric-its-controller-may-draw", "edric-may-decline"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "7ce950fb-e065-45d3-aeff-f8c475460754": {
+      "name": "By Force",
+      "oracleSha256": "63066b587cd12413796d6c5aeabff60fdcff4cc4e88265290e0490e50ee21c4f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Destroy X target artifacts.",
+          "implementation": [
+            "interpreter: destroyEachChosen on a slot whose size is exactly the announced X (xTargets, CR 601.2c)"
+          ],
+          "engineTestIds": [
+            "cards/by-force.test.ts::by-force-x-two-destroys-two",
+            "cards/by-force.test.ts::by-force-x-one-stops-at-one"
+          ],
+          "viewerScenarioIds": ["by-force-x-two-destroys-two", "by-force-x-one-stops-at-one"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "30e58e88-ac99-4d32-b2fe-6d6cb6288af3": {
+      "name": "Magus of the Candelabra",
+      "oracleSha256": "47a836a26a08e0e131aa4edc0503966a3cd15ffdfe897a152a3f87b750e935a4",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{X}, {T}: Untap X target lands.",
+          "implementation": [
+            "interpreter: {X}, {T} activated ability; untapEachChosen over exactly X target lands"
+          ],
+          "engineTestIds": [
+            "cards/magus-of-the-candelabra.test.ts::magus-of-the-candelabra-untaps-x-lands"
+          ],
+          "viewerScenarioIds": ["magus-of-the-candelabra-untaps-x-lands"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "68e87559-7cae-4dcf-b7cd-a61f19bcd840": {
+      "name": "Mass Manipulation",
+      "oracleSha256": "f8e0e99e25d1b74803e56a5969089ccaa093acfa6a2953988fcb0d12bced1c68",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Gain control of X target creatures and/or planeswalkers.",
+          "implementation": [
+            "interpreter: gainControlEachChosen, with no duration, over exactly X target creatures and planeswalkers"
+          ],
+          "engineTestIds": ["cards/mass-manipulation.test.ts::mass-manipulation-takes-x"],
+          "viewerScenarioIds": ["mass-manipulation-takes-x"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "1b704798-0c69-4c18-ac7e-42933ce90028": {
+      "name": "Pest Infestation",
+      "oracleSha256": "bc827ada2271da038d5e0f536e64ee6c8813847e062b9d60cd0cb9fe6e4cbe55",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Destroy up to X target artifacts and/or enchantments. Create twice X 1/1 black and green Pest creature tokens with \"When this token dies, you gain 1 life.\"",
+          "implementation": [
+            "interpreter: destroyEachChosen on an up-to-X slot, then create twice the announced X Pest tokens"
+          ],
+          "engineTestIds": ["cards/pest-infestation.test.ts::pest-infestation-twice-x"],
+          "viewerScenarioIds": ["pest-infestation-twice-x"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "55cec4bc-3de6-4c0d-a4cc-c5a30849fbda": {
+      "name": "Wildborn Preserver",
+      "oracleSha256": "e2c3512f9d920a4ee800cf2da68d1e2764babedd1a3ca5c9deb71b246144dc96",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flash (You may cast this spell any time you could cast an instant.)",
+          "implementation": ["interpreter: flash keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Reach (This creature can block creatures with flying.)",
+          "implementation": ["interpreter: reach keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever another non-Human creature you control enters, you may pay {X}. When you do, put X +1/+1 counters on this creature.",
+          "implementation": [
+            "interpreter: another non-Human creature entering; mayPayXThen chooses X as the ability resolves, then a reflexive trigger puts X counters on the source (CR 603.12)"
+          ],
+          "engineTestIds": [
+            "cards/wildborn-preserver.test.ts::wildborn-preserver-pays-x",
+            "cards/wildborn-preserver.test.ts::wildborn-preserver-declines"
+          ],
+          "viewerScenarioIds": ["wildborn-preserver-pays-x", "wildborn-preserver-declines"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "210940f1-3c11-4877-bbfc-2429c03f98ee": {
+      "name": "Masked Vandal",
+      "oracleSha256": "619a93b54ed667dd9a2c52203312a55cf307ccbf9ee976b096ed279cc1db842a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Changeling (This card is every creature type.)",
+          "implementation": ["interpreter: changeling (existing keyword)"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When this creature enters, you may exile a creature card from your graveyard. If you do, exile target artifact or enchantment an opponent controls.",
+          "implementation": [
+            "interpreter: doThen exileFromGraveyard; the target is exiled only if a creature card was exiled"
+          ],
+          "engineTestIds": [
+            "cards/masked-vandal.test.ts::masked-vandal-exiles",
+            "cards/masked-vandal.test.ts::masked-vandal-no-creature-card"
+          ],
+          "viewerScenarioIds": ["masked-vandal-exiles", "masked-vandal-no-creature-card"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "91f410c5-4313-462f-8d21-da63988d919f": {
+      "name": "Sutina, Speaker of the Tajuru",
+      "oracleSha256": "5c68fa840c670d7ffe35ed04f5bf67ac1bfadf23ce4093cedb14e74ffaeee907",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When Sutina enters, search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+          "implementation": [
+            "interpreter: enters trigger that searches for a tapped basic land (existing grammar)"
+          ],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever Sutina attacks, you may return a land you control to its owner's hand. When you do, put a +1/+1 counter on target creature.",
+          "implementation": [
+            "interpreter: doThen returnToHand, then a reflexive trigger that chooses its target after the land is returned (CR 603.12)"
+          ],
+          "engineTestIds": [
+            "cards/sutina-speaker-of-the-tajuru.test.ts::sutina-returns-a-land",
+            "cards/sutina-speaker-of-the-tajuru.test.ts::sutina-declines"
+          ],
+          "viewerScenarioIds": ["sutina-returns-a-land", "sutina-declines"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ec3911c0-686f-4c78-838d-a683eed6c01c": {
+      "name": "Cenote Scout",
+      "oracleSha256": "f09b6665254033f1d08c46a6d61e0756dcf68441af5a4f0b304f4cbad8ef3962",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When this creature enters, it explores. (Reveal the top card of your library. Put that card into your hand if it's a land. Otherwise, put a +1/+1 counter on this creature, then put the card back or put it into your graveyard.)",
+          "implementation": ["interpreter: enters trigger; explore on the source (CR 701.44)"],
+          "engineTestIds": [
+            "cards/cenote-scout.test.ts::cenote-scout-reveals-land",
+            "cards/cenote-scout.test.ts::cenote-scout-reveals-nonland"
+          ],
+          "viewerScenarioIds": ["cenote-scout-reveals-land", "cenote-scout-reveals-nonland"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "0566ab5d-c804-4ac0-add2-87fc352b4c7e": {
+      "name": "Phyrexian Awakening",
+      "oracleSha256": "695421103e90e2f9d4779c5b40fb24edff884d00e1a48735ea97b9fa77cd32bb",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When this enchantment enters, incubate 4. (Create an Incubator token with four +1/+1 counters on it and \"{2}: Transform this token.\" It transforms into a 0/0 Phyrexian artifact creature.)",
+          "implementation": [
+            "interpreter: incubate creates a double-faced Incubator token that enters with the counters and transforms for {2} (CR 701.53)"
+          ],
+          "engineTestIds": ["cards/phyrexian-awakening.test.ts::phyrexian-awakening-incubates"],
+          "viewerScenarioIds": ["phyrexian-awakening-incubates"]
+        },
+        {
+          "oracleText": "Phyrexians you control have vigilance.",
+          "implementation": ["interpreter: layer-6 vigilance for Phyrexians you control"],
+          "engineTestIds": ["cards/phyrexian-awakening.test.ts::phyrexian-awakening-incubates"],
+          "viewerScenarioIds": ["phyrexian-awakening-incubates"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "37043e1e-4556-45f7-9484-15dd8ed5272b": {
+      "name": "Rat Out",
+      "oracleSha256": "f5f7bcc74456b5ec4bbbbfa354e09b7f2c3a53bedcc8e617f1a498bfe1877b59",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Up to one target creature gets -1/-1 until end of turn. You create a 1/1 black Rat creature token with \"This token can't block.\"",
+          "implementation": [
+            "interpreter: pumpEachChosenUntilEot on a zero-to-one slot, then a Rat token whose rule static stops it blocking"
+          ],
+          "engineTestIds": [
+            "cards/rat-out.test.ts::rat-out-shrinks-and-makes-a-rat",
+            "cards/rat-out.test.ts::rat-out-no-target",
+            "batch52.test.ts::voracious-vermin-rat-cant-block"
+          ],
+          "viewerScenarioIds": ["rat-out-shrinks-and-makes-a-rat", "rat-out-no-target"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c0b1fba1-4338-4671-934b-098689ad2085": {
+      "name": "Fynn, the Fangbearer",
+      "oracleSha256": "e9b2e917f2b8067ce90bee5c9971eb71a59afd8dfac0f6045c0853588abaa382",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)",
+          "implementation": ["interpreter: deathtouch keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever a creature you control with deathtouch deals combat damage to a player, that player gets two poison counters. (A player with ten or more poison counters loses the game.)",
+          "implementation": [
+            "interpreter: a deathtouch creature you control deals combat damage to a player; two poison counters for that player"
+          ],
+          "engineTestIds": ["cards/fynn-the-fangbearer.test.ts::fynn-deathtouch-poisons"],
+          "viewerScenarioIds": ["fynn-deathtouch-poisons"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "05b9dccb-2364-4bca-a12e-8cb54a3f3a0b": {
+      "name": "Viseling",
+      "oracleSha256": "85615c8679e727688c37e81fe7c6a3d9a4c29b6432eafc49171262500c9d9b79",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of each opponent's upkeep, this creature deals X damage to that player, where X is the number of cards in their hand minus 4.",
+          "implementation": [
+            "interpreter: each opponent's upkeep; that player's hand size minus 4, never below zero (CR 107.1b)"
+          ],
+          "engineTestIds": [
+            "cards/viseling.test.ts::viseling-counts-past-four",
+            "cards/viseling.test.ts::viseling-never-below-zero"
+          ],
+          "viewerScenarioIds": ["viseling-counts-past-four", "viseling-never-below-zero"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b8181d53-1954-4f46-8670-8696440208e8": {
+      "name": "Horn of Greed",
+      "oracleSha256": "3c8ea17f820712604bb05bf4852be5b0eaac2311f334de79dce9c0d6e4173807",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever a player plays a land, that player draws a card.",
+          "implementation": [
+            "interpreter: playsLand trigger for any player, only for a land that was played (CR 305.4)"
+          ],
+          "engineTestIds": [
+            "cards/horn-of-greed.test.ts::horn-of-greed-land-draws",
+            "batch52.test.ts::horn-of-greed-put-is-not-played"
+          ],
+          "viewerScenarioIds": ["horn-of-greed-land-draws"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "aad212b2-57ba-4e70-869b-636842eb7a88": {
+      "name": "Stab Wound",
+      "oracleSha256": "3ed9f2d4ac32581d2c52c4eed69f9f793a298d88f488e064c3d091924400fdaa",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Enchant creature",
+          "implementation": ["interpreter: enchant creature"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Enchanted creature gets -2/-2.",
+          "implementation": ["interpreter: layer-7 -2/-2 on the attached creature"],
+          "engineTestIds": ["cards/stab-wound.test.ts::stab-wound-upkeep-loss"],
+          "viewerScenarioIds": ["stab-wound-upkeep-loss"]
+        },
+        {
+          "oracleText": "At the beginning of the upkeep of enchanted creature's controller, that player loses 2 life.",
+          "implementation": [
+            "interpreter: upkeep trigger only on the turn of the enchanted creature's controller, who loses 2 life"
+          ],
+          "engineTestIds": ["cards/stab-wound.test.ts::stab-wound-upkeep-loss"],
+          "viewerScenarioIds": ["stab-wound-upkeep-loss"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ff5502d2-37f5-4ad5-bee2-3a03ec973268": {
+      "name": "Lasting Tarfire",
+      "oracleSha256": "367034f6a8255fcf81981731c3184f09cfc6911dc3c6b0cdf498b945f4e5c6bf",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of each end step, if you put a counter on a creature this turn, this enchantment deals 2 damage to each opponent.",
+          "implementation": [
+            "interpreter: end-step trigger with an intervening if on the players who put a counter on a creature this turn (CR 603.4)"
+          ],
+          "engineTestIds": [
+            "cards/lasting-tarfire.test.ts::lasting-tarfire-after-a-counter",
+            "cards/lasting-tarfire.test.ts::lasting-tarfire-no-counter",
+            "batch52.test.ts::lasting-tarfire-opponents-counter"
+          ],
+          "viewerScenarioIds": ["lasting-tarfire-after-a-counter", "lasting-tarfire-no-counter"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "1ebafd78-269a-4974-88d2-e75b44b744c2": {
+      "name": "King Macar, the Gold-Cursed",
+      "oracleSha256": "2f37198e7d66fc92591eea396d427d32a7312fc422263343a4ac0e35b3449983",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Inspired — Whenever King Macar becomes untapped, you may exile target creature. If you do, create a Gold token. (It's an artifact with \"Sacrifice this token: Add one mana of any color.\")",
+          "implementation": [
+            "interpreter: becomesUntapped trigger (Inspired, CR 207.2c); one optional choice exiles the target and then creates a Gold token"
+          ],
+          "engineTestIds": [
+            "cards/king-macar-the-gold-cursed.test.ts::king-macar-untaps",
+            "cards/king-macar-the-gold-cursed.test.ts::king-macar-declines",
+            "batch52.test.ts::king-macar-untap-step"
+          ],
+          "viewerScenarioIds": ["king-macar-untaps", "king-macar-declines"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c527eb80-ccac-40b8-8377-c31121613128": {
+      "name": "Dark Deal",
+      "oracleSha256": "60aae2e7c035845345061415d981038fde4e53b25d440d8ba338e0cbc15c1ee7",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each player discards all the cards in their hand, then draws that many cards minus one.",
+          "implementation": [
+            "interpreter: every player discards their hand, then each draws one fewer than they discarded"
+          ],
+          "engineTestIds": ["cards/dark-deal.test.ts::dark-deal-each-counts-own-hand"],
+          "viewerScenarioIds": ["dark-deal-each-counts-own-hand"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "e2487868-f386-438e-a73f-b494f6d35fac": {
+      "name": "Genesis Wave",
+      "oracleSha256": "b3e86bcf0d26672596b880c53fc9f94caf956d5f33bb20c4f74735fd97ecd360",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Reveal the top X cards of your library. You may put any number of permanent cards with mana value X or less from among them onto the battlefield. Then put all cards revealed this way that weren't put onto the battlefield into your graveyard.",
+          "implementation": [
+            "interpreter: lookAtTopN with the announced X as its depth and mana value bound, any number of permanent cards onto the battlefield together, the rest into the graveyard"
+          ],
+          "engineTestIds": ["cards/genesis-wave.test.ts::genesis-wave-x-three"],
+          "viewerScenarioIds": ["genesis-wave-x-three"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "4100e486-0d27-436c-8429-76bc2c1a26ab": {
+      "name": "Goblin Ringleader",
+      "oracleSha256": "577872775137ad5fbe8490d6fdd88c484566124ce460d7c9649e70b382db6030",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Haste (This creature can attack and {T} as soon as it comes under your control.)",
+          "implementation": ["interpreter: haste keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When this creature enters, reveal the top four cards of your library. Put all Goblin cards revealed this way into your hand and the rest on the bottom of your library in any order.",
+          "implementation": [
+            "interpreter: enters trigger; lookAtTopN takes every matching revealed card, the rest on the bottom in any order"
+          ],
+          "engineTestIds": [
+            "cards/goblin-ringleader.test.ts::goblin-ringleader-takes-every-goblin"
+          ],
+          "viewerScenarioIds": ["goblin-ringleader-takes-every-goblin"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "8e7b079d-9ede-421c-bd2b-f9a5126a8e6f": {
+      "name": "Esika's Chariot",
+      "oracleSha256": "e95587af8b88b8daa747e07608e8deb321742ff6acc3dbae7cdc4f666c50cf13",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When Esika's Chariot enters, create two 2/2 green Cat creature tokens.",
+          "implementation": ["interpreter: enters trigger creating two Cat tokens"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever Esika's Chariot attacks, create a token that's a copy of target token you control.",
+          "implementation": [
+            "interpreter: attacks trigger; createTokenCopyOf on a target token you control"
+          ],
+          "engineTestIds": ["cards/esikas-chariot.test.ts::esikas-chariot-copies-a-token"],
+          "viewerScenarioIds": ["esikas-chariot-copies-a-token"]
+        },
+        {
+          "oracleText": "Crew 4",
+          "implementation": ["interpreter: crew 4"],
+          "engineTestIds": ["cards/esikas-chariot.test.ts::esikas-chariot-copies-a-token"],
+          "viewerScenarioIds": ["esikas-chariot-copies-a-token"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "142b2f24-49f6-4ef8-9731-9ae2e513f796": {
+      "name": "Croaking Counterpart",
+      "oracleSha256": "0cc76714bc2dc80205a250dfbc155df6a67bd93560370da13d31c0bc9b6d6bcc",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Create a token that's a copy of target non-Frog creature, except it's a 1/1 green Frog.",
+          "implementation": [
+            "interpreter: createTokenCopyOf with its own size, color and creature type as copiable values (CR 707.9b, 707.9d)"
+          ],
+          "engineTestIds": [
+            "cards/croaking-counterpart.test.ts::croaking-counterpart-makes-a-frog",
+            "batch53.test.ts::croaking-counterpart-drops-a-defined-size",
+            "batch53.test.ts::croaking-counterpart-both-faces"
+          ],
+          "viewerScenarioIds": ["croaking-counterpart-makes-a-frog"]
+        },
+        {
+          "oracleText": "Flashback {3}{G}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+          "implementation": ["interpreter: flashback alternative cost"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "112f2b3f-32e7-40b1-b80e-0b99184a840c": {
+      "name": "Electroduplicate",
+      "oracleSha256": "5b32e4add9490ab56c32ba0eb1c771b815ce068680700467e05105afc480d5a8",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Create a token that's a copy of target creature you control, except it has haste and \"At the beginning of the end step, sacrifice this token.\"",
+          "implementation": [
+            "interpreter: createTokenCopyOf with haste and a quoted end-step sacrifice trigger as copiable values (CR 707.9a)"
+          ],
+          "engineTestIds": ["cards/electroduplicate.test.ts::electroduplicate-hasty-copy-attacks"],
+          "viewerScenarioIds": ["electroduplicate-hasty-copy-attacks"]
+        },
+        {
+          "oracleText": "Flashback {2}{R}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+          "implementation": ["interpreter: flashback alternative cost"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "2e00ccc9-6d5f-4de3-bbec-48b49d363244": {
+      "name": "Preston, the Vanisher",
+      "oracleSha256": "0ab5519016d526565eab23ab8a8c9f7a2ff014428b1b309343154bd3f3f6bf9d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever another nontoken creature you control enters, if it wasn't cast, create a token that's a copy of that creature, except it's a 0/1 white Illusion.",
+          "implementation": [
+            "interpreter: enters trigger with the intervening if triggerObjectWasNotCast (CR 603.4); a 0/1 white Illusion copy"
+          ],
+          "engineTestIds": [
+            "cards/preston-the-vanisher.test.ts::preston-copies-a-reanimated-creature",
+            "cards/preston-the-vanisher.test.ts::preston-ignores-a-cast-creature",
+            "batch53.test.ts::preston-the-vanisher-only-an-illusion"
+          ],
+          "viewerScenarioIds": [
+            "preston-copies-a-reanimated-creature",
+            "preston-ignores-a-cast-creature"
+          ]
+        },
+        {
+          "oracleText": "{1}{W}, Sacrifice five Illusions: Exile target nonland permanent.",
+          "implementation": [
+            "interpreter: sacrifice five Illusions as a cost; exile target nonland permanent"
+          ],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "e8d0accc-b320-4c07-8a71-a09db860351e": {
+      "name": "Vaultborn Tyrant",
+      "oracleSha256": "457ad00920a376b792eba29b002a43e219073030f9b32f34e160565dd346ef88",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Trample",
+          "implementation": ["interpreter: trample keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever this creature or another creature you control with power 4 or greater enters, you gain 3 life and draw a card.",
+          "implementation": [
+            "interpreter: this creature or another creature you control with power 4 or greater enters"
+          ],
+          "engineTestIds": ["cards/vaultborn-tyrant.test.ts::vaultborn-tyrant-dies-once"],
+          "viewerScenarioIds": ["vaultborn-tyrant-dies-once"]
+        },
+        {
+          "oracleText": "When this creature dies, if it's not a token, create a token that's a copy of it, except it's an artifact in addition to its other types.",
+          "implementation": [
+            "interpreter: dies trigger if the source is not a token; an artifact copy from its last known copiable values (CR 608.2h, 707.2)"
+          ],
+          "engineTestIds": [
+            "cards/vaultborn-tyrant.test.ts::vaultborn-tyrant-dies-once",
+            "batch53.test.ts::vaultborn-tyrant-token-stays-dead"
+          ],
+          "viewerScenarioIds": ["vaultborn-tyrant-dies-once"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "9b836c32-84f0-41ae-b7d9-67b92c743c60": {
+      "name": "Horn of the Mark",
+      "oracleSha256": "cdd465d1caf4c616c674dc094302bc79da0a76b9ca6e44d1e4da904fe2eb3620",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever two or more creatures you control attack a player, look at the top five cards of your library. You may reveal a creature card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.",
+          "implementation": [
+            "interpreter: attackDeclared counted per attacked player with a minimum of two attackers (CR 508.1, 603.2c)"
+          ],
+          "engineTestIds": [
+            "cards/horn-of-the-mark.test.ts::horn-of-the-mark-two-at-one-player",
+            "cards/horn-of-the-mark.test.ts::horn-of-the-mark-split-attack"
+          ],
+          "viewerScenarioIds": [
+            "horn-of-the-mark-two-at-one-player",
+            "horn-of-the-mark-split-attack"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "66465bc1-4a34-4951-be53-57f90002976a": {
+      "name": "Gleeful Demolition",
+      "oracleSha256": "e726d3537febc1cfc8440bd4e7f26cc28f993055c8cf6228d0d338aeaf335b87",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Destroy target artifact. If you controlled that artifact, create three 1/1 red Phyrexian Goblin creature tokens.",
+          "implementation": [
+            "interpreter: destroy, then a conditional effect on who controlled the target as this began to resolve (CR 608.2h)"
+          ],
+          "engineTestIds": [
+            "cards/gleeful-demolition.test.ts::gleeful-demolition-own-artifact",
+            "cards/gleeful-demolition.test.ts::gleeful-demolition-their-artifact"
+          ],
+          "viewerScenarioIds": [
+            "gleeful-demolition-own-artifact",
+            "gleeful-demolition-their-artifact"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "63c1eda1-3e6f-4e9c-adf3-a43164df98bb": {
+      "name": "Ankh of Mishra",
+      "oracleSha256": "0040a63d5389cc55b4c52f7dc7797420c011f82b899841fe151f373a0a123f95",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever a land enters, this artifact deals 2 damage to that land's controller.",
+          "implementation": ["interpreter: a land enters; 2 damage to that land's controller"],
+          "engineTestIds": [
+            "cards/ankh-of-mishra.test.ts::ankh-of-mishra-damages-the-lands-controller"
+          ],
+          "viewerScenarioIds": ["ankh-of-mishra-damages-the-lands-controller"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "797d8776-9dcf-45b1-8c5e-1d025f916773": {
+      "name": "Match the Odds",
+      "oracleSha256": "a089db7f5d83d80b6a84a79697c37953ab8866c7e90a4b1a7909df66a4532f87",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Create a 1/1 white Ally creature token. Put a +1/+1 counter on it for each creature your opponents control.",
+          "implementation": [
+            "interpreter: createToken, then putCountersOnCreatedTokens with a counted amount"
+          ],
+          "engineTestIds": [
+            "cards/match-the-odds.test.ts::match-the-odds-counts-opposing-creatures"
+          ],
+          "viewerScenarioIds": ["match-the-odds-counts-opposing-creatures"]
         }
       ],
       "gameplayAiScenarioIds": []

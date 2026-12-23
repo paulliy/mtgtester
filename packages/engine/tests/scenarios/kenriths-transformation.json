@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "card": "Kenrith's Transformation",
+  "supportCards": [
+    {
+      "name": "Scenario Dragon",
+      "typeLine": "Creature — Dragon",
+      "manaCost": "{4}{R}",
+      "power": "5",
+      "toughness": "5",
+      "oracleText": "Flying, lifelink"
+    },
+    {
+      "name": "Scenario Disenchant",
+      "typeLine": "Instant",
+      "manaCost": "{W}",
+      "oracleText": "Destroy target enchantment."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "kenriths-transformation-elk",
+      "title": "Kenrith's Transformation: a Dragon becomes a plain 3/3",
+      "clauses": [1, 2, 3],
+      "instructions": [
+        "Cast Kenrith's Transformation on P2's Scenario Dragon (5/5 flying, lifelink)."
+      ],
+      "expectedOutcome": "P1 draws a card, and Scenario Dragon is a 3/3 with no abilities.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Forest", "Forest"],
+          "hand": ["Kenrith's Transformation"],
+          "libraryTop": ["Scenario Disenchant"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Dragon"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Kenrith's Transformation/",
+          "targets": ["Scenario Dragon"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Dragon",
+            "power": 3,
+            "toughness": 3,
+            "player": "P2"
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Dragon",
+            "player": "P2",
+            "lacks": ["flying", "lifelink"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Disenchant"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "kenriths-transformation-ends-with-the-aura",
+      "title": "Kenrith's Transformation: the creature is itself again",
+      "clauses": [3],
+      "instructions": ["Destroy the Kenrith's Transformation attached to Scenario Dragon."],
+      "expectedOutcome": "Scenario Dragon is a 5/5 with flying and lifelink again.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Plains",
+            {
+              "card": "Kenrith's Transformation",
+              "attachedTo": {
+                "player": "P2",
+                "card": "Scenario Dragon"
+              }
+            }
+          ],
+          "hand": ["Scenario Disenchant"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Dragon"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Disenchant/",
+          "targets": ["Kenrith's Transformation"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Dragon",
+            "power": 5,
+            "toughness": 5,
+            "player": "P2"
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Dragon",
+            "player": "P2",
+            "has": ["flying", "lifelink"]
+          }
+        }
+      ]
+    }
+  ]
+}

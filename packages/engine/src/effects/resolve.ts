@@ -35,7 +35,12 @@ import {
   setCounterCount,
   expireCounterBoundAttackRestrictions,
 } from '../state/counters';
-import { isPermanentCard, PERMANENT_CARD_TYPES } from '../cards/definition';
+import {
+  type BackFace,
+  type CardDefinition,
+  isPermanentCard,
+  PERMANENT_CARD_TYPES,
+} from '../cards/definition';
 import type { ObjectFacts } from '../cards/source-identity';
 import {
   eventObjectFacts,
@@ -83,6 +88,8 @@ import { ALL_COLORS } from '@mtg/shared';
 import { abilityModeSelections } from '../actions/ability-modes';
 import type {
   AttackRequirementSpec,
+  CharacteristicChange,
+  CopyExceptions,
   ManaRider,
   StackAbilitySnapshot,
   TokenSpec,
@@ -90,6 +97,7 @@ import type {
 } from '../cards/ability';
 import type {
   Ability,
+  ActivatedAbility,
   AbilityCost,
   Effect,
   EffectRef,
@@ -159,6 +167,8 @@ import {
   queueVanishingSacrifice,
   applyCopy,
   applyCopyOfCard,
+  restoreCopyBeneath,
+  type ApplyCopyOptions,
   applyTokenCreationReplacements,
   chooseTokenReplacementOrder,
   planTokenCreation,
@@ -172,6 +182,7 @@ import {
   createTokens,
   paysEntersUnlessDiscard,
   createTokenGroups,
+  incubate,
   createTokensForPlayers,
   canAttach,
   moveObject,
@@ -2279,6 +2290,7 @@ function* resolveSuspendPlay(
       controllerId,
     );
     yield* moveObject(ctx, card, { zone: 'battlefield', controllerId });
+    queuePlayerTriggersForEvent(ctx, 'playsLand', controllerId);
     return;
   }
   if (!freeCardIsCastable(ctx, card, controllerId)) return;
@@ -2631,7 +2643,22 @@ function* executeAbilityEffects(
     original: EnginePermanent,
     options: Partial<Extract<Effect, { op: 'createTokenCopyOf' }>>,
   ) => {
-    const baseSpec = tokenSpecCopying(ctx, original, options.exceptNonLegendary === true);
+    const copied = tokenSpecCopying(ctx, original, options.exceptNonLegendary === true);
+    const definition = copied.copyDefinition;
+    const baseSpec: typeof copied =
+      definition === undefined
+        ? copied
+        : {
+            ...copied,
+            keywords: withoutReplacedKeywords(copied.keywords ?? [], options),
+            copyDefinition: {
+              ...withCopyExceptions(definition, options),
+              // Both faces of a copied double-faced permanent carry the exceptions (CR 707.8a).
+              ...(definition.backFace === undefined
+                ? {}
+                : { backFace: withCopyExceptions(definition.backFace, options) }),
+            },
+          };
     return {
       ...baseSpec,
       ...(options.addTypes !== undefined
@@ -2663,6 +2690,17 @@ function* executeAbilityEffects(
       ...(options.addKeywords !== undefined
         ? { keywords: [...new Set([...(baseSpec.keywords ?? []), ...options.addKeywords])] }
         : {}),
+      ...(options.addTriggers !== undefined
+        ? { triggers: [...(baseSpec.triggers ?? []), ...options.addTriggers] }
+        : {}),
+      ...(options.setColors !== undefined || options.addColors !== undefined
+        ? {
+            colors: [
+              ...new Set([...(options.setColors ?? baseSpec.colors), ...(options.addColors ?? [])]),
+            ],
+          }
+        : {}),
+      ...copiedSubtypes(baseSpec, options),
     };
   };
   /** What the latest mass or multi-target removal of this ability destroyed or exiled. */
@@ -2715,11 +2753,17 @@ function* executeAbilityEffects(
       ...(scope.eventPlayerId === undefined ? {} : { eventPlayerId: scope.eventPlayerId }),
     });
   source = { ...source, resolutionTargets };
+  const readsTargetWas = ability.effects.some(
+    (effect) => effect.op === 'conditionalEffect' && effect.condition.kind === 'targetWas',
+  );
   for (const [slot, id] of targets.entries()) {
     const player = ctx.state.players.find((candidate) => candidate.id === id);
     const stack = ctx.state.stack.find((entry) => entry.id === id);
     const object = findObjectById(ctx, id) as { controllerId?: PlayerId } | undefined;
-    refControllerCache.set(slot, player?.id ?? stack?.controllerId ?? object?.controllerId);
+    const controllerId = player?.id ?? stack?.controllerId ?? object?.controllerId;
+    if (controllerId !== undefined)
+      (resolutionTargets.controllers ??= new Map()).set(slot, controllerId);
+    refControllerCache.set(slot, controllerId ?? resolutionTargets.controllers?.get(slot));
     if (player !== undefined || stack !== undefined) refStableIdCache.set(slot, id);
     if (stack?.kind === 'spell') {
       const definition = spellDefinitionOf(ctx, stack);
@@ -2729,6 +2773,17 @@ function* executeAbilityEffects(
         ...spellCandidate(ctx, stack.controllerId, definition, stack.sourceCardId),
         manaValue,
       };
+    }
+    // "If you controlled that artifact" (Gleeful Demolition): a permanent before an earlier
+    // sentence moved it. Only abilities that ask pay for the characteristics read.
+    if (readsTargetWas) {
+      const permanent = ctx.state.battlefield.find((candidate) => candidate.id === id);
+      if (permanent !== undefined)
+        (scope.targetCandidates ??= {})[slot] = candidateOf(
+          ctx,
+          permanent,
+          computeCharacteristics(ctx, permanent),
+        );
     }
     const graveyardOwner = ctx.state.players.find((candidate) =>
       candidate.graveyard.some((card) => card.id === id),
@@ -2808,6 +2863,28 @@ function* executeAbilityEffects(
         return currentId === null ? [] : [currentId];
       }),
     );
+  /** One permanent gets +power/+toughness until end of turn (CR 611.2a). */
+  const pumpUntilEot = (perm: EnginePermanent, power: number, toughness: number): void => {
+    ctx.state.effects.push({
+      id: `eff-${ctx.state.nextObjectNum++}`,
+      sourceId: source.cardId,
+      description: `${perm.name} gets ${signed(power)}/${signed(toughness)} until end of turn`,
+      targetCardIds: [perm.cardId],
+      kind: 'ptDelta',
+      power,
+      toughness,
+      timestamp: ctx.state.nextTimestamp++,
+    });
+    const pt = effectivePT(ctx, perm);
+    emit(ctx, 'pump', {
+      source: source.name,
+      target: perm.name,
+      power,
+      toughness,
+      nowPower: pt.power,
+      nowToughness: pt.toughness,
+    });
+  };
   const legalChosenPermanents = (slot: number): EnginePermanent[] => {
     // A per-player spec (Nils) was expanded into one slot per player; naming it names them all.
     const slots = ability.targets.flatMap((candidate, index) =>
@@ -3104,27 +3181,8 @@ function* executeAbilityEffects(
         if (target === undefined) break;
         const power = amountOf(effect.power);
         const toughness = amountOf(effect.toughness);
-        for (const perm of sameNameGroup(ctx, target, effect.sameNameAlso)) {
-          ctx.state.effects.push({
-            id: `eff-${ctx.state.nextObjectNum++}`,
-            sourceId: source.cardId,
-            description: `${perm.name} gets ${signed(power)}/${signed(toughness)} until end of turn`,
-            targetCardIds: [perm.cardId],
-            kind: 'ptDelta',
-            power,
-            toughness,
-            timestamp: ctx.state.nextTimestamp++,
-          });
-          const pt = effectivePT(ctx, perm);
-          emit(ctx, 'pump', {
-            source: source.name,
-            target: perm.name,
-            power,
-            toughness,
-            nowPower: pt.power,
-            nowToughness: pt.toughness,
-          });
-        }
+        for (const perm of sameNameGroup(ctx, target, effect.sameNameAlso))
+          pumpUntilEot(perm, power, toughness);
         break;
       }
       case 'playersCantGainLifeThisTurn': {
@@ -3710,6 +3768,13 @@ function* executeAbilityEffects(
         }
         break;
       }
+      case 'pumpEachChosenUntilEot': {
+        const power = amountOf(effect.power);
+        const toughness = amountOf(effect.toughness);
+        for (const chosen of legalChosenPermanents(effect.targetSlot))
+          pumpUntilEot(chosen, power, toughness);
+        break;
+      }
       case 'exileEachChosen': {
         const exiled: EnginePermanent[] = [];
         for (const chosen of legalChosenPermanents(effect.targetSlot)) {
@@ -3744,6 +3809,25 @@ function* executeAbilityEffects(
           if (permanent.tapped) continue;
           permanent.tapped = true;
           queueTriggersForObject(ctx, 'becomesTapped', permanent);
+        }
+        break;
+      }
+      case 'untapEachChosen': {
+        for (const permanent of legalChosenPermanents(effect.targetSlot))
+          untapPermanent(ctx, permanent);
+        break;
+      }
+      case 'gainControlEachChosen': {
+        // The whole set is fixed before anything changes hands (CR 611.2c).
+        for (const permanent of legalChosenPermanents(effect.targetSlot)) {
+          const change = permanent.controllerId !== source.controllerId;
+          changeController(ctx, permanent, source.controllerId);
+          if (change)
+            emit(ctx, 'gainControl', {
+              source: source.name,
+              target: permanent.name,
+              newController: source.controllerId,
+            });
         }
         break;
       }
@@ -5183,11 +5267,14 @@ function* executeAbilityEffects(
         const players =
           effect.target === 'eachOpponent'
             ? opponentsOf(ctx, controller.id)
-            : (() => {
-                const id = ref(effect.target);
-                const player = id === null ? undefined : ctx.state.players.find((p) => p.id === id);
-                return player === undefined ? [] : [player];
-              })();
+            : effect.target === 'eachPlayer'
+              ? ctx.state.players.filter((player) => !player.hasLost)
+              : (() => {
+                  const id = ref(effect.target);
+                  const player =
+                    id === null ? undefined : ctx.state.players.find((p) => p.id === id);
+                  return player === undefined ? [] : [player];
+                })();
         for (const player of players) {
           player.poisonCounters += count;
           emit(
@@ -6209,6 +6296,149 @@ function* executeAbilityEffects(
         });
         break;
       }
+      case 'doThen': {
+        const chosen = (
+          cards: (EngineCardObject | EnginePermanent)[],
+          what: string,
+          verb: string,
+        ) =>
+          chooseCard(ctx, {
+            player: controller.id,
+            prompt: `${source.name}: ${effect.optional === true ? 'you may choose' : 'choose'} ${what}`,
+            cards,
+            type: 'pickCard',
+            verb,
+            ...(effect.optional === true
+              ? { decline: { type: 'decline', description: 'Choose nothing', verb: 'Decline' } }
+              : {}),
+          });
+        let done = false;
+        if (effect.action === 'returnToHand') {
+          const pick = yield* chosen(
+            affectedBy(ctx, source, effect.selector!).filter(
+              (permanent) => permanent.controllerId === controller.id,
+            ),
+            "a permanent to return to its owner's hand",
+            'Return',
+          );
+          if (pick !== null) {
+            yield* moveObject(ctx, pick, { zone: 'hand' });
+            done = true;
+          }
+        } else if (effect.action === 'exileFromGraveyard') {
+          const pick = yield* chosen(
+            controller.graveyard.filter((card) =>
+              selectMatches(cardZoneCandidate(ctx, card, controller.id), effect.selector!, {
+                cardId: source.cardId,
+                controllerId: source.controllerId,
+              }),
+            ),
+            'a card in your graveyard to exile',
+            'Exile',
+          );
+          if (pick !== null) {
+            yield* moveObject(ctx, pick, { zone: 'exile' });
+            done = true;
+          }
+        } else {
+          const perm = sourcePermanent();
+          if (perm === undefined) break;
+          if (effect.action === 'tapSource') {
+            if (perm.tapped) break;
+            perm.tapped = true;
+            queueTriggersForObject(ctx, 'becomesTapped', perm);
+            done = true;
+          } else {
+            const count = effect.count ?? 1;
+            if (counterCount(perm.counters, effect.counter!) < count) break;
+            yield* executeAbility(
+              ctx,
+              source,
+              {
+                ...ability,
+                effects: [
+                  { op: 'removeCounters', target: 'source', counter: effect.counter!, count },
+                ],
+              },
+              targets,
+              triggerObjectCardId,
+              extraScope,
+            );
+            done = true;
+          }
+        }
+        if (done)
+          yield* executeAbility(
+            ctx,
+            source,
+            { ...ability, effects: effect.then },
+            targets,
+            triggerObjectCardId,
+            extraScope,
+            countTargets,
+            divisionAmounts,
+          );
+        break;
+      }
+      case 'mayPayXThen': {
+        const max = Math.min(
+          effect.max === undefined ? Infinity : Math.max(0, amountOf(effect.max)),
+          // A cost with no {X} would never stop being payable.
+          (effect.cost.x ?? 0) > 0 ? Infinity : 0,
+        );
+        const mana = manaSourcesFor(ctx, controller.id);
+        const allows = allowanceFor(ctx, controller.id, { kind: 'other' });
+        const life = playerLifeLocked(ctx, controller.id) ? 0 : controller.life;
+        const payable: number[] = [];
+        for (let x = 0; x <= max; x++) {
+          if (!canPay(withX(effect.cost, x), controller.manaEntries, mana, allows, life)) break;
+          payable.push(x);
+        }
+        if (payable.length === 0) break;
+        // Declining and paying X=0 (just the rest of the cost, e.g. {R}) are different choices
+        // (CR 107.3b): the second spends mana, the first does not.
+        const outcome = yield {
+          decisionType: 'general',
+          player: controller.id,
+          prompt: `${source.name}: pay ${describeManaCost(effect.cost)} for X?`,
+          options: [
+            plainOption({ type: 'decline', description: "Don't pay", verb: 'Decline' }),
+            ...payable.map((x) => ({
+              type: 'payX',
+              description: `Pay X=${x} (${describeManaCost(withX(effect.cost, x))})`,
+            })),
+          ],
+        };
+        if (outcome.index === 0) break;
+        const x = optionAt(
+          payable,
+          { ...outcome, index: outcome.index - 1 },
+          'resolve.mayPayXThen',
+        );
+        yield* payManaCost(ctx, controller, withX(effect.cost, x));
+        yield* executeAbility(
+          ctx,
+          source,
+          { ...ability, effects: effect.then },
+          targets,
+          triggerObjectCardId,
+          { ...extraScope, x },
+          countTargets,
+          divisionAmounts,
+        );
+        break;
+      }
+      case 'reflexiveTrigger':
+        ctx.state.pendingTriggers.push({
+          controllerId: source.controllerId,
+          sourceCardId: source.cardId,
+          ...(source.id === undefined ? {} : { sourceObjectId: source.id }),
+          sourceOracleId: source.oracleId,
+          sourceName: ctx.defs.get(source.oracleId)?.name ?? source.name,
+          ability: effect.then,
+          ...(scope.x === undefined ? {} : { scope: { x: scope.x } }),
+        });
+        break;
       case 'sacrificeSourceThenReflexive': {
         const perm = sourcePermanent();
         // Only a permanent you control can be sacrificed (CR 701.21a).
@@ -7343,75 +7573,81 @@ function* executeAbilityEffects(
       case 'revealCreatureOrBottom':
         yield* revealCreatureOrBottom(ctx, source, controller.id);
         break;
+      case 'incubate':
+        yield* incubate(ctx, controller.id, Math.max(0, amountOf(effect.count)));
+        break;
       case 'explore': {
-        const currentId = ref(effect.target);
-        const permanent = currentId === null ? undefined : findPermanent(ctx, currentId);
-        // A permanent that left the battlefield still explores, as it last existed (CR 701.44c).
-        // Read the last-known facts of the object the reference names: an activated ability (a
-        // Map token's) has no event object, and a trigger's event object is not its target.
-        const last =
-          permanent !== undefined
-            ? undefined
-            : typeof effect.target === 'number'
-              ? targetObjectFacts(ctx, scope, effect.target)
-              : effect.target === 'triggerObject'
-                ? eventObjectFacts(ctx, scope)
-                : effect.target === 'source'
-                  ? sourceObjectFacts(ctx, scope)
-                  : undefined;
-        // A target that was illegal as the ability began to resolve is not affected
-        // (CR 608.2b): `scope.targets` holds no id for it, so it has no last-known facts either
-        // and does not explore. A legal one that left during this resolution still does.
-        if (permanent === undefined && last === undefined && typeof effect.target === 'number')
-          break;
-        const playerId = permanent?.controllerId ?? last?.candidate.controllerId ?? controller.id;
-        const player = playerById(ctx, playerId);
-        const top = player.library[0];
-        if (top !== undefined)
+        const times = effect.times === undefined ? 1 : amountOf(effect.times);
+        for (let explored = 0; explored < times; explored++) {
+          const currentId = ref(effect.target);
+          const permanent = currentId === null ? undefined : findPermanent(ctx, currentId);
+          // A permanent that left the battlefield still explores, as it last existed (CR 701.44c).
+          // Read the last-known facts of the object the reference names: an activated ability (a
+          // Map token's) has no event object, and a trigger's event object is not its target.
+          const last =
+            permanent !== undefined
+              ? undefined
+              : typeof effect.target === 'number'
+                ? targetObjectFacts(ctx, scope, effect.target)
+                : effect.target === 'triggerObject'
+                  ? eventObjectFacts(ctx, scope)
+                  : effect.target === 'source'
+                    ? sourceObjectFacts(ctx, scope)
+                    : undefined;
+          // A target that was illegal as the ability began to resolve is not affected
+          // (CR 608.2b): `scope.targets` holds no id for it, so it has no last-known facts either
+          // and does not explore. A legal one that left during this resolution still does.
+          if (permanent === undefined && last === undefined && typeof effect.target === 'number')
+            break;
+          const playerId = permanent?.controllerId ?? last?.candidate.controllerId ?? controller.id;
+          const player = playerById(ctx, playerId);
+          const top = player.library[0];
+          if (top !== undefined)
+            emit(
+              ctx,
+              'revealCard',
+              { player: player.id, cardId: top.cardId, name: top.name, revealed: true },
+              player.id,
+            );
+          if (
+            top !== undefined &&
+            getDefByOracleId(ctx, top.oracleId, top.name).types.includes('Land')
+          ) {
+            yield* moveObject(ctx, top, { zone: 'hand' });
+          } else {
+            if (permanent !== undefined)
+              yield* addCounterPlacements(ctx, source, [
+                { perm: permanent, counter: '+1/+1', count: 1, placingPlayerId: player.id },
+              ]);
+            if (top !== undefined) {
+              const choice = yield {
+                decisionType: 'general',
+                player: player.id,
+                prompt: `${source.name}: put the revealed card into your graveyard?`,
+                options: [
+                  plainOption({
+                    type: 'exploreGraveyard',
+                    description: `Put ${top.name} into your graveyard`,
+                    verb: 'Put into graveyard',
+                  }),
+                  plainOption({
+                    type: 'keepTop',
+                    description: `Keep ${top.name} on top`,
+                    verb: 'Keep on top',
+                    role: 'decline',
+                  }),
+                ],
+              };
+              if (choice.index === 0) yield* moveObject(ctx, top, { zone: 'graveyard' });
+            }
+          }
           emit(
             ctx,
-            'revealCard',
-            { player: player.id, cardId: top.cardId, name: top.name, revealed: true },
+            'explore',
+            { player: player.id, permanent: permanent?.name ?? last?.name ?? source.name },
             player.id,
           );
-        if (
-          top !== undefined &&
-          getDefByOracleId(ctx, top.oracleId, top.name).types.includes('Land')
-        ) {
-          yield* moveObject(ctx, top, { zone: 'hand' });
-        } else {
-          if (permanent !== undefined)
-            yield* addCounterPlacements(ctx, source, [
-              { perm: permanent, counter: '+1/+1', count: 1, placingPlayerId: player.id },
-            ]);
-          if (top !== undefined) {
-            const choice = yield {
-              decisionType: 'general',
-              player: player.id,
-              prompt: `${source.name}: put the revealed card into your graveyard?`,
-              options: [
-                plainOption({
-                  type: 'exploreGraveyard',
-                  description: `Put ${top.name} into your graveyard`,
-                  verb: 'Put into graveyard',
-                }),
-                plainOption({
-                  type: 'keepTop',
-                  description: `Keep ${top.name} on top`,
-                  verb: 'Keep on top',
-                  role: 'decline',
-                }),
-              ],
-            };
-            if (choice.index === 0) yield* moveObject(ctx, top, { zone: 'graveyard' });
-          }
         }
-        emit(
-          ctx,
-          'explore',
-          { player: player.id, permanent: permanent?.name ?? last?.name ?? source.name },
-          player.id,
-        );
         break;
       }
       case 'exileLibraryTop': {
@@ -8183,7 +8419,16 @@ function* executeAbilityEffects(
         yield* proliferate(ctx, source, controller);
         break;
       case 'lookAtTopN':
-        yield* lookAtTopN(ctx, source, controller, effect);
+        yield* lookAtTopN(
+          ctx,
+          source,
+          controller,
+          effect,
+          amountOf(effect.count),
+          effect.mayPut?.maxManaValue === undefined
+            ? undefined
+            : amountOf(effect.mayPut.maxManaValue),
+        );
         break;
       case 'eachPlayerGainsLife': {
         const amount = amountOf(effect.amount);
@@ -8315,6 +8560,13 @@ function* executeAbilityEffects(
           targets: tokens.map((token) => token.name),
           keyword: effect.keyword,
         });
+        break;
+      }
+      case 'putCountersOnCreatedTokens': {
+        const count = amountOf(effect.count);
+        for (const token of createdThisResolutionEvent)
+          if (ctx.state.battlefield.includes(token))
+            yield* addCounters(ctx, source, token, effect.counter, count);
         break;
       }
       case 'reflexiveOnCreatedToken': {
@@ -9024,13 +9276,27 @@ function* executeAbilityEffects(
           copyOptions.tapped === true,
           true,
         );
-        // "Exile that token at the beginning of the next end step" (Stormsplitter) follows it.
-        createdThisResolutionEvent.push(
+        // "Those tokens" include a replacement's additions (Queen Allenal's Soldier, CR 614.1c).
+        const eventTokens = [
           ...madeCopies,
           ...tokensCreatedSince(ctx, battlefieldBeforeCopies).filter(
             (token) => !madeCopies.includes(token),
           ),
-        );
+        ];
+        // They attack only during combat, under the attacking player's control (CR 506.3b).
+        if (copyOptions.attacking === true && controller.id === ctx.state.currentTurnPlayer)
+          yield* enterExtrasAttacking(
+            ctx,
+            controller,
+            source.name,
+            eventTokens,
+            opponentsOf(ctx, controller.id)
+              .filter((player) => !player.hasLost)
+              .map((player) => player.id),
+            true,
+          );
+        // "Exile that token at the beginning of the next end step" (Stormsplitter) follows it.
+        createdThisResolutionEvent.push(...eventTokens);
         for (const token of madeCopies) {
           if (copyOptions.goadedForRestOfGame === true)
             addGoadRequirement(ctx, token, controller.id, true);
@@ -9062,47 +9328,55 @@ function* executeAbilityEffects(
         doubleEachPlayerCounter(ctx, source, player, controller.id);
         break;
       }
-      case 'becomeCopyOf': {
-        const targetId = ref(effect.ref);
+      case 'becomeCopyOf':
+      case 'becomeCopyOfTarget':
+      case 'becomeCopyEach': {
+        const copiedId = ref(effect.ref);
         // "Becomes a copy of that creature" after it left: its last known copiable values
         // (CR 608.2h, 707.2), as for a token copy.
-        const target =
-          (targetId === null ? undefined : findPermanent(ctx, targetId)) ??
-          (effect.ref === 'triggerObject' ? lastKnownCopiable(ctx, scope) : undefined);
-        const self = ctx.state.battlefield.find(
-          (p) => p.cardId === source.cardId && (source.id === undefined || p.id === source.id),
-        );
-        if (target === undefined || self === undefined || target.cardId === self.cardId) break;
-        applyCopy(ctx, self, target as EnginePermanent, {
-          untilEot: effect.untilEot,
-          addTypes: effect.addTypes,
-          addSupertypes: effect.addSupertypes,
-          nameOverride: effect.nameOverride,
-        });
-        emit(ctx, 'becomeCopy', {
-          source: source.name,
-          target: target.name,
-          untilEot: effect.untilEot === true,
-        });
-        break;
-      }
-      case 'becomeCopyOfTarget': {
-        const targetId = ref(effect.target);
-        const copyId = ref(effect.ref);
-        const target = targetId === null ? undefined : findPermanent(ctx, targetId);
-        const copy = copyId === null ? undefined : findPermanent(ctx, copyId);
-        if (target === undefined || copy === undefined || target.cardId === copy.cardId) break;
-        applyCopy(ctx, target as EnginePermanent, copy as EnginePermanent, {
-          untilEot: effect.untilEot,
-          addTypes: effect.addTypes,
-          addSupertypes: effect.addSupertypes,
-          nameOverride: effect.nameOverride,
-        });
-        emit(ctx, 'becomeCopy', {
-          source: source.name,
-          target: copy.name,
-          untilEot: effect.untilEot === true,
-        });
+        const permanent =
+          (copiedId === null ? undefined : findPermanent(ctx, copiedId)) ??
+          (effect.op === 'becomeCopyOf' && effect.ref === 'triggerObject'
+            ? lastKnownCopiable(ctx, scope)
+            : undefined);
+        const card =
+          permanent !== undefined || copiedId === null
+            ? undefined
+            : ctx.state.players
+                .flatMap((player) => player.graveyard)
+                .find((candidate) => candidate.id === copiedId);
+        const copied = permanent ?? card;
+        if (copied === undefined) break;
+        let copiers: EnginePermanent[];
+        if (effect.op === 'becomeCopyEach') copiers = affectedBy(ctx, source, effect.selector);
+        else if (effect.op === 'becomeCopyOf')
+          copiers = ctx.state.battlefield.filter(
+            (p) => p.cardId === source.cardId && (source.id === undefined || p.id === source.id),
+          );
+        else {
+          const copierId = ref(effect.target);
+          const copier = copierId === null ? undefined : findPermanent(ctx, copierId);
+          copiers = copier === undefined ? [] : [copier];
+        }
+        const options: ApplyCopyOptions = {
+          ...effect,
+          ...(effect.hasThisAbility === true ? thisCopyAbility(ctx, source, ability, effect) : {}),
+        };
+        // The copied permanent changes last, so that the others copy the values it had before.
+        const others = copiers.filter((copier) => copier.cardId !== copied.cardId);
+        const itself = copiers.filter((copier) => copier.cardId === copied.cardId);
+        const leavesOutItself = effect.op === 'becomeCopyEach' && effect.other === true;
+        for (const copier of leavesOutItself ? others : [...others, ...itself]) {
+          const name = copier.name;
+          if (permanent !== undefined)
+            applyCopy(ctx, copier, permanent as EnginePermanent, options);
+          else applyCopyOfCard(ctx, copier, copied as EngineCardObject, options);
+          emit(ctx, 'becomeCopy', {
+            source: effect.op === 'becomeCopyEach' ? name : source.name,
+            target: copied.name,
+            untilEot: effect.untilEot === true,
+          });
+        }
         break;
       }
       case 'untapEach':
@@ -10958,6 +11232,57 @@ function* executeAbilityEffects(
         emit(ctx, 'becomeCreature', { source: source.name, target: perm.name });
         break;
       }
+      case 'changeCharacteristics': {
+        const affected =
+          effect.selector !== undefined
+            ? affectedBy(ctx, source, effect.selector).filter(
+                (perm) =>
+                  effect.controlledBy === undefined ||
+                  perm.controllerId === ref(effect.controlledBy),
+              )
+            : [ref(effect.target ?? 'source')].flatMap((id) => {
+                const perm = id === null ? undefined : findPermanent(ctx, id);
+                return perm === undefined ? [] : [perm];
+              });
+        if (affected.length === 0) {
+          noop(ctx, 'changeCharacteristics', 'nothingQualifies');
+          break;
+        }
+        const fixed = (amount: number | Value): Value => ({
+          kind: 'const',
+          n: typeof amount === 'number' ? amount : amountOf(amount),
+        });
+        const changes = effect.changes.map((change): CharacteristicChange => {
+          const op = change.op;
+          return change.live === true || op.layer !== 7
+            ? change
+            : { op: { ...op, power: fixed(op.power), toughness: fixed(op.toughness) } };
+        });
+        ctx.state.effects.push({
+          id: `eff-${ctx.state.nextObjectNum++}`,
+          sourceId: source.cardId,
+          description: describeMassEffect(affected, 'changed characteristics'),
+          targetCardIds: affected.map((perm) => perm.cardId),
+          targetObjectIds: affected.map((perm) => perm.id),
+          kind: 'changeCharacteristics',
+          changes,
+          ...(effect.duration === 'permanent' ? { duration: 'permanent' as const } : {}),
+          ...(effect.duration === 'untilYourNextTurn'
+            ? {
+                duration: 'untilNextTurn' as const,
+                expires: {
+                  kind: 'untilNextTurn' as const,
+                  playerId: controller.id,
+                  setTurn: ctx.state.turnNumber,
+                },
+              }
+            : {}),
+          timestamp: ctx.state.nextTimestamp++,
+        });
+        for (const perm of affected)
+          emit(ctx, 'changeCharacteristics', { source: source.name, target: perm.name });
+        break;
+      }
       case 'crewVehicle':
       case 'becomeArtifactCreature': {
         const t = ref('source');
@@ -11021,7 +11346,10 @@ function* executeAbilityEffects(
         break;
       }
       case 'discardHand': {
-        yield* discardCards(ctx, controller, controller.hand.length);
+        const size = controller.hand.length;
+        yield* discardCards(ctx, controller, size);
+        if (effect.thenDraw !== undefined)
+          yield* drawCards(ctx, controller, Math.max(0, size + effect.thenDraw.plus));
         break;
       }
       case 'eachPlayerDiscardHandThenDraw': {
@@ -11042,7 +11370,12 @@ function* executeAbilityEffects(
           if (player.hasLost) continue;
           // "cards equal to the greatest number a player discarded this way" is the SAME number
           // for everyone — the maximum across players, not each player's own discard.
-          yield* drawCards(ctx, player, fixed ?? greatest);
+          // Dark Deal's "that many cards minus one" is each player's own discard instead.
+          const own =
+            effect.ownDiscard === undefined
+              ? undefined
+              : Math.max(0, (discarded.get(player.id) ?? 0) + effect.ownDiscard.plus);
+          yield* drawCards(ctx, player, own ?? fixed ?? greatest);
         }
         break;
       }
@@ -11660,42 +11993,6 @@ function* executeAbilityEffects(
         }
         break;
       }
-      case 'mayPayXThenDealDamage': {
-        const t = ref(effect.target);
-        if (t === null) break;
-        const sources = manaSourcesFor(ctx, controller.id);
-        const allows = allowanceFor(ctx, controller.id, { kind: 'other' });
-        // Search upward for the largest affordable X; a hard cap guards against a templated
-        // cost with no `{X}` symbol ever growing, which would make every candidate identical
-        // and loop forever (see the op's doc comment).
-        const hardCap = controller.manaEntries.length + sources.length * 2 + 1;
-        const choices: number[] = [];
-        for (let x = 0; x <= hardCap; x++) {
-          if (!canPay(withX(effect.templatedCost, x), controller.manaEntries, sources, allows))
-            break;
-          choices.push(x);
-        }
-        if (choices.length === 0) break;
-        // Declining and paying X=0 (just the rest of the cost, e.g. {R}) are different choices
-        // (CR 107.3b, 601.2b): the second spends mana, the first does not.
-        const outcome = yield {
-          decisionType: 'general',
-          player: controller.id,
-          prompt: `${source.name}: pay ${describeManaCost(effect.templatedCost)} for X?`,
-          options: [
-            plainOption({ type: 'decline', description: "Don't pay", verb: 'Decline' }),
-            ...choices.map((x) => ({
-              type: 'payX',
-              description: `Pay X=${x} (${describeManaCost(withX(effect.templatedCost, x))})`,
-            })),
-          ],
-        };
-        if (outcome.index <= 0) break;
-        const chosenX = choices[outcome.index - 1] ?? 0;
-        yield* payManaCost(ctx, controller, withX(effect.templatedCost, chosenX));
-        yield* dealDamageToObject(ctx, source, t, chosenX);
-        break;
-      }
       case 'exileTopNPlayableUntilEot': {
         const count = amountOf(effect.count);
         const library = (
@@ -12151,6 +12448,7 @@ function* executeAbilityEffects(
             controller.id,
           );
           yield* moveObject(ctx, card, { zone: 'battlefield', controllerId: controller.id });
+          queuePlayerTriggersForEvent(ctx, 'playsLand', controller.id);
         } else {
           yield* resolveFreeCard(ctx, card, controller.id);
         }
@@ -12688,15 +12986,61 @@ function* eachPlayerLooksAtTopRevealsToHand(
   }
 }
 
+function* takeGroupFromTop(
+  ctx: GameContext,
+  source: EffectSource,
+  player: EnginePlayerState,
+  mayPut: NonNullable<Extract<Effect, { op: 'lookAtTopN' }>['mayPut']>,
+  eligible: readonly EngineCardObject[],
+): GameGen<void> {
+  const { destination } = mayPut;
+  const where =
+    destination.zone === 'battlefield'
+      ? `onto the battlefield${destination.tapped === true ? ' tapped' : ''}`
+      : `into your ${destination.zone}`;
+  const chosen: EngineCardObject[] = mayPut.pick === 'all' ? [...eligible] : [];
+  while (mayPut.pick === 'any' && chosen.length < (mayPut.count ?? Infinity)) {
+    const card = yield* chooseCard(ctx, {
+      player: player.id,
+      cards: eligible.filter((candidate) => !chosen.includes(candidate)),
+      type: 'putFromTop',
+      verb: `Put ${where}`,
+      prompt: `${source.name}: choose cards to put ${where} (${chosen.length} chosen).`,
+      decline: { type: 'done', description: 'Choose no more cards', verb: 'Done' },
+    });
+    if (card === null) break;
+    chosen.push(card);
+  }
+  if (mayPut.reveal === true)
+    for (const card of chosen)
+      emit(
+        ctx,
+        'revealCard',
+        { player: player.id, cardId: card.cardId, name: card.name, revealed: true },
+        player.id,
+      );
+  if (destination.zone === 'battlefield')
+    // One instruction puts them all onto the battlefield at once (CR 608.2c).
+    yield* moveObjects(ctx, chosen, {
+      zone: 'battlefield',
+      controllerId: player.id,
+      ...(destination.tapped === true ? { entersTapped: true } : {}),
+    });
+  // The grammar gives a group pick only these two places.
+  else for (const card of chosen) yield* moveObject(ctx, card, { zone: 'hand' });
+}
+
 function* lookAtTopN(
   ctx: GameContext,
   source: EffectSource,
   player: EnginePlayerState,
   effect: Extract<Effect, { op: 'lookAtTopN' }>,
+  count: number,
+  maxManaValue: number | undefined,
 ): GameGen<void> {
   // Looking does not move cards out of the library. Keep them there while decisions or a
   // destination replacement suspend resolution, so counts and zone queries remain accurate.
-  const looked = player.library.slice(0, effect.count);
+  const looked = player.library.slice(0, Math.max(0, count));
   if (looked.length === 0) return;
   if (effect.revealAll === true)
     for (const card of looked)
@@ -12711,10 +13055,20 @@ function* lookAtTopN(
   let taken: EngineCardObject | undefined;
   if (mayPut !== undefined) {
     const selectorSource = { cardId: source.cardId, controllerId: player.id };
-    const eligible = looked.filter((card) =>
-      selectMatches(offBattlefieldCandidate(ctx, card, player.id), mayPut.filter, selectorSource),
+    const eligible = looked.filter(
+      (card) =>
+        selectMatches(
+          offBattlefieldCandidate(ctx, card, player.id),
+          mayPut.filter,
+          selectorSource,
+        ) &&
+        (maxManaValue === undefined ||
+          spellManaValue(getDefByOracleId(ctx, card.oracleId, card.name), undefined) <=
+            maxManaValue),
     );
-    if (eligible.length > 0) {
+    if (mayPut.pick !== undefined) {
+      yield* takeGroupFromTop(ctx, source, player, mayPut, eligible);
+    } else if (eligible.length > 0) {
       const destination = mayPut!.destination;
       const where =
         destination.zone === 'battlefield'
@@ -12817,7 +13171,13 @@ function* lookAtTopN(
 
   // "Put two of them into your hand" (Stock Up): the further picks, each from what is left.
   const alsoTaken: EngineCardObject[] = [];
-  if (mayPut !== undefined && (mayPut.count ?? 1) > 1 && mayPut.destination.zone === 'hand') {
+  // A group pick ("up to two") made all of its choices above, so it takes nothing more here.
+  if (
+    mayPut !== undefined &&
+    mayPut.pick === undefined &&
+    (mayPut.count ?? 1) > 1 &&
+    mayPut.destination.zone === 'hand'
+  ) {
     const selectorSource = { cardId: source.cardId, controllerId: player.id };
     for (let pick = 1; pick < (mayPut.count ?? 1); pick++) {
       const remaining = looked.filter(
@@ -12912,6 +13272,16 @@ function* lookAtTopN(
   }
   if (effect.rest === 'graveyard') {
     for (const card of rest) yield* moveObject(ctx, card, { zone: 'graveyard' });
+    emit(
+      ctx,
+      'lookAtTop',
+      { player: player.id, looked: looked.length, took: taken?.name ?? null },
+      player.id,
+    );
+    return;
+  }
+  if (effect.rest === 'shuffle') {
+    shuffleLibrary(ctx, player);
     emit(
       ctx,
       'lookAtTop',
@@ -13862,6 +14232,51 @@ function* proliferate(
     }
   }
 }
+
+/**
+ * "… and it has this ability": the one ability that is resolving, added to the exceptions so the
+ * copy keeps it (CR 707.9a). It is looked for among the source's copiable abilities as they are
+ * now, which include one an earlier copy kept, then among its definition's, and a trigger whose
+ * source has since become something else is itself the ability it retains.
+ */
+function thisCopyAbility(
+  ctx: GameContext,
+  source: EffectSource,
+  resolving: Ability,
+  exceptions: CopyExceptions,
+): Pick<CopyExceptions, 'addActivatedAbilities' | 'addTriggers'> {
+  const carriesIt = (value: unknown): boolean =>
+    JSON.stringify(value).includes('"hasThisAbility":true');
+  const permanent = ctx.state.battlefield.find(
+    (perm) => perm.cardId === source.cardId && (source.id === undefined || perm.id === source.id),
+  );
+  const activated: ActivatedAbility[] = [];
+  const triggered: Ability[] = [];
+  for (const def of [
+    ...(permanent === undefined ? [] : [copiableDefinition(ctx, permanent)]),
+    getDefByOracleId(ctx, source.oracleId, source.name),
+  ]) {
+    activated.push(...def.activatedAbilities.filter(carriesIt));
+    triggered.push(...def.triggers.filter(carriesIt));
+  }
+  const trigger =
+    resolving.kind === 'triggered'
+      ? (triggered.find((each) => each.description === resolving.description) ?? resolving)
+      : undefined;
+  const activation =
+    resolving.kind === 'triggered'
+      ? undefined
+      : (activated.find((each) => each.ability.description === resolving.description) ??
+        activated[0]);
+  return {
+    addActivatedAbilities: [
+      ...(exceptions.addActivatedAbilities ?? []),
+      ...(activation === undefined ? [] : [activation]),
+    ],
+    addTriggers: [...(exceptions.addTriggers ?? []), ...(trigger === undefined ? [] : [trigger])],
+  };
+}
+
 /** End all until-end-of-turn effects (cleanup, CR 514.2). */
 export function endUntilEotEffects(ctx: GameContext): void {
   delete ctx.state.playerHexproofTurn;
@@ -13870,10 +14285,10 @@ export function endUntilEotEffects(ctx: GameContext): void {
   delete ctx.state.damageCantBePreventedTurn;
   delete ctx.state.lifeGainProhibitedTurn;
   delete ctx.state.spellsProhibitedPlayers;
-  const expiring = ctx.state.effects.filter((effect) => effect.duration !== 'permanent');
+  const expiring = ctx.state.effects.filter((effect) => effect.duration === undefined);
   if (expiring.length > 0) {
     debug(ctx, 'effect', `ending ${expiring.length} until-end-of-turn effect(s)`);
-    ctx.state.effects = ctx.state.effects.filter((effect) => effect.duration === 'permanent');
+    ctx.state.effects = ctx.state.effects.filter((effect) => effect.duration !== undefined);
   }
   // Until-end-of-turn control changes end here too — for every permanent, phased-out ones
   // included: they still expire on schedule (CR 514.2).
@@ -13888,6 +14303,10 @@ export function endUntilEotEffects(ctx: GameContext): void {
     ...(ctx.state.phasedOut ?? []).map((record) => record.permanent),
   ]) {
     if (perm.copyUntilEot !== true || perm.copyOriginal === undefined) continue;
+    if (perm.copyBeneath !== undefined) {
+      restoreCopyBeneath(ctx, perm);
+      continue;
+    }
     const original = perm.copyOriginal;
     perm.oracleId = original.oracleId;
     perm.name = original.name;
@@ -15083,6 +15502,66 @@ function bindChosenSubtype(effects: Effect[], chosen: string | undefined): Effec
 }
 
 /** "Legendary Creature — Dragon" with Artifact added: "Legendary Artifact Creature — Dragon". */
+/** A copy's creature types after "it's a 1/1 green Frog" or "… a Spirit in addition to …". */
+type TokenCopyOptions = Partial<Extract<Effect, { op: 'createTokenCopyOf' }>>;
+
+/** A copy given its own creature types doesn't copy changeling, which defines them (CR 707.9d). */
+function withoutReplacedKeywords<T extends string>(
+  keywords: readonly T[],
+  options: TokenCopyOptions,
+): T[] {
+  return keywords.filter(
+    (keyword) => keyword !== 'changeling' || options.setCreatureSubtypes === undefined,
+  );
+}
+
+/**
+ * One face of a copied definition with the exceptions that change its colors, creature types and
+ * abilities. A copy given its own power and toughness, or its own creature types, doesn't copy the
+ * characteristic-defining ability for them ("equal to the number of lands you control",
+ * changeling), CR 707.9d.
+ */
+function withCopyExceptions<T extends CardDefinition | BackFace>(
+  face: T,
+  options: TokenCopyOptions,
+): T {
+  return {
+    ...face,
+    ...copiedSubtypes(face, options),
+    colors: [...new Set([...(options.setColors ?? face.colors), ...(options.addColors ?? [])])],
+    keywords: withoutReplacedKeywords(face.keywords, options),
+    triggers: [...face.triggers, ...(options.addTriggers ?? [])],
+    staticEffects: face.staticEffects.filter(
+      ({ op }) =>
+        !(options.powerOverride !== undefined && op.layer === 7 && op.sublayer === 'a') &&
+        !(
+          options.setCreatureSubtypes !== undefined &&
+          op.layer === 4 &&
+          op.addAllCreatureTypes === true
+        ),
+    ),
+  };
+}
+
+function copiedSubtypes(
+  base: { typeLine: string; subtypes: readonly string[] },
+  options: { addSubtypes?: string[]; setCreatureSubtypes?: string[]; addTypes?: string[] },
+): { subtypes?: string[]; typeLine?: string } {
+  if (options.addSubtypes === undefined && options.setCreatureSubtypes === undefined) return {};
+  const kept =
+    options.setCreatureSubtypes === undefined
+      ? base.subtypes
+      : base.subtypes.filter((subtype) => !CREATURE_TYPES.includes(subtype));
+  const subtypes = [
+    ...new Set([...kept, ...(options.setCreatureSubtypes ?? []), ...(options.addSubtypes ?? [])]),
+  ];
+  const [left = ''] = withAddedCardTypes(
+    base.typeLine,
+    (options.addTypes ?? []).filter((type) => !base.typeLine.split(' — ')[0]!.includes(type)),
+  ).split(' — ');
+  return { subtypes, typeLine: subtypes.length === 0 ? left : `${left} — ${subtypes.join(' ')}` };
+}
+
 function withAddedCardTypes(typeLine: string, added: readonly string[]): string {
   if (added.length === 0) return typeLine;
   const [left = '', ...rest] = typeLine.split(' — ');

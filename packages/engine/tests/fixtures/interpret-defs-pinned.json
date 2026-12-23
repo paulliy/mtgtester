@@ -17719,12 +17719,10 @@
     "toughness": 5,
     "triggers": [
       {
-        "description": "Whenever this creature attacks, you may pay {X}{R}. If you do, it deals X damage to any target",
+        "description": "Whenever this creature attacks, you may pay {X}{R}. If you do, it deals X damage to any target.",
         "effects": [
           {
-            "op": "mayPayXThenDealDamage",
-            "target": 0,
-            "templatedCost": {
+            "cost": {
               "colored": {
                 "B": 0,
                 "G": 0,
@@ -17735,10 +17733,21 @@
               "colorless": 0,
               "generic": 0,
               "x": 1
-            }
+            },
+            "op": "mayPayXThen",
+            "then": [
+              {
+                "amount": {
+                  "kind": "xValue"
+                },
+                "op": "dealDamage",
+                "target": 0
+              }
+            ]
           }
         ],
         "kind": "triggered",
+        "optional": false,
         "targets": [
           {
             "kind": "anyTarget"
@@ -29338,7 +29347,7 @@
     "toughness": null,
     "triggers": [
       {
-        "description": "The entering creature explores",
+        "description": "Whenever a creature you control enters, it explores.",
         "effects": [
           {
             "op": "explore",
@@ -29346,6 +29355,7 @@
           }
         ],
         "kind": "triggered",
+        "optional": false,
         "targets": [],
         "trigger": {
           "subject": {
@@ -29354,12 +29364,12 @@
               "kind": "allOf",
               "of": [
                 {
-                  "kind": "type",
-                  "value": "Creature"
-                },
-                {
                   "kind": "controller",
                   "who": "you"
+                },
+                {
+                  "kind": "type",
+                  "value": "Creature"
                 }
               ]
             }
@@ -37578,7 +37588,7 @@
     "activatedAbilities": [
       {
         "ability": {
-          "description": "This artifact becomes a copy of target artifact, creature, enchantment, or land until end of turn",
+          "description": "{2}: Mirage Mirror becomes a copy of target artifact, creature, enchantment, or land until end of turn.",
           "effects": [
             {
               "op": "becomeCopyOf",
@@ -40526,7 +40536,7 @@
         }
       },
       {
-        "description": "Dragon ETB: counter, becomes a flying Dragon until end of turn",
+        "description": "Whenever a Dragon you control enters, put a +1/+1 counter on Sarkhan, Dragon Ascendant. Until end of turn, Sarkhan, Dragon Ascendant becomes a Dragon in addition to its other types and gains flying.",
         "effects": [
           {
             "count": 1,
@@ -40537,19 +40547,28 @@
             }
           },
           {
-            "op": "addSubtypesUntilEot",
-            "subtypes": [
-              "Dragon"
+            "changes": [
+              {
+                "op": {
+                  "addSubtypes": [
+                    "Dragon"
+                  ],
+                  "layer": 4
+                }
+              },
+              {
+                "op": {
+                  "addKeyword": "flying",
+                  "layer": 6
+                }
+              }
             ],
-            "target": "source"
-          },
-          {
-            "keyword": "flying",
-            "op": "grantKeywordUntilEot",
+            "op": "changeCharacteristics",
             "target": "source"
           }
         ],
         "kind": "triggered",
+        "optional": false,
         "targets": [],
         "trigger": {
           "subject": {
@@ -40558,12 +40577,12 @@
               "kind": "allOf",
               "of": [
                 {
-                  "kind": "subtype",
-                  "value": "Dragon"
-                },
-                {
                   "kind": "controller",
                   "who": "you"
+                },
+                {
+                  "kind": "subtype",
+                  "value": "Dragon"
                 }
               ]
             }
@@ -62611,20 +62630,7 @@
             "max": 2,
             "min": 0
           },
-          "filter": {
-            "kind": "anyOf",
-            "of": [
-              {
-                "kind": "type",
-                "value": "Artifact"
-              },
-              {
-                "kind": "type",
-                "value": "Enchantment"
-              }
-            ]
-          },
-          "kind": "permanent"
+          "kind": "artifactOrEnchantment"
         }
       ]
     },
@@ -84712,23 +84718,54 @@
     "activatedAbilities": [
       {
         "ability": {
-          "description": "This artifact becomes a 4/4 red and green Dragon artifact creature with flying until end of turn",
+          "description": "{4}{R}{G}: Atarka Monument becomes a 4/4 red and green Dragon artifact creature with flying until end of turn.",
           "effects": [
             {
-              "colors": [
-                "R",
-                "G"
+              "changes": [
+                {
+                  "op": {
+                    "addTypes": [
+                      "Artifact",
+                      "Creature"
+                    ],
+                    "layer": 4,
+                    "setCreatureSubtypes": [
+                      "Dragon"
+                    ]
+                  }
+                },
+                {
+                  "op": {
+                    "layer": 5,
+                    "setColors": [
+                      "R",
+                      "G"
+                    ]
+                  }
+                },
+                {
+                  "op": {
+                    "addKeyword": "flying",
+                    "layer": 6
+                  }
+                },
+                {
+                  "op": {
+                    "layer": 7,
+                    "power": {
+                      "kind": "const",
+                      "n": 4
+                    },
+                    "sublayer": "b",
+                    "toughness": {
+                      "kind": "const",
+                      "n": 4
+                    }
+                  }
+                }
               ],
-              "keywords": [
-                "flying"
-              ],
-              "op": "becomeCreatureUntilEot",
-              "power": 4,
-              "subtypes": [
-                "Dragon"
-              ],
-              "target": "source",
-              "toughness": 4
+              "op": "changeCharacteristics",
+              "target": "source"
             }
           ],
           "kind": "activated",

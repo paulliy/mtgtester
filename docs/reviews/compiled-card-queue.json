@@ -18497,9 +18497,9 @@
         }
       ],
       "review": {
-        "verdict": "accepted",
-        "by": "main-thread",
-        "note": "Full audit: read against Oracle text and the engine."
+        "verdict": "rejected",
+        "by": "retired",
+        "note": "Retired: The grammar reads this dig (coverage batch 53)."
       }
     },
     {
@@ -20292,9 +20292,9 @@
         }
       ],
       "review": {
-        "verdict": "accepted",
-        "by": "main-thread",
-        "note": "Full audit: read against Oracle text and the engine."
+        "verdict": "rejected",
+        "by": "retired",
+        "note": "Retired: The grammar now reads this line itself (changeCharacteristics and the shared characteristic grammar)."
       }
     },
     {
@@ -27111,9 +27111,9 @@
         }
       ],
       "review": {
-        "verdict": "accepted",
-        "by": "main-thread",
-        "note": "Full audit: read against Oracle text and the engine."
+        "verdict": "rejected",
+        "by": "retired",
+        "note": "Retired: The grammar reads this line (coverage batch 53)."
       }
     },
     {
@@ -29937,9 +29937,9 @@
         }
       ],
       "review": {
-        "verdict": "accepted",
-        "by": "main-thread",
-        "note": "Full audit: read against Oracle text and the engine. Meaning check flag reviewed by a Sonnet reviewer and judged a back-translation or judge artifact."
+        "verdict": "rejected",
+        "by": "retired",
+        "note": "Retired: The interpreter now reads this line itself (coverage batch 52)."
       }
     },
     {
@@ -33573,9 +33573,9 @@
         }
       ],
       "review": {
-        "verdict": "accepted",
-        "by": "main-thread",
-        "note": "Full audit: read against Oracle text and the engine."
+        "verdict": "rejected",
+        "by": "retired",
+        "note": "Retired: The grammar now reads this line itself (changeCharacteristics and the shared characteristic grammar)."
       }
     },
     {

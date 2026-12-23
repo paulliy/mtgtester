@@ -32,6 +32,7 @@ import type {
   PlayerId,
 } from '@mtg/shared';
 import { ATTACKS_TARGET, NO_ATTACK_TARGET, NO_BLOCK_TARGET } from '@mtg/shared';
+import { mostRequirements, type BlockRequirementProblem } from './block-requirements';
 import type { DecisionOutcome, EngineActionOption, GameGen } from '../decisions';
 import {
   combatDamageTraits,
@@ -1577,8 +1578,12 @@ interface BlockCandidate {
   blockable: EnginePermanent[];
   /** It must block something: "blocks this turn if able", or it can block a lure (CR 509.1c). */
   mustBlock: boolean;
-  /** Lures it could block with fewer such requirements, for when no `blockable` one can work out. */
-  lesserLures?: EnginePermanent[];
+}
+
+/** One defending player's possible blocks, and what its lures ask of the whole declaration. */
+interface BlockCandidates {
+  candidates: BlockCandidate[];
+  requirements?: { problem: BlockRequirementProblem; most: number };
 }
 
 /** The blockers one defending player could declare right now (evasion/protection, CR 509.1b),
@@ -1588,39 +1593,85 @@ function blockCandidatesFor(
   ctx: GameContext,
   defenderId: PlayerId,
   incoming: readonly EnginePermanent[],
-): BlockCandidate[] {
+): BlockCandidates {
   return withReadScope(ctx, () => {
     const able = creaturesOf(ctx, defenderId)
       .map((blocker) => ({ blocker, blockable: incoming.filter((a) => canBlock(ctx, blocker, a)) }))
       .filter(({ blocker, blockable }) => !blocker.tapped && blockable.length > 0);
-    /** How many "all creatures able to block it do so" requirements each lure imposes. */
-    const lures = new Map<EnginePermanent, number>();
-    for (const attacker of incoming) {
-      const requirements = lureRequirements(ctx, attacker);
-      if (requirements === 0) continue;
-      // Too few creatures to block it together (menace): none of them is able to.
-      const needed = Math.max(
-        hasKeyword(ctx, attacker, 'menace') ? 2 : 1,
-        minBlockersOf(ctx, attacker),
-      );
-      if (able.filter(({ blockable }) => blockable.includes(attacker)).length >= needed)
-        lures.set(attacker, requirements);
-    }
-    return able.map(({ blocker, blockable }) => {
-      // A creature blocks one attacker, so it obeys the most of these requirements by blocking a
-      // lure with the most of them (CR 509.1c): two Lures on one attacker outweigh one on another.
-      const lured = blockable.filter((attacker) => lures.has(attacker));
-      if (lured.length === 0)
-        return { blocker, blockable, mustBlock: blocker.mustBlockThisTurn === true };
-      const most = Math.max(...lured.map((attacker) => lures.get(attacker) ?? 0));
+    const lures = new Map(
+      incoming.flatMap((attacker) => {
+        const requirements = lureRequirements(ctx, attacker);
+        return requirements === 0 ? [] : [[attacker.id, requirements] as const];
+      }),
+    );
+    const mustBlock = (blocker: EnginePermanent): boolean => blocker.mustBlockThisTurn === true;
+    if (lures.size === 0)
       return {
-        blocker,
-        blockable: lured.filter((attacker) => lures.get(attacker) === most),
-        mustBlock: true,
-        lesserLures: lured.filter((attacker) => lures.get(attacker) !== most),
+        candidates: able.map((entry) => ({ ...entry, mustBlock: mustBlock(entry.blocker) })),
       };
-    });
+
+    // Lures: only declarations that obey as many requirements as possible are legal (CR 509.1c),
+    // so each creature is offered the blocks some such declaration has.
+    const groups = new Map(incoming.map((attacker) => [attacker.id, groupBounds(ctx, attacker)]));
+    const weights = able.map(({ blocker, blockable }) => ({
+      id: blocker.id,
+      weights: new Map(
+        blockable.map((attacker) => [
+          attacker.id,
+          (lures.get(attacker.id) ?? 0) + (mustBlock(blocker) ? 1 : 0),
+        ]),
+      ),
+    }));
+    const problem: BlockRequirementProblem = {
+      blockers: weights,
+      groups,
+      cantBlockAlone: new Set(
+        able
+          .filter(({ blocker }) => cantActAlone(ctx, blocker, 'cantBlockAlone'))
+          .map(({ blocker }) => blocker.id),
+      ),
+    };
+    const most = mostRequirements(problem)?.obeyed ?? 0;
+    /** Whether some best declaration has `blocker` block `attacker` (or nothing). */
+    const possible = (blocker: ObjectId, attacker: ObjectId | null): boolean => {
+      const only = weights.map((entry) =>
+        entry.id !== blocker
+          ? entry
+          : {
+              id: blocker,
+              weights: new Map([...entry.weights].filter(([id]) => id === attacker)),
+            },
+      );
+      const insist = attacker === null ? [] : [blocker];
+      return mostRequirements({ ...problem, blockers: only }, undefined, insist)?.obeyed === most;
+    };
+    return {
+      candidates: able.map(({ blocker, blockable }, index) => {
+        const own = weights[index]!.weights;
+        const free = possible(blocker.id, null);
+        const offered = blockable.filter(({ id }) =>
+          free && own.get(id) === 0 ? true : possible(blocker.id, id),
+        );
+        return {
+          blocker,
+          blockable: offered.length > 0 ? offered : blockable,
+          mustBlock: !free,
+        };
+      }),
+      requirements: { problem, most },
+    };
   });
+}
+
+/** How many creatures may block an attacker, when any do. */
+function groupBounds(
+  ctx: GameContext,
+  attacker: EnginePermanent,
+): { min: number; max: number | null } {
+  return {
+    min: Math.max(hasKeyword(ctx, attacker, 'menace') ? 2 : 1, minBlockersOf(ctx, attacker)),
+    max: maxBlockersOf(ctx, attacker),
+  };
 }
 
 /**
@@ -1725,7 +1776,7 @@ function groupByAttacker(
  */
 function validateBlockDeclaration(
   ctx: GameContext,
-  candidates: readonly BlockCandidate[],
+  { candidates, requirements }: BlockCandidates,
   assignment: ReadonlyMap<ObjectId, ObjectId | null>,
 ): CombatViolation[] {
   const byAttacker = groupByAttacker(candidates, assignment);
@@ -1774,6 +1825,26 @@ function validateBlockDeclaration(
       kind: 'blockAlone',
       message: `${lone.name} can't block alone`,
     });
+  // CR 509.1c: a legal declaration obeys as many requirements as any legal one could.
+  if (requirements !== undefined && violations.length === 0) {
+    const { problem, most } = requirements;
+    const obeyedBy = (id: ObjectId, blocks: ReadonlyMap<ObjectId, ObjectId | null>): number =>
+      problem.blockers.find((entry) => entry.id === id)?.weights.get(blocks.get(id) ?? '') ?? 0;
+    const obeyed = candidates.reduce(
+      (sum, { blocker }) => sum + obeyedBy(blocker.id, assignment),
+      0,
+    );
+    if (obeyed < most) {
+      const blocks = mostRequirements(problem, assignment)?.blocks ?? new Map<ObjectId, ObjectId>();
+      for (const { blocker } of candidates)
+        if (obeyedBy(blocker.id, blocks) > obeyedBy(blocker.id, assignment))
+          violations.push({
+            subjectId: blocker.id,
+            kind: 'blockRequirement',
+            message: `${blocker.name} must block ${findPermanent(ctx, blocks.get(blocker.id)!)?.name ?? 'an attacker'}: every creature able to block it does`,
+          });
+    }
+  }
   return violations;
 }
 
@@ -1863,17 +1934,20 @@ function fillRequiredBlockGroup(
  */
 function repairBlockDeclaration(
   ctx: GameContext,
-  candidates: readonly BlockCandidate[],
+  block: BlockCandidates,
   assignment: ReadonlyMap<ObjectId, ObjectId | null>,
 ): Map<ObjectId, ObjectId | null> {
+  if (block.requirements !== undefined)
+    return repairToRequirements(block, block.requirements.problem, assignment);
+  const { candidates } = block;
   const repaired = new Map(assignment);
-  let violations = validateBlockDeclaration(ctx, candidates, repaired);
+  let violations = validateBlockDeclaration(ctx, block, repaired);
   // Each candidate is stood down or redirected at most once, and each attacker filled at most once.
   let guard = 2 * candidates.length + 1;
   const filled = new Set<ObjectId>();
   while (violations.length > 0 && guard-- > 0) {
     if (fillRequiredBlockGroup(ctx, candidates, repaired, violations, filled)) {
-      violations = validateBlockDeclaration(ctx, candidates, repaired);
+      violations = validateBlockDeclaration(ctx, block, repaired);
       continue;
     }
     const violatedIds = new Set(violations.map((v) => v.subjectId));
@@ -1933,7 +2007,7 @@ function repairBlockDeclaration(
       const partnerAttackerId = beside !== undefined ? currentAttackerId : elsewhere?.attacker?.id;
       if (partner !== undefined && partnerAttackerId !== undefined) {
         repaired.set(partner.blocker.id, partnerAttackerId);
-        violations = validateBlockDeclaration(ctx, candidates, repaired);
+        violations = validateBlockDeclaration(ctx, block, repaired);
         continue;
       }
     }
@@ -1951,18 +2025,16 @@ function repairBlockDeclaration(
       );
       if (optional !== undefined) {
         repaired.set(optional.blocker.id, null);
-        violations = validateBlockDeclaration(ctx, candidates, repaired);
+        violations = validateBlockDeclaration(ctx, block, repaired);
         continue;
       }
     }
     const alternative =
       pick.mustBlock && !alone
-        ? [...pick.blockable, ...(pick.lesserLures ?? [])].find(
-            (a) => a.id !== currentAttackerId && joinable(a),
-          )
+        ? pick.blockable.find((a) => a.id !== currentAttackerId && joinable(a))
         : undefined;
     repaired.set(pick.blocker.id, alternative?.id ?? null);
-    violations = validateBlockDeclaration(ctx, candidates, repaired);
+    violations = validateBlockDeclaration(ctx, block, repaired);
   }
   // Out of guard with violations left: stand down every flagged blocker until the declaration is
   // legal. Each pass removes at least one block, so this ends (no blocks is always reachable).
@@ -1973,9 +2045,19 @@ function repairBlockDeclaration(
     );
     if (standDown.length === 0) break;
     for (const c of standDown) repaired.set(c.blocker.id, null);
-    violations = validateBlockDeclaration(ctx, candidates, repaired);
+    violations = validateBlockDeclaration(ctx, block, repaired);
   }
   return repaired;
+}
+
+/** The best declaration under lures, agreeing with the proposal where it may. */
+function repairToRequirements(
+  { candidates }: BlockCandidates,
+  problem: BlockRequirementProblem,
+  assignment: ReadonlyMap<ObjectId, ObjectId | null>,
+): Map<ObjectId, ObjectId | null> {
+  const blocks = mostRequirements(problem, assignment)?.blocks;
+  return new Map(candidates.map(({ blocker }) => [blocker.id, blocks?.get(blocker.id) ?? null]));
 }
 
 /**
@@ -1994,7 +2076,8 @@ function* declareBlockers(ctx: GameContext): GameGen<void> {
     const incoming = attackers(ctx).filter((a) => a.attacking === defenderId);
     if (incoming.length === 0) continue;
 
-    const candidates = blockCandidatesFor(ctx, defenderId, incoming);
+    const block = blockCandidatesFor(ctx, defenderId, incoming);
+    const { candidates } = block;
     if (candidates.length === 0) continue;
 
     const MAX_PROPOSALS = 2;
@@ -2030,7 +2113,7 @@ function* declareBlockers(ctx: GameContext): GameGen<void> {
           throw new Error(`engine bug: ${subject.subjectId} must block but was left undeclared`);
         }
       }
-      const violations = validateBlockDeclaration(ctx, candidates, lastAssignment);
+      const violations = validateBlockDeclaration(ctx, block, lastAssignment);
       if (violations.length === 0) {
         applyBlockDeclaration(ctx, defenderId, candidates, lastAssignment);
         applied = true;
@@ -2040,7 +2123,7 @@ function* declareBlockers(ctx: GameContext): GameGen<void> {
     }
 
     if (!applied) {
-      const repaired = repairBlockDeclaration(ctx, candidates, lastAssignment);
+      const repaired = repairBlockDeclaration(ctx, block, lastAssignment);
       applyBlockDeclaration(ctx, defenderId, candidates, repaired);
       emit(
         ctx,

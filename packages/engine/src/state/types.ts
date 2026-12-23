@@ -28,7 +28,12 @@ import type {
   StackObject,
   Zone,
 } from '@mtg/shared';
-import type { ManaAbilitySpec, ManaEntry, TriggerWhen } from '../cards/ability';
+import type {
+  CharacteristicChange,
+  ManaAbilitySpec,
+  ManaEntry,
+  TriggerWhen,
+} from '../cards/ability';
 import type {
   Ability,
   ActivatedAbility,
@@ -255,6 +260,30 @@ export interface ControlChange {
   duration: ControlChangeDuration;
 }
 
+/** What a copy effect writes on a permanent, saved so an earlier one can be put back. */
+export type CopyLayer = Partial<
+  Pick<
+    EnginePermanent,
+    | 'oracleId'
+    | 'name'
+    | 'typeLine'
+    | 'oracleText'
+    | 'manaCost'
+    | 'power'
+    | 'toughness'
+    | 'cantBlock'
+    | 'cantBeBlocked'
+    | 'copyImageFace'
+    | 'copyAddTypes'
+    | 'copyAddSubtypes'
+    | 'copyAddKeywords'
+    | 'copyAddTriggers'
+    | 'copyRemoveSupertypes'
+    | 'copyAddSupertypes'
+    | 'copyNameOverride'
+  >
+>;
+
 export interface EnginePermanent extends PermanentState, EngineObject, CastRecord {
   /** Departure facts belong to this old object only; reincarnation never copies them. */
   lastKnownFacts?: ObjectFacts;
@@ -436,6 +465,11 @@ export interface EnginePermanent extends PermanentState, EngineObject, CastRecor
   /** Name kept instead of the copied object's ("except its name is Sarkhan, Soul Aflame" —
    * Sarkhan, Soul Aflame). */
   copyNameOverride?: string;
+  /**
+   * The lasting copy effect an until-end-of-turn one was applied over (a Cryptoplasm already
+   * copying something): its values are back when the later effect ends (CR 613.2a, 514.2).
+   */
+  copyBeneath?: CopyLayer;
   /**
    * Exile-zone object ids of the cards this object exiled with an `exileTargetWithSource` ability,
    * newest last. Linked to this object only (CR 607.2a): a card that leaves exile becomes a new
@@ -788,7 +822,11 @@ export interface EnginePlayerState extends PlayerState {
 /** An until-end-of-turn continuous effect (the Phase 2 subset of CR 613). */
 export interface UntilEotEffect extends ContinuousEffect {
   /** Omitted means cleanup removes it; permanent supports one-shot type-changing effects. */
-  duration?: 'permanent';
+  duration?: 'permanent' | 'untilNextTurn';
+  /** When a `duration: 'untilNextTurn'` effect ends (Sylvan Awakening). */
+  expires?: EffectExpiry;
+  /** `changeCharacteristics`: its layer operations, amounts already fixed unless `live`. */
+  changes?: CharacteristicChange[];
   /**
    * The permanents this effect applies to, fixed when the spell or ability that created it
    * resolved (CR 611.2c) and never recomputed. A single-target pump is the one-element case;
@@ -813,6 +851,7 @@ export interface UntilEotEffect extends ContinuousEffect {
     | 'grantAbility'
     | 'cantBeBlocked'
     | 'becomeCreature'
+    | 'changeCharacteristics'
     | 'addTypes'
     | 'grantActivatedAbility'
     | 'grantManaAbility';
@@ -1042,6 +1081,8 @@ export interface EngineState extends GameState {
   lifeGainedThisTurn: Record<PlayerId, number>;
   /** Whether each player has created a token THIS TURN (Idol of Oblivion). Reset at untap step. */
   createdTokenThisTurn: Record<PlayerId, boolean>;
+  /** Players who put a counter on a creature this turn (Lasting Tarfire). Reset at untap step. */
+  putCounterOnCreatureThisTurn?: PlayerId[];
   /** Number of creatures put into graveyards this turn. */
   creaturesDiedThisTurn: number;
   /**

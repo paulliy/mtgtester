@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "card": "Naga Fleshcrafter",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "5",
+      "toughness": "5"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "naga-fleshcrafter-enters-as-a-copy",
+      "title": "Naga Fleshcrafter: it enters as a copy",
+      "clauses": [1],
+      "instructions": ["Cast Naga Fleshcrafter and copy P2's Scenario Ogre."],
+      "expectedOutcome": "P1 has a 5/5 Scenario Ogre.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Island", "Island", "Island", "Island"],
+          "hand": ["Naga Fleshcrafter"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Naga Fleshcrafter/"
+        },
+        {
+          "player": "P1",
+          "choose": "Copy Scenario Ogre"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Ogre",
+            "power": 5,
+            "toughness": 5,
+            "player": "P1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "naga-fleshcrafter-renew-copies-each",
+      "title": "Naga Fleshcrafter: renew turns the others into copies",
+      "clauses": [2],
+      "instructions": [
+        "Activate renew from the graveyard on P1's Scenario Ogre, with Scenario Bear beside it.",
+        "Attack P2 with both."
+      ],
+      "expectedOutcome": "Scenario Ogre is 6/6 with its counter and Scenario Bear is a 5/5 Scenario Ogre, so P2 takes 11. P3's Scenario Bear is unchanged.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Island", "Island", "Island", "Scenario Ogre", "Scenario Bear"],
+          "graveyard": ["Naga Fleshcrafter"]
+        },
+        "P3": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Naga Fleshcrafter/",
+          "targets": ["Scenario Ogre"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 29
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Naga Fleshcrafter"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "lacks": ["Scenario Bear"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 2,
+            "toughness": 2,
+            "player": "P3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "naga-fleshcrafter-renew-ends",
+      "title": "Naga Fleshcrafter: the copies end with the turn",
+      "clauses": [2],
+      "instructions": ["Activate renew on Scenario Ogre, then let the turn end."],
+      "expectedOutcome": "Scenario Bear is itself again, and Scenario Ogre keeps its counter.",
+      "continue": {
+        "throughNextTurn": true,
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Island", "Island", "Island", "Scenario Ogre", "Scenario Bear"],
+          "graveyard": ["Naga Fleshcrafter"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Naga Fleshcrafter/",
+          "targets": ["Scenario Ogre"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__", "__no_attack__"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 2,
+            "toughness": 2,
+            "player": "P1"
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Ogre",
+            "power": 6,
+            "toughness": 6,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

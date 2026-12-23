@@ -42,6 +42,9 @@ const optional =
   (value, path, issues) => {
     if (value !== undefined) check(value, path, issues);
   };
+/** `{ plus: N }`: a count adjusted by a fixed whole number, which may be negative. */
+const plusField: Check = (value, path, issues) =>
+  finite((value as { plus?: unknown } | null)?.plus, `${path}.plus`, issues);
 const arrayOf =
   (check: Check): Check =>
   (value, path, issues) => {
@@ -163,6 +166,7 @@ const valueShapes = {
   cardTypesInOpponentsGraveyards: {},
   greatestNoncreatureManaValueYouControlOrInGraveyard: {},
   plus: { of: numberValue, n: finite },
+  minus: { of: numberValue, n: finite },
   negate: { of: numberValue },
   times: { of: numberValue, n: finite },
   countPermanents: { selector: selector, scope: oneOf('you', 'opponents', 'all') },
@@ -176,7 +180,7 @@ const valueShapes = {
   countCardsInZone: {
     zone: oneOf('graveyard', 'hand', 'library'),
     selector: selector,
-    owner: oneOf('you', 'opponents', 'all'),
+    owner: oneOf('you', 'opponents', 'all', 'eventPlayer'),
   },
   colorsAmongPermanents: {},
   colorsAmongPermanentsAndSpellsCastThisTurn: {},
@@ -287,6 +291,8 @@ const conditionShapes = {
   hasCounters: { selector: selector, counter: text, cmp: oneOf('>=', '<='), n: finite },
   enteredThisTurn: {},
   createdTokenThisTurn: {},
+  putCounterOnCreatureThisTurn: {},
+  triggerObjectWasNotCast: {},
   exiledWithSourceAtLeast: { n: finite, cardType: text },
   hadToAttackThisCombat: {},
   triggerObjectHadToAttackThisCombat: {},
@@ -520,7 +526,8 @@ const effectExpressions = {
   revealUntilAura: {},
   exileEachUntilNonlandCast: {},
   revealCreatureOrBottom: {},
-  explore: {},
+  explore: { times: optional(numberValue) },
+  incubate: { count: numberValue },
   exileLibraryTop: {},
   partitionLibrary: {},
   recruit: {},
@@ -583,6 +590,11 @@ const effectExpressions = {
   sacrificeOneThen: { selector: selector },
   discardOneThen: { count: optional(positiveInteger) },
   chooseCreatureTypeThen: {},
+  doThen: {
+    selector: optional(selector),
+  },
+  mayPayXThen: { max: optional(numberValue) },
+  reflexiveTrigger: {},
   sacrificeSourceThenReflexive: {},
   maySacrificeThenReflexive: { selector: selector },
   exileDepartedSourceThen: {},
@@ -708,6 +720,7 @@ const effectExpressions = {
   },
   becomeCopyOf: {},
   becomeCopyOfTarget: {},
+  becomeCopyEach: { selector: selector },
   untapEach: { selector: selector },
   untapBoundIf: { condition: condition },
   gainControl: { selector: selector },
@@ -723,7 +736,7 @@ const effectExpressions = {
   returnOneToHand: { selector: selector },
   sacrificeSelfUnless: { selector: selector },
   handToBattlefield: { filter: selector, maxManaValue: optional(numberValue) },
-  lookAtTopN: {},
+  lookAtTopN: { count: numericExpression },
   destroyEach: { selector: selector },
   dealDamageEachChosen: { amount: numberValue },
   returnToHandEachChosen: {},
@@ -736,6 +749,7 @@ const effectExpressions = {
   sourceGainsAbility: {},
   selfToLibraryTop: {},
   putCountersEachChosen: { count: numericExpression },
+  pumpEachChosenUntilEot: { power: numericExpression, toughness: numericExpression },
   grantKeywordEachChosenUntilEot: {},
   cantBlockEachChosenThisTurn: {},
   doubleCountersEachChosen: {},
@@ -745,6 +759,8 @@ const effectExpressions = {
   destroyEachChosen: {},
   tapAndGoadEachChosen: {},
   tapEachChosen: {},
+  untapEachChosen: {},
+  gainControlEachChosen: {},
   blinkEachChosen: {},
   regainControlOfOwnCreatures: {},
   exileTargetGraveyardAndBuffIfCreature: {},
@@ -842,11 +858,13 @@ const effectExpressions = {
   playExiledCardFree: {},
   fightUpToOneChosen: {},
   becomeCreatureUntilEot: {},
-  discardHand: {},
-  eachPlayerDiscardHandThenDraw: { count: optional(numberValue) },
+  changeCharacteristics: { selector: optional(selector) },
+  discardHand: { thenDraw: optional(plusField) },
+  eachPlayerDiscardHandThenDraw: {
+    count: optional(numberValue),
+  },
   putAnyFromHandOnBottomThenDraw: { extra: nonnegativeInteger },
   shuffleChosenGraveyardCardsIntoLibrary: {},
-  mayPayXThenDealDamage: {},
   destroyEachNonlandMVFromDamagedControllers: { mv: numberValue },
   returnSelfFromGraveyardToHand: {},
   createTokenCopyOfSourceCard: {
@@ -868,6 +886,7 @@ const effectExpressions = {
   exileTargetReturnAtNextEndStep: { returnUnder: oneOf('owner', 'sourceController') },
   exileCreatedTokensAtNextEndStep: { how: optional(oneOf('sacrifice')) },
   grantCreatedTokensKeywordUntilEot: { permanent: optional(flag) },
+  putCountersOnCreatedTokens: { count: numericExpression },
   returnExiledTriggerObject: { returnUnder: oneOf('owner', 'sourceController') },
   reanimateTargetHasteExileAtYourNextEndStep: { exileAt: optional(oneOf('yourNextUpkeep')) },
   returnDiedTriggerObjectTapped: {},

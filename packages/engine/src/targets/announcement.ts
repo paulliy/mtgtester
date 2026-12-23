@@ -3,6 +3,7 @@ import type { Ability } from '../cards/ability';
 import { evaluateValueIn } from '../effects/values';
 import type { GameContext } from '../state/types';
 import type { TargetContext } from './context';
+import { countBounds, isCountSlot } from './count-bounds';
 import { targetCandidates, withinTotalManaValue } from './legality';
 
 export type CountedTargetChoices = Readonly<Record<number, readonly ObjectId[]>>;
@@ -21,7 +22,7 @@ export function countTargetsCanComplete(
   lockedSlots: readonly number[] = [],
 ): boolean {
   const slots = ability.targets.flatMap((spec, slot) =>
-    spec.count === undefined || (activeSlots !== undefined && !activeSlots.includes(slot))
+    !isCountSlot(spec) || (activeSlots !== undefined && !activeSlots.includes(slot))
       ? []
       : [{ spec, slot }],
   );
@@ -30,12 +31,13 @@ export function countTargetsCanComplete(
     const entry = slots[index];
     if (entry === undefined) return payable(choices);
     const { spec, slot } = entry;
+    const bounds = countBounds(spec, context.x ?? 0);
     const picked = [...(prefix[slot] ?? [])];
     const division = ability.effects.find(
       (effect) => effect.op === 'dealDamageDivided' && effect.targetSlot === slot,
     );
     const maximum = Math.min(
-      spec.count!.max,
+      bounds.max,
       division?.op === 'dealDamageDivided'
         ? evaluateValueIn(ctx, division.total, {
             controllerId: context.controllerId,
@@ -61,7 +63,7 @@ export function countTargetsCanComplete(
     )
       return false;
     function add(next: number): boolean {
-      if (picked.length >= spec.count!.min) {
+      if (picked.length >= bounds.min) {
         choices[slot] = [...picked];
         const result = search(index + 1);
         delete choices[slot];
@@ -70,6 +72,8 @@ export function countTargetsCanComplete(
       if (lockedSlots.includes(slot)) return false;
       if (picked.length >= maximum) return false;
       for (let i = next; i < candidates.length; i++) {
+        // Too few candidates left to reach the minimum (X targets with X past the board).
+        if (picked.length + candidates.length - i < bounds.min) return false;
         const id = candidates[i]!;
         if (picked.includes(id) || !withinTotalManaValue(ctx, spec, picked, [id]).includes(id))
           continue;

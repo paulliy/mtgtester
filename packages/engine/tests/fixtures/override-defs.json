@@ -866,45 +866,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "0248bf01-14e0-4a39-ba3a-5177fe272fe9",
-    "name": "Commune with Evil",
-    "handledLines": [
-      "Look at the top four cards of your library. Put one of them into your hand and the rest into your graveyard. You gain 3 life."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Look at the top four cards of your library. Put one of them into your hand and the rest into your graveyard. You gain 3 life.",
-        "effects": [
-          {
-            "count": 4,
-            "mayPut": {
-              "destination": {
-                "zone": "hand"
-              },
-              "filter": {
-                "kind": "allOf",
-                "of": []
-              },
-              "required": true
-            },
-            "op": "lookAtTopN",
-            "rest": "graveyard"
-          },
-          {
-            "amount": {
-              "kind": "const",
-              "n": 3
-            },
-            "op": "gainLife"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "025939a0-424a-41bf-8fc9-2ef9ea5485f7",
     "name": "Fire Covenant",
     "handledLines": [
@@ -1731,64 +1692,6 @@
     }
   },
   {
-    "oracleId": "070d22cf-2eed-4d04-b932-4b8339ea9b7a",
-    "name": "Kudo, King Among Bears",
-    "handledLines": [
-      "Other creatures have base power and toughness 2/2 and are Bears in addition to their other types."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "other"
-              },
-              {
-                "kind": "type",
-                "value": "Creature"
-              }
-            ]
-          },
-          "op": {
-            "addSubtypes": [
-              "Bear"
-            ],
-            "layer": 4
-          }
-        },
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "other"
-              },
-              {
-                "kind": "type",
-                "value": "Creature"
-              }
-            ]
-          },
-          "op": {
-            "layer": 7,
-            "power": {
-              "kind": "const",
-              "n": 2
-            },
-            "sublayer": "b",
-            "toughness": {
-              "kind": "const",
-              "n": 2
-            }
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "077ae62d-ed94-4365-a8b7-97fd99cff028",
     "name": "Rabid Gnaw",
     "handledLines": [
@@ -1953,50 +1856,6 @@
             "player": "you",
             "when": "endStep"
           }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "08377424-619e-48ae-bc3c-fb199cd77cf9",
-    "name": "Llanowar Loamspeaker",
-    "handledLines": [
-      "{T}: Target land you control becomes a 3/3 Elemental creature with haste until end of turn. It's still a land. Activate only as a sorcery."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{T}: Target land you control becomes a 3/3 Elemental creature with haste until end of turn. It's still a land. Activate only as a sorcery.",
-            "effects": [
-              {
-                "keywords": [
-                  "haste"
-                ],
-                "op": "becomeCreatureUntilEot",
-                "power": 3,
-                "subtypes": [
-                  "Elemental"
-                ],
-                "target": 0,
-                "toughness": 3
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "controller": "you",
-                "kind": "land"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "kind": "tap"
-            }
-          ],
-          "timing": "sorcery"
         }
       ]
     },
@@ -3166,59 +3025,6 @@
           },
           "counter": "plan",
           "threshold": 4
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "0c25f6b1-8fb3-4406-9605-0282d2dbbcec",
-    "name": "Faerie Conclave",
-    "handledLines": [
-      "{1}{U}: ~ becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{1}{U}: This land becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land.",
-            "effects": [
-              {
-                "colors": [
-                  "U"
-                ],
-                "keywords": [
-                  "flying"
-                ],
-                "op": "becomeCreatureUntilEot",
-                "power": 2,
-                "subtypes": [
-                  "Faerie"
-                ],
-                "target": "source",
-                "toughness": 1
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 1,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 1
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
         }
       ]
     },
@@ -4977,64 +4783,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "132786bb-157c-4e2c-8f82-13df6a667448",
-    "name": "Dross Scorpion",
-    "handledLines": [
-      "Whenever this creature or another artifact creature dies, you may untap target artifact."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature or another artifact creature dies, you may untap target artifact.",
-          "effects": [
-            {
-              "op": "untapTarget",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [
-            {
-              "kind": "artifact"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "self"
-                  },
-                  {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "other"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Artifact"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Creature"
-                      }
-                    ]
-                  }
-                ]
-              }
-            },
-            "when": "dies"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "133c99c0-3652-410f-8100-68015a47af9f",
     "name": "Dispatch",
     "handledLines": [
@@ -5548,44 +5296,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "14878a5f-7983-4133-a1a7-9d539531e092",
-    "name": "Angel of the Ruins",
-    "handledLines": [
-      "When this creature enters, exile up to two target artifacts and/or enchantments."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature enters, exile up to two target artifacts and/or enchantments.",
-          "effects": [
-            {
-              "op": "exileEachChosen",
-              "targetSlot": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "count": {
-                "max": 2,
-                "min": 0
-              },
-              "kind": "artifactOrEnchantment"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "14c3ff84-1e82-4606-a433-869fc52cc382",
     "name": "Syr Konrad, the Grim",
     "handledLines": [],
@@ -6076,44 +5786,6 @@
           }
         ]
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "164b064e-de50-468a-b874-b054897a5be9",
-    "name": "Faerie Bladecrafter",
-    "handledLines": [
-      "When this creature dies, each opponent loses X life and you gain X life, where X is its power."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature dies, each opponent loses X life and you gain X life, where X is its power.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "powerOfSource"
-              },
-              "op": "eachOpponentLosesLife"
-            },
-            {
-              "amount": {
-                "kind": "powerOfSource"
-              },
-              "op": "gainLife"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "dies"
-          }
-        }
-      ]
     },
     "compose": "append"
   },
@@ -6726,39 +6398,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "17f8e8cb-cd1b-4d94-9efa-ce268e8e7096",
-    "name": "Water Wings",
-    "handledLines": [
-      "Until end of turn, target creature you control has base power and toughness 4/4 and gains flying and hexproof."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Until end of turn, target creature you control has base power and toughness 4/4 and gains flying and hexproof.",
-        "effects": [
-          {
-            "keywords": [
-              "flying",
-              "hexproof"
-            ],
-            "op": "becomeCreatureUntilEot",
-            "power": 4,
-            "subtypes": [],
-            "target": 0,
-            "toughness": 4
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "controller": "you",
-            "kind": "creature"
-          }
-        ]
-      }
-    },
-    "compose": "append"
   },
   {
     "oracleId": "180e1a7e-890d-477c-80a5-da8a5f2857b3",
@@ -11390,73 +11029,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "2b62543f-a475-457a-a96b-b5d070383d3c",
-    "name": "Goldvein Hydra",
-    "handledLines": [
-      "When this creature dies, create a number of tapped Treasure tokens equal to its power."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature dies, create a number of tapped Treasure tokens equal to its power.",
-          "effects": [
-            {
-              "count": {
-                "kind": "powerOfSource"
-              },
-              "op": "createToken",
-              "spec": {
-                "colors": [],
-                "manaAbilities": [
-                  {
-                    "costs": [
-                      {
-                        "kind": "tap"
-                      },
-                      {
-                        "kind": "sacrificeSelf"
-                      }
-                    ],
-                    "units": [
-                      [
-                        "W",
-                        "U",
-                        "B",
-                        "R",
-                        "G"
-                      ]
-                    ]
-                  }
-                ],
-                "name": "Treasure",
-                "power": null,
-                "subtypes": [
-                  "Treasure"
-                ],
-                "toughness": null,
-                "typeLine": "Artifact — Treasure",
-                "types": [
-                  "Artifact"
-                ]
-              },
-              "tapped": true
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "dies"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "2bcc9f11-5b12-433e-9680-0f4b18aa521c",
     "name": "Ambrosia Whiteheart",
     "handledLines": [
@@ -13032,50 +12604,6 @@
     }
   },
   {
-    "oracleId": "3180ee4f-66d7-4b73-bc10-9ee0c790ec18",
-    "name": "Flameblast Dragon",
-    "handledLines": [
-      "Whenever this creature attacks, you may pay {X}{R}. If you do, it deals X damage to any target."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature attacks, you may pay {X}{R}. If you do, it deals X damage to any target",
-          "effects": [
-            {
-              "op": "mayPayXThenDealDamage",
-              "target": 0,
-              "templatedCost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 1,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 0,
-                "x": 1
-              }
-            }
-          ],
-          "kind": "triggered",
-          "targets": [
-            {
-              "kind": "anyTarget"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "attacks"
-          }
-        }
-      ]
-    }
-  },
-  {
     "oracleId": "31cb87bf-1020-4fd5-95f7-8ecb197d823b",
     "name": "Pia Nalaar, Chief Mechanic",
     "handledLines": [
@@ -13255,69 +12783,6 @@
               ]
             },
             "when": "castsSpell"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "32249228-e300-4865-b977-5e1f285d02f2",
-    "name": "Frogify",
-    "handledLines": [
-      "Enchanted creature loses all abilities and is a blue Frog creature with base power and toughness 1/1."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "layer": 4,
-            "setSubtypes": [
-              "Frog"
-            ],
-            "setTypes": [
-              "Creature"
-            ]
-          }
-        },
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "layer": 5,
-            "setColors": [
-              "U"
-            ]
-          }
-        },
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "layer": 6,
-            "loseAllAbilities": true
-          }
-        },
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "layer": 7,
-            "power": {
-              "kind": "const",
-              "n": 1
-            },
-            "sublayer": "b",
-            "toughness": {
-              "kind": "const",
-              "n": 1
-            }
           }
         }
       ]
@@ -13949,43 +13414,6 @@
               }
             },
             "layer": 6
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "3364bad6-6d0a-4141-b410-86e3d9e1916e",
-    "name": "Juri, Master of the Revue",
-    "handledLines": [
-      "When ~ dies, it deals damage equal to its power to any target."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When Juri dies, it deals damage equal to its power to any target.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "powerOfSource"
-              },
-              "op": "dealDamage",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "kind": "anyTarget"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "dies"
           }
         }
       ]
@@ -17858,96 +17286,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "44074791-da32-498b-879f-22192b94a9b0",
-    "name": "Utter Insignificance",
-    "handledLines": [
-      "Enchanted creature loses all abilities and has base power and toughness 1/1."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "layer": 6,
-            "loseAllAbilities": true
-          }
-        },
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "layer": 7,
-            "power": {
-              "kind": "const",
-              "n": 1
-            },
-            "sublayer": "b",
-            "toughness": {
-              "kind": "const",
-              "n": 1
-            }
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "445dfef5-358e-49b1-880c-b30fc45f0a9a",
-    "name": "Reprobation",
-    "handledLines": [
-      "Enchanted creature loses all abilities and is a Coward creature with base power and toughness 0/1."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "layer": 4,
-            "setSubtypes": [
-              "Coward"
-            ],
-            "setTypes": [
-              "Creature"
-            ]
-          }
-        },
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "layer": 6,
-            "loseAllAbilities": true
-          }
-        },
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "layer": 7,
-            "power": {
-              "kind": "const",
-              "n": 0
-            },
-            "sublayer": "b",
-            "toughness": {
-              "kind": "const",
-              "n": 1
-            }
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "44b90948-e85a-4f69-a9e2-aba63775ba40",
     "name": "Filigree Vector",
     "handledLines": [
@@ -18605,60 +17943,6 @@
             },
             "when": "attacks"
           }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "4725abd4-06bc-464a-bc5b-c9e0f71ec079",
-    "name": "Shambling Vent",
-    "handledLines": [
-      "{1}{W}{B}: Until end of turn, this land becomes a 2/3 white and black Elemental creature with lifelink. It's still a land."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{1}{W}{B}: Until end of turn, this land becomes a 2/3 white and black Elemental creature with lifelink. It's still a land.",
-            "effects": [
-              {
-                "colors": [
-                  "W",
-                  "B"
-                ],
-                "keywords": [
-                  "lifelink"
-                ],
-                "op": "becomeCreatureUntilEot",
-                "power": 2,
-                "subtypes": [
-                  "Elemental"
-                ],
-                "target": "source",
-                "toughness": 3
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 1,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 1
-                },
-                "colorless": 0,
-                "generic": 1
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
         }
       ]
     },
@@ -20906,48 +20190,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "4f2adfd0-c8ab-4bcc-ae55-cb0e798aec7f",
-    "name": "Time of Need",
-    "handledLines": [
-      "Search your library for a legendary creature card, reveal it, put it into your hand, then shuffle."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Search your library for a legendary creature card, reveal it, put it into your hand, then shuffle.",
-        "effects": [
-          {
-            "destinations": [
-              {
-                "zone": "hand"
-              }
-            ],
-            "filter": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "supertype",
-                  "value": "Legendary"
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                }
-              ]
-            },
-            "op": "searchLibrary",
-            "reveal": true
-          },
-          {
-            "op": "shuffle"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "4f63d306-cc14-405c-8424-d8990c670c74",
     "name": "Territorial Aetherkite",
     "handledLines": [
@@ -21950,47 +21192,6 @@
       ]
     },
     "compose": "append"
-  },
-  {
-    "oracleId": "52714c3c-6821-44dd-88ba-813554df9914",
-    "name": "Path of Discovery",
-    "handledLines": [
-      "unrecognized rules text: \"Whenever a creature you control enters, it explores.\""
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "The entering creature explores",
-          "effects": [
-            {
-              "op": "explore",
-              "target": "triggerObject"
-            }
-          ],
-          "kind": "triggered",
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  }
-                ]
-              }
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    }
   },
   {
     "oracleId": "52bd4331-67b6-4eb8-9566-e00359889fc6",
@@ -24001,47 +23202,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "5ba482e9-fbb0-4d9f-a3a9-414892bcdfed",
-    "name": "Dancing from Dark to Dawn",
-    "handledLines": [
-      "Whenever you cast a creature spell, put X +1/+1 counters on target creature you control, where X is that spell's mana value."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever you cast a creature spell, put X +1/+1 counters on target creature you control, where X is that spell's mana value.",
-          "effects": [
-            {
-              "count": {
-                "kind": "spellManaValue"
-              },
-              "counter": "+1/+1",
-              "op": "putCounters",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "controller": "you",
-              "kind": "creature"
-            }
-          ],
-          "trigger": {
-            "caster": "you",
-            "filter": {
-              "kind": "type",
-              "value": "Creature"
-            },
-            "when": "castsSpell"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "5bb32efd-9e58-4021-bbda-4ffccfa1d601",
     "name": "Druid of Purification",
     "handledLines": [
@@ -25012,35 +24172,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "5f627e45-deee-4a4f-8128-57b0d8ebc553",
-    "name": "Force of Vigor",
-    "handledLines": [
-      "Destroy up to two target artifacts and/or enchantments."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Destroy up to two target artifacts and/or enchantments.",
-        "effects": [
-          {
-            "op": "destroyEachChosen",
-            "targetSlot": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "count": {
-              "max": 2,
-              "min": 0
-            },
-            "kind": "artifactOrEnchantment"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "5f725d51-e133-488c-9ca9-1c7b0523b5bd",
     "name": "Split Decision",
     "handledLines": [
@@ -25505,44 +24636,6 @@
           },
           "op": {
             "addKeyword": "trample",
-            "layer": 6
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "617eae63-b5f8-4014-8269-7c66f4388ac7",
-    "name": "Almost Perfect",
-    "handledLines": [
-      "Enchanted creature has base power and toughness 9/10 and has indestructible."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "layer": 7,
-            "power": {
-              "kind": "const",
-              "n": 9
-            },
-            "sublayer": "b",
-            "toughness": {
-              "kind": "const",
-              "n": 10
-            }
-          }
-        },
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "addKeyword": "indestructible",
             "layer": 6
           }
         }
@@ -27528,73 +26621,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "6a84eda1-7e72-4b5a-849f-b6e177565aeb",
-    "name": "Mirage Mirror",
-    "handledLines": [
-      "{2}: ~ becomes a copy of target artifact, creature, enchantment, or land until end of turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "This artifact becomes a copy of target artifact, creature, enchantment, or land until end of turn",
-            "effects": [
-              {
-                "op": "becomeCopyOf",
-                "ref": 0,
-                "untilEot": true
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "filter": {
-                  "kind": "anyOf",
-                  "of": [
-                    {
-                      "kind": "type",
-                      "value": "Artifact"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Creature"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Enchantment"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Land"
-                    }
-                  ]
-                },
-                "kind": "permanent"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 2
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    }
-  },
-  {
     "oracleId": "6ac470a1-c2be-4971-a5ca-10bb189ebe4d",
     "name": "Frenzied Goblin",
     "handledLines": [
@@ -28326,45 +27352,6 @@
           "trigger": {
             "attacker": "you",
             "when": "attackDeclared"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "6d3469dd-d39e-463b-9b41-2f6215a41feb",
-    "name": "The Frightful Four",
-    "handledLines": [
-      "Whenever an opponent casts their first noncreature spell each turn, that player loses life equal to that spell's mana value."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever an opponent casts their first noncreature spell each turn, that player loses life equal to that spell's mana value.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "spellManaValue"
-              },
-              "op": "loseLifeTarget",
-              "target": "eventPlayer"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "caster": "opponent",
-            "filter": {
-              "kind": "not",
-              "of": {
-                "kind": "type",
-                "value": "Creature"
-              }
-            },
-            "ordinal": 1,
-            "when": "castsSpell"
           }
         }
       ]
@@ -29329,41 +28316,6 @@
         ]
       }
     }
-  },
-  {
-    "oracleId": "7165fade-ea96-4026-bc80-620729b8f70c",
-    "name": "Destructive Revelry",
-    "handledLines": [
-      "Destroy target artifact or enchantment. ~ deals 2 damage to that permanent's controller."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Destroy target artifact or enchantment. Destructive Revelry deals 2 damage to that permanent's controller.",
-        "effects": [
-          {
-            "op": "destroy",
-            "target": 0
-          },
-          {
-            "amount": {
-              "kind": "const",
-              "n": 2
-            },
-            "op": "dealDamage",
-            "target": {
-              "controllerOf": 0
-            }
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "artifactOrEnchantment"
-          }
-        ]
-      }
-    },
-    "compose": "append"
   },
   {
     "oracleId": "716b3ea2-45b7-4a8f-af72-de7f4e510eff",
@@ -31397,39 +30349,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "77acdc13-e1b5-4a6c-9be1-b987e8256f10",
-    "name": "Drawn from Dreams",
-    "handledLines": [
-      "Look at the top seven cards of your library. Put two of them into your hand and the rest on the bottom of your library in a random order."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Look at the top seven cards of your library. Put two of them into your hand and the rest on the bottom of your library in a random order.",
-        "effects": [
-          {
-            "count": 7,
-            "mayPut": {
-              "count": 2,
-              "destination": {
-                "zone": "hand"
-              },
-              "filter": {
-                "kind": "allOf",
-                "of": []
-              },
-              "required": true
-            },
-            "op": "lookAtTopN",
-            "rest": "bottomRandom"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "77b832a8-a3af-44fe-bc67-72510d292667",
     "name": "Gev, Scaled Scorch",
     "handledLines": [],
@@ -32630,60 +31549,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "7fff5224-c002-4a32-86fe-9a4b18d78b50",
-    "name": "Hissing Quagmire",
-    "handledLines": [
-      "{1}{B}{G}: Until end of turn, this land becomes a 2/2 black and green Elemental creature with deathtouch. It's still a land."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{1}{B}{G}: Until end of turn, this land becomes a 2/2 black and green Elemental creature with deathtouch. It's still a land.",
-            "effects": [
-              {
-                "colors": [
-                  "B",
-                  "G"
-                ],
-                "keywords": [
-                  "deathtouch"
-                ],
-                "op": "becomeCreatureUntilEot",
-                "power": 2,
-                "subtypes": [
-                  "Elemental"
-                ],
-                "target": "source",
-                "toughness": 2
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 1,
-                  "G": 1,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 1
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "7fffbe7f-ad78-4bb6-a611-c37e495c6ee0",
     "name": "Kappa Cannoneer",
     "handledLines": [
@@ -33400,54 +32265,6 @@
             },
             "when": "attacks"
           }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "829d2e11-192f-4093-99f8-e13767b321a2",
-    "name": "Guardian Idol",
-    "handledLines": [
-      "{2}: ~ becomes a 2/2 Golem artifact creature until end of turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{2}: This artifact becomes a 2/2 Golem artifact creature until end of turn.",
-            "effects": [
-              {
-                "keywords": [],
-                "op": "becomeCreatureUntilEot",
-                "power": 2,
-                "subtypes": [
-                  "Golem"
-                ],
-                "target": "source",
-                "toughness": 2
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 2
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
         }
       ]
     },
@@ -34336,61 +33153,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "876ac6f6-74de-4666-84c6-83d81f054723",
-    "name": "Celestial Colonnade",
-    "handledLines": [
-      "{3}{W}{U}: Until end of turn, this land becomes a 4/4 white and blue Elemental creature with flying and vigilance. It's still a land."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{3}{W}{U}: Until end of turn, this land becomes a 4/4 white and blue Elemental creature with flying and vigilance. It's still a land.",
-            "effects": [
-              {
-                "colors": [
-                  "W",
-                  "U"
-                ],
-                "keywords": [
-                  "flying",
-                  "vigilance"
-                ],
-                "op": "becomeCreatureUntilEot",
-                "power": 4,
-                "subtypes": [
-                  "Elemental"
-                ],
-                "target": "source",
-                "toughness": 4
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 1,
-                  "W": 1
-                },
-                "colorless": 0,
-                "generic": 3
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "878b6808-48af-4047-ac35-bfc58bf92e7d",
     "name": "Goblin Bushwhacker",
     "handledLines": [
@@ -35122,64 +33884,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "8a1a5862-c027-4c15-99a7-1795d0da96da",
-    "name": "Tough Cookie",
-    "handledLines": [
-      "{2}{G}: Until end of turn, target noncreature artifact you control becomes a 4/4 artifact creature."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{2}{G}: Until end of turn, target noncreature artifact you control becomes a 4/4 artifact creature.",
-            "effects": [
-              {
-                "keywords": [],
-                "op": "becomeCreatureUntilEot",
-                "power": 4,
-                "subtypes": [],
-                "target": 0,
-                "toughness": 4
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "controller": "you",
-                "filter": {
-                  "kind": "not",
-                  "of": {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                },
-                "kind": "artifact"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 1,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 2
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "8a29bd35-33ef-4317-9fe5-8aaff5d7d64d",
     "name": "Tragic Arrogance",
     "handledLines": [
@@ -35458,56 +34162,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "8b21146d-3e92-46e7-b5d9-8240fba5088e",
-    "name": "Kamahl, Fist of Krosa",
-    "handledLines": [
-      "{G}: Target land becomes a 1/1 creature until end of turn. It's still a land."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{G}: Target land becomes a 1/1 creature until end of turn. It's still a land.",
-            "effects": [
-              {
-                "keywords": [],
-                "op": "becomeCreatureUntilEot",
-                "power": 1,
-                "subtypes": [],
-                "target": 0,
-                "toughness": 1
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "kind": "land"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 1,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 0
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "8b34d1df-4024-497d-bd28-a7caa8c3fa24",
@@ -35969,82 +34623,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "8d38194e-b607-4ff4-9c19-0e8636d463bf",
-    "name": "Raging Ravine",
-    "handledLines": [
-      "{2}{R}{G}: Until end of turn, this land becomes a 3/3 red and green Elemental creature with \"Whenever this creature attacks, put a +1/+1 counter on it.\" It's still a land."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{2}{R}{G}: Until end of turn, this land becomes a 3/3 red and green Elemental creature with \"Whenever this creature attacks, put a +1/+1 counter on it.\" It's still a land.",
-            "effects": [
-              {
-                "colors": [
-                  "R",
-                  "G"
-                ],
-                "keywords": [],
-                "op": "becomeCreatureUntilEot",
-                "power": 3,
-                "subtypes": [
-                  "Elemental"
-                ],
-                "target": "source",
-                "toughness": 3
-              },
-              {
-                "ability": {
-                  "description": "Whenever this creature attacks, put a +1/+1 counter on it.",
-                  "effects": [
-                    {
-                      "count": 1,
-                      "counter": "+1/+1",
-                      "op": "putCounters",
-                      "target": "source"
-                    }
-                  ],
-                  "kind": "triggered",
-                  "optional": false,
-                  "targets": [],
-                  "trigger": {
-                    "subject": {
-                      "kind": "self"
-                    },
-                    "when": "attacks"
-                  }
-                },
-                "op": "grantAbilityUntilEot",
-                "target": "source"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 1,
-                  "R": 1,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 2
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "8d6f82d9-5c5b-4c41-8857-c0936f2d894c",
@@ -38558,54 +37136,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "96ebcd8b-ae3c-47b0-b895-bfc9848713e5",
-    "name": "Gimli, Counter of Kills",
-    "handledLines": [
-      "Whenever a creature an opponent controls dies, ~ deals 1 damage to that creature's controller."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever a creature an opponent controls dies, Gimli deals 1 damage to that creature's controller.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "dealDamage",
-              "target": "eventPlayer"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "opponents"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            },
-            "subjectControllerIsEventPlayer": true,
-            "when": "dies"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "970dc070-3668-4584-9904-2897b27bb806",
     "name": "Twin Bolt",
     "handledLines": [
@@ -40545,59 +39075,6 @@
     }
   },
   {
-    "oracleId": "9cc02c16-8cf9-4ac7-9475-231c27121968",
-    "name": "Ghitu Encampment",
-    "handledLines": [
-      "{1}{R}: ~ becomes a 2/1 red Warrior creature with first strike until end of turn. It's still a land."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{1}{R}: This land becomes a 2/1 red Warrior creature with first strike until end of turn. It's still a land.",
-            "effects": [
-              {
-                "colors": [
-                  "R"
-                ],
-                "keywords": [
-                  "first strike"
-                ],
-                "op": "becomeCreatureUntilEot",
-                "power": 2,
-                "subtypes": [
-                  "Warrior"
-                ],
-                "target": "source",
-                "toughness": 1
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 1,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 1
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "9da65d66-71f0-4e17-a1f9-6da6cd1cfa8a",
     "name": "Scalelord Reckoner",
     "handledLines": [],
@@ -40715,75 +39192,6 @@
             },
             "player": "opponent",
             "when": "upkeep"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "9ebc0144-fc45-4de7-b3d8-ef8cf2e211ae",
-    "name": "Sharding Sphinx",
-    "handledLines": [
-      "Whenever an artifact creature you control deals combat damage to a player, you may create a 1/1 blue Thopter artifact creature token with flying."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever an artifact creature you control deals combat damage to a player, you may create a 1/1 blue Thopter artifact creature token with flying.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "createToken",
-              "spec": {
-                "colors": [
-                  "U"
-                ],
-                "keywords": [
-                  "flying"
-                ],
-                "name": "Thopter",
-                "power": 1,
-                "subtypes": [
-                  "Thopter"
-                ],
-                "toughness": 1,
-                "typeLine": "Artifact Creature — Thopter",
-                "types": [
-                  "Artifact",
-                  "Creature"
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Artifact"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            },
-            "when": "dealsCombatDamageToPlayer"
           }
         }
       ]
@@ -41664,52 +40072,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "a1cdcb8c-1e12-4d39-aa4a-db678a80df9c",
-    "name": "Baral's Expertise",
-    "handledLines": [
-      "Return up to three target artifacts and/or creatures to their owners' hands."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Return up to three target artifacts and/or creatures to their owners' hands. You may cast a spell with mana value 4 or less from your hand without paying its mana cost.",
-        "effects": [
-          {
-            "op": "returnToHandEachChosen",
-            "targetSlot": 0
-          },
-          {
-            "maxManaValue": 4,
-            "op": "castOneFromHandFreeUpTo"
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "count": {
-              "max": 3,
-              "min": 0
-            },
-            "filter": {
-              "kind": "anyOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Artifact"
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                }
-              ]
-            },
-            "kind": "permanent"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "a2196bc3-2fe6-49d4-8c79-d6beb3d6c5d8",
     "name": "Wren's Run Hydra",
     "handledLines": [
@@ -41856,38 +40218,6 @@
             },
             "ordinal": 1,
             "when": "castsSpell"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "a2fe5937-212c-4e71-8d6e-f408b38100aa",
-    "name": "Conclave Mentor",
-    "handledLines": [
-      "When this creature dies, you gain life equal to its power."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature dies, you gain life equal to its power.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "powerOfSource"
-              },
-              "op": "gainLife"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "dies"
           }
         }
       ]
@@ -42172,69 +40502,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "a4280cea-386b-450d-a7e9-29c7aa58ce5a",
-    "name": "Amphibian Downpour",
-    "handledLines": [
-      "Enchanted creature loses all abilities and is a blue Frog creature with base power and toughness 1/1."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "layer": 4,
-            "setSubtypes": [
-              "Frog"
-            ],
-            "setTypes": [
-              "Creature"
-            ]
-          }
-        },
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "layer": 5,
-            "setColors": [
-              "U"
-            ]
-          }
-        },
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "layer": 6,
-            "loseAllAbilities": true
-          }
-        },
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "layer": 7,
-            "power": {
-              "kind": "const",
-              "n": 1
-            },
-            "sublayer": "b",
-            "toughness": {
-              "kind": "const",
-              "n": 1
-            }
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "a46bfaf5-e631-4603-850a-f0074395b2f5",
@@ -43013,65 +41280,6 @@
     }
   },
   {
-    "oracleId": "a74494ef-aa35-4830-9b4c-47bff5270efc",
-    "name": "Memorial to Unity",
-    "handledLines": [
-      "{2}{G}, {T}, Sacrifice this land: Look at the top five cards of your library. You may reveal a creature card from among them and put it into your hand. Then put the rest on the bottom of your library in a random order."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{2}{G}, {T}, Sacrifice this land: Look at the top five cards of your library. You may reveal a creature card from among them and put it into your hand. Then put the rest on the bottom of your library in a random order.",
-            "effects": [
-              {
-                "count": 5,
-                "mayPut": {
-                  "destination": {
-                    "zone": "hand"
-                  },
-                  "filter": {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  "reveal": true
-                },
-                "op": "lookAtTopN",
-                "rest": "bottomRandom"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 1,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 2
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            },
-            {
-              "kind": "sacrificeSelf"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "a7894a81-8c0a-4015-8bc1-2698cf5306d1",
     "name": "Thorn of the Black Rose",
     "handledLines": [
@@ -43616,44 +41824,6 @@
               "kind": "self"
             },
             "when": "attacks"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "a9be16d1-5e53-4b85-8921-c6fe9473f923",
-    "name": "Kasmina's Transmutation",
-    "handledLines": [
-      "Enchanted creature loses all abilities and has base power and toughness 1/1."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "layer": 6,
-            "loseAllAbilities": true
-          }
-        },
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "layer": 7,
-            "power": {
-              "kind": "const",
-              "n": 1
-            },
-            "sublayer": "b",
-            "toughness": {
-              "kind": "const",
-              "n": 1
-            }
           }
         }
       ]
@@ -44978,46 +43148,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "aeec8e85-6571-4da6-8a48-f5d3985ca10b",
-    "name": "Sylvan Reclamation",
-    "handledLines": [
-      "Exile up to two target artifacts and/or enchantments."
-    ],
-    "def": {
-      "spellAbility": {
-        "effects": [
-          {
-            "op": "exileEachChosen",
-            "targetSlot": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "count": {
-              "max": 2,
-              "min": 0
-            },
-            "filter": {
-              "kind": "anyOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Artifact"
-                },
-                {
-                  "kind": "type",
-                  "value": "Enchantment"
-                }
-              ]
-            },
-            "kind": "permanent"
-          }
-        ]
-      }
-    }
-  },
-  {
     "oracleId": "af18e496-fef9-4869-867b-bdac653cafd0",
     "name": "Shepherd of Rot",
     "handledLines": [
@@ -46282,58 +44412,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "b3c7b46f-c9ab-40ca-b50b-a4e0d0bd9be8",
-    "name": "Restless Bivouac",
-    "handledLines": [
-      "{1}{R}{W}: ~ becomes a 2/2 red and white Ox creature until end of turn. It's still a land."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{1}{R}{W}: This land becomes a 2/2 red and white Ox creature until end of turn. It's still a land.",
-            "effects": [
-              {
-                "colors": [
-                  "R",
-                  "W"
-                ],
-                "keywords": [],
-                "op": "becomeCreatureUntilEot",
-                "power": 2,
-                "subtypes": [
-                  "Ox"
-                ],
-                "target": "source",
-                "toughness": 2
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 1,
-                  "U": 0,
-                  "W": 1
-                },
-                "colorless": 0,
-                "generic": 1
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "b3d81980-76f2-44e2-b1c9-01e30c726312",
     "name": "Loran of the Third Path",
     "handledLines": [
@@ -46753,59 +44831,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "b53f216d-1592-4eee-b204-502a805fbc8c",
-    "name": "Treetop Village",
-    "handledLines": [
-      "{1}{G}: ~ becomes a 3/3 green Ape creature with trample until end of turn. It's still a land."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{1}{G}: This land becomes a 3/3 green Ape creature with trample until end of turn. It's still a land.",
-            "effects": [
-              {
-                "colors": [
-                  "G"
-                ],
-                "keywords": [
-                  "trample"
-                ],
-                "op": "becomeCreatureUntilEot",
-                "power": 3,
-                "subtypes": [
-                  "Ape"
-                ],
-                "target": "source",
-                "toughness": 3
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 1,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 1
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "b55d8cd6-037d-4d7c-90ec-51249d34b02e",
@@ -47958,56 +45983,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "ba5055ce-6809-47a4-bee6-fb97a5b60f8a",
-    "name": "Research Thief",
-    "handledLines": [
-      "Whenever an artifact creature you control deals combat damage to a player, draw a card."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever an artifact creature you control deals combat damage to a player, draw a card.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "draw"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Artifact"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            },
-            "when": "dealsCombatDamageToPlayer"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "ba7f1b09-5727-484d-a502-3dcf4d618c56",
@@ -50298,58 +48273,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "c071257a-63e7-48d0-a677-0b396a09b624",
-    "name": "Restless Prairie",
-    "handledLines": [
-      "{2}{G}{W}: ~ becomes a 3/3 green and white Llama creature until end of turn. It's still a land."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{2}{G}{W}: This land becomes a 3/3 green and white Llama creature until end of turn. It's still a land.",
-            "effects": [
-              {
-                "colors": [
-                  "G",
-                  "W"
-                ],
-                "keywords": [],
-                "op": "becomeCreatureUntilEot",
-                "power": 3,
-                "subtypes": [
-                  "Llama"
-                ],
-                "target": "source",
-                "toughness": 3
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 1,
-                  "R": 0,
-                  "U": 0,
-                  "W": 1
-                },
-                "colorless": 0,
-                "generic": 2
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "c0adbddc-b070-4c5f-afe0-0474c72a9251",
     "name": "Gemstone Caverns",
     "handledLines": [
@@ -50727,60 +48650,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "c2878f4e-3044-4d60-8ec1-b325edfca397",
-    "name": "Lumbering Falls",
-    "handledLines": [
-      "{2}{G}{U}: Until end of turn, this land becomes a 3/3 green and blue Elemental creature with hexproof. It's still a land."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{2}{G}{U}: Until end of turn, this land becomes a 3/3 green and blue Elemental creature with hexproof. It's still a land.",
-            "effects": [
-              {
-                "colors": [
-                  "G",
-                  "U"
-                ],
-                "keywords": [
-                  "hexproof"
-                ],
-                "op": "becomeCreatureUntilEot",
-                "power": 3,
-                "subtypes": [
-                  "Elemental"
-                ],
-                "target": "source",
-                "toughness": 3
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 1,
-                  "R": 0,
-                  "U": 1,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 2
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "c2b51295-8820-425f-a517-55231123c7de",
     "name": "Tribute Mage",
     "handledLines": [
@@ -51030,69 +48899,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "c37eae65-1afe-4242-b677-24dd40e6f401",
-    "name": "Eaten by Piranhas",
-    "handledLines": [
-      "Enchanted creature loses all abilities and is a black Skeleton creature with base power and toughness 1/1."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "layer": 4,
-            "setSubtypes": [
-              "Skeleton"
-            ],
-            "setTypes": [
-              "Creature"
-            ]
-          }
-        },
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "layer": 5,
-            "setColors": [
-              "B"
-            ]
-          }
-        },
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "layer": 6,
-            "loseAllAbilities": true
-          }
-        },
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "layer": 7,
-            "power": {
-              "kind": "const",
-              "n": 1
-            },
-            "sublayer": "b",
-            "toughness": {
-              "kind": "const",
-              "n": 1
-            }
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "c39e5fb0-6de3-4105-ad3c-0ecb8951a1d5",
@@ -52252,41 +50058,6 @@
     }
   },
   {
-    "oracleId": "c7b72d38-0aa0-4e17-9dd5-9276d7cb21ec",
-    "name": "Kaervek the Merciless",
-    "handledLines": [
-      "Whenever an opponent casts a spell, ~ deals damage equal to that spell's mana value to any target."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever an opponent casts a spell, Kaervek deals damage equal to that spell's mana value to any target.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "spellManaValue"
-              },
-              "op": "dealDamage",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "kind": "anyTarget"
-            }
-          ],
-          "trigger": {
-            "caster": "opponent",
-            "when": "castsSpell"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "c7ee1b21-d02e-49ef-95d6-d6dbf2f886ae",
     "name": "Eldrazi Monument",
     "handledLines": [
@@ -52746,57 +50517,6 @@
             },
             "layer": 6
           }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "cabf7953-0fac-4dbb-b3ae-05e85e02b3fc",
-    "name": "Forbidding Watchtower",
-    "handledLines": [
-      "{1}{W}: ~ becomes a 1/5 white Soldier creature until end of turn. It's still a land."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{1}{W}: This land becomes a 1/5 white Soldier creature until end of turn. It's still a land.",
-            "effects": [
-              {
-                "colors": [
-                  "W"
-                ],
-                "keywords": [],
-                "op": "becomeCreatureUntilEot",
-                "power": 1,
-                "subtypes": [
-                  "Soldier"
-                ],
-                "target": "source",
-                "toughness": 5
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 1
-                },
-                "colorless": 0,
-                "generic": 1
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
         }
       ]
     },
@@ -58134,41 +55854,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "e0583f29-c344-4b56-b0dc-bef1089a95c7",
-    "name": "Smash to Smithereens",
-    "handledLines": [
-      "Destroy target artifact. ~ deals 3 damage to that artifact's controller."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Destroy target artifact. Smash to Smithereens deals 3 damage to that artifact's controller.",
-        "effects": [
-          {
-            "op": "destroy",
-            "target": 0
-          },
-          {
-            "amount": {
-              "kind": "const",
-              "n": 3
-            },
-            "op": "dealDamage",
-            "target": {
-              "controllerOf": 0
-            }
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "artifact"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "e070028e-468a-41e9-9ddd-a8cd01551266",
     "name": "Myr Galvanizer",
     "handledLines": [
@@ -59723,46 +57408,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "e3b70a85-4296-411f-a673-7992b0c8a9aa",
-    "name": "Attuma, Atlantean Warlord",
-    "handledLines": [
-      "Whenever one or more Merfolk you control attack a player, draw a card."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever one or more Merfolk you control attack a player, draw a card.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "draw"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "attacker": "you",
-            "attackerFilter": {
-              "kind": "subtype",
-              "value": "Merfolk"
-            },
-            "attacking": {
-              "planeswalkers": false,
-              "who": "opponent"
-            },
-            "perDefender": true,
-            "when": "attackDeclared"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "e4021e30-16bf-4178-9a3b-565bfdce4384",
     "name": "Sakiko, Mother of Summer",
     "handledLines": [
@@ -60351,7 +57996,6 @@
     "oracleId": "e633412b-e36b-4ec5-b0d0-7cb24c7503f4",
     "name": "Dollmaker's Shop // Porcelain Gallery",
     "handledLines": [
-      "unrecognized rules text: \"Whenever one or more non-Toy creatures you control attack a player, create a 1/1 white Toy artifact creature token.\"",
       "unsupported layout \"split\""
     ],
     "def": {
@@ -61280,60 +58924,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "e7bb8160-0a4b-4e46-b196-7a19fb388d8e",
-    "name": "Needle Spires",
-    "handledLines": [
-      "{2}{R}{W}: Until end of turn, this land becomes a 2/1 red and white Elemental creature with double strike. It's still a land."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{2}{R}{W}: Until end of turn, this land becomes a 2/1 red and white Elemental creature with double strike. It's still a land.",
-            "effects": [
-              {
-                "colors": [
-                  "R",
-                  "W"
-                ],
-                "keywords": [
-                  "double strike"
-                ],
-                "op": "becomeCreatureUntilEot",
-                "power": 2,
-                "subtypes": [
-                  "Elemental"
-                ],
-                "target": "source",
-                "toughness": 1
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 1,
-                  "U": 0,
-                  "W": 1
-                },
-                "colorless": 0,
-                "generic": 2
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "e7dd3e2c-34a5-4097-b6d1-2ccd097fe57f",
     "name": "Foe-Razer Regent",
     "handledLines": [
@@ -61559,60 +59149,6 @@
               "G"
             ]
           ]
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "e900f211-dc8b-40f7-a217-1b1462b15c26",
-    "name": "Stirring Wildwood",
-    "handledLines": [
-      "{1}{G}{W}: Until end of turn, this land becomes a 3/4 green and white Elemental creature with reach. It's still a land."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{1}{G}{W}: Until end of turn, this land becomes a 3/4 green and white Elemental creature with reach. It's still a land.",
-            "effects": [
-              {
-                "colors": [
-                  "G",
-                  "W"
-                ],
-                "keywords": [
-                  "reach"
-                ],
-                "op": "becomeCreatureUntilEot",
-                "power": 3,
-                "subtypes": [
-                  "Elemental"
-                ],
-                "target": "source",
-                "toughness": 4
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 1,
-                  "R": 0,
-                  "U": 0,
-                  "W": 1
-                },
-                "colorless": 0,
-                "generic": 1
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
         }
       ]
     },
@@ -62334,59 +59870,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "eb287c04-97f5-4e47-beb1-66cc7d15e748",
-    "name": "Atarka Monument",
-    "handledLines": [
-      "{4}{R}{G}: ~ becomes a 4/4 red and green Dragon artifact creature with flying until end of turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "This artifact becomes a 4/4 red and green Dragon artifact creature with flying until end of turn",
-            "effects": [
-              {
-                "colors": [
-                  "R",
-                  "G"
-                ],
-                "keywords": [
-                  "flying"
-                ],
-                "op": "becomeCreatureUntilEot",
-                "power": 4,
-                "subtypes": [
-                  "Dragon"
-                ],
-                "target": "source",
-                "toughness": 4
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 1,
-                  "R": 1,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 4
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    }
-  },
-  {
     "oracleId": "eb735501-19e7-4910-aa6a-6667fff6f4e5",
     "name": "Study Hall",
     "handledLines": [
@@ -62888,68 +60371,6 @@
     }
   },
   {
-    "oracleId": "ec439630-e18b-45f6-8034-2ecbea27772f",
-    "name": "Nin, the Pain Artist",
-    "handledLines": [
-      "{X}{U}{R}, {T}: ~ deals X damage to target creature. That creature's controller draws X cards."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{X}{U}{R}, {T}: Nin deals X damage to target creature. That creature's controller draws X cards.",
-            "effects": [
-              {
-                "amount": {
-                  "kind": "xValue"
-                },
-                "op": "dealDamage",
-                "target": 0
-              },
-              {
-                "count": {
-                  "kind": "xValue"
-                },
-                "op": "drawTarget",
-                "target": {
-                  "controllerOf": 0
-                }
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 1,
-                  "U": 1,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 0,
-                "x": 1
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "ec6d52f9-1c8f-48da-951c-be8d7813c7be",
     "name": "Harvest Season",
     "handledLines": [
@@ -62997,46 +60418,6 @@
         "targets": []
       }
     }
-  },
-  {
-    "oracleId": "ed7bdb3e-5c51-4547-9266-76a791e0b2b0",
-    "name": "Humility",
-    "handledLines": [
-      "All creatures lose all abilities and have base power and toughness 1/1."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "type",
-            "value": "Creature"
-          },
-          "op": {
-            "layer": 6,
-            "loseAllAbilities": true
-          }
-        },
-        {
-          "affects": {
-            "kind": "type",
-            "value": "Creature"
-          },
-          "op": {
-            "layer": 7,
-            "power": {
-              "kind": "const",
-              "n": 1
-            },
-            "sublayer": "b",
-            "toughness": {
-              "kind": "const",
-              "n": 1
-            }
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "ed9cc560-f30b-4b60-a094-ccf93ed656a7",
@@ -65365,90 +62746,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "f5e2fb92-4678-410c-8c83-42aead9d29d3",
-    "name": "Arterial Flow",
-    "handledLines": [
-      "Each opponent discards two cards. If you control a Vampire, each opponent loses 2 life and you gain 2 life."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Each opponent discards two cards. If you control a Vampire, each opponent loses 2 life and you gain 2 life.",
-        "effects": [
-          {
-            "count": {
-              "kind": "const",
-              "n": 2
-            },
-            "op": "discardEachPlayer",
-            "scope": "opponents"
-          },
-          {
-            "condition": {
-              "cmp": ">=",
-              "kind": "countPermanents",
-              "n": 1,
-              "scope": "you",
-              "selector": {
-                "kind": "subtype",
-                "value": "Vampire"
-              }
-            },
-            "else": [],
-            "op": "conditionalEffect",
-            "then": [
-              {
-                "amount": 2,
-                "op": "eachOpponentLosesLife"
-              },
-              {
-                "amount": {
-                  "kind": "const",
-                  "n": 2
-                },
-                "op": "gainLife"
-              }
-            ]
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "f5f0deb0-070a-45b6-9b81-0bc8143f3040",
-    "name": "Jaya's Immolating Inferno",
-    "handledLines": [
-      "~ deals X damage to each of up to three targets."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Jaya's Immolating Inferno deals X damage to each of up to three targets.",
-        "effects": [
-          {
-            "amount": {
-              "kind": "xValue"
-            },
-            "op": "dealDamageEachChosen",
-            "targetSlot": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "count": {
-              "max": 3,
-              "min": 0
-            },
-            "kind": "anyTarget"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "f60b879e-82b4-442d-a544-2349429fe4c9",
     "name": "Orzhov Enforcer",
     "handledLines": [
@@ -65494,60 +62791,6 @@
               "kind": "self"
             },
             "when": "dies"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "f6747295-d21d-40d7-bc70-baa4a37ae668",
-    "name": "Gimli of the Glittering Caves",
-    "handledLines": [
-      "Whenever another legendary creature you control enters, put a +1/+1 counter on ~."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever another legendary creature you control enters, put a +1/+1 counter on Gimli.",
-          "effects": [
-            {
-              "count": 1,
-              "counter": "+1/+1",
-              "op": "putCountersEach",
-              "selector": {
-                "kind": "self"
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "other"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "supertype",
-                    "value": "Legendary"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            },
-            "when": "enters"
           }
         }
       ]
@@ -67934,100 +65177,6 @@
     }
   },
   {
-    "oracleId": "fec6a4a7-4ded-4062-b99b-c1826dea7113",
-    "name": "Meriadoc Brandybuck",
-    "handledLines": [
-      "Whenever one or more Halflings you control attack a player, create a Food token."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever one or more Halflings you control attack a player, create a Food token.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "createToken",
-              "spec": {
-                "activatedAbilities": [
-                  {
-                    "ability": {
-                      "description": "{2}, {T}, Sacrifice this token: You gain 3 life.",
-                      "effects": [
-                        {
-                          "amount": {
-                            "kind": "const",
-                            "n": 3
-                          },
-                          "op": "gainLife"
-                        }
-                      ],
-                      "kind": "activated",
-                      "targets": []
-                    },
-                    "costs": [
-                      {
-                        "cost": {
-                          "colored": {
-                            "B": 0,
-                            "G": 0,
-                            "R": 0,
-                            "U": 0,
-                            "W": 0
-                          },
-                          "colorless": 0,
-                          "generic": 2
-                        },
-                        "kind": "mana"
-                      },
-                      {
-                        "kind": "tap"
-                      },
-                      {
-                        "kind": "sacrificeSelf"
-                      }
-                    ],
-                    "timing": "any"
-                  }
-                ],
-                "colors": [],
-                "name": "Food",
-                "power": null,
-                "subtypes": [
-                  "Food"
-                ],
-                "toughness": null,
-                "typeLine": "Artifact — Food",
-                "types": [
-                  "Artifact"
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "attacker": "you",
-            "attackerFilter": {
-              "kind": "subtype",
-              "value": "Halfling"
-            },
-            "attacking": {
-              "planeswalkers": false,
-              "who": "opponent"
-            },
-            "perDefender": true,
-            "when": "attackDeclared"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "ff052137-2ffd-4399-8fdd-906f8e2041f8",
     "name": "Enslaved Dwarf",
     "handledLines": [
@@ -70284,44 +67433,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-almost-perfect",
-    "name": "Almost Perfect",
-    "handledLines": [
-      "Enchanted creature has base power and toughness 9/10 and has indestructible."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "layer": 7,
-            "power": {
-              "kind": "const",
-              "n": 9
-            },
-            "sublayer": "b",
-            "toughness": {
-              "kind": "const",
-              "n": 10
-            }
-          }
-        },
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "addKeyword": "indestructible",
-            "layer": 6
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-alseid-of-life-s-bounty",
     "name": "Alseid of Life's Bounty",
     "handledLines": [
@@ -70506,69 +67617,6 @@
               "kind": "self"
             },
             "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-amphibian-downpour",
-    "name": "Amphibian Downpour",
-    "handledLines": [
-      "Enchanted creature loses all abilities and is a blue Frog creature with base power and toughness 1/1."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "layer": 4,
-            "setSubtypes": [
-              "Frog"
-            ],
-            "setTypes": [
-              "Creature"
-            ]
-          }
-        },
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "layer": 5,
-            "setColors": [
-              "U"
-            ]
-          }
-        },
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "layer": 6,
-            "loseAllAbilities": true
-          }
-        },
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "layer": 7,
-            "power": {
-              "kind": "const",
-              "n": 1
-            },
-            "sublayer": "b",
-            "toughness": {
-              "kind": "const",
-              "n": 1
-            }
           }
         }
       ]
@@ -70930,44 +67978,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "oracle-angel-of-the-ruins",
-    "name": "Angel of the Ruins",
-    "handledLines": [
-      "When this creature enters, exile up to two target artifacts and/or enchantments."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature enters, exile up to two target artifacts and/or enchantments.",
-          "effects": [
-            {
-              "op": "exileEachChosen",
-              "targetSlot": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "count": {
-                "max": 2,
-                "min": 0
-              },
-              "kind": "artifactOrEnchantment"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-angel-s-grace",
@@ -71895,58 +68905,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-arterial-flow",
-    "name": "Arterial Flow",
-    "handledLines": [
-      "Each opponent discards two cards. If you control a Vampire, each opponent loses 2 life and you gain 2 life."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Each opponent discards two cards. If you control a Vampire, each opponent loses 2 life and you gain 2 life.",
-        "effects": [
-          {
-            "count": {
-              "kind": "const",
-              "n": 2
-            },
-            "op": "discardEachPlayer",
-            "scope": "opponents"
-          },
-          {
-            "condition": {
-              "cmp": ">=",
-              "kind": "countPermanents",
-              "n": 1,
-              "scope": "you",
-              "selector": {
-                "kind": "subtype",
-                "value": "Vampire"
-              }
-            },
-            "else": [],
-            "op": "conditionalEffect",
-            "then": [
-              {
-                "amount": 2,
-                "op": "eachOpponentLosesLife"
-              },
-              {
-                "amount": {
-                  "kind": "const",
-                  "n": 2
-                },
-                "op": "gainLife"
-              }
-            ]
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-asceticism",
     "name": "Asceticism",
     "handledLines": [
@@ -72265,59 +69223,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-atarka-monument",
-    "name": "Atarka Monument",
-    "handledLines": [
-      "{4}{R}{G}: ~ becomes a 4/4 red and green Dragon artifact creature with flying until end of turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "This artifact becomes a 4/4 red and green Dragon artifact creature with flying until end of turn",
-            "effects": [
-              {
-                "colors": [
-                  "R",
-                  "G"
-                ],
-                "keywords": [
-                  "flying"
-                ],
-                "op": "becomeCreatureUntilEot",
-                "power": 4,
-                "subtypes": [
-                  "Dragon"
-                ],
-                "target": "source",
-                "toughness": 4
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 1,
-                  "R": 1,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 4
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    }
-  },
-  {
     "oracleId": "oracle-atmospheric-greenhouse",
     "name": "Atmospheric Greenhouse",
     "handledLines": [
@@ -72355,46 +69260,6 @@
               "kind": "self"
             },
             "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-attuma-atlantean-warlord",
-    "name": "Attuma, Atlantean Warlord",
-    "handledLines": [
-      "Whenever one or more Merfolk you control attack a player, draw a card."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever one or more Merfolk you control attack a player, draw a card.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "draw"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "attacker": "you",
-            "attackerFilter": {
-              "kind": "subtype",
-              "value": "Merfolk"
-            },
-            "attacking": {
-              "planeswalkers": false,
-              "who": "opponent"
-            },
-            "perDefender": true,
-            "when": "attackDeclared"
           }
         }
       ]
@@ -73010,52 +69875,6 @@
           "timing": "any"
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-baral-s-expertise",
-    "name": "Baral's Expertise",
-    "handledLines": [
-      "Return up to three target artifacts and/or creatures to their owners' hands."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Return up to three target artifacts and/or creatures to their owners' hands. You may cast a spell with mana value 4 or less from your hand without paying its mana cost.",
-        "effects": [
-          {
-            "op": "returnToHandEachChosen",
-            "targetSlot": 0
-          },
-          {
-            "maxManaValue": 4,
-            "op": "castOneFromHandFreeUpTo"
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "count": {
-              "max": 3,
-              "min": 0
-            },
-            "filter": {
-              "kind": "anyOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Artifact"
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                }
-              ]
-            },
-            "kind": "permanent"
-          }
-        ]
-      }
     },
     "compose": "append"
   },
@@ -77420,61 +74239,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-celestial-colonnade",
-    "name": "Celestial Colonnade",
-    "handledLines": [
-      "{3}{W}{U}: Until end of turn, this land becomes a 4/4 white and blue Elemental creature with flying and vigilance. It's still a land."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{3}{W}{U}: Until end of turn, this land becomes a 4/4 white and blue Elemental creature with flying and vigilance. It's still a land.",
-            "effects": [
-              {
-                "colors": [
-                  "W",
-                  "U"
-                ],
-                "keywords": [
-                  "flying",
-                  "vigilance"
-                ],
-                "op": "becomeCreatureUntilEot",
-                "power": 4,
-                "subtypes": [
-                  "Elemental"
-                ],
-                "target": "source",
-                "toughness": 4
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 1,
-                  "W": 1
-                },
-                "colorless": 0,
-                "generic": 3
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-cemetery-reaper",
     "name": "Cemetery Reaper",
     "handledLines": [
@@ -79262,77 +76026,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "oracle-commune-with-evil",
-    "name": "Commune with Evil",
-    "handledLines": [
-      "Look at the top four cards of your library. Put one of them into your hand and the rest into your graveyard. You gain 3 life."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Look at the top four cards of your library. Put one of them into your hand and the rest into your graveyard. You gain 3 life.",
-        "effects": [
-          {
-            "count": 4,
-            "mayPut": {
-              "destination": {
-                "zone": "hand"
-              },
-              "filter": {
-                "kind": "allOf",
-                "of": []
-              },
-              "required": true
-            },
-            "op": "lookAtTopN",
-            "rest": "graveyard"
-          },
-          {
-            "amount": {
-              "kind": "const",
-              "n": 3
-            },
-            "op": "gainLife"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-conclave-mentor",
-    "name": "Conclave Mentor",
-    "handledLines": [
-      "When this creature dies, you gain life equal to its power."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature dies, you gain life equal to its power.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "powerOfSource"
-              },
-              "op": "gainLife"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "dies"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-confirm-suspicions",
@@ -81303,47 +77996,6 @@
     }
   },
   {
-    "oracleId": "oracle-dancing-from-dark-to-dawn",
-    "name": "Dancing from Dark to Dawn",
-    "handledLines": [
-      "Whenever you cast a creature spell, put X +1/+1 counters on target creature you control, where X is that spell's mana value."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever you cast a creature spell, put X +1/+1 counters on target creature you control, where X is that spell's mana value.",
-          "effects": [
-            {
-              "count": {
-                "kind": "spellManaValue"
-              },
-              "counter": "+1/+1",
-              "op": "putCounters",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "controller": "you",
-              "kind": "creature"
-            }
-          ],
-          "trigger": {
-            "caster": "you",
-            "filter": {
-              "kind": "type",
-              "value": "Creature"
-            },
-            "when": "castsSpell"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-dark-confidant",
     "name": "Dark Confidant",
     "handledLines": [
@@ -83025,41 +79677,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-destructive-revelry",
-    "name": "Destructive Revelry",
-    "handledLines": [
-      "Destroy target artifact or enchantment. ~ deals 2 damage to that permanent's controller."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Destroy target artifact or enchantment. Destructive Revelry deals 2 damage to that permanent's controller.",
-        "effects": [
-          {
-            "op": "destroy",
-            "target": 0
-          },
-          {
-            "amount": {
-              "kind": "const",
-              "n": 2
-            },
-            "op": "dealDamage",
-            "target": {
-              "controllerOf": 0
-            }
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "artifactOrEnchantment"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-desynchronization",
     "name": "Desynchronization",
     "handledLines": [
@@ -83770,7 +80387,6 @@
     "oracleId": "oracle-dollmaker-s-shop-porcelain-gallery",
     "name": "Dollmaker's Shop // Porcelain Gallery",
     "handledLines": [
-      "unrecognized rules text: \"Whenever one or more non-Toy creatures you control attack a player, create a 1/1 white Toy artifact creature token.\"",
       "unsupported layout \"split\""
     ],
     "def": {
@@ -84797,39 +81413,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-drawn-from-dreams",
-    "name": "Drawn from Dreams",
-    "handledLines": [
-      "Look at the top seven cards of your library. Put two of them into your hand and the rest on the bottom of your library in a random order."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Look at the top seven cards of your library. Put two of them into your hand and the rest on the bottom of your library in a random order.",
-        "effects": [
-          {
-            "count": 7,
-            "mayPut": {
-              "count": 2,
-              "destination": {
-                "zone": "hand"
-              },
-              "filter": {
-                "kind": "allOf",
-                "of": []
-              },
-              "required": true
-            },
-            "op": "lookAtTopN",
-            "rest": "bottomRandom"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-dreadmaw-s-ire",
     "name": "Dreadmaw's Ire",
     "handledLines": [
@@ -85062,64 +81645,6 @@
             }
           ],
           "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-dross-scorpion",
-    "name": "Dross Scorpion",
-    "handledLines": [
-      "Whenever this creature or another artifact creature dies, you may untap target artifact."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature or another artifact creature dies, you may untap target artifact.",
-          "effects": [
-            {
-              "op": "untapTarget",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [
-            {
-              "kind": "artifact"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "self"
-                  },
-                  {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "other"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Artifact"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Creature"
-                      }
-                    ]
-                  }
-                ]
-              }
-            },
-            "when": "dies"
-          }
         }
       ]
     },
@@ -85623,69 +82148,6 @@
               "kind": "self"
             },
             "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-eaten-by-piranhas",
-    "name": "Eaten by Piranhas",
-    "handledLines": [
-      "Enchanted creature loses all abilities and is a black Skeleton creature with base power and toughness 1/1."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "layer": 4,
-            "setSubtypes": [
-              "Skeleton"
-            ],
-            "setTypes": [
-              "Creature"
-            ]
-          }
-        },
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "layer": 5,
-            "setColors": [
-              "B"
-            ]
-          }
-        },
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "layer": 6,
-            "loseAllAbilities": true
-          }
-        },
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "layer": 7,
-            "power": {
-              "kind": "const",
-              "n": 1
-            },
-            "sublayer": "b",
-            "toughness": {
-              "kind": "const",
-              "n": 1
-            }
           }
         }
       ]
@@ -87766,97 +84228,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-faerie-bladecrafter",
-    "name": "Faerie Bladecrafter",
-    "handledLines": [
-      "When this creature dies, each opponent loses X life and you gain X life, where X is its power."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature dies, each opponent loses X life and you gain X life, where X is its power.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "powerOfSource"
-              },
-              "op": "eachOpponentLosesLife"
-            },
-            {
-              "amount": {
-                "kind": "powerOfSource"
-              },
-              "op": "gainLife"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "dies"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-faerie-conclave",
-    "name": "Faerie Conclave",
-    "handledLines": [
-      "{1}{U}: ~ becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{1}{U}: This land becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land.",
-            "effects": [
-              {
-                "colors": [
-                  "U"
-                ],
-                "keywords": [
-                  "flying"
-                ],
-                "op": "becomeCreatureUntilEot",
-                "power": 2,
-                "subtypes": [
-                  "Faerie"
-                ],
-                "target": "source",
-                "toughness": 1
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 1,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 1
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-faithful-mending",
     "name": "Faithful Mending",
     "handledLines": [
@@ -89304,50 +85675,6 @@
     }
   },
   {
-    "oracleId": "oracle-flameblast-dragon",
-    "name": "Flameblast Dragon",
-    "handledLines": [
-      "Whenever this creature attacks, you may pay {X}{R}. If you do, it deals X damage to any target."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature attacks, you may pay {X}{R}. If you do, it deals X damage to any target",
-          "effects": [
-            {
-              "op": "mayPayXThenDealDamage",
-              "target": 0,
-              "templatedCost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 1,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 0,
-                "x": 1
-              }
-            }
-          ],
-          "kind": "triggered",
-          "targets": [
-            {
-              "kind": "anyTarget"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "attacks"
-          }
-        }
-      ]
-    }
-  },
-  {
     "oracleId": "oracle-flare-of-denial",
     "name": "Flare of Denial",
     "handledLines": [],
@@ -89998,57 +86325,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-forbidding-watchtower",
-    "name": "Forbidding Watchtower",
-    "handledLines": [
-      "{1}{W}: ~ becomes a 1/5 white Soldier creature until end of turn. It's still a land."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{1}{W}: This land becomes a 1/5 white Soldier creature until end of turn. It's still a land.",
-            "effects": [
-              {
-                "colors": [
-                  "W"
-                ],
-                "keywords": [],
-                "op": "becomeCreatureUntilEot",
-                "power": 1,
-                "subtypes": [
-                  "Soldier"
-                ],
-                "target": "source",
-                "toughness": 5
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 1
-                },
-                "colorless": 0,
-                "generic": 1
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-force-of-despair",
     "name": "Force of Despair",
     "handledLines": [
@@ -90076,35 +86352,6 @@
         ],
         "kind": "spell",
         "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-force-of-vigor",
-    "name": "Force of Vigor",
-    "handledLines": [
-      "Destroy up to two target artifacts and/or enchantments."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Destroy up to two target artifacts and/or enchantments.",
-        "effects": [
-          {
-            "op": "destroyEachChosen",
-            "targetSlot": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "count": {
-              "max": 2,
-              "min": 0
-            },
-            "kind": "artifactOrEnchantment"
-          }
-        ]
       }
     },
     "compose": "append"
@@ -90448,69 +86695,6 @@
             }
           ],
           "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-frogify",
-    "name": "Frogify",
-    "handledLines": [
-      "Enchanted creature loses all abilities and is a blue Frog creature with base power and toughness 1/1."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "layer": 4,
-            "setSubtypes": [
-              "Frog"
-            ],
-            "setTypes": [
-              "Creature"
-            ]
-          }
-        },
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "layer": 5,
-            "setColors": [
-              "U"
-            ]
-          }
-        },
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "layer": 6,
-            "loseAllAbilities": true
-          }
-        },
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "layer": 7,
-            "power": {
-              "kind": "const",
-              "n": 1
-            },
-            "sublayer": "b",
-            "toughness": {
-              "kind": "const",
-              "n": 1
-            }
-          }
         }
       ]
     },
@@ -91932,59 +88116,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-ghitu-encampment",
-    "name": "Ghitu Encampment",
-    "handledLines": [
-      "{1}{R}: ~ becomes a 2/1 red Warrior creature with first strike until end of turn. It's still a land."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{1}{R}: This land becomes a 2/1 red Warrior creature with first strike until end of turn. It's still a land.",
-            "effects": [
-              {
-                "colors": [
-                  "R"
-                ],
-                "keywords": [
-                  "first strike"
-                ],
-                "op": "becomeCreatureUntilEot",
-                "power": 2,
-                "subtypes": [
-                  "Warrior"
-                ],
-                "target": "source",
-                "toughness": 1
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 1,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 1
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-ghost-quarter",
     "name": "Ghost Quarter",
     "handledLines": [
@@ -92192,108 +88323,6 @@
               ]
             },
             "layer": 6
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-gimli-counter-of-kills",
-    "name": "Gimli, Counter of Kills",
-    "handledLines": [
-      "Whenever a creature an opponent controls dies, ~ deals 1 damage to that creature's controller."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever a creature an opponent controls dies, Gimli deals 1 damage to that creature's controller.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "dealDamage",
-              "target": "eventPlayer"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "opponents"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            },
-            "subjectControllerIsEventPlayer": true,
-            "when": "dies"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-gimli-of-the-glittering-caves",
-    "name": "Gimli of the Glittering Caves",
-    "handledLines": [
-      "Whenever another legendary creature you control enters, put a +1/+1 counter on ~."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever another legendary creature you control enters, put a +1/+1 counter on Gimli.",
-          "effects": [
-            {
-              "count": 1,
-              "counter": "+1/+1",
-              "op": "putCountersEach",
-              "selector": {
-                "kind": "self"
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "other"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "supertype",
-                    "value": "Legendary"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            },
-            "when": "enters"
           }
         }
       ]
@@ -93289,73 +89318,6 @@
     }
   },
   {
-    "oracleId": "oracle-goldvein-hydra",
-    "name": "Goldvein Hydra",
-    "handledLines": [
-      "When this creature dies, create a number of tapped Treasure tokens equal to its power."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature dies, create a number of tapped Treasure tokens equal to its power.",
-          "effects": [
-            {
-              "count": {
-                "kind": "powerOfSource"
-              },
-              "op": "createToken",
-              "spec": {
-                "colors": [],
-                "manaAbilities": [
-                  {
-                    "costs": [
-                      {
-                        "kind": "tap"
-                      },
-                      {
-                        "kind": "sacrificeSelf"
-                      }
-                    ],
-                    "units": [
-                      [
-                        "W",
-                        "U",
-                        "B",
-                        "R",
-                        "G"
-                      ]
-                    ]
-                  }
-                ],
-                "name": "Treasure",
-                "power": null,
-                "subtypes": [
-                  "Treasure"
-                ],
-                "toughness": null,
-                "typeLine": "Artifact — Treasure",
-                "types": [
-                  "Artifact"
-                ]
-              },
-              "tapped": true
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "dies"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-graduation-day",
     "name": "Graduation Day",
     "handledLines": [
@@ -94249,54 +90211,6 @@
             },
             "when": "enters"
           }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-guardian-idol",
-    "name": "Guardian Idol",
-    "handledLines": [
-      "{2}: ~ becomes a 2/2 Golem artifact creature until end of turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{2}: This artifact becomes a 2/2 Golem artifact creature until end of turn.",
-            "effects": [
-              {
-                "keywords": [],
-                "op": "becomeCreatureUntilEot",
-                "power": 2,
-                "subtypes": [
-                  "Golem"
-                ],
-                "target": "source",
-                "toughness": 2
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 2
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
         }
       ]
     },
@@ -96149,60 +92063,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-hissing-quagmire",
-    "name": "Hissing Quagmire",
-    "handledLines": [
-      "{1}{B}{G}: Until end of turn, this land becomes a 2/2 black and green Elemental creature with deathtouch. It's still a land."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{1}{B}{G}: Until end of turn, this land becomes a 2/2 black and green Elemental creature with deathtouch. It's still a land.",
-            "effects": [
-              {
-                "colors": [
-                  "B",
-                  "G"
-                ],
-                "keywords": [
-                  "deathtouch"
-                ],
-                "op": "becomeCreatureUntilEot",
-                "power": 2,
-                "subtypes": [
-                  "Elemental"
-                ],
-                "target": "source",
-                "toughness": 2
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 1,
-                  "G": 1,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 1
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-hollowhead-sliver",
     "name": "Hollowhead Sliver",
     "handledLines": [
@@ -96820,46 +92680,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "oracle-humility",
-    "name": "Humility",
-    "handledLines": [
-      "All creatures lose all abilities and have base power and toughness 1/1."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "type",
-            "value": "Creature"
-          },
-          "op": {
-            "layer": 6,
-            "loseAllAbilities": true
-          }
-        },
-        {
-          "affects": {
-            "kind": "type",
-            "value": "Creature"
-          },
-          "op": {
-            "layer": 7,
-            "power": {
-              "kind": "const",
-              "n": 1
-            },
-            "sublayer": "b",
-            "toughness": {
-              "kind": "const",
-              "n": 1
-            }
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-hunted-horror",
@@ -99003,38 +94823,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-jaya-s-immolating-inferno",
-    "name": "Jaya's Immolating Inferno",
-    "handledLines": [
-      "~ deals X damage to each of up to three targets."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Jaya's Immolating Inferno deals X damage to each of up to three targets.",
-        "effects": [
-          {
-            "amount": {
-              "kind": "xValue"
-            },
-            "op": "dealDamageEachChosen",
-            "targetSlot": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "count": {
-              "max": 3,
-              "min": 0
-            },
-            "kind": "anyTarget"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-jeskai-ascendancy",
     "name": "Jeskai Ascendancy",
     "handledLines": [
@@ -99537,43 +95325,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-juri-master-of-the-revue",
-    "name": "Juri, Master of the Revue",
-    "handledLines": [
-      "When ~ dies, it deals damage equal to its power to any target."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When Juri dies, it deals damage equal to its power to any target.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "powerOfSource"
-              },
-              "op": "dealDamage",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "kind": "anyTarget"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "dies"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-justice-strike",
     "name": "Justice Strike",
     "handledLines": [
@@ -99600,41 +95351,6 @@
           }
         ]
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-kaervek-the-merciless",
-    "name": "Kaervek the Merciless",
-    "handledLines": [
-      "Whenever an opponent casts a spell, ~ deals damage equal to that spell's mana value to any target."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever an opponent casts a spell, Kaervek deals damage equal to that spell's mana value to any target.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "spellManaValue"
-              },
-              "op": "dealDamage",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "kind": "anyTarget"
-            }
-          ],
-          "trigger": {
-            "caster": "opponent",
-            "when": "castsSpell"
-          }
-        }
-      ]
     },
     "compose": "append"
   },
@@ -99828,56 +95544,6 @@
             },
             "when": "enters"
           }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-kamahl-fist-of-krosa",
-    "name": "Kamahl, Fist of Krosa",
-    "handledLines": [
-      "{G}: Target land becomes a 1/1 creature until end of turn. It's still a land."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{G}: Target land becomes a 1/1 creature until end of turn. It's still a land.",
-            "effects": [
-              {
-                "keywords": [],
-                "op": "becomeCreatureUntilEot",
-                "power": 1,
-                "subtypes": [],
-                "target": 0,
-                "toughness": 1
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "kind": "land"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 1,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 0
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
         }
       ]
     },
@@ -100277,44 +95943,6 @@
           }
         ]
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-kasmina-s-transmutation",
-    "name": "Kasmina's Transmutation",
-    "handledLines": [
-      "Enchanted creature loses all abilities and has base power and toughness 1/1."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "layer": 6,
-            "loseAllAbilities": true
-          }
-        },
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "layer": 7,
-            "power": {
-              "kind": "const",
-              "n": 1
-            },
-            "sublayer": "b",
-            "toughness": {
-              "kind": "const",
-              "n": 1
-            }
-          }
-        }
-      ]
     },
     "compose": "append"
   },
@@ -101314,64 +96942,6 @@
             }
           ],
           "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-kudo-king-among-bears",
-    "name": "Kudo, King Among Bears",
-    "handledLines": [
-      "Other creatures have base power and toughness 2/2 and are Bears in addition to their other types."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "other"
-              },
-              {
-                "kind": "type",
-                "value": "Creature"
-              }
-            ]
-          },
-          "op": {
-            "addSubtypes": [
-              "Bear"
-            ],
-            "layer": 4
-          }
-        },
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "other"
-              },
-              {
-                "kind": "type",
-                "value": "Creature"
-              }
-            ]
-          },
-          "op": {
-            "layer": 7,
-            "power": {
-              "kind": "const",
-              "n": 2
-            },
-            "sublayer": "b",
-            "toughness": {
-              "kind": "const",
-              "n": 2
-            }
-          }
         }
       ]
     },
@@ -102975,50 +98545,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-llanowar-loamspeaker",
-    "name": "Llanowar Loamspeaker",
-    "handledLines": [
-      "{T}: Target land you control becomes a 3/3 Elemental creature with haste until end of turn. It's still a land. Activate only as a sorcery."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{T}: Target land you control becomes a 3/3 Elemental creature with haste until end of turn. It's still a land. Activate only as a sorcery.",
-            "effects": [
-              {
-                "keywords": [
-                  "haste"
-                ],
-                "op": "becomeCreatureUntilEot",
-                "power": 3,
-                "subtypes": [
-                  "Elemental"
-                ],
-                "target": 0,
-                "toughness": 3
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "controller": "you",
-                "kind": "land"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "kind": "tap"
-            }
-          ],
-          "timing": "sorcery"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-loaming-shaman",
     "name": "Loaming Shaman",
     "handledLines": [
@@ -103525,60 +99051,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "oracle-lumbering-falls",
-    "name": "Lumbering Falls",
-    "handledLines": [
-      "{2}{G}{U}: Until end of turn, this land becomes a 3/3 green and blue Elemental creature with hexproof. It's still a land."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{2}{G}{U}: Until end of turn, this land becomes a 3/3 green and blue Elemental creature with hexproof. It's still a land.",
-            "effects": [
-              {
-                "colors": [
-                  "G",
-                  "U"
-                ],
-                "keywords": [
-                  "hexproof"
-                ],
-                "op": "becomeCreatureUntilEot",
-                "power": 3,
-                "subtypes": [
-                  "Elemental"
-                ],
-                "target": "source",
-                "toughness": 3
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 1,
-                  "R": 0,
-                  "U": 1,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 2
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-mad-auntie",
@@ -104965,65 +100437,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-memorial-to-unity",
-    "name": "Memorial to Unity",
-    "handledLines": [
-      "{2}{G}, {T}, Sacrifice this land: Look at the top five cards of your library. You may reveal a creature card from among them and put it into your hand. Then put the rest on the bottom of your library in a random order."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{2}{G}, {T}, Sacrifice this land: Look at the top five cards of your library. You may reveal a creature card from among them and put it into your hand. Then put the rest on the bottom of your library in a random order.",
-            "effects": [
-              {
-                "count": 5,
-                "mayPut": {
-                  "destination": {
-                    "zone": "hand"
-                  },
-                  "filter": {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  "reveal": true
-                },
-                "op": "lookAtTopN",
-                "rest": "bottomRandom"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 1,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 2
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            },
-            {
-              "kind": "sacrificeSelf"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-meneldor-swift-savior",
     "name": "Meneldor, Swift Savior",
     "handledLines": [
@@ -105147,100 +100560,6 @@
             }
           ],
           "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-meriadoc-brandybuck",
-    "name": "Meriadoc Brandybuck",
-    "handledLines": [
-      "Whenever one or more Halflings you control attack a player, create a Food token."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever one or more Halflings you control attack a player, create a Food token.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "createToken",
-              "spec": {
-                "activatedAbilities": [
-                  {
-                    "ability": {
-                      "description": "{2}, {T}, Sacrifice this token: You gain 3 life.",
-                      "effects": [
-                        {
-                          "amount": {
-                            "kind": "const",
-                            "n": 3
-                          },
-                          "op": "gainLife"
-                        }
-                      ],
-                      "kind": "activated",
-                      "targets": []
-                    },
-                    "costs": [
-                      {
-                        "cost": {
-                          "colored": {
-                            "B": 0,
-                            "G": 0,
-                            "R": 0,
-                            "U": 0,
-                            "W": 0
-                          },
-                          "colorless": 0,
-                          "generic": 2
-                        },
-                        "kind": "mana"
-                      },
-                      {
-                        "kind": "tap"
-                      },
-                      {
-                        "kind": "sacrificeSelf"
-                      }
-                    ],
-                    "timing": "any"
-                  }
-                ],
-                "colors": [],
-                "name": "Food",
-                "power": null,
-                "subtypes": [
-                  "Food"
-                ],
-                "toughness": null,
-                "typeLine": "Artifact — Food",
-                "types": [
-                  "Artifact"
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "attacker": "you",
-            "attackerFilter": {
-              "kind": "subtype",
-              "value": "Halfling"
-            },
-            "attacking": {
-              "planeswalkers": false,
-              "who": "opponent"
-            },
-            "perDefender": true,
-            "when": "attackDeclared"
-          }
         }
       ]
     },
@@ -105922,73 +101241,6 @@
       ]
     },
     "compose": "append"
-  },
-  {
-    "oracleId": "oracle-mirage-mirror",
-    "name": "Mirage Mirror",
-    "handledLines": [
-      "{2}: ~ becomes a copy of target artifact, creature, enchantment, or land until end of turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "This artifact becomes a copy of target artifact, creature, enchantment, or land until end of turn",
-            "effects": [
-              {
-                "op": "becomeCopyOf",
-                "ref": 0,
-                "untilEot": true
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "filter": {
-                  "kind": "anyOf",
-                  "of": [
-                    {
-                      "kind": "type",
-                      "value": "Artifact"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Creature"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Enchantment"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Land"
-                    }
-                  ]
-                },
-                "kind": "permanent"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 2
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    }
   },
   {
     "oracleId": "oracle-misdirection",
@@ -108436,60 +103688,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-needle-spires",
-    "name": "Needle Spires",
-    "handledLines": [
-      "{2}{R}{W}: Until end of turn, this land becomes a 2/1 red and white Elemental creature with double strike. It's still a land."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{2}{R}{W}: Until end of turn, this land becomes a 2/1 red and white Elemental creature with double strike. It's still a land.",
-            "effects": [
-              {
-                "colors": [
-                  "R",
-                  "W"
-                ],
-                "keywords": [
-                  "double strike"
-                ],
-                "op": "becomeCreatureUntilEot",
-                "power": 2,
-                "subtypes": [
-                  "Elemental"
-                ],
-                "target": "source",
-                "toughness": 1
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 1,
-                  "U": 0,
-                  "W": 1
-                },
-                "colorless": 0,
-                "generic": 2
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-negative-zone-portal",
     "name": "Negative Zone Portal",
     "handledLines": [
@@ -109347,68 +104545,6 @@
           ],
           "oncePerTurn": true,
           "timing": "sorcery"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-nin-the-pain-artist",
-    "name": "Nin, the Pain Artist",
-    "handledLines": [
-      "{X}{U}{R}, {T}: ~ deals X damage to target creature. That creature's controller draws X cards."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{X}{U}{R}, {T}: Nin deals X damage to target creature. That creature's controller draws X cards.",
-            "effects": [
-              {
-                "amount": {
-                  "kind": "xValue"
-                },
-                "op": "dealDamage",
-                "target": 0
-              },
-              {
-                "count": {
-                  "kind": "xValue"
-                },
-                "op": "drawTarget",
-                "target": {
-                  "controllerOf": 0
-                }
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 1,
-                  "U": 1,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 0,
-                "x": 1
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            }
-          ],
-          "timing": "any"
         }
       ]
     },
@@ -111253,47 +106389,6 @@
       ]
     },
     "compose": "append"
-  },
-  {
-    "oracleId": "oracle-path-of-discovery",
-    "name": "Path of Discovery",
-    "handledLines": [
-      "unrecognized rules text: \"Whenever a creature you control enters, it explores.\""
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "The entering creature explores",
-          "effects": [
-            {
-              "op": "explore",
-              "target": "triggerObject"
-            }
-          ],
-          "kind": "triggered",
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  }
-                ]
-              }
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    }
   },
   {
     "oracleId": "oracle-pawn-of-ulamog",
@@ -113874,82 +108969,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-raging-ravine",
-    "name": "Raging Ravine",
-    "handledLines": [
-      "{2}{R}{G}: Until end of turn, this land becomes a 3/3 red and green Elemental creature with \"Whenever this creature attacks, put a +1/+1 counter on it.\" It's still a land."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{2}{R}{G}: Until end of turn, this land becomes a 3/3 red and green Elemental creature with \"Whenever this creature attacks, put a +1/+1 counter on it.\" It's still a land.",
-            "effects": [
-              {
-                "colors": [
-                  "R",
-                  "G"
-                ],
-                "keywords": [],
-                "op": "becomeCreatureUntilEot",
-                "power": 3,
-                "subtypes": [
-                  "Elemental"
-                ],
-                "target": "source",
-                "toughness": 3
-              },
-              {
-                "ability": {
-                  "description": "Whenever this creature attacks, put a +1/+1 counter on it.",
-                  "effects": [
-                    {
-                      "count": 1,
-                      "counter": "+1/+1",
-                      "op": "putCounters",
-                      "target": "source"
-                    }
-                  ],
-                  "kind": "triggered",
-                  "optional": false,
-                  "targets": [],
-                  "trigger": {
-                    "subject": {
-                      "kind": "self"
-                    },
-                    "when": "attacks"
-                  }
-                },
-                "op": "grantAbilityUntilEot",
-                "target": "source"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 1,
-                  "R": 1,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 2
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-raise-the-past",
     "name": "Raise the Past",
     "handledLines": [
@@ -115040,108 +110059,6 @@
     }
   },
   {
-    "oracleId": "oracle-reprobation",
-    "name": "Reprobation",
-    "handledLines": [
-      "Enchanted creature loses all abilities and is a Coward creature with base power and toughness 0/1."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "layer": 4,
-            "setSubtypes": [
-              "Coward"
-            ],
-            "setTypes": [
-              "Creature"
-            ]
-          }
-        },
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "layer": 6,
-            "loseAllAbilities": true
-          }
-        },
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "layer": 7,
-            "power": {
-              "kind": "const",
-              "n": 0
-            },
-            "sublayer": "b",
-            "toughness": {
-              "kind": "const",
-              "n": 1
-            }
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-research-thief",
-    "name": "Research Thief",
-    "handledLines": [
-      "Whenever an artifact creature you control deals combat damage to a player, draw a card."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever an artifact creature you control deals combat damage to a player, draw a card.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "draw"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Artifact"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            },
-            "when": "dealsCombatDamageToPlayer"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-rest-in-peace",
     "name": "Rest in Peace",
     "handledLines": [
@@ -115157,110 +110074,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "oracle-restless-bivouac",
-    "name": "Restless Bivouac",
-    "handledLines": [
-      "{1}{R}{W}: ~ becomes a 2/2 red and white Ox creature until end of turn. It's still a land."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{1}{R}{W}: This land becomes a 2/2 red and white Ox creature until end of turn. It's still a land.",
-            "effects": [
-              {
-                "colors": [
-                  "R",
-                  "W"
-                ],
-                "keywords": [],
-                "op": "becomeCreatureUntilEot",
-                "power": 2,
-                "subtypes": [
-                  "Ox"
-                ],
-                "target": "source",
-                "toughness": 2
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 1,
-                  "U": 0,
-                  "W": 1
-                },
-                "colorless": 0,
-                "generic": 1
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-restless-prairie",
-    "name": "Restless Prairie",
-    "handledLines": [
-      "{2}{G}{W}: ~ becomes a 3/3 green and white Llama creature until end of turn. It's still a land."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{2}{G}{W}: This land becomes a 3/3 green and white Llama creature until end of turn. It's still a land.",
-            "effects": [
-              {
-                "colors": [
-                  "G",
-                  "W"
-                ],
-                "keywords": [],
-                "op": "becomeCreatureUntilEot",
-                "power": 3,
-                "subtypes": [
-                  "Llama"
-                ],
-                "target": "source",
-                "toughness": 3
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 1,
-                  "R": 0,
-                  "U": 0,
-                  "W": 1
-                },
-                "colorless": 0,
-                "generic": 2
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-restoration-magic",
@@ -119302,60 +114115,6 @@
     }
   },
   {
-    "oracleId": "oracle-shambling-vent",
-    "name": "Shambling Vent",
-    "handledLines": [
-      "{1}{W}{B}: Until end of turn, this land becomes a 2/3 white and black Elemental creature with lifelink. It's still a land."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{1}{W}{B}: Until end of turn, this land becomes a 2/3 white and black Elemental creature with lifelink. It's still a land.",
-            "effects": [
-              {
-                "colors": [
-                  "W",
-                  "B"
-                ],
-                "keywords": [
-                  "lifelink"
-                ],
-                "op": "becomeCreatureUntilEot",
-                "power": 2,
-                "subtypes": [
-                  "Elemental"
-                ],
-                "target": "source",
-                "toughness": 3
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 1,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 1
-                },
-                "colorless": 0,
-                "generic": 1
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-shanna-sisay-s-legacy",
     "name": "Shanna, Sisay's Legacy",
     "handledLines": [
@@ -119427,75 +114186,6 @@
               }
             },
             "when": "castsSpell"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-sharding-sphinx",
-    "name": "Sharding Sphinx",
-    "handledLines": [
-      "Whenever an artifact creature you control deals combat damage to a player, you may create a 1/1 blue Thopter artifact creature token with flying."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever an artifact creature you control deals combat damage to a player, you may create a 1/1 blue Thopter artifact creature token with flying.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "createToken",
-              "spec": {
-                "colors": [
-                  "U"
-                ],
-                "keywords": [
-                  "flying"
-                ],
-                "name": "Thopter",
-                "power": 1,
-                "subtypes": [
-                  "Thopter"
-                ],
-                "toughness": 1,
-                "typeLine": "Artifact Creature — Thopter",
-                "types": [
-                  "Artifact",
-                  "Creature"
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Artifact"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            },
-            "when": "dealsCombatDamageToPlayer"
           }
         }
       ]
@@ -121415,41 +116105,6 @@
           "timing": "any"
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-smash-to-smithereens",
-    "name": "Smash to Smithereens",
-    "handledLines": [
-      "Destroy target artifact. ~ deals 3 damage to that artifact's controller."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Destroy target artifact. Smash to Smithereens deals 3 damage to that artifact's controller.",
-        "effects": [
-          {
-            "op": "destroy",
-            "target": 0
-          },
-          {
-            "amount": {
-              "kind": "const",
-              "n": 3
-            },
-            "op": "dealDamage",
-            "target": {
-              "controllerOf": 0
-            }
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "artifact"
-          }
-        ]
-      }
     },
     "compose": "append"
   },
@@ -123477,60 +118132,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-stirring-wildwood",
-    "name": "Stirring Wildwood",
-    "handledLines": [
-      "{1}{G}{W}: Until end of turn, this land becomes a 3/4 green and white Elemental creature with reach. It's still a land."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{1}{G}{W}: Until end of turn, this land becomes a 3/4 green and white Elemental creature with reach. It's still a land.",
-            "effects": [
-              {
-                "colors": [
-                  "G",
-                  "W"
-                ],
-                "keywords": [
-                  "reach"
-                ],
-                "op": "becomeCreatureUntilEot",
-                "power": 3,
-                "subtypes": [
-                  "Elemental"
-                ],
-                "target": "source",
-                "toughness": 4
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 1,
-                  "R": 0,
-                  "U": 0,
-                  "W": 1
-                },
-                "colorless": 0,
-                "generic": 1
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-stitch-together",
     "name": "Stitch Together",
     "handledLines": [
@@ -124890,46 +119491,6 @@
           }
         }
       ]
-    }
-  },
-  {
-    "oracleId": "oracle-sylvan-reclamation",
-    "name": "Sylvan Reclamation",
-    "handledLines": [
-      "Exile up to two target artifacts and/or enchantments."
-    ],
-    "def": {
-      "spellAbility": {
-        "effects": [
-          {
-            "op": "exileEachChosen",
-            "targetSlot": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "count": {
-              "max": 2,
-              "min": 0
-            },
-            "filter": {
-              "kind": "anyOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Artifact"
-                },
-                {
-                  "kind": "type",
-                  "value": "Enchantment"
-                }
-              ]
-            },
-            "kind": "permanent"
-          }
-        ]
-      }
     }
   },
   {
@@ -126578,45 +121139,6 @@
             },
             "minAttackers": 1,
             "when": "attackDeclared"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-the-frightful-four",
-    "name": "The Frightful Four",
-    "handledLines": [
-      "Whenever an opponent casts their first noncreature spell each turn, that player loses life equal to that spell's mana value."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever an opponent casts their first noncreature spell each turn, that player loses life equal to that spell's mana value.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "spellManaValue"
-              },
-              "op": "loseLifeTarget",
-              "target": "eventPlayer"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "caster": "opponent",
-            "filter": {
-              "kind": "not",
-              "of": {
-                "kind": "type",
-                "value": "Creature"
-              }
-            },
-            "ordinal": 1,
-            "when": "castsSpell"
           }
         }
       ]
@@ -128368,48 +122890,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-time-of-need",
-    "name": "Time of Need",
-    "handledLines": [
-      "Search your library for a legendary creature card, reveal it, put it into your hand, then shuffle."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Search your library for a legendary creature card, reveal it, put it into your hand, then shuffle.",
-        "effects": [
-          {
-            "destinations": [
-              {
-                "zone": "hand"
-              }
-            ],
-            "filter": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "supertype",
-                  "value": "Legendary"
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                }
-              ]
-            },
-            "op": "searchLibrary",
-            "reveal": true
-          },
-          {
-            "op": "shuffle"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-tinybones-joins-up",
     "name": "Tinybones Joins Up",
     "handledLines": [
@@ -129019,64 +123499,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-tough-cookie",
-    "name": "Tough Cookie",
-    "handledLines": [
-      "{2}{G}: Until end of turn, target noncreature artifact you control becomes a 4/4 artifact creature."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{2}{G}: Until end of turn, target noncreature artifact you control becomes a 4/4 artifact creature.",
-            "effects": [
-              {
-                "keywords": [],
-                "op": "becomeCreatureUntilEot",
-                "power": 4,
-                "subtypes": [],
-                "target": 0,
-                "toughness": 4
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "controller": "you",
-                "filter": {
-                  "kind": "not",
-                  "of": {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                },
-                "kind": "artifact"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 1,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 2
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-tragic-arrogance",
     "name": "Tragic Arrogance",
     "handledLines": [
@@ -129673,59 +124095,6 @@
             },
             "when": "attacks"
           }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-treetop-village",
-    "name": "Treetop Village",
-    "handledLines": [
-      "{1}{G}: ~ becomes a 3/3 green Ape creature with trample until end of turn. It's still a land."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{1}{G}: This land becomes a 3/3 green Ape creature with trample until end of turn. It's still a land.",
-            "effects": [
-              {
-                "colors": [
-                  "G"
-                ],
-                "keywords": [
-                  "trample"
-                ],
-                "op": "becomeCreatureUntilEot",
-                "power": 3,
-                "subtypes": [
-                  "Ape"
-                ],
-                "target": "source",
-                "toughness": 3
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 1,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 1
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
         }
       ]
     },
@@ -131938,44 +126307,6 @@
               "U"
             ]
           ]
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-utter-insignificance",
-    "name": "Utter Insignificance",
-    "handledLines": [
-      "Enchanted creature loses all abilities and has base power and toughness 1/1."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "layer": 6,
-            "loseAllAbilities": true
-          }
-        },
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "layer": 7,
-            "power": {
-              "kind": "const",
-              "n": 1
-            },
-            "sublayer": "b",
-            "toughness": {
-              "kind": "const",
-              "n": 1
-            }
-          }
         }
       ]
     },
@@ -134487,39 +128818,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "oracle-water-wings",
-    "name": "Water Wings",
-    "handledLines": [
-      "Until end of turn, target creature you control has base power and toughness 4/4 and gains flying and hexproof."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Until end of turn, target creature you control has base power and toughness 4/4 and gains flying and hexproof.",
-        "effects": [
-          {
-            "keywords": [
-              "flying",
-              "hexproof"
-            ],
-            "op": "becomeCreatureUntilEot",
-            "power": 4,
-            "subtypes": [],
-            "target": 0,
-            "toughness": 4
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "controller": "you",
-            "kind": "creature"
-          }
-        ]
-      }
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-wave-goodbye",

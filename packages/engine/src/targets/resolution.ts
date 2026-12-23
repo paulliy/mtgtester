@@ -1,4 +1,4 @@
-import type { ObjectId } from '@mtg/shared';
+import type { ObjectId, PlayerId } from '@mtg/shared';
 import type { TargetSpec } from '../cards/ability';
 import type { GameContext } from '../state/types';
 import type { TargetContext } from './context';
@@ -10,6 +10,12 @@ export interface ResolutionTargets {
   anyLegal: boolean;
   slotLegality: ReadonlyMap<number, ReadonlyMap<ObjectId, boolean>>;
   legality: ReadonlyMap<TargetSpec, ReadonlyMap<ObjectId, boolean>>;
+  /**
+   * Who controlled each target as the resolution began. A branch of the same resolution ("If you
+   * control an artifact, ~ deals 3 damage to that creature's controller") still knows it after an
+   * earlier sentence destroyed the target (CR 608.2h).
+   */
+  controllers?: Map<number, PlayerId>;
 }
 
 /** CR 608.2b: capture all selected targets before any instruction changes game state. */

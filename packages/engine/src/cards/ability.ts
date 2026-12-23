@@ -13,7 +13,7 @@ import type { ManaUnit, ParsedManaCost } from '../mana/cost';
 import type { Condition } from './condition';
 import type { Selector } from './selector';
 import type { Value } from './value';
-import type { StaticEffect } from './continuous-types';
+import type { ContinuousOp, StaticEffect } from './continuous-types';
 import type { RuleStatic } from './rule-statics';
 import type { ObjectFacts } from './source-identity';
 import type { DamageKeyword } from '../state/types';
@@ -579,6 +579,13 @@ export interface TargetSpec {
    */
   count?: { min: number; max: number };
   /**
+   * "Destroy X target artifacts" (By Force) / "return up to X target cards" (Divergent Equation):
+   * the X announced with the spell or activated ability sets this `count` slot's bounds, so the
+   * slot declares `count` 0 to Infinity. Read through `countBounds`. A triggered ability
+   * announces no X and never carries it.
+   */
+  xTargets?: 'exactly' | 'upTo';
+  /**
    * "Any number of target nonland permanents with total mana value 6 or less" (Kairi) — a
    * budget on a `count` slot: each further choice must fit what the earlier ones left.
    */
@@ -663,16 +670,51 @@ export type EffectRef =
    */
   | { controllerOf: number | 'triggerObject' };
 
+export interface CharacteristicChange {
+  op: ContinuousOp;
+  /**
+   * A static ability the object gains ("This creature's power and toughness are each equal to the
+   * number of lands you control."): its amounts and `condition` are read continuously, with the
+   * object's controller as "you", rather than fixed on resolution.
+   */
+  live?: true;
+  condition?: Condition;
+}
+
 /**
- * One atomic mechanical primitive. Targeted primitives carry `target`: an `EffectRef` naming
- * the object they act on. Untargeted primitives affect the ability's controller / each
- * opponent.
- *
- * The `…EachUntilEot` primitives take a `Selector` instead of a target slot — "creatures you
- * control", not "target creature". They choose no targets and so are never announced; the
- * selector is evaluated once, when the spell resolves, and the resulting set is then fixed
- * (CR 611.2c).
+ * "… except …": what a copy has, lacks or replaces beyond the copied values. All of it becomes
+ * part of the copy's copiable values (CR 707.9b), so a copy of the copy has it too.
  */
+export interface CopyExceptions {
+  /** "it's an artifact in addition to its other types" (Phyrexian Metamorph). */
+  addTypes?: string[];
+  /** "it's a Shapeshifter Rogue in addition to its other types" (Glasspool Mimic). */
+  addSubtypes?: string[];
+  /** "it's legendary in addition to its other types" (Sarkhan, Soul Aflame). */
+  addSupertypes?: string[];
+  /** "it isn't legendary" (Spark Double). */
+  removeSupertypes?: string[];
+  /** Keywords it has beyond the copied object's (Dack's Duplicate's "and has haste"). */
+  addKeywords?: KeywordAbility[];
+  /** Triggered abilities it has, quoted or behind a keyword with no representation (dethrone). */
+  addTriggers?: Ability[];
+  /** Static abilities it has (Mocking Doppelganger's goad). */
+  addStaticEffects?: StaticEffect[];
+  /** 'it has "{U}{B}, {T}: Destroy target creature with the same name as this creature."' */
+  addActivatedAbilities?: ActivatedAbility[];
+  /** 'it has "{T}: Add {U}."' (Machine God's Effigy). */
+  addManaAbilities?: ManaAbilitySpec[];
+  /** 'it has "This creature can't be blocked."' (Cephalid Facetaker). */
+  cantBeBlocked?: true;
+  /** "it's 1/4": the size replaces the copied one (CR 707.9b). */
+  power?: number;
+  toughness?: number;
+  /** "its name is Sarkhan, Soul Aflame". */
+  nameOverride?: string;
+  /** "it has this ability" (Thespian's Stage, Cryptoplasm): the ability that made the copy. */
+  hasThisAbility?: true;
+}
+
 /** Where an effect puts the card it just revealed from the top of a library. */
 export interface RevealedCardMove {
   to: 'battlefield' | 'hand' | 'graveyard' | 'libraryBottom';
@@ -687,6 +729,16 @@ export interface RevealedCardMove {
   declined?: 'else';
 }
 
+/**
+ * One atomic mechanical primitive. Targeted primitives carry `target`: an `EffectRef` naming
+ * the object they act on. Untargeted primitives affect the ability's controller / each
+ * opponent.
+ *
+ * The `…EachUntilEot` primitives take a `Selector` instead of a target slot — "creatures you
+ * control", not "target creature". They choose no targets and so are never announced; the
+ * selector is evaluated once, when the spell resolves, and the resulting set is then fixed
+ * (CR 611.2c).
+ */
 export type Effect =
   /**
    * "For each color, put a +1/+1 counter on a Dragon you control of that color. If you put +1/+1
@@ -1107,7 +1159,14 @@ export type Effect =
   | { op: 'exileEachUntilNonlandCast' }
   | { op: 'revealCreatureOrBottom' }
   /** CR 701.44: the permanent's current (or last) controller performs the exploration. */
-  | { op: 'explore'; target: EffectRef }
+  /** `times`: "it explores X times" (Jadelight Spelunker), one after another. */
+  | { op: 'explore'; target: EffectRef; times?: Value }
+  /**
+   * "Incubate N" (CR 701.53a): create an Incubator token that enters with N +1/+1 counters on it. It
+   * is a transforming double-faced token (CR 111.10i): "{2}: Transform this token" turns it into a
+   * 0/0 colorless Phyrexian artifact creature.
+   */
+  | { op: 'incubate'; count: Value }
   /**
    * Exile the top card of a library. `player: 'each'` exiles the top card of each player's library;
    * with `castFree`, "then you may cast any number of spells from among those cards without paying
@@ -1329,6 +1388,34 @@ export type Effect =
    */
   | { op: 'discardOneThen'; then: Effect[]; optional?: true; count?: number }
   /**
+   * "[You may] <do one thing>. If you do, …", where `then` runs only if it was actually done:
+   * return one permanent you control matching `selector` to its owner's hand (Temur Sabertooth),
+   * tap the source (The Fire Nation Drill), exile one card matching `selector` from your
+   * graveyard (Masked Vandal), or remove `count` `counter` counters from the source (Atraxa's
+   * Skitterfang). `optional` asks as it resolves; a trigger's own "you may" asks before it.
+   */
+  | {
+      op: 'doThen';
+      action: 'returnToHand' | 'tapSource' | 'exileFromGraveyard' | 'removeCounters';
+      selector?: Selector;
+      counter?: string;
+      count?: number;
+      optional?: true;
+      then: Effect[];
+    }
+  /**
+   * "You may pay {X}. If you do, …" (Decree of Justice, Wildborn Preserver): X is chosen as the
+   * ability resolves, up to `max` when given (Well of Lost Dreams), and `then` reads it as the
+   * announced X. Declining does nothing; paying {0} for X = 0 is a payment (CR 118.5).
+   */
+  | { op: 'mayPayXThen'; cost: ParsedManaCost; max?: Value; then: Effect[] }
+  /**
+   * "… When you do, …" after an action that was just done: `then` triggers now and goes on the
+   * stack as its own ability, announcing its own targets (CR 603.12). It keeps an X paid by the
+   * action.
+   */
+  | { op: 'reflexiveTrigger'; then: Ability }
+  /**
    * "Sacrifice it. When you do, …" (Brokers Hideout) — a reflexive trigger (CR 603.12). If the
    * source is sacrificed, `then` triggers and goes on the stack as its own ability, with a
    * priority window in between; if it could not be sacrificed, nothing triggers.
@@ -1401,7 +1488,11 @@ export type Effect =
   | { op: 'doubleCountersTarget'; target: EffectRef; counter?: string }
   | { op: 'doublePlayerCountersTarget'; target: EffectRef }
   | { op: 'doubleCountersEach'; selector: Selector; counter?: string }
-  | { op: 'giveTargetPoisonCounters'; target: EffectRef | 'eachOpponent'; count: Value | number }
+  | {
+      op: 'giveTargetPoisonCounters';
+      target: EffectRef | 'eachOpponent' | 'eachPlayer';
+      count: Value | number;
+    }
   | { op: 'removeCounters'; target: EffectRef; counter: string; count: Value | number }
   | { op: 'removeCountersEach'; selector: Selector; counter: string; count: Value | number }
   | { op: 'crewVehicle'; minPower: number }
@@ -1921,9 +2012,20 @@ export type Effect =
       count: Value;
       exceptNonLegendary?: boolean;
       addTypes?: string[];
+      /** "it's a Spirit in addition to its other types". */
+      addSubtypes?: string[];
+      /** "it's a 1/1 green Frog" (Croaking Counterpart): its only creature types (CR 707.9b). */
+      setCreatureSubtypes?: string[];
+      /** "… a 1/1 green Frog" sets its colors; "… to its other colors and types" adds one. */
+      setColors?: Color[];
+      addColors?: Color[];
+      /** `except it has "At the beginning of the end step, sacrifice this token."` */
+      addTriggers?: Ability[];
       powerOverride?: number | Value;
       toughnessOverride?: number | Value;
       addKeywords?: KeywordAbility[];
+      /** "Create a tapped and attacking token that's a copy of …": never declared (CR 508.4). */
+      attacking?: true;
       sacrificeAt?: 'endStep';
       /** "Create a tapped token that's a copy of …" (Compy Swarm). */
       tapped?: true;
@@ -1960,24 +2062,30 @@ export type Effect =
       basePower?: number;
       baseToughness?: number;
     }
-  /** Source permanent becomes a copy of the referent's copiable values (CR 707.2). */
-  | {
-      op: 'becomeCopyOf';
-      ref: EffectRef;
-      untilEot?: boolean;
-      addTypes?: string[];
-      addSupertypes?: string[];
-      nameOverride?: string;
-    }
-  | {
+  /**
+   * Source permanent becomes a copy of the referent's copiable values (CR 707.2): a permanent, or
+   * a targeted card in a graveyard ("target permanent card in your graveyard", Shifting Woodland).
+   */
+  | ({ op: 'becomeCopyOf'; ref: EffectRef; untilEot?: boolean } & CopyExceptions)
+  | ({
       op: 'becomeCopyOfTarget';
       target: EffectRef;
       ref: EffectRef;
       untilEot?: boolean;
-      addTypes?: string[];
-      addSupertypes?: string[];
-      nameOverride?: string;
-    }
+    } & CopyExceptions)
+  /**
+   * "Each other creature you control becomes a copy of that creature" (Naga Fleshcrafter,
+   * Nanogene Conversion): the permanents `selector` matches, fixed as it resolves (CR 611.2c), all
+   * copying the values it had before any of them changed. `other` leaves out the copied one, which
+   * otherwise becomes a copy of itself (Mirrorform), and so keeps a temporary copy's values.
+   */
+  | ({
+      op: 'becomeCopyEach';
+      selector: Selector;
+      other?: boolean;
+      ref: EffectRef;
+      untilEot?: boolean;
+    } & CopyExceptions)
   /** "Untap all lands you control" (Beledros). */
   | { op: 'untapEach'; selector: Selector }
   /** Untap the exact permanents stored by an earlier bound effect if the condition is true. */
@@ -2103,7 +2211,7 @@ export type Effect =
    */
   | {
       op: 'lookAtTopN';
-      count: number;
+      count: number | Value;
       /** What may be taken from among them, and where it goes. Optional — "you may". */
       mayPut?: {
         filter: Selector;
@@ -2114,8 +2222,18 @@ export type Effect =
         attachEquipment?: true;
         /** "Put one of them into your hand": a matching card must be taken, with no decline. */
         required?: true;
-        /** "Put two of them into your hand" (Stock Up): that many picks, hand destination only. */
+        /**
+         * "Put two of them into your hand" (Stock Up): that many picks, hand destination only. With
+         * `pick: 'any'`, the most that may be taken ("up to two land cards", Expand the Sphere).
+         */
         count?: number;
+        /**
+         * `any`: any number of matching cards, chosen and then moved together (Genesis Wave).
+         * `all`: every matching card, with no choice (Mulch, Goblin Ringleader).
+         */
+        pick?: 'any' | 'all';
+        /** "with mana value X or less": an upper bound read as the effect resolves. */
+        maxManaValue?: Value;
       };
       /**
        * Where everything not taken ends up; `graveyard`: "and the rest into your graveyard".
@@ -2133,7 +2251,9 @@ export type Effect =
         | 'bottom'
         | 'mayHand'
         | 'mayGraveyard'
-        | 'mayBottom';
+        | 'mayBottom'
+        /** "Then shuffle the rest into your library" (Genesis Hydra). */
+        | 'shuffle';
       /** "Reveal the top card" rather than look: every looked-at card is shown (CR 701.16). */
       revealAll?: true;
       /** After replacing the looked-at cards, offer to shuffle the whole library. */
@@ -2177,6 +2297,13 @@ export type Effect =
   | { op: 'selfToLibraryTop' }
   | { op: 'putCountersEachChosen'; targetSlot: number; counter: string; count: Value | number }
   | { op: 'grantKeywordEachChosenUntilEot'; targetSlot: number; keyword: KeywordAbility }
+  /** "Up to two target creatures each get +2/+2 until end of turn" (Quickbeam). */
+  | {
+      op: 'pumpEachChosenUntilEot';
+      targetSlot: number;
+      power: Value | number;
+      toughness: Value | number;
+    }
   /**
    * "One or two target creatures can't block this turn" (Untimely Malfunction): every creature
    * chosen in the count slot that is still a legal target can't block until the turn ends.
@@ -2200,6 +2327,10 @@ export type Effect =
   | { op: 'tapAndGoadEachChosen'; targetSlot: number }
   /** "Tap up to one target creature" (High-Speed Hoverbike): each legal chosen permanent taps. */
   | { op: 'tapEachChosen'; targetSlot: number }
+  /** "Untap X target lands" (Candelabra of Tawnos). */
+  | { op: 'untapEachChosen'; targetSlot: number }
+  /** "Gain control of X target creatures and/or planeswalkers" (Mass Manipulation), for good. */
+  | { op: 'gainControlEachChosen'; targetSlot: number }
   | {
       op: 'blinkEachChosen';
       targetSlot: number;
@@ -2664,8 +2795,30 @@ export type Effect =
        */
       supertypes?: string[];
     }
+  /**
+   * "This land becomes a 1/1 Phyrexian Blinkmoth artifact creature with flying and infect until
+   * end of turn", "creatures you control have base power and toughness X/X until end of turn",
+   * "target creature loses all abilities and becomes a blue Frog …": one continuous effect whose
+   * parts apply in their own layers (CR 613.6). The affected objects are fixed as it resolves
+   * (CR 611.2c), and so is every amount it reads (CR 608.2h) except in a `live` change.
+   */
+  | {
+      op: 'changeCharacteristics';
+      /** Exactly one of `target` and `selector`. */
+      target?: EffectRef;
+      selector?: Selector;
+      /** "Creatures target player controls" (Sudden Spoiling): limits `selector` to that player. */
+      controlledBy?: EffectRef;
+      changes: CharacteristicChange[];
+      /** Omitted: until end of turn. */
+      duration?: 'untilYourNextTurn' | 'permanent';
+    }
   /** "Discard your hand" (Sarkhan's emblem) — the controller only, no draw follows. */
-  | { op: 'discardHand' }
+  /**
+   * Discard your hand. `thenDraw`: "then draw that many cards" (Tolarian Winds), `plus` one more or
+   * fewer (Heartwarming Redemption, Dark Deal), counting the cards actually discarded.
+   */
+  | { op: 'discardHand'; thenDraw?: { plus: number } }
   /** "Each player discards their hand, then draws seven cards" (Dragon Mage, Runehorn Hellkite). */
   | {
       op: 'eachPlayerDiscardHandThenDraw';
@@ -2677,22 +2830,14 @@ export type Effect =
        * executor runs in two phases rather than discarding and drawing player by player.
        */
       greatestDiscarded?: true;
+      /** Dark Deal: each player draws as many cards as they discarded, `plus` one more or fewer. */
+      ownDiscard?: { plus: number };
     }
   /**
    * "Target player shuffles any number of target cards from their graveyard into their
    * library" (Loaming Shaman) — always shuffles, even if zero cards were chosen.
    */
   | { op: 'shuffleChosenGraveyardCardsIntoLibrary'; playerSlot: number; cardsSlot: number }
-  /**
-   * "You may pay {X}{R}. If you do, it deals X damage to any target" (Flameblast Dragon) — X is
-   * chosen as part of the SAME decision as whether to pay at all, so this is one self-contained
-   * op rather than a `conditionalEffect` composed with a choice condition.
-   *
-   * `templatedCost` is the PRINTED cost, `{X}` symbol and all — a cost with no `x` set would make
-   * every candidate-X payability check identical, turning the affordable-X search into an
-   * infinite loop.
-   */
-  | { op: 'mayPayXThenDealDamage'; target: EffectRef; templatedCost: ParsedManaCost }
   /**
    * "Destroy each nonland permanent with mana value X whose controller was dealt combat damage
    * by this creature this turn" (Steel Hellkite). Untargeted: "whose controller was dealt
@@ -2859,6 +3004,12 @@ export type Effect =
       permanent?: true;
     }
   /**
+   * "Create a 0/0 … Fractal creature token. Put X +1/+1 counters on it" (Body of Research, Applied
+   * Geometry): counters on every token this resolution created and still on the battlefield. The
+   * count is read once.
+   */
+  | { op: 'putCountersOnCreatedTokens'; counter: string; count: Value | number }
+  /**
    * "Return this card [from your graveyard] to the battlefield [attached to that creature] [at the
    * beginning of the next end step]" once the source has left the battlefield (Screams from
    * Within, Ghoulish Impetus, Gift of Immortality). "This card" is only the card this very
@@ -2956,6 +3107,8 @@ export interface TokenSpec {
   triggers?: Ability[];
   manaAbilities?: ManaAbilitySpec[];
   activatedAbilities?: ActivatedAbility[];
+  /** Total toxic value (CR 702.164b): "… Phyrexian Mite … with toxic 1". */
+  toxic?: number;
   /**
    * The token's own static abilities ("Creatures you control attack each combat if able."). A
    * selector in them is relative to the token's controller; they end when the token leaves.
@@ -3043,6 +3196,8 @@ export type ObjectTriggerWhen =
   /** "Whenever equipped creature deals combat damage" (Umezawa's Jitte): `dealsDamage`, combat only. */
   | 'dealsCombatDamage'
   | 'becomesTapped'
+  /** "Whenever this creature becomes untapped" (King Macar): a tapped permanent untapped (CR 701.21b). */
+  | 'becomesUntapped'
   /** "Whenever this Vehicle becomes crewed": a crew ability of it resolves (CR 702.122e). */
   | 'becomesCrewed'
   | 'fights'
@@ -3232,8 +3387,9 @@ export type TriggerHead =
       /**
        * `'enchanted'`: only the step of the player this Aura enchants ("at the beginning of enchanted
        * opponent's end step", Tenuous Truce); the event player is that player.
+       * `'enchantedController'`: "the upkeep of enchanted creature's controller" (Stab Wound).
        */
-      player: 'you' | 'each' | 'enchanted' | 'opponent';
+      player: 'you' | 'each' | 'enchanted' | 'enchantedController' | 'opponent';
     }
   /**
    * "At the beginning of each of your main phases" (Frontier Siege's Khans mode) — fires at
@@ -3255,6 +3411,8 @@ export type TriggerHead =
    * card in an opponent's graveyard. `oncePerTurn`: "This ability triggers only once each turn."
    */
   | { when: 'commitsCrime'; player: 'you'; oncePerTurn?: true }
+  /** "Whenever an opponent plays a land" (Burgeoning): the special action, not an entry (CR 305.4). */
+  | { when: 'playsLand'; player: 'you' | 'each' | 'opponent' }
   /** "Whenever you fully unlock a Room" (CR 709.5i): a Room you control gains its second door. */
   | { when: 'fullyUnlocksRoom'; player: 'you' }
   /**

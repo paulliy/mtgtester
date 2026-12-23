@@ -216,6 +216,10 @@ interface Draft {
   attackingTokens?: boolean;
   /** Token copies of the watched permanent ("a copy of that creature"); the watch start places them. */
   copiesOfWatched?: number;
+  /** Whom "that player" names: P1, who plays or casts the support card that fires the trigger. */
+  eventPlayer?: Seat;
+  /** The one token an earlier effect created, for "put a counter on it". */
+  createdToken?: string;
 }
 
 const BASIC_TYPES: Record<string, string> = {
@@ -285,6 +289,99 @@ const SUPPORT_OF: Record<string, (toughness: number) => SupportCardSpec> = {
   [RELIC]: () => ({ name: RELIC, typeLine: 'Artifact', manaCost: '{1}' }),
   [CHARM]: () => ({ name: CHARM, typeLine: 'Enchantment', manaCost: '{1}' }),
   [PLOT]: () => ({ name: PLOT, typeLine: 'Land' }),
+};
+
+/** A card a graveyard target with this filter accepts, or null for a filter it cannot read. */
+function graveyardCard(filter: unknown): SupportCardSpec | null {
+  const types = (selector: Record<string, unknown> | undefined): string[] | null => {
+    if (selector === undefined) return ['Creature'];
+    if (selector['kind'] === 'type') return [selector['value'] as string];
+    if (selector['kind'] === 'manaValueAtMost') return (selector['n'] as number) >= 1 ? [] : null;
+    if (selector['kind'] !== 'anyOf' && selector['kind'] !== 'allOf') return null;
+    const parts = (selector['of'] as Record<string, unknown>[]).map(types);
+    if (parts.some((part) => part === null)) return null;
+    const named = parts.flat() as string[];
+    // Two types at once ("artifact creature card") is a card this does not make.
+    return selector['kind'] === 'allOf' && parts.filter((part) => part!.length > 0).length > 1
+      ? null
+      : named;
+  };
+  const accepted = types(filter as Record<string, unknown> | undefined);
+  if (accepted === null) return null;
+  if (accepted.length === 0 || accepted.includes('Creature'))
+    return creatureSpec('Scaffold Keepsake', 1);
+  const type = accepted.find((name) =>
+    ['Artifact', 'Enchantment', 'Instant', 'Sorcery', 'Land'].includes(name),
+  );
+  if (type === undefined) return null;
+  return {
+    name: 'Scaffold Keepsake',
+    typeLine: type,
+    ...(type === 'Land' ? {} : { manaCost: '{1}' }),
+    ...(type === 'Instant' || type === 'Sorcery' ? { oracleText: 'You gain 1 life.' } : {}),
+  };
+}
+
+const FIND = 'Scaffold Find';
+
+/** A card a library search or dig with this filter accepts, or null for one it cannot read. */
+function findCard(selector: Selector): SupportCardSpec | null {
+  const read = (part: Selector): { types: string[]; subtypes: string[] } | null => {
+    switch (part.kind) {
+      case 'type':
+        return { types: [part.value], subtypes: [] };
+      case 'subtype':
+        return { types: [], subtypes: [part.value] };
+      case 'anyOf':
+        return part.of.map(read).find((option) => option !== null) ?? null;
+      case 'allOf': {
+        const parts = part.of.map(read);
+        if (parts.some((option) => option === null)) return null;
+        return {
+          types: parts.flatMap((option) => option!.types),
+          subtypes: parts.flatMap((option) => option!.subtypes),
+        };
+      }
+      default:
+        return null;
+    }
+  };
+  const wanted = read(selector);
+  if (wanted === null || wanted.types.length > 1 || wanted.subtypes.length > 1) return null;
+  const subtype = wanted.subtypes[0];
+  const implied =
+    subtype === 'Equipment' || subtype === 'Vehicle'
+      ? 'Artifact'
+      : subtype === 'Aura'
+        ? null
+        : 'Creature';
+  const type = wanted.types[0] ?? implied;
+  if (type === null || type === 'Planeswalker' || type === 'Battle') return null;
+  if (type === 'Land' && subtype !== undefined) return null;
+  const typeLine = subtype === undefined ? type : `${type} — ${subtype}`;
+  return {
+    name: FIND,
+    typeLine,
+    ...(type === 'Land' ? {} : { manaCost: '{1}' }),
+    ...(type === 'Creature' ? { power: '1', toughness: '1' } : {}),
+    ...(type === 'Instant' || type === 'Sorcery' ? { oracleText: 'You gain 1 life.' } : {}),
+  };
+}
+
+/** Whether a plain sorcery card could match: such a filter would take the draft's other cards. */
+const acceptsSorcery = (selector: Selector): boolean => {
+  switch (selector.kind) {
+    case 'type':
+      return selector.value === 'Sorcery';
+    case 'subtype':
+      return false;
+    case 'anyOf':
+      return selector.of.some(acceptsSorcery);
+    case 'allOf':
+      return selector.of.every(acceptsSorcery);
+    default:
+      return true;
+  }
 };
 
 /** Places a support permanent for a slot (once) and returns its name. */
@@ -368,7 +465,11 @@ function addEffect(
   switch (effect.op) {
     case 'draw':
     case 'mill': {
-      if (effect.op === 'draw' && (e['player'] ?? 'controller') !== 'controller')
+      if (
+        effect.op === 'draw' &&
+        (e['player'] ?? 'controller') !== 'controller' &&
+        !(e['player'] === 'eventPlayer' && draft.eventPlayer === 'P1')
+      )
         return 'draw for another player';
       const n = amountOf(e['count'] as Value);
       if (n === null || n === 0) return `${effect.op} a non-constant count`;
@@ -493,6 +594,16 @@ function addEffect(
     }
     case 'drawTarget':
     case 'loseLifeTarget': {
+      // "That player" of the trigger's event: the draft has P1 cause it.
+      if (e['target'] === 'eventPlayer' && draft.eventPlayer === 'P1')
+        return addEffect(
+          draft,
+          (effect.op === 'drawTarget'
+            ? { op: 'draw', count: e['count'] }
+            : { op: 'loseLife', amount: e['amount'] }) as Effect,
+          ability,
+          sourceName,
+        );
       const target = targetSlot(e['target']);
       if (target === null || target.spec.kind !== 'player')
         return `${effect.op} without a player slot`;
@@ -522,8 +633,110 @@ function addEffect(
       );
       return null;
     }
+    case 'putCountersOnCreatedTokens': {
+      const n = amountOf(e['count'] as Value);
+      if (n === null || n === 0) return 'counters of a non-constant count';
+      if (draft.createdToken === undefined) return 'counters on tokens other than one plain token';
+      const counter = e['counter'] as string;
+      draft.expect.push({
+        counters: { card: draft.createdToken, counter, equals: n, player: 'P1' },
+      });
+      draft.outcome.push(`the ${draft.createdToken} token gets ${n} ${counter} counter(s)`);
+      return null;
+    }
+    case 'lookAtTopN': {
+      // P1's library top is one card the pick accepts, then sorceries it does not, then one card
+      // past the depth of the look, which must stay where it is.
+      const n = amountOf(effect.count);
+      const pick = effect.mayPut;
+      if (n === null || n === 0) return 'a look at a non-constant number of cards';
+      if (pick === undefined) return 'a look with nothing to take';
+      if (draft.libraryUsed || draft.pagesTaken > 0) return 'two library effects in one ability';
+      const others = Object.keys(e).filter(
+        (key) =>
+          e[key] !== undefined && !['op', 'count', 'mayPut', 'rest', 'revealAll'].includes(key),
+      );
+      if (others.length > 0) return `a look with ${others.join(', ')}`;
+      if (pick.maxManaValue !== undefined || (pick.pick === undefined && pick.count !== undefined))
+        return 'a look with a bounded or fixed pick';
+      const { zone } = pick.destination;
+      if (zone !== 'hand' && zone !== 'battlefield') return `a look that puts a card into ${zone}`;
+      const find = findCard(pick.filter);
+      if (find === null) return 'a look whose filter it cannot read';
+      if (pick.pick !== undefined && acceptsSorcery(pick.filter))
+        return 'a look that could take every card';
+      const duds = Array.from({ length: n }, (_, index) => `Scaffold Dud ${index + 1}`);
+      draft.support.set(FIND, find);
+      for (const dud of duds)
+        draft.support.set(dud, {
+          name: dud,
+          typeLine: 'Sorcery',
+          manaCost: '{1}',
+          oracleText: 'You gain 1 life.',
+        });
+      draft.seats.P1.libraryTop = [FIND, ...duds];
+      draft.libraryUsed = true;
+      draft.prefer.push(FIND);
+      if (effect.rest === 'bottomAnyOrder') draft.choices.push('Keep the current bottom order');
+      const seen = duds.slice(0, n - 1);
+      draft.expect.push({ zone: { player: 'P1', zone, has: [FIND] } });
+      draft.expect.push(
+        effect.rest === 'graveyard'
+          ? {
+              zone: {
+                player: 'P1',
+                zone: 'graveyard',
+                ...(seen.length > 0 && { has: seen }),
+                lacks: [duds[n - 1]!],
+              },
+            }
+          : { zone: { player: 'P1', zone: 'hand', lacks: duds } },
+      );
+      draft.outcome.push(
+        `P1 looks at the top ${n} card${n === 1 ? '' : 's'} and puts ${FIND} ${zone === 'hand' ? 'into their hand' : 'onto the battlefield'}${effect.rest === 'graveyard' ? ', the rest into the graveyard' : ''}`,
+      );
+      return null;
+    }
+    case 'incubate': {
+      const n = amountOf(e['count'] as Value);
+      if (n === null || n === 0) return 'incubating a non-constant count';
+      draft.expect.push(
+        { zone: { player: 'P1', zone: 'battlefield', has: ['Incubator'] } },
+        { counters: { card: 'Incubator', counter: '+1/+1', equals: n, player: 'P1' } },
+      );
+      draft.outcome.push(`P1 creates an Incubator token with ${n} +1/+1 counter(s)`);
+      return null;
+    }
+    case 'explore': {
+      // The source explores and reveals a nonland page (CR 701.44a): a +1/+1 counter on it, and
+      // the page goes to the graveyard by choice.
+      if (e['target'] !== 'source' || e['times'] !== undefined) return 'exploring another way';
+      if (draft.libraryUsed || draft.pagesTaken > 0) return 'two library effects in one ability';
+      const pages = takePages(draft, 1);
+      draft.lastLibrary = 'graveyard';
+      draft.choices.push(
+        'Put into your graveyard',
+        'Put into graveyard',
+        `Put ${pages[0]!} into your graveyard`,
+      );
+      draft.expect.push(
+        { zone: { player: 'P1', zone: 'graveyard', has: pages } },
+        { counters: { card: sourceName, counter: '+1/+1', equals: 1, player: 'P1' } },
+      );
+      draft.outcome.push(
+        `${sourceName} explores, gets a +1/+1 counter, and ${pages[0]!} goes to the graveyard`,
+      );
+      return null;
+    }
     case 'dealDamage': {
       if (e['source'] !== undefined) return 'damage from another source';
+      if (e['target'] === 'eventPlayer' && draft.eventPlayer !== undefined) {
+        const dealt = amountOf(e['amount'] as Value);
+        if (dealt === null || dealt === 0) return 'damage of a non-constant amount';
+        draft.lifeDelta[draft.eventPlayer] -= dealt;
+        draft.outcome.push(`${sourceName} deals ${dealt} damage to ${draft.eventPlayer}`);
+        return null;
+      }
       const target = targetSlot(e['target']);
       if (target === null) return 'damage to a non-target';
       const n = amountOf(e['amount'] as Value);
@@ -689,6 +902,62 @@ function addEffect(
       }
       return null;
     }
+    case 'graveyardToHand':
+    case 'graveyardToBattlefield': {
+      // One card of the kind the target asks for waits in P1's graveyard; the effect returns it.
+      const target = targetSlot(e['target']);
+      if (target?.spec.kind !== 'cardInGraveyard') return `the ${effect.op} effect`;
+      if (Object.keys(e).some((key) => key !== 'op' && key !== 'target'))
+        return `a ${effect.op} effect with a rider`;
+      const spec = graveyardCard(target.spec.filter);
+      if (spec === null) return 'a graveyard card the generator does not make';
+      if (draft.support.has(spec.name)) return 'two returned graveyard cards';
+      draft.support.set(spec.name, spec);
+      (draft.seats.P1.graveyard ??= []).push(spec.name);
+      draft.slotChoice.set(target.slot, spec.name);
+      const zone = effect.op === 'graveyardToHand' ? 'hand' : 'battlefield';
+      draft.expect.push(
+        { zone: { player: 'P1', zone, has: [spec.name] } },
+        { zone: { player: 'P1', zone: 'graveyard', lacks: [spec.name] } },
+      );
+      draft.outcome.push(`${spec.name} returns from P1's graveyard to the ${zone}`);
+      return null;
+    }
+    case 'changeCharacteristics': {
+      // "This land becomes a 2/2 creature …": the base power and toughness it sets, and the
+      // keywords it adds, on the source or on one target creature.
+      const ref = e['target'];
+      const changes = e['changes'] as {
+        op: { layer: number; power?: Value; toughness?: Value; addKeyword?: string };
+        condition?: unknown;
+      }[];
+      if (changes.some((change) => change.condition !== undefined))
+        return 'a conditional change of characteristics';
+      const sets = changes.find((change) => change.op.power !== undefined)?.op;
+      const power = sets?.power === undefined ? null : constant(sets.power);
+      const toughness = sets?.toughness === undefined ? null : constant(sets.toughness);
+      if (power === null || toughness === null || toughness <= 0)
+        return 'a change without a constant power and toughness';
+      let name = sourceName;
+      let owner: Seat = 'P1';
+      if (ref !== 'source') {
+        const target = targetSlot(ref);
+        if (target?.spec.kind !== 'creature') return 'a change of a non-creature target';
+        const side = (target.spec as { controller?: string }).controller;
+        const placed = permanentFor('creature', side !== 'you');
+        if (placed === null || draft.support.has(placed))
+          return 'a change of a target another effect uses';
+        placeTarget(draft, target.slot, placed, 2);
+        name = placed;
+        owner = ownerOf(placed);
+      }
+      draft.expect.push({ stats: { card: name, power, toughness, player: owner } });
+      const keywords = changes.flatMap(({ op }) => op.addKeyword ?? []);
+      if (keywords.length > 0)
+        draft.expect.push({ keywords: { card: name, has: keywords, player: owner } });
+      draft.outcome.push(`${name} becomes ${power}/${toughness}`);
+      return null;
+    }
     case 'doubleCountersTarget': {
       // Doubles what an earlier effect of the same ability put on the same target (Growth Curve).
       const target = targetSlot(e['target']);
@@ -826,6 +1095,45 @@ function addEffect(
     }
     case 'createTokenCopyOf': {
       // "Create a token that's a copy of that creature" (Necroduality): the watched permanent.
+      const copied = targetSlot(e['ref']);
+      if (copied !== null) {
+        // "Create a token that's a copy of target creature": P1 gets a token by that name.
+        const exceptions = Object.keys(e).filter(
+          (key) => e[key] !== undefined && !['op', 'ref', 'count'].includes(key),
+        );
+        if (exceptions.includes('attacking')) return 'an attacking token copy';
+        const side = (copied.spec as { controller?: string }).controller;
+        const original = permanentFor(copied.spec.kind, side !== 'you');
+        if (original === null) return `a token copy of a ${copied.spec.kind} slot`;
+        const made = amountOf(e['count'] as Value);
+        if (made === null || made === 0) return 'token copies of a non-constant count';
+        if (draft.support.has(original)) return 'a token copy of a target another effect uses';
+        placeTarget(draft, copied.slot, original);
+        const own = ownerOf(original) === 'P1' ? 1 : 0;
+        draft.expect.push(
+          { event: { type: 'tokenCreated', payload: escapeRegex(`"${original}`), count: made } },
+          {
+            zone: {
+              player: 'P1',
+              zone: 'battlefield',
+              has: Array<string>(made + own).fill(original),
+            },
+          },
+        );
+        const power = constant(e['powerOverride'] as Value);
+        const toughness = constant(e['toughnessOverride'] as Value);
+        // The token is the only permanent of that name P1 has, so its own size can be read.
+        const sized = own === 0 && made === 1 && power !== null && toughness !== null;
+        if (sized && toughness > 0)
+          draft.expect.push({ stats: { card: original, power, toughness, player: 'P1' } });
+        const unchecked = exceptions.filter(
+          (key) => !(sized && (key === 'powerOverride' || key === 'toughnessOverride')),
+        );
+        draft.outcome.push(
+          `P1 creates ${made} token cop${made === 1 ? 'y' : 'ies'} of the target${sized ? `, ${power}/${toughness}` : ''}${unchecked.length > 0 ? ` (not checked here: ${unchecked.join(', ')})` : ''}`,
+        );
+        return null;
+      }
       if (e['ref'] !== 'triggerObject')
         return 'a token copy of something other than the trigger object';
       const extras = ['tapped', 'exceptNonLegendary', 'addTypes', 'addKeywords', 'powerOverride'];
@@ -849,6 +1157,7 @@ function addEffect(
       draft.expect.push({
         zone: { player: 'P1', zone: 'battlefield', has: Array<string>(n).fill(spec.name) },
       });
+      if (n === 1) draft.createdToken = spec.name;
       if (e['tapped'] === true)
         draft.outcome.push(`P1 creates ${n} tapped ${spec.name} token${n === 1 ? '' : 's'}`);
       else draft.outcome.push(`P1 creates ${n} ${spec.name} token${n === 1 ? '' : 's'}`);
@@ -1609,6 +1918,14 @@ function draftPart(
     const power = part.phase.bearer === true ? Number(BEARER.power) : Number(card.power);
     if (Number.isInteger(power) && power > 0) draft.damageDealt = power;
   }
+  const head = part.ability.trigger as Record<string, unknown> | undefined;
+  if (
+    part.start === 'watch' &&
+    (head?.['when'] === 'castsSpell' ||
+      head?.['when'] === 'playsLand' ||
+      head?.['subjectControllerIsEventPlayer'] === true)
+  )
+    draft.eventPlayer = 'P1';
   for (const effect of part.ability.effects) {
     const reason = addEffect(draft, effect, part.ability, card.name);
     if (reason !== null) return { gap: reason };
@@ -2613,14 +2930,18 @@ export function scaffoldCard(card: OracleCard, resolve: CardResolver): ScaffoldR
       return;
     }
     const caster = (trigger as { caster?: string } | undefined)?.caster;
+    const lander = (trigger as { player?: string } | undefined)?.player;
     const watches =
       (trigger?.when === 'enters' && trigger.subject?.kind === 'permanent') ||
-      (trigger?.when === 'castsSpell' && (caster === 'you' || caster === 'each'));
+      (trigger?.when === 'castsSpell' && (caster === 'you' || caster === 'each')) ||
+      (trigger?.when === 'playsLand' && (lander === 'you' || lander === 'each'));
     if (watches) {
       const candidates = triggerLines.filter((line) =>
         trigger.when === 'enters'
           ? /\benters\b/i.test(lines[line - 1]!)
-          : /\bcasts?\b/i.test(lines[line - 1]!),
+          : trigger.when === 'playsLand'
+            ? /\bplays?\b/i.test(lines[line - 1]!)
+            : /\bcasts?\b/i.test(lines[line - 1]!),
       );
       parts.push({
         part,

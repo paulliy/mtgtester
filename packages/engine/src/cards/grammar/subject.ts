@@ -76,7 +76,7 @@ export type CountSlotAllocator = (
   controller?: TargetSpec['controller'],
   filter?: Selector,
   /** "For each opponent, … up to one target … that player controls": a `perPlayer` slot. */
-  extra?: Pick<TargetSpec, 'perPlayer'>,
+  extra?: Pick<TargetSpec, 'perPlayer' | 'xTargets'>,
 ) => number;
 
 /**
@@ -406,6 +406,9 @@ function parseTriggerSubjectUntraced(phrase: string, card: OracleCard): Selector
       return rest === null ? null : allOf(rest, CHOSEN_SUBTYPE);
     }
   }
+  // "This creature or another creature with the same name" (Pirated Copy).
+  if (/^(?:~|this creature) or another creature with the same name$/.test(phrase))
+    return allOf(ofType('Creature'), { kind: 'sameNameAsSource' });
   const selfOrOther = phrase.match(
     /^(?:~|this (?:creature|artifact|enchantment|land|permanent)) or another (.+)$/,
   );
@@ -554,6 +557,10 @@ function parseTriggerSubjectUntraced(phrase: string, card: OracleCard): Selector
     const pairSecond = typePair === null ? undefined : CARD_TYPE_SINGULARS[typePair[2] as string];
     if (bareType !== undefined) {
       parts.push(ofType(bareType));
+    } else if (noun === 'artifact creature' || noun === 'enchantment creature') {
+      // Both card types at once: "one or more nontoken artifact creatures" (Virulent Silencer).
+      parts.push(ofType(noun === 'artifact creature' ? 'Artifact' : 'Enchantment'));
+      parts.push(ofType('Creature'));
     } else if (pairFirst !== undefined && pairSecond !== undefined) {
       parts.push(anyOf(ofType(pairFirst), ofType(pairSecond)));
     } else if (noun !== 'permanent') {
@@ -826,6 +833,11 @@ function parseSearchFilterUntraced(phrase: string, card: OracleCard): Selector |
   const noun = phrase.replace(/^(?:up to \w+|a|an) /, '').replace(/ cards?$/, '');
   // "a legendary card" (Captain Sisay): any card with the legendary supertype.
   if (noun === 'legendary') return ofSupertype('Legendary');
+  // "a legendary artifact card" (Acclaimed Contender), "legendary permanent cards".
+  if (/^legendary [a-z]+$/.test(noun)) {
+    const rest = parseSearchFilter(noun.slice('legendary '.length), card);
+    if (rest !== null) return allOf(ofSupertype('Legendary'), rest);
+  }
   // "a permanent card" (Wargate): a card of any permanent type (CR 110.4).
   if (noun === 'permanent') return anyOf(...PERMANENT_CARD_TYPES.map((type) => ofType(type)));
   // "a green creature card" (Green Sun's Zenith), "a black card" (Mausoleum Secrets).
@@ -878,7 +890,12 @@ function parseSearchFilterUntraced(phrase: string, card: OracleCard): Selector |
       selectors.push(ofSubtype(subtype));
       continue;
     }
-    const parsed = parseTriggerSubject(alternative, card);
+    // "a Knight, Aura, Equipment, or legendary artifact card" (Acclaimed Contender).
+    const parsed =
+      parseTriggerSubject(alternative, card) ??
+      (alternatives.length > 1 && alternative.startsWith('legendary ')
+        ? parseSearchFilter(alternative, card)
+        : null);
     if (parsed === null) return null;
     selectors.push(parsed);
   }
@@ -1059,6 +1076,24 @@ function parseTargetClauseUntraced(
   text: string,
 ): { kind: TargetKind; filter?: Selector; controller?: TargetSpec['controller'] } | null {
   let cleaned = text.trim();
+  // Relative to the ability's source: "creature with the same name as this creature" (Evil Twin),
+  // "creature you control of the chosen type" (Mirror of the Forebears).
+  const relative = cleaned.match(
+    /^(.+?) (?:(with the same name as (?:this creature|~))|of the chosen type)$/,
+  );
+  if (relative !== null) {
+    const rest = parseTargetClauseUntraced(relative[1] as string);
+    if (
+      rest === null ||
+      rest.kind === 'player' ||
+      rest.kind === 'spell' ||
+      rest.kind === 'cardInGraveyard'
+    )
+      return null;
+    const same: Selector =
+      relative[2] === undefined ? CHOSEN_SUBTYPE : { kind: 'sameNameAsSource' };
+    return { ...rest, filter: rest.filter === undefined ? same : allOf(rest.filter, same) };
+  }
   let controller: TargetSpec['controller'] | undefined = undefined;
   if (cleaned.endsWith("you don't control") || cleaned.endsWith('an opponent controls')) {
     controller = 'opponent';
@@ -1114,6 +1149,11 @@ function parseTargetClauseUntraced(
   // "target opponent": a player slot restricted to the ability controller's opponents, not any
   // player (CR 115.2: an opponent is never yourself).
   if (cleaned === 'opponent' && controller === undefined) controller = 'opponent';
+  // "target token you control" (Esika's Chariot): a permanent of any type that is a token.
+  if (cleaned === 'token') {
+    cleaned = 'permanent';
+    filter = filter === undefined ? IS_TOKEN : allOf(IS_TOKEN, filter);
+  }
   const kind = parseTargetNoun(cleaned);
   if (kind !== null) {
     return {
@@ -1234,10 +1274,14 @@ function parseQualifiedTargetNoun(text: string): { kind: TargetKind; filter?: Se
   const filters: Selector[] = [];
   // A trailing "with power N or greater/less" or "with <keyword>".
   const power = rest.match(/^(.+) with power (\d+) or (greater|less)$/);
+  const toughness = rest.match(/^(.+) with toughness (\d+) or less$/);
   if (power !== null) {
     const n = Number(power[2]);
     filters.push(power[3] === 'greater' ? powerAtLeast(n) : { kind: 'powerAtMost', n });
     rest = power[1] as string;
+  } else if (toughness !== null) {
+    filters.push({ kind: 'toughnessAtMost', n: Number(toughness[2]) });
+    rest = toughness[1] as string;
   } else {
     const keyword = rest.match(/^(.+) with ([a-z ]+)$/);
     if (keyword !== null && KEYWORD_SET.has(keyword[2] as string)) {
@@ -1301,7 +1345,15 @@ export function parseSubject(
 export function parseTriggerSubject(
   ...args: Parameters<typeof parseTriggerSubjectUntraced>
 ): ReturnType<typeof parseTriggerSubjectUntraced> {
-  const result = parseTriggerSubjectUntraced(...args);
+  let result = parseTriggerSubjectUntraced(...args);
+  if (result === null) {
+    // "another legendary creature you control" (Ratadrabik of Urborg): the supertype, then the
+    // noun it qualifies.
+    const m = args[0].match(/^(another |an? )?legendary (.+)$/);
+    const rest =
+      m === null ? null : parseTriggerSubjectUntraced(`${m[1] ?? ''}${m[2] as string}`, args[1]);
+    if (rest !== null) result = allOf(ofSupertype('Legendary'), rest);
+  }
   if (result === null) noteSlotFailure('subject', args[0]);
   return result;
 }

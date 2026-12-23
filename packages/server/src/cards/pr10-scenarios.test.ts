@@ -718,12 +718,16 @@ describe('PR10 Card Test Lab scenarios', () => {
       copies: 0,
       events: { lifeGain: 1 },
     },
-    'pr10-atarka-monument-viewer-animate': { lives: {}, copies: 0, events: { becomeCreature: 1 } },
+    'pr10-atarka-monument-viewer-animate': {
+      lives: {},
+      copies: 0,
+      events: { changeCharacteristics: 1 },
+    },
     'pr10-atarka-monument-viewer-insufficient-cost': {
       lives: {},
       copies: 0,
       absent: 'Atarka Monument:',
-      events: { becomeCreature: 0 },
+      events: { changeCharacteristics: 0 },
     },
     'pr10-atarka-monument-viewer-mana': { lives: { P2: 39 }, copies: 0, events: { castSpell: 1 } },
     'pr10-sarkhan-the-dragonspeaker-viewer-plus-one': {

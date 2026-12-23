@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "card": "Match the Odds",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "match-the-odds-counts-opposing-creatures",
+      "title": "Match the Odds: one counter for each creature your opponents control",
+      "clauses": [1],
+      "instructions": ["Cast Match the Odds while P2 and P3 control three creatures between them."],
+      "expectedOutcome": "P1 has an Ally token that is 4/4.",
+      "seats": {
+        "P1": {
+          "hand": ["Match the Odds"],
+          "battlefield": ["Forest", "Forest", "Forest", "Scenario Bear"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear", "Scenario Ogre"]
+        },
+        "P3": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Match the Odds/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Ally",
+            "power": 4,
+            "toughness": 4,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

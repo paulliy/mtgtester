@@ -56,6 +56,7 @@ import {
 import {
   activatingAbilitiesBlockedFor,
   activationCostReductionFor,
+  manaSourcesFor,
   colorsOf,
   getDefByOracleId,
   abilityOfPermanent,
@@ -135,12 +136,18 @@ function* payActivationCosts(
       const reserved = paysManaBeforeSacrifice
         ? activationSacrificeReservation(ctx, player, perm, costs, mana, announcedX)
         : null;
+      // A mana source whose own ability is being paid for (Mutavault's "{1}: This land becomes a
+      // 2/2 creature") is tapped only when nothing else can pay: tapped, it couldn't attack.
+      const spareSource =
+        !spendsSource &&
+        manaSourcesFor(ctx, player.id).some((source) => source.cardId === perm.cardId) &&
+        activationManaSources(ctx, player, perm, costs, mana, announcedX, [perm.cardId]) !== null;
       yield* payManaCost(
         ctx,
         player,
         mana,
         { kind: 'activateAbility', sourceOracleId: perm.oracleId },
-        spendsSource ? [perm.cardId] : [],
+        spendsSource || spareSource ? [perm.cardId] : [],
         reserved ?? new Set(),
       );
     }
@@ -265,6 +272,7 @@ function* applyPriorityActionBody(
         controllerId: player.id,
         ...(mdfc?.kind === 'mdfc' ? { face: 'back' as const } : {}),
       });
+      queuePlayerTriggersForEvent(ctx, 'playsLand', player.id);
       return;
     }
 
@@ -651,6 +659,8 @@ function* applyPriorityActionBody(
         targets,
         activeSlots,
         abilityOfPermanent(ctx, perm),
+        undefined,
+        payload.x ?? 0,
       );
       const allTargets = [
         ...targets.filter((id): id is ObjectId => id !== undefined),

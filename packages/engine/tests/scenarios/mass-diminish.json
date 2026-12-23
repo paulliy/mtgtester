@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "card": "Mass Diminish",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "5",
+      "toughness": "5"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "mass-diminish-lasts-through-their-turn",
+      "title": "Mass Diminish: their creatures stay 1/1 on their turn",
+      "clauses": [1],
+      "instructions": [
+        "Cast Mass Diminish on P2.",
+        "P2 attacks P1 with Scenario Ogre (5/5) on P2's turn."
+      ],
+      "expectedOutcome": "Scenario Ogre deals 1 damage.",
+      "continue": {
+        "throughNextTurn": true,
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Island", "Island"],
+          "hand": ["Mass Diminish"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Mass Diminish/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P2",
+          "choose": "Declare attackers",
+          "targets": ["P1"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 39
+          }
+        }
+      ]
+    },
+    {
+      "id": "mass-diminish-only-that-player-until-your-turn",
+      "title": "Mass Diminish: the caster's creatures keep their size",
+      "clauses": [1, 2],
+      "instructions": ["Cast Mass Diminish from the graveyard with flashback on P2."],
+      "expectedOutcome": "P2's Scenario Ogre is 1/1, P1's is still 5/5, and Mass Diminish is exiled.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Island", "Island", "Island", "Island", "Scenario Ogre"],
+          "graveyard": ["Mass Diminish"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Mass Diminish/",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Ogre",
+            "power": 5,
+            "toughness": 5,
+            "player": "P1"
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Ogre",
+            "power": 1,
+            "toughness": 1,
+            "player": "P2"
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Mass Diminish"]
+          }
+        }
+      ]
+    }
+  ]
+}

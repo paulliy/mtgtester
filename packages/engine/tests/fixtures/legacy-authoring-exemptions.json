@@ -118,7 +118,7 @@
     },
     {
       "file": "packages/engine/src/cards/overrides/draconic-destruction.ts",
-      "sha256": "c5bd522b511eef789d885360445fe78850096137448dad9055d8b7381c73ac44",
+      "sha256": "c834b3bedbbfe9741f07df1d8341a6c36d1805ef8edc1013d48a8340ae507d93",
       "description": "registerDRACONIC_DESTRUCTIONOverrides"
     },
     {
@@ -680,11 +680,6 @@
       "file": "packages/engine/src/cards/overrides/silverquill-influence.ts",
       "sha256": "9063f6329c900d7e4881256a7996528c22fb3ee4468de31c60794e5535e56c72",
       "description": "Flickering Ward"
-    },
-    {
-      "file": "packages/engine/src/cards/overrides/token-triumph.ts",
-      "sha256": "506e11841231843f8c5b0509fa9c228d86f2d0f68223e23eee1a2a0bf6f20bba",
-      "description": "Sylvan Reclamation"
     },
     {
       "file": "packages/engine/src/cards/overrides/token-triumph.ts",

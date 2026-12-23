@@ -157,6 +157,14 @@ export type Condition =
   | { kind: 'hasCounters'; selector: Selector; counter: string; cmp: '>=' | '<='; n: number }
   | { kind: 'enteredThisTurn' }
   | { kind: 'createdTokenThisTurn' }
+  /** "If you put a counter on a creature this turn" (Lasting Tarfire): any counter, any creature. */
+  | { kind: 'putCounterOnCreatureThisTurn' }
+  /**
+   * "Whenever another nontoken creature you control enters, if it wasn't cast" (Preston, the
+   * Vanisher): the permanent that entered was not a spell anyone cast (CR 601.2), read from its
+   * cast record or, once it has left, its last-known facts.
+   */
+  | { kind: 'triggerObjectWasNotCast' }
   /** "if there are four or more creature cards exiled with this artifact" (Negative Zone Portal). */
   | { kind: 'exiledWithSourceAtLeast'; cardType: string; n: number }
   | { kind: 'hadToAttackThisCombat' }
@@ -400,6 +408,8 @@ export function isChoiceCondition(condition: Condition): boolean {
     case 'castDuringYourMainPhase':
     case 'hasCounters':
     case 'enteredThisTurn':
+    case 'putCounterOnCreatureThisTurn':
+    case 'triggerObjectWasNotCast':
     case 'createdTokenThisTurn':
     case 'exiledWithSourceAtLeast':
     case 'hadToAttackThisCombat':
@@ -753,6 +763,13 @@ export function evaluateCondition(
       });
       return facts !== undefined && selectMatches(facts.candidate, condition.selector, source);
     }
+    case 'triggerObjectWasNotCast': {
+      const entered = eventObjectState(ctx, {
+        ...source,
+        controllerId: source.controllerId as PlayerId,
+      });
+      return entered !== undefined && entered.castByPlayerId === undefined;
+    }
     case 'evolves': {
       // CR 702.100a/c: compares the entered creature (last known information once it has left)
       // with this creature as it is now; either one not being a creature never evolves.
@@ -843,6 +860,8 @@ export function evaluateCondition(
       const controller = ctx.state.players.find((p) => p.id === source.controllerId);
       return defender !== undefined && controller !== undefined && defender.life > controller.life;
     }
+    case 'putCounterOnCreatureThisTurn':
+      return ctx.state.putCounterOnCreatureThisTurn?.includes(source.controllerId) === true;
     case 'createdTokenThisTurn':
       return ctx.state.createdTokenThisTurn?.[source.controllerId] === true;
     case 'exiledWithSourceAtLeast': {

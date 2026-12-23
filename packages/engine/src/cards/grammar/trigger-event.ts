@@ -37,7 +37,7 @@ import { noteSlotFailure } from './diagnostics';
  * they are the same event seen from two vantage points (see `TriggerSubject`).
  */
 export const OBJECT_TRIGGER_HEAD_RE =
-  /^when(?:ever)? (.+?) (enters from (?:a|your) graveyard|enters or leaves the battlefield|enters(?: the battlefield)?(?: or attacks| or transforms into ~)?|transforms into ~|leaves the battlefield|is put into a graveyard from the battlefield or is put into exile from the battlefield|is put into a graveyard from the battlefield|dies or is put into exile from the battlefield|dies|attacks alone|attacks for the first time each turn|attacks a player|attacks|blocks|becomes tapped|becomes crewed|is turned face up|deals combat damage to a player|deals combat damage to a player or planeswalker|deals combat damage|deals damage to an opponent|deals damage to a player|deals damage|is dealt damage), (.*)$/;
+  /^when(?:ever)? (.+?) (enters from (?:a|your) graveyard|enters or leaves the battlefield|enters(?: the battlefield)?(?: or attacks| or transforms into ~)?|transforms into ~|leaves the battlefield|is put into a graveyard from the battlefield or is put into exile from the battlefield|is put into a graveyard from the battlefield|dies or is put into exile from the battlefield|dies|attacks alone|attacks for the first time each turn|attacks a player|attacks|blocks|becomes tapped|becomes untapped|becomes crewed|is turned face up|deals combat damage to a player|deals combat damage to a player or planeswalker|deals combat damage|deals damage to an opponent|deals damage to a player|deals damage|is dealt damage), (.*)$/;
 
 export const STEP_TRIGGER_HEAD_RE =
   /^at the beginning of (your|each(?: player's)?) (upkeep|end step|combat|first main phase|precombat main phase), (.*)$/;
@@ -645,34 +645,36 @@ function parseTriggerHeadUntraced(firstLine: string, card: OracleCard): ParsedTr
                   ? // City of Brass. `becomesTapped` is queued from every tap path already, including
                     // `payAbilityCosts(..., 'tapForMana')` - so tapping the land for mana fires it.
                     ['becomesTapped']
-                  : event === 'is turned face up'
-                    ? // Morph, megamorph, disguise and manifest (CR 708.8); queued by `turnFaceUp`.
-                      ['turnedFaceUp']
-                    : event === 'becomes crewed'
-                      ? // Ghost Ark. Queued only when a crew ability resolves (CR 702.122e), never
-                        // from another "becomes an artifact creature" effect.
-                        ['becomesCrewed']
-                      : event === 'deals combat damage to a player or planeswalker'
-                        ? // Grateful Apparition: players and planeswalkers, one combined event.
-                          ['dealsCombatDamageToPlayerOrPlaneswalker']
-                        : event === 'deals combat damage'
-                          ? // Umezawa's Jitte: any recipient, one event per combat damage step.
-                            ['dealsCombatDamage']
-                          : event === 'deals damage'
-                            ? // Spirit Link: any damage to any recipient (CR 603.2c).
-                              ['dealsDamage']
-                            : event === 'is dealt damage'
-                              ? // Rite of Passage: one event per permanent dealt damage in a
-                                // damage event, carrying how much (CR 603.2c, 120.3).
-                                ['dealtDamage']
-                              : event === 'deals damage to an opponent'
-                                ? ['dealsDamageToOpponent']
-                                : event === 'deals damage to a player'
-                                  ? ['dealsDamageToPlayer']
-                                  : // "… to a player or battle" (Beamtown Beatstick) stays
-                                    // unsupported until battles can be attacked: the head above
-                                    // does not match it.
-                                    ['dealsCombatDamageToPlayer'];
+                  : event === 'becomes untapped'
+                    ? ['becomesUntapped']
+                    : event === 'is turned face up'
+                      ? // Morph, megamorph, disguise and manifest (CR 708.8); queued by `turnFaceUp`.
+                        ['turnedFaceUp']
+                      : event === 'becomes crewed'
+                        ? // Ghost Ark. Queued only when a crew ability resolves (CR 702.122e), never
+                          // from another "becomes an artifact creature" effect.
+                          ['becomesCrewed']
+                        : event === 'deals combat damage to a player or planeswalker'
+                          ? // Grateful Apparition: players and planeswalkers, one combined event.
+                            ['dealsCombatDamageToPlayerOrPlaneswalker']
+                          : event === 'deals combat damage'
+                            ? // Umezawa's Jitte: any recipient, one event per combat damage step.
+                              ['dealsCombatDamage']
+                            : event === 'deals damage'
+                              ? // Spirit Link: any damage to any recipient (CR 603.2c).
+                                ['dealsDamage']
+                              : event === 'is dealt damage'
+                                ? // Rite of Passage: one event per permanent dealt damage in a
+                                  // damage event, carrying how much (CR 603.2c, 120.3).
+                                  ['dealtDamage']
+                                : event === 'deals damage to an opponent'
+                                  ? ['dealsDamageToOpponent']
+                                  : event === 'deals damage to a player'
+                                    ? ['dealsDamageToPlayer']
+                                    : // "… to a player or battle" (Beamtown Beatstick) stays
+                                      // unsupported until battles can be attacked: the head above
+                                      // does not match it.
+                                      ['dealsCombatDamageToPlayer'];
     body = m[3] as string;
 
     let subject: TriggerSubject;
@@ -768,6 +770,32 @@ function parseMoreTriggerHeads(firstLine: string, card: OracleCard): ParsedTrigg
     if (player === 'enchanted' && !card.subtypes.includes('Aura')) return null;
     return { heads: [{ when, player }], body: step[3] as string, ...none };
   }
+  // "At the beginning of the upkeep of enchanted creature's controller" (Stab Wound).
+  const hostUpkeep = firstLine.match(
+    /^at the beginning of the upkeep of enchanted (?:creature|permanent|land|artifact)'s controller, (.*)$/,
+  );
+  if (hostUpkeep !== null)
+    return card.subtypes.includes('Aura')
+      ? {
+          heads: [{ when: 'upkeep', player: 'enchantedController' }],
+          body: hostUpkeep[1] as string,
+          ...none,
+        }
+      : null;
+  // "Whenever an opponent plays a land" (Burgeoning), CR 305.4: playing, not putting one there.
+  const landPlay = firstLine.match(/^whenever (you|an opponent|a player) plays? a land, (.*)$/);
+  if (landPlay !== null)
+    return {
+      heads: [
+        {
+          when: 'playsLand',
+          player:
+            landPlay[1] === 'you' ? 'you' : landPlay[1] === 'an opponent' ? 'opponent' : 'each',
+        },
+      ],
+      body: landPlay[2] as string,
+      ...none,
+    };
   // "Whenever you attack with three or more creatures" / "with one or more Rats": the attackers
   // you declared that match, counted as they are declared (CR 508.1, 603.2c).
   const attackWith = firstLine.match(/^whenever you attack with (\w+) or more ([^,]+), (.*)$/);
@@ -786,6 +814,30 @@ function parseMoreTriggerHeads(firstLine: string, card: OracleCard): ParsedTrigg
         },
       ],
       body: attackWith[3] as string,
+      ...none,
+    };
+  }
+  // "Whenever two or more creatures you control attack a player" (Horn of the Mark): once for each
+  // player attacked by that many of your creatures; planeswalkers and battles don't count.
+  const attackPlayer = firstLine.match(
+    /^whenever (\w+) or more (.+?) you control attack a player, (.*)$/,
+  );
+  if (attackPlayer !== null) {
+    const minAttackers = parseAmount(attackPlayer[1] as string);
+    const attackerFilter = parseSubject(attackPlayer[2] as string, card);
+    if (minAttackers === null || minAttackers < 1 || attackerFilter === null) return null;
+    return {
+      heads: [
+        {
+          when: 'attackDeclared',
+          attacker: 'you',
+          attacking: { who: 'opponent', planeswalkers: false },
+          perDefender: true,
+          minAttackers,
+          ...(attackPlayer[2] === 'creatures' ? {} : { attackerFilter }),
+        },
+      ],
+      body: attackPlayer[3] as string,
       ...none,
     };
   }

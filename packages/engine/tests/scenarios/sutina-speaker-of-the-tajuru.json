@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "card": "Sutina, Speaker of the Tajuru",
+  "supportCards": [
+    {
+      "name": "Scenario Elf",
+      "typeLine": "Creature — Elf",
+      "manaCost": "{G}",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "sutina-returns-a-land",
+      "title": "Sutina, Speaker of the Tajuru: return a land, then put a counter on a creature",
+      "clauses": [2],
+      "instructions": [
+        "Attack P2 with Sutina. Return Forest to your hand, then put the counter on Scenario Elf."
+      ],
+      "expectedOutcome": "Forest is in P1's hand and Scenario Elf is 2/2.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Sutina, Speaker of the Tajuru", "Forest", "Scenario Elf"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "__no_attack__"]
+        },
+        {
+          "player": "P1",
+          "choose": "Yes"
+        },
+        {
+          "player": "P1",
+          "choose": "Targets for Sutina, Speaker of the Tajuru",
+          "targets": ["Scenario Elf"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Forest"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Elf",
+            "power": 2,
+            "toughness": 2,
+            "player": "P1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sutina-declines",
+      "title": "Sutina, Speaker of the Tajuru: keep the land and nothing gets a counter",
+      "clauses": [2],
+      "instructions": ["Attack P2 with Sutina. Don't return a land."],
+      "expectedOutcome": "Forest stays on the battlefield and Scenario Elf is 1/1.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Sutina, Speaker of the Tajuru", "Forest", "Scenario Elf"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "__no_attack__"]
+        },
+        {
+          "player": "P1",
+          "choose": "No"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Forest"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Elf",
+            "power": 1,
+            "toughness": 1,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

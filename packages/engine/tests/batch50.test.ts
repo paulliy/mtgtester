@@ -74,6 +74,7 @@ const SUPPORT = [
     '1',
     'Each other creature you control enters with an additional +1/+1 counter on it.',
   ),
+  creature('Scenario Hydra', 'Hydra', '1', 'This creature enters with three +1/+1 counters on it.'),
   creature(
     'Scenario Herald',
     'Human',
@@ -89,8 +90,8 @@ const P1 = (choose: string, targets?: string[]) => ({
 });
 const lands = (name: string, count: number) => Array.from({ length: count }, () => name);
 
-/** Play one inline scenario; returns its failures (empty when every expectation held). */
-function play(card: string, scenario: Record<string, unknown>): string[] {
+/** Play one inline scenario. */
+function runInline(card: string, scenario: Record<string, unknown>) {
   const names = JSON.stringify(scenario);
   const parsed = parseCardScenarioFile(
     {
@@ -111,7 +112,13 @@ function play(card: string, scenario: Record<string, unknown>): string[] {
     'batch50.test.ts',
   );
   const entry = parsed.scenarios[0]!;
-  return scenarioFailures(runScenario(parsed, entry), entry);
+  return { run: runScenario(parsed, entry), entry };
+}
+
+/** Play one inline scenario; returns its failures (empty when every expectation held). */
+function play(card: string, scenario: Record<string, unknown>): string[] {
+  const { run, entry } = runInline(card, scenario);
+  return scenarioFailures(run, entry);
 }
 
 describe('batch 50', () => {
@@ -844,5 +851,33 @@ describe('batch 50', () => {
         expect: [{ stats: { card: 'Scenario Bear', power: 3, toughness: 3, player: 'P1' } }],
       }),
     ).toEqual([]);
+  });
+
+  it('multiversal-incursion-counter-order — Multiversal Incursion: each copy orders its entering-counter replacements', () => {
+    // The original is tapped; Doubling Season makes two untapped copies. Three counters doubled plus 1 is 7, and three
+    // plus 1 doubled is 8 (CR 616.1).
+    const copies = (first: string) => {
+      const { run } = runInline('Multiversal Incursion', {
+        seats: {
+          P1: {
+            hand: ['Multiversal Incursion'],
+            battlefield: [
+              ...lands('Island', 9),
+              { card: 'Scenario Hydra', tapped: true },
+              'Doubling Season',
+              'Hardened Scales',
+            ],
+          },
+        },
+        script: [P1('/^Cast Multiversal Incursion/'), P1(first), P1(first)],
+        expect: [{ zone: { player: 'P1', zone: 'battlefield', has: ['Scenario Hydra'] } }],
+      });
+      return run.engine
+        .getState()
+        .battlefield.filter((perm) => perm.name === 'Scenario Hydra' && !perm.tapped)
+        .map((perm) => perm.counters['+1/+1']);
+    };
+    expect(copies('/^Doubling Season/')).toEqual([7, 7]);
+    expect(copies('/^Hardened Scales/')).toEqual([8, 8]);
   });
 });
