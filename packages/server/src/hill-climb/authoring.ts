@@ -137,6 +137,20 @@ export function poolCards(stride = 1): OracleCard[] {
     .filter((card) => interpretCard(card).modeled);
 }
 
+/**
+ * `map`, handing the event loop a turn after each item. The probe runs for about a minute: without
+ * the turns a Vitest worker cannot answer its runner within 60 seconds, and the whole run fails
+ * although every test passed.
+ */
+async function mapYielding<T, R>(items: readonly T[], measure: (item: T) => R): Promise<R[]> {
+  const results: R[] = [];
+  for (const item of items) {
+    results.push(measure(item));
+    await new Promise<void>((resolve) => setImmediate(resolve));
+  }
+  return results;
+}
+
 export interface ReferenceCard {
   authoring: CardAuthoring;
   /** Mutants the committed scenario file kills, and how many of them the scaffold kills too. */
@@ -155,6 +169,7 @@ export async function measureReference(): Promise<ReferenceCard[]> {
   const names = readdirSync(SCENARIO_DIR)
     .filter((name) => name.endsWith('.json'))
     .sort();
+<<<<<<< HEAD
   const measured: ReferenceCard[] = [];
   for (const name of names) {
     const file = loadScenarioFile(new URL(`../../../../${SCENARIO_DIR}/${name}`, import.meta.url));
@@ -171,6 +186,27 @@ export async function measureReference(): Promise<ReferenceCard[]> {
     });
   }
   return measured;
+=======
+  return (
+    await mapYielding(names, (name) => {
+      const file = loadScenarioFile(
+        new URL(`../../../../${SCENARIO_DIR}/${name}`, import.meta.url),
+      );
+      if (!pinStore.has(file.card)) return [];
+      const card = pinStore.get(file.card);
+      const definition = interpretCard(card);
+      const authoring = measureCard(card, resolveScenarioCard);
+      const committed = new Set(mutantKills(definition, file, resolveScenarioCard));
+      return [
+        {
+          authoring,
+          committedKilled: committed.size,
+          reproduced: authoring.killedIndexes.filter((index) => committed.has(index)).length,
+        },
+      ];
+    })
+  ).flat();
+>>>>>>> origin/main
 }
 
 const exact = (value: number, unit: string, better: Metric['better']): Metric => ({
@@ -191,12 +227,16 @@ export async function authoringProbe(poolStride: number, log: (line: string) => 
   const resolve = poolResolver(
     JSON.parse(readFileSync(PINNED_ORACLE_PATH, 'utf8')) as PinnedCard[],
   );
+<<<<<<< HEAD
   const measured: ReturnType<typeof measureCard>[] = [];
   for (const card of pool) {
     await breathe();
     measured.push(measureCard(card, resolve));
   }
   const poolSummary = summarize(measured);
+=======
+  const poolSummary = summarize(await mapYielding(pool, (card) => measureCard(card, resolve)));
+>>>>>>> origin/main
   log(
     `  authoring pool: ${poolSummary.cards} cards, ${poolSummary.killed}/${poolSummary.mutants} mutants killed by scaffolds`,
   );
