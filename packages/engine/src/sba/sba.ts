@@ -20,7 +20,8 @@ import {
   legalAbilityModeSelections,
   slotIsActive,
 } from '../actions/ability-modes';
-import { computeTargetOptions, withinTotalManaValue } from '../actions/legal';
+import { computeTargetOptions, withinGroupLimits } from '../actions/legal';
+import { completingGroup } from '../targets/legality';
 import type { Ability, Effect } from '../cards/ability';
 import type { GameGen } from '../decisions';
 import { optionAt } from '../decisions';
@@ -1025,7 +1026,7 @@ function* pushTriggerOnStack(ctx: GameContext, trigger: PendingTrigger): GameGen
 
     const picked: ObjectId[] = [];
     for (let k = 0; k < effectiveMax; k++) {
-      const candidates = withinTotalManaValue(
+      const within = withinGroupLimits(
         ctx,
         spec,
         picked,
@@ -1041,6 +1042,7 @@ function* pushTriggerOnStack(ctx: GameContext, trigger: PendingTrigger): GameGen
           trigger.sourceFacts,
         ).filter((id) => !alreadyChosen.has(id) && !picked.includes(id)),
       );
+      const candidates = completingGroup(ctx, spec, picked, within);
       if (candidates.length === 0) break;
       const canStop = picked.length >= count.min;
       const outcome = yield {

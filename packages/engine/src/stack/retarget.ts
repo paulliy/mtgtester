@@ -5,7 +5,7 @@ import { emit } from '../log/log';
 import { findPermanent, spellDefinitionOf, stackSourceTraits } from '../state/queries';
 import { targetingSourceFields } from '../targets/context';
 import type { EngineStackObject, GameContext } from '../state/types';
-import { targetDomainCandidates, targetIsLegal, withinTotalManaValue } from '../targets/legality';
+import { targetDomainCandidates, targetIsLegal, withinGroupLimits } from '../targets/legality';
 import { chooseNewTargets } from './replicate-targets';
 import { spellTargetOccurrences } from './target-occurrences';
 
@@ -107,7 +107,7 @@ export function* changeSingleStackTarget(
       : { eventPlayerId: entry.triggerScope.eventPlayerId }),
     ...(entry.sourceFacts === undefined ? {} : { sourceFacts: entry.sourceFacts }),
   };
-  const choices = withinTotalManaValue(
+  const choices = withinGroupLimits(
     ctx,
     targetSpec,
     [],

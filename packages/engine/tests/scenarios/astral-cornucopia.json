@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "card": "Astral Cornucopia",
+  "supportCards": [
+    {
+      "name": "Scenario Tide",
+      "typeLine": "Sorcery",
+      "manaCost": "{U}{U}",
+      "oracleText": "You gain 5 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "astral-cornucopia-two-counters",
+      "title": "Astral Cornucopia: two counters make two mana of one color",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Astral Cornucopia with X = 2.",
+        "Play a Forest, then cast Scenario Tide with {U}{U} from the Cornucopia."
+      ],
+      "expectedOutcome": "P1 has 45 life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Forest", "Forest", "Forest", "Forest", "Forest", "Forest"],
+          "hand": ["Astral Cornucopia", "Forest", "Scenario Tide"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Astral Cornucopia.*with X=2/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Play Forest/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Tide/"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Astral Cornucopia",
+            "counter": "charge",
+            "equals": 2
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 45
+          }
+        }
+      ]
+    },
+    {
+      "id": "astral-cornucopia-no-counters",
+      "title": "Astral Cornucopia: X = 0 makes nothing",
+      "clauses": [1, 2],
+      "instructions": ["Cast Astral Cornucopia with X = 0."],
+      "expectedOutcome": "Astral Cornucopia has no counters, so Scenario Tide stays in hand.",
+      "seats": {
+        "P1": {
+          "hand": ["Astral Cornucopia", "Scenario Tide"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Astral Cornucopia/"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Astral Cornucopia",
+            "counter": "charge",
+            "equals": 0
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Tide"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -34,6 +34,7 @@ import type {
   KeywordAbility,
   TargetKind,
   TargetSpec,
+  TemporaryStay,
   TokenSpec,
   TriggerHead,
   TriggerSpec,
@@ -762,17 +763,22 @@ export function parseCreateTokenSentence(
   // 608.2h, 707.2).
   {
     const self = s.match(
-      /^create a (tapped )?token that's a copy of (?:~|this (?:creature|equipment|artifact|enchantment|permanent))$/,
+      /^create a (tapped )?token that's a copy of (?:~|this (?:creature|equipment|artifact|enchantment|permanent))(?:, except (.+))?$/,
     );
-    if (self !== null)
+    if (self !== null) {
+      // "… a copy of this creature, except it has haste" (Splinter Twin).
+      const except = self[2] === undefined ? {} : parseTokenCopyExceptions(self[2], card);
+      if (except === null) return null;
       return [
         {
           op: 'createTokenCopyOf',
           ref: 'source',
           count: constant(1),
           ...(self[1] === undefined ? {} : { tapped: true as const }),
+          ...except,
         },
       ];
+    }
   }
   {
     const copy = parseTokenCopyWithExceptions(s, card, (subject) => {
@@ -2208,6 +2214,61 @@ export function parseReanimateHasteExileAtEndStepBlock(
 }
 
 /**
+ * An ability that puts one creature onto the battlefield for a while: "Return target creature card
+ * from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end
+ * step. If it would leave the battlefield, exile it instead of putting it anywhere else" (Whip of
+ * Erebos), "You may put a creature card from your hand onto the battlefield. That creature gains
+ * haste. Sacrifice the creature at the beginning of the next end step" (Sneak Attack). Read whole:
+ * "it" in every later sentence is the permanent the first one put there.
+ */
+export function parseTemporaryStayBlock(
+  body: string,
+  alloc: SlotAllocator,
+  card: OracleCard,
+): Effect[] | null {
+  const [first, ...rest] = splitSentences(body.toLowerCase()).map((part) =>
+    part.trim().replace(/\.$/, ''),
+  );
+  if (first === undefined || rest.length === 0) return null;
+  if (!/^(?:return|(?:you may )?put) .+ (?:to|onto) the battlefield$/.test(first)) return null;
+  const it = '(?:it|(?:the|that) creature)';
+  const patterns: [RegExp, (m: RegExpMatchArray) => TemporaryStay][] = [
+    [
+      new RegExp(`^${it} gains haste( until end of turn)?$`),
+      (m) => ({ haste: m[1] === undefined ? 'permanent' : 'untilEndOfTurn' }),
+    ],
+    [
+      new RegExp(`^(exile|sacrifice) ${it} at the beginning of the next end step$`),
+      (m) => ({ atNextEndStep: m[1] as 'exile' | 'sacrifice' }),
+    ],
+    [
+      new RegExp(`^at the beginning of the next end step, (exile|sacrifice) ${it}$`),
+      (m) => ({ atNextEndStep: m[1] as 'exile' | 'sacrifice' }),
+    ],
+    [
+      new RegExp(
+        `^if ${it} would leave the battlefield, exile it instead of putting it anywhere else$`,
+      ),
+      () => ({ exileIfLeaves: true }),
+    ],
+  ];
+  const stay: TemporaryStay = {};
+  for (const sentence of rest) {
+    const read = patterns.flatMap(([pattern, value]) => {
+      const m = sentence.match(pattern);
+      return m === null ? [] : [value(m)];
+    })[0];
+    if (read === undefined || Object.keys(read).some((key) => key in stay)) return null;
+    Object.assign(stay, read);
+  }
+  const effects = parseEffectSentence(first, alloc, card, {});
+  const only = effects?.length === 1 ? effects[0] : undefined;
+  if (only?.op === 'graveyardToBattlefield') return [{ ...only, stay }];
+  if (only?.op === 'handToBattlefield' && only.count === 'one') return [{ ...only, stay }];
+  return null;
+}
+
+/**
  * "Put it into its owner's library third from the top" (God-Eternal Rhonas), on a trigger for the
  * source itself dying or being exiled: "it" is the card the source became (CR 400.7e).
  */
@@ -2672,8 +2733,15 @@ function parseEffectSentenceUntraced(
   {
     const copy = parseTokenCopyWithExceptions(s, card, (subject) => {
       if (!subject.includes('target ')) return null;
+      // "a copy of target creature card in your graveyard" (Feldon of the Third Path).
+      const inGraveyard = subject.match(/^target (.+ card) in (your|a) graveyard$/);
+      if (inGraveyard !== null) {
+        const filter = parseCardFilterPhrase(inGraveyard[1] as string, card);
+        return filter === null
+          ? null
+          : alloc('cardInGraveyard', filter, undefined, inGraveyard[2] === 'a' ? 'any' : undefined);
+      }
       const clause = parseTargetClause(subject.replace(/^(another )?target /, '$1'));
-      // A permanent only: a card in a graveyard (Feldon of the Third Path) is not one.
       if (clause === null || !TOKEN_COPY_TARGET_KINDS.has(clause.kind)) return null;
       return alloc(clause.kind, clause.filter, clause.controller);
     });
@@ -3033,8 +3101,10 @@ function parseEffectSentenceUntraced(
       ];
   }
   if (s === 'it gains haste until end of turn') {
-    // Right after "create a … token", "it" is the token, which no op here can name.
+    // Right after "create a … token", "it" is the token, which no op here can name. In an ability
+    // that didn't trigger on a cast, "it" is something the ability moved, never a spell.
     if (opts.afterToken === true) return null;
+    if (opts.triggerObject !== true && opts.castSpellTrigger !== true) return null;
     return opts.triggerObject === true
       ? [{ op: 'grantKeywordUntilEot', target: 'triggerObject', keyword: 'haste' }]
       : [{ op: 'grantHasteToResolvingSpell' }];
@@ -4019,6 +4089,45 @@ function parseEffectSentenceUntraced(
   }
   if (s === "creatures can't be blocked this turn") {
     return [{ op: 'creaturesCantBeBlockedThisTurn' }];
+  }
+  if (s === "creatures you control can't be blocked this turn") {
+    return [{ op: 'creaturesCantBeBlockedThisTurn', who: 'you' }];
+  }
+  // "Two target creatures you control that share a creature type can't be blocked this turn" (Secret
+  // Tunnel), "Up to one target creature you control can't be blocked this turn" (Kaito).
+  {
+    const m = s.match(
+      /^(up to )?(\w+) target (creatures? you control)( that share a creature type)? can't be blocked this turn$/,
+    );
+    const count = m === null ? null : parseAmount(m[2] as string);
+    if (m !== null && count !== null && count > 0 && opts.allocCount !== undefined)
+      return [
+        {
+          op: 'cantBeBlockedEachChosen',
+          targetSlot: opts.allocCount(
+            'creature',
+            { min: m[1] === undefined ? count : 0, max: count },
+            'you',
+            undefined,
+            m[4] === undefined ? {} : { shareCreatureType: true },
+          ),
+        },
+      ];
+  }
+  // "Target creature with power 2 or less gains haste until end of turn and can't be blocked this
+  // turn" (Break Through the Line): both for the one target.
+  {
+    const m = s.match(
+      /^target (.+?) gains ([a-z ]+?) until end of turn and can't be blocked this turn$/,
+    );
+    const clause = m === null ? null : parseTargetClause(m[1] as string);
+    if (m !== null && clause?.kind === 'creature' && KEYWORD_SET.has(m[2] as string)) {
+      const target = alloc(clause.kind, clause.filter, clause.controller);
+      return [
+        { op: 'grantKeywordUntilEot', target, keyword: m[2] as KeywordAbility },
+        { op: 'cantBeBlockedUntilEot', target },
+      ];
+    }
   }
   // "~ and up to one other target creature you control can't be blocked this turn" (Lockjaw).
   {
@@ -6550,6 +6659,7 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
         parseCountersThenTheyGainBlock(body, card) ??
         parseExileReturnAtNextEndStepBlock(body, alloc) ??
         parseReanimateHasteExileAtEndStepBlock(body, alloc) ??
+        parseTemporaryStayBlock(body, alloc, card) ??
         parseExileWithTimeCountersBlock(body, alloc) ??
         parseRummageBlock(body))
       : []);

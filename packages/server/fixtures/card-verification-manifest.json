@@ -35822,6 +35822,450 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "f5092c14-eec4-472c-999c-ba96c36b2fbb": {
+      "name": "Kess, Dissident Mage",
+      "oracleSha256": "e2fbd6bc8eab386ab0236fefe137ff803e1de9d6842313900cc7a590bebcdf35",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: flying"],
+          "engineTestIds": [
+            "cards/kess-dissident-mage.test.ts::kess-dissident-mage-casts-and-exiles"
+          ],
+          "viewerScenarioIds": ["kess-dissident-mage-casts-and-exiles"]
+        },
+        {
+          "oracleText": "Once during each of your turns, you may cast an instant or sorcery spell from your graveyard. If a spell cast this way would be put into your graveyard, exile it instead.",
+          "implementation": [
+            "interpreter: a once-a-turn permission on your turn to cast an instant or sorcery from your graveyard, exiling it afterwards (CR 601.3e, 614.1a)"
+          ],
+          "engineTestIds": [
+            "cards/kess-dissident-mage.test.ts::kess-dissident-mage-casts-and-exiles",
+            "cards/kess-dissident-mage.test.ts::kess-dissident-mage-hand-spell-not-exiled",
+            "static-lines-batch14.test.ts::Kess, Dissident Mage: one spell a turn, exiled afterwards",
+            "static-lines-batch14.test.ts::Kess, Dissident Mage: a Kess that left and came back gives a new use (CR 400.7)"
+          ],
+          "viewerScenarioIds": [
+            "kess-dissident-mage-casts-and-exiles",
+            "kess-dissident-mage-hand-spell-not-exiled"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "180ba940-2b11-4953-b7ce-74847e1aebfd": {
+      "name": "Assemble the Players",
+      "oracleSha256": "d09812655cf5b8d85fe7d7f84e3b977b065fca8d6445c077073b6433c55435f6",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "You may look at the top card of your library any time.",
+          "implementation": ["interpreter: you may look at the top card of your library"],
+          "engineTestIds": [
+            "cards/assemble-the-players.test.ts::assemble-the-players-small-creature"
+          ],
+          "viewerScenarioIds": ["assemble-the-players-small-creature"]
+        },
+        {
+          "oracleText": "Once each turn, you may cast a creature spell with power 2 or less from the top of your library.",
+          "implementation": [
+            "interpreter: a once-a-turn permission to cast a creature spell with power 2 or less from the top of your library"
+          ],
+          "engineTestIds": [
+            "cards/assemble-the-players.test.ts::assemble-the-players-small-creature",
+            "cards/assemble-the-players.test.ts::assemble-the-players-power-four",
+            "static-lines-batch14.test.ts::Assemble the Players: small creatures only, once each turn"
+          ],
+          "viewerScenarioIds": [
+            "assemble-the-players-small-creature",
+            "assemble-the-players-power-four"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "aece819e-3678-48bc-9677-d06ebfa58b4e": {
+      "name": "Verge Rangers",
+      "oracleSha256": "eec693f82499da526a3f7e8d84d0e9ec392ed45ff5e3e738b204d568ad7a2fc2",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "First strike",
+          "implementation": ["interpreter: first strike"],
+          "engineTestIds": ["cards/verge-rangers.test.ts::verge-rangers-behind-on-lands"],
+          "viewerScenarioIds": ["verge-rangers-behind-on-lands"]
+        },
+        {
+          "oracleText": "You may look at the top card of your library any time.",
+          "implementation": ["interpreter: you may look at the top card of your library"],
+          "engineTestIds": ["cards/verge-rangers.test.ts::verge-rangers-behind-on-lands"],
+          "viewerScenarioIds": ["verge-rangers-behind-on-lands"]
+        },
+        {
+          "oracleText": "As long as an opponent controls more lands than you, you may play lands from the top of your library. (You can play a land this way only if you have an available land play remaining.)",
+          "implementation": [
+            "interpreter: a permission to play lands from the top of your library while an opponent controls more lands than you"
+          ],
+          "engineTestIds": [
+            "cards/verge-rangers.test.ts::verge-rangers-behind-on-lands",
+            "cards/verge-rangers.test.ts::verge-rangers-even-on-lands",
+            "static-lines-batch14.test.ts::Verge Rangers and Augur of Autumn: only while the condition holds"
+          ],
+          "viewerScenarioIds": ["verge-rangers-behind-on-lands", "verge-rangers-even-on-lands"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "24697554-02fa-48ba-b51d-6bba3f85c293": {
+      "name": "Errant and Giada",
+      "oracleSha256": "7aa15e2810e4434d02438b30ccc12bbaffd747ec4bc9f42849eaa28b7f9b52a4",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flash",
+          "implementation": ["interpreter: flash"],
+          "engineTestIds": ["cards/errant-and-giada.test.ts::errant-and-giada-flash-in"],
+          "viewerScenarioIds": ["errant-and-giada-flash-in"]
+        },
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: flying"],
+          "engineTestIds": ["cards/errant-and-giada.test.ts::errant-and-giada-casts-a-flyer"],
+          "viewerScenarioIds": ["errant-and-giada-casts-a-flyer"]
+        },
+        {
+          "oracleText": "You may look at the top card of your library any time.",
+          "implementation": ["interpreter: you may look at the top card of your library"],
+          "engineTestIds": ["cards/errant-and-giada.test.ts::errant-and-giada-casts-a-flyer"],
+          "viewerScenarioIds": ["errant-and-giada-casts-a-flyer"]
+        },
+        {
+          "oracleText": "You may cast spells with flash or flying from the top of your library.",
+          "implementation": [
+            "interpreter: a permission to cast spells with flash or flying from the top of your library"
+          ],
+          "engineTestIds": [
+            "cards/errant-and-giada.test.ts::errant-and-giada-casts-a-flyer",
+            "cards/errant-and-giada.test.ts::errant-and-giada-flash-in",
+            "static-lines-batch14.test.ts::Errant and Giada: flash or flying, nothing else"
+          ],
+          "viewerScenarioIds": ["errant-and-giada-casts-a-flyer", "errant-and-giada-flash-in"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "53987a39-c18c-4c13-b1ea-fd1b2a369f9e": {
+      "name": "Whip of Erebos",
+      "oracleSha256": "ec4157e921b5a02a34ebbb8c2b5662f44b8e2b8fc86b7d6bf93f8b31b1ebdc5d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Creatures you control have lifelink.",
+          "implementation": ["interpreter: your creatures have lifelink"],
+          "engineTestIds": [
+            "cards/whip-of-erebos.test.ts::whip-of-erebos-hasty-lifelinker",
+            "cards/whip-of-erebos.test.ts::whip-of-erebos-cast"
+          ],
+          "viewerScenarioIds": ["whip-of-erebos-hasty-lifelinker", "whip-of-erebos-cast"]
+        },
+        {
+          "oracleText": "{2}{B}{B}, {T}: Return target creature card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step. If it would leave the battlefield, exile it instead of putting it anywhere else. Activate only as a sorcery.",
+          "implementation": [
+            "interpreter: reanimation with haste, an exile at the next end step and an exile-instead replacement (CR 603.7, 614.1a)"
+          ],
+          "engineTestIds": [
+            "cards/whip-of-erebos.test.ts::whip-of-erebos-hasty-lifelinker",
+            "cards/whip-of-erebos.test.ts::whip-of-erebos-destroyed-is-exiled",
+            "static-lines-batch14.test.ts::Whip of Erebos: exiled at the end step",
+            "static-lines-batch14.test.ts::Whip of Erebos: exiled instead of dying, and only that object"
+          ],
+          "viewerScenarioIds": [
+            "whip-of-erebos-hasty-lifelinker",
+            "whip-of-erebos-destroyed-is-exiled"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "e7aee670-e6ac-4b3a-b3d1-7b7013db8f3d": {
+      "name": "Sneak Attack",
+      "oracleSha256": "c3c8440f0000f201da0f9517c5e3add8d273c74b17359c6bc27de9a0384a3732",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{R}: You may put a creature card from your hand onto the battlefield. That creature gains haste. Sacrifice the creature at the beginning of the next end step.",
+          "implementation": [
+            "interpreter: puts a creature card from your hand onto the battlefield with haste and sacrifices it at the next end step (CR 603.7)"
+          ],
+          "engineTestIds": [
+            "cards/sneak-attack.test.ts::sneak-attack-hits-and-leaves",
+            "cards/sneak-attack.test.ts::sneak-attack-declined",
+            "static-lines-batch14.test.ts::Sneak Attack: hasty now, sacrificed at the end step",
+            "static-lines-batch14.test.ts::Sneak Attack: an ability used in the end step waits for the next one"
+          ],
+          "viewerScenarioIds": ["sneak-attack-hits-and-leaves", "sneak-attack-declined"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "be094704-5232-4b10-beeb-aa9bbfae063d": {
+      "name": "Feldon of the Third Path",
+      "oracleSha256": "cce9c1e7b7e5d6a33495017a393a04f50875ae8b6557d324e36fec896c171883",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{2}{R}, {T}: Create a token that's a copy of target creature card in your graveyard, except it's an artifact in addition to its other types. It gains haste. Sacrifice it at the beginning of the next end step.",
+          "implementation": [
+            "interpreter: a token copy of a creature card in your graveyard, an artifact too, with haste, sacrificed at the next end step (CR 707.2)"
+          ],
+          "engineTestIds": [
+            "cards/feldon-of-the-third-path.test.ts::feldon-of-the-third-path-copies-the-dead",
+            "cards/feldon-of-the-third-path.test.ts::feldon-of-the-third-path-token-leaves",
+            "static-lines-batch14.test.ts::Feldon of the Third Path: an artifact token copy that leaves the card behind"
+          ],
+          "viewerScenarioIds": [
+            "feldon-of-the-third-path-copies-the-dead",
+            "feldon-of-the-third-path-token-leaves"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "2df3187b-4b91-4de9-9b26-d48a30700cec": {
+      "name": "Splinter Twin",
+      "oracleSha256": "00f07d59d200e47b68c5b8317899cc548810afa3c40faab98550c8ca1a09b85a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Enchant creature",
+          "implementation": ["interpreter: an Aura that enchants a creature"],
+          "engineTestIds": ["cards/splinter-twin.test.ts::splinter-twin-attacks-with-the-copy"],
+          "viewerScenarioIds": ["splinter-twin-attacks-with-the-copy"]
+        },
+        {
+          "oracleText": "Enchanted creature has \"{T}: Create a token that's a copy of this creature, except it has haste. Exile that token at the beginning of the next end step.\"",
+          "implementation": [
+            "interpreter: gives the enchanted creature an ability that makes a hasty token copy of itself, exiled at the next end step (CR 707.2)"
+          ],
+          "engineTestIds": [
+            "cards/splinter-twin.test.ts::splinter-twin-attacks-with-the-copy",
+            "cards/splinter-twin.test.ts::splinter-twin-copy-is-exiled",
+            "static-lines-batch14.test.ts::Splinter Twin: a hasty copy of the enchanted creature, exiled at the end step"
+          ],
+          "viewerScenarioIds": [
+            "splinter-twin-attacks-with-the-copy",
+            "splinter-twin-copy-is-exiled"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "1bc42024-52da-4d93-8b47-544f0a4a72a1": {
+      "name": "Astral Cornucopia",
+      "oracleSha256": "c54be06a134489240fbc57564b55b6e8a5ea7c88be8aa5eb2e13e77481a3d32c",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This artifact enters with X charge counters on it.",
+          "implementation": ["interpreter: enters with X charge counters"],
+          "engineTestIds": [
+            "cards/astral-cornucopia.test.ts::astral-cornucopia-two-counters",
+            "cards/astral-cornucopia.test.ts::astral-cornucopia-no-counters"
+          ],
+          "viewerScenarioIds": ["astral-cornucopia-two-counters", "astral-cornucopia-no-counters"]
+        },
+        {
+          "oracleText": "{T}: Choose a color. Add one mana of that color for each charge counter on this artifact.",
+          "implementation": [
+            "interpreter: mana of one chosen color for each charge counter (CR 106.1b)"
+          ],
+          "engineTestIds": [
+            "cards/astral-cornucopia.test.ts::astral-cornucopia-two-counters",
+            "cards/astral-cornucopia.test.ts::astral-cornucopia-no-counters",
+            "static-lines-batch14.test.ts::Astral Cornucopia: one color, one mana for each counter"
+          ],
+          "viewerScenarioIds": ["astral-cornucopia-two-counters", "astral-cornucopia-no-counters"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "11323af4-b8b8-4ca9-932f-377c7fd77dea": {
+      "name": "The Eternity Elevator",
+      "oracleSha256": "d91b00a8f8b0715a01edd5b28a96fc2ae409f5e72ec984b69edfbfd97ccbb47a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {C}{C}{C}.",
+          "implementation": ["interpreter: three colorless mana"],
+          "engineTestIds": ["cards/the-eternity-elevator.test.ts::the-eternity-elevator-stations"],
+          "viewerScenarioIds": ["the-eternity-elevator-stations"]
+        },
+        {
+          "oracleText": "Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery.)",
+          "implementation": ["interpreter: station (CR 702.184a)"],
+          "engineTestIds": ["cards/the-eternity-elevator.test.ts::the-eternity-elevator-stations"],
+          "viewerScenarioIds": ["the-eternity-elevator-stations"]
+        },
+        {
+          "oracleText": "20+ | {T}: Add X mana of any one color, where X is the number of charge counters on The Eternity Elevator.",
+          "implementation": [
+            "interpreter: a mana ability it has only with twenty or more charge counters (CR 721.2a), counting them"
+          ],
+          "engineTestIds": [
+            "cards/the-eternity-elevator.test.ts::the-eternity-elevator-twenty-counters",
+            "static-lines-batch14.test.ts::The Eternity Elevator: the second mana ability needs twenty counters"
+          ],
+          "viewerScenarioIds": ["the-eternity-elevator-twenty-counters"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "50d6cadc-07e4-479e-90f4-e3a20f769bab": {
+      "name": "Susur Secundi, Void Altar",
+      "oracleSha256": "3a1c1717a310efc9e4d3e8b4d26cbfb4bd7d90223d427ead624da886ce0bbb7c",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This land enters tapped.",
+          "implementation": ["interpreter: enters tapped"],
+          "engineTestIds": [
+            "cards/susur-secundi-void-altar.test.ts::susur-secundi-void-altar-stations"
+          ],
+          "viewerScenarioIds": ["susur-secundi-void-altar-stations"]
+        },
+        {
+          "oracleText": "{T}: Add {B}.",
+          "implementation": ["interpreter: black mana"],
+          "engineTestIds": [
+            "cards/susur-secundi-void-altar.test.ts::susur-secundi-void-altar-draws"
+          ],
+          "viewerScenarioIds": ["susur-secundi-void-altar-draws"]
+        },
+        {
+          "oracleText": "Station (Tap another creature you control: Put charge counters equal to its power on this Planet. Station only as a sorcery.)",
+          "implementation": ["interpreter: station (CR 702.184a)"],
+          "engineTestIds": [
+            "cards/susur-secundi-void-altar.test.ts::susur-secundi-void-altar-stations"
+          ],
+          "viewerScenarioIds": ["susur-secundi-void-altar-stations"]
+        },
+        {
+          "oracleText": "12+ | {1}{B}, {T}, Pay 2 life, Sacrifice a creature: Draw cards equal to the sacrificed creature's power. Activate only as a sorcery.",
+          "implementation": [
+            "interpreter: an activated ability it has only with twelve or more charge counters (CR 721.2a), drawing for the sacrificed creature"
+          ],
+          "engineTestIds": [
+            "cards/susur-secundi-void-altar.test.ts::susur-secundi-void-altar-draws",
+            "static-lines-batch14.test.ts::Susur Secundi, Void Altar: eleven counters are not twelve"
+          ],
+          "viewerScenarioIds": ["susur-secundi-void-altar-draws"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "632e2979-d88a-482e-9bb8-57b683c5310f": {
+      "name": "Secret Tunnel",
+      "oracleSha256": "ef0a92a0a3affa755c394a58be8f8d8db89a94109f0ba7c16187884f5c14a620",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This land can't be blocked.",
+          "implementation": ["interpreter: can't be blocked"],
+          "engineTestIds": ["cards/secret-tunnel.test.ts::secret-tunnel-play-it"],
+          "viewerScenarioIds": ["secret-tunnel-play-it"]
+        },
+        {
+          "oracleText": "{T}: Add {C}.",
+          "implementation": ["interpreter: colorless mana"],
+          "engineTestIds": ["cards/secret-tunnel.test.ts::secret-tunnel-play-it"],
+          "viewerScenarioIds": ["secret-tunnel-play-it"]
+        },
+        {
+          "oracleText": "{4}, {T}: Two target creatures you control that share a creature type can't be blocked this turn.",
+          "implementation": [
+            "interpreter: two targets that share a creature type can't be blocked this turn (CR 205.3m)"
+          ],
+          "engineTestIds": [
+            "cards/secret-tunnel.test.ts::secret-tunnel-two-bears",
+            "static-lines-batch14.test.ts::Secret Tunnel: the two targets must share a creature type",
+            "static-lines-batch14.test.ts::Secret Tunnel: no pair, no activation"
+          ],
+          "viewerScenarioIds": ["secret-tunnel-two-bears"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "555c571e-ccfc-4a8e-8a40-7b1eab0fbbef": {
+      "name": "Break Through the Line",
+      "oracleSha256": "9cb71d0c87f59c79daa8d867379dca114379f98ae35b2fdc7a0552622ed9fb5b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{R}: Target creature with power 2 or less gains haste until end of turn and can't be blocked this turn.",
+          "implementation": [
+            "interpreter: a creature with power 2 or less gains haste and can't be blocked this turn (CR 509.1b)"
+          ],
+          "engineTestIds": [
+            "cards/break-through-the-line.test.ts::break-through-the-line-attacks-at-once",
+            "cards/break-through-the-line.test.ts::break-through-the-line-without-it",
+            "static-lines-batch14.test.ts::Break Through the Line: power 2 or less when targeted"
+          ],
+          "viewerScenarioIds": [
+            "break-through-the-line-attacks-at-once",
+            "break-through-the-line-without-it"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f6d3f145-00e0-47cd-91d8-0381c19a000d": {
+      "name": "Kaito, Cunning Infiltrator",
+      "oracleSha256": "c51c135ebe5361b7ab6300479e6b83e0d24cf31ee4b0dc991af08161c808662d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever a creature you control deals combat damage to a player, put a loyalty counter on Kaito.",
+          "implementation": [
+            "interpreter: a loyalty counter whenever your creature deals combat damage to a player"
+          ],
+          "engineTestIds": [
+            "cards/kaito-cunning-infiltrator.test.ts::kaito-cunning-infiltrator-unblocked"
+          ],
+          "viewerScenarioIds": ["kaito-cunning-infiltrator-unblocked"]
+        },
+        {
+          "oracleText": "+1: Up to one target creature you control can't be blocked this turn. Draw a card, then discard a card.",
+          "implementation": [
+            "interpreter: up to one creature can't be blocked this turn, then draw and discard"
+          ],
+          "engineTestIds": [
+            "cards/kaito-cunning-infiltrator.test.ts::kaito-cunning-infiltrator-unblocked",
+            "static-lines-batch14.test.ts::Kaito, Cunning Infiltrator: up to one creature, or none"
+          ],
+          "viewerScenarioIds": ["kaito-cunning-infiltrator-unblocked"]
+        },
+        {
+          "oracleText": "−2: Create a 2/1 blue Ninja creature token.",
+          "implementation": ["interpreter: a 2/1 Ninja"],
+          "engineTestIds": [
+            "cards/kaito-cunning-infiltrator.test.ts::kaito-cunning-infiltrator-ninja"
+          ],
+          "viewerScenarioIds": ["kaito-cunning-infiltrator-ninja"]
+        },
+        {
+          "oracleText": "−9: You get an emblem with \"Whenever a player casts a spell, you create a 2/1 blue Ninja creature token.\"",
+          "implementation": [
+            "interpreter: an emblem that makes a Ninja whenever a player casts a spell"
+          ],
+          "engineTestIds": [
+            "cards/kaito-cunning-infiltrator.test.ts::kaito-cunning-infiltrator-emblem"
+          ],
+          "viewerScenarioIds": ["kaito-cunning-infiltrator-emblem"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

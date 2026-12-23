@@ -1199,6 +1199,13 @@
       "reason": "The grammar reads this line now (batch 55)."
     },
     {
+      "name": "Evendo, Waking Haven",
+      "oracleId": "83161d59-2520-4741-9328-e2a4a8b5d5bc",
+      "patchSha256": "e54ec8e89c05f3bf36349f9035401da4d351ad12b75d4cb8c5426ffe4e695cc6",
+      "batch": "chunk-001",
+      "reason": "The interpreter now reads station abilities behind a counter threshold (static lines batch 14)."
+    },
+    {
       "name": "Experimental Synthesizer",
       "oracleId": "11db299a-0918-46a3-b39b-16acc3f4e281",
       "patchSha256": "18011a8574ee8629fd53d9b40fb746cdeeafca5b4fbcde8bfe17dcfb708c331c",
@@ -2046,6 +2053,13 @@
       "reason": "The grammar now reads this line itself (changeCharacteristics and the shared characteristic grammar)."
     },
     {
+      "name": "Kavaron, Memorial World",
+      "oracleId": "4fa826ca-d361-4391-ad0d-989ebcfa4a91",
+      "patchSha256": "a94c6eb040989c93dbdaa18362fe260c37728966c22018ccb4855bf0b3e22ab8",
+      "batch": "chunk-007",
+      "reason": "The interpreter now reads station abilities behind a counter threshold (static lines batch 14)."
+    },
+    {
       "name": "Keep Safe",
       "oracleId": "5602c14d-cc22-47d7-a1b0-6491749f00dd",
       "patchSha256": "0e1ee518434b649ed00ddc72798f7e02c59d0437f3994ab0acf960124234e0fd",
@@ -2779,6 +2793,13 @@
       "patchSha256": "bd02d3d5f82f8573047473493f61d74e802ed0f2f60ad90dc0c0aba769b1f7a7",
       "batch": "chunk-012",
       "reason": "The interpreter now reads 'tap or untap target' (batch 21)"
+    },
+    {
+      "name": "Pym Particles",
+      "oracleId": "636b44dc-f7e4-42d2-abf6-ae49432b6052",
+      "patchSha256": "5cdbe361ae0a01c4670deedcac996709f195d111ac8cbe617eccc62e5aae309e",
+      "batch": "chunk-009",
+      "reason": "The interpreter reads the line itself now"
     },
     {
       "name": "Quick-Draw Katana",
@@ -3857,6 +3878,13 @@
       "patchSha256": "450f81b3ea58b87bf1102853c031b3ace98a93294f8a6ad89fe061d0ab20ee9a",
       "batch": "chunk-001",
       "reason": "The shared grammar reads this line now."
+    },
+    {
+      "name": "Uthros, Titanic Godcore",
+      "oracleId": "df08ac72-010f-42f8-beb3-6d645c638e1e",
+      "patchSha256": "d71fd67e21d4df6e2d0a6f1ebdf7ff0e7cde7cc485c00c57d1129719db535cd0",
+      "batch": "chunk-001",
+      "reason": "The interpreter now reads station abilities behind a counter threshold (static lines batch 14)."
     },
     {
       "name": "Utter Insignificance",

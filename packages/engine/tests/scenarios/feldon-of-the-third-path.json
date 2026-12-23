@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "card": "Feldon of the Third Path",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{4}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "feldon-of-the-third-path-copies-the-dead",
+      "title": "Feldon of the Third Path: a hasty copy of a card in the graveyard",
+      "clauses": [1],
+      "instructions": [
+        "Activate Feldon, targeting Scenario Ogre in your graveyard.",
+        "Attack P2 with the token."
+      ],
+      "expectedOutcome": "P2 has 36 life. The card is still in the graveyard.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Feldon of the Third Path"],
+          "graveyard": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Feldon of the Third Path/",
+          "targets": ["Scenario Ogre"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Ogre",
+            "power": 4,
+            "toughness": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "feldon-of-the-third-path-token-leaves",
+      "title": "Feldon of the Third Path: the token is sacrificed at the end step",
+      "clauses": [1],
+      "instructions": [
+        "Activate Feldon, targeting Scenario Ogre in your graveyard.",
+        "Attack with nothing, then go to the end step."
+      ],
+      "expectedOutcome": "No Scenario Ogre is on the battlefield and P2 still has 40 life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Feldon of the Third Path"],
+          "graveyard": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Feldon of the Third Path/",
+          "targets": ["Scenario Ogre"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "lacks": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

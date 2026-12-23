@@ -77,7 +77,7 @@ export type CountSlotAllocator = (
   controller?: TargetSpec['controller'],
   filter?: Selector,
   /** "For each opponent, … up to one target … that player controls": a `perPlayer` slot. */
-  extra?: Pick<TargetSpec, 'perPlayer' | 'xTargets'>,
+  extra?: Pick<TargetSpec, 'perPlayer' | 'xTargets' | 'shareCreatureType'>,
 ) => number;
 
 /**
@@ -1136,6 +1136,20 @@ function parseSpellFilterUntraced(phrase: string, card: OracleCard): Selector | 
  * "creature spells with flying" (Warden of Evos Isle) reads the spell's printed keywords.
  */
 function parseCompoundSpellFilter(phrase: string, noun: string, card: OracleCard): Selector | null {
+  // "spells with flash or flying" (Errant and Giada): either keyword.
+  const eitherKeyword = phrase.match(/^(.+ )?(spells?) with ([a-z ]+) or ([a-z ]+)$/);
+  if (
+    eitherKeyword !== null &&
+    KEYWORD_SET.has(eitherKeyword[3] as string) &&
+    KEYWORD_SET.has(eitherKeyword[4] as string)
+  ) {
+    const base = parseSpellFilter(`${eitherKeyword[1] ?? ''}${eitherKeyword[2] as string}`, card);
+    const quality = anyOf(
+      withKeyword(eitherKeyword[3] as string),
+      withKeyword(eitherKeyword[4] as string),
+    );
+    return base === null ? null : base === ANY_SPELL ? quality : allOf(base, quality);
+  }
   const keyword = phrase.match(/^(.+ spells?) with ([a-z ]+)$/);
   if (keyword !== null && KEYWORD_SET.has(keyword[2] as string)) {
     const base = parseSpellFilter(keyword[1] as string, card);

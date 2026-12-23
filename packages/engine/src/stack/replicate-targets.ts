@@ -4,7 +4,7 @@ import type { GameGen } from '../decisions';
 import type { GameContext } from '../state/types';
 import type { TargetContext, TargetingSource } from '../targets/context';
 import { targetingSourceFields } from '../targets/context';
-import { targetDomainCandidates, targetIsLegal, withinTotalManaValue } from '../targets/legality';
+import { targetDomainCandidates, targetIsLegal, withinGroupLimits } from '../targets/legality';
 
 /** Retarget identities, preserving every original targeting occurrence and its cardinality. */
 export function* chooseReplicateTargets(
@@ -152,7 +152,7 @@ export function* chooseNewTargets(
         ids.some((id, index) => id !== old[index]) &&
         ids.some(
           (id, index) =>
-            !withinTotalManaValue(
+            !withinGroupLimits(
               ctx,
               ability.targets[Number(slot)]!,
               ids.filter((_entry, i) => i !== index),

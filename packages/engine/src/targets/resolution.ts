@@ -2,7 +2,7 @@ import type { ObjectId, PlayerId } from '@mtg/shared';
 import type { TargetSpec } from '../cards/ability';
 import type { GameContext } from '../state/types';
 import type { TargetContext } from './context';
-import { targetIsLegal, targetManaValue } from './legality';
+import { shareACreatureType, targetIsLegal, targetManaValue } from './legality';
 
 /** Ephemeral resolution context, never serialized into a player view. */
 export interface ResolutionTargets {
@@ -53,6 +53,13 @@ export function captureResolutionTargets(
         0,
       );
       if (total > budget) for (const id of chosen) results.set(id, false);
+    }
+    // "Two target creatures you control that share a creature type" (Secret Tunnel): the ones still
+    // legal must still share one, or none of them is what the ability asked for.
+    if (spec.shareCreatureType === true) {
+      const legal = chosen.filter((id) => results.get(id) === true);
+      if (legal.length > 1 && !shareACreatureType(ctx, legal))
+        for (const id of chosen) results.set(id, false);
     }
     slotLegality.set(slot, results);
     // Compatibility for ordinary references; counted groups use their occurrence identity.

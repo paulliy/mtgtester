@@ -752,7 +752,11 @@ export function canBlock(
   if (attacker.cantBeBlocked === true && keepsAbilities(attacker)) return false;
   if (restrictedUnless(ctx, blocker, 'block')) return false;
   if (computeCharacteristics(ctx, attacker).cantBeBlocked) return false;
-  if (ctx.state.creaturesCantBeBlockedThisTurn) return false;
+  if (
+    ctx.state.creaturesCantBeBlockedThisTurn ||
+    ctx.state.playersCreaturesCantBeBlockedThisTurn?.includes(attacker.controllerId) === true
+  )
+    return false;
   // "Those creatures can't block" until a player's next turn (Taunt from the Rampart).
   if (
     (ctx.state.blockRestrictions ?? []).some(

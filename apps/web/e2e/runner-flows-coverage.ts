@@ -214,6 +214,24 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
     if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
   }
 
+  /** Cast or play the known top card of P1's library. */
+  async function castTopOfLibrary(page: Page, name: string): Promise<void> {
+    const top = libraryTop(page, name);
+    await passStackUntil(page, top.and(actionable(page)));
+    await top.click();
+    if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+  }
+
+  /** Activate the only ability of the P1 permanent `name` at the P1 graveyard card `target`. */
+  async function activateAtGraveyard(page: Page, name: string, target: string): Promise<void> {
+    const source = permanent(page, 'P1', name).first();
+    await passUntil(page, source.and(actionable(page)));
+    await source.click();
+    const card = inZone(page, 'P1', 'Graveyard', target);
+    if (await visibleSoon(card)) await card.click();
+    if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+  }
+
   /** Activate the {X} ability of the P1 permanent `name` for `x`. */
   async function activateWithX(page: Page, name: string, x: number): Promise<void> {
     const source = permanent(page, 'P1', name).first();
@@ -7567,6 +7585,242 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await passStackUntil(page, permanent(page, 'P1', 'Ferocious Tigorilla'));
       await expect(keyword(page, 'P1', 'Ferocious Tigorilla', 'menace')).toHaveCount(1);
       await expect(keyword(page, 'P1', 'Ferocious Tigorilla', 'trample')).toHaveCount(0);
+    },
+    'kess-dissident-mage-casts-and-exiles': async (page) => {
+      await castFromGraveyard(page, 'Scenario Tale');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '45' }));
+      await expect(inZone(page, 'P1', 'Exile', 'Scenario Tale')).toHaveCount(1);
+      await expect(keyword(page, 'P1', 'Kess, Dissident Mage', 'flying')).toHaveCount(1);
+    },
+    'kess-dissident-mage-hand-spell-not-exiled': async (page) => {
+      await castOnly(page, 'Scenario Tale');
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Tale'));
+      await expect(life(page, 'P1')).toHaveText('45');
+    },
+    'assemble-the-players-small-creature': async (page) => {
+      await castOnly(page, 'Assemble the Players');
+      await passStackUntil(page, permanent(page, 'P1', 'Assemble the Players'));
+      await playLand(page, 'Forest');
+      await castTopOfLibrary(page, 'Scenario Bear');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Bear'));
+    },
+    'assemble-the-players-power-four': async (page) => {
+      await castOnly(page, 'Assemble the Players');
+      await passStackUntil(page, permanent(page, 'P1', 'Assemble the Players'));
+      await expect(libraryTop(page, 'Scenario Ogre')).toBeVisible();
+      await expect(libraryTop(page, 'Scenario Ogre').and(actionable(page))).toHaveCount(0);
+      await expect(permanent(page, 'P1', 'Scenario Ogre')).toHaveCount(0);
+    },
+    'verge-rangers-behind-on-lands': async (page) => {
+      await castOnly(page, 'Verge Rangers');
+      await passStackUntil(page, permanent(page, 'P1', 'Verge Rangers'));
+      await castTopOfLibrary(page, 'Forest');
+      await passStackUntil(page, permanent(page, 'P1', 'Forest'));
+      await expect(keyword(page, 'P1', 'Verge Rangers', 'first strike')).toHaveCount(1);
+    },
+    'verge-rangers-even-on-lands': async (page) => {
+      await castOnly(page, 'Verge Rangers');
+      await passStackUntil(page, permanent(page, 'P1', 'Verge Rangers'));
+      await expect(libraryTop(page, 'Forest')).toBeVisible();
+      await expect(libraryTop(page, 'Forest').and(actionable(page))).toHaveCount(0);
+      await expect(permanent(page, 'P1', 'Forest')).toHaveCount(0);
+    },
+    'errant-and-giada-casts-a-flyer': async (page) => {
+      await castOnly(page, 'Errant and Giada');
+      await passStackUntil(page, permanent(page, 'P1', 'Errant and Giada'));
+      await playLand(page, 'Island');
+      await castTopOfLibrary(page, 'Scenario Wisp');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Wisp'));
+      await expect(keyword(page, 'P1', 'Errant and Giada', 'flying')).toHaveCount(1);
+    },
+    'errant-and-giada-flash-in': async (page) => {
+      await passUntil(page, hand(page, 'Errant and Giada').and(actionable(page)));
+      await castOnly(page, 'Errant and Giada');
+      await passStackUntil(page, permanent(page, 'P1', 'Errant and Giada'));
+      await expect(libraryTop(page, 'Scenario Bear')).toBeVisible();
+      await expect(libraryTop(page, 'Scenario Bear').and(actionable(page))).toHaveCount(0);
+    },
+    'whip-of-erebos-hasty-lifelinker': async (page) => {
+      await activateAtGraveyard(page, 'Whip of Erebos', 'Scenario Ogre');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Ogre'));
+      await attack(page, [['Scenario Ogre', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '36' }));
+      await expect(life(page, 'P1')).toHaveText('44');
+      await passUntil(page, inZone(page, 'P1', 'Exile', 'Scenario Ogre'));
+    },
+    'whip-of-erebos-destroyed-is-exiled': async (page) => {
+      await activateAtGraveyard(page, 'Whip of Erebos', 'Scenario Ogre');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Ogre'));
+      await playLand(page, 'Swamp');
+      await castTargeting(page, 'Scenario Rite', ['P1', 'Scenario Ogre']);
+      await passStackUntil(page, inZone(page, 'P1', 'Exile', 'Scenario Ogre'));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Ogre')).toHaveCount(0);
+    },
+    'whip-of-erebos-cast': async (page) => {
+      await castOnly(page, 'Whip of Erebos');
+      await passStackUntil(page, permanent(page, 'P1', 'Whip of Erebos'));
+      await expect(keyword(page, 'P1', 'Scenario Bear', 'lifelink')).toHaveCount(1);
+      await expect(keyword(page, 'P2', 'Scenario Bear', 'lifelink')).toHaveCount(0);
+    },
+    'sneak-attack-hits-and-leaves': async (page) => {
+      await activateOnly(page, 'Sneak Attack');
+      await passStackUntil(page, page.getByRole('button', { name: 'Put none of them' }));
+      await hand(page, 'Scenario Ogre').click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Ogre'));
+      await attack(page, [['Scenario Ogre', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '36' }));
+      await passUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Ogre'));
+    },
+    'sneak-attack-declined': async (page) => {
+      await castOnly(page, 'Sneak Attack');
+      await passStackUntil(page, permanent(page, 'P1', 'Sneak Attack'));
+      await playLand(page, 'Mountain');
+      await activateOnly(page, 'Sneak Attack');
+      await decide(page, 'Put none of them');
+      await expect(hand(page, 'Scenario Ogre')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Scenario Ogre')).toHaveCount(0);
+    },
+    'feldon-of-the-third-path-copies-the-dead': async (page) => {
+      await activateAtGraveyard(page, 'Feldon of the Third Path', 'Scenario Ogre');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Ogre'));
+      await attack(page, [['Scenario Ogre', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '36' }));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Ogre')).toHaveCount(1);
+    },
+    'feldon-of-the-third-path-token-leaves': async (page) => {
+      await activateAtGraveyard(page, 'Feldon of the Third Path', 'Scenario Ogre');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Ogre'));
+      await attack(page, []);
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Scenario Ogre')).toHaveCount(0);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Ogre')).toHaveCount(1);
+      await expect(life(page, 'P2')).toHaveText('40');
+    },
+    'splinter-twin-attacks-with-the-copy': async (page) => {
+      await castTargeting(page, 'Splinter Twin', ['P1', 'Scenario Ogre']);
+      await passStackUntil(page, permanent(page, 'P1', 'Splinter Twin'));
+      await playLand(page, 'Mountain');
+      await activateOnly(page, 'Scenario Ogre');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Ogre').nth(1));
+      await attack(page, [['Scenario Ogre', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '36' }));
+    },
+    'splinter-twin-copy-is-exiled': async (page) => {
+      await activateOnly(page, 'Scenario Ogre');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Ogre').nth(1));
+      await attack(page, []);
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Scenario Ogre')).toHaveCount(1);
+    },
+    'astral-cornucopia-two-counters': async (page) => {
+      await castWithX(page, 'Astral Cornucopia', 2);
+      await passStackUntil(page, permanent(page, 'P1', 'Astral Cornucopia'));
+      await expect(permanent(page, 'P1', 'Astral Cornucopia').locator('.counters')).toContainText(
+        'charge×2',
+      );
+      await playLand(page, 'Forest');
+      await castOnly(page, 'Scenario Tide');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '45' }));
+    },
+    'astral-cornucopia-no-counters': async (page) => {
+      await castOnly(page, 'Astral Cornucopia');
+      await passStackUntil(page, permanent(page, 'P1', 'Astral Cornucopia'));
+      await expect(hand(page, 'Scenario Tide').and(actionable(page))).toHaveCount(0);
+    },
+    'the-eternity-elevator-twenty-counters': async (page) => {
+      await castOnly(page, 'Scenario Deluge');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '45' }));
+    },
+    'the-eternity-elevator-stations': async (page) => {
+      await castOnly(page, 'The Eternity Elevator');
+      await passStackUntil(page, permanent(page, 'P1', 'The Eternity Elevator'));
+      await activateNamed(page, 'The Eternity Elevator', /[Ss]tation/);
+      await passStackUntil(
+        page,
+        permanent(page, 'P1', 'The Eternity Elevator')
+          .locator('.counters')
+          .filter({ hasText: 'charge×4' }),
+      );
+      await playLand(page, 'Forest');
+      await castOnly(page, 'Scenario Colossus');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Colossus'));
+    },
+    'susur-secundi-void-altar-draws': async (page) => {
+      await activateNamed(page, 'Susur Secundi, Void Altar', /Sacrifice a creature/);
+      await passStackUntil(page, hand(page, 'Island').first());
+      await expect(hand(page, 'Island')).toHaveCount(4);
+      await expect(life(page, 'P1')).toHaveText('38');
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Ogre')).toHaveCount(1);
+    },
+    'susur-secundi-void-altar-stations': async (page) => {
+      await playLand(page, 'Susur Secundi, Void Altar');
+      await passStackUntil(page, permanent(page, 'P1', 'Susur Secundi, Void Altar'));
+      await activateNamed(page, 'Susur Secundi, Void Altar', /[Ss]tation/);
+      await passStackUntil(
+        page,
+        permanent(page, 'P1', 'Susur Secundi, Void Altar')
+          .locator('.counters')
+          .filter({ hasText: 'charge×4' }),
+      );
+      expect(await tappedCopies(page, 'P1', 'Susur Secundi, Void Altar')).toBe(1);
+      await expect(life(page, 'P1')).toHaveText('40');
+    },
+    'secret-tunnel-two-bears': async (page) => {
+      await activateChoosing(page, 'Secret Tunnel', ['Scenario Bear'], false);
+      await passStackUntil(page, logLine(page, /Secret Tunnel.*resolves/));
+      await attack(page, [
+        ['Scenario Bear', 'P2'],
+        ['Scenario Cub', 'P2'],
+      ]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '37' }));
+    },
+    'secret-tunnel-play-it': async (page) => {
+      await playLand(page, 'Secret Tunnel');
+      await castOnly(page, 'Scenario Trinket');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Trinket'));
+      expect(await tappedCopies(page, 'P1', 'Secret Tunnel')).toBe(1);
+    },
+    'break-through-the-line-attacks-at-once': async (page) => {
+      await castOnly(page, 'Break Through the Line');
+      await passStackUntil(page, permanent(page, 'P1', 'Break Through the Line'));
+      await castOnly(page, 'Scenario Pup');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Pup'));
+      await playLand(page, 'Mountain');
+      await activateAtPermanent(page, 'Break Through the Line', /Break Through/, [
+        'P1',
+        'Scenario Pup',
+      ]);
+      await passStackUntil(page, logLine(page, /Break Through the Line.*resolves/));
+      await attack(page, [['Scenario Pup', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+    },
+    'break-through-the-line-without-it': async (page) => {
+      await attack(page, [['Scenario Pup', 'P2']]);
+      await passUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Rat'));
+      await expect(life(page, 'P2')).toHaveText('40');
+    },
+    'kaito-cunning-infiltrator-unblocked': async (page) => {
+      await castOnly(page, 'Kaito, Cunning Infiltrator');
+      await passStackUntil(page, permanent(page, 'P1', 'Kaito, Cunning Infiltrator'));
+      await activateNamed(page, 'Kaito, Cunning Infiltrator', /\+1/);
+      await chooseUpTo(page, ['Scenario Bear'], false);
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Island'));
+      await attack(page, [['Scenario Bear', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+    },
+    'kaito-cunning-infiltrator-ninja': async (page) => {
+      await activateNamed(page, 'Kaito, Cunning Infiltrator', /[−-]2/);
+      await passStackUntil(page, permanent(page, 'P1', 'Ninja'));
+      await expect(powerToughness(page, 'P1', 'Ninja', '2/1')).toHaveCount(1);
+    },
+    'kaito-cunning-infiltrator-emblem': async (page) => {
+      await activateNamed(page, 'Kaito, Cunning Infiltrator', /[−-]9/);
+      await passStackUntil(page, logLine(page, /Kaito, Cunning Infiltrator.*resolves/));
+      await playLand(page, 'Swamp');
+      await castOnly(page, 'Scenario Tale');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '45' }));
+      await passStackUntil(page, permanent(page, 'P1', 'Ninja'));
     },
   };
 }

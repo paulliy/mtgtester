@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "card": "Whip of Erebos",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{4}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Rite",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target creature."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "whip-of-erebos-hasty-lifelinker",
+      "title": "Whip of Erebos: back with haste and lifelink, then exiled",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast nothing else: activate Whip of Erebos, targeting Scenario Ogre in your graveyard.",
+        "Attack P2 with Scenario Ogre, then go to the end step."
+      ],
+      "expectedOutcome": "P2 has 36 life, P1 has 44, and Scenario Ogre is in exile.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Swamp", "Whip of Erebos"],
+          "graveyard": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Whip of Erebos/",
+          "targets": ["Scenario Ogre"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 44
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "whip-of-erebos-destroyed-is-exiled",
+      "title": "Whip of Erebos: a destroyed creature is exiled instead",
+      "clauses": [2],
+      "instructions": [
+        "Activate Whip of Erebos, targeting Scenario Ogre in your graveyard.",
+        "Play a Swamp, then cast Scenario Rite on Scenario Ogre."
+      ],
+      "expectedOutcome": "Scenario Ogre is in exile, not in the graveyard.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Swamp", "Swamp", "Whip of Erebos"],
+          "hand": ["Swamp", "Scenario Rite"],
+          "graveyard": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Whip of Erebos/",
+          "targets": ["Scenario Ogre"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Play Swamp/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Rite/",
+          "targets": ["Scenario Ogre"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "lacks": ["Scenario Ogre"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "whip-of-erebos-cast",
+      "title": "Whip of Erebos: cast it and your creatures have lifelink",
+      "clauses": [1],
+      "instructions": ["Cast Whip of Erebos."],
+      "expectedOutcome": "Your Scenario Bear has lifelink. P2's does not.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Swamp", "Scenario Bear"],
+          "hand": ["Whip of Erebos"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Whip of Erebos/"
+        }
+      ],
+      "expect": [
+        {
+          "keywords": {
+            "card": "Scenario Bear",
+            "player": "P1",
+            "has": ["lifelink"]
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Bear",
+            "player": "P2",
+            "lacks": ["lifelink"]
+          }
+        }
+      ]
+    }
+  ]
+}
