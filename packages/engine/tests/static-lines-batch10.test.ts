@@ -54,6 +54,7 @@ const support = [
     'Dredge 3 (If you would draw a card, you may mill three cards instead. If you do, return this card from your graveyard to your hand.)',
     ['1', '1'],
   ),
+  card('Scenario Taunt', 'Instant', '{R}', "Goad all creatures you don't control."),
   card('Scenario Flood', 'Sorcery', '{U}', 'Target player mills ten cards.'),
   card('Scenario Pact', 'Sorcery', '{1}', 'You gain 5 life.'),
   card('Scenario Denial', 'Instant', '{U}', 'Counter target spell.'),
@@ -308,6 +309,47 @@ describe('attack limits and taxes', () => {
     expect(attack(['__no_attack__', ...full.slice(1), 'P2'])).toEqual([]);
     // Declared the same way again, the engine makes the swap itself.
     expect(attack([...full, '__no_attack__'])).toEqual([]);
+  });
+
+  it('Crawlspace: with every better place taken, a goaded creature attacks its goader', () => {
+    const four = ['P2', 'P2', 'P4', 'P4'];
+    const attack = (fifth: string, second: string[]) =>
+      play('Crawlspace', {
+        ...combat,
+        seats: {
+          P1: { battlefield: n('Scenario Bear', 5) },
+          P2: { battlefield: ['Crawlspace'] },
+          P3: { battlefield: ['Mountain'], hand: ['Scenario Taunt'] },
+          P4: { battlefield: ['Crawlspace'] },
+        },
+        script: [
+          step('P3')('/^Cast Scenario Taunt/'),
+          p1('Declare attackers', [...four, fifth]),
+          ...(second.length === 0 ? [] : [p1('Declare attackers', second)]),
+        ],
+        expect: [life('P2', 36), life('P3', 38), life('P4', 36)],
+      });
+    // Attacking P3 obeys "attacks if able" though not "a player other than P3" (CR 701.15b).
+    expect(attack('P3', [])).toEqual([]);
+    expect(attack('__no_attack__', [...four, 'P3'])).toEqual([]);
+    expect(attack('__no_attack__', [...four, '__no_attack__'])).toEqual([]);
+    // Room at a better target has to be used.
+    expect(
+      play('Crawlspace', {
+        ...combat,
+        seats: {
+          P1: { battlefield: n('Scenario Bear', 3) },
+          P2: { battlefield: ['Crawlspace'] },
+          P3: { battlefield: ['Mountain'], hand: ['Scenario Taunt'] },
+        },
+        script: [
+          step('P3')('/^Cast Scenario Taunt/'),
+          p1('Declare attackers', ['P2', 'P2', 'P3']),
+          p1('Declare attackers', ['P2', 'P2', 'P4']),
+        ],
+        expect: [life('P2', 36), life('P3', 40), life('P4', 38)],
+      }),
+    ).toEqual([]);
   });
 
   it('Sphere of Safety counts enchantments as attackers are declared', () => {
