@@ -4,7 +4,7 @@ import { evaluateValueIn } from '../effects/values';
 import type { GameContext } from '../state/types';
 import type { TargetContext } from './context';
 import { countBounds, isCountSlot } from './count-bounds';
-import { targetCandidates, withinTotalManaValue } from './legality';
+import { targetCandidates, withinGroupLimits } from './legality';
 
 export type CountedTargetChoices = Readonly<Record<number, readonly ObjectId[]>>;
 
@@ -53,12 +53,10 @@ export function countTargetsCanComplete(
       picked.some((id) => !candidates.includes(id))
     )
       return false;
-    const budget = spec.totalManaValueAtMost;
     if (
-      budget !== undefined &&
+      (spec.totalManaValueAtMost !== undefined || spec.shareCreatureType === true) &&
       picked.some(
-        (id, offset) =>
-          !withinTotalManaValue(ctx, spec, picked.slice(0, offset), [id]).includes(id),
+        (id, offset) => !withinGroupLimits(ctx, spec, picked.slice(0, offset), [id]).includes(id),
       )
     )
       return false;
@@ -75,7 +73,7 @@ export function countTargetsCanComplete(
         // Too few candidates left to reach the minimum (X targets with X past the board).
         if (picked.length + candidates.length - i < bounds.min) return false;
         const id = candidates[i]!;
-        if (picked.includes(id) || !withinTotalManaValue(ctx, spec, picked, [id]).includes(id))
+        if (picked.includes(id) || !withinGroupLimits(ctx, spec, picked, [id]).includes(id))
           continue;
         picked.push(id);
         if (add(i + 1)) return true;

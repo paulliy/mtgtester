@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "card": "Kess, Dissident Mage",
+  "supportCards": [
+    {
+      "name": "Scenario Tale",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 5 life."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "kess-dissident-mage-casts-and-exiles",
+      "title": "Kess, Dissident Mage: a sorcery from the graveyard, then exiled",
+      "clauses": [1, 2],
+      "instructions": ["Cast Scenario Tale from your graveyard."],
+      "expectedOutcome": "P1 has 45 life, Scenario Tale is in exile, and Kess has flying.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Kess, Dissident Mage", "Island"],
+          "graveyard": ["Scenario Tale"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Tale/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 45
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Tale"]
+          }
+        },
+        {
+          "keywords": {
+            "card": "Kess, Dissident Mage",
+            "player": "P1",
+            "has": ["flying"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "kess-dissident-mage-hand-spell-not-exiled",
+      "title": "Kess, Dissident Mage: a spell from your hand is not exiled",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Tale from your hand."],
+      "expectedOutcome": "P1 has 45 life and Scenario Tale is in the graveyard.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Kess, Dissident Mage", "Island"],
+          "hand": ["Scenario Tale"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Tale/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 45
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Tale"]
+          }
+        }
+      ]
+    }
+  ]
+}

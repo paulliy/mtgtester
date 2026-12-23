@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "card": "Sneak Attack",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{4}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "sneak-attack-hits-and-leaves",
+      "title": "Sneak Attack: attack at once, sacrificed at the end step",
+      "clauses": [1],
+      "instructions": [
+        "Activate Sneak Attack and put Scenario Ogre onto the battlefield.",
+        "Attack P2 with it, then go to the end step."
+      ],
+      "expectedOutcome": "P2 has 36 life and Scenario Ogre is in the graveyard.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Mountain", "Sneak Attack"],
+          "hand": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Sneak Attack/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Ogre/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sneak-attack-declined",
+      "title": "Sneak Attack: you may put nothing",
+      "clauses": [1],
+      "instructions": ["Cast Sneak Attack.", "Play a Mountain, activate it, and choose nothing."],
+      "expectedOutcome": "Scenario Ogre is still in hand.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain"],
+          "hand": ["Sneak Attack", "Mountain", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Sneak Attack/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Play Mountain/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Sneak Attack/"
+        },
+        {
+          "player": "P1",
+          "choose": "Put none of them"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Sneak Attack"],
+            "lacks": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}
