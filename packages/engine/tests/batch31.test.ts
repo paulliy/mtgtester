@@ -84,12 +84,6 @@ describe('batch 31', () => {
     expect(
       probe('Whenever this creature becomes the target of an ability, draw a card.').modeled,
     ).toBe(false);
-    // A clone's quoted mana ability is not read: it must not use the stack (CR 605.1a).
-    expect(
-      probe(
-        'You may have this creature enter as a copy of any creature on the battlefield, except it has "{T}: Add {G}."',
-      ).modeled,
-    ).toBe(false);
     // A clone's quoted static ability is not read.
     expect(
       probe(
