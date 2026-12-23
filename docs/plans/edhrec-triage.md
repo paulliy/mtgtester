@@ -6,9 +6,9 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| line | 2430 | 13.26% |
-| subject | 1429 | 6.50% |
-| effect | 1334 | 5.54% |
+| line | 2438 | 13.31% |
+| subject | 1428 | 6.48% |
+| effect | 1327 | 5.51% |
 | trigger event | 176 | 0.74% |
 | cost | 166 | 0.70% |
 | target | 142 | 0.60% |
@@ -19,7 +19,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## line (2430)
+## line (2438)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -37,7 +37,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `suspend n—{m}` (Search for Tomorrow, Sol Talisman, Ancestral Vision)
 - 5 × `prowess` (Stormcatch Mentor, Queen Brahne, Monastery Swiftspear)
 
-## subject (1429)
+## subject (1428)
 
 - 28 × `~` (Yahenni, Undying Partisan, Marvin, Murderous Mimic, Paradise Druid)
 - 27 × `target creature you control` (Bridgeworks Battle, Tyvar's Stand, Sylvan Safekeeper)
@@ -55,7 +55,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 6 × `as long as there` (Dragon's Rage Channeler, Quest for Renewal, The Swarmweaver)
 - 6 × `whenever this creature` (Screaming Nemesis, Pugnacious Hammerskull, Owlbear Cub)
 
-## effect (1334)
+## effect (1327)
 
 - 23 × `look at the top n cards of your library` (Experimental Augury, Lim-Dûl's Vault, Heroes' Podium)
 - 9 × `reveal the top n cards of your library` (Fact or Fiction, Genesis Wave, Genesis Hydra)

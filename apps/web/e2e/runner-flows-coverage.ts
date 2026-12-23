@@ -6936,5 +6936,221 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await expect(tapBadge(page, 'P1', 'Faeburrow Elder')).toHaveCount(1);
       await expect(powerToughness(page, 'P1', 'Faeburrow Elder', '2/2')).toHaveCount(1);
     },
+    'coat-of-arms-counts-each-creature': async (page) => {
+      await castOnly(page, 'Coat of Arms');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Cub', '3/3'));
+      await expect(powerToughness(page, 'P1', 'Scenario Bear', '3/3')).toHaveCount(1);
+      await expect(powerToughness(page, 'P1', 'Scenario Knight', '3/3')).toHaveCount(1);
+    },
+    'coat-of-arms-nothing-shared': async (page) => {
+      await castOnly(page, 'Coat of Arms');
+      await passStackUntil(page, permanent(page, 'P1', 'Coat of Arms'));
+      await expect(powerToughness(page, 'P1', 'Scenario Bear', '2/2')).toHaveCount(1);
+      await expect(powerToughness(page, 'P1', 'Scenario Golem', '3/5')).toHaveCount(1);
+    },
+    'knight-of-new-alara-counts-colors': async (page) => {
+      await castOnly(page, 'Knight of New Alara');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Drake', '4/7'));
+    },
+    'knight-of-new-alara-one-color': async (page) => {
+      await castOnly(page, 'Knight of New Alara');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Knight of New Alara', '2/2'));
+      await expect(powerToughness(page, 'P1', 'Scenario Bear', '2/2')).toHaveCount(1);
+    },
+    'kyler-sigardian-emissary-grows-the-humans': async (page) => {
+      await castOnly(page, 'Scenario Knight');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Knight', '5/5'));
+    },
+    'kyler-sigardian-emissary-not-a-human': async (page) => {
+      await castOnly(page, 'Scenario Bear');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Bear', '2/2'));
+      await expect(powerToughness(page, 'P1', 'Kyler, Sigardian Emissary', '4/4')).toHaveCount(1);
+    },
+    'knowledge-is-power-two-draws': async (page) => {
+      await castOnly(page, 'Scenario Study');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Bear', '4/4'));
+    },
+    'knowledge-is-power-no-draws': async (page) => {
+      await castOnly(page, 'Knowledge Is Power');
+      await passStackUntil(page, permanent(page, 'P1', 'Knowledge Is Power'));
+      await expect(powerToughness(page, 'P1', 'Scenario Bear', '2/2')).toHaveCount(1);
+    },
+    'emissary-escort-greatest-artifact': async (page) => {
+      await castOnly(page, 'Emissary Escort');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Emissary Escort', '5/4'));
+    },
+    'emissary-escort-alone': async (page) => {
+      await castOnly(page, 'Emissary Escort');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Emissary Escort', '0/4'));
+    },
+    'blessed-sanctuary-stops-a-bolt': async (page) => {
+      await passUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Bolt'));
+      await expect(life(page, 'P1')).toHaveText('40');
+    },
+    'blessed-sanctuary-combat-still-hurts': async (page) => {
+      await passUntil(page, life(page, 'P1').filter({ hasText: '38' }));
+    },
+    'blessed-sanctuary-makes-a-unicorn': async (page) => {
+      await castOnly(page, 'Blessed Sanctuary');
+      await passStackUntil(page, permanent(page, 'P1', 'Blessed Sanctuary'));
+      await playLand(page, 'Forest');
+      await castOnly(page, 'Scenario Bear');
+      await passStackUntil(page, permanent(page, 'P1', 'Unicorn'));
+      await expect(permanent(page, 'P1', 'Scenario Bear')).toHaveCount(1);
+    },
+    'temple-altisaur-all-but-one': async (page) => {
+      await passUntil(page, gameOver(page));
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Bolt')).toHaveCount(2);
+      await expect(permanent(page, 'P1', 'Scenario Dino')).toHaveCount(1);
+    },
+    'temple-altisaur-not-itself': async (page) => {
+      await passUntil(page, inZone(page, 'P1', 'Graveyard', 'Temple Altisaur'));
+    },
+    'angel-of-suffering-mills-instead': async (page) => {
+      await passUntil(page, inZone(page, 'P1', 'Graveyard', 'Island').first());
+      await expect(life(page, 'P1')).toHaveText('40');
+    },
+    'angel-of-suffering-only-you': async (page) => {
+      await castOnly(page, 'Angel of Suffering');
+      await passStackUntil(page, permanent(page, 'P1', 'Angel of Suffering'));
+      await expect(keyword(page, 'P1', 'Angel of Suffering', 'flying')).toHaveCount(1);
+      await passUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Bear'));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Swamp')).toHaveCount(0);
+    },
+    'the-mindskinner-everyone-mills': async (page) => {
+      await castAtSeat(page, 'Scenario Ray', 'P2');
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Forest').first());
+      await expect(inZone(page, 'P3', 'Graveyard', 'Forest').first()).toBeAttached();
+      await expect(life(page, 'P2')).toHaveText('40');
+    },
+    'the-mindskinner-unblocked': async (page) => {
+      await attack(page, [['The Mindskinner', 'P2']]);
+      await passUntil(page, inZone(page, 'P2', 'Graveyard', 'Forest').first());
+      await expect(inZone(page, 'P3', 'Graveyard', 'Forest').first()).toBeAttached();
+      await expect(life(page, 'P2')).toHaveText('40');
+    },
+    'the-mindskinner-creatures-still-hurt': async (page) => {
+      await castTargeting(page, 'Scenario Ray', ['P2', 'Scenario Bear']);
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Bear'));
+      await expect(inZone(page, 'P2', 'Graveyard', 'Forest')).toHaveCount(0);
+    },
+    'panther-habit-turns-damage-into-counters': async (page) => {
+      await equipTo(page, 'Panther Habit', 'Scenario Bear');
+      await passStackUntil(page, logLine(page, /Panther Habit.*resolves/));
+      await playLand(page, 'Island');
+      await castTargeting(page, 'Scenario Bolt', ['P1', 'Scenario Bear']);
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Bear', '5/5'));
+    },
+    'panther-habit-only-the-equipped': async (page) => {
+      await passUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Bear'));
+      await expect(powerToughness(page, 'P1', 'Scenario Golem', '3/5')).toHaveCount(1);
+    },
+    'curse-of-bloodletting-doubles': async (page) => {
+      await castAtSeat(page, 'Curse of Bloodletting', 'P2');
+      await passStackUntil(page, logLine(page, /Curse of Bloodletting resolves/));
+      await playLand(page, 'Mountain');
+      await castAtSeat(page, 'Scenario Bolt', 'P2');
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '34' }));
+    },
+    'curse-of-bloodletting-spares-others': async (page) => {
+      await castAtSeat(page, 'Scenario Bolt', 'P3');
+      await passStackUntil(page, life(page, 'P3').filter({ hasText: '37' }));
+    },
+    'fire-servant-doubles-a-red-spell': async (page) => {
+      await castAtSeat(page, 'Scenario Bolt', 'P2');
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '34' }));
+    },
+    'fire-servant-red-only': async (page) => {
+      await castAtSeat(page, 'Scenario Ray', 'P2');
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '37' }));
+    },
+    'fated-firepower-adds-its-counters': async (page) => {
+      await castWithX(page, 'Fated Firepower', 2);
+      await passStackUntil(page, permanent(page, 'P1', 'Fated Firepower'));
+      await playLand(page, 'Mountain');
+      await castAtSeat(page, 'Scenario Bolt', 'P2');
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '35' }));
+    },
+    'fated-firepower-flash': async (page) => {
+      await passUntil(page, hand(page, 'Fated Firepower').and(actionable(page)));
+      await castWithX(page, 'Fated Firepower', 1);
+      await passStackUntil(page, permanent(page, 'P1', 'Fated Firepower'));
+      await expect(permanent(page, 'P1', 'Fated Firepower').locator('.counters')).toContainText(
+        /fire/,
+      );
+    },
+    'fated-firepower-not-against-you': async (page) => {
+      await castAtSeat(page, 'Scenario Bolt', 'P1');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '37' }));
+    },
+    'collective-inferno-chosen-type': async (page) => {
+      await castOnly(page, 'Collective Inferno');
+      await decide(page, 'Goblin');
+      await passStackUntil(page, permanent(page, 'P1', 'Collective Inferno'));
+      await activateAtPlayer(page, 'Scenario Pinger', 'P2');
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+    },
+    'collective-inferno-convoke': async (page) => {
+      await castOnly(page, 'Collective Inferno');
+      await passStackUntil(page, permanent(page, 'P1', 'Collective Inferno'));
+      expect(await tappedCopies(page, 'P1', 'Scenario Bear')).toBe(1);
+    },
+    'collective-inferno-another-type': async (page) => {
+      await castOnly(page, 'Collective Inferno');
+      await decide(page, 'Bear');
+      await passStackUntil(page, permanent(page, 'P1', 'Collective Inferno'));
+      await activateAtPlayer(page, 'Scenario Pinger', 'P2');
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '39' }));
+    },
+    'lotus-vale-two-lands': async (page) => {
+      await hand(page, 'Lotus Vale').click();
+      const play = page.locator('.source-actions').getByRole('button', { name: /^Play/ }).first();
+      if (await visibleSoon(play)) await play.click();
+      await cardChoice(page, 'Forest', 'Sacrifice').click();
+      await cardChoice(page, 'Swamp', 'Sacrifice').click();
+      await passStackUntil(page, permanent(page, 'P1', 'Lotus Vale'));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Forest')).toHaveCount(1);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Swamp')).toHaveCount(1);
+    },
+    'lotus-vale-three-mana': async (page) => {
+      await castOnly(page, 'Scenario Tide');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '45' }));
+      expect(await tappedCopies(page, 'P1', 'Lotus Vale')).toBe(1);
+    },
+    'lotus-vale-declined': async (page) => {
+      await hand(page, 'Lotus Vale').click();
+      const play = page.locator('.source-actions').getByRole('button', { name: /^Play/ }).first();
+      if (await visibleSoon(play)) await play.click();
+      await decide(page, 'Sacrifice nothing');
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Lotus Vale'));
+      await expect(permanent(page, 'P1', 'Forest')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Swamp')).toHaveCount(1);
+    },
+    'narnam-renegade-after-a-land-left': async (page) => {
+      await castTargeting(page, 'Scenario Clearing', ['P1', 'Swamp']);
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Swamp'));
+      await playLand(page, 'Forest');
+      await castOnly(page, 'Narnam Renegade');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Narnam Renegade', '2/3'));
+      await expect(keyword(page, 'P1', 'Narnam Renegade', 'deathtouch')).toHaveCount(1);
+    },
+    'narnam-renegade-nothing-left': async (page) => {
+      await castOnly(page, 'Narnam Renegade');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Narnam Renegade', '1/2'));
+    },
+    'ferocious-tigorilla-trample': async (page) => {
+      await castOnly(page, 'Ferocious Tigorilla');
+      await decide(page, 'Enter with a trample counter');
+      await passStackUntil(page, permanent(page, 'P1', 'Ferocious Tigorilla'));
+      await expect(keyword(page, 'P1', 'Ferocious Tigorilla', 'trample')).toHaveCount(1);
+      await expect(keyword(page, 'P1', 'Ferocious Tigorilla', 'menace')).toHaveCount(0);
+    },
+    'ferocious-tigorilla-menace': async (page) => {
+      await castOnly(page, 'Ferocious Tigorilla');
+      await decide(page, 'Enter with a menace counter');
+      await passStackUntil(page, permanent(page, 'P1', 'Ferocious Tigorilla'));
+      await expect(keyword(page, 'P1', 'Ferocious Tigorilla', 'menace')).toHaveCount(1);
+      await expect(keyword(page, 'P1', 'Ferocious Tigorilla', 'trample')).toHaveCount(0);
+    },
   };
 }
