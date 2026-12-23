@@ -12,6 +12,7 @@ import { activationInvariantProduction } from '../cards/mana-production';
  * 613 layer engine — see `effects/continuous.ts`), players in the game, and mana sources.
  */
 
+import type { GameGen } from '../decisions';
 import type { Color, ObjectId, OracleId, PlayerId } from '@mtg/shared';
 import type { ManaRestriction, PaymentPurpose, WardCost } from '../cards/ability';
 import type {
@@ -829,11 +830,35 @@ export function lifeGainProhibited(ctx: GameContext, playerId: PlayerId): boolea
   );
 }
 
-/** Rules prohibition applies to both costs and effects, and disappears with the ability. */
+/**
+ * Rules prohibition applies to both costs and effects, and disappears with the ability. While an
+ * opponent's spell or ability is carrying out its instructions, "can't cause you to sacrifice"
+ * (Sigarda, Host of Herons) also rules it out.
+ */
 export function canBeSacrificed(ctx: GameContext, permanent: EnginePermanent): boolean {
+  const cause = ctx.resolvingControllerId;
+  const forced = cause !== undefined && cause !== permanent.controllerId;
   return !gatherRuleStatics(ctx).some(
-    (entry) => entry.sourceCardId === permanent.cardId && entry.static.kind === 'cantBeSacrificed',
+    (entry) =>
+      (entry.static.kind === 'cantBeSacrificed' && entry.sourceCardId === permanent.cardId) ||
+      (forced &&
+        entry.static.kind === 'opponentsCantCauseSacrifice' &&
+        entry.controllerId === permanent.controllerId),
   );
+}
+
+/**
+ * Run a cost payment made while something resolves (mana for a tax, a spell cast from the effect):
+ * the player chooses to pay it, so the resolving object's controller causes none of it.
+ */
+export function* payingCosts<T>(ctx: GameContext, payment: GameGen<T>): GameGen<T> {
+  const cause = ctx.resolvingControllerId;
+  delete ctx.resolvingControllerId;
+  try {
+    return yield* payment;
+  } finally {
+    if (cause !== undefined) ctx.resolvingControllerId = cause;
+  }
 }
 
 /**

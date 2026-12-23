@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "card": "Soul Conduit",
+  "supportCards": [
+    {
+      "name": "Scenario Bond",
+      "typeLine": "Sorcery",
+      "manaCost": "{B}",
+      "oracleText": "You draw a card and you lose 2 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "soul-conduit-swaps-life-totals",
+      "title": "Soul Conduit: two players swap life totals",
+      "clauses": [1],
+      "instructions": [
+        "Cast Scenario Bond, which leaves P1 at 38 life.",
+        "Activate Soul Conduit for P1 and P2."
+      ],
+      "expectedOutcome": "P1 has 40 life and P2 has 38.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Soul Conduit",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp"
+          ],
+          "hand": ["Scenario Bond"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bond/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Soul Conduit: /"
+        },
+        {
+          "player": "P1",
+          "choose": "/P1/"
+        },
+        {
+          "player": "P1",
+          "choose": "/P2/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        }
+      ]
+    }
+  ]
+}

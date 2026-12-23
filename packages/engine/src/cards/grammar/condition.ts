@@ -14,7 +14,7 @@ import {
 } from './words';
 import { parseMassSubject, parseSubject, parseTriggerSubject } from './subject';
 import type { Condition } from '../condition';
-import { anyOfConditions, countPermanents } from '../condition';
+import { STARTING_LIFE, anyOfConditions, countPermanents } from '../condition';
 import type { Selector } from '../selector';
 import type { Value } from '../value';
 import { constant } from '../value';
@@ -420,6 +420,17 @@ function parseMoreConditions(clause: string, card: OracleCard): Condition | null
       atLeast({ kind: 'lifeGainedThisTurn' }, 1),
       atLeast({ kind: 'youLostLifeThisTurn' }, 1),
     );
+  // "Activate only if you've cast an instant or sorcery spell this turn" (Potioner's Trove).
+  if (clause === "you've cast an instant or sorcery spell this turn")
+    return { kind: 'castSpellThisTurn', category: 'instantOrSorcery', cmp: '>=', n: 1 };
+  // "7 life more than your starting life total" (Speaker of the Heavens).
+  {
+    const m = clause.match(
+      /^you have (?:at least )?(\w+)(?: or more)? life more than your starting life total$/,
+    );
+    const n = m === null ? null : parseAmount(m[1] as string);
+    if (n !== null) return atLeast({ kind: 'lifeTotal', scope: 'you' }, STARTING_LIFE + n);
+  }
   if (clause === 'it was cast') return { kind: 'sourceWasCast' };
   if (clause === 'you control your commander') return { kind: 'controlsYourCommander' };
   if (/^(?:~|this (?:artifact|creature|enchantment|land|permanent)) is untapped$/.test(clause))
@@ -595,7 +606,14 @@ export function parseConditionClause(
 export function parseActivationCondition(
   ...args: Parameters<typeof parseActivationConditionUntraced>
 ): ReturnType<typeof parseActivationConditionUntraced> {
-  const result = parseActivationConditionUntraced(...args);
+  // What else an intervening-if can ask of players and the board. "It …" clauses are about a
+  // trigger's object or a cast, which an activation has none of.
+  const result =
+    parseActivationConditionUntraced(...args) ??
+    (/^(?:you|an opponent|there|a |creatures )/.test(args[0]) &&
+    !/^you cast it|\bother\b/.test(args[0])
+      ? parseConditionClause(...args)
+      : null);
   if (result === null) noteSlotFailure('condition', args[0]);
   return result;
 }

@@ -31827,6 +31827,249 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "1dcbd583-3388-4b34-a7cd-131648aa6abd": {
+      "name": "Winter Orb",
+      "oracleSha256": "4a40050d256c8f3122293b75c4f1cbb2a4ad572a7bc747da0b6101e500e7140e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "As long as this artifact is untapped, players can't untap more than one land during their untap steps.",
+          "implementation": [
+            "interpreter: untapLimit of one land while the source is untapped (CR 502.3)"
+          ],
+          "engineTestIds": [
+            "cards/winter-orb.test.ts::winter-orb-one-land-untaps",
+            "cards/winter-orb.test.ts::winter-orb-tapped-does-nothing"
+          ],
+          "viewerScenarioIds": ["winter-orb-one-land-untaps", "winter-orb-tapped-does-nothing"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "602cce3e-7033-47d6-aec1-d755f234f270": {
+      "name": "Adept Watershaper",
+      "oracleSha256": "dca75f78895d247cf20afd67290f1a0ce53a8c1719ce60e6d8490a6852614b9d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Other tapped creatures you control have indestructible.",
+          "implementation": ["interpreter: tapped-creature subject, read with the layers"],
+          "engineTestIds": [
+            "cards/adept-watershaper.test.ts::adept-watershaper-tapped-creatures-survive"
+          ],
+          "viewerScenarioIds": ["adept-watershaper-tapped-creatures-survive"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "126aab4d-df6e-4840-8cdc-49e890b1557f": {
+      "name": "Shao Jun",
+      "oracleSha256": "52b3f8dd07968ecc574aa3402a5acf7e9618c9842cf63c88776cb3833f3afa9a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Leap Strike — During your turn, Shao Jun has flying and first strike.",
+          "implementation": ["interpreter: during-your-turn sentence with two keywords"],
+          "engineTestIds": [
+            "cards/shao-jun.test.ts::shao-jun-flies-on-your-turn",
+            "cards/shao-jun.test.ts::shao-jun-grounded-on-other-turns"
+          ],
+          "viewerScenarioIds": ["shao-jun-flies-on-your-turn", "shao-jun-grounded-on-other-turns"]
+        },
+        {
+          "oracleText": "Rope Dart — Tap two untapped artifacts you control: Shao Jun deals 1 damage to each opponent.",
+          "implementation": [
+            "interpreter: taps two untapped artifacts for 1 damage to each opponent"
+          ],
+          "engineTestIds": ["cards/shao-jun.test.ts::shao-jun-rope-dart"],
+          "viewerScenarioIds": ["shao-jun-rope-dart"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "51b114cd-c174-4d74-a854-07c68b41fc9d": {
+      "name": "Tainted Remedy",
+      "oracleSha256": "bd7e5e47cd5c30dd6c55156fd1240d73481eab7697d502e9f0a43c0a9081572e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "If an opponent would gain life, that player loses that much life instead.",
+          "implementation": [
+            "interpreter: replaces an opponent's life gain with a loss (CR 614.1a)"
+          ],
+          "engineTestIds": ["cards/tainted-remedy.test.ts::tainted-remedy-opponents-lose-life"],
+          "viewerScenarioIds": ["tainted-remedy-opponents-lose-life"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f574bd9f-4246-42cb-bf4e-d2888daa44c9": {
+      "name": "Alchemist's Vial",
+      "oracleSha256": "b215d380155cfe84d4390ee51c912de0cb24cc2329ffc42b6bf7e4e78ba58f09",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When this artifact enters, draw a card.",
+          "implementation": ["interpreter: draws a card as it enters"],
+          "engineTestIds": ["cards/alchemists-vial.test.ts::alchemists-vial-stops-a-blocker"],
+          "viewerScenarioIds": ["alchemists-vial-stops-a-blocker"]
+        },
+        {
+          "oracleText": "{1}, {T}, Sacrifice this artifact: Target creature can't attack or block this turn.",
+          "implementation": ["interpreter: target creature can't attack or block for the turn"],
+          "engineTestIds": ["cards/alchemists-vial.test.ts::alchemists-vial-stops-a-blocker"],
+          "viewerScenarioIds": ["alchemists-vial-stops-a-blocker"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "32599d7c-243b-447b-9d5d-e8e29830ac61": {
+      "name": "Reconnaissance",
+      "oracleSha256": "25d8ff74e9d08163352b3b30119a64f37f8efa949c5972df50aba63b3e39fc68",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{0}: Remove target attacking creature you control from combat and untap it. (If you activate during end of combat, the creature will untap after it deals combat damage.)",
+          "implementation": [
+            "interpreter: removes the attacker from combat (CR 506.4) and untaps it"
+          ],
+          "engineTestIds": ["cards/reconnaissance.test.ts::reconnaissance-calls-off-an-attack"],
+          "viewerScenarioIds": ["reconnaissance-calls-off-an-attack"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "fcb2a95b-cef0-4b29-8b2b-538f380aff2b": {
+      "name": "Vampire Hexmage",
+      "oracleSha256": "2180116f1bf4f56057eb80de1c97cf76a2e6cdaad5b3c6155cc2e14be33c87d7",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "First strike",
+          "implementation": ["keyword: first strike"],
+          "engineTestIds": ["cards/vampire-hexmage.test.ts::vampire-hexmage-strips-counters"],
+          "viewerScenarioIds": ["vampire-hexmage-strips-counters"]
+        },
+        {
+          "oracleText": "Sacrifice this creature: Remove all counters from target permanent.",
+          "implementation": ["interpreter: removes every counter of every kind from the target"],
+          "engineTestIds": ["cards/vampire-hexmage.test.ts::vampire-hexmage-strips-counters"],
+          "viewerScenarioIds": ["vampire-hexmage-strips-counters"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b48befc5-a9f2-4a64-a16d-c883b034ea9c": {
+      "name": "Soul Conduit",
+      "oracleSha256": "8691a1eefa95164d15f3439133bc7d79d3dfbd61aef4949af17d33c25ab72c73",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{6}, {T}: Two target players exchange life totals.",
+          "implementation": ["interpreter: two target players exchange life totals (CR 701.12c)"],
+          "engineTestIds": ["cards/soul-conduit.test.ts::soul-conduit-swaps-life-totals"],
+          "viewerScenarioIds": ["soul-conduit-swaps-life-totals"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "e55104e2-4900-48de-b288-d3e6abd5e09e": {
+      "name": "Sigarda, Host of Herons",
+      "oracleSha256": "db45f8bca2c6583bcbccad9b40cdfe7c8662c721997343b413f0ca7f0e1a8d13",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying, hexproof",
+          "implementation": ["keywords: flying, hexproof"],
+          "engineTestIds": ["cards/sigarda-host-of-herons.test.ts::sigarda-ignores-an-edict"],
+          "viewerScenarioIds": ["sigarda-ignores-an-edict"]
+        },
+        {
+          "oracleText": "Spells and abilities your opponents control can't cause you to sacrifice permanents.",
+          "implementation": [
+            "interpreter: an opponent's instruction to sacrifice does nothing, costs still can be paid"
+          ],
+          "engineTestIds": [
+            "cards/sigarda-host-of-herons.test.ts::sigarda-ignores-an-edict",
+            "cards/sigarda-host-of-herons.test.ts::sigarda-your-own-costs-still-work"
+          ],
+          "viewerScenarioIds": ["sigarda-ignores-an-edict", "sigarda-your-own-costs-still-work"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "7140f396-1bfa-4b28-ba28-fa15eba74652": {
+      "name": "Ruins of Oran-Rief",
+      "oracleSha256": "687b6e0a943449444e301cfd627bd68945b643541b50d37efb8120a2f1ba4011",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This land enters tapped.",
+          "implementation": ["interpreter: enters tapped"],
+          "engineTestIds": ["cards/ruins-of-oran-rief.test.ts::ruins-of-oran-rief-enters-tapped"],
+          "viewerScenarioIds": ["ruins-of-oran-rief-enters-tapped"]
+        },
+        {
+          "oracleText": "{T}: Add {C}. ({C} represents colorless mana.)",
+          "implementation": ["interpreter: {T}: Add {C}"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{T}: Put a +1/+1 counter on target colorless creature that entered this turn.",
+          "implementation": [
+            "interpreter: +1/+1 counter on a colorless creature that entered this turn"
+          ],
+          "engineTestIds": [
+            "cards/ruins-of-oran-rief.test.ts::ruins-of-oran-rief-grows-a-new-creature"
+          ],
+          "viewerScenarioIds": ["ruins-of-oran-rief-grows-a-new-creature"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ad65bb8e-57de-49f3-ba7c-be62cf3fe3df": {
+      "name": "Goblin Burrows",
+      "oracleSha256": "25adee7d621df03162d3d943a6ca5853f94721b8d73f700c5a8c86c93f75d5de",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {C}.",
+          "implementation": ["interpreter: {T}: Add {C}"],
+          "engineTestIds": ["cards/goblin-burrows.test.ts::goblin-burrows-pumps-a-goblin"],
+          "viewerScenarioIds": ["goblin-burrows-pumps-a-goblin"]
+        },
+        {
+          "oracleText": "{1}{R}, {T}: Target Goblin creature gets +2/+0 until end of turn.",
+          "implementation": ["interpreter: a creature-type creature target gets +2/+0"],
+          "engineTestIds": ["cards/goblin-burrows.test.ts::goblin-burrows-pumps-a-goblin"],
+          "viewerScenarioIds": ["goblin-burrows-pumps-a-goblin"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d604c75e-9d81-49de-80bc-08f4ef3ee975": {
+      "name": "Potioner's Trove",
+      "oracleSha256": "f996768809ac3ff698d6295fdd094f8fea3fe8e59cfd9f2063b7f03a54117cb9",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add one mana of any color.",
+          "implementation": ["interpreter: {T}: Add one mana of any color"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{T}: You gain 2 life. Activate only if you've cast an instant or sorcery spell this turn.",
+          "implementation": [
+            "interpreter: activation condition on the instants and sorceries cast this turn"
+          ],
+          "engineTestIds": ["cards/potioners-trove.test.ts::potioners-trove-after-a-sorcery"],
+          "viewerScenarioIds": ["potioners-trove-after-a-sorcery"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

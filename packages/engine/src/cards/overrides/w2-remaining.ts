@@ -10,7 +10,6 @@ import {
   ofSupertype,
   ofType,
   powerAtLeast,
-  toughnessAtLeast,
   YOURS,
 } from '../selector';
 import { NINJA_1_1_BLACK, SPIDER_2_2_REACH_GREEN } from '../tokens';
@@ -23,33 +22,6 @@ const YOUR_CREATURES = allOf(CREATURE, YOURS);
 const AURA = ofSubtype('Aura');
 
 export function registerW2RemainingOverrides(): void {
-  defineCard(
-    '71bc69a5-7cec-4abd-b97d-13f8e1f9afac',
-    'Baxter Building',
-    ['{4}, {T}: Draw a card. Activate only if you control a creature with toughness 4 or greater.'],
-    {
-      activatedAbilities: [
-        {
-          costs: [mana('{4}'), TAP],
-          timing: 'any',
-          condition: {
-            kind: 'countPermanents',
-            selector: allOf(CREATURE, toughnessAtLeast(4)),
-            scope: 'you',
-            cmp: '>=',
-            n: 1,
-          },
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [{ op: 'draw', count: constant(1) }],
-            description: 'Draw a card',
-          },
-        },
-      ],
-    },
-  );
-
   // Brigid's back-face counted choice mana ability is handled by the generic mana grammar.
 
   defineCard(

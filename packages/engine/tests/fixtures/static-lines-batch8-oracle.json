@@ -1,0 +1,1169 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-22",
+  "cards": [
+    {
+      "sha256": "dca75f78895d247cf20afd67290f1a0ce53a8c1719ce60e6d8490a6852614b9d",
+      "card": {
+        "oracleId": "602cce3e-7033-47d6-aec1-d755f234f270",
+        "scryfallId": "6e53f246-8347-4632-9d5b-4aeb12f7b762",
+        "name": "Adept Watershaper",
+        "manaCost": "{2}{W}",
+        "cmc": 3,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Merfolk Cleric",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Merfolk",
+          "Cleric"
+        ],
+        "oracleText": "Other tapped creatures you control have indestructible.",
+        "power": "3",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b215d380155cfe84d4390ee51c912de0cb24cc2329ffc42b6bf7e4e78ba58f09",
+      "card": {
+        "oracleId": "f574bd9f-4246-42cb-bf4e-d2888daa44c9",
+        "scryfallId": "251f89c5-d4da-4754-83fa-218c8864ef41",
+        "name": "Alchemist's Vial",
+        "manaCost": "{2}",
+        "cmc": 2,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "When this artifact enters, draw a card.\n{1}, {T}, Sacrifice this artifact: Target creature can't attack or block this turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "5bbebda1b29fd5f1f6ed3f3346850046bd87ebc492eeb28261fa663f42f6cc12",
+      "card": {
+        "oracleId": "158cb888-a115-4d50-a82f-746622f0578e",
+        "scryfallId": "3b9d72a8-8acf-42c6-8adf-cbaecb4a985a",
+        "name": "Axis of Mortality",
+        "manaCost": "{4}{W}{W}",
+        "cmc": 6,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "At the beginning of your upkeep, you may have two target players exchange life totals.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "0b9bd3074f36fd9290094e262f04fe16b2dd2bdbd56384ca85787f5109b22acd",
+      "card": {
+        "oracleId": "fbcf0c1c-29a7-4e83-8b06-869f83be49cd",
+        "scryfallId": "97c72d4b-a5d4-4f68-bbcd-b7ed0326fc1c",
+        "name": "Calamity of Cinders",
+        "manaCost": "{5}{R}{R}",
+        "cmc": 7,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nCalamity of Cinders deals 6 damage to each untapped creature.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Convoke"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e71379c8568406d0fada8a001e6a1974cfbdab1c895391f8a7141c4debb67548",
+      "card": {
+        "oracleId": "28df85d6-e13a-4178-a361-7015afd316ca",
+        "scryfallId": "e432b156-baf0-48a1-b8fb-1aa18bfbf7de",
+        "name": "Chalice of Life // Chalice of Death",
+        "manaCost": "{3}",
+        "cmc": 3,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: You gain 1 life. Then if you have at least 10 life more than your starting life total, transform this artifact.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Transform"
+        ],
+        "layout": "transform",
+        "commanderLegality": "legal",
+        "isBasicLand": false,
+        "backFace": {
+          "name": "Chalice of Death",
+          "typeLine": "Artifact",
+          "oracleText": "{T}: Target player loses 5 life.",
+          "manaCost": null,
+          "colors": [],
+          "power": null,
+          "toughness": null,
+          "loyalty": null,
+          "defense": null
+        }
+      }
+    },
+    {
+      "sha256": "c7824dcf00e3236f48e0334c917e73e63bb00faf9a21f06926f3398fad002367",
+      "card": {
+        "oracleId": "7662af07-1ebc-4545-bffd-7a2e0c513b71",
+        "scryfallId": "495c6b21-3e2b-417c-9387-6747993cbffe",
+        "name": "Defenders of Humanity",
+        "manaCost": "{X}{2}{W}",
+        "cmc": 3,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "When this enchantment enters, create X 2/2 white Astartes Warrior creature tokens with vigilance.\n{X}{2}{W}, Exile this enchantment: Create X 2/2 white Astartes Warrior creature tokens with vigilance. Activate only if you control no creatures and only during your turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "434533c93cb0450dd55f24792414937dfa6314439acf669dfb407f6513b76296",
+      "card": {
+        "oracleId": "db1ea6e0-4076-49dd-92f7-7e6d7eb65a27",
+        "scryfallId": "fa4ecacf-f036-45ea-8aa7-f012120429d3",
+        "name": "Endbringer",
+        "manaCost": "{5}{C}",
+        "cmc": 6,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Creature — Eldrazi",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Eldrazi"
+        ],
+        "oracleText": "Untap this creature during each other player's untap step.\n{T}: This creature deals 1 damage to any target.\n{C}, {T}: Target creature can't attack or block this turn.\n{C}{C}, {T}: Draw a card.",
+        "power": "5",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "25adee7d621df03162d3d943a6ca5853f94721b8d73f700c5a8c86c93f75d5de",
+      "card": {
+        "oracleId": "ad65bb8e-57de-49f3-ba7c-be62cf3fe3df",
+        "scryfallId": "dc36acc6-db4b-45b7-b526-7966ff82a44f",
+        "name": "Goblin Burrows",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: Add {C}.\n{1}{R}, {T}: Target Goblin creature gets +2/+0 until end of turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "9fa326a13ba9030b39351f0c8e3f343e0edfac555afbbda7a60a0e32567cf4ae",
+      "card": {
+        "oracleId": "9ec5a487-d8ed-459a-8f58-56f6e9a2dfe8",
+        "scryfallId": "388169df-4cce-452d-9215-e3f814ff4fdf",
+        "name": "Labyrinth of Skophos",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: Add {C}.\n{4}, {T}: Remove target attacking or blocking creature from combat.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "cb9332567c66243d550a1ebd8f3be35ee75215bf2cb5d4f5f385709156bc82f0",
+      "card": {
+        "oracleId": "f587676e-d45f-4b1d-be2c-b404d8f55fb3",
+        "scryfallId": "81357a2a-e436-469f-8610-3572c29fef15",
+        "name": "Magus of the Mirror",
+        "manaCost": "{4}{B}{B}",
+        "cmc": 6,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Human Wizard",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Wizard"
+        ],
+        "oracleText": "{T}, Sacrifice this creature: Exchange life totals with target opponent. Activate only during your upkeep.",
+        "power": "4",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "6b4a49a1970e60e4fabcced9ec274bc6fa060df435848ad539334792f9ba0b37",
+      "card": {
+        "oracleId": "b3b5137d-0225-4dba-9231-d235ab0f137c",
+        "scryfallId": "9a1e15e7-4ba6-41ad-b27b-aee2d037b6a7",
+        "name": "Novijen, Heart of Progress",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [
+          "G",
+          "U"
+        ],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: Add {C}.\n{G}{U}, {T}: Put a +1/+1 counter on each creature that entered this turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "73cdf8ff1513d6256f0a62d56e30ebd8ce2d6dcd3ff53fbc7dbcc0efa644564a",
+      "card": {
+        "oracleId": "3ad69bfb-2e51-4fe9-8d2f-7d071a4f1c69",
+        "scryfallId": "ee8cf7aa-388c-47ec-be59-6ba98f3853cb",
+        "name": "Okina, Temple to the Grandfathers",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Legendary Land",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: Add {G}.\n{G}, {T}: Target legendary creature gets +1/+1 until end of turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "1800bbd2c95aa67e029103eced9040750d5f80e52c3e0e8b3975c78ee4d5ddbe",
+      "card": {
+        "oracleId": "9552fc97-9e6d-4307-bf58-30bf956356bf",
+        "scryfallId": "95df49ae-e75f-4d97-8323-ebb62ff1df33",
+        "name": "Plague Drone",
+        "manaCost": "{3}{B}",
+        "cmc": 4,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Demon",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Demon"
+        ],
+        "oracleText": "Flying\nRot Fly — If an opponent would gain life, that player loses that much life instead.",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Rot Fly"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "2229ee4985a737b7ca1ca849b6e17cc02a18dc17523318f639ecc2d97bdd21be",
+      "card": {
+        "oracleId": "8c1ea1a5-5966-4d14-8361-ffc6a8d1bd79",
+        "scryfallId": "13a5413a-a082-4f9d-93f5-123e689b3b72",
+        "name": "Plaxcaster Frogling",
+        "manaCost": "{1}{G}{U}",
+        "cmc": 3,
+        "colors": [
+          "G",
+          "U"
+        ],
+        "colorIdentity": [
+          "G",
+          "U"
+        ],
+        "typeLine": "Creature — Frog Mutant",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Frog",
+          "Mutant"
+        ],
+        "oracleText": "Graft 3 (This creature enters with three +1/+1 counters on it. Whenever another creature enters, you may move a +1/+1 counter from this creature onto it.)\n{2}: Target creature with a +1/+1 counter on it gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+        "power": "0",
+        "toughness": "0",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Graft"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f996768809ac3ff698d6295fdd094f8fea3fe8e59cfd9f2063b7f03a54117cb9",
+      "card": {
+        "oracleId": "d604c75e-9d81-49de-80bc-08f4ef3ee975",
+        "scryfallId": "2123b349-4649-4a15-a8b5-b54414d2b1b7",
+        "name": "Potioner's Trove",
+        "manaCost": "{3}",
+        "cmc": 3,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: Add one mana of any color.\n{T}: You gain 2 life. Activate only if you've cast an instant or sorcery spell this turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "25d8ff74e9d08163352b3b30119a64f37f8efa949c5972df50aba63b3e39fc68",
+      "card": {
+        "oracleId": "32599d7c-243b-447b-9d5d-e8e29830ac61",
+        "scryfallId": "a16012d8-703c-4385-8769-13e3caba3fc6",
+        "name": "Reconnaissance",
+        "manaCost": "{W}",
+        "cmc": 1,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "{0}: Remove target attacking creature you control from combat and untap it. (If you activate during end of combat, the creature will untap after it deals combat damage.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "9ce9479f38e95fb6b14a3bcc7de03886c189b0e5349d19598a2d9ed8e6e5d97f",
+      "card": {
+        "oracleId": "ba58f508-8036-496c-8a2f-c1e410165e93",
+        "scryfallId": "d068192a-6270-4981-819d-4945fa4a2b83",
+        "name": "Repel Calamity",
+        "manaCost": "{1}{W}",
+        "cmc": 2,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Destroy target creature with power or toughness 4 or greater.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c139cf33a6b2f41a163f23f0a1ec97a50396f7170a44db35408233df9b7846c6",
+      "card": {
+        "oracleId": "7e103748-3f76-42ce-a063-d0256b2dce2b",
+        "scryfallId": "62799d24-39a6-4e66-8ac3-7cafa99e6e6d",
+        "name": "Rockface Village",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: Add {C}.\n{T}: Add {R}. Spend this mana only to cast a creature spell.\n{R}, {T}: Target Lizard, Mouse, Otter, or Raccoon you control gets +1/+0 and gains haste until end of turn. Activate only as a sorcery.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "687b6e0a943449444e301cfd627bd68945b643541b50d37efb8120a2f1ba4011",
+      "card": {
+        "oracleId": "7140f396-1bfa-4b28-ba28-fa15eba74652",
+        "scryfallId": "d1159ef6-f3ac-42a0-ae46-7d5eb9b3a6eb",
+        "name": "Ruins of Oran-Rief",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "This land enters tapped.\n{T}: Add {C}. ({C} represents colorless mana.)\n{T}: Put a +1/+1 counter on target colorless creature that entered this turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "0242ac3bb7003f6b4f48c408995e987147547775d582b7612fb27864e97741b6",
+      "card": {
+        "oracleId": "ca405696-8c30-4c01-bf90-11cdf8837942",
+        "scryfallId": "a3e9c8f7-2232-4a2a-8a00-0a2908bc7543",
+        "name": "Shaman of Forgotten Ways",
+        "manaCost": "{2}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Human Shaman",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Shaman"
+        ],
+        "oracleText": "{T}: Add two mana in any combination of colors. Spend this mana only to cast creature spells.\nFormidable — {9}{G}{G}, {T}: Each player's life total becomes the number of creatures they control. Activate only if creatures you control have total power 8 or greater.",
+        "power": "2",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Formidable"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "52b3f8dd07968ecc574aa3402a5acf7e9618c9842cf63c88776cb3833f3afa9a",
+      "card": {
+        "oracleId": "126aab4d-df6e-4840-8cdc-49e890b1557f",
+        "scryfallId": "085568e5-d622-45ff-9a31-52eaa513ff31",
+        "name": "Shao Jun",
+        "manaCost": "{1}{U}{R}",
+        "cmc": 3,
+        "colors": [
+          "R",
+          "U"
+        ],
+        "colorIdentity": [
+          "R",
+          "U"
+        ],
+        "typeLine": "Legendary Creature — Human Assassin",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Assassin"
+        ],
+        "oracleText": "Leap Strike — During your turn, Shao Jun has flying and first strike.\nRope Dart — Tap two untapped artifacts you control: Shao Jun deals 1 damage to each opponent.",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Leap Strike",
+          "Rope Dart"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "db45f8bca2c6583bcbccad9b40cdfe7c8662c721997343b413f0ca7f0e1a8d13",
+      "card": {
+        "oracleId": "e55104e2-4900-48de-b288-d3e6abd5e09e",
+        "scryfallId": "8f7a6f6d-dfe3-40d3-90dc-58baa8924baf",
+        "name": "Sigarda, Host of Herons",
+        "manaCost": "{2}{G}{W}{W}",
+        "cmc": 5,
+        "colors": [
+          "G",
+          "W"
+        ],
+        "colorIdentity": [
+          "G",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Angel",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Angel"
+        ],
+        "oracleText": "Flying, hexproof\nSpells and abilities your opponents control can't cause you to sacrifice permanents.",
+        "power": "5",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Hexproof"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "df03009c7110e5f674826e10f640e125e932b0d27ebf0658276b725014527c8b",
+      "card": {
+        "oracleId": "8aa97d25-cd51-4ceb-b7eb-af64f0914a8c",
+        "scryfallId": "109bea85-a991-46be-b502-0984160090a8",
+        "name": "Smoke",
+        "manaCost": "{R}{R}",
+        "cmc": 2,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Players can't untap more than one creature during their untap steps.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "5308ab9cb60ee43b9eac859e8ee7c93b3a3de5c16642bbb1c76dde38212f93d9",
+      "card": {
+        "oracleId": "dcc29e59-341c-4175-aa54-f535e2c3e355",
+        "scryfallId": "a9dd7fc2-1eab-4f73-a4e8-6d7551c73a3e",
+        "name": "Sokka's Charge",
+        "manaCost": "{3}{W}",
+        "cmc": 4,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "During your turn, Allies you control have double strike and lifelink.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "8691a1eefa95164d15f3439133bc7d79d3dfbd61aef4949af17d33c25ab72c73",
+      "card": {
+        "oracleId": "b48befc5-a9f2-4a64-a16d-c883b034ea9c",
+        "scryfallId": "aa7e4989-cba7-4e0c-bb9d-140af6c006c3",
+        "name": "Soul Conduit",
+        "manaCost": "{6}",
+        "cmc": 6,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "{6}, {T}: Two target players exchange life totals.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "55fffb75fd47132cad1c5f2049bf7877163d102fc4a135c496fb7328333311ab",
+      "card": {
+        "oracleId": "e4bacf1b-0a45-4c73-857d-dffadb7e6fa5",
+        "scryfallId": "1f44b96a-8498-414a-a4ac-54c80dfa9f23",
+        "name": "Speaker of the Heavens",
+        "manaCost": "{W}",
+        "cmc": 1,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Human Cleric",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Cleric"
+        ],
+        "oracleText": "Vigilance, lifelink (Attacking doesn't cause this creature to tap. Damage dealt by this creature also causes you to gain that much life.)\n{T}: Create a 4/4 white Angel creature token with flying. Activate only if you have at least 7 life more than your starting life total and only as a sorcery.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Lifelink",
+          "Vigilance"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "5f3c43db1fbe01c2b7d1753a5a758f7d4a74679d9a50062d0219c5db16d832f2",
+      "card": {
+        "oracleId": "0004ebd0-dfd6-4276-b4a6-de0003e94237",
+        "scryfallId": "86bf43b1-8d4e-4759-bb2d-0b2e03ba7012",
+        "name": "Static Orb",
+        "manaCost": "{3}",
+        "cmc": 3,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "As long as this artifact is untapped, players can't untap more than two permanents during their untap steps.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c8d64f59cf54d368809bd5ec8994ff0134a4db7f3502204ad159debb2e42d93e",
+      "card": {
+        "oracleId": "5458689c-48e0-48b6-bda8-048fa4718734",
+        "scryfallId": "17a0edb0-697a-4e0b-872b-f3c15c19cbda",
+        "name": "Stoneshaker Shaman",
+        "manaCost": "{2}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Human Shaman",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Shaman"
+        ],
+        "oracleText": "At the beginning of each player's end step, that player sacrifices an untapped land of their choice.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "bd7e5e47cd5c30dd6c55156fd1240d73481eab7697d502e9f0a43c0a9081572e",
+      "card": {
+        "oracleId": "51b114cd-c174-4d74-a854-07c68b41fc9d",
+        "scryfallId": "cbb8edd0-4573-4b52-a3ea-83ed19dbf58d",
+        "name": "Tainted Remedy",
+        "manaCost": "{2}{B}",
+        "cmc": 3,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "If an opponent would gain life, that player loses that much life instead.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "cf1a0a0615375bcdecbe1df4a37a66e4b9b5469c014f0352a34854edf230884a",
+      "card": {
+        "oracleId": "d12d4b54-a13a-46ba-b176-3aaa453ce3e2",
+        "scryfallId": "c8d03346-0802-4058-b89e-1b6076963c8e",
+        "name": "Tajuru Preserver",
+        "manaCost": "{1}{G}",
+        "cmc": 2,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Elf Shaman",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elf",
+          "Shaman"
+        ],
+        "oracleText": "Spells and abilities your opponents control can't cause you to sacrifice permanents.",
+        "power": "2",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "7ead2b3c4d750e3aa308093eec668859fb1ad229d5dd1aa2822b6673bec0a47f",
+      "card": {
+        "oracleId": "249fdd3e-376c-4ec2-a612-4353e0e61ee2",
+        "scryfallId": "29c91aad-bf33-448e-b122-65940fb2e33b",
+        "name": "The Seedcore",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Land — Sphere",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [
+          "Sphere"
+        ],
+        "oracleText": "{T}: Add {C}.\n{T}: Add one mana of any color. Spend this mana only to cast Phyrexian creature spells.\nCorrupted — {T}: Target 1/1 creature gets +2/+1 until end of turn. Activate only if an opponent has three or more poison counters.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Corrupted"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "9a28b5df72ddb2df413975d5ec8e0f998aa37eb549fd914a2ba34f6d8e19eb68",
+      "card": {
+        "oracleId": "b8ef65df-f8e7-44e3-9864-9c127232a2b6",
+        "scryfallId": "e1ccca86-df8b-4fd9-8fdf-0a5a7b14cdee",
+        "name": "The Wandering Rescuer",
+        "manaCost": "{3}{W}{W}",
+        "cmc": 5,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Human Samurai Noble",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Samurai",
+          "Noble"
+        ],
+        "oracleText": "Flash\nConvoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nDouble strike\nOther tapped creatures you control have hexproof.",
+        "power": "3",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Double strike",
+          "Flash",
+          "Convoke"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "2180116f1bf4f56057eb80de1c97cf76a2e6cdaad5b3c6155cc2e14be33c87d7",
+      "card": {
+        "oracleId": "fcb2a95b-cef0-4b29-8b2b-538f380aff2b",
+        "scryfallId": "97ec2e55-fa60-4ee1-b9c0-e6b84939697b",
+        "name": "Vampire Hexmage",
+        "manaCost": "{B}{B}",
+        "cmc": 2,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Vampire Shaman",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Vampire",
+          "Shaman"
+        ],
+        "oracleText": "First strike\nSacrifice this creature: Remove all counters from target permanent.",
+        "power": "2",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "First strike"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "959b672fab02b443dcbc1a51640f68924ecba0b3f41a2dce6bfbf46838b0102f",
+      "card": {
+        "oracleId": "e30b4eb8-6393-486a-9f8e-970ad2351d8a",
+        "scryfallId": "45f20aa9-a498-45f5-8fa5-c40bf5249414",
+        "name": "Wasteland Viper",
+        "manaCost": "{G}",
+        "cmc": 1,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Snake",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Snake"
+        ],
+        "oracleText": "Deathtouch\nBloodrush — {G}, Discard this card: Target attacking creature gets +1/+2 and gains deathtouch until end of turn.",
+        "power": "1",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Bloodrush",
+          "Deathtouch"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "01c4872ac0bb2127eea18c1a2c71d02f2818e53f6669a2e0b12f23df519315ac",
+      "card": {
+        "oracleId": "b922f057-1c91-43eb-b74a-8a933b1be2d2",
+        "scryfallId": "f76bc2da-8f4b-4153-8a7b-c601b19affaf",
+        "name": "Winter Moon",
+        "manaCost": "{2}",
+        "cmc": 2,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "Players can't untap more than one nonbasic land during their untap steps.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "4a40050d256c8f3122293b75c4f1cbb2a4ad572a7bc747da0b6101e500e7140e",
+      "card": {
+        "oracleId": "1dcbd583-3388-4b34-a7cd-131648aa6abd",
+        "scryfallId": "ab3cec7e-513e-400d-a1a8-2c71cdde02c6",
+        "name": "Winter Orb",
+        "manaCost": "{2}",
+        "cmc": 2,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "As long as this artifact is untapped, players can't untap more than one land during their untap steps.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

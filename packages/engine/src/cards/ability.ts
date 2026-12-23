@@ -1045,6 +1045,12 @@ export type Effect =
    */
   | { op: 'loseHalfLifeTarget'; target: EffectRef }
   /**
+   * "Two target players exchange life totals" (Soul Conduit), "Exchange life totals with target
+   * opponent" (Magus of the Mirror), CR 701.12c.
+   */
+  | { op: 'exchangeLifeTotals'; target: EffectRef }
+  | { op: 'exchangeChosenLifeTotals'; targetSlot: number }
+  /**
    * "Double target player's life total" (Beacon of Immortality): the player gains or loses the
    * life that makes the new total twice the current one (CR 701.10d).
    */
@@ -1494,6 +1500,8 @@ export type Effect =
       count: Value | number;
     }
   | { op: 'removeCounters'; target: EffectRef; counter: string; count: Value | number }
+  /** "Remove all counters from target permanent" (Vampire Hexmage): every kind of counter. */
+  | { op: 'removeAllCounters'; target: EffectRef }
   | { op: 'removeCountersEach'; selector: Selector; counter: string; count: Value | number }
   | { op: 'crewVehicle'; minPower: number }
   /**
@@ -2536,6 +2544,13 @@ export type Effect =
    * also covers creatures arriving later (CR 611.2c), unlike a locked set.
    */
   | { op: 'cantBlockThisTurnRule'; selector: Selector }
+  /** "Target creature can't attack or block this turn" (Endbringer). */
+  | { op: 'cantAttackOrBlockThisTurn'; target: EffectRef }
+  /**
+   * "Remove target attacking creature you control from combat and untap it" (Reconnaissance,
+   * CR 506.4).
+   */
+  | { op: 'removeTargetFromCombat'; target: EffectRef; untap?: true }
   /**
    * "Until your next turn, each player may attack only the nearest opponent in the last chosen
    * direction and planeswalkers controlled by that opponent" (Teyo's −2, after its left/right

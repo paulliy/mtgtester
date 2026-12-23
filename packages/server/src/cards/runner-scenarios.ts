@@ -133,6 +133,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'adept-watershaper.json',
+    file: scenarioFile(
+      'adept-watershaper.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/adept-watershaper.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'adorned-pouncer.json',
     file: scenarioFile(
       'adorned-pouncer.json',
@@ -260,6 +273,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/alanias-pathmaker.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'alchemists-vial.json',
+    file: scenarioFile(
+      'alchemists-vial.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/alchemists-vial.json',
           import.meta.url,
         ),
         'utf8',
@@ -2378,6 +2404,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'goblin-burrows.json',
+    file: scenarioFile(
+      'goblin-burrows.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/goblin-burrows.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'goblin-king.json',
     file: scenarioFile(
       'goblin-king.json',
@@ -4295,6 +4331,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'potioners-trove.json',
+    file: scenarioFile(
+      'potioners-trove.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/potioners-trove.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'praetors-grasp.json',
     file: scenarioFile(
       'praetors-grasp.json',
@@ -4544,6 +4593,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'reconnaissance.json',
+    file: scenarioFile(
+      'reconnaissance.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/reconnaissance.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'reiver-demon.json',
     file: scenarioFile(
       'reiver-demon.json',
@@ -4703,6 +4762,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'ruby-medallion.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/ruby-medallion.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'ruins-of-oran-rief.json',
+    file: scenarioFile(
+      'ruins-of-oran-rief.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/ruins-of-oran-rief.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),
@@ -4984,6 +5056,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'shao-jun.json',
+    file: scenarioFile(
+      'shao-jun.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/shao-jun.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'shelter.json',
     file: scenarioFile(
       'shelter.json',
@@ -5013,6 +5095,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/shizo-deaths-storehouse.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'sigarda-host-of-herons.json',
+    file: scenarioFile(
+      'sigarda-host-of-herons.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/sigarda-host-of-herons.json',
           import.meta.url,
         ),
         'utf8',
@@ -5169,6 +5264,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/snapcaster-mage.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'soul-conduit.json',
+    file: scenarioFile(
+      'soul-conduit.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/soul-conduit.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -5615,6 +5720,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'syncopate.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/syncopate.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'tainted-remedy.json',
+    file: scenarioFile(
+      'tainted-remedy.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/tainted-remedy.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -6142,6 +6257,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'vampire-hexmage.json',
+    file: scenarioFile(
+      'vampire-hexmage.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/vampire-hexmage.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'vapor-snag.json',
     file: scenarioFile(
       'vapor-snag.json',
@@ -6360,6 +6488,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/wildwood-scourge.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'winter-orb.json',
+    file: scenarioFile(
+      'winter-orb.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/winter-orb.json', import.meta.url),
         'utf8',
       ),
     ),

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "card": "Potioner's Trove",
+  "supportCards": [
+    {
+      "name": "Scenario Pact",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 1 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "potioners-trove-after-a-sorcery",
+      "title": "Potioner's Trove: life once you've cast a sorcery",
+      "clauses": [2],
+      "instructions": [
+        "Cast Potioner's Trove.",
+        "Cast Scenario Pact, a sorcery with which P1 gains 1 life.",
+        "Activate Potioner's Trove."
+      ],
+      "expectedOutcome": "P1 gains 1 and then 2 life, to 43.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Plains", "Plains", "Plains", "Plains"],
+          "hand": ["Potioner's Trove", "Scenario Pact"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Potioner's Trove/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Pact/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Potioner's Trove: /"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "tapped": {
+            "card": "Potioner's Trove",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}

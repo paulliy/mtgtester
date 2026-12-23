@@ -223,6 +223,13 @@ export function parseStaticSentence(
     }
     return { statics, rules: [{ kind: 'controllerHexproof' }] };
   }
+  // "During your turn, Allies you control have double strike and lifelink" (Sokka's Charge).
+  if (lower.startsWith('during your turn, '))
+    return parseStaticSentence(
+      `as long as it's your turn, ${lower.slice('during your turn, '.length)}`,
+      card,
+      readers,
+    );
   const masked = maskQuotes(lower);
   const fronted = masked.match(/^as long as (.+?), /);
   const trailing = fronted === null ? masked.match(/^(.+) as long as ([^"]+)$/) : null;
@@ -270,7 +277,12 @@ export function parseStaticSentence(
   const conditional: RuleStatic[] = [];
   for (const rule of rules) {
     // Only these rules check a condition as they apply; any other would ignore it.
-    if (rule.kind !== 'costReduction' && rule.kind !== 'doesntUntapMatching') return null;
+    if (
+      rule.kind !== 'costReduction' &&
+      rule.kind !== 'doesntUntapMatching' &&
+      rule.kind !== 'untapLimit'
+    )
+      return null;
     conditional.push({ ...rule, condition: both(condition, rule.condition) });
   }
   return { statics: [], rules: conditional };

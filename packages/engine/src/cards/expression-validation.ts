@@ -356,7 +356,11 @@ const conditionShapes = {
   giftPromised: {},
   sourceClassLevel: { cmp: oneOf('>=', '<=', '=='), n: finite },
   eventPlayerHandSize: { cmp: oneOf('>=', '<=', '=='), n: finite },
-  castSpellThisTurn: { category: oneOf('any', 'noncreature'), cmp: oneOf('>=', '<='), n: finite },
+  castSpellThisTurn: {
+    category: oneOf('any', 'noncreature', 'instantOrSorcery'),
+    cmp: oneOf('>=', '<='),
+    n: finite,
+  },
   modifiedCreatureDiedUnderYourControlThisTurn: {},
   youAttackedThisTurn: {},
   turnHistoryCount: {
@@ -500,6 +504,8 @@ const effectExpressions = {
   returnArtifactCreaturesUpToManaValue: {},
   halfLifeDrainTargetOpponent: {},
   loseHalfLifeTarget: {},
+  exchangeLifeTotals: {},
+  exchangeChosenLifeTotals: {},
   doubleLifeTotal: {},
   setLifeTotal: {
     amount: (value, path, issues) => {
@@ -619,6 +625,7 @@ const effectExpressions = {
   giveTargetPoisonCounters: { count: numericExpression },
   removeCounters: { count: numericExpression },
   removeCountersEach: { selector: selector, count: numericExpression },
+  removeAllCounters: {},
   crewVehicle: {},
   becomeArtifactCreature: {},
   exileEach: { selector: selector },
@@ -798,6 +805,8 @@ const effectExpressions = {
   addAttackRequirement: { selector: optional(selector) },
   cantBlockEach: { selector: selector },
   cantBlockThisTurnRule: { selector: selector },
+  cantAttackOrBlockThisTurn: {},
+  removeTargetFromCombat: {},
   limitAttacksToNearestOpponent: {},
   attackLifeTaxUntilYourNextTurn: {},
   chooseOpponentForSource: {},

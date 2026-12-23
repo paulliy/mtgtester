@@ -1244,6 +1244,11 @@ export interface GameContext {
    * log aid only, never read for rules.
    */
   resolvingSource?: string;
+  /**
+   * Who controls the spell or ability resolving right now, while its instructions rather than a
+   * cost are being carried out: the player who would cause a sacrifice (Sigarda, Host of Herons).
+   */
+  resolvingControllerId?: PlayerId;
   /** CR 608.2h departure information for objects moved by the resolving effect. */
   resolutionObjectFacts?: Map<ObjectId, ObjectFacts>;
   /**

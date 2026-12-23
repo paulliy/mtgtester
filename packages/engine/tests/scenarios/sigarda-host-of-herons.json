@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "card": "Sigarda, Host of Herons",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Elf",
+      "typeLine": "Creature — Elf",
+      "manaCost": "{G}",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Edict",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}{B}",
+      "oracleText": "Each opponent sacrifices a creature."
+    },
+    {
+      "name": "Scenario Offering",
+      "typeLine": "Sorcery",
+      "manaCost": "{B}",
+      "oracleText": "As an additional cost to cast this spell, sacrifice a creature.\nDraw two cards."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "sigarda-ignores-an-edict",
+      "title": "Sigarda, Host of Herons: an edict takes nothing from you",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Scenario Edict, which makes each opponent sacrifice a creature, against P2's Sigarda and P3's Scenario Elf."
+      ],
+      "expectedOutcome": "P2 keeps every creature. P3 sacrifices Scenario Elf.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Swamp", "Swamp"],
+          "hand": ["Scenario Edict"]
+        },
+        "P2": {
+          "battlefield": ["Sigarda, Host of Herons", "Scenario Bear"]
+        },
+        "P3": {
+          "battlefield": ["Scenario Elf"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Edict/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Sigarda, Host of Herons", "Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P3",
+            "zone": "graveyard",
+            "has": ["Scenario Elf"]
+          }
+        },
+        {
+          "keywords": {
+            "card": "Sigarda, Host of Herons",
+            "player": "P2",
+            "has": ["flying", "hexproof"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sigarda-your-own-costs-still-work",
+      "title": "Sigarda, Host of Herons: you can still sacrifice for your own spells",
+      "clauses": [2],
+      "instructions": [
+        "Cast Sigarda.",
+        "Cast Scenario Offering, sacrificing Scenario Bear as its cost."
+      ],
+      "expectedOutcome": "Scenario Bear is in the graveyard and P1 drew two cards.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Forest",
+            "Swamp",
+            "Scenario Bear"
+          ],
+          "hand": ["Sigarda, Host of Herons", "Scenario Offering"],
+          "libraryTop": ["Island", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Sigarda/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Offering/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island", "Mountain"]
+          }
+        }
+      ]
+    }
+  ]
+}

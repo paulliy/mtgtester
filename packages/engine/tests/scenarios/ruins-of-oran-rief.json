@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "card": "Ruins of Oran-Rief",
+  "supportCards": [
+    {
+      "name": "Scenario Golem",
+      "typeLine": "Artifact Creature — Golem",
+      "manaCost": "{0}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "ruins-of-oran-rief-grows-a-new-creature",
+      "title": "Ruins of Oran-Rief: a colorless creature that just entered grows",
+      "clauses": [3],
+      "instructions": ["Cast Scenario Golem.", "Activate Ruins of Oran-Rief for it."],
+      "expectedOutcome": "Scenario Golem is 3/3.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Ruins of Oran-Rief", "Plains", "Plains"],
+          "hand": ["Scenario Golem"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Golem/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Ruins of Oran-Rief: /",
+          "targets": ["Scenario Golem"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Golem",
+            "power": 3,
+            "toughness": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "ruins-of-oran-rief-enters-tapped",
+      "title": "Ruins of Oran-Rief: enters tapped",
+      "clauses": [1],
+      "instructions": ["Play Ruins of Oran-Rief."],
+      "expectedOutcome": "It is tapped.",
+      "seats": {
+        "P1": {
+          "hand": ["Ruins of Oran-Rief"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Play Ruins of Oran-Rief/"
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Ruins of Oran-Rief",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}
