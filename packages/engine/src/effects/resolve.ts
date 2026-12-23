@@ -13670,7 +13670,9 @@ function* executeAbilityEffects(
         const skipper = effect.controlledBy === undefined ? null : ref(effect.controlledBy);
         for (const perm of massAffected(effect, extraScope?.eventPlayerId)) {
           if (effect.skipNextUntap === true && skipper !== null)
-            perm.skipsNextUntap = skipper as unknown as PlayerId;
+            perm.skipsUntapStepOf = [
+              ...new Set([...(perm.skipsUntapStepOf ?? []), skipper as unknown as PlayerId]),
+            ];
           if (perm.tapped) continue;
           perm.tapped = true;
           queueTriggersForObject(ctx, 'becomesTapped', perm);

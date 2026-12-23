@@ -1519,11 +1519,9 @@ export function leavesBattlefieldTo(perm: EnginePermanent, zone: Zone): Zone {
 /** "If that creature would die this turn, exile it instead" (`exileIfWouldDieTurn`). */
 function diesAsExile(ctx: GameContext, obj: EngineObject): boolean {
   if (obj.zone !== 'battlefield') return false;
-  const perm = obj as EnginePermanent;
-  if (perm.exileIfWouldDieTurn !== ctx.state.turnNumber) return false;
-  // Only creatures and planeswalkers die (CR 700.4).
-  const { types } = computeCharacteristics(ctx, perm);
-  return types.includes('Creature') || types.includes('Planeswalker');
+  // Any permanent put into a graveyard from the battlefield dies (CR 700.4): a battle too, and a
+  // creature that has stopped being one since.
+  return (obj as EnginePermanent).exileIfWouldDieTurn === ctx.state.turnNumber;
 }
 
 /** CR 122.1h: a permanent with a finality counter that would go to a graveyard is exiled instead. */

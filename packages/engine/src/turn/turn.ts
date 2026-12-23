@@ -274,7 +274,7 @@ function* untapStep(ctx: GameContext, skipped: boolean): GameGen<void> {
         perm.controllerId === ap.id &&
         perm.tapped &&
         perm.skipsNextUntap !== true &&
-        perm.skipsNextUntap !== ap.id &&
+        perm.skipsUntapStepOf?.includes(ap.id) !== true &&
         perm.exertedBy?.includes(ap.id) !== true &&
         !heldTapped.has(perm.id) &&
         !staysTappedItself(perm) &&
@@ -309,21 +309,24 @@ function* untapStep(ctx: GameContext, skipped: boolean): GameGen<void> {
       if (left.length > 0) perm.exertedBy = left;
       else delete perm.exertedBy;
     }
-    if (exerted || perm.skipsNextUntap === ap.id) barredThisStep.add(perm.id);
-    if (perm.controllerId !== ap.id) {
-      // "During that player's next untap step" (Sleep) passes even if they lost control of it.
-      if (perm.skipsNextUntap === ap.id) delete perm.skipsNextUntap;
-      continue;
+    // "During that player's next untap step" (Sleep) passes even if they lost control of it.
+    const skipsThisStep = perm.skipsUntapStepOf?.includes(ap.id) === true;
+    if (skipsThisStep) {
+      const left = perm.skipsUntapStepOf?.filter((playerId) => playerId !== ap.id) ?? [];
+      if (left.length > 0) perm.skipsUntapStepOf = left;
+      else delete perm.skipsUntapStepOf;
     }
+    if (exerted || skipsThisStep) barredThisStep.add(perm.id);
+    if (perm.controllerId !== ap.id) continue;
     // CR 302.6: controlled continuously since the turn began → no longer summoning sick.
     perm.summoningSick = false;
     // "Doesn't untap during its controller's next untap step": this is that step, even if the
     // permanent is already untapped, so the effect is used up either way.
-    if (perm.skipsNextUntap === true || perm.skipsNextUntap === ap.id) {
+    if (perm.skipsNextUntap === true) {
       delete perm.skipsNextUntap;
       continue;
     }
-    if (exerted || heldTapped.has(perm.id) || staysTappedItself(perm)) continue;
+    if (exerted || skipsThisStep || heldTapped.has(perm.id) || staysTappedItself(perm)) continue;
     if (untapPermanent(ctx, perm, untappedTogether)) untapped += 1;
   }
   emit(ctx, 'untap', { player: ap.id, count: untapped }, ap.id);

@@ -403,10 +403,11 @@ export interface EnginePermanent extends PermanentState, EngineObject, CastRecor
   mustBlockThisTurn?: boolean;
   /**
    * "That creature doesn't untap during its controller's next untap step" (Abominable Treefolk):
-   * the next untap step of whoever controls it then skips untapping it, and clears this. A player
-   * id is "during THAT PLAYER's next untap step" (Sleep), whoever controls it by then.
+   * the next untap step of whoever controls it then skips untapping it, and clears this.
    */
-  skipsNextUntap?: true | PlayerId;
+  skipsNextUntap?: true;
+  /** "… during that player's next untap step" (Sleep): whoever controls it, once per player named. */
+  skipsUntapStepOf?: PlayerId[];
   /**
    * "If that creature would die this turn, exile it instead" (Anger of the Gods): the turn that
    * replacement lasts for. It is about this object only (CR 400.7).

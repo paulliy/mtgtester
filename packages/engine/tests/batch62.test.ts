@@ -59,6 +59,13 @@ const SUPPORT = [
     'Enchantment',
     "Untap all permanents you control during each other player's untap step.",
   ),
+  spell(
+    'Scenario Frost',
+    'Sorcery',
+    "Tap target creature. It doesn't untap during its controller's next untap step.",
+  ),
+  spell('Scenario Crush', 'Instant', 'Destroy target permanent.'),
+  { ...spell('Scenario Battle', 'Battle — Siege', '', '{2}'), defense: '3' },
   { name: 'Scenario Grove', typeLine: 'Land', oracleText: '{T}: Add {G}.' },
 ];
 
@@ -187,6 +194,29 @@ describe('batch 62', () => {
           name,
         ).toEqual([]);
     });
+  });
+
+  it('spikefield-battle — Spikefield Hazard also exiles a damaged battle that would die', () => {
+    expect(
+      play('Spikefield Hazard // Spikefield Cave', {
+        seats: {
+          P1: {
+            hand: ['Spikefield Hazard // Spikefield Cave', 'Scenario Crush'],
+            battlefield: lands('Mountain', 2),
+          },
+          P2: { battlefield: [{ card: 'Scenario Battle', counters: { defense: 3 } }] },
+        },
+        script: [
+          P1('/^Cast Spikefield Hazard/', ['Scenario Battle']),
+          PASS,
+          cast('Scenario Crush', 'Scenario Battle'),
+        ],
+        expect: [
+          zone('P2', 'exile', ['Scenario Battle']),
+          zone('P2', 'graveyard', [], ['Scenario Battle']),
+        ],
+      }),
+    ).toEqual([]);
   });
 
   it('turn-inside-out — Turn Inside Out manifests dread when the creature dies this turn', () => {
@@ -344,6 +374,33 @@ describe('batch 62', () => {
       expect(steal([cast('Sleep', 'P2')])).toEqual([]);
       // Without Sleep the same creature untaps with its new controller's permanents.
       expect(steal([])).toEqual([]);
+    });
+
+    it('sleep-keeps-other-bars — a bar on its controller outlasts the one Sleep adds', () => {
+      const script = [
+        cast('Scenario Frost', 'Scenario Bear'),
+        cast('Sleep', 'P2'),
+        cast('Scenario Theft', 'Scenario Bear'),
+      ];
+      for (const [steps, tapped] of [
+        [script, true],
+        [script.slice(1), false],
+      ] as const)
+        expect(
+          play('Sleep', {
+            seats: {
+              P1: {
+                hand: ['Scenario Frost', 'Sleep', 'Scenario Theft'],
+                battlefield: lands('Island', 6),
+              },
+              P2: { battlefield: ['Scenario Bear'] },
+            },
+            script: steps,
+            continue: { throughPrecombatMains: 4 },
+            end: { turn: 8 },
+            expect: [{ tapped: { card: 'Scenario Bear', equals: tapped, player: 'P1' } }],
+          }),
+        ).toEqual([]);
     });
 
     it("permission-denied-creatures — Permission Denied and Calamity's Wake still allow creature spells", () => {
