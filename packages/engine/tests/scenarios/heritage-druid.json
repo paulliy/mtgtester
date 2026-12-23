@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "card": "Heritage Druid",
+  "supportCards": [
+    {
+      "name": "Scenario Elf",
+      "typeLine": "Creature — Elf",
+      "manaCost": "{G}",
+      "oracleText": "",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Titan",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{4}{G}{G}",
+      "oracleText": "",
+      "power": "6",
+      "toughness": "6"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "heritage-druid-pays-twice",
+      "title": "Heritage Druid: six Elves pay for a six-mana spell",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Titan with Heritage Druid and five Scenario Elves."],
+      "expectedOutcome": "Heritage Druid's ability is activated twice. All six Elves are tapped, Heritage Druid included, and Scenario Titan enters.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Heritage Druid",
+            "Scenario Elf",
+            "Scenario Elf",
+            "Scenario Elf",
+            "Scenario Elf",
+            "Scenario Elf"
+          ],
+          "hand": ["Scenario Titan"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Titan/"
+        },
+        {
+          "player": "P1",
+          "prompt": "/permanent 1 of 3 to tap/",
+          "choose": "/Heritage Druid/"
+        },
+        {
+          "player": "P1",
+          "prompt": "/permanent 2 of 3 to tap/",
+          "choose": "/Scenario Elf/"
+        },
+        {
+          "player": "P1",
+          "prompt": "/permanent 3 of 3 to tap/",
+          "choose": "/Scenario Elf/"
+        },
+        {
+          "player": "P1",
+          "prompt": "/permanent 1 of 3 to tap/",
+          "choose": "/Scenario Elf/"
+        },
+        {
+          "player": "P1",
+          "prompt": "/permanent 2 of 3 to tap/",
+          "choose": "/Scenario Elf/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Titan"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Heritage Druid",
+            "equals": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "heritage-druid-five-elves-pay-once",
+      "title": "Heritage Druid: five Elves cannot pay for a six-mana spell",
+      "clauses": [1],
+      "instructions": ["Try to cast Scenario Titan with Heritage Druid and four Scenario Elves."],
+      "expectedOutcome": "Five Elves pay for one activation, so Scenario Titan can't be cast and stays in hand.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Heritage Druid",
+            "Scenario Elf",
+            "Scenario Elf",
+            "Scenario Elf",
+            "Scenario Elf"
+          ],
+          "hand": ["Scenario Titan"]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Titan"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Heritage Druid",
+            "equals": false
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -109,7 +109,7 @@ describe('modal triggered abilities choose the mode as they go on the stack (CR 
     expect(order).toEqual(['mode', 'target']);
     const top = ctx.state.stack.at(-1);
     expect(top?.ability?.modes).toBeUndefined();
-    expect(top?.description).toMatch(/\[mode: target creature gets \+2\/\+2/);
+    expect(top?.description).toMatch(/\[mode: Target creature gets \+2\/\+2/);
     expect(top?.targets).toEqual([ally.id]);
 
     const { decisions } = pump(resolveTopOfStack(ctx));
@@ -161,7 +161,7 @@ describe('modal triggered abilities choose the mode as they go on the stack (CR 
     const { decisions } = pump(priorityCheckpoint(ctx));
     expect(decisions).toHaveLength(0);
     expect(ctx.state.eventLog.some((e) => e.type === 'triggerRemovedNoTargets')).toBe(false);
-    expect(ctx.state.stack.at(-1)?.description).toMatch(/\[mode: you gain 3 life\]/);
+    expect(ctx.state.stack.at(-1)?.description).toMatch(/\[mode: You gain 3 life\]/);
 
     pump(resolveTopOfStack(ctx));
     expect(ctx.state.players[0]!.life).toBe(lifeBefore + 3);

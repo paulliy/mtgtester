@@ -154,3 +154,129 @@ describe('manual mana activation (ADR 0030)', () => {
     );
   });
 });
+
+describe('a mana source that pays its own cost', () => {
+  const ironworks = () =>
+    oracle({
+      name: 'Krark-Clan Ironworks',
+      typeLine: 'Artifact',
+      manaCost: '{4}',
+      cmc: 4,
+      power: null,
+      toughness: null,
+      oracleText: 'Sacrifice an artifact: Add {C}{C}.',
+    });
+  const trinket = () =>
+    oracle({
+      name: 'Test Trinket',
+      typeLine: 'Artifact',
+      manaCost: '{1}',
+      power: null,
+      toughness: null,
+      oracleText: '',
+    });
+  const rangers = () =>
+    oracle({
+      name: 'Birchlore Rangers',
+      typeLine: 'Creature — Elf Druid Ranger',
+      manaCost: '{G}',
+      power: '1',
+      toughness: '1',
+      oracleText:
+        'Tap two untapped Elves you control: Add one mana of any color.\nMorph {G} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)',
+    });
+  const elf = () =>
+    oracle({
+      name: 'Test Elf',
+      typeLine: 'Creature — Elf',
+      manaCost: '{G}',
+      power: '1',
+      toughness: '1',
+      oracleText: '',
+    });
+  /** Cast a spell of `manaCost` from hand and pay for it automatically. */
+  const cast = (ctx: GameContext, player: GameContext['state']['players'][0], manaCost: string) => {
+    const card = conjure(ctx, 'P1', oracle({ name: `Test Spell ${manaCost}`, manaCost }), 'hand');
+    const option = computePriorityOptions(ctx, player).find(
+      (o) => o.type === 'castSpell' && (o.payload as { objectId?: string }).objectId === card.id,
+    );
+    if (option === undefined) return false;
+    apply(ctx, option);
+    return true;
+  };
+  const inPlay = (ctx: GameContext) => ctx.state.battlefield.map((p) => p.name);
+
+  it('sacrifices Krark-Clan Ironworks itself for its last activation (fuzz-732)', () => {
+    const { ctx, player } = setup(false);
+    spawn(ctx, 'P1', ironworks());
+    spawn(ctx, 'P1', trinket());
+    // Two artifacts make four mana only if the Trinket goes first and the Ironworks last.
+    expect(cast(ctx, player, '{4}')).toBe(true);
+    expect(inPlay(ctx)).toEqual([]);
+    expect(ctx.state.stack).toHaveLength(1);
+  });
+
+  it('cannot activate Krark-Clan Ironworks again once it is gone', () => {
+    const { ctx, player } = setup(false);
+    spawn(ctx, 'P1', ironworks());
+    spawn(ctx, 'P1', trinket());
+    expect(cast(ctx, player, '{5}')).toBe(false);
+    expect(inPlay(ctx)).toEqual(['Krark-Clan Ironworks', 'Test Trinket']);
+  });
+
+  it('taps Birchlore Rangers for its own cost when it is activated twice', () => {
+    const { ctx, player } = setup(false);
+    spawn(ctx, 'P1', rangers());
+    for (let i = 0; i < 3; i++) spawn(ctx, 'P1', elf());
+    expect(cast(ctx, player, '{2}')).toBe(true);
+    expect(ctx.state.battlefield.every((p) => p.tapped)).toBe(true);
+    expect(ctx.state.stack).toHaveLength(1);
+  });
+
+  it('says at once that 18 creatures cannot make 20 mana, though their tap costs overlap', () => {
+    const { ctx, player } = setup(false);
+    const druid = (name: string, typeLine: string, oracleText: string) =>
+      oracle({ name, typeLine, manaCost: '{G}', power: '1', toughness: '1', oracleText });
+    spawn(
+      ctx,
+      'P1',
+      druid(
+        'Heritage Druid',
+        'Creature — Elf Druid',
+        'Tap three untapped Elves you control: Add {G}{G}{G}.',
+      ),
+    );
+    spawn(ctx, 'P1', rangers());
+    spawn(
+      ctx,
+      'P1',
+      druid(
+        'Supportive Parents',
+        'Creature — Human Citizen',
+        'Tap two untapped creatures you control: Add one mana of any color.',
+      ),
+    );
+    for (let i = 0; i < 15; i++)
+      spawn(ctx, 'P1', druid('Llanowar Elves', 'Creature — Elf Druid', '{T}: Add {G}.'));
+    // Counting each activation on its own, the solver searched this board without end.
+    expect(cast(ctx, player, '{20}')).toBe(false);
+    expect(cast(ctx, player, '{9}{G}')).toBe(true);
+  });
+
+  it('is offered by hand when it is the only thing that can pay', () => {
+    const alone = setup();
+    spawn(alone.ctx, 'P1', ironworks());
+    const [option] = manaOptions(alone.ctx, alone.player);
+    expect(option?.description).toBe('Krark-Clan Ironworks: add {C}{C}');
+    apply(alone.ctx, option!);
+    expect(inPlay(alone.ctx)).toEqual([]);
+    expect(alone.player.manaPool.C).toBe(2);
+
+    const pair = setup();
+    spawn(pair.ctx, 'P1', rangers());
+    expect(manaOptions(pair.ctx, pair.player)).toEqual([]);
+    spawn(pair.ctx, 'P1', elf());
+    apply(pair.ctx, manaOptions(pair.ctx, pair.player)[0]!);
+    expect(pair.ctx.state.battlefield.every((p) => p.tapped)).toBe(true);
+  });
+});

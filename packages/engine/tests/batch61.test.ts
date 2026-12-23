@@ -46,6 +46,11 @@ const SUPPORT = [
   creature('Scenario Ogre', 'Ogre', '3'),
   creature('Scenario Mourner', 'Human', '1', 'Whenever a creature dies, you gain 1 life.'),
   creature('Scenario Giant', 'Giant', '5'),
+  spell(
+    'Scenario Census',
+    'Enchantment',
+    'Whenever one or more +1/+1 counters are put on another creature you control, if you control a creature with power 5 or greater, you gain 1 life.',
+  ),
   creature('Scenario Citizen', 'Human', '1'),
   creature('Scenario Rogue', 'Villain', '1'),
   creature('Scenario Roc', 'Bird', '2', 'Flying'),
@@ -245,6 +250,33 @@ describe('batch 61', () => {
             P2('/^Cast Scenario Doom/', ['Scenario Ogre']),
           ],
           expect: [stats('Scenario Bear', 3, 3), zone('P1', 'graveyard', ['Scenario Ogre'])],
+        }),
+      ).toEqual([]);
+    });
+
+    it('storm-the-seedcore-together — Storm the Seedcore puts every counter on at once', () => {
+      expect(
+        play('Storm the Seedcore', {
+          seats: {
+            P1: {
+              hand: ['Storm the Seedcore'],
+              battlefield: [
+                'Scenario Bear',
+                'Scenario Ogre',
+                'Scenario Census',
+                ...lands('Forest', 4),
+              ],
+            },
+          },
+          script: [
+            P1('/^Cast Storm the Seedcore/'),
+            P1('Target Scenario Bear'),
+            P1('Target Scenario Ogre'),
+            P1('/^1$/'),
+            P1('/^Scenario Census: Whenever/'),
+          ],
+          // The Bear's trigger already sees the 6/6 Ogre, so both creatures' triggers happen.
+          expect: [stats('Scenario Bear', 3, 3), stats('Scenario Ogre', 6, 6), life('P1', 42)],
         }),
       ).toEqual([]);
     });

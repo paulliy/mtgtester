@@ -1783,6 +1783,9 @@ function manaSources(
           .map((p) => p.cardId);
         const count = cost.kind === 'tapOthers' ? cost.count : 1;
         for (let i = 0; i < count; i++) taps.push(candidates);
+        // Without {T} the ability repeats for as long as untapped permanents remain: nine Elves
+        // activate Heritage Druid three times.
+        limit = Math.min(limit, Math.floor(candidates.length / count));
       }
     }
     const shared = {
@@ -1801,7 +1804,12 @@ function manaSources(
           ...(source.costs.some((cost) => cost.kind === 'tap') ? {} : { activation: 0 }),
         },
       ];
-    if (!Number.isFinite(limit) || limit <= 1) return [{ ...source, ...shared }];
+    if (!Number.isFinite(limit) || limit <= 1) {
+      // A repeating tap cost is separate from the permanent's own {T} abilities, even once: Relic of
+      // Legends taps for mana and taps your one legendary creature for mana.
+      const separate = taps.length > 0 && !source.costs.some((cost) => cost.kind === 'tap');
+      return [{ ...source, ...shared, ...(separate ? { activation: 0 } : {}) }];
+    }
     return Array.from({ length: limit }, (_, activation) => ({ ...source, ...shared, activation }));
   });
   if (!includeHand || order === 'board') return boardSources;

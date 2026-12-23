@@ -77,10 +77,18 @@ function activatable(ctx: GameContext, player: EnginePlayerState, source: ManaSo
   if ((source.resources ?? []).some((resource) => resource.available < resource.amount)) {
     return false;
   }
-  if (!sacrificesArePayable(source.sacrifices ?? [], new Set([source.cardId]))) return false;
+  // `manaSourcesFor` lists the source itself only where the cost allows it (Krark-Clan Ironworks may
+  // sacrifice itself, Birchlore Rangers may tap itself), so it is ruled out here only when another
+  // part of the cost already removes it.
+  const spent = new Set(
+    source.costs.some((cost) => cost.kind === 'sacrificeSelf' || cost.kind === 'exileSelf')
+      ? [source.cardId]
+      : [],
+  );
+  if (!sacrificesArePayable(source.sacrifices ?? [], spent)) return false;
   const untapped = new Set(ctx.state.battlefield.filter((p) => !p.tapped).map((p) => p.cardId));
   const taps = (source.taps ?? []).map((group) => group.filter((id) => untapped.has(id)));
-  if (!sacrificesArePayable(taps, new Set([source.cardId]))) return false;
+  if (!sacrificesArePayable(taps, spent)) return false;
   if (source.manaCost !== undefined) {
     const unrestricted = player.manaEntries.filter((entry) => entry.restriction === undefined);
     if (selectEntriesToSpend(unrestricted, source.manaCost) === null) return false;

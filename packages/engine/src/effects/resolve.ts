@@ -2396,6 +2396,29 @@ function* addCounters(
 }
 
 /**
+ * One instruction that puts counters on several permanents puts them all at once, so each
+ * "whenever counters are put" ability sees the finished board (CR 603.2, 603.4).
+ */
+function* putCountersTogether(
+  ctx: GameContext,
+  source: EffectSource,
+  permanents: readonly EnginePermanent[],
+  counter: string,
+  countFor: (perm: EnginePermanent) => number,
+): GameGen<void> {
+  yield* addCounterPlacements(
+    ctx,
+    source,
+    permanents.map((perm) => ({
+      perm,
+      counter,
+      count: countFor(perm),
+      placingPlayerId: source.controllerId,
+    })),
+  );
+}
+
+/**
  * "Each player may put N <counter> counters on a creature they control. Goad each creature that
  * had counters put on it this way." — the whole clause is one resolution in APNAP order
  * (CR 101.4): the ACTIVE player starts, not the ability's controller.
@@ -4206,9 +4229,8 @@ function* executeAbilityEffects(
       }
       case 'putCountersEachChosen': {
         const count = amountOf(effect.count);
-        for (const permanent of legalChosenPermanents(effect.targetSlot)) {
-          yield* addCounters(ctx, source, permanent, effect.counter, count);
-        }
+        const chosen = legalChosenPermanents(effect.targetSlot);
+        yield* putCountersTogether(ctx, source, chosen, effect.counter, () => count);
         break;
       }
       case 'pumpEachChosenUntilEot': {
@@ -4719,10 +4741,13 @@ function* executeAbilityEffects(
         break;
       }
       case 'putCountersDivided': {
-        for (const permanent of legalChosenPermanents(effect.targetSlot)) {
-          const amount = divisionAmounts?.[permanent.id] ?? 0;
-          if (amount > 0) yield* addCounters(ctx, source, permanent, effect.counter, amount);
-        }
+        yield* putCountersTogether(
+          ctx,
+          source,
+          legalChosenPermanents(effect.targetSlot),
+          effect.counter,
+          (permanent) => divisionAmounts?.[permanent.id] ?? 0,
+        );
         break;
       }
       case 'destroy': {
@@ -5588,9 +5613,8 @@ function* executeAbilityEffects(
         // The count is read once (CR 608.2h): Ouroboroid's "X is this creature's power" does not
         // grow as its own counters land.
         const count = amountOf(effect.count);
-        for (const perm of affectedBy(ctx, source, effect.selector)) {
-          yield* addCounters(ctx, source, perm, effect.counter, count);
-        }
+        const affected = affectedBy(ctx, source, effect.selector);
+        yield* putCountersTogether(ctx, source, affected, effect.counter, () => count);
         break;
       }
       case 'putCountersOnCreaturesTargetPlayerControls': {
@@ -16081,8 +16105,14 @@ export function* payManaCost(
         // taps (a convoking creature, a mana elf), and must leave the later tap costs payable —
         // the distinct assignment `planPayment` proved.
         (candidate, remainingCosts) => {
-          const taken = new Set([candidate.cardId, ...future.map((s) => s.cardId)]);
-          if (future.some((s) => s.cardId === candidate.cardId)) return false;
+          // `orderForActivation`'s rule: a source still to come is kept for its own {T}. One without
+          // a {T} may be tapped, for its own cost too (Birchlore Rangers is one of the two Elves).
+          const mayTap = (id: string): boolean =>
+            !future.some(
+              (s) =>
+                s.cardId === id && (s.convoke === true || s.costs.some((c) => c.kind === 'tap')),
+            );
+          if (!mayTap(candidate.cardId)) return false;
           const untapped = new Set(
             ctx.state.battlefield.filter((p) => !p.tapped).map((p) => p.cardId),
           );
@@ -16102,10 +16132,22 @@ export function* payManaCost(
           const planned = source.taps?.[source.taps.length - ownLeft - 1];
           if (planned !== undefined && !planned.includes(candidate.cardId)) return false;
           const own = ownLeft === 0 ? [] : (source.taps ?? []).slice(-ownLeft);
-          const groups = [...own, ...future.flatMap((s) => [...(s.taps ?? [])])].map((group) =>
-            group.filter((id) => untapped.has(id)),
+          // A source that leaves by its own cost (Wild Cantor) can only be tapped before it does.
+          const later = future.flatMap((s, index) => {
+            const left = new Set(
+              future
+                .slice(0, index)
+                .filter((other) =>
+                  other.costs.some((c) => c.kind === 'sacrificeSelf' || c.kind === 'exileSelf'),
+                )
+                .map((other) => other.cardId),
+            );
+            return (s.taps ?? []).map((group) => group.filter((id) => !left.has(id)));
+          });
+          const groups = [...own, ...later].map((group) =>
+            group.filter((id) => untapped.has(id) && mayTap(id)),
           );
-          return sacrificesArePayable(groups, taken);
+          return sacrificesArePayable(groups, new Set([candidate.cardId]));
         },
         (candidate, remainingCosts) => {
           // A permanent reserved for another part of the same cost is never sacrifice fodder.
@@ -16113,30 +16155,43 @@ export function* payManaCost(
           const available = new Set(
             ctx.state.battlefield.filter((p) => !reservedObjectIds.has(p.id)).map((p) => p.cardId),
           );
-          const unavailable = new Set([
-            candidate.cardId,
-            ...future.map((s) => s.cardId),
-            ...sources.map((s) => s.cardId).filter((id) => !available.has(id)),
-          ]);
-          const groups = future.flatMap((s) => [...(s.sacrifices ?? [])]);
+          const inFuture = new Set(future.map((s) => s.cardId));
+          if (inFuture.has(candidate.cardId)) return false;
+          // `orderForActivation`'s rule: a source is fodder once nothing after it activates it, its
+          // own last activation included (Krark-Clan Ironworks sacrificing itself), unless it has
+          // already left by its own cost. Refusing that here left the plan's first activation with
+          // nothing it could sacrifice (fuzz-732).
+          const groups = future.flatMap((s, index) =>
+            (s.sacrifices ?? []).map((group) =>
+              group.filter(
+                (id) =>
+                  !future.some(
+                    (other, at) =>
+                      other.cardId === id &&
+                      (at > index ||
+                        other.costs.some(
+                          (c) => c.kind === 'sacrificeSelf' || c.kind === 'exileSelf',
+                        )),
+                  ),
+              ),
+            ),
+          );
           for (const remaining of remainingCosts) {
             if (remaining.kind !== 'sacrificeOther') continue;
             const candidates = ctx.state.battlefield
               .filter(
                 (p) =>
                   p.controllerId === player.id &&
+                  !inFuture.has(p.cardId) &&
                   sacrificeCandidateAllowed(ctx, remaining, perm, p) &&
                   matchesSelector(ctx, p, remaining.selector, costSource(perm)),
               )
               .map((p) => p.cardId);
             for (let i = 0; i < (remaining.count ?? 1); i++) groups.push(candidates);
           }
-          return (
-            !future.some((s) => s.cardId === candidate.cardId) &&
-            sacrificesArePayable(
-              groups.map((g) => g.filter((id) => available.has(id))),
-              unavailable,
-            )
+          return sacrificesArePayable(
+            groups.map((g) => g.filter((id) => available.has(id))),
+            new Set([candidate.cardId]),
           );
         },
       );

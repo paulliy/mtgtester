@@ -42,6 +42,24 @@ test('real DB-backed supported-pool setup previews and starts a human game', asy
   await abandon(page);
 });
 
+test('a refused start shows its whole reason on a phone', async ({ page, browser }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Start game' }).click();
+  await expect(page).toHaveURL(/\/game$/);
+
+  // Another browser cannot take the seat while that game is unfinished.
+  const other = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const phone = await other.newPage();
+  await phone.goto('/');
+  await phone.getByRole('button', { name: 'Start game' }).click();
+  const reason = phone.getByRole('alert').filter({ hasText: 'The game did not start' });
+  await expect(reason).toContainText('Another player game is still in progress');
+  await expect(reason).toBeInViewport({ ratio: 0.99 });
+  await other.close();
+
+  await abandon(page);
+});
+
 test('a modeled deck from a seat deck menu fills that seat and starts', async ({ page }) => {
   await page.goto('/');
   const preview = page.getByLabel('Matchup preview');

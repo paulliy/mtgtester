@@ -4022,8 +4022,8 @@ describe('Aether Channeler', () => {
     spawn(ctx, 'P2', forest());
     const { decisions } = castChanneler(ctx, /^Draw a card$/i);
     expect(modeOptions(decisions)).toEqual([
-      'create a 1/1 white bird creature token with flying',
-      'draw a card',
+      'Create a 1/1 white Bird creature token with flying',
+      'Draw a card',
     ]);
   });
 

@@ -76,6 +76,29 @@ test('a seeded player game plays a land, casts a spell, and abandons cleanly', a
     await page.setViewportSize({ width, height: 900 });
     await expect(leave).toBeInViewport({ ratio: 1 });
   }
+  // On a phone the decision stays on screen from the first opponent's board to your own hand,
+  // which scrolls clear of it. On its side, the bar above keeps to one line.
+  const pass = page.getByRole('button', { name: 'Pass priority', exact: true });
+  await expect(pass).toBeVisible({ timeout: 60_000 });
+  for (const viewport of [
+    { width: 390, height: 844 },
+    { width: 844, height: 390 },
+  ]) {
+    await page.setViewportSize(viewport);
+    await page.locator('.player-layout').evaluate((layout) => (layout.scrollTop = 0));
+    await expect(page.locator('.opponent .id-badge').first()).toBeInViewport({ ratio: 1 });
+    await expect(pass).toBeInViewport({ ratio: 1 });
+    await expect(async () => {
+      await page
+        .locator('.player-layout')
+        .evaluate((layout) => (layout.scrollTop = layout.scrollHeight));
+      const hand = (await page.locator('.hand-row').boundingBox())!;
+      const decision = (await page.locator('.decision').boundingBox())!;
+      expect(hand.y + hand.height).toBeLessThanOrEqual(decision.y);
+    }).toPass({ timeout: 10_000 });
+    await expect(pass).toBeInViewport({ ratio: 1 });
+  }
+  expect((await page.locator('.topbar').boundingBox())!.height).toBeLessThan(64);
   await page.setViewportSize(desktop);
 
   const playable = page.locator('.playable-now');
