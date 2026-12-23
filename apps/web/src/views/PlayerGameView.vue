@@ -1470,6 +1470,15 @@ const exileShown = computed(
   () =>
     pilesOpen.value.exile || humanExile.value.some((card) => zoneTargetIds.value.includes(card.id)),
 );
+// Beside a pinned hand (short, wide windows) an opened pile can sit below the fold: bring it up.
+// Phones scroll the whole board, prompt included, so there the page stays where it is.
+watch([graveyardShown, exileShown], (now, before) => {
+  if (!now.some((shown, i) => shown && !before[i])) return;
+  if (!window.matchMedia('(min-width: 901px)').matches) return;
+  void nextTick(() =>
+    document.getElementById('player-zones')?.scrollIntoView({ block: 'nearest' }),
+  );
+});
 /**
  * Mana you can make by hand right now, by the permanent that makes it (ADR 0030). Not while a
  * spell's targets are being chosen or combat is being declared: a click there means that.
@@ -4276,9 +4285,23 @@ button.primary {
   grid-template-columns: minmax(0, 1fr) 22rem;
 }
 .table {
-  min-height: 44rem;
-  grid-template-rows: minmax(0, 33fr) auto minmax(0, 54fr);
+  /* What your side needs at least: its header, a row of tiles, a row of lands, and the hand. */
+  --human-min: 27.5rem;
+  --strip: 0rem;
+  min-height: max(44rem, calc(13rem + var(--strip) + var(--human-min)));
+  grid-template-rows: minmax(0, 33fr) auto minmax(var(--human-min), 54fr);
   gap: 0;
+}
+/* The combat strip and an open graveyard or exile make the board taller, and it scrolls. Squeezed
+   into the same height, they pushed your lands or the open pile out of reach. */
+.table.has-combat {
+  --strip: 7.5rem;
+}
+.table:has(#player-zones > :not(.empty)) {
+  --human-min: 39rem;
+}
+.table:has(#player-zones > :not(.empty) ~ :not(.empty)) {
+  --human-min: 50.5rem;
 }
 
 /* Each band keeps its row, whether or not the combat strip is showing. */
@@ -5089,6 +5112,10 @@ button.primary {
     bottom: 0;
     z-index: 11;
     background: var(--paper);
+  }
+  /* Scrolled into view when it opens: above the hand, not behind it. */
+  #player-zones {
+    scroll-margin-bottom: 14rem;
   }
   .decision .pinned {
     position: sticky;
