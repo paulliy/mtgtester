@@ -42,6 +42,13 @@ const support = [
   card('Scenario Pact', 'Sorcery', '{1}', 'You gain 5 life.'),
   card('Scenario Jolt', 'Sorcery', '{1}', 'Scenario Jolt deals 7 damage to target player.'),
   card('Scenario Meal', 'Sorcery', '{1}', 'Create a Food token.'),
+  card('Scenario Cookie', 'Artifact Creature — Food Golem', '{1}', 'Haste', ['1', '1']),
+  card(
+    'Scenario Mirror',
+    'Sorcery',
+    '{1}',
+    "Create a token that's a copy of target creature you control.",
+  ),
   card('Scenario Spore', 'Sorcery', '{1}', 'Create a 1/1 green Saproling creature token.'),
   card(
     'Scenario Captain',
@@ -201,6 +208,21 @@ describe('token-creation replacements', () => {
       make('Xorn', ['Bilbo, Fellow Conspirator'], 'Scenario Meal', [
         zone('battlefield', { has: ['Food', 'Treasure', 'Treasure'] }),
       ]),
+    ).toEqual([]);
+  });
+
+  it('Bilbo makes a plain Food in place of a copy that is a Food (CR 111.10)', () => {
+    expect(
+      play('Bilbo, Fellow Conspirator', {
+        seats: {
+          P1: {
+            battlefield: ['Bilbo, Fellow Conspirator', 'Scenario Cookie', 'Forest'],
+            hand: ['Scenario Mirror'],
+          },
+        },
+        script: [p1('/^Cast Scenario Mirror/', ['Scenario Cookie'])],
+        expect: [zone('battlefield', { has: ['Food', 'Treasure'] })],
+      }),
     ).toEqual([]);
   });
 
