@@ -2348,6 +2348,11 @@ export type Effect =
       toughnessOverride?: number | Value;
       /** "Create N tapped … tokens" — they enter tapped, not enter then tap. */
       tapped?: boolean;
+      /**
+       * "Create a Clue token, a Food token, and a Treasure token" (Fae Offering): the rest of one
+       * creation event, so a replacement of "one or more tokens" applies once (CR 616.1).
+       */
+      together?: { spec: TokenSpec; count: Value }[];
     }
   /**
    * Create tokens that are attacking. They were never declared as attackers (CR 506.3, 508.4): no
@@ -2738,7 +2743,8 @@ export type Effect =
   | ({
       op: 'destroyEach';
       selector: Selector;
-      cantRegenerate?: boolean;
+      /** `creatures`: only the creatures among them can't be (Catastrophe's lands). */
+      cantRegenerate?: boolean | 'creatures';
       /** "Create X … tokens. … destroy all other creatures" (Martial Coup): spares those tokens. */
       exceptCreatedThisWay?: true;
     } & MassLimits)

@@ -289,7 +289,7 @@ function parseDestroy(s: string, card: OracleCard, opts: ChoiceOptions): Effect[
         options: [
           {
             description: 'Destroy all lands',
-            effects: [{ op: 'destroyEach', selector: ofType('Land') }],
+            effects: [{ op: 'destroyEach', selector: ofType('Land'), cantRegenerate: 'creatures' }],
           },
           {
             description: 'Destroy all creatures',
@@ -455,13 +455,17 @@ function parseCounterGroup(s: string, card: OracleCard): Effect[] | null {
 function parseTokenList(s: string, sentence: Sentence): Effect[] | null {
   const m = s.match(/^create (an? \w+ token(?:, an? \w+ token)+), and (an? \w+ token)$/);
   if (m === null) return null;
-  const effects: Effect[] = [];
+  const made: Extract<Effect, { op: 'createToken' }>[] = [];
   for (const item of [...(m[1] as string).split(', '), m[2] as string]) {
-    const one = sentence(`create ${item}`);
-    if (one === null || one.length !== 1) return null;
-    effects.push(...one);
+    const [one, ...more] = sentence(`create ${item}`) ?? [];
+    if (one?.op !== 'createToken' || more.length > 0) return null;
+    if (one.tapped === true || one.powerOverride !== undefined) return null;
+    if (one.toughnessOverride !== undefined) return null;
+    made.push(one);
   }
-  return effects;
+  const [first, ...rest] = made;
+  if (first === undefined) return null;
+  return [{ ...first, together: rest.map(({ spec, count }) => ({ spec, count })) }];
 }
 
 /** "You gain 10 life if you control a creature with power 10 or greater" (Mayael's Aria). */

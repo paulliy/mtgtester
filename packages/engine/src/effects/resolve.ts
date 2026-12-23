@@ -446,8 +446,16 @@ function* destroySimultaneously(
   ctx: GameContext,
   source: EffectSource,
   affected: readonly EnginePermanent[],
-  cantRegenerate: boolean,
+  cantRegenerate: boolean | 'creatures',
 ): GameGen<{ id: string; controllerId: string; token: boolean; creature: boolean }[]> {
+  // Read before anything leaves, as indestructible is.
+  const noShield = new Set(
+    affected
+      .filter((perm) =>
+        cantRegenerate === 'creatures' ? isCreaturePermanent(ctx, perm) : cantRegenerate,
+      )
+      .map((perm) => perm.id),
+  );
   const protectedIds = new Set(
     affected.filter((perm) => hasKeyword(ctx, perm, 'indestructible')).map((perm) => perm.id),
   );
@@ -457,7 +465,7 @@ function* destroySimultaneously(
     if (!ctx.state.battlefield.includes(perm)) continue;
     if (protectedIds.has(perm.id)) {
       emit(ctx, 'destroyPrevented', { target: perm.name, source: source.name });
-    } else if (!(yield* replaceDestruction(ctx, perm, cantRegenerate))) {
+    } else if (!(yield* replaceDestruction(ctx, perm, noShield.has(perm.id)))) {
       emit(ctx, 'destroy', { target: perm.name, source: source.name });
       destroyed.push(perm);
     }
@@ -4933,7 +4941,7 @@ function* executeAbilityEffects(
           ctx,
           source,
           affected,
-          effect.cantRegenerate === true,
+          effect.cantRegenerate ?? false,
         );
         // "Destroyed this way": those the destruction put into a graveyard (a regenerated or
         // replaced one was not destroyed), as they last were on the battlefield (CR 608.2h). A
@@ -9523,17 +9531,30 @@ function* executeAbilityEffects(
         };
         const tokenCount = amountOf(effect.count);
         // Its controller orders a doubler and a "those tokens plus" replacement (CR 616.1).
-        const order = yield* chooseTokenReplacementOrder(ctx, spec, tokenCount, controller.id);
         const battlefieldBefore = new Set(ctx.state.battlefield.map((permanent) => permanent.id));
-        const made = yield* createTokensThatMayDevour(
-          ctx,
-          spec,
-          tokenCount,
-          controller.id,
-          effect.tapped === true,
-          false,
-          order,
-        );
+        const made =
+          effect.together !== undefined
+            ? yield* createTokenGroups(ctx, [
+                {
+                  id: controller.id,
+                  tokens: [
+                    { spec, count: tokenCount },
+                    ...effect.together.map((other) => ({
+                      spec: other.spec,
+                      count: amountOf(other.count),
+                    })),
+                  ],
+                },
+              ])
+            : yield* createTokensThatMayDevour(
+                ctx,
+                spec,
+                tokenCount,
+                controller.id,
+                effect.tapped === true,
+                false,
+                yield* chooseTokenReplacementOrder(ctx, spec, tokenCount, controller.id),
+              );
         createdThisResolution.push(...made);
         createdThisResolutionEvent.push(
           ...made,

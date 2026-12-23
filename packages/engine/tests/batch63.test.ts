@@ -372,6 +372,26 @@ describe('batch 63', () => {
         }),
       ).toEqual([]);
     });
+
+    it('catastrophe-land-creature — choosing lands still stops a land creature regenerating', () => {
+      const run = (mode: string) =>
+        play('Catastrophe', {
+          seats: {
+            P1: {
+              hand: ['Catastrophe'],
+              battlefield: ['Dryad Arbor', 'Yavimaya Hollow', 'Forest', ...lands('Plains', 6)],
+            },
+          },
+          script: [
+            P1('/Yavimaya Hollow.*Regenerate/', ['Dryad Arbor']),
+            cast('Catastrophe'),
+            P1(mode),
+          ],
+          expect: [zone('P1', 'graveyard', ['Dryad Arbor'])],
+        });
+      expect(run('/land/i')).toEqual([]);
+      expect(run('/creature/i')).toEqual([]);
+    });
   });
 
   describe('sweeps and what follows them', () => {
@@ -644,6 +664,25 @@ describe('batch 63', () => {
         }),
       ).toEqual([]);
       expect([count('Scenario Rogue'), count('Spirit')]).toEqual([2, 0]);
+    });
+
+    it('fae-offering-one-event — its three tokens are one creation for Stridehangar Automaton', () => {
+      expect(
+        play('Fae Offering', {
+          seats: {
+            P1: {
+              battlefield: ['Fae Offering', 'Stridehangar Automaton', ...lands('Island', 2)],
+              hand: ['Scenario Bear', 'Scenario Idol'],
+            },
+          },
+          script: [cast('Scenario Bear'), cast('Scenario Idol')],
+          continue: END_STEP,
+          expect: [],
+        }),
+      ).toEqual([]);
+      expect(['Clue', 'Food', 'Treasure', 'Thopter'].map((name) => count(name))).toEqual([
+        1, 1, 1, 1,
+      ]);
     });
 
     it('priest-of-the-blessed-graf-even — Priest of the Blessed Graf makes none when nobody has more', () => {

@@ -217,6 +217,14 @@ const shapes = {
     x: { node: 'Value' },
     description: leaf,
     unableLosesLife: leaf,
+    together: {
+      array: {
+        object: {
+          spec: { node: 'TokenSpec' },
+          count: { node: 'Value' },
+        } satisfies Fields<Objects<Element<Property<Effect, 'together'>>>>,
+      },
+    },
     offer: { array: { node: 'Effect' } },
     reward: { array: { node: 'Effect' } },
     thenX: { array: { node: 'Effect' } },
