@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "card": "Susur Secundi, Void Altar",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{4}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "susur-secundi-void-altar-draws",
+      "title": "Susur Secundi, Void Altar: twelve counters, four cards",
+      "clauses": [2, 4],
+      "instructions": ["Activate the 12+ ability, sacrificing Scenario Ogre."],
+      "expectedOutcome": "P1 has 38 life and drew the four Islands.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Swamp",
+            "Swamp",
+            {
+              "card": "Susur Secundi, Void Altar",
+              "counters": {
+                "charge": 12
+              }
+            },
+            "Scenario Ogre"
+          ],
+          "libraryTop": ["Island", "Island", "Island", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Susur Secundi.*Sacrifice a creature/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 38
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island", "Island", "Island", "Island"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "susur-secundi-void-altar-stations",
+      "title": "Susur Secundi, Void Altar: play it tapped and station it",
+      "clauses": [1, 3],
+      "instructions": ["Play Susur Secundi, Void Altar, then tap Scenario Ogre to station it."],
+      "expectedOutcome": "It is tapped with four charge counters, and nobody lost life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Swamp", "Swamp", "Scenario Ogre"],
+          "hand": ["Susur Secundi, Void Altar"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Play Susur Secundi/"
+        },
+        {
+          "player": "P1",
+          "choose": "/[Ss]tation/"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Susur Secundi, Void Altar",
+            "counter": "charge",
+            "equals": 4
+          }
+        },
+        {
+          "tapped": {
+            "card": "Susur Secundi, Void Altar",
+            "equals": true
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}

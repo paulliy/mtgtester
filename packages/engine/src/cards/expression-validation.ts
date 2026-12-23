@@ -483,7 +483,7 @@ const effectExpressions = {
   grantKeywordUntilEot: {},
   addSubtypesUntilEot: { subtypes: arrayOf(text) },
   cantBeBlockedUntilEot: {},
-  creaturesCantBeBlockedThisTurn: {},
+  creaturesCantBeBlockedThisTurn: { who: optional(oneOf('you')) },
   damageCantBePreventedThisTurn: {},
   playersCantGainLifeThisTurn: {},
   chooseOne: {},

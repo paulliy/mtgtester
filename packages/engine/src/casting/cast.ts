@@ -77,7 +77,7 @@ import type {
 import type { PriorityActionPayload } from '../actions/legal';
 import {
   computeTargetOptions,
-  withinTotalManaValue,
+  withinGroupLimits,
   costReductionFor,
   manaPortionOf,
   maxChoicesFor,
@@ -239,17 +239,20 @@ function validatePlayFromZonePermission(
   zone: 'libraryTop' | 'graveyard',
   chosenBudgetType: string | undefined,
   spellDefinition?: CardDefinition,
-): string | undefined {
+): { budgetType?: string; exileAfter?: true } {
   const permission = playFromZonePermission(ctx, player.id, card, zone, spellDefinition);
   if (permission === null) throw new Error(`play from ${zone} is not legal`);
   if (permission.budgetTypes === undefined) {
     if (chosenBudgetType !== undefined) throw new Error('unexpected permanent-type budget choice');
-    return undefined;
+    return {};
   }
   if (chosenBudgetType === undefined || !permission.budgetTypes.includes(chosenBudgetType)) {
     throw new Error('permanent-type play budget is not available');
   }
-  return chosenBudgetType;
+  return {
+    budgetType: chosenBudgetType,
+    ...(permission.exilesAfter?.includes(chosenBudgetType) === true ? { exileAfter: true } : {}),
+  };
 }
 
 export function consumePlayFromZonePermission(
@@ -261,7 +264,7 @@ export function consumePlayFromZonePermission(
   /** The face it is played as (an MDFC's land face), when that differs (CR 712.12). */
   playedAs?: CardDefinition,
 ): void {
-  const budgetType = validatePlayFromZonePermission(
+  const { budgetType } = validatePlayFromZonePermission(
     ctx,
     player,
     card,
@@ -338,7 +341,7 @@ export function* chooseCountTargets(
     const maximum = Math.min(bounds.max, total ?? Infinity);
     const picked: ObjectId[] = [];
     for (let index = 0; index < maximum; index++) {
-      const candidates = withinTotalManaValue(
+      const candidates = withinGroupLimits(
         ctx,
         spec,
         picked,
@@ -663,8 +666,8 @@ function* proposeCast(
           (payload.fromGraveyard === true && !castsItselfFromGraveyard(ctx, obj, def)))) ||
       (payload.fromGraveyard === true &&
         from === undefined &&
-        selectedAlternative.kind === 'split' &&
-        selectedAlternative.fused !== true) ||
+        (['adventure', 'omen', 'mdfc'].includes(selectedAlternative.kind) ||
+          (selectedAlternative.kind === 'split' && selectedAlternative.fused !== true))) ||
       (payload.fromLibraryTop === true &&
         from === undefined &&
         ['adventure', 'omen', 'mdfc', 'split'].includes(selectedAlternative.kind));
@@ -762,6 +765,8 @@ function* proposeCast(
       throw new Error('casting player does not have priority');
   }
   let consumeZonePermission: 'libraryTop' | 'graveyard' | undefined;
+  /** Cast under a permission that exiles the spell rather than put it into a graveyard (Kess). */
+  let zonePermissionExiles = false;
   // Zone permissions inspect all characteristics of the selected spell face (CR 601.3e).
   const permissionSpell = printedSpellDef;
   if (
@@ -771,14 +776,15 @@ function* proposeCast(
     // A card's own "you may cast this card from your graveyard" needs no outside permission.
     !castsItselfFromGraveyard(ctx, obj, printedSpellDef)
   ) {
-    validatePlayFromZonePermission(
-      ctx,
-      player,
-      obj,
-      'graveyard',
-      payload.zoneBudgetType,
-      permissionSpell,
-    );
+    zonePermissionExiles =
+      validatePlayFromZonePermission(
+        ctx,
+        player,
+        obj,
+        'graveyard',
+        payload.zoneBudgetType,
+        permissionSpell,
+      ).exileAfter === true;
     consumeZonePermission = 'graveyard';
   }
   const lifeFromLibraryTop = payload.alternativeCast === 'libraryTopLife';
@@ -795,14 +801,15 @@ function* proposeCast(
   } else if (resolutionPermission === undefined && payload.fromLibraryTop === true) {
     const permission = playFromZonePermission(ctx, player.id, obj, 'libraryTop', permissionSpell);
     if (permission !== null) {
-      validatePlayFromZonePermission(
-        ctx,
-        player,
-        obj,
-        'libraryTop',
-        payload.zoneBudgetType,
-        permissionSpell,
-      );
+      zonePermissionExiles =
+        validatePlayFromZonePermission(
+          ctx,
+          player,
+          obj,
+          'libraryTop',
+          payload.zoneBudgetType,
+          permissionSpell,
+        ).exileAfter === true;
       consumeZonePermission = 'libraryTop';
     } else if (
       !castFromLibraryTopCandidates(ctx, player.id, permissionSpell).some(
@@ -1295,7 +1302,7 @@ function* proposeCast(
   }
 
   Object.assign(spellCard, {
-    ...(resolutionPermission?.exileIfGraveyardFromStack === true
+    ...(resolutionPermission?.exileIfGraveyardFromStack === true || zonePermissionExiles
       ? { exileIfGraveyardFromStack: true }
       : {}),
     ...(payload.alternativeCast === 'mdfc' ? { face: 'back' as const } : {}),

@@ -7526,7 +7526,39 @@
     "name": "Rivaz of the Claw",
     "oracleId": "ecff46b9-fcc9-4895-8b6f-c697fd15d01a",
     "power": 3,
-    "ruleStatics": [],
+    "ruleStatics": [
+      {
+        "filter": {
+          "kind": "allOf",
+          "of": [
+            {
+              "kind": "allOf",
+              "of": [
+                {
+                  "kind": "subtype",
+                  "value": "Dragon"
+                },
+                {
+                  "kind": "type",
+                  "value": "Creature"
+                }
+              ]
+            },
+            {
+              "kind": "not",
+              "of": {
+                "kind": "type",
+                "value": "Land"
+              }
+            }
+          ]
+        },
+        "kind": "playFromZone",
+        "oncePerTurn": true,
+        "yourTurnOnly": true,
+        "zone": "graveyard"
+      }
+    ],
     "scryfallId": "9a47573a-601e-4738-acef-16118289f939",
     "spellAbility": null,
     "staticEffects": [],

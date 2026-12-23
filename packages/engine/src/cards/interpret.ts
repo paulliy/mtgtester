@@ -98,6 +98,7 @@ import {
   parseExileFaceDownPlayableBlock,
   parseExileTopPlayableBlock,
   parseLookAtTopBlock,
+  parseTemporaryStayBlock,
   parseManaSpendClause,
   parseModalSpellBlock,
   parseTokenFace,
@@ -1056,6 +1057,10 @@ const MANA_ANY_COLOR_RE = /^add one mana of any color$/;
 const MANA_ANY_COMBINATION_RE = /^add (\w+) mana in any combination of colors$/;
 const MANA_X_ONE_COLOR_OTHER_CREATURES_RE =
   /^add x \{([wubrg])\} or x \{([wubrg])\}, where x is the number of other creatures you control$/;
+/** "Add X mana of any one color, where X is …" (The Eternity Elevator): the same choice. */
+const MANA_X_OF_ONE_COLOR_RE = /^add x mana of any one color, where x is (.+)$/;
+/** "Choose a color. Add one mana of that color for each charge counter on ~" (Astral Cornucopia). */
+const MANA_CHOSEN_COLOR_EACH_RE = /^choose a color\. add one mana of that color for each (.+)$/;
 /**
  * "Choose a color. Add an amount of mana of that color equal to X." - Nykthos (X is devotion to
  * the chosen colour) and Three Tree City (X is creatures you control of the chosen creature
@@ -1473,15 +1478,19 @@ function parseManaAbilityLines(lower: string, card: OracleCard): ManaAbilitySpec
   // Dragon: alternatives share a `cardId` and at most one of them is tapped. Colours with zero
   // devotion resolve to zero units and drop out on their own.
   {
-    const m = split.effectText.match(MANA_CHOSEN_COLOR_AMOUNT_RE);
+    const each = split.effectText.match(MANA_CHOSEN_COLOR_EACH_RE);
+    const m =
+      split.effectText.match(MANA_CHOSEN_COLOR_AMOUNT_RE) ??
+      split.effectText.match(MANA_X_OF_ONE_COLOR_RE) ??
+      each;
     if (m !== null) {
-      const tail = m[1] as string;
+      const tail = each === null ? (m[1] as string) : `the number of ${each[1] as string}`;
       // "your devotion to that color" is per-colour, so each alternative reads its OWN colour.
       // Every other amount ("the number of creatures you control of the chosen type") is the
       // same number whichever colour is picked, and is parsed once.
       const perColour = tail === 'your devotion to that color';
       const shared = perColour ? null : parseDynamicCountValue(tail, card);
-      if (perColour || shared !== null) {
+      if (perColour || (shared !== null && manaAmountEvaluable(shared))) {
         return ALL_COLORS.map((symbol) =>
           withCosts({
             units: [[symbol]],
@@ -1735,6 +1744,7 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
     parseGraveyardExileCreatureRider(split.effectText, alloc) ??
     parseExileReturnAtNextEndStepBlock(split.effectText, alloc) ??
     parseDiesThisTurnReturnTappedBlock(split.effectText, alloc) ??
+    parseTemporaryStayBlock(split.effectText, alloc, card) ??
     // Same reason as the spell path: this block's later sentences refer back to the first
     // ("them", "the rest"), so it must be matched whole rather than sentence by sentence.
     // Sensei's Divining Top prints it as an activated ability, not as a spell.
@@ -2643,7 +2653,7 @@ const ADDITIONAL_LAND_DROP_RE =
   /^you may play (an additional land|(?:one|two|three|four) additional lands?) (?:on |during )?each of your turns$/;
 // "You may cast creature spells of the chosen type from the top of your library" (Realmwalker).
 const CAST_FROM_LIBRARY_TOP_RE =
-  /^you may cast (.+ spells?(?: of the chosen type)?) from the top of your library$/;
+  /^you may cast ((?:.+ )?spells?(?: of the chosen type| with [a-z ]+)?) from the top of your library$/;
 const PLAY_FROM_ZONE_RE =
   /^you may play (lands?|permanent cards?) from (the top of your library|your graveyard)$/;
 const MULDROTHA_PLAY_RE =
@@ -3289,6 +3299,30 @@ function parseBlockRestrictionLine(
     return {
       statics: [],
       rules: [{ kind: 'blockRestriction', attackers, onlyBy: not(ofType('Creature')) }],
+    };
+  }
+  // "Equipped creature can't be blocked as long as its power is 3 or less" (Thieves' Tools): the
+  // same rule about the one creature.
+  const weak = lower.match(
+    /^(enchanted|equipped) creature can't be blocked as long as its (power|toughness) is (\d+) or (less|greater)$/,
+  );
+  if (weak !== null && !(weak[2] === 'toughness' && weak[4] === 'greater')) {
+    const n = Number(weak[3]);
+    const bound: Selector =
+      weak[2] === 'toughness'
+        ? { kind: 'toughnessAtMost', n }
+        : weak[4] === 'less'
+          ? powerAtMost(n)
+          : powerAtLeast(n);
+    return {
+      statics: [],
+      rules: [
+        {
+          kind: 'blockRestriction',
+          attackers: allOf({ kind: 'attachedToSource' }, bound),
+          onlyBy: not(ofType('Creature')),
+        },
+      ],
     };
   }
   const m = lower.match(
@@ -4492,6 +4526,10 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
     }
   }
   {
+    const permission = parseLimitedZonePermission(lower, card);
+    if (permission !== null) return [permission];
+  }
+  {
     const m = lower.match(CAST_FROM_LIBRARY_TOP_RE);
     if (m) {
       const filter = parseSpellFilter(m[1] as string, card);
@@ -4525,6 +4563,61 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
     }
   }
   return null;
+}
+
+/**
+ * A permission to play from another zone that applies once a turn or only while something is true:
+ * "Once during each of your turns, you may cast a Zombie creature spell from your graveyard" (Gisa
+ * and Geralf), "Once each turn, you may cast a creature spell with power 2 or less from the top of
+ * your library" (Assemble the Players), "As long as an opponent controls more lands than you, you
+ * may play lands from the top of your library" (Verge Rangers), "As long as <condition>, you may
+ * cast creature spells from the top of your library" (Augur of Autumn). A permission to cast never
+ * lets a land be played (CR 305.1), so a cast filter leaves lands out.
+ */
+function parseLimitedZonePermission(lower: string, card: OracleCard): RuleStatic | null {
+  const once = lower.match(
+    /^once (each turn|during each of your turns), you may cast (an? .+) from (your graveyard|the top of your library)(\. if a spell cast this way would be put into your graveyard, exile it instead)?$/,
+  );
+  if (once !== null) {
+    const filter = parseZoneCastFilter(once[2] as string, card);
+    if (filter === null) return null;
+    return {
+      kind: 'playFromZone',
+      zone: once[3] === 'your graveyard' ? 'graveyard' : 'libraryTop',
+      filter: allOf(filter, not(ofType('Land'))),
+      ...(once[1] === 'each turn' ? {} : { yourTurnOnly: true }),
+      oncePerTurn: true,
+      ...(once[4] === undefined ? {} : { exileAfter: true }),
+    };
+  }
+  const gated = lower.match(
+    /^as long as (.+), you may (?:play (lands)|cast (.+ spells)) from (your graveyard|the top of your library)$/,
+  );
+  if (gated === null) return null;
+  const condition = parseConditionClause(gated[1] as string, card);
+  const filter =
+    gated[2] !== undefined ? ofType('Land') : parseZoneCastFilter(gated[3] as string, card);
+  if (condition === null || filter === null) return null;
+  return {
+    kind: 'playFromZone',
+    zone: gated[4] === 'your graveyard' ? 'graveyard' : 'libraryTop',
+    filter: gated[2] !== undefined ? filter : allOf(filter, not(ofType('Land'))),
+    condition,
+  };
+}
+
+/** A spell filter for casting from another zone: any `parseSpellFilter`, or one with a power bound. */
+function parseZoneCastFilter(phrase: string, card: OracleCard): Selector | null {
+  const power = phrase.match(/^(.+ spells?) with power (\d+) or (less|greater)$/);
+  if (power !== null) {
+    const base = parseSpellFilter(power[1] as string, card);
+    const bound = Number(power[2]);
+    return base === null || base === ANY_SPELL
+      ? null
+      : allOf(base, power[3] === 'less' ? powerAtMost(bound) : powerAtLeast(bound));
+  }
+  const filter = parseSpellFilter(phrase, card);
+  return filter === ANY_SPELL ? null : filter;
 }
 
 /**
@@ -5620,6 +5713,18 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         const tierStatics = parseStaticLine(tierText.toLowerCase().replace(/\.$/, ''), card);
         if (tierStatics !== null) {
           staticEffects.push(...tierStatics.map((effect) => ({ ...effect, condition: threshold })));
+          continue;
+        }
+        // "20+ | {T}: Add X mana of any one color, …" (The Eternity Elevator): the permanent has the
+        // ability only while it has the counters, so it can be activated only then.
+        const tierMana = parseManaAbilityLines(tierText.toLowerCase().replace(/\.$/, ''), card);
+        if (tierMana !== null && tierMana.every((spec) => spec.condition === undefined)) {
+          manaAbilities.push(...tierMana.map((spec) => ({ ...spec, condition: threshold })));
+          continue;
+        }
+        const tierActivated = tierMana === null ? parseActivatedLine(tierText, card) : null;
+        if (tierActivated !== null && tierActivated.condition === undefined) {
+          activatedAbilities.push({ ...tierActivated, condition: threshold });
           continue;
         }
         if (printedTier === null) {

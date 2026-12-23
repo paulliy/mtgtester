@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "card": "Verge Rangers",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "verge-rangers-behind-on-lands",
+      "title": "Verge Rangers: behind on lands, play one from the library",
+      "clauses": [1, 2, 3],
+      "instructions": [
+        "P2 controls four lands and you control three. Cast Verge Rangers.",
+        "Play Forest from the top of your library."
+      ],
+      "expectedOutcome": "Forest is on the battlefield and Verge Rangers has first strike.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Plains", "Plains", "Plains"],
+          "hand": ["Verge Rangers"],
+          "libraryTop": ["Forest"]
+        },
+        "P2": {
+          "battlefield": ["Island", "Island", "Island", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Verge Rangers/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Play Forest/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Verge Rangers", "Forest"]
+          }
+        },
+        {
+          "keywords": {
+            "card": "Verge Rangers",
+            "player": "P1",
+            "has": ["first strike"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "verge-rangers-even-on-lands",
+      "title": "Verge Rangers: even on lands, no extra permission",
+      "clauses": [3],
+      "instructions": [
+        "Every player controls three lands or fewer. Cast Verge Rangers with Forest on top of your library."
+      ],
+      "expectedOutcome": "Forest can't be played from there and is not on the battlefield.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Plains", "Plains", "Plains"],
+          "hand": ["Verge Rangers"],
+          "libraryTop": ["Forest"]
+        },
+        "P2": {
+          "battlefield": ["Island", "Island", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Verge Rangers/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Verge Rangers"],
+            "lacks": ["Forest"]
+          }
+        }
+      ]
+    }
+  ]
+}

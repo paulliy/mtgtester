@@ -22,12 +22,17 @@ import {
 import { legalTargetMenus, type TargetMenu } from '../targets/announcement';
 import { planSpellPayment } from '../mana/spell-payment';
 import { fixedManaCapacity } from '../mana/capacity';
-import { spellMatchesSelector, targetCandidates, targetIsLegal } from '../targets/legality';
+import {
+  completingGroup,
+  spellMatchesSelector,
+  targetCandidates,
+  targetIsLegal,
+} from '../targets/legality';
 export {
   permanentMatchesKind,
   isCreatureSpell,
   spellMatchesSelector,
-  withinTotalManaValue,
+  withinGroupLimits,
   permanentManaValue,
 } from '../targets/legality';
 import { activationManaSources } from '../mana/activation';
@@ -85,6 +90,7 @@ import {
   canPlayFromZone,
   canPayNonManaCosts,
   playFromZonePermission,
+  zoneBudgetLabel,
   castFromLibraryTopCandidates,
   castingSpellsBlockedFor,
   graveyardAbilitiesBlocked,
@@ -1024,7 +1030,9 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
             type: 'playLand',
             description:
               `Play ${obj.name}` +
-              (budgetType === undefined ? '' : ` (using ${budgetType} permission)`),
+              (budgetType === undefined
+                ? ''
+                : ` (using ${zoneBudgetLabel(budgetType)} permission)`),
             payload: {
               kind: 'playLand',
               objectId: obj.id,
@@ -1095,7 +1103,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
           type: 'playLand',
           description:
             `Play ${face.name}` +
-            (budgetType === undefined ? '' : ` (using ${budgetType} permission)`),
+            (budgetType === undefined ? '' : ` (using ${zoneBudgetLabel(budgetType)} permission)`),
           payload: {
             kind: 'playLand',
             objectId: obj.id,
@@ -1834,7 +1842,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
               >;
               options.push({
                 ...option,
-                description: `${option.description} (using ${budgetType} permission)`,
+                description: `${option.description} (using ${zoneBudgetLabel(budgetType)} permission)`,
                 payload: { ...castPayload, zoneBudgetType: budgetType },
                 data: { ...option.data, zoneBudgetType: budgetType },
               });
@@ -1855,14 +1863,10 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
           !(alt.kind === 'mdfc' && alt.spellFace !== undefined)
         )
           continue;
-        // Split halves (including Room doors) use an external graveyard permission too.
-        // Fuse remains hand-only; other graveyard faces use zone-scoped alternatives below.
-        if (
-          !fromLibraryTop &&
-          alt.kind !== 'bestow' &&
-          !(alt.kind === 'split' && alt.fused !== true)
-        )
-          continue;
+        // Every spell face may be cast from a graveyard under an outside permission that covers
+        // that face (CR 601.3e, 715.3b): an adventure under Kess, a Room door under Danitha. Fuse
+        // remains hand-only (CR 702.102a).
+        if (!fromLibraryTop && alt.kind === 'split' && alt.fused === true) continue;
         if (alt.from === 'hand' || alt.from === 'graveyard' || alt.from === 'exile') continue;
         const face = selectedSpellDefinition(def, alt);
         const start = options.length;
@@ -2343,7 +2347,8 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
             if (!slotIsActive(activeSlots, slot)) continue;
             const targetOptions = targetOptionsFor(spec);
             if (isCountSlot(spec)) {
-              if (targetOptions.length < countBounds(spec, x).min) missingTarget = true;
+              if (completingGroup(ctx, spec, [], targetOptions).length < countBounds(spec, x).min)
+                missingTarget = true;
               continue;
             }
             // CR 602.2b: an ability with no legal target for a slot cannot be activated at all.
@@ -2465,7 +2470,8 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
           targetingFromDefinition(ctx, def, player.id, 'ability'),
         );
         if (spec.count !== undefined) {
-          if (targetOptions.length < spec.count.min) missingTarget = true;
+          if (completingGroup(ctx, spec, [], targetOptions).length < spec.count.min)
+            missingTarget = true;
           continue;
         }
         if (targetOptions.length === 0) {
@@ -2562,7 +2568,8 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
           card.cardId,
         );
         if (spec.count !== undefined) {
-          if (targetOptions.length < spec.count.min) missingTarget = true;
+          if (completingGroup(ctx, spec, [], targetOptions).length < spec.count.min)
+            missingTarget = true;
           continue;
         }
         if (targetOptions.length === 0) {

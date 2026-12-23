@@ -97,6 +97,7 @@ import type {
   CopyExceptions,
   ManaRider,
   StackAbilitySnapshot,
+  TemporaryStay,
   TokenSpec,
   WardCost,
   MassLimits,
@@ -3484,7 +3485,9 @@ function* executeAbilityEffects(
         break;
       }
       case 'creaturesCantBeBlockedThisTurn': {
-        ctx.state.creaturesCantBeBlockedThisTurn = true;
+        if (effect.who === 'you')
+          (ctx.state.playersCreaturesCantBeBlockedThisTurn ??= []).push(controller.id);
+        else ctx.state.creaturesCantBeBlockedThisTurn = true;
         emit(ctx, 'creaturesCantBeBlocked', { source: source.name });
         break;
       }
@@ -9642,8 +9645,15 @@ function* executeAbilityEffects(
             live === undefined && facts?.oracleText === undefined
               ? findObjectByCardId(ctx, source.cardId)
               : undefined;
+          // "A copy of target creature card in your graveyard" (Feldon): the card's own copiable
+          // values, its printed front face (CR 707.2, 712.8a).
+          const graveyardCard =
+            live === undefined && t !== null ? findCardInAnyGraveyard(ctx, t) : undefined;
           original =
             live ??
+            (graveyardCard === undefined
+              ? undefined
+              : ({ ...graveyardCard, transformed: false } as unknown as EnginePermanent)) ??
             // "A copy of that creature" when it has left: its copiable values as it last existed
             // (CR 608.2h, 707.2), not nothing. A new object the card became is not it (CR 400.7).
             (effect.ref === 'triggerObject' ? lastKnownCopiable(ctx, scope) : undefined) ??
@@ -10071,6 +10081,8 @@ function* executeAbilityEffects(
             duration: 'permanent',
             timestamp: ctx.state.nextTimestamp++,
           });
+        if (effect.stay !== undefined && entered !== null)
+          applyTemporaryStay(ctx, source, entered, effect.stay);
         break;
       }
       case 'reanimateAndLoseLife': {
@@ -10309,6 +10321,7 @@ function* executeAbilityEffects(
           maxMv,
           effect.count,
           effect.tapped === true,
+          effect.stay,
         );
         break;
       }
@@ -13707,6 +13720,54 @@ function* payCumulativeUpkeep(
   return true;
 }
 
+/**
+ * What an ability says about the permanent it just put onto the battlefield (Whip of Erebos, Sneak
+ * Attack): haste, an exile-instead replacement and a delayed exile or sacrifice, all of that one
+ * object (CR 400.7). A card that didn't end up on the battlefield gets none of it.
+ */
+function applyTemporaryStay(
+  ctx: GameContext,
+  source: EffectSource,
+  entered: EngineObject,
+  stay: TemporaryStay,
+): void {
+  if (entered.zone !== 'battlefield') return;
+  const permanent = entered as EnginePermanent;
+  if (stay.exileIfLeaves === true) permanent.exileIfLeavesBattlefield = true;
+  if (stay.haste !== undefined)
+    ctx.state.effects.push({
+      id: `eff-${ctx.state.nextObjectNum++}`,
+      sourceId: source.cardId,
+      description:
+        stay.haste === 'permanent'
+          ? `${permanent.name} gains haste`
+          : `${permanent.name} gains haste until end of turn`,
+      targetCardIds: [permanent.cardId],
+      targetObjectIds: [permanent.id],
+      kind: 'grantKeyword',
+      keyword: 'haste',
+      ...(stay.haste === 'permanent' ? { duration: 'permanent' as const } : {}),
+      timestamp: ctx.state.nextTimestamp++,
+    });
+  if (stay.atNextEndStep !== undefined)
+    ctx.state.delayedTriggers.push({
+      id: `dt-${ctx.state.nextObjectNum++}`,
+      sourceCardId: source.cardId,
+      sourceOracleId: source.oracleId as never,
+      controllerId: source.controllerId,
+      when: 'endStep',
+      ability: {
+        kind: 'triggered',
+        targets: [],
+        effects: [
+          { op: 'removeCreatedObjects', objectIds: [permanent.id], how: stay.atNextEndStep },
+        ],
+        description: `${stay.atNextEndStep === 'exile' ? 'Exile' : 'Sacrifice'} ${permanent.name}`,
+      },
+      expiry: 'onFire',
+    });
+}
+
 /** The cards in `player`'s hand `handToBattlefield` would offer right now. */
 function handToBattlefieldCandidates(
   ctx: GameContext,
@@ -13775,6 +13836,7 @@ function* handToBattlefield(
   maxManaValue: number | undefined,
   count: 'one' | 'any',
   tapped = false,
+  stay?: TemporaryStay,
 ): GameGen<void> {
   for (;;) {
     const eligible = handToBattlefieldCandidates(ctx, source, player, filter, maxManaValue);
@@ -13797,11 +13859,12 @@ function* handToBattlefield(
 
     const chosen = eligible[outcome.index] as EngineCardObject;
     emit(ctx, 'handToBattlefield', { player: player.id, name: chosen.name });
-    yield* moveObject(ctx, chosen, {
+    const entered = yield* moveObject(ctx, chosen, {
       zone: 'battlefield',
       controllerId: player.id,
       ...(tapped ? { entersTapped: true } : {}),
     });
+    if (stay !== undefined && entered !== null) applyTemporaryStay(ctx, source, entered, stay);
     if (count === 'one') break;
   }
 }

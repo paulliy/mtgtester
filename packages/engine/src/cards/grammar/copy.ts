@@ -192,9 +192,14 @@ export function parseCopyExceptions(
       removeSupertypes.push('Legendary');
       continue;
     }
+    // "it has flying and haste" (The Jolly Balloon Man): one keyword or several.
     const has = clause.match(/^has ([a-z ]+)$/);
-    if (has !== null && (IMPLEMENTED_KEYWORDS as readonly string[]).includes(has[1] as string)) {
-      addKeywords.push(has[1] as KeywordAbility);
+    const keywords = has === null ? [] : (has[1] as string).split(' and ');
+    if (
+      keywords.length > 0 &&
+      keywords.every((keyword) => (IMPLEMENTED_KEYWORDS as readonly string[]).includes(keyword))
+    ) {
+      addKeywords.push(...(keywords as KeywordAbility[]));
       continue;
     }
     return null;

@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "card": "Splinter Twin",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{4}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "splinter-twin-attacks-with-the-copy",
+      "title": "Splinter Twin: the copy attacks at once",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Splinter Twin on Scenario Ogre.",
+        "Play a Mountain, then tap Scenario Ogre for its new ability and attack P2 with the token."
+      ],
+      "expectedOutcome": "P2 has 36 life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain", "Scenario Ogre"],
+          "hand": ["Splinter Twin", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Splinter Twin/",
+          "targets": ["Scenario Ogre"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Play Mountain/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Ogre/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        }
+      ]
+    },
+    {
+      "id": "splinter-twin-copy-is-exiled",
+      "title": "Splinter Twin: the copy is gone after the end step",
+      "clauses": [2],
+      "instructions": [
+        "Tap the enchanted Scenario Ogre for a copy.",
+        "Attack with nothing, then go to the end step."
+      ],
+      "expectedOutcome": "The token is gone and Scenario Ogre, the original, is left.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Scenario Ogre",
+            {
+              "card": "Splinter Twin",
+              "attachedTo": {
+                "player": "P1",
+                "card": "Scenario Ogre"
+              }
+            }
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Scenario Ogre/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre", "Splinter Twin"]
+          }
+        },
+        {
+          "event": {
+            "type": "tokenCeased",
+            "payload": "/Scenario Ogre/",
+            "count": 1
+          }
+        }
+      ]
+    }
+  ]
+}
