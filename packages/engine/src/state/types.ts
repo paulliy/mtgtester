@@ -612,6 +612,10 @@ export interface EngineCardObject extends EngineObject, CastRecord {
    * Devourer). Hidden from every other player until it is cast.
    */
   foretold?: { turn: number; cost: import('../mana/cost').ParsedManaCost };
+  /** The turn its owner discarded this graveyard card (mayhem, CR 702.187b). */
+  discardedTurn?: number;
+  /** The turn a warp ability exiled it: castable by its owner on a later turn (CR 702.185a). */
+  warpedTurn?: number;
   /** A public exile incarnation plotted by an effect (CR 702.170c–d). */
   plottedTurn?: number;
   /** Airbent: for as long as it stays exiled, its owner may cast it for {2} (CR 701.65a). */
@@ -622,8 +626,12 @@ export interface EngineCardObject extends EngineObject, CastRecord {
 export type DamageKeyword = 'deathtouch' | 'lifelink' | 'infect';
 
 /** What a ninjutsu cost recorded for its ability to put the card onto the battlefield attacking. */
-export interface NinjutsuEntry {
+export interface NinjutsuEntry extends AttackedDefender {
   cardObjectId: ObjectId;
+}
+
+/** The player, and the planeswalker if any, a returned attacker was attacking. */
+export interface AttackedDefender {
   defenderId: PlayerId;
   planeswalkerId: ObjectId | null;
 }
@@ -741,6 +749,10 @@ export interface EngineStackObject extends StackObject {
   dashed?: boolean;
   /** This spell was announced for its Evoke cost (CR 702.74a). */
   evoked?: boolean;
+  /** This spell was announced for its Warp cost (CR 702.185a). */
+  warped?: true;
+  /** What the creature returned for its Sneak cost was attacking (CR 702.190b). */
+  sneakAttack?: AttackedDefender;
 }
 
 export interface EngineEmblem {
@@ -1447,4 +1459,9 @@ export interface TurnHistory {
   cardLeftGraveyard?: Record<PlayerId, true>;
   /** Players an enchantment was put into the graveyard of from the battlefield (by owner). */
   enchantmentToGraveyard?: Record<PlayerId, true>;
+  /**
+   * Players who controlled an Assassin creature or a commander as it dealt combat damage to a
+   * player (freerunning, CR 702.173a).
+   */
+  assassinOrCommanderDamagedPlayer?: Record<PlayerId, true>;
 }

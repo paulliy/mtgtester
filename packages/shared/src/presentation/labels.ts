@@ -54,6 +54,12 @@ function variantLabel(action: LegalAction, variant: string): string {
       return 'Cast for alternative cost';
     case 'dash':
       return 'Cast with dash';
+    case 'warp':
+    case 'mayhem':
+    case 'freerunning':
+    case 'web-slinging':
+    case 'sneak':
+      return `Cast with ${variant}`;
     case 'libraryTopLife':
       return 'Cast by paying life';
     case 'energy': {

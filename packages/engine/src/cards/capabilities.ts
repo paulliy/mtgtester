@@ -114,6 +114,7 @@ const shapes = {
     dashed: leaf,
     evoked: leaf,
     fused: leaf,
+    mechanic: leaf,
   } satisfies Fields<Objects<AlternativeCast>>,
   // eslint-disable-next-line no-restricted-syntax -- field-schema table keyed by property name, not a token
   MdfcLandFace: {
@@ -559,6 +560,7 @@ const shapes = {
     oncePerTurn: leaf,
     position: leaf,
     who: leaf,
+    warp: leaf,
     withSource: leaf,
   } satisfies Fields<Objects<Effect>>,
   // eslint-disable-next-line no-restricted-syntax -- field-schema table describing TokenSpec's own properties, not a token
@@ -842,6 +844,7 @@ const shapes = {
     faceDownVariant: leaf,
     asTurnedFaceUpCounters: { record: leaf },
     castFromGraveyard: leaf,
+    mayhemPlay: leaf,
     castFromGraveyardCondition: { node: 'Condition' },
     castFromGraveyardCosts: { array: { node: 'AbilityCost' } },
     castRestriction: { node: 'Condition' },
@@ -1741,6 +1744,8 @@ const families = {
       powerAtMost: true,
       powerAtMostSource: true,
       manaValueAtMostSourcePower: true,
+      manaValueIsX: true,
+      manaValueAtMostX: true,
       isModified: true,
       powerEqualsToughness: true,
       hasAdventure: true,

@@ -6007,7 +6007,11 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
         'Scenario Ogre',
       ]);
       await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Ogre'));
-      await expect(permanent(page, 'P2', 'Scenario Bear')).toHaveCount(1);
+      const bear = permanent(page, 'P2', 'Scenario Bear');
+      await expect(bear).toHaveCount(1);
+      // P2's graveyard is open below it: the board makes room instead of cutting the tile off.
+      await bear.scrollIntoViewIfNeeded();
+      await expect(bear).toBeInViewport({ ratio: 0.95 });
       await expect(powerToughness(page, 'P1', 'Scenario Ogre', '5/5')).toHaveCount(1);
     },
     'evil-twin-declined-dies': async (page) => {
@@ -7821,6 +7825,132 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await castOnly(page, 'Scenario Tale');
       await passStackUntil(page, life(page, 'P1').filter({ hasText: '45' }));
       await passStackUntil(page, permanent(page, 'P1', 'Ninja'));
+    },
+    'pernicious-deed-x-two': async (page) => {
+      await activateWithX(page, 'Pernicious Deed', 2);
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Pernicious Deed'));
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Bear'));
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Gem'));
+      await expect(permanent(page, 'P2', 'Scenario Ogre')).toHaveCount(1);
+    },
+    'pernicious-deed-x-zero': async (page) => {
+      await castOnly(page, 'Pernicious Deed');
+      await passStackUntil(page, permanent(page, 'P1', 'Pernicious Deed'));
+      await activateOnly(page, 'Pernicious Deed');
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Pernicious Deed'));
+      await expect(permanent(page, 'P1', 'Scenario Bear')).toHaveCount(1);
+    },
+    'the-mycosynth-gardens-copies-x-two': async (page) => {
+      // The mana value 3 Idol is out of reach, so X = 2 is the only choice and isn't asked for.
+      const gardens = permanent(page, 'P1', 'The Mycosynth Gardens').first();
+      await passUntil(page, gardens.and(actionable(page)));
+      await gardens.click();
+      await permanent(page, 'P1', 'Scenario Gem').first().click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, logLine(page, /The Mycosynth Gardens.*resolves/));
+      await expect(permanent(page, 'P1', 'The Mycosynth Gardens')).toHaveCount(0);
+      expect(await copies(page, 'P1', 'Scenario Gem')).toBe(2);
+    },
+    'the-mycosynth-gardens-makes-mana': async (page) => {
+      await playLand(page, 'The Mycosynth Gardens');
+      await castOnly(page, 'Scenario Knight');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Knight'));
+      expect(await tappedCopies(page, 'P1', 'The Mycosynth Gardens')).toBe(1);
+      expect(await tappedCopies(page, 'P1', 'Forest')).toBe(1);
+    },
+    'drix-fatemaker-warped-and-exiled': async (page) => {
+      await startCastMode(page, 'Drix Fatemaker', /warp/i);
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, permanent(page, 'P1', 'Drix Fatemaker'));
+      await permanent(page, 'P1', 'Scenario Bear').click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Bear', '3/3'));
+      await attack(page, []);
+      await passUntil(page, inZone(page, 'P1', 'Exile', 'Drix Fatemaker'));
+      await expect(permanent(page, 'P1', 'Drix Fatemaker')).toHaveCount(0);
+    },
+    'drix-fatemaker-cast-normally': async (page) => {
+      await startCastMode(page, 'Drix Fatemaker', /^(?!.*warp)/i);
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, permanent(page, 'P1', 'Drix Fatemaker'));
+      await permanent(page, 'P1', 'Scenario Bear').click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Bear', '3/3'));
+      await expect(keyword(page, 'P1', 'Scenario Bear', 'trample')).toHaveCount(1);
+      await expect(keyword(page, 'P1', 'Drix Fatemaker', 'trample')).toHaveCount(0);
+    },
+    'electros-bolt-discarded-then-cast': async (page) => {
+      await castOnly(page, 'Scenario Chore');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '43' }));
+      const bolt = graveyardThumb(page, "Electro's Bolt");
+      await passUntil(page, bolt.and(actionable(page)));
+      await bolt.click();
+      await permanent(page, 'P2', 'Scenario Ogre').click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Ogre'));
+    },
+    'electros-bolt-from-hand': async (page) => {
+      await castTargeting(page, "Electro's Bolt", ['P2', 'Scenario Ogre']);
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Ogre'));
+    },
+    'oscorp-industries-from-the-graveyard': async (page) => {
+      await castOnly(page, 'Scenario Chore');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '43' }));
+      await castFromGraveyard(page, 'Oscorp Industries');
+      await passStackUntil(page, permanent(page, 'P1', 'Oscorp Industries'));
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '41' }));
+      expect(await tappedCopies(page, 'P1', 'Oscorp Industries')).toBe(1);
+    },
+    'oscorp-industries-from-hand': async (page) => {
+      await playLand(page, 'Oscorp Industries');
+      await castOnly(page, 'Scenario Rat');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Rat'));
+      await expect(life(page, 'P1')).toHaveText('40');
+    },
+    'merciless-harlequin-after-an-assassin-hits': async (page) => {
+      await attack(page, [['Scenario Cutter', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+      await startCastMode(page, 'Merciless Harlequin', /freerunning/i);
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, permanent(page, 'P1', 'Merciless Harlequin'));
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '39' }));
+    },
+    'merciless-harlequin-before-combat': async (page) => {
+      await castOnly(page, 'Merciless Harlequin');
+      await passStackUntil(page, permanent(page, 'P1', 'Merciless Harlequin'));
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '39' }));
+      await expect(hand(page, 'Island')).toHaveCount(1);
+    },
+    'spider-man-web-slinger-returns-the-bear': async (page) => {
+      await startCastMode(page, 'Spider-Man, Web-Slinger', /web-slinging/i);
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, permanent(page, 'P1', 'Spider-Man, Web-Slinger'));
+      await expect(hand(page, 'Scenario Bear')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Scenario Rat')).toHaveCount(1);
+    },
+    'spider-man-web-slinger-picks-one': async (page) => {
+      await startCastMode(page, 'Spider-Man, Web-Slinger', /web-slinging/i);
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await panelPick(page, 'Scenario Rat').click();
+      await passStackUntil(page, permanent(page, 'P1', 'Spider-Man, Web-Slinger'));
+      await expect(hand(page, 'Scenario Rat')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Scenario Bear')).toHaveCount(1);
+    },
+    'oroku-saki-shredder-rising-sneaks-in': async (page) => {
+      await attack(page, [['Scenario Bear', 'P2']]);
+      await startCastMode(page, 'Oroku Saki, Shredder Rising', /sneak/i);
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, permanent(page, 'P1', 'Oroku Saki, Shredder Rising'));
+      await expect(hand(page, 'Scenario Bear')).toHaveCount(1);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '37' }));
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '39' }));
+    },
+    'oroku-saki-shredder-rising-cast-normally': async (page) => {
+      await castOnly(page, 'Oroku Saki, Shredder Rising');
+      await passStackUntil(page, permanent(page, 'P1', 'Oroku Saki, Shredder Rising'));
+      await attack(page, [['Scenario Bear', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+      await expect(life(page, 'P1')).toHaveText('40');
     },
   };
 }

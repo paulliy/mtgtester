@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "card": "Merciless Harlequin",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Cutter",
+      "typeLine": "Creature — Human Assassin",
+      "manaCost": "{B}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "merciless-harlequin-after-an-assassin-hits",
+      "title": "Merciless Harlequin: freerunning after combat",
+      "clauses": [1, 2],
+      "instructions": [
+        "Attack P2 with Scenario Cutter, then after combat cast Merciless Harlequin for {1}{B}."
+      ],
+      "expectedOutcome": "P2 has 38 life, Merciless Harlequin is on the battlefield, and P1 drew a card and has 39 life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Swamp", "Swamp", "Scenario Cutter"],
+          "hand": ["Merciless Harlequin"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Merciless Harlequin.*freerunning/"
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 39
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Merciless Harlequin"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "merciless-harlequin-before-combat",
+      "title": "Merciless Harlequin: before combat, for its mana cost",
+      "clauses": [2],
+      "instructions": ["Cast Merciless Harlequin for {2}{B}."],
+      "expectedOutcome": "Merciless Harlequin is on the battlefield, and P1 drew a card and has 39 life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Swamp", "Swamp", "Swamp"],
+          "hand": ["Merciless Harlequin"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Merciless Harlequin/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 39
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Merciless Harlequin"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

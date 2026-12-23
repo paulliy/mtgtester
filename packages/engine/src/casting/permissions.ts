@@ -1,3 +1,4 @@
+import type { PlayerId } from '@mtg/shared';
 import { evaluateCondition } from '../cards/condition';
 import type { CardDefinition } from '../cards/definition';
 import type { EngineCardObject, EnginePlayerState, GameContext } from '../state/types';
@@ -78,4 +79,26 @@ export function withTemporaryFlashback(
       },
     ],
   };
+}
+
+/** Mayhem (CR 702.187b): its owner discarded this graveyard card this turn. */
+export function discardedThisTurn(ctx: GameContext, card: EngineCardObject): boolean {
+  return card.zone === 'graveyard' && card.discardedTurn === ctx.state.turnNumber;
+}
+
+/**
+ * A card its warp ability exiled: its owner may cast it after that turn has ended, for as long as
+ * it remains exiled (CR 702.185a).
+ */
+export function mayCastWarped(
+  ctx: GameContext,
+  card: EngineCardObject,
+  playerId: PlayerId,
+): boolean {
+  return (
+    card.zone === 'exile' &&
+    card.ownerId === playerId &&
+    card.warpedTurn !== undefined &&
+    card.warpedTurn < ctx.state.turnNumber
+  );
 }

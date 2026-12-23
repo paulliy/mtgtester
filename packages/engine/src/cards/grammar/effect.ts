@@ -7688,9 +7688,9 @@ function parseBecomesCopySentence(
 
   if (self) {
     // "target permanent card in your graveyard" (Shifting Woodland).
-    const inGraveyard = object.match(/^target (.+ card) in your graveyard$/);
+    const inGraveyard = object.match(/^target (.+ card) in your graveyard( with mana value .+)?$/);
     if (inGraveyard !== null) {
-      const filter = parseCardFilterPhrase(inGraveyard[1] as string, card);
+      const filter = parseCardFilterPhrase(`${inGraveyard[1]}${inGraveyard[2] ?? ''}`, card);
       if (filter === null) return null;
       return [{ op: 'becomeCopyOf', ref: alloc('cardInGraveyard', filter), ...rider }];
     }

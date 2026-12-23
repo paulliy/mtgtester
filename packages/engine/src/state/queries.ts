@@ -2614,6 +2614,13 @@ export function playFromZonePermission(
 ): { budgetTypes?: string[]; exilesAfter?: string[] } | null {
   const player = ctx.state.players.find((candidate) => candidate.id === playerId);
   if (player === undefined) return null;
+  // Mayhem without a cost (CR 702.187c): the card's own permission, spending no other one.
+  if (
+    zone === 'graveyard' &&
+    card.discardedTurn === ctx.state.turnNumber &&
+    getDefByOracleId(ctx, card.oracleId, card.name).mayhemPlay === true
+  )
+    return {};
   const candidate = spellZoneCandidate(ctx, card, playerId, spellDefinition);
   const source: SelectorSource = { cardId: '', controllerId: playerId };
   const matching = gatherRuleStatics(ctx).filter((entry) => {

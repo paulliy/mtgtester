@@ -6813,71 +6813,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "1b799c30-4a43-403d-b822-0555bd513913",
-    "name": "Earth Kingdom Jailer",
-    "handledLines": [
-      "When this creature enters, exile up to one target artifact, creature, or enchantment an opponent controls with mana value 3 or greater until this creature leaves the battlefield."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature enters, exile up to one target artifact, creature, or enchantment an opponent controls with mana value 3 or greater until this creature leaves the battlefield.",
-          "effects": [
-            {
-              "op": "exileEachChosenUntilSourceLeaves",
-              "targetSlot": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "controller": "opponent",
-              "count": {
-                "max": 1,
-                "min": 0
-              },
-              "filter": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "anyOf",
-                    "of": [
-                      {
-                        "kind": "type",
-                        "value": "Artifact"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Creature"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Enchantment"
-                      }
-                    ]
-                  },
-                  {
-                    "kind": "manaValueAtLeast",
-                    "n": 3
-                  }
-                ]
-              },
-              "kind": "permanent"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "1bd70be6-752c-4ecb-a3e8-2bacec4b94fc",
     "name": "Gift of Estates",
     "handledLines": [
@@ -21209,45 +21144,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "5e57a8cd-f4f0-40b2-84a0-e002751c0d40",
-    "name": "Portable Hole",
-    "handledLines": [
-      "When this artifact enters, exile target nonland permanent an opponent controls with mana value 2 or less until this artifact leaves the battlefield."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this artifact enters, exile target nonland permanent an opponent controls with mana value 2 or less until this artifact leaves the battlefield.",
-          "effects": [
-            {
-              "op": "exileUntilSourceLeaves",
-              "targetSlot": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "controller": "opponent",
-              "filter": {
-                "kind": "manaValueAtMost",
-                "n": 2
-              },
-              "kind": "nonlandPermanent"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "5e62b51d-faec-4aa0-9504-cf2c282d08ea",
@@ -71999,71 +71895,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-earth-kingdom-jailer",
-    "name": "Earth Kingdom Jailer",
-    "handledLines": [
-      "When this creature enters, exile up to one target artifact, creature, or enchantment an opponent controls with mana value 3 or greater until this creature leaves the battlefield."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature enters, exile up to one target artifact, creature, or enchantment an opponent controls with mana value 3 or greater until this creature leaves the battlefield.",
-          "effects": [
-            {
-              "op": "exileEachChosenUntilSourceLeaves",
-              "targetSlot": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "controller": "opponent",
-              "count": {
-                "max": 1,
-                "min": 0
-              },
-              "filter": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "anyOf",
-                    "of": [
-                      {
-                        "kind": "type",
-                        "value": "Artifact"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Creature"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Enchantment"
-                      }
-                    ]
-                  },
-                  {
-                    "kind": "manaValueAtLeast",
-                    "n": 3
-                  }
-                ]
-              },
-              "kind": "permanent"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-eastfarthing-farmer",
     "name": "Eastfarthing Farmer",
     "handledLines": [
@@ -95159,45 +94990,6 @@
         "kind": "spell",
         "targets": []
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-portable-hole",
-    "name": "Portable Hole",
-    "handledLines": [
-      "When this artifact enters, exile target nonland permanent an opponent controls with mana value 2 or less until this artifact leaves the battlefield."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this artifact enters, exile target nonland permanent an opponent controls with mana value 2 or less until this artifact leaves the battlefield.",
-          "effects": [
-            {
-              "op": "exileUntilSourceLeaves",
-              "targetSlot": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "controller": "opponent",
-              "filter": {
-                "kind": "manaValueAtMost",
-                "n": 2
-              },
-              "kind": "nonlandPermanent"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
     },
     "compose": "append"
   },

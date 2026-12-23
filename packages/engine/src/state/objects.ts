@@ -3732,6 +3732,8 @@ export function* discardCard(
         ? { zone: 'exile' }
         : { zone: 'graveyard' },
   );
+  if (discarded !== null && discarded.zone === 'graveyard')
+    (discarded as EngineCardObject).discardedTurn = ctx.state.turnNumber;
   if (!hidden && discarded !== null) {
     for (const trigger of ctx.state.pendingTriggers) {
       if (trigger.scope?.eventObjectId === card.id)

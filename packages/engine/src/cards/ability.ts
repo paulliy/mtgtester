@@ -169,6 +169,15 @@ export interface AlternativeCast {
    * sacrificed by its own "when this enters, if its evoke cost was paid" trigger.
    */
   evoked?: true;
+  /**
+   * The keyword this alternative comes from, where the keyword does more than set a price.
+   * `warp` (CR 702.185a): the permanent is exiled at the next end step, and its owner may cast it
+   * from exile on a later turn. `mayhem` (CR 702.187b): only a card its owner discarded this turn.
+   * `sneak` (CR 702.190b): a permanent spell enters tapped and attacking what the returned creature
+   * attacked. `freerunning` (CR 702.173a) and `web-slinging` (CR 702.188a) are wholly their
+   * condition and their cost, and are named so the player sees which way to cast it is offered.
+   */
+  mechanic?: 'warp' | 'mayhem' | 'freerunning' | 'web-slinging' | 'sneak';
 }
 
 export interface MdfcLandFace {
@@ -1516,7 +1525,8 @@ export type Effect =
   | { op: 'schemingSymmetry'; targetSlot: number }
   | { op: 'kambal' }
   | { op: 'destroyAndCreateTokensEqualToManaValue'; target: EffectRef; spec: TokenSpec }
-  | { op: 'exile'; target: EffectRef } // target creature
+  /** `warp`: exiled by its warp ability, so its owner may cast it on a later turn (CR 702.185a). */
+  | { op: 'exile'; target: EffectRef; warp?: true }
   | { op: 'exileCard'; target: EffectRef }
   /**
    * "Exile target creature and put N time counters on it. If it doesn't have suspend, it gains

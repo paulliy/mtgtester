@@ -2402,6 +2402,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'drix-fatemaker.json',
+    file: scenarioFile(
+      'drix-fatemaker.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/drix-fatemaker.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'drownyard-temple.json',
     file: scenarioFile(
       'drownyard-temple.json',
@@ -2573,6 +2583,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/electroduplicate.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'electros-bolt.json',
+    file: scenarioFile(
+      'electros-bolt.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/electros-bolt.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -4818,6 +4838,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'merciless-harlequin.json',
+    file: scenarioFile(
+      'merciless-harlequin.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/merciless-harlequin.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'merrow-harbinger.json',
     file: scenarioFile(
       'merrow-harbinger.json',
@@ -5423,6 +5456,32 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'oroku-saki-shredder-rising.json',
+    file: scenarioFile(
+      'oroku-saki-shredder-rising.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/oroku-saki-shredder-rising.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'oscorp-industries.json',
+    file: scenarioFile(
+      'oscorp-industries.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/oscorp-industries.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'otherworldly-journey.json',
     file: scenarioFile(
       'otherworldly-journey.json',
@@ -5577,6 +5636,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/perimeter-captain.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'pernicious-deed.json',
+    file: scenarioFile(
+      'pernicious-deed.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/pernicious-deed.json',
           import.meta.url,
         ),
         'utf8',
@@ -6994,6 +7066,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'spider-man-web-slinger.json',
+    file: scenarioFile(
+      'spider-man-web-slinger.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/spider-man-web-slinger.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'spider-woman-stunning-savior.json',
     file: scenarioFile(
       'spider-woman-stunning-savior.json',
@@ -7636,6 +7721,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/the-mindskinner.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'the-mycosynth-gardens.json',
+    file: scenarioFile(
+      'the-mycosynth-gardens.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/the-mycosynth-gardens.json',
           import.meta.url,
         ),
         'utf8',
