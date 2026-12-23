@@ -303,6 +303,7 @@ const fixedByDefinitionWithoutLife = new WeakMap<object, boolean>();
  */
 const OPS_OUTSIDE_PAYMENT = [
   'addWard',
+  'addToxic',
   'addProtection',
   'addProtectionFromChosenColor',
   'setCantBeBlocked',
@@ -568,6 +569,7 @@ const RULES_IRRELEVANT_TO_PRODUCTION: ReadonlySet<string> = new Set([
   'cantBeSacrificed',
   'opponentsCantCauseSacrifice',
   'cantBeTargetedByOpponentAbilities',
+  'attachedCantBeTargetedByOpponents',
   'cantBlockAlone',
   'crewPower',
   'cantBlockCreatures',

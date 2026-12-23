@@ -73,6 +73,11 @@ export type RuleStatic =
   | { kind: 'opponentsCantCauseSacrifice' }
   /** "~ can't be the target of abilities your opponents control" (Shanna, CR 115.1). */
   | { kind: 'cantBeTargetedByOpponentAbilities' }
+  /**
+   * "Enchanted creature can't be the target of spells or abilities your opponents control"
+   * (Shielding Plax): the Aura's controller's opponents, whoever controls the creature.
+   */
+  | { kind: 'attachedCantBeTargetedByOpponents' }
   | { kind: 'cantAttackOwner' }
   /**
    * "You control enchanted creature" (Control Magic, Mind Control, Treachery; "enchanted
@@ -345,7 +350,7 @@ export type RuleStatic =
    * CR 502.3): part of the untap turn-based action of every player but the source's controller,
    * so it uses no stack. `filter` narrows which of the controller's permanents untap.
    */
-  | { kind: 'untapDuringOthersUntapSteps'; filter?: Selector }
+  | { kind: 'untapDuringOthersUntapSteps'; filter?: Selector; condition?: Condition }
   | { kind: 'suppressObjectTriggers'; events: ('enters' | 'dies')[]; filter: Selector }
   /**
    * "You may cast Dragon spells from the top of your library" (Korlessa, Scale Singer).

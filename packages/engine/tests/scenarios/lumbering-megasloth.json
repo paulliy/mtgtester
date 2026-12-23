@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "card": "Lumbering Megasloth",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Guard",
+      "typeLine": "Creature — Soldier",
+      "manaCost": "{W}",
+      "oracleText": "",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "lumbering-megasloth-counters",
+      "title": "Lumbering Megasloth: counters everywhere",
+      "clauses": [1, 3],
+      "instructions": [
+        "With six counters on Scenario Bear and four on P2's Scenario Guard, cast Lumbering Megasloth, which costs {10}{G}{G}, with two Forests."
+      ],
+      "expectedOutcome": "Lumbering Megasloth is on the battlefield, tapped.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "Scenario Bear",
+              "counters": {
+                "+1/+1": 6
+              }
+            },
+            "Forest",
+            "Forest"
+          ],
+          "hand": ["Lumbering Megasloth"]
+        },
+        "P2": {
+          "battlefield": [
+            {
+              "card": "Scenario Guard",
+              "counters": {
+                "charge": 4
+              }
+            }
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Lumbering Megasloth/"
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Lumbering Megasloth",
+            "equals": true,
+            "player": "P1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lumbering-megasloth-trample",
+      "title": "Lumbering Megasloth: trample",
+      "clauses": [2],
+      "instructions": [
+        "Attack P2 with Lumbering Megasloth, an 8/8. P2 blocks with Scenario Guard, a 1/1, and P1 assigns all the damage to it."
+      ],
+      "expectedOutcome": "Scenario Guard dies and P2 has 40 life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Lumbering Megasloth"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Guard"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P2",
+          "choose": "Declare blockers",
+          "targets": ["Lumbering Megasloth"]
+        },
+        {
+          "player": "P1",
+          "choose": "All 8 damage to Scenario Guard"
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        },
+        {
+          "keywords": {
+            "card": "Lumbering Megasloth",
+            "player": "P1",
+            "has": ["trample"]
+          }
+        }
+      ]
+    }
+  ]
+}

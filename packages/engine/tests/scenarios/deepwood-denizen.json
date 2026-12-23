@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "card": "Deepwood Denizen",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "deepwood-denizen-discount",
+      "title": "Deepwood Denizen: four counters",
+      "clauses": [2],
+      "instructions": [
+        "With four +1/+1 counters on Scenario Bear, activate Deepwood Denizen with two Forests."
+      ],
+      "expectedOutcome": "P1 draws Island.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Deepwood Denizen",
+            {
+              "card": "Scenario Bear",
+              "counters": {
+                "+1/+1": 4
+              }
+            },
+            "Forest",
+            "Forest"
+          ],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Deepwood Denizen/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Deepwood Denizen",
+            "equals": true,
+            "player": "P1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "deepwood-denizen-vigilance",
+      "title": "Deepwood Denizen: vigilance",
+      "clauses": [1],
+      "instructions": ["Attack P2 with Deepwood Denizen."],
+      "expectedOutcome": "P2 has 37 life and Deepwood Denizen is untapped.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Deepwood Denizen"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        },
+        {
+          "tapped": {
+            "card": "Deepwood Denizen",
+            "equals": false,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "card": "Evra, Halcyon Witness",
+  "scenarios": [
+    {
+      "id": "evra-halcyon-witness-exchange",
+      "title": "Evra, Halcyon Witness: exchange",
+      "clauses": [2],
+      "instructions": ["Activate Evra, Halcyon Witness with P1 at 25 life."],
+      "expectedOutcome": "P1 has 4 life and Evra is 25/4.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Evra, Halcyon Witness", "Plains", "Plains", "Plains", "Plains"],
+          "life": 25
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Evra, Halcyon Witness/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 4
+          }
+        },
+        {
+          "stats": {
+            "card": "Evra, Halcyon Witness",
+            "power": 25,
+            "toughness": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "evra-halcyon-witness-lifelink",
+      "title": "Evra, Halcyon Witness: lifelink",
+      "clauses": [1],
+      "instructions": ["Attack P2 with Evra, Halcyon Witness."],
+      "expectedOutcome": "P2 has 36 life and P1 has 44.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Evra, Halcyon Witness"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 44
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "card": "Quest for Renewal",
+  "supportCards": [
+    {
+      "name": "Scenario Healer",
+      "typeLine": "Creature — Elf Druid",
+      "manaCost": "{G}",
+      "power": "1",
+      "toughness": "1",
+      "oracleText": "{T}: You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "quest-for-renewal-counter",
+      "title": "Quest for Renewal: a creature becomes tapped",
+      "clauses": [1],
+      "instructions": [
+        "Tap Scenario Healer for its ability and put a quest counter on Quest for Renewal."
+      ],
+      "expectedOutcome": "It has one quest counter and P1 has 43 life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Quest for Renewal", "Scenario Healer"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Scenario Healer/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Put)/"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Quest for Renewal",
+            "counter": "quest",
+            "equals": 1
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        }
+      ]
+    },
+    {
+      "id": "quest-for-renewal-untaps",
+      "title": "Quest for Renewal: another player's untap step",
+      "clauses": [2],
+      "instructions": [
+        "With four quest counters and Scenario Healer tapped, go to P2's main phase."
+      ],
+      "expectedOutcome": "Scenario Healer is untapped.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "Quest for Renewal",
+              "counters": {
+                "quest": 4
+              }
+            },
+            {
+              "card": "Scenario Healer",
+              "tapped": true
+            }
+          ]
+        }
+      },
+      "script": [],
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "expect": [
+        {
+          "tapped": {
+            "card": "Scenario Healer",
+            "equals": false,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

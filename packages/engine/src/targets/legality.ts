@@ -21,6 +21,7 @@ import {
   findPermanent,
   hasKeyword,
   cantBeTargetedByOpponentAbilities,
+  hostCantBeTargetedBy,
   hasProtectionFrom,
   playersInApnapOrder,
 } from '../state/queries';
@@ -365,6 +366,7 @@ export function targetIsLegal(
     if (hasKeyword(ctx, permanent, 'shroud')) return false;
     if (permanent.controllerId !== controllerId && hasKeyword(ctx, permanent, 'hexproof'))
       return false;
+    if (hostCantBeTargetedBy(ctx, permanent, controllerId)) return false;
     // An unknown targeting object might be an ability, so it is refused (CR 115.1).
     if (
       permanent.controllerId !== controllerId &&
