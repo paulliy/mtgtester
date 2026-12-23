@@ -82,7 +82,7 @@ const PLANS: Record<string, Plan> = {
     steps: [],
     attacks: { [ZURGO]: 'P2', 'PR12 Lab Dragon': 'P3' },
     answers: [
-      /event player: P2/,
+      /\(for P2\)/,
       /Put PR12 Lab Relic into your hand/,
       /^Keep the current bottom order$/,
       /^Return PR12 Lab Dragon$/,

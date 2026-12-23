@@ -138,7 +138,17 @@ async function verify(page: Page, info: TestInfo, id: string) {
         expect(options).toContain('P2');
         // P2's header: the panel's center is P2's Forest, and clicking a permanent selects it as a
         // source instead of choosing P2.
-        await page.locator('.opponent[data-seat="P2"] > header').click();
+        const target = page.locator('.opponent[data-seat="P2"] > header');
+        // The trigger must have a target, so neither a stray click nor Escape may close the choice.
+        await expect(page.getByText('Target 1 of 1')).toBeVisible();
+        await expect(page.getByRole('button', { name: 'Cancel', exact: true })).toHaveCount(0);
+        await page.locator('.human-zone .object').first().click();
+        await page.keyboard.press('Escape');
+        await expect(page.getByText('Target 1 of 1')).toBeVisible();
+        await target.click();
+        await page.getByRole('button', { name: 'Clear targets', exact: true }).click();
+        await expect(page.getByText('Target 1 of 1')).toBeVisible();
+        await target.click();
         await page.getByRole('button', { name: 'Confirm', exact: true }).click();
       } else await page.getByRole('button', { name: 'Target Lab Bear', exact: true }).click();
     } else if (current.decisionType === 'orderTriggers') {
