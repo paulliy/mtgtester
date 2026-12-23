@@ -22,6 +22,7 @@ import {
   resolveConditionalUnits,
   resolveDynamicAmount,
   resolveDynamicUnits,
+  payableLife,
 } from '../state/queries';
 import {
   characteristicsFixedDuringPayment,
@@ -715,7 +716,7 @@ export function searchPayment(
   // own life (no life comes back when this bound runs). The solver reads a `payLife` cost against
   // this total, and its default of 0 would call every such source unpayable.
   const lifeCeiling = (state: GameContext, payer: EnginePlayerState): number =>
-    playerLifeLocked(state, payer.id) ? 0 : Math.max(0, payer.life - lifeReserved);
+    Math.max(0, payableLife(state, payer) - lifeReserved);
   /**
    * A source's symbol choices, those the cost still needs first: the colored pips it asks for
    * beyond what the pool already holds. A depth-first search that tried each source's first
@@ -851,7 +852,7 @@ export function searchPayment(
         payer.manaEntries,
         availableSources.filter((source) => source.convoke === true || leftToFinal(source)),
         allows,
-        playerLifeLocked(snapshot, payer.id) ? 0 : Math.max(0, payer.life - lifeReserved),
+        Math.max(0, payableLife(snapshot, payer) - lifeReserved),
       );
       if (final) {
         const lifeGainOrders: Record<number, number[]> = {};
@@ -1338,7 +1339,7 @@ export function searchPayment(
         payer.manaEntries,
         stage,
         allows,
-        lifeLocked ? 0 : Math.max(0, payer.life - lifeReserved),
+        Math.max(0, payableLife(ctx, payer) - lifeReserved),
       );
     if (!extended) {
       if (trace) trace.staticSolve = true;

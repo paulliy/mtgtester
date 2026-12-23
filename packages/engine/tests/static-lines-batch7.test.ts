@@ -54,6 +54,8 @@ const support = [
     'Spells you cast with mana value 5 or greater cost {1} less to cast.',
     ['4', '5'],
   ),
+  card('Scenario Jolt', 'Instant', '{G}', 'You gain 2 life.'),
+  card('Scenario Surge', 'Instant', '{G}{G}{G}', 'You gain 6 life.'),
   card('Scenario Census', 'Sorcery', '{G}', 'You gain 1 life for each Saproling you control.'),
 ];
 
@@ -148,6 +150,25 @@ describe('doubled losses', () => {
         expect: [life('P1', 38), life('P2', 36), life('P3', 36)],
       }),
     ).toEqual([]);
+  });
+
+  it('Bloodletter of Aclazotz limits how often a life cost can be paid', () => {
+    // At 3 life each Mana Confluence costs 2, so the third one could not be paid for.
+    const run = (spell: string) => () =>
+      play('Bloodletter of Aclazotz', {
+        seats: {
+          P1: { battlefield: ['Bloodletter of Aclazotz'] },
+          P2: {
+            life: 3,
+            battlefield: n('Mana Confluence', 3),
+            hand: ['Scenario Jolt', 'Scenario Surge'],
+          },
+        },
+        script: [{ player: 'P2', choose: `/^Cast ${spell}/` }],
+        expect: [life('P2', 3)],
+      });
+    expect(run('Scenario Surge')).toThrow(/unused step/);
+    expect(run('Scenario Jolt')()).toEqual([]);
   });
 
   it('two copies of Bloodletter of Aclazotz multiply', () => {
