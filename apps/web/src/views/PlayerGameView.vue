@@ -4603,7 +4603,7 @@ button.primary {
   grid-template-columns: minmax(0, 1fr) clamp(7.5rem, 8.5vw, 9rem);
   /* Your board keeps room for a row of tiles; the decision scrolls inside its share instead of
      growing over the board on a short screen. */
-  grid-template-rows: auto minmax(7.5rem, 27fr) minmax(5.5rem, 14fr) auto minmax(10rem, 13fr);
+  grid-template-rows: auto minmax(7.5rem, 27fr) minmax(6.75rem, 14fr) auto minmax(10rem, 13fr);
   grid-template-areas:
     'head rail'
     'cols rail'
@@ -4621,7 +4621,7 @@ button.primary {
 /* With no hand to set its height the band takes what the decision needs, once your board has its
    row of tiles. */
 .human-zone.no-hand {
-  grid-template-rows: auto minmax(7.5rem, 27fr) minmax(5.5rem, 14fr) auto minmax(
+  grid-template-rows: auto minmax(7.5rem, 27fr) minmax(6.75rem, 14fr) auto minmax(
       10rem,
       max-content
     );
@@ -4742,8 +4742,9 @@ button.primary {
 .rail-life {
   display: flex;
   align-items: baseline;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 0.4rem;
+  gap: 0 0.4rem;
 }
 .rail-kicker {
   font-family: var(--font-ui);
@@ -4751,16 +4752,17 @@ button.primary {
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
+/* The row's parts sit straight in `.rail-life`, so the turn's change gets the rail's full width on
+   its own line. Beside the "Life" label it ran off the edge. */
 .rail-life-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 0.5rem;
+  display: contents;
 }
 .me-rail .life-badge {
   font-size: 2rem;
 }
 .life-delta {
+  flex-basis: 100%;
+  text-align: right;
   font-size: 0.725rem;
   white-space: nowrap;
 }
