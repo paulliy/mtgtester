@@ -299,11 +299,15 @@ async function verifyOptionalLife(
       }
       await confirm(page);
       if (response === 'Ghostly Flicker') {
-        await expect(page.getByText('Choose target 1 for ability', { exact: true })).toBeVisible();
+        await expect(
+          page.getByText('Choose target 1 for Ghostly Flicker', { exact: true }),
+        ).toBeVisible();
         await page
           .getByRole('button', { name: 'Target Optional-Life Witness', exact: true })
           .click();
-        await expect(page.getByText('Choose target 2 for ability', { exact: true })).toBeVisible();
+        await expect(
+          page.getByText('Choose target 2 for Ghostly Flicker', { exact: true }),
+        ).toBeVisible();
         await page.getByRole('button', { name: 'Target Island', exact: true }).first().click();
       }
       responded = true;

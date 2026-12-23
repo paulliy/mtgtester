@@ -1792,7 +1792,7 @@ const scenarioFlows: Record<string, (page: Page) => Promise<void>> = {
   'simic-growth-chamber-returns-own-land': async (page) => {
     await playLand(page, 'Simic Growth Chamber');
     // The return is chosen on the board as the trigger resolves; it targets nothing.
-    await passStackUntil(page, page.getByText(/choose a permanent to return/).first());
+    await passStackUntil(page, page.getByText(/choose a permanent to return/i).first());
     const forest = permanent(page, 'P1', 'Forest').first();
     await expect(forest).toHaveClass(/actionable|targetable/);
     // Only your own lands are offered: P2's Island is not.
