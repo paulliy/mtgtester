@@ -1195,6 +1195,94 @@ describe('sacrifice mana sources', () => {
     expect(names(withAltar, a)).toEqual(names(without, b));
   });
 
+  it('stateful-planner-sacrifice-opponents-ban — your own Grand Abolisher does not halt the Altar (league-46)', () => {
+    // It bars only opponents' abilities, so sacrificing it gives none of your own sources back.
+    const abolisher = (c: GameContext) =>
+      spawn(
+        c,
+        'P1',
+        oracle({
+          name: 'Grand Abolisher',
+          typeLine: 'Creature — Human Cleric',
+          manaCost: '{W}{W}',
+          power: '2',
+          toughness: '2',
+          oracleText:
+            "During your turn, your opponents can't cast spells or activate abilities of artifacts, creatures, or enchantments.",
+        }),
+      );
+    // The Abolisher itself is the one creature: {C}{C} and the Orchard's mana make three.
+    expect(agree(altarBoard(0, abolisher), '{B}')).toEqual({ plan: null });
+    expect(agree(altarBoard(0, abolisher), '{W}{4}')).toEqual({ plan: null });
+    const ctx = altarBoard(0, abolisher);
+    expect(names(ctx, agree(ctx, '{W}{2}'))).toEqual(['Exotic Orchard', "Ashnod's Altar"]);
+  });
+
+  it('stateful-planner-sacrifice-sleeping-god — a God that is not a creature does not halt the Altar (league b21-20)', () => {
+    const god = (devotion: string) => (c: GameContext) =>
+      spawn(
+        c,
+        'P1',
+        oracle({
+          name: 'Xenagos, God of Revels',
+          typeLine: 'Legendary Enchantment Creature — God',
+          manaCost: devotion,
+          power: '6',
+          toughness: '5',
+          oracleText:
+            "Indestructible\nAs long as your devotion to red and green is less than seven, Xenagos isn't a creature.\nAt the beginning of combat on your turn, another target creature you control gains haste and gets +X/+X until end of turn, where X is that creature's power.",
+        }),
+      );
+    // Asleep at devotion 2: no sacrifice can raise it, so {B} is unpayable, and only the one
+    // Fodder can feed the Altar.
+    const asleep = god('{3}{R}{G}');
+    expect(agree(altarBoard(1, asleep), '{B}')).toEqual({ plan: null });
+    expect(agree(altarBoard(1, asleep), '{W}{4}')).toEqual({ plan: null });
+    const ctx = altarBoard(1, asleep);
+    const outcome = agree(ctx, '{W}{2}');
+    expect(names(ctx, outcome)).toEqual(['Exotic Orchard', "Ashnod's Altar"]);
+    const { tapSources } = (outcome as { plan: { tapSources: { sacrifices?: string[][] }[] } })
+      .plan;
+    expect(tapSources.flatMap((source) => source.sacrifices ?? []).map((g) => g.length)).toEqual([
+      1,
+    ]);
+    // Awake at devotion 7, a departure could put it to sleep, so that board still halts.
+    const awake = agree(altarBoard(1, god('{R}{R}{R}{R}{G}{G}{G}')), '{B}');
+    expect((awake as { error: string }).error).toMatch(/Unmodeled card "mana payment"/);
+  });
+
+  it('stateful-planner-same-name-gate — a same-name land gate beside a tap-another source does not halt (league b21-37)', () => {
+    const sentinel = () =>
+      oracle({
+        name: 'Jaspera Sentinel',
+        typeLine: 'Creature — Elf Rogue',
+        manaCost: '{G}',
+        power: '1',
+        toughness: '2',
+        oracleText: 'Reach\n{T}, Tap an untapped creature you control: Add one mana of any color.',
+      });
+    const sceptre = () =>
+      artifact(
+        'Sceptre of Eternal Glory',
+        '{T}: Add one mana of any color.\n{T}: Add three mana of any one color. Activate only if you control three or more lands with the same name.',
+      );
+    const build = (forests: number) =>
+      board((c) => {
+        spawn(c, 'P1', orchard());
+        spawn(c, 'P1', sentinel());
+        spawn(c, 'P1', fodder('Fodder 1'));
+        spawn(c, 'P1', sceptre());
+        for (let i = 0; i < forests; i++) spawn(c, 'P1', forest()).tapped = true;
+      });
+    // The search as it was halts on this gate, so only the current one is asked.
+    const solve = (ctx: GameContext, cost: string) => search(ctx, parseManaCost(cost).cost!, true);
+    // Orchard, Sentinel and Sceptre: one each with the gate shut, and the Sceptre's three with it open.
+    expect(solve(build(2), '{4}')).toEqual({ plan: null });
+    expect(solve(build(2), '{3}')).not.toEqual({ plan: null });
+    expect(solve(build(3), '{6}')).toEqual({ plan: null });
+    expect(solve(build(3), '{5}')).not.toEqual({ plan: null });
+  });
+
   it('stateful-planner-sacrifice-suppressor — with a static that could give production back, it still halts', () => {
     // Blood Moon-style: while the Suppressor is in play, P1's lands lose their abilities. Sacrificing
     // it would give the Orchard back; the bound cannot assume sacrifices only take things away.
