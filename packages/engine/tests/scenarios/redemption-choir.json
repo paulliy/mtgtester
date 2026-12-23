@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "card": "Redemption Choir",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Elf",
+      "typeLine": "Creature — Elf",
+      "manaCost": "{G}",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Trinket",
+      "typeLine": "Artifact",
+      "manaCost": "{1}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "redemption-choir-three-powers",
+      "title": "Redemption Choir: three creatures with different powers",
+      "clauses": [2],
+      "instructions": [
+        "Cast Redemption Choir with Scenario Bear and Scenario Elf on the battlefield."
+      ],
+      "expectedOutcome": "The powers are 3, 2 and 1, so Scenario Trinket returns to the battlefield.",
+      "seats": {
+        "P1": {
+          "hand": ["Redemption Choir"],
+          "battlefield": ["Scenario Bear", "Scenario Elf", "Plains", "Plains", "Plains", "Plains"],
+          "graveyard": ["Scenario Trinket"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Redemption Choir/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Redemption Choir", "Scenario Trinket"]
+          }
+        }
+      ]
+    }
+  ]
+}

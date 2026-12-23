@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "card": "Mana Reflection",
+  "supportCards": [
+    {
+      "name": "Scenario Hulk",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{3}{G}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "mana-reflection-doubles-lands",
+      "title": "Mana Reflection: two Forests pay for four mana",
+      "clauses": [1],
+      "instructions": [
+        "Cast Mana Reflection with six of eight Forests.",
+        "Cast Scenario Hulk, which costs {3}{G}, with the other two."
+      ],
+      "expectedOutcome": "Scenario Hulk is on the battlefield.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest"
+          ],
+          "hand": ["Mana Reflection", "Scenario Hulk"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Mana Reflection/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Hulk/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Mana Reflection", "Scenario Hulk"]
+          }
+        }
+      ]
+    }
+  ]
+}

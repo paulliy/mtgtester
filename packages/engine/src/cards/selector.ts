@@ -81,6 +81,8 @@ export interface SelectorCandidate {
   isCommander?: boolean;
   /** Its owner (CR 108.3). Absent when a builder does not know it, which never matches `owner`. */
   ownerId?: string;
+  /** EVENT-ONLY: a spell whose card has an Adventure (CR 715.2). Only spell candidates carry it. */
+  hasAdventure?: true;
   /** Is this permanent enchanted by an Aura? */
   isEnchanted?: boolean;
   /** The controller of each Aura attached to it, one entry per Aura. */
@@ -273,6 +275,8 @@ export type Selector =
   | { kind: 'isModified' }
   /** "with power equal to its toughness" (Symmetry Matrix). */
   | { kind: 'powerEqualsToughness' }
+  /** "a creature spell that has an Adventure" (Edgewall Innkeeper, CR 715.2): the spell's card. */
+  | { kind: 'hasAdventure' }
   | { kind: 'inCombat' }
   | { kind: 'combatRole'; role: 'attacking' | 'blocking' }
   /** A resolving attack trigger's "that player": compare against the event's defender. */
@@ -451,6 +455,7 @@ export function selectorIsEventOnly(selector: Selector): boolean {
     case 'manaValueAtMostSourcePower':
     case 'isModified':
     case 'powerEqualsToughness':
+    case 'hasAdventure':
     case 'toughnessAtLeast':
     case 'toughnessAtMost':
     case 'powerPlusToughnessAtMost':
@@ -580,6 +585,8 @@ export function selectMatches(
         (candidate.controllerId !== undefined &&
           candidate.auraControllerIds?.includes(candidate.controllerId) === true)
       );
+    case 'hasAdventure':
+      return candidate.hasAdventure === true;
     case 'powerEqualsToughness':
       return candidate.power !== undefined && candidate.power === candidate.toughness;
     case 'manaValueAtMostSourcePower':

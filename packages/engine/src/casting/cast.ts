@@ -64,6 +64,7 @@ import {
   requireModeled,
   targetingFromDefinition,
   preparedCopyHolder,
+  spellDefinitionOf,
 } from '../state/queries';
 import type {
   DamageKeyword,
@@ -179,7 +180,16 @@ export function queueWardTriggers(
 }
 
 function describeWardCost(cost: WardCost): string {
-  return cost.kind === 'mana' ? describeManaCost(cost.cost) : `pay ${cost.amount} life`;
+  switch (cost.kind) {
+    case 'mana':
+      return describeManaCost(cost.cost);
+    case 'life':
+      return `pay ${cost.amount} life`;
+    case 'sacrifice':
+      return `sacrifice ${cost.noun}`;
+    case 'discard':
+      return 'discard a card';
+  }
 }
 
 /**
@@ -195,7 +205,10 @@ export function queueBecomesTargetedTriggers(
   sourceControllerId: PlayerId,
   targets: readonly ObjectId[],
   targetingKind: 'spell' | 'ability',
+  /** The targeting spell's card types, for "of an instant or sorcery spell" (Wild Defiance). */
+  spellTypes: readonly string[] = [],
 ): void {
+  const instantOrSorcery = spellTypes.includes('Instant') || spellTypes.includes('Sorcery');
   const subjects = [...new Set(targets)]
     .map((id) => ctx.state.battlefield.find((p) => p.id === id))
     .filter((p): p is EnginePermanent => p !== undefined)
@@ -212,6 +225,7 @@ export function queueBecomesTargetedTriggers(
         sourceControllerId,
         playerId: sourceControllerId,
         targetingKind,
+        ...(instantOrSorcery ? { targetingInstantOrSorcery: true as const } : {}),
         ...(first ? { firstTargetingByControllerThisTurn: true as const } : {}),
       };
     });
@@ -1069,7 +1083,7 @@ function* proposeCast(
   castingAdditionalCosts.push(
     ...additionalCostChoiceCosts(abilityDef, payload.additionalCostChoice),
   );
-  let ability = resolveCastAbility(
+  const ability = resolveCastAbility(
     abilityDef,
     selectedModes,
     obj.name,
@@ -1180,7 +1194,13 @@ function* proposeCast(
   // CR 601.2c: target triggers are recorded now, even if their sources leave during payment.
   // They are placed only at the enclosing priority checkpoint after this cast/resolution ends.
   queueWardTriggers(ctx, player.id, spellCard.id, allTargets);
-  queueBecomesTargetedTriggers(ctx, player.id, allTargets, 'spell');
+  queueBecomesTargetedTriggers(
+    ctx,
+    player.id,
+    allTargets,
+    'spell',
+    spellDefinitionOf(ctx, spellEntry).types,
+  );
   // CR 601.2f: reductions apply once, to the TOTAL — mana cost with X announced plus every
   // additional cost — exactly as `computePriorityOptions` priced the offered action.
   cost = subtractGeneric(
@@ -1227,7 +1247,8 @@ function* proposeCast(
     player.energy -= energyAlternativeCostToPay;
     emit(ctx, 'energy', { amount: -energyAlternativeCostToPay, total: player.energy }, player.id);
   }
-  if (manaPayment.spellCantBeCountered) ability = { ...ability, cantBeCountered: true };
+  // On the spell, not its ability: a copy was not cast with that mana (Cavern of Souls).
+  if (manaPayment.spellCantBeCountered) spellEntry.cantBeCountered = true;
   const costFacts = yield* paySpellAdditionalCosts(
     ctx,
     player,

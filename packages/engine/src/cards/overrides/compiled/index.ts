@@ -3,41 +3,6 @@ import type { CompiledBatch, CompiledCard } from './types';
 
 const BATCH_API_01: readonly CompiledCard[] = [
   {
-    oracleId: '5f15125e-ae89-471e-b055-226a783bc7c1',
-    name: 'Aetherflux Reservoir',
-    handledLines: [
-      "Whenever you cast a spell, you gain 1 life for each spell you've cast this turn.",
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'castsSpell',
-            caster: 'you',
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'gainLife',
-              amount: {
-                kind: 'spellsCastThisTurn',
-              },
-            },
-          ],
-          description:
-            "Whenever you cast a spell, you gain 1 life for each spell you've cast this turn.",
-        },
-      ],
-    },
-    source: 'compiler-api@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-api-01',
-    patchSha256: '91f12a79d19aed42ae03d8c89c904dd785557393a2f2b351d89067030d62b1fe',
-    behaviorSha256: '465868c2b89678a717ae69e45db30e2c2fc819175bbe958c744387b75026f95a',
-    acceptedBy: 'claude-opus-main-thread',
-  },
-  {
     oracleId: '15e5136e-ed15-49a8-b027-e09436673fb4',
     name: 'Culling Ritual',
     handledLines: [
@@ -16157,75 +16122,6 @@ const BATCH_CHUNK_007: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'd7337b13-5459-434a-aa56-e1547b875594',
-    name: 'Thorn Mammoth',
-    handledLines: [
-      "Whenever this creature or another creature you control enters, this creature fights up to one target creature you don't control.",
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'permanent',
-              selector: {
-                kind: 'anyOf',
-                of: [
-                  {
-                    kind: 'self',
-                  },
-                  {
-                    kind: 'allOf',
-                    of: [
-                      {
-                        kind: 'other',
-                      },
-                      {
-                        kind: 'controller',
-                        who: 'you',
-                      },
-                      {
-                        kind: 'type',
-                        value: 'Creature',
-                      },
-                    ],
-                  },
-                ],
-              },
-            },
-          },
-          optional: false,
-          targets: [
-            {
-              kind: 'creature',
-              controller: 'opponent',
-              count: {
-                min: 0,
-                max: 1,
-              },
-            },
-          ],
-          effects: [
-            {
-              op: 'fightUpToOneChosen',
-              a: 'source',
-              bSlot: 0,
-            },
-          ],
-          description:
-            "Whenever this creature or another creature you control enters, this creature fights up to one target creature you don't control.",
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-007',
-    patchSha256: '3b0bd73362b86a64cf37d4e87a36e0d434029aaea8356896a8f9c96761360f12',
-    behaviorSha256: '848afd3b4983d0aa392102924b502b16f1fb8fb3d9a542fc00c91431d0bddd01',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '4262a726-d1da-4bdc-ab14-73212aa83f9c',
     name: 'Tune the Narrative',
     handledLines: ['Draw a card. You get {E}{E} .'],
@@ -20169,88 +20065,6 @@ const BATCH_CHUNK_009: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-009',
     patchSha256: 'de2e35983c27d8d74109487a9e47180933f78e5f93db4f913494fbce477fe988',
     behaviorSha256: '76532f726e15bf1c21ba491843b0094745a6c01114a0743d922bf0aeee0c812c',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '614c3f71-e231-4c12-9e6b-cb8ea1d100bf',
-    name: 'Howlpack Resurgence',
-    handledLines: [
-      "Each creature you control that's a Wolf or a Werewolf gets +1/+1 and has trample.",
-    ],
-    def: {
-      staticEffects: [
-        {
-          affects: {
-            kind: 'allOf',
-            of: [
-              {
-                kind: 'controller',
-                who: 'you',
-              },
-              {
-                kind: 'type',
-                value: 'Creature',
-              },
-              {
-                kind: 'anyOf',
-                of: [
-                  {
-                    kind: 'subtype',
-                    value: 'Wolf',
-                  },
-                  {
-                    kind: 'subtype',
-                    value: 'Werewolf',
-                  },
-                ],
-              },
-            ],
-          },
-          op: {
-            layer: 7,
-            sublayer: 'd',
-            power: 1,
-            toughness: 1,
-          },
-        },
-        {
-          affects: {
-            kind: 'allOf',
-            of: [
-              {
-                kind: 'controller',
-                who: 'you',
-              },
-              {
-                kind: 'type',
-                value: 'Creature',
-              },
-              {
-                kind: 'anyOf',
-                of: [
-                  {
-                    kind: 'subtype',
-                    value: 'Wolf',
-                  },
-                  {
-                    kind: 'subtype',
-                    value: 'Werewolf',
-                  },
-                ],
-              },
-            ],
-          },
-          op: {
-            layer: 6,
-            addKeyword: 'trample',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-009',
-    patchSha256: '97afd3f74d80b2ccb24614585135f9547bfb61f441de2969e6b96ba607ade533',
-    behaviorSha256: '6c3dc07594ee0ac616aaa1f7b773fc854a54a0fefe2c6c2e3e56bfe1bcc08ce7',
     acceptedBy: 'main-thread',
   },
   {
@@ -34671,55 +34485,6 @@ const BATCH_CHUNK_015: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-015',
     patchSha256: '5c1ea6d7e123a5ac65c92fc193603ddaa6ad822d07abea8e5e9979344046f265',
     behaviorSha256: '423d1e3c0b5410ce41d86cf72c8690edc5fb833ec02a75b1afc29fd5200ce54e',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'a15b83df-91b7-49f0-9bec-5776a3dac8bd',
-    name: 'Arlinn, Voice of the Pack',
-    handledLines: [
-      "Each creature you control that's a Wolf or a Werewolf enters with an additional +1/+1 counter on it.",
-    ],
-    def: {
-      additionalCountersOnEntry: [
-        {
-          affects: {
-            kind: 'allOf',
-            of: [
-              {
-                kind: 'controller',
-                who: 'you',
-              },
-              {
-                kind: 'type',
-                value: 'Creature',
-              },
-              {
-                kind: 'anyOf',
-                of: [
-                  {
-                    kind: 'subtype',
-                    value: 'Wolf',
-                  },
-                  {
-                    kind: 'subtype',
-                    value: 'Werewolf',
-                  },
-                ],
-              },
-            ],
-          },
-          counter: '+1/+1',
-          count: {
-            kind: 'const',
-            n: 1,
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-015',
-    patchSha256: 'ad4ee892181662048549686cfb853e132ed661f44c784f0abf4fac1b780748fe',
-    behaviorSha256: '2230973dd0afad440424bdb95fe1a4b1f8ea5401b81f0c8ac128eac524188a68',
     acceptedBy: 'main-thread',
   },
   {

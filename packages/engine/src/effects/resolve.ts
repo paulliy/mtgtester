@@ -229,11 +229,10 @@ import {
   spellHasConvoke,
   sacrificeCandidateAllowed,
   canBeSacrificed,
+  canBeSacrificedAsCost,
   payingCosts,
   selfMayTap,
-  resolveConditionalUnits,
-  resolveDynamicAmount,
-  resolveDynamicUnits,
+  resolveProduction,
   playerCantLose,
   playerCantWin,
   sagaFinalChapter,
@@ -1799,7 +1798,7 @@ export function isTargetStillLegal(
  *   triggered ability is never a "spell" the printed template could mean.
  */
 function protectedFromCounter(ctx: GameContext, entry: EngineStackObject): boolean {
-  if (entry.ability?.cantBeCountered === true) return true;
+  if (entry.cantBeCountered === true || entry.ability?.cantBeCountered === true) return true;
   if (entry.kind !== 'spell') return false;
   return spellProtectedFromCounter(
     ctx,
@@ -2226,6 +2225,17 @@ function resolveControlChangeDuration(
       const id = source.id ?? source.lastKnownFacts?.objectId;
       return id !== undefined && ctx.state.battlefield.some((p) => p.id === id)
         ? { kind: 'whileSourceOnBattlefield', sourceObjectId: id }
+        : null;
+    }
+    case 'whileYouControlSource': {
+      const id = source.id ?? source.lastKnownFacts?.objectId;
+      return id !== undefined &&
+        ctx.state.battlefield.some((p) => p.id === id && p.controllerId === source.controllerId)
+        ? {
+            kind: 'whileSourceOnBattlefield',
+            sourceObjectId: id,
+            sourceControllerId: source.controllerId,
+          }
         : null;
     }
     default:
@@ -4042,6 +4052,7 @@ function* executeAbilityEffects(
         for (const player of playersInApnapOrder(ctx)) {
           if (player.hasLost) continue;
           for (let search = 0; search < (searches.get(player.id) ?? 0); search++) {
+            noteLibrarySearch(ctx, player);
             const candidates = player.library.filter((card) => {
               const def = getDefByOracleId(ctx, card.oracleId, card.name);
               return (
@@ -4088,6 +4099,7 @@ function* executeAbilityEffects(
           ],
         };
         if (response.index !== 0) break;
+        noteLibrarySearch(ctx, beneficiary);
         const lands = beneficiary.library.filter((card) => {
           const def = getDefByOracleId(ctx, card.oracleId, card.name);
           return (
@@ -4122,6 +4134,7 @@ function* executeAbilityEffects(
           emit(ctx, 'exile', { target: perm.name, source: source.name });
           yield* moveObject(ctx, perm, { zone: 'exile' });
         }
+        noteLibrarySearch(ctx, beneficiary);
         const basics = beneficiary.library.filter((card) => {
           const candidate = getDefByOracleId(ctx, card.oracleId, card.name);
           return candidate.types.includes('Land') && candidate.supertypes.includes('Basic');
@@ -4693,7 +4706,7 @@ function* executeAbilityEffects(
           emit(ctx, 'counterPrevented', { target: entry.description, source: source.name });
         else {
           ctx.state.stack.splice(index, 1);
-          emit(ctx, 'counterSpell', { countered: entry.description, by: source.name });
+          noteSpellCountered(ctx, source, entry);
           if (entry.card !== null)
             yield* moveObject(ctx, entry.card, { zone: counteredCardZone(entry) });
         }
@@ -4760,7 +4773,7 @@ function* executeAbilityEffects(
           emit(ctx, 'counterPrevented', { target: countered.description, source: source.name });
         } else {
           ctx.state.stack.splice(idx, 1);
-          emit(ctx, 'counterSpell', { countered: countered.description, by: source.name });
+          noteSpellCountered(ctx, source, countered);
           debug(ctx, 'stack', `${countered.description} countered by ${source.name}`);
           if (countered.card !== null)
             yield* moveObject(ctx, countered.card, { zone: counteredCardZone(countered) });
@@ -4843,7 +4856,7 @@ function* executeAbilityEffects(
               player: 'you',
             });
           }
-          emit(ctx, 'counterSpell', { countered: countered.description, by: source.name });
+          noteSpellCountered(ctx, source, countered);
           debug(ctx, 'stack', `${countered.description} countered by ${source.name}`);
           if (countered.card !== null && effect.exileWithTimeCounters !== undefined) {
             // Delay: exiled with time counters instead, and suspended (CR 702.62).
@@ -5879,12 +5892,20 @@ function* executeAbilityEffects(
         const requested = amountOf(effect.amount);
         for (const opp of opponentsOf(ctx, controller.id)) {
           if (effect.emptyHandOnly === true && opp.hand.length !== 0) continue;
+          if (opp.poisonCounters < (effect.minPoison ?? 0)) continue;
           const before = opp.life;
           loseLife(ctx, opp, requested);
           lifeLostThisWay += before - opp.life;
         }
         break;
       }
+      case 'eachOpponentLosesLifeLostThisTurn':
+        for (const opp of opponentsOf(ctx, controller.id)) {
+          const before = opp.life;
+          loseLife(ctx, opp, ctx.state.lifeLostThisTurn[opp.id] ?? 0);
+          lifeLostThisWay += before - opp.life;
+        }
+        break;
       case 'doubleLifeTotal': {
         const targetId = ref(effect.target);
         const target =
@@ -6172,6 +6193,7 @@ function* executeAbilityEffects(
         // Unrestricted searches must find a card in a nonempty library. Hidden choices are made
         // in APNAP order; a search never targets or reveals the found card (CR 101.4, 701.19).
         for (const player of searchers) {
+          noteLibrarySearch(ctx, player);
           const card =
             player.library.length === 0
               ? null
@@ -6870,6 +6892,7 @@ function* executeAbilityEffects(
         searchers = searchers.filter((player) => !player.hasLost);
         const found: EngineCardObject[] = [];
         for (const player of searchers) {
+          noteLibrarySearch(ctx, player);
           const selectorSource = { cardId: source.cardId, controllerId: player.id };
           const candidates = player.library.filter((card) =>
             selectMatches(
@@ -8044,12 +8067,17 @@ function* executeAbilityEffects(
           }
         }
         break;
-      case 'goadEach':
+      case 'goadEach': {
+        const only = effect.controlledBy === undefined ? undefined : ref(effect.controlledBy);
+        // The targeted player became illegal: no creature is goaded (CR 608.2b).
+        if (only === null) break;
         for (const perm of affectedBy(ctx, source, effect.selector, scope.eventPlayerId)) {
+          if (only !== undefined && perm.controllerId !== only) continue;
           if (computeCharacteristics(ctx, perm).types.includes('Creature'))
             addGoadRequirement(ctx, perm, controller.id);
         }
         break;
+      }
       case 'createTreasureForDeaths':
         for (let i = 0; i < ctx.state.creaturesDiedThisTurn; i++) {
           createToken(ctx, TREASURE, controller.id);
@@ -8462,6 +8490,7 @@ function* executeAbilityEffects(
         };
         const searchesLibrary = zoneChoice.index !== 2;
         const searchesGraveyard = zoneChoice.index !== 1;
+        if (searchesLibrary) noteLibrarySearch(ctx, controller);
         const bound = allOf(effect.filter, manaValueAtMost(amountOf(effect.maxManaValue)));
         const selectorSource = { cardId: source.cardId, controllerId: controller.id };
         const matches = [
@@ -8504,6 +8533,7 @@ function* executeAbilityEffects(
         break;
       }
       case 'huntingWilds': {
+        noteLibrarySearch(ctx, controller);
         const selectorSource = { cardId: source.cardId, controllerId: controller.id };
         // Both choices are made first: "put them onto the battlefield" is one event, so the
         // Forests enter together (CR 603.6a) and each one's entry sees the other.
@@ -10178,6 +10208,40 @@ function* executeAbilityEffects(
         removeFromCombat(ctx, permanent);
         emit(ctx, 'removedFromCombat', { source: source.name, count: 1 });
         if (effect.untap === true) untapPermanent(ctx, permanent);
+        break;
+      }
+      case 'cantBeBlockedExceptByThisTurn': {
+        const target = ref(effect.target);
+        const permanent = target === null ? undefined : findPermanent(ctx, target);
+        if (permanent === undefined) break;
+        (ctx.state.blockRestrictions ??= []).push({
+          id: `br-${ctx.state.nextObjectNum++}`,
+          controllerId: controller.id,
+          objectIds: [],
+          attackerIds: [permanent.id],
+          onlyBy: effect.onlyBy,
+          sourceCardId: source.cardId,
+          expires: { kind: 'thisTurn', turn: ctx.state.turnNumber },
+        });
+        emit(ctx, 'cantBeBlockedExceptBy', { source: source.name, target: permanent.name });
+        break;
+      }
+      case 'spellCantBeCountered': {
+        const entry = ctx.state.stack.find((candidate) => candidate.id === ref(effect.target));
+        if (entry === undefined) break;
+        entry.cantBeCountered = true;
+        emit(ctx, 'cantBeCountered', { source: source.name, target: entry.description });
+        break;
+      }
+      case 'nextSpellCantBeCountered':
+        (ctx.state.nextSpellUncounterable ??= {})[controller.id] = ctx.state.turnNumber;
+        emit(ctx, 'nextSpellCantBeCountered', { source: source.name }, controller.id);
+        break;
+      case 'phaseOutTarget': {
+        const target = ref(effect.target);
+        const permanent = target === null ? undefined : findPermanent(ctx, target);
+        if (permanent !== undefined)
+          phaseOutPermanents(ctx, [permanent.id], permanent.controllerId);
         break;
       }
       case 'cantBlockEach': {
@@ -13906,7 +13970,25 @@ function* counterUnlessPays(
   // A ward tax is neither casting nor activating (CR 106.6), so restricted mana cannot pay it —
   // which the default `ManaAllowance` expresses by refusing every restriction.
   const costDescription =
-    cost.kind === 'mana' ? `pay ${describeManaCost(cost.cost)}` : `pay ${cost.amount} life`;
+    cost.kind === 'mana'
+      ? `pay ${describeManaCost(cost.cost)}`
+      : cost.kind === 'life'
+        ? `pay ${cost.amount} life`
+        : cost.kind === 'sacrifice'
+          ? `sacrifice ${cost.noun}`
+          : 'discard a card';
+  const sacrifices =
+    cost.kind === 'sacrifice'
+      ? ctx.state.battlefield.filter(
+          (perm) =>
+            perm.controllerId === controller.id &&
+            matchesSelector(ctx, perm, cost.filter, {
+              cardId: source.cardId,
+              controllerId: controller.id,
+            }) &&
+            canBeSacrificedAsCost(ctx, perm),
+        )
+      : [];
   const canAfford =
     cost.kind === 'mana'
       ? canPay(
@@ -13914,22 +13996,48 @@ function* counterUnlessPays(
           controller.manaEntries,
           manaSourcesFor(ctx, controller.id),
           undefined,
-          controller.life,
+          lifeBudget(ctx, controller),
         )
-      : controller.life >= cost.amount;
+      : cost.kind === 'life'
+        ? controller.life >= cost.amount && !playerLifeLocked(ctx, controller.id)
+        : cost.kind === 'sacrifice'
+          ? sacrifices.length > 0
+          : controller.hand.length > 0;
   if (canAfford) {
     const outcome = yield {
       decisionType: 'general',
       player: controller.id,
       prompt: `${source.name}: ${costDescription} or ${entry.description} is countered.`,
       options: [
-        { type: 'payCost', description: costDescription.replace(/^pay/, 'Pay') },
+        {
+          type: 'payCost',
+          description: costDescription.replace(/^[a-z]/, (letter) => letter.toUpperCase()),
+        },
         { type: 'decline', description: `Let ${entry.description} be countered` },
       ],
     };
     if (outcome.index === 0) {
       if (cost.kind === 'mana') yield* payManaCost(ctx, controller, cost.cost);
-      else payLife(ctx, controller, cost.amount);
+      else if (cost.kind === 'life') payLife(ctx, controller, cost.amount);
+      else if (cost.kind === 'discard')
+        yield* payingCosts(ctx, discardCards(ctx, controller, 1, undefined, undefined, 'cost'));
+      else {
+        const chosen = yield* payingCosts(
+          ctx,
+          chooseCard(ctx, {
+            player: controller.id,
+            prompt: `${source.name}: choose ${cost.noun} to sacrifice`,
+            cards: sacrifices,
+            type: 'sacrifice',
+            verb: 'Sacrifice',
+          }),
+        );
+        if (chosen === null) throw new Error('engine bug: a ward sacrifice became unpayable');
+        yield* payingCosts(
+          ctx,
+          moveObject(ctx, chosen, { zone: 'graveyard', reason: 'sacrifice' }),
+        );
+      }
       emit(ctx, 'wardPaid', { source: source.name, spell: entry.description }, controller.id);
       return true;
     }
@@ -13937,7 +14045,7 @@ function* counterUnlessPays(
 
   if (uncounterable) return false;
   ctx.state.stack.splice(index, 1);
-  emit(ctx, 'counterSpell', { countered: entry.description, by: source.name });
+  noteSpellCountered(ctx, source, entry);
   debug(ctx, 'stack', `${entry.description} countered by ${source.name} (unpaid)`);
   if (entry.card !== null)
     yield* moveObject(ctx, entry.card, {
@@ -13983,6 +14091,22 @@ function counteredCardZone(entry: EngineStackObject): 'exile' | 'graveyard' {
   return entry.exileOnResolution === true ? 'exile' : 'graveyard';
 }
 
+/** `player` starts searching their own library (CR 701.23a), whatever they then find. */
+function noteLibrarySearch(ctx: GameContext, player: EnginePlayerState): void {
+  queuePlayerTriggersForEvent(ctx, 'searchesLibrary', player.id);
+}
+
+/** A spell was countered by `source`, whose controller's "counters a spell" abilities trigger. */
+function noteSpellCountered(
+  ctx: GameContext,
+  source: EffectSource,
+  countered: EngineStackObject,
+): void {
+  emit(ctx, 'counterSpell', { countered: countered.description, by: source.name });
+  if (countered.kind === 'spell')
+    queuePlayerTriggersForEvent(ctx, 'countersSpell', source.controllerId);
+}
+
 /** Shuffle a library with the game's seeded PRNG — never `Math.random` (brief §4/§5.9). */
 export function shuffleLibrary(ctx: GameContext, player: EnginePlayerState): void {
   ctx.rng.shuffle(player.library);
@@ -14007,6 +14131,7 @@ function* searchLibrary(
   /** An extra per-card condition a selector cannot express (a name chosen on resolution). */
   cardFilter: (card: EngineCardObject) => boolean = () => true,
 ): GameGen<string[]> {
+  noteLibrarySearch(ctx, player);
   const selectorSource = { cardId: source.cardId, controllerId: player.id };
   const canFindNothing =
     allowFailToFind || differentNames || filter.kind !== 'allOf' || filter.of.length > 0;
@@ -14134,6 +14259,7 @@ function* searchLibraryGroup(
       'resolving a grouped library search',
     );
   }
+  noteLibrarySearch(ctx, player);
   const selectorSource = { cardId: source.cardId, controllerId: player.id };
   const matches = player.library
     .filter((card) =>
@@ -14252,7 +14378,13 @@ function* copySpellOnStack(
   if (newTargets) yield* chooseNewStackTargets(ctx, copy, controllerId, sourceName, true);
   else {
     queueWardTriggers(ctx, controllerId, copy.id, allStackTargets(copy));
-    queueBecomesTargetedTriggers(ctx, controllerId, allStackTargets(copy), 'spell');
+    queueBecomesTargetedTriggers(
+      ctx,
+      controllerId,
+      allStackTargets(copy),
+      'spell',
+      spellDefinitionOf(ctx, copy).types,
+    );
   }
   emit(
     ctx,
@@ -14482,7 +14614,7 @@ function* replicateCopies(
       ...Object.values(copy.countTargets ?? {}).flat(),
     ];
     queueWardTriggers(ctx, controllerId, copy.id, allTargets);
-    queueBecomesTargetedTriggers(ctx, controllerId, allTargets, 'spell');
+    queueBecomesTargetedTriggers(ctx, controllerId, allTargets, 'spell', def.types);
     queueSpellCopyTriggers(ctx, copy);
   }
 }
@@ -14493,6 +14625,7 @@ function* searchLibraryCastFree(
   player: EnginePlayerState,
   filter: Selector,
 ): GameGen<void> {
+  noteLibrarySearch(ctx, player);
   const selectorSource = { cardId: source.cardId, controllerId: player.id };
   // A spell that could not be cast now ("players can't cast spells during combat") is not
   // offered as a find (CR 101.2).
@@ -14821,6 +14954,7 @@ export function endUntilEotEffects(ctx: GameContext): void {
   delete ctx.state.damageCantBePreventedTurn;
   delete ctx.state.lifeGainProhibitedTurn;
   delete ctx.state.spellsProhibitedPlayers;
+  delete ctx.state.nextSpellUncounterable;
   const expiring = ctx.state.effects.filter((effect) => effect.duration === undefined);
   if (expiring.length > 0) {
     debug(ctx, 'effect', `ending ${expiring.length} until-end-of-turn effect(s)`);
@@ -15109,15 +15243,7 @@ export function* payManaCost(
     const production =
       source.productionSpec === undefined
         ? source
-        : resolveDynamicAmount(
-            ctx,
-            resolveDynamicUnits(
-              ctx,
-              resolveConditionalUnits(ctx, source.productionSpec, perm),
-              perm,
-            ),
-            perm,
-          );
+        : resolveProduction(ctx, source.productionSpec, perm);
     inspectProduction?.(production);
     const selectedProduction = plan.produced.filter(
       (p) => p.cardId === source.cardId && p.activation === source.activation,
@@ -15616,6 +15742,12 @@ function* payAbilityCostsNow(
         }
         break;
       }
+      case 'mill':
+        for (const card of millBatch(ctx, player, cost.count)) {
+          yield* moveObject(ctx, card, { zone: 'graveyard' });
+          emit(ctx, 'mill', { player: player.id, cardId: card.cardId, name: card.name }, player.id);
+        }
+        break;
       case 'payLife':
         // CR 119.4: positive life payments need a life total ≥ the amount, and payment is not
         // damage — nothing replaces or prevents it.
@@ -15933,6 +16065,7 @@ function* searchLibraryAnyNumber(
   player: EnginePlayerState,
   effect: Extract<Effect, { op: 'searchLibraryAnyNumber' }>,
 ): GameGen<string[]> {
+  noteLibrarySearch(ctx, player);
   const selectorSource = { cardId: source.cardId, controllerId: player.id };
   const destination = effect.destination;
   const where =

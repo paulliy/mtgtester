@@ -32715,6 +32715,306 @@
       ],
       "gameplayAiScenarioIds": []
     },
+    "a3a8a044-283d-443e-bc40-c2f826d70c22": {
+      "name": "Mana Reflection",
+      "oracleSha256": "5a5d8dd98f0a741b720e57a906ed9b8e1bf7f4adc46af335ec1ca3850ddeff11",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "If you tap a permanent for mana, it produces twice as much of that mana instead.",
+          "implementation": [
+            "interpreter: multiplies what a permanent's own mana ability makes (CR 614.1a)"
+          ],
+          "engineTestIds": ["cards/mana-reflection.test.ts::mana-reflection-doubles-lands"],
+          "viewerScenarioIds": ["mana-reflection-doubles-lands"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "130a8cf5-1354-4d17-91c8-c073642eb3db": {
+      "name": "Dreadship Reef",
+      "oracleSha256": "01b750a148b5ca1d2dd80a752eee0556154c785758567b6758023791ccbf1933",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {C}.",
+          "implementation": ["interpreter: {T}: Add {C}"],
+          "engineTestIds": ["cards/dreadship-reef.test.ts::dreadship-reef-stores-a-counter"],
+          "viewerScenarioIds": ["dreadship-reef-stores-a-counter"]
+        },
+        {
+          "oracleText": "{1}, {T}: Put a storage counter on this land.",
+          "implementation": ["interpreter: puts a storage counter on itself"],
+          "engineTestIds": ["cards/dreadship-reef.test.ts::dreadship-reef-stores-a-counter"],
+          "viewerScenarioIds": ["dreadship-reef-stores-a-counter"]
+        },
+        {
+          "oracleText": "{1}, Remove X storage counters from this land: Add X mana in any combination of {U} and/or {B}.",
+          "implementation": [
+            "interpreter: a mana ability making one mana per storage counter removed, X chosen by the payment"
+          ],
+          "engineTestIds": ["cards/dreadship-reef.test.ts::dreadship-reef-pays-with-counters"],
+          "viewerScenarioIds": ["dreadship-reef-pays-with-counters"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "339f5334-b65a-445a-a016-20e997e0b4bb": {
+      "name": "Mistrise Village",
+      "oracleSha256": "91e332f568ee3bc1a40bb43c18c92fa423004b0d3090f1f75cd6b41a06dd7f56",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This land enters tapped unless you control a Mountain or a Forest.",
+          "implementation": [
+            "interpreter: enters tapped unless a Mountain or a Forest is controlled"
+          ],
+          "engineTestIds": [
+            "cards/mistrise-village.test.ts::mistrise-village-enters-tapped",
+            "cards/mistrise-village.test.ts::mistrise-village-protects-the-next-spell"
+          ],
+          "viewerScenarioIds": [
+            "mistrise-village-enters-tapped",
+            "mistrise-village-protects-the-next-spell"
+          ]
+        },
+        {
+          "oracleText": "{T}: Add {U}.",
+          "implementation": ["interpreter: {T}: Add {U}"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{U}, {T}: The next spell you cast this turn can't be countered.",
+          "implementation": ["interpreter: the next spell cast this turn can't be countered"],
+          "engineTestIds": [
+            "cards/mistrise-village.test.ts::mistrise-village-protects-the-next-spell"
+          ],
+          "viewerScenarioIds": ["mistrise-village-protects-the-next-spell"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "fa4dffda-6f04-4d0b-829d-28a1a5794dee": {
+      "name": "Millikin",
+      "oracleSha256": "a71eced3b592eea783e7b1c047c93b7362924a16906af808e605f82bfae1edb7",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}, Mill a card: Add {C}. (Activate only as an instant. To mill a card, put the top card of your library into your graveyard.)",
+          "implementation": ["interpreter: a mana ability with a mill cost (CR 701.17)"],
+          "engineTestIds": [
+            "cards/millikin.test.ts::millikin-mills-for-mana",
+            "cards/millikin.test.ts::millikin-cast"
+          ],
+          "viewerScenarioIds": ["millikin-mills-for-mana", "millikin-cast"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "fde3c8df-cc57-4e64-b78b-301e103d8487": {
+      "name": "Tin Street Dodger",
+      "oracleSha256": "55061b3addb0e90ee85e72725c37a4e151b5f9f22e04d542b8c51d659fd6aee4",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Haste",
+          "implementation": ["keyword: haste"],
+          "engineTestIds": ["cards/tin-street-dodger.test.ts::tin-street-dodger-slips-past"],
+          "viewerScenarioIds": ["tin-street-dodger-slips-past"]
+        },
+        {
+          "oracleText": "{R}: This creature can't be blocked this turn except by creatures with defender.",
+          "implementation": [
+            "interpreter: can't be blocked this turn except by creatures with defender"
+          ],
+          "engineTestIds": [
+            "cards/tin-street-dodger.test.ts::tin-street-dodger-slips-past",
+            "cards/tin-street-dodger.test.ts::tin-street-dodger-meets-a-wall"
+          ],
+          "viewerScenarioIds": ["tin-street-dodger-slips-past", "tin-street-dodger-meets-a-wall"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a20a7cf8-2075-47ad-9229-36264b112e61": {
+      "name": "Vexing Shusher",
+      "oracleSha256": "e85367cb14e97a82748375bd3599aa492818c4c21ec476e546aab6405397267e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This spell can't be countered.",
+          "implementation": ["interpreter: this spell can't be countered"],
+          "engineTestIds": ["cards/vexing-shusher.test.ts::vexing-shusher-cant-be-countered"],
+          "viewerScenarioIds": ["vexing-shusher-cant-be-countered"]
+        },
+        {
+          "oracleText": "{R/G}: Target spell can't be countered.",
+          "implementation": ["interpreter: the target spell can't be countered"],
+          "engineTestIds": ["cards/vexing-shusher.test.ts::vexing-shusher-saves-a-spell"],
+          "viewerScenarioIds": ["vexing-shusher-saves-a-spell"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "416f49e2-feb1-43e7-befc-b0e02181b202": {
+      "name": "Robe of Stars",
+      "oracleSha256": "525d84a89b4b5c1f8005f2e2369a4a644f4d4cef880f85e13ed23dcb93301b3e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Equipped creature gets +0/+3.",
+          "implementation": ["interpreter: equipped creature gets +0/+3"],
+          "engineTestIds": ["cards/robe-of-stars.test.ts::robe-of-stars-toughens"],
+          "viewerScenarioIds": ["robe-of-stars-toughens"]
+        },
+        {
+          "oracleText": "Astral Projection — {1}{W}: Equipped creature phases out. (Treat it and anything attached to it as though they don't exist until its controller's next turn.)",
+          "implementation": [
+            "interpreter: equipped creature phases out with everything attached (CR 702.26)"
+          ],
+          "engineTestIds": ["cards/robe-of-stars.test.ts::robe-of-stars-astral-projection"],
+          "viewerScenarioIds": ["robe-of-stars-astral-projection"]
+        },
+        {
+          "oracleText": "Equip {1}",
+          "implementation": ["keyword: equip {1}"],
+          "engineTestIds": ["cards/robe-of-stars.test.ts::robe-of-stars-toughens"],
+          "viewerScenarioIds": ["robe-of-stars-toughens"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f83a768c-162d-46f0-8ebd-d9c6b2c69322": {
+      "name": "Vein Ripper",
+      "oracleSha256": "15bad4ff36dd077b3fe20c00bcaac6aaa079dd06f9c095515669c94ca83a77da",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["keyword: flying"],
+          "engineTestIds": ["cards/vein-ripper.test.ts::vein-ripper-cast"],
+          "viewerScenarioIds": ["vein-ripper-cast"]
+        },
+        {
+          "oracleText": "Ward—Sacrifice a creature.",
+          "implementation": ["interpreter: ward paid by sacrificing a creature (CR 702.21)"],
+          "engineTestIds": [
+            "cards/vein-ripper.test.ts::vein-ripper-ward-paid",
+            "cards/vein-ripper.test.ts::vein-ripper-ward-unpaid"
+          ],
+          "viewerScenarioIds": ["vein-ripper-ward-paid", "vein-ripper-ward-unpaid"]
+        },
+        {
+          "oracleText": "Whenever a creature dies, target opponent loses 2 life and you gain 2 life.",
+          "implementation": ["interpreter: a creature dying drains target opponent for 2"],
+          "engineTestIds": ["cards/vein-ripper.test.ts::vein-ripper-ward-paid"],
+          "viewerScenarioIds": ["vein-ripper-ward-paid"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ceeeacbc-01b0-4421-aaca-2ce6cdbe45d7": {
+      "name": "Tetsuko Umezawa, Fugitive",
+      "oracleSha256": "528b44c18e35c079b52cf7271922d58c59f8c89e72847d4f89454e4ffaeb5010",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Creatures you control with power or toughness 1 or less can't be blocked.",
+          "implementation": [
+            "interpreter: creatures you control with power or toughness 1 or less can't be blocked"
+          ],
+          "engineTestIds": [
+            "cards/tetsuko-umezawa-fugitive.test.ts::tetsuko-small-creatures-slip-through",
+            "cards/tetsuko-umezawa-fugitive.test.ts::tetsuko-leaves-a-bear-blockable"
+          ],
+          "viewerScenarioIds": [
+            "tetsuko-small-creatures-slip-through",
+            "tetsuko-leaves-a-bear-blockable"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "646e68c8-cc42-4d6c-8363-a18b10a10eae": {
+      "name": "Oketra the True",
+      "oracleSha256": "17c56b2ae8bc006d0daf18181c3925a465c1c944686544459528bc6105083ecd",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Double strike, indestructible",
+          "implementation": ["keywords: double strike, indestructible"],
+          "engineTestIds": ["cards/oketra-the-true.test.ts::oketra-attacks-with-three-others"],
+          "viewerScenarioIds": ["oketra-attacks-with-three-others"]
+        },
+        {
+          "oracleText": "Oketra can't attack or block unless you control at least three other creatures.",
+          "implementation": [
+            "interpreter: can't attack or block unless at least three other creatures are controlled"
+          ],
+          "engineTestIds": [
+            "cards/oketra-the-true.test.ts::oketra-attacks-with-three-others",
+            "cards/oketra-the-true.test.ts::oketra-waits-with-two-others"
+          ],
+          "viewerScenarioIds": ["oketra-attacks-with-three-others", "oketra-waits-with-two-others"]
+        },
+        {
+          "oracleText": "{3}{W}: Create a 1/1 white Warrior creature token with vigilance.",
+          "implementation": ["interpreter: creates a 1/1 white Warrior with vigilance"],
+          "engineTestIds": ["cards/oketra-the-true.test.ts::oketra-makes-a-warrior"],
+          "viewerScenarioIds": ["oketra-makes-a-warrior"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "e32c0de7-132d-4a39-85fb-da0ed1132878": {
+      "name": "Ascendant Evincar",
+      "oracleSha256": "6fd50459a4a88f67a761d0d169d7b079c4d520b75483e7e1eab8c8aba1f1c920",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying (This creature can't be blocked except by creatures with flying or reach.)",
+          "implementation": ["keyword: flying"],
+          "engineTestIds": ["cards/ascendant-evincar.test.ts::ascendant-evincar-sorts-by-color"],
+          "viewerScenarioIds": ["ascendant-evincar-sorts-by-color"]
+        },
+        {
+          "oracleText": "Other black creatures get +1/+1.",
+          "implementation": ["interpreter: other black creatures get +1/+1"],
+          "engineTestIds": ["cards/ascendant-evincar.test.ts::ascendant-evincar-sorts-by-color"],
+          "viewerScenarioIds": ["ascendant-evincar-sorts-by-color"]
+        },
+        {
+          "oracleText": "Nonblack creatures get -1/-1.",
+          "implementation": ["interpreter: nonblack creatures get -1/-1"],
+          "engineTestIds": ["cards/ascendant-evincar.test.ts::ascendant-evincar-sorts-by-color"],
+          "viewerScenarioIds": ["ascendant-evincar-sorts-by-color"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f21c3d22-6149-475f-ae6e-37a25ef020e5": {
+      "name": "Gaea's Herald",
+      "oracleSha256": "80449e1872d461cbcbbfd80a3e5795a6d63eb3ff221cce4e30ac234a2f038c7d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Creature spells can't be countered.",
+          "implementation": ["interpreter: creature spells can't be countered, whoever casts them"],
+          "engineTestIds": [
+            "cards/gaeas-herald.test.ts::gaeas-herald-cast",
+            "cards/gaeas-herald.test.ts::gaeas-herald-protects-creature-spells",
+            "cards/gaeas-herald.test.ts::gaeas-herald-leaves-sorceries-alone"
+          ],
+          "viewerScenarioIds": [
+            "gaeas-herald-cast",
+            "gaeas-herald-protects-creature-spells",
+            "gaeas-herald-leaves-sorceries-alone"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
     "5e113f0f-4469-4276-82e1-0a804f3de444": {
       "name": "Earthbending Lesson",
       "oracleSha256": "3fe2579ae0e4fa848e75d3bc9c1accca3ac177474a7fc8d85d482515efc01352",
@@ -33654,6 +33954,363 @@
             "batch57.test.ts::stone-haven-unequipped"
           ],
           "viewerScenarioIds": ["stone-haven-outfitter-equipped-dies"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "aa959340-c869-4caa-92c7-572bd8d23eef": {
+      "name": "Field of the Dead",
+      "oracleSha256": "0332543fdca7dedc9baf0fb3ad19c254d87fb9ffd97e4c24e372b76fa52ee976",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This land enters tapped.",
+          "implementation": ["interpreter: enters tapped"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{T}: Add {C}.",
+          "implementation": ["interpreter: mana ability"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever this land or another land you control enters, if you control seven or more lands with different names, create a 2/2 black Zombie creature token.",
+          "implementation": [
+            "interpreter: enters head for this or another land; distinct names among lands you control; Zombie token"
+          ],
+          "engineTestIds": [
+            "cards/field-of-the-dead.test.ts::field-of-the-dead-seven-names",
+            "batch58.test.ts::field-of-the-dead-duplicate"
+          ],
+          "viewerScenarioIds": ["field-of-the-dead-seven-names"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "90c62b27-027a-44a3-8d21-3c62701b18a8": {
+      "name": "Redemption Choir",
+      "oracleSha256": "55ea0cec34303c8223897b1fbdbfe9ccff56520e42002ce219c9d2d0d77219a6",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Lifelink",
+          "implementation": ["static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Coven — Whenever this creature enters or attacks, if you control three or more creatures with different powers, return target permanent card with mana value 3 or less from your graveyard to the battlefield.",
+          "implementation": [
+            "interpreter: enters and attacks heads; distinct powers among creatures you control; return a permanent card"
+          ],
+          "engineTestIds": [
+            "cards/redemption-choir.test.ts::redemption-choir-three-powers",
+            "batch58.test.ts::redemption-choir-two-powers"
+          ],
+          "viewerScenarioIds": ["redemption-choir-three-powers"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "08b13e1f-27ca-40a8-b5ed-88ac933d24bf": {
+      "name": "Archivist of Oghma",
+      "oracleSha256": "68d998be53358e8f71ba8ba0b365c92a36ea9ac329ae98494179c7d7370bd603",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flash",
+          "implementation": ["static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever an opponent searches their library, you gain 1 life and draw a card.",
+          "implementation": [
+            "interpreter: searchesLibrary by an opponent (CR 701.23); gain 1 life and draw"
+          ],
+          "engineTestIds": [
+            "cards/archivist-of-oghma.test.ts::archivist-of-oghma-opponent-searches",
+            "batch58.test.ts::archivist-own-search",
+            "batch58.test.ts::archivist-fails-to-find"
+          ],
+          "viewerScenarioIds": ["archivist-of-oghma-opponent-searches"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "baf80db7-2ca8-4bfc-b5b6-25ed51878dd7": {
+      "name": "Baral, Chief of Compliance",
+      "oracleSha256": "73cb58663a836954c93e8fc3e1987d2bd0d12cb37bff47c49746650774cd9732",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Instant and sorcery spells you cast cost {1} less to cast.",
+          "implementation": ["interpreter: instant and sorcery cost reduction"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever a spell or ability you control counters a spell, you may draw a card. If you do, discard a card.",
+          "implementation": [
+            "interpreter: countersSpell by a spell or ability you control; optional draw then discard"
+          ],
+          "engineTestIds": [
+            "cards/baral-chief-of-compliance.test.ts::baral-chief-of-compliance-counters-a-spell",
+            "batch58.test.ts::baral-opponent-counters"
+          ],
+          "viewerScenarioIds": ["baral-chief-of-compliance-counters-a-spell"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ed4cd3a1-688b-4c05-948d-39d3336e00c0": {
+      "name": "Oversold Cemetery",
+      "oracleSha256": "6eb1e8822d09f254adfc34ccc8c94d4c2a569047ba26ac1d3994a2be849de0a6",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of your upkeep, if you have four or more creature cards in your graveyard, you may return target creature card from your graveyard to your hand.",
+          "implementation": [
+            "interpreter: upkeep head, four creature cards in your graveyard; optional return to hand"
+          ],
+          "engineTestIds": [
+            "cards/oversold-cemetery.test.ts::oversold-cemetery-four-creatures",
+            "batch58.test.ts::oversold-cemetery-three"
+          ],
+          "viewerScenarioIds": ["oversold-cemetery-four-creatures"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b09206a4-8b73-4125-8b79-53f6fd511b16": {
+      "name": "Wound Reflection",
+      "oracleSha256": "9c5dcd31ff2355036a548ccf567ca99e0571ffce1d845d218356d0ea9cc159a5",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of each end step, each opponent loses life equal to the life they lost this turn. (Damage causes loss of life.)",
+          "implementation": [
+            "interpreter: each end step; each opponent loses the life they lost this turn"
+          ],
+          "engineTestIds": ["cards/wound-reflection.test.ts::wound-reflection-doubles-the-loss"],
+          "viewerScenarioIds": ["wound-reflection-doubles-the-loss"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "44581d4f-746b-43b8-a34d-16dc383ab70e": {
+      "name": "Dragonlord Silumgar",
+      "oracleSha256": "d2556877a63fc56238a2a625822703ac1edf425c230494c48f87754476b8d9a8",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying, deathtouch",
+          "implementation": ["static keywords"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When Dragonlord Silumgar enters, gain control of target creature or planeswalker for as long as you control Dragonlord Silumgar.",
+          "implementation": [
+            "interpreter: enters head; control lasting while its controller controls the source (CR 611.2b)"
+          ],
+          "engineTestIds": [
+            "cards/dragonlord-silumgar.test.ts::dragonlord-silumgar-takes-a-creature",
+            "batch58.test.ts::silumgar-dies",
+            "batch58.test.ts::silumgar-stolen"
+          ],
+          "viewerScenarioIds": ["dragonlord-silumgar-takes-a-creature"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ed7300f4-831a-4ba4-b5e6-ceba8d079eaa": {
+      "name": "Cosmos Elixir",
+      "oracleSha256": "72a9d2fc115d3b4880bf9f671b91c1a2297cc48fd1641308916ed946b41fef7d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of your end step, draw a card if your life total is greater than your starting life total. Otherwise, you gain 2 life.",
+          "implementation": [
+            "interpreter: your end step; draw above the starting life total, otherwise gain 2 life"
+          ],
+          "engineTestIds": [
+            "cards/cosmos-elixir.test.ts::cosmos-elixir-above-starting-life",
+            "batch58.test.ts::cosmos-elixir-otherwise"
+          ],
+          "viewerScenarioIds": ["cosmos-elixir-above-starting-life"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "3859873f-2a0f-463b-8ed9-7f2ab5ed393a": {
+      "name": "Blowfly Infestation",
+      "oracleSha256": "6235bb38b7966d296625fff21022e5e160d77b8d70858febb7cdf744447f9c59",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever a creature dies, if it had a -1/-1 counter on it, put a -1/-1 counter on target creature.",
+          "implementation": [
+            "interpreter: dies head with a -1/-1 counter as it last existed (CR 603.10a); -1/-1 counter"
+          ],
+          "engineTestIds": [
+            "cards/blowfly-infestation.test.ts::blowfly-infestation-spreads",
+            "batch58.test.ts::blowfly-infestation-clean"
+          ],
+          "viewerScenarioIds": ["blowfly-infestation-spreads"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "da1035c4-bafe-434e-b1bd-5b08960d4c91": {
+      "name": "Rug of Smothering",
+      "oracleSha256": "fb5cd832bde289567ea8843748282dab04a99d4d4ac402f457843e94c9cf7372",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever a player casts a spell, they lose 1 life for each spell they've cast this turn.",
+          "implementation": [
+            "interpreter: castsSpell by each player; that player loses 1 life for each spell they cast this turn"
+          ],
+          "engineTestIds": ["cards/rug-of-smothering.test.ts::rug-of-smothering-second-spell"],
+          "viewerScenarioIds": ["rug-of-smothering-second-spell"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "84e7be36-b8cd-4111-a91b-3628f421d5d5": {
+      "name": "Murmuration",
+      "oracleSha256": "b7a9981705690e235e48c774ec626a3dc92934d29468ca0c6e5069ea0ebcfb53",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Birds you control get +1/+1 and have vigilance.",
+          "implementation": ["interpreter: +1/+1 and vigilance to Birds"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "At the beginning of your end step, for each spell you've cast this turn, create a 1/2 blue Bird creature token with flying named Storm Crow.",
+          "implementation": [
+            "interpreter: your end step; a Storm Crow token for each spell you cast this turn"
+          ],
+          "engineTestIds": ["cards/murmuration.test.ts::murmuration-storm-crow"],
+          "viewerScenarioIds": ["murmuration-storm-crow"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "e4383685-04e2-4516-b089-863c8d309250": {
+      "name": "Wolfcaller's Howl",
+      "oracleSha256": "23092b95ce1e3dac0613ba216f44783d75d747b7d03f456a91fcf59ec1d8cc7c",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of your upkeep, create X 2/2 green Wolf creature tokens, where X is the number of your opponents with four or more cards in hand.",
+          "implementation": [
+            "interpreter: upkeep head; Wolf tokens for opponents with four or more cards in hand"
+          ],
+          "engineTestIds": ["cards/wolfcallers-howl.test.ts::wolfcallers-howl-full-hands"],
+          "viewerScenarioIds": ["wolfcallers-howl-full-hands"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "76703951-f42f-4e1d-af51-e1e06a89bd5e": {
+      "name": "Wild Defiance",
+      "oracleSha256": "ab78b18e1e75b7623a37041e9d6a10a02351b8cba4bce635ed911150815e4e00",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever a creature you control becomes the target of an instant or sorcery spell, that creature gets +3/+3 until end of turn.",
+          "implementation": [
+            "interpreter: becomesTargeted by an instant or sorcery spell; +3/+3 to that creature"
+          ],
+          "engineTestIds": [
+            "cards/wild-defiance.test.ts::wild-defiance-sorcery-target",
+            "batch58.test.ts::wild-defiance-aura"
+          ],
+          "viewerScenarioIds": ["wild-defiance-sorcery-target"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "e3d7cea4-0d4c-4320-966d-17ef69b5e433": {
+      "name": "Edgewall Innkeeper",
+      "oracleSha256": "a72423b896cc0210dd56c1b70f31676fd1aa14a6903b58b9d2df7e1673e6e343",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever you cast a creature spell that has an Adventure, draw a card. (It doesn't need to have gone on the adventure first.)",
+          "implementation": [
+            "interpreter: castsSpell for a creature spell whose card has an Adventure; draw"
+          ],
+          "engineTestIds": [
+            "cards/edgewall-innkeeper.test.ts::edgewall-innkeeper-adventurer",
+            "batch58.test.ts::edgewall-innkeeper-plain"
+          ],
+          "viewerScenarioIds": ["edgewall-innkeeper-adventurer"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ccc4f21f-cf8c-40bb-a6d6-1f624320c5b2": {
+      "name": "Slitherwisp",
+      "oracleSha256": "87a3d27320e217b8454fd018d7346f448bd85cd6678e069c525f8caa36e0bb39",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flash",
+          "implementation": ["static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever you cast another spell that has flash, you draw a card and each opponent loses 1 life.",
+          "implementation": [
+            "interpreter: castsSpell for another spell with flash; draw and each opponent loses 1 life"
+          ],
+          "engineTestIds": ["cards/slitherwisp.test.ts::slitherwisp-flash-spell"],
+          "viewerScenarioIds": ["slitherwisp-flash-spell"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "378fcd0f-1096-4769-9149-55b4a889ff56": {
+      "name": "Gargos, Vicious Watcher",
+      "oracleSha256": "50998df2b5902888661bd1c20974df701ae6fc7d69d35afc1422bdcf69b6a3ad",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Vigilance",
+          "implementation": ["static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Hydra spells you cast cost {4} less to cast.",
+          "implementation": ["interpreter: Hydra cost reduction"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever a creature you control becomes the target of a spell, Gargos fights up to one target creature you don't control.",
+          "implementation": [
+            "interpreter: becomesTargeted by any spell; Gargos fights up to one target creature"
+          ],
+          "engineTestIds": [
+            "cards/gargos-vicious-watcher.test.ts::gargos-vicious-watcher-fights",
+            "batch58.test.ts::gargos-ability"
+          ],
+          "viewerScenarioIds": ["gargos-vicious-watcher-fights"]
         }
       ],
       "gameplayAiScenarioIds": []

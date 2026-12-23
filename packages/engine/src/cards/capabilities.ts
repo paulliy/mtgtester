@@ -76,6 +76,8 @@ const shapes = {
     kind: leaf,
     cost: { node: 'ParsedManaCost' },
     amount: leaf,
+    filter: { node: 'Selector' },
+    noun: leaf,
   } satisfies Fields<Objects<WardCost>>,
   AbilityCost: {
     kind: leaf,
@@ -171,6 +173,7 @@ const shapes = {
     },
     amount: { node: 'Value' },
     amountFromSacrificedManaValue: leaf,
+    amountFromCountersRemoved: leaf,
   } satisfies Fields<Objects<ManaAbilitySpec>>,
   TargetSpec: {
     random: leaf,
@@ -201,6 +204,7 @@ const shapes = {
     slotGroup: leaf,
   } satisfies Fields<Objects<TargetSpec>>,
   Effect: {
+    onlyBy: { node: 'Selector' },
     removeSupertypes: { array: leaf },
     addTriggers: { array: { node: 'Ability' } },
     addStaticEffects: { array: { node: 'StaticEffect' } },
@@ -252,6 +256,7 @@ const shapes = {
     gainsHaste: leaf,
     op: leaf,
     emptyHandOnly: leaf,
+    minPoison: leaf,
     opponentsOnly: leaf,
     // An `EffectRef`: a slot, a named referent, or `{ controllerOf: slot }`.
     target: { union: [leaf, { object: { controllerOf: leaf } }] },
@@ -871,6 +876,8 @@ const shapes = {
     subtype: leaf,
     host: leaf,
     who: leaf,
+    by: leaf,
+    filter: { node: 'Selector' },
   } satisfies Fields<Objects<Value>>,
   Condition: {
     kind: leaf,
@@ -933,6 +940,7 @@ const shapes = {
       object: {
         kind: leaf,
         units: { array: { array: leaf } },
+        factor: leaf,
       } satisfies Fields<Objects<Property<RuleStatic, 'add'>>>,
     },
     count: { node: 'Value' },
@@ -1049,7 +1057,7 @@ const families = {
   WardCost: {
     prefix: 'WardCost',
     discriminator: 'kind',
-    tags: { mana: true, life: true } satisfies Record<
+    tags: { mana: true, life: true, sacrifice: true, discard: true } satisfies Record<
       Extract<WardCost['kind'], string | number>,
       true
     >,
@@ -1075,6 +1083,7 @@ const families = {
       putCounterOnSelf: true,
       returnPermanentToHand: true,
       exileCardsFromGraveyard: true,
+      mill: true,
       payLife: true,
       payLifeValue: true,
       payEnergy: true,
@@ -1377,6 +1386,7 @@ const families = {
       cascade: true,
       reboundCastFromExile: true,
       eachOpponentLosesLife: true,
+      eachOpponentLosesLifeLostThisTurn: true,
       gainLifeEqualToLifeLostThisWay: true,
       eachOpponentDamage: true,
       damageController: true,
@@ -1483,6 +1493,10 @@ const families = {
       cantBlockThisTurnRule: true,
       cantAttackOrBlockThisTurn: true,
       removeTargetFromCombat: true,
+      cantBeBlockedExceptByThisTurn: true,
+      spellCantBeCountered: true,
+      nextSpellCantBeCountered: true,
+      phaseOutTarget: true,
       limitAttacksToNearestOpponent: true,
       attackLifeTaxUntilYourNextTurn: true,
       chooseOpponentForSource: true,
@@ -1640,6 +1654,8 @@ const families = {
       rollsDice: true,
       foretells: true,
       scries: true,
+      searchesLibrary: true,
+      countersSpell: true,
       proliferates: true,
       surveils: true,
       activatesAbility: true,
@@ -1683,6 +1699,7 @@ const families = {
       manaValueAtMostSourcePower: true,
       isModified: true,
       powerEqualsToughness: true,
+      hasAdventure: true,
       toughnessAtLeast: true,
       toughnessAtMost: true,
       powerPlusToughnessAtMost: true,
@@ -1747,6 +1764,9 @@ const families = {
       countOpponents: true,
       greatestToughnessAmong: true,
       greatestPowerAmong: true,
+      differentAmong: true,
+      poisonCountersOfOpponents: true,
+      opponentsWithCardsInHand: true,
       greatestManaValueAmong: true,
       totalPowerOfAttackers: true,
       totalPowerAmong: true,

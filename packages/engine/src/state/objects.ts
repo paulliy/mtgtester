@@ -522,6 +522,8 @@ function applyControllerTransition(
       attacker.attackedPlaneswalkerRemoved = true;
     }
   }
+  // "For as long as you control ~" (Dragonlord Silumgar) ends with that control (CR 611.2b).
+  expireSourceControlEffects(ctx, perm.id);
 }
 
 /** Current controller, with a record/entry fallback for card-shaped control-history queries. */
@@ -567,8 +569,12 @@ export function refreshControlEffects(
       case 'permanent':
         return true;
       case 'whileSourceOnBattlefield': {
-        const { sourceObjectId } = entry.duration;
-        return ctx.state.battlefield.some((p) => p.id === sourceObjectId);
+        const { sourceObjectId, sourceControllerId } = entry.duration;
+        return ctx.state.battlefield.some(
+          (p) =>
+            p.id === sourceObjectId &&
+            (sourceControllerId === undefined || p.controllerId === sourceControllerId),
+        );
       }
       case 'whileAttachedSource': {
         const { sourceObjectId } = entry.duration;
@@ -3491,6 +3497,8 @@ export interface TriggerEventSubject {
   sourceControllerId?: PlayerId;
   /** `becomesTargeted`: whether a spell or an ability made this permanent a target. */
   targetingKind?: 'spell' | 'ability';
+  /** `becomesTargeted`: the targeting spell is an instant or sorcery. */
+  targetingInstantOrSorcery?: true;
   /** `becomesTargeted`: its controller's first targeting of it this turn (Valiant). */
   firstTargetingByControllerThisTurn?: true;
   /** `blocks`: the attacking creature this blocker blocked, by object. */
@@ -4112,6 +4120,8 @@ function queueObjectEventTriggers(
           const yours = s.sourceControllerId === source.controllerId;
           if (by === 'anySpell') {
             if (s.targetingKind !== 'spell') return false;
+          } else if (by === 'instantOrSorcerySpell') {
+            if (s.targetingInstantOrSorcery !== true) return false;
           } else if (by === 'anySpellOrAbility') {
             // Any player's spell or ability.
           } else if (by === 'yourSpellOrAbility') {
@@ -4670,6 +4680,9 @@ function stackSpellCandidate(
     enteredThisTurn: false,
     // "When you cast your commander" (Skyfire Phoenix), wherever it is cast from.
     ...(spell.card?.isCommander === true ? { isCommander: true } : {}),
+    ...(def.alternativeCasts?.some((alt) => alt.kind === 'adventure') === true
+      ? { hasAdventure: true as const }
+      : {}),
     ...(spell.card === null || spell.card === undefined ? {} : { ownerId: spell.card.ownerId }),
   };
 }
@@ -4794,6 +4807,11 @@ export function queueCastTriggers(ctx: GameContext, spell: EngineStackObject): v
     if (prepared !== undefined) delete prepared.prepared;
   }
   caster.spellsCastThisTurn += 1;
+  // "The next spell you cast this turn can't be countered" (Mistrise Village) is this one.
+  if (ctx.state.nextSpellUncounterable?.[caster.id] === ctx.state.turnNumber) {
+    delete ctx.state.nextSpellUncounterable[caster.id];
+    spell.cantBeCountered = true;
+  }
   // Addendum: "if you cast this spell during your main phase" is a fact of the cast itself.
   if (
     ctx.state.currentTurnPlayer === caster.id &&
@@ -5842,6 +5860,8 @@ export function queuePlayerTriggersForEvent(
     | 'drawsCard'
     | 'foretells'
     | 'scries'
+    | 'searchesLibrary'
+    | 'countersSpell'
     | 'proliferates'
     | 'surveils'
     | 'damagePreventedToPlayer'

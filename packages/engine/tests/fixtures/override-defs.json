@@ -20163,76 +20163,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "57d0c688-6206-4c83-9fcb-27fd29e2a9ed",
-    "name": "Basri's Lieutenant",
-    "handledLines": [
-      "unrecognized rules text: \"Whenever this creature or another creature you control dies, if it had a +1/+1 counter on it, create a 2/2 white Knight creature token with vigilance.\""
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this or another creature you control dies with a +1/+1 counter, create a 2/2 white Knight with vigilance",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "createToken",
-              "spec": {
-                "colors": [
-                  "W"
-                ],
-                "keywords": [
-                  "vigilance"
-                ],
-                "name": "Knight",
-                "power": 2,
-                "subtypes": [
-                  "Knight"
-                ],
-                "toughness": 2,
-                "typeLine": "Creature — Knight",
-                "types": [
-                  "Creature"
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "targets": [],
-          "trigger": {
-            "condition": {
-              "kind": "triggerObjectMatches",
-              "selector": {
-                "counter": "+1/+1",
-                "kind": "hasCounter"
-              }
-            },
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  }
-                ]
-              }
-            },
-            "when": "dies"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "5818b31e-2e86-4230-937e-478e14534f91",
     "name": "Scion of Opulence",
     "handledLines": [
@@ -21959,36 +21889,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "5f15125e-ae89-471e-b055-226a783bc7c1",
-    "name": "Aetherflux Reservoir",
-    "handledLines": [
-      "Whenever you cast a spell, you gain 1 life for each spell you've cast this turn."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever you cast a spell, you gain 1 life for each spell you've cast this turn.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "spellsCastThisTurn"
-              },
-              "op": "gainLife"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "caster": "you",
-            "when": "castsSpell"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "5f725d51-e133-488c-9ca9-1c7b0523b5bd",
     "name": "Split Decision",
     "handledLines": [
@@ -22286,84 +22186,6 @@
         "kind": "spell",
         "targets": []
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "614c3f71-e231-4c12-9e6b-cb8ea1d100bf",
-    "name": "Howlpack Resurgence",
-    "handledLines": [
-      "Each creature you control that's a Wolf or a Werewolf gets +1/+1 and has trample."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "controller",
-                "who": "you"
-              },
-              {
-                "kind": "type",
-                "value": "Creature"
-              },
-              {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "subtype",
-                    "value": "Wolf"
-                  },
-                  {
-                    "kind": "subtype",
-                    "value": "Werewolf"
-                  }
-                ]
-              }
-            ]
-          },
-          "op": {
-            "layer": 7,
-            "power": 1,
-            "sublayer": "d",
-            "toughness": 1
-          }
-        },
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "controller",
-                "who": "you"
-              },
-              {
-                "kind": "type",
-                "value": "Creature"
-              },
-              {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "subtype",
-                    "value": "Wolf"
-                  },
-                  {
-                    "kind": "subtype",
-                    "value": "Werewolf"
-                  }
-                ]
-              }
-            ]
-          },
-          "op": {
-            "addKeyword": "trample",
-            "layer": 6
-          }
-        }
-      ]
     },
     "compose": "append"
   },
@@ -36343,51 +36165,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "a15b83df-91b7-49f0-9bec-5776a3dac8bd",
-    "name": "Arlinn, Voice of the Pack",
-    "handledLines": [
-      "Each creature you control that's a Wolf or a Werewolf enters with an additional +1/+1 counter on it."
-    ],
-    "def": {
-      "additionalCountersOnEntry": [
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "controller",
-                "who": "you"
-              },
-              {
-                "kind": "type",
-                "value": "Creature"
-              },
-              {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "subtype",
-                    "value": "Wolf"
-                  },
-                  {
-                    "kind": "subtype",
-                    "value": "Werewolf"
-                  }
-                ]
-              }
-            ]
-          },
-          "count": {
-            "kind": "const",
-            "n": 1
-          },
-          "counter": "+1/+1"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "a189e20f-1072-4608-9e50-da2a9d7a7ee3",
     "name": "Riot Control",
     "handledLines": [
@@ -48655,70 +48432,6 @@
     }
   },
   {
-    "oracleId": "d7337b13-5459-434a-aa56-e1547b875594",
-    "name": "Thorn Mammoth",
-    "handledLines": [
-      "Whenever this creature or another creature you control enters, this creature fights up to one target creature you don't control."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature or another creature you control enters, this creature fights up to one target creature you don't control.",
-          "effects": [
-            {
-              "a": "source",
-              "bSlot": 0,
-              "op": "fightUpToOneChosen"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "controller": "opponent",
-              "count": {
-                "max": 1,
-                "min": 0
-              },
-              "kind": "creature"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "self"
-                  },
-                  {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "other"
-                      },
-                      {
-                        "kind": "controller",
-                        "who": "you"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Creature"
-                      }
-                    ]
-                  }
-                ]
-              }
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "d74c3871-018a-4450-a613-f67703bb0d72",
     "name": "Dragonstorm",
     "handledLines": [
@@ -59940,36 +59653,6 @@
     }
   },
   {
-    "oracleId": "oracle-aetherflux-reservoir",
-    "name": "Aetherflux Reservoir",
-    "handledLines": [
-      "Whenever you cast a spell, you gain 1 life for each spell you've cast this turn."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever you cast a spell, you gain 1 life for each spell you've cast this turn.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "spellsCastThisTurn"
-              },
-              "op": "gainLife"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "caster": "you",
-            "when": "castsSpell"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-aetherspouts",
     "name": "Aetherspouts",
     "handledLines": [
@@ -62013,51 +61696,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-arlinn-voice-of-the-pack",
-    "name": "Arlinn, Voice of the Pack",
-    "handledLines": [
-      "Each creature you control that's a Wolf or a Werewolf enters with an additional +1/+1 counter on it."
-    ],
-    "def": {
-      "additionalCountersOnEntry": [
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "controller",
-                "who": "you"
-              },
-              {
-                "kind": "type",
-                "value": "Creature"
-              },
-              {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "subtype",
-                    "value": "Wolf"
-                  },
-                  {
-                    "kind": "subtype",
-                    "value": "Werewolf"
-                  }
-                ]
-              }
-            ]
-          },
-          "count": {
-            "kind": "const",
-            "n": 1
-          },
-          "counter": "+1/+1"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-armored-skyhunter",
     "name": "Armored Skyhunter",
     "handledLines": [
@@ -63156,76 +62794,6 @@
               "kind": "self"
             },
             "when": "attacks"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-basri-s-lieutenant",
-    "name": "Basri's Lieutenant",
-    "handledLines": [
-      "unrecognized rules text: \"Whenever this creature or another creature you control dies, if it had a +1/+1 counter on it, create a 2/2 white Knight creature token with vigilance.\""
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this or another creature you control dies with a +1/+1 counter, create a 2/2 white Knight with vigilance",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "createToken",
-              "spec": {
-                "colors": [
-                  "W"
-                ],
-                "keywords": [
-                  "vigilance"
-                ],
-                "name": "Knight",
-                "power": 2,
-                "subtypes": [
-                  "Knight"
-                ],
-                "toughness": 2,
-                "typeLine": "Creature — Knight",
-                "types": [
-                  "Creature"
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "targets": [],
-          "trigger": {
-            "condition": {
-              "kind": "triggerObjectMatches",
-              "selector": {
-                "counter": "+1/+1",
-                "kind": "hasCounter"
-              }
-            },
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  }
-                ]
-              }
-            },
-            "when": "dies"
           }
         }
       ]
@@ -82780,84 +82348,6 @@
           }
         ]
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-howlpack-resurgence",
-    "name": "Howlpack Resurgence",
-    "handledLines": [
-      "Each creature you control that's a Wolf or a Werewolf gets +1/+1 and has trample."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "controller",
-                "who": "you"
-              },
-              {
-                "kind": "type",
-                "value": "Creature"
-              },
-              {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "subtype",
-                    "value": "Wolf"
-                  },
-                  {
-                    "kind": "subtype",
-                    "value": "Werewolf"
-                  }
-                ]
-              }
-            ]
-          },
-          "op": {
-            "layer": 7,
-            "power": 1,
-            "sublayer": "d",
-            "toughness": 1
-          }
-        },
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "controller",
-                "who": "you"
-              },
-              {
-                "kind": "type",
-                "value": "Creature"
-              },
-              {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "subtype",
-                    "value": "Wolf"
-                  },
-                  {
-                    "kind": "subtype",
-                    "value": "Werewolf"
-                  }
-                ]
-              }
-            ]
-          },
-          "op": {
-            "addKeyword": "trample",
-            "layer": 6
-          }
-        }
-      ]
     },
     "compose": "append"
   },
@@ -110130,70 +109620,6 @@
       "Whenever one or more artifact creatures you control deal combat damage to a player, draw a card."
     ],
     "def": {}
-  },
-  {
-    "oracleId": "oracle-thorn-mammoth",
-    "name": "Thorn Mammoth",
-    "handledLines": [
-      "Whenever this creature or another creature you control enters, this creature fights up to one target creature you don't control."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature or another creature you control enters, this creature fights up to one target creature you don't control.",
-          "effects": [
-            {
-              "a": "source",
-              "bSlot": 0,
-              "op": "fightUpToOneChosen"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "controller": "opponent",
-              "count": {
-                "max": 1,
-                "min": 0
-              },
-              "kind": "creature"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "self"
-                  },
-                  {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "other"
-                      },
-                      {
-                        "kind": "controller",
-                        "who": "you"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Creature"
-                      }
-                    ]
-                  }
-                ]
-              }
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-thorn-of-the-black-rose",

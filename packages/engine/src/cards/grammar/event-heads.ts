@@ -192,6 +192,25 @@ function parsePlayerEvent(line: string): EventHead | null {
       heads: [{ when: 'expends', player: 'you', threshold: Number(expend[1]) }],
       body: expend[2] as string,
     };
+  // "Whenever an opponent searches their library" (Archivist of Oghma).
+  const searched = line.match(
+    /^whenever (?:(an opponent|a player) searches their|you search your) library, (.*)$/,
+  );
+  if (searched !== null)
+    return {
+      heads: [
+        {
+          when: 'searchesLibrary',
+          player:
+            searched[1] === undefined ? 'you' : searched[1] === 'a player' ? 'each' : 'opponent',
+        },
+      ],
+      body: searched[2] as string,
+    };
+  // "Whenever a spell or ability you control counters a spell" (Baral, Chief of Compliance).
+  const countered = line.match(/^whenever a spell or ability you control counters a spell, (.*)$/);
+  if (countered !== null)
+    return { heads: [{ when: 'countersSpell', player: 'you' }], body: countered[1] as string };
   const dice = line.match(/^whenever you roll one or more dice, (.*)$/);
   if (dice !== null)
     return { heads: [{ when: 'rollsDice', player: 'you' }], body: dice[1] as string };

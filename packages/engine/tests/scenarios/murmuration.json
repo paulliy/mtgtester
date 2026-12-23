@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "card": "Murmuration",
+  "supportCards": [
+    {
+      "name": "Scenario Rally",
+      "typeLine": "Sorcery",
+      "manaCost": "{W}",
+      "oracleText": "Create a 1/1 white Soldier creature token."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "murmuration-storm-crow",
+      "title": "Murmuration: a Storm Crow for each spell",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Rally, then go to the end step."],
+      "expectedOutcome": "P1 cast one spell this turn, so P1 creates one Storm Crow. It is a 2/3 Bird with Murmuration.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Rally"],
+          "battlefield": ["Murmuration", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Rally/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Storm Crow"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Storm Crow",
+            "power": 2,
+            "toughness": 3,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

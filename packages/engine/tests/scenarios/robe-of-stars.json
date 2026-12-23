@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "card": "Robe of Stars",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "robe-of-stars-toughens",
+      "title": "Robe of Stars: +0/+3",
+      "clauses": [1, 3],
+      "instructions": ["Cast Robe of Stars.", "Equip it to Scenario Bear, a 2/2."],
+      "expectedOutcome": "Scenario Bear is 2/5.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Plains", "Plains", "Plains", "Scenario Bear"],
+          "hand": ["Robe of Stars"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Robe of Stars/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Equip|^Robe of Stars: /",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 2,
+            "toughness": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "robe-of-stars-astral-projection",
+      "title": "Robe of Stars: the wearer phases out of the way",
+      "clauses": [2],
+      "instructions": ["Activate Astral Projection for the equipped Scenario Bear."],
+      "expectedOutcome": "Scenario Bear and Robe of Stars are both phased out.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Plains",
+            "Plains",
+            "Scenario Bear",
+            {
+              "card": "Robe of Stars",
+              "attachedTo": {
+                "player": "P1",
+                "card": "Scenario Bear"
+              }
+            }
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/phases out/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "lacks": ["Scenario Bear", "Robe of Stars"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -334,6 +334,8 @@ function parseEntersUnlessClauseUntraced(clause: string, card: OracleCard): Cond
     const n = m === null ? null : parseAmount(m[1] as string);
     if (n !== null) return { kind: 'anyPlayerLifeAtMost', n };
   }
+  // "~ enters tapped unless it's your turn" (Horned Loch-Whale).
+  if (clause === "it's your turn") return { kind: 'yourTurn' };
   // "you have two or more opponents"
   {
     const m = clause.match(/^you have (\w+) or (more|fewer) opponents$/);
@@ -411,6 +413,12 @@ const atLeast = (left: Value, n: number): Condition => ({
 function parseMoreConditions(clause: string, card: OracleCard): Condition | null {
   if (clause === "it's your turn") return { kind: 'yourTurn' };
   if (clause === "it's not your turn") return { kind: 'notYourTurn' };
+  // "a player has no cards in hand" (Lupine Prototype): any one player, you included.
+  if (clause === 'a player has no cards in hand')
+    return anyOfConditions(
+      { kind: 'playerStat', who: 'you', stat: 'cardsInHand', cmp: '<=', n: 0 },
+      { kind: 'playerStat', who: 'anOpponent', stat: 'cardsInHand', cmp: '<=', n: 0 },
+    );
   // "you control a creature with the greatest power among creatures on the battlefield" (High
   // Score) / "you control the creature with the greatest toughness or tied for the greatest
   // toughness" (Abzan Beastmaster): ties count, and only that card type is compared.
@@ -426,6 +434,23 @@ function parseMoreConditions(clause: string, card: OracleCard): Condition | null
         selector: ofType(noun === 'creature' ? 'Creature' : 'Artifact'),
         stat: stat === 'mana value' ? 'manaValue' : (stat as 'power' | 'toughness'),
       };
+  }
+  // "you control three or more creatures with different powers" (coven) / "seven or more lands
+  // with different names" (Field of the Dead).
+  {
+    const m = clause.match(/^you control (\w+) or more (.+) with different (powers|names)$/);
+    const n = m === null ? null : parseAmount(m[1] as string);
+    const selector = m === null ? null : parseSubject(m[2] as string, card);
+    if (m !== null && n !== null && selector !== null)
+      return atLeast(
+        {
+          kind: 'differentAmong',
+          by: m[3] === 'powers' ? 'power' : 'name',
+          selector,
+          scope: 'you',
+        },
+        n,
+      );
   }
   if (clause === 'you put a counter on a creature this turn')
     return { kind: 'putCounterOnCreatureThisTurn' };
@@ -473,6 +498,9 @@ function parseMoreConditions(clause: string, card: OracleCard): Condition | null
     const n = m === null ? null : parseAmount(m[1] as string);
     if (n !== null) return atLeast({ kind: 'lifeTotal', scope: 'you' }, STARTING_LIFE + n);
   }
+  // "your life total is greater than your starting life total" (Cosmos Elixir).
+  if (clause === 'your life total is greater than your starting life total')
+    return atLeast({ kind: 'lifeTotal', scope: 'you' }, STARTING_LIFE + 1);
   if (clause === 'it was cast') return { kind: 'sourceWasCast' };
   if (clause === 'you control your commander') return { kind: 'controlsYourCommander' };
   if (/^(?:~|this (?:artifact|creature|enchantment|land|permanent)) is untapped$/.test(clause))
@@ -548,6 +576,19 @@ function parseMoreConditions(clause: string, card: OracleCard): Condition | null
       if (selector !== null)
         return atLeast({ kind: 'countCardsInZone', zone: 'graveyard', selector, owner: 'you' }, n);
     }
+  }
+  // "you have four or more creature cards in your graveyard" (Oversold Cemetery).
+  {
+    const m = clause.match(
+      /^you have (\w+) or more (artifact|creature|enchantment|instant|land|sorcery) cards in your graveyard$/,
+    );
+    const n = m === null ? null : parseAmount(m[1] as string);
+    const type = m === null ? undefined : CARD_TYPE_SINGULARS[m[2] as string];
+    if (n !== null && type !== undefined)
+      return atLeast(
+        { kind: 'countCardsInZone', zone: 'graveyard', selector: ofType(type), owner: 'you' },
+        n,
+      );
   }
   if (
     /^(?:~|this (?:artifact|aura|creature|enchantment|land|permanent)) entered this turn$/.test(

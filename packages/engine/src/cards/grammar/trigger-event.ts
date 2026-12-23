@@ -118,7 +118,12 @@ export interface ParsedTriggerHead {
  * Null means the head is not one the grammar knows, which leaves the card unmodeled.
  */
 type TargetedBy =
-  'anySpell' | 'anySpellOrAbility' | 'yourSpellOrAbility' | 'yourSpell' | 'opponentSpell';
+  | 'instantOrSorcerySpell'
+  | 'anySpell'
+  | 'anySpellOrAbility'
+  | 'yourSpellOrAbility'
+  | 'yourSpell'
+  | 'opponentSpell';
 
 /**
  * Who and what must target the subject for a "becomes the target of …" head. `undefined` is the
@@ -132,6 +137,8 @@ function becomesTargetedHeadKind(
     if (controller === 'an opponent controls') return undefined;
     return controller === 'you control' ? 'yourSpellOrAbility' : 'anySpellOrAbility';
   }
+  if (what === 'an instant or sorcery spell')
+    return controller === undefined ? 'instantOrSorcerySpell' : null;
   if (controller === undefined) return 'anySpell';
   return controller === 'you control' ? 'yourSpell' : 'opponentSpell';
 }
@@ -164,7 +171,7 @@ function parseTriggerHeadUntraced(firstLine: string, card: OracleCard): ParsedTr
   // spell" (Bonecrusher Giant), "of a spell or ability" (Horobi), "of a spell you control"
   // (Stormchaser Drake), "of a spell an opponent controls" (Reality Smasher).
   const becomesTargetedMatch = firstLine.match(
-    /^(?:when|whenever) (.+?) becomes the target of (a spell or ability|a spell)(?: (you control|an opponent controls))?, (.*)$/,
+    /^(?:when|whenever) (.+?) becomes the target of (a spell or ability|a spell|an instant or sorcery spell)(?: (you control|an opponent controls))?, (.*)$/,
   );
   const becomesTargetedBy: TargetedBy | null | undefined =
     becomesTargetedMatch === null

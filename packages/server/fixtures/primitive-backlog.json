@@ -520,42 +520,6 @@
     },
     {
       "rank": 14,
-      "feature": "Cross-player hand and graveyard comparison values",
-      "description": "Add Values for hand-size difference vs a chosen opponent, opponents with more cards in hand, and a single opponent's graveyard count.",
-      "cards": 3,
-      "weightedCards": 3,
-      "weightedDecks": 88882,
-      "slotShare": 0.00010572,
-      "xmageKnown": 1,
-      "members": [
-        {
-          "name": "Sandstone Oracle",
-          "rank": 4014,
-          "decks": 40792,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "There is no Value for the difference between the chosen opponent's hand size and the controller's hand size, and no per-chosen-player hand count with a non-negative clamp."
-        },
-        {
-          "name": "Wojek Investigator",
-          "rank": 4532,
-          "decks": 35319,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema has no value counting opponents with more cards in hand than you, so one Clue per such opponent cannot be stated."
-        },
-        {
-          "name": "Wolfcaller's Howl",
-          "rank": 9744,
-          "decks": 12771,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-01",
-          "reason": "No Value counts opponents by their hand size, so 'the number of your opponents with four or more cards in hand' cannot be expressed exactly."
-        }
-      ]
-    },
-    {
-      "rank": 15,
       "feature": "Voting generalization",
       "description": "Add per-vote effects for council's dilemma and a players-finish-voting trigger.",
       "cards": 2,
@@ -583,7 +547,7 @@
       ]
     },
     {
-      "rank": 16,
+      "rank": 15,
       "feature": "Grant landwalk, horsemanship and afflict keywords",
       "description": "Add landwalk (forestwalk, mountainwalk), horsemanship and afflict to IMPLEMENTED_KEYWORDS so addKeyword/static grants work.",
       "cards": 2,
@@ -611,7 +575,7 @@
       ]
     },
     {
-      "rank": 17,
+      "rank": 16,
       "feature": "Exile-and-return with delayed riders",
       "description": "Add exile with a delayed return including optional immediate return, attached Auras and returning all cards exiled by the source.",
       "cards": 3,
@@ -647,7 +611,7 @@
       ]
     },
     {
-      "rank": 18,
+      "rank": 17,
       "feature": "Token creation replacement generalization",
       "description": "Generalize tokenCreationReplacement to any token type (Food, Treasure, Clue), add-extra-token and choose-between-token-specs variants.",
       "cards": 3,
@@ -683,7 +647,7 @@
       ]
     },
     {
-      "rank": 19,
+      "rank": 18,
       "feature": "Turn-history conditions",
       "description": "Add conditions for this-turn history: attacked, descended, any player (incl. you) lost N life, nonland permanent left battlefield / spell warped, Pirates dealt combat damage, creatures died under your control.",
       "cards": 4,
@@ -727,7 +691,7 @@
       ]
     },
     {
-      "rank": 20,
+      "rank": 19,
       "feature": "Random selection of permanent, player or card",
       "description": "Add random-choice ops: random one of chosen permanents, random player per permanent with control change, random card from hand to reveal/cast.",
       "cards": 4,
@@ -771,7 +735,7 @@
       ]
     },
     {
-      "rank": 21,
+      "rank": 20,
       "feature": "Reveal/exile/mill-until loops with leftovers handling",
       "description": "Add a repeat-until-predicate reveal/exile/mill op (until creature/land/instant card or N cards) with rest to bottom/graveyard and optional cast or hand.",
       "cards": 4,
@@ -816,7 +780,7 @@
       ]
     },
     {
-      "rank": 22,
+      "rank": 21,
       "feature": "Mana spend restrictions by spell/cost predicate",
       "description": "Extend ManaRestriction with predicates: costs containing X, colored spells without X, nonartifact spells only (abilities/artifact spells allowed).",
       "cards": 4,
@@ -861,7 +825,7 @@
       ]
     },
     {
-      "rank": 23,
+      "rank": 22,
       "feature": "Announced X where a fixed number is required",
       "description": "Allow announced X (or a Value) for look-at-top counts, target counts and repeat counts (populate X times).",
       "cards": 2,
@@ -889,7 +853,7 @@
       ]
     },
     {
-      "rank": 24,
+      "rank": 23,
       "feature": "Damage prevention variants",
       "description": "Add permanent prevent combat damage dealt by self and colored-source damage shields.",
       "cards": 1,
@@ -909,7 +873,7 @@
       ]
     },
     {
-      "rank": 25,
+      "rank": 24,
       "feature": "Shares-a-creature-type selector",
       "description": "Add a selector for cards sharing a creature type with the source or dying creature.",
       "cards": 2,
@@ -937,7 +901,7 @@
       ]
     },
     {
-      "rank": 26,
+      "rank": 25,
       "feature": "Enter-with-counters rider on blink, reanimation and copy",
       "description": "Let blink/graveyardToBattlefield/copy-as-enters ops place (variable) +1/+1 counters on the returned object.",
       "cards": 2,
@@ -965,7 +929,7 @@
       ]
     },
     {
-      "rank": 27,
+      "rank": 26,
       "feature": "Variable-count target slots and chosen-count value",
       "description": "Support 'any number of target' slots, distributing counters among them, and a Value counting the cards/targets chosen.",
       "cards": 3,
@@ -1001,7 +965,7 @@
       ]
     },
     {
-      "rank": 28,
+      "rank": 27,
       "feature": "Counterspell riders",
       "description": "Add counter variants: counter then put on battlefield under your control, counter unless pay X with tap-lands penalty, lose life per creature for countered object's controller.",
       "cards": 3,
@@ -1037,7 +1001,7 @@
       ]
     },
     {
-      "rank": 29,
+      "rank": 28,
       "feature": "Grant retrace and umbra armor",
       "description": "Add static grants of retrace (cast from graveyard by discarding a land) and umbra armor to cards/Auras.",
       "cards": 2,
@@ -1065,7 +1029,7 @@
       ]
     },
     {
-      "rank": 30,
+      "rank": 29,
       "feature": "Conditional spell cost modification",
       "description": "Extend costReduction/tax with conditions: spell cast from graveyard, target is tapped, spells targeting this creature, spells the drawing player casts.",
       "cards": 3,
@@ -1098,6 +1062,26 @@
           "xmageBucket": "xmage-custom-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
           "reason": "No schema rule makes spells the drawing player casts this turn cost {2} more: costReduction only lowers costs, and opponentNonHandSpellCostIncrease covers only opponents' non-hand spells."
+        }
+      ]
+    },
+    {
+      "rank": 30,
+      "feature": "Cross-player hand and graveyard comparison values",
+      "description": "Add Values for hand-size difference vs a chosen opponent, opponents with more cards in hand, and a single opponent's graveyard count.",
+      "cards": 1,
+      "weightedCards": 1,
+      "weightedDecks": 40792,
+      "slotShare": 0.00004852,
+      "xmageKnown": 0,
+      "members": [
+        {
+          "name": "Sandstone Oracle",
+          "rank": 4014,
+          "decks": 40792,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "There is no Value for the difference between the chosen opponent's hand size and the controller's hand size, and no per-chosen-player hand count with a non-negative clamp."
         }
       ]
     },
@@ -1283,34 +1267,6 @@
     },
     {
       "rank": 38,
-      "feature": "Count of distinct names/powers",
-      "description": "Add Values counting differently named lands and different powers among creatures.",
-      "cards": 2,
-      "weightedCards": 2,
-      "weightedDecks": 20512,
-      "slotShare": 0.0000244,
-      "xmageKnown": 2,
-      "members": [
-        {
-          "name": "Survey Mechan",
-          "rank": 10348,
-          "decks": 11527,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No value counts differently named lands, so the {X} activation cost reduction cannot be stated."
-        },
-        {
-          "name": "Stalwart Pathlighter",
-          "rank": 11856,
-          "decks": 8985,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No Value or Condition counts the number of different powers among creatures you control."
-        }
-      ]
-    },
-    {
-      "rank": 39,
       "feature": "Put onto battlefield tapped and attacking or attached",
       "description": "Add ops to put a card onto the battlefield tapped and attacking, or attached to a chosen creature.",
       "cards": 1,
@@ -1330,7 +1286,7 @@
       ]
     },
     {
-      "rank": 40,
+      "rank": 39,
       "feature": "Static permission to cast spells with flash",
       "description": "Add static rule letting players cast (matching) spells as though they had flash, optionally only during a given step.",
       "cards": 1,
@@ -1350,7 +1306,7 @@
       ]
     },
     {
-      "rank": 41,
+      "rank": 40,
       "feature": "Select-by-target-player scope",
       "description": "Let selectors/ops scope to a targeted player's permanents (tap all, destroy all, return each commander).",
       "cards": 1,
@@ -1370,7 +1326,7 @@
       ]
     },
     {
-      "rank": 42,
+      "rank": 41,
       "feature": "Counters read from events and other permanents",
       "description": "Add Values for number/kind of counters placed in the triggering event and counters on another permanent (token P/T).",
       "cards": 2,
@@ -1394,6 +1350,26 @@
           "xmageBucket": "xmage-custom-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
           "reason": "No value reads the number of counters placed in the triggering event, so 'the same number and kind of counters' cannot be stated."
+        }
+      ]
+    },
+    {
+      "rank": 42,
+      "feature": "Count of distinct names/powers",
+      "description": "Add Values counting differently named lands and different powers among creatures.",
+      "cards": 1,
+      "weightedCards": 1,
+      "weightedDecks": 11527,
+      "slotShare": 0.00001371,
+      "xmageKnown": 1,
+      "members": [
+        {
+          "name": "Survey Mechan",
+          "rank": 10348,
+          "decks": 11527,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "No value counts differently named lands, so the {X} activation cost reduction cannot be stated."
         }
       ]
     },
@@ -1528,14 +1504,6 @@
       "reason": "The second half needs the returned card's power after it has left the graveyard, and no value reads a targeted graveyard card's last-known power after it moves to hand."
     },
     {
-      "name": "Vexing Shusher",
-      "rank": 5635,
-      "decks": 27551,
-      "xmageBucket": "xmage-custom-classes",
-      "trial": "docs/reviews/card-compiler-trial-02",
-      "reason": "The schema has no effect that makes a target spell uncounterable when an activated ability resolves."
-    },
-    {
       "name": "Waltz of Rage",
       "rank": 6547,
       "decks": 22992,
@@ -1606,14 +1574,6 @@
       "xmageBucket": "xmage-known-classes",
       "trial": "docs/reviews/card-compiler-trial-02",
       "reason": "No effect makes its controller control an opponent during their next turn, and the activation cost reduction by the equipped creature's power cannot be expressed."
-    },
-    {
-      "name": "Technodrome",
-      "rank": 9813,
-      "decks": 12602,
-      "xmageBucket": "xmage-known-classes",
-      "trial": "docs/reviews/card-compiler-trial-02",
-      "reason": "The schema has no restriction that stops this creature from attacking or blocking unless its own power is 6 or greater."
     },
     {
       "name": "Island Sanctuary",
@@ -1943,6 +1903,10 @@
       "by": "modeled"
     },
     {
+      "name": "Stalwart Pathlighter",
+      "by": "modeled"
+    },
+    {
       "name": "Super Intelligence",
       "by": "modeled"
     },
@@ -1964,6 +1928,10 @@
     },
     {
       "name": "Synapse Sliver",
+      "by": "modeled"
+    },
+    {
+      "name": "Technodrome",
       "by": "modeled"
     },
     {
@@ -2003,7 +1971,19 @@
       "by": "modeled"
     },
     {
+      "name": "Vexing Shusher",
+      "by": "modeled"
+    },
+    {
       "name": "Wall of Shards",
+      "by": "modeled"
+    },
+    {
+      "name": "Wojek Investigator",
+      "by": "modeled"
+    },
+    {
+      "name": "Wolfcaller's Howl",
       "by": "modeled"
     }
   ],

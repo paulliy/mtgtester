@@ -100,10 +100,16 @@ const numberValue: Check = (value, path, issues) =>
   validateExpression('value', value, path, issues);
 const condition: Check = (value, path, issues) =>
   validateExpression('condition', value, path, issues);
-/** Gain-control duration union — 'permanent' | 'untilEndOfTurn' | 'whileSourceOnBattlefield'. */
+/** Gain-control duration union (`GainControlIRDuration`). */
 const controlDuration: Check = (value, path, issues) => {
-  if (!['permanent', 'untilEndOfTurn', 'whileSourceOnBattlefield'].includes(value as string))
-    issue(path, issues, 'expected permanent | untilEndOfTurn | whileSourceOnBattlefield');
+  const durations = [
+    'permanent',
+    'untilEndOfTurn',
+    'whileSourceOnBattlefield',
+    'whileYouControlSource',
+  ];
+  if (!durations.includes(value as string))
+    issue(path, issues, `expected ${durations.join(' | ')}`);
 };
 
 /** A mass effect's group and the limits printed on it (`MassLimits`). */
@@ -133,6 +139,7 @@ const selectorShapes = {
   manaValueAtMostSourcePower: {},
   isModified: {},
   powerEqualsToughness: {},
+  hasAdventure: {},
   toughnessAtLeast: { n: finite },
   toughnessAtMost: { n: finite },
   powerPlusToughnessAtMost: { n: finite },
@@ -201,6 +208,13 @@ const valueShapes = {
   countOpponents: {},
   greatestToughnessAmong: { selector: selector, scope: oneOf('you', 'opponents', 'all') },
   greatestPowerAmong: { selector: selector, scope: oneOf('you', 'opponents', 'all') },
+  differentAmong: {
+    by: oneOf('power', 'name'),
+    selector: selector,
+    scope: oneOf('you', 'opponents', 'all'),
+  },
+  poisonCountersOfOpponents: {},
+  opponentsWithCardsInHand: { n: optional(finite) },
   greatestManaValueAmong: { selector: selector, scope: oneOf('you', 'opponents', 'all') },
   totalPowerOfAttackers: {},
   totalPowerAmong: { selector: selector, scope: oneOf('you', 'opponents', 'all') },
@@ -251,7 +265,7 @@ const valueShapes = {
   cardsInTargetHand: { target: reference },
   tappedCreaturesControlledByTarget: { target: reference },
   attackingCreatures: {},
-  spellsCastThisTurn: {},
+  spellsCastThisTurn: { player: optional(oneOf('eventPlayer')), filter: optional(selector) },
   partySize: {},
   manaValueOfOtherSpellsCastThisTurn: {},
   countersOnTriggerObject: { counter: text },
@@ -278,6 +292,7 @@ const conditionShapes = {
       'cardsDrawnThisTurn',
       'spellsCastThisTurn',
       'landsPlayedThisTurn',
+      'cardsInHand',
     ),
     cmp: oneOf('>=', '<=', '=='),
     n: finite,
@@ -716,6 +731,7 @@ const effectExpressions = {
   cascade: {},
   reboundCastFromExile: {},
   eachOpponentLosesLife: { amount: numericExpression },
+  eachOpponentLosesLifeLostThisTurn: {},
   gainLifeEqualToLifeLostThisWay: {},
   eachOpponentDamage: { amount: numericExpression },
   damageController: {},
@@ -846,6 +862,10 @@ const effectExpressions = {
   cantBlockThisTurnRule: { selector: selector },
   cantAttackOrBlockThisTurn: {},
   removeTargetFromCombat: {},
+  cantBeBlockedExceptByThisTurn: { onlyBy: selector },
+  spellCantBeCountered: {},
+  nextSpellCantBeCountered: {},
+  phaseOutTarget: {},
   limitAttacksToNearestOpponent: {},
   attackLifeTaxUntilYourNextTurn: {},
   chooseOpponentForSource: {},

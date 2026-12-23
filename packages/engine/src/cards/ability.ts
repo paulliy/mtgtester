@@ -19,7 +19,13 @@ import type { ObjectFacts } from './source-identity';
 import type { DamageKeyword } from '../state/types';
 
 /** A ward payment (CR 702.21b). Target legality never depends on ability to pay it. */
-export type WardCost = { kind: 'mana'; cost: ParsedManaCost } | { kind: 'life'; amount: number };
+export type WardCost =
+  | { kind: 'mana'; cost: ParsedManaCost }
+  | { kind: 'life'; amount: number }
+  /** "Ward—Sacrifice a creature" (Vein Ripper): a permanent the payer controls. */
+  | { kind: 'sacrifice'; filter: Selector; noun: string }
+  /** "Ward—Discard a card" (Scavenger Regent). */
+  | { kind: 'discard' };
 
 /**
  * One component of an activation cost (CR 602.1b). A cost is a *list* of these, all paid
@@ -100,6 +106,8 @@ export type AbilityCost =
    * casting cost is `exileOtherCardsFromGraveyard`.
    */
   | { kind: 'exileCardsFromGraveyard'; count: number; selector?: Selector }
+  /** "Mill a card" (Millikin): payable only with that many cards in the library (CR 118.3). */
+  | { kind: 'mill'; count: number }
   /** "Pay 10 life" (CR 118.8) — payable only if the controller's life is at least this much. */
   | { kind: 'payLife'; amount: number }
   /** Pay a state-derived amount of life, evaluated when the cost is checked and paid. */
@@ -395,6 +403,13 @@ export interface ManaAbilitySpec {
    * that permanent, so the payment solver sees exactly what each choice produces.
    */
   amountFromSacrificedManaValue?: true;
+  /**
+   * "{1}, Remove X storage counters from this land: Add X mana in any combination of {U} and/or
+   * {B}" (Dreadship Reef): the ability makes one `units[0]` per counter its `removeCounters` cost
+   * takes. `manaSourcesFor` offers one alternative per payable X, each with its count fixed, so
+   * paying for a spell chooses X (CR 107.3a).
+   */
+  amountFromCountersRemoved?: true;
 }
 
 /**
@@ -664,7 +679,12 @@ export type AttackRequirementSpec =
  * stays a bare enum here (IR carries no object ids); the runtime resolves it to the source's
  * exact ObjectId when the effect resolves (CR 611.2b).
  */
-export type GainControlIRDuration = 'permanent' | 'untilEndOfTurn' | 'whileSourceOnBattlefield';
+export type GainControlIRDuration =
+  | 'permanent'
+  | 'untilEndOfTurn'
+  | 'whileSourceOnBattlefield'
+  /** "for as long as you control ~" (Dragonlord Silumgar): also over once its control changes. */
+  | 'whileYouControlSource';
 
 /**
  * What a "targeted" primitive acts on.
@@ -1272,7 +1292,12 @@ export type Effect =
    * "Goad each creature that player controls" (Marisi, Breaker of the Coil): every creature the
    * selector matches as the effect resolves is goaded by this effect's controller (CR 701.15).
    */
-  | { op: 'goadEach'; selector: Selector }
+  | {
+      op: 'goadEach';
+      selector: Selector;
+      /** "each creature target player controls" (Geode Rager): only that player's. */
+      controlledBy?: number;
+    }
   | { op: 'createTreasureForDeaths' }
   | { op: 'preventCombatDamageAll' }
   /**
@@ -1802,7 +1827,15 @@ export type Effect =
   | { op: 'cascade' }
   /** Rebound's optional next-upkeep cast from exile. */
   | { op: 'reboundCastFromExile' }
-  | { op: 'eachOpponentLosesLife'; amount: Value | number; emptyHandOnly?: true }
+  | {
+      op: 'eachOpponentLosesLife';
+      amount: Value | number;
+      emptyHandOnly?: true;
+      /** "each opponent who has three or more poison counters" (Phyrexian Atlas). */
+      minPoison?: number;
+    }
+  /** "Each opponent loses life equal to the life they lost this turn" (Wound Reflection). */
+  | { op: 'eachOpponentLosesLifeLostThisTurn' }
   /**
    * "You gain life equal to the life lost this way" (Gray Merchant of Asphodel, Exsanguinate).
    * Reads back the life ACTUALLY lost by earlier life-loss effects of the SAME resolution —
@@ -2667,6 +2700,14 @@ export type Effect =
    * CR 506.4).
    */
   | { op: 'removeTargetFromCombat'; target: EffectRef; untap?: true }
+  /** "Target creature can't be blocked this turn except by creatures with haste" (Gingerbrute). */
+  | { op: 'cantBeBlockedExceptByThisTurn'; target: EffectRef; onlyBy: Selector }
+  /** "Target spell can't be countered" (Vexing Shusher). */
+  | { op: 'spellCantBeCountered'; target: EffectRef }
+  /** "The next spell you cast this turn can't be countered" (Mistrise Village). */
+  | { op: 'nextSpellCantBeCountered' }
+  /** "Enchanted creature phases out" (Vanishing). */
+  | { op: 'phaseOutTarget'; target: EffectRef }
   /**
    * "Until your next turn, each player may attack only the nearest opponent in the last chosen
    * direction and planeswalkers controlled by that opponent" (Teyo's −2, after its left/right
@@ -3417,10 +3458,12 @@ export type TriggerHead =
        * `anySpellOrAbility` (Horobi: "a spell or ability"), `yourSpellOrAbility` ("a spell or
        * ability you control"), `yourSpell` (Stormchaser Drake: "a spell you control") and
        * `opponentSpell` (Reality Smasher: "a spell an opponent controls") name the targeting
-       * object's kind and controller directly.
+       * object's kind and controller directly. `instantOrSorcerySpell` (Wild Defiance) is any
+       * player's spell of either type.
        */
       targetedBy?:
         | 'anySpell'
+        | 'instantOrSorcerySpell'
         | 'yoursFirstTimeEachTurn'
         | 'anySpellOrAbility'
         | 'yourSpellOrAbility'
@@ -3604,6 +3647,13 @@ export type TriggerHead =
   | { when: 'foretells'; player: 'you' }
   /** "Whenever you scry" / "Whenever you surveil" (CR 701.22, 701.25): one event per keyword action. */
   | { when: 'scries'; player: 'you' }
+  /**
+   * "Whenever an opponent searches their library" (Archivist of Oghma, CR 701.23): once per
+   * search, whether or not a card is found. Someone else searching that library is not this event.
+   */
+  | { when: 'searchesLibrary'; player: 'you' | 'each' | 'opponent' }
+  /** "Whenever a spell or ability you control counters a spell" (Baral): once per spell countered. */
+  | { when: 'countersSpell'; player: 'you' }
   /** "Whenever you proliferate" (CR 701.34): once per action, even with nothing chosen. */
   | { when: 'proliferates'; player: 'you' }
   | { when: 'surveils'; player: 'you' }

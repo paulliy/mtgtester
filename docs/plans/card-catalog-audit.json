@@ -5775,6 +5775,13 @@
   ],
   "interpreterRestored": [
     {
+      "oracleId": "57d0c688-6206-4c83-9fcb-27fd29e2a9ed",
+      "name": "Basri's Lieutenant",
+      "sourceFile": "packages/engine/src/cards/overrides/coverage-pr11.ts",
+      "restoredIn": "coverage-batch58",
+      "note": "Registration deleted: the interpreter reads 'if it had a +1/+1 counter on it' as the same check of the dying creature's last known counters; its tests in packages/engine/tests/pr11-protection.test.ts still pass."
+    },
+    {
       "oracleId": "af20f452-5cb9-47cc-9a81-71f23204ddd0",
       "name": "Franklin Richards, Ascendant",
       "sourceFile": "packages/engine/src/cards/overrides/coverage-pr09.ts",

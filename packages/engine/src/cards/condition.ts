@@ -363,7 +363,8 @@ export type Condition =
         | 'poisonCounters'
         | 'cardsDrawnThisTurn'
         | 'spellsCastThisTurn'
-        | 'landsPlayedThisTurn';
+        | 'landsPlayedThisTurn'
+        | 'cardsInHand';
       cmp: Comparison;
       n: number;
     }
@@ -696,6 +697,8 @@ export function evaluateCondition(
             return player.spellsCastThisTurn;
           case 'landsPlayedThisTurn':
             return player.landsPlayedThisTurn;
+          case 'cardsInHand':
+            return player.hand.length;
           default:
             return assertNever(which, 'playerStat stat');
         }

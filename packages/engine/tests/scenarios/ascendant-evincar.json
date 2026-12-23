@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "card": "Ascendant Evincar",
+  "supportCards": [
+    {
+      "name": "Scenario Shade",
+      "typeLine": "Creature — Shade",
+      "manaCost": "{B}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Elf",
+      "typeLine": "Creature — Elf",
+      "manaCost": "{G}",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "ascendant-evincar-sorts-by-color",
+      "title": "Ascendant Evincar: black grows and the rest shrinks",
+      "clauses": [1, 2, 3],
+      "instructions": [
+        "Cast Ascendant Evincar with Scenario Shade (black, 2/2) and Scenario Bear (green, 2/2) in play. P2 has Scenario Elf, a green 1/1."
+      ],
+      "expectedOutcome": "Scenario Shade is 3/3, Scenario Bear is 1/1, Scenario Elf dies and Ascendant Evincar stays 3/3.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Scenario Shade",
+            "Scenario Bear"
+          ],
+          "hand": ["Ascendant Evincar"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Elf"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Ascendant Evincar/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Shade",
+            "power": 3,
+            "toughness": 3
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 1,
+            "toughness": 1
+          }
+        },
+        {
+          "stats": {
+            "card": "Ascendant Evincar",
+            "power": 3,
+            "toughness": 3
+          }
+        },
+        {
+          "keywords": {
+            "card": "Ascendant Evincar",
+            "player": "P1",
+            "has": ["flying"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Elf"]
+          }
+        }
+      ]
+    }
+  ]
+}

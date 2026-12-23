@@ -1131,6 +1131,34 @@ function parseCompoundSpellFilter(phrase: string, noun: string, card: OracleCard
       ? withKeyword(keyword[2] as string)
       : allOf(base, withKeyword(keyword[2] as string));
   }
+  // "another spell that has flash" (Slitherwisp) / "a creature spell that has an Adventure"
+  // (Edgewall Innkeeper).
+  const that = phrase.match(/^(.+ spells?) that ha(?:s|ve) (an adventure|[a-z ]+)$/);
+  if (that !== null) {
+    const quality: Selector | null =
+      that[2] === 'an adventure'
+        ? { kind: 'hasAdventure' }
+        : KEYWORD_SET.has(that[2] as string)
+          ? withKeyword(that[2] as string)
+          : null;
+    const another = /^another /.test(that[1] as string);
+    const base =
+      quality === null
+        ? null
+        : parseSpellFilter((that[1] as string).replace(/^another /, 'a '), card);
+    if (quality === null || base === null) return null;
+    const parts = [...(another ? [OTHER] : []), ...(base === ANY_SPELL ? [] : [base]), quality];
+    return parts.length === 1 ? quality : allOf(...parts);
+  }
+  // "a noncreature spell or a Dragon spell" (Runescale Stormbrood): either of two whole filters.
+  const wholeSides = phrase.match(/^(an? .+ spell) or (an? .+ spell)$/);
+  if (wholeSides !== null) {
+    const sides = [wholeSides[1], wholeSides[2]].map((side) =>
+      parseSpellFilter(side as string, card),
+    );
+    if (sides.some((side) => side === null || side === ANY_SPELL)) return null;
+    return anyOf(...(sides as Selector[]));
+  }
   // "and" joins two plural groups ("Aura and Equipment spells"); a singular "a red and green
   // spell" would instead be one spell with both, so only "or" is read there.
   // "an instant, sorcery, or Wizard spell" (Rockslide Sorcerer): any one of three single words.
@@ -1543,6 +1571,26 @@ function parseQualifiedTargetNoun(text: string): { kind: TargetKind; filter?: Se
  * reads, tried only after the subject parser failed.
  */
 function parseOtherSubject(phrase: string, card: OracleCard): Selector | null {
+  // "Nonblack creatures" (Ascendant Evincar): the color is what the rest of the subject lacks.
+  const without = phrase.match(/^(?:each )?non(white|blue|black|red|green) (.+)$/);
+  if (without !== null) {
+    const rest = parseSubjectUntraced(without[2] as string, card);
+    const color = COLOR_WORDS[without[1] as string];
+    return rest === null || color === undefined ? null : allOf(not(ofColor(color)), rest);
+  }
+  // "Each other creature you control that's a Fungus or Saproling" (Sporecrown Thallid).
+  const tribes = phrase.match(
+    /^((?:each )?(?:other )?creatures? you control) that(?:'s| are) (?:an? )?([a-z]+) or (?:an? )?([a-z]+)$/,
+  );
+  if (tribes !== null) {
+    const rest = parseSubject(tribes[1] as string, card);
+    const [a, b] = [tribes[2] as string, tribes[3] as string].map((word) =>
+      CREATURE_TYPE_BY_LOWER.get(word),
+    );
+    return rest === null || a === undefined || b === undefined
+      ? null
+      : allOf(rest, anyOf(ofSubtype(a), ofSubtype(b)));
+  }
   const m = phrase.match(/^(?:each )?other (.+)$/);
   if (m === null) return null;
   const rest = parseSubjectUntraced(m[1] as string, card);

@@ -31354,7 +31354,7 @@
         }
       },
       {
-        "description": "When this or another creature you control dies with a +1/+1 counter, create a 2/2 white Knight with vigilance",
+        "description": "Whenever this creature or another creature you control dies, if it had a +1/+1 counter on it, create a 2/2 white Knight creature token with vigilance.",
         "effects": [
           {
             "count": {
@@ -31375,7 +31375,7 @@
                 "Knight"
               ],
               "toughness": 2,
-              "typeLine": "Creature — Knight",
+              "typeLine": "Token Creature — Knight",
               "types": [
                 "Creature"
               ]
@@ -31383,6 +31383,7 @@
           }
         ],
         "kind": "triggered",
+        "optional": false,
         "targets": [],
         "trigger": {
           "condition": {
@@ -31395,15 +31396,26 @@
           "subject": {
             "kind": "permanent",
             "selector": {
-              "kind": "allOf",
+              "kind": "anyOf",
               "of": [
                 {
-                  "kind": "type",
-                  "value": "Creature"
+                  "kind": "self"
                 },
                 {
-                  "kind": "controller",
-                  "who": "you"
+                  "kind": "allOf",
+                  "of": [
+                    {
+                      "kind": "other"
+                    },
+                    {
+                      "kind": "controller",
+                      "who": "you"
+                    },
+                    {
+                      "kind": "type",
+                      "value": "Creature"
+                    }
+                  ]
                 }
               ]
             }
@@ -77882,6 +77894,54 @@
         ],
         "restriction": {
           "description": "Dragon spells or abilities",
+          "filter": {
+            "kind": "subtype",
+            "value": "Dragon"
+          },
+          "purposes": [
+            "castSpell",
+            "activateAbility"
+          ]
+        },
+        "units": [
+          [
+            "W",
+            "U",
+            "B",
+            "R",
+            "G"
+          ],
+          [
+            "W",
+            "U",
+            "B",
+            "R",
+            "G"
+          ]
+        ]
+      },
+      {
+        "costs": [
+          {
+            "cost": {
+              "colored": {
+                "B": 0,
+                "G": 0,
+                "R": 0,
+                "U": 0,
+                "W": 0
+              },
+              "colorless": 0,
+              "generic": 1
+            },
+            "kind": "mana"
+          },
+          {
+            "kind": "tap"
+          }
+        ],
+        "restriction": {
+          "description": "cast dragon spells or activate abilities of dragons",
           "filter": {
             "kind": "subtype",
             "value": "Dragon"

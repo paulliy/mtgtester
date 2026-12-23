@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "card": "Vexing Shusher",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Denial",
+      "typeLine": "Instant",
+      "manaCost": "{U}",
+      "oracleText": "Counter target spell."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "vexing-shusher-cant-be-countered",
+      "title": "Vexing Shusher: the spell itself can't be countered",
+      "clauses": [1],
+      "instructions": ["Cast Vexing Shusher. P2 answers with Scenario Denial, a counterspell."],
+      "expectedOutcome": "Vexing Shusher resolves anyway.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Forest", "Forest"],
+          "hand": ["Vexing Shusher"]
+        },
+        "P2": {
+          "battlefield": ["Island"],
+          "hand": ["Scenario Denial"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Vexing Shusher/"
+        },
+        {
+          "player": "P2",
+          "choose": "/^Cast Scenario Denial/",
+          "targets": ["Vexing Shusher"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Vexing Shusher"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "vexing-shusher-saves-a-spell",
+      "title": "Vexing Shusher: hushes a counterspell",
+      "clauses": [2],
+      "instructions": [
+        "Cast Scenario Bear. P2 answers with Scenario Denial.",
+        "Activate Vexing Shusher for Scenario Bear."
+      ],
+      "expectedOutcome": "Scenario Bear resolves.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Vexing Shusher", "Forest", "Mountain"],
+          "hand": ["Scenario Bear"]
+        },
+        "P2": {
+          "battlefield": ["Island"],
+          "hand": ["Scenario Denial"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bear/"
+        },
+        {
+          "player": "P2",
+          "choose": "/^Cast Scenario Denial/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Vexing Shusher: /",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

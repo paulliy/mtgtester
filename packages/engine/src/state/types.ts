@@ -149,6 +149,12 @@ export interface BlockRestrictionEntry {
    * entry's controller and source.
    */
   selector?: import('../cards/selector').Selector;
+  /**
+   * The other side: these creatures can be blocked only by creatures matching `onlyBy`
+   * (Gingerbrute). `objectIds` is empty then.
+   */
+  attackerIds?: ObjectId[];
+  onlyBy?: import('../cards/selector').Selector;
   sourceCardId?: string;
   expires: EffectExpiry;
 }
@@ -246,7 +252,12 @@ export interface EngineObject extends GameObject {
 export type ControlChangeDuration =
   | { kind: 'permanent' }
   | { kind: 'untilEndOfTurn' }
-  | { kind: 'whileSourceOnBattlefield'; sourceObjectId: ObjectId }
+  | {
+      kind: 'whileSourceOnBattlefield';
+      sourceObjectId: ObjectId;
+      /** "for as long as you control ~": it also ends once this player no longer controls it. */
+      sourceControllerId?: PlayerId;
+    }
   /**
    * A static "you control enchanted creature" (RuleStatic `controlsAttached`): lasts while that
    * exact source is on the battlefield attached to this permanent and has the ability. Kept in
@@ -715,6 +726,8 @@ export interface EngineStackObject extends StackObject {
   permanentSpellCopy?: { oracleText: string; manaCost: string | null };
   /** Flashback/Escape-style casts exile the spell after resolution or fizzle. */
   exileOnResolution?: boolean;
+  /** An effect made this spell uncounterable (Vexing Shusher, Mistrise Village). */
+  cantBeCountered?: true;
   /** This spell was announced for its Escape cost. */
   escaped?: boolean;
   /** This spell was announced for its Dash cost (CR 702.109a). */
@@ -1150,6 +1163,8 @@ export interface EngineState extends GameState {
   lifeGainProhibitedTurn?: number;
   /** Players who can't cast spells this turn, by the turn it applies to (Silence). */
   spellsProhibitedPlayers?: Record<PlayerId, number>;
+  /** Players whose next spell this turn can't be countered, by the turn it applies to. */
+  nextSpellUncounterable?: Record<PlayerId, number>;
   playerHexproofTurn?: Record<PlayerId, number>;
   /**
    * The turn number during which each player may cast spells as though they had flash (Borne

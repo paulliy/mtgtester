@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "card": "Wound Reflection",
+  "supportCards": [
+    {
+      "name": "Scenario Bolt",
+      "typeLine": "Instant",
+      "manaCost": "{R}",
+      "oracleText": "Scenario Bolt deals 5 damage to any target."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "wound-reflection-doubles-the-loss",
+      "title": "Wound Reflection: the life lost this turn, again",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Bolt on P2, then go to the end step."],
+      "expectedOutcome": "P2 loses 5 life from the damage and 5 more at the end step. P3 lost no life.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Bolt"],
+          "battlefield": ["Wound Reflection", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bolt/",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 30
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -581,6 +581,17 @@ function addEffect(
       );
       return null;
     }
+    case 'exileTargetPlayerGraveyard': {
+      // P2 has one card in the graveyard to lose.
+      const target = targetSlot(e['target']);
+      if (target === null) return 'a graveyard not targeted';
+      draft.slotChoice.set(target.slot, 'P2');
+      draft.support.set(FIND, creatureSpec(FIND, 1));
+      (draft.seats.P2.graveyard ??= []).push(FIND);
+      draft.expect.push({ zone: { player: 'P2', zone: 'exile', has: [FIND] } });
+      draft.outcome.push(`the target player (P2) has ${FIND} exiled from the graveyard`);
+      return null;
+    }
     case 'ringTemptsYou': {
       // The Ring tempts P1 once (CR 701.54): one event, counting P1's first temptation.
       draft.expect.push({
@@ -1890,6 +1901,20 @@ const WATCHERS: Watcher[] = [
     lands: ['Mountain'],
     play: false,
     p4Life: -1,
+  },
+  {
+    // A spell with flash, for "whenever you cast another spell that has flash" (Slitherwisp).
+    spec: {
+      name: 'Scaffold Wisp',
+      typeLine: 'Creature — Spirit',
+      manaCost: '{U}',
+      power: '1',
+      toughness: '1',
+      oracleText: 'Flash',
+    },
+    lands: ['Island'],
+    play: false,
+    p4Life: 0,
   },
 ];
 

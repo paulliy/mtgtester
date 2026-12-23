@@ -15,6 +15,7 @@ const LEAVES_TO_ZONES: ReadonlySet<string> = new Set([
 
 const TARGETED_BY_VALUES: ReadonlySet<string> = new Set([
   'anySpell',
+  'instantOrSorcerySpell',
   'yoursFirstTimeEachTurn',
   'anySpellOrAbility',
   'yourSpellOrAbility',
@@ -74,6 +75,8 @@ export function triggerEventFamily(
     case 'drawsCard':
     case 'foretells':
     case 'scries':
+    case 'searchesLibrary':
+    case 'countersSpell':
     case 'proliferates':
     case 'surveils':
     case 'activatesAbility':
@@ -127,6 +130,8 @@ export function triggerProvidesEventPlayer(when: TriggerHead['when']): boolean {
     case 'drawsCard':
     case 'foretells':
     case 'scries':
+    case 'searchesLibrary':
+    case 'countersSpell':
     case 'proliferates':
     case 'surveils':
     case 'activatesAbility':
@@ -541,10 +546,12 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
       head['when'] === 'gainsLife' ||
       head['when'] === 'losesLife' ||
       head['when'] === 'playerDealtDamage' ||
-      head['when'] === 'playsLand'
+      head['when'] === 'playsLand' ||
+      head['when'] === 'searchesLibrary'
         ? ['you', 'each', 'opponent']
         : head['when'] === 'foretells' ||
             head['when'] === 'scries' ||
+            head['when'] === 'countersSpell' ||
             head['when'] === 'proliferates' ||
             head['when'] === 'surveils' ||
             head['when'] === 'expends' ||
