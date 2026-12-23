@@ -5622,6 +5622,10 @@ button.selected,
   .opponent > header > .attacked-chip {
     grid-area: 1 / 4;
   }
+  /* While a seat is attacked, that chip takes the commander's place, so the name stays readable. */
+  .opponent > header:has(> .attacked-chip) > .cmdr-peeks {
+    display: none;
+  }
   .opponent > header > .monarch-badge {
     grid-area: 1 / 5;
   }
