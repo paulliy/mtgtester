@@ -280,7 +280,7 @@ const SELF_REFERENCE_RE =
  */
 function substituteSelfName(text: string, name: string, legendary: boolean): string {
   const escape = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  let out = text.replace(new RegExp(escape(name), 'g'), '~');
+  let out = text.replaceAll(name, '~');
   // Only a legendary card refers to itself by a short name (CR 201.5): "Wall of Mulch" writes
   // "Sacrifice a Wall", which is any Wall, not this one.
   if (!legendary) return out.replace(SELF_REFERENCE_RE, '~');
@@ -291,7 +291,7 @@ function substituteSelfName(text: string, name: string, legendary: boolean): str
   }
   if (shortAt > 0) {
     const short = name.slice(0, shortAt);
-    out = out.replace(new RegExp(`\\b${escape(short)}\\b`, 'g'), '~');
+    if (out.includes(short)) out = out.replace(new RegExp(`\\b${escape(short)}\\b`, 'g'), '~');
   }
   return out.replace(SELF_REFERENCE_RE, '~');
 }
@@ -4381,7 +4381,9 @@ function nameSelf<T>(value: T, name: string): T {
       ? (record['name'].split(' // ')[0] as string)
       : name;
   let copy: Record<string, unknown> | undefined;
-  for (const [key, item] of Object.entries(record)) {
+  for (const key of Object.keys(record)) {
+    const item = record[key];
+    if (item === null || (typeof item !== 'object' && typeof item !== 'string')) continue;
     const named =
       key === 'description' && typeof item === 'string'
         ? item.replaceAll('~', own)

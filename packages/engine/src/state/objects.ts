@@ -1298,12 +1298,14 @@ function* putEntryCountersAfterCopy(
   copied: { def: CardDefinition; losesAbilities: boolean } | null,
   additional: readonly Record<string, number | Value>[],
   announcedX: number,
+  /** Mana from Treasures spent to cast it, which another permanent's rule may count (Kalain). */
+  treasureManaSpent: number,
 ): GameGen<void> {
   const totals: Record<string, number> = { ...own };
   const add = (counter: string, count: number) => {
     if (count > 0) setCounterCount(totals, counter, counterCount(totals, counter) + count);
   };
-  const scope = { controllerId: perm.controllerId, sourceCardId: perm.cardId };
+  const scope = { controllerId: perm.controllerId, sourceCardId: perm.cardId, treasureManaSpent };
   const amountOf = (value: number | Value, x: number): number =>
     typeof value === 'number' ? value : evaluateValueIn(ctx, value, { ...scope, x });
   if (copied !== null) {
@@ -1854,6 +1856,7 @@ export function* moveObject(
               },
         ]),
         (obj as EngineCardObject).announcedX ?? 0,
+        (obj as EngineCardObject).treasureManaSpentToCast ?? 0,
       );
     }
     if (copyConfigs.length > 0) {
