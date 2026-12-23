@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "card": "Ethersworn Canonist",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Cub",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Construct",
+      "typeLine": "Artifact Creature — Construct",
+      "manaCost": "{1}",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "ethersworn-canonist-artifacts-are-free",
+      "title": "Ethersworn Canonist: artifact spells are free of the limit",
+      "clauses": [1],
+      "instructions": [
+        "Cast Ethersworn Canonist, an artifact creature.",
+        "Cast Scenario Bear, your one nonartifact spell, then Scenario Construct, an artifact."
+      ],
+      "expectedOutcome": "All three are on the battlefield.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Plains", "Plains", "Plains", "Forest"],
+          "hand": ["Ethersworn Canonist", "Scenario Bear", "Scenario Construct"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Ethersworn Canonist/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Construct/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Ethersworn Canonist", "Scenario Bear", "Scenario Construct"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ethersworn-canonist-second-spell-waits",
+      "title": "Ethersworn Canonist: a second nonartifact spell must wait",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Bear. Scenario Cub can't follow it this turn."],
+      "expectedOutcome": "Scenario Cub is still in P1's hand and a Forest is untapped.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Ethersworn Canonist", "Forest", "Forest"],
+          "hand": ["Scenario Bear", "Scenario Cub"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Cub"]
+          }
+        }
+      ]
+    }
+  ]
+}

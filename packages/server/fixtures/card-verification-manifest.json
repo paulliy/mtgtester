@@ -33629,6 +33629,429 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "aadd10d0-6dd0-4bdc-8d93-ff08e29a5863": {
+      "name": "Drannith Magistrate",
+      "oracleSha256": "e057d46eb51b1c3cc8393c1c177fc0d4aefc562f44468e4fbcdc4b406f5a10eb",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Your opponents can't cast spells from anywhere other than their hands.",
+          "implementation": [
+            "interpreter: a casting prohibition on opponents, read from the zone the card is cast from (CR 101.2)"
+          ],
+          "engineTestIds": [
+            "cards/drannith-magistrate.test.ts::drannith-magistrate-spares-its-controller",
+            "cards/drannith-magistrate.test.ts::drannith-magistrate-opponents-use-their-hand",
+            "static-lines-batch12.test.ts::Drannith Magistrate: a hand card is fine, flashback and the command zone are not"
+          ],
+          "viewerScenarioIds": [
+            "drannith-magistrate-spares-its-controller",
+            "drannith-magistrate-opponents-use-their-hand"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a75d5b54-5cc9-49c4-8e8c-3bef22d4c01c": {
+      "name": "Ashes of the Abhorrent",
+      "oracleSha256": "0f07f60f351f5cc8487cf7204f37a7f37f8e1bfb71282e37e67f9bf5856f453a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Players can't cast spells from graveyards or activate abilities of cards in graveyards.",
+          "implementation": [
+            "interpreter: no casting from graveyards and no activating abilities of cards there, for any player (CR 101.2)"
+          ],
+          "engineTestIds": [
+            "cards/ashes-of-the-abhorrent.test.ts::ashes-of-the-abhorrent-locks-graveyards",
+            "static-lines-batch12.test.ts::Ashes of the Abhorrent: no flashback and no graveyard abilities, for anyone"
+          ],
+          "viewerScenarioIds": ["ashes-of-the-abhorrent-locks-graveyards"]
+        },
+        {
+          "oracleText": "Whenever a creature dies, you gain 1 life.",
+          "implementation": ["interpreter: gains 1 life whenever a creature dies"],
+          "engineTestIds": [
+            "cards/ashes-of-the-abhorrent.test.ts::ashes-of-the-abhorrent-counts-deaths"
+          ],
+          "viewerScenarioIds": ["ashes-of-the-abhorrent-counts-deaths"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "70e4025f-41de-4b47-a590-3c922dc1e209": {
+      "name": "Dosan the Falling Leaf",
+      "oracleSha256": "ab6aac783af82fd8c57588f0d05ff26fa35a937d877769cf756f365df3173f5d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Players can cast spells only during their own turns.",
+          "implementation": [
+            "interpreter: no player casts a spell on another player's turn (CR 101.2)"
+          ],
+          "engineTestIds": [
+            "cards/dosan-the-falling-leaf.test.ts::dosan-the-falling-leaf-own-turn",
+            "cards/dosan-the-falling-leaf.test.ts::dosan-the-falling-leaf-other-turns",
+            "static-lines-batch12.test.ts::Dosan: an instant waits for its caster's own turn"
+          ],
+          "viewerScenarioIds": [
+            "dosan-the-falling-leaf-own-turn",
+            "dosan-the-falling-leaf-other-turns"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "9aace0d3-89e6-4254-b96f-ee3a878f2f91": {
+      "name": "Conqueror's Flail",
+      "oracleSha256": "b10f2b106e34190e3c87c5d887349c63bc46cd8662ff718bbfc26df19755570e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Equipped creature gets +1/+1 for each color among permanents you control.",
+          "implementation": [
+            "interpreter: +1/+1 for each color among its controller's permanents, counted as layers apply (CR 613.4c)"
+          ],
+          "engineTestIds": [
+            "cards/conquerors-flail.test.ts::conquerors-flail-counts-colors",
+            "static-lines-batch12.test.ts::Conqueror's Flail counts each color once"
+          ],
+          "viewerScenarioIds": ["conquerors-flail-counts-colors"]
+        },
+        {
+          "oracleText": "As long as this Equipment is attached to a creature, your opponents can't cast spells during your turn.",
+          "implementation": [
+            "interpreter: opponents can't cast spells on its controller's turn while it is attached (CR 101.2)"
+          ],
+          "engineTestIds": [
+            "cards/conquerors-flail.test.ts::conquerors-flail-lying-idle",
+            "static-lines-batch12.test.ts::Conqueror's Flail: only while it is attached, and only on your turn"
+          ],
+          "viewerScenarioIds": ["conquerors-flail-lying-idle"]
+        },
+        {
+          "oracleText": "Equip {2}",
+          "implementation": ["interpreter: equip {2}"],
+          "engineTestIds": ["cards/conquerors-flail.test.ts::conquerors-flail-counts-colors"],
+          "viewerScenarioIds": ["conquerors-flail-counts-colors"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ec3471ad-b65c-4e35-a7d1-68da9555a9ec": {
+      "name": "Ethersworn Canonist",
+      "oracleSha256": "4ed5cb59206ef162df5d5772a017d2f03d8d057451f5468b4e35849ecb59e8f4",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each player who has cast a nonartifact spell this turn can't cast additional nonartifact spells.",
+          "implementation": [
+            "interpreter: one nonartifact spell a turn for each player (CR 101.2)"
+          ],
+          "engineTestIds": [
+            "cards/ethersworn-canonist.test.ts::ethersworn-canonist-artifacts-are-free",
+            "cards/ethersworn-canonist.test.ts::ethersworn-canonist-second-spell-waits",
+            "static-lines-batch12.test.ts::Ethersworn Canonist: artifact spells are free of the limit"
+          ],
+          "viewerScenarioIds": [
+            "ethersworn-canonist-artifacts-are-free",
+            "ethersworn-canonist-second-spell-waits"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "1463795b-ec0c-44d6-ae1a-55f78d9843ec": {
+      "name": "Spirit of the Labyrinth",
+      "oracleSha256": "7ab61bf040456f6925dcccec7a0de478a95f6145008a0781e3efec6313f25725",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each player can't draw more than one card each turn.",
+          "implementation": [
+            "interpreter: a player who has drawn a card this turn can't draw another (CR 121.1, 614.17b)"
+          ],
+          "engineTestIds": [
+            "cards/spirit-of-the-labyrinth.test.ts::spirit-of-the-labyrinth-one-card",
+            "cards/spirit-of-the-labyrinth.test.ts::spirit-of-the-labyrinth-opponents-too",
+            "static-lines-batch12.test.ts::Spirit of the Labyrinth: one card each, however many are drawn"
+          ],
+          "viewerScenarioIds": [
+            "spirit-of-the-labyrinth-one-card",
+            "spirit-of-the-labyrinth-opponents-too"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ff321c13-03ae-4cb9-b371-1242290f8433": {
+      "name": "Aggressive Mining",
+      "oracleSha256": "97685b9e71adbdc76e1c018779314f7c360d5cfc47d4a31bb19835ecb83472c2",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "You can't play lands.",
+          "implementation": ["interpreter: its controller can't play lands (CR 305.1)"],
+          "engineTestIds": [
+            "cards/aggressive-mining.test.ts::aggressive-mining-trades-a-land",
+            "cards/aggressive-mining.test.ts::aggressive-mining-binds-only-you",
+            "static-lines-batch12.test.ts::Aggressive Mining: its controller can't play lands, the others can"
+          ],
+          "viewerScenarioIds": [
+            "aggressive-mining-trades-a-land",
+            "aggressive-mining-binds-only-you"
+          ]
+        },
+        {
+          "oracleText": "Sacrifice a land: Draw two cards. Activate only once each turn.",
+          "implementation": ["interpreter: sacrifices a land to draw two cards, once each turn"],
+          "engineTestIds": ["cards/aggressive-mining.test.ts::aggressive-mining-trades-a-land"],
+          "viewerScenarioIds": ["aggressive-mining-trades-a-land"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "7c9c3060-ca9d-4868-84c6-2a95b0fa8885": {
+      "name": "Mirror Gallery",
+      "oracleSha256": "6d801581de8e51191e589c89e17275e4af6a00e7588d7b55e0a381164e554170",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "The \"legend rule\" doesn't apply.",
+          "implementation": [
+            "interpreter: the legend rule is off for every player's permanents (CR 704.5j)"
+          ],
+          "engineTestIds": [
+            "cards/mirror-gallery.test.ts::mirror-gallery-keeps-both",
+            "cards/mirror-gallery.test.ts::mirror-gallery-serves-opponents",
+            "static-lines-batch12.test.ts::Mirror Gallery: the legend rule is off for every player's permanents"
+          ],
+          "viewerScenarioIds": ["mirror-gallery-keeps-both", "mirror-gallery-serves-opponents"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "6659fae5-09d9-4095-8de3-643afd6ad3be": {
+      "name": "Curse of Exhaustion",
+      "oracleSha256": "4c13a7242c4bffd990fb8ffc8e8d18df18f1c49e43a1c5c595dacfe6ceba232d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Enchant player",
+          "implementation": ["interpreter: enchant player (CR 303.4)"],
+          "engineTestIds": [
+            "cards/curse-of-exhaustion.test.ts::curse-of-exhaustion-spares-its-controller"
+          ],
+          "viewerScenarioIds": ["curse-of-exhaustion-spares-its-controller"]
+        },
+        {
+          "oracleText": "Enchanted player can't cast more than one spell each turn.",
+          "implementation": [
+            "interpreter: the enchanted player's second spell each turn is prohibited (CR 101.2)"
+          ],
+          "engineTestIds": [
+            "cards/curse-of-exhaustion.test.ts::curse-of-exhaustion-spares-its-controller",
+            "cards/curse-of-exhaustion.test.ts::curse-of-exhaustion-one-spell",
+            "static-lines-batch12.test.ts::Curse of Exhaustion: one spell a turn, for the enchanted player only"
+          ],
+          "viewerScenarioIds": [
+            "curse-of-exhaustion-spares-its-controller",
+            "curse-of-exhaustion-one-spell"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "7194cf15-69fc-46f0-987a-2cea8b498f50": {
+      "name": "Curse of Death's Hold",
+      "oracleSha256": "4bca5a5803d156d84fdb687150ac142bc20153744451a40fdcaa8146f1a7187a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Enchant player",
+          "implementation": ["interpreter: enchant player (CR 303.4)"],
+          "engineTestIds": [
+            "cards/curse-of-deaths-hold.test.ts::curse-of-deaths-hold-shrinks-their-creatures"
+          ],
+          "viewerScenarioIds": ["curse-of-deaths-hold-shrinks-their-creatures"]
+        },
+        {
+          "oracleText": "Creatures enchanted player controls get -1/-1.",
+          "implementation": [
+            "interpreter: -1/-1 for creatures the enchanted player controls (CR 613.4c)"
+          ],
+          "engineTestIds": [
+            "cards/curse-of-deaths-hold.test.ts::curse-of-deaths-hold-shrinks-their-creatures",
+            "cards/curse-of-deaths-hold.test.ts::curse-of-deaths-hold-other-opponents"
+          ],
+          "viewerScenarioIds": [
+            "curse-of-deaths-hold-shrinks-their-creatures",
+            "curse-of-deaths-hold-other-opponents"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "8c31fec9-e4b3-4761-990e-7be38eb05604": {
+      "name": "Karmic Guide",
+      "oracleSha256": "b6d165e2c68318ee26eac34d525314d3fb1010374d6b0a4d0e6eeede782870b8",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying, protection from black",
+          "implementation": ["interpreter: flying and protection from black (CR 702.16)"],
+          "engineTestIds": ["cards/karmic-guide.test.ts::karmic-guide-echo-paid"],
+          "viewerScenarioIds": ["karmic-guide-echo-paid"]
+        },
+        {
+          "oracleText": "Echo {3}{W}{W} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)",
+          "implementation": [
+            "interpreter: echo, an upkeep trigger while it is new under your control (CR 702.30a)"
+          ],
+          "engineTestIds": [
+            "cards/karmic-guide.test.ts::karmic-guide-echo-paid",
+            "cards/karmic-guide.test.ts::karmic-guide-echo-declined",
+            "static-lines-batch12.test.ts::is due once, on the upkeep after it comes under your control",
+            "static-lines-batch12.test.ts::is not due on a creature that has already been through an upkeep"
+          ],
+          "viewerScenarioIds": ["karmic-guide-echo-paid", "karmic-guide-echo-declined"]
+        },
+        {
+          "oracleText": "When this creature enters, return target creature card from your graveyard to the battlefield.",
+          "implementation": [
+            "interpreter: returns a creature card from your graveyard as it enters"
+          ],
+          "engineTestIds": [
+            "cards/karmic-guide.test.ts::karmic-guide-echo-paid",
+            "cards/karmic-guide.test.ts::karmic-guide-echo-declined"
+          ],
+          "viewerScenarioIds": ["karmic-guide-echo-paid", "karmic-guide-echo-declined"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "4ec85850-f274-4c0c-9a03-0488267caa14": {
+      "name": "Giver of Runes",
+      "oracleSha256": "81b350de5df22b008a93dc5fe6ef76d10815429ec0b2dbd698f9458613fb5831",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Another target creature you control gains protection from colorless or from the color of your choice until end of turn.",
+          "implementation": [
+            "interpreter: protection from colorless or a chosen color for another creature you control (CR 702.16, 105.2c)"
+          ],
+          "engineTestIds": [
+            "cards/giver-of-runes.test.ts::giver-of-runes-protects-from-colorless",
+            "cards/giver-of-runes.test.ts::giver-of-runes-one-quality",
+            "static-lines-batch12.test.ts::Giver of Runes: colorless is not a color, and each color is only itself"
+          ],
+          "viewerScenarioIds": [
+            "giver-of-runes-protects-from-colorless",
+            "giver-of-runes-one-quality"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "25afddd2-6e48-4742-b34e-e3b5def7c0fd": {
+      "name": "Pippin, Guard of the Citadel",
+      "oracleSha256": "dc59557bfff6686443d301fc76c439def2750bcb55df3660162f4d46f25fbbd1",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Vigilance, ward {1}",
+          "implementation": ["interpreter: vigilance and ward {1} (CR 702.20, 702.21)"],
+          "engineTestIds": [
+            "cards/pippin-guard-of-the-citadel.test.ts::pippin-guard-of-the-citadel-arrives"
+          ],
+          "viewerScenarioIds": ["pippin-guard-of-the-citadel-arrives"]
+        },
+        {
+          "oracleText": "{T}: Another target creature you control gains protection from the card type of your choice until end of turn. (It can't be blocked, targeted, dealt damage, enchanted, or equipped by anything of that type.)",
+          "implementation": [
+            "interpreter: protection from a chosen card type for another creature you control (CR 702.16)"
+          ],
+          "engineTestIds": [
+            "cards/pippin-guard-of-the-citadel.test.ts::pippin-guard-of-the-citadel-names-sorceries",
+            "cards/pippin-guard-of-the-citadel.test.ts::pippin-guard-of-the-citadel-wrong-type",
+            "static-lines-batch12.test.ts::Pippin: a card type covers spells of that type, whatever their color"
+          ],
+          "viewerScenarioIds": [
+            "pippin-guard-of-the-citadel-names-sorceries",
+            "pippin-guard-of-the-citadel-wrong-type"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "9d73a51a-1c8e-40cd-8124-aeff406a0884": {
+      "name": "Brave the Elements",
+      "oracleSha256": "e0f67d872531895acedf53fc638c21a56a4844f97c97b663c172e5a54bac196d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Choose a color. White creatures you control gain protection from the chosen color until end of turn.",
+          "implementation": [
+            "interpreter: protection from a color chosen on resolution for the white creatures you control (CR 702.16, 608.2d)"
+          ],
+          "engineTestIds": [
+            "cards/brave-the-elements.test.ts::brave-the-elements-white-creatures-only",
+            "cards/brave-the-elements.test.ts::brave-the-elements-wrong-color",
+            "static-lines-batch12.test.ts::Brave the Elements: one color, for white creatures only"
+          ],
+          "viewerScenarioIds": [
+            "brave-the-elements-white-creatures-only",
+            "brave-the-elements-wrong-color"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "3853ef6a-6771-4708-8ed5-d667f646de5a": {
+      "name": "Glory",
+      "oracleSha256": "27ec9eec94905064b717e390a2d16a8e3758af0f6f7473bd0114fc89907031e5",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: flying"],
+          "engineTestIds": ["cards/glory.test.ts::glory-on-the-battlefield"],
+          "viewerScenarioIds": ["glory-on-the-battlefield"]
+        },
+        {
+          "oracleText": "{2}{W}: Choose a color. Creatures you control gain protection from the chosen color until end of turn. Activate only if this card is in your graveyard.",
+          "implementation": [
+            "interpreter: an ability that functions from the graveyard and protects your creatures from a chosen color (CR 113.6, 702.16)"
+          ],
+          "engineTestIds": [
+            "cards/glory.test.ts::glory-protects-from-the-graveyard",
+            "cards/glory.test.ts::glory-on-the-battlefield",
+            "static-lines-batch12.test.ts::Glory works only from the graveyard"
+          ],
+          "viewerScenarioIds": ["glory-protects-from-the-graveyard", "glory-on-the-battlefield"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c56ea5ce-c8de-46c2-a8dd-bdd41467a28c": {
+      "name": "Enchanted Evening",
+      "oracleSha256": "06e02d735f1c918b7bc57aa768cecc7c04be1f4e5b3f6f3afc8b1023a9be314b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "All permanents are enchantments in addition to their other types.",
+          "implementation": [
+            "interpreter: every permanent is an enchantment too, a layer 4 effect (CR 613.1d, 205.1b)"
+          ],
+          "engineTestIds": [
+            "cards/enchanted-evening.test.ts::enchanted-evening-enchants-everything",
+            "cards/enchanted-evening.test.ts::enchanted-evening-absent"
+          ],
+          "viewerScenarioIds": ["enchanted-evening-enchants-everything", "enchanted-evening-absent"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

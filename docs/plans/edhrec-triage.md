@@ -6,20 +6,20 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| line | 2413 | 13.17% |
-| subject | 1438 | 6.55% |
-| effect | 1341 | 5.57% |
+| line | 2430 | 13.26% |
+| subject | 1429 | 6.50% |
+| effect | 1334 | 5.54% |
 | trigger event | 176 | 0.74% |
 | cost | 166 | 0.70% |
 | target | 142 | 0.60% |
-| condition | 119 | 0.48% |
+| condition | 118 | 0.48% |
 | amount | 92 | 0.33% |
 | card filter | 19 | 0.05% |
 | spell filter | 11 | 0.09% |
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## line (2413)
+## line (2430)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -37,7 +37,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `suspend n—{m}` (Search for Tomorrow, Sol Talisman, Ancestral Vision)
 - 5 × `prowess` (Stormcatch Mentor, Queen Brahne, Monastery Swiftspear)
 
-## subject (1438)
+## subject (1429)
 
 - 28 × `~` (Yahenni, Undying Partisan, Marvin, Murderous Mimic, Paradise Druid)
 - 27 × `target creature you control` (Bridgeworks Battle, Tyvar's Stand, Sylvan Safekeeper)
@@ -48,14 +48,14 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 9 × `whenever a creature` (Revenge of Ravens, Repercussion, Search the Premises)
 - 8 × `cards in your hand` (Castle Locthwain, Alandra, Sky Dreamer, Jolrael, Mwonvuli Recluse)
 - 8 × `until end of turn, target creature` (Fake Your Own Death, Supernatural Stamina, Return to Action)
-- 8 × `another target creature you control` (Giver of Runes, Selfless Savior, Pippin, Guard of the Citadel)
 - 8 × `this creature` (Temur Sabertooth, Roil Elemental, Mind Flayer)
 - 7 × `whenever you` (Echoing Assault, Soaring Lightbringer, Shriekwood Devourer)
-- 7 × `you` (Absolute Virtue, Aegis of the Gods, Localized Destruction)
 - 7 × `when this creature` (Willbender, Market Gnome, Chromeshell Crab)
 - 6 × `this artifact enters or` (Ichor Wellspring, Prized Statue, Mycosynth Wellspring)
+- 6 × `as long as there` (Dragon's Rage Channeler, Quest for Renewal, The Swarmweaver)
+- 6 × `whenever this creature` (Screaming Nemesis, Pugnacious Hammerskull, Owlbear Cub)
 
-## effect (1341)
+## effect (1334)
 
 - 23 × `look at the top n cards of your library` (Experimental Augury, Lim-Dûl's Vault, Heroes' Podium)
 - 9 × `reveal the top n cards of your library` (Fact or Fiction, Genesis Wave, Genesis Hydra)
@@ -127,7 +127,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `creature with mana value n` (Stolen by the Fae, Entrancing Melody)
 - 1 × `noncreature artifact or noncreature enchantment` (Haywire Mite)
 
-## condition (119)
+## condition (118)
 
 - 5 × `this land entered this turn or if you control a basic land` (Dark Fortress, Gleaming Bastion, Hidden Lair)
 - 3 × `it was a creature` (Enduring Vitality, Enduring Curiosity, Harold and Bob, First Numens)
@@ -138,12 +138,12 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `it remains exiled` (Ramirez DePietro, Pillager, Kheru Spellsnatcher)
 - 2 × `your library has no cards in it` (Stillness in Motion, Doctor Doom, Unrivaled)
 - 2 × `you've committed a crime this turn` (Servant of the Stinger, Seize the Secrets)
-- 2 × `this card is in your graveyard` (Riftstone Portal, Glory)
 - 2 × `~ remains on the battlefield` (The Wondrous Wasp, Intet, the Dreamer)
 - 1 × `it's your first, second, or third turn of the game` (Starting Town)
 - 1 × `your devotion to red is less than n` (Purphoros, God of the Forge)
 - 1 × `it's the first combat phase of the turn` (Genji Glove)
 - 1 × `you control a legendary creature` (The Shire)
+- 1 × `no mana was spent to cast it` (Vexing Bauble)
 
 ## amount (92)
 

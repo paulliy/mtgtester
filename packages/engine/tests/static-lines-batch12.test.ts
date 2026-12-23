@@ -400,7 +400,7 @@ describe('echo (CR 702.30a)', () => {
           P1: { battlefield: ['Forest'], hand: ['Scenario Theft'] },
           P2: { battlefield: ['Scenario Echoer'] },
         },
-        script: [p1('/^Cast Scenario Theft/', ['Scenario Echoer']), p1("/^Don't pay/")],
+        script: [p1('/^Cast Scenario Theft/', ['Scenario Echoer'])],
         expect: [zone('graveyard', { has: ['Scenario Echoer'] }, 'P2')],
       }),
     ).toEqual([]);

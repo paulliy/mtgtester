@@ -1,1 +1,780 @@
-{"schemaVersion": 1, "cards": [{"card": {"oracleId": "ff321c13-03ae-4cb9-b371-1242290f8433", "scryfallId": "e15a3f1a-83af-4541-8d1c-bf7844f969c9", "name": "Aggressive Mining", "manaCost": "{3}{R}", "cmc": 4, "colors": ["R"], "colorIdentity": ["R"], "typeLine": "Enchantment", "supertypes": [], "types": ["Enchantment"], "subtypes": [], "oracleText": "You can't play lands.\nSacrifice a land: Draw two cards. Activate only once each turn.", "power": null, "toughness": null, "loyalty": null, "defense": null, "keywords": [], "layout": "normal", "commanderLegality": "legal", "isBasicLand": false}}, {"card": {"oracleId": "3d036f68-5f3a-4182-88f0-cdd685817dd0", "scryfallId": "09fb5876-5b47-4a05-be57-7ad3890c8953", "name": "Angelic Intervention", "manaCost": "{1}{W}", "cmc": 2, "colors": ["W"], "colorIdentity": ["W"], "typeLine": "Instant", "supertypes": [], "types": ["Instant"], "subtypes": [], "oracleText": "Target creature or planeswalker you control gains protection from colorless or from the color of your choice until end of turn. If it's a creature, put a +1/+1 counter on it. (It can't be blocked, targeted, dealt damage, enchanted, or equipped by anything with that quality.)", "power": null, "toughness": null, "loyalty": null, "defense": null, "keywords": [], "layout": "normal", "commanderLegality": "legal", "isBasicLand": false}}, {"card": {"oracleId": "ea393815-0202-4edc-aa1e-6885fe9b20ab", "scryfallId": "fdfbc07e-d726-4d42-9394-6aa0f5fc3a3a", "name": "Apostle's Blessing", "manaCost": "{1}{W/P}", "cmc": 2, "colors": ["W"], "colorIdentity": ["W"], "typeLine": "Instant", "supertypes": [], "types": ["Instant"], "subtypes": [], "oracleText": "({W/P} can be paid with either {W} or 2 life.)\nTarget artifact or creature you control gains protection from artifacts or from the color of your choice until end of turn.", "power": null, "toughness": null, "loyalty": null, "defense": null, "keywords": [], "layout": "normal", "commanderLegality": "legal", "isBasicLand": false}}, {"card": {"oracleId": "a75d5b54-5cc9-49c4-8e8c-3bef22d4c01c", "scryfallId": "4e8eb264-dadb-440c-af85-273e755f1db6", "name": "Ashes of the Abhorrent", "manaCost": "{1}{W}", "cmc": 2, "colors": ["W"], "colorIdentity": ["W"], "typeLine": "Enchantment", "supertypes": [], "types": ["Enchantment"], "subtypes": [], "oracleText": "Players can't cast spells from graveyards or activate abilities of cards in graveyards.\nWhenever a creature dies, you gain 1 life.", "power": null, "toughness": null, "loyalty": null, "defense": null, "keywords": [], "layout": "normal", "commanderLegality": "legal", "isBasicLand": false}}, {"card": {"oracleId": "9d73a51a-1c8e-40cd-8124-aeff406a0884", "scryfallId": "4c8ff6cd-e3ac-4024-aacb-86f7e1f43ba0", "name": "Brave the Elements", "manaCost": "{W}", "cmc": 1, "colors": ["W"], "colorIdentity": ["W"], "typeLine": "Instant", "supertypes": [], "types": ["Instant"], "subtypes": [], "oracleText": "Choose a color. White creatures you control gain protection from the chosen color until end of turn.", "power": null, "toughness": null, "loyalty": null, "defense": null, "keywords": [], "layout": "normal", "commanderLegality": "legal", "isBasicLand": false}}, {"card": {"oracleId": "9aace0d3-89e6-4254-b96f-ee3a878f2f91", "scryfallId": "d5f5399a-26c6-4ecd-9715-f6440f6958f1", "name": "Conqueror's Flail", "manaCost": "{2}", "cmc": 2, "colors": [], "colorIdentity": [], "typeLine": "Artifact — Equipment", "supertypes": [], "types": ["Artifact"], "subtypes": ["Equipment"], "oracleText": "Equipped creature gets +1/+1 for each color among permanents you control.\nAs long as this Equipment is attached to a creature, your opponents can't cast spells during your turn.\nEquip {2}", "power": null, "toughness": null, "loyalty": null, "defense": null, "keywords": ["Equip"], "layout": "normal", "commanderLegality": "legal", "isBasicLand": false}}, {"card": {"oracleId": "7194cf15-69fc-46f0-987a-2cea8b498f50", "scryfallId": "1774d0a8-1cd3-4582-ace0-1caff92af0e7", "name": "Curse of Death's Hold", "manaCost": "{3}{B}{B}", "cmc": 5, "colors": ["B"], "colorIdentity": ["B"], "typeLine": "Enchantment — Aura Curse", "supertypes": [], "types": ["Enchantment"], "subtypes": ["Aura", "Curse"], "oracleText": "Enchant player\nCreatures enchanted player controls get -1/-1.", "power": null, "toughness": null, "loyalty": null, "defense": null, "keywords": ["Enchant"], "layout": "normal", "commanderLegality": "legal", "isBasicLand": false}}, {"card": {"oracleId": "6659fae5-09d9-4095-8de3-643afd6ad3be", "scryfallId": "b737a959-e974-4b2a-8dca-a257da6084b0", "name": "Curse of Exhaustion", "manaCost": "{2}{W}{W}", "cmc": 4, "colors": ["W"], "colorIdentity": ["W"], "typeLine": "Enchantment — Aura Curse", "supertypes": [], "types": ["Enchantment"], "subtypes": ["Aura", "Curse"], "oracleText": "Enchant player\nEnchanted player can't cast more than one spell each turn.", "power": null, "toughness": null, "loyalty": null, "defense": null, "keywords": ["Enchant"], "layout": "normal", "commanderLegality": "legal", "isBasicLand": false}}, {"card": {"oracleId": "cc6f2b79-8fcd-4542-904b-943c7493b8ad", "scryfallId": "2983c017-1697-4d45-ac58-3f3ccbaaefff", "name": "Curse of the Nightly Hunt", "manaCost": "{2}{R}", "cmc": 3, "colors": ["R"], "colorIdentity": ["R"], "typeLine": "Enchantment — Aura Curse", "supertypes": [], "types": ["Enchantment"], "subtypes": ["Aura", "Curse"], "oracleText": "Enchant player\nCreatures enchanted player controls attack each combat if able.", "power": null, "toughness": null, "loyalty": null, "defense": null, "keywords": ["Enchant"], "layout": "normal", "commanderLegality": "legal", "isBasicLand": false}}, {"card": {"oracleId": "b9cd714b-2ad8-4fdb-a8aa-82b17730e071", "scryfallId": "c25df202-0dd4-448d-8cb3-11fd7df0d505", "name": "Deranged Hermit", "manaCost": "{3}{G}{G}", "cmc": 5, "colors": ["G"], "colorIdentity": ["G"], "typeLine": "Creature — Elf", "supertypes": [], "types": ["Creature"], "subtypes": ["Elf"], "oracleText": "Echo {3}{G}{G} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)\nWhen this creature enters, create four 1/1 green Squirrel creature tokens.\nSquirrel creatures get +1/+1.", "power": "1", "toughness": "1", "loyalty": null, "defense": null, "keywords": ["Echo"], "layout": "normal", "commanderLegality": "legal", "isBasicLand": false}}, {"card": {"oracleId": "70e4025f-41de-4b47-a590-3c922dc1e209", "scryfallId": "ffb190db-48fc-4c39-ae9f-5e304eabb4f4", "name": "Dosan the Falling Leaf", "manaCost": "{1}{G}{G}", "cmc": 3, "colors": ["G"], "colorIdentity": ["G"], "typeLine": "Legendary Creature — Human Monk", "supertypes": ["Legendary"], "types": ["Creature"], "subtypes": ["Human", "Monk"], "oracleText": "Players can cast spells only during their own turns.", "power": "2", "toughness": "2", "loyalty": null, "defense": null, "keywords": [], "layout": "normal", "commanderLegality": "legal", "isBasicLand": false}}, {"card": {"oracleId": "aadd10d0-6dd0-4bdc-8d93-ff08e29a5863", "scryfallId": "98b0a4a8-9319-451b-9b79-b0bca7a41e91", "name": "Drannith Magistrate", "manaCost": "{1}{W}", "cmc": 2, "colors": ["W"], "colorIdentity": ["W"], "typeLine": "Creature — Human Wizard", "supertypes": [], "types": ["Creature"], "subtypes": ["Human", "Wizard"], "oracleText": "Your opponents can't cast spells from anywhere other than their hands.", "power": "1", "toughness": "3", "loyalty": null, "defense": null, "keywords": [], "layout": "normal", "commanderLegality": "legal", "isBasicLand": false}}, {"card": {"oracleId": "c56ea5ce-c8de-46c2-a8dd-bdd41467a28c", "scryfallId": "5033a7b0-39b0-4c49-b332-7ea62d85455d", "name": "Enchanted Evening", "manaCost": "{3}{W/U}{W/U}", "cmc": 5, "colors": ["U", "W"], "colorIdentity": ["U", "W"], "typeLine": "Enchantment", "supertypes": [], "types": ["Enchantment"], "subtypes": [], "oracleText": "All permanents are enchantments in addition to their other types.", "power": null, "toughness": null, "loyalty": null, "defense": null, "keywords": [], "layout": "normal", "commanderLegality": "legal", "isBasicLand": false}}, {"card": {"oracleId": "ec3471ad-b65c-4e35-a7d1-68da9555a9ec", "scryfallId": "abc8e0f8-fdb9-4f24-a3e3-439f6cc3ebdc", "name": "Ethersworn Canonist", "manaCost": "{1}{W}", "cmc": 2, "colors": ["W"], "colorIdentity": ["W"], "typeLine": "Artifact Creature — Human Cleric", "supertypes": [], "types": ["Artifact", "Creature"], "subtypes": ["Human", "Cleric"], "oracleText": "Each player who has cast a nonartifact spell this turn can't cast additional nonartifact spells.", "power": "2", "toughness": "2", "loyalty": null, "defense": null, "keywords": [], "layout": "normal", "commanderLegality": "legal", "isBasicLand": false}}, {"card": {"oracleId": "93cc6425-a13b-4b32-bb8f-fdc9bfa0ef9b", "scryfallId": "e94e53f0-cfca-4b40-9867-94ea771463cd", "name": "Extruder", "manaCost": "{4}", "cmc": 4, "colors": [], "colorIdentity": [], "typeLine": "Artifact Creature — Juggernaut", "supertypes": [], "types": ["Artifact", "Creature"], "subtypes": ["Juggernaut"], "oracleText": "Echo {4} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)\nSacrifice an artifact: Put a +1/+1 counter on target creature.", "power": "4", "toughness": "3", "loyalty": null, "defense": null, "keywords": ["Echo"], "layout": "normal", "commanderLegality": "legal", "isBasicLand": false}}, {"card": {"oracleId": "70a6f08e-854d-4e2f-9d8c-c45ec3231157", "scryfallId": "145dcac4-2c53-4ae9-9ede-24dc07474b01", "name": "Faeburrow Elder", "manaCost": "{1}{G}{W}", "cmc": 3, "colors": ["G", "W"], "colorIdentity": ["G", "W"], "typeLine": "Creature — Treefolk Druid", "supertypes": [], "types": ["Creature"], "subtypes": ["Treefolk", "Druid"], "oracleText": "Vigilance\nThis creature gets +1/+1 for each color among permanents you control.\n{T}: For each color among permanents you control, add one mana of that color.", "power": "0", "toughness": "0", "loyalty": null, "defense": null, "keywords": ["Vigilance"], "layout": "normal", "commanderLegality": "legal", "isBasicLand": false}}, {"card": {"oracleId": "4ec85850-f274-4c0c-9a03-0488267caa14", "scryfallId": "4e117771-5a8b-4812-b487-32ba34b7f724", "name": "Giver of Runes", "manaCost": "{W}", "cmc": 1, "colors": ["W"], "colorIdentity": ["W"], "typeLine": "Creature — Kor Cleric", "supertypes": [], "types": ["Creature"], "subtypes": ["Kor", "Cleric"], "oracleText": "{T}: Another target creature you control gains protection from colorless or from the color of your choice until end of turn.", "power": "1", "toughness": "2", "loyalty": null, "defense": null, "keywords": [], "layout": "normal", "commanderLegality": "legal", "isBasicLand": false}}, {"card": {"oracleId": "3853ef6a-6771-4708-8ed5-d667f646de5a", "scryfallId": "6b01ebcf-8451-486e-84f6-8e6e1bb9d6e3", "name": "Glory", "manaCost": "{3}{W}{W}", "cmc": 5, "colors": ["W"], "colorIdentity": ["W"], "typeLine": "Creature — Incarnation", "supertypes": [], "types": ["Creature"], "subtypes": ["Incarnation"], "oracleText": "Flying\n{2}{W}: Choose a color. Creatures you control gain protection from the chosen color until end of turn. Activate only if this card is in your graveyard.", "power": "3", "toughness": "3", "loyalty": null, "defense": null, "keywords": ["Flying"], "layout": "normal", "commanderLegality": "legal", "isBasicLand": false}}, {"card": {"oracleId": "8c31fec9-e4b3-4761-990e-7be38eb05604", "scryfallId": "b26d50dd-54a1-43ce-9884-3999f698d97b", "name": "Karmic Guide", "manaCost": "{3}{W}{W}", "cmc": 5, "colors": ["W"], "colorIdentity": ["W"], "typeLine": "Creature — Angel Spirit", "supertypes": [], "types": ["Creature"], "subtypes": ["Angel", "Spirit"], "oracleText": "Flying, protection from black\nEcho {3}{W}{W} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)\nWhen this creature enters, return target creature card from your graveyard to the battlefield.", "power": "2", "toughness": "2", "loyalty": null, "defense": null, "keywords": ["Echo", "Flying", "Protection"], "layout": "normal", "commanderLegality": "legal", "isBasicLand": false}}, {"card": {"oracleId": "7c9c3060-ca9d-4868-84c6-2a95b0fa8885", "scryfallId": "00beba34-54cc-4a30-8424-71a1215647a6", "name": "Mirror Gallery", "manaCost": "{5}", "cmc": 5, "colors": [], "colorIdentity": [], "typeLine": "Artifact", "supertypes": [], "types": ["Artifact"], "subtypes": [], "oracleText": "The \"legend rule\" doesn't apply.", "power": null, "toughness": null, "loyalty": null, "defense": null, "keywords": [], "layout": "normal", "commanderLegality": "legal", "isBasicLand": false}}, {"card": {"oracleId": "25afddd2-6e48-4742-b34e-e3b5def7c0fd", "scryfallId": "08b7a4d8-1183-430e-8ea4-016844f33200", "name": "Pippin, Guard of the Citadel", "manaCost": "{W}{U}", "cmc": 2, "colors": ["U", "W"], "colorIdentity": ["U", "W"], "typeLine": "Legendary Creature — Halfling Soldier", "supertypes": ["Legendary"], "types": ["Creature"], "subtypes": ["Halfling", "Soldier"], "oracleText": "Vigilance, ward {1}\n{T}: Another target creature you control gains protection from the card type of your choice until end of turn. (It can't be blocked, targeted, dealt damage, enchanted, or equipped by anything of that type.)", "power": "2", "toughness": "2", "loyalty": null, "defense": null, "keywords": ["Vigilance", "Ward"], "layout": "normal", "commanderLegality": "legal", "isBasicLand": false}}, {"card": {"oracleId": "1463795b-ec0c-44d6-ae1a-55f78d9843ec", "scryfallId": "f44e5128-e146-4e46-b313-a40d82719d1d", "name": "Spirit of the Labyrinth", "manaCost": "{1}{W}", "cmc": 2, "colors": ["W"], "colorIdentity": ["W"], "typeLine": "Enchantment Creature — Spirit", "supertypes": [], "types": ["Enchantment", "Creature"], "subtypes": ["Spirit"], "oracleText": "Each player can't draw more than one card each turn.", "power": "3", "toughness": "1", "loyalty": null, "defense": null, "keywords": [], "layout": "normal", "commanderLegality": "legal", "isBasicLand": false}}, {"card": {"oracleId": "ac08fae8-208c-4602-8d39-9bfd29b53a5e", "scryfallId": "ee0481db-15ae-46b4-89a3-01c95a9626c7", "name": "Tower of the Magistrate", "manaCost": null, "cmc": 0, "colors": [], "colorIdentity": [], "typeLine": "Land", "supertypes": [], "types": ["Land"], "subtypes": [], "oracleText": "{T}: Add {C}.\n{1}, {T}: Target creature gains protection from artifacts until end of turn.", "power": null, "toughness": null, "loyalty": null, "defense": null, "keywords": [], "layout": "normal", "commanderLegality": "legal", "isBasicLand": false}}]}
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-23",
+  "cards": [
+    {
+      "sha256": "97685b9e71adbdc76e1c018779314f7c360d5cfc47d4a31bb19835ecb83472c2",
+      "card": {
+        "oracleId": "ff321c13-03ae-4cb9-b371-1242290f8433",
+        "scryfallId": "e15a3f1a-83af-4541-8d1c-bf7844f969c9",
+        "name": "Aggressive Mining",
+        "manaCost": "{3}{R}",
+        "cmc": 4,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "You can't play lands.\nSacrifice a land: Draw two cards. Activate only once each turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ac4af46608cfba42d343f27cc0586fbb9e3e3669ae9a9862f3c38503b20f28fc",
+      "card": {
+        "oracleId": "3d036f68-5f3a-4182-88f0-cdd685817dd0",
+        "scryfallId": "09fb5876-5b47-4a05-be57-7ad3890c8953",
+        "name": "Angelic Intervention",
+        "manaCost": "{1}{W}",
+        "cmc": 2,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Target creature or planeswalker you control gains protection from colorless or from the color of your choice until end of turn. If it's a creature, put a +1/+1 counter on it. (It can't be blocked, targeted, dealt damage, enchanted, or equipped by anything with that quality.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f55c0e2eab8b22ced8adbb6f4cc735b6af718d35ef666b9097ffe396d0a8e1d5",
+      "card": {
+        "oracleId": "ea393815-0202-4edc-aa1e-6885fe9b20ab",
+        "scryfallId": "fdfbc07e-d726-4d42-9394-6aa0f5fc3a3a",
+        "name": "Apostle's Blessing",
+        "manaCost": "{1}{W/P}",
+        "cmc": 2,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "({W/P} can be paid with either {W} or 2 life.)\nTarget artifact or creature you control gains protection from artifacts or from the color of your choice until end of turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "0f07f60f351f5cc8487cf7204f37a7f37f8e1bfb71282e37e67f9bf5856f453a",
+      "card": {
+        "oracleId": "a75d5b54-5cc9-49c4-8e8c-3bef22d4c01c",
+        "scryfallId": "4e8eb264-dadb-440c-af85-273e755f1db6",
+        "name": "Ashes of the Abhorrent",
+        "manaCost": "{1}{W}",
+        "cmc": 2,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Players can't cast spells from graveyards or activate abilities of cards in graveyards.\nWhenever a creature dies, you gain 1 life.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e0f67d872531895acedf53fc638c21a56a4844f97c97b663c172e5a54bac196d",
+      "card": {
+        "oracleId": "9d73a51a-1c8e-40cd-8124-aeff406a0884",
+        "scryfallId": "4c8ff6cd-e3ac-4024-aacb-86f7e1f43ba0",
+        "name": "Brave the Elements",
+        "manaCost": "{W}",
+        "cmc": 1,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Choose a color. White creatures you control gain protection from the chosen color until end of turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b10f2b106e34190e3c87c5d887349c63bc46cd8662ff718bbfc26df19755570e",
+      "card": {
+        "oracleId": "9aace0d3-89e6-4254-b96f-ee3a878f2f91",
+        "scryfallId": "d5f5399a-26c6-4ecd-9715-f6440f6958f1",
+        "name": "Conqueror's Flail",
+        "manaCost": "{2}",
+        "cmc": 2,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact — Equipment",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Equipment"
+        ],
+        "oracleText": "Equipped creature gets +1/+1 for each color among permanents you control.\nAs long as this Equipment is attached to a creature, your opponents can't cast spells during your turn.\nEquip {2}",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Equip"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "4bca5a5803d156d84fdb687150ac142bc20153744451a40fdcaa8146f1a7187a",
+      "card": {
+        "oracleId": "7194cf15-69fc-46f0-987a-2cea8b498f50",
+        "scryfallId": "1774d0a8-1cd3-4582-ace0-1caff92af0e7",
+        "name": "Curse of Death's Hold",
+        "manaCost": "{3}{B}{B}",
+        "cmc": 5,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Enchantment — Aura Curse",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura",
+          "Curse"
+        ],
+        "oracleText": "Enchant player\nCreatures enchanted player controls get -1/-1.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "4c13a7242c4bffd990fb8ffc8e8d18df18f1c49e43a1c5c595dacfe6ceba232d",
+      "card": {
+        "oracleId": "6659fae5-09d9-4095-8de3-643afd6ad3be",
+        "scryfallId": "b737a959-e974-4b2a-8dca-a257da6084b0",
+        "name": "Curse of Exhaustion",
+        "manaCost": "{2}{W}{W}",
+        "cmc": 4,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Enchantment — Aura Curse",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura",
+          "Curse"
+        ],
+        "oracleText": "Enchant player\nEnchanted player can't cast more than one spell each turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "1ff6815523eeb579058a080677cc2b0cc3bd52ba73c80325a4c26d7133e53b8f",
+      "card": {
+        "oracleId": "cc6f2b79-8fcd-4542-904b-943c7493b8ad",
+        "scryfallId": "2983c017-1697-4d45-ac58-3f3ccbaaefff",
+        "name": "Curse of the Nightly Hunt",
+        "manaCost": "{2}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Enchantment — Aura Curse",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura",
+          "Curse"
+        ],
+        "oracleText": "Enchant player\nCreatures enchanted player controls attack each combat if able.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "6b47b92c290cee3e3cef819dc9215f550f95e8785283583d235dd4e844661264",
+      "card": {
+        "oracleId": "b9cd714b-2ad8-4fdb-a8aa-82b17730e071",
+        "scryfallId": "c25df202-0dd4-448d-8cb3-11fd7df0d505",
+        "name": "Deranged Hermit",
+        "manaCost": "{3}{G}{G}",
+        "cmc": 5,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Elf",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elf"
+        ],
+        "oracleText": "Echo {3}{G}{G} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)\nWhen this creature enters, create four 1/1 green Squirrel creature tokens.\nSquirrel creatures get +1/+1.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Echo"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ab6aac783af82fd8c57588f0d05ff26fa35a937d877769cf756f365df3173f5d",
+      "card": {
+        "oracleId": "70e4025f-41de-4b47-a590-3c922dc1e209",
+        "scryfallId": "ffb190db-48fc-4c39-ae9f-5e304eabb4f4",
+        "name": "Dosan the Falling Leaf",
+        "manaCost": "{1}{G}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Legendary Creature — Human Monk",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Monk"
+        ],
+        "oracleText": "Players can cast spells only during their own turns.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e057d46eb51b1c3cc8393c1c177fc0d4aefc562f44468e4fbcdc4b406f5a10eb",
+      "card": {
+        "oracleId": "aadd10d0-6dd0-4bdc-8d93-ff08e29a5863",
+        "scryfallId": "98b0a4a8-9319-451b-9b79-b0bca7a41e91",
+        "name": "Drannith Magistrate",
+        "manaCost": "{1}{W}",
+        "cmc": 2,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Human Wizard",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Wizard"
+        ],
+        "oracleText": "Your opponents can't cast spells from anywhere other than their hands.",
+        "power": "1",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "06e02d735f1c918b7bc57aa768cecc7c04be1f4e5b3f6f3afc8b1023a9be314b",
+      "card": {
+        "oracleId": "c56ea5ce-c8de-46c2-a8dd-bdd41467a28c",
+        "scryfallId": "5033a7b0-39b0-4c49-b332-7ea62d85455d",
+        "name": "Enchanted Evening",
+        "manaCost": "{3}{W/U}{W/U}",
+        "cmc": 5,
+        "colors": [
+          "U",
+          "W"
+        ],
+        "colorIdentity": [
+          "U",
+          "W"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "All permanents are enchantments in addition to their other types.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "4ed5cb59206ef162df5d5772a017d2f03d8d057451f5468b4e35849ecb59e8f4",
+      "card": {
+        "oracleId": "ec3471ad-b65c-4e35-a7d1-68da9555a9ec",
+        "scryfallId": "abc8e0f8-fdb9-4f24-a3e3-439f6cc3ebdc",
+        "name": "Ethersworn Canonist",
+        "manaCost": "{1}{W}",
+        "cmc": 2,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Artifact Creature — Human Cleric",
+        "supertypes": [],
+        "types": [
+          "Artifact",
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Cleric"
+        ],
+        "oracleText": "Each player who has cast a nonartifact spell this turn can't cast additional nonartifact spells.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "89a343bad9f632804c5ebd946b29f67fb3d5019283a87c4debd53e96369a3753",
+      "card": {
+        "oracleId": "93cc6425-a13b-4b32-bb8f-fdc9bfa0ef9b",
+        "scryfallId": "e94e53f0-cfca-4b40-9867-94ea771463cd",
+        "name": "Extruder",
+        "manaCost": "{4}",
+        "cmc": 4,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact Creature — Juggernaut",
+        "supertypes": [],
+        "types": [
+          "Artifact",
+          "Creature"
+        ],
+        "subtypes": [
+          "Juggernaut"
+        ],
+        "oracleText": "Echo {4} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)\nSacrifice an artifact: Put a +1/+1 counter on target creature.",
+        "power": "4",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Echo"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "1cffbb91cbe9335f998928b39dda36244f0a494df65a88cacd28ecd404a27e54",
+      "card": {
+        "oracleId": "70a6f08e-854d-4e2f-9d8c-c45ec3231157",
+        "scryfallId": "145dcac4-2c53-4ae9-9ede-24dc07474b01",
+        "name": "Faeburrow Elder",
+        "manaCost": "{1}{G}{W}",
+        "cmc": 3,
+        "colors": [
+          "G",
+          "W"
+        ],
+        "colorIdentity": [
+          "G",
+          "W"
+        ],
+        "typeLine": "Creature — Treefolk Druid",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Treefolk",
+          "Druid"
+        ],
+        "oracleText": "Vigilance\nThis creature gets +1/+1 for each color among permanents you control.\n{T}: For each color among permanents you control, add one mana of that color.",
+        "power": "0",
+        "toughness": "0",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Vigilance"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "81b350de5df22b008a93dc5fe6ef76d10815429ec0b2dbd698f9458613fb5831",
+      "card": {
+        "oracleId": "4ec85850-f274-4c0c-9a03-0488267caa14",
+        "scryfallId": "4e117771-5a8b-4812-b487-32ba34b7f724",
+        "name": "Giver of Runes",
+        "manaCost": "{W}",
+        "cmc": 1,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Kor Cleric",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Kor",
+          "Cleric"
+        ],
+        "oracleText": "{T}: Another target creature you control gains protection from colorless or from the color of your choice until end of turn.",
+        "power": "1",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "27ec9eec94905064b717e390a2d16a8e3758af0f6f7473bd0114fc89907031e5",
+      "card": {
+        "oracleId": "3853ef6a-6771-4708-8ed5-d667f646de5a",
+        "scryfallId": "6b01ebcf-8451-486e-84f6-8e6e1bb9d6e3",
+        "name": "Glory",
+        "manaCost": "{3}{W}{W}",
+        "cmc": 5,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Incarnation",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Incarnation"
+        ],
+        "oracleText": "Flying\n{2}{W}: Choose a color. Creatures you control gain protection from the chosen color until end of turn. Activate only if this card is in your graveyard.",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b6d165e2c68318ee26eac34d525314d3fb1010374d6b0a4d0e6eeede782870b8",
+      "card": {
+        "oracleId": "8c31fec9-e4b3-4761-990e-7be38eb05604",
+        "scryfallId": "b26d50dd-54a1-43ce-9884-3999f698d97b",
+        "name": "Karmic Guide",
+        "manaCost": "{3}{W}{W}",
+        "cmc": 5,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Angel Spirit",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Angel",
+          "Spirit"
+        ],
+        "oracleText": "Flying, protection from black\nEcho {3}{W}{W} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)\nWhen this creature enters, return target creature card from your graveyard to the battlefield.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Echo",
+          "Flying",
+          "Protection"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "6d801581de8e51191e589c89e17275e4af6a00e7588d7b55e0a381164e554170",
+      "card": {
+        "oracleId": "7c9c3060-ca9d-4868-84c6-2a95b0fa8885",
+        "scryfallId": "00beba34-54cc-4a30-8424-71a1215647a6",
+        "name": "Mirror Gallery",
+        "manaCost": "{5}",
+        "cmc": 5,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "The \"legend rule\" doesn't apply.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "dc59557bfff6686443d301fc76c439def2750bcb55df3660162f4d46f25fbbd1",
+      "card": {
+        "oracleId": "25afddd2-6e48-4742-b34e-e3b5def7c0fd",
+        "scryfallId": "08b7a4d8-1183-430e-8ea4-016844f33200",
+        "name": "Pippin, Guard of the Citadel",
+        "manaCost": "{W}{U}",
+        "cmc": 2,
+        "colors": [
+          "U",
+          "W"
+        ],
+        "colorIdentity": [
+          "U",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Halfling Soldier",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Halfling",
+          "Soldier"
+        ],
+        "oracleText": "Vigilance, ward {1}\n{T}: Another target creature you control gains protection from the card type of your choice until end of turn. (It can't be blocked, targeted, dealt damage, enchanted, or equipped by anything of that type.)",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Vigilance",
+          "Ward"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "7ab61bf040456f6925dcccec7a0de478a95f6145008a0781e3efec6313f25725",
+      "card": {
+        "oracleId": "1463795b-ec0c-44d6-ae1a-55f78d9843ec",
+        "scryfallId": "f44e5128-e146-4e46-b313-a40d82719d1d",
+        "name": "Spirit of the Labyrinth",
+        "manaCost": "{1}{W}",
+        "cmc": 2,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Enchantment Creature — Spirit",
+        "supertypes": [],
+        "types": [
+          "Enchantment",
+          "Creature"
+        ],
+        "subtypes": [
+          "Spirit"
+        ],
+        "oracleText": "Each player can't draw more than one card each turn.",
+        "power": "3",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "a3963268efbd6198bc23f9938a808eb43428796035043434a7f740bc508b1ee5",
+      "card": {
+        "oracleId": "ac08fae8-208c-4602-8d39-9bfd29b53a5e",
+        "scryfallId": "ee0481db-15ae-46b4-89a3-01c95a9626c7",
+        "name": "Tower of the Magistrate",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: Add {C}.\n{1}, {T}: Target creature gains protection from artifacts until end of turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

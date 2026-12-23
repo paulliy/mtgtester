@@ -42,7 +42,9 @@ type Helpers = {
  * paying {X} as a trigger resolves, "if you do" / "when you do" riders on an optional action, mana
  * multipliers, storage lands, uncounterable spells, phasing out by an ability, ward costs, draw
  * replacements, attacker limits, life totals exchanged with toughness, alternative costs from
- * another permanent, token replacements, types in every zone, Junk tokens, and historic cards.
+ * another permanent, token replacements, types in every zone, Junk tokens, historic cards, limits
+ * on casting, drawing and playing lands, echo, protection from a chosen quality, and Curses on a
+ * player's permanents.
  */
 export function coverageFlows(h: Helpers): Record<string, Flow> {
   const { passUntil, passStackUntil } = h;
@@ -682,6 +684,29 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
     await chosen.click();
     const confirm = confirmButton(page);
     if (await visibleSoon(confirm)) await confirm.click();
+  }
+
+  /** Cast the P1 graveyard card `name` (flashback). */
+  async function castFromGraveyard(page: Page, name: string): Promise<void> {
+    const card = graveyardThumb(page, name);
+    await passUntil(page, card.and(actionable(page)));
+    await card.click();
+    if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+  }
+  /** Pass until a protection effect asks for its quality, and choose it. */
+  async function protectFrom(page: Page, quality: string): Promise<void> {
+    const choice = page.getByRole('button', { name: `Protection from ${quality}`, exact: true });
+    await passStackUntil(page, choice);
+    await choice.click();
+  }
+  /** How many copies of `name` `seat` controls, counting a stacked tile's badge. */
+  async function copies(page: Page, seat: string, name: string): Promise<number> {
+    let total = 0;
+    for (const tile of await permanent(page, seat, name).all()) {
+      const badge = tile.locator('.stack-count-badge');
+      total += (await badge.count()) > 0 ? Number((await badge.innerText()).replace(/\D/g, '')) : 1;
+    }
+    return total;
   }
 
   async function settled(page: Page): Promise<void> {
@@ -6676,6 +6701,227 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await castOnly(page, 'Scenario Chief');
       await passStackUntil(page, permanent(page, 'P1', 'Scenario Chief'));
       await expect(tapBadge(page, 'P1', 'Cori Mountain Monastery')).toHaveCount(1);
+    },
+    'drannith-magistrate-spares-its-controller': async (page) => {
+      await castOnly(page, 'Drannith Magistrate');
+      await passStackUntil(page, permanent(page, 'P1', 'Drannith Magistrate'));
+      await castFromGraveyard(page, 'Scenario Echoes');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '45' }));
+      await expect(inZone(page, 'P1', 'Exile', 'Scenario Echoes')).toHaveCount(1);
+    },
+    'drannith-magistrate-opponents-use-their-hand': async (page) => {
+      await passUntil(page, life(page, 'P2').filter({ hasText: '45' }));
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Echoes')).toHaveCount(1);
+    },
+    'ashes-of-the-abhorrent-locks-graveyards': async (page) => {
+      const echoes = graveyardThumb(page, 'Scenario Echoes');
+      await passUntil(page, echoes.and(actionable(page)));
+      await castOnly(page, 'Ashes of the Abhorrent');
+      await passStackUntil(page, permanent(page, 'P1', 'Ashes of the Abhorrent'));
+      await passUntil(page, hand(page, 'Scenario Pact').and(actionable(page)));
+      await expect(echoes.and(actionable(page))).toHaveCount(0);
+      await expect(graveyardThumb(page, 'Scenario Relic').and(actionable(page))).toHaveCount(0);
+      await castOnly(page, 'Scenario Pact');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '45' }));
+    },
+    'ashes-of-the-abhorrent-counts-deaths': async (page) => {
+      await castTargeting(page, 'Scenario Zap', ['P2', 'Scenario Bear']);
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '41' }));
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
+    },
+    'dosan-the-falling-leaf-own-turn': async (page) => {
+      await castOnly(page, 'Dosan the Falling Leaf');
+      await passStackUntil(page, permanent(page, 'P1', 'Dosan the Falling Leaf'));
+      await castOnly(page, 'Scenario Salve');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '43' }));
+    },
+    'dosan-the-falling-leaf-other-turns': async (page) => {
+      await passUntil(page, life(page, 'P2').filter({ hasText: '43' }));
+      await expect(hand(page, 'Scenario Salve')).toHaveCount(1);
+      await expect(life(page, 'P1')).toHaveText('40');
+    },
+    'conquerors-flail-counts-colors': async (page) => {
+      await castOnly(page, "Conqueror's Flail");
+      await passStackUntil(page, permanent(page, 'P1', "Conqueror's Flail"));
+      await equipTo(page, "Conqueror's Flail", 'Scenario Bear');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Bear', '4/4'));
+      await expect(powerToughness(page, 'P1', 'Scenario Knight', '2/2')).toHaveCount(1);
+    },
+    'conquerors-flail-lying-idle': async (page) => {
+      await passUntil(page, life(page, 'P2').filter({ hasText: '43' }));
+      await expect(permanent(page, 'P1', "Conqueror's Flail")).toHaveCount(1);
+    },
+    'ethersworn-canonist-artifacts-are-free': async (page) => {
+      for (const name of ['Ethersworn Canonist', 'Scenario Bear', 'Scenario Construct']) {
+        await castOnly(page, name);
+        await passStackUntil(page, permanent(page, 'P1', name));
+      }
+    },
+    'ethersworn-canonist-second-spell-waits': async (page) => {
+      await passUntil(page, hand(page, 'Scenario Cub').and(actionable(page)));
+      await castOnly(page, 'Scenario Bear');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Bear'));
+      await expect(hand(page, 'Scenario Cub')).toHaveCount(1);
+      await expect(hand(page, 'Scenario Cub').and(actionable(page))).toHaveCount(0);
+      expect(await tappedCopies(page, 'P1', 'Forest')).toBe(1);
+    },
+    'spirit-of-the-labyrinth-one-card': async (page) => {
+      await castOnly(page, 'Spirit of the Labyrinth');
+      await passStackUntil(page, permanent(page, 'P1', 'Spirit of the Labyrinth'));
+      await castOnly(page, 'Scenario Study');
+      await passStackUntil(page, hand(page, 'Swamp'));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Study')).toHaveCount(1);
+      await expect(hand(page, 'Mountain')).toHaveCount(0);
+      await expect(hand(page, 'Forest')).toHaveCount(0);
+    },
+    'spirit-of-the-labyrinth-opponents-too': async (page) => {
+      await passUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Study'));
+      await expect(logLines(page, /P2 draws/)).toHaveCount(1);
+    },
+    'aggressive-mining-trades-a-land': async (page) => {
+      await passUntil(page, hand(page, 'Forest').and(actionable(page)));
+      await castOnly(page, 'Aggressive Mining');
+      await passStackUntil(page, permanent(page, 'P1', 'Aggressive Mining'));
+      await activateOnly(page, 'Aggressive Mining');
+      await cardChoice(page, 'Plains', 'Sacrifice').click();
+      await passStackUntil(page, hand(page, 'Scenario Bear'));
+      await expect(hand(page, 'Swamp')).toHaveCount(1);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Plains')).toHaveCount(1);
+      await expect(hand(page, 'Forest').and(actionable(page))).toHaveCount(0);
+    },
+    'aggressive-mining-binds-only-you': async (page) => {
+      await passUntil(page, permanent(page, 'P2', 'Forest'));
+    },
+    'mirror-gallery-keeps-both': async (page) => {
+      await castOnly(page, 'Mirror Gallery');
+      await passStackUntil(page, permanent(page, 'P1', 'Mirror Gallery'));
+      await castOnly(page, 'Scenario King');
+      await passStackUntil(page, logLine(page, /Scenario King resolves/));
+      expect(await copies(page, 'P1', 'Scenario King')).toBe(2);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario King')).toHaveCount(0);
+    },
+    'mirror-gallery-serves-opponents': async (page) => {
+      await passUntil(page, logLine(page, /Scenario King resolves/));
+      expect(await copies(page, 'P2', 'Scenario King')).toBe(2);
+    },
+    'curse-of-exhaustion-spares-its-controller': async (page) => {
+      await castAtSeat(page, 'Curse of Exhaustion', 'P2');
+      await passStackUntil(page, logLine(page, /Curse of Exhaustion resolves/));
+      await castOnly(page, 'Scenario Pact');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '45' }));
+    },
+    'curse-of-exhaustion-one-spell': async (page) => {
+      await passUntil(page, permanent(page, 'P2', 'Scenario Bear'));
+      await settled(page);
+      await expect(permanent(page, 'P2', 'Scenario Cub')).toHaveCount(0);
+    },
+    'curse-of-deaths-hold-shrinks-their-creatures': async (page) => {
+      await castAtSeat(page, "Curse of Death's Hold", 'P2');
+      await passStackUntil(page, powerToughness(page, 'P2', 'Scenario Bear', '1/1'));
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Cub')).toHaveCount(1);
+      await expect(powerToughness(page, 'P1', 'Scenario Bear', '2/2')).toHaveCount(1);
+    },
+    'curse-of-deaths-hold-other-opponents': async (page) => {
+      await castOnly(page, 'Scenario Cub');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Cub'));
+      await expect(powerToughness(page, 'P2', 'Scenario Bear', '2/2')).toHaveCount(1);
+      await expect(powerToughness(page, 'P3', 'Scenario Bear', '1/1')).toHaveCount(1);
+    },
+    'karmic-guide-echo-paid': async (page) => {
+      await castOnly(page, 'Karmic Guide');
+      await passUntil(page, permanent(page, 'P1', 'Scenario Bear'));
+      const pay = page.getByRole('button', { name: /^Pay \{3\}\{W\}\{W\}/ }).first();
+      await passUntil(page, pay);
+      await pay.click();
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Karmic Guide')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Scenario Bear')).toHaveCount(1);
+    },
+    'karmic-guide-echo-declined': async (page) => {
+      await castOnly(page, 'Karmic Guide');
+      const decline = page.getByRole('button', { name: /^Don't pay/ }).first();
+      await passUntil(page, decline);
+      await decline.click();
+      await passUntil(page, inZone(page, 'P1', 'Graveyard', 'Karmic Guide'));
+      await expect(permanent(page, 'P1', 'Scenario Bear')).toHaveCount(1);
+    },
+    'giver-of-runes-protects-from-colorless': async (page) => {
+      await activateAtPermanent(page, 'Giver of Runes', /protection/, ['P1', 'Scenario Bear']);
+      await protectFrom(page, 'colorless');
+      await castOnly(page, 'Scenario Tremor');
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Giver of Runes'));
+      await expect(permanent(page, 'P1', 'Scenario Bear')).toHaveCount(1);
+    },
+    'giver-of-runes-one-quality': async (page) => {
+      await activateAtPermanent(page, 'Giver of Runes', /protection/, ['P1', 'Scenario Bear']);
+      await protectFrom(page, 'colorless');
+      await castOnly(page, 'Scenario Quake');
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Bear'));
+    },
+    'pippin-guard-of-the-citadel-names-sorceries': async (page) => {
+      const pippin = 'Pippin, Guard of the Citadel';
+      await activateAtPermanent(page, pippin, /protection/, ['P1', 'Scenario Bear']);
+      await protectFrom(page, 'sorceries');
+      await castOnly(page, 'Scenario Quake');
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', pippin));
+      await expect(permanent(page, 'P1', 'Scenario Bear')).toHaveCount(1);
+    },
+    'pippin-guard-of-the-citadel-wrong-type': async (page) => {
+      const pippin = 'Pippin, Guard of the Citadel';
+      await activateAtPermanent(page, pippin, /protection/, ['P1', 'Scenario Bear']);
+      await protectFrom(page, 'instants');
+      await castOnly(page, 'Scenario Quake');
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Bear'));
+    },
+    'pippin-guard-of-the-citadel-arrives': async (page) => {
+      const pippin = 'Pippin, Guard of the Citadel';
+      await castOnly(page, pippin);
+      await passStackUntil(page, permanent(page, 'P1', pippin));
+      await expect(keyword(page, 'P1', pippin, 'vigilance')).toHaveCount(1);
+    },
+    'brave-the-elements-white-creatures-only': async (page) => {
+      await castOnly(page, 'Brave the Elements');
+      await protectFrom(page, 'R');
+      await playLand(page, 'Mountain');
+      await castOnly(page, 'Scenario Quake');
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Bear'));
+      await expect(permanent(page, 'P1', 'Scenario Knight')).toHaveCount(1);
+    },
+    'brave-the-elements-wrong-color': async (page) => {
+      await castOnly(page, 'Brave the Elements');
+      await protectFrom(page, 'U');
+      await playLand(page, 'Mountain');
+      await castOnly(page, 'Scenario Quake');
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Knight'));
+    },
+    'glory-protects-from-the-graveyard': async (page) => {
+      const glory = graveyardThumb(page, 'Glory');
+      await passUntil(page, glory.and(actionable(page)));
+      await glory.click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await protectFrom(page, 'R');
+      await castOnly(page, 'Scenario Quake');
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Bear'));
+      await expect(permanent(page, 'P1', 'Scenario Bear')).toHaveCount(1);
+    },
+    'glory-on-the-battlefield': async (page) => {
+      await castOnly(page, 'Glory');
+      await passStackUntil(page, keyword(page, 'P1', 'Glory', 'flying'));
+      await expect(permanent(page, 'P1', 'Glory').and(actionable(page))).toHaveCount(0);
+    },
+    'enchanted-evening-enchants-everything': async (page) => {
+      await castOnly(page, 'Enchanted Evening');
+      await passStackUntil(page, permanent(page, 'P1', 'Enchanted Evening'));
+      await castOnly(page, 'Scenario Purge');
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Bear'));
+      await expect(permanent(page, 'P1', 'Plains')).toHaveCount(0);
+      await expect(permanent(page, 'P1', 'Enchanted Evening')).toHaveCount(0);
+    },
+    'enchanted-evening-absent': async (page) => {
+      await castOnly(page, 'Scenario Purge');
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Purge'));
+      await expect(permanent(page, 'P2', 'Scenario Bear')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Plains')).toHaveCount(1);
     },
   };
 }
