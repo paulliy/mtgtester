@@ -10,6 +10,7 @@ import { computeCharacteristics } from '../src/effects/continuous';
 import { lastReadScope, withReadScope } from '../src/effects/layer-cache';
 import { copyData } from '../src/state/copy-data';
 import { createGame } from '../src/state/game';
+import { queueTriggersForEvent } from '../src/state/objects';
 import type { GameContext } from '../src/state/types';
 import { engineWork, engineWorkSince } from '../src/work-counters';
 import { copies, forest, gameConfig, oracle, spawn } from './fixtures';
@@ -133,5 +134,26 @@ describe('layer read scopes', () => {
     expect(walks).toBeGreaterThan(0);
     // One re-check in 64 reads walked the board about 30 times here before each was capped.
     expect(walks).toBeLessThan(12);
+  });
+
+  it('layer-read-scope-enters-with-counters — noting who put them waits for the scope to close', () => {
+    const ctx = game();
+    ctx.strictInvariants = true;
+    // A static that depends on whose turn it is, so the digest covers the turn's history too.
+    const captain = oracle({
+      name: 'Scope Captain',
+      typeLine: 'Creature — Human',
+      manaCost: '{1}{W}',
+      power: '1',
+      toughness: '1',
+      oracleText: "As long as it's your turn, Scope Captain has first strike.",
+    });
+    expect(computeCharacteristics(ctx, spawn(ctx, 'P1', captain)).keywords).toContain(
+      'first strike',
+    );
+    const perm = spawn(ctx, 'P1', bear());
+    perm.counters['+1/+1'] = 1;
+    queueTriggersForEvent(ctx, 'enters', [{ permanent: perm }]);
+    expect(ctx.state.putCounterOnCreatureThisTurn).toEqual(['P1']);
   });
 });
