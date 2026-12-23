@@ -598,6 +598,9 @@ export function searchPayment(
     ((amount.kind === 'countersOnSelf' && countersStay) ||
       (nothingLeaves &&
         ((amount.kind === 'countPermanents' && stableSelector(amount.selector)) ||
+          // "Your devotion to that color" (Nyx Lotus) reads the printed mana costs of the
+          // permanents the payer controls (CR 700.5), which only one leaving can change.
+          amount.kind === 'devotionTo' ||
           (amount.kind === 'powerOfSource' && countersStay))));
   // "Add {G}{G} instead if you control ..." the same way: its condition is fixed with the count.
   const fixedCondition = (condition: Condition): boolean =>
@@ -616,7 +619,7 @@ export function searchPayment(
   // (`selectorOnlyFallsAsPermanentsLeave`: not `powerAtMost`, not a negation), and no permanent may
   // be controlled only while another is on the battlefield, since that control ends with it.
   // So a condition false now stays false.
-  const departuresLowerCounts =
+  const nothingComesBack =
     premise &&
     !ctx.state.battlefield.some((permanent) =>
       (permanent.controlChanges ?? []).some(
@@ -624,7 +627,9 @@ export function searchPayment(
           change.duration.kind === 'whileSourceOnBattlefield' ||
           change.duration.kind === 'whileAttachedSource',
       ),
-    ) &&
+    );
+  const departuresLowerCounts =
+    nothingComesBack &&
     leavingPermanentsKeepProduction(departing, true) &&
     departuresCannotAddCapacity(departing, true);
   const conditionCannotStart = (condition: Condition): boolean =>
@@ -637,8 +642,12 @@ export function searchPayment(
   // makes now is still its ceiling. Without this one Treasure next to Brigid dropped the bound, and
   // {12}{W} from twelve mana searched until the state budget halted the game (fuzz-1024). Only the
   // bounds may use it; the static solve needs the exact amount (`fixedAmount`).
+  // Devotion falls with any departure whatever the statics in play do, since it reads printed mana
+  // costs: it can rise only if a departure gave the payer a permanent back (random deck 19: Nyx
+  // Lotus beside Phyrexian Altar).
   const amountCannotRise = (amount: NonNullable<ManaAbilitySpec['amount']>): boolean =>
     fixedAmount(amount) ||
+    (nothingComesBack && amount.kind === 'devotionTo') ||
     (departuresLowerCounts &&
       amount.kind === 'countPermanents' &&
       stableSelector(amount.selector) &&
@@ -765,6 +774,7 @@ export function searchPayment(
           countFixedWhileNothingLeaves(ability.conditionalUnits.condition)) &&
         (ability.amount === undefined ||
           (ability.amount.kind === 'countPermanents' && stableSelector(ability.amount.selector)) ||
+          ability.amount.kind === 'devotionTo' ||
           ((ability.amount.kind === 'powerOfSource' || ability.amount.kind === 'countersOnSelf') &&
             countersStay)),
     );
