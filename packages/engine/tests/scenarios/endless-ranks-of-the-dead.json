@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "card": "Endless Ranks of the Dead",
+  "supportCards": [
+    {
+      "name": "Scenario Ghoul",
+      "typeLine": "Creature — Zombie",
+      "manaCost": "{B}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "endless-ranks-of-the-dead-half-rounded-down",
+      "title": "Endless Ranks of the Dead: half of five Zombies",
+      "clauses": [1],
+      "instructions": ["Let the turns pass to your next upkeep with five Zombies."],
+      "expectedOutcome": "Half of five, rounded down, is two new Zombies.",
+      "continue": {
+        "throughUpkeeps": 4
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Endless Ranks of the Dead",
+            "Scenario Ghoul",
+            "Scenario Ghoul",
+            "Scenario Ghoul",
+            "Scenario Ghoul",
+            "Scenario Ghoul"
+          ]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Zombie", "Zombie"]
+          }
+        }
+      ]
+    }
+  ]
+}

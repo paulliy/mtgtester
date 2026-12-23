@@ -13,7 +13,7 @@ import type { ScopeField } from '../cards/scope-contracts';
  */
 
 import { evaluateCondition } from '../cards/condition';
-import type { Value, ValueScope } from '../cards/value';
+import { halfOf, type Value, type ValueScope } from '../cards/value';
 import {
   assertNumericReference,
   cardTypesInAllGraveyards,
@@ -81,7 +81,10 @@ function scopedPermanents(
  * only where a trigger head, cast path or cost provides the field, so an absent one is an engine
  * bug, not a zero.
  */
-function scopeFact(scope: ValueScope, field: Exclude<ScopeField, 'destroyedThisWay'>): number {
+function scopeFact(
+  scope: ValueScope,
+  field: Exclude<ScopeField, 'destroyedThisWay' | 'exiledThisWay'>,
+): number {
   const fact = scope[field];
   if (fact === undefined)
     throw new EngineInvariantError(
@@ -113,6 +116,8 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
         : 0;
     case 'times':
       return evaluateValueIn(ctx, value.of, scope) * value.n;
+    case 'half':
+      return halfOf(evaluateValueIn(ctx, value.of, scope), value.round);
     case 'cardTypesInAllGraveyards':
       return cardTypesInAllGraveyards(ctx);
     case 'countPermanents':
@@ -330,6 +335,23 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
           (value.controlledByYou !== true || fact.controllerId === scope.controllerId) &&
           (value.nontoken !== true || !fact.token) &&
           (value.creature !== true || fact.creature),
+      ).length;
+    }
+    case 'exiledThisWay': {
+      const exiled = scope.exiledThisWay;
+      if (exiled === undefined)
+        throw new EngineInvariantError(
+          'values.exiledThisWay',
+          'the exiledThisWay value was read from a scope that does not carry it',
+        );
+      return exiled.filter((fact) => value.creature !== true || fact.creature).length;
+    }
+    case 'turnHistoryCount': {
+      const source = { cardId: scope.sourceCardId ?? '', controllerId: scope.controllerId };
+      return (ctx.state.turnHistory?.[value.event] ?? []).filter(
+        (record) =>
+          (value.who === 'yourGraveyard' ? record.ownerId : record.controllerId) ===
+            scope.controllerId && selectMatches(record, value.selector, source),
       ).length;
     }
     case 'energyAvailable':

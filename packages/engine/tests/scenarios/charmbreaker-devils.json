@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "card": "Charmbreaker Devils",
+  "supportCards": [
+    {
+      "name": "Scenario Shock",
+      "typeLine": "Instant",
+      "manaCost": "{R}",
+      "oracleText": "Scenario Shock deals 2 damage to any target."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "charmbreaker-devils-random-return",
+      "title": "Charmbreaker Devils: a random instant or sorcery",
+      "clauses": [1, 2],
+      "instructions": [
+        "Let the turns pass to your next upkeep with one instant card in your graveyard."
+      ],
+      "expectedOutcome": "Scenario Shock returns to P1's hand. Scenario Bear can't be chosen.",
+      "continue": {
+        "throughUpkeeps": 4
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Charmbreaker Devils"],
+          "graveyard": ["Scenario Shock", "Scenario Bear"]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Shock"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

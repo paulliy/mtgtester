@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "card": "Dominus of Fealty",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "dominus-of-fealty-borrows",
+      "title": "Dominus of Fealty: control until end of turn",
+      "clauses": [1, 2],
+      "instructions": [
+        "Let the turns pass to your next upkeep and take P2's tapped Scenario Ogre."
+      ],
+      "expectedOutcome": "P1 controls an untapped Scenario Ogre with haste.",
+      "continue": {
+        "throughUpkeeps": 4
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Dominus of Fealty"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Targets for Dominus of Fealty/",
+          "targets": ["Scenario Ogre"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Accept)/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Ogre",
+            "player": "P1",
+            "has": ["haste"]
+          }
+        }
+      ]
+    }
+  ]
+}

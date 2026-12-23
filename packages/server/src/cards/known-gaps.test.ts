@@ -46,7 +46,6 @@ const KEPT: Record<string, string> = {
   'Ideas Unbound': 'end-step delayed trigger: wrong only if cast during an end step',
   'Honor-Worn Shaku': 'owner backlog (#95 section 5): self-eligible cost, pending review',
   'Slobad, Goblin Tinkerer': 'owner backlog (#95 section 5): self-eligible cost, pending review',
-  'Hearthhull, the Worldseed': 'owner backlog (#95 section 5): self-eligible cost, pending review',
   'Jinxed Idol': 'owner backlog (#95 section 5): self-eligible cost, pending review',
 };
 

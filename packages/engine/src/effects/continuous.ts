@@ -1114,6 +1114,7 @@ function readsAffectedObject(value: number | Value): boolean {
     case 'minus':
     case 'negate':
     case 'times':
+    case 'half':
       return readsAffectedObject(value.of);
     case 'timesAttackedThisTurn':
     case 'othersSharingCreatureType':

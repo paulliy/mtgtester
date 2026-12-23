@@ -14733,9 +14733,9 @@
         }
       ],
       "review": {
-        "verdict": "accepted",
-        "by": "main-thread",
-        "note": "Full audit: read against Oracle text and the engine."
+        "verdict": "rejected",
+        "by": "retired",
+        "note": "Retired: The card grammar now reads this card's text (coverage batch 61)."
       }
     },
     {

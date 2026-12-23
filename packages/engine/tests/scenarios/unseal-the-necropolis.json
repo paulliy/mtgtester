@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "card": "Unseal the Necropolis",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "unseal-the-necropolis-returns-two",
+      "title": "Unseal the Necropolis: return up to two creature cards",
+      "clauses": [1],
+      "instructions": ["Cast Unseal the Necropolis and return Scenario Bear and Scenario Ogre."],
+      "expectedOutcome": "Scenario Bear was milled and Scenario Ogre was already in the graveyard. Both go to P1's hand.",
+      "seats": {
+        "P1": {
+          "hand": ["Unseal the Necropolis"],
+          "battlefield": ["Swamp", "Swamp", "Swamp"],
+          "graveyard": ["Scenario Ogre"],
+          "libraryTop": ["Scenario Bear", "Island", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Unseal the Necropolis/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Return Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Return Scenario Ogre/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Bear", "Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Island", "Plains"]
+          }
+        }
+      ]
+    }
+  ]
+}
