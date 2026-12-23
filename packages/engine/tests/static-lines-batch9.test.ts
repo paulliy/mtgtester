@@ -413,6 +413,39 @@ describe('phasing out by an ability', () => {
   });
 });
 
+describe('ward costs', () => {
+  it("Sigarda does not stop her controller from sacrificing for Vein Ripper's ward", () => {
+    const targets = (player: string) => ({
+      player: 'P2',
+      choose: 'Targets for Vein Ripper',
+      targets: [player],
+    });
+    expect(
+      play('Vein Ripper', {
+        seats: {
+          P1: {
+            battlefield: ['Plains', 'Sigarda, Host of Herons', 'Scenario Bear'],
+            hand: ['Scenario Purge'],
+          },
+          P2: { battlefield: ['Vein Ripper'] },
+        },
+        script: [
+          p1('/^Cast Scenario Purge/', ['Vein Ripper']),
+          p1('/^Sacrifice a creature/'),
+          p1('/Scenario Bear/'),
+          targets('P1'),
+          targets('P1'),
+        ],
+        expect: [
+          { zone: { player: 'P1', zone: 'graveyard', has: ['Scenario Bear'] } },
+          { zone: { player: 'P2', zone: 'graveyard', has: ['Vein Ripper'] } },
+          battlefield({ has: ['Sigarda, Host of Herons'] }),
+        ],
+      }),
+    ).toEqual([]);
+  });
+});
+
 describe("can't attack or block unless", () => {
   const attacks = (name: string, seats: Record<string, unknown>, damage: number) => {
     const run = () =>
