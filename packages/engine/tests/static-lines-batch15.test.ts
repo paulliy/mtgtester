@@ -312,7 +312,7 @@ describe('warp', () => {
         script: [
           p1(`/^Cast Eusocial Engineering.*${mode}/`),
           p1('/^Copy Eusocial Engineering/'),
-          none,
+          ...(mode === 'warp' ? [p1('/^Delayed Trigger: Warp/')] : []),
         ],
         continue: toEnd,
         expect: [
