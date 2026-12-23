@@ -2656,22 +2656,6 @@ function defaultTokenReplacement(applicable: readonly TokenReplacement[]): Token
 }
 
 /**
- * The token `controllerId` creates in place of a `spec` token (Divine Visitation), for a creation
- * path that builds its own tokens and adds `applyTokenCreationReplacements` afterwards.
- */
-export function tokenCreatedInstead(
-  ctx: GameContext,
-  spec: TokenSpec,
-  controllerId: PlayerId,
-): TokenSpec {
-  return replaceTokenEvent(
-    [{ spec, count: 1, named: true }],
-    tokenReplacementsFor(ctx, controllerId).filter(({ kind }) => kind === 'instead'),
-    defaultTokenReplacement,
-  )[0]!.spec;
-}
-
-/**
  * Apply the replacements to one creation event of `count` `spec` tokens (CR 616.1): each applies
  * once (616.1f), and one that did not apply yet is checked again after each, so a Thopter added
  * for an artifact token lets Queen Allenal add a Soldier. `pick` chooses among those that apply.
@@ -2881,32 +2865,6 @@ function createPlannedTokens(
     else ctx.enteringTogether = outer;
   }
   return { created, named, effects };
-}
-
-/**
- * Add the extra tokens of the "those tokens plus an additional <token>" replacements (Queen
- * Allenal, Stridehangar Automaton) to a creation event whose doublers the caller already applied
- * itself. Only the few creation paths that build their own tokens use this; they apply doublers
- * first. Each replacement source adds its own token (CR 616.1f).
- */
-export function applyTokenCreationReplacements(
-  ctx: GameContext,
-  spec: TokenSpec,
-  controllerId: PlayerId,
-): void {
-  const groups = replaceTokenEvent(
-    [{ spec, count: 1, named: true }],
-    // The caller's own tokens already are what a replacement makes instead (`tokenCreatedInstead`);
-    // here one can still reach the additions.
-    tokenReplacementsFor(ctx, controllerId).filter(
-      ({ kind }) => kind === 'add' || kind === 'instead',
-    ),
-    defaultTokenReplacement,
-  );
-  for (const group of groups) {
-    if (group.named) continue;
-    for (let i = 0; i < group.count; i++) createToken(ctx, group.spec, controllerId, false);
-  }
 }
 
 /**
