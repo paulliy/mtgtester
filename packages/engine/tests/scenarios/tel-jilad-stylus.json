@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "card": "Tel-Jilad Stylus",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "tel-jilad-stylus-bottom",
+      "title": "Tel-Jilad Stylus: a permanent you own",
+      "clauses": [1],
+      "instructions": ["Activate Tel-Jilad Stylus, targeting Scenario Bear."],
+      "expectedOutcome": "Scenario Bear is in P1's library.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Tel-Jilad Stylus", "Scenario Bear"]
+        },
+        "P2": {
+          "battlefield": ["Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Tel-Jilad Stylus/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "library",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "lacks": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

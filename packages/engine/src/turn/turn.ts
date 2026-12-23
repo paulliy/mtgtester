@@ -336,6 +336,11 @@ function* untapStep(ctx: GameContext, skipped: boolean): GameGen<void> {
   const others = new Set<string>();
   for (const { controllerId, sourceCardId, static: rule } of gatherRuleStatics(ctx)) {
     if (rule.kind !== 'untapDuringOthersUntapSteps' || controllerId === ap.id) continue;
+    if (
+      rule.condition !== undefined &&
+      !evaluateCondition(ctx, rule.condition, { cardId: sourceCardId, controllerId })
+    )
+      continue;
     let count = 0;
     for (const perm of ctx.state.battlefield) {
       if (perm.controllerId !== controllerId || !perm.tapped || others.has(perm.id)) continue;

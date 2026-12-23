@@ -106,6 +106,7 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   grantKeywordUntilEot: { target: permanent },
   addSubtypesUntilEot: { target: permanent },
   cantBeBlockedUntilEot: { target: permanent },
+  combatRuleUntilEot: { target: optionalRef(permanent) },
   creaturesCantBeBlockedThisTurn: {},
   damageCantBePreventedThisTurn: {},
   playersCantGainLifeThisTurn: {},

@@ -198,6 +198,13 @@
       "reason": "Owner review on PR #72, 2026-11-17: created attacking tokens share one defender choice, limited to players already attacked; each token may attack any legal defender."
     },
     {
+      "name": "Animar, Soul of Elements",
+      "oracleId": "725880b2-1675-414f-b61b-cf6533797dbf",
+      "patchSha256": "9851f2f9c338e24392d6d9939b612e50f24c9fa1ea96d9f6d150d332b243471e",
+      "batch": "chunk-004",
+      "reason": "The interpreter now reads the line itself"
+    },
+    {
       "name": "April O'Neil, Human Element",
       "oracleId": "020963ef-24c0-48cc-8776-bc257df684bc",
       "patchSha256": "0497ee46d12d26465f595e9e174bb14dec37bbad9bc799067e2831e796937b40",
@@ -1185,6 +1192,13 @@
       "reason": "The grammar now reads \"an opponent controls with mana value N\" and builds the same ability."
     },
     {
+      "name": "Eastfarthing Farmer",
+      "oracleId": "4b1603f3-a246-449b-a109-99adb49e5ea4",
+      "patchSha256": "0f2cc301601b2a6e44f1b82a26687ab52812298212f770e74cd0a2bfc09e8154",
+      "batch": "chunk-016",
+      "reason": "The interpreter now reads the line itself"
+    },
+    {
       "name": "Eaten by Piranhas",
       "oracleId": "c37eae65-1afe-4242-b677-24dd40e6f401",
       "patchSha256": "373d54368d6595ec5ecf228f8239b0a090835e109fb31a622553de3680e6cb57",
@@ -1862,6 +1876,13 @@
       "patchSha256": "2685fbf9022eb22b0363cd31a636f4efbd58b3569e4a70c6aa8c8fe7427da4e3",
       "batch": "chunk-001",
       "reason": "Codex review on PR #72, 2026-11-17: 'That token gains haste' is modelled as createTokenCopyOf addKeywords, which puts haste in the token's copiable values; a copy of the token wrongly gets haste. No op grants a keyword to the token just created."
+    },
+    {
+      "name": "Herald of War",
+      "oracleId": "1228bd6f-565d-4ad5-bd24-e5aa1ead5dee",
+      "patchSha256": "62fff9da3023e84efa4053373f6e09c96a6707f76727b78c7b7a3b74c26d3c0a",
+      "batch": "chunk-003",
+      "reason": "The interpreter now reads the line itself"
     },
     {
       "name": "Herbal Poultice",
@@ -2585,6 +2606,13 @@
       "reason": "PR #89's grammar now parses the claimed line; the interpreter's reading was checked equivalent to the patch (filter factoring and redundant scope only)"
     },
     {
+      "name": "Might of the Masses",
+      "oracleId": "f73416a8-40e5-4791-948f-147ef2221ee7",
+      "patchSha256": "6c27fe5c9de9cd13b86b28896aad39498caa742912e6d5afe3894b238eaec239",
+      "batch": "chunk-009",
+      "reason": "The interpreter now reads the line itself"
+    },
+    {
       "name": "Military Intelligence",
       "oracleId": "464bfcdb-a82b-4573-92a4-c5e463724fbe",
       "patchSha256": "fab5551076fc2436a96ba81aec48b8503d018adaf7f4c09eb49a5f6f53c3b43d",
@@ -2597,6 +2625,13 @@
       "patchSha256": "163715b31c0382d5e9f9e1976bf10eadf39eedf40e24ec0c8f65a9ed831f0f90",
       "batch": "chunk-009",
       "reason": "The interpreter now reads 'tap or untap target' (batch 21)"
+    },
+    {
+      "name": "Mindsplice Apparatus",
+      "oracleId": "4d0760fb-4e04-4f29-a268-14c13c30232d",
+      "patchSha256": "d085b97181c1f6acb9a07dcc28da2572af58cef421d62659a464f7fc2d356a8d",
+      "batch": "chunk-003",
+      "reason": "The interpreter now reads the line itself"
     },
     {
       "name": "Mindwhisker",
@@ -2989,6 +3024,13 @@
       "patchSha256": "f36ae1b7bd938bd4682a70ede84fa84237eaa5a945c5d7e666f7d7834e347e80",
       "batch": "chunk-001",
       "reason": "The shared grammar reads this line now."
+    },
+    {
+      "name": "Primal Bellow",
+      "oracleId": "5cd064b9-1277-4edc-bf2c-82eb5e62f9d7",
+      "patchSha256": "21dc52449bdb42746a14085fb5ee4e8a511afd89f06fe55b17a18e1b0ec1b789",
+      "batch": "chunk-009",
+      "reason": "The interpreter now reads the line itself"
     },
     {
       "name": "Primal Empathy",

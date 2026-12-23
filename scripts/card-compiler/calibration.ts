@@ -197,6 +197,11 @@ const CAMPAIGN_AUDITED: { slug: string; trial: string }[] = [
     { slug: 'haldir-l-rien-lieutenant', chunk: '008' },
     { slug: 'bello-bard-of-the-brambles', chunk: '009' },
     { slug: 'popular-entertainer', chunk: '011' },
+    { slug: 'aether-membrane', chunk: '016' },
+    { slug: 'battle-screech', chunk: '009' },
+    { slug: 'darien-king-of-kjeldor', chunk: '006' },
+    { slug: 'geosurge', chunk: '007' },
+    { slug: 'invisible-woman-sue-storm', chunk: '015' },
   ].map(({ slug, chunk }) => ({
     slug,
     trial: `docs/reviews/card-compiler-trial-chunk-${chunk}`,

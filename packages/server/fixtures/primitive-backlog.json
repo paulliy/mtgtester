@@ -11,6 +11,7 @@
   "clearedFeatures": [
     "Ability and spell copying with source filters",
     "Blocker restriction by creature selector",
+    "Count of distinct names/powers",
     "Devour",
     "Global alternative cost for spells",
     "Grant retrace and umbra armor",
@@ -299,34 +300,6 @@
     },
     {
       "rank": 8,
-      "feature": "Grant landwalk, horsemanship and afflict keywords",
-      "description": "Add landwalk (forestwalk, mountainwalk), horsemanship and afflict to IMPLEMENTED_KEYWORDS so addKeyword/static grants work.",
-      "cards": 2,
-      "weightedCards": 2,
-      "weightedDecks": 75435,
-      "slotShare": 0.00008973,
-      "xmageKnown": 2,
-      "members": [
-        {
-          "name": "Cyberman Patrol",
-          "rank": 2745,
-          "decks": 60430,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "Afflict is not in IMPLEMENTED_KEYWORDS and cannot be granted to artifact creatures through addKeyword."
-        },
-        {
-          "name": "Sun Quan, Lord of Wu",
-          "rank": 8798,
-          "decks": 15005,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "Horsemanship is not a KeywordAbility and cannot be granted through the keyword layer."
-        }
-      ]
-    },
-    {
-      "rank": 9,
       "feature": "Exile-and-return with delayed riders",
       "description": "Add exile with a delayed return including optional immediate return, attached Auras and returning all cards exiled by the source.",
       "cards": 3,
@@ -362,7 +335,7 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 9,
       "feature": "Conditions on the triggering object or event player",
       "description": "Add conditions on the trigger object/event player: power equals toughness, 'other than the entering permanent', event player's own turn, defending player poisoned, cast from hand.",
       "cards": 2,
@@ -391,7 +364,7 @@
       ]
     },
     {
-      "rank": 11,
+      "rank": 10,
       "feature": "Turn-history conditions",
       "description": "Add conditions for this-turn history: attacked, descended, any player (incl. you) lost N life, nonland permanent left battlefield / spell warped, Pirates dealt combat damage, creatures died under your control.",
       "cards": 4,
@@ -435,7 +408,7 @@
       ]
     },
     {
-      "rank": 12,
+      "rank": 11,
       "feature": "Reveal/exile/mill-until loops with leftovers handling",
       "description": "Add a repeat-until-predicate reveal/exile/mill op (until creature/land/instant card or N cards) with rest to bottom/graveyard and optional cast or hand.",
       "cards": 4,
@@ -476,6 +449,26 @@
           "xmageBucket": "xmage-custom-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
           "reason": "The schema has no repeat-until loop that mills cards until a creature card or X cards are put into the graveyard, followed by a conditional sacrifice and put onto the battlefield."
+        }
+      ]
+    },
+    {
+      "rank": 12,
+      "feature": "Grant landwalk, horsemanship and afflict keywords",
+      "description": "Add landwalk (forestwalk, mountainwalk), horsemanship and afflict to IMPLEMENTED_KEYWORDS so addKeyword/static grants work.",
+      "cards": 1,
+      "weightedCards": 1,
+      "weightedDecks": 60430,
+      "slotShare": 0.00007188,
+      "xmageKnown": 1,
+      "members": [
+        {
+          "name": "Cyberman Patrol",
+          "rank": 2745,
+          "decks": 60430,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "Afflict is not in IMPLEMENTED_KEYWORDS and cannot be granted to artifact creatures through addKeyword."
         }
       ]
     },
@@ -1087,26 +1080,6 @@
     },
     {
       "rank": 36,
-      "feature": "Count of distinct names/powers",
-      "description": "Add Values counting differently named lands and different powers among creatures.",
-      "cards": 1,
-      "weightedCards": 1,
-      "weightedDecks": 11527,
-      "slotShare": 0.00001371,
-      "xmageKnown": 1,
-      "members": [
-        {
-          "name": "Survey Mechan",
-          "rank": 10348,
-          "decks": 11527,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No value counts differently named lands, so the {X} activation cost reduction cannot be stated."
-        }
-      ]
-    },
-    {
-      "rank": 37,
       "feature": "Unless-you-do non-mana payments",
       "description": "Support 'unless you return a land / tap two creatures' as a choice with sacrifice-or-draw fallback.",
       "cards": 1,
@@ -1126,7 +1099,7 @@
       ]
     },
     {
-      "rank": 38,
+      "rank": 37,
       "feature": "Damage-would-kill replacement: exile instead",
       "description": "Add a this-turn replacement exiling creatures damaged by the effect that would die.",
       "cards": 1,
@@ -1146,7 +1119,7 @@
       ]
     },
     {
-      "rank": 39,
+      "rank": 38,
       "feature": "Ability cost forms",
       "description": "Add AbilityCost forms: exert this permanent, return a land you control to hand, exile a creature card from graveyard.",
       "cards": 1,
@@ -1217,14 +1190,6 @@
       "reason": "No effect rolls a die, and no effect makes the player to your right gain control of this artifact."
     },
     {
-      "name": "Rat Colony",
-      "rank": 4570,
-      "decks": 35080,
-      "xmageBucket": "xmage-known-classes",
-      "trial": "docs/reviews/card-compiler-trial-01",
-      "reason": "The line is a deck-construction permission (any number of copies named Rat Colony in one deck), and the IR has no field for deck-building rules; the schema cannot state it."
-    },
-    {
       "name": "Deadly Brew",
       "rank": 4618,
       "decks": 34664,
@@ -1271,14 +1236,6 @@
       "xmageBucket": "xmage-custom-classes",
       "trial": "docs/reviews/card-compiler-trial-02",
       "reason": "The schema can put searched cards on top of the library but cannot shuffle the library before placing them, so it cannot say shuffle then put the found cards on top in any order."
-    },
-    {
-      "name": "Bill the Pony",
-      "rank": 9001,
-      "decks": 14458,
-      "xmageBucket": "xmage-known-classes",
-      "trial": "docs/reviews/card-compiler-trial-02",
-      "reason": "No effect makes a creature assign combat damage equal to its toughness rather than its power."
     },
     {
       "name": "Dream Cache",
@@ -1409,6 +1366,10 @@
     },
     {
       "name": "Bilbo, Fellow Conspirator",
+      "by": "modeled"
+    },
+    {
+      "name": "Bill the Pony",
       "by": "modeled"
     },
     {
@@ -1688,6 +1649,10 @@
       "by": "modeled"
     },
     {
+      "name": "Rat Colony",
+      "by": "modeled"
+    },
+    {
       "name": "Ride the Shoopuf",
       "by": "modeled"
     },
@@ -1728,11 +1693,19 @@
       "by": "modeled"
     },
     {
+      "name": "Sun Quan, Lord of Wu",
+      "by": "modeled"
+    },
+    {
       "name": "Super Intelligence",
       "by": "modeled"
     },
     {
       "name": "Surrounded by Orcs",
+      "by": "modeled"
+    },
+    {
+      "name": "Survey Mechan",
       "by": "modeled"
     },
     {

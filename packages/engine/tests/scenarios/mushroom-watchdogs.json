@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "card": "Mushroom Watchdogs",
+  "supportCards": [
+    {
+      "name": "Scenario Snack",
+      "typeLine": "Artifact — Food",
+      "manaCost": "{1}",
+      "oracleText": "{2}, {T}, Sacrifice this artifact: You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "mushroom-watchdogs-eats",
+      "title": "Mushroom Watchdogs: sacrifice a Food",
+      "clauses": [1],
+      "instructions": ["Sacrifice Scenario Snack, a Food, then attack P2 with Mushroom Watchdogs."],
+      "expectedOutcome": "It is 3/3 and still untapped. P2 has 37 life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Mushroom Watchdogs", "Scenario Snack"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Mushroom Watchdogs/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        },
+        {
+          "stats": {
+            "card": "Mushroom Watchdogs",
+            "power": 3,
+            "toughness": 3
+          }
+        },
+        {
+          "tapped": {
+            "card": "Mushroom Watchdogs",
+            "equals": false,
+            "player": "P1"
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Snack"]
+          }
+        }
+      ]
+    }
+  ]
+}
