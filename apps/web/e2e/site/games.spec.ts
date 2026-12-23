@@ -47,6 +47,22 @@ test('a watch game plays to the end in the browser and rewinds', async ({ page }
   // The log opens at the present, not at the first line of the game.
   await expect(info.locator('.line').last()).toBeInViewport();
   await page.getByRole('button', { name: 'Close game info' }).click();
+
+  // On an upright tablet with Game info open the seats are narrow: no tile runs past its column,
+  // which would cut off a creature's power and toughness.
+  await page.setViewportSize({ width: 768, height: 1024 });
+  await page.getByRole('button', { name: 'Game info', exact: true }).click();
+  await expect(page.locator('.battlefield-col .tile').first()).toBeAttached();
+  await expect
+    .poll(() =>
+      page
+        .locator('.battlefield-col')
+        .evaluateAll(
+          (columns) => columns.filter((column) => column.scrollWidth > column.clientWidth).length,
+        ),
+    )
+    .toBe(0);
+  await page.getByRole('button', { name: 'Close game info' }).click();
   await page.setViewportSize(desktop);
 
   // Opening a player's zones on a laptop leaves their board readable, playback controls and all.

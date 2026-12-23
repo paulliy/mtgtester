@@ -500,7 +500,8 @@ header {
 }
 /* Landscape art tiles: about five rows fit a seat panel now that the board has the window. */
 .chips-grid {
-  --chip-w: 120px;
+  /* Never wider than its column, which would cut off a creature's power and toughness. */
+  --chip-w: min(120px, 100%);
   position: relative;
   display: flex;
   flex-wrap: wrap;
