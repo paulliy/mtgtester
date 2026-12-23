@@ -38201,6 +38201,25 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "0b7f9c71-6f3c-4056-9bed-04b9f2296f3b": {
+      "name": "Heritage Druid",
+      "oracleSha256": "607e06b5b2ad15631a8c2d4c34ecaa762c0804945c5d437cf05a36e7388e4060",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Tap three untapped Elves you control: Add {G}{G}{G}.",
+          "implementation": [
+            "interpreter: mana ability with a tapOthers cost, listed once per activation the untapped Elves allow"
+          ],
+          "engineTestIds": [
+            "cards/heritage-druid.test.ts::heritage-druid-pays-twice",
+            "cards/heritage-druid.test.ts::heritage-druid-five-elves-pay-once"
+          ],
+          "viewerScenarioIds": ["heritage-druid-pays-twice", "heritage-druid-five-elves-pay-once"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

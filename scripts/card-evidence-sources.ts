@@ -642,6 +642,7 @@ export const SOURCE_FILES = [
   'packages/engine/tests/scenarios/hell-to-pay.json',
   'packages/engine/tests/scenarios/helm-of-the-host.json',
   'packages/engine/tests/scenarios/helping-hand.json',
+  'packages/engine/tests/scenarios/heritage-druid.json',
   'packages/engine/tests/scenarios/hero-of-iroas.json',
   'packages/engine/tests/scenarios/hero-of-precinct-one.json',
   'packages/engine/tests/scenarios/hidden-stockpile.json',

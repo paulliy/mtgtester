@@ -18,7 +18,7 @@
  * mid-game halt. The preview refreshes on every change instead of waiting for a button, and the
  * game seed is fixed on the client so a refresh never reshuffles the generated decks.
  */
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import type {
   Color,
   PlaybackMode,
@@ -446,8 +446,14 @@ watch(
   { immediate: true },
 );
 // A start redeems its preview, so a refused start needs a fresh one before the next try.
-watch(startErrors, (errors) => {
-  if (errors.length > 0) schedulePreview();
+// Where the page itself scrolls (phones, tablets) the reason can appear below the fold, so it is
+// brought into view.
+const startErrorNote = ref<HTMLElement | null>(null);
+watch(startErrors, async (errors) => {
+  if (errors.length === 0) return;
+  schedulePreview();
+  await nextTick();
+  startErrorNote.value?.scrollIntoView({ block: 'nearest' });
 });
 onBeforeUnmount(() => clearTimeout(previewTimer));
 
@@ -1306,7 +1312,7 @@ const pickingRow = computed(() =>
             of Chrome, Edge, Firefox or Safari.
           </p>
         </div>
-        <div v-if="startErrors.length > 0" class="dt-note danger" role="alert">
+        <div v-if="startErrors.length > 0" ref="startErrorNote" class="dt-note danger" role="alert">
           <strong>The game did not start</strong>
           <ul>
             <li v-for="(error, index) in startErrors" :key="index">{{ error }}</li>

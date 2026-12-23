@@ -322,16 +322,26 @@ export interface ProducedMana {
   symbol: Color | 'C';
 }
 
-/** Can all sacrifice costs consume distinct, still-available permanents? */
+/**
+ * Can all sacrifice (or tap) costs consume distinct, still-available permanents? A bipartite
+ * matching by augmenting paths: trying every assignment took factorial time to say no on a board
+ * of Elves that a repeating cost (Birchlore Rangers) can tap many times over.
+ */
 export function sacrificesArePayable(
   groups: readonly (readonly string[])[],
   unavailable: ReadonlySet<string>,
 ): boolean {
-  if (groups.length === 0) return true;
-  const [first, ...rest] = [...groups].sort((a, b) => a.length - b.length);
-  return first!.some(
-    (id) => !unavailable.has(id) && sacrificesArePayable(rest, new Set([...unavailable, id])),
-  );
+  const takenBy = new Map<string, number>();
+  const assign = (group: number, tried: Set<string>): boolean =>
+    groups[group]!.some((id) => {
+      if (unavailable.has(id) || tried.has(id)) return false;
+      tried.add(id);
+      const holder = takenBy.get(id);
+      if (holder !== undefined && !assign(holder, tried)) return false;
+      takenBy.set(id, group);
+      return true;
+    });
+  return groups.every((_, group) => assign(group, new Set()));
 }
 
 export interface PaymentPlan {
@@ -729,6 +739,11 @@ function addCosts(a: ParsedManaCost, b: ParsedManaCost): ParsedManaCost {
   };
 }
 
+/** Does activating this source tap its own permanent, so that it cannot also pay a tap cost? */
+function spendsOwnTap(source: ManaSource): boolean {
+  return source.convoke === true || source.costs.some((c) => c.kind === 'tap');
+}
+
 /**
  * Put a plan's activations in an order that can be executed, and verify it end to end.
  *
@@ -755,8 +770,10 @@ function orderForActivation(
         ...(source.convoke === true ? { convoked: true as const } : {}),
       }));
   const order: ManaSource[] = [];
-  // Every source the plan activates is tapped or used by it, so none may also pay a tap cost.
-  const plannedIds = new Set(plan.tapSources.map((s) => s.cardId));
+  // A source the plan taps for its own {T} (or for convoke) may not pay a tap cost too. One without
+  // a {T} may, its own cost included (CR 602.5a, `allowSelf`): Heritage Druid is an Elf that both it
+  // and Birchlore Rangers can tap, and works tapped.
+  const plannedIds = new Set(plan.tapSources.filter(spendsOwnTap).map((s) => s.cardId));
   const search = (
     available: readonly ManaEntry[],
     remaining: readonly ManaSource[],
@@ -797,10 +814,7 @@ function orderForActivation(
           return false;
         }
         for (const id of source.taps![index]!) {
-          // A source may tap itself for its own "tap an untapped creature" cost when nothing
-          // else taps it (CR 602.5a with `allowSelf`); every other planned source is tapped.
-          const selfTap = id === source.cardId && !source.costs.some((c) => c.kind === 'tap');
-          if (gone.has(id) || tappedNow.has(id) || (plannedIds.has(id) && !selfTap)) continue;
+          if (gone.has(id) || tappedNow.has(id) || plannedIds.has(id)) continue;
           if (chooseTap(index + 1, gone, new Set([...tappedNow, id]))) return true;
         }
         return false;
@@ -820,13 +834,7 @@ function orderForActivation(
   // Tap costs first, as a matching (no ordering can rescue a plan without enough distinct
   // untapped candidates), so an infeasible plan never reaches the ordering search below.
   const tapDemands = plan.tapSources.flatMap((source) =>
-    (source.taps ?? []).map((group) =>
-      group.filter(
-        (id) =>
-          !plannedIds.has(id) ||
-          (id === source.cardId && !source.costs.some((c) => c.kind === 'tap')),
-      ),
-    ),
+    (source.taps ?? []).map((group) => group.filter((id) => !plannedIds.has(id))),
   );
   if (!sacrificesArePayable(tapDemands, new Set())) return null;
   // A source with no mana cost, sacrifice, tap cost or self-removal only adds mana, so
@@ -1027,30 +1035,78 @@ function solveFrom(
     (s) => s.resources !== undefined || s.sacrifices !== undefined,
   );
   // Tap costs on mana sources (Springleaf Drum) make a plan's success depend on which tap-cost
-  // sources it uses and on which of their candidates it already taps for mana. When every tap
-  // group draws from the same candidates ("an untapped creature you control"), only HOW MANY
-  // candidates the plan uses matters, so the key counts them; keying on every chosen source
-  // instead made the search exponential in mana creatures.
+  // sources it uses and on which of their candidates it already taps for mana. Candidates that the
+  // same groups can tap are interchangeable ("an untapped creature you control"; the Elves among
+  // them, for Heritage Druid), so the key counts how many of each kind the plan uses, those
+  // that spend their own tap apart from those that only sacrifice themselves (Wild Cantor can still
+  // be tapped first); keying on every chosen source instead made the search exponential in mana
+  // creatures. A candidate that has
+  // a tap cost of its own is told apart by `tapSources`.
   const tapGroups = usableSources.flatMap((s) => [...(s.taps ?? [])]);
   const tapUniverse = new Set(tapGroups.flat());
-  const uniformTapGroups = tapGroups.every(
-    (group) => group.length === tapUniverse.size && group.every((id) => tapUniverse.has(id)),
-  );
+  const tapKind = new Map<string, string>();
+  for (const id of tapUniverse) {
+    tapKind.set(id, tapGroups.map((group) => (group.includes(id) ? '1' : '0')).join(''));
+  }
   const tapKey = (): string => {
     if (tapGroups.length === 0) return '';
     const tapSources = chosen
       .filter((s) => s.taps !== undefined)
       .map((s) => `${usableSources.indexOf(s)}`)
       .join(',');
-    const used = chosen.filter((s) => tapUniverse.has(s.cardId));
-    return `|t${tapSources}|${
-      uniformTapGroups
-        ? used.length
-        : used
-            .map((s) => s.cardId)
-            .sort()
-            .join(',')
-    }`;
+    const used = new Map<string, number>();
+    for (const source of chosen) {
+      const group = tapKind.get(source.cardId);
+      if (group === undefined) continue;
+      const kind = `${group}${spendsOwnTap(source) ? 't' : ''}`;
+      used.set(kind, (used.get(kind) ?? 0) + 1);
+    }
+    return `|t${tapSources}|${[...used]
+      .map(([kind, count]) => `${kind}:${count}`)
+      .sort()
+      .join(',')}`;
+  };
+
+  // A source that repeats by tapping other permanents (Heritage Druid) shares them with every other
+  // such source and with their own {T}, which the bounds by group below cannot see: 18 Elves would
+  // count for far more than 18 mana, and the search would try every split to pay {20}.
+  const hasTapCost = (s: ManaSource): boolean => s.costs.some((c) => c.kind === 'tap');
+  const repeatsByTapping = usableSources.map((s) => s.taps !== undefined && !hasTapCost(s));
+  const shared = new Set(
+    usableSources.flatMap((s, i) => (repeatsByTapping[i] ? s.taps!.flat() : [])),
+  );
+  /**
+   * The most mana (of `symbol`, if given) the sources from `srcIdx` on can still make, when each
+   * permanent a repeating source can tap is spent once: on its own {T}, or as one of the `taps` of
+   * the source that makes the most for each permanent it taps.
+   */
+  const mostFromSharedTaps = (srcIdx: number, symbol?: Color | 'C'): number => {
+    const unitsOf = (s: ManaSource): number =>
+      symbol === undefined ? s.units.length : s.units.filter((u) => u.includes(symbol)).length;
+    const worth = new Map<string, number>([...shared].map((id) => [id, 0]));
+    const groups = new Map<number, number>();
+    for (let i = srcIdx; i < usableSources.length; i++) {
+      const s = usableSources[i]!;
+      const units = unitsOf(s);
+      if (repeatsByTapping[i]) {
+        for (const id of new Set(s.taps!.flat()))
+          worth.set(id, Math.max(worth.get(id)!, units / s.taps!.length));
+      } else if (shared.has(s.cardId) && hasTapCost(s)) {
+        worth.set(s.cardId, Math.max(worth.get(s.cardId)!, units));
+      } else {
+        groups.set(groupOf[i]!, Math.max(groups.get(groupOf[i]!) ?? 0, units));
+      }
+    }
+    // What the chosen sources have spent: their own permanents, and for tap costs whichever
+    // candidates are worth least.
+    let spent = 0;
+    for (const s of chosen) {
+      if (hasTapCost(s)) worth.delete(s.cardId);
+      if (s.taps?.every((group) => group.every((id) => shared.has(id)))) spent += s.taps.length;
+    }
+    const left = [...worth.values()].sort((x, y) => x - y).slice(spent);
+    // Thirds do not add up exactly (Heritage Druid makes one mana for each Elf, as 3 / 3).
+    return [...left, ...groups.values()].reduce((sum, units) => sum + units, 1e-6);
   };
   const failed = new Set<string>();
   const convokePaymentKey = (): string =>
@@ -1157,8 +1213,24 @@ function solveFrom(
       }
     }
     if (unitsLeft < totalPips(need2)) return false;
+    if (shared.size > 0) {
+      if (mostFromSharedTaps(srcIdx) < totalPips(need2)) return false;
+      for (const symbol of ['C', ...ALL_COLORS] as const) {
+        const pips = symbol === 'C' ? need2.colorless : need2.colored[symbol];
+        if (pips > 0 && mostFromSharedTaps(srcIdx, symbol) < pips) return false;
+      }
+    }
 
     const src = usableSources[srcIdx] as ManaSource;
+    // Activations of one repeating ability are the same, so the second is tried only after the first.
+    if (
+      repeatsByTapping[srcIdx] &&
+      (src.activation ?? 0) > 0 &&
+      usableSources[srcIdx - 1]?.cardId === src.cardId &&
+      usableSources[srcIdx - 1]?.activation === src.activation! - 1 &&
+      !chosen.some((s) => s.cardId === src.cardId && s.activation === src.activation! - 1)
+    )
+      return solve(srcIdx + 1, need2);
     // Alternatives of one permanent share a cardId; it can only be tapped once.
     if (chosen.some((s) => s.cardId === src.cardId && s.activation === src.activation))
       return solve(srcIdx + 1, need2);

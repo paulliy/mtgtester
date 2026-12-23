@@ -22,11 +22,13 @@ import { totalPips } from './cost';
 import { resolveProduction, lifeBudget } from '../state/queries';
 import {
   characteristicsFixedDuringPayment,
+  counterIsInert,
   countFixedWhileNothingLeaves,
   definitionsDeparturesCanMove,
   definitionsInPlay,
   departuresCannotAddCapacity,
   gateCannotOpenDuringPayment,
+  gateReadsPower,
   leavingPermanentsKeepProduction,
   paymentLeavesLifeAlone,
   selectorOnlyFallsAsPermanentsLeave,
@@ -357,6 +359,29 @@ export function tapOtherSource(source: ManaSource): boolean {
 }
 
 /**
+ * A source with no {T} that repeats by tapping other untapped permanents ("Tap three untapped Elves
+ * you control: Add {G}{G}{G}", Heritage Druid) for a fixed production, with no rider and no other
+ * cost. `manaSourcesFor` lists it once per activation the board allows, and `planPayment` gives
+ * every activation its own distinct permanents, so the static solve settles it exactly: tapping is
+ * all that happens. The searches would have to replay it, so it stays outside their phases.
+ */
+export function tapRepeatSource(source: ManaSource): boolean {
+  return (
+    source.taps !== undefined &&
+    source.costs.length > 0 &&
+    source.costs.every((cost) => cost.kind === 'tapOther' || cost.kind === 'tapOthers') &&
+    source.manaCost === undefined &&
+    source.convoke !== true &&
+    source.sacrifices === undefined &&
+    source.resources === undefined &&
+    source.fromHand !== true &&
+    (source.onActivate?.length ?? 0) === 0 &&
+    source.productionSpec === undefined &&
+    source.stateDependentProduction !== true
+  );
+}
+
+/**
  * Whether `planPayment` can miss a payment from these sources and this pool: its pass for sources
  * that cost mana to activate sets restricted mana aside (see `solveWithCostly`), so where both are
  * present its "no" proves nothing. A creature-only Ancient Ziggurat and a Signet pay {2}{U}{U}
@@ -527,15 +552,13 @@ export function searchPayment(
   // fixed-capacity cost too, once nothing in play can give production back when a permanent leaves.
   // Its victim is the player's choice, so the search never makes it (see `outsideScope` below);
   // the bound only has to know that no sacrifice can make another source produce more.
-  const departing = definitionsDeparturesCanMove(ctx, (permanent) =>
+  const departing = definitionsDeparturesCanMove(ctx, player.id, (permanent) =>
     charsOf(permanent).types.includes('Creature'),
   );
+  // Mox Opal's "three or more artifacts" reads no power, so an anthem beside it moves no gate.
+  const powerGated = ownAbilities.some((ability) => gateReadsPower(ability.condition));
   const leavingBound =
-    characteristicsFixed &&
-    leavingPermanentsKeepProduction(
-      departing,
-      ownAbilities.some((ability) => ability.condition !== undefined),
-    );
+    characteristicsFixed && leavingPermanentsKeepProduction(departing, powerGated);
   const sacrificeBound =
     leavingBound &&
     ownAbilities.some((ability) => ability.costs?.some((cost) => cost.kind === 'sacrificeOther'));
@@ -546,12 +569,7 @@ export function searchPayment(
   // bound, and seven Treasures searched every order and color trying to pay nine pips before the
   // state budget halted the game (fuzz-173); an unpayable spell on the menu cost about a tenth of
   // a second each.
-  const selfSacrificeBounded =
-    leavingBound &&
-    departuresCannotAddCapacity(
-      departing,
-      ownAbilities.some((ability) => ability.condition !== undefined),
-    );
+  const selfSacrificeBounded = leavingBound && departuresCannotAddCapacity(departing, powerGated);
   // A count of permanents ("X is the number of other creatures you control", Brigid, Doun's Mind)
   // stays what it is now when no mana ability sacrifices anything and the count does not read
   // tapped status: under the premise nothing else an activation does can enter, leave or change a
@@ -560,12 +578,17 @@ export function searchPayment(
   const nothingLeaves = !ownAbilities.some((ability) =>
     ability.costs?.some((cost) => cost.kind === 'sacrificeSelf' || cost.kind === 'sacrificeOther'),
   );
+  /** A rider that only puts counters nothing in this payment reads on its own source. */
+  const inertRider = (effect: NonNullable<ManaSource['onActivate']>[number]): boolean =>
+    effect.op === 'putCounters' &&
+    premise &&
+    counterIsInert(effect.counter, definitionsInPlay(ctx), ownAbilities);
   // A source's own power ("add an amount of {G} equal to its power", Marwyn) is as fixed under the
   // same premise, unless a cost takes counters off a permanent or a rider puts some on.
   const countersStay = !ownAbilities.some(
     (ability) =>
       ability.costs?.some((cost) => cost.kind.startsWith('removeCounter')) ||
-      ability.onActivate?.some((effect) => effect.op === 'putCounters'),
+      ability.onActivate?.some((effect) => effect.op === 'putCounters' && !inertRider(effect)),
   );
   const fixedAmount = (amount: NonNullable<ManaAbilitySpec['amount']>): boolean =>
     premise &&
@@ -688,7 +711,8 @@ export function searchPayment(
         (ability.costs === undefined ||
           (ability.costs.some(needsActivation) && ability.costs.every(keeps))) &&
         (ability.onActivate ?? []).every(
-          (effect) => effect.op === 'gainLife' || effect.op === 'damageController',
+          (effect) =>
+            effect.op === 'gainLife' || effect.op === 'damageController' || inertRider(effect),
         ),
     );
   const keepsActivation = (cost: AbilityCost): boolean =>
@@ -963,12 +987,15 @@ export function searchPayment(
     if (bounded && ceilings.every((units) => units !== null)) {
       // Alternative abilities of one permanent count at the most any one makes. A sacrifice source
       // with no {T} is different: each copy `manaSourcesFor` lists is one more creature it can
-      // sacrifice, so its copies add up.
+      // sacrifice (or one more group it can tap, Heritage Druid), so its copies add up.
       const alternatives = new Map<string, number>();
       const repeats = new Map<string, number>();
       for (const [index, source] of availableSources.entries()) {
         const units = ceilings[index]!.length;
-        if (source.sacrifices !== undefined && !source.costs.some((c) => c.kind === 'tap'))
+        if (
+          (source.sacrifices !== undefined || source.taps !== undefined) &&
+          !source.costs.some((c) => c.kind === 'tap')
+        )
           repeats.set(source.cardId, (repeats.get(source.cardId) ?? 0) + units);
         else alternatives.set(source.cardId, Math.max(alternatives.get(source.cardId) ?? 0, units));
       }
@@ -1283,18 +1310,22 @@ export function searchPayment(
    * is applied `payAbilityCosts` asks the player which creature to tap or sacrifice among those
    * that leave the rest payable, as in the searches' later phases.
    *
-   * Its "no" is a proof only when every source needs a `{T}` (so no sacrifice-other source, which
+   * Its "no" is a proof when every source needs a `{T}` (so no sacrifice-other source, which
    * repeats without one): then a creature tapped for a tapOther cost can activate nothing, a
    * creature activated for mana cannot be tapped for a cost, and the board is the ordinary static
    * payment plus tapOther costs, which `planPayment` matches exactly (the searches' third phase
-   * relies on the same, see the invariants below). A source with no `{T}` breaks that: Wild Cantor
-   * tapped for a Sentinel's cost can still be sacrificed for its own mana, an order `planPayment`
-   * never tries (`plannedIds`), so there a "no" hands back to the searches.
+   * relies on the same, see the invariants below). Two kinds with no `{T}` keep it exact, because
+   * `plannedIds` leaves their own permanents free to be tapped: a source that only taps others
+   * (`tapRepeatSource`) removes nothing, and one that sacrifices itself (Wild Cantor) can be tapped
+   * for a Sentinel's cost first, an order `orderForActivation` tries. Any other source with no
+   * `{T}` hands a "no" back to the searches.
    */
+  const tapsOthers = (cost: AbilityCost): boolean =>
+    cost.kind === 'tapOther' || cost.kind === 'tapOthers';
   const extendedCapacity = capacityHolds(
     true,
-    (cost) => (tapOtherBound && cost.kind === 'tapOther') || keepsCapacity(cost),
-    keepsActivation,
+    (cost) => (tapOtherBound && tapsOthers(cost)) || keepsCapacity(cost),
+    (cost) => (tapOtherBound && tapsOthers(cost)) || keepsActivation(cost),
     gatedBound,
   );
   const staticSolve = (extended = false): PaymentPlan | null | typeof handBack => {
@@ -1305,10 +1336,12 @@ export function searchPayment(
     // life total it must keep or spend: with no life reserved and no Phyrexian pip, the ordinary
     // payment ignores it too (`needsStatefulManaPayment`), and `payManaCost` still applies it.
     const lifeBlind = lifeReserved === 0 && (cost.phyrexian?.length ?? 0) === 0;
+    // An inert counter matters to no payment.
     const bare = (source: ManaSource): ManaSource =>
-      lifeBlind &&
       (source.onActivate ?? []).every(
-        (effect) => effect.op === 'gainLife' || effect.op === 'damageController',
+        (effect) =>
+          inertRider(effect) ||
+          (lifeBlind && (effect.op === 'gainLife' || effect.op === 'damageController')),
       )
         ? { ...source, onActivate: [] }
         : source;
@@ -1321,7 +1354,7 @@ export function searchPayment(
           tapOnlySource(shape) ||
           selfSacrificeSource(shape) ||
           manaCostTapSource(shape) ||
-          (extended && tapOtherBound && tapOtherSource(shape)) ||
+          (extended && tapOtherBound && (tapOtherSource(shape) || tapRepeatSource(shape))) ||
           (extended && sacrificeBound && sacrificeSource(shape))
         );
       })
@@ -1371,7 +1404,8 @@ export function searchPayment(
     }
     // Tap another creature only where the board cannot pay without it, and sacrifice one only
     // where neither can: the same preference the searches keep by running in phases.
-    const taps = (source: ManaSource): boolean => tapOtherSource(bare(source));
+    const taps = (source: ManaSource): boolean =>
+      tapOtherSource(bare(source)) || tapRepeatSource(bare(source));
     const stages = [
       rootSources.filter((source) => !taps(source) && !sacrificeSource(source)),
       rootSources.filter((source) => !sacrificeSource(source)),
@@ -1385,7 +1419,15 @@ export function searchPayment(
         return plan;
       }
     }
-    if (!rootSources.every((source) => source.costs.some((c) => c.kind === 'tap'))) return handBack;
+    if (
+      !rootSources.every(
+        (source) =>
+          tapRepeatSource(bare(source)) ||
+          selfSacrificeSource(bare(source)) ||
+          source.costs.some((c) => c.kind === 'tap'),
+      )
+    )
+      return handBack;
     if (trace) trace.staticSolve = true;
     return null;
   };
@@ -1436,7 +1478,7 @@ export function searchPayment(
    * the replayed sources was tried against an exact final solve, which covers every payment (a
    * payment's left-over sources are solved together, and its replayed ones are tried in each
    * order), and the answer is "not payable". Anything else halts as before. A source the phases do
-   * not cover (a tapOther source with a rider, `tapOthers`, `tapXOthers`, a cost with no `{T}`, a
+   * not cover (a tapOther source with a rider, `tapOthers` where the static solve handed back, `tapXOthers`, a cost with no `{T}`, a
    * production spec) stays a candidate, sets `outsideScope`, and halts.
    *
    * `heldBudget`: phase 1 running out of states is no answer, so where a later phase may pay it is

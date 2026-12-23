@@ -1251,6 +1251,136 @@ describe('sacrifice mana sources', () => {
     expect((awake as { error: string }).error).toMatch(/Unmodeled card "mana payment"/);
   });
 
+  it("stateful-planner-sacrifice-opponents-aura — an opponent's Darksteel Mutation does not halt the Altar (league b22-8)", () => {
+    const mutated = (controller: 'P1' | 'P2') => (c: GameContext) => {
+      const host = spawn(
+        c,
+        'P1',
+        oracle({
+          name: 'Llanowar Elves',
+          typeLine: 'Creature — Elf Druid',
+          manaCost: '{G}',
+          power: '1',
+          toughness: '1',
+          oracleText: '{T}: Add {G}.',
+        }),
+      );
+      spawn(
+        c,
+        controller,
+        oracle({
+          name: 'Darksteel Mutation',
+          typeLine: 'Enchantment — Aura',
+          manaCost: '{1}{W}',
+          power: null,
+          toughness: null,
+          oracleText:
+            'Enchant creature\nEnchanted creature is an Insect artifact creature with base power and toughness 0/1 and has indestructible, and it loses all other abilities, card types, and creature types.',
+        }),
+      ).attachedTo = host.id;
+    };
+    // You cannot sacrifice their Aura, so the Elves never make mana again: they are only fodder.
+    expect(agree(altarBoard(0, mutated('P2')), '{B}')).toEqual({ plan: null });
+    expect(agree(altarBoard(0, mutated('P2')), '{W}{4}')).toEqual({ plan: null });
+    const ctx = altarBoard(0, mutated('P2'));
+    expect(names(ctx, agree(ctx, '{W}{2}'))).toEqual(['Exotic Orchard', "Ashnod's Altar"]);
+    // Your own Aura could leave and give the Elves their mana back, so that board still halts.
+    const own = agree(altarBoard(0, mutated('P1')), '{B}');
+    expect((own as { error: string }).error).toMatch(/Unmodeled card "mana payment"/);
+  });
+
+  it('stateful-planner-artifact-gate-beside-power-static — Mox Opal reads no power, so Elesh Norn does not halt the Altar (league b23-40)', () => {
+    const build = (gate: string) => (c: GameContext) => {
+      spawn(c, 'P1', artifact('Mox Opal', `Metalcraft — {T}: Add one mana of any color. ${gate}`));
+      spawn(c, 'P1', artifact('Trinket', ''));
+      spawn(
+        c,
+        'P1',
+        oracle({
+          name: 'Elesh Norn, Grand Cenobite',
+          typeLine: 'Legendary Creature — Phyrexian Praetor',
+          manaCost: '{5}{W}{W}',
+          power: '4',
+          toughness: '7',
+          oracleText:
+            'Vigilance\nOther creatures you control get +2/+2.\nCreatures your opponents control get -2/-2.',
+        }),
+      );
+    };
+    const metalcraft = build('Activate only if you control three or more artifacts.');
+    // The Opal, the Orchard's {W} and {C}{C} for Elesh Norn make four mana.
+    expect(agree(altarBoard(0, metalcraft), '{5}')).toEqual({ plan: null });
+    const ctx = altarBoard(0, metalcraft);
+    expect(names(ctx, agree(ctx, '{4}')).sort()).toEqual([
+      "Ashnod's Altar",
+      'Exotic Orchard',
+      'Mox Opal',
+    ]);
+    // A gate that does read power could be opened by her leaving, so that board still halts.
+    const power = build('Activate only if you control a creature with power 4 or greater.');
+    const gated = agree(altarBoard(0, power), '{5}');
+    expect((gated as { error: string }).error).toMatch(/Unmodeled card "mana payment"/);
+  });
+
+  it('stateful-planner-inert-counter-rider — a nest counter on Twitching Doll keeps the bound (league b23-35)', () => {
+    const doll = () =>
+      oracle({
+        name: 'Twitching Doll',
+        typeLine: 'Artifact Creature — Spider Toy',
+        manaCost: '{1}{G}',
+        power: '2',
+        toughness: '2',
+        oracleText:
+          '{T}: Add one mana of any color. Put a nest counter on this creature.\n{T}, Sacrifice this creature: Create a 2/2 green Spider creature token with reach for each counter on this creature. Activate only as a sorcery.',
+      });
+    const build = (extra?: (c: GameContext) => void) =>
+      board((c) => {
+        spawn(c, 'P1', orchard());
+        spawn(c, 'P1', doll());
+        spawn(
+          c,
+          'P1',
+          artifact('Lotus Petal', '{T}, Sacrifice this artifact: Add one mana of any color.'),
+        );
+        spawn(
+          c,
+          'P1',
+          oracle({
+            name: 'Ilysian Caryatid',
+            typeLine: 'Creature — Plant',
+            manaCost: '{1}{G}',
+            power: '1',
+            toughness: '1',
+            oracleText:
+              '{T}: Add one mana of any color. If you control a creature with power 4 or greater, add two mana of any one color instead.',
+          }),
+        );
+        for (let i = 0; i < 4; i++) spawn(c, 'P1', forest());
+        extra?.(c);
+      });
+    const ctx = build();
+    // Four Forests, the Doll, the Petal, the Caryatid and the Orchard make eight.
+    expect(names(ctx, search(ctx, parseManaCost('{8}').cost!, true))).toHaveLength(8);
+    expect(search(build(), parseManaCost('{9}').cost!, true)).toEqual({ plan: null });
+    // A static that reads any counter makes the rider matter again: the static solve steps aside,
+    // and the search still answers this small board.
+    const watched = build((c) =>
+      spawn(
+        c,
+        'P1',
+        oracle({
+          name: 'Counter Watcher',
+          typeLine: 'Creature — Human',
+          manaCost: '{G}',
+          power: '1',
+          toughness: '1',
+          oracleText: 'Creatures you control with counters on them have trample.',
+        }),
+      ),
+    );
+    expect(names(watched, search(watched, parseManaCost('{3}').cost!, true))).toHaveLength(3);
+  });
+
   it('stateful-planner-same-name-gate — a same-name land gate beside a tap-another source does not halt (league b21-37)', () => {
     const sentinel = () =>
       oracle({

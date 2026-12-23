@@ -230,4 +230,29 @@ describe('compiler screen: evidence', () => {
         .settled,
     ).toBe(0);
   });
+
+  it('settles a card a retired rule used to catch, whatever its own refusal named', () => {
+    const cards = [
+      {
+        name: 'Shriekmaw',
+        outcome: 'refused' as const,
+        lines: ['Evoke {1}{B}'],
+        reason: 'The schema has no destroy target with that restriction.',
+      },
+      { name: 'Divination', outcome: 'refused' as const, lines: ['Draw two cards.'] },
+    ];
+    const history = new Set(['ability:evoke']);
+    const evidence = { acceptedLines: [], refusedLines: [refusal] };
+    const active = matchEvidence([evoke()], { ...evidence, modeledLines: [] });
+    expect(replayScreen(cards, active, { history })).toMatchObject({ caught: 1, settled: 0 });
+    const retired = matchEvidence([evoke()], {
+      ...evidence,
+      modeledLines: [{ card: 'Solitude', line: 'evoke—exile a white card from your hand.' }],
+    });
+    for (const leaveOneOut of [false, true])
+      expect(replayScreen(cards, retired, { history, leaveOneOut })).toMatchObject({
+        caught: 0,
+        settled: 1,
+      });
+  });
 });
