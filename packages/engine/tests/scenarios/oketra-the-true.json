@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "card": "Oketra the True",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Elf",
+      "typeLine": "Creature — Elf",
+      "manaCost": "{G}",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Giant",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{4}{G}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "oketra-attacks-with-three-others",
+      "title": "Oketra the True: attacks beside three other creatures",
+      "clauses": [1, 2],
+      "instructions": [
+        "Attack P2 with Oketra. Three other creatures, all tapped, are on your side."
+      ],
+      "expectedOutcome": "Double strike deals 6 damage, so P2 is at 34.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Oketra the True",
+            {
+              "card": "Scenario Bear",
+              "tapped": true
+            },
+            {
+              "card": "Scenario Elf",
+              "tapped": true
+            },
+            {
+              "card": "Scenario Giant",
+              "tapped": true
+            }
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 34
+          }
+        },
+        {
+          "keywords": {
+            "card": "Oketra the True",
+            "player": "P1",
+            "has": ["double strike", "indestructible"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "oketra-waits-with-two-others",
+      "title": "Oketra the True: stays home with only two others",
+      "clauses": [2],
+      "instructions": ["Go to combat with Oketra and two other creatures, both tapped."],
+      "expectedOutcome": "Oketra is never offered as an attacker and P2 stays at 40.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Oketra the True",
+            {
+              "card": "Scenario Bear",
+              "tapped": true
+            },
+            {
+              "card": "Scenario Elf",
+              "tapped": true
+            }
+          ]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        },
+        {
+          "tapped": {
+            "card": "Oketra the True",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "oketra-makes-a-warrior",
+      "title": "Oketra the True: makes a Warrior",
+      "clauses": [3],
+      "instructions": ["Cast Oketra, then activate it."],
+      "expectedOutcome": "P1 has a 1/1 Warrior token with vigilance.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains"
+          ],
+          "hand": ["Oketra the True"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Oketra/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Oketra the True: /"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Warrior",
+            "power": 1,
+            "toughness": 1
+          }
+        },
+        {
+          "keywords": {
+            "card": "Warrior",
+            "player": "P1",
+            "has": ["vigilance"]
+          }
+        }
+      ]
+    }
+  ]
+}

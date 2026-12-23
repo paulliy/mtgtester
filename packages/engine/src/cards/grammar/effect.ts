@@ -1100,6 +1100,16 @@ export function parseManaSpendClause(clause: string, card: OracleCard): ManaRest
   const description = clause;
   let rest = clause;
 
+  // "cast Dragon spells or activate abilities of Dragons" (Crucible of the Spirit Dragon): one
+  // filter over the spell cast and over the source of the ability activated.
+  const either = clause.match(/^cast (\w+) spells or activate abilities of (\w+)$/);
+  if (either !== null) {
+    const spell = parseCardFilterPhrase(`${either[1] as string} spells`, card);
+    const subtype = resolveSubtype(either[2] as string, card);
+    if (spell?.kind !== 'subtype' || spell.value !== subtype) return null;
+    return { purposes: ['castSpell', 'activateAbility'], filter: spell, description };
+  }
+
   // "…that shares a creature type with your commander" (Path of Ancestry) is the outermost
   // clause, so it comes off before the noun phrase it qualifies.
   let sharesWithCommander = false;
@@ -3926,6 +3936,27 @@ function parseEffectSentenceUntraced(
   if (/^(?:~|this creature) can't be blocked this turn$/.test(s)) {
     if (card.types.includes('Instant') || card.types.includes('Sorcery')) return null;
     return [{ op: 'cantBeBlockedUntilEot', target: 'source' }];
+  }
+  if (s === "target spell can't be countered")
+    return [{ op: 'spellCantBeCountered', target: alloc('spell') }];
+  if (s === "the next spell you cast this turn can't be countered")
+    return [{ op: 'nextSpellCantBeCountered' }];
+  // "Enchanted creature phases out" (Vanishing), "Equipped creature phases out" (Robe of Stars).
+  if (/^(?:enchanted|equipped) (?:creature|permanent) phases out$/.test(s)) {
+    if (!card.subtypes.includes('Aura') && !card.subtypes.includes('Equipment')) return null;
+    return [{ op: 'phaseOutTarget', target: 'attachedToSource' }];
+  }
+  // "~ can't be blocked this turn except by creatures with haste" (Gingerbrute).
+  {
+    const m = s.match(
+      /^(~|this creature|target creature) can't be blocked this turn except by (.+)$/,
+    );
+    const onlyBy = m === null ? null : parseSubject(m[2] as string, card);
+    if (m !== null && onlyBy !== null) {
+      if (m[1] !== 'target creature' && !card.types.includes('Creature')) return null;
+      const target = m[1] === 'target creature' ? alloc('creature') : 'source';
+      return [{ op: 'cantBeBlockedExceptByThisTurn', target, onlyBy }];
+    }
   }
   if (s === "target creature can't be blocked this turn") {
     return [{ op: 'cantBeBlockedUntilEot', target: alloc('creature') }];

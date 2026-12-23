@@ -812,6 +812,11 @@ function blockRestrictionsAllow(
   blocker: EnginePermanent,
   attacker: EnginePermanent,
 ): boolean {
+  for (const entry of ctx.state.blockRestrictions ?? []) {
+    if (entry.onlyBy === undefined || entry.attackerIds?.includes(attacker.id) !== true) continue;
+    const view = { cardId: entry.sourceCardId ?? '', controllerId: entry.controllerId };
+    if (!matchesSelector(ctx, blocker, entry.onlyBy, view)) return false;
+  }
   for (const entry of gatherRuleStatics(ctx)) {
     const rule = entry.static;
     if (rule.kind !== 'blockRestriction') continue;

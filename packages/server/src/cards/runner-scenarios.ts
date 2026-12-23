@@ -545,6 +545,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'ascendant-evincar.json',
+    file: scenarioFile(
+      'ascendant-evincar.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/ascendant-evincar.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'assert-authority.json',
     file: scenarioFile(
       'assert-authority.json',
@@ -1818,6 +1831,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'dreadship-reef.json',
+    file: scenarioFile(
+      'dreadship-reef.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/dreadship-reef.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'drift-of-phantasms.json',
     file: scenarioFile(
       'drift-of-phantasms.json',
@@ -2396,6 +2419,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/fynn-the-fangbearer.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'gaeas-herald.json',
+    file: scenarioFile(
+      'gaeas-herald.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/gaeas-herald.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -3637,6 +3670,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'mana-reflection.json',
+    file: scenarioFile(
+      'mana-reflection.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/mana-reflection.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'manglehorn.json',
     file: scenarioFile(
       'manglehorn.json',
@@ -3825,6 +3871,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'millikin.json',
+    file: scenarioFile(
+      'millikin.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/millikin.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'minions-return.json',
     file: scenarioFile(
       'minions-return.json',
@@ -3840,6 +3896,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'mirror-entity.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/mirror-entity.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'mistrise-village.json',
+    file: scenarioFile(
+      'mistrise-village.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/mistrise-village.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),
@@ -4239,6 +4308,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/offer-immortality.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'oketra-the-true.json',
+    file: scenarioFile(
+      'oketra-the-true.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/oketra-the-true.json',
           import.meta.url,
         ),
         'utf8',
@@ -4995,6 +5077,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'rivers-rebuke.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/rivers-rebuke.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'robe-of-stars.json',
+    file: scenarioFile(
+      'robe-of-stars.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/robe-of-stars.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -6096,6 +6188,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'tetsuko-umezawa-fugitive.json',
+    file: scenarioFile(
+      'tetsuko-umezawa-fugitive.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/tetsuko-umezawa-fugitive.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'thalia-heretic-cathar.json',
     file: scenarioFile(
       'thalia-heretic-cathar.json',
@@ -6271,6 +6376,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'timetwister.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/timetwister.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'tin-street-dodger.json',
+    file: scenarioFile(
+      'tin-street-dodger.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/tin-street-dodger.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),
@@ -6605,6 +6723,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'vein-ripper.json',
+    file: scenarioFile(
+      'vein-ripper.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/vein-ripper.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'vendetta.json',
     file: scenarioFile(
       'vendetta.json',
@@ -6643,6 +6771,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'vesuva.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/vesuva.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'vexing-shusher.json',
+    file: scenarioFile(
+      'vexing-shusher.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/vexing-shusher.json', import.meta.url),
         'utf8',
       ),
     ),

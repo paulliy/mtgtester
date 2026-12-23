@@ -39,7 +39,8 @@ type Helpers = {
  * and creatures that stop attacks and blocks, statics that work from the graveyard, discounted
  * activations, granted cascade and convoke, smaller hand sizes, toughness as combat damage, and
  * attackers every able creature must block, spells and abilities with X targets, "twice X" tokens,
- * paying {X} as a trigger resolves, and "if you do" / "when you do" riders on an optional action.
+ * paying {X} as a trigger resolves, "if you do" / "when you do" riders on an optional action, mana
+ * multipliers, storage lands, uncounterable spells, phasing out by an ability, and ward costs.
  */
 export function coverageFlows(h: Helpers): Record<string, Flow> {
   const { passUntil, passStackUntil } = h;
@@ -6135,6 +6136,161 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await trove.click({ position: { x: 10, y: 8 } });
       if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
       await passStackUntil(page, life(page, 'P1').filter({ hasText: '43' }));
+    },
+    'mana-reflection-doubles-lands': async (page) => {
+      await castOnly(page, 'Mana Reflection');
+      await passStackUntil(page, permanent(page, 'P1', 'Mana Reflection'));
+      await castOnly(page, 'Scenario Hulk');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Hulk'));
+    },
+    'dreadship-reef-stores-a-counter': async (page) => {
+      await playLand(page, 'Dreadship Reef');
+      await activateOnly(page, 'Dreadship Reef');
+      const counters = permanent(page, 'P1', 'Dreadship Reef').locator('.counters');
+      await passStackUntil(page, counters);
+      await expect(counters).toContainText(/storage×1/);
+      await expect(tapBadge(page, 'P1', 'Dreadship Reef')).toHaveCount(1);
+    },
+    'dreadship-reef-pays-with-counters': async (page) => {
+      const counters = permanent(page, 'P1', 'Dreadship Reef').locator('.counters');
+      await expect(counters).toContainText(/storage×4/);
+      await castOnly(page, 'Scenario Rite');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '45' }));
+      await expect(counters).toContainText(/storage×1/);
+    },
+    'mistrise-village-enters-tapped': async (page) => {
+      await playLand(page, 'Mistrise Village');
+      await expect(tapBadge(page, 'P1', 'Mistrise Village')).toHaveCount(1);
+    },
+    'mistrise-village-protects-the-next-spell': async (page) => {
+      await playLand(page, 'Mistrise Village');
+      await activateOnly(page, 'Mistrise Village');
+      await passStackUntil(page, logLine(page, /Mistrise Village[^]*resolves/));
+      await castOnly(page, 'Scenario Bear');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Bear'));
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Denial')).toHaveCount(1);
+    },
+    'millikin-mills-for-mana': async (page) => {
+      await castOnly(page, 'Scenario Cub');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Cub'));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Island')).toHaveCount(1);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Plains')).toHaveCount(0);
+    },
+    'millikin-cast': async (page) => {
+      await castOnly(page, 'Millikin');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Millikin', '0/1'));
+    },
+    'tin-street-dodger-slips-past': async (page) => {
+      await castOnly(page, 'Tin Street Dodger');
+      await passStackUntil(page, permanent(page, 'P1', 'Tin Street Dodger'));
+      await activateOnly(page, 'Tin Street Dodger');
+      await passStackUntil(page, logLine(page, /Tin Street Dodger[^]*can't be blocked/));
+      await attack(page, [['Tin Street Dodger', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '39' }));
+    },
+    'tin-street-dodger-meets-a-wall': async (page) => {
+      await activateOnly(page, 'Tin Street Dodger');
+      await attack(page, [['Tin Street Dodger', 'P2']]);
+      await passUntil(page, gameOver(page));
+      await expect(life(page, 'P2')).toHaveText('40');
+      await expect(permanent(page, 'P2', 'Scenario Wall')).toHaveCount(1);
+    },
+    'vexing-shusher-cant-be-countered': async (page) => {
+      await castOnly(page, 'Vexing Shusher');
+      await passStackUntil(page, permanent(page, 'P1', 'Vexing Shusher'));
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Denial')).toHaveCount(1);
+    },
+    'vexing-shusher-saves-a-spell': async (page) => {
+      await castOnly(page, 'Scenario Bear');
+      await passUntil(page, page.locator('.stack li', { hasText: 'Scenario Denial' }));
+      await activateAtStack(page, 'Vexing Shusher', /countered/, /^(?!.*Denial).*Scenario Bear/s);
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Bear'));
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Denial')).toHaveCount(1);
+    },
+    'robe-of-stars-toughens': async (page) => {
+      await castOnly(page, 'Robe of Stars');
+      await passStackUntil(page, permanent(page, 'P1', 'Robe of Stars'));
+      await equipTo(page, 'Robe of Stars', 'Scenario Bear');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Bear', '2/5'));
+    },
+    'robe-of-stars-astral-projection': async (page) => {
+      await expect(permanent(page, 'P1', 'Scenario Bear')).toHaveCount(1);
+      await activateNamed(page, 'Robe of Stars', /phases out/);
+      await passStackUntil(page, logLine(page, /phases out[^]*resolves/));
+      await expect(permanent(page, 'P1', 'Scenario Bear')).toHaveCount(0);
+      await expect(permanent(page, 'P1', 'Robe of Stars')).toHaveCount(0);
+    },
+    'vein-ripper-ward-paid': async (page) => {
+      await startCast(page, 'Scenario Bolt');
+      await permanent(page, 'P2', 'Vein Ripper').click();
+      await confirmButton(page).click();
+      const pay = page.getByRole('button', { name: /^Sacrifice a creature/ }).first();
+      await passStackUntil(page, pay);
+      await pay.click();
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '36' }));
+      await expect(life(page, 'P2')).toHaveText('44');
+      await expect(inZone(page, 'P2', 'Graveyard', 'Vein Ripper')).toHaveCount(1);
+    },
+    'vein-ripper-ward-unpaid': async (page) => {
+      await startCast(page, 'Scenario Bolt');
+      await permanent(page, 'P2', 'Vein Ripper').click();
+      await confirmButton(page).click();
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Bolt'));
+      await expect(permanent(page, 'P2', 'Vein Ripper')).toHaveCount(1);
+    },
+    'vein-ripper-cast': async (page) => {
+      await castOnly(page, 'Vein Ripper');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Vein Ripper', '6/5'));
+      await expect(keyword(page, 'P1', 'Vein Ripper', 'flying')).toHaveCount(1);
+    },
+    'tetsuko-small-creatures-slip-through': async (page) => {
+      await castOnly(page, 'Tetsuko Umezawa, Fugitive');
+      await passStackUntil(page, permanent(page, 'P1', 'Tetsuko Umezawa, Fugitive'));
+      await attack(page, [['Scenario Elf', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '39' }));
+    },
+    'tetsuko-leaves-a-bear-blockable': async (page) => {
+      await attack(page, [['Scenario Bear', 'P2']]);
+      await passUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Bear'));
+      await expect(life(page, 'P2')).toHaveText('40');
+    },
+    'oketra-attacks-with-three-others': async (page) => {
+      await expect(keyword(page, 'P1', 'Oketra the True', 'double strike')).toHaveCount(1);
+      await attack(page, [['Oketra the True', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '34' }));
+    },
+    'oketra-waits-with-two-others': async (page) => {
+      await passUntil(page, gameOver(page));
+      await expect(life(page, 'P2')).toHaveText('40');
+      await expect(tapBadge(page, 'P1', 'Oketra the True')).toHaveCount(0);
+    },
+    'oketra-makes-a-warrior': async (page) => {
+      await castOnly(page, 'Oketra the True');
+      await passStackUntil(page, permanent(page, 'P1', 'Oketra the True'));
+      await activateOnly(page, 'Oketra the True');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Warrior', '1/1'));
+      await expect(keyword(page, 'P1', 'Warrior', 'vigilance')).toHaveCount(1);
+    },
+    'ascendant-evincar-sorts-by-color': async (page) => {
+      await castOnly(page, 'Ascendant Evincar');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Shade', '3/3'));
+      await expect(powerToughness(page, 'P1', 'Scenario Bear', '1/1')).toHaveCount(1);
+      await expect(powerToughness(page, 'P1', 'Ascendant Evincar', '3/3')).toHaveCount(1);
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Elf')).toHaveCount(1);
+    },
+    'gaeas-herald-cast': async (page) => {
+      await castOnly(page, "Gaea's Herald");
+      await passStackUntil(page, powerToughness(page, 'P1', "Gaea's Herald", '1/1'));
+    },
+    'gaeas-herald-protects-creature-spells': async (page) => {
+      await castOnly(page, 'Scenario Bear');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Bear'));
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Denial')).toHaveCount(1);
+    },
+    'gaeas-herald-leaves-sorceries-alone': async (page) => {
+      await castOnly(page, 'Scenario Pact');
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Pact'));
+      await expect(life(page, 'P1')).toHaveText('40');
     },
   };
 }

@@ -198,6 +198,30 @@ export function totalPips(cost: ParsedManaCost): number {
  */
 export type ManaUnit = readonly (Color | 'C')[];
 
+/** What an effect does to the mana an ability of a permanent makes, with its choices resolved. */
+export type ProductionStep =
+  | { kind: 'multiply'; factor: number }
+  | { kind: 'fixed'; units: ManaUnit[] }
+  | { kind: 'oneOfProducedTypes' }
+  | { kind: 'chosenColor'; color: Color };
+
+/**
+ * One such effect on one source. Where the ability's own choice splits the result into
+ * alternatives (one {T}, so only one is used), `alternative` says which of the `of` this one is.
+ */
+export interface ProductionRider {
+  /** The permanent the effect comes from: once it has left, the effect no longer applies. */
+  sourceCardId: string;
+  step: ProductionStep;
+  alternative: number;
+  of: number;
+}
+
+/** A mana ability's unresolved production and the effects on it, in the order they apply. */
+export interface ProductionSpec extends ManaAbilitySpec {
+  riders?: ProductionRider[];
+}
+
 /**
  * An activatable mana source — a permanent whose mana ability can be paid for right now.
  * Availability (untapped? not summoning-sick?) is decided by `manaSourcesFor` before the
@@ -211,7 +235,9 @@ export interface ManaSource {
   /** Production needs a state-dependent read; the fixed-production witness cannot certify it. */
   stateDependentProduction?: true;
   /** Unresolved printed/granted production, evaluated after this activation pays its costs. */
-  productionSpec?: ManaAbilitySpec;
+  productionSpec?: ProductionSpec;
+  /** One of the alternatives of "Remove X storage counters …: Add X mana", with its X fixed. */
+  countersRemovedForMana?: true;
   /** Shared, finite resources consumed by this activation. */
   resources?: readonly { key: string; amount: number; available: number }[];
   /** Eligible physical cards for each sacrifice in the activation cost. */
@@ -645,7 +671,18 @@ function solveWithCostly(
 ): PaymentPlan | null {
   const entries = usableEntries.filter((e) => e.restriction === undefined);
   const sources = usableSources.filter((s) => s.restriction === undefined);
-  return solveFrom(cost, entries, sources, covers, executionCost);
+  const plan = solveFrom(cost, entries, sources, covers, executionCost);
+  if (plan !== null) return plan;
+  // The search takes sources in order, and a free source that covers nothing of `cost` is passed
+  // over before a later source's activation cost is known. A Plains that could only pay the {1} of
+  // Dreadship Reef needs the Reef to come first, so try once more with those sources in front.
+  const costlyFirst = [
+    ...sources.filter((s) => s.manaCost !== undefined),
+    ...sources.filter((s) => s.manaCost === undefined),
+  ];
+  return costlyFirst.every((source, index) => source === sources[index])
+    ? null
+    : solveFrom(cost, entries, costlyFirst, covers, executionCost);
 }
 
 /**
@@ -807,14 +844,54 @@ function orderForActivation(
   return { ...plan, tapSources: order, tapCardIds: order.map((s) => s.cardId) };
 }
 
+/** Below this many sources, looking for equivalent alternatives costs more than trying them. */
+const EQUIVALENT_ALTERNATIVES_FROM = 32;
+
+/**
+ * `sources` without the alternatives that no part of this payment can tell from an earlier one.
+ *
+ * A doubled "X mana in any combination of colors" (Mana Reflection beside Crucible of the Spirit
+ * Dragon) is one alternative for each set of colors it can make, thousands of them. Mana of a color
+ * past everything the payment asks of that color can only pay generic costs, as any mana can, so
+ * two alternatives that make as much mana and agree on each color up to that point pay for exactly
+ * the same things. The first of each class is kept, so the first plan found is the same one.
+ */
+function withoutEquivalentAlternatives(
+  sources: readonly ManaSource[],
+  cost: ParsedManaCost,
+): readonly ManaSource[] {
+  if (sources.length < EQUIVALENT_ALTERNATIVES_FROM) return sources;
+  const asked = emptyPool();
+  for (const part of [cost, ...sources.map((source) => source.manaCost)]) {
+    if (part === undefined) continue;
+    if ((part.hybrid?.length ?? 0) > 0 || (part.phyrexian?.length ?? 0) > 0) return sources;
+    if (part.spendAsAnyColor === true) return sources;
+    for (const color of ALL_COLORS) asked[color] += part.colored[color];
+    asked.C += part.colorless;
+  }
+  const seen = new Set<string>();
+  return sources.filter((source) => {
+    if (source.convoke === true || source.units.some((unit) => unit.length !== 1)) return true;
+    const made = emptyPool();
+    for (const unit of source.units) made[unit[0]!]++;
+    const { units, productionSpec: _productionSpec, ...rest } = source;
+    const useful = (['C', ...ALL_COLORS] as const).map((sym) => Math.min(made[sym], asked[sym]));
+    const key = `${units.length}|${useful.join(',')}|${JSON.stringify(rest)}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
 /** The exact solve over a fixed set of usable entries and sources. */
 function solveFrom(
   cost: ParsedManaCost,
   usableEntries: readonly ManaEntry[],
-  usableSources: readonly ManaSource[],
+  allSources: readonly ManaSource[],
   covers: LifeCheck,
   executionCost: ParsedManaCost = cost,
 ): PaymentPlan | null {
+  const usableSources = withoutEquivalentAlternatives(allSources, executionCost);
   // Work on a mutable remaining-cost copy. Strategy: satisfy colored + {C} pips first
   // (they are the constrained ones), then generic from whatever remains.
   const remaining: ParsedManaCost = {
@@ -988,6 +1065,23 @@ function solveFrom(
       .map((s) => `${usableSources.indexOf(s)}`)
       .join(',')}${tapKey()}${convokePaymentKey()}`;
 
+  // When activating the sources needs no particular order and no other permanents, a plan that
+  // covers every pip always works, so needing less is never worse. Then one unit of a symbol is
+  // best spent on that symbol's own pip, next on a generic pip, and floats only when it can pay
+  // for neither: once the better use has failed, the worse ones are not tried. Only failures are
+  // skipped, so the first plan found is unchanged. Without this, a source making twenty mana
+  // tried every way to split them between colored pips, generic pips and floating.
+  const orderFree =
+    !hasHybrid &&
+    executionCost.spendAsAnyColor !== true &&
+    usableSources.every(
+      (s) =>
+        s.manaCost === undefined &&
+        s.sacrifices === undefined &&
+        s.taps === undefined &&
+        s.convoke !== true,
+    );
+
   const solve = (srcIdx: number, need2: ParsedManaCost): boolean => {
     if (totalPips(need2) === 0) {
       // Relaxed-color arithmetic is only an optimistic search bound. Validate the
@@ -1083,12 +1177,17 @@ function solveFrom(
         produced.pop();
         return false;
       };
+      let floatWorse = false;
       for (const sym of candidates) {
         // Cover a colored pip / a hybrid pip / a {C} pip / a generic pip with this symbol.
         if (sym !== 'C' && needNow.colored[sym] > 0) {
           const next = { ...needNow, colored: { ...needNow.colored } };
           next.colored[sym] -= 1;
           if (attempt(sym, next)) return true;
+          if (orderFree) {
+            floatWorse ||= src.linked !== true || sym === candidates[0];
+            continue;
+          }
         }
         if (sym !== 'C' && needNow.hybrid && needNow.hybrid.length > 0) {
           const hIdx = needNow.hybrid.findIndex((h) => h.includes(sym as Color));
@@ -1103,13 +1202,19 @@ function solveFrom(
           const next = { ...needNow, colored: { ...needNow.colored } };
           next.colorless -= 1;
           if (attempt('C', next)) return true;
+          if (orderFree) {
+            floatWorse ||= src.linked !== true || sym === candidates[0];
+            continue;
+          }
         }
         if (needNow.generic > 0) {
           const next = { ...needNow, colored: { ...needNow.colored } };
           next.generic -= 1;
           if (attempt(sym, next)) return true;
+          if (orderFree) floatWorse ||= src.linked !== true || sym === candidates[0];
         }
       }
+      if (floatWorse) return false;
       // Let this unit float (produce surplus): it still yields mana — record its first
       // (candidate, so a linked unit floats the forced color) symbol so `produced` matches
       // what tapping actually adds to the pool.

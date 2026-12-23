@@ -334,6 +334,8 @@ function parseEntersUnlessClauseUntraced(clause: string, card: OracleCard): Cond
     const n = m === null ? null : parseAmount(m[1] as string);
     if (n !== null) return { kind: 'anyPlayerLifeAtMost', n };
   }
+  // "~ enters tapped unless it's your turn" (Horned Loch-Whale).
+  if (clause === "it's your turn") return { kind: 'yourTurn' };
   // "you have two or more opponents"
   {
     const m = clause.match(/^you have (\w+) or (more|fewer) opponents$/);
@@ -411,6 +413,12 @@ const atLeast = (left: Value, n: number): Condition => ({
 function parseMoreConditions(clause: string, card: OracleCard): Condition | null {
   if (clause === "it's your turn") return { kind: 'yourTurn' };
   if (clause === "it's not your turn") return { kind: 'notYourTurn' };
+  // "a player has no cards in hand" (Lupine Prototype): any one player, you included.
+  if (clause === 'a player has no cards in hand')
+    return anyOfConditions(
+      { kind: 'playerStat', who: 'you', stat: 'cardsInHand', cmp: '<=', n: 0 },
+      { kind: 'playerStat', who: 'anOpponent', stat: 'cardsInHand', cmp: '<=', n: 0 },
+    );
   // "you control a creature with the greatest power among creatures on the battlefield" (High
   // Score) / "you control the creature with the greatest toughness or tied for the greatest
   // toughness" (Abzan Beastmaster): ties count, and only that card type is compared.
