@@ -10791,46 +10791,6 @@
     }
   },
   {
-    "oracleId": "2ec4288e-34c6-4831-a2c0-ba1ca1d9d1dc",
-    "name": "Ghost Quarter",
-    "handledLines": [
-      "{T}, Sacrifice this land: Destroy target land. Its controller may search their library for a basic land card, put it onto the battlefield, then shuffle."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{T}, Sacrifice this land: Destroy target land. Its controller may search their library for a basic land card, put it onto the battlefield, then shuffle.",
-            "effects": [
-              {
-                "action": "destroy",
-                "entersTapped": false,
-                "op": "removeTargetAndControllerMaySearchBasicLand",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "kind": "land"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "kind": "tap"
-            },
-            {
-              "kind": "sacrificeSelf"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "2ee08dcd-5558-45be-b619-8a550f3865ad",
     "name": "Experimental Augury",
     "handledLines": [
@@ -80767,46 +80727,6 @@
             },
             "layer": 6
           }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-ghost-quarter",
-    "name": "Ghost Quarter",
-    "handledLines": [
-      "{T}, Sacrifice this land: Destroy target land. Its controller may search their library for a basic land card, put it onto the battlefield, then shuffle."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{T}, Sacrifice this land: Destroy target land. Its controller may search their library for a basic land card, put it onto the battlefield, then shuffle.",
-            "effects": [
-              {
-                "action": "destroy",
-                "entersTapped": false,
-                "op": "removeTargetAndControllerMaySearchBasicLand",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "kind": "land"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "kind": "tap"
-            },
-            {
-              "kind": "sacrificeSelf"
-            }
-          ],
-          "timing": "any"
         }
       ]
     },
