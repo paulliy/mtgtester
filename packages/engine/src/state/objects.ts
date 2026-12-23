@@ -5643,18 +5643,25 @@ export function queueActivationTriggers(
   ctx: GameContext,
   ability: EngineStackObject,
   lifePaid: number,
+  source?: EnginePermanent,
 ): void {
   assertTriggerEventFamily('activatesAbility', 'player');
   // Queueing changes only the pending triggers, which no layer reads (`withReadScope`).
-  withReadScope(ctx, () => queueActivationTriggersIn(ctx, ability, lifePaid));
+  withReadScope(ctx, () => queueActivationTriggersIn(ctx, ability, lifePaid, source));
 }
 
 function queueActivationTriggersIn(
   ctx: GameContext,
   ability: EngineStackObject,
   lifePaid: number,
+  source: EnginePermanent | undefined,
 ): void {
   const playerId = ability.controllerId;
+  // The permanent as it is, or last was when its own cost removed it (CR 608.2h).
+  const sourceCandidate = (): SelectorCandidate | undefined =>
+    source === undefined
+      ? undefined
+      : (source.lastKnownFacts ?? captureObjectFacts(ctx, source)).candidate;
   const watchers: {
     controllerId: PlayerId;
     sourceCardId: string;
@@ -5688,13 +5695,17 @@ function queueActivationTriggersIn(
     for (const watched of watcher.abilities) {
       const spec = watched.trigger;
       if (spec === undefined || spec.when !== 'activatesAbility') continue;
-      if (spec.player === 'you' && watcher.controllerId !== playerId) continue;
+      if ((spec.player === 'you') !== (watcher.controllerId === playerId)) continue;
       if (spec.lifePaid === true && lifePaid <= 0) continue;
       const from: SelectorSource = {
         cardId: watcher.sourceCardId,
         controllerId: watcher.controllerId,
         eventPlayerId: playerId,
       };
+      if (spec.sourceFilter !== undefined) {
+        const candidate = sourceCandidate();
+        if (candidate === undefined || !selectMatches(candidate, spec.sourceFilter, from)) continue;
+      }
       if (spec.condition !== undefined && !evaluateCondition(ctx, spec.condition, from)) continue;
       const copies =
         1 +
@@ -5839,6 +5850,7 @@ export function queuePlayerTriggersForEvent(
       return null;
     if (spec.when === 'playerDealtDamage' && spec.noncombat === true && combatDamage !== false)
       return null;
+    if (spec.when === 'playerDealtDamage' && (amount ?? 0) < (spec.minAmount ?? 0)) return null;
     const eventPlayerId =
       spec.when === 'playerDealtDamage' && sourceControllerId !== undefined
         ? sourceControllerId

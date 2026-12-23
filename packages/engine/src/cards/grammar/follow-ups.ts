@@ -84,6 +84,7 @@ export function parseFollowUpSentence(
   return (
     parseTheirTokens(s, alloc, card, opts) ??
     parseForEachRemoved(s, card, opts) ??
+    parseReturnExiled(s, opts) ??
     parseForEachPermanent(s, card, sentence) ??
     parseIfXIsAtLeast(s, card, opts, sentence) ??
     parseIfNow(s, card, opts, sentence) ??
@@ -156,6 +157,24 @@ function parseTheirTokens(
   return scope?.kind === 'one'
     ? [{ op: 'drawTarget', target: scope.ref, count: constant(1), optional: true }]
     : null;
+}
+
+/** "Return those cards to the battlefield … at the beginning of the next end step." (Ghostway) */
+function parseReturnExiled(s: string, opts: FollowUpOptions): Effect[] | null {
+  const m =
+    s.match(
+      /^return (?:those|the exiled) cards to the battlefield( tapped)? under their owners?'?s?'? control at the beginning of the next end step$/,
+    ) ??
+    s.match(
+      /^at the beginning of the next end step, return (?:those|the exiled) cards to the battlefield( tapped)? under their owners?'?s?'? control$/,
+    );
+  if (m === null || opts.lastRemoval?.how !== 'exiled') return null;
+  return [
+    {
+      op: 'returnExiledThisWayAtNextEndStep',
+      ...(m[1] === undefined ? {} : { tapped: true as const }),
+    },
+  ];
 }
 
 /** "For each creature destroyed this way, its controller creates …" (Descent of the Dragons). */

@@ -5572,6 +5572,104 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Boar'));
       await expect(permanent(page, 'P2', 'Scenario Ogre')).toHaveCount(1);
     },
+    'dragonborn-champion-five-damage': async (page) => {
+      await attack(page, [['Dragonborn Champion', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '35' }));
+      await passStackUntil(page, hand(page, 'Island'));
+    },
+    'nest-of-scarabs-that-many-insects': async (page) => {
+      await castTargeting(page, 'Scenario Wither', ['P2', 'Scenario Colossus']);
+      await passStackUntil(page, powerToughness(page, 'P1', 'Insect', '1/1').first());
+      await expect(powerToughness(page, 'P2', 'Scenario Colossus', '1/3')).toHaveCount(1);
+    },
+    'viridian-revel-opponent-artifact': async (page) => {
+      await castTargeting(page, 'Scenario Smash', ['P2', 'Scenario Trinket']);
+      const yes = page.getByRole('button', { name: /^(Yes|Use|Accept)/ });
+      await passStackUntil(page, yes);
+      await yes.click();
+      await passStackUntil(page, hand(page, 'Island'));
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Trinket')).toHaveCount(1);
+    },
+    'zhur-taa-druid-mana-pings': async (page) => {
+      await castOnly(page, 'Scenario Elf');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Elf'));
+      for (const seat of ['P2', 'P3', 'P4'])
+        await expect(life(page, seat).filter({ hasText: '39' })).toHaveCount(1);
+    },
+    'runic-armasaur-opponent-ability': async (page) => {
+      const yes = page.getByRole('button', { name: /^(Yes|Use|Accept)/ });
+      await passUntil(page, yes);
+      await yes.click();
+      await passUntil(page, hand(page, 'Island'));
+      await passUntil(page, life(page, 'P1').filter({ hasText: '39' }));
+    },
+    'hydra-omnivore-other-opponents': async (page) => {
+      await attack(page, [['Hydra Omnivore', 'P2']]);
+      for (const seat of ['P2', 'P3', 'P4'])
+        await passUntil(page, life(page, seat).filter({ hasText: '32' }));
+    },
+    'wrathful-red-dragon-passes-damage-on': async (page) => {
+      await castTargeting(page, 'Scenario Shock', ['P1', 'Wrathful Red Dragon']);
+      const seat = page.locator('.opponent[data-seat="P2"] > header');
+      await passStackUntil(page, page.getByText(/Target 1 of 1/).first());
+      await seat.click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+      await expect(permanent(page, 'P1', 'Wrathful Red Dragon')).toHaveCount(1);
+    },
+    'tifa-lockhart-landfall-doubles-power': async (page) => {
+      await castTargeting(page, 'Scenario Growth', ['P1', 'Tifa Lockhart']);
+      await passStackUntil(page, powerToughness(page, 'P1', 'Tifa Lockhart', '2/3'));
+      await playLand(page, 'Forest');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Tifa Lockhart', '4/3'));
+    },
+    'eerie-interlude-returns-together': async (page) => {
+      await castChoosing(page, 'Eerie Interlude', ['Scenario Sage', 'Scenario Bear'], false);
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Eerie Interlude'));
+      // The life comes from Scenario Sage entering again; the tapped Bear is back untapped.
+      await passUntil(page, life(page, 'P1').filter({ hasText: '43' }));
+      await expect(permanent(page, 'P1', 'Scenario Sage')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Scenario Bear')).toHaveCount(1);
+      await expect(tapBadge(page, 'P1', 'Scenario Bear')).toHaveCount(0);
+    },
+    'open-the-vaults-every-graveyard': async (page) => {
+      await castOnly(page, 'Open the Vaults');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Trinket'));
+      await expect(permanent(page, 'P2', 'Scenario Idol')).toHaveCount(1);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
+    },
+    'carmen-cruel-skymarcher-attack-returns-card': async (page) => {
+      await attack(page, [['Carmen, Cruel Skymarcher', 'P2']]);
+      const target = page.getByRole('button', { name: /Target Scenario Trinket/ });
+      await passUntil(page, target);
+      await chooseUpTo(page, ['Scenario Trinket'], false);
+      await passUntil(page, permanent(page, 'P1', 'Scenario Trinket'));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Ogre')).toHaveCount(1);
+    },
+    'arabella-abandoned-doll-counts-small-creatures': async (page) => {
+      await attack(page, [['Arabella, Abandoned Doll', 'P2']]);
+      await passUntil(page, life(page, 'P1').filter({ hasText: '42' }));
+      await expect(life(page, 'P3').filter({ hasText: '38' })).toHaveCount(1);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '37' }));
+    },
+    'repercussion-controller-takes-it-too': async (page) => {
+      await castTargeting(page, 'Scenario Shock', ['P2', 'Scenario Colossus']);
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+      await expect(permanent(page, 'P2', 'Scenario Colossus')).toHaveCount(1);
+    },
+    'dissipation-field-returns-the-source': async (page) => {
+      await passUntil(page, gameOver(page));
+      await expect(life(page, 'P1').filter({ hasText: '39' })).toHaveCount(1);
+      await expect(permanent(page, 'P2', 'Scenario Pinger')).toHaveCount(0);
+    },
+    'into-the-north-snow-land': async (page) => {
+      await castOnly(page, 'Into the North');
+      const pick = cardChoice(page, 'Scenario Glacier', 'Put onto the battlefield tapped');
+      await passStackUntil(page, pick);
+      await pick.click();
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Glacier'));
+      await expect(tapBadge(page, 'P1', 'Scenario Glacier')).toHaveCount(1);
+    },
     'gaze-of-granite-x-two': async (page) => {
       await castWithX(page, 'Gaze of Granite', 2);
       await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Bear'));

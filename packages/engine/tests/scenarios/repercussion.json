@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "card": "Repercussion",
+  "supportCards": [
+    {
+      "name": "Scenario Shock",
+      "typeLine": "Instant",
+      "manaCost": "{R}",
+      "oracleText": "Scenario Shock deals 2 damage to any target."
+    },
+    {
+      "name": "Scenario Colossus",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{4}{G}",
+      "power": "3",
+      "toughness": "5"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "repercussion-controller-takes-it-too",
+      "title": "Repercussion: the creature's controller takes the same damage",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Shock on P2's Scenario Colossus."],
+      "expectedOutcome": "Scenario Colossus takes 2 damage, and so does P2.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Shock"],
+          "battlefield": ["Mountain", "Repercussion"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Colossus"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Shock/",
+          "targets": ["Scenario Colossus"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Colossus"]
+          }
+        }
+      ]
+    }
+  ]
+}

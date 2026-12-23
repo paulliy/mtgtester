@@ -759,7 +759,7 @@ function* applyPriorityActionBody(
       queueWardTriggers(ctx, player.id, id, allTargets);
       queueBecomesTargetedTriggers(ctx, player.id, allTargets, 'ability');
       noteCrime(ctx, player.id, allTargets);
-      queueActivationTriggers(ctx, stackEntry, lifePaid);
+      queueActivationTriggers(ctx, stackEntry, lifePaid, perm);
       return;
     }
 

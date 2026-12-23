@@ -32429,6 +32429,297 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "9e51ccf9-d55d-4231-8ff5-ef3ca1485c8d": {
+      "name": "Dragonborn Champion",
+      "oracleSha256": "ee60b4b43131e7def89d52287dd511df4c81623c4d7d5ddb6f0aaee790a12491",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Trample",
+          "implementation": ["static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever a source you control deals 5 or more damage to a player, draw a card.",
+          "implementation": [
+            "interpreter: playerDealtDamage head with sourceController you and minAmount 5"
+          ],
+          "engineTestIds": [
+            "cards/dragonborn-champion.test.ts::dragonborn-champion-five-damage",
+            "batch56.test.ts::dragonborn-champion"
+          ],
+          "viewerScenarioIds": ["dragonborn-champion-five-damage"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "1f21cf59-6390-44b4-ab2e-ef290dfd8c85": {
+      "name": "Nest of Scarabs",
+      "oracleSha256": "d37e1186bac93255218c59aa1acc6b1116c479a42be392cd5a1afc47d7de5a59",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever you put one or more -1/-1 counters on a creature, create that many 1/1 black Insect creature tokens.",
+          "implementation": [
+            "interpreter: countersPut byYou with the -1/-1 kind; that many tokens"
+          ],
+          "engineTestIds": ["cards/nest-of-scarabs.test.ts::nest-of-scarabs-that-many-insects"],
+          "viewerScenarioIds": ["nest-of-scarabs-that-many-insects"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c24b0c7d-1a4b-4eca-8d83-9e81ed3b3b27": {
+      "name": "Viridian Revel",
+      "oracleSha256": "011a43ccce425aaa3d311a06c825ae67f8f22424be1445c3268449c1b5f582d4",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever an artifact is put into an opponent's graveyard from the battlefield, you may draw a card.",
+          "implementation": [
+            "interpreter: leavesBattlefield to a graveyard, card owned by an opponent; optional draw"
+          ],
+          "engineTestIds": [
+            "cards/viridian-revel.test.ts::viridian-revel-opponent-artifact",
+            "batch56.test.ts::viridian-revel-own"
+          ],
+          "viewerScenarioIds": ["viridian-revel-opponent-artifact"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "5979310e-38c8-489f-ab9e-2723af98a3a5": {
+      "name": "Zhur-Taa Druid",
+      "oracleSha256": "eea2a2492be0042bc6ef19b669b27a25202e7389f4aff3a5ae5cc1e1deb8c5a7",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {G}.",
+          "implementation": ["interpreter: mana ability"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever you tap this creature for mana, it deals 1 damage to each opponent.",
+          "implementation": [
+            "interpreter: becomesTapped forMana on itself; damage to each opponent"
+          ],
+          "engineTestIds": ["cards/zhur-taa-druid.test.ts::zhur-taa-druid-mana-pings"],
+          "viewerScenarioIds": ["zhur-taa-druid-mana-pings"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "48e8ae59-a234-498e-9dae-bac8d1424ea5": {
+      "name": "Runic Armasaur",
+      "oracleSha256": "e32fbba19b4f8f3ce82e640ed96429a110454ea2ee6550f452c19bf8cd37f9f3",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever an opponent activates an ability of a creature or land that isn't a mana ability, you may draw a card.",
+          "implementation": [
+            "interpreter: activatesAbility by an opponent with a creature or land source; optional draw"
+          ],
+          "engineTestIds": ["cards/runic-armasaur.test.ts::runic-armasaur-opponent-ability"],
+          "viewerScenarioIds": ["runic-armasaur-opponent-ability"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "8f504855-f3df-4284-a189-e799bcddf620": {
+      "name": "Hydra Omnivore",
+      "oracleSha256": "98ff8f6b84544c9ac11aec0a264240be476456945d53bea4ce4bcc4f9de5db38",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever this creature deals combat damage to an opponent, it deals that much damage to each other opponent.",
+          "implementation": [
+            "interpreter: combat damage to an opponent; eachOpponentDamage except the event player"
+          ],
+          "engineTestIds": ["cards/hydra-omnivore.test.ts::hydra-omnivore-other-opponents"],
+          "viewerScenarioIds": ["hydra-omnivore-other-opponents"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "17c2a962-994a-49f1-8c4e-ebcc43c3c92a": {
+      "name": "Wrathful Red Dragon",
+      "oracleSha256": "aee9b3aacbed786897d25363e6843f9066b5df56df8999d96e2b11e57da85d34",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever a Dragon you control is dealt damage, it deals that much damage to any target that isn't a Dragon.",
+          "implementation": [
+            "interpreter: dealtDamage head on a Dragon; that much damage from it to any target that is not a Dragon"
+          ],
+          "engineTestIds": [
+            "cards/wrathful-red-dragon.test.ts::wrathful-red-dragon-passes-damage-on"
+          ],
+          "viewerScenarioIds": ["wrathful-red-dragon-passes-damage-on"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "878df304-9d6d-4ce9-b65b-1439c251f3e0": {
+      "name": "Tifa Lockhart",
+      "oracleSha256": "4f4bca9c9b641cb48d476b232f03e77c47117acbcf8e2d124228f79a67fd7904",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Trample",
+          "implementation": ["static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Landfall — Whenever a land you control enters, double Tifa Lockhart's power until end of turn.",
+          "implementation": ["interpreter: landfall; doublePowerTarget on the source (CR 701.10b)"],
+          "engineTestIds": ["cards/tifa-lockhart.test.ts::tifa-lockhart-landfall-doubles-power"],
+          "viewerScenarioIds": ["tifa-lockhart-landfall-doubles-power"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "0634091a-a74c-4cea-b6d1-7324a725554a": {
+      "name": "Eerie Interlude",
+      "oracleSha256": "074daf3d2b46e8b6924727c163dda02b2be78d7e8de7a41c8ece0ac363d0a319",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Exile any number of target creatures you control. Return those cards to the battlefield under their owner's control at the beginning of the next end step.",
+          "implementation": [
+            "interpreter: exile any number of target creatures; one delayed trigger returns those cards"
+          ],
+          "engineTestIds": ["cards/eerie-interlude.test.ts::eerie-interlude-returns-together"],
+          "viewerScenarioIds": ["eerie-interlude-returns-together"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "1e9c473e-bd65-4e1f-b2ab-cac58dc581c9": {
+      "name": "Open the Vaults",
+      "oracleSha256": "f407bb77d37dcb1120137e0625ba8bc9409ed9864183f07d97441ac437e14334",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Return all artifact and enchantment cards from all graveyards to the battlefield under their owners' control. (Auras with nothing to enchant remain in graveyards.)",
+          "implementation": [
+            "interpreter: graveyardToBattlefieldEach over every graveyard under owner control"
+          ],
+          "engineTestIds": ["cards/open-the-vaults.test.ts::open-the-vaults-every-graveyard"],
+          "viewerScenarioIds": ["open-the-vaults-every-graveyard"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "84c24e62-26bd-4ca4-b6b9-d31e2065f13b": {
+      "name": "Carmen, Cruel Skymarcher",
+      "oracleSha256": "404800fe4ff3e7009c4ae0634539c55aa9f8c8c16bc5ece7433707d0fa0ba4fa",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever a player sacrifices a permanent, put a +1/+1 counter on Carmen and you gain 1 life.",
+          "implementation": ["interpreter: sacrificed trigger; counter and life"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever Carmen attacks, return up to one target permanent card with mana value less than or equal to Carmen's power from your graveyard to the battlefield.",
+          "implementation": [
+            "interpreter: attacks trigger; up to one permanent card bounded by the source's power"
+          ],
+          "engineTestIds": [
+            "cards/carmen-cruel-skymarcher.test.ts::carmen-cruel-skymarcher-attack-returns-card",
+            "batch56.test.ts::carmen-too-big"
+          ],
+          "viewerScenarioIds": ["carmen-cruel-skymarcher-attack-returns-card"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "7c4bbb1b-29c4-4e06-aed0-b361293a585b": {
+      "name": "Arabella, Abandoned Doll",
+      "oracleSha256": "e288655671b7e883742b4d2b2f34f66b34b32ee4182308ce6bb5f8d2bb941e37",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever Arabella attacks, it deals X damage to each opponent and you gain X life, where X is the number of creatures you control with power 2 or less.",
+          "implementation": [
+            "interpreter: attacks trigger; damage and life equal to the creatures with power 2 or less"
+          ],
+          "engineTestIds": [
+            "cards/arabella-abandoned-doll.test.ts::arabella-abandoned-doll-counts-small-creatures"
+          ],
+          "viewerScenarioIds": ["arabella-abandoned-doll-counts-small-creatures"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f6069a4f-744e-43e8-9f8b-7c13b8b0187f": {
+      "name": "Repercussion",
+      "oracleSha256": "ed32c171c2b4989b257d3318e80a81d3191bfc94964b06f36d7cf698ee22bf9e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever a creature is dealt damage, this enchantment deals that much damage to that creature's controller.",
+          "implementation": [
+            "interpreter: dealtDamage head bound to the creature's controller; that much damage"
+          ],
+          "engineTestIds": [
+            "cards/repercussion.test.ts::repercussion-controller-takes-it-too",
+            "batch56.test.ts::repercussion-lethal"
+          ],
+          "viewerScenarioIds": ["repercussion-controller-takes-it-too"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "35426427-4268-4c8f-9fe1-270f2ce43d97": {
+      "name": "Dissipation Field",
+      "oracleSha256": "1d29ca81e328fcf15c356eef0de6c9516bec61bb9afd041e85b474cd59f9d68c",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever a permanent deals damage to you, return it to its owner's hand.",
+          "implementation": [
+            "interpreter: dealsDamageToPlayer toYou for any permanent; returnToHand on it"
+          ],
+          "engineTestIds": [
+            "cards/dissipation-field.test.ts::dissipation-field-returns-the-source",
+            "batch56.test.ts::dissipation-field-others"
+          ],
+          "viewerScenarioIds": ["dissipation-field-returns-the-source"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "30aefabc-5fd2-451b-aa93-8e5a972c7691": {
+      "name": "Into the North",
+      "oracleSha256": "d367df747efbee4060147c06f37c8f089ac419130779a616b13d4402ef5f29bf",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Search your library for a snow land card, put it onto the battlefield tapped, then shuffle.",
+          "implementation": ["interpreter: searchLibrary for a snow land, tapped; shuffle"],
+          "engineTestIds": ["cards/into-the-north.test.ts::into-the-north-snow-land"],
+          "viewerScenarioIds": ["into-the-north-snow-land"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

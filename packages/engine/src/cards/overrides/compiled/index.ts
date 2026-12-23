@@ -540,33 +540,6 @@ const BATCH_CHUNK_001: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'fade8af0-5fdb-4237-9dd6-48bfd1d62767',
-    name: 'Bulk Up',
-    handledLines: ["Double target creature's power until end of turn."],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [
-          {
-            kind: 'creature',
-          },
-        ],
-        effects: [
-          {
-            op: 'doublePowerTarget',
-            target: 0,
-          },
-        ],
-        description: "Double target creature's power until end of turn.",
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-001',
-    patchSha256: '47d441e65af4d0dd7da794fae5e213268716da3b37bdf559a1544e823e17abf3',
-    behaviorSha256: '3a73b81abf631ce836c112840505f5ae63b6df60a2000aa0d9c75f25872360f3',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '5b5bf1fa-6502-4790-b66b-f0f8504ebc7c',
     name: 'Cabal Ritual',
     handledLines: [
@@ -3002,66 +2975,6 @@ const BATCH_CHUNK_001: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '605c1ee0-5e8a-4e0a-a99b-42a38873f822',
-    name: 'Welcoming Vampire',
-    handledLines: [
-      'Whenever one or more other creatures you control with power 2 or less enter, draw a card. This ability triggers only once each turn.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'permanent',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'other',
-                  },
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                  {
-                    kind: 'powerAtMost',
-                    n: 2,
-                  },
-                ],
-              },
-            },
-            aggregate: true,
-            oncePerTurn: true,
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'draw',
-              count: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-          ],
-          description:
-            'Whenever one or more other creatures you control with power 2 or less enter, draw a card. This ability triggers only once each turn.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-001',
-    patchSha256: '654cf06a43cebb3ae51545be7ab42081084434abfa0029b8dbc422874a418763',
-    behaviorSha256: '78b6ac22af2f2542115ffc9d62d5dcc6f6c69c6e2069721ac808d5443f3e21e6',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'fdba89eb-1cf5-46e6-9d09-1adb9bc40fcd',
     name: 'Yahenni, Undying Partisan',
     handledLines: ['Sacrifice another creature: ~ gains indestructible until end of turn.'],
@@ -3453,57 +3366,6 @@ const BATCH_CHUNK_002: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-002',
     patchSha256: 'a3f631cf0882b0e866ccf067273c2d4bee512c59623d2b9fb08e80830f0ae295',
     behaviorSha256: 'c8c806e1b24ef8a0cfbe2d4da4c3745081c8a327a9d5198e862964e94997d6f3',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '8a05ec32-7b0c-4f23-a4f7-413301c2a70a',
-    name: 'Coastal Piracy',
-    handledLines: [
-      'Whenever a creature you control deals combat damage to an opponent, you may draw a card.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'dealsCombatDamageToPlayer',
-            subject: {
-              kind: 'permanent',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                ],
-              },
-            },
-          },
-          optional: true,
-          targets: [],
-          effects: [
-            {
-              op: 'draw',
-              count: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-          ],
-          description:
-            'Whenever a creature you control deals combat damage to an opponent, you may draw a card.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-002',
-    patchSha256: '6b082caf1aff2a84a17b3eb5a27f2a80c4599cb959cc1eead002711ee496c07f',
-    behaviorSha256: '32cd3e4f2dd531843074db1ded0eca2e051296a3b218d942168b09b8b6df35aa',
     acceptedBy: 'main-thread',
   },
   {
@@ -8883,63 +8745,6 @@ const BATCH_CHUNK_004: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'e1e0dc37-20c9-4236-ae01-e0891ce83afb',
-    name: 'Devilish Valet',
-    handledLines: [
-      "Whenever another creature you control enters, double this creature's power until end of turn.",
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'permanent',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'other',
-                  },
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                ],
-              },
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'pumpEachUntilEot',
-              selector: {
-                kind: 'self',
-              },
-              power: {
-                kind: 'powerOfSource',
-              },
-              toughness: 0,
-            },
-          ],
-          description:
-            "Whenever another creature you control enters, double this creature's power until end of turn.",
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-004',
-    patchSha256: '1ee22fc4de6f653aad69234e25438f9db72819e0811550f181d28cb7220bece7',
-    behaviorSha256: 'e43dcea92fcc58c1a3b11851695216f910f6823c19043cd352478d08ed4e51ae',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'fde7645a-5f02-4d5f-b38c-8390f325899e',
     name: "Druid's Deliverance",
     handledLines: ['Prevent all combat damage that would be dealt to you this turn. Populate.'],
@@ -10016,60 +9821,6 @@ const BATCH_CHUNK_004: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-004',
     patchSha256: '8b99f3eb499d8cc5c9848db35373ec5a63b0b876a68a5bfa0618129d2af4eaff',
     behaviorSha256: 'd8990d50a5b4c2ab39a38c0e97e7f70efa92c20701e864fc519c646171183062',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '068b370f-a358-4244-8050-6c81680c55c7',
-    name: 'Stocking the Pantry',
-    handledLines: [
-      'Whenever you put one or more +1/+1 counters on a creature you control, put a supply counter on this enchantment.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'countersPut',
-            subject: {
-              kind: 'permanent',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                ],
-              },
-            },
-            counter: '+1/+1',
-            byYou: true,
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'putCountersEach',
-              selector: {
-                kind: 'self',
-              },
-              counter: 'supply',
-              count: 1,
-            },
-          ],
-          description:
-            'Whenever you put one or more +1/+1 counters on a creature you control, put a supply counter on this enchantment.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-004',
-    patchSha256: '3fcdccda0cc89a235b374e20ea4a674195f6f82a9462ac685a3e7f3d4f074a0c',
-    behaviorSha256: '8fb8adae633df4c9c984d4f7562f18df719e3255e4f910854646343d61b34e76',
     acceptedBy: 'main-thread',
   },
   {
@@ -15329,78 +15080,6 @@ const BATCH_CHUNK_006: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-006',
     patchSha256: 'd98593ec4a3b33b7c8a21fef6ceed585ac02ee3c5f4775d296feb50a91eef775',
     behaviorSha256: 'd56aa92da064687b900d6b87a6833159eade0dda47110024d7a5ad704aa087c5',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '16e9c452-6288-4da8-813d-2eb6b7a538c3',
-    name: 'Valley Mightcaller',
-    handledLines: [
-      'Whenever another Frog, Rabbit, Raccoon, or Squirrel you control enters, put a +1/+1 counter on this creature.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'permanent',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'other',
-                  },
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'anyOf',
-                    of: [
-                      {
-                        kind: 'subtype',
-                        value: 'Frog',
-                      },
-                      {
-                        kind: 'subtype',
-                        value: 'Rabbit',
-                      },
-                      {
-                        kind: 'subtype',
-                        value: 'Raccoon',
-                      },
-                      {
-                        kind: 'subtype',
-                        value: 'Squirrel',
-                      },
-                    ],
-                  },
-                ],
-              },
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'putCountersEach',
-              selector: {
-                kind: 'self',
-              },
-              counter: '+1/+1',
-              count: 1,
-            },
-          ],
-          description:
-            'Whenever another Frog, Rabbit, Raccoon, or Squirrel you control enters, put a +1/+1 counter on this creature.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-006',
-    patchSha256: '90036a2e5c41824b513405c2376dc11227c8bde9221b6f0e0776e83eb20d1c3f',
-    behaviorSha256: 'a22c0335261634a9e121ca9dd199a4ff128827634d6d5b88700db337afc72741',
     acceptedBy: 'main-thread',
   },
   {
@@ -27846,40 +27525,6 @@ const BATCH_CHUNK_011: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '58447f16-1df9-4e9a-bb22-b9aad042055a',
-    name: 'Mr. Orfeo, the Boulder',
-    handledLines: ["Whenever you attack, double target creature's power until end of turn."],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'attackDeclared',
-            attacker: 'you',
-          },
-          optional: false,
-          targets: [
-            {
-              kind: 'creature',
-            },
-          ],
-          effects: [
-            {
-              op: 'doublePowerTarget',
-              target: 0,
-            },
-          ],
-          description: "Whenever you attack, double target creature's power until end of turn.",
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-011',
-    patchSha256: '43ba20946724c23796d180f290fad03df3b13c86325bde9b65735c305f593b67',
-    behaviorSha256: '4649719e6826486d18a205a6b8c232e36b0d09626548aeff9050270f65f9eccb',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '25636214-c6ea-4655-a5e8-98e735da5b05',
     name: 'Ms. Bumbleflower',
     handledLines: [
@@ -32929,73 +32574,6 @@ const BATCH_CHUNK_013: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-013',
     patchSha256: 'df5021620aefa2bef88647e1baf01dd79ab9c3ce24cdfa559c4eb61fc797c8c2',
     behaviorSha256: 'a60ba162a72a80815bfb7c4ec8e60a8af495e376163ceb3df5ade1d764fc51f7',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '4d7a5b14-8fce-41f2-a0d5-fff3d15f41f6',
-    name: 'Field of Souls',
-    handledLines: [
-      'Whenever a nontoken creature is put into your graveyard from the battlefield, create a 1/1 white Spirit creature token with flying.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'dies',
-            subject: {
-              kind: 'permanent',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'not',
-                    of: {
-                      kind: 'isToken',
-                    },
-                  },
-                  {
-                    kind: 'owner',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                ],
-              },
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'createToken',
-              spec: {
-                name: 'Spirit',
-                typeLine: 'Creature — Spirit',
-                types: ['Creature'],
-                subtypes: ['Spirit'],
-                colors: ['W'],
-                power: 1,
-                toughness: 1,
-                keywords: ['flying'],
-              },
-              count: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-          ],
-          description:
-            'Whenever a nontoken creature is put into your graveyard from the battlefield, create a 1/1 white Spirit creature token with flying.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-013',
-    patchSha256: 'ddba815a5584e48a99d57ba5efb0a5b20f16b78c4427e99cbd483b5d886bcc9c',
-    behaviorSha256: 'ff1170cd8e415cc90aea2a7f51b249acd9d9373e4aa436172a244ace8022980f',
     acceptedBy: 'main-thread',
   },
   {
@@ -42616,77 +42194,6 @@ const BATCH_CHUNK_016: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-016',
     patchSha256: 'f3ac947ff43102be9e2021945d836e819dbf5132e82252ee104926bc24af844c',
     behaviorSha256: '66c6590308ac2537e17d358438e28171aeae1b35fdabcf30859f13ba8060cc8f',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'a6e654fb-3567-4b92-ae9b-d064bba7112a',
-    name: 'Neverwinter Dryad',
-    handledLines: [
-      '{2}, Sacrifice this creature: Search your library for a basic Forest card, put it onto the battlefield tapped, then shuffle.',
-    ],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 2,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 0,
-                  R: 0,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-            {
-              kind: 'sacrificeSelf',
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'searchLibrary',
-                filter: {
-                  kind: 'allOf',
-                  of: [
-                    {
-                      kind: 'supertype',
-                      value: 'Basic',
-                    },
-                    {
-                      kind: 'subtype',
-                      value: 'Forest',
-                    },
-                  ],
-                },
-                destinations: [
-                  {
-                    zone: 'battlefield',
-                    tapped: true,
-                  },
-                ],
-              },
-              {
-                op: 'shuffle',
-              },
-            ],
-            description:
-              '{2}, Sacrifice this creature: Search your library for a basic Forest card, put it onto the battlefield tapped, then shuffle.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-016',
-    patchSha256: '6a5be245cf302326638a369c8ae66a0ce28a16f7a2495a522e86ef3753f730ef',
-    behaviorSha256: 'f2d8faf4e5b18e363b5e7d38c550fa4015e4c140f7b7e2047c51bcf5bae4e084',
     acceptedBy: 'main-thread',
   },
   {

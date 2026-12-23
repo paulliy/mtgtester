@@ -1598,12 +1598,14 @@ export type Effect =
   /**
    * "Return all <filter> cards from your graveyard to the battlefield". `scope: 'all'` reads every
    * player's graveyard and still puts the cards onto the battlefield under the source's controller
-   * (Rise of the Dark Realms); "under their owners' control" is not this op.
+   * (Rise of the Dark Realms) unless `under` says otherwise.
    */
   | {
       op: 'graveyardToBattlefieldEach';
       filter: Selector;
       scope?: 'you' | 'all';
+      /** "… under their owners' control" (Open the Vaults); the source's controller otherwise. */
+      under?: 'owner';
       /** "… to the battlefield tapped" (Splendid Reclamation). */
       tapped?: true;
       /** "… with mana value X [or less]" (Immortal Servitude, Ascend from Avernus). */
@@ -1661,6 +1663,14 @@ export type Effect =
    * longer controls (CR 701.21a). Engine-built only.
    */
   | { op: 'removeCreatedObjects'; objectIds: string[]; how: 'sacrifice' | 'exile' }
+  /**
+   * "[Exile any number of target creatures you control.] Return those cards to the battlefield under
+   * their owner's control at the beginning of the next end step" (Eerie Interlude, Ghostway): one
+   * delayed trigger (CR 603.7) for every card the previous effect of this resolution exiled.
+   */
+  | { op: 'returnExiledThisWayAtNextEndStep'; tapped?: true }
+  /** Its delayed half: those same cards still in exile return together. Engine-built only. */
+  | { op: 'returnExiledCards'; objectIds: string[]; tapped?: true }
   /**
    * Suspend's last-counter trigger (CR 702.62a): "if it's exiled, you may play it without paying
    * its mana cost if able"; a creature spell cast this way gains haste.
@@ -1793,7 +1803,13 @@ export type Effect =
    */
   | { op: 'gainLifeEqualToLifeLostThisWay' }
   /** Damage from the source (or the `source` object, "target creature deals …") to each opponent. */
-  | { op: 'eachOpponentDamage'; amount: number | Value; source?: EffectRef }
+  | {
+      op: 'eachOpponentDamage';
+      amount: number | Value;
+      source?: EffectRef;
+      /** "each OTHER opponent" (Hydra Omnivore): not the player the trigger's event names. */
+      exceptEventPlayer?: true;
+    }
   /** "This land deals 1 damage to you" — damage from the source to its own controller. */
   | { op: 'damageController'; amount: number }
   /** "It deals 5 damage to each creature without flying" — the untargeted mass form. */
@@ -3563,7 +3579,13 @@ export type TriggerHead =
    * never get here. `lifePaid`: "if life was paid to activate it", a fact of that activation, so
    * the CR 603.4 resolution recheck cannot change it. The amount is the `lifePaid` value.
    */
-  | { when: 'activatesAbility'; player: 'you'; lifePaid?: true }
+  | {
+      when: 'activatesAbility';
+      player: 'you' | 'opponent';
+      lifePaid?: true;
+      /** "an ability of a creature or land": the permanent whose ability it is (Runic Armasaur). */
+      sourceFilter?: Selector;
+    }
   /**
    * "Whenever damage that would be dealt to you is prevented" (Selfless Squire): queued once per
    * prevention applied to one damage event to the player, carrying the amount it prevented
@@ -3584,6 +3606,8 @@ export type TriggerHead =
       sourceController?: 'opponent' | 'you';
       /** "deals noncombat damage" (CR 120.2b): combat damage does not trigger it. */
       noncombat?: true;
+      /** "deals 5 or more damage" (Dragonborn Champion): what that source dealt in this event. */
+      minAmount?: number;
     }
   /**
    * "Whenever a player attacks ..." (Firemane Commando, Breena, Mangara, Ever-Watching Threshold,

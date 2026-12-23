@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "card": "Wrathful Red Dragon",
+  "supportCards": [
+    {
+      "name": "Scenario Shock",
+      "typeLine": "Instant",
+      "manaCost": "{R}",
+      "oracleText": "Scenario Shock deals 2 damage to any target."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "wrathful-red-dragon-passes-damage-on",
+      "title": "Wrathful Red Dragon: damage to a Dragon goes on to a player",
+      "clauses": [2],
+      "instructions": [
+        "Cast Scenario Shock on your own Wrathful Red Dragon. Aim its triggered ability at P2."
+      ],
+      "expectedOutcome": "Wrathful Red Dragon takes 2 damage and deals 2 to P2.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Shock"],
+          "battlefield": ["Mountain", "Wrathful Red Dragon"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Shock/",
+          "targets": ["Wrathful Red Dragon"]
+        },
+        {
+          "player": "P1",
+          "choose": "Targets for Wrathful Red Dragon",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Wrathful Red Dragon"]
+          }
+        }
+      ]
+    }
+  ]
+}

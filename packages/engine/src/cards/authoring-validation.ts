@@ -662,7 +662,9 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
               (trigger as { forMana?: unknown }).forMana === true) ||
             // "That creature's controller" / "that player": the dying or entering permanent's
             // controller.
-            ((trigger.when === 'dies' || trigger.when === 'enters') &&
+            ((trigger.when === 'dies' ||
+              trigger.when === 'enters' ||
+              trigger.when === 'dealtDamage') &&
               (trigger as { subjectControllerIsEventPlayer?: unknown })
                 .subjectControllerIsEventPlayer === true);
         } catch {

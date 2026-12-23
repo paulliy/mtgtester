@@ -1,0 +1,900 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-13",
+  "cards": [
+    {
+      "sha256": "5a9103d1bd4158fcb843ae4ba66ee9dc053c4120f60a90a7e237b7dac8b6ca12",
+      "card": {
+        "oracleId": "168336e2-d795-4b75-bf21-ce128b0dd7b0",
+        "scryfallId": "3d440fb1-3e19-4615-a988-558b9d3db179",
+        "name": "Harsh Mentor",
+        "manaCost": "{1}{R}",
+        "cmc": 2,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Human Cleric",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Cleric"
+        ],
+        "oracleText": "Whenever an opponent activates an ability of an artifact, creature, or land on the battlefield, if it isn't a mana ability, this creature deals 2 damage to that player.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "2cede84666be8ae052f9feded219ea86542474ff56c978a1e1964e126a830fab",
+      "card": {
+        "oracleId": "cfd60d1f-9832-4408-b84e-0fd3018b015b",
+        "scryfallId": "17db644c-1acf-477d-9c20-f72221f1108a",
+        "name": "Forbidden Orchard",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: Add one mana of any color.\nWhenever you tap this land for mana, target opponent creates a 1/1 colorless Spirit creature token.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "0ff9508f7fa51379aff0afe9f516519337ac4f3d6f70060cfe1dbd9b3a32e830",
+      "card": {
+        "oracleId": "a8ddea1c-8d80-49c1-a5b4-630d5e51d66e",
+        "scryfallId": "d19e17fc-ae3e-4533-ab94-70d5f2e1b8cd",
+        "name": "Hapatra, Vizier of Poisons",
+        "manaCost": "{B}{G}",
+        "cmc": 2,
+        "colors": [
+          "B",
+          "G"
+        ],
+        "colorIdentity": [
+          "B",
+          "G"
+        ],
+        "typeLine": "Legendary Creature — Human Cleric",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Cleric"
+        ],
+        "oracleText": "Whenever Hapatra deals combat damage to a player, you may put a -1/-1 counter on target creature.\nWhenever you put one or more -1/-1 counters on a creature, create a 1/1 green Snake creature token with deathtouch.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "614f2259cbfd679f8d5b68aed32cfad427fb2fba9ad69a702208a2de99de23dd",
+      "card": {
+        "oracleId": "4ac94586-3ac7-4ade-af31-ad0d0e3ffc4a",
+        "scryfallId": "26008c7d-5dbe-4da2-b475-4dd307e7bc68",
+        "name": "Terrasymbiosis",
+        "manaCost": "{2}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Whenever you put one or more +1/+1 counters on a creature you control, you may draw that many cards. Do this only once each turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "6a2565ebd96d5c6db39142e00b6932be9a231f5496669d6cc74d636aab59998f",
+      "card": {
+        "oracleId": "f0357833-80b5-40ba-874a-bd22ea6e4e46",
+        "scryfallId": "44917638-3c84-4c21-b139-5084e6e1efc6",
+        "name": "Spawning Kraken",
+        "manaCost": "{5}{U}",
+        "cmc": 6,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Kraken",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Kraken"
+        ],
+        "oracleText": "Whenever a Kraken, Leviathan, Octopus, or Serpent you control deals combat damage to a player, create a 9/9 blue Kraken creature token.",
+        "power": "6",
+        "toughness": "6",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "a15222360692cf0c5d8aaa0c5378dada9dab1ec17da09ebf8c701982c633f76b",
+      "card": {
+        "oracleId": "1ba92b64-d821-4c24-aed6-fc90d0c63c10",
+        "scryfallId": "49243e92-93e3-4090-b4f7-86fa4ca2fef5",
+        "name": "Wrathful Raptors",
+        "manaCost": "{4}{R}",
+        "cmc": 5,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Dinosaur",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Dinosaur"
+        ],
+        "oracleText": "Trample\nWhenever a Dinosaur you control is dealt damage, it deals that much damage to any target that isn't a Dinosaur.",
+        "power": "5",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Trample"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b31a2457eaf687600482174ad4a51f39b4dce70ac80da839b948dfc0d5c3a488",
+      "card": {
+        "oracleId": "b012cec9-2aff-4dfb-8db1-61e830c33926",
+        "scryfallId": "21e34888-f57c-4f5d-bb5c-b82be980d145",
+        "name": "Two-Handed Axe // Sweeping Cleave",
+        "manaCost": "{2}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Artifact — Equipment",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Equipment"
+        ],
+        "oracleText": "Whenever equipped creature attacks, double its power until end of turn.\nEquip {1}{R}",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Equip",
+          "Double"
+        ],
+        "layout": "adventure",
+        "commanderLegality": "legal",
+        "isBasicLand": false,
+        "backFace": {
+          "name": "Sweeping Cleave",
+          "typeLine": "Instant — Adventure",
+          "oracleText": "Target creature you control gains double strike until end of turn. (Then exile this card. You may cast the artifact later from exile.)",
+          "manaCost": "{1}{R}",
+          "colors": [
+            "R"
+          ],
+          "power": null,
+          "toughness": null,
+          "loyalty": null,
+          "defense": null
+        }
+      }
+    },
+    {
+      "sha256": "d8607bb42245792c43210f1722afa9950432e67ff059bf244d4838b1a7c865cd",
+      "card": {
+        "oracleId": "ad225ec2-ff3a-48f6-81a7-dfdd1b75e1f7",
+        "scryfallId": "7676abd9-0a3d-4721-b17b-778d2e3c2e25",
+        "name": "Legion Leadership // Legion Stronghold",
+        "manaCost": "{1}{R/W}",
+        "cmc": 2,
+        "colors": [
+          "R",
+          "W"
+        ],
+        "colorIdentity": [
+          "R",
+          "W"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Until end of turn, double target creature's power and it gains first strike.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Double"
+        ],
+        "layout": "modal_dfc",
+        "commanderLegality": "legal",
+        "isBasicLand": false,
+        "backFace": {
+          "name": "Legion Stronghold",
+          "typeLine": "Land",
+          "oracleText": "This land enters tapped.\n{T}: Add {R} or {W}.",
+          "manaCost": null,
+          "colors": [],
+          "power": null,
+          "toughness": null,
+          "loyalty": null,
+          "defense": null
+        }
+      }
+    },
+    {
+      "sha256": "da610fac8cf86cb7e8104515c5c173618513ea910c58bebb28f0b433982f6060",
+      "card": {
+        "oracleId": "c8981af1-b0aa-4c19-8520-a7fb59018bc8",
+        "scryfallId": "02842e77-7475-4fe5-9d2e-f3c8ba56bc88",
+        "name": "Ghostway",
+        "manaCost": "{2}{W}",
+        "cmc": 3,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Exile each creature you control. Return those cards to the battlefield under their owner's control at the beginning of the next end step.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "6c7a07e09fa052551f763c6a7e9b2400e0c0fbe467238f814e0c7d5f4e79486c",
+      "card": {
+        "oracleId": "376fa374-ead1-4728-ab8b-aca230b72031",
+        "scryfallId": "7977e448-01fa-4fa5-a275-0d6a1357b35c",
+        "name": "Hide on the Ceiling",
+        "manaCost": "{X}{U}",
+        "cmc": 1,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Exile X target artifacts and/or creatures. Return the exiled cards to the battlefield under their owners' control at the beginning of the next end step.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "513cc9f451313270ac16802cacea1dd3d2feee32a6f28f9fff0635de692cc6c8",
+      "card": {
+        "oracleId": "17ce2c17-b69b-4ebf-9c3c-c64e771af101",
+        "scryfallId": "a93e3406-4e29-4bc0-ae52-cbd2ac1f99a4",
+        "name": "Alesha, Who Laughs at Fate",
+        "manaCost": "{1}{B}{R}",
+        "cmc": 3,
+        "colors": [
+          "B",
+          "R"
+        ],
+        "colorIdentity": [
+          "B",
+          "R"
+        ],
+        "typeLine": "Legendary Creature — Human Warrior",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Warrior"
+        ],
+        "oracleText": "First strike\nWhenever Alesha attacks, put a +1/+1 counter on it.\nRaid — At the beginning of your end step, if you attacked this turn, return target creature card with mana value less than or equal to Alesha's power from your graveyard to the battlefield.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "First strike",
+          "Raid"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "8d6055fdef2828ca5ead075b8095b4414a2dd8d89de130ff4e3aac51507b80ad",
+      "card": {
+        "oracleId": "cc6a83c7-e645-4a53-9550-be79b42cd851",
+        "scryfallId": "f408c5e4-e18d-4e4d-959a-f41df4c3019c",
+        "name": "Loyal Warhound",
+        "manaCost": "{1}{W}",
+        "cmc": 2,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Dog",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Dog"
+        ],
+        "oracleText": "Vigilance\nWhen this creature enters, if an opponent controls more lands than you, search your library for a basic Plains card, put it onto the battlefield tapped, then shuffle.",
+        "power": "3",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Vigilance"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "eb7cabe0fcca66a506b028ad500de106a6b0ecc981c9fe5c9d93b934b169cb85",
+      "card": {
+        "oracleId": "0f96c48f-aceb-4554-8b06-cca162151a64",
+        "scryfallId": "bce2209e-7a5c-4394-876c-e0f68cfba9ca",
+        "name": "Scouting Hawk",
+        "manaCost": "{2}{W}",
+        "cmc": 3,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Bird",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Bird"
+        ],
+        "oracleText": "Flying\nKeen Sight — When this creature enters, if an opponent controls more lands than you, search your library for a basic Plains card, put it onto the battlefield tapped, then shuffle.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Keen Sight"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "810492507ffbdb1c1c3ccaa8ad348aef7c2dc67b1cc55c259e37477b1d42b823",
+      "card": {
+        "oracleId": "69565f6e-2e23-4cd8-bd21-1283e06729a3",
+        "scryfallId": "b30df994-bb09-4d16-8443-223c6ce342dc",
+        "name": "Soulcatchers' Aerie",
+        "manaCost": "{1}{W}",
+        "cmc": 2,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Whenever a Bird is put into your graveyard from the battlefield, put a feather counter on this enchantment.\nBird creatures get +1/+1 for each feather counter on this enchantment.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "a125c4c21beb45168f4fd75eebb98c8ea4652fa73d9b2ba6955c2ea8edb265cd",
+      "card": {
+        "oracleId": "dfed42b8-b35e-4c70-9e75-25a4da158e76",
+        "scryfallId": "14aa4474-96a0-4c1d-a09d-73b9c1073b00",
+        "name": "Scrapheap",
+        "manaCost": "{3}",
+        "cmc": 3,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "Whenever an artifact or enchantment is put into your graveyard from the battlefield, you gain 1 life.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "2c11f2f4dcb6a2009971201f52f0cac92f876ef8960682368dfea08b3fe5743f",
+      "card": {
+        "oracleId": "cf681c9e-a644-44c7-b744-34faafc67d50",
+        "scryfallId": "45e668e5-ef50-43eb-852e-b111370459c8",
+        "name": "Immolation Shaman",
+        "manaCost": "{1}{R}",
+        "cmc": 2,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Lizard Shaman",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Lizard",
+          "Shaman"
+        ],
+        "oracleText": "Whenever an opponent activates an ability of an artifact, creature, or land that isn't a mana ability, this creature deals 1 damage to that player.\n{3}{R}{R}: This creature gets +3/+3 and gains menace until end of turn.",
+        "power": "1",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "6cfe8c9cc6e69607574f0e554aa7788c5f021c53c913eacec8b46455e513301f",
+      "card": {
+        "oracleId": "5bb06e6f-e3af-4caa-b66d-77248ad46b61",
+        "scryfallId": "7e95a7cc-ed77-4ca4-80db-61c0fc68bf50",
+        "name": "Lilypad Village",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: Add {C}.\n{T}: Add {U}. Spend this mana only to cast a creature spell.\n{U}, {T}: Surveil 2. Activate only if a Bird, Frog, Otter, or Rat entered the battlefield under your control this turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Surveil"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ee60b4b43131e7def89d52287dd511df4c81623c4d7d5ddb6f0aaee790a12491",
+      "card": {
+        "oracleId": "9e51ccf9-d55d-4231-8ff5-ef3ca1485c8d",
+        "scryfallId": "9f6e43a7-84b9-4e89-bfe1-442d08df34d8",
+        "name": "Dragonborn Champion",
+        "manaCost": "{2}{R}{G}",
+        "cmc": 4,
+        "colors": [
+          "G",
+          "R"
+        ],
+        "colorIdentity": [
+          "G",
+          "R"
+        ],
+        "typeLine": "Creature — Dragon Warrior",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Dragon",
+          "Warrior"
+        ],
+        "oracleText": "Trample\nWhenever a source you control deals 5 or more damage to a player, draw a card.",
+        "power": "5",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Trample"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "d37e1186bac93255218c59aa1acc6b1116c479a42be392cd5a1afc47d7de5a59",
+      "card": {
+        "oracleId": "1f21cf59-6390-44b4-ab2e-ef290dfd8c85",
+        "scryfallId": "97aa6b45-055a-411e-b2db-b373a4d3826d",
+        "name": "Nest of Scarabs",
+        "manaCost": "{2}{B}",
+        "cmc": 3,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Whenever you put one or more -1/-1 counters on a creature, create that many 1/1 black Insect creature tokens.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "011a43ccce425aaa3d311a06c825ae67f8f22424be1445c3268449c1b5f582d4",
+      "card": {
+        "oracleId": "c24b0c7d-1a4b-4eca-8d83-9e81ed3b3b27",
+        "scryfallId": "2d7f565e-0fb8-40c8-9540-213d35af846a",
+        "name": "Viridian Revel",
+        "manaCost": "{1}{G}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Whenever an artifact is put into an opponent's graveyard from the battlefield, you may draw a card.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e32fbba19b4f8f3ce82e640ed96429a110454ea2ee6550f452c19bf8cd37f9f3",
+      "card": {
+        "oracleId": "48e8ae59-a234-498e-9dae-bac8d1424ea5",
+        "scryfallId": "17913fb0-ef73-4b20-8625-b84d4e62178a",
+        "name": "Runic Armasaur",
+        "manaCost": "{1}{G}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Dinosaur",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Dinosaur"
+        ],
+        "oracleText": "Whenever an opponent activates an ability of a creature or land that isn't a mana ability, you may draw a card.",
+        "power": "2",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "aee9b3aacbed786897d25363e6843f9066b5df56df8999d96e2b11e57da85d34",
+      "card": {
+        "oracleId": "17c2a962-994a-49f1-8c4e-ebcc43c3c92a",
+        "scryfallId": "acd207de-eec3-4d82-b8b9-b1e60a7bad12",
+        "name": "Wrathful Red Dragon",
+        "manaCost": "{3}{R}{R}",
+        "cmc": 5,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Dragon",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Dragon"
+        ],
+        "oracleText": "Flying\nWhenever a Dragon you control is dealt damage, it deals that much damage to any target that isn't a Dragon.",
+        "power": "5",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "074daf3d2b46e8b6924727c163dda02b2be78d7e8de7a41c8ece0ac363d0a319",
+      "card": {
+        "oracleId": "0634091a-a74c-4cea-b6d1-7324a725554a",
+        "scryfallId": "4ba9f15f-00d2-4797-9228-91b320e85705",
+        "name": "Eerie Interlude",
+        "manaCost": "{2}{W}",
+        "cmc": 3,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Exile any number of target creatures you control. Return those cards to the battlefield under their owner's control at the beginning of the next end step.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "404800fe4ff3e7009c4ae0634539c55aa9f8c8c16bc5ece7433707d0fa0ba4fa",
+      "card": {
+        "oracleId": "84c24e62-26bd-4ca4-b6b9-d31e2065f13b",
+        "scryfallId": "c0e07f8a-5290-47c4-a93d-0c3a14afebd3",
+        "name": "Carmen, Cruel Skymarcher",
+        "manaCost": "{3}{W}{B}",
+        "cmc": 5,
+        "colors": [
+          "B",
+          "W"
+        ],
+        "colorIdentity": [
+          "B",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Vampire Soldier",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Vampire",
+          "Soldier"
+        ],
+        "oracleText": "Flying\nWhenever a player sacrifices a permanent, put a +1/+1 counter on Carmen and you gain 1 life.\nWhenever Carmen attacks, return up to one target permanent card with mana value less than or equal to Carmen's power from your graveyard to the battlefield.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ed32c171c2b4989b257d3318e80a81d3191bfc94964b06f36d7cf698ee22bf9e",
+      "card": {
+        "oracleId": "f6069a4f-744e-43e8-9f8b-7c13b8b0187f",
+        "scryfallId": "d0f3c78e-16c0-4fbc-8ef4-fbf610f9d464",
+        "name": "Repercussion",
+        "manaCost": "{1}{R}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Whenever a creature is dealt damage, this enchantment deals that much damage to that creature's controller.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "98ff8f6b84544c9ac11aec0a264240be476456945d53bea4ce4bcc4f9de5db38",
+      "card": {
+        "oracleId": "8f504855-f3df-4284-a189-e799bcddf620",
+        "scryfallId": "a6abde7a-da2a-4631-9db6-9d0ffe1e1105",
+        "name": "Hydra Omnivore",
+        "manaCost": "{4}{G}{G}",
+        "cmc": 6,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Hydra",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Hydra"
+        ],
+        "oracleText": "Whenever this creature deals combat damage to an opponent, it deals that much damage to each other opponent.",
+        "power": "8",
+        "toughness": "8",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

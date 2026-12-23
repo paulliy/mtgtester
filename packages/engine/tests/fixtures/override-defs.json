@@ -1488,55 +1488,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "068b370f-a358-4244-8050-6c81680c55c7",
-    "name": "Stocking the Pantry",
-    "handledLines": [
-      "Whenever you put one or more +1/+1 counters on a creature you control, put a supply counter on this enchantment."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever you put one or more +1/+1 counters on a creature you control, put a supply counter on this enchantment.",
-          "effects": [
-            {
-              "count": 1,
-              "counter": "supply",
-              "op": "putCountersEach",
-              "selector": {
-                "kind": "self"
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "byYou": true,
-            "counter": "+1/+1",
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            },
-            "when": "countersPut"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "06ef46c6-00ba-40e6-b866-d0095ab83749",
     "name": "Wave Goodbye",
     "handledLines": [
@@ -5768,73 +5719,6 @@
             }
           ],
           "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "16e9c452-6288-4da8-813d-2eb6b7a538c3",
-    "name": "Valley Mightcaller",
-    "handledLines": [
-      "Whenever another Frog, Rabbit, Raccoon, or Squirrel you control enters, put a +1/+1 counter on this creature."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever another Frog, Rabbit, Raccoon, or Squirrel you control enters, put a +1/+1 counter on this creature.",
-          "effects": [
-            {
-              "count": 1,
-              "counter": "+1/+1",
-              "op": "putCountersEach",
-              "selector": {
-                "kind": "self"
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "other"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "anyOf",
-                    "of": [
-                      {
-                        "kind": "subtype",
-                        "value": "Frog"
-                      },
-                      {
-                        "kind": "subtype",
-                        "value": "Rabbit"
-                      },
-                      {
-                        "kind": "subtype",
-                        "value": "Raccoon"
-                      },
-                      {
-                        "kind": "subtype",
-                        "value": "Squirrel"
-                      }
-                    ]
-                  }
-                ]
-              }
-            },
-            "when": "enters"
-          }
         }
       ]
     },
@@ -19193,76 +19077,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "4d7a5b14-8fce-41f2-a0d5-fff3d15f41f6",
-    "name": "Field of Souls",
-    "handledLines": [
-      "Whenever a nontoken creature is put into your graveyard from the battlefield, create a 1/1 white Spirit creature token with flying."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever a nontoken creature is put into your graveyard from the battlefield, create a 1/1 white Spirit creature token with flying.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "createToken",
-              "spec": {
-                "colors": [
-                  "W"
-                ],
-                "keywords": [
-                  "flying"
-                ],
-                "name": "Spirit",
-                "power": 1,
-                "subtypes": [
-                  "Spirit"
-                ],
-                "toughness": 1,
-                "typeLine": "Creature — Spirit",
-                "types": [
-                  "Creature"
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "not",
-                    "of": {
-                      "kind": "isToken"
-                    }
-                  },
-                  {
-                    "kind": "owner",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            },
-            "when": "dies"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "4d877c28-5276-4ea6-91c6-eeed890ca545",
     "name": "Dead of Winter",
     "handledLines": [
@@ -21504,38 +21318,6 @@
     }
   },
   {
-    "oracleId": "58447f16-1df9-4e9a-bb22-b9aad042055a",
-    "name": "Mr. Orfeo, the Boulder",
-    "handledLines": [
-      "Whenever you attack, double target creature's power until end of turn."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever you attack, double target creature's power until end of turn.",
-          "effects": [
-            {
-              "op": "doublePowerTarget",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "kind": "creature"
-            }
-          ],
-          "trigger": {
-            "attacker": "you",
-            "when": "attackDeclared"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "5859fd59-8732-414a-8932-007980af495d",
     "name": "Woodland Bellower",
     "handledLines": [
@@ -23531,61 +23313,6 @@
           "op": {
             "addKeyword": "first strike",
             "layer": 6
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "605c1ee0-5e8a-4e0a-a99b-42a38873f822",
-    "name": "Welcoming Vampire",
-    "handledLines": [
-      "Whenever one or more other creatures you control with power 2 or less enter, draw a card. This ability triggers only once each turn."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever one or more other creatures you control with power 2 or less enter, draw a card. This ability triggers only once each turn.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "draw"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "aggregate": true,
-            "oncePerTurn": true,
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "other"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "powerAtMost",
-                    "n": 2
-                  }
-                ]
-              }
-            },
-            "when": "enters"
           }
         }
       ]
@@ -32677,52 +32404,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "8a05ec32-7b0c-4f23-a4f7-413301c2a70a",
-    "name": "Coastal Piracy",
-    "handledLines": [
-      "Whenever a creature you control deals combat damage to an opponent, you may draw a card."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever a creature you control deals combat damage to an opponent, you may draw a card.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "draw"
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            },
-            "when": "dealsCombatDamageToPlayer"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "8a29bd35-33ef-4317-9fe5-8aaff5d7d64d",
     "name": "Tragic Arrogance",
     "handledLines": [
@@ -39585,72 +39266,6 @@
       "spellAdditionalCosts": [
         {
           "kind": "discardCard"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "a6e654fb-3567-4b92-ae9b-d064bba7112a",
-    "name": "Neverwinter Dryad",
-    "handledLines": [
-      "{2}, Sacrifice this creature: Search your library for a basic Forest card, put it onto the battlefield tapped, then shuffle."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{2}, Sacrifice this creature: Search your library for a basic Forest card, put it onto the battlefield tapped, then shuffle.",
-            "effects": [
-              {
-                "destinations": [
-                  {
-                    "tapped": true,
-                    "zone": "battlefield"
-                  }
-                ],
-                "filter": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "supertype",
-                      "value": "Basic"
-                    },
-                    {
-                      "kind": "subtype",
-                      "value": "Forest"
-                    }
-                  ]
-                },
-                "op": "searchLibrary"
-              },
-              {
-                "op": "shuffle"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 2
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "sacrificeSelf"
-            }
-          ],
-          "timing": "any"
         }
       ]
     },
@@ -52306,54 +51921,6 @@
     }
   },
   {
-    "oracleId": "da1e019c-2ffb-412d-90d7-f2e5e5c44c4b:back",
-    "name": "Claim Territory",
-    "handledLines": [
-      "Search your library for up to two basic Forest cards, reveal them, put one onto the battlefield tapped and the other into your hand, then shuffle."
-    ],
-    "def": {
-      "spellAbility": {
-        "effects": [
-          {
-            "count": {
-              "kind": "const",
-              "n": 2
-            },
-            "destinations": [
-              {
-                "tapped": true,
-                "zone": "battlefield"
-              },
-              {
-                "zone": "hand"
-              }
-            ],
-            "filter": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "supertype",
-                  "value": "Basic"
-                },
-                {
-                  "kind": "subtype",
-                  "value": "Forest"
-                }
-              ]
-            },
-            "op": "searchLibrary",
-            "reveal": true
-          },
-          {
-            "op": "shuffle"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    }
-  },
-  {
     "oracleId": "da93264e-4e04-401a-9809-e4e1056cf604",
     "name": "Inkshield",
     "handledLines": [
@@ -54591,58 +54158,6 @@
         "targets": []
       }
     }
-  },
-  {
-    "oracleId": "e1e0dc37-20c9-4236-ae01-e0891ce83afb",
-    "name": "Devilish Valet",
-    "handledLines": [
-      "Whenever another creature you control enters, double this creature's power until end of turn."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever another creature you control enters, double this creature's power until end of turn.",
-          "effects": [
-            {
-              "op": "pumpEachUntilEot",
-              "power": {
-                "kind": "powerOfSource"
-              },
-              "selector": {
-                "kind": "self"
-              },
-              "toughness": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "other"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "e1e96802-fd0c-41f1-aa21-3287d75a0e88",
@@ -61580,31 +61095,6 @@
           }
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "fade8af0-5fdb-4237-9dd6-48bfd1d62767",
-    "name": "Bulk Up",
-    "handledLines": [
-      "Double target creature's power until end of turn."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Double target creature's power until end of turn.",
-        "effects": [
-          {
-            "op": "doublePowerTarget",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "creature"
-          }
-        ]
-      }
     },
     "compose": "append"
   },
@@ -68662,54 +68152,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-bloomvine-regent-claim-territory:back",
-    "name": "Claim Territory",
-    "handledLines": [
-      "Search your library for up to two basic Forest cards, reveal them, put one onto the battlefield tapped and the other into your hand, then shuffle."
-    ],
-    "def": {
-      "spellAbility": {
-        "effects": [
-          {
-            "count": {
-              "kind": "const",
-              "n": 2
-            },
-            "destinations": [
-              {
-                "tapped": true,
-                "zone": "battlefield"
-              },
-              {
-                "zone": "hand"
-              }
-            ],
-            "filter": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "supertype",
-                  "value": "Basic"
-                },
-                {
-                  "kind": "subtype",
-                  "value": "Forest"
-                }
-              ]
-            },
-            "op": "searchLibrary",
-            "reveal": true
-          },
-          {
-            "op": "shuffle"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    }
-  },
-  {
     "oracleId": "oracle-blunt-the-assault",
     "name": "Blunt the Assault",
     "handledLines": [
@@ -70124,31 +69566,6 @@
               "kind": "combatRole",
               "role": "attacking"
             },
-            "kind": "creature"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-bulk-up",
-    "name": "Bulk Up",
-    "handledLines": [
-      "Double target creature's power until end of turn."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Double target creature's power until end of turn.",
-        "effects": [
-          {
-            "op": "doublePowerTarget",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
             "kind": "creature"
           }
         ]
@@ -72679,52 +72096,6 @@
           },
           "kind": "costReduction",
           "selfOnly": true
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-coastal-piracy",
-    "name": "Coastal Piracy",
-    "handledLines": [
-      "Whenever a creature you control deals combat damage to an opponent, you may draw a card."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever a creature you control deals combat damage to an opponent, you may draw a card.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "draw"
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            },
-            "when": "dealsCombatDamageToPlayer"
-          }
         }
       ]
     },
@@ -76641,58 +76012,6 @@
         "kind": "spell",
         "targets": []
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-devilish-valet",
-    "name": "Devilish Valet",
-    "handledLines": [
-      "Whenever another creature you control enters, double this creature's power until end of turn."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever another creature you control enters, double this creature's power until end of turn.",
-          "effects": [
-            {
-              "op": "pumpEachUntilEot",
-              "power": {
-                "kind": "powerOfSource"
-              },
-              "selector": {
-                "kind": "self"
-              },
-              "toughness": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "other"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            },
-            "when": "enters"
-          }
-        }
-      ]
     },
     "compose": "append"
   },
@@ -81784,76 +81103,6 @@
               "kind": "self"
             },
             "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-field-of-souls",
-    "name": "Field of Souls",
-    "handledLines": [
-      "Whenever a nontoken creature is put into your graveyard from the battlefield, create a 1/1 white Spirit creature token with flying."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever a nontoken creature is put into your graveyard from the battlefield, create a 1/1 white Spirit creature token with flying.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "createToken",
-              "spec": {
-                "colors": [
-                  "W"
-                ],
-                "keywords": [
-                  "flying"
-                ],
-                "name": "Spirit",
-                "power": 1,
-                "subtypes": [
-                  "Spirit"
-                ],
-                "toughness": 1,
-                "typeLine": "Creature — Spirit",
-                "types": [
-                  "Creature"
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "not",
-                    "of": {
-                      "kind": "isToken"
-                    }
-                  },
-                  {
-                    "kind": "owner",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            },
-            "when": "dies"
           }
         }
       ]
@@ -98284,38 +97533,6 @@
     }
   },
   {
-    "oracleId": "oracle-mr-orfeo-the-boulder",
-    "name": "Mr. Orfeo, the Boulder",
-    "handledLines": [
-      "Whenever you attack, double target creature's power until end of turn."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever you attack, double target creature's power until end of turn.",
-          "effects": [
-            {
-              "op": "doublePowerTarget",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "kind": "creature"
-            }
-          ],
-          "trigger": {
-            "attacker": "you",
-            "when": "attackDeclared"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-ms-bumbleflower",
     "name": "Ms. Bumbleflower",
     "handledLines": [
@@ -99887,72 +99104,6 @@
                   }
                 ]
               }
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-neverwinter-dryad",
-    "name": "Neverwinter Dryad",
-    "handledLines": [
-      "{2}, Sacrifice this creature: Search your library for a basic Forest card, put it onto the battlefield tapped, then shuffle."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{2}, Sacrifice this creature: Search your library for a basic Forest card, put it onto the battlefield tapped, then shuffle.",
-            "effects": [
-              {
-                "destinations": [
-                  {
-                    "tapped": true,
-                    "zone": "battlefield"
-                  }
-                ],
-                "filter": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "supertype",
-                      "value": "Basic"
-                    },
-                    {
-                      "kind": "subtype",
-                      "value": "Forest"
-                    }
-                  ]
-                },
-                "op": "searchLibrary"
-              },
-              {
-                "op": "shuffle"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 2
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "sacrificeSelf"
             }
           ],
           "timing": "any"
@@ -113576,55 +112727,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-stocking-the-pantry",
-    "name": "Stocking the Pantry",
-    "handledLines": [
-      "Whenever you put one or more +1/+1 counters on a creature you control, put a supply counter on this enchantment."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever you put one or more +1/+1 counters on a creature you control, put a supply counter on this enchantment.",
-          "effects": [
-            {
-              "count": 1,
-              "counter": "supply",
-              "op": "putCountersEach",
-              "selector": {
-                "kind": "self"
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "byYou": true,
-            "counter": "+1/+1",
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            },
-            "when": "countersPut"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-stone-of-erech",
     "name": "Stone of Erech",
     "handledLines": [
@@ -121406,73 +120508,6 @@
     }
   },
   {
-    "oracleId": "oracle-valley-mightcaller",
-    "name": "Valley Mightcaller",
-    "handledLines": [
-      "Whenever another Frog, Rabbit, Raccoon, or Squirrel you control enters, put a +1/+1 counter on this creature."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever another Frog, Rabbit, Raccoon, or Squirrel you control enters, put a +1/+1 counter on this creature.",
-          "effects": [
-            {
-              "count": 1,
-              "counter": "+1/+1",
-              "op": "putCountersEach",
-              "selector": {
-                "kind": "self"
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "other"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "anyOf",
-                    "of": [
-                      {
-                        "kind": "subtype",
-                        "value": "Frog"
-                      },
-                      {
-                        "kind": "subtype",
-                        "value": "Rabbit"
-                      },
-                      {
-                        "kind": "subtype",
-                        "value": "Raccoon"
-                      },
-                      {
-                        "kind": "subtype",
-                        "value": "Squirrel"
-                      }
-                    ]
-                  }
-                ]
-              }
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-valley-rotcaller",
     "name": "Valley Rotcaller",
     "handledLines": [
@@ -124117,61 +123152,6 @@
             }
           ],
           "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-welcoming-vampire",
-    "name": "Welcoming Vampire",
-    "handledLines": [
-      "Whenever one or more other creatures you control with power 2 or less enter, draw a card. This ability triggers only once each turn."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever one or more other creatures you control with power 2 or less enter, draw a card. This ability triggers only once each turn.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "draw"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "aggregate": true,
-            "oncePerTurn": true,
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "other"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "powerAtMost",
-                    "n": 2
-                  }
-                ]
-              }
-            },
-            "when": "enters"
-          }
         }
       ]
     },

@@ -32,6 +32,7 @@ import {
   ofType,
 } from '../selector';
 import { noteSlotFailure } from './diagnostics';
+import { parseEventHead } from './event-heads';
 
 /**
  * "When ~ enters" / "Whenever a Dragon you control attacks" — one shape covering both, because
@@ -241,7 +242,7 @@ function parseTriggerHeadUntraced(firstLine: string, card: OracleCard): ParsedTr
   // "Whenever you put a counter on a creature you control" (Mikey & Leo): any kind, placed by
   // you (CR 122.6a: an entering permanent's counters are put on it by its controller).
   const countersPutByYou = firstLine.match(
-    /^whenever you put (?:a|one or more) counters? on (.+?), (.*)$/,
+    /^whenever you put (?:a|one or more) (?:([+-]\d+\/[+-]\d+|[a-z]+) )?counters? on (.+?), (.*)$/,
   );
   // Heroic (Hero of Iroas, Akroan Crusader): "Whenever you cast a spell that targets this
   // creature" — any of the spell's announced targets is this permanent (CR 115.1, 601.2c).
@@ -257,10 +258,19 @@ function parseTriggerHeadUntraced(firstLine: string, card: OracleCard): ParsedTr
     ];
     body = valiant[1] as string;
   } else if (countersPutByYou !== null) {
-    const selector = parseTriggerSubject(countersPutByYou[1] as string, card);
+    const selector = parseTriggerSubject(countersPutByYou[2] as string, card);
     if (selector === null) return null;
-    heads = [{ when: 'countersPut', subject: { kind: 'permanent', selector }, byYou: true }];
-    body = countersPutByYou[2] as string;
+    // "Whenever you put one or more -1/-1 counters on a creature" (Hapatra) names the kind.
+    const counter = countersPutByYou[1];
+    heads = [
+      {
+        when: 'countersPut',
+        subject: { kind: 'permanent', selector },
+        ...(counter === undefined ? {} : { counter }),
+        byYou: true,
+      },
+    ];
+    body = countersPutByYou[3] as string;
   } else if (countersPutOnOther !== null) {
     const selector = parseTriggerSubject(countersPutOnOther[2] as string, card);
     if (selector === null) return null;
@@ -859,7 +869,7 @@ function parseMoreTriggerHeads(firstLine: string, card: OracleCard): ParsedTrigg
   }
   // "Whenever a creature deals [combat] damage to you" (No Mercy, Teysa).
   const damagesYou = firstLine.match(/^whenever (an? .+?) deals (combat )?damage to you, (.*)$/);
-  if (damagesYou !== null) {
+  if (damagesYou !== null && damagesYou[1] !== 'a permanent') {
     const selector = parseTriggerSubject(damagesYou[1] as string, card);
     if (selector === null) return null;
     return {
@@ -1047,7 +1057,8 @@ function parseMoreTriggerHeads(firstLine: string, card: OracleCard): ParsedTrigg
                 ];
     return { heads, body: compound[3] as string, ...none };
   }
-  return null;
+  const event = parseEventHead(firstLine, card);
+  return event === null ? null : { ...event, ...none };
 }
 
 /** `parseTriggerHeadUntraced`, recording a failure for slot diagnostics (ADR 0038 decision 2). */

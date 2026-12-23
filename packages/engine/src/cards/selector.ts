@@ -218,6 +218,8 @@ export type Selector =
    * unknown source power matches nothing.
    */
   | { kind: 'powerAtMostSource' }
+  /** "with mana value less than or equal to ~'s power" (Carmen): last known once it has left. */
+  | { kind: 'manaValueAtMostSourcePower' }
   /** "with mana value 4 or less" (Sunforger) — not event-only: mana value is a printed
    * characteristic, not a layer's derived output. */
   | { kind: 'manaValueAtMost'; n: number }
@@ -441,6 +443,7 @@ export function selectorIsEventOnly(selector: Selector): boolean {
     case 'powerAtLeast':
     case 'powerAtMost':
     case 'powerAtMostSource':
+    case 'manaValueAtMostSourcePower':
     case 'toughnessAtLeast':
     case 'toughnessAtMost':
     case 'powerPlusToughnessAtMost':
@@ -562,6 +565,12 @@ export function selectMatches(
     case 'powerAtMost':
       // A "*" power outside the battlefield is unknown, not 0 (CR 604.3): refuse it.
       return candidate.powerUnknown !== true && candidate.power <= selector.n;
+    case 'manaValueAtMostSourcePower':
+      return (
+        source.sourcePower !== undefined &&
+        candidate.manaValue !== undefined &&
+        candidate.manaValue <= source.sourcePower
+      );
     case 'powerAtMostSource':
       return (
         source.sourcePower !== undefined &&
@@ -678,6 +687,7 @@ export function selectorReadsSourceIdentity(selector: Selector): boolean {
 export function selectorReadsSourcePower(selector: Selector): boolean {
   switch (selector.kind) {
     case 'powerAtMostSource':
+    case 'manaValueAtMostSourcePower':
       return true;
     case 'allOf':
     case 'anyOf':

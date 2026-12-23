@@ -286,6 +286,8 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   ninjutsu: {},
   suspendRemoveTimeCounter: {},
   removeCreatedObjects: {},
+  returnExiledThisWayAtNextEndStep: {},
+  returnExiledCards: {},
   suspendPlay: {},
   madnessCast: {},
   fabricate: {},
@@ -584,9 +586,12 @@ export function offsetEffectSlots(effect: Effect, offset: number): Effect | unde
   return out as unknown as Effect;
 }
 
-/** Safe mixed-domain filter: players cannot be commanders (CR 903.3). */
+/**
+ * Safe mixed-domain filter: players cannot be commanders (CR 903.3), have no subtypes ("any target
+ * that isn't a Dragon") and are never the source itself ("any other target").
+ */
 export function playerFilterAlwaysTrue(selector: Selector): boolean {
-  if (selector.kind === 'not') return selector.of.kind === 'isCommander';
+  if (selector.kind === 'not') return ['isCommander', 'subtype', 'self'].includes(selector.of.kind);
   if (selector.kind === 'allOf') return selector.of.every(playerFilterAlwaysTrue);
   if (selector.kind === 'anyOf') return selector.of.some(playerFilterAlwaysTrue);
   return false;

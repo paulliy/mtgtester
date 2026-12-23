@@ -212,8 +212,10 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
             ? ['player', 'filter', 'cycled']
             : [
                 'player',
-                ...(head['when'] === 'playerDealtDamage' ? ['sourceController', 'noncombat'] : []),
-                ...(head['when'] === 'activatesAbility' ? ['lifePaid'] : []),
+                ...(head['when'] === 'playerDealtDamage'
+                  ? ['sourceController', 'noncombat', 'minAmount']
+                  : []),
+                ...(head['when'] === 'activatesAbility' ? ['lifePaid', 'sourceFilter'] : []),
                 ...(head['when'] === 'losesLife' || head['when'] === 'gainsLife'
                   ? ['firstTimeEachTurn']
                   : []),
@@ -390,13 +392,14 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
     if (
       head['subjectControllerIsEventPlayer'] !== undefined &&
       (head['subjectControllerIsEventPlayer'] !== true ||
-        (head['when'] !== 'dies' && head['when'] !== 'enters') ||
+        !['dies', 'enters', 'dealtDamage'].includes(head['when'] as string) ||
         (head['subject'] as { kind?: string } | undefined)?.kind !== 'permanent' ||
         head['aggregate'] !== undefined)
     )
       issues.push({
         path: `${path}.subjectControllerIsEventPlayer`,
-        message: "the permanent's controller binding requires a per-permanent dies or enters event",
+        message:
+          "the permanent's controller binding requires a per-permanent dies, enters or dealt-damage event",
       });
     if (
       head['counter'] !== undefined &&
@@ -524,10 +527,9 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
             head['when'] === 'scries' ||
             head['when'] === 'proliferates' ||
             head['when'] === 'surveils' ||
-            head['when'] === 'activatesAbility' ||
             head['when'] === 'fullyUnlocksRoom'
           ? ['you']
-          : head['when'] === 'commitsCrime'
+          : head['when'] === 'commitsCrime' || head['when'] === 'activatesAbility'
             ? ['you', 'opponent']
             : family === 'step' && !['mainPhase', 'precombatMain'].includes(head['when'] as string)
               ? [

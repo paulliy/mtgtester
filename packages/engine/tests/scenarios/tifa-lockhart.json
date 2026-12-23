@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "card": "Tifa Lockhart",
+  "supportCards": [
+    {
+      "name": "Scenario Growth",
+      "typeLine": "Sorcery",
+      "manaCost": "{G}",
+      "oracleText": "Put a +1/+1 counter on target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "tifa-lockhart-landfall-doubles-power",
+      "title": "Tifa Lockhart: a land doubles the power",
+      "clauses": [2],
+      "instructions": [
+        "Put a +1/+1 counter on Tifa Lockhart with Scenario Growth. Then play Forest."
+      ],
+      "expectedOutcome": "Tifa Lockhart is 2/3 with the counter. Landfall doubles the power, so it is 4/3.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Growth", "Forest"],
+          "battlefield": ["Mountain", "Forest", "Tifa Lockhart"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Growth/",
+          "targets": ["Tifa Lockhart"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Play Forest/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Tifa Lockhart",
+            "power": 4,
+            "toughness": 3,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

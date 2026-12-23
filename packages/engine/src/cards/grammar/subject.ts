@@ -191,9 +191,10 @@ function parseSubjectUntraced(phrase: string, card: OracleCard): Selector | null
     parts.push({ kind: 'attackingEventPlayer' });
     noun = attackingEventPlayer[1] as string;
   }
-  const powerClause = noun.match(/^(.+) with power (\d+) or greater$/);
+  const powerClause = noun.match(/^(.+) with power (\d+) or (greater|less)$/);
   if (powerClause !== null) {
-    parts.push(powerAtLeast(Number(powerClause[2])));
+    const power = Number(powerClause[2]);
+    parts.push(powerClause[3] === 'less' ? { kind: 'powerAtMost', n: power } : powerAtLeast(power));
     noun = powerClause[1] as string;
   }
 
@@ -456,6 +457,19 @@ function parseTriggerSubjectUntraced(phrase: string, card: OracleCard): Selector
     }
   }
 
+  // "a Kraken, Leviathan, Octopus, or Serpent you control" (Spawning Kraken): any of the tribes.
+  {
+    const m = noun.match(/^((?:[a-z-]+, )+or [a-z-]+)( you control| an opponent controls)?$/);
+    const tribes = m === null ? [] : (m[1] as string).split(/, or |, /);
+    const subtypes = tribes.map((tribe) => resolveSubtype(titleCase(tribe), card));
+    if (m !== null && subtypes.every((subtype) => subtype !== null)) {
+      parts.push(anyOf(...subtypes.map((subtype) => ofSubtype(subtype as string))));
+      if (m[2] === ' you control') parts.push(YOURS);
+      else if (m[2] !== undefined) parts.push(OPPONENTS);
+      return parts.length === 1 ? (parts[0] as Selector) : allOf(...parts);
+    }
+  }
+
   // "Whenever an enchanted creature dies" (Hateful Eidolon): any creature with an Aura attached,
   // read off the leaving creature's last-known facts.
   if (noun === 'enchanted creature') {
@@ -629,9 +643,10 @@ function parseMassSubjectUntraced(phrase: string, card: OracleCard): Selector | 
     noun = equippedClause[1] as string;
   }
 
-  const powerClause = noun.match(/^(.+) with power (\d+) or greater$/i);
+  const powerClause = noun.match(/^(.+) with power (\d+) or (greater|less)$/i);
   if (powerClause !== null) {
-    parts.push(powerAtLeast(Number(powerClause[2])));
+    const power = Number(powerClause[2]);
+    parts.push(powerClause[3] === 'less' ? { kind: 'powerAtMost', n: power } : powerAtLeast(power));
     noun = powerClause[1] as string;
   }
 
@@ -917,6 +932,17 @@ function parseSearchFilterUntraced(phrase: string, card: OracleCard): Selector |
 
   // "basic land" — a supertype plus a type, not a subtype.
   if (noun === 'basic land') return allOf(ofSupertype('Basic'), ofType('Land'));
+  // "a snow land card" (Into the North): the supertype beside the rest of the filter.
+  if (/^snow [a-z ]+$/.test(noun)) {
+    const rest = parseSearchFilter(`${noun.slice('snow '.length)} card`, card);
+    if (rest !== null) return allOf(ofSupertype('Snow'), rest);
+  }
+  // "a basic Plains card" (Loyal Warhound).
+  {
+    const type = titleCase(noun.replace(/^basic /, ''));
+    if (noun.startsWith('basic ') && LAND_SUBTYPES.includes(type))
+      return allOf(ofSupertype('Basic'), ofSubtype(type));
+  }
   // "a basic Forest, Island, or Mountain card" (the Landscapes, Riveteers Overlook): a basic land
   // of one of the named basic land types (CR 205.3i).
   {

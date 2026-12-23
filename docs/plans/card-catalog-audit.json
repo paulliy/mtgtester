@@ -7095,7 +7095,7 @@
       "name": "Bloomvine Regent // Claim Territory",
       "sourceFile": "packages/engine/src/cards/overrides/unsupported-spell-faces.ts",
       "restoredIn": "coverage-pr12",
-      "note": "Containment deleted: coverage-pr12.ts authors Claim Territory's two-Forest search (one onto the battlefield tapped, one into hand, revealed, then shuffle); engine evidence in packages/engine/tests/pr12-spell-faces.test.ts."
+      "note": "Containment deleted: the interpreter reads Claim Territory's two-Forest search (one onto the battlefield tapped, one into hand, revealed, then shuffle; the coverage-pr12.ts face override was removed in coverage-batch56); engine evidence in packages/engine/tests/pr12-spell-faces.test.ts."
     },
     {
       "oracleId": "099b8d2c-b482-48dd-b6bc-dedf546d66c5",

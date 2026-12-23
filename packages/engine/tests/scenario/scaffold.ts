@@ -458,6 +458,17 @@ function addEffect(
       const size = Number(value.kind === 'powerOfTarget' ? placed?.power : placed?.toughness);
       return Number.isInteger(size) && size > 0 ? size : null;
     }
+    // "That much damage" of the source's own unblocked combat damage: its printed power.
+    if (
+      typeof value === 'object' &&
+      value !== null &&
+      value.kind === 'damageDealt' &&
+      ability.trigger?.when === 'dealsCombatDamageToPlayer' &&
+      ability.trigger.subject.kind === 'self'
+    ) {
+      const power = Number(draft.sourcePower);
+      return Number.isInteger(power) && power > 0 ? power : null;
+    }
     const n = constant(value);
     return n === null || n < 0 ? null : n;
   };
@@ -560,11 +571,13 @@ function addEffect(
       if (e['emptyHandOnly'] !== undefined) return 'a condition on the opponents';
       const n = amountOf(e['amount'] as Value);
       if (n === null) return `${effect.op} a non-constant amount`;
-      for (const seat of OPPONENTS) draft.lifeDelta[seat] -= n;
+      // "Each other opponent" (Hydra Omnivore): all but P2, the player its trigger's event names.
+      const spared = e['exceptEventPlayer'] === true ? 'P2' : null;
+      for (const seat of OPPONENTS) if (seat !== spared) draft.lifeDelta[seat] -= n;
       draft.outcome.push(
         effect.op === 'eachOpponentLosesLife'
           ? `each opponent loses ${n} life`
-          : `${sourceName} deals ${n} damage to each opponent`,
+          : `${sourceName} deals ${n} damage to each ${spared === null ? '' : 'other '}opponent`,
       );
       return null;
     }
@@ -921,6 +934,18 @@ function addEffect(
         { zone: { player: 'P1', zone: 'graveyard', lacks: [spec.name] } },
       );
       draft.outcome.push(`${spec.name} returns from P1's graveyard to the ${zone}`);
+      return null;
+    }
+    case 'doublePowerTarget': {
+      // "Double this creature's power" (Tifa Lockhart): the printed size, with twice the power.
+      const power = Number(draft.sourcePower);
+      const toughness = Number(draft.sourceToughness);
+      if (e['target'] !== 'source' || !(power > 0) || !Number.isInteger(toughness))
+        return 'doubling the power of another creature';
+      draft.expect.push({
+        stats: { card: sourceName, power: 2 * power, toughness, player: 'P1' },
+      });
+      draft.outcome.push(`${sourceName} becomes ${2 * power}/${toughness}`);
       return null;
     }
     case 'changeCharacteristics': {
@@ -1722,7 +1747,10 @@ function phaseStart(trigger: Record<string, unknown>, card?: OracleCard): PhaseS
         !card.keywords.some((keyword) => keyword.toLowerCase() === 'double strike') &&
         selectorMatchesOwnCreature(selector as Selector | undefined, card);
       const plainKeys =
-        keys === 'subject,when' || (sourceMatches && keys === 'aggregate,subject,when');
+        keys === 'subject,when' ||
+        // P2 is an opponent, so "to an opponent" is the same event.
+        (keys === 'subject,toOpponent,when' && subject?.kind === 'self') ||
+        (sourceMatches && keys === 'aggregate,subject,when');
       if (!plainKeys || (subject?.kind !== 'self' && !bearer && !sourceMatches)) return null;
       return {
         continue: { throughCombat: true },

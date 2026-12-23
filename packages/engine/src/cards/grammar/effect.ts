@@ -113,6 +113,7 @@ import { knowsX, parsePlayerVerbSentence } from './player-verb';
 import { firebendingAbility, parseSetMechanicSentence } from './set-mechanics';
 import { parseStackTargetSentence } from './stack-targets';
 import { parseDamageSentence } from './damage';
+import { parseDoublePower } from './double-power';
 import { CREATURE_TYPE_BY_LOWER } from '../creature-types';
 import { parseDig } from './dig';
 import { parseCopyExceptions } from './copy';
@@ -3745,6 +3746,13 @@ function parseEffectSentenceUntraced(
   // (Horobi, Death's Wail): the trigger's subject.
   if (opts.triggerObject === true && /^destroy (?:that creature|it)$/.test(s))
     return [{ op: 'destroy', target: 'triggerObject' }];
+  // "Whenever a permanent deals damage to you, return it to its owner's hand" (Dissipation Field).
+  if (
+    opts.triggerObject === true &&
+    opts.departedTriggerObject !== true &&
+    /^return (?:that (?:creature|permanent)|it) to its owner's hand$/.test(s)
+  )
+    return [{ op: 'returnToHand', target: 'triggerObject' }];
   // "it gains double strike until end of turn" — the trigger's subject (Atarka, World Render).
   if (opts.triggerObject === true) {
     const m = s.match(/^it gains ([a-z ]+) until end of turn$/);
@@ -4811,7 +4819,9 @@ function parseEffectSentenceUntraced(
     // "return target card from your graveyard to your hand" (Eternal Witness) has no type word
     // between "target" and "card" at all — the filter group is optional, and its absence means
     // an unrestricted `cardInGraveyard` slot (any card, CR 608.2b), not "any permanent card".
-    const m = s.match(
+    // "… with mana value less than or equal to ~'s power" (Carmen): the source's power.
+    const underPower = s.replace(/ with mana value less than or equal to (?:~'s|its) power /, ' ');
+    const m = underPower.match(
       /^return (?:up to (\w+) )?(other |another )?target(?: (.+?))? (?:card|cards)(?: with mana value (\d+) or (less|greater))? from (your|a) graveyard to (the battlefield|your hand)( tapped)?(?: with an? ([+-]\d+\/[+-]\d+|[a-z]+) counter on it)?$/,
     );
     // "… to the battlefield tapped" (Undergrowth Recon, Helping Hand).
@@ -4826,9 +4836,11 @@ function parseEffectSentenceUntraced(
       const typePhrase = m[3]?.replace(/ and\/or /g, ' or ');
       const typeFilter = typePhrase === undefined ? null : parseCardFilterPhrase(typePhrase, card);
       // "with mana value 3 or less" (Sun Titan): a bound on the same graveyard card.
-      const bound =
+      const bound: Selector | undefined =
         m[4] === undefined
-          ? undefined
+          ? underPower === s
+            ? undefined
+            : { kind: 'manaValueAtMostSourcePower' }
           : m[5] === 'less'
             ? manaValueAtMost(Number(m[4]))
             : manaValueAtLeast(Number(m[4]));
@@ -4875,6 +4887,26 @@ function parseEffectSentenceUntraced(
             : { op: 'graveyardToHand', target },
         ];
       }
+    }
+    // "Return all artifact and enchantment cards from all graveyards to the battlefield under their
+    // owners' control." (Open the Vaults)
+    const vaults = s.match(
+      /^return all (.+?) cards from all graveyards to the battlefield( tapped)? under their owners' control$/,
+    );
+    if (vaults !== null) {
+      const kinds = (vaults[1] as string)
+        .split(/, and |, | and /)
+        .map((kind) => parseCardFilterPhrase(kind, card));
+      if (kinds.some((kind) => kind === null)) return null;
+      return [
+        {
+          op: 'graveyardToBattlefieldEach',
+          filter: kinds.length === 1 ? (kinds[0] as Selector) : anyOf(...(kinds as Selector[])),
+          scope: 'all',
+          under: 'owner',
+          ...(vaults[2] === undefined ? {} : { tapped: true as const }),
+        },
+      ];
     }
     const mMass = s.match(
       /^return all (.+?) (?:card|cards) from (your|a) graveyard to (the battlefield|your hand)( tapped)?$/,
@@ -5931,7 +5963,7 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     / that (?:creature|land|artifact|enchantment|permanent)'s controller\b/.test(body) &&
     heads.every(
       (head) =>
-        (head.when === 'dies' || head.when === 'enters') &&
+        (head.when === 'dies' || head.when === 'enters' || head.when === 'dealtDamage') &&
         'subject' in head &&
         head.subject.kind === 'permanent' &&
         head.aggregate === undefined,
@@ -6710,6 +6742,9 @@ export function parseEffectSentence(
       parseReflexiveAbility(text, args[2]),
     ) ??
     parseCounterListSentence(plainLower, args[1], args[2]) ??
+    parseDoublePower(plainLower, args[1], args[2], args[3] ?? {}, (text, alloc, card) =>
+      parseEffectSentence(text, alloc, card, args[3]),
+    ) ??
     parseEachPlayerSentence(plainLower, args[2], args[3] ?? {}, (text) =>
       parseEffectSentence(text, args[1], args[2], args[3]),
     ) ??

@@ -2727,6 +2727,11 @@ function* executeAbilityEffects(
       })),
     };
   };
+  /** The cards that effect put into exile, for "return those cards"; a token is not one. */
+  let exiledCardIds: string[] = [];
+  const noteExiledCards = (moved: readonly (EngineObject | null)[]): void => {
+    exiledCardIds = moved.flatMap((card) => (card?.zone === 'exile' ? [card.id] : []));
+  };
   // The extra turn the latest `takeExtraTurn` here queued, for "that turn" (Final Fortune).
   let lastExtraTurn: { id: string; playerId: PlayerId } | undefined;
   /** Stable card identities captured by one effect for later effects in this resolution. */
@@ -3814,7 +3819,7 @@ function* executeAbilityEffects(
         }
         noteExiled(exiled);
         noteRemovalTargets(exiled);
-        yield* movePermanentsTogether(ctx, exiled, { zone: 'exile' });
+        noteExiledCards(yield* movePermanentsTogether(ctx, exiled, { zone: 'exile' }));
         break;
       }
       case 'destroyEachChosen': {
@@ -4983,6 +4988,39 @@ function* executeAbilityEffects(
         });
         break;
       }
+      case 'returnExiledThisWayAtNextEndStep':
+        if (exiledCardIds.length === 0) break;
+        ctx.state.delayedTriggers.push({
+          id: `dt-${ctx.state.nextObjectNum++}`,
+          sourceCardId: source.cardId,
+          sourceOracleId: source.oracleId as never,
+          controllerId: source.controllerId,
+          when: 'endStep',
+          ability: {
+            kind: 'triggered',
+            targets: [],
+            effects: [
+              {
+                op: 'returnExiledCards',
+                objectIds: exiledCardIds,
+                ...(effect.tapped === true ? { tapped: true as const } : {}),
+              },
+            ],
+            description: 'Return the exiled cards to the battlefield',
+          },
+          // An end step that already began (this resolved during it) is not "the next" one.
+          expiry: 'onFire',
+        });
+        break;
+      case 'returnExiledCards': {
+        // A card that left exile meanwhile is a new object and stays where it is (CR 400.7).
+        const cards = ctx.state.exile.filter((card) => effect.objectIds.includes(card.id));
+        yield* moveObjects(ctx, cards, {
+          zone: 'battlefield',
+          ...(effect.tapped === true ? { entersTapped: true } : {}),
+        });
+        break;
+      }
       case 'removeCreatedObjects': {
         // The same objects only (CR 400.7), all at once; a sacrifice only of what the
         // trigger's controller still controls (CR 701.21a).
@@ -5116,7 +5154,7 @@ function* executeAbilityEffects(
         // Same fixed-set rule as `returnToHandEach`/`destroyEach` above it.
         const affected = massAffected(effect);
         noteExiled(affected);
-        yield* movePermanentsTogether(ctx, affected, { zone: 'exile' });
+        noteExiledCards(yield* movePermanentsTogether(ctx, affected, { zone: 'exile' }));
         break;
       }
       case 'graveyardToBattlefieldEach':
@@ -5151,7 +5189,7 @@ function* executeAbilityEffects(
           effect.op === 'graveyardToBattlefieldEach'
             ? {
                 zone: 'battlefield',
-                controllerId: source.controllerId,
+                ...(effect.under === 'owner' ? {} : { controllerId: source.controllerId }),
                 ...(effect.tapped === true ? { entersTapped: true } : {}),
               }
             : { zone: 'hand' },
@@ -5938,7 +5976,8 @@ function* executeAbilityEffects(
         if (damageSource === undefined) break;
         const amount = amountOf(effect.amount);
         for (const opp of opponentsOf(ctx, controller.id))
-          yield* dealDamageToObject(ctx, damageSource, opp.id, amount);
+          if (effect.exceptEventPlayer !== true || opp.id !== scope.eventPlayerId)
+            yield* dealDamageToObject(ctx, damageSource, opp.id, amount);
         break;
       }
       case 'damageEachCreatureController': {

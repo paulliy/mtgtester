@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "card": "Hydra Omnivore",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "hydra-omnivore-other-opponents",
+      "title": "Hydra Omnivore: the other opponents take the same damage",
+      "clauses": [1],
+      "instructions": ["Attack P2 with Hydra Omnivore."],
+      "expectedOutcome": "P2 takes 8 combat damage once. P3 and P4 take 8 damage each.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Hydra Omnivore"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 32
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 32
+          }
+        },
+        {
+          "life": {
+            "player": "P4",
+            "equals": 32
+          }
+        }
+      ]
+    }
+  ]
+}

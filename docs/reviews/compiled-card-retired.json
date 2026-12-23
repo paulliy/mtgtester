@@ -443,6 +443,13 @@
       "reason": "The interpreter now reads 'is dealt damage' triggers with 'that much/that many' (coverage batch 30)."
     },
     {
+      "name": "Bulk Up",
+      "oracleId": "fade8af0-5fdb-4237-9dd6-48bfd1d62767",
+      "patchSha256": "47d441e65af4d0dd7da794fae5e213268716da3b37bdf559a1544e823e17abf3",
+      "batch": "chunk-001",
+      "reason": "The interpreter reads this line itself since batch 56."
+    },
+    {
       "name": "Burning Anger",
       "oracleId": "a2c76ac2-5ab1-450c-b64e-e9a6c4dad1ca",
       "patchSha256": "540667b48a079fdedbe4e41f5680405a0d7a8c163a1ef780bd54a3270f116f8a",
@@ -553,6 +560,13 @@
       "patchSha256": "315c03edf87ce9762509f30065f2a84de0746a2a48680c00da81f3dfdaec8485",
       "batch": "chunk-004",
       "reason": "Owner review on PR #72, 2026-11-17: the reward follows even when the counter removal fails (source destroyed in response)."
+    },
+    {
+      "name": "Coastal Piracy",
+      "oracleId": "8a05ec32-7b0c-4f23-a4f7-413301c2a70a",
+      "patchSha256": "6b082caf1aff2a84a17b3eb5a27f2a80c4599cb959cc1eead002711ee496c07f",
+      "batch": "chunk-002",
+      "reason": "The interpreter reads this line itself since batch 56."
     },
     {
       "name": "Coercive Portal",
@@ -770,6 +784,13 @@
       "patchSha256": "9130c00e72c379f1b6ef6be05d8861a5737e578f801f8dfa390c6caca2c6e92a",
       "batch": "chunk-004",
       "reason": "Codex review on PR #72, 2026-11-17: 'That token gains haste' is modelled as createTokenCopyOf addKeywords, which puts haste in the token's copiable values; a copy of the token wrongly gets haste. No op grants a keyword to the token just created."
+    },
+    {
+      "name": "Devilish Valet",
+      "oracleId": "e1e0dc37-20c9-4236-ae01-e0891ce83afb",
+      "patchSha256": "1ee22fc4de6f653aad69234e25438f9db72819e0811550f181d28cb7220bece7",
+      "batch": "chunk-004",
+      "reason": "The interpreter reads this line itself since batch 56."
     },
     {
       "name": "Devout Chaplain",
@@ -1085,6 +1106,13 @@
       "patchSha256": "04e104d63e81dca6b8ace069582fa77b1eeb1176dca02a6d4f4bb4298358bef3",
       "batch": "chunk-001",
       "reason": "Owner review on PR #72, 2026-11-17: a land's tapped-for-mana rider also augments its non-tap mana abilities (sacrifice-only abilities, mana filters); the engine has no tap-for-mana qualification."
+    },
+    {
+      "name": "Field of Souls",
+      "oracleId": "4d7a5b14-8fce-41f2-a0d5-fff3d15f41f6",
+      "patchSha256": "ddba815a5584e48a99d57ba5efb0a5b20f16b78c4427e99cbd483b5d886bcc9c",
+      "batch": "chunk-013",
+      "reason": "The interpreter reads this line itself since batch 56."
     },
     {
       "name": "Fiendlash",
@@ -2144,6 +2172,13 @@
       "reason": "The interpreter reads this card's text directly (coverage batch 40: Eldrazi tokens with their mana ability, graveyard exile-self abilities)."
     },
     {
+      "name": "Mr. Orfeo, the Boulder",
+      "oracleId": "58447f16-1df9-4e9a-bb22-b9aad042055a",
+      "patchSha256": "43ba20946724c23796d180f290fad03df3b13c86325bde9b65735c305f593b67",
+      "batch": "chunk-011",
+      "reason": "The interpreter reads this line itself since batch 56."
+    },
+    {
       "name": "Muddle the Mixture",
       "oracleId": "0826cf7d-7ccc-459b-a92f-29dc169628f8",
       "patchSha256": "4d72f25a34683fb8740f05d4e11b19e372c96b73ca97580ea0293b78a3a519b3",
@@ -2212,6 +2247,13 @@
       "patchSha256": "c58c66f7e31cc0568af82581c1bbe3148a246d53cd4084ae83df674a5a802678",
       "batch": "chunk-003",
       "reason": "interpreter reads populate and discard-if-you-do-draw sentences"
+    },
+    {
+      "name": "Neverwinter Dryad",
+      "oracleId": "a6e654fb-3567-4b92-ae9b-d064bba7112a",
+      "patchSha256": "6a5be245cf302326638a369c8ae66a0ce28a16f7a2495a522e86ef3753f730ef",
+      "batch": "chunk-016",
+      "reason": "The interpreter reads this line itself since batch 56."
     },
     {
       "name": "Nin, the Pain Artist",
@@ -3054,6 +3096,13 @@
       "reason": "The rules-text grammar reads this line now (batch 49)."
     },
     {
+      "name": "Stocking the Pantry",
+      "oracleId": "068b370f-a358-4244-8050-6c81680c55c7",
+      "patchSha256": "3fcdccda0cc89a235b374e20ea4a674195f6f82a9462ac685a3e7f3d4f074a0c",
+      "batch": "chunk-004",
+      "reason": "The interpreter reads this line itself since batch 56."
+    },
+    {
       "name": "Strength Bobblehead",
       "oracleId": "bd0e22d1-4789-406d-9293-3ade30365b32",
       "patchSha256": "3bcb2e85dc943188c931df13700bfb0ef3621e7c32b8bb54f444565bc93233fe",
@@ -3362,6 +3411,13 @@
       "reason": "The interpreter reads this card's text directly (coverage batch 40: Eldrazi tokens with their mana ability, graveyard exile-self abilities)."
     },
     {
+      "name": "Valley Mightcaller",
+      "oracleId": "16e9c452-6288-4da8-813d-2eb6b7a538c3",
+      "patchSha256": "90036a2e5c41824b513405c2376dc11227c8bde9221b6f0e0776e83eb20d1c3f",
+      "batch": "chunk-006",
+      "reason": "The interpreter reads this line itself since batch 56."
+    },
+    {
       "name": "Vampire Gourmand",
       "oracleId": "3386414c-32fa-40ae-9b30-dab976a158c1",
       "patchSha256": "8e676349a42e5e856965fd67d8a00f5774bc2a48930502a18a8d0565446fcfe2",
@@ -3514,6 +3570,13 @@
       "patchSha256": "53c1f8545337caafb6e181e5861f30f51830ff41dd4ae69d22916d1f3b9a13d6",
       "batch": "chunk-014",
       "reason": "The interpreter reads this card's pump-and-grant line since coverage batch 37."
+    },
+    {
+      "name": "Welcoming Vampire",
+      "oracleId": "605c1ee0-5e8a-4e0a-a99b-42a38873f822",
+      "patchSha256": "654cf06a43cebb3ae51545be7ab42081084434abfa0029b8dbc422874a418763",
+      "batch": "chunk-001",
+      "reason": "The interpreter reads this line itself since batch 56."
     },
     {
       "name": "Werebear",
