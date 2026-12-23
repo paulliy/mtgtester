@@ -10281,9 +10281,9 @@
         }
       ],
       "review": {
-        "verdict": "accepted",
-        "by": "main-thread",
-        "note": "Full audit: read against Oracle text and the engine."
+        "verdict": "rejected",
+        "by": "retired",
+        "note": "Retired: The grammar reads its line: a delayed trigger for when the creature dies this turn."
       }
     },
     {

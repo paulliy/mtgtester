@@ -796,6 +796,10 @@ describe('independent selected spell face contracts', () => {
     'Beorn, Reluctant Host // Till and Tend',
     'Beanstalk Wurm // Plant Beans',
     'Pollen-Shield Hare // Hare Raising',
+    // Batch 62 reads "Tap one or two target creatures" and "Up to two target creatures can't
+    // block this turn"; tests/batch62.test.ts casts both faces.
+    'Velvetwing Butterflies // Gaze in Wonder',
+    'Bellowing Bruiser // Beat a Path',
   ];
 
   it.each(

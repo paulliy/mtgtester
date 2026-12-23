@@ -238,8 +238,10 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
       return new Set<number | string>(
         value.by === 'power'
           ? group.map((perm) => effectivePT(ctx, perm).power)
-          : // A face-down permanent has no name (CR 708.2a), and so none in common (CR 201.2b).
-            group.filter((perm) => !perm.faceDown).map((perm) => perm.name),
+          : value.by === 'manaValue'
+            ? group.map((perm) => permanentManaValue(ctx, perm))
+            : // A face-down permanent has no name (CR 708.2a), and so none in common (CR 201.2b).
+              group.filter((perm) => !perm.faceDown).map((perm) => perm.name),
       ).size;
     }
     case 'poisonCountersOfOpponents':
@@ -494,6 +496,10 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
     case 'cardsDrawnThisTurnByTarget': {
       const targetId = typeof value.target === 'number' ? scope.targets?.[value.target] : undefined;
       return ctx.state.players.find((player) => player.id === targetId)?.cardsDrawnThisTurn ?? 0;
+    }
+    case 'cardsInTargetGraveyard': {
+      const targetId = typeof value.target === 'number' ? scope.targets?.[value.target] : undefined;
+      return ctx.state.players.find((player) => player.id === targetId)?.graveyard.length ?? 0;
     }
     case 'cardsInTargetHand': {
       const targetId = typeof value.target === 'number' ? scope.targets?.[value.target] : undefined;

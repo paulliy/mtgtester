@@ -152,6 +152,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'adarkar-valkyrie.json',
+    file: scenarioFile(
+      'adarkar-valkyrie.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/adarkar-valkyrie.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'adept-watershaper.json',
     file: scenarioFile(
       'adept-watershaper.json',
@@ -212,6 +225,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/aerial-surveyor.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'aether-snap.json',
+    file: scenarioFile(
+      'aether-snap.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/aether-snap.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -520,6 +543,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/angel-of-suffering.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'anger-of-the-gods.json',
+    file: scenarioFile(
+      'anger-of-the-gods.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/anger-of-the-gods.json',
           import.meta.url,
         ),
         'utf8',
@@ -1007,6 +1043,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'blazing-archon.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/blazing-archon.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'bleed-dry.json',
+    file: scenarioFile(
+      'bleed-dry.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/bleed-dry.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -1798,6 +1844,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'compulsive-research.json',
+    file: scenarioFile(
+      'compulsive-research.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/compulsive-research.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'conquerors-flail.json',
     file: scenarioFile(
       'conquerors-flail.json',
@@ -1840,6 +1899,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/cornered-by-black-mages.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'coronation-of-chaos.json',
+    file: scenarioFile(
+      'coronation-of-chaos.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/coronation-of-chaos.json',
           import.meta.url,
         ),
         'utf8',
@@ -2268,6 +2340,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/denethor-ruling-steward.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'depopulate.json',
+    file: scenarioFile(
+      'depopulate.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/depopulate.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -2751,11 +2833,31 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'duneblast.json',
+    file: scenarioFile(
+      'duneblast.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/duneblast.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'dwarven-grunt.json',
     file: scenarioFile(
       'dwarven-grunt.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/dwarven-grunt.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'early-harvest.json',
+    file: scenarioFile(
+      'early-harvest.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/early-harvest.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -2860,6 +2962,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/eladamris-vineyard.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'eldritch-pact.json',
+    file: scenarioFile(
+      'eldritch-pact.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/eldritch-pact.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -3166,6 +3278,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'exponential-growth.json',
+    file: scenarioFile(
+      'exponential-growth.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/exponential-growth.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'exsanguinator-cavalry.json',
     file: scenarioFile(
       'exsanguinator-cavalry.json',
@@ -3273,6 +3398,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/feline-sovereign.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'fell-the-mighty.json',
+    file: scenarioFile(
+      'fell-the-mighty.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/fell-the-mighty.json',
           import.meta.url,
         ),
         'utf8',
@@ -3553,6 +3691,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'full-flowering.json',
+    file: scenarioFile(
+      'full-flowering.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/full-flowering.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'fumigate.json',
     file: scenarioFile(
       'fumigate.json',
@@ -3594,6 +3742,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'gaeas-herald.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/gaeas-herald.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'galvanic-blast.json',
+    file: scenarioFile(
+      'galvanic-blast.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/galvanic-blast.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -5088,6 +5246,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'lunar-insight.json',
+    file: scenarioFile(
+      'lunar-insight.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/lunar-insight.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'lure.json',
     file: scenarioFile(
       'lure.json',
@@ -5425,6 +5593,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'memory-lapse.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/memory-lapse.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'memory-plunder.json',
+    file: scenarioFile(
+      'memory-plunder.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/memory-plunder.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -6366,6 +6544,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'permission-denied.json',
+    file: scenarioFile(
+      'permission-denied.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/permission-denied.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'pernicious-deed.json',
     file: scenarioFile(
       'pernicious-deed.json',
@@ -6636,6 +6827,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'price-of-glory.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/price-of-glory.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'price-of-progress.json',
+    file: scenarioFile(
+      'price-of-progress.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/price-of-progress.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),
@@ -7326,12 +7530,38 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'savor-the-moment.json',
+    file: scenarioFile(
+      'savor-the-moment.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/savor-the-moment.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'scale-the-heights.json',
     file: scenarioFile(
       'scale-the-heights.json',
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/scale-the-heights.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'scarblades-malice.json',
+    file: scenarioFile(
+      'scarblades-malice.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/scarblades-malice.json',
           import.meta.url,
         ),
         'utf8',
@@ -7796,6 +8026,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/sledge-class-seedship.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'sleep.json',
+    file: scenarioFile(
+      'sleep.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/sleep.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -8288,6 +8528,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'stormsplitter.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/stormsplitter.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'strategic-betrayal.json',
+    file: scenarioFile(
+      'strategic-betrayal.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/strategic-betrayal.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),
@@ -9224,11 +9477,37 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'unstable-experiment.json',
+    file: scenarioFile(
+      'unstable-experiment.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/unstable-experiment.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'unsubstantiate.json',
     file: scenarioFile(
       'unsubstantiate.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/unsubstantiate.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'unwanted-remake.json',
+    file: scenarioFile(
+      'unwanted-remake.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/unwanted-remake.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),

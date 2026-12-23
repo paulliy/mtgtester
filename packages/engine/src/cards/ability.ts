@@ -724,6 +724,10 @@ export interface MassLimits {
   ownedBy?: EffectRef;
   maxManaValue?: Value;
   maxToughness?: Value;
+  /** "With power greater than target creature's power" (Fell the Mighty). */
+  powerAbove?: Value;
+  /** "With power less than that creature's power" (Mandate of Abaddon). */
+  powerBelow?: Value;
 }
 
 /** One requirement an `addAttackRequirement` effect makes, with the players it names as references. */
@@ -1195,7 +1199,13 @@ export type Effect =
    * as the effect resolves ("Your opponents can't cast spells this turn", Silence); with
    * `player`, only that player ("Its controller can't cast spells this turn", Render Silent).
    */
-  | { op: 'prohibitSpellsThisTurn'; who?: 'opponents'; player?: EffectRef }
+  | {
+      op: 'prohibitSpellsThisTurn';
+      who?: 'opponents';
+      player?: EffectRef;
+      /** "… can't cast noncreature spells this turn" (Permission Denied). */
+      noncreature?: true;
+    }
   | { op: 'controllerHexproofUntilEot' }
   | { op: 'exileSpellAndPlot'; target: EffectRef }
   | { op: 'sacrificeNonlandOrDiscardOrLoseLife'; target: EffectRef; amount: Value }
@@ -1655,6 +1665,11 @@ export type Effect =
    */
   | { op: 'mayPayXThen'; cost: ParsedManaCost; max?: Value; then: Effect[] }
   /**
+   * "Target player draws X cards and loses X life, where X is …" (Eldritch Pact): X is worked out
+   * once, before `then` begins, so an effect in `then` can't change it (CR 608.2h).
+   */
+  | { op: 'lockXThen'; x: Value; then: Effect[] }
+  /**
    * "… When you do, …" after an action that was just done: `then` triggers now and goes on the
    * stack as its own ability, announcing its own targets (CR 603.12). It keeps an X paid by the
    * action.
@@ -1748,6 +1763,8 @@ export type Effect =
   | { op: 'removeCounters'; target: EffectRef; counter: string; count: Value | number }
   /** "Remove all counters from target permanent" (Vampire Hexmage): every kind of counter. */
   | { op: 'removeAllCounters'; target: EffectRef }
+  /** "Remove all counters from all permanents" (Aether Snap). */
+  | { op: 'removeAllCountersEach'; selector: Selector }
   | { op: 'removeCountersEach'; selector: Selector; counter: string; count: Value | number }
   | { op: 'crewVehicle'; minPower: number }
   /**
@@ -1877,9 +1894,10 @@ export type Effect =
   | { op: 'discard'; count: number } // controller chooses cards to discard
   /**
    * "Discard two cards unless you discard an artifact card" (Thirst for Knowledge): the
-   * controller either discards one card matching `filter` or discards `count` cards.
+   * controller either discards one card matching `filter` or discards `count` cards. `player`:
+   * "that player discards two cards unless they discard a land card" (Compulsive Research).
    */
-  | { op: 'discardUnlessDiscard'; count: number; filter: Selector }
+  | { op: 'discardUnlessDiscard'; count: number; filter: Selector; player?: EffectRef }
   /**
    * "You may discard a card. If you do, draw a card. If a creature card was discarded this way,
    * draw two cards instead" (Lukka, Wayward Bonder): `instead` replaces the draw count when the
@@ -1899,6 +1917,8 @@ export type Effect =
    * CR 701.50e).
    */
   | { op: 'connive'; target?: EffectRef; count?: Value }
+  /** "Up to one target creature you control connives" (Unstable Experiment): a `count` slot. */
+  | { op: 'conniveEachChosen'; targetSlot: number }
   /** Put a chosen number of cards from hand on top of the library, optionally ordering them. */
   | { op: 'putFromHandOnLibraryTop'; count: Value; anyOrder: boolean }
   /**
@@ -1918,7 +1938,13 @@ export type Effect =
    * "Each player draws a card" (Faerie Mastermind), "Each opponent draws two cards": every
    * player in scope who has not lost draws, in APNAP order (CR 101.4).
    */
-  | { op: 'eachPlayerDraws'; scope: 'all' | 'opponents'; count: Value }
+  | {
+      op: 'eachPlayerDraws';
+      scope: 'all' | 'opponents';
+      count: Value;
+      /** "Each player who controls a multicolored creature draws a card" (Depopulate). */
+      controlling?: Selector;
+    }
   | { op: 'eachPlayerLosesLifeAndDraws'; amount: Value; count: Value }
   | { op: 'discardChosenPlayers'; targetSlot: number; count: Value }
   | { op: 'millAndLoseLifeChosenPlayers'; targetSlot: number; count: Value; amount: Value }
@@ -2050,7 +2076,13 @@ export type Effect =
       controlledBy?: EffectRef;
     }
   /** "~ deals X damage to each creature without flying AND EACH PLAYER" (Earthquake). */
-  | { op: 'damageEachPlayer'; amount: Value; source?: EffectRef }
+  | {
+      op: 'damageEachPlayer';
+      amount: Value;
+      source?: EffectRef;
+      /** The amount is counted for each player ("the number of lands they control", Acidic Soil). */
+      perPlayer?: true;
+    }
   /**
    * "It deals that much damage to each other opponent" (Human Torch): the source deals `amount`
    * to each opponent of the ability's controller except the event player, the opponent it just
@@ -2105,7 +2137,12 @@ export type Effect =
    * comes directly after this one, ahead of extra turns created earlier.
    */
   /** `player`: "target player takes an extra turn" (Time Warp); absent, the controller. */
-  | { op: 'takeExtraTurn'; player?: EffectRef }
+  | {
+      op: 'takeExtraTurn';
+      player?: EffectRef;
+      /** "Skip the untap step of that turn" (Savor the Moment). */
+      skipsUntapStep?: true;
+    }
   /**
    * "Target player skips their next untap step" (Yosei), "you skip your next two turns" (Eater of
    * Days): `player` when one is named, otherwise `scope`. Skips add up (CR 614.10).
@@ -2437,7 +2474,12 @@ export type Effect =
       untilEot?: boolean;
     } & CopyExceptions)
   /** "Untap all lands you control" (Beledros). */
-  | { op: 'untapEach'; selector: Selector }
+  | {
+      op: 'untapEach';
+      selector: Selector;
+      /** "Target player untaps all basic lands they control" (Early Harvest). */
+      controlledBy?: EffectRef;
+    }
   /** Untap the exact permanents stored by an earlier bound effect if the condition is true. */
   | { op: 'untapBoundIf'; binding: string; condition: Condition }
   /**
@@ -2717,7 +2759,25 @@ export type Effect =
       action: 'destroy' | 'exile';
       entersTapped: boolean;
     }
-  | { op: 'populate' }
+  /** `count`: "Populate X times" (Full Flowering), each one after the last. */
+  | { op: 'populate'; count?: Value }
+  /**
+   * "Choose up to one creature. Destroy the rest." (Duneblast), "Each player chooses a creature
+   * they control. Destroy the rest." (Divine Reckoning), "Choose a creature at random, then
+   * destroy the rest" (Last One Standing). `selector` is the group; the choices are made in turn
+   * order (CR 101.4) and target nothing.
+   */
+  | { op: 'destroyAllButChosen'; selector: Selector; chooser: 'you' | 'eachPlayer' | 'random' }
+  /**
+   * "If that creature would die this turn, exile it instead" (Bleed Dry): a replacement effect on
+   * that object for the rest of the turn (CR 614.1a).
+   */
+  | { op: 'exileIfWouldDieThisTurn'; target: EffectRef }
+  /**
+   * "If a creature dealt damage this way would die this turn, exile it instead" (Anger of the
+   * Gods): the creatures, or permanents, this ability's damage was dealt to.
+   */
+  | { op: 'exileDamagedIfWouldDieThisTurn'; what: 'creature' | 'permanent' }
   /**
    * "Choose a creature type. <effects>" (Kindred Dominance): the controller names a creature type
    * as the spell resolves, then `then` runs with every "of the chosen type" bound to it.
@@ -2886,6 +2946,8 @@ export type Effect =
   | { op: 'grantHasteOnResolution'; target: EffectRef }
   | { op: 'overloadBounceAllNonlandOpponents' }
   | { op: 'goad'; target: EffectRef }
+  /** "Up to three target creatures … Goad them." (Coronation of Chaos): a `count` slot. */
+  | { op: 'goadEachChosen'; targetSlot: number }
   /**
    * "You choose which creatures attack this turn. You choose which creatures block this turn and
    * how those creatures block" (Master Warcraft): until the end of the turn the effect's
@@ -2992,7 +3054,8 @@ export type Effect =
   | { op: 'forceAttack'; target: EffectRef }
   | { op: 'forceAttackEach'; selector: Selector }
   | { op: 'doublePower'; selector: Selector }
-  | { op: 'doublePowerTarget'; target: EffectRef }
+  /** `times`: "double target creature's power X times" (Exponential Growth). */
+  | { op: 'doublePowerTarget'; target: EffectRef; times?: Value }
   | { op: 'drawUpTo'; count: number }
   /** The routed player chooses an integer from zero through count, then draws that many cards. */
   | { op: 'drawUpToN'; count: number; player?: 'controller' | 'eventPlayer' }
@@ -3046,7 +3109,8 @@ export type Effect =
    * one onto the battlefield face down as a manifested 2/2 creature and the other into their
    * graveyard. With one card left it is the one manifested.
    */
-  | { op: 'manifestDread'; player: 'you' | 'eventPlayer' }
+  /** "Its controller manifests dread" (Unwanted Remake): `{ controllerOf }`. */
+  | { op: 'manifestDread'; player: 'you' | 'eventPlayer' | { controllerOf: number } }
   | {
       op: 'opponentMayDrawOrMillThenDamage';
       target: EffectRef;
@@ -3173,7 +3237,15 @@ export type Effect =
    */
   | { op: 'holdTappedWhileYouControlSource'; target: EffectRef }
   | { op: 'tapTarget'; target: EffectRef }
-  | ({ op: 'tapEach'; selector: Selector } & MassLimits)
+  | ({
+      op: 'tapEach';
+      selector: Selector;
+      /**
+       * "Those creatures don't untap during that player's next untap step" (Sleep): the whole
+       * group, already tapped or not, in the next untap step of the `controlledBy` player.
+       */
+      skipNextUntap?: true;
+    } & MassLimits)
   | { op: 'bounceUpTo6MV' }
   | { op: 'millAndReturnSpells' }
   | { op: 'hideawayExileTop4' }

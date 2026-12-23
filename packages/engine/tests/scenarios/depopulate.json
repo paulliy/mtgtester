@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "card": "Depopulate",
+  "supportCards": [
+    {
+      "name": "Scenario Hybrid",
+      "typeLine": "Creature — Beast",
+      "manaCost": "{1}{R}{G}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "depopulate-multicolored-draws",
+      "title": "Depopulate: only who controls a multicolored creature draws",
+      "clauses": [1],
+      "instructions": ["Cast Depopulate. P2 controls the multicolored Scenario Hybrid."],
+      "expectedOutcome": "P2 draws Island, P1 draws nothing, and all creatures are destroyed.",
+      "seats": {
+        "P1": {
+          "hand": ["Depopulate"],
+          "battlefield": ["Scenario Bear", "Plains", "Plains", "Plains", "Plains"],
+          "libraryTop": ["Swamp"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Hybrid"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Depopulate/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "lacks": ["Swamp"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Hybrid"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

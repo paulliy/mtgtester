@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "card": "Eldritch Pact",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "eldritch-pact-graveyard-size",
+      "title": "Eldritch Pact: one for each card in their graveyard",
+      "clauses": [1],
+      "instructions": ["Cast Eldritch Pact on P2, who has two cards in their graveyard."],
+      "expectedOutcome": "P2 draws two cards and loses 2 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Eldritch Pact"],
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Swamp", "Swamp", "Swamp", "Swamp"]
+        },
+        "P2": {
+          "graveyard": ["Island", "Forest"],
+          "libraryTop": ["Swamp", "Plains", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Eldritch Pact/",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "hand",
+            "has": ["Swamp", "Plains"],
+            "lacks": ["Mountain"]
+          }
+        }
+      ]
+    }
+  ]
+}

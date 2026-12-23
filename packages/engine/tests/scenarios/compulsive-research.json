@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "card": "Compulsive Research",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "compulsive-research-discards-a-land",
+      "title": "Compulsive Research: the player discards one land instead",
+      "clauses": [1],
+      "instructions": ["Cast Compulsive Research on P2. P2 discards Island."],
+      "expectedOutcome": "P2 draws three cards and discards only Island.",
+      "seats": {
+        "P1": {
+          "hand": ["Compulsive Research"],
+          "battlefield": ["Island", "Island", "Island"]
+        },
+        "P2": {
+          "libraryTop": ["Island", "Scenario Bear", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Compulsive Research/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P2",
+          "choose": "/Discard Island/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Island"],
+            "lacks": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "hand",
+            "has": ["Scenario Bear", "Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

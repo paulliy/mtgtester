@@ -9237,19 +9237,16 @@
     "70a702fe-1dd6-4d7b-a85a-45744ecad741": {
       "name": "Velvetwing Butterflies // Gaze in Wonder",
       "oracleSha256": "0247da919dba19dc57bd78557ec779afe2afe0159981e9ba00a3e53e046fd3d6",
-      "implementationStatus": "unsupported",
+      "implementationStatus": "implemented-unreviewed",
       "clauses": [
         {
           "oracleText": "Tap one or two target creatures. (Then exile this card. You may cast the creature later from exile.)",
-          "implementation": [
-            "explicit unsupported spell clause: Gaze in Wonder: unrecognized rules text: \"Tap one or two target creatures.\""
-          ],
-          "engineTestIds": ["face-unparsed-clause-contained"],
+          "implementation": ["adventure face: tapEachChosen on a 1..2 creature slot"],
+          "engineTestIds": ["batch62.test.ts::adventure-faces"],
           "viewerScenarioIds": []
         }
       ],
-      "gameplayAiScenarioIds": [],
-      "unsupportedReason": "Gaze in Wonder: unrecognized rules text: \"Tap one or two target creatures.\""
+      "gameplayAiScenarioIds": []
     },
     "788a1d3f-8d73-4ecd-97ac-77906a873cfe": {
       "name": "Sea Hag // Aquatic Ingress",
@@ -9659,19 +9656,16 @@
     "cdb84830-faf2-4beb-8d57-ad696d75876b": {
       "name": "Bellowing Bruiser // Beat a Path",
       "oracleSha256": "b23d048f04885d184c1634cb78310f62474c642fee6fd87be43a96c9990a7d77",
-      "implementationStatus": "unsupported",
+      "implementationStatus": "implemented-unreviewed",
       "clauses": [
         {
           "oracleText": "Up to two target creatures can't block this turn. (Then exile this card. You may cast the creature later from exile.)",
-          "implementation": [
-            "explicit unsupported spell clause: Beat a Path: unrecognized rules text: \"Up to two target creatures can't block this turn.\""
-          ],
-          "engineTestIds": ["face-unparsed-clause-contained"],
+          "implementation": ["adventure face: can't block this turn on a 0..2 creature slot"],
+          "engineTestIds": ["batch62.test.ts::adventure-faces"],
           "viewerScenarioIds": []
         }
       ],
-      "gameplayAiScenarioIds": [],
-      "unsupportedReason": "Beat a Path: unrecognized rules text: \"Up to two target creatures can't block this turn.\""
+      "gameplayAiScenarioIds": []
     },
     "d02179a0-a6b7-49ef-a73e-cf11cabb896f": {
       "name": "Horn of Valhalla // Ysgard's Call",
@@ -38602,6 +38596,392 @@
           "implementation": ["interpreter: optional control until end of turn, untap, haste"],
           "engineTestIds": ["cards/dominus-of-fealty.test.ts::dominus-of-fealty-borrows"],
           "viewerScenarioIds": ["dominus-of-fealty-borrows"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "6c3faf4f-83c1-4098-98b8-bae15d59b0de": {
+      "name": "Bleed Dry",
+      "oracleSha256": "8eb2bf9d60207d53063ca625d5c5e25164486b01bc2cec20c7ce0cf29ad31f7f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Target creature gets -13/-13 until end of turn. If that creature would die this turn, exile it instead.",
+          "implementation": ["interpreter: -13/-13; exileIfWouldDieThisTurn on the target"],
+          "engineTestIds": ["cards/bleed-dry.test.ts::bleed-dry-exiled-not-dead"],
+          "viewerScenarioIds": ["bleed-dry-exiled-not-dead"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "3a7fe095-8278-4b1d-bec4-19b35bdcdd1b": {
+      "name": "Anger of the Gods",
+      "oracleSha256": "1259a6fef7f1618b98e95a24ec9554a6dea96939c6a97bc93b31086897f52907",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Anger of the Gods deals 3 damage to each creature. If a creature dealt damage this way would die this turn, exile it instead.",
+          "implementation": ["interpreter: damageEach creature; exileDamagedIfWouldDieThisTurn"],
+          "engineTestIds": [
+            "cards/anger-of-the-gods.test.ts::anger-of-the-gods-later-death",
+            "batch62.test.ts::exile-replacement-ends-with-the-turn"
+          ],
+          "viewerScenarioIds": ["anger-of-the-gods-later-death"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "66d57851-2844-4b9d-be78-e90fc620b750": {
+      "name": "Scarblade's Malice",
+      "oracleSha256": "e513d9e4fbb034b7ad205a9ae4dde96c652a45a099c5826be7dc681e30ffca23",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Target creature you control gains deathtouch and lifelink until end of turn. When that creature dies this turn, create a 2/2 black and green Elf creature token.",
+          "implementation": [
+            "interpreter: keyword grants; delayed token when the target dies this turn"
+          ],
+          "engineTestIds": ["cards/scarblades-malice.test.ts::scarblades-malice-dies-this-turn"],
+          "viewerScenarioIds": ["scarblades-malice-dies-this-turn"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "14104a52-c4e8-4755-8196-7fa5c5a35f36": {
+      "name": "Duneblast",
+      "oracleSha256": "359aa1935e9fda98fdfcababd589d2b46b631fc007270995d0f18866ec8e429e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Choose up to one creature. Destroy the rest.",
+          "implementation": ["interpreter: destroyAllButChosen, up to one, chosen on resolution"],
+          "engineTestIds": [
+            "cards/duneblast.test.ts::duneblast-keep-one",
+            "batch62.test.ts::duneblast-none"
+          ],
+          "viewerScenarioIds": ["duneblast-keep-one"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "9b93ff69-f195-4d72-8e1d-574c3e53bca8": {
+      "name": "Sleep",
+      "oracleSha256": "67d5732a8bf937aa8078cb19c6b965856d08e6a78d10028d07fd03a000fbd438",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Tap all creatures target player controls. Those creatures don't untap during that player's next untap step.",
+          "implementation": [
+            "interpreter: tapEach the target player controls; skips that player's next untap step"
+          ],
+          "engineTestIds": [
+            "cards/sleep.test.ts::sleep-stays-tapped",
+            "batch62.test.ts::sleep-lasts-one-untap-step"
+          ],
+          "viewerScenarioIds": ["sleep-stays-tapped"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d5b9b75d-4bf0-4328-9bb3-7b260a0c46af": {
+      "name": "Savor the Moment",
+      "oracleSha256": "bd6e65f4f07ec07e2f09718314d1774dd99ac2b6b116205bc3be420cd8690e58",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Take an extra turn after this one. Skip the untap step of that turn.",
+          "implementation": ["interpreter: takeExtraTurn with skipsUntapStep"],
+          "engineTestIds": ["cards/savor-the-moment.test.ts::savor-the-moment-no-untap"],
+          "viewerScenarioIds": ["savor-the-moment-no-untap"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "95aae5ba-7634-4cad-a0be-496c3398fa3c": {
+      "name": "Permission Denied",
+      "oracleSha256": "7e520282a87290c6cfe0f0a9653985e2553d7bb1325fa7ff1b0c5c78fcbc83da",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Counter target noncreature spell. Your opponents can't cast noncreature spells this turn.",
+          "implementation": ["interpreter: counter; prohibitSpellsThisTurn for noncreature spells"],
+          "engineTestIds": [
+            "cards/permission-denied.test.ts::permission-denied-noncreature-lock",
+            "batch62.test.ts::permission-denied-creatures"
+          ],
+          "viewerScenarioIds": ["permission-denied-noncreature-lock"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "cb3328b5-a759-4c30-8b1f-202980bb6f6d": {
+      "name": "Full Flowering",
+      "oracleSha256": "08a64a11dcb7243b46e075c33252e6beb9f1ba6248fdd010380f267ebc1fa6b9",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Populate X times. (To populate, create a token that's a copy of a creature token you control. Do this X times.)",
+          "implementation": ["interpreter: populate, X times"],
+          "engineTestIds": ["cards/full-flowering.test.ts::full-flowering-x-is-two"],
+          "viewerScenarioIds": ["full-flowering-x-is-two"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "90aa9113-5148-486b-a1c6-b4230e6d3e41": {
+      "name": "Unwanted Remake",
+      "oracleSha256": "039df5e4afbef277bbf5485927687b2a3057bea3370e0960afba4cfd6bb96bb2",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Destroy target creature. Its controller manifests dread. (That player looks at the top two cards of their library, then puts one onto the battlefield face down as a 2/2 creature and the other into their graveyard. If it's a creature card, it can be turned face up any time for its mana cost.)",
+          "implementation": ["interpreter: destroy; the controller of the target manifests dread"],
+          "engineTestIds": ["cards/unwanted-remake.test.ts::unwanted-remake-they-manifest"],
+          "viewerScenarioIds": ["unwanted-remake-they-manifest"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f947808c-a1cc-41ea-9d06-e1279a0da527": {
+      "name": "Compulsive Research",
+      "oracleSha256": "00606772ad98c1c21f257af8ee1a9908073788f1e41f3ebe9d675bd7d0cc1653",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Target player draws three cards. Then that player discards two cards unless they discard a land card.",
+          "implementation": ["interpreter: draw three; discardUnlessDiscard for the target player"],
+          "engineTestIds": [
+            "cards/compulsive-research.test.ts::compulsive-research-discards-a-land",
+            "batch62.test.ts::compulsive-research-two"
+          ],
+          "viewerScenarioIds": ["compulsive-research-discards-a-land"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "4a83c2fa-f2d2-4b86-8407-4269f127936d": {
+      "name": "Depopulate",
+      "oracleSha256": "cb9bbb48349bff72c9b51638cc52f4cfc5d4c33fbd5dbef66a0106ab9f244371",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each player who controls a multicolored creature draws a card. Then destroy all creatures.",
+          "implementation": [
+            "interpreter: eachPlayerDraws while controlling a multicolored creature; destroy all creatures"
+          ],
+          "engineTestIds": ["cards/depopulate.test.ts::depopulate-multicolored-draws"],
+          "viewerScenarioIds": ["depopulate-multicolored-draws"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "e9da499c-fa43-4e94-8395-5c030ff39502": {
+      "name": "Price of Progress",
+      "oracleSha256": "052a0c359b46e678c47798470af7624da1c4e70517dd5789884030573cc29dfa",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Price of Progress deals damage to each player equal to twice the number of nonbasic lands that player controls.",
+          "implementation": ["interpreter: damageEachPlayer, counted per player"],
+          "engineTestIds": ["cards/price-of-progress.test.ts::price-of-progress-per-player"],
+          "viewerScenarioIds": ["price-of-progress-per-player"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "1fbb2a7c-8093-4729-b8fe-cf032d99470f": {
+      "name": "Fell the Mighty",
+      "oracleSha256": "ec5230da81b0e17b25dcec356980406710d098005703295d811b0cd38e252733",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Destroy all creatures with power greater than target creature's power.",
+          "implementation": ["interpreter: destroy each creature with power above the target's"],
+          "engineTestIds": ["cards/fell-the-mighty.test.ts::fell-the-mighty-greater-power"],
+          "viewerScenarioIds": ["fell-the-mighty-greater-power"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "32001382-3079-4bbe-8d86-05da654c0d1a": {
+      "name": "Early Harvest",
+      "oracleSha256": "8e1cc828240f47beca197296e1069e2fb61f2207b7e5a347b82a07d11e84ef2e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Target player untaps all basic lands they control.",
+          "implementation": ["interpreter: untapEach basic land controlled by the target player"],
+          "engineTestIds": ["cards/early-harvest.test.ts::early-harvest-basics-only"],
+          "viewerScenarioIds": ["early-harvest-basics-only"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "1a1a16e5-ce4f-42b8-a1c6-05dd635d83cc": {
+      "name": "Aether Snap",
+      "oracleSha256": "259d6fd6fb8fbbe5f314e7187ba48e571a9850aba7b107028601ff60ddbb51ce",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Remove all counters from all permanents and exile all tokens.",
+          "implementation": ["interpreter: removeAllCountersEach; exile all tokens"],
+          "engineTestIds": ["cards/aether-snap.test.ts::aether-snap-counters-and-tokens"],
+          "viewerScenarioIds": ["aether-snap-counters-and-tokens"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "18616f70-e30c-4ff7-b62a-55939a96ca1b": {
+      "name": "Exponential Growth",
+      "oracleSha256": "87ffd4e25846ed3de69950fe9be47fec2f67b2aeb030d0b49ba9d32e91351ae2",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Until end of turn, double target creature's power X times.",
+          "implementation": ["interpreter: doublePowerTarget, X times"],
+          "engineTestIds": ["cards/exponential-growth.test.ts::exponential-growth-x-is-two"],
+          "viewerScenarioIds": ["exponential-growth-x-is-two"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "5b7bbc76-22cc-482e-8d65-34cff34c93c8": {
+      "name": "Unstable Experiment",
+      "oracleSha256": "9a0f2916f099e713e6ff1726ba9d58f63d0c3b7d60ea8e131d7b94927ca1f6f6",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Target player draws a card, then up to one target creature you control connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on that creature.)",
+          "implementation": [
+            "interpreter: target player draws; conniveEachChosen, up to one creature"
+          ],
+          "engineTestIds": [
+            "cards/unstable-experiment.test.ts::unstable-experiment-draw-and-connive"
+          ],
+          "viewerScenarioIds": ["unstable-experiment-draw-and-connive"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "46f1618d-9c95-4a4b-9a20-7c378b811849": {
+      "name": "Coronation of Chaos",
+      "oracleSha256": "d03af19aa8c7e964e3bb843d80dc62f9f051591bbac991c9af8cb00fbf762ce9",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Up to three target creatures can't block this turn. Goad them. (Until your next turn, those creatures attack each combat if able and attack a player other than you if able.)",
+          "implementation": ["interpreter: can't block; goadEachChosen, up to three targets"],
+          "engineTestIds": ["cards/coronation-of-chaos.test.ts::coronation-of-chaos-goads-both"],
+          "viewerScenarioIds": ["coronation-of-chaos-goads-both"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "56b4a2f7-2d35-4d05-8d26-4f9f16c5f9f5": {
+      "name": "Lunar Insight",
+      "oracleSha256": "0f9aeddb7f4d586913f73633a1790377a4c69840bb161bb5e5b7a7f552277d54",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Draw a card for each different mana value among nonland permanents you control.",
+          "implementation": [
+            "interpreter: draw for each different mana value among nonland permanents"
+          ],
+          "engineTestIds": ["cards/lunar-insight.test.ts::lunar-insight-different-values"],
+          "viewerScenarioIds": ["lunar-insight-different-values"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "0127c13f-7b0f-44c3-8b35-97f306c5f239": {
+      "name": "Strategic Betrayal",
+      "oracleSha256": "783a933285c82e0cb04ef3a0c66d8adcd02848d96e3468d31500850194016c75",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Target opponent exiles a creature they control and their graveyard.",
+          "implementation": [
+            "interpreter: target opponent exiles a creature of their choice and their graveyard"
+          ],
+          "engineTestIds": [
+            "cards/strategic-betrayal.test.ts::strategic-betrayal-creature-and-graveyard"
+          ],
+          "viewerScenarioIds": ["strategic-betrayal-creature-and-graveyard"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "36b67014-0507-4976-ad52-a2a36676197d": {
+      "name": "Memory Plunder",
+      "oracleSha256": "d9c13ec8fe0955de896b518a247bd371fff4ffd5a595af00113cff388d635b05",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "You may cast target instant or sorcery card from an opponent's graveyard without paying its mana cost.",
+          "implementation": [
+            "interpreter: castTargetFromGraveyardFree from an opponent's graveyard"
+          ],
+          "engineTestIds": ["cards/memory-plunder.test.ts::memory-plunder-from-an-opponent"],
+          "viewerScenarioIds": ["memory-plunder-from-an-opponent"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "281ea9b6-055a-4274-90b3-c74311a6f863": {
+      "name": "Eldritch Pact",
+      "oracleSha256": "6eec56e9ed8a3a9192415ff308ede3420be067442e021f24ea3456953e00cd42",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Target player draws X cards and loses X life, where X is the number of cards in their graveyard.",
+          "implementation": ["interpreter: draw and lose life equal to cardsInTargetGraveyard"],
+          "engineTestIds": ["cards/eldritch-pact.test.ts::eldritch-pact-graveyard-size"],
+          "viewerScenarioIds": ["eldritch-pact-graveyard-size"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d211c03a-03cd-40c5-b7c8-ada352fd01a6": {
+      "name": "Galvanic Blast",
+      "oracleSha256": "148f7b8cda443946e698cde7b94f1496673d971645f99e26a46e34756c52be60",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Galvanic Blast deals 2 damage to any target.",
+          "implementation": ["interpreter: 2 damage without metalcraft"],
+          "engineTestIds": [
+            "cards/galvanic-blast.test.ts::galvanic-blast-metalcraft",
+            "batch62.test.ts::galvanic-blast-plain"
+          ],
+          "viewerScenarioIds": ["galvanic-blast-metalcraft"]
+        },
+        {
+          "oracleText": "Metalcraft — Galvanic Blast deals 4 damage instead if you control three or more artifacts.",
+          "implementation": ["interpreter: 4 damage instead with three artifacts"],
+          "engineTestIds": ["cards/galvanic-blast.test.ts::galvanic-blast-metalcraft"],
+          "viewerScenarioIds": ["galvanic-blast-metalcraft"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "2932baae-bdf1-455a-9ac4-23ba1f83e7e1": {
+      "name": "Adarkar Valkyrie",
+      "oracleSha256": "0de9956f676343509ad64d8fc83695d2243089cb1d21d8e57175d027f283aa19",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying, vigilance",
+          "implementation": ["static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{T}: When target creature other than this creature dies this turn, return that card to the battlefield under your control.",
+          "implementation": [
+            "interpreter: delayed trigger when the target dies this turn; returned under your control"
+          ],
+          "engineTestIds": ["cards/adarkar-valkyrie.test.ts::adarkar-valkyrie-steals-the-dead"],
+          "viewerScenarioIds": ["adarkar-valkyrie-steals-the-dead"]
         }
       ],
       "gameplayAiScenarioIds": []

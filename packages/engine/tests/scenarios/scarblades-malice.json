@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "card": "Scarblade's Malice",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Doom",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "scarblades-malice-dies-this-turn",
+      "title": "Scarblade's Malice: the creature dies this turn",
+      "clauses": [1],
+      "instructions": ["Cast Scarblade's Malice on Scenario Bear, then Scenario Doom on it."],
+      "expectedOutcome": "P1 creates a 2/2 Elf when Scenario Bear dies.",
+      "seats": {
+        "P1": {
+          "hand": ["Scarblade's Malice", "Scenario Doom"],
+          "battlefield": ["Scenario Bear", "Swamp", "Swamp", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scarblade's Malice/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "Pass priority"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Doom/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Elf",
+            "power": 2,
+            "toughness": 2,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

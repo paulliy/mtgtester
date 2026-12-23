@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "card": "Bleed Dry",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "bleed-dry-exiled-not-dead",
+      "title": "Bleed Dry: the creature is exiled instead of dying",
+      "clauses": [1],
+      "instructions": ["Cast Bleed Dry on P2's Scenario Bear."],
+      "expectedOutcome": "Scenario Bear is exiled. It never goes to the graveyard.",
+      "seats": {
+        "P1": {
+          "hand": ["Bleed Dry"],
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Swamp"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Bleed Dry/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "exile",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "lacks": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

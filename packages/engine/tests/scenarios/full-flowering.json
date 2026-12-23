@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "card": "Full Flowering",
+  "supportCards": [
+    {
+      "name": "Scenario Rally",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Create a 1/1 white Soldier creature token."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "full-flowering-x-is-two",
+      "title": "Full Flowering: populate twice",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Rally, then Full Flowering with X = 2."],
+      "expectedOutcome": "P1 has three Soldier tokens.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Rally", "Full Flowering"],
+          "battlefield": [
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Rally/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Full Flowering.*X ?= ?2/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Soldier/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Soldier", "Soldier", "Soldier"]
+          }
+        }
+      ]
+    }
+  ]
+}
