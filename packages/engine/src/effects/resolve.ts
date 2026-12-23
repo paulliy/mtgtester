@@ -1261,20 +1261,16 @@ export function* drawCards(
     if (whole !== null) return yield* applyDrawReplacement(ctx, player, whole, applied);
   }
   for (let i = 0; i < count; i++) {
+    // Dredge (CR 702.52a): a dredge card in the drawer's graveyard may replace this draw. It is
+    // not a draw, so nothing below (the draw event, the counts, "whenever you draw") happens.
     // The drawing player picks among everything that would replace the draw (CR 616.1), so dredge is
-    // offered before an effect that would take the draw away from them (Notion Thief).
-    const losesDraw = drawReplacementsFor(ctx, player, 1, applied).some(
-      ({ rule }) => rule.emptyLibraryWins !== true && rule.drawerDraws === 0,
-    );
-    if (losesDraw && (yield* replaceDrawWithDredge(ctx, player))) continue;
+    // offered before an effect that would double the draw or take it away (Notion Thief).
+    if (yield* replaceDrawWithDredge(ctx, player)) continue;
     const replacement = yield* chooseDrawReplacement(ctx, player, 1, applied);
     if (replacement !== null) {
       drawnCount += yield* applyDrawReplacement(ctx, player, replacement, applied);
       continue;
     }
-    // Dredge (CR 702.52a): a dredge card in the drawer's graveyard may replace this draw. It is
-    // not a draw, so nothing below (the draw event, the counts, "whenever you draw") happens.
-    if (yield* replaceDrawWithDredge(ctx, player)) continue;
     const top = player.library[0];
     if (top === undefined) {
       const replacement = ctx.state.battlefield.find(
