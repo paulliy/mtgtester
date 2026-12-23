@@ -195,7 +195,11 @@ function parseConditionClauseUntraced(clause: string, card: OracleCard): Conditi
     const counted = clause.match(/^you control (\w+) or more (.+)$/);
     if (counted !== null) {
       const n = parseAmount(counted[1] as string);
-      const selector = parseSubject(counted[2] as string, card);
+      // "four or more creatures named Biovisionary".
+      const own = counted[2] === 'creatures named ~';
+      const selector = own
+        ? allOf(ofType('Creature'), named(card.name))
+        : parseSubject(counted[2] as string, card);
       if (n === null || selector === null) return null;
       return countPermanents(selector, 'you', '>=', n);
     }
@@ -512,6 +516,12 @@ function parseMoreConditions(clause: string, card: OracleCard): Condition | null
   // "your life total is greater than your starting life total" (Cosmos Elixir).
   if (clause === 'your life total is greater than your starting life total')
     return atLeast({ kind: 'lifeTotal', scope: 'you' }, STARTING_LIFE + 1);
+  // "your life total is less than your starting life total" (Resolute Archangel).
+  if (clause === 'your life total is less than your starting life total')
+    return {
+      kind: 'not',
+      of: atLeast({ kind: 'lifeTotal', scope: 'you' }, STARTING_LIFE),
+    };
   if (clause === 'it was cast') return { kind: 'sourceWasCast' };
   if (clause === 'you control your commander') return { kind: 'controlsYourCommander' };
   if (/^(?:~|this (?:artifact|creature|enchantment|land|permanent)) is untapped$/.test(clause))

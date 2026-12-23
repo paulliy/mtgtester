@@ -7,7 +7,7 @@
 
 import type { Color, OracleCard } from '@mtg/shared';
 import { COLOR_WORDS, parseAmount } from './words';
-import { parseCardFilterPhrase, parseSpellFilter, parseSubject } from './subject';
+import { parseCardFilterPhrase, parseMassSubject, parseSpellFilter, parseSubject } from './subject';
 import { ENTERED_THIS_TURN, YOURS, allOf, anyOf } from '../selector';
 import type { Selector } from '../selector';
 import type { Value } from '../value';
@@ -283,6 +283,14 @@ function parseDynamicCountValueUntraced(
     if (theirSpells[1] === undefined) return { kind: 'spellsCastThisTurn', player: 'eventPlayer' };
     const filter = parseSpellFilter(`${theirSpells[1]} spells`, card);
     return filter === null ? null : { kind: 'spellsCastThisTurn', player: 'eventPlayer', filter };
+  }
+  // "the number of untapped lands they control" (Citadel of Pain): the trigger's player.
+  const theirs = text.match(/^the number of (.+) they control$/);
+  if (theirs !== null && opts.eventPlayerHand === true) {
+    const selector = parseMassSubject(theirs[1] as string, card);
+    return selector === null
+      ? null
+      : { kind: 'countPermanentsControlledByTarget', target: 'eventPlayer', selector };
   }
   if (text === 'the number of cards in their hand' && opts.eventPlayerHand === true)
     return {

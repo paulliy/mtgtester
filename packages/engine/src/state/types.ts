@@ -753,6 +753,9 @@ export interface EngineEmblem {
   /** When the emblem was created (CR 613.7), set with `staticEffects`. */
   timestamp?: number;
 }
+/** What "skips their next …" can name. */
+export type SkippedPart = 'untapStep' | 'combatPhase' | 'turn';
+
 export interface EnginePlayerState extends PlayerState {
   /**
    * Land plays added this turn by a one-shot effect ("you may play an additional land this
@@ -1179,6 +1182,12 @@ export interface EngineState extends GameState {
    */
   flashPermissionTurn?: Record<PlayerId, number>;
   extraTurns?: PlayerId[];
+  /**
+   * How many of their next untap steps, combat phases and turns each player skips (CR 614.10).
+   * Several effects add up (Brine Elemental's ruling), and one is used up only by a step, phase or
+   * turn that would otherwise have begun.
+   */
+  skips?: Record<PlayerId, Partial<Record<SkippedPart, number>>>;
   /**
    * An id per queued extra turn, aligned with `extraTurns` (same order), so an effect can name
    * "that turn" (Final Fortune). Entries queued without an id leave the arrays unaligned, and

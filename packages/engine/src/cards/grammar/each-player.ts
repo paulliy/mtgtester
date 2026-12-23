@@ -30,6 +30,33 @@ export function parseEachPlayerSentence(
   if (s === 'each player discards their hand')
     return [{ op: 'eachPlayerDiscardHandThenDraw', count: constant(0) }];
 
+  // "Each player creates a Treasure token" (Marching Duodrone), "each opponent creates …".
+  const creates = s.match(/^each (player|opponent) creates (.+)$/);
+  if (creates !== null) {
+    const [made, ...more] = sentence(`create ${creates[2] as string}`) ?? [];
+    if (made?.op !== 'createToken' || more.length > 0) return null;
+    const { op: _op, spec, count, ...rest } = made;
+    return Object.keys(rest).length > 0
+      ? null
+      : [
+          {
+            op: 'eachOpponentCreatesTokens',
+            spec,
+            count,
+            ...(creates[1] === 'player' ? { includeYou: true as const } : {}),
+          },
+        ];
+  }
+  // "Each player sacrifices a creature or planeswalker of their choice; each player who can't
+  // discards a card" (Plaguecrafter), the two sentences merged by `mergeWhoCant`.
+  const orDiscard = s.match(/^(each player sacrifices .+); each player who can't discards a card$/);
+  if (orDiscard !== null) {
+    const [first, ...more] = sentence(orDiscard[1] as string) ?? [];
+    return first?.op === 'sacrificeEachPlayer' && more.length === 0
+      ? [{ ...first, unableDiscard: true }]
+      : null;
+  }
+
   const reanimate = s.match(
     /^each player puts an? (.+?) card from their graveyard onto the battlefield$/,
   );

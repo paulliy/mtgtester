@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "card": "Resolute Archangel",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "resolute-archangel-restores-life",
+      "title": "Resolute Archangel: back to your starting life total",
+      "clauses": [2],
+      "instructions": ["Cast Resolute Archangel at 12 life."],
+      "expectedOutcome": "P1's life total becomes 40.",
+      "seats": {
+        "P1": {
+          "hand": ["Resolute Archangel"],
+          "battlefield": ["Plains", "Plains", "Plains", "Plains", "Plains", "Plains", "Plains"],
+          "life": 12
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Resolute Archangel/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}

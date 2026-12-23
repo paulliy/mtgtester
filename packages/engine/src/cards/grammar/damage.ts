@@ -26,6 +26,7 @@ export interface DamageOptions {
   thatMany?: Value;
   xBound?: boolean;
   lastPlayerTarget?: number;
+  lastTarget?: number;
 }
 
 const isSpell = (card: OracleCard): boolean =>
@@ -112,14 +113,24 @@ export function parseDamageSentence(
     case "that creature's controller":
     case "that permanent's controller":
       return opts.subjectController === true ? one('eventPlayer') : null;
+    // "Whenever enchanted creature deals damage, this Aura deals that much damage to that
+    // creature" (Guilty Conscience): the trigger's own creature.
+    case 'that creature':
+      return opts.triggerObject === true &&
+        opts.lastTarget === undefined &&
+        source.source === undefined
+        ? one('triggerObject')
+        : null;
     case 'each opponent':
-      return source.source === undefined ? [{ op: 'eachOpponentDamage', amount }] : null;
+      return [{ op: 'eachOpponentDamage', amount, ...source }];
     case 'each player':
       return [{ op: 'damageEachPlayer', amount, ...source }];
     case 'you':
-      return source.source === undefined && amount.kind === 'const'
-        ? [{ op: 'damageController', amount: amount.n }]
+      return source.source === undefined
+        ? [{ op: 'damageController', amount: amount.kind === 'const' ? amount.n : amount }]
         : null;
+    // "Whenever a player casts a spell, … deals 4 damage to them" (Scytheclaw Raptor).
+    case 'them':
     case 'that player':
       if (opts.lastPlayerTarget !== undefined) return one(opts.lastPlayerTarget);
       return opts.eventPlayer === true ? one('eventPlayer') : null;

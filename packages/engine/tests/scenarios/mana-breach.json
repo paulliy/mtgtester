@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "card": "Mana Breach",
+  "supportCards": [
+    {
+      "name": "Scenario Study",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}{U}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "mana-breach-returns-a-land",
+      "title": "Mana Breach: the caster returns a land",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Study and return Swamp."],
+      "expectedOutcome": "P1 returns Swamp to hand before Scenario Study resolves.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Study"],
+          "battlefield": ["Mana Breach", "Island", "Island", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Study/"
+        },
+        {
+          "player": "P1",
+          "choose": "Return Swamp"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Swamp"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Island", "Island"],
+            "lacks": ["Swamp"]
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        }
+      ]
+    }
+  ]
+}

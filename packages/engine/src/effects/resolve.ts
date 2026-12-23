@@ -6611,11 +6611,7 @@ function* executeAbilityEffects(
           const chars = computeCharacteristics(ctx, perm);
           return chars.types.includes('Land') && !chars.supertypes.includes('Basic');
         }).length;
-        yield* dealDamageToPlayer(ctx, source, target, amount, {
-          combat: false,
-          sourceIsCommander: false,
-          sourceHasLifelink: false,
-        });
+        yield* dealDamageToObject(ctx, source, target.id, amount);
         break;
       }
       case 'sacrificeOneEachOpponent': {
@@ -7038,6 +7034,7 @@ function* executeAbilityEffects(
         // once — the same shape as `sacrificeOneEachOpponent`.
         const count = Math.max(0, amountOf(effect.count));
         const selected: EnginePermanent[] = [];
+        const unable: EnginePlayerState[] = [];
         for (const player of effect.scope === 'you' ? [controller] : playersInApnapOrder(ctx)) {
           for (let i = 0; i < count; i++) {
             const candidates = ctx.state.battlefield.filter(
@@ -7065,8 +7062,24 @@ function* executeAbilityEffects(
             if (chosen === null) break;
             selected.push(chosen);
           }
+          if (!selected.some((perm) => perm.controllerId === player.id)) unable.push(player);
         }
         yield* movePermanentsToGraveyard(ctx, selected, 'sacrifice');
+        if (effect.unableDiscard === true) {
+          // Those who couldn't choose in the same order, then discard together (CR 101.4).
+          const discards: { player: EnginePlayerState; card: EngineCardObject }[] = [];
+          for (const player of unable) {
+            const card = yield* chooseCard(ctx, {
+              player: player.id,
+              prompt: `${source.name}: choose a card to discard`,
+              cards: player.hand,
+              type: 'discard',
+              verb: 'Discard',
+            });
+            if (card !== null) discards.push({ player, card });
+          }
+          for (const { player, card } of discards) yield* discardCard(ctx, card, player.id);
+        }
         break;
       }
       case 'shuffleHandIntoLibraryThenDraw': {
@@ -8469,11 +8482,8 @@ function* executeAbilityEffects(
         break;
       }
       case 'damageController':
-        yield* dealDamageToPlayer(ctx, source, controller, effect.amount, {
-          combat: false,
-          sourceIsCommander: false,
-          sourceHasLifelink: false,
-        });
+        // Its source's lifelink and infect apply to its own controller too (CR 702.15b, 702.90b).
+        yield* dealDamageToObject(ctx, source, controller.id, amountOf(effect.amount));
         break;
       case 'damageEach': {
         // The affected set is fixed here (CR 611.2c) and the damage is dealt simultaneously,
@@ -9498,7 +9508,58 @@ function* executeAbilityEffects(
           ctx,
           effect.spec,
           amountOf(effect.count),
-          opponentsOf(ctx, controller.id).map((player) => player.id),
+          (effect.includeYou === true
+            ? playersInApnapOrder(ctx).filter((player) => !player.hasLost)
+            : opponentsOf(ctx, controller.id)
+          ).map((player) => player.id),
+        );
+        break;
+      }
+      case 'playersMoveChosen': {
+        const playerId = effect.player === undefined ? null : ref(effect.player);
+        const chosen: { player: EnginePlayerState; moving: EngineObject }[] = [];
+        for (const player of playersInApnapOrder(ctx)) {
+          if (
+            player.hasLost ||
+            (effect.player !== undefined
+              ? player.id !== playerId
+              : effect.scope === 'you'
+                ? player.id !== controller.id
+                : effect.scope === 'opponents' && player.id === controller.id)
+          )
+            continue;
+          for (let index = 0; index < effect.count; index++) {
+            const candidates = (
+              effect.from === 'hand'
+                ? player.hand
+                : ctx.state.battlefield.filter(
+                    (perm) =>
+                      perm.controllerId === player.id &&
+                      (effect.filter === undefined ||
+                        matchesSelector(ctx, perm, effect.filter, source)),
+                  )
+            ).filter((candidate) => !chosen.some(({ moving }) => moving === candidate));
+            const verb = effect.to === 'exile' ? 'Exile' : 'Return';
+            const moving = yield* chooseCard(ctx, {
+              player: player.id,
+              prompt: `${source.name}: choose ${effect.from === 'hand' ? 'a card' : 'a permanent'} to ${verb.toLowerCase()}`,
+              cards: candidates,
+              type: 'choose',
+              verb,
+            });
+            if (moving === null) break;
+            chosen.push({ player, moving });
+          }
+        }
+        for (const { moving } of chosen)
+          emit(ctx, effect.to === 'exile' ? 'exile' : 'returnToHand', {
+            target: moving.name,
+            source: source.name,
+          });
+        yield* moveObjects(
+          ctx,
+          chosen.map(({ moving }) => moving),
+          { zone: effect.to },
         );
         break;
       }
@@ -11536,6 +11597,66 @@ function* executeAbilityEffects(
           ids.unshift(lastExtraTurn.id);
         }
         emit(ctx, 'extraTurn', { player: takerId, source: source.name }, takerId);
+        break;
+      }
+      case 'skipNext': {
+        const playerId = effect.player === undefined ? null : ref(effect.player);
+        const skipping =
+          effect.player !== undefined
+            ? ctx.state.players.filter((player) => player.id === playerId && !player.hasLost)
+            : effect.scope === 'you'
+              ? [controller]
+              : effect.scope === 'opponents'
+                ? opponentsOf(ctx, controller.id)
+                : playersInApnapOrder(ctx);
+        for (const player of skipping) {
+          const skips = ((ctx.state.skips ??= {})[player.id] ??= {});
+          skips[effect.part] = (skips[effect.part] ?? 0) + effect.count;
+          emit(
+            ctx,
+            'willSkip',
+            { player: player.id, part: effect.part, count: effect.count, source: source.name },
+            player.id,
+          );
+        }
+        break;
+      }
+      case 'mayPayLifeThen': {
+        const life = Math.max(0, amountOf(effect.amount));
+        if (life > controller.life || (life > 0 && playerLifeLocked(ctx, controller.id))) break;
+        const outcome = yield {
+          decisionType: 'general',
+          player: controller.id,
+          prompt: `${source.name}: pay ${life} life?`,
+          options: [
+            plainOption({
+              type: 'payLife',
+              description: `Pay ${life} life`,
+              verb: 'Pay',
+              role: 'affirm',
+              data: { life },
+            }),
+            plainOption({
+              type: 'decline',
+              description: "Don't pay",
+              verb: 'Decline',
+              role: 'decline',
+            }),
+          ],
+        };
+        if (outcome.index !== 0) break;
+        payLife(ctx, controller, life);
+        emit(ctx, 'costPaid', { player: controller.id, source: source.name, life });
+        yield* executeAbility(
+          ctx,
+          source,
+          { ...ability, effects: effect.then },
+          targets,
+          triggerObjectCardId,
+          extraScope,
+          countTargets,
+          divisionAmounts,
+        );
         break;
       }
       case 'loseAtExtraTurnEndStep': {

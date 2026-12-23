@@ -3647,45 +3647,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "0f1afedd-c60f-454f-b84a-c8117aec0128",
-    "name": "Manabarbs",
-    "handledLines": [
-      "Whenever a player taps a land for mana, this enchantment deals 1 damage to that player."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever a player taps a land for mana, this enchantment deals 1 damage to that player.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "dealDamage",
-              "target": "eventPlayer"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "forMana": true,
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "type",
-                "value": "Land"
-              }
-            },
-            "when": "becomesTapped"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "0f539127-535f-4e0d-abaa-e884521098d2",
     "name": "Gatecreeper Vine",
     "handledLines": [
@@ -13008,48 +12969,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "381a3e8e-71dd-48e4-ab62-53478bde4a14",
-    "name": "Agate-Blade Assassin",
-    "handledLines": [
-      "Whenever this creature attacks, defending player loses 1 life and you gain 1 life."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature attacks, defending player loses 1 life and you gain 1 life.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "loseLifeTarget",
-              "target": "eventPlayer"
-            },
-            {
-              "amount": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "gainLife"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "defendingPlayerIsEventPlayer": true,
-            "subject": {
-              "kind": "self"
-            },
-            "when": "attacks"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "381df197-5fb7-44ab-a31f-96c4993a0e53",
     "name": "Shantotto, Tactician Magician",
     "handledLines": [
@@ -21860,61 +21779,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "627e9668-5e1c-4ab6-83f4-612a42d0afce",
-    "name": "Campaign of Vengeance",
-    "handledLines": [
-      "Whenever a creature you control attacks, defending player loses 1 life and you gain 1 life."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever a creature you control attacks, defending player loses 1 life and you gain 1 life.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "loseLifeTarget",
-              "target": "eventPlayer"
-            },
-            {
-              "amount": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "gainLife"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "defendingPlayerIsEventPlayer": true,
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            },
-            "when": "attacks"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "6288c0cb-cf32-4ae9-abf0-104ec71654fa",
     "name": "Moraug, Fury of Akoum",
     "handledLines": [
@@ -24754,47 +24618,6 @@
       ]
     },
     "compose": "append"
-  },
-  {
-    "oracleId": "6f4ac4a4-53ec-4bc9-8f5c-d4b801d867b2",
-    "name": "Grave Pact",
-    "handledLines": [
-      "Whenever a creature you control dies, each other player sacrifices a creature of their choice."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Each other player sacrifices a creature",
-          "effects": [
-            {
-              "filter": "creature",
-              "op": "sacrificeOneEachOpponent"
-            }
-          ],
-          "kind": "triggered",
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  }
-                ]
-              }
-            },
-            "when": "dies"
-          }
-        }
-      ]
-    }
   },
   {
     "oracleId": "6f81bef3-6ca0-4cf4-aa99-7b2813eeef04",
@@ -30639,7 +30462,6 @@
     "oracleId": "8d0213d7-9e25-49d2-93fa-1d346cb2e869",
     "name": "Akroan Horse",
     "handledLines": [
-      "unrecognized rules text: \"At the beginning of your upkeep, each opponent creates a 1/1 white Soldier creature token.\"",
       "unrecognized rules text: \"When this creature enters, an opponent gains control of it.\""
     ],
     "def": {
@@ -31564,57 +31386,6 @@
         "kind": "spell",
         "targets": []
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "913672bc-cc88-4964-a331-7dbce40f2bda",
-    "name": "Barret Wallace",
-    "handledLines": [
-      "Whenever ~ attacks, it deals damage equal to the number of equipped creatures you control to defending player."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever Barret Wallace attacks, it deals damage equal to the number of equipped creatures you control to defending player.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "countPermanents",
-                "scope": "you",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "controller",
-                      "who": "you"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Creature"
-                    },
-                    {
-                      "kind": "isEquipped"
-                    }
-                  ]
-                }
-              },
-              "op": "dealDamage",
-              "target": "eventPlayer"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "defendingPlayerIsEventPlayer": true,
-            "subject": {
-              "kind": "self"
-            },
-            "when": "attacks"
-          }
-        }
-      ]
     },
     "compose": "append"
   },
@@ -34678,37 +34449,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "9e0e4217-fefe-48dd-9153-032460192b19",
-    "name": "Thraximundar",
-    "handledLines": [
-      "Whenever ~ attacks, defending player sacrifices a creature of their choice."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever Thraximundar attacks, defending player sacrifices a creature of their choice.",
-          "effects": [
-            {
-              "op": "sacrificeTargetPlayerCreature",
-              "target": "eventPlayer"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "defendingPlayerIsEventPlayer": true,
-            "subject": {
-              "kind": "self"
-            },
-            "when": "attacks"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "9e3f5d0b-103f-40e2-beb5-26b1fcb136f3",
     "name": "Shrieking Affliction",
     "handledLines": [
@@ -35262,70 +35002,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "a0b16b11-69d9-4e94-aae3-298aa44ce3d4",
-    "name": "Munitions Expert",
-    "handledLines": [
-      "When this creature enters, you may have it deal damage to target creature or planeswalker equal to the number of Goblins you control."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature enters, you may have it deal damage to target creature or planeswalker equal to the number of Goblins you control.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "countPermanents",
-                "scope": "you",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "subtype",
-                      "value": "Goblin"
-                    },
-                    {
-                      "kind": "controller",
-                      "who": "you"
-                    }
-                  ]
-                }
-              },
-              "op": "dealDamage",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [
-            {
-              "filter": {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Planeswalker"
-                  }
-                ]
-              },
-              "kind": "permanent"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "a0eb1d5b-2c54-44fa-b7ad-bdd4b1147929",
@@ -37244,54 +36920,6 @@
     }
   },
   {
-    "oracleId": "ab431f93-73bb-49d9-9321-a0712f096ed7",
-    "name": "Slaughter Specialist",
-    "handledLines": [
-      "When this creature enters, each opponent creates a 1/1 white Human creature token."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature enters, each opponent creates a 1/1 white Human creature token.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "eachOpponentCreatesTokens",
-              "spec": {
-                "colors": [
-                  "W"
-                ],
-                "name": "Human",
-                "power": 1,
-                "subtypes": [
-                  "Human"
-                ],
-                "toughness": 1,
-                "typeLine": "Creature — Human",
-                "types": [
-                  "Creature"
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "ab655810-f67e-4576-9174-35b16f5e3235",
     "name": "Saheeli, Sublime Artificer",
     "handledLines": [
@@ -38828,38 +38456,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "b1d70845-869b-45f7-b4bf-1549bac51d58",
-    "name": "Nemesis of Reason",
-    "handledLines": [
-      "Whenever this creature attacks, defending player mills ten cards."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature attacks, defending player mills ten cards.",
-          "effects": [
-            {
-              "count": 10,
-              "op": "millTargetPlayer",
-              "target": "eventPlayer"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "defendingPlayerIsEventPlayer": true,
-            "subject": {
-              "kind": "self"
-            },
-            "when": "attacks"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "b1f8eb7b-7e01-4bf8-a557-64e16a6052af",
@@ -42991,43 +42587,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "c02ed1b7-1f8d-4196-a9b6-65e1b5a763d7",
-    "name": "Mordant Dragon",
-    "handledLines": [
-      "Whenever this creature deals combat damage to a player, you may have it deal that much damage to target creature that player controls."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "You may have it deal that much damage to target creature that player controls",
-          "effects": [
-            {
-              "amount": {
-                "kind": "damageDealt"
-              },
-              "op": "dealDamage",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [
-            {
-              "controller": "eventPlayer",
-              "kind": "creature"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "dealsCombatDamageToPlayer"
-          }
-        }
-      ]
-    }
-  },
-  {
     "oracleId": "c03ca2e6-fcce-4018-952f-1c451ab92cfd",
     "name": "Dragon Man, Reformed Robot",
     "handledLines": [
@@ -44406,78 +43965,6 @@
         "kind": "spell",
         "targets": []
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "c75f8365-71f1-415f-8bbc-9bacb8ddba0b",
-    "name": "Fumulus, the Infestation",
-    "handledLines": [
-      "Whenever an Insect, Leech, Slug, or Worm you control attacks, defending player loses 1 life and you gain 1 life."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever an Insect, Leech, Slug, or Worm you control attacks, defending player loses 1 life and you gain 1 life.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "loseLifeTarget",
-              "target": "eventPlayer"
-            },
-            {
-              "amount": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "gainLife"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "defendingPlayerIsEventPlayer": true,
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "anyOf",
-                    "of": [
-                      {
-                        "kind": "subtype",
-                        "value": "Insect"
-                      },
-                      {
-                        "kind": "subtype",
-                        "value": "Leech"
-                      },
-                      {
-                        "kind": "subtype",
-                        "value": "Slug"
-                      },
-                      {
-                        "kind": "subtype",
-                        "value": "Worm"
-                      }
-                    ]
-                  }
-                ]
-              }
-            },
-            "when": "attacks"
-          }
-        }
-      ]
     },
     "compose": "append"
   },
@@ -46034,38 +45521,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "cff1b9bb-2a4c-4522-94a4-a674f942e376",
-    "name": "Words of Wisdom",
-    "handledLines": [
-      "You draw two cards, then each other player draws a card."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "You draw two cards, then each other player draws a card.",
-        "effects": [
-          {
-            "count": {
-              "kind": "const",
-              "n": 2
-            },
-            "op": "draw"
-          },
-          {
-            "count": {
-              "kind": "const",
-              "n": 1
-            },
-            "op": "eachPlayerDraws",
-            "scope": "opponents"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "d001febc-d511-4e65-a631-91dc9415056b",
     "name": "Pyrokinesis",
     "handledLines": [
@@ -46146,74 +45601,6 @@
               "kind": "notYourTurn"
             },
             "when": "castsSpell"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "d0d28e2c-416e-432c-b4bf-07f6302c52ea",
-    "name": "Grismold, the Dreadsower",
-    "handledLines": [
-      "At the beginning of your end step, each player creates a 1/1 green Plant creature token."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "At the beginning of your end step, each player creates a 1/1 green Plant creature token.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "createToken",
-              "spec": {
-                "colors": [
-                  "G"
-                ],
-                "name": "Plant",
-                "power": 1,
-                "subtypes": [
-                  "Plant"
-                ],
-                "toughness": 1,
-                "typeLine": "Creature — Plant",
-                "types": [
-                  "Creature"
-                ]
-              }
-            },
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "eachOpponentCreatesTokens",
-              "spec": {
-                "colors": [
-                  "G"
-                ],
-                "name": "Plant",
-                "power": 1,
-                "subtypes": [
-                  "Plant"
-                ],
-                "toughness": 1,
-                "typeLine": "Creature — Plant",
-                "types": [
-                  "Creature"
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "player": "you",
-            "when": "endStep"
           }
         }
       ]
@@ -50586,110 +49973,6 @@
     }
   },
   {
-    "oracleId": "e27feb69-3120-4e8d-8ee6-0f87b58e2ae3",
-    "name": "Layla Hassan",
-    "handledLines": [
-      "When ~ enters and whenever one or more Assassins you control deal combat damage to a player, return target historic card from your graveyard to your hand."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When Layla Hassan enters and whenever one or more Assassins you control deal combat damage to a player, return target historic card from your graveyard to your hand.",
-          "effects": [
-            {
-              "op": "graveyardToHand",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "filter": {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Artifact"
-                  },
-                  {
-                    "kind": "supertype",
-                    "value": "Legendary"
-                  },
-                  {
-                    "kind": "subtype",
-                    "value": "Saga"
-                  }
-                ]
-              },
-              "kind": "cardInGraveyard"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        },
-        {
-          "description": "When Layla Hassan enters and whenever one or more Assassins you control deal combat damage to a player, return target historic card from your graveyard to your hand.",
-          "effects": [
-            {
-              "op": "graveyardToHand",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "filter": {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Artifact"
-                  },
-                  {
-                    "kind": "supertype",
-                    "value": "Legendary"
-                  },
-                  {
-                    "kind": "subtype",
-                    "value": "Saga"
-                  }
-                ]
-              },
-              "kind": "cardInGraveyard"
-            }
-          ],
-          "trigger": {
-            "aggregate": "byEventPlayer",
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "subtype",
-                    "value": "Assassin"
-                  }
-                ]
-              }
-            },
-            "when": "dealsCombatDamageToPlayer"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "e3174070-542f-429e-9149-b572f6614537",
     "name": "Soldevi Adnate",
     "handledLines": [
@@ -52296,65 +51579,6 @@
       }
     },
     "compose": "append"
-  },
-  {
-    "oracleId": "e70f5520-1b9c-4351-8484-30f0dc692e01",
-    "name": "The Haunt of Hightower",
-    "handledLines": [
-      "unrecognized rules text: \"Whenever ~ attacks, defending player discards a card.\""
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Defending player discards a card",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "discardTarget",
-              "target": "eventPlayer"
-            }
-          ],
-          "kind": "triggered",
-          "targets": [],
-          "trigger": {
-            "defendingPlayerIsEventPlayer": true,
-            "subject": {
-              "kind": "self"
-            },
-            "when": "attacks"
-          }
-        },
-        {
-          "description": "Put a +1/+1 counter on this creature",
-          "effects": [
-            {
-              "count": 1,
-              "counter": "+1/+1",
-              "op": "putCountersEach",
-              "selector": {
-                "kind": "self"
-              }
-            }
-          ],
-          "kind": "triggered",
-          "targets": [],
-          "trigger": {
-            "fromAnyOrigin": true,
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "controller",
-                "who": "opponents"
-              }
-            },
-            "when": "putIntoGraveyardFromAnywhere"
-          }
-        }
-      ]
-    }
   },
   {
     "oracleId": "e7194bca-0cf4-4a86-8b84-d2f9219a08b3",
@@ -54937,54 +54161,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "f104b361-8000-4eda-b530-1502528e09f9",
-    "name": "Leeching Sliver",
-    "handledLines": [
-      "Whenever a Sliver you control attacks, defending player loses 1 life."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever a Sliver you control attacks, defending player loses 1 life.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "loseLifeTarget",
-              "target": "eventPlayer"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "defendingPlayerIsEventPlayer": true,
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "subtype",
-                    "value": "Sliver"
-                  }
-                ]
-              }
-            },
-            "when": "attacks"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "f15bd5c0-99ff-42c6-8eed-48de6df81b61",
     "name": "Radioactive Spider",
     "handledLines": [
@@ -55316,67 +54492,6 @@
       "entersWithCounters": {
         "coin": 3
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "f4232466-dd6a-49bf-be6c-95905c3ded17",
-    "name": "Ondu Cleric",
-    "handledLines": [
-      "Whenever this creature or another Ally you control enters, you may gain life equal to the number of Allies you control."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature or another Ally you control enters, you may gain life equal to the number of Allies you control.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "countPermanents",
-                "scope": "you",
-                "selector": {
-                  "kind": "subtype",
-                  "value": "Ally"
-                }
-              },
-              "op": "gainLife"
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "self"
-                  },
-                  {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "other"
-                      },
-                      {
-                        "kind": "controller",
-                        "who": "you"
-                      },
-                      {
-                        "kind": "subtype",
-                        "value": "Ally"
-                      }
-                    ]
-                  }
-                ]
-              }
-            },
-            "when": "enters"
-          }
-        }
-      ]
     },
     "compose": "append"
   },
@@ -59171,48 +58286,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-agate-blade-assassin",
-    "name": "Agate-Blade Assassin",
-    "handledLines": [
-      "Whenever this creature attacks, defending player loses 1 life and you gain 1 life."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature attacks, defending player loses 1 life and you gain 1 life.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "loseLifeTarget",
-              "target": "eventPlayer"
-            },
-            {
-              "amount": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "gainLife"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "defendingPlayerIsEventPlayer": true,
-            "subject": {
-              "kind": "self"
-            },
-            "when": "attacks"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-agitator-ant",
     "name": "Agitator Ant",
     "handledLines": [
@@ -59354,7 +58427,6 @@
     "oracleId": "oracle-akroan-horse",
     "name": "Akroan Horse",
     "handledLines": [
-      "unrecognized rules text: \"At the beginning of your upkeep, each opponent creates a 1/1 white Soldier creature token.\"",
       "unrecognized rules text: \"When this creature enters, an opponent gains control of it.\""
     ],
     "def": {
@@ -61954,57 +61026,6 @@
           }
         ]
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-barret-wallace",
-    "name": "Barret Wallace",
-    "handledLines": [
-      "Whenever ~ attacks, it deals damage equal to the number of equipped creatures you control to defending player."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever Barret Wallace attacks, it deals damage equal to the number of equipped creatures you control to defending player.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "countPermanents",
-                "scope": "you",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "controller",
-                      "who": "you"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Creature"
-                    },
-                    {
-                      "kind": "isEquipped"
-                    }
-                  ]
-                }
-              },
-              "op": "dealDamage",
-              "target": "eventPlayer"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "defendingPlayerIsEventPlayer": true,
-            "subject": {
-              "kind": "self"
-            },
-            "when": "attacks"
-          }
-        }
-      ]
     },
     "compose": "append"
   },
@@ -64685,61 +63706,6 @@
         "targets": []
       }
     }
-  },
-  {
-    "oracleId": "oracle-campaign-of-vengeance",
-    "name": "Campaign of Vengeance",
-    "handledLines": [
-      "Whenever a creature you control attacks, defending player loses 1 life and you gain 1 life."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever a creature you control attacks, defending player loses 1 life and you gain 1 life.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "loseLifeTarget",
-              "target": "eventPlayer"
-            },
-            {
-              "amount": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "gainLife"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "defendingPlayerIsEventPlayer": true,
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            },
-            "when": "attacks"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-canoptek-scarab-swarm",
@@ -76560,78 +75526,6 @@
     }
   },
   {
-    "oracleId": "oracle-fumulus-the-infestation",
-    "name": "Fumulus, the Infestation",
-    "handledLines": [
-      "Whenever an Insect, Leech, Slug, or Worm you control attacks, defending player loses 1 life and you gain 1 life."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever an Insect, Leech, Slug, or Worm you control attacks, defending player loses 1 life and you gain 1 life.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "loseLifeTarget",
-              "target": "eventPlayer"
-            },
-            {
-              "amount": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "gainLife"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "defendingPlayerIsEventPlayer": true,
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "anyOf",
-                    "of": [
-                      {
-                        "kind": "subtype",
-                        "value": "Insect"
-                      },
-                      {
-                        "kind": "subtype",
-                        "value": "Leech"
-                      },
-                      {
-                        "kind": "subtype",
-                        "value": "Slug"
-                      },
-                      {
-                        "kind": "subtype",
-                        "value": "Worm"
-                      }
-                    ]
-                  }
-                ]
-              }
-            },
-            "when": "attacks"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-funeral-rites",
     "name": "Funeral Rites",
     "handledLines": [
@@ -78877,47 +77771,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-grave-pact",
-    "name": "Grave Pact",
-    "handledLines": [
-      "Whenever a creature you control dies, each other player sacrifices a creature of their choice."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Each other player sacrifices a creature",
-          "effects": [
-            {
-              "filter": "creature",
-              "op": "sacrificeOneEachOpponent"
-            }
-          ],
-          "kind": "triggered",
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  }
-                ]
-              }
-            },
-            "when": "dies"
-          }
-        }
-      ]
-    }
-  },
-  {
     "oracleId": "oracle-gravelighter",
     "name": "Gravelighter",
     "handledLines": [
@@ -79244,74 +78097,6 @@
             }
           ],
           "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-grismold-the-dreadsower",
-    "name": "Grismold, the Dreadsower",
-    "handledLines": [
-      "At the beginning of your end step, each player creates a 1/1 green Plant creature token."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "At the beginning of your end step, each player creates a 1/1 green Plant creature token.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "createToken",
-              "spec": {
-                "colors": [
-                  "G"
-                ],
-                "name": "Plant",
-                "power": 1,
-                "subtypes": [
-                  "Plant"
-                ],
-                "toughness": 1,
-                "typeLine": "Creature — Plant",
-                "types": [
-                  "Creature"
-                ]
-              }
-            },
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "eachOpponentCreatesTokens",
-              "spec": {
-                "colors": [
-                  "G"
-                ],
-                "name": "Plant",
-                "power": 1,
-                "subtypes": [
-                  "Plant"
-                ],
-                "toughness": 1,
-                "typeLine": "Creature — Plant",
-                "types": [
-                  "Creature"
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "player": "you",
-            "when": "endStep"
-          }
         }
       ]
     },
@@ -85750,110 +84535,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-layla-hassan",
-    "name": "Layla Hassan",
-    "handledLines": [
-      "When ~ enters and whenever one or more Assassins you control deal combat damage to a player, return target historic card from your graveyard to your hand."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When Layla Hassan enters and whenever one or more Assassins you control deal combat damage to a player, return target historic card from your graveyard to your hand.",
-          "effects": [
-            {
-              "op": "graveyardToHand",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "filter": {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Artifact"
-                  },
-                  {
-                    "kind": "supertype",
-                    "value": "Legendary"
-                  },
-                  {
-                    "kind": "subtype",
-                    "value": "Saga"
-                  }
-                ]
-              },
-              "kind": "cardInGraveyard"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        },
-        {
-          "description": "When Layla Hassan enters and whenever one or more Assassins you control deal combat damage to a player, return target historic card from your graveyard to your hand.",
-          "effects": [
-            {
-              "op": "graveyardToHand",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "filter": {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Artifact"
-                  },
-                  {
-                    "kind": "supertype",
-                    "value": "Legendary"
-                  },
-                  {
-                    "kind": "subtype",
-                    "value": "Saga"
-                  }
-                ]
-              },
-              "kind": "cardInGraveyard"
-            }
-          ],
-          "trigger": {
-            "aggregate": "byEventPlayer",
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "subtype",
-                    "value": "Assassin"
-                  }
-                ]
-              }
-            },
-            "when": "dealsCombatDamageToPlayer"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-leather-armor",
     "name": "Leather Armor",
     "handledLines": [
@@ -85923,54 +84604,6 @@
             "caster": "each",
             "ordinal": 2,
             "when": "castsSpell"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-leeching-sliver",
-    "name": "Leeching Sliver",
-    "handledLines": [
-      "Whenever a Sliver you control attacks, defending player loses 1 life."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever a Sliver you control attacks, defending player loses 1 life.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "loseLifeTarget",
-              "target": "eventPlayer"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "defendingPlayerIsEventPlayer": true,
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "subtype",
-                    "value": "Sliver"
-                  }
-                ]
-              }
-            },
-            "when": "attacks"
           }
         }
       ]
@@ -88009,45 +86642,6 @@
             },
             "player": "you",
             "when": "drawStep"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-manabarbs",
-    "name": "Manabarbs",
-    "handledLines": [
-      "Whenever a player taps a land for mana, this enchantment deals 1 damage to that player."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever a player taps a land for mana, this enchantment deals 1 damage to that player.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "dealDamage",
-              "target": "eventPlayer"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "forMana": true,
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "type",
-                "value": "Land"
-              }
-            },
-            "when": "becomesTapped"
           }
         }
       ]
@@ -90190,43 +88784,6 @@
     }
   },
   {
-    "oracleId": "oracle-mordant-dragon",
-    "name": "Mordant Dragon",
-    "handledLines": [
-      "Whenever this creature deals combat damage to a player, you may have it deal that much damage to target creature that player controls."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "You may have it deal that much damage to target creature that player controls",
-          "effects": [
-            {
-              "amount": {
-                "kind": "damageDealt"
-              },
-              "op": "dealDamage",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [
-            {
-              "controller": "eventPlayer",
-              "kind": "creature"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "dealsCombatDamageToPlayer"
-          }
-        }
-      ]
-    }
-  },
-  {
     "oracleId": "oracle-mortuary-mire",
     "name": "Mortuary Mire",
     "handledLines": [
@@ -90392,70 +88949,6 @@
           "trigger": {
             "caster": "you",
             "when": "castsSpell"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-munitions-expert",
-    "name": "Munitions Expert",
-    "handledLines": [
-      "When this creature enters, you may have it deal damage to target creature or planeswalker equal to the number of Goblins you control."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature enters, you may have it deal damage to target creature or planeswalker equal to the number of Goblins you control.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "countPermanents",
-                "scope": "you",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "subtype",
-                      "value": "Goblin"
-                    },
-                    {
-                      "kind": "controller",
-                      "who": "you"
-                    }
-                  ]
-                }
-              },
-              "op": "dealDamage",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [
-            {
-              "filter": {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Planeswalker"
-                  }
-                ]
-              },
-              "kind": "permanent"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
           }
         }
       ]
@@ -91659,38 +90152,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "oracle-nemesis-of-reason",
-    "name": "Nemesis of Reason",
-    "handledLines": [
-      "Whenever this creature attacks, defending player mills ten cards."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature attacks, defending player mills ten cards.",
-          "effects": [
-            {
-              "count": 10,
-              "op": "millTargetPlayer",
-              "target": "eventPlayer"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "defendingPlayerIsEventPlayer": true,
-            "subject": {
-              "kind": "self"
-            },
-            "when": "attacks"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-nesting-dragon",
@@ -93174,67 +91635,6 @@
                   {
                     "kind": "type",
                     "value": "Land"
-                  }
-                ]
-              }
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-ondu-cleric",
-    "name": "Ondu Cleric",
-    "handledLines": [
-      "Whenever this creature or another Ally you control enters, you may gain life equal to the number of Allies you control."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature or another Ally you control enters, you may gain life equal to the number of Allies you control.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "countPermanents",
-                "scope": "you",
-                "selector": {
-                  "kind": "subtype",
-                  "value": "Ally"
-                }
-              },
-              "op": "gainLife"
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "self"
-                  },
-                  {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "other"
-                      },
-                      {
-                        "kind": "controller",
-                        "who": "you"
-                      },
-                      {
-                        "kind": "subtype",
-                        "value": "Ally"
-                      }
-                    ]
                   }
                 ]
               }
@@ -102721,54 +101121,6 @@
     }
   },
   {
-    "oracleId": "oracle-slaughter-specialist",
-    "name": "Slaughter Specialist",
-    "handledLines": [
-      "When this creature enters, each opponent creates a 1/1 white Human creature token."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature enters, each opponent creates a 1/1 white Human creature token.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "eachOpponentCreatesTokens",
-              "spec": {
-                "colors": [
-                  "W"
-                ],
-                "name": "Human",
-                "power": 1,
-                "subtypes": [
-                  "Human"
-                ],
-                "toughness": 1,
-                "typeLine": "Creature — Human",
-                "types": [
-                  "Creature"
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-sleeper-agent",
     "name": "Sleeper Agent",
     "handledLines": [
@@ -107343,65 +105695,6 @@
     }
   },
   {
-    "oracleId": "oracle-the-haunt-of-hightower",
-    "name": "The Haunt of Hightower",
-    "handledLines": [
-      "unrecognized rules text: \"Whenever ~ attacks, defending player discards a card.\""
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Defending player discards a card",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "discardTarget",
-              "target": "eventPlayer"
-            }
-          ],
-          "kind": "triggered",
-          "targets": [],
-          "trigger": {
-            "defendingPlayerIsEventPlayer": true,
-            "subject": {
-              "kind": "self"
-            },
-            "when": "attacks"
-          }
-        },
-        {
-          "description": "Put a +1/+1 counter on this creature",
-          "effects": [
-            {
-              "count": 1,
-              "counter": "+1/+1",
-              "op": "putCountersEach",
-              "selector": {
-                "kind": "self"
-              }
-            }
-          ],
-          "kind": "triggered",
-          "targets": [],
-          "trigger": {
-            "fromAnyOrigin": true,
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "controller",
-                "who": "opponents"
-              }
-            },
-            "when": "putIntoGraveyardFromAnywhere"
-          }
-        }
-      ]
-    }
-  },
-  {
     "oracleId": "oracle-the-notary-hobbits",
     "name": "The Notary Hobbits",
     "handledLines": [
@@ -108276,37 +106569,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "oracle-thraximundar",
-    "name": "Thraximundar",
-    "handledLines": [
-      "Whenever ~ attacks, defending player sacrifices a creature of their choice."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever Thraximundar attacks, defending player sacrifices a creature of their choice.",
-          "effects": [
-            {
-              "op": "sacrificeTargetPlayerCreature",
-              "target": "eventPlayer"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "defendingPlayerIsEventPlayer": true,
-            "subject": {
-              "kind": "self"
-            },
-            "when": "attacks"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-threefold-thunderhulk",
@@ -115306,38 +113568,6 @@
           }
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-words-of-wisdom",
-    "name": "Words of Wisdom",
-    "handledLines": [
-      "You draw two cards, then each other player draws a card."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "You draw two cards, then each other player draws a card.",
-        "effects": [
-          {
-            "count": {
-              "kind": "const",
-              "n": 2
-            },
-            "op": "draw"
-          },
-          {
-            "count": {
-              "kind": "const",
-              "n": 1
-            },
-            "op": "eachPlayerDraws",
-            "scope": "opponents"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
     },
     "compose": "append"
   },

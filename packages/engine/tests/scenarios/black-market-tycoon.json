@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "card": "Black Market Tycoon",
+  "supportCards": [
+    {
+      "name": "Scenario Hoard",
+      "typeLine": "Artifact — Treasure",
+      "manaCost": "{1}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "black-market-tycoon-two-treasures",
+      "title": "Black Market Tycoon: 2 damage for each Treasure",
+      "clauses": [1, 2],
+      "instructions": [
+        "Tap Black Market Tycoon to create a Treasure, then reach your next upkeep with two Treasures."
+      ],
+      "expectedOutcome": "Black Market Tycoon deals 4 damage to P1.",
+      "continue": {
+        "throughUpkeeps": 4
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Black Market Tycoon", "Scenario Hoard"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Create a Treasure token/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 36
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Treasure"]
+          }
+        }
+      ]
+    }
+  ]
+}

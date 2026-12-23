@@ -269,27 +269,6 @@ export function registerMARCHESA_THE_BLACK_ROSEOverrides(): void {
   // Glen Elendra Archmage: restored in coverage PR03. The interpreter reads Persist as a dies
   // trigger that returns the card it became, so no override remains.
   defineCard(
-    '6f4ac4a4-53ec-4bc9-8f5c-d4b801d867b2',
-    'Grave Pact',
-    [
-      'Whenever a creature you control dies, each other player sacrifices a creature of their choice.',
-    ],
-    {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'dies',
-            subject: { kind: 'permanent', selector: allOf(ofType('Creature'), YOURS) },
-          },
-          targets: [],
-          effects: [{ op: 'sacrificeOneEachOpponent', filter: 'creature' }],
-          description: 'Each other player sacrifices a creature',
-        },
-      ],
-    },
-  );
-  defineCard(
     '366a218e-84d3-4cf9-bbc8-f2f8ecce92a3',
     'Herald of Secret Streams',
     ["Creatures you control with +1/+1 counters on them can't be blocked."],

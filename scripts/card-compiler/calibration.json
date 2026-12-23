@@ -2358,104 +2358,6 @@
       }
     },
     {
-      "id": "burning-earth",
-      "name": "Burning Earth",
-      "expected": "same",
-      "origin": "pilot chunk audit: correct",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "becomesTapped",
-              "subject": {
-                "kind": "permanent",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "type",
-                      "value": "Land"
-                    },
-                    {
-                      "kind": "not",
-                      "of": {
-                        "kind": "supertype",
-                        "value": "Basic"
-                      }
-                    }
-                  ]
-                }
-              },
-              "forMana": true
-            },
-            "optional": false,
-            "targets": [],
-            "effects": [
-              {
-                "op": "dealDamage",
-                "target": "eventPlayer",
-                "amount": {
-                  "kind": "const",
-                  "n": 1
-                }
-              }
-            ],
-            "description": "Whenever a player taps a nonbasic land for mana, this enchantment deals 1 damage to that player."
-          }
-        ]
-      }
-    },
-    {
-      "id": "burning-earth~const-n-n",
-      "name": "Burning Earth",
-      "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0].effects[0].amount: const 1 - 1",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "becomesTapped",
-              "subject": {
-                "kind": "permanent",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "type",
-                      "value": "Land"
-                    },
-                    {
-                      "kind": "not",
-                      "of": {
-                        "kind": "supertype",
-                        "value": "Basic"
-                      }
-                    }
-                  ]
-                }
-              },
-              "forMana": true
-            },
-            "optional": false,
-            "targets": [],
-            "effects": [
-              {
-                "op": "dealDamage",
-                "target": "eventPlayer",
-                "amount": {
-                  "kind": "const",
-                  "n": 0
-                }
-              }
-            ],
-            "description": "Whenever a player taps a nonbasic land for mana, this enchantment deals 1 damage to that player."
-          }
-        ]
-      }
-    },
-    {
       "id": "mary-read-and-anne-bonny",
       "name": "Mary Read and Anne Bonny",
       "expected": "same",
@@ -2527,7 +2429,7 @@
       "id": "mary-read-and-anne-bonny~const-n-n",
       "name": "Mary Read and Anne Bonny",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0].effects[0].count: const 1 + 1",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0].effects[0].count: const 1 - 1",
       "def": {
         "triggers": [
           {
@@ -2581,7 +2483,7 @@
                 },
                 "count": {
                   "kind": "const",
-                  "n": 2
+                  "n": 0
                 },
                 "tapped": true
               }
@@ -3414,7 +3316,7 @@
       "id": "ebony-owl-netsuke~const-n-n",
       "name": "Ebony Owl Netsuke",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0].effects[0].amount: const 4 - 1",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0].effects[0].amount: const 4 + 1",
       "def": {
         "triggers": [
           {
@@ -3436,7 +3338,7 @@
                 "target": "eventPlayer",
                 "amount": {
                   "kind": "const",
-                  "n": 3
+                  "n": 5
                 }
               }
             ],

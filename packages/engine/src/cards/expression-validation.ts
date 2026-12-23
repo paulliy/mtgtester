@@ -368,6 +368,7 @@ const conditionShapes = {
   beforeAttackersDeclared: {},
   duringYourMainPhase: {},
   yourTurn: {},
+  eventPlayersTurn: {},
   attackingPlayerHasMoreLife: {},
   attackingPlayerHasMoreLifeThanYou: {},
   attackedPlayerHasMostLifeAmongOpponents: {},
@@ -715,6 +716,8 @@ const effectExpressions = {
   millEachPlayer: { count: numberValue },
   councilVote: {},
   takeExtraTurn: {},
+  skipNext: { count: positiveInteger },
+  mayPayLifeThen: { amount: numberValue },
   loseAtExtraTurnEndStep: {},
   loseGame: {},
   sacrificeThenOpponentsShareTypeOrPunish: { selector: selector, life: numberValue },
@@ -741,7 +744,7 @@ const effectExpressions = {
   eachOpponentLosesLifeLostThisTurn: {},
   gainLifeEqualToLifeLostThisWay: {},
   eachOpponentDamage: { amount: numericExpression },
-  damageController: {},
+  damageController: { amount: numericExpression },
   damageEach: { selector: selector, amount: numberValue },
   damageEachPlayer: { amount: numberValue },
   searchLibrary: {
@@ -777,6 +780,7 @@ const effectExpressions = {
   revealTopThen: {},
   createTokenForEachPlayerExceptTarget: { count: numberValue },
   eachOpponentCreatesTokens: { count: numberValue },
+  playersMoveChosen: { filter: optional(selector) },
   shareTokensWithChosenOpponent: { count: numberValue },
   shareCreatureLifeWithChosenOpponent: { amount: numberValue },
   createTokenCopyOf: {

@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "card": "Biovisionary",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "biovisionary-four-named",
+      "title": "Biovisionary: four creatures named Biovisionary",
+      "clauses": [1],
+      "instructions": ["Go to the end step with four Biovisionaries."],
+      "expectedOutcome": "P1 wins the game.",
+      "end": "gameOver",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Biovisionary", "Biovisionary", "Biovisionary", "Biovisionary"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__", "__no_attack__", "__no_attack__", "__no_attack__"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Biovisionary/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Biovisionary/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Biovisionary/"
+        }
+      ],
+      "expect": [
+        {
+          "event": {
+            "type": "winGame",
+            "count": 1
+          }
+        }
+      ]
+    }
+  ]
+}

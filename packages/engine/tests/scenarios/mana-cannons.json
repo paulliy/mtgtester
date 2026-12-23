@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "card": "Mana Cannons",
+  "supportCards": [
+    {
+      "name": "Scenario Accord",
+      "typeLine": "Sorcery",
+      "manaCost": "{G}{W}",
+      "oracleText": "You gain 1 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "mana-cannons-two-colors",
+      "title": "Mana Cannons: damage for each color of the spell",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Accord, which is green and white. Target P2."],
+      "expectedOutcome": "Mana Cannons deals 2 damage to P2.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Accord"],
+          "battlefield": ["Mana Cannons", "Forest", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Accord/"
+        },
+        {
+          "player": "P1",
+          "choose": "Targets for Mana Cannons",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 41
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -480,10 +480,7 @@ export function registerCoveragePr08Overrides(): void {
   defineCard(
     '8d0213d7-9e25-49d2-93fa-1d346cb2e869',
     'Akroan Horse',
-    [
-      'unrecognized rules text: "When this creature enters, an opponent gains control of it."',
-      'unrecognized rules text: "At the beginning of your upkeep, each opponent creates a 1/1 white Soldier creature token."',
-    ],
+    ['unrecognized rules text: "When this creature enters, an opponent gains control of it."'],
     {
       triggers: [
         triggered(onEtb(), {

@@ -3406,50 +3406,6 @@ const BATCH_CHUNK_002: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '0f1afedd-c60f-454f-b84a-c8117aec0128',
-    name: 'Manabarbs',
-    handledLines: [
-      'Whenever a player taps a land for mana, this enchantment deals 1 damage to that player.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'becomesTapped',
-            subject: {
-              kind: 'permanent',
-              selector: {
-                kind: 'type',
-                value: 'Land',
-              },
-            },
-            forMana: true,
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'dealDamage',
-              target: 'eventPlayer',
-              amount: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-          ],
-          description:
-            'Whenever a player taps a land for mana, this enchantment deals 1 damage to that player.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-002',
-    patchSha256: '5d4168e0518e459bb672224fec3b59751c1bd9fb38b4c352d4da72fea10aab18',
-    behaviorSha256: '0e2e910fc3c1b99fa8670bd8d97cfe0fe0b4f607e44124819e801f652e2e92e1',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '89c83a6d-f6c8-4984-a888-0db62dfb93b1',
     name: 'Manamorphose',
     handledLines: ['Add two mana in any combination of colors.'],
@@ -10203,40 +10159,6 @@ const BATCH_CHUNK_005: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'b1d70845-869b-45f7-b4bf-1549bac51d58',
-    name: 'Nemesis of Reason',
-    handledLines: ['Whenever this creature attacks, defending player mills ten cards.'],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'attacks',
-            subject: {
-              kind: 'self',
-            },
-            defendingPlayerIsEventPlayer: true,
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'millTargetPlayer',
-              target: 'eventPlayer',
-              count: 10,
-            },
-          ],
-          description: 'Whenever this creature attacks, defending player mills ten cards.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-005',
-    patchSha256: '810bb4be86049833ca6198284bd628914157a35f40b0a63deacf189024012ed8',
-    behaviorSha256: 'b3cedf7ca08fb7227377dd3ef602dd920818719b3332c1e35ed8a9fae7568d04',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '57b3f7fc-1812-4134-a645-6cef48a8aa71',
     name: 'Nighthowler',
     handledLines: [
@@ -10457,53 +10379,6 @@ const BATCH_CHUNK_005: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-005',
     patchSha256: '80952143563eb063b7cceb7a5ccf1c08cc0f26a29038c07d561403f5800482be',
     behaviorSha256: '1161a12ca93609865ab1a1da10b43e1c79beb15f9eb7967556f55e6c4cc73013',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'ab431f93-73bb-49d9-9321-a0712f096ed7',
-    name: 'Slaughter Specialist',
-    handledLines: [
-      'When this creature enters, each opponent creates a 1/1 white Human creature token.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'eachOpponentCreatesTokens',
-              spec: {
-                name: 'Human',
-                typeLine: 'Creature — Human',
-                types: ['Creature'],
-                subtypes: ['Human'],
-                colors: ['W'],
-                power: 1,
-                toughness: 1,
-              },
-              count: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-          ],
-          description:
-            'When this creature enters, each opponent creates a 1/1 white Human creature token.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-005',
-    patchSha256: '0233483f0fbf3c8809429937a54fce8d52dc58dd7c3fcd078120f0145e9287ac',
-    behaviorSha256: '0e0576cd044294c8de015a98201eb6839a5d1a8af723093f6e9114c08fdfe8c8',
     acceptedBy: 'main-thread',
   },
   {
@@ -12070,83 +11945,6 @@ const BATCH_CHUNK_006: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-006',
     patchSha256: '860de3097119a42a4484990feab7d10a57f597645d539150d7bad9751edf8e23',
     behaviorSha256: '0a5994d67fd52f285c954d7224afb26706294ebb18dc43cf0d8adda7c078629b',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'c75f8365-71f1-415f-8bbc-9bacb8ddba0b',
-    name: 'Fumulus, the Infestation',
-    handledLines: [
-      'Whenever an Insect, Leech, Slug, or Worm you control attacks, defending player loses 1 life and you gain 1 life.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'attacks',
-            subject: {
-              kind: 'permanent',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'anyOf',
-                    of: [
-                      {
-                        kind: 'subtype',
-                        value: 'Insect',
-                      },
-                      {
-                        kind: 'subtype',
-                        value: 'Leech',
-                      },
-                      {
-                        kind: 'subtype',
-                        value: 'Slug',
-                      },
-                      {
-                        kind: 'subtype',
-                        value: 'Worm',
-                      },
-                    ],
-                  },
-                ],
-              },
-            },
-            defendingPlayerIsEventPlayer: true,
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'loseLifeTarget',
-              target: 'eventPlayer',
-              amount: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-            {
-              op: 'gainLife',
-              amount: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-          ],
-          description:
-            'Whenever an Insect, Leech, Slug, or Worm you control attacks, defending player loses 1 life and you gain 1 life.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-006',
-    patchSha256: '50b7d4507e545dc23189dd72c332df1cca80b5e9bbdfcc46d81caaddef80f5d8',
-    behaviorSha256: '21df9e88e3bab555547b52859b9f2ff0fc66ce8f1d2e1b5a25831b277b7e363b',
     acceptedBy: 'main-thread',
   },
   {
@@ -16805,116 +16603,6 @@ const BATCH_CHUNK_008: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'e27feb69-3120-4e8d-8ee6-0f87b58e2ae3',
-    name: 'Layla Hassan',
-    handledLines: [
-      'When ~ enters and whenever one or more Assassins you control deal combat damage to a player, return target historic card from your graveyard to your hand.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [
-            {
-              kind: 'cardInGraveyard',
-              filter: {
-                kind: 'anyOf',
-                of: [
-                  {
-                    kind: 'type',
-                    value: 'Artifact',
-                  },
-                  {
-                    kind: 'supertype',
-                    value: 'Legendary',
-                  },
-                  {
-                    kind: 'subtype',
-                    value: 'Saga',
-                  },
-                ],
-              },
-            },
-          ],
-          effects: [
-            {
-              op: 'graveyardToHand',
-              target: 0,
-            },
-          ],
-          description:
-            'When Layla Hassan enters and whenever one or more Assassins you control deal combat damage to a player, return target historic card from your graveyard to your hand.',
-        },
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'dealsCombatDamageToPlayer',
-            subject: {
-              kind: 'permanent',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'subtype',
-                    value: 'Assassin',
-                  },
-                ],
-              },
-            },
-            aggregate: 'byEventPlayer',
-          },
-          optional: false,
-          targets: [
-            {
-              kind: 'cardInGraveyard',
-              filter: {
-                kind: 'anyOf',
-                of: [
-                  {
-                    kind: 'type',
-                    value: 'Artifact',
-                  },
-                  {
-                    kind: 'supertype',
-                    value: 'Legendary',
-                  },
-                  {
-                    kind: 'subtype',
-                    value: 'Saga',
-                  },
-                ],
-              },
-            },
-          ],
-          effects: [
-            {
-              op: 'graveyardToHand',
-              target: 0,
-            },
-          ],
-          description:
-            'When Layla Hassan enters and whenever one or more Assassins you control deal combat damage to a player, return target historic card from your graveyard to your hand.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-008',
-    patchSha256: '27bf21974910af5bba9c391d7816cc166313c1775c72afb512d830e0834a26a0',
-    behaviorSha256: 'e27e4217068067eb532beba8a4ac269da0c292f17c5431626e432d225caff360',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'ac50ef98-1791-4dd4-9c1f-8cea7db7ade5',
     name: 'Maelstrom Archangel',
     handledLines: [
@@ -18524,40 +18212,6 @@ const BATCH_CHUNK_008: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-008',
     patchSha256: 'fd684c1952fcb66c2e724dbeab3c383d7b02d2457cfb7ec330030dd97292a523',
     behaviorSha256: '533c86879634a110bd5e4fce37879af4072fd3d7a5a83cbce2749f4ce381dab8',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'cff1b9bb-2a4c-4522-94a4-a674f942e376',
-    name: 'Words of Wisdom',
-    handledLines: ['You draw two cards, then each other player draws a card.'],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [],
-        effects: [
-          {
-            op: 'draw',
-            count: {
-              kind: 'const',
-              n: 2,
-            },
-          },
-          {
-            op: 'eachPlayerDraws',
-            scope: 'opponents',
-            count: {
-              kind: 'const',
-              n: 1,
-            },
-          },
-        ],
-        description: 'You draw two cards, then each other player draws a card.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-008',
-    patchSha256: '2342742b776b68d2510ca6207f2918f4f3e6fa33613e72bbfacfc3995e1f6f14',
-    behaviorSha256: '30b2b100d4c5ef9124691568d0f3c633f7cd80ffe79f2455de4397f335f26928',
     acceptedBy: 'main-thread',
   },
 ];
@@ -20393,72 +20047,6 @@ const BATCH_CHUNK_009: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'f4232466-dd6a-49bf-be6c-95905c3ded17',
-    name: 'Ondu Cleric',
-    handledLines: [
-      'Whenever this creature or another Ally you control enters, you may gain life equal to the number of Allies you control.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'permanent',
-              selector: {
-                kind: 'anyOf',
-                of: [
-                  {
-                    kind: 'self',
-                  },
-                  {
-                    kind: 'allOf',
-                    of: [
-                      {
-                        kind: 'other',
-                      },
-                      {
-                        kind: 'controller',
-                        who: 'you',
-                      },
-                      {
-                        kind: 'subtype',
-                        value: 'Ally',
-                      },
-                    ],
-                  },
-                ],
-              },
-            },
-          },
-          optional: true,
-          targets: [],
-          effects: [
-            {
-              op: 'gainLife',
-              amount: {
-                kind: 'countPermanents',
-                selector: {
-                  kind: 'subtype',
-                  value: 'Ally',
-                },
-                scope: 'you',
-              },
-            },
-          ],
-          description:
-            'Whenever this creature or another Ally you control enters, you may gain life equal to the number of Allies you control.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-009',
-    patchSha256: 'e90ecf6985f9e3606dbb43a8977c708e28f577f0a2798667c493050cf0250812',
-    behaviorSha256: '3e68529598ad8a2c2fd4f587eb8a291fa2648eb69376a5240ec3183dae36d976',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'ac830812-2f33-4f9e-ba3a-ea665989011c',
     name: 'Paladin Danse, Steel Maverick',
     handledLines: [
@@ -22111,67 +21699,6 @@ const BATCH_CHUNK_010: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-010',
     patchSha256: '0369ac0a2d9cf1b42eb41c523d2c49bd8eda5f486dd7ecb6e10231307cb60a0a',
     behaviorSha256: 'a7593f7d20a935a86630fb3de2eb024b443ede6677830543c9fc79a6fecb900c',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'd0d28e2c-416e-432c-b4bf-07f6302c52ea',
-    name: 'Grismold, the Dreadsower',
-    handledLines: [
-      'At the beginning of your end step, each player creates a 1/1 green Plant creature token.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'endStep',
-            player: 'you',
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'createToken',
-              spec: {
-                name: 'Plant',
-                typeLine: 'Creature — Plant',
-                types: ['Creature'],
-                subtypes: ['Plant'],
-                colors: ['G'],
-                power: 1,
-                toughness: 1,
-              },
-              count: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-            {
-              op: 'eachOpponentCreatesTokens',
-              spec: {
-                name: 'Plant',
-                typeLine: 'Creature — Plant',
-                types: ['Creature'],
-                subtypes: ['Plant'],
-                colors: ['G'],
-                power: 1,
-                toughness: 1,
-              },
-              count: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-          ],
-          description:
-            'At the beginning of your end step, each player creates a 1/1 green Plant creature token.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-010',
-    patchSha256: 'eab739a6b06719e9b0e8565e484b66faa1445c4b8a582c85f1e26710c9d50a71',
-    behaviorSha256: '29c38ea8e1df927662b9615da9ee453448897ce096b408db0ffc4dcd7dc63df0',
     acceptedBy: 'main-thread',
   },
   {
@@ -23943,53 +23470,6 @@ const BATCH_CHUNK_011: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-011',
     patchSha256: 'e0683ef2cc5a71f639e94ee964dae04daa4dde65a9fc41b92463d8ec45dc5276',
     behaviorSha256: '2ec9e3f0ddd90ef364f0f9de66819655487858f88a27e53aff31f85b65a109eb',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '381a3e8e-71dd-48e4-ab62-53478bde4a14',
-    name: 'Agate-Blade Assassin',
-    handledLines: [
-      'Whenever this creature attacks, defending player loses 1 life and you gain 1 life.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'attacks',
-            subject: {
-              kind: 'self',
-            },
-            defendingPlayerIsEventPlayer: true,
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'loseLifeTarget',
-              target: 'eventPlayer',
-              amount: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-            {
-              op: 'gainLife',
-              amount: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-          ],
-          description:
-            'Whenever this creature attacks, defending player loses 1 life and you gain 1 life.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-011',
-    patchSha256: '7f50a4ce895f84c2af9c459b38835397f807c3da8ffb8089c985a53a340bfc1a',
-    behaviorSha256: 'db1ac96a979b6ba0764e56c3ccd97933c2e5b7337f7e882d1e3a7a7ce5c30096',
     acceptedBy: 'main-thread',
   },
   {
@@ -26339,62 +25819,6 @@ const BATCH_CHUNK_012: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-012',
     patchSha256: '027e14ed08b659bd29b91042248ae74eda24ebed95246f1a37ae00f61ed924ac',
     behaviorSha256: 'baa2745226bd71919c6ceab4717b04d83802d981e3e4ef42914639f5d047106e',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '913672bc-cc88-4964-a331-7dbce40f2bda',
-    name: 'Barret Wallace',
-    handledLines: [
-      'Whenever ~ attacks, it deals damage equal to the number of equipped creatures you control to defending player.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'attacks',
-            subject: {
-              kind: 'self',
-            },
-            defendingPlayerIsEventPlayer: true,
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'dealDamage',
-              target: 'eventPlayer',
-              amount: {
-                kind: 'countPermanents',
-                selector: {
-                  kind: 'allOf',
-                  of: [
-                    {
-                      kind: 'controller',
-                      who: 'you',
-                    },
-                    {
-                      kind: 'type',
-                      value: 'Creature',
-                    },
-                    {
-                      kind: 'isEquipped',
-                    },
-                  ],
-                },
-                scope: 'you',
-              },
-            },
-          ],
-          description:
-            'Whenever Barret Wallace attacks, it deals damage equal to the number of equipped creatures you control to defending player.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-012',
-    patchSha256: '033dc8156220e78395efd382b0a82e27a5f6553fab97fd2945797f1def8765b1',
-    behaviorSha256: '95e415ea67d3d18da6fc0af5ec40bbd89702e2b6c787aef66937c6cceac4a6d0',
     acceptedBy: 'main-thread',
   },
   {
@@ -30545,75 +29969,6 @@ const BATCH_CHUNK_013: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'a0b16b11-69d9-4e94-aae3-298aa44ce3d4',
-    name: 'Munitions Expert',
-    handledLines: [
-      'When this creature enters, you may have it deal damage to target creature or planeswalker equal to the number of Goblins you control.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: true,
-          targets: [
-            {
-              kind: 'permanent',
-              filter: {
-                kind: 'anyOf',
-                of: [
-                  {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                  {
-                    kind: 'type',
-                    value: 'Planeswalker',
-                  },
-                ],
-              },
-            },
-          ],
-          effects: [
-            {
-              op: 'dealDamage',
-              target: 0,
-              amount: {
-                kind: 'countPermanents',
-                selector: {
-                  kind: 'allOf',
-                  of: [
-                    {
-                      kind: 'subtype',
-                      value: 'Goblin',
-                    },
-                    {
-                      kind: 'controller',
-                      who: 'you',
-                    },
-                  ],
-                },
-                scope: 'you',
-              },
-            },
-          ],
-          description:
-            'When this creature enters, you may have it deal damage to target creature or planeswalker equal to the number of Goblins you control.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-013',
-    patchSha256: 'eaa480902d6775bc03b3a10bc08d03ad8afa8bfcfe524d79ca2fd44712df1ce0',
-    behaviorSha256: '9eb51105938662a3754295dab1483cecc4e292fb6f7581cc919f2e59ff981180',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '8c04663a-1023-49a5-a0b9-78f24a72fb1e',
     name: "Nature's Way",
     handledLines: [
@@ -31232,40 +30587,6 @@ const BATCH_CHUNK_013: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-013',
     patchSha256: '2591cef3a378f45481c38e7d0130eb268f35af9a0c7f60cf1cc39274ca8d0674',
     behaviorSha256: 'ef8e450e7d23074a64d196d368d2a48cd2d578a1f8438abb943f265a473514d0',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '9e0e4217-fefe-48dd-9153-032460192b19',
-    name: 'Thraximundar',
-    handledLines: ['Whenever ~ attacks, defending player sacrifices a creature of their choice.'],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'attacks',
-            subject: {
-              kind: 'self',
-            },
-            defendingPlayerIsEventPlayer: true,
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'sacrificeTargetPlayerCreature',
-              target: 'eventPlayer',
-            },
-          ],
-          description:
-            'Whenever Thraximundar attacks, defending player sacrifices a creature of their choice.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-013',
-    patchSha256: '06cafd5ab2255bc022e10b796850f7f21488d2707d839080d14f2bddb31a7082',
-    behaviorSha256: '3a578353706a5201a16a67ac66b27840298c4e0377865bd1c9f5e136719de35f',
     acceptedBy: 'main-thread',
   },
   {
@@ -32885,56 +32206,6 @@ const BATCH_CHUNK_014: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-014',
     patchSha256: '49b73ff1adabf6486c179df3e266704f3995750efdcef40b364de6237fad1d47',
     behaviorSha256: '5056ac5f5d8649bf0ae84a0dc6673e79c925dc169e779de57e37b6c41099dd8e',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'f104b361-8000-4eda-b530-1502528e09f9',
-    name: 'Leeching Sliver',
-    handledLines: ['Whenever a Sliver you control attacks, defending player loses 1 life.'],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'attacks',
-            subject: {
-              kind: 'permanent',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'subtype',
-                    value: 'Sliver',
-                  },
-                ],
-              },
-            },
-            defendingPlayerIsEventPlayer: true,
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'loseLifeTarget',
-              target: 'eventPlayer',
-              amount: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-          ],
-          description: 'Whenever a Sliver you control attacks, defending player loses 1 life.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-014',
-    patchSha256: 'f16a660001d42224a5ea552f92fff0af384cf388c0d8f73231e0fcde03d9bc27',
-    behaviorSha256: 'c18bf4ab058ae7604e7f87a07f0af5a56bc86cf63ecd74dd815aa0543fa1d57c',
     acceptedBy: 'main-thread',
   },
   {
@@ -36812,66 +36083,6 @@ const BATCH_CHUNK_016: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-016',
     patchSha256: 'f6393261bd3f705243282f66f801d8431996ca9450e2081c8ad91c3141d6e88d',
     behaviorSha256: 'd9820361e86a9a8b6c2d39e9043045c94f80caffce0949e4e2536fe25b48abbe',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '627e9668-5e1c-4ab6-83f4-612a42d0afce',
-    name: 'Campaign of Vengeance',
-    handledLines: [
-      'Whenever a creature you control attacks, defending player loses 1 life and you gain 1 life.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'attacks',
-            subject: {
-              kind: 'permanent',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                ],
-              },
-            },
-            defendingPlayerIsEventPlayer: true,
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'loseLifeTarget',
-              target: 'eventPlayer',
-              amount: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-            {
-              op: 'gainLife',
-              amount: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-          ],
-          description:
-            'Whenever a creature you control attacks, defending player loses 1 life and you gain 1 life.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-016',
-    patchSha256: '17432213df21054ff66f0bef1c2914059f7f172972a751a17e2315dd95c74066',
-    behaviorSha256: 'd8e7f09c99e810518a2e14f559c571c63db2d9836ada75d4829965bc2ed83019',
     acceptedBy: 'main-thread',
   },
   {

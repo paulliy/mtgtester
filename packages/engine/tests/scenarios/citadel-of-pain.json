@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "card": "Citadel of Pain",
+  "supportCards": [
+    {
+      "name": "Scenario Study",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}{U}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "citadel-of-pain-untapped-lands",
+      "title": "Citadel of Pain: damage for untapped lands",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Study with two of your five lands, then go to the end step."],
+      "expectedOutcome": "P1 gains 3 life and takes 3 damage for three untapped lands.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Study"],
+          "battlefield": ["Citadel of Pain", "Island", "Island", "Island", "Island", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Study/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}

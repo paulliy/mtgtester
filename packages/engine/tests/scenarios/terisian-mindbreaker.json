@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "card": "Terisian Mindbreaker",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "terisian-mindbreaker-mills-half",
+      "title": "Terisian Mindbreaker: the defending player mills half their library",
+      "clauses": [1],
+      "instructions": ["Attack P2 with Terisian Mindbreaker."],
+      "expectedOutcome": "P2 mills half their library, Island first, and takes 6 damage.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Terisian Mindbreaker"]
+        },
+        "P2": {
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Island"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 34
+          }
+        }
+      ]
+    }
+  ]
+}

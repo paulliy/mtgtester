@@ -673,6 +673,7 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
             // controller.
             ((trigger.when === 'dies' ||
               trigger.when === 'enters' ||
+              trigger.when === 'leavesBattlefield' ||
               trigger.when === 'dealtDamage') &&
               (trigger as { subjectControllerIsEventPlayer?: unknown })
                 .subjectControllerIsEventPlayer === true);

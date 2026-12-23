@@ -346,7 +346,8 @@ export interface ManaSpendTrigger {
 
 /** Executable immediate mana riders; scope-free operands are validated before activation. */
 export type ManaRider =
-  | Extract<Effect, { op: 'damageController' | 'gainLife' }>
+  | { op: 'damageController'; amount: number }
+  | Extract<Effect, { op: 'gainLife' }>
   | (Omit<Extract<Effect, { op: 'putCounters' }>, 'target'> & { target: 'source' });
 
 /** A mana ability: "{T}: Add …". Never uses the stack (CR 605). */
@@ -1264,6 +1265,8 @@ export type Effect =
       /** `you`: "sacrifice two lands" (Lotus Field). */ scope?: 'you';
       count: Value | number;
       filter: 'creature' | 'any' | Selector;
+      /** "Each player who can't discards a card" (Plaguecrafter), once every sacrifice is made. */
+      unableDiscard?: true;
     }
   /**
    * Annihilator N (CR 702.86a): "defending player sacrifices N permanents" of their choice — the
@@ -1935,7 +1938,7 @@ export type Effect =
       exceptEventPlayer?: true;
     }
   /** "This land deals 1 damage to you" — damage from the source to its own controller. */
-  | { op: 'damageController'; amount: number }
+  | { op: 'damageController'; amount: Value | number }
   /** "It deals 5 damage to each creature without flying" — the untargeted mass form. */
   | {
       op: 'damageEach';
@@ -2008,6 +2011,22 @@ export type Effect =
    */
   /** `player`: "target player takes an extra turn" (Time Warp); absent, the controller. */
   | { op: 'takeExtraTurn'; player?: EffectRef }
+  /**
+   * "Target player skips their next untap step" (Yosei), "you skip your next two turns" (Eater of
+   * Days): `player` when one is named, otherwise `scope`. Skips add up (CR 614.10).
+   */
+  | {
+      op: 'skipNext';
+      part: 'untapStep' | 'combatPhase' | 'turn';
+      count: number;
+      player?: EffectRef;
+      scope?: 'you' | 'all' | 'opponents';
+    }
+  /**
+   * "You may pay that much life. If you do, …" (Niv-Mizzet, Ghost Counsel): all of it or none, so
+   * a player with less life can't (CR 119.4).
+   */
+  | { op: 'mayPayLifeThen'; amount: Value; then: Effect[] }
   /**
    * "At the beginning of that turn's end step, you lose the game" (Final Fortune): a delayed
    * trigger bound to the extra turn the preceding `takeExtraTurn` in the same list created, not
@@ -2214,7 +2233,22 @@ export type Effect =
     }
   | { op: 'createTokenForEachPlayerExceptTarget'; target: EffectRef; spec: TokenSpec; count: Value }
   /** Each living opponent creates these tokens under their own control. */
-  | { op: 'eachOpponentCreatesTokens'; spec: TokenSpec; count: Value }
+  /** With `includeYou`, "each player creates a Treasure token" (Marching Duodrone). */
+  | { op: 'eachOpponentCreatesTokens'; spec: TokenSpec; count: Value; includeYou?: true }
+  /**
+   * "That player returns a land they control to its owner's hand" (Mana Breach), "each opponent
+   * exiles a card from their hand" (Yarok's Fenlurker): each named player chooses `count` of their
+   * own, in APNAP order, then everything chosen moves together (CR 101.4).
+   */
+  | {
+      op: 'playersMoveChosen';
+      player?: EffectRef;
+      scope?: 'you' | 'all' | 'opponents';
+      from: 'battlefield' | 'hand';
+      filter?: Selector;
+      count: number;
+      to: 'hand' | 'exile';
+    }
   /** Resolution-time non-target opponent choice, followed by both players creating tokens. */
   | { op: 'shareTokensWithChosenOpponent'; spec: TokenSpec; count: Value }
   /** A fresh opponent choice; both players gain life based on their own current creatures. */
