@@ -647,6 +647,8 @@ export interface TargetSpec {
    * budget on a `count` slot: each further choice must fit what the earlier ones left.
    */
   totalManaValueAtMost?: number;
+  /** "Two target creatures you control that share a creature type" (Secret Tunnel), a `count` slot. */
+  shareCreatureType?: true;
   /**
    * "Target cards from THEIR graveyard" (Loaming Shaman) — for a `cardInGraveyard` slot, the
    * index of an EARLIER ordinary slot holding the player whose graveyard this searches, instead
@@ -805,6 +807,23 @@ export interface RevealedCardMove {
 }
 
 /**
+ * What follows "put it onto the battlefield" about that same permanent (Whip of Erebos, Sneak
+ * Attack, Apprentice Necromancer). It is remembered by object: once it leaves, whatever its card
+ * becomes is a new object none of this applies to (CR 400.7).
+ */
+export interface TemporaryStay {
+  /** "It gains haste", with no duration, or "until end of turn". */
+  haste?: 'permanent' | 'untilEndOfTurn';
+  /**
+   * "Exile it" / "Sacrifice it at the beginning of the next end step": a delayed trigger
+   * (CR 603.7), for the first end step to begin after this resolves, whoever's turn it is.
+   */
+  atNextEndStep?: 'exile' | 'sacrifice';
+  /** "If it would leave the battlefield, exile it instead of putting it anywhere else." */
+  exileIfLeaves?: true;
+}
+
+/**
  * One atomic mechanical primitive. Targeted primitives carry `target`: an `EffectRef` naming
  * the object they act on. Untargeted primitives affect the ability's controller / each
  * opponent.
@@ -934,7 +953,14 @@ export type Effect =
   /** Target creature cannot be blocked this turn. */
   | { op: 'cantBeBlockedUntilEot'; target: EffectRef }
   /** "Creatures can't be blocked this turn" — every creature, including later arrivals. */
-  | { op: 'creaturesCantBeBlockedThisTurn' }
+  | {
+      op: 'creaturesCantBeBlockedThisTurn';
+      /**
+       * "Creatures YOU control can't be blocked this turn" (Jace, Arcane Strategist): a rule for the
+       * turn, not a change to those creatures, so it covers ones that arrive later (CR 611.2c).
+       */
+      who?: 'you';
+    }
   /**
    * "Damage can't be prevented this turn" (Skullcrack, Stomp): no prevention effect applies to
    * any damage for the rest of the turn (CR 615.12).
@@ -2342,6 +2368,8 @@ export type Effect =
       /** "under its owner's control" (Gift of Immortality); the ability's controller otherwise. */
       under?: 'owner';
       gainsHaste?: true;
+      /** What the rest of the ability says about the permanent it put there (Whip of Erebos). */
+      stay?: TemporaryStay;
       /** "… to the battlefield tapped" (Undergrowth Recon). */
       tapped?: true;
       /** "… with a finality counter on it" (From the Rubble): it enters with that counter. */
@@ -2430,6 +2458,8 @@ export type Effect =
       count: 'one' | 'any';
       /** "…onto the battlefield tapped" (Lessons from Life). */
       tapped?: true;
+      /** What the rest of the ability says about each card it put there (Sneak Attack). */
+      stay?: TemporaryStay;
     }
   /**
    * "Look at the top eight cards of your library. You may put a Dragon creature card from among

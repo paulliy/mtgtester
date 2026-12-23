@@ -133,6 +133,7 @@ function* untapStep(ctx: GameContext, skipped: boolean): GameGen<void> {
   ctx.state.combatDamagePrevention = { all: false, players: {} };
   ctx.state.lifeFloorPlayers = {};
   ctx.state.creaturesCantBeBlockedThisTurn = false;
+  delete ctx.state.playersCreaturesCantBeBlockedThisTurn;
   for (const p of ctx.state.players) {
     p.yieldUntilEndOfTurn = false;
   }

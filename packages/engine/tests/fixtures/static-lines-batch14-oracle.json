@@ -1,0 +1,808 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-23",
+  "cards": [
+    {
+      "sha256": "9d0033233843cf209fa701c74f6a9448c2c53cf6f230e83a6cae79f44e5da190",
+      "card": {
+        "oracleId": "d1a6aa5f-2ad6-4bc7-82f0-4262f66af730",
+        "scryfallId": "18d86ad3-e0a1-43da-9dc1-a9028b719c99",
+        "name": "Apprentice Necromancer",
+        "manaCost": "{1}{B}",
+        "cmc": 2,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Zombie Wizard",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Zombie",
+          "Wizard"
+        ],
+        "oracleText": "{B}, {T}, Sacrifice this creature: Return target creature card from your graveyard to the battlefield. That creature gains haste. At the beginning of the next end step, sacrifice it.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "d09812655cf5b8d85fe7d7f84e3b977b065fca8d6445c077073b6433c55435f6",
+      "card": {
+        "oracleId": "180ba940-2b11-4953-b7ce-74847e1aebfd",
+        "scryfallId": "f5bcb21a-8559-4791-8cd0-482e7b8dcfd2",
+        "name": "Assemble the Players",
+        "manaCost": "{1}{W}",
+        "cmc": 2,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "You may look at the top card of your library any time.\nOnce each turn, you may cast a creature spell with power 2 or less from the top of your library.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c54be06a134489240fbc57564b55b6e8a5ea7c88be8aa5eb2e13e77481a3d32c",
+      "card": {
+        "oracleId": "1bc42024-52da-4d93-8b47-544f0a4a72a1",
+        "scryfallId": "31f19637-c75e-4bcf-b7b7-5da3284d240d",
+        "name": "Astral Cornucopia",
+        "manaCost": "{X}{X}{X}",
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "This artifact enters with X charge counters on it.\n{T}: Choose a color. Add one mana of that color for each charge counter on this artifact.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "d3dee987e3d156084a672633c2bb950201d64556dbb49d66a7840581c16525d8",
+      "card": {
+        "oracleId": "9e774188-caa1-4b62-b9cc-547f8e444b7f",
+        "scryfallId": "f3016946-2641-48fb-a77b-9c028592e8f2",
+        "name": "Augur of Autumn",
+        "manaCost": "{1}{G}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Human Druid",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Druid"
+        ],
+        "oracleText": "You may look at the top card of your library any time.\nYou may play lands from the top of your library.\nCoven — As long as you control three or more creatures with different powers, you may cast creature spells from the top of your library.",
+        "power": "2",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Coven"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "9cb71d0c87f59c79daa8d867379dca114379f98ae35b2fdc7a0552622ed9fb5b",
+      "card": {
+        "oracleId": "555c571e-ccfc-4a8e-8a40-7b1eab0fbbef",
+        "scryfallId": "81c1cdbe-5ddb-4cc6-975b-42f3f1ee4749",
+        "name": "Break Through the Line",
+        "manaCost": "{1}{R}",
+        "cmc": 2,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "{R}: Target creature with power 2 or less gains haste until end of turn and can't be blocked this turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f2964099c1a735a365dae0b73c4bad062035cc2596e1def1bb9917c1c62ab22b",
+      "card": {
+        "oracleId": "4fe8af73-c84a-44bd-9739-ee5c8b027874",
+        "scryfallId": "18adafe6-de67-4101-8b39-b53ab695ec4a",
+        "name": "Crypt of Agadeem",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "This land enters tapped.\n{T}: Add {B}.\n{2}, {T}: Add {B} for each black creature card in your graveyard.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b694d9686600b515ac89e847b98d186181047143ab9bd3b58540496fcb7d61b2",
+      "card": {
+        "oracleId": "971b30a8-4ab4-4e96-9d50-597da4d52994",
+        "scryfallId": "039e43f2-cf3b-4c60-ac55-d2aafb20eb34",
+        "name": "Danitha, New Benalia's Light",
+        "manaCost": "{1}{G}{W}",
+        "cmc": 3,
+        "colors": [
+          "G",
+          "W"
+        ],
+        "colorIdentity": [
+          "G",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Human Knight",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Knight"
+        ],
+        "oracleText": "Vigilance, trample, lifelink\nOnce during each of your turns, you may cast an Aura or Equipment spell from your graveyard.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Lifelink",
+          "Vigilance",
+          "Trample"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "7aa15e2810e4434d02438b30ccc12bbaffd747ec4bc9f42849eaa28b7f9b52a4",
+      "card": {
+        "oracleId": "24697554-02fa-48ba-b51d-6bba3f85c293",
+        "scryfallId": "54aa2d03-7713-44d4-8fca-45c6f77b174b",
+        "name": "Errant and Giada",
+        "manaCost": "{1}{W}{U}",
+        "cmc": 3,
+        "colors": [
+          "U",
+          "W"
+        ],
+        "colorIdentity": [
+          "U",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Human Angel",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Angel"
+        ],
+        "oracleText": "Flash\nFlying\nYou may look at the top card of your library any time.\nYou may cast spells with flash or flying from the top of your library.",
+        "power": "2",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Flash"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "cce9c1e7b7e5d6a33495017a393a04f50875ae8b6557d324e36fec896c171883",
+      "card": {
+        "oracleId": "be094704-5232-4b10-beeb-aa9bbfae063d",
+        "scryfallId": "0360f1ff-15c9-48e3-89eb-fbc4bf140c55",
+        "name": "Feldon of the Third Path",
+        "manaCost": "{1}{R}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Legendary Creature — Human Artificer",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Artificer"
+        ],
+        "oracleText": "{2}{R}, {T}: Create a token that's a copy of target creature card in your graveyard, except it's an artifact in addition to its other types. It gains haste. Sacrifice it at the beginning of the next end step.",
+        "power": "2",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "7875525690f046172f61b91132ffe6dd85d1392ed4b7dcdc75b9933f51c6dbef",
+      "card": {
+        "oracleId": "20e94d0f-6887-45f8-a137-877011d786c6",
+        "scryfallId": "bce9bf8d-4d22-4967-bd9e-27fe444ef3f6",
+        "name": "Gisa and Geralf",
+        "manaCost": "{2}{U}{B}",
+        "cmc": 4,
+        "colors": [
+          "B",
+          "U"
+        ],
+        "colorIdentity": [
+          "B",
+          "U"
+        ],
+        "typeLine": "Legendary Creature — Human Wizard",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Wizard"
+        ],
+        "oracleText": "When Gisa and Geralf enters, mill four cards.\nOnce during each of your turns, you may cast a Zombie creature spell from your graveyard.",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Mill"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e52de4dab5e0f9d17cfe6e50cf3622b31d97b8f5453d315cf9964e3d2146383b",
+      "card": {
+        "oracleId": "934bd9f9-937b-4c6b-a849-012ae6bd3321",
+        "scryfallId": "c1597a95-3175-42f7-abce-2f6f969c5faa",
+        "name": "Incandescent Soulstoke",
+        "manaCost": "{2}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Elemental Shaman",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elemental",
+          "Shaman"
+        ],
+        "oracleText": "Other Elemental creatures you control get +1/+1.\n{1}{R}, {T}: You may put an Elemental creature card from your hand onto the battlefield. That creature gains haste until end of turn. Sacrifice it at the beginning of the next end step.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "a102215a1da4ea7a6bd6c4bda797da11f9d09f39af8344d0618fe9bcc11ec2e3",
+      "card": {
+        "oracleId": "4126bab7-6a2a-43b2-ba65-77299f9bb8cf",
+        "scryfallId": "b6a857fb-159f-40c4-8988-da91d8521a60",
+        "name": "Jace, Arcane Strategist",
+        "manaCost": "{4}{U}{U}",
+        "cmc": 6,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Legendary Planeswalker — Jace",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Planeswalker"
+        ],
+        "subtypes": [
+          "Jace"
+        ],
+        "oracleText": "Whenever you draw your second card each turn, put a +1/+1 counter on target creature you control.\n+1: Draw a card.\n−7: Creatures you control can't be blocked this turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": "4",
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c51c135ebe5361b7ab6300479e6b83e0d24cf31ee4b0dc991af08161c808662d",
+      "card": {
+        "oracleId": "f6d3f145-00e0-47cd-91d8-0381c19a000d",
+        "scryfallId": "5dabdea9-2015-49b9-853d-4f7e1262eab3",
+        "name": "Kaito, Cunning Infiltrator",
+        "manaCost": "{1}{U}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Legendary Planeswalker — Kaito",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Planeswalker"
+        ],
+        "subtypes": [
+          "Kaito"
+        ],
+        "oracleText": "Whenever a creature you control deals combat damage to a player, put a loyalty counter on Kaito.\n+1: Up to one target creature you control can't be blocked this turn. Draw a card, then discard a card.\n−2: Create a 2/1 blue Ninja creature token.\n−9: You get an emblem with \"Whenever a player casts a spell, you create a 2/1 blue Ninja creature token.\"",
+        "power": null,
+        "toughness": null,
+        "loyalty": "3",
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e2fbd6bc8eab386ab0236fefe137ff803e1de9d6842313900cc7a590bebcdf35",
+      "card": {
+        "oracleId": "f5092c14-eec4-472c-999c-ba96c36b2fbb",
+        "scryfallId": "e83e6d7a-3af0-4955-8004-2310f051e306",
+        "name": "Kess, Dissident Mage",
+        "manaCost": "{1}{U}{B}{R}",
+        "cmc": 4,
+        "colors": [
+          "B",
+          "R",
+          "U"
+        ],
+        "colorIdentity": [
+          "B",
+          "R",
+          "U"
+        ],
+        "typeLine": "Legendary Creature — Human Wizard",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Wizard"
+        ],
+        "oracleText": "Flying\nOnce during each of your turns, you may cast an instant or sorcery spell from your graveyard. If a spell cast this way would be put into your graveyard, exile it instead.",
+        "power": "3",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ef0a92a0a3affa755c394a58be8f8d8db89a94109f0ba7c16187884f5c14a620",
+      "card": {
+        "oracleId": "632e2979-d88a-482e-9bb8-57b683c5310f",
+        "scryfallId": "2d39a0e1-6484-409c-ab05-5b276925a949",
+        "name": "Secret Tunnel",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Land — Cave",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [
+          "Cave"
+        ],
+        "oracleText": "This land can't be blocked.\n{T}: Add {C}.\n{4}, {T}: Two target creatures you control that share a creature type can't be blocked this turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c3c8440f0000f201da0f9517c5e3add8d273c74b17359c6bc27de9a0384a3732",
+      "card": {
+        "oracleId": "e7aee670-e6ac-4b3a-b3d1-7b7013db8f3d",
+        "scryfallId": "a45b4ca9-4355-4690-84c3-a7d44c367dbf",
+        "name": "Sneak Attack",
+        "manaCost": "{3}{R}",
+        "cmc": 4,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "{R}: You may put a creature card from your hand onto the battlefield. That creature gains haste. Sacrifice the creature at the beginning of the next end step.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "00f07d59d200e47b68c5b8317899cc548810afa3c40faab98550c8ca1a09b85a",
+      "card": {
+        "oracleId": "2df3187b-4b91-4de9-9b26-d48a30700cec",
+        "scryfallId": "580fbbf8-ba7e-4889-a5ea-d066f3ea8cea",
+        "name": "Splinter Twin",
+        "manaCost": "{2}{R}{R}",
+        "cmc": 4,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant creature\nEnchanted creature has \"{T}: Create a token that's a copy of this creature, except it has haste. Exile that token at the beginning of the next end step.\"",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "3a1c1717a310efc9e4d3e8b4d26cbfb4bd7d90223d427ead624da886ce0bbb7c",
+      "card": {
+        "oracleId": "50d6cadc-07e4-479e-90f4-e3a20f769bab",
+        "scryfallId": "aefb8c0d-2bc6-4bec-851e-0137b4abfb22",
+        "name": "Susur Secundi, Void Altar",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Land — Planet",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [
+          "Planet"
+        ],
+        "oracleText": "This land enters tapped.\n{T}: Add {B}.\nStation (Tap another creature you control: Put charge counters equal to its power on this Planet. Station only as a sorcery.)\n12+ | {1}{B}, {T}, Pay 2 life, Sacrifice a creature: Draw cards equal to the sacrificed creature's power. Activate only as a sorcery.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Station"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "d91b00a8f8b0715a01edd5b28a96fc2ae409f5e72ec984b69edfbfd97ccbb47a",
+      "card": {
+        "oracleId": "11323af4-b8b8-4ca9-932f-377c7fd77dea",
+        "scryfallId": "1bb90ab9-43b9-4991-806a-0afc4d8caf5f",
+        "name": "The Eternity Elevator",
+        "manaCost": "{5}",
+        "cmc": 5,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Legendary Artifact — Spacecraft",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Spacecraft"
+        ],
+        "oracleText": "{T}: Add {C}{C}{C}.\nStation (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery.)\n20+ | {T}: Add X mana of any one color, where X is the number of charge counters on The Eternity Elevator.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Station"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "d4e25145e4b1339b27d839a395efcef8e0a62a7e95a5704e1bcaca50292a1529",
+      "card": {
+        "oracleId": "82ea519f-0e14-43d3-bf46-a1c5352e9600",
+        "scryfallId": "a3c4e2e0-1c0e-475d-a0f4-1be4216c2bad",
+        "name": "The Jolly Balloon Man",
+        "manaCost": "{1}{R}{W}",
+        "cmc": 3,
+        "colors": [
+          "R",
+          "W"
+        ],
+        "colorIdentity": [
+          "R",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Human Clown",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Clown"
+        ],
+        "oracleText": "Haste\n{1}, {T}: Create a token that's a copy of another target creature you control, except it's a 1/1 red Balloon creature in addition to its other colors and types and it has flying and haste. Sacrifice it at the beginning of the next end step. Activate only as a sorcery.",
+        "power": "1",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Haste"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "fea7a51fb275e186c8b881ff57d971043caf407d96d8924cc8c10a750a818a97",
+      "card": {
+        "oracleId": "7fe361ef-a168-4847-92a2-21c1661aac06",
+        "scryfallId": "c3bf4ee1-b6a8-4a69-adab-6839c1786cc9",
+        "name": "Thieves' Tools",
+        "manaCost": "{1}{B}",
+        "cmc": 2,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Artifact — Equipment",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Equipment"
+        ],
+        "oracleText": "When this Equipment enters, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")\nEquipped creature can't be blocked as long as its power is 3 or less.\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Treasure",
+          "Equip"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "eec693f82499da526a3f7e8d84d0e9ec392ed45ff5e3e738b204d568ad7a2fc2",
+      "card": {
+        "oracleId": "aece819e-3678-48bc-9677-d06ebfa58b4e",
+        "scryfallId": "c63a5253-b3b7-48d0-8c2c-700fbd0e4c3f",
+        "name": "Verge Rangers",
+        "manaCost": "{2}{W}",
+        "cmc": 3,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Human Scout Ranger",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Scout",
+          "Ranger"
+        ],
+        "oracleText": "First strike\nYou may look at the top card of your library any time.\nAs long as an opponent controls more lands than you, you may play lands from the top of your library. (You can play a land this way only if you have an available land play remaining.)",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "First strike"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ec4157e921b5a02a34ebbb8c2b5662f44b8e2b8fc86b7d6bf93f8b31b1ebdc5d",
+      "card": {
+        "oracleId": "53987a39-c18c-4c13-b1ea-fd1b2a369f9e",
+        "scryfallId": "b738612f-4e78-4b19-9392-6c074956d6e4",
+        "name": "Whip of Erebos",
+        "manaCost": "{2}{B}{B}",
+        "cmc": 4,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Legendary Enchantment Artifact",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Enchantment",
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "Creatures you control have lifelink.\n{2}{B}{B}, {T}: Return target creature card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step. If it would leave the battlefield, exile it instead of putting it anywhere else. Activate only as a sorcery.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

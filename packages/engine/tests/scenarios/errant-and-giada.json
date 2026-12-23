@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "card": "Errant and Giada",
+  "supportCards": [
+    {
+      "name": "Scenario Wisp",
+      "typeLine": "Creature — Spirit",
+      "manaCost": "{1}{U}",
+      "oracleText": "Flying",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "errant-and-giada-casts-a-flyer",
+      "title": "Errant and Giada: a flyer from the top of the library",
+      "clauses": [2, 3, 4],
+      "instructions": [
+        "Cast Errant and Giada.",
+        "Play an Island, then cast Scenario Wisp, which has flying, from the top of your library."
+      ],
+      "expectedOutcome": "Both are on the battlefield, and Errant and Giada has flying.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Island", "Island", "Plains", "Plains", "Island"],
+          "hand": ["Errant and Giada", "Island"],
+          "libraryTop": ["Scenario Wisp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Errant and Giada/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Play Island/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Wisp/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Errant and Giada", "Scenario Wisp"]
+          }
+        },
+        {
+          "keywords": {
+            "card": "Errant and Giada",
+            "player": "P1",
+            "has": ["flying"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "errant-and-giada-flash-in",
+      "title": "Errant and Giada: flash in, and a Bear on top can't be cast",
+      "clauses": [1, 4],
+      "instructions": [
+        "On P2's turn, cast Errant and Giada with Scenario Bear on top of your library."
+      ],
+      "expectedOutcome": "Errant and Giada is on the battlefield and Scenario Bear is not.",
+      "turn": {
+        "player": "P2"
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Island", "Plains", "Plains", "Forest"],
+          "hand": ["Errant and Giada"],
+          "libraryTop": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Errant and Giada/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Errant and Giada"],
+            "lacks": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

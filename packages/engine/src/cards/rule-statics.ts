@@ -356,6 +356,15 @@ export type RuleStatic =
       yourTurnOnly?: boolean;
       /** Maximum uses of this permission for each permanent type during a turn. */
       permanentTypeBudget?: number;
+      /** "Once each turn" / "once during each of your turns" (Gisa and Geralf): one use a turn. */
+      oncePerTurn?: true;
+      /**
+       * "If a spell cast this way would be put into your graveyard, exile it instead" (Kess): read
+       * only with `oncePerTurn`, whose use names the one permission the spell was cast under.
+       */
+      exileAfter?: true;
+      /** "As long as an opponent controls more lands than you, …" (Verge Rangers). */
+      condition?: Condition;
     }
   /**
    * Add mana inline when a matching permanent is tapped for mana: one of its mana abilities with

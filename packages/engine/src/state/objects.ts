@@ -1416,7 +1416,8 @@ export function creatureTypeChoicesFor(
  * between it and a competing one (CR 616.1).
  */
 export function leavesBattlefieldTo(perm: EnginePermanent, zone: Zone): Zone {
-  if (perm.unearthed === true && zone !== 'exile') return 'exile';
+  if ((perm.unearthed === true || perm.exileIfLeavesBattlefield === true) && zone !== 'exile')
+    return 'exile';
   return zone;
 }
 

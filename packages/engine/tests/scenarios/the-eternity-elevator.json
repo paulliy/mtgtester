@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "card": "The Eternity Elevator",
+  "supportCards": [
+    {
+      "name": "Scenario Colossus",
+      "typeLine": "Artifact",
+      "manaCost": "{7}",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{4}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Deluge",
+      "typeLine": "Sorcery",
+      "manaCost": "{19}{U}",
+      "oracleText": "You gain 5 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "the-eternity-elevator-twenty-counters",
+      "title": "The Eternity Elevator: twenty counters, twenty blue mana",
+      "clauses": [3],
+      "instructions": [
+        "Cast Scenario Deluge, which costs {19}{U}, with The Eternity Elevator alone."
+      ],
+      "expectedOutcome": "P1 has 45 life.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "The Eternity Elevator",
+              "counters": {
+                "charge": 20
+              }
+            }
+          ],
+          "hand": ["Scenario Deluge"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Deluge/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 45
+          }
+        }
+      ]
+    },
+    {
+      "id": "the-eternity-elevator-stations",
+      "title": "The Eternity Elevator: cast it, then station it",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast The Eternity Elevator.",
+        "Tap Scenario Ogre to station it, then play a Forest and cast Scenario Colossus, which costs {7}."
+      ],
+      "expectedOutcome": "The Eternity Elevator has four charge counters and made {C}{C}{C}.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Scenario Ogre"
+          ],
+          "hand": ["The Eternity Elevator", "Forest", "Scenario Colossus"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast The Eternity Elevator/"
+        },
+        {
+          "player": "P1",
+          "choose": "/[Ss]tation/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Play Forest/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Colossus/"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "The Eternity Elevator",
+            "counter": "charge",
+            "equals": 4
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Colossus"]
+          }
+        }
+      ]
+    }
+  ]
+}

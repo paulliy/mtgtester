@@ -608,6 +608,9 @@ export function manaAmountEvaluable(value: Value): boolean {
       return manaAmountEvaluable(value.of);
     case 'lifeTotal':
       return value.scope !== 'eventPlayer';
+    // "Add {B} for each black creature card in your graveyard" (Crypt of Agadeem).
+    case 'countCardsInZone':
+      return value.owner !== 'eventPlayer';
     case 'const':
     case 'cardTypesInAllGraveyards':
     case 'cardTypesInYourGraveyard':

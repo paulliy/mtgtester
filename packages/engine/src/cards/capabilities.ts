@@ -11,6 +11,7 @@ import type {
   ManaAbilitySpec,
   TargetSpec,
   Effect,
+  TemporaryStay,
   TokenSpec,
   SearchDestination,
   TriggerSpec,
@@ -198,6 +199,7 @@ const shapes = {
     },
     xTargets: leaf,
     totalManaValueAtMost: leaf,
+    shareCreatureType: leaf,
     graveyardOwnerSlot: leaf,
     graveyardOwnerScope: leaf,
     tapState: leaf,
@@ -262,6 +264,13 @@ const shapes = {
     nonlandMaySatisfyCount: leaf,
     opponentsUnableLoseLife: { node: 'Value' },
     gainsHaste: leaf,
+    stay: {
+      object: {
+        haste: leaf,
+        atNextEndStep: leaf,
+        exileIfLeaves: leaf,
+      } satisfies Fields<TemporaryStay>,
+    },
     op: leaf,
     emptyHandOnly: leaf,
     minPoison: leaf,
@@ -953,6 +962,7 @@ const shapes = {
     creatureSpellsOnly: leaf,
     zone: leaf,
     permanentTypeBudget: leaf,
+    exileAfter: leaf,
     source: { node: 'Selector' },
     anyManaAbility: leaf,
     add: {

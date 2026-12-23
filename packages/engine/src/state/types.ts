@@ -432,6 +432,8 @@ export interface EnginePermanent extends PermanentState, EngineObject, CastRecor
    * object after any zone change (CR 400.7), so the flag never outlives this permanent.
    */
   unearthed?: true;
+  /** "If it would leave the battlefield, exile it instead of putting it anywhere else" (Whip). */
+  exileIfLeavesBattlefield?: true;
   /** 903.9a: set when a commander arrives in graveyard/exile, cleared at the next SBA
    * check after its owner has been offered the command-zone move.
    */
@@ -1213,6 +1215,8 @@ export interface EngineState extends GameState {
    * so it covers creatures that arrive after it resolved too (CR 611.2c). Reset each turn.
    */
   creaturesCantBeBlockedThisTurn: boolean;
+  /** Players whose creatures can't be blocked this turn (Jace, Arcane Strategist). */
+  playersCreaturesCantBeBlockedThisTurn?: PlayerId[];
   /**
    * Cards exiled "until SOURCE leaves the battlefield" (Conclave Tribunal), keyed by the
    * source's card id, so `moveObject` can find and return them all when the source itself

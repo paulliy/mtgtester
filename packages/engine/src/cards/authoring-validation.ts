@@ -368,6 +368,13 @@ function validateTargets(
         path: at,
         message: 'collective mana value requires a counted battlefield or graveyard target',
       });
+    if (
+      spec.shareCreatureType !== undefined &&
+      ((spec.shareCreatureType as unknown) !== true ||
+        spec.count === undefined ||
+        spec.kind !== 'creature')
+    )
+      issues.push({ path: at, message: 'a shared creature type requires counted creatures' });
     if (spec.graveyardOwnerSlot !== undefined) {
       const dependency = targets[spec.graveyardOwnerSlot];
       if (

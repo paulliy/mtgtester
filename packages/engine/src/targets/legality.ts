@@ -5,6 +5,7 @@ import type { ObjectId, PlayerId } from '@mtg/shared';
 import type { TargetKind, TargetSpec } from '../cards/ability';
 import { playerFilterAlwaysTrue } from '../cards/effect-reference-contracts';
 import type { SelectorCandidate } from '../cards/selector';
+import { CREATURE_TYPES } from '../cards/creature-types';
 import {
   selectMatches,
   selectorReadsSourceIdentity,
@@ -454,21 +455,64 @@ export function spellMatchesSelector(
   return selectMatches(candidate, selector, { cardId: '', controllerId: casterId });
 }
 /**
- * A count slot's remaining candidates under its `totalManaValueAtMost` budget (Kairi): each must
- * fit within what the already-picked permanents leave. Without a budget, `candidates` is
- * returned unchanged.
+ * A count slot's remaining candidates under what the slot asks of its targets together: each must
+ * fit within what the already-picked permanents leave of its `totalManaValueAtMost` budget (Kairi),
+ * and share a creature type with all of them under `shareCreatureType` (Secret Tunnel). Without
+ * either, `candidates` is returned unchanged.
  */
-export function withinTotalManaValue(
+export function withinGroupLimits(
   ctx: GameContext,
   spec: TargetSpec,
   picked: readonly ObjectId[],
   candidates: ObjectId[],
 ): ObjectId[] {
+  if (spec.shareCreatureType === true)
+    return candidates.filter((id) => shareACreatureType(ctx, [...picked, id]));
   const budget = spec.totalManaValueAtMost;
   if (budget === undefined) return candidates;
   const manaValue = (id: ObjectId): number => targetManaValue(ctx, id);
   const spent = picked.reduce((total, id) => total + manaValue(id), 0);
   return candidates.filter((id) => manaValue(id) <= budget - spent);
+}
+
+/**
+ * Of a count slot's remaining candidates, the ones that leave a way to reach its minimum: under
+ * `shareCreatureType`, one creature type must be on the picked permanents, on the candidate and on
+ * enough of the others. An ability none of whose candidates do can't be activated (CR 602.2b).
+ */
+export function completingGroup(
+  ctx: GameContext,
+  spec: TargetSpec,
+  picked: readonly ObjectId[],
+  candidates: readonly ObjectId[],
+): ObjectId[] {
+  const minimum = spec.count?.min ?? 1;
+  if (spec.shareCreatureType !== true || minimum <= 1) return [...candidates];
+  const typesOf = new Map(
+    [...picked, ...candidates].map((id) => [id, new Set(creatureTypesOf(ctx, id))]),
+  );
+  const has = (id: ObjectId, type: string): boolean => typesOf.get(id)?.has(type) === true;
+  return candidates.filter((id) =>
+    [...(typesOf.get(id) ?? [])].some(
+      (type) =>
+        picked.every((other) => has(other, type)) &&
+        picked.length + candidates.filter((other) => has(other, type)).length >= minimum,
+    ),
+  );
+}
+
+function creatureTypesOf(ctx: GameContext, id: ObjectId): string[] {
+  const permanent = ctx.state.battlefield.find((candidate) => candidate.id === id);
+  if (permanent === undefined) return [];
+  return computeCharacteristics(ctx, permanent).subtypes.filter((type) =>
+    CREATURE_TYPES.includes(type),
+  );
+}
+
+/** Whether one creature type is on every one of these permanents (CR 205.3m, 702.73a). */
+export function shareACreatureType(ctx: GameContext, ids: readonly ObjectId[]): boolean {
+  const [first, ...rest] = ids.map((id) => creatureTypesOf(ctx, id));
+  return first !== undefined && first.some((type) => rest.every((others) => others.includes(type)));
 }
 
 /**

@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "card": "Kaito, Cunning Infiltrator",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Rat",
+      "typeLine": "Creature — Rat",
+      "manaCost": "{B}",
+      "oracleText": "",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Tale",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 5 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "kaito-cunning-infiltrator-unblocked",
+      "title": "Kaito, Cunning Infiltrator: the +1 gets a creature through",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Kaito, then use the +1 on Scenario Bear and discard the Island you draw.",
+        "Attack P2, who controls Scenario Rat."
+      ],
+      "expectedOutcome": "P2 can't block and has 38 life. Kaito has five loyalty.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Island", "Island", "Island", "Scenario Bear"],
+          "hand": ["Kaito, Cunning Infiltrator"],
+          "libraryTop": ["Island"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Rat"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Kaito/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Kaito, Cunning Infiltrator.*\\+1/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "counters": {
+            "card": "Kaito, Cunning Infiltrator",
+            "counter": "loyalty",
+            "equals": 5
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Island"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "kaito-cunning-infiltrator-ninja",
+      "title": "Kaito, Cunning Infiltrator: the −2 makes a Ninja",
+      "clauses": [3],
+      "instructions": ["Use the −2."],
+      "expectedOutcome": "P1 controls a 2/1 Ninja and Kaito has one loyalty.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Kaito, Cunning Infiltrator"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Kaito, Cunning Infiltrator.*[−-]2/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Ninja",
+            "power": 2,
+            "toughness": 1
+          }
+        },
+        {
+          "counters": {
+            "card": "Kaito, Cunning Infiltrator",
+            "counter": "loyalty",
+            "equals": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "kaito-cunning-infiltrator-emblem",
+      "title": "Kaito, Cunning Infiltrator: the emblem makes a Ninja for each spell",
+      "clauses": [4],
+      "instructions": ["Use the −9, then play a Swamp and cast Scenario Tale."],
+      "expectedOutcome": "P1 controls a Ninja and has 45 life.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Swamp",
+            {
+              "card": "Kaito, Cunning Infiltrator",
+              "counters": {
+                "loyalty": 9
+              }
+            }
+          ],
+          "hand": ["Swamp", "Scenario Tale"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Kaito, Cunning Infiltrator.*[−-]9/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Play Swamp/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Tale/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Ninja",
+            "power": 2,
+            "toughness": 1
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 45
+          }
+        }
+      ]
+    }
+  ]
+}

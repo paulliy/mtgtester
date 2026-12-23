@@ -364,7 +364,7 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   playersMoveChosen: { player: optionalRef(player) },
   shareTokensWithChosenOpponent: {},
   shareCreatureLifeWithChosenOpponent: {},
-  createTokenCopyOf: { ref: permanent },
+  createTokenCopyOf: { ref: permanentOrCard },
   becomeCopyOf: { ref: permanentOrCard },
   becomeCopyOfTarget: { target: permanent, ref: permanent },
   becomeCopyEach: { ref: permanent },

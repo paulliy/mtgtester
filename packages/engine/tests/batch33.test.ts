@@ -47,8 +47,7 @@ describe('batch 33', () => {
     // An untargeted activated ability that adds mana is a mana ability (CR 605.1a): one whose
     // count a mana ability can't evaluate stays unparsed instead of using the stack.
     expect(
-      probe('{2}, {T}: Add {B} for each black creature card in your graveyard.', 'Land', ['Land'])
-        .modeled,
+      probe('{2}, {T}: Add {B} for each creature that died this turn.', 'Land', ['Land']).modeled,
     ).toBe(false);
     // "That creature" after a targeting sentence could name the target, so it is refused.
     expect(

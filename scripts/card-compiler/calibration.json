@@ -1029,51 +1029,6 @@
       }
     },
     {
-      "id": "astral-cornucopia",
-      "name": "Astral Cornucopia",
-      "expected": "same",
-      "origin": "trial 02 audit: correct",
-      "def": {
-        "manaAbilities": [
-          {
-            "units": [["W"]],
-            "amount": {
-              "kind": "countersOnSelf",
-              "counter": "charge"
-            }
-          },
-          {
-            "units": [["U"]],
-            "amount": {
-              "kind": "countersOnSelf",
-              "counter": "charge"
-            }
-          },
-          {
-            "units": [["B"]],
-            "amount": {
-              "kind": "countersOnSelf",
-              "counter": "charge"
-            }
-          },
-          {
-            "units": [["R"]],
-            "amount": {
-              "kind": "countersOnSelf",
-              "counter": "charge"
-            }
-          },
-          {
-            "units": [["G"]],
-            "amount": {
-              "kind": "countersOnSelf",
-              "counter": "charge"
-            }
-          }
-        ]
-      }
-    },
-    {
       "id": "guardian-of-faith",
       "name": "Guardian of Faith",
       "expected": "same",

@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "card": "Assemble the Players",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{4}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "assemble-the-players-small-creature",
+      "title": "Assemble the Players: a 2/2 from the top of the library",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Assemble the Players.",
+        "Play a Forest, then cast Scenario Bear from the top of your library."
+      ],
+      "expectedOutcome": "Scenario Bear is on the battlefield.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Plains", "Plains"],
+          "hand": ["Assemble the Players", "Forest"],
+          "libraryTop": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Assemble the Players/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Play Forest/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Assemble the Players", "Scenario Bear"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "assemble-the-players-power-four",
+      "title": "Assemble the Players: a 4/4 stays where it is",
+      "clauses": [2],
+      "instructions": [
+        "Cast Assemble the Players with Scenario Ogre, a 4/4, on top of your library."
+      ],
+      "expectedOutcome": "Scenario Ogre can't be cast from there and is not on the battlefield.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Plains", "Plains", "Forest", "Forest", "Forest", "Forest"],
+          "hand": ["Assemble the Players"],
+          "libraryTop": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Assemble the Players/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Assemble the Players"],
+            "lacks": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

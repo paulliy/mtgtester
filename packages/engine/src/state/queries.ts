@@ -739,6 +739,13 @@ export function resolveDynamicAmount(
               ? candidate.controllerId === perm.controllerId
               : candidate.controllerId !== perm.controllerId),
         ).length,
+      // "For each black creature card in your graveyard" (Crypt of Agadeem).
+      countCardsInZone: (zone, selector, owner) =>
+        evaluateValueIn(
+          ctx,
+          { kind: 'countCardsInZone', zone, selector, owner },
+          { controllerId: perm.controllerId, sourceCardId: perm.cardId },
+        ),
     }),
   );
   return { ...rest, units: Array.from({ length: count }, () => spec.units).flat() };
@@ -2586,10 +2593,16 @@ function spellZoneCandidate(
   return spellDefinition === undefined ? candidate : { ...candidate, name: spellDefinition.name };
 }
 
+/** What a zone-permission budget is called in an option: a permanent type, or its source's name. */
+export function zoneBudgetLabel(budgetType: string): string {
+  return budgetType.split('#')[0] as string;
+}
+
 /**
  * The currently available permission for a non-hand play. `budgetTypes` is absent for an
- * unlimited permission; otherwise the action must choose one of those still-unused permanent
- * types and consume it. Keeping that choice in the action payload handles multitype cards.
+ * unlimited permission; otherwise the action must choose one of those still-unused budgets (a
+ * permanent type, or a "once each turn" source) and consume it. `exilesAfter` names the ones
+ * whose spell is exiled rather than put into a graveyard. Keeping that choice in the action payload handles multitype cards.
  */
 export function playFromZonePermission(
   ctx: GameContext,
@@ -2598,7 +2611,7 @@ export function playFromZonePermission(
   zone: 'libraryTop' | 'graveyard',
   /** The spell the card would be cast as (a bestowed Aura), when that differs (CR 601.3e). */
   spellDefinition?: CardDefinition,
-): { budgetTypes?: string[] } | null {
+): { budgetTypes?: string[]; exilesAfter?: string[] } | null {
   const player = ctx.state.players.find((candidate) => candidate.id === playerId);
   if (player === undefined) return null;
   const candidate = spellZoneCandidate(ctx, card, playerId, spellDefinition);
@@ -2608,6 +2621,14 @@ export function playFromZonePermission(
     if (entry.controllerId !== playerId) return false;
     if (entry.static.yourTurnOnly === true && ctx.state.currentTurnPlayer !== playerId)
       return false;
+    if (
+      entry.static.condition !== undefined &&
+      !evaluateCondition(ctx, entry.static.condition, {
+        cardId: entry.sourceCardId,
+        controllerId: entry.controllerId,
+      })
+    )
+      return false;
     return (
       entry.static.filter === undefined || selectMatches(candidate, entry.static.filter, source)
     );
@@ -2616,13 +2637,15 @@ export function playFromZonePermission(
   if (
     matching.some(
       (entry) =>
-        entry.static.kind === 'playFromZone' && entry.static.permanentTypeBudget === undefined,
+        entry.static.kind === 'playFromZone' &&
+        entry.static.permanentTypeBudget === undefined &&
+        entry.static.oncePerTurn !== true,
     )
   ) {
     return {};
   }
 
-  const budgetTypes = PERMANENT_TYPES.filter((type) => {
+  const budgetTypes: string[] = PERMANENT_TYPES.filter((type) => {
     if (!candidate.types.includes(type)) return false;
     return matching.some(
       (entry) =>
@@ -2631,7 +2654,23 @@ export function playFromZonePermission(
         (player.playFromZoneTypeUsesThisTurn[type] ?? 0) < entry.static.permanentTypeBudget,
     );
   });
-  return budgetTypes.length > 0 ? { budgetTypes: [...budgetTypes] } : null;
+  // A "once each turn" permission is its own budget, one use for each source object: a source that
+  // left and came back is a new object with a new use (CR 400.7).
+  const exilesAfter: string[] = [];
+  for (const { static: rule, sourceCardId } of matching) {
+    if (rule.kind !== 'playFromZone' || rule.oncePerTurn !== true) continue;
+    const source = ctx.state.battlefield.find((permanent) => permanent.cardId === sourceCardId);
+    if (source === undefined) continue;
+    const use = `${source.name}#${source.id}`;
+    if ((player.playFromZoneTypeUsesThisTurn[use] ?? 0) > 0) continue;
+    // Two sources with the same name give the same permission: one of them is enough to offer.
+    if (budgetTypes.some((other) => zoneBudgetLabel(other) === source.name)) continue;
+    budgetTypes.push(use);
+    if (rule.exileAfter === true) exilesAfter.push(use);
+  }
+  return budgetTypes.length > 0
+    ? { budgetTypes, ...(exilesAfter.length > 0 ? { exilesAfter } : {}) }
+    : null;
 }
 
 /**
