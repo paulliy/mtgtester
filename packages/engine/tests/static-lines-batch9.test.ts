@@ -387,7 +387,7 @@ describe('creature-type and evasion subjects', () => {
         },
         script: [],
         expect: [
-          { stats: { card: 'Scenario Fungus', power: 2, toughness: 2 } },
+          { stats: { card: 'Scenario Fungus', power: 2, toughness: 2, player: 'P1' } },
           { stats: { card: 'Scenario Elf', power: 1, toughness: 1 } },
           { stats: { card: 'Scenario Thallid', power: 2, toughness: 2 } },
           { stats: { card: 'Scenario Fungus', power: 1, toughness: 1, player: 'P2' } },
