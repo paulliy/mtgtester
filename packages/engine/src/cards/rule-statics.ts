@@ -294,7 +294,13 @@ export type RuleStatic =
         | { kind: 'fixed'; units: ManaUnit[] }
         | { kind: 'oneOfProducedTypes' }
         /** Caged Sun: one more mana of the source's chosen color, when that color is produced. */
-        | { kind: 'chosenColorIfProduced' };
+        | { kind: 'chosenColorIfProduced' }
+        /**
+         * "If you tap a permanent for mana, it produces twice as much of that mana instead"
+         * (Mana Reflection): a replacement of the ability's own mana (CR 614.1a), so it never
+         * multiplies what a triggered mana ability adds on top.
+         */
+        | { kind: 'multiply'; factor: number };
     }
   /** "Play with the top card of your library revealed." */
   | { kind: 'revealTopLibrary' }

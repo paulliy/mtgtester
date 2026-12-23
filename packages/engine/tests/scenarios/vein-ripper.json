@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "card": "Vein Ripper",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Bolt",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "vein-ripper-ward-paid",
+      "title": "Vein Ripper: a creature pays for ward",
+      "clauses": [2, 3],
+      "instructions": [
+        "Cast Scenario Bolt at P2's Vein Ripper.",
+        "Sacrifice Scenario Bear for ward."
+      ],
+      "expectedOutcome": "Vein Ripper dies. It and Scenario Bear each drain P1 for 2, so P1 is at 36 and P2 at 44.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Swamp", "Scenario Bear"],
+          "hand": ["Scenario Bolt"]
+        },
+        "P2": {
+          "battlefield": ["Vein Ripper"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bolt/",
+          "targets": ["Vein Ripper"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear/"
+        },
+        {
+          "player": "P2",
+          "choose": "/P1/"
+        },
+        {
+          "player": "P2",
+          "choose": "/P1/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Vein Ripper"]
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 36
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 44
+          }
+        }
+      ]
+    },
+    {
+      "id": "vein-ripper-ward-unpaid",
+      "title": "Vein Ripper: with nothing to sacrifice the spell is countered",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Bolt at P2's Vein Ripper with no creature of your own."],
+      "expectedOutcome": "Scenario Bolt is countered and Vein Ripper stays.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Swamp"],
+          "hand": ["Scenario Bolt"]
+        },
+        "P2": {
+          "battlefield": ["Vein Ripper"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bolt/",
+          "targets": ["Vein Ripper"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Vein Ripper"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bolt"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "vein-ripper-cast",
+      "title": "Vein Ripper: cast as a 6/5 flier",
+      "clauses": [1],
+      "instructions": ["Cast Vein Ripper with six Swamps."],
+      "expectedOutcome": "Vein Ripper is a 6/5 with flying.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Swamp", "Swamp", "Swamp"],
+          "hand": ["Vein Ripper"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Vein Ripper/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Vein Ripper",
+            "power": 6,
+            "toughness": 5
+          }
+        },
+        {
+          "keywords": {
+            "card": "Vein Ripper",
+            "player": "P1",
+            "has": ["flying"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1100,6 +1100,16 @@ export function parseManaSpendClause(clause: string, card: OracleCard): ManaRest
   const description = clause;
   let rest = clause;
 
+  // "cast Dragon spells or activate abilities of Dragons" (Crucible of the Spirit Dragon): one
+  // filter over the spell cast and over the source of the ability activated.
+  const either = clause.match(/^cast (\w+) spells or activate abilities of (\w+)$/);
+  if (either !== null) {
+    const spell = parseCardFilterPhrase(`${either[1] as string} spells`, card);
+    const subtype = resolveSubtype(either[2] as string, card);
+    if (spell?.kind !== 'subtype' || spell.value !== subtype) return null;
+    return { purposes: ['castSpell', 'activateAbility'], filter: spell, description };
+  }
+
   // "…that shares a creature type with your commander" (Path of Ancestry) is the outermost
   // clause, so it comes off before the noun phrase it qualifies.
   let sharesWithCommander = false;

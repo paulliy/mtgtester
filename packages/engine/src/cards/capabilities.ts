@@ -172,6 +172,7 @@ const shapes = {
     },
     amount: { node: 'Value' },
     amountFromSacrificedManaValue: leaf,
+    amountFromCountersRemoved: leaf,
   } satisfies Fields<Objects<ManaAbilitySpec>>,
   TargetSpec: {
     random: leaf,
@@ -928,6 +929,7 @@ const shapes = {
       object: {
         kind: leaf,
         units: { array: { array: leaf } },
+        factor: leaf,
       } satisfies Fields<Objects<Property<RuleStatic, 'add'>>>,
     },
     count: { node: 'Value' },

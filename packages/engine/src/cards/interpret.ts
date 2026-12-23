@@ -1380,9 +1380,55 @@ function parseManaProduction(effectText: string, card: OracleCard): ManaAbilityS
  * refused, one layer down in `manaSourcesFor`: nobody announces X for an ability the payment
  * solver activates on its own.
  */
+/**
+ * The storage lands: "{1}, Remove X storage counters from this land: Add X mana in any
+ * combination of {U} and/or {B}" (Dreadship Reef), and "{T}, Remove any number of storage counters
+ * from this land: Add {C} for each storage counter removed this way" (Mage-Ring Network).
+ */
+function parseManaPerRemovedCounter(
+  split: { costText: string; effectText: string },
+  card: OracleCard,
+): ManaAbilitySpec | null {
+  const cost = split.costText.match(/^(.*?)remove (x|any number of) (\w+) counters from (.+)$/);
+  if (cost === null) return null;
+  const counter = cost[3] as string;
+  const spend = split.effectText.match(MANA_SPEND_ONLY_RE);
+  const made = (spend === null ? split.effectText : (spend[1] as string)).trim();
+  let unit: ManaUnit;
+  if (cost[2] === 'x') {
+    const pair = made.match(
+      /^add x mana in any combination of \{([wubrg])\} and\/or \{([wubrg])\}$/,
+    );
+    if (pair !== null)
+      unit = [pair[1], pair[2]].map((symbol) => (symbol as string).toUpperCase() as Color);
+    else if (made === 'add x mana in any combination of colors') unit = ALL_COLORS;
+    else return null;
+  } else {
+    const each = made.match(/^add \{([wubrgc])\} for each (\w+) counter removed this way$/);
+    if (each === null || each[2] !== counter) return null;
+    unit = [(each[1] as string).toUpperCase() as Color | 'C'];
+  }
+  // One counter stands for X here: `amountFromCountersRemoved` sets the count of each alternative.
+  const costs = parseActivationCosts(
+    `${cost[1] as string}remove one ${counter} counter from ${cost[4] as string}`,
+    card,
+  );
+  if (costs === null || hasPermanentOnlyCost(costs)) return null;
+  const restriction = spend === null ? undefined : parseManaSpendClause(spend[2] as string, card);
+  if (restriction === null) return null;
+  return {
+    units: [unit],
+    costs,
+    amountFromCountersRemoved: true,
+    ...(restriction === undefined ? {} : { restriction }),
+  };
+}
+
 function parseManaAbilityLines(lower: string, card: OracleCard): ManaAbilitySpec[] | null {
   const split = splitActivation(lower);
   if (split === null) return null;
+  const perCounter = parseManaPerRemovedCounter(split, card);
+  if (perCounter !== null) return [perCounter];
   const costs = parseActivationCosts(split.costText, card);
   if (costs === null) return null;
   // A mana ability activated from a graveyard has no zone here (CR 605.1a): leave it unread.
@@ -3813,6 +3859,24 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
           kind: 'manaActivationRider',
           source: allOf(ofType('Land'), YOURS, ...(subtype === null ? [] : [ofSubtype(subtype)])),
           add: { kind: 'fixed', units: manaSymbols(m[2] as string).map((symbol) => [symbol]) },
+        },
+      ];
+    }
+  }
+  // "If you tap a permanent for mana, it produces twice as much of that mana instead" (Mana
+  // Reflection, Nyxbloom Ancient, Virtue of Strength's basic lands).
+  {
+    const m = lower.match(
+      /^if you tap an? (.+?) for mana, it produces (twice|three times) as much of that mana instead$/,
+    );
+    if (m !== null) {
+      const noun = m[1] === 'permanent' ? null : parseSubject(`${m[1] as string}s`, card);
+      if (m[1] !== 'permanent' && noun === null) return null;
+      return [
+        {
+          kind: 'manaActivationRider',
+          source: noun === null ? YOURS : allOf(noun, YOURS),
+          add: { kind: 'multiply', factor: m[2] === 'twice' ? 2 : 3 },
         },
       ];
     }

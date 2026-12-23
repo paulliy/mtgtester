@@ -32704,6 +32704,304 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "a3a8a044-283d-443e-bc40-c2f826d70c22": {
+      "name": "Mana Reflection",
+      "oracleSha256": "5a5d8dd98f0a741b720e57a906ed9b8e1bf7f4adc46af335ec1ca3850ddeff11",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "If you tap a permanent for mana, it produces twice as much of that mana instead.",
+          "implementation": [
+            "interpreter: multiplies what a permanent's own mana ability makes (CR 614.1a)"
+          ],
+          "engineTestIds": ["cards/mana-reflection.test.ts::mana-reflection-doubles-lands"],
+          "viewerScenarioIds": ["mana-reflection-doubles-lands"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "130a8cf5-1354-4d17-91c8-c073642eb3db": {
+      "name": "Dreadship Reef",
+      "oracleSha256": "01b750a148b5ca1d2dd80a752eee0556154c785758567b6758023791ccbf1933",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {C}.",
+          "implementation": ["interpreter: {T}: Add {C}"],
+          "engineTestIds": ["cards/dreadship-reef.test.ts::dreadship-reef-stores-a-counter"],
+          "viewerScenarioIds": ["dreadship-reef-stores-a-counter"]
+        },
+        {
+          "oracleText": "{1}, {T}: Put a storage counter on this land.",
+          "implementation": ["interpreter: puts a storage counter on itself"],
+          "engineTestIds": ["cards/dreadship-reef.test.ts::dreadship-reef-stores-a-counter"],
+          "viewerScenarioIds": ["dreadship-reef-stores-a-counter"]
+        },
+        {
+          "oracleText": "{1}, Remove X storage counters from this land: Add X mana in any combination of {U} and/or {B}.",
+          "implementation": [
+            "interpreter: a mana ability making one mana per storage counter removed, X chosen by the payment"
+          ],
+          "engineTestIds": ["cards/dreadship-reef.test.ts::dreadship-reef-pays-with-counters"],
+          "viewerScenarioIds": ["dreadship-reef-pays-with-counters"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "339f5334-b65a-445a-a016-20e997e0b4bb": {
+      "name": "Mistrise Village",
+      "oracleSha256": "91e332f568ee3bc1a40bb43c18c92fa423004b0d3090f1f75cd6b41a06dd7f56",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This land enters tapped unless you control a Mountain or a Forest.",
+          "implementation": [
+            "interpreter: enters tapped unless a Mountain or a Forest is controlled"
+          ],
+          "engineTestIds": [
+            "cards/mistrise-village.test.ts::mistrise-village-enters-tapped",
+            "cards/mistrise-village.test.ts::mistrise-village-protects-the-next-spell"
+          ],
+          "viewerScenarioIds": [
+            "mistrise-village-enters-tapped",
+            "mistrise-village-protects-the-next-spell"
+          ]
+        },
+        {
+          "oracleText": "{T}: Add {U}.",
+          "implementation": ["interpreter: {T}: Add {U}"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{U}, {T}: The next spell you cast this turn can't be countered.",
+          "implementation": ["interpreter: the next spell cast this turn can't be countered"],
+          "engineTestIds": [
+            "cards/mistrise-village.test.ts::mistrise-village-protects-the-next-spell"
+          ],
+          "viewerScenarioIds": ["mistrise-village-protects-the-next-spell"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "fa4dffda-6f04-4d0b-829d-28a1a5794dee": {
+      "name": "Millikin",
+      "oracleSha256": "a71eced3b592eea783e7b1c047c93b7362924a16906af808e605f82bfae1edb7",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}, Mill a card: Add {C}. (Activate only as an instant. To mill a card, put the top card of your library into your graveyard.)",
+          "implementation": ["interpreter: a mana ability with a mill cost (CR 701.17)"],
+          "engineTestIds": [
+            "cards/millikin.test.ts::millikin-mills-for-mana",
+            "cards/millikin.test.ts::millikin-cast"
+          ],
+          "viewerScenarioIds": ["millikin-mills-for-mana", "millikin-cast"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "fde3c8df-cc57-4e64-b78b-301e103d8487": {
+      "name": "Tin Street Dodger",
+      "oracleSha256": "55061b3addb0e90ee85e72725c37a4e151b5f9f22e04d542b8c51d659fd6aee4",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Haste",
+          "implementation": ["keyword: haste"],
+          "engineTestIds": ["cards/tin-street-dodger.test.ts::tin-street-dodger-slips-past"],
+          "viewerScenarioIds": ["tin-street-dodger-slips-past"]
+        },
+        {
+          "oracleText": "{R}: This creature can't be blocked this turn except by creatures with defender.",
+          "implementation": [
+            "interpreter: can't be blocked this turn except by creatures with defender"
+          ],
+          "engineTestIds": [
+            "cards/tin-street-dodger.test.ts::tin-street-dodger-slips-past",
+            "cards/tin-street-dodger.test.ts::tin-street-dodger-meets-a-wall"
+          ],
+          "viewerScenarioIds": ["tin-street-dodger-slips-past", "tin-street-dodger-meets-a-wall"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a20a7cf8-2075-47ad-9229-36264b112e61": {
+      "name": "Vexing Shusher",
+      "oracleSha256": "e85367cb14e97a82748375bd3599aa492818c4c21ec476e546aab6405397267e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This spell can't be countered.",
+          "implementation": ["interpreter: this spell can't be countered"],
+          "engineTestIds": ["cards/vexing-shusher.test.ts::vexing-shusher-cant-be-countered"],
+          "viewerScenarioIds": ["vexing-shusher-cant-be-countered"]
+        },
+        {
+          "oracleText": "{R/G}: Target spell can't be countered.",
+          "implementation": ["interpreter: the target spell can't be countered"],
+          "engineTestIds": ["cards/vexing-shusher.test.ts::vexing-shusher-saves-a-spell"],
+          "viewerScenarioIds": ["vexing-shusher-saves-a-spell"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "416f49e2-feb1-43e7-befc-b0e02181b202": {
+      "name": "Robe of Stars",
+      "oracleSha256": "525d84a89b4b5c1f8005f2e2369a4a644f4d4cef880f85e13ed23dcb93301b3e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Equipped creature gets +0/+3.",
+          "implementation": ["interpreter: equipped creature gets +0/+3"],
+          "engineTestIds": ["cards/robe-of-stars.test.ts::robe-of-stars-toughens"],
+          "viewerScenarioIds": ["robe-of-stars-toughens"]
+        },
+        {
+          "oracleText": "Astral Projection — {1}{W}: Equipped creature phases out. (Treat it and anything attached to it as though they don't exist until its controller's next turn.)",
+          "implementation": [
+            "interpreter: equipped creature phases out with everything attached (CR 702.26)"
+          ],
+          "engineTestIds": ["cards/robe-of-stars.test.ts::robe-of-stars-astral-projection"],
+          "viewerScenarioIds": ["robe-of-stars-astral-projection"]
+        },
+        {
+          "oracleText": "Equip {1}",
+          "implementation": ["keyword: equip {1}"],
+          "engineTestIds": ["cards/robe-of-stars.test.ts::robe-of-stars-toughens"],
+          "viewerScenarioIds": ["robe-of-stars-toughens"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f83a768c-162d-46f0-8ebd-d9c6b2c69322": {
+      "name": "Vein Ripper",
+      "oracleSha256": "15bad4ff36dd077b3fe20c00bcaac6aaa079dd06f9c095515669c94ca83a77da",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["keyword: flying"],
+          "engineTestIds": ["cards/vein-ripper.test.ts::vein-ripper-cast"],
+          "viewerScenarioIds": ["vein-ripper-cast"]
+        },
+        {
+          "oracleText": "Ward—Sacrifice a creature.",
+          "implementation": ["interpreter: ward paid by sacrificing a creature (CR 702.21)"],
+          "engineTestIds": [
+            "cards/vein-ripper.test.ts::vein-ripper-ward-paid",
+            "cards/vein-ripper.test.ts::vein-ripper-ward-unpaid"
+          ],
+          "viewerScenarioIds": ["vein-ripper-ward-paid", "vein-ripper-ward-unpaid"]
+        },
+        {
+          "oracleText": "Whenever a creature dies, target opponent loses 2 life and you gain 2 life.",
+          "implementation": ["interpreter: a creature dying drains target opponent for 2"],
+          "engineTestIds": ["cards/vein-ripper.test.ts::vein-ripper-ward-paid"],
+          "viewerScenarioIds": ["vein-ripper-ward-paid"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ceeeacbc-01b0-4421-aaca-2ce6cdbe45d7": {
+      "name": "Tetsuko Umezawa, Fugitive",
+      "oracleSha256": "528b44c18e35c079b52cf7271922d58c59f8c89e72847d4f89454e4ffaeb5010",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Creatures you control with power or toughness 1 or less can't be blocked.",
+          "implementation": [
+            "interpreter: creatures you control with power or toughness 1 or less can't be blocked"
+          ],
+          "engineTestIds": [
+            "cards/tetsuko-umezawa-fugitive.test.ts::tetsuko-small-creatures-slip-through",
+            "cards/tetsuko-umezawa-fugitive.test.ts::tetsuko-leaves-a-bear-blockable"
+          ],
+          "viewerScenarioIds": [
+            "tetsuko-small-creatures-slip-through",
+            "tetsuko-leaves-a-bear-blockable"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "646e68c8-cc42-4d6c-8363-a18b10a10eae": {
+      "name": "Oketra the True",
+      "oracleSha256": "17c56b2ae8bc006d0daf18181c3925a465c1c944686544459528bc6105083ecd",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Double strike, indestructible",
+          "implementation": ["keywords: double strike, indestructible"],
+          "engineTestIds": ["cards/oketra-the-true.test.ts::oketra-attacks-with-three-others"],
+          "viewerScenarioIds": ["oketra-attacks-with-three-others"]
+        },
+        {
+          "oracleText": "Oketra can't attack or block unless you control at least three other creatures.",
+          "implementation": [
+            "interpreter: can't attack or block unless at least three other creatures are controlled"
+          ],
+          "engineTestIds": [
+            "cards/oketra-the-true.test.ts::oketra-attacks-with-three-others",
+            "cards/oketra-the-true.test.ts::oketra-waits-with-two-others"
+          ],
+          "viewerScenarioIds": ["oketra-attacks-with-three-others", "oketra-waits-with-two-others"]
+        },
+        {
+          "oracleText": "{3}{W}: Create a 1/1 white Warrior creature token with vigilance.",
+          "implementation": ["interpreter: creates a 1/1 white Warrior with vigilance"],
+          "engineTestIds": ["cards/oketra-the-true.test.ts::oketra-makes-a-warrior"],
+          "viewerScenarioIds": ["oketra-makes-a-warrior"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "e32c0de7-132d-4a39-85fb-da0ed1132878": {
+      "name": "Ascendant Evincar",
+      "oracleSha256": "6fd50459a4a88f67a761d0d169d7b079c4d520b75483e7e1eab8c8aba1f1c920",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying (This creature can't be blocked except by creatures with flying or reach.)",
+          "implementation": ["keyword: flying"],
+          "engineTestIds": ["cards/ascendant-evincar.test.ts::ascendant-evincar-sorts-by-color"],
+          "viewerScenarioIds": ["ascendant-evincar-sorts-by-color"]
+        },
+        {
+          "oracleText": "Other black creatures get +1/+1.",
+          "implementation": ["interpreter: other black creatures get +1/+1"],
+          "engineTestIds": ["cards/ascendant-evincar.test.ts::ascendant-evincar-sorts-by-color"],
+          "viewerScenarioIds": ["ascendant-evincar-sorts-by-color"]
+        },
+        {
+          "oracleText": "Nonblack creatures get -1/-1.",
+          "implementation": ["interpreter: nonblack creatures get -1/-1"],
+          "engineTestIds": ["cards/ascendant-evincar.test.ts::ascendant-evincar-sorts-by-color"],
+          "viewerScenarioIds": ["ascendant-evincar-sorts-by-color"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f21c3d22-6149-475f-ae6e-37a25ef020e5": {
+      "name": "Gaea's Herald",
+      "oracleSha256": "80449e1872d461cbcbbfd80a3e5795a6d63eb3ff221cce4e30ac234a2f038c7d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Creature spells can't be countered.",
+          "implementation": ["interpreter: creature spells can't be countered, whoever casts them"],
+          "engineTestIds": [
+            "cards/gaeas-herald.test.ts::gaeas-herald-protects-creature-spells",
+            "cards/gaeas-herald.test.ts::gaeas-herald-leaves-sorceries-alone"
+          ],
+          "viewerScenarioIds": [
+            "gaeas-herald-protects-creature-spells",
+            "gaeas-herald-leaves-sorceries-alone"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

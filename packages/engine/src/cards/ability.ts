@@ -398,6 +398,13 @@ export interface ManaAbilitySpec {
    * that permanent, so the payment solver sees exactly what each choice produces.
    */
   amountFromSacrificedManaValue?: true;
+  /**
+   * "{1}, Remove X storage counters from this land: Add X mana in any combination of {U} and/or
+   * {B}" (Dreadship Reef): the ability makes one `units[0]` per counter its `removeCounters` cost
+   * takes. `manaSourcesFor` offers one alternative per payable X, each with its count fixed, so
+   * paying for a spell chooses X (CR 107.3a).
+   */
+  amountFromCountersRemoved?: true;
 }
 
 /**

@@ -903,6 +903,66 @@ function expandSacrificedManaValue<T extends ManaAbilitySpec>(
 }
 
 /**
+ * A mana ability making `factor` times as much of the mana it makes (Mana Reflection). A unit
+ * that offers a choice keeps one choice for all its copies: "one mana of any color" becomes two
+ * mana of the same color, and each combination of independent choices becomes an alternative.
+ */
+function multipliedProduction<T extends ManaAbilitySpec & { productionSpec?: ManaAbilitySpec }>(
+  ability: T,
+  factor: number,
+): T[] {
+  const { productionSpec: _productionSpec, ...fixed } = ability;
+  const repeat = (units: readonly ManaUnit[]): ManaUnit[] =>
+    units.flatMap((unit) => Array.from({ length: factor }, () => unit));
+  const made = (units: ManaUnit[], linked: boolean): T => {
+    const { linked: _linked, ...unlinked } = fixed;
+    return {
+      ...unlinked,
+      ...(linked ? { linked: true as const } : {}),
+      stateDependentProduction: true as const,
+      units,
+    } as unknown as T;
+  };
+  const { units } = ability;
+  if (units.every((unit) => unit.length === 1)) return [made(repeat(units), false)];
+  if (ability.linked === true || units.length === 1) return [made(repeat(units), true)];
+  const outcomes = new Map<string, ManaUnit[]>();
+  const visit = (index: number, prefix: ManaUnit[]): void => {
+    const unit = units[index];
+    if (unit === undefined) {
+      const sorted = [...prefix].sort();
+      outcomes.set(sorted.join(''), sorted);
+      return;
+    }
+    for (const symbol of unit) visit(index + 1, [...prefix, [symbol]]);
+  };
+  visit(0, []);
+  return [...outcomes.values()].map((outcome) => made(repeat(outcome), false));
+}
+
+/**
+ * "Remove X storage counters from this land: Add X mana …" as one alternative per X the land can
+ * pay, one counter up to all of them. X = 0 makes no mana, so it is never worth offering.
+ */
+function expandRemovedCounters<T extends ManaAbilitySpec>(perm: EnginePermanent, ability: T): T[] {
+  if (ability.amountFromCountersRemoved !== true) return [ability];
+  const costs = ability.costs ?? TAP_COST;
+  const removal = costs.find((cost) => cost.kind === 'removeCounters');
+  const unit = ability.units[0];
+  if (removal === undefined || removal.kind !== 'removeCounters' || unit === undefined) return [];
+  const { amountFromCountersRemoved: _dropped, ...base } = ability;
+  return Array.from(
+    { length: counterCount(perm.counters, removal.counter) },
+    (_, index) =>
+      ({
+        ...base,
+        units: Array.from({ length: index + 1 }, () => unit),
+        costs: costs.map((cost) => (cost === removal ? { ...removal, count: index + 1 } : cost)),
+      }) as T,
+  );
+}
+
+/**
  * May a "tap an untapped … you control" cost tap the ability's own source? Only when the cost says
  * so (`allowSelf`) and the same ability does not also tap the source with {T}: a permanent tapped
  * for {T} is no longer untapped (CR 601.2h pays the costs in any order, never one object twice).
@@ -1288,6 +1348,7 @@ function manaSources(
           : {}),
       }))
       .flatMap((a) => expandSacrificedManaValue(ctx, perm, a))
+      .flatMap((a) => expandRemovedCounters(perm, a))
       // A dynamic source can resolve to nothing at all — Fellwar Stone with no opposing
       // lands taps for no mana, so it must not be offered as a payment source.
       .filter(
@@ -1299,9 +1360,18 @@ function manaSources(
 
     // Riders that read what the land produced go first, then independent fixed bonuses, so the
     // order of the permanents on the battlefield never changes what a payment may make.
+    // A replacement ("it produces twice as much of that mana instead") changes the ability's own
+    // mana, so it goes before all of them.
     const riderOrder = [
       ...statics.filter(
-        (entry) => entry.static.kind === 'manaActivationRider' && entry.static.add.kind !== 'fixed',
+        (entry) =>
+          entry.static.kind === 'manaActivationRider' && entry.static.add.kind === 'multiply',
+      ),
+      ...statics.filter(
+        (entry) =>
+          entry.static.kind === 'manaActivationRider' &&
+          entry.static.add.kind !== 'fixed' &&
+          entry.static.add.kind !== 'multiply',
       ),
       ...statics.filter(
         (entry) => entry.static.kind === 'manaActivationRider' && entry.static.add.kind === 'fixed',
@@ -1381,6 +1451,7 @@ function manaSources(
       const add = rider.add;
       abilities = abilities.flatMap((ability) => {
         if (!riderApplies(ability)) return [ability];
+        if (add.kind === 'multiply') return multipliedProduction(ability, add.factor);
         const { productionSpec: _productionSpec, ...fixedProduction } = ability;
         const base = baseOf(ability);
         const keep = <T extends { units: ManaUnit[] }>(next: T): T => {

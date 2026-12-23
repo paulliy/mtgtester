@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "card": "Tetsuko Umezawa, Fugitive",
+  "supportCards": [
+    {
+      "name": "Scenario Elf",
+      "typeLine": "Creature — Elf",
+      "manaCost": "{G}",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Giant",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{4}{G}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "tetsuko-small-creatures-slip-through",
+      "title": "Tetsuko Umezawa, Fugitive: a 1/1 can't be blocked",
+      "clauses": [1],
+      "instructions": ["Cast Tetsuko.", "Attack P2 with Scenario Elf, a 1/1."],
+      "expectedOutcome": "Scenario Giant can't block it, so P2 loses 1 life, to 39.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Island", "Island", "Scenario Elf"],
+          "hand": ["Tetsuko Umezawa, Fugitive"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Giant"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Tetsuko/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 39
+          }
+        }
+      ]
+    },
+    {
+      "id": "tetsuko-leaves-a-bear-blockable",
+      "title": "Tetsuko Umezawa, Fugitive: a 2/2 can still be blocked",
+      "clauses": [1],
+      "instructions": ["Attack P2 with Scenario Bear, a 2/2.", "P2 blocks with Scenario Giant."],
+      "expectedOutcome": "P2 loses no life and Scenario Bear dies.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "Tetsuko Umezawa, Fugitive",
+              "tapped": true
+            },
+            "Scenario Bear"
+          ]
+        },
+        "P2": {
+          "battlefield": ["Scenario Giant"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P2",
+          "choose": "Declare blockers",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}
