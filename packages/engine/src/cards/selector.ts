@@ -49,7 +49,7 @@ export interface SelectorCandidate {
   colors: readonly Color[];
   /** Current power. Only `powerAtLeast` reads it — see the module comment. */
   power: number;
-  /** Tapped status; only the event-only `tapped` selector reads it. Absent off the battlefield. */
+  /** Tapped status; only the `tapped` selector reads it. Absent off the battlefield. */
   tapped?: boolean;
   /**
    * A card outside the battlefield whose power is not a printed number ("*", a characteristic-
@@ -246,7 +246,8 @@ export type Selector =
    * permanent become or stop being a token, so no layer's output can change this answer.
    */
   | { kind: 'isToken' }
-  /** EVENT-ONLY (see the module comment): "each tapped creature" (Rowan Kenrith). */
+  /** "Each tapped creature" (Rowan Kenrith), "other tapped creatures you control" (Adept
+   * Watershaper): game state rather than a layer's output, so a static may read it. */
   | { kind: 'tapped' }
   /** "a creature you control that entered this turn" (Neriv, Heart of the Storm). */
   | { kind: 'enteredThisTurn' }
@@ -450,7 +451,6 @@ export function selectorIsEventOnly(selector: Selector): boolean {
     case 'dealtDamageThisTurn':
     case 'attackedThisTurn':
     case 'controlledSinceTurnStart':
-    case 'tapped':
       return true;
     case 'allOf':
     case 'anyOf':
@@ -460,7 +460,9 @@ export function selectorIsEventOnly(selector: Selector): boolean {
     case 'combatRole':
     case 'attackingOpponent':
     case 'attackingChosenPlayer':
-      // Attack/block assignment is game state, not output from a continuous-effect layer.
+    case 'tapped':
+      // Being tapped is game state too; a layer pass that reads it keeps it in its cache key
+      // (`tappedState`). Attack/block assignment is game state, not output from a continuous-effect layer.
       // Static effects such as attacking-creature anthems may therefore use this selector.
       return false;
     case 'self':

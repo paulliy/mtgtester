@@ -296,7 +296,12 @@ export type Condition =
    * `queueCastTriggers`, not a board read. `category` is how the printed line narrows it; the
    * counters reset for every player at untap, so "this turn" means the whole game turn.
    */
-  | { kind: 'castSpellThisTurn'; category: 'any' | 'noncreature'; cmp: '>=' | '<='; n: number }
+  | {
+      kind: 'castSpellThisTurn';
+      category: 'any' | 'noncreature' | 'instantOrSorcery';
+      cmp: '>=' | '<=';
+      n: number;
+    }
   /** "If a modified creature died under your control this turn" (CR 700.9, Intermediate Chirography). */
   | { kind: 'modifiedCreatureDiedUnderYourControlThisTurn' }
   /**
@@ -533,7 +538,11 @@ export function evaluateCondition(
       const cast =
         condition.category === 'noncreature'
           ? player.noncreatureSpellsCastThisTurn
-          : player.spellsCastThisTurn;
+          : condition.category === 'instantOrSorcery'
+            ? (player.spellsCastThisTurnRecords ?? []).filter(({ candidate }) =>
+                candidate.types.some((type) => type === 'Instant' || type === 'Sorcery'),
+              ).length
+            : player.spellsCastThisTurn;
       return compare(cast, condition.cmp, condition.n);
     }
     case 'cardsInYourGraveyard': {

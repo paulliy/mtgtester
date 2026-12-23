@@ -9,6 +9,7 @@ import { assertTriggerEventFamily } from '../cards/trigger-contracts';
 
 import type { Phase, PlayerId, Step } from '@mtg/shared';
 import { evaluateCondition } from '../cards/condition';
+import { chooseCard } from '../effects/choose';
 import { computeCharacteristics, matchesSelector } from '../effects/continuous';
 import { runCombatPhase } from '../combat/combat';
 import type { EnginePermanent } from '../state/types';
@@ -85,7 +86,7 @@ export function expireDepartedPlayerEffects(ctx: GameContext): void {
   }
 }
 
-function untapStep(ctx: GameContext): void {
+function* untapStep(ctx: GameContext): GameGen<void> {
   const ap = playerById(ctx, ctx.state.currentTurnPlayer);
   setPhase(ctx, 'beginning', 'untap');
   phaseInAtUntap(ctx, ap.id);
@@ -216,6 +217,51 @@ function untapStep(ctx: GameContext): void {
           )
           .map((perm) => perm.id),
   );
+  // Mana Vault's restriction is a static ability: a permanent that has lost its abilities
+  // (Song of the Dryads) untaps normally (CR 613.1f).
+  const staysTappedItself = (perm: EnginePermanent): boolean =>
+    ctx.defs.get(perm.oracleId)?.doesntUntapDuringUntapStep === true &&
+    computeCharacteristics(ctx, perm).loseAbilities !== true;
+  // "Players can't untap more than one land during their untap steps" (Winter Orb): the active
+  // player picks which ones untap, before anything does. What is already untapped or stays tapped
+  // anyway takes none of the allowance.
+  for (const entry of gatherRuleStatics(ctx)) {
+    const limit = entry.static;
+    if (limit.kind !== 'untapLimit') continue;
+    if (
+      limit.condition !== undefined &&
+      !evaluateCondition(ctx, limit.condition, {
+        cardId: entry.sourceCardId,
+        controllerId: entry.controllerId,
+      })
+    )
+      continue;
+    const candidates = ctx.state.battlefield.filter(
+      (perm) =>
+        perm.controllerId === ap.id &&
+        perm.tapped &&
+        perm.skipsNextUntap !== true &&
+        !heldTapped.has(perm.id) &&
+        !staysTappedItself(perm) &&
+        matchesSelector(ctx, perm, limit.filter, ruleStaticView(ctx, entry)),
+    );
+    if (candidates.length <= limit.max) continue;
+    const name =
+      ctx.state.battlefield.find((perm) => perm.cardId === entry.sourceCardId)?.name ??
+      entry.sourceCardId;
+    let left = candidates;
+    for (let pick = 1; pick <= limit.max; pick++) {
+      const chosen = yield* chooseCard(ctx, {
+        player: ap.id,
+        prompt: `${name}: choose a permanent to untap (${pick} of ${limit.max}).`,
+        cards: left,
+        type: 'untapChoice',
+        verb: 'Untap',
+      });
+      left = left.filter((perm) => perm !== chosen);
+    }
+    for (const perm of left) heldTapped.add(perm.id);
+  }
   for (const perm of ctx.state.battlefield) {
     if (perm.controllerId !== ap.id) continue;
     // CR 302.6: controlled continuously since the turn began → no longer summoning sick.
@@ -226,14 +272,7 @@ function untapStep(ctx: GameContext): void {
       delete perm.skipsNextUntap;
       continue;
     }
-    if (heldTapped.has(perm.id)) continue;
-    // Mana Vault's restriction is a static ability: a permanent that has lost its abilities
-    // (Song of the Dryads) untaps normally (CR 613.1f).
-    if (
-      ctx.defs.get(perm.oracleId)?.doesntUntapDuringUntapStep === true &&
-      computeCharacteristics(ctx, perm).loseAbilities !== true
-    )
-      continue;
+    if (heldTapped.has(perm.id) || staysTappedItself(perm)) continue;
     if (untapPermanent(ctx, perm, untappedTogether)) untapped += 1;
   }
   emit(ctx, 'untap', { player: ap.id, count: untapped }, ap.id);
@@ -644,7 +683,7 @@ export function* runBeginningAndPrecombatMain(ctx: GameContext): GameGen<void> {
 
   // Beginning phase.
   queueStepTriggers(ctx, 'untapStep');
-  untapStep(ctx);
+  yield* untapStep(ctx);
 
   delete ctx.state.declareAttackersReachedThisTurn;
   delete ctx.state.putCounterOnCreatureThisTurn;

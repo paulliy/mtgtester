@@ -1223,34 +1223,6 @@
     },
     {
       "rank": 35,
-      "feature": "Selector predicates in targets and statics",
-      "description": "Make powerAtMost and hasKeyword predicates usable in target filters and continuous statics (layer-aware).",
-      "cards": 2,
-      "weightedCards": 2,
-      "weightedDecks": 34667,
-      "slotShare": 0.00004123,
-      "xmageKnown": 2,
-      "members": [
-        {
-          "name": "Adept Watershaper",
-          "rank": 6128,
-          "decks": 24922,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-01",
-          "reason": "The affected set needs 'tapped creatures', but the tapped selector is event-only and a continuous static effect cannot read tapped-ness."
-        },
-        {
-          "name": "Break Through the Line",
-          "rank": 11395,
-          "decks": 9745,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The restriction 'power 2 or less' can only be written as powerAtMost, which the schema marks event-only, so it cannot restrict a target."
-        }
-      ]
-    },
-    {
-      "rank": 36,
       "feature": "Count of objects affected by the previous effect",
       "description": "Add a Value for 'for each creature destroyed/sacrificed this way' counting results of the preceding effect.",
       "cards": 2,
@@ -1278,7 +1250,7 @@
       ]
     },
     {
-      "rank": 37,
+      "rank": 36,
       "feature": "Damage-would-kill replacement: exile instead",
       "description": "Add a this-turn replacement exiling creatures damaged by the effect that would die.",
       "cards": 2,
@@ -1306,7 +1278,7 @@
       ]
     },
     {
-      "rank": 38,
+      "rank": 37,
       "feature": "Modern keyword actions (venture, ring tempts, suspect, crime)",
       "description": "Add venture, the Ring tempts you, suspect state and commit-a-crime trigger.",
       "cards": 3,
@@ -1342,7 +1314,7 @@
       ]
     },
     {
-      "rank": 39,
+      "rank": 38,
       "feature": "Count of distinct names/powers",
       "description": "Add Values counting differently named lands and different powers among creatures.",
       "cards": 2,
@@ -1370,7 +1342,7 @@
       ]
     },
     {
-      "rank": 40,
+      "rank": 39,
       "feature": "Put onto battlefield tapped and attacking or attached",
       "description": "Add ops to put a card onto the battlefield tapped and attacking, or attached to a chosen creature.",
       "cards": 1,
@@ -1390,7 +1362,7 @@
       ]
     },
     {
-      "rank": 41,
+      "rank": 40,
       "feature": "Static permission to cast spells with flash",
       "description": "Add static rule letting players cast (matching) spells as though they had flash, optionally only during a given step.",
       "cards": 1,
@@ -1410,7 +1382,7 @@
       ]
     },
     {
-      "rank": 42,
+      "rank": 41,
       "feature": "Select-by-target-player scope",
       "description": "Let selectors/ops scope to a targeted player's permanents (tap all, destroy all, return each commander).",
       "cards": 1,
@@ -1430,7 +1402,7 @@
       ]
     },
     {
-      "rank": 43,
+      "rank": 42,
       "feature": "Counters read from events and other permanents",
       "description": "Add Values for number/kind of counters placed in the triggering event and counters on another permanent (token P/T).",
       "cards": 2,
@@ -1454,6 +1426,26 @@
           "xmageBucket": "xmage-custom-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
           "reason": "No value reads the number of counters placed in the triggering event, so 'the same number and kind of counters' cannot be stated."
+        }
+      ]
+    },
+    {
+      "rank": 43,
+      "feature": "Selector predicates in targets and statics",
+      "description": "Make powerAtMost and hasKeyword predicates usable in target filters and continuous statics (layer-aware).",
+      "cards": 1,
+      "weightedCards": 1,
+      "weightedDecks": 9745,
+      "slotShare": 0.00001159,
+      "xmageKnown": 1,
+      "members": [
+        {
+          "name": "Break Through the Line",
+          "rank": 11395,
+          "decks": 9745,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The restriction 'power 2 or less' can only be written as powerAtMost, which the schema marks event-only, so it cannot restrict a target."
         }
       ]
     },
@@ -1722,6 +1714,10 @@
   ],
   "ungrouped": [],
   "unblocked": [
+    {
+      "name": "Adept Watershaper",
+      "by": "modeled"
+    },
     {
       "name": "Altered Ego",
       "by": "modeled"

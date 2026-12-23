@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "card": "Reconnaissance",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "reconnaissance-calls-off-an-attack",
+      "title": "Reconnaissance: an attacker leaves combat untapped",
+      "clauses": [1],
+      "instructions": [
+        "Cast Reconnaissance.",
+        "Attack P2 with Scenario Bear, then activate Reconnaissance for it."
+      ],
+      "expectedOutcome": "P2 loses no life and Scenario Bear is untapped.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Plains", "Scenario Bear"],
+          "hand": ["Reconnaissance"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Reconnaissance/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Reconnaissance: /",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Bear",
+            "equals": false
+          }
+        }
+      ]
+    }
+  ]
+}

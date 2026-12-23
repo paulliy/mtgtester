@@ -190,6 +190,7 @@ function* resolveTop(ctx: GameContext): GameGen<void> {
       // "Name — rules text": keep the name, not the whole ability.
       top.description.split(' — ')[0] ??
       top.description;
+    ctx.resolvingControllerId = top.controllerId;
     try {
       yield* executeAbility(
         ctx,
@@ -225,6 +226,7 @@ function* resolveTop(ctx: GameContext): GameGen<void> {
       );
     } finally {
       delete ctx.resolvingSource;
+      delete ctx.resolvingControllerId;
     }
   }
 

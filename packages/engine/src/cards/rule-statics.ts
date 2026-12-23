@@ -40,9 +40,22 @@ export type RuleStatic =
       /** "As long as you control another snow permanent, …" (Winter's Rest), read as it untaps. */
       condition?: Condition;
     }
+  /**
+   * "Players can't untap more than one creature during their untap steps" (Smoke, Winter Orb):
+   * each player chooses which matching permanents untap in their own untap step, up to `max` of
+   * them (CR 502.3). Two of these don't add together: a permanent counts against each that
+   * matches it. `condition` is read as the step untaps ("as long as this artifact is untapped").
+   */
+  | { kind: 'untapLimit'; filter: Selector; max: number; condition?: Condition }
   /** "All creatures able to block enchanted creature do so" (Lure, CR 509.1c). */
   | { kind: 'mustBeBlockedByAll'; filter: Selector }
   | { kind: 'cantBeSacrificed' }
+  /**
+   * "Spells and abilities your opponents control can't cause you to sacrifice permanents"
+   * (Sigarda, Host of Herons): the instruction does nothing, and an offer to sacrifice can't be
+   * taken. Costs its controller pays are still theirs to pay with a sacrifice.
+   */
+  | { kind: 'opponentsCantCauseSacrifice' }
   /** "~ can't be the target of abilities your opponents control" (Shanna, CR 115.1). */
   | { kind: 'cantBeTargetedByOpponentAbilities' }
   | { kind: 'cantAttackOwner' }
@@ -64,6 +77,11 @@ export type RuleStatic =
    * Dusk's Shadow): a life gain those players would get doesn't happen (CR 119.7).
    */
   | { kind: 'cantGainLife'; who: 'all' | 'opponents' }
+  /**
+   * "If an opponent would gain life, that player loses that much life instead" (Tainted Remedy): a
+   * replacement (CR 614.1a) that competes with that player's own life-gain replacements.
+   */
+  | { kind: 'opponentLifeGainBecomesLoss' }
   /**
    * "If an opponent would lose life during your turn, they lose twice that much life instead"
    * (Bloodletter of Aclazotz), "If an opponent would mill one or more cards, they mill twice that

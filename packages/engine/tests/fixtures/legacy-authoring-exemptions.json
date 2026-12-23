@@ -793,11 +793,6 @@
     },
     {
       "file": "packages/engine/src/cards/overrides/w2-remaining.ts",
-      "sha256": "bd7a2c7f1345020e0d1d022ae6c3d25f826c552861d918c980443e71009ea85e",
-      "description": "Baxter Building"
-    },
-    {
-      "file": "packages/engine/src/cards/overrides/w2-remaining.ts",
       "sha256": "7e8f8133d1a5b0372f1deffd25566b0501a7e6386e936bbd69b7168079f0a85f",
       "description": "Collective Effort"
     },
