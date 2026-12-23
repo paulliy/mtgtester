@@ -1,7 +1,9 @@
+import type { ManaAbilitySpec } from '../cards/ability';
 import type { Condition } from '../cards/condition';
 import type { Selector } from '../cards/selector';
 import { selectedPermanentDefinition } from '../cards/spell-faces';
 import type { GameContext } from '../state/types';
+import type { ParsedManaCost } from './cost';
 
 /**
  * Selector kinds whose answer for one permanent depends only on that permanent's own
@@ -137,6 +139,15 @@ const PAYMENT_STATE_KINDS: ReadonlySet<string> = new Set([
   'treasureManaSpent',
 ]);
 
+/** The `PAYMENT_STATE_KINDS` only a life payment, a life gain or damage changes. */
+const LIFE_STATE_KINDS: ReadonlySet<string> = new Set([
+  'lifeTotal',
+  'opponentsLostLifeThisTurn',
+  'mostLifeLostThisTurn',
+  'lifeGainedThisTurn',
+  'youLostLifeThisTurn',
+]);
+
 /**
  * Condition kinds a payment cannot change: a board count (its selector is checked on its own), the
  * turn and step, a permanent's own entry, cast and kicker history, a choice already made, the
@@ -184,21 +195,33 @@ const PAYMENT_FIXED_CONDITION_KINDS: ReadonlySet<string> = new Set([
 /**
  * Whether anything in `value` could read state that a fixed-capacity payment changes: a kind in
  * `PAYMENT_STATE_KINDS`, or any condition other than a board count (a life total, a turn fact, a
- * source's own status).
+ * source's own status). `lifeFixed` says the payment changes no player's life.
  */
-function readsPaymentState(value: unknown, underCondition = false): boolean {
-  if (Array.isArray(value)) return value.some((item) => readsPaymentState(item, underCondition));
+function readsPaymentState(value: unknown, lifeFixed: boolean, underCondition = false): boolean {
+  if (Array.isArray(value))
+    return value.some((item) => readsPaymentState(item, lifeFixed, underCondition));
   if (value === null || typeof value !== 'object') return false;
   const record = value as Record<string, unknown>;
-  if (typeof record['kind'] === 'string' && PAYMENT_STATE_KINDS.has(record['kind'])) return true;
+  const fixedLifeRead = lifeFixed && LIFE_STATE_KINDS.has(String(record['kind']));
+  if (
+    !fixedLifeRead &&
+    typeof record['kind'] === 'string' &&
+    PAYMENT_STATE_KINDS.has(record['kind'])
+  )
+    return true;
   if (
     underCondition &&
+    !fixedLifeRead &&
     record['kind'] !== undefined &&
     !PAYMENT_FIXED_CONDITION_KINDS.has(String(record['kind']))
   )
     return true;
   return Object.entries(record).some(([key, child]) =>
-    readsPaymentState(child, key === 'condition' ? true : underCondition && key !== 'selector'),
+    readsPaymentState(
+      child,
+      lifeFixed,
+      key === 'condition' ? true : underCondition && key !== 'selector',
+    ),
   );
 }
 
@@ -222,6 +245,8 @@ type StaticHolder = {
 
 /** Definitions are replaced whole, never edited (`ctx.defs.set`), so one answer per object. */
 const fixedByDefinition = new WeakMap<object, boolean>();
+/** The same answer for a payment that changes no player's life. */
+const fixedByDefinitionWithoutLife = new WeakMap<object, boolean>();
 
 /**
  * Layer ops that never reach a mana ability, a gate's selector or a source's symbols: "has ward
@@ -251,6 +276,7 @@ const RULES_IN_PAYMENT: ReadonlySet<string> = new Set([
 function staticsKeepCharacteristics(
   staticEffects: readonly unknown[],
   ruleStatics: readonly unknown[],
+  lifeFixed: boolean,
 ): boolean {
   const matters = staticEffects.filter((effect) => {
     const op = (effect as { op?: Record<string, unknown> }).op ?? {};
@@ -259,26 +285,61 @@ function staticsKeepCharacteristics(
   const rules = ruleStatics.filter((rule) =>
     RULES_IN_PAYMENT.has(String((rule as { kind?: unknown }).kind)),
   );
-  return !readsPaymentState(matters) && !readsPaymentState(rules);
+  return !readsPaymentState(matters, lifeFixed) && !readsPaymentState(rules, lifeFixed);
 }
 
-function definitionKeepsCharacteristics(definition: StaticHolder): boolean {
-  let answer = fixedByDefinition.get(definition);
+function definitionKeepsCharacteristics(definition: StaticHolder, lifeFixed: boolean): boolean {
+  const known = lifeFixed ? fixedByDefinitionWithoutLife : fixedByDefinition;
+  let answer = known.get(definition);
   if (answer === undefined) {
     answer =
-      staticsKeepCharacteristics(definition.staticEffects, definition.ruleStatics) &&
+      staticsKeepCharacteristics(definition.staticEffects, definition.ruleStatics, lifeFixed) &&
       (definition.backFace === undefined ||
         staticsKeepCharacteristics(
           definition.backFace.staticEffects,
           definition.backFace.ruleStatics,
+          lifeFixed,
         ));
-    fixedByDefinition.set(definition, answer);
+    known.set(definition, answer);
   }
   return answer;
 }
 
-export function characteristicsFixedDuringPayment(definitions: readonly StaticHolder[]): boolean {
-  return definitions.every(definitionKeepsCharacteristics);
+export function characteristicsFixedDuringPayment(
+  definitions: readonly StaticHolder[],
+  /** The payment changes no player's life (see `paymentLeavesLifeAlone`). */
+  lifeFixed = false,
+): boolean {
+  return definitions.every((definition) => definitionKeepsCharacteristics(definition, lifeFixed));
+}
+
+/**
+ * Whether a payment of `cost` from `abilities` (every mana ability of the payer's permanents)
+ * leaves every life total as it is: no pip can be paid with life, no ability's cost pays life, and
+ * no rider gains life or deals damage. Then "as long as you have 5 or less life" (Thraben
+ * Doomsayer) stays what it is now. Riders and costs not known to leave life alone fail it.
+ */
+export function paymentLeavesLifeAlone(
+  cost: ParsedManaCost,
+  abilities: readonly ManaAbilitySpec[],
+): boolean {
+  const noLifePips = (mana: ParsedManaCost): boolean => (mana.phyrexian ?? []).length === 0;
+  return (
+    noLifePips(cost) &&
+    abilities.every(
+      (ability) =>
+        (ability.onActivate ?? []).length === 0 &&
+        (ability.costs ?? []).every(
+          (part) =>
+            part.kind === 'tap' ||
+            part.kind === 'tapOther' ||
+            part.kind === 'payEnergy' ||
+            part.kind === 'sacrificeSelf' ||
+            part.kind === 'sacrificeOther' ||
+            (part.kind === 'mana' && noLifePips(part.cost)),
+        ),
+    )
+  );
 }
 
 /**
