@@ -165,11 +165,17 @@ describe('mana abilities that tap other permanents, against brute force', () => 
         expect(option !== undefined, label).toBe(expected);
         answers[expected ? 'yes' : 'no']++;
         if (option === undefined) continue;
+        // The player picks which permanents to tap: any pick offered must leave the rest payable.
         pump(
           applyPriorityAction(ctx, player, option.payload as PriorityActionPayload, {
             index: 0,
             targets: new Map(),
           }),
+          (decision) =>
+            decision.prompt.endsWith('to tap as an activation cost.')
+              ? { index: next(decision.options.length), targets: new Map() }
+              : undefined,
+          { strict: true },
         );
         expect(ctx.state.stack, label).toHaveLength(1);
       }
