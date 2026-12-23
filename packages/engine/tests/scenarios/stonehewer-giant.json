@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "card": "Stonehewer Giant",
+  "supportCards": [
+    {
+      "name": "Scenario Blade",
+      "typeLine": "Artifact — Equipment",
+      "manaCost": "{2}",
+      "oracleText": "Equipped creature gets +2/+0.\nEquip {2}"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Trinket",
+      "typeLine": "Artifact",
+      "manaCost": "{2}",
+      "oracleText": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "stonehewer-giant-arms-the-bear",
+      "title": "Stonehewer Giant: attach what you find",
+      "clauses": [
+        2
+      ],
+      "instructions": [
+        "Activate Stonehewer Giant, find Scenario Blade, and attach it to Scenario Bear."
+      ],
+      "expectedOutcome": "Scenario Blade is attached to Scenario Bear, now a 4/2.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Stonehewer Giant",
+            "Plains",
+            "Plains",
+            "Scenario Bear"
+          ],
+          "libraryTop": [
+            "Scenario Trinket",
+            "Scenario Blade"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Stonehewer Giant.*Search/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Blade/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 4,
+            "toughness": 2
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": [
+              "Scenario Blade"
+            ]
+          }
+        },
+        {
+          "stats": {
+            "card": "Stonehewer Giant",
+            "power": 4,
+            "toughness": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "stonehewer-giant-vigilance",
+      "title": "Stonehewer Giant: vigilance",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "Attack P2 with Stonehewer Giant."
+      ],
+      "expectedOutcome": "P2 has 36 life and Stonehewer Giant is untapped.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Stonehewer Giant"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": [
+            "P2"
+          ]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        },
+        {
+          "tapped": {
+            "card": "Stonehewer Giant",
+            "equals": false
+          }
+        }
+      ]
+    }
+  ]
+}

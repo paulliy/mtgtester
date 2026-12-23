@@ -52,6 +52,8 @@ function parseTurnHistoryClause(text: string, card: OracleCard): Condition | nul
     text === 'a permanent you controlled left the battlefield this turn'
   )
     return { kind: 'turnHistoryHappened', event: 'permanentLeftBattlefield' };
+  if (text === 'a creature card was put into your graveyard from anywhere this turn')
+    return { kind: 'turnHistoryHappened', event: 'creatureCardToGraveyard' };
   if (text === 'you descended this turn')
     return { kind: 'turnHistoryHappened', event: 'descended' };
   if (text === 'a card left your graveyard this turn')
@@ -585,15 +587,15 @@ function parseMoreConditions(clause: string, card: OracleCard): Condition | null
   // graveyard" (Fire Nation Cadets): cards of one type or subtype.
   {
     const m = clause.match(
-      /^there(?: are (\w+) or more|'s an?| is an?) ([a-z]+) cards? in your graveyard$/,
+      /^there(?: are (\w+) or more|'s an?| is an?) ([a-z]+?)( creature)? cards? in your graveyard$/,
     );
     const n = m === null ? null : m[1] === undefined ? 1 : parseAmount(m[1]);
     if (m !== null && n !== null) {
       const word = m[2] as string;
       const type = CARD_TYPE_SINGULARS[word];
       const subtype = type === undefined ? resolveSubtype(titleCase(word), card) : null;
-      const selector =
-        type !== undefined ? ofType(type) : subtype !== null ? ofSubtype(subtype) : null;
+      const kind = type !== undefined ? ofType(type) : subtype !== null ? ofSubtype(subtype) : null;
+      const selector = kind === null || m[3] === undefined ? kind : allOf(kind, ofType('Creature'));
       if (selector !== null)
         return atLeast({ kind: 'countCardsInZone', zone: 'graveyard', selector, owner: 'you' }, n);
     }

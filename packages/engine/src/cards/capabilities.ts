@@ -187,6 +187,7 @@ const shapes = {
     stackTargetsYouOrCreatureYouControl: leaf,
     stackKind: leaf,
     orSpell: { node: 'Selector' },
+    stackSource: { node: 'Selector' },
     spellTargets: leaf,
     differentFromSlots: { array: leaf },
     kind: leaf,
@@ -565,6 +566,7 @@ const shapes = {
     who: leaf,
     warp: leaf,
     withSource: leaf,
+    aid: leaf,
   } satisfies Fields<Objects<Effect>>,
   // eslint-disable-next-line no-restricted-syntax -- field-schema table describing TokenSpec's own properties, not a token
   TokenSpec: {
@@ -1043,6 +1045,8 @@ const shapes = {
     how: leaf,
     unlessType: leaf,
     creatureTypes: leaf,
+    to: { node: 'Selector' },
+    blockers: { node: 'Selector' },
   } satisfies Fields<Objects<RuleStatic>>,
   ContinuousOp: {
     layer: leaf,
@@ -1426,6 +1430,10 @@ const families = {
       millAndLoseLifeChosenPlayers: true,
       revealHandAndDiscard: true,
       lookAtHand: true,
+      lookAtTopCardOf: true,
+      returnRandomFromGraveyard: true,
+      nextSpellHasPaymentAid: true,
+      attachFoundTo: true,
       discardEachPlayer: true,
       mill: true,
       gainEnergy: true,
@@ -1501,6 +1509,7 @@ const families = {
       putCountersEachChosen: true,
       pumpEachChosenUntilEot: true,
       grantKeywordEachChosenUntilEot: true,
+      grantAbilityEachChosenUntilEot: true,
       cantBlockEachChosenThisTurn: true,
       doubleCountersEachChosen: true,
       cantBeBlockedEachChosen: true,
@@ -1963,6 +1972,8 @@ const families = {
     discriminator: 'kind',
     tags: {
       cantBlockMatching: true,
+      canBlockOnly: true,
+      redirectDamageToYou: true,
       cantAttackMatching: true,
       doesntUntapMatching: true,
       mustBeBlockedByAll: true,

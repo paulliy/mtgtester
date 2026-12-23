@@ -61,7 +61,7 @@ export type SlotAllocator = (
   controller?: TargetSpec['controller'],
   graveyardOwnerScope?: TargetSpec['graveyardOwnerScope'],
   /** What else a stack target must be ("target activated or triggered ability"). */
-  extra?: Pick<TargetSpec, 'stackKind' | 'orSpell' | 'spellTargets'>,
+  extra?: Pick<TargetSpec, 'stackKind' | 'orSpell' | 'spellTargets' | 'stackSource'>,
 ) => number;
 
 /**

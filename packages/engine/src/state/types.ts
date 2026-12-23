@@ -785,6 +785,11 @@ export interface EnginePlayerState extends PlayerState {
    * it was at the look, never later draws. Created on the first look, so it is absent otherwise.
    */
   knownHandCards?: { owner: PlayerId; objectId: ObjectId }[];
+  /**
+   * Library cards this player looked at with "look at the top card of target player's library":
+   * each is known only while it is still that library's top card, and forgotten in a shuffle.
+   */
+  knownLibraryTops?: { owner: PlayerId; objectId: ObjectId }[];
   hand: EngineCardObject[];
   library: EngineCardObject[];
   graveyard: EngineCardObject[];
@@ -1187,6 +1192,11 @@ export interface EngineState extends GameState {
   spellsProhibitedPlayers?: Record<PlayerId, number>;
   /** Players whose next spell this turn can't be countered, by the turn it applies to. */
   nextSpellUncounterable?: Record<PlayerId, number>;
+  /**
+   * "The next spell you cast this turn has convoke" (Wand of the Worldsoul): what each player's
+   * next spell has. Used up as that spell becomes cast, and cleared at cleanup.
+   */
+  nextSpellPaymentAids?: Record<PlayerId, ('convoke' | 'improvise')[]>;
   playerHexproofTurn?: Record<PlayerId, number>;
   /**
    * The turn number during which each player may cast spells as though they had flash (Borne
@@ -1468,6 +1478,8 @@ export interface TurnHistory {
   cardLeftGraveyard?: Record<PlayerId, true>;
   /** Players an enchantment was put into the graveyard of from the battlefield (by owner). */
   enchantmentToGraveyard?: Record<PlayerId, true>;
+  /** Players whose graveyard a creature card was put into from anywhere (Cloakwood Hermit). */
+  creatureCardToGraveyard?: Record<PlayerId, true>;
   /**
    * Players who controlled an Assassin creature or a commander as it dealt combat damage to a
    * player (freerunning, CR 702.173a).

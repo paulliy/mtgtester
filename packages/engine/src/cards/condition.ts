@@ -346,6 +346,7 @@ export type Condition =
         | 'descended'
         | 'cardLeftGraveyard'
         | 'enchantmentToGraveyard'
+        | 'creatureCardToGraveyard'
         | 'assassinOrCommanderDamagedPlayer';
     }
   /**

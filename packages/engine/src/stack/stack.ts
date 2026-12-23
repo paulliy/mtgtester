@@ -19,6 +19,7 @@ import { emit, debug } from '../log/log';
 import {
   atResolutionDepth,
   createTokens,
+  forgetLibraryTop,
   makePermanent,
   chooseEnteringCounterTotals,
   moveObject,
@@ -266,7 +267,10 @@ export function* finishSpellCard(ctx: GameContext, spell: EngineStackObject): Ga
   if (spell.alternativeCastKind === 'omen') {
     yield* moveObject(ctx, card, { zone: 'library', libraryPosition: 'bottom' });
     const player = ctx.state.players.find((p) => p.id === card.ownerId);
-    if (player) ctx.rng.shuffle(player.library);
+    if (player) {
+      ctx.rng.shuffle(player.library);
+      forgetLibraryTop(ctx, player);
+    }
     return;
   }
   // Permanent spells (creatures, artifacts, enchantments, planeswalkers, battles) enter

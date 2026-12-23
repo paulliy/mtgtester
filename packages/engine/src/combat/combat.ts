@@ -778,6 +778,14 @@ export function canBlock(
       matchesSelector(ctx, blocker, entry.static.filter, ruleStaticView(ctx, entry))
     )
       return false;
+    if (entry.static.kind === 'canBlockOnly') {
+      const view = ruleStaticView(ctx, entry);
+      if (
+        matchesSelector(ctx, blocker, entry.static.blockers, view) &&
+        !matchesSelector(ctx, attacker, entry.static.attackers, view)
+      )
+        return false;
+    }
     if (entry.static.kind !== 'cantBlockCreatures') continue;
     const source = ctx.state.battlefield.find((perm) => perm.cardId === entry.sourceCardId);
     if (source === undefined) continue;
@@ -2846,6 +2854,8 @@ function* dealCombatDamage(
           sourceHasLifelink: false,
           sourceHasInfect: traits.infect,
           sourceToxic: traits.toxic,
+          dealtTotals: damageToCreatures,
+          onRedirected: (dealt) => noteLifelink(a.source, traits.lifelink, dealt),
         },
       );
       noteLifelink(a.source, traits.lifelink, dealt);

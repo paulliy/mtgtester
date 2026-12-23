@@ -235,6 +235,13 @@ export function knownHandOf(
   return owner.hand.filter((card) => ids.has(card.id));
 }
 
+/** `owner`'s library was shuffled: nobody knows what is on top of it any more. */
+export function forgetLibraryTop(ctx: GameContext, owner: EnginePlayerState): void {
+  for (const viewer of ctx.state.players)
+    if (viewer.knownLibraryTops !== undefined)
+      viewer.knownLibraryTops = viewer.knownLibraryTops.filter((entry) => entry.owner !== owner.id);
+}
+
 /** Where a moved object should land. */
 export interface MoveDestination {
   zone: Zone;
@@ -1481,6 +1488,7 @@ function revealAndShuffleIn(
     owner.id,
   );
   ctx.rng.shuffle(owner.library);
+  forgetLibraryTop(ctx, owner);
   emit(ctx, 'shuffle', { player: owner.id }, owner.id);
 }
 
@@ -4931,6 +4939,9 @@ export function queueCastTriggers(ctx: GameContext, spell: EngineStackObject): v
     delete ctx.state.nextSpellUncounterable[caster.id];
     spell.cantBeCountered = true;
   }
+  // "The next spell you cast this turn has convoke" is this one, whether or not it was used.
+  if (ctx.state.nextSpellPaymentAids !== undefined)
+    delete ctx.state.nextSpellPaymentAids[caster.id];
   // Addendum: "if you cast this spell during your main phase" is a fact of the cast itself.
   if (
     ctx.state.currentTurnPlayer === caster.id &&
@@ -5560,6 +5571,8 @@ function recordGraveyardHistory(ctx: GameContext, card: EngineObject, from: Zone
     (card.typeLine.split(' // ')[0] ?? '').split(' — ')[0]!.split(' ');
   if (PERMANENT_CARD_TYPES.some((type) => types.includes(type)))
     ((ctx.state.turnHistory ??= {}).descended ??= {})[card.ownerId] = true;
+  if (types.includes('Creature'))
+    ((ctx.state.turnHistory ??= {}).creatureCardToGraveyard ??= {})[card.ownerId] = true;
 }
 
 /**
