@@ -1088,6 +1088,7 @@
     "Novijen, Heart of Progress": "6b4a49a1970e60e4fabcced9ec274bc6fa060df435848ad539334792f9ba0b37",
     "Null Rod": "cfbe5ee8708e8a4ba90e5a826f5b49fbcadbdc4e2acffd2adb8f266ba28d5f1b",
     "Nullmage Shepherd": "9778d0c0a47ec527656f5c9551f1708cfbf65ce71b0636143efe86c288b3ba1a",
+    "Nyx Lotus": "d7765fda4c58e3b368450152ae7791d8a3195c81b140994bba66eb97f9234127",
     "Nyxbloom Ancient": "fa3431d5d1466ab595794e13a6eb407edbbe4467793631b0bf37b254927ba21d",
     "O'aka, Traveling Merchant": "b27e49ded1c89daa9bfdd11380dfef3458e2c7135923b4363d3e815bc124910e",
     "Oakhame Ranger // Bring Back": "597f192ed6467b83f7eb6fb634fd1d9bd3581329a3916cd83876a495f05b207b",
@@ -49897,6 +49898,32 @@
       ],
       "subtypes": [],
       "oracleText": "At the beginning of each upkeep, if an opponent lost life last turn, put a +1/+1 counter on target creature you control.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "d7765fda4c58e3b368450152ae7791d8a3195c81b140994bba66eb97f9234127": {
+      "oracleId": "cfb8cdde-11f6-441a-942b-32d8c191fc90",
+      "scryfallId": "5bd6353f-d119-40e6-895c-030a11a7a2fe",
+      "name": "Nyx Lotus",
+      "manaCost": "{4}",
+      "cmc": 4,
+      "colors": [],
+      "colorIdentity": [],
+      "typeLine": "Legendary Artifact",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [],
+      "oracleText": "Nyx Lotus enters tapped.\n{T}: Choose a color. Add an amount of mana of that color equal to your devotion to that color. (Your devotion to a color is the number of mana symbols of that color in the mana costs of permanents you control.)",
       "power": null,
       "toughness": null,
       "loyalty": null,

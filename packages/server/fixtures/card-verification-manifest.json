@@ -38605,6 +38605,29 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "cfb8cdde-11f6-441a-942b-32d8c191fc90": {
+      "name": "Nyx Lotus",
+      "oracleSha256": "d7765fda4c58e3b368450152ae7791d8a3195c81b140994bba66eb97f9234127",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Nyx Lotus enters tapped.",
+          "implementation": ["interpreter: entersTapped"],
+          "engineTestIds": ["cards/nyx-lotus.test.ts::nyx-lotus-enters-tapped"],
+          "viewerScenarioIds": ["nyx-lotus-enters-tapped"]
+        },
+        {
+          "oracleText": "{T}: Choose a color. Add an amount of mana of that color equal to your devotion to that color. (Your devotion to a color is the number of mana symbols of that color in the mana costs of permanents you control.)",
+          "implementation": ["interpreter: one mana ability per color with a devotionTo amount"],
+          "engineTestIds": [
+            "cards/nyx-lotus.test.ts::nyx-lotus-pays-beside-a-sacrifice",
+            "cards/nyx-lotus.test.ts::nyx-lotus-cannot-pay-four"
+          ],
+          "viewerScenarioIds": ["nyx-lotus-pays-beside-a-sacrifice", "nyx-lotus-cannot-pay-four"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

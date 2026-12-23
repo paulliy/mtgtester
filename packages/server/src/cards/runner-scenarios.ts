@@ -6032,6 +6032,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'nyx-lotus.json',
+    file: scenarioFile(
+      'nyx-lotus.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/nyx-lotus.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'oaka-traveling-merchant.json',
     file: scenarioFile(
       'oaka-traveling-merchant.json',

@@ -811,6 +811,7 @@ export const SOURCE_FILES = [
   'packages/engine/tests/scenarios/noble-hierarch.json',
   'packages/engine/tests/scenarios/notion-thief.json',
   'packages/engine/tests/scenarios/null-rod.json',
+  'packages/engine/tests/scenarios/nyx-lotus.json',
   'packages/engine/tests/scenarios/oaka-traveling-merchant.json',
   'packages/engine/tests/scenarios/ob-nixilis-reignited.json',
   'packages/engine/tests/scenarios/obsessive-search.json',

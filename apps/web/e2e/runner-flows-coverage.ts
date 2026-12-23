@@ -8239,6 +8239,25 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await expect(hand(page, 'Scenario Titan')).not.toHaveClass(/actionable/);
       expect(await tappedCopies(page, 'P1', 'Scenario Elf')).toBe(0);
     },
+    'nyx-lotus-enters-tapped': async (page) => {
+      await startCast(page, 'Nyx Lotus');
+      await confirmButton(page).click();
+      await passStackUntil(page, permanent(page, 'P1', 'Nyx Lotus'));
+      expect(await tappedCopies(page, 'P1', 'Nyx Lotus')).toBe(1);
+    },
+    'nyx-lotus-pays-beside-a-sacrifice': async (page) => {
+      await startCast(page, 'Scenario Ogre');
+      await confirmButton(page).click();
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Ogre'));
+      await expect(permanent(page, 'P1', 'Scenario Zealot')).toHaveCount(0);
+      expect(await tappedCopies(page, 'P1', 'Nyx Lotus')).toBe(1);
+    },
+    'nyx-lotus-cannot-pay-four': async (page) => {
+      await expect(hand(page, 'Scenario Giant')).toHaveCount(1);
+      await expect(hand(page, 'Scenario Giant')).not.toHaveClass(/actionable/);
+      await expect(permanent(page, 'P1', 'Scenario Zealot')).toHaveCount(1);
+      expect(await tappedCopies(page, 'P1', 'Nyx Lotus')).toBe(0);
+    },
     'pernicious-deed-x-two': async (page) => {
       await activateWithX(page, 'Pernicious Deed', 2);
       await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Pernicious Deed'));
