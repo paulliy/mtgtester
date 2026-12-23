@@ -6811,12 +6811,13 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
     'biovisionary-four-named': async (page) => {
       await attack(page, []);
       const won = page.getByText(/P1 wins/).first();
-      const next = page
-        .locator('.decision-panel')
-        .getByRole('button', { name: /Biovisionary/ })
-        .first();
-      await passUntil(page, next.or(won).first());
-      while (await visibleSoon(next)) await next.click();
+      const next = page.locator('.decision-panel').getByRole('button', { name: /Biovisionary/ });
+      await passUntil(page, next.first());
+      // Four triggers to order: three picks, each from one fewer.
+      for (const left of [4, 3, 2]) {
+        await expect(next).toHaveCount(left);
+        await next.first().click();
+      }
       await passUntil(page, won);
     },
     'resolute-archangel-restores-life': async (page) => {
