@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "card": "Exhume",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Titan",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{6}",
+      "power": "6",
+      "toughness": "6"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "exhume-each-player-returns-one",
+      "title": "Exhume: each player returns one creature card",
+      "clauses": [1],
+      "instructions": ["Cast Exhume and return Scenario Titan."],
+      "expectedOutcome": "P1 gets Scenario Titan but not Scenario Bear. P2 gets Scenario Ogre back too.",
+      "seats": {
+        "P1": {
+          "hand": ["Exhume"],
+          "battlefield": ["Swamp", "Swamp"],
+          "graveyard": ["Scenario Bear", "Scenario Titan"]
+        },
+        "P2": {
+          "graveyard": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Exhume/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Titan/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Titan"],
+            "lacks": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

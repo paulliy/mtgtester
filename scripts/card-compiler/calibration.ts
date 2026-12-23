@@ -116,9 +116,19 @@ const TRIAL_02_AUDITED = [
   'the-fifth-doctor',
 ];
 
-/** Campaign chunks 001 to 003: patches the chunks' full audits read and found correct. */
+/**
+ * Campaign chunks 001 to 003: patches the chunks' full audits read and found correct. The set
+ * shrinks as the grammar learns to read these cards, so refill it from patches whose review in
+ * `docs/reviews/compiled-card-queue.json` is `accepted` with status `compiled-checked`.
+ */
 const CAMPAIGN_AUDITED: { slug: string; trial: string }[] = [
-  ...['champion-s-helm', 'demolition-field', 'forbidden-orchard', 'leyline-axe'].map((slug) => ({
+  ...[
+    'champion-s-helm',
+    'curse-of-opulence',
+    'demolition-field',
+    'forbidden-orchard',
+    'leyline-axe',
+  ].map((slug) => ({
     slug,
     trial: 'docs/reviews/card-compiler-trial-chunk-001',
   })),
@@ -131,10 +141,14 @@ const CAMPAIGN_AUDITED: { slug: string; trial: string }[] = [
     'simulacrum-synthesizer',
     'vaultborn-tyrant',
   ].map((slug) => ({ slug, trial: 'docs/reviews/card-compiler-trial-chunk-002' })),
-  ...['reyav-master-smith', 'volatile-fault'].map((slug) => ({
-    slug,
-    trial: 'docs/reviews/card-compiler-trial-chunk-003',
-  })),
+  ...[
+    'alandra-sky-dreamer',
+    'blowfly-infestation',
+    'collective-inferno',
+    'reyav-master-smith',
+    'samwise-gamgee',
+    'volatile-fault',
+  ].map((slug) => ({ slug, trial: 'docs/reviews/card-compiler-trial-chunk-003' })),
 ];
 
 interface PatchFile {

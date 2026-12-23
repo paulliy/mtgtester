@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "card": "Amulet of Vigor",
+  "supportCards": [
+    {
+      "name": "Scenario Grove",
+      "typeLine": "Land",
+      "oracleText": "This land enters tapped.\n{T}: Add {G}."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "amulet-of-vigor-untaps-a-tapped-land",
+      "title": "Amulet of Vigor: a land that enters tapped untaps",
+      "clauses": [1],
+      "instructions": ["Play Scenario Grove, which enters tapped."],
+      "expectedOutcome": "Amulet of Vigor triggers and untaps Scenario Grove.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Grove"],
+          "battlefield": ["Amulet of Vigor"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Play Scenario Grove/"
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Scenario Grove",
+            "equals": false
+          }
+        },
+        {
+          "event": {
+            "type": "triggerOnStack",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "amulet-of-vigor-ignores-an-untapped-land",
+      "title": "Amulet of Vigor: a land that enters untapped does nothing",
+      "clauses": [1],
+      "instructions": ["Play Forest."],
+      "expectedOutcome": "Forest enters untapped, so Amulet of Vigor does not trigger.",
+      "seats": {
+        "P1": {
+          "hand": ["Forest"],
+          "battlefield": ["Amulet of Vigor"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Play Forest/"
+        }
+      ],
+      "expect": [
+        {
+          "event": {
+            "type": "triggerOnStack",
+            "count": 0
+          }
+        }
+      ]
+    }
+  ]
+}

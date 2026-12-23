@@ -182,6 +182,8 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
           'aggregate',
           'fromAnyOrigin',
           'entersUntapped',
+          'entersTapped',
+          'toYou',
           'targetedBy',
           'entersFrom',
           'entersWithoutManaSpentToCast',
@@ -261,6 +263,23 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
       issues.push({
         path: `${path}.entersUntapped`,
         message: 'untapped entry restriction requires an enters event',
+      });
+    if (
+      head['entersTapped'] !== undefined &&
+      (head['entersTapped'] !== true || head['when'] !== 'enters')
+    )
+      issues.push({
+        path: `${path}.entersTapped`,
+        message: 'tapped entry restriction requires an enters event',
+      });
+    if (
+      head['toYou'] !== undefined &&
+      (head['toYou'] !== true ||
+        !['dealsCombatDamageToPlayer', 'dealsDamageToPlayer'].includes(String(head['when'])))
+    )
+      issues.push({
+        path: `${path}.toYou`,
+        message: 'a damaged-controller restriction requires a damage-to-a-player event',
       });
     if (
       head['targetedBy'] !== undefined &&

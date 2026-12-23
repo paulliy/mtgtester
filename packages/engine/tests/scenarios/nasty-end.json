@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "card": "Nasty End",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Baron",
+      "typeLine": "Legendary Creature — Human",
+      "manaCost": "{2}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "nasty-end-legendary-sacrifice",
+      "title": "Nasty End: sacrifice a legendary creature",
+      "clauses": [1, 2],
+      "instructions": ["Cast Nasty End, sacrificing Scenario Baron."],
+      "expectedOutcome": "P1 draws three cards instead of two.",
+      "seats": {
+        "P1": {
+          "hand": ["Nasty End"],
+          "battlefield": ["Swamp", "Swamp", "Scenario Baron"],
+          "libraryTop": ["Island", "Forest", "Plains", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Nasty End/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Baron"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island", "Forest", "Plains"],
+            "lacks": ["Mountain"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "nasty-end-other-sacrifice",
+      "title": "Nasty End: sacrifice a creature that is not legendary",
+      "clauses": [1, 2],
+      "instructions": ["Cast Nasty End, sacrificing Scenario Bear."],
+      "expectedOutcome": "P1 draws two cards.",
+      "seats": {
+        "P1": {
+          "hand": ["Nasty End"],
+          "battlefield": ["Swamp", "Swamp", "Scenario Bear"],
+          "libraryTop": ["Island", "Forest", "Plains", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Nasty End/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island", "Forest"],
+            "lacks": ["Plains"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "card": "Smallpox",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "smallpox-each-player-loses-one-of-each",
+      "title": "Smallpox: each player loses life, a card, a creature and a land",
+      "clauses": [1],
+      "instructions": ["Cast Smallpox."],
+      "expectedOutcome": "Each player loses 1 life. P2 also discards Island and sacrifices Scenario Ogre and Forest.",
+      "seats": {
+        "P1": {
+          "hand": ["Smallpox"],
+          "battlefield": ["Swamp", "Swamp", "Scenario Bear"]
+        },
+        "P2": {
+          "hand": ["Island"],
+          "battlefield": ["Scenario Ogre", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Smallpox/"
+        },
+        {
+          "player": "P1",
+          "choose": "Sacrifice Swamp"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 39
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 39
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear", "Swamp"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Island", "Scenario Ogre", "Forest"]
+          }
+        }
+      ]
+    }
+  ]
+}

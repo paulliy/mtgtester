@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "card": "Unsubstantiate",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "unsubstantiate-returns-a-spell",
+      "title": "Unsubstantiate: return a spell",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Bear, then cast Unsubstantiate on that spell."],
+      "expectedOutcome": "Scenario Bear returns to P1's hand and never enters.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Bear", "Unsubstantiate"],
+          "battlefield": ["Forest", "Forest", "Island", "Island"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Unsubstantiate/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "lacks": ["Scenario Bear"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "unsubstantiate-returns-a-creature",
+      "title": "Unsubstantiate: return a creature",
+      "clauses": [1],
+      "instructions": ["Cast Unsubstantiate on P2's Scenario Ogre."],
+      "expectedOutcome": "Scenario Ogre returns to P2's hand.",
+      "seats": {
+        "P1": {
+          "hand": ["Unsubstantiate"],
+          "battlefield": ["Island", "Island"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Unsubstantiate/",
+          "targets": ["Scenario Ogre"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "hand",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

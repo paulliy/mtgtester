@@ -55,6 +55,7 @@ const support = [
     ['4', '5'],
   ),
   card('Scenario Jolt', 'Instant', '{G}', 'You gain 2 life.'),
+  card('Scenario Growth', 'Instant', '{G/P}', 'Target creature gets +2/+2 until end of turn.'),
   card('Scenario Surge', 'Instant', '{G}{G}{G}', 'You gain 6 life.'),
   card('Scenario Census', 'Sorcery', '{G}', 'You gain 1 life for each Saproling you control.'),
 ];
@@ -169,6 +170,21 @@ describe('doubled losses', () => {
       });
     expect(run('Scenario Surge')).toThrow(/unused step/);
     expect(run('Scenario Jolt')()).toEqual([]);
+  });
+
+  it('Bloodletter of Aclazotz lets a player pay all the life they have', () => {
+    // CR 119.4 compares the 2 life paid with the life total, not the 4 life it makes them lose.
+    const cast = (lifeTotal: number, battlefield: string[]) => () =>
+      play('Bloodletter of Aclazotz', {
+        seats: {
+          P1: { battlefield: ['Bloodletter of Aclazotz'] },
+          P2: { life: lifeTotal, battlefield, hand: ['Scenario Growth'] },
+        },
+        script: [{ player: 'P2', choose: '/^Cast Scenario Growth/' }],
+        expect: [life('P1', 40)],
+      });
+    expect(cast(1, ['Scenario Bear'])).toThrow(/unused step/);
+    expect(cast(2, ['Scenario Bear'])).not.toThrow(/unused step/);
   });
 
   it('two copies of Bloodletter of Aclazotz multiply', () => {
