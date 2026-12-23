@@ -127,11 +127,9 @@ describe('mana abilities that tap other permanents, against brute force', () => 
   for (const orchard of [false, true]) {
     it(`agrees on every random board${orchard ? ' beside an Exotic Orchard that makes nothing' : ''}`, () => {
       const next = random(orchard ? 7 : 3);
-      // The stateful planner still halts on a creature that sacrifices itself beside these.
-      const kinds = orchard ? KINDS.filter((kind) => !kind.mana?.sacrificed) : KINDS;
       const answers = { yes: 0, no: 0 };
       for (let round = 0; round < BOARDS; round++) {
-        const board = Array.from({ length: 2 + next(6) }, () => kinds[next(kinds.length)]!);
+        const board = Array.from({ length: 2 + next(6) }, () => KINDS[next(KINDS.length)]!);
         const cost = { generic: next(4), green: next(3), blue: next(3) };
         if (cost.generic + cost.green + cost.blue === 0) cost.generic = 1;
         const manaCost = `${cost.generic > 0 ? `{${cost.generic}}` : ''}${'{G}'.repeat(cost.green)}${'{U}'.repeat(cost.blue)}`;

@@ -1306,15 +1306,15 @@ export function searchPayment(
    * is applied `payAbilityCosts` asks the player which creature to tap or sacrifice among those
    * that leave the rest payable, as in the searches' later phases.
    *
-   * Its "no" is a proof only when every source needs a `{T}` (so no sacrifice-other source, which
+   * Its "no" is a proof when every source needs a `{T}` (so no sacrifice-other source, which
    * repeats without one): then a creature tapped for a tapOther cost can activate nothing, a
    * creature activated for mana cannot be tapped for a cost, and the board is the ordinary static
    * payment plus tapOther costs, which `planPayment` matches exactly (the searches' third phase
-   * relies on the same, see the invariants below). A source with no `{T}` breaks that: Wild Cantor
-   * tapped for a Sentinel's cost can still be sacrificed for its own mana, an order `planPayment`
-   * never tries (`plannedIds`), so there a "no" hands back to the searches. A source that only taps
-   * others (`tapRepeatSource`) removes nothing and needs no {T}, so its own permanent stays free to
-   * be tapped (`plannedIds` leaves it out) and the matching is still exact.
+   * relies on the same, see the invariants below). Two kinds with no `{T}` keep it exact, because
+   * `plannedIds` leaves their own permanents free to be tapped: a source that only taps others
+   * (`tapRepeatSource`) removes nothing, and one that sacrifices itself (Wild Cantor) can be tapped
+   * for a Sentinel's cost first, an order `orderForActivation` tries. Any other source with no
+   * `{T}` hands a "no" back to the searches.
    */
   const tapsOthers = (cost: AbilityCost): boolean =>
     cost.kind === 'tapOther' || cost.kind === 'tapOthers';
@@ -1417,7 +1417,10 @@ export function searchPayment(
     }
     if (
       !rootSources.every(
-        (source) => tapRepeatSource(source) || source.costs.some((c) => c.kind === 'tap'),
+        (source) =>
+          tapRepeatSource(bare(source)) ||
+          selfSacrificeSource(bare(source)) ||
+          source.costs.some((c) => c.kind === 'tap'),
       )
     )
       return handBack;
