@@ -165,6 +165,7 @@ export const TRIGGER_SCOPE_FIELDS: Record<TriggerWhen, readonly ScopeField[]> = 
   dealsCombatDamageToCreature: ['damageDealt'],
   becomesTapped: [],
   becomesCrewed: [],
+  exertedAsItAttacks: [],
   turnedFaceUp: [],
   becomesUntapped: [],
   fights: [],

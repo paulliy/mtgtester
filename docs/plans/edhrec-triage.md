@@ -6,20 +6,20 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| line | 2701 | 14.59% |
-| subject | 1361 | 6.16% |
-| effect | 1224 | 5.09% |
-| cost | 160 | 0.63% |
-| target | 134 | 0.54% |
-| trigger event | 126 | 0.48% |
-| condition | 98 | 0.40% |
-| amount | 90 | 0.33% |
-| card filter | 18 | 0.05% |
+| line | 2719 | 14.70% |
+| subject | 1348 | 6.09% |
+| effect | 1221 | 5.08% |
+| cost | 160 | 0.61% |
+| target | 136 | 0.55% |
+| trigger event | 123 | 0.46% |
+| condition | 97 | 0.40% |
+| amount | 91 | 0.33% |
+| card filter | 17 | 0.05% |
 | spell filter | 5 | 0.02% |
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## line (2701)
+## line (2719)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -37,12 +37,11 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `suspend n—{m}` (Search for Tomorrow, Sol Talisman, Ancestral Vision)
 - 5 × `prowess` (Stormcatch Mentor, Queen Brahne, Monastery Swiftspear)
 
-## subject (1361)
+## subject (1348)
 
 - 27 × `target creature you control` (Bridgeworks Battle, Tyvar's Stand, Sylvan Safekeeper)
 - 27 × `~` (Yahenni, Undying Partisan, Marvin, Murderous Mimic, Paradise Druid)
 - 25 × `target creature` (Basilisk Gate, Renegade Tactics, Monstrous Rage)
-- 15 × `you may` (Sakashima the Impostor, Imposter Mech, Flesh Duplicate)
 - 11 × `opponent` (Fanatic of Mogis, Zhur-Taa Druid, Goblin Chainwhirler)
 - 10 × `this creature enters or` (Stitcher's Supplier, Patron of the Arts, Vinereap Mentor)
 - 8 × `cards in your hand` (Castle Locthwain, Alandra, Sky Dreamer, Jolrael, Mwonvuli Recluse)
@@ -54,8 +53,9 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 6 × `whenever this creature` (Screaming Nemesis, Pugnacious Hammerskull, Owlbear Cub)
 - 6 × `another target creature you control` (Selfless Savior, Duke Ulder Ravengard, Starry-Eyed Skyrider)
 - 6 × `you` (Absolute Virtue, Aegis of the Gods, Localized Destruction)
+- 6 × `it` (Idolized, Justiciar's Portal, Angelic Exaltation)
 
-## effect (1224)
+## effect (1221)
 
 - 23 × `look at the top n cards of your library` (Experimental Augury, Lim-Dûl's Vault, Heroes' Podium)
 - 9 × `reveal the top n cards of your library` (Fact or Fiction, Genesis Wave, Genesis Hydra)
@@ -85,13 +85,13 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `{m}{m}, remove a counter from this creature` (Glen Elendra Guardian, Flitterwing Nuisance)
 - 2 × `{m}{m}, {m}` (Scrying Sheets, Tarmogoyf Nest)
 - 2 × `blight n or pay {m}` (Bogslither's Embrace, Wild Unraveling)
-- 1 × `{m}, {m}, exert this land` (Arena of Glory)
 - 1 × `discard your hand, sacrifice this artifact` (Lion's Eye Diamond)
 - 1 × `{m}, sacrifice n treasures` (Grim Hireling)
 - 1 × `you may sacrifice n or more creatures. when you do, copy this spell for each creature sacrificed this way` (Plumb the Forbidden)
 - 1 × `{m}{m}{m}, {m}, sacrifice ~ and a legendary artifact` (Mount Doom)
+- 1 × `{m}, sacrifice n other creatures` (Priest of Forgotten Gods)
 
-## target (134)
+## target (136)
 
 - 9 × `creatures` (Protection Magic, Cauldron of Souls, Armaggon, Future Shark)
 - 4 × `creature card from a graveyard` (Cemetery Reaper, Ardyn, the Usurper, Summoner's Sending)
@@ -109,12 +109,11 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `card that's an instant or sorcery from your graveyard` (Mizzix's Mastery)
 - 1 × `creatures you control` (Eerie Interlude)
 
-## trigger event (126)
+## trigger event (123)
 
 - 4 × `whenever enchanted land is tapped for mana, its controller adds an additional n mana of any color` (Fertile Ground, Trace of Abundance, Buried in the Garden)
 - 2 × `whenever a creature you control becomes blocked, you may return it to its owner's hand` (Grazilaxx, Illithid Scholar, Cunning Evasion)
 - 2 × `whenever this equipment becomes unattached from a permanent, sacrifice that permanent` (Grafted Exoskeleton, Grafted Wargear)
-- 2 × `~ crews vehicles as though its power were n greater` (Shorikai, Genesis Engine, Prodigy's Prototype)
 - 2 × `whenever you discard n or more cards, put that many +n/+n counters on this creature` (Marauding Mako, Scrounging Skyray)
 - 2 × `whenever enchanted land is tapped for mana, its controller adds an additional n mana in any combination of colors` (Dawn's Reflection, Market Festival)
 - 1 × `at the beginning of your next upkeep, pay {m}{m}{m}. if you don't, you lose the game` (Pact of Negation)
@@ -126,8 +125,9 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `whenever a source deals damage to this creature, that source's controller sacrifices that many permanents of their choice` (Phyrexian Obliterator)
 - 1 × `{m}{m}: target player searches their library for a card, then shuffles and puts that card on top` (Varragoth, Bloodsky Sire)
 - 1 × `{m}: each player reveals the top card of their library. for each nonland card revealed this way, add {m} and you gain n life. then each player draws a card` (Selvala, Explorer Returned)
+- 1 × `{m}{m}, exile this card from your graveyard: put a flying counter, a deathtouch counter, and a lifelink counter on target creature. activate only as a sorcery` (Qarsi Revenant)
 
-## condition (98)
+## condition (97)
 
 - 5 × `this land entered this turn or if you control a basic land` (Dark Fortress, Gleaming Bastion, Hidden Lair)
 - 3 × `it was a creature` (Enduring Vitality, Enduring Curiosity, Harold and Bob, First Numens)
@@ -145,14 +145,14 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `it remains exiled, and mana of any type can be spent to cast that spell` (Hostage Taker)
 - 1 × `it's the first end step of the turn` (Y'shtola Rhul)
 
-## amount (90)
+## amount (91)
 
 - 15 × `its power` (Threefold Thunderhulk, Murderous Redcap, Itzquinth, Firstborn of Gishath)
 - 5 × `that many` (Elder Brain, Hex Magic, Illuminate History)
+- 4 × `that creature's power` (Ziatora, the Incinerator, Azog, Moria's Ruin, Brightmare)
 - 3 × `the result` (Ancient Brass Dragon, Ancient Bronze Dragon, Bucknard's Everfull Purse)
 - 3 × `the difference` (Hit the Mother Lode, Sovereign Okinec Ahau, Shadow of Mortality)
 - 3 × `n` (Arabella, Abandoned Doll, Crypt Rats, Silklash Spider)
-- 3 × `that creature's power` (Ziatora, the Incinerator, Brightmare, Infested Thrinax)
 - 3 × `the amount of mana spent to cast that spell` (Manaform Hellkite, Smoldering Egg, Uncover the Moon-Letters)
 - 3 × `its mana value` (Sister Hospitaller, Graywater's Fixer, Enchanter's Bane)
 - 3 × `that creature's mana value` (Industrial Advancement, Radagast the Brown, Monkey Cage)
@@ -163,7 +163,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `half their` (Fraying Omnipotence, Pox Plague)
 - 2 × `that much` (Foul-Tongue Shriek, Amazing Alliance)
 
-## card filter (18)
+## card filter (17)
 
 - 3 × `nonland permanent` (Emeria Shepherd, Return to the Light Realms, Pull Through the Weft)
 - 2 × `creature card with mana value n` (Kinscaer Sentry, Paladin Elizabeth Taggerdy)
@@ -173,7 +173,6 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `artifact card, up to n target enchantment card, up to n target instant card, up to n target sorcery card, and up to n target planeswalker` (Reconstruct History)
 - 1 × `creature card and all other cards with the same name as that` (Echoing Return)
 - 1 × `number of zombie creature cards equal to the number of zombies sacrificed this way` (Empty the Laboratory)
-- 1 × `activate abilities` (Cryptic Trilobite)
 - 1 × `instant, sorcery,` (Scholar of the Lost Trove)
 - 1 × `nonbattle permanent` (Invasion of Tolvada)
 - 1 × `nonlegendary creature card with lesser mana value` (Kethek, Crucible Goliath)

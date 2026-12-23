@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "card": "Wall of Stolen Identity",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{4}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Rite",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "wall-of-stolen-identity-holds-the-original",
+      "title": "Wall of Stolen Identity: the copied creature stays tapped",
+      "clauses": [1],
+      "instructions": [
+        "Cast Wall of Stolen Identity as a copy of P2's Scenario Ogre, then go to P2's main phase."
+      ],
+      "expectedOutcome": "P1's copy has defender. P2's Scenario Ogre is tapped, and it didn't untap in P2's untap step.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Island", "Island", "Island", "Island"],
+          "hand": ["Wall of Stolen Identity"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Wall of Stolen Identity/"
+        },
+        {
+          "player": "P1",
+          "choose": "Copy Scenario Ogre"
+        }
+      ],
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "expect": [
+        {
+          "keywords": {
+            "card": "Scenario Ogre",
+            "player": "P1",
+            "has": ["defender"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Ogre",
+            "equals": true,
+            "player": "P2"
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Ogre",
+            "power": 4,
+            "toughness": 4,
+            "player": "P1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wall-of-stolen-identity-lets-go",
+      "title": "Wall of Stolen Identity: the Wall leaves",
+      "clauses": [1],
+      "instructions": [
+        "Cast Wall of Stolen Identity as a copy of P2's Scenario Ogre, destroy the copy with Scenario Rite, then go to P2's main phase."
+      ],
+      "expectedOutcome": "P2's Scenario Ogre untapped as usual.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Island", "Island", "Island", "Island", "Island"],
+          "hand": ["Wall of Stolen Identity", "Scenario Rite"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Wall of Stolen Identity/"
+        },
+        {
+          "player": "P1",
+          "choose": "Copy Scenario Ogre"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Rite/",
+          "targets": ["P1:Scenario Ogre"]
+        }
+      ],
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Wall of Stolen Identity"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Ogre",
+            "equals": false,
+            "player": "P2"
+          }
+        }
+      ]
+    }
+  ]
+}

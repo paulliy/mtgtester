@@ -179,6 +179,7 @@ const PAYMENT_FIXED_CONDITION_KINDS: ReadonlySet<string> = new Set([
   'sourceWasCast',
   'escaped',
   'evoked',
+  'impended',
   'giftPromised',
   'chosenOptionIs',
   'opponentIsMonarch',
@@ -378,6 +379,7 @@ export function paymentLeavesLifeAlone(
         (ability.costs ?? []).every(
           (part) =>
             part.kind === 'tap' ||
+            part.kind === 'exertSelf' ||
             part.kind === 'tapOther' ||
             part.kind === 'payEnergy' ||
             part.kind === 'sacrificeSelf' ||
@@ -515,12 +517,14 @@ const RULES_IRRELEVANT_TO_PRODUCTION: ReadonlySet<string> = new Set([
   'attackerLimit',
   'cantAttackAlone',
   'cantAttackOrBlockUnless',
+  'mayExertAsItAttacks',
   'cantAttackOwner',
   'cantBeCountered',
   'cantBeSacrificed',
   'opponentsCantCauseSacrifice',
   'cantBeTargetedByOpponentAbilities',
   'cantBlockAlone',
+  'crewPower',
   'cantBlockCreatures',
   'cantBlockMatching',
   'canBlockOnly',

@@ -107,6 +107,7 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
         cardId: scope.sourceCardId ?? '',
         controllerId: scope.controllerId,
         ...(scope.sourceObjectId === undefined ? {} : { objectId: scope.sourceObjectId }),
+        ...(scope.sourceCastState === undefined ? {} : { sourceCastState: scope.sourceCastState }),
       })
         ? evaluateValueIn(ctx, value.of, scope)
         : 0;

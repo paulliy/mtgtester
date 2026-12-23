@@ -181,6 +181,19 @@ export function effectivePT(
 }
 
 /**
+ * What this creature counts for toward a crew cost (CR 702.122b): its power, unless an ability of
+ * its own says otherwise (Pilot tokens, Giant Ox).
+ */
+export function crewPower(ctx: GameContext, perm: EnginePermanent): number {
+  const { power, toughness } = effectivePT(ctx, perm);
+  const own = gatherRuleStatics(ctx).flatMap(({ static: rule, sourceCardId }) =>
+    rule.kind === 'crewPower' && sourceCardId === perm.cardId ? [rule] : [],
+  );
+  const base = own.some((rule) => rule.byToughness === true) ? toughness : power;
+  return own.reduce((sum, rule) => sum + (rule.plus ?? 0), base);
+}
+
+/**
  * Triggered abilities the permanent currently has, through the layer system. Reading these
  * from the `CardDefinition` instead would mean a permanent that lost its abilities still
  * triggered, and a granted trigger could never fire (ADR 0007).
@@ -418,6 +431,7 @@ export function controlledPermanents(ctx: GameContext, playerId: PlayerId): Engi
  */
 export function keptCastChoices(spell: {
   evoked?: boolean;
+  impended?: true;
   warped?: true;
   escaped?: boolean;
   dashed?: boolean;
@@ -425,6 +439,7 @@ export function keptCastChoices(spell: {
   sneakAttack?: EngineStackObject['sneakAttack'];
 }): {
   evoked?: true;
+  impended?: true;
   warped?: true;
   escaped?: true;
   dashed?: true;
@@ -433,6 +448,7 @@ export function keptCastChoices(spell: {
 } {
   return {
     ...(spell.evoked === true ? { evoked: true } : {}),
+    ...(spell.impended === true ? { impended: true } : {}),
     ...(spell.warped === true ? { warped: true } : {}),
     ...(spell.escaped === true ? { escaped: true } : {}),
     ...(spell.dashed === true ? { dashed: true } : {}),
@@ -480,6 +496,13 @@ export function cardZoneCandidate(
     isCommander: card.isCommander,
     ownerId: card.ownerId,
     name: card.name,
+    ...(card.zone === 'graveyard' && card.enteredGraveyard?.turn === ctx.state.turnNumber
+      ? {
+          putIntoGraveyardThisTurn: card.enteredGraveyard.fromBattlefield
+            ? ('fromBattlefield' as const)
+            : ('fromElsewhere' as const),
+        }
+      : {}),
   };
 }
 
@@ -1268,6 +1291,8 @@ export function canPayNonManaCosts(
         break;
       case 'putCounterOnSelf':
         break;
+      case 'exertSelf':
+        break;
       case 'returnPermanentToHand': {
         const payable = ctx.state.battlefield.some(
           (candidate) =>
@@ -1323,7 +1348,7 @@ export function canPayNonManaCosts(
             isCreaturePermanent(ctx, candidate),
         );
         const totalPower = available.reduce(
-          (sum, candidate) => sum + effectivePT(ctx, candidate).power,
+          (sum, candidate) => sum + Math.max(0, crewPower(ctx, candidate)),
           0,
         );
         if (totalPower < cost.minPower) return false;
@@ -1693,7 +1718,8 @@ function manaSources(
           () => otherManaDemand(ctx, playerId),
         );
   const boardSources = preferred.flatMap((source) => {
-    if (source.costs.every((cost) => cost.kind === 'tap' || cost.kind === 'mana')) return [source];
+    if (source.costs.every((cost) => ['tap', 'mana', 'exertSelf'].includes(cost.kind)))
+      return [source];
     const perm = ctx.state.battlefield.find((p) => p.cardId === source.cardId)!;
     const player = ctx.state.players.find((p) => p.id === playerId)!;
     const resources: NonNullable<ManaSource['resources']>[number][] = [];

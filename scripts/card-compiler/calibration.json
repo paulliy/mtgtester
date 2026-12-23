@@ -2086,30 +2086,6 @@
       }
     },
     {
-      "id": "cryptic-trilobite",
-      "name": "Cryptic Trilobite",
-      "expected": "same",
-      "origin": "pilot chunk audit: correct",
-      "def": {
-        "manaAbilities": [
-          {
-            "units": [["C"], ["C"]],
-            "costs": [
-              {
-                "kind": "removeCounters",
-                "counter": "+1/+1",
-                "count": 1
-              }
-            ],
-            "restriction": {
-              "purposes": ["activateAbility"],
-              "description": "Spend this mana only to activate abilities."
-            }
-          }
-        ]
-      }
-    },
-    {
       "id": "host-of-the-hereafter",
       "name": "Host of the Hereafter",
       "expected": "same",

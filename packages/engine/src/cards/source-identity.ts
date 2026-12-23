@@ -10,6 +10,7 @@ export interface SourceCastState {
   escaped: boolean;
   /** Evoke (CR 702.74a): the spell that became it was cast for its evoke cost. */
   evoked?: boolean;
+  impended?: true;
   /** Addendum: the resolving spell was cast during its caster's main phase. */
   castDuringOwnMainPhase?: boolean;
   castFromGraveyard?: boolean;
@@ -213,6 +214,7 @@ export function captureObjectFacts(ctx: GameContext, permanent: EnginePermanent)
     announcedX: permanent.announcedX ?? 0,
     escaped: permanent.escaped === true,
     ...(permanent.evoked === true ? { evoked: true } : {}),
+    ...(permanent.impended === true ? { impended: true } : {}),
     ...(attachedAuraControllerIds.length === 0 ? {} : { attachedAuraControllerIds }),
     ...(permanent.attachedTo === null ? {} : { attachedToObjectId: permanent.attachedTo }),
     copiable: copiableStateOf(permanent),

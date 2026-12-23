@@ -133,8 +133,11 @@ function parseDynamicCountValueUntraced(
     /^(?:the )?number of (.+) that entered the battlefield under your control this turn$/,
   );
   if (entered !== null) {
-    const selector = parseSubject(entered[1] as string, card);
-    if (selector !== null)
+    // "the number of Mounts and/or Vehicles": each permanent that is either, counted once.
+    const sides = (entered[1] as string).split(' and/or ').map((side) => parseSubject(side, card));
+    const selector =
+      sides.length === 1 ? sides[0]! : anyOf(...sides.filter((side) => side !== null));
+    if (sides.every((side) => side !== null) && selector !== null)
       return {
         kind: 'countPermanents',
         selector: allOf(selector, YOURS, ENTERED_THIS_TURN),
