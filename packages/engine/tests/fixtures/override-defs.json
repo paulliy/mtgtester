@@ -3874,38 +3874,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "1228bd6f-565d-4ad5-bd24-e5aa1ead5dee",
-    "name": "Herald of War",
-    "handledLines": [
-      "Angel spells and Human spells you cast cost {1} less to cast for each +1/+1 counter on this creature."
-    ],
-    "def": {
-      "ruleStatics": [
-        {
-          "amount": {
-            "counter": "+1/+1",
-            "kind": "countersOnSelf"
-          },
-          "filter": {
-            "kind": "anyOf",
-            "of": [
-              {
-                "kind": "subtype",
-                "value": "Angel"
-              },
-              {
-                "kind": "subtype",
-                "value": "Human"
-              }
-            ]
-          },
-          "kind": "costReduction"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "12be58f4-1c12-4bca-8069-1f049cd8a90c",
     "name": "Terror Tide",
     "handledLines": [
@@ -16380,146 +16348,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "4b1603f3-a246-449b-a109-99adb49e5ea4",
-    "name": "Eastfarthing Farmer",
-    "handledLines": [
-      "When this creature enters, create a Food token. When you do, target creature you control gets +1/+1 until end of turn for each Food you control."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature enters, create a Food token. When you do, target creature you control gets +1/+1 until end of turn for each Food you control.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "createToken",
-              "spec": {
-                "activatedAbilities": [
-                  {
-                    "ability": {
-                      "description": "{2}, {T}, Sacrifice this token: You gain 3 life.",
-                      "effects": [
-                        {
-                          "amount": {
-                            "kind": "const",
-                            "n": 3
-                          },
-                          "op": "gainLife"
-                        }
-                      ],
-                      "kind": "activated",
-                      "targets": []
-                    },
-                    "costs": [
-                      {
-                        "cost": {
-                          "colored": {
-                            "B": 0,
-                            "G": 0,
-                            "R": 0,
-                            "U": 0,
-                            "W": 0
-                          },
-                          "colorless": 0,
-                          "generic": 2
-                        },
-                        "kind": "mana"
-                      },
-                      {
-                        "kind": "tap"
-                      },
-                      {
-                        "kind": "sacrificeSelf"
-                      }
-                    ],
-                    "timing": "any"
-                  }
-                ],
-                "colors": [],
-                "name": "Food",
-                "power": null,
-                "subtypes": [
-                  "Food"
-                ],
-                "toughness": null,
-                "typeLine": "Artifact — Food",
-                "types": [
-                  "Artifact"
-                ]
-              }
-            },
-            {
-              "op": "reflexiveOnCreatedToken",
-              "then": {
-                "description": "When you do, target creature you control gets +1/+1 until end of turn for each Food you control.",
-                "effects": [
-                  {
-                    "op": "pumpUntilEot",
-                    "power": {
-                      "kind": "countPermanents",
-                      "scope": "you",
-                      "selector": {
-                        "kind": "allOf",
-                        "of": [
-                          {
-                            "kind": "controller",
-                            "who": "you"
-                          },
-                          {
-                            "kind": "subtype",
-                            "value": "Food"
-                          }
-                        ]
-                      }
-                    },
-                    "target": 0,
-                    "toughness": {
-                      "kind": "countPermanents",
-                      "scope": "you",
-                      "selector": {
-                        "kind": "allOf",
-                        "of": [
-                          {
-                            "kind": "controller",
-                            "who": "you"
-                          },
-                          {
-                            "kind": "subtype",
-                            "value": "Food"
-                          }
-                        ]
-                      }
-                    }
-                  }
-                ],
-                "kind": "triggered",
-                "targets": [
-                  {
-                    "controller": "you",
-                    "kind": "creature"
-                  }
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "4ba5bcee-fc95-4d05-965e-b1762529ec5f",
     "name": "Torment of Scarabs",
     "handledLines": [
@@ -17028,38 +16856,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "4d0760fb-4e04-4f29-a268-14c13c30232d",
-    "name": "Mindsplice Apparatus",
-    "handledLines": [
-      "Instant and sorcery spells you cast cost {1} less to cast for each oil counter on this artifact."
-    ],
-    "def": {
-      "ruleStatics": [
-        {
-          "amount": {
-            "counter": "oil",
-            "kind": "countersOnSelf"
-          },
-          "filter": {
-            "kind": "anyOf",
-            "of": [
-              {
-                "kind": "type",
-                "value": "Instant"
-              },
-              {
-                "kind": "type",
-                "value": "Sorcery"
-              }
-            ]
-          },
-          "kind": "costReduction"
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "4d74d12b-1ffb-482f-8bac-635a8d4d32e9",
@@ -19945,65 +19741,6 @@
           }
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "5cd064b9-1277-4edc-bf2c-82eb5e62f9d7",
-    "name": "Primal Bellow",
-    "handledLines": [
-      "Target creature gets +1/+1 until end of turn for each Forest you control."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Target creature gets +1/+1 until end of turn for each Forest you control.",
-        "effects": [
-          {
-            "op": "pumpUntilEot",
-            "power": {
-              "kind": "countPermanents",
-              "scope": "you",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "subtype",
-                    "value": "Forest"
-                  }
-                ]
-              }
-            },
-            "target": 0,
-            "toughness": {
-              "kind": "countPermanents",
-              "scope": "you",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "subtype",
-                    "value": "Forest"
-                  }
-                ]
-              }
-            }
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "creature"
-          }
-        ]
-      }
     },
     "compose": "append"
   },
@@ -24356,29 +24093,6 @@
         }
       }
     }
-  },
-  {
-    "oracleId": "725880b2-1675-414f-b61b-cf6533797dbf",
-    "name": "Animar, Soul of Elements",
-    "handledLines": [
-      "Creature spells you cast cost {1} less to cast for each +1/+1 counter on ~."
-    ],
-    "def": {
-      "ruleStatics": [
-        {
-          "amount": {
-            "counter": "+1/+1",
-            "kind": "countersOnSelf"
-          },
-          "filter": {
-            "kind": "type",
-            "value": "Creature"
-          },
-          "kind": "costReduction"
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "72deedab-7c17-4505-aeca-4bc8596d80a5",
@@ -47182,58 +46896,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "e0de0121-6185-45c5-9d88-a415b07347e0",
-    "name": "Kari Zev's Expertise",
-    "handledLines": [
-      "Gain control of target creature or Vehicle until end of turn. Untap it. It gains haste until end of turn."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Gain control of target creature or Vehicle until end of turn. Untap it. It gains haste until end of turn. You may cast a spell with mana value 2 or less from your hand without paying its mana cost.",
-        "effects": [
-          {
-            "duration": "untilEndOfTurn",
-            "op": "gainControlTarget",
-            "target": 0
-          },
-          {
-            "op": "untapTarget",
-            "target": 0
-          },
-          {
-            "keyword": "haste",
-            "op": "grantKeywordUntilEot",
-            "target": 0
-          },
-          {
-            "maxManaValue": 2,
-            "op": "castOneFromHandFreeUpTo"
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "filter": {
-              "kind": "anyOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                },
-                {
-                  "kind": "subtype",
-                  "value": "Vehicle"
-                }
-              ]
-            },
-            "kind": "permanent"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "e0df8e2a-96d2-4e4d-b065-aa2e162abbfe",
     "name": "Liliana, Waker of the Dead",
     "handledLines": [
@@ -47431,76 +47093,6 @@
           "timing": "any"
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "e1905321-180b-41d2-b7ef-0974ab90f188",
-    "name": "Felonious Rage",
-    "handledLines": [
-      "Target creature you control gets +2/+0 and gains haste until end of turn. When that creature dies this turn, create a 2/2 white and blue Detective creature token."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Target creature you control gets +2/+0 and gains haste until end of turn. When that creature dies this turn, create a 2/2 white and blue Detective creature token.",
-        "effects": [
-          {
-            "op": "pumpUntilEot",
-            "power": 2,
-            "target": 0,
-            "toughness": 0
-          },
-          {
-            "keyword": "haste",
-            "op": "grantKeywordUntilEot",
-            "target": 0
-          },
-          {
-            "ability": {
-              "description": "When that creature dies this turn, create a 2/2 white and blue Detective creature token.",
-              "effects": [
-                {
-                  "count": {
-                    "kind": "const",
-                    "n": 1
-                  },
-                  "op": "createToken",
-                  "spec": {
-                    "colors": [
-                      "W",
-                      "U"
-                    ],
-                    "name": "Detective",
-                    "power": 2,
-                    "subtypes": [
-                      "Detective"
-                    ],
-                    "toughness": 2,
-                    "typeLine": "Token Creature — Detective",
-                    "types": [
-                      "Creature"
-                    ]
-                  }
-                }
-              ],
-              "kind": "triggered",
-              "targets": []
-            },
-            "expiry": "cleanup",
-            "op": "registerDelayedTrigger",
-            "sameObject": true,
-            "target": 0,
-            "when": "dies"
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "controller": "you",
-            "kind": "creature"
-          }
-        ]
-      }
     },
     "compose": "append"
   },
@@ -51825,37 +51417,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "f0449cbd-855c-4c20-a1f5-f76a395d8d39",
-    "name": "Reprieve",
-    "handledLines": [
-      "unrecognized rules text: \"Return target spell to its owner's hand.\""
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Return target spell to its owner's hand. Draw a card",
-        "effects": [
-          {
-            "op": "returnSpellToOwnerHand",
-            "target": 0
-          },
-          {
-            "count": {
-              "kind": "const",
-              "n": 1
-            },
-            "op": "draw"
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "spell"
-          }
-        ]
-      }
-    }
-  },
-  {
     "oracleId": "f08f7814-4585-41dd-b82e-ed2ef5e24242",
     "name": "Transcendent Envoy",
     "handledLines": [],
@@ -52114,79 +51675,6 @@
           "timing": "any"
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "f3073e4f-ca7e-4fde-88a4-bd7b6ebfbc8c",
-    "name": "Grizzly Fate",
-    "handledLines": [
-      "Create four 2/2 green Bear creature tokens instead if there are seven or more cards in your graveyard."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Threshold — Create four 2/2 green Bear creature tokens instead if there are seven or more cards in your graveyard.",
-        "effects": [
-          {
-            "condition": {
-              "cmp": ">=",
-              "kind": "cardsInYourGraveyard",
-              "n": 7
-            },
-            "else": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 2
-                },
-                "op": "createToken",
-                "spec": {
-                  "colors": [
-                    "G"
-                  ],
-                  "name": "Bear",
-                  "power": 2,
-                  "subtypes": [
-                    "Bear"
-                  ],
-                  "toughness": 2,
-                  "typeLine": "Token Creature — Bear",
-                  "types": [
-                    "Creature"
-                  ]
-                }
-              }
-            ],
-            "op": "conditionalEffect",
-            "then": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 4
-                },
-                "op": "createToken",
-                "spec": {
-                  "colors": [
-                    "G"
-                  ],
-                  "name": "Bear",
-                  "power": 2,
-                  "subtypes": [
-                    "Bear"
-                  ],
-                  "toughness": 2,
-                  "typeLine": "Token Creature — Bear",
-                  "types": [
-                    "Creature"
-                  ]
-                }
-              }
-            ]
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
     },
     "compose": "append"
   },
@@ -52533,14 +52021,10 @@
     "oracleId": "f4e32fc1-1b8d-441e-8e76-71f19f98e925",
     "name": "Leyline of the Void",
     "handledLines": [
-      "unrecognized rules text: \"If a card would be put into an opponent's graveyard from anywhere, exile it instead.\"",
-      "unrecognized rules text: \"If this card is in your opening hand, you may begin the game with it on the battlefield.\""
+      "unrecognized rules text: \"If a card would be put into an opponent's graveyard from anywhere, exile it instead.\""
     ],
     "def": {
       "ruleStatics": [
-        {
-          "kind": "beginOnBattlefieldFromOpeningHand"
-        },
         {
           "basis": "owner",
           "includeTokens": false,
@@ -52548,7 +52032,8 @@
           "scope": "opponents"
         }
       ]
-    }
+    },
+    "compose": "append"
   },
   {
     "oracleId": "f5677831-6ca9-4c7b-b02d-f44079c3f663",
@@ -52817,65 +52302,6 @@
             },
             "op": "grantAbilityUntilEot",
             "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "creature"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "f73416a8-40e5-4791-948f-147ef2221ee7",
-    "name": "Might of the Masses",
-    "handledLines": [
-      "Target creature gets +1/+1 until end of turn for each creature you control."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Target creature gets +1/+1 until end of turn for each creature you control.",
-        "effects": [
-          {
-            "op": "pumpUntilEot",
-            "power": {
-              "kind": "countPermanents",
-              "scope": "you",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  }
-                ]
-              }
-            },
-            "target": 0,
-            "toughness": {
-              "kind": "countPermanents",
-              "scope": "you",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  }
-                ]
-              }
-            }
           }
         ],
         "kind": "spell",
@@ -53688,57 +53114,6 @@
           "counter": "+1/+1"
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "fa6e2a47-a8cb-4224-ae3e-f61c90477285",
-    "name": "Tragic Slip",
-    "handledLines": [
-      "That creature gets -13/-13 until end of turn instead if a creature died this turn."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Target creature gets -1/-1 until end of turn. Morbid — That creature gets -13/-13 until end of turn instead if a creature died this turn.",
-        "effects": [
-          {
-            "condition": {
-              "cmp": ">=",
-              "kind": "compareValues",
-              "left": {
-                "kind": "creaturesDiedThisTurn"
-              },
-              "right": {
-                "kind": "const",
-                "n": 1
-              }
-            },
-            "else": [
-              {
-                "op": "pumpUntilEot",
-                "power": -1,
-                "target": 0,
-                "toughness": -1
-              }
-            ],
-            "op": "conditionalEffect",
-            "then": [
-              {
-                "op": "pumpUntilEot",
-                "power": -13,
-                "target": 0,
-                "toughness": -13
-              }
-            ]
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "creature"
-          }
-        ]
-      }
     },
     "compose": "append"
   },
@@ -56961,29 +56336,6 @@
             "player": "each",
             "when": "beginningOfCombat"
           }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-animar-soul-of-elements",
-    "name": "Animar, Soul of Elements",
-    "handledLines": [
-      "Creature spells you cast cost {1} less to cast for each +1/+1 counter on ~."
-    ],
-    "def": {
-      "ruleStatics": [
-        {
-          "amount": {
-            "counter": "+1/+1",
-            "kind": "countersOnSelf"
-          },
-          "filter": {
-            "kind": "type",
-            "value": "Creature"
-          },
-          "kind": "costReduction"
         }
       ]
     },
@@ -68140,146 +67492,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-eastfarthing-farmer",
-    "name": "Eastfarthing Farmer",
-    "handledLines": [
-      "When this creature enters, create a Food token. When you do, target creature you control gets +1/+1 until end of turn for each Food you control."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature enters, create a Food token. When you do, target creature you control gets +1/+1 until end of turn for each Food you control.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "createToken",
-              "spec": {
-                "activatedAbilities": [
-                  {
-                    "ability": {
-                      "description": "{2}, {T}, Sacrifice this token: You gain 3 life.",
-                      "effects": [
-                        {
-                          "amount": {
-                            "kind": "const",
-                            "n": 3
-                          },
-                          "op": "gainLife"
-                        }
-                      ],
-                      "kind": "activated",
-                      "targets": []
-                    },
-                    "costs": [
-                      {
-                        "cost": {
-                          "colored": {
-                            "B": 0,
-                            "G": 0,
-                            "R": 0,
-                            "U": 0,
-                            "W": 0
-                          },
-                          "colorless": 0,
-                          "generic": 2
-                        },
-                        "kind": "mana"
-                      },
-                      {
-                        "kind": "tap"
-                      },
-                      {
-                        "kind": "sacrificeSelf"
-                      }
-                    ],
-                    "timing": "any"
-                  }
-                ],
-                "colors": [],
-                "name": "Food",
-                "power": null,
-                "subtypes": [
-                  "Food"
-                ],
-                "toughness": null,
-                "typeLine": "Artifact — Food",
-                "types": [
-                  "Artifact"
-                ]
-              }
-            },
-            {
-              "op": "reflexiveOnCreatedToken",
-              "then": {
-                "description": "When you do, target creature you control gets +1/+1 until end of turn for each Food you control.",
-                "effects": [
-                  {
-                    "op": "pumpUntilEot",
-                    "power": {
-                      "kind": "countPermanents",
-                      "scope": "you",
-                      "selector": {
-                        "kind": "allOf",
-                        "of": [
-                          {
-                            "kind": "controller",
-                            "who": "you"
-                          },
-                          {
-                            "kind": "subtype",
-                            "value": "Food"
-                          }
-                        ]
-                      }
-                    },
-                    "target": 0,
-                    "toughness": {
-                      "kind": "countPermanents",
-                      "scope": "you",
-                      "selector": {
-                        "kind": "allOf",
-                        "of": [
-                          {
-                            "kind": "controller",
-                            "who": "you"
-                          },
-                          {
-                            "kind": "subtype",
-                            "value": "Food"
-                          }
-                        ]
-                      }
-                    }
-                  }
-                ],
-                "kind": "triggered",
-                "targets": [
-                  {
-                    "controller": "you",
-                    "kind": "creature"
-                  }
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-eiganjo-dynastorian-replenish",
     "name": "Eiganjo Dynastorian // Replenish",
     "handledLines": [
@@ -70729,76 +69941,6 @@
           },
           {
             "controller": "opponent",
-            "kind": "creature"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-felonious-rage",
-    "name": "Felonious Rage",
-    "handledLines": [
-      "Target creature you control gets +2/+0 and gains haste until end of turn. When that creature dies this turn, create a 2/2 white and blue Detective creature token."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Target creature you control gets +2/+0 and gains haste until end of turn. When that creature dies this turn, create a 2/2 white and blue Detective creature token.",
-        "effects": [
-          {
-            "op": "pumpUntilEot",
-            "power": 2,
-            "target": 0,
-            "toughness": 0
-          },
-          {
-            "keyword": "haste",
-            "op": "grantKeywordUntilEot",
-            "target": 0
-          },
-          {
-            "ability": {
-              "description": "When that creature dies this turn, create a 2/2 white and blue Detective creature token.",
-              "effects": [
-                {
-                  "count": {
-                    "kind": "const",
-                    "n": 1
-                  },
-                  "op": "createToken",
-                  "spec": {
-                    "colors": [
-                      "W",
-                      "U"
-                    ],
-                    "name": "Detective",
-                    "power": 2,
-                    "subtypes": [
-                      "Detective"
-                    ],
-                    "toughness": 2,
-                    "typeLine": "Token Creature — Detective",
-                    "types": [
-                      "Creature"
-                    ]
-                  }
-                }
-              ],
-              "kind": "triggered",
-              "targets": []
-            },
-            "expiry": "cleanup",
-            "op": "registerDelayedTrigger",
-            "sameObject": true,
-            "target": 0,
-            "when": "dies"
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "controller": "you",
             "kind": "creature"
           }
         ]
@@ -74978,79 +74120,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-grizzly-fate",
-    "name": "Grizzly Fate",
-    "handledLines": [
-      "Create four 2/2 green Bear creature tokens instead if there are seven or more cards in your graveyard."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Threshold — Create four 2/2 green Bear creature tokens instead if there are seven or more cards in your graveyard.",
-        "effects": [
-          {
-            "condition": {
-              "cmp": ">=",
-              "kind": "cardsInYourGraveyard",
-              "n": 7
-            },
-            "else": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 2
-                },
-                "op": "createToken",
-                "spec": {
-                  "colors": [
-                    "G"
-                  ],
-                  "name": "Bear",
-                  "power": 2,
-                  "subtypes": [
-                    "Bear"
-                  ],
-                  "toughness": 2,
-                  "typeLine": "Token Creature — Bear",
-                  "types": [
-                    "Creature"
-                  ]
-                }
-              }
-            ],
-            "op": "conditionalEffect",
-            "then": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 4
-                },
-                "op": "createToken",
-                "spec": {
-                  "colors": [
-                    "G"
-                  ],
-                  "name": "Bear",
-                  "power": 2,
-                  "subtypes": [
-                    "Bear"
-                  ],
-                  "toughness": 2,
-                  "typeLine": "Token Creature — Bear",
-                  "types": [
-                    "Creature"
-                  ]
-                }
-              }
-            ]
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-grumgully-the-generous",
     "name": "Grumgully, the Generous",
     "handledLines": [
@@ -76052,38 +75121,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "oracle-herald-of-war",
-    "name": "Herald of War",
-    "handledLines": [
-      "Angel spells and Human spells you cast cost {1} less to cast for each +1/+1 counter on this creature."
-    ],
-    "def": {
-      "ruleStatics": [
-        {
-          "amount": {
-            "counter": "+1/+1",
-            "kind": "countersOnSelf"
-          },
-          "filter": {
-            "kind": "anyOf",
-            "of": [
-              {
-                "kind": "subtype",
-                "value": "Angel"
-              },
-              {
-                "kind": "subtype",
-                "value": "Human"
-              }
-            ]
-          },
-          "kind": "costReduction"
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-hero-s-blade",
@@ -79980,58 +79017,6 @@
     }
   },
   {
-    "oracleId": "oracle-kari-zev-s-expertise",
-    "name": "Kari Zev's Expertise",
-    "handledLines": [
-      "Gain control of target creature or Vehicle until end of turn. Untap it. It gains haste until end of turn."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Gain control of target creature or Vehicle until end of turn. Untap it. It gains haste until end of turn. You may cast a spell with mana value 2 or less from your hand without paying its mana cost.",
-        "effects": [
-          {
-            "duration": "untilEndOfTurn",
-            "op": "gainControlTarget",
-            "target": 0
-          },
-          {
-            "op": "untapTarget",
-            "target": 0
-          },
-          {
-            "keyword": "haste",
-            "op": "grantKeywordUntilEot",
-            "target": 0
-          },
-          {
-            "maxManaValue": 2,
-            "op": "castOneFromHandFreeUpTo"
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "filter": {
-              "kind": "anyOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                },
-                {
-                  "kind": "subtype",
-                  "value": "Vehicle"
-                }
-              ]
-            },
-            "kind": "permanent"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-kataki-war-s-wage",
     "name": "Kataki, War's Wage",
     "handledLines": [
@@ -81345,14 +80330,10 @@
     "oracleId": "oracle-leyline-of-the-void",
     "name": "Leyline of the Void",
     "handledLines": [
-      "unrecognized rules text: \"If a card would be put into an opponent's graveyard from anywhere, exile it instead.\"",
-      "unrecognized rules text: \"If this card is in your opening hand, you may begin the game with it on the battlefield.\""
+      "unrecognized rules text: \"If a card would be put into an opponent's graveyard from anywhere, exile it instead.\""
     ],
     "def": {
       "ruleStatics": [
-        {
-          "kind": "beginOnBattlefieldFromOpeningHand"
-        },
         {
           "basis": "owner",
           "includeTokens": false,
@@ -81360,7 +80341,8 @@
           "scope": "opponents"
         }
       ]
-    }
+    },
+    "compose": "append"
   },
   {
     "oracleId": "oracle-library-of-leng",
@@ -83855,65 +82837,6 @@
     }
   },
   {
-    "oracleId": "oracle-might-of-the-masses",
-    "name": "Might of the Masses",
-    "handledLines": [
-      "Target creature gets +1/+1 until end of turn for each creature you control."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Target creature gets +1/+1 until end of turn for each creature you control.",
-        "effects": [
-          {
-            "op": "pumpUntilEot",
-            "power": {
-              "kind": "countPermanents",
-              "scope": "you",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  }
-                ]
-              }
-            },
-            "target": 0,
-            "toughness": {
-              "kind": "countPermanents",
-              "scope": "you",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  }
-                ]
-              }
-            }
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "creature"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-might-of-the-meek",
     "name": "Might of the Meek",
     "handledLines": [
@@ -84301,38 +83224,6 @@
           }
         ]
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-mindsplice-apparatus",
-    "name": "Mindsplice Apparatus",
-    "handledLines": [
-      "Instant and sorcery spells you cast cost {1} less to cast for each oil counter on this artifact."
-    ],
-    "def": {
-      "ruleStatics": [
-        {
-          "amount": {
-            "counter": "oil",
-            "kind": "countersOnSelf"
-          },
-          "filter": {
-            "kind": "anyOf",
-            "of": [
-              {
-                "kind": "type",
-                "value": "Instant"
-              },
-              {
-                "kind": "type",
-                "value": "Sorcery"
-              }
-            ]
-          },
-          "kind": "costReduction"
-        }
-      ]
     },
     "compose": "append"
   },
@@ -90029,65 +88920,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-primal-bellow",
-    "name": "Primal Bellow",
-    "handledLines": [
-      "Target creature gets +1/+1 until end of turn for each Forest you control."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Target creature gets +1/+1 until end of turn for each Forest you control.",
-        "effects": [
-          {
-            "op": "pumpUntilEot",
-            "power": {
-              "kind": "countPermanents",
-              "scope": "you",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "subtype",
-                    "value": "Forest"
-                  }
-                ]
-              }
-            },
-            "target": 0,
-            "toughness": {
-              "kind": "countPermanents",
-              "scope": "you",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "subtype",
-                    "value": "Forest"
-                  }
-                ]
-              }
-            }
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "creature"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-prismari-pianist",
     "name": "Prismari Pianist",
     "handledLines": [
@@ -92011,37 +90843,6 @@
       ]
     },
     "compose": "append"
-  },
-  {
-    "oracleId": "oracle-reprieve",
-    "name": "Reprieve",
-    "handledLines": [
-      "unrecognized rules text: \"Return target spell to its owner's hand.\""
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Return target spell to its owner's hand. Draw a card",
-        "effects": [
-          {
-            "op": "returnSpellToOwnerHand",
-            "target": 0
-          },
-          {
-            "count": {
-              "kind": "const",
-              "n": 1
-            },
-            "op": "draw"
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "spell"
-          }
-        ]
-      }
-    }
   },
   {
     "oracleId": "oracle-rest-in-peace",
@@ -103286,57 +102087,6 @@
         "targets": []
       }
     }
-  },
-  {
-    "oracleId": "oracle-tragic-slip",
-    "name": "Tragic Slip",
-    "handledLines": [
-      "That creature gets -13/-13 until end of turn instead if a creature died this turn."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Target creature gets -1/-1 until end of turn. Morbid — That creature gets -13/-13 until end of turn instead if a creature died this turn.",
-        "effects": [
-          {
-            "condition": {
-              "cmp": ">=",
-              "kind": "compareValues",
-              "left": {
-                "kind": "creaturesDiedThisTurn"
-              },
-              "right": {
-                "kind": "const",
-                "n": 1
-              }
-            },
-            "else": [
-              {
-                "op": "pumpUntilEot",
-                "power": -1,
-                "target": 0,
-                "toughness": -1
-              }
-            ],
-            "op": "conditionalEffect",
-            "then": [
-              {
-                "op": "pumpUntilEot",
-                "power": -13,
-                "target": 0,
-                "toughness": -13
-              }
-            ]
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "creature"
-          }
-        ]
-      }
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-training-compound",

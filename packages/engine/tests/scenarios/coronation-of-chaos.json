@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "card": "Coronation of Chaos",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "coronation-of-chaos-goads-both",
+      "title": "Coronation of Chaos: up to three creatures are goaded",
+      "clauses": [1],
+      "instructions": ["Cast Coronation of Chaos on P2's two creatures, then let P2 attack."],
+      "expectedOutcome": "Both must attack a player other than P1 on P2's turn.",
+      "continue": {
+        "throughNextTurn": true,
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Coronation of Chaos"],
+          "battlefield": ["Mountain", "Mountain", "Mountain"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Coronation of Chaos/"
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Bear"
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Ogre"
+        },
+        {
+          "player": "P2",
+          "choose": "Declare attackers",
+          "targets": ["P3", "P3"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P3",
+            "equals": 35
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}

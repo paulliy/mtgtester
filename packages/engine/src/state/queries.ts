@@ -2407,6 +2407,12 @@ export function castingSpellsBlockedFor(
 ): boolean {
   if (ctx.state.spellsProhibitedTurn === ctx.state.turnNumber) return true;
   if (ctx.state.spellsProhibitedPlayers?.[playerId] === ctx.state.turnNumber) return true;
+  if (
+    definition !== undefined &&
+    !definition.types.includes('Creature') &&
+    ctx.state.noncreatureSpellsProhibitedPlayers?.[playerId] === ctx.state.turnNumber
+  )
+    return true;
   // A legendary sorcery can be cast only while its caster controls a legendary creature or
   // planeswalker (CR 205.4d), however it is cast.
   if (

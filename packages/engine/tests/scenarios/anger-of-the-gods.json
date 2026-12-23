@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "card": "Anger of the Gods",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Titan",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{4}{G}",
+      "power": "5",
+      "toughness": "5"
+    },
+    {
+      "name": "Scenario Doom",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "anger-of-the-gods-later-death",
+      "title": "Anger of the Gods: a damaged creature dies later in the turn",
+      "clauses": [1],
+      "instructions": ["Cast Anger of the Gods, then Scenario Doom on P2's Scenario Titan."],
+      "expectedOutcome": "Scenario Bear is exiled at once. Scenario Titan survives the damage, and is exiled when it would die later this turn.",
+      "seats": {
+        "P1": {
+          "hand": ["Anger of the Gods", "Scenario Doom"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear", "Scenario Titan"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Anger of the Gods/"
+        },
+        {
+          "player": "P1",
+          "choose": "Pass priority"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Doom/",
+          "targets": ["Scenario Titan"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "exile",
+            "has": ["Scenario Bear", "Scenario Titan"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "lacks": ["Scenario Bear", "Scenario Titan"]
+          }
+        }
+      ]
+    }
+  ]
+}

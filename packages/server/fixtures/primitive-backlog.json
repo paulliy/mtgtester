@@ -11,6 +11,7 @@
   "clearedFeatures": [
     "Ability and spell copying with source filters",
     "Blocker restriction by creature selector",
+    "Count of distinct names/powers",
     "Devour",
     "Global alternative cost for spells",
     "Grant retrace and umbra armor",
@@ -299,34 +300,6 @@
     },
     {
       "rank": 8,
-      "feature": "Grant landwalk, horsemanship and afflict keywords",
-      "description": "Add landwalk (forestwalk, mountainwalk), horsemanship and afflict to IMPLEMENTED_KEYWORDS so addKeyword/static grants work.",
-      "cards": 2,
-      "weightedCards": 2,
-      "weightedDecks": 75435,
-      "slotShare": 0.00008973,
-      "xmageKnown": 2,
-      "members": [
-        {
-          "name": "Cyberman Patrol",
-          "rank": 2745,
-          "decks": 60430,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "Afflict is not in IMPLEMENTED_KEYWORDS and cannot be granted to artifact creatures through addKeyword."
-        },
-        {
-          "name": "Sun Quan, Lord of Wu",
-          "rank": 8798,
-          "decks": 15005,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "Horsemanship is not a KeywordAbility and cannot be granted through the keyword layer."
-        }
-      ]
-    },
-    {
-      "rank": 9,
       "feature": "Exile-and-return with delayed riders",
       "description": "Add exile with a delayed return including optional immediate return, attached Auras and returning all cards exiled by the source.",
       "cards": 3,
@@ -362,7 +335,7 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 9,
       "feature": "Conditions on the triggering object or event player",
       "description": "Add conditions on the trigger object/event player: power equals toughness, 'other than the entering permanent', event player's own turn, defending player poisoned, cast from hand.",
       "cards": 2,
@@ -391,7 +364,7 @@
       ]
     },
     {
-      "rank": 11,
+      "rank": 10,
       "feature": "Turn-history conditions",
       "description": "Add conditions for this-turn history: attacked, descended, any player (incl. you) lost N life, nonland permanent left battlefield / spell warped, Pirates dealt combat damage, creatures died under your control.",
       "cards": 4,
@@ -435,51 +408,7 @@
       ]
     },
     {
-      "rank": 12,
-      "feature": "Random selection of permanent, player or card",
-      "description": "Add random-choice ops: random one of chosen permanents, random player per permanent with control change, random card from hand to reveal/cast.",
-      "cards": 4,
-      "weightedCards": 4,
-      "weightedDecks": 61928,
-      "slotShare": 0.00007366,
-      "xmageKnown": 0,
-      "members": [
-        {
-          "name": "Chaos Defiler",
-          "rank": 6240,
-          "decks": 24440,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "'For each opponent, choose a nonland permanent that player controls, then destroy one of them chosen at random' has no schema form."
-        },
-        {
-          "name": "Scrambleverse",
-          "rank": 9392,
-          "decks": 13529,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "Each nonland permanent is given to a player chosen at random, and no schema effect makes a per-permanent random choice of player followed by control change and untap."
-        },
-        {
-          "name": "Last One Standing",
-          "rank": 9989,
-          "decks": 12253,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema cannot choose one creature at random and destroy every other creature, because destroyEach has no way to exclude the chosen one."
-        },
-        {
-          "name": "Wild Evocation",
-          "rank": 10242,
-          "decks": 11706,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema cannot reveal a card at random from each player's hand and then cast it without paying its mana cost, or put a land onto the battlefield, as an upkeep trigger for each player."
-        }
-      ]
-    },
-    {
-      "rank": 13,
+      "rank": 11,
       "feature": "Reveal/exile/mill-until loops with leftovers handling",
       "description": "Add a repeat-until-predicate reveal/exile/mill op (until creature/land/instant card or N cards) with rest to bottom/graveyard and optional cast or hand.",
       "cards": 4,
@@ -524,7 +453,27 @@
       ]
     },
     {
-      "rank": 14,
+      "rank": 12,
+      "feature": "Grant landwalk, horsemanship and afflict keywords",
+      "description": "Add landwalk (forestwalk, mountainwalk), horsemanship and afflict to IMPLEMENTED_KEYWORDS so addKeyword/static grants work.",
+      "cards": 1,
+      "weightedCards": 1,
+      "weightedDecks": 60430,
+      "slotShare": 0.00007188,
+      "xmageKnown": 1,
+      "members": [
+        {
+          "name": "Cyberman Patrol",
+          "rank": 2745,
+          "decks": 60430,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "Afflict is not in IMPLEMENTED_KEYWORDS and cannot be granted to artifact creatures through addKeyword."
+        }
+      ]
+    },
+    {
+      "rank": 13,
       "feature": "Mana spend restrictions by spell/cost predicate",
       "description": "Extend ManaRestriction with predicates: costs containing X, colored spells without X, nonartifact spells only (abilities/artifact spells allowed).",
       "cards": 4,
@@ -569,35 +518,7 @@
       ]
     },
     {
-      "rank": 15,
-      "feature": "Announced X where a fixed number is required",
-      "description": "Allow announced X (or a Value) for look-at-top counts, target counts and repeat counts (populate X times).",
-      "cards": 2,
-      "weightedCards": 2,
-      "weightedDecks": 55049,
-      "slotShare": 0.00006548,
-      "xmageKnown": 0,
-      "members": [
-        {
-          "name": "Stargaze",
-          "rank": 3931,
-          "decks": 41640,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "lookAtTopN takes a fixed numeric count, so \"look at twice X cards\" and \"put X cards into your hand\" cannot be stated with X."
-        },
-        {
-          "name": "Full Flowering",
-          "rank": 9454,
-          "decks": 13409,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The populate op has no repeat count, so 'populate X times' with X from the spell cannot be expressed."
-        }
-      ]
-    },
-    {
-      "rank": 16,
+      "rank": 14,
       "feature": "Damage prevention variants",
       "description": "Add permanent prevent combat damage dealt by self and colored-source damage shields.",
       "cards": 1,
@@ -617,7 +538,7 @@
       ]
     },
     {
-      "rank": 17,
+      "rank": 15,
       "feature": "Shares-a-creature-type selector",
       "description": "Add a selector for cards sharing a creature type with the source or dying creature.",
       "cards": 2,
@@ -645,7 +566,7 @@
       ]
     },
     {
-      "rank": 18,
+      "rank": 16,
       "feature": "Enter-with-counters rider on blink, reanimation and copy",
       "description": "Let blink/graveyardToBattlefield/copy-as-enters ops place (variable) +1/+1 counters on the returned object.",
       "cards": 2,
@@ -673,7 +594,43 @@
       ]
     },
     {
-      "rank": 19,
+      "rank": 17,
+      "feature": "Random selection of permanent, player or card",
+      "description": "Add random-choice ops: random one of chosen permanents, random player per permanent with control change, random card from hand to reveal/cast.",
+      "cards": 3,
+      "weightedCards": 3,
+      "weightedDecks": 49675,
+      "slotShare": 0.00005909,
+      "xmageKnown": 0,
+      "members": [
+        {
+          "name": "Chaos Defiler",
+          "rank": 6240,
+          "decks": 24440,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "'For each opponent, choose a nonland permanent that player controls, then destroy one of them chosen at random' has no schema form."
+        },
+        {
+          "name": "Scrambleverse",
+          "rank": 9392,
+          "decks": 13529,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "Each nonland permanent is given to a player chosen at random, and no schema effect makes a per-permanent random choice of player followed by control change and untap."
+        },
+        {
+          "name": "Wild Evocation",
+          "rank": 10242,
+          "decks": 11706,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The schema cannot reveal a card at random from each player's hand and then cast it without paying its mana cost, or put a land onto the battlefield, as an upkeep trigger for each player."
+        }
+      ]
+    },
+    {
+      "rank": 18,
       "feature": "Variable-count target slots and chosen-count value",
       "description": "Support 'any number of target' slots, distributing counters among them, and a Value counting the cards/targets chosen.",
       "cards": 3,
@@ -709,7 +666,7 @@
       ]
     },
     {
-      "rank": 20,
+      "rank": 19,
       "feature": "Counterspell riders",
       "description": "Add counter variants: counter then put on battlefield under your control, counter unless pay X with tap-lands penalty, lose life per creature for countered object's controller.",
       "cards": 3,
@@ -745,7 +702,7 @@
       ]
     },
     {
-      "rank": 21,
+      "rank": 20,
       "feature": "Conditional spell cost modification",
       "description": "Extend costReduction/tax with conditions: spell cast from graveyard, target is tapped, spells targeting this creature, spells the drawing player casts.",
       "cards": 3,
@@ -778,6 +735,26 @@
           "xmageBucket": "xmage-custom-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
           "reason": "No schema rule makes spells the drawing player casts this turn cost {2} more: costReduction only lowers costs, and opponentNonHandSpellCostIncrease covers only opponents' non-hand spells."
+        }
+      ]
+    },
+    {
+      "rank": 21,
+      "feature": "Announced X where a fixed number is required",
+      "description": "Allow announced X (or a Value) for look-at-top counts, target counts and repeat counts (populate X times).",
+      "cards": 1,
+      "weightedCards": 1,
+      "weightedDecks": 41640,
+      "slotShare": 0.00004953,
+      "xmageKnown": 0,
+      "members": [
+        {
+          "name": "Stargaze",
+          "rank": 3931,
+          "decks": 41640,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "lookAtTopN takes a fixed numeric count, so \"look at twice X cards\" and \"put X cards into your hand\" cannot be stated with X."
         }
       ]
     },
@@ -939,34 +916,6 @@
     },
     {
       "rank": 29,
-      "feature": "Damage-would-kill replacement: exile instead",
-      "description": "Add a this-turn replacement exiling creatures damaged by the effect that would die.",
-      "cards": 2,
-      "weightedCards": 2,
-      "weightedDecks": 31167,
-      "slotShare": 0.00003707,
-      "xmageKnown": 2,
-      "members": [
-        {
-          "name": "Anger of the Gods",
-          "rank": 6796,
-          "decks": 21908,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "damageEach deals the damage but has no way to make creatures damaged this way be exiled instead of dying this turn."
-        },
-        {
-          "name": "Fiery Annihilation",
-          "rank": 11671,
-          "decks": 9259,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema cannot select an Equipment attached to the chosen target creature (the attachedToSource selector is relative to the source, not another target), and it has no 'if that creature would die this turn, exile it instead' replacement."
-        }
-      ]
-    },
-    {
-      "rank": 30,
       "feature": "Modern keyword actions (venture, ring tempts, suspect, crime)",
       "description": "Add venture, the Ring tempts you, suspect state and commit-a-crime trigger.",
       "cards": 3,
@@ -1002,7 +951,7 @@
       ]
     },
     {
-      "rank": 31,
+      "rank": 30,
       "feature": "Count of objects affected by the previous effect",
       "description": "Add a Value for 'for each creature destroyed/sacrificed this way' counting results of the preceding effect.",
       "cards": 1,
@@ -1022,7 +971,7 @@
       ]
     },
     {
-      "rank": 32,
+      "rank": 31,
       "feature": "Mana production variants",
       "description": "Add single-shared-color X mana and optional addMana.",
       "cards": 1,
@@ -1042,7 +991,7 @@
       ]
     },
     {
-      "rank": 33,
+      "rank": 32,
       "feature": "Put onto battlefield tapped and attacking or attached",
       "description": "Add ops to put a card onto the battlefield tapped and attacking, or attached to a chosen creature.",
       "cards": 1,
@@ -1062,7 +1011,7 @@
       ]
     },
     {
-      "rank": 34,
+      "rank": 33,
       "feature": "Static permission to cast spells with flash",
       "description": "Add static rule letting players cast (matching) spells as though they had flash, optionally only during a given step.",
       "cards": 1,
@@ -1082,7 +1031,7 @@
       ]
     },
     {
-      "rank": 35,
+      "rank": 34,
       "feature": "Select-by-target-player scope",
       "description": "Let selectors/ops scope to a targeted player's permanents (tap all, destroy all, return each commander).",
       "cards": 1,
@@ -1102,7 +1051,7 @@
       ]
     },
     {
-      "rank": 36,
+      "rank": 35,
       "feature": "Counters read from events and other permanents",
       "description": "Add Values for number/kind of counters placed in the triggering event and counters on another permanent (token P/T).",
       "cards": 2,
@@ -1130,27 +1079,7 @@
       ]
     },
     {
-      "rank": 37,
-      "feature": "Count of distinct names/powers",
-      "description": "Add Values counting differently named lands and different powers among creatures.",
-      "cards": 1,
-      "weightedCards": 1,
-      "weightedDecks": 11527,
-      "slotShare": 0.00001371,
-      "xmageKnown": 1,
-      "members": [
-        {
-          "name": "Survey Mechan",
-          "rank": 10348,
-          "decks": 11527,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No value counts differently named lands, so the {X} activation cost reduction cannot be stated."
-        }
-      ]
-    },
-    {
-      "rank": 38,
+      "rank": 36,
       "feature": "Unless-you-do non-mana payments",
       "description": "Support 'unless you return a land / tap two creatures' as a choice with sacrifice-or-draw fallback.",
       "cards": 1,
@@ -1170,7 +1099,27 @@
       ]
     },
     {
-      "rank": 39,
+      "rank": 37,
+      "feature": "Damage-would-kill replacement: exile instead",
+      "description": "Add a this-turn replacement exiling creatures damaged by the effect that would die.",
+      "cards": 1,
+      "weightedCards": 1,
+      "weightedDecks": 9259,
+      "slotShare": 0.00001101,
+      "xmageKnown": 1,
+      "members": [
+        {
+          "name": "Fiery Annihilation",
+          "rank": 11671,
+          "decks": 9259,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The schema cannot select an Equipment attached to the chosen target creature (the attachedToSource selector is relative to the source, not another target), and it has no 'if that creature would die this turn, exile it instead' replacement."
+        }
+      ]
+    },
+    {
+      "rank": 38,
       "feature": "Ability cost forms",
       "description": "Add AbilityCost forms: exert this permanent, return a land you control to hand, exile a creature card from graveyard.",
       "cards": 1,
@@ -1241,14 +1190,6 @@
       "reason": "No effect rolls a die, and no effect makes the player to your right gain control of this artifact."
     },
     {
-      "name": "Rat Colony",
-      "rank": 4570,
-      "decks": 35080,
-      "xmageBucket": "xmage-known-classes",
-      "trial": "docs/reviews/card-compiler-trial-01",
-      "reason": "The line is a deck-construction permission (any number of copies named Rat Colony in one deck), and the IR has no field for deck-building rules; the schema cannot state it."
-    },
-    {
       "name": "Deadly Brew",
       "rank": 4618,
       "decks": 34664,
@@ -1295,14 +1236,6 @@
       "xmageBucket": "xmage-custom-classes",
       "trial": "docs/reviews/card-compiler-trial-02",
       "reason": "The schema can put searched cards on top of the library but cannot shuffle the library before placing them, so it cannot say shuffle then put the found cards on top in any order."
-    },
-    {
-      "name": "Bill the Pony",
-      "rank": 9001,
-      "decks": 14458,
-      "xmageBucket": "xmage-known-classes",
-      "trial": "docs/reviews/card-compiler-trial-02",
-      "reason": "No effect makes a creature assign combat damage equal to its toughness rather than its power."
     },
     {
       "name": "Dream Cache",
@@ -1412,6 +1345,10 @@
       "by": "modeled"
     },
     {
+      "name": "Anger of the Gods",
+      "by": "modeled"
+    },
+    {
       "name": "Anticognition",
       "by": "modeled"
     },
@@ -1429,6 +1366,10 @@
     },
     {
       "name": "Bilbo, Fellow Conspirator",
+      "by": "modeled"
+    },
+    {
+      "name": "Bill the Pony",
       "by": "modeled"
     },
     {
@@ -1548,6 +1489,10 @@
       "by": "modeled"
     },
     {
+      "name": "Full Flowering",
+      "by": "modeled"
+    },
+    {
       "name": "Game Over",
       "by": "modeled"
     },
@@ -1609,6 +1554,10 @@
     },
     {
       "name": "Lab Rats",
+      "by": "modeled"
+    },
+    {
+      "name": "Last One Standing",
       "by": "modeled"
     },
     {
@@ -1700,6 +1649,10 @@
       "by": "modeled"
     },
     {
+      "name": "Rat Colony",
+      "by": "modeled"
+    },
+    {
       "name": "Ride the Shoopuf",
       "by": "modeled"
     },
@@ -1740,11 +1693,19 @@
       "by": "modeled"
     },
     {
+      "name": "Sun Quan, Lord of Wu",
+      "by": "modeled"
+    },
+    {
       "name": "Super Intelligence",
       "by": "modeled"
     },
     {
       "name": "Surrounded by Orcs",
+      "by": "modeled"
+    },
+    {
+      "name": "Survey Mechan",
       "by": "modeled"
     },
     {

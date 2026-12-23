@@ -238,8 +238,10 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
       return new Set<number | string>(
         value.by === 'power'
           ? group.map((perm) => effectivePT(ctx, perm).power)
-          : // A face-down permanent has no name (CR 708.2a), and so none in common (CR 201.2b).
-            group.filter((perm) => !perm.faceDown).map((perm) => perm.name),
+          : value.by === 'manaValue'
+            ? group.map((perm) => permanentManaValue(ctx, perm))
+            : // A face-down permanent has no name (CR 708.2a), and so none in common (CR 201.2b).
+              group.filter((perm) => !perm.faceDown).map((perm) => perm.name),
       ).size;
     }
     case 'countersAmong': {
