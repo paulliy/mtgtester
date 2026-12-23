@@ -231,6 +231,25 @@ describe('Kalain, Reclusive Painter', () => {
     expect(creature?.counters['+1/+1'] ?? 0).toBe(0);
   });
 
+  it('kalain-copy-cast-with-treasure: a creature that enters as a copy still counts its Treasure mana', () => {
+    const ctx = pod('kalain-copy');
+    spawn(ctx, 'P1', card);
+    spawn(ctx, 'P1', bear());
+    const incoming = conjure(ctx, 'P1', pinned("Dack's Duplicate"), 'hand');
+    incoming.treasureManaSpentToCast = 2;
+    pump(
+      moveObject(ctx, incoming, { zone: 'battlefield', controllerId: 'P1' }),
+      (decision) => ({
+        index: decision.options.findIndex((option) => option.description.includes(bear().name)),
+        targets: new Map(),
+      }),
+      { strict: true },
+    );
+    const copy = ctx.state.battlefield.find((permanent) => permanent.cardId === incoming.cardId);
+    expect(copy?.name).toBe(bear().name);
+    expect(copy?.counters['+1/+1']).toBe(2);
+  });
+
   it('kalain-opponent-creature-ignored: an opponent creature does not get Treasure counters', () => {
     const ctx = pod('kalain-opponent');
     spawn(ctx, 'P1', card);

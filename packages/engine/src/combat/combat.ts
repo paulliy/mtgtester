@@ -661,19 +661,38 @@ function requiredAttackTargets(
   return maximum === 0 ? [] : free.filter((t) => requirementsObeyed(requirements, t) >= maximum);
 }
 
-function* payAttackTax(
+/** The total cost of a whole declaration, every defender's taxes together (CR 508.1h). */
+function totalAttackCost(
+  ctx: GameContext,
+  groups: ReturnType<typeof groupByDefender>,
+): { mana: ParsedManaCost; life: number } {
+  const mana = emptyCost();
+  let life = 0;
+  for (const { defenderId, atPlaneswalker, creatures } of groups) {
+    const cost = attackCost(ctx, defenderId, atPlaneswalker, creatures);
+    mana.generic += cost.generic;
+    mana.phyrexian = [...(mana.phyrexian ?? []), ...(cost.phyrexian ?? [])];
+    life += attackLifeTax(ctx, defenderId) * creatures.length;
+  }
+  return { mana, life };
+}
+
+/**
+ * Pay the declaration's total cost in one payment (CR 508.1j). Paying defender by defender could
+ * spend a land on a Phyrexian pip that life would cover, and leave the next defender's generic
+ * cost unpayable.
+ */
+function* payAttackCosts(
   ctx: GameContext,
   attackingPlayerId: PlayerId,
-  defendingPlayerId: PlayerId,
-  atPlaneswalker: boolean,
-  creatures: readonly EnginePermanent[],
+  groups: ReturnType<typeof groupByDefender>,
 ): GameGen<void> {
-  const cost = attackCost(ctx, defendingPlayerId, atPlaneswalker, creatures);
-  const life = attackLifeTax(ctx, defendingPlayerId) * creatures.length;
+  const { mana, life } = totalAttackCost(ctx, groups);
+  const player = playerById(ctx, attackingPlayerId);
   // The life is paid first, so Phyrexian pips can only spend what is left (CR 601.2h).
-  if (life > 0) payLife(ctx, playerById(ctx, attackingPlayerId), life);
-  if (totalPips(cost) === 0) return;
-  yield* payManaCost(ctx, playerById(ctx, attackingPlayerId), cost, { kind: 'other' });
+  if (life > 0) payLife(ctx, player, life);
+  if (totalPips(mana) === 0) return;
+  yield* payManaCost(ctx, player, mana, { kind: 'other' });
 }
 
 /** Evasion check: may `blocker` block `attacker`? (flying/reach, protection — CR 509.1b.) */
@@ -1093,14 +1112,7 @@ function validateAttackDeclarationIn(
   }
   if (!costs) return [];
   const groups = groupByDefender(eligible, assignment);
-  const totalCost = emptyCost();
-  let totalLife = 0;
-  for (const { defenderId, atPlaneswalker, creatures } of groups) {
-    const cost = attackCost(ctx, defenderId, atPlaneswalker, creatures);
-    totalCost.generic += cost.generic;
-    totalCost.phyrexian = [...(totalCost.phyrexian ?? []), ...(cost.phyrexian ?? [])];
-    totalLife += attackLifeTax(ctx, defenderId) * creatures.length;
-  }
+  const { mana: totalCost, life: totalLife } = totalAttackCost(ctx, groups);
   if (totalPips(totalCost) === 0 && totalLife === 0) return [];
   const attacking = groups.flatMap((group) => group.creatures);
   if (canPayAttackCosts(ctx, attackingPlayerId, totalCost, totalLife, attacking)) return [];
@@ -1152,8 +1164,7 @@ function* applyAttackDeclaration(
         ap.id,
         hadToAttack.get(creature.id) === true,
       );
-  for (const { defenderId, atPlaneswalker, creatures } of groups)
-    yield* payAttackTax(ctx, ap.id, defenderId, atPlaneswalker, creatures);
+  yield* payAttackCosts(ctx, ap.id, groups);
 }
 
 /**
