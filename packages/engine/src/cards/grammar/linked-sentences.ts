@@ -158,6 +158,21 @@ function mergeInstead(line: string, fragments: Fragments): string {
 }
 
 /**
+ * "Draw a card if your life total is greater than your starting life total. Otherwise, you gain 2
+ * life." (Cosmos Elixir): one of the two happens, which is what the merged "instead" says.
+ */
+function mergeIfOtherwise(line: string, fragments: Fragments): string {
+  return line.replace(
+    /(^|, )([^,."\n]+) (if (?:you|your|an opponent)\b[^,."]+)\. Otherwise, ([^,."]+)(?=\.$)/i,
+    (whole, lead: string, then: string, condition: string, otherwise: string) => {
+      const merged = `${lead}${otherwise}; ${condition}, instead ${then}`;
+      fragments.push([merged, whole]);
+      return merged;
+    },
+  );
+}
+
+/**
  * The merged "instead": either sentence happens, never both. What the second calls "that creature"
  * or "those tokens" is what the first names, so it is read with the first one's wording and must
  * reuse exactly the target slots the first one announced.
@@ -215,14 +230,36 @@ export function parseInsteadSentence(
   return [{ op: 'conditionalEffect', condition: when, then, else: otherwise }];
 }
 
+/** "Earthbend 2. When you do, …" / "Amass Orcs 2. When you do, … the amassed Army …". */
+function mergeWhenYouDo(line: string, fragments: Fragments): string {
+  return line.replace(
+    /\b(earthbend \w+|amass \w+ \w+)\. When you do, ([^."\n]+)(?=\.|$)/gi,
+    (whole, action: string, then: string) => {
+      if (/^amass/i.test(action) && !/the amassed Army's power$/.test(then)) return whole;
+      const merged = `${action}; when you do, ${then}`;
+      fragments.push([merged, whole]);
+      return merged;
+    },
+  );
+}
+
 /** Merge every linked form in `text`; `fragments` records each merged form with its printed one. */
 export function mergeLinkedSentences(text: string, fragments: Fragments): string {
   return text
     .split('\n')
     .map((line) =>
       mergeInstead(
-        mergeOtherwise(
-          mergeTopCard(mergeCoinFlip(mergeRevealUntil(line, fragments), fragments), fragments),
+        mergeIfOtherwise(
+          mergeOtherwise(
+            mergeTopCard(
+              mergeCoinFlip(
+                mergeRevealUntil(mergeWhenYouDo(line, fragments), fragments),
+                fragments,
+              ),
+              fragments,
+            ),
+            fragments,
+          ),
           fragments,
         ),
         fragments,

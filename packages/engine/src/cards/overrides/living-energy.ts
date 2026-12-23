@@ -328,10 +328,6 @@ const NISSA_WORLDSOUL_SPEAKER_DEF: Partial<CardDefinition> = {
   energyAlternativeCost: 8,
 };
 
-const STRIDEHANGAR_AUTOMATON_DEF: Partial<CardDefinition> = {
-  ruleStatics: [{ kind: 'artifactTokenCreatesThopter' }],
-};
-
 const AETHERFLUX_CONDUIT_DEF: Partial<CardDefinition> = {
   triggers: [
     {
@@ -714,15 +710,6 @@ export function registerLIVING_ENERGYOverrides(): void {
   );
 
   // Aetheric Amplifier: restored in coverage PR04 (see the containment note below).
-
-  defineCard(
-    '9070c98b-fd01-4eeb-a4ec-fc464946c7c0',
-    'Stridehangar Automaton',
-    [
-      'If one or more artifact tokens would be created under your control, those tokens plus an additional 1/1 colorless Thopter artifact creature token with flying are created instead.',
-    ],
-    STRIDEHANGAR_AUTOMATON_DEF,
-  );
 
   defineCard(
     '775617cd-7264-4365-94c4-ffae4eb9ec8b',

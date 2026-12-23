@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "card": "Three Tree Scribe",
+  "supportCards": [
+    {
+      "name": "Scenario Recall",
+      "typeLine": "Instant",
+      "manaCost": "{U}",
+      "oracleText": "Return target creature to its owner's hand."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "three-tree-scribe-leaves-without-dying",
+      "title": "Three Tree Scribe: a creature returns to hand",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Recall on your Scenario Bear."],
+      "expectedOutcome": "Scenario Bear leaves without dying, so Three Tree Scribe gets a +1/+1 counter.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Recall"],
+          "battlefield": ["Three Tree Scribe", "Scenario Bear", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Recall/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Three Tree Scribe",
+            "power": 3,
+            "toughness": 4,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

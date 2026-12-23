@@ -3,41 +3,6 @@ import type { CompiledBatch, CompiledCard } from './types';
 
 const BATCH_API_01: readonly CompiledCard[] = [
   {
-    oracleId: '5f15125e-ae89-471e-b055-226a783bc7c1',
-    name: 'Aetherflux Reservoir',
-    handledLines: [
-      "Whenever you cast a spell, you gain 1 life for each spell you've cast this turn.",
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'castsSpell',
-            caster: 'you',
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'gainLife',
-              amount: {
-                kind: 'spellsCastThisTurn',
-              },
-            },
-          ],
-          description:
-            "Whenever you cast a spell, you gain 1 life for each spell you've cast this turn.",
-        },
-      ],
-    },
-    source: 'compiler-api@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-api-01',
-    patchSha256: '91f12a79d19aed42ae03d8c89c904dd785557393a2f2b351d89067030d62b1fe',
-    behaviorSha256: '465868c2b89678a717ae69e45db30e2c2fc819175bbe958c744387b75026f95a',
-    acceptedBy: 'claude-opus-main-thread',
-  },
-  {
     oracleId: '15e5136e-ed15-49a8-b027-e09436673fb4',
     name: 'Culling Ritual',
     handledLines: [
@@ -433,33 +398,6 @@ const BATCH_CHUNK_001: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-001',
     patchSha256: '71bcc11a6c296ba6bc137a2bb43be601c5dafcc4d2373db8f8d1d8b79f8e9e7f',
     behaviorSha256: '358543e4044e2f149ba5c16876c5773cd2a55bf86e3bafad82d27b3da7b55eb2',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'fade8af0-5fdb-4237-9dd6-48bfd1d62767',
-    name: 'Bulk Up',
-    handledLines: ["Double target creature's power until end of turn."],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [
-          {
-            kind: 'creature',
-          },
-        ],
-        effects: [
-          {
-            op: 'doublePowerTarget',
-            target: 0,
-          },
-        ],
-        description: "Double target creature's power until end of turn.",
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-001',
-    patchSha256: '47d441e65af4d0dd7da794fae5e213268716da3b37bdf559a1544e823e17abf3',
-    behaviorSha256: '3a73b81abf631ce836c112840505f5ae63b6df60a2000aa0d9c75f25872360f3',
     acceptedBy: 'main-thread',
   },
   {
@@ -2504,66 +2442,6 @@ const BATCH_CHUNK_001: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '605c1ee0-5e8a-4e0a-a99b-42a38873f822',
-    name: 'Welcoming Vampire',
-    handledLines: [
-      'Whenever one or more other creatures you control with power 2 or less enter, draw a card. This ability triggers only once each turn.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'permanent',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'other',
-                  },
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                  {
-                    kind: 'powerAtMost',
-                    n: 2,
-                  },
-                ],
-              },
-            },
-            aggregate: true,
-            oncePerTurn: true,
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'draw',
-              count: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-          ],
-          description:
-            'Whenever one or more other creatures you control with power 2 or less enter, draw a card. This ability triggers only once each turn.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-001',
-    patchSha256: '654cf06a43cebb3ae51545be7ab42081084434abfa0029b8dbc422874a418763',
-    behaviorSha256: '78b6ac22af2f2542115ffc9d62d5dcc6f6c69c6e2069721ac808d5443f3e21e6',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'fdba89eb-1cf5-46e6-9d09-1adb9bc40fcd',
     name: 'Yahenni, Undying Partisan',
     handledLines: ['Sacrifice another creature: ~ gains indestructible until end of turn.'],
@@ -2892,57 +2770,6 @@ const BATCH_CHUNK_002: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-002',
     patchSha256: 'a3f631cf0882b0e866ccf067273c2d4bee512c59623d2b9fb08e80830f0ae295',
     behaviorSha256: 'c8c806e1b24ef8a0cfbe2d4da4c3745081c8a327a9d5198e862964e94997d6f3',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '8a05ec32-7b0c-4f23-a4f7-413301c2a70a',
-    name: 'Coastal Piracy',
-    handledLines: [
-      'Whenever a creature you control deals combat damage to an opponent, you may draw a card.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'dealsCombatDamageToPlayer',
-            subject: {
-              kind: 'permanent',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                ],
-              },
-            },
-          },
-          optional: true,
-          targets: [],
-          effects: [
-            {
-              op: 'draw',
-              count: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-          ],
-          description:
-            'Whenever a creature you control deals combat damage to an opponent, you may draw a card.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-002',
-    patchSha256: '6b082caf1aff2a84a17b3eb5a27f2a80c4599cb959cc1eead002711ee496c07f',
-    behaviorSha256: '32cd3e4f2dd531843074db1ded0eca2e051296a3b218d942168b09b8b6df35aa',
     acceptedBy: 'main-thread',
   },
   {
@@ -4263,81 +4090,6 @@ const BATCH_CHUNK_002: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-002',
     patchSha256: '266a45ef9ab7e736cd0825dc0b8930bc05b09fc3bd17010aa716ac1214245af6',
     behaviorSha256: '2599cfcbdb1ba487a25bab6cb55b2c25e403eb31357728cd6840c7de90d3204f',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'fde2653f-5270-4b8f-9642-0835dbb076c2',
-    name: 'Spiteful Banditry',
-    handledLines: [
-      'Whenever one or more creatures your opponents control die, you create a Treasure token. This ability triggers only once each turn.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'dies',
-            subject: {
-              kind: 'permanent',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                  {
-                    kind: 'controller',
-                    who: 'opponents',
-                  },
-                ],
-              },
-            },
-            aggregate: true,
-            oncePerTurn: true,
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'createToken',
-              spec: {
-                name: 'Treasure',
-                typeLine: 'Artifact — Treasure',
-                types: ['Artifact'],
-                subtypes: ['Treasure'],
-                colors: [],
-                power: null,
-                toughness: null,
-                manaAbilities: [
-                  {
-                    units: [['W', 'U', 'B', 'R', 'G']],
-                    costs: [
-                      {
-                        kind: 'tap',
-                      },
-                      {
-                        kind: 'sacrificeSelf',
-                      },
-                    ],
-                  },
-                ],
-              },
-              count: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-          ],
-          description:
-            'Whenever one or more creatures your opponents control die, you create a Treasure token. This ability triggers only once each turn.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-002',
-    patchSha256: 'b1ac70bd68a28ba00b4f38dcf48bed637fb9f740b704781a9863f212112e3af6',
-    behaviorSha256: 'ef4d3b8dba26c67c2e5d30e7dbffc6a55028995ca136b70437e69168e59b58b9',
     acceptedBy: 'main-thread',
   },
   {
@@ -8081,63 +7833,6 @@ const BATCH_CHUNK_004: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'e1e0dc37-20c9-4236-ae01-e0891ce83afb',
-    name: 'Devilish Valet',
-    handledLines: [
-      "Whenever another creature you control enters, double this creature's power until end of turn.",
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'permanent',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'other',
-                  },
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                ],
-              },
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'pumpEachUntilEot',
-              selector: {
-                kind: 'self',
-              },
-              power: {
-                kind: 'powerOfSource',
-              },
-              toughness: 0,
-            },
-          ],
-          description:
-            "Whenever another creature you control enters, double this creature's power until end of turn.",
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-004',
-    patchSha256: '1ee22fc4de6f653aad69234e25438f9db72819e0811550f181d28cb7220bece7',
-    behaviorSha256: 'e43dcea92fcc58c1a3b11851695216f910f6823c19043cd352478d08ed4e51ae',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'fde7645a-5f02-4d5f-b38c-8390f325899e',
     name: "Druid's Deliverance",
     handledLines: ['Prevent all combat damage that would be dealt to you this turn. Populate.'],
@@ -8291,60 +7986,6 @@ const BATCH_CHUNK_004: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-004',
     patchSha256: 'b239f91c3490fd93ca393d24799c9ac7b162760fc9064764d0a5b788ae03c086',
     behaviorSha256: '93e77600242712baf16215444025fc26234ab0c866ae198cbfbe1b698e8ee46e',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '1a26e2d6-6bfc-4cdc-9bd6-8b37a9be2961',
-    name: 'Hidden Nursery',
-    handledLines: ['{4}{G}, {T}, Sacrifice this land: Discover 4. Activate only as a sorcery.'],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 4,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 0,
-                  R: 0,
-                  G: 1,
-                },
-                colorless: 0,
-              },
-            },
-            {
-              kind: 'tap',
-            },
-            {
-              kind: 'sacrificeSelf',
-            },
-          ],
-          timing: 'sorcery',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'discover',
-                count: {
-                  kind: 'const',
-                  n: 4,
-                },
-              },
-            ],
-            description:
-              '{4}{G}, {T}, Sacrifice this land: Discover 4. Activate only as a sorcery.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-004',
-    patchSha256: '3db5f900d2268a0ee251632a08bbf57f0a51b3c558ce305381aac34b6b728b72',
-    behaviorSha256: '17a716c576f7c3e1691fb00314abec396a70947382792961cb674d561e0cc825',
     acceptedBy: 'main-thread',
   },
   {
@@ -9217,60 +8858,6 @@ const BATCH_CHUNK_004: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-004',
     patchSha256: '8b99f3eb499d8cc5c9848db35373ec5a63b0b876a68a5bfa0618129d2af4eaff',
     behaviorSha256: 'd8990d50a5b4c2ab39a38c0e97e7f70efa92c20701e864fc519c646171183062',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '068b370f-a358-4244-8050-6c81680c55c7',
-    name: 'Stocking the Pantry',
-    handledLines: [
-      'Whenever you put one or more +1/+1 counters on a creature you control, put a supply counter on this enchantment.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'countersPut',
-            subject: {
-              kind: 'permanent',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                ],
-              },
-            },
-            counter: '+1/+1',
-            byYou: true,
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'putCountersEach',
-              selector: {
-                kind: 'self',
-              },
-              counter: 'supply',
-              count: 1,
-            },
-          ],
-          description:
-            'Whenever you put one or more +1/+1 counters on a creature you control, put a supply counter on this enchantment.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-004',
-    patchSha256: '3fcdccda0cc89a235b374e20ea4a674195f6f82a9462ac685a3e7f3d4f074a0c',
-    behaviorSha256: '8fb8adae633df4c9c984d4f7562f18df719e3255e4f910854646343d61b34e76',
     acceptedBy: 'main-thread',
   },
   {
@@ -10288,60 +9875,6 @@ const BATCH_CHUNK_005: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-005',
     patchSha256: '5b9438cb4cfdb5b6a128cb4b74ff05dac5aa98210cfe259793bf3855ac6cbf3e',
     behaviorSha256: 'f84e84ff2d4a3e09421948aa460fa6714ac633cdd08a3def12de17edb62e6d0a',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'a1c7cd7a-0795-4135-b787-effeb981d95b',
-    name: 'Hidden Volcano',
-    handledLines: ['{4}{R}, {T}, Sacrifice this land: Discover 4. Activate only as a sorcery.'],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 4,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 0,
-                  R: 1,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-            {
-              kind: 'tap',
-            },
-            {
-              kind: 'sacrificeSelf',
-            },
-          ],
-          timing: 'sorcery',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'discover',
-                count: {
-                  kind: 'const',
-                  n: 4,
-                },
-              },
-            ],
-            description:
-              '{4}{R}, {T}, Sacrifice this land: Discover 4. Activate only as a sorcery.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-005',
-    patchSha256: '02b1caf3156b00fd4c2af6ec2a7729ac6c6561fc98dc14c3b8e91f29aa6eedcc',
-    behaviorSha256: '77307145b3b6418767194755cfaef2e1bc29af0feac1330e530d0cc041c966e7',
     acceptedBy: 'main-thread',
   },
   {
@@ -11563,66 +11096,6 @@ const BATCH_CHUNK_005: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-005',
     patchSha256: 'fa39e5b183bd256acc4b35270117884b121365a85ccece2eef0d5d5382183b46',
     behaviorSha256: '8f2f534678f592e98cc3db67bd84720ca40b3ccc487f5b4afa459aacc3f61fb0',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'b2f2645f-5f74-456a-bd02-83169d8b8a7e',
-    name: 'Vraan, Executioner Thane',
-    handledLines: [
-      'Whenever one or more other creatures you control die, each opponent loses 2 life and you gain 2 life. This ability triggers only once each turn.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'dies',
-            subject: {
-              kind: 'permanent',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                  {
-                    kind: 'other',
-                  },
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                ],
-              },
-            },
-            aggregate: true,
-            oncePerTurn: true,
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'eachOpponentLosesLife',
-              amount: 2,
-            },
-            {
-              op: 'gainLife',
-              amount: {
-                kind: 'const',
-                n: 2,
-              },
-            },
-          ],
-          description:
-            'Whenever one or more other creatures you control die, each opponent loses 2 life and you gain 2 life. This ability triggers only once each turn.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-005',
-    patchSha256: '69f53c45c8102edd3ffcd10968b7b44782572cc3d1fadb4d326ee14fc8aaeac5',
-    behaviorSha256: '0c8a5f9e1d9c0ba823ae069010a6df65c7e6179a08b05bbdd6c6e916926ad3a2',
     acceptedBy: 'main-thread',
   },
   {
@@ -13009,60 +12482,6 @@ const BATCH_CHUNK_006: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '927979d7-9b5c-4448-aef0-baf2907a89f1',
-    name: 'Hidden Cataract',
-    handledLines: ['{4}{U}, {T}, Sacrifice this land: Discover 4. Activate only as a sorcery.'],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 4,
-                colored: {
-                  W: 0,
-                  U: 1,
-                  B: 0,
-                  R: 0,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-            {
-              kind: 'tap',
-            },
-            {
-              kind: 'sacrificeSelf',
-            },
-          ],
-          timing: 'sorcery',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'discover',
-                count: {
-                  kind: 'const',
-                  n: 4,
-                },
-              },
-            ],
-            description:
-              '{4}{U}, {T}, Sacrifice this land: Discover 4. Activate only as a sorcery.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-006',
-    patchSha256: '62b3bb30a5fe982a9c3faa025b17a4b22b24e3810013bbce7ec8e6847248c258',
-    behaviorSha256: '6e257e4ce75e8eb11bef84fa80264c382a18bb7c79d70b45b7ea4c24e020f539',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '985f9dd7-e693-48ff-9dd6-a1a3cbaa236b',
     name: 'Magma Opus',
     handledLines: [
@@ -13136,81 +12555,6 @@ const BATCH_CHUNK_006: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-006',
     patchSha256: '1aa8f02985861bb08920cd53da6691dfb0c16dc99a2dcf3905600ce9e6cecc18',
     behaviorSha256: 'fed21098d677518d96feac57c63e9ade623532b6416d9365aac958531ebbb0c9',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '9259e918-ace5-4f13-9035-d8bc8c820d25',
-    name: 'March from the Black Gate',
-    handledLines: [
-      'When this enchantment enters and whenever an Army you control attacks, amass Orcs 1.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'amass',
-              subtype: 'Orc',
-              count: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-          ],
-          description:
-            'When this enchantment enters and whenever an Army you control attacks, amass Orcs 1.',
-        },
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'attacks',
-            subject: {
-              kind: 'permanent',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'subtype',
-                    value: 'Army',
-                  },
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                ],
-              },
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'amass',
-              subtype: 'Orc',
-              count: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-          ],
-          description:
-            'When this enchantment enters and whenever an Army you control attacks, amass Orcs 1.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-006',
-    patchSha256: '2b53cdfb209f1d9434c44c9ccd3a18fcd896a627f91ed49983f9f18f3f013700',
-    behaviorSha256: '1bc27a019a6ffabf4af04e0aeb54c863d7402a6921e718093e08d53e5a945369',
     acceptedBy: 'main-thread',
   },
   {
@@ -14181,78 +13525,6 @@ const BATCH_CHUNK_006: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-006',
     patchSha256: '156198c5506b5e3088a57726c8e8934a891f42c802bdd047c5fcb5b882f4fba4',
     behaviorSha256: 'dd9b01122bceece4bffd55791ea973ecd688969baedf6cda0a240ea7093abc17',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '16e9c452-6288-4da8-813d-2eb6b7a538c3',
-    name: 'Valley Mightcaller',
-    handledLines: [
-      'Whenever another Frog, Rabbit, Raccoon, or Squirrel you control enters, put a +1/+1 counter on this creature.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'permanent',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'other',
-                  },
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'anyOf',
-                    of: [
-                      {
-                        kind: 'subtype',
-                        value: 'Frog',
-                      },
-                      {
-                        kind: 'subtype',
-                        value: 'Rabbit',
-                      },
-                      {
-                        kind: 'subtype',
-                        value: 'Raccoon',
-                      },
-                      {
-                        kind: 'subtype',
-                        value: 'Squirrel',
-                      },
-                    ],
-                  },
-                ],
-              },
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'putCountersEach',
-              selector: {
-                kind: 'self',
-              },
-              counter: '+1/+1',
-              count: 1,
-            },
-          ],
-          description:
-            'Whenever another Frog, Rabbit, Raccoon, or Squirrel you control enters, put a +1/+1 counter on this creature.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-006',
-    patchSha256: '90036a2e5c41824b513405c2376dc11227c8bde9221b6f0e0776e83eb20d1c3f',
-    behaviorSha256: 'a22c0335261634a9e121ca9dd199a4ff128827634d6d5b88700db337afc72741',
     acceptedBy: 'main-thread',
   },
   {
@@ -15833,60 +15105,6 @@ const BATCH_CHUNK_007: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'e19d5071-4ea1-4883-b067-a21e553f96e0',
-    name: 'Hidden Courtyard',
-    handledLines: ['{4}{W}, {T}, Sacrifice this land: Discover 4. Activate only as a sorcery.'],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 4,
-                colored: {
-                  W: 1,
-                  U: 0,
-                  B: 0,
-                  R: 0,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-            {
-              kind: 'tap',
-            },
-            {
-              kind: 'sacrificeSelf',
-            },
-          ],
-          timing: 'sorcery',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'discover',
-                count: {
-                  kind: 'const',
-                  n: 4,
-                },
-              },
-            ],
-            description:
-              '{4}{W}, {T}, Sacrifice this land: Discover 4. Activate only as a sorcery.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-007',
-    patchSha256: 'dbb7b125aa26de9e43a0454366c34f4c1fb4813f2bd10ba57d0bfc50bf74275b',
-    behaviorSha256: 'efe91839aada625c852c83b7bde7249dd79f4d31f3e07dd79489c1deb07a97ba',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '7069d241-4e66-40bf-afd1-551a4a5457f0',
     name: 'Hidden Lair',
     handledLines: [
@@ -15933,60 +15151,6 @@ const BATCH_CHUNK_007: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-007',
     patchSha256: '38724d0fc6ed227efa0b2514c7ca1112a7b0136d8b9eccd4afbb52b01db41c24',
     behaviorSha256: 'e99fdb04bf35f8affdbde49850414a5c58143508be087b3ef8be6ca0030c6b8e',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'f780ee53-62b0-4c32-b5b7-047651f48e5f',
-    name: 'Hidden Necropolis',
-    handledLines: ['{4}{B}, {T}, Sacrifice this land: Discover 4. Activate only as a sorcery.'],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 4,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 1,
-                  R: 0,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-            {
-              kind: 'tap',
-            },
-            {
-              kind: 'sacrificeSelf',
-            },
-          ],
-          timing: 'sorcery',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'discover',
-                count: {
-                  kind: 'const',
-                  n: 4,
-                },
-              },
-            ],
-            description:
-              '{4}{B}, {T}, Sacrifice this land: Discover 4. Activate only as a sorcery.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-007',
-    patchSha256: '9f4f53abc6289b558dd9c505d25a1892fed648452f28c6f219ca2089088faa8b',
-    behaviorSha256: '1f695d4b5d9182159a089e84206b118107d95f854b4ed49755e5d416358c4f4b',
     acceptedBy: 'main-thread',
   },
   {
@@ -16913,75 +16077,6 @@ const BATCH_CHUNK_007: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'd7337b13-5459-434a-aa56-e1547b875594',
-    name: 'Thorn Mammoth',
-    handledLines: [
-      "Whenever this creature or another creature you control enters, this creature fights up to one target creature you don't control.",
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'permanent',
-              selector: {
-                kind: 'anyOf',
-                of: [
-                  {
-                    kind: 'self',
-                  },
-                  {
-                    kind: 'allOf',
-                    of: [
-                      {
-                        kind: 'other',
-                      },
-                      {
-                        kind: 'controller',
-                        who: 'you',
-                      },
-                      {
-                        kind: 'type',
-                        value: 'Creature',
-                      },
-                    ],
-                  },
-                ],
-              },
-            },
-          },
-          optional: false,
-          targets: [
-            {
-              kind: 'creature',
-              controller: 'opponent',
-              count: {
-                min: 0,
-                max: 1,
-              },
-            },
-          ],
-          effects: [
-            {
-              op: 'fightUpToOneChosen',
-              a: 'source',
-              bSlot: 0,
-            },
-          ],
-          description:
-            "Whenever this creature or another creature you control enters, this creature fights up to one target creature you don't control.",
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-007',
-    patchSha256: '3b0bd73362b86a64cf37d4e87a36e0d434029aaea8356896a8f9c96761360f12',
-    behaviorSha256: '848afd3b4983d0aa392102924b502b16f1fb8fb3d9a542fc00c91431d0bddd01',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '4262a726-d1da-4bdc-ab14-73212aa83f9c',
     name: 'Tune the Narrative',
     handledLines: ['Draw a card. You get {E}{E} .'],
@@ -17578,41 +16673,6 @@ const BATCH_CHUNK_008: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-008',
     patchSha256: '0c67cf108431b55c2f5b8f6cb3d3e3107b61a0701c5ab9c93193a8a4f567d5a4',
     behaviorSha256: '36df66eaefa06f21ce4937f939bfe21a287c890167c2b09197ac92b8dcdf5ec2',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'df98b93b-0aa6-4bea-9d8d-798ebc795b0b',
-    name: "Etali's Favor",
-    handledLines: ['When this Aura enters, discover 3.'],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'discover',
-              count: {
-                kind: 'const',
-                n: 3,
-              },
-            },
-          ],
-          description: 'When this Aura enters, discover 3.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-008',
-    patchSha256: '9623550ce9a3ac45280d17488653d11ff5aa0789c7e26619cc10e23c1d14d91b',
-    behaviorSha256: '0f817f71fa62edb0f3da6470db73a5f1d629c67959b1b5b66b0b82c60ceae290',
     acceptedBy: 'main-thread',
   },
   {
@@ -20305,74 +19365,6 @@ const BATCH_CHUNK_009: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-009',
     patchSha256: 'c2ef897df05b415e5804d2f24d641eefdde65bf2e24a3d1a8267ca09c94de6d3',
     behaviorSha256: '9dc32ed3ecc49c4be6b6538839ef76741086f663c3cebc12552c33438bd34740',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '17917b7a-2b2b-4a96-a21e-10cd91375660',
-    name: 'Dark-Dweller Oracle',
-    handledLines: [
-      '{1}, Sacrifice a creature: Exile the top card of your library. You may play that card this turn.',
-    ],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 1,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 0,
-                  R: 0,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-            {
-              kind: 'sacrificeOther',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                ],
-              },
-              count: 1,
-              allowSelf: true,
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'exileTopNPlayableUntilEot',
-                count: {
-                  kind: 'const',
-                  n: 1,
-                },
-              },
-            ],
-            description:
-              '{1}, Sacrifice a creature: Exile the top card of your library. You may play that card this turn.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-009',
-    patchSha256: 'cdb8b2227266cea08203a24c3cbc64ee62a54ed22ab5f03738348a2740ad444c',
-    behaviorSha256: 'bc706de475a2d70e6e1f0f5eb98b70fe2d61ab1bce47affc9eaf6b4a1a03c9ff',
     acceptedBy: 'main-thread',
   },
   {
@@ -25491,78 +24483,6 @@ const BATCH_CHUNK_011: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '73094bde-5466-41a4-88f9-a98e67f5ed2e',
-    name: 'Break Down',
-    handledLines: ['Destroy target artifact or enchantment. Create a Junk token.'],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [
-          {
-            kind: 'artifactOrEnchantment',
-          },
-        ],
-        effects: [
-          {
-            op: 'destroy',
-            target: 0,
-          },
-          {
-            op: 'createToken',
-            spec: {
-              name: 'Junk',
-              typeLine: 'Artifact — Junk',
-              types: ['Artifact'],
-              subtypes: ['Junk'],
-              colors: [],
-              power: null,
-              toughness: null,
-              activatedAbilities: [
-                {
-                  costs: [
-                    {
-                      kind: 'tap',
-                    },
-                    {
-                      kind: 'sacrificeSelf',
-                    },
-                  ],
-                  timing: 'sorcery',
-                  ability: {
-                    kind: 'activated',
-                    targets: [],
-                    effects: [
-                      {
-                        op: 'exileTopNPlayableUntilEot',
-                        count: {
-                          kind: 'const',
-                          n: 1,
-                        },
-                      },
-                    ],
-                    description:
-                      '{T}, Sacrifice this token: Exile the top card of your library. You may play that card this turn. Activate only as a sorcery.',
-                  },
-                },
-              ],
-            },
-            count: {
-              kind: 'const',
-              n: 1,
-            },
-          },
-        ],
-        description:
-          'Destroy target artifact or enchantment. Create a Junk token. (It\'s an artifact with "{T}, Sacrifice this token: Exile the top card of your library. You may play that card this turn. Activate only as a sorcery.")',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-011',
-    patchSha256: '566cab8af0885de2acffad4b59d91e2c91fcd03a2aa9f413406ee36065b72bda',
-    behaviorSha256: '30341600cd05b74d2800813921304d75f6a1e39efadf747d014b213175b45e92',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '4cdf524a-1a99-4143-823b-d3c5c867c580',
     name: 'Colossal Plow',
     handledLines: [
@@ -26102,63 +25022,6 @@ const BATCH_CHUNK_011: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'a11d890e-38d4-467c-bc04-948979c142e0',
-    name: "Marit Lage's Slumber",
-    handledLines: ['Whenever ~ or another snow permanent you control enters, scry 1.'],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'permanent',
-              selector: {
-                kind: 'anyOf',
-                of: [
-                  {
-                    kind: 'self',
-                  },
-                  {
-                    kind: 'allOf',
-                    of: [
-                      {
-                        kind: 'other',
-                      },
-                      {
-                        kind: 'controller',
-                        who: 'you',
-                      },
-                      {
-                        kind: 'supertype',
-                        value: 'Snow',
-                      },
-                    ],
-                  },
-                ],
-              },
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'scry',
-              count: 1,
-            },
-          ],
-          description:
-            "Whenever Marit Lage's Slumber or another snow permanent you control enters, scry 1.",
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-011',
-    patchSha256: 'ce9ed1e522b54bc4f42fc32767e730d244d189b4c46c16de03d37c9895595d89',
-    behaviorSha256: 'b20fb70284d4f09ba9f03ca538dac7320c9d3b79ac6a6dedaed0c59a1811ade4',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '0cee5539-d10b-4de2-aee8-e02f0e24ac26',
     name: 'Ministrant of Obligation',
     handledLines: ['Afterlife 2'],
@@ -26284,40 +25147,6 @@ const BATCH_CHUNK_011: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-011',
     patchSha256: 'ce125550126589add62e57db084de9fb6e4cd4d5a7ed5faedf015228e4bb3240',
     behaviorSha256: '34b15378f79d75092680f7def47fb53216bc2f170fce971e3ba102e0fda0c207',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '58447f16-1df9-4e9a-bb22-b9aad042055a',
-    name: 'Mr. Orfeo, the Boulder',
-    handledLines: ["Whenever you attack, double target creature's power until end of turn."],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'attackDeclared',
-            attacker: 'you',
-          },
-          optional: false,
-          targets: [
-            {
-              kind: 'creature',
-            },
-          ],
-          effects: [
-            {
-              op: 'doublePowerTarget',
-              target: 0,
-            },
-          ],
-          description: "Whenever you attack, double target creature's power until end of turn.",
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-011',
-    patchSha256: '43ba20946724c23796d180f290fad03df3b13c86325bde9b65735c305f593b67',
-    behaviorSha256: '4649719e6826486d18a205a6b8c232e36b0d09626548aeff9050270f65f9eccb',
     acceptedBy: 'main-thread',
   },
   {
@@ -31159,73 +29988,6 @@ const BATCH_CHUNK_013: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '4d7a5b14-8fce-41f2-a0d5-fff3d15f41f6',
-    name: 'Field of Souls',
-    handledLines: [
-      'Whenever a nontoken creature is put into your graveyard from the battlefield, create a 1/1 white Spirit creature token with flying.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'dies',
-            subject: {
-              kind: 'permanent',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'not',
-                    of: {
-                      kind: 'isToken',
-                    },
-                  },
-                  {
-                    kind: 'owner',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                ],
-              },
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'createToken',
-              spec: {
-                name: 'Spirit',
-                typeLine: 'Creature — Spirit',
-                types: ['Creature'],
-                subtypes: ['Spirit'],
-                colors: ['W'],
-                power: 1,
-                toughness: 1,
-                keywords: ['flying'],
-              },
-              count: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-          ],
-          description:
-            'Whenever a nontoken creature is put into your graveyard from the battlefield, create a 1/1 white Spirit creature token with flying.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-013',
-    patchSha256: 'ddba815a5584e48a99d57ba5efb0a5b20f16b78c4427e99cbd483b5d886bcc9c',
-    behaviorSha256: 'ff1170cd8e415cc90aea2a7f51b249acd9d9373e4aa436172a244ace8022980f',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '7ea71a36-8fa8-4ba3-9cb1-7fc6917c3ddd',
     name: 'Firemane Avenger',
     handledLines: [
@@ -34783,73 +33545,6 @@ const BATCH_CHUNK_014: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '5818b31e-2e86-4230-937e-478e14534f91',
-    name: 'Scion of Opulence',
-    handledLines: [
-      '{R}, Sacrifice two artifacts: Exile the top card of your library. You may play that card this turn.',
-    ],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 0,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 0,
-                  R: 1,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-            {
-              kind: 'sacrificeOther',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'type',
-                    value: 'Artifact',
-                  },
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                ],
-              },
-              count: 2,
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'exileTopNPlayableUntilEot',
-                count: {
-                  kind: 'const',
-                  n: 1,
-                },
-              },
-            ],
-            description:
-              '{R}, Sacrifice two artifacts: Exile the top card of your library. You may play that card this turn.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-014',
-    patchSha256: '816bea05a5ada2421fb2b333b52367fb9bccb686825efee6f31b457e650cd31b',
-    behaviorSha256: 'c215ce4312c5f1e30f113a601aca55461d3ff80953eb32e430c129084543b4fc',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '59e1899f-a9e8-48aa-b3fb-0b7d9fd6859c',
     name: 'Seahunter',
     handledLines: [
@@ -35584,154 +34279,6 @@ const BATCH_CHUNK_015: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-015',
     patchSha256: '732a1b877efec1e66a1326dd28470bbfd796998a6ca9a292a4ab31baa949b13e',
     behaviorSha256: '2eb62ae52d7c44ed3d596439d36c18b1cfa97f5de94804153b530e99ee153fc5',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '3292d795-4fdc-4e42-959a-dd5e8591c5cc',
-    name: 'Boomer Scrapper',
-    handledLines: [
-      'Whenever this creature enters or attacks, you lose 1 life and create a Junk token.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'loseLife',
-              amount: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-            {
-              op: 'createToken',
-              spec: {
-                name: 'Junk',
-                typeLine: 'Artifact — Junk',
-                types: ['Artifact'],
-                subtypes: ['Junk'],
-                colors: [],
-                power: null,
-                toughness: null,
-                activatedAbilities: [
-                  {
-                    costs: [
-                      {
-                        kind: 'tap',
-                      },
-                      {
-                        kind: 'sacrificeSelf',
-                      },
-                    ],
-                    timing: 'sorcery',
-                    ability: {
-                      kind: 'activated',
-                      targets: [],
-                      effects: [
-                        {
-                          op: 'exileTopNPlayableUntilEot',
-                          count: {
-                            kind: 'const',
-                            n: 1,
-                          },
-                        },
-                      ],
-                      description:
-                        '{T}, Sacrifice this token: Exile the top card of your library. You may play that card this turn. Activate only as a sorcery.',
-                    },
-                  },
-                ],
-              },
-              count: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-          ],
-          description:
-            'Whenever this creature enters or attacks, you lose 1 life and create a Junk token.',
-        },
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'attacks',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'loseLife',
-              amount: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-            {
-              op: 'createToken',
-              spec: {
-                name: 'Junk',
-                typeLine: 'Artifact — Junk',
-                types: ['Artifact'],
-                subtypes: ['Junk'],
-                colors: [],
-                power: null,
-                toughness: null,
-                activatedAbilities: [
-                  {
-                    costs: [
-                      {
-                        kind: 'tap',
-                      },
-                      {
-                        kind: 'sacrificeSelf',
-                      },
-                    ],
-                    timing: 'sorcery',
-                    ability: {
-                      kind: 'activated',
-                      targets: [],
-                      effects: [
-                        {
-                          op: 'exileTopNPlayableUntilEot',
-                          count: {
-                            kind: 'const',
-                            n: 1,
-                          },
-                        },
-                      ],
-                      description:
-                        '{T}, Sacrifice this token: Exile the top card of your library. You may play that card this turn. Activate only as a sorcery.',
-                    },
-                  },
-                ],
-              },
-              count: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-          ],
-          description:
-            'Whenever this creature enters or attacks, you lose 1 life and create a Junk token.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-015',
-    patchSha256: '6ff336171f0bc355fc9b4822efb8aa742147a38720e1986d2f2e7a86f354b625',
-    behaviorSha256: '3c42140fb3ecc7fca206462e75eb34c0b8b5200956c7f0a473e6d7b851e0b0c1',
     acceptedBy: 'main-thread',
   },
   {
@@ -39913,77 +38460,6 @@ const BATCH_CHUNK_016: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-016',
     patchSha256: 'f3ac947ff43102be9e2021945d836e819dbf5132e82252ee104926bc24af844c',
     behaviorSha256: '66c6590308ac2537e17d358438e28171aeae1b35fdabcf30859f13ba8060cc8f',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'a6e654fb-3567-4b92-ae9b-d064bba7112a',
-    name: 'Neverwinter Dryad',
-    handledLines: [
-      '{2}, Sacrifice this creature: Search your library for a basic Forest card, put it onto the battlefield tapped, then shuffle.',
-    ],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 2,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 0,
-                  R: 0,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-            {
-              kind: 'sacrificeSelf',
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'searchLibrary',
-                filter: {
-                  kind: 'allOf',
-                  of: [
-                    {
-                      kind: 'supertype',
-                      value: 'Basic',
-                    },
-                    {
-                      kind: 'subtype',
-                      value: 'Forest',
-                    },
-                  ],
-                },
-                destinations: [
-                  {
-                    zone: 'battlefield',
-                    tapped: true,
-                  },
-                ],
-              },
-              {
-                op: 'shuffle',
-              },
-            ],
-            description:
-              '{2}, Sacrifice this creature: Search your library for a basic Forest card, put it onto the battlefield tapped, then shuffle.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-016',
-    patchSha256: '6a5be245cf302326638a369c8ae66a0ce28a16f7a2495a522e86ef3753f730ef',
-    behaviorSha256: 'f2d8faf4e5b18e363b5e7d38c550fa4015e4c140f7b7e2047c51bcf5bae4e084',
     acceptedBy: 'main-thread',
   },
   {

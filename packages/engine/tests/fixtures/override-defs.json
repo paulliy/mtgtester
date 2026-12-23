@@ -956,52 +956,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "04152e7a-969c-4858-841b-0a569a9fc1bf",
-    "name": "Professional Face-Breaker",
-    "handledLines": [
-      "Sacrifice a Treasure: Exile the top card of your library. You may play that card this turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "Sacrifice a Treasure: Exile the top card of your library. You may play that card this turn",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 1
-                },
-                "op": "exileTopNPlayableUntilEot"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "kind": "sacrificeOther",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "subtype",
-                    "value": "Treasure"
-                  }
-                ]
-              }
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    }
-  },
-  {
     "oracleId": "04260930-ff38-4b35-9ec4-e89196a4f2c7",
     "name": "Zegana, Utopian Speaker",
     "handledLines": [
@@ -1481,55 +1435,6 @@
               "kind": "self"
             },
             "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "068b370f-a358-4244-8050-6c81680c55c7",
-    "name": "Stocking the Pantry",
-    "handledLines": [
-      "Whenever you put one or more +1/+1 counters on a creature you control, put a supply counter on this enchantment."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever you put one or more +1/+1 counters on a creature you control, put a supply counter on this enchantment.",
-          "effects": [
-            {
-              "count": 1,
-              "counter": "supply",
-              "op": "putCountersEach",
-              "selector": {
-                "kind": "self"
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "byYou": true,
-            "counter": "+1/+1",
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            },
-            "when": "countersPut"
           }
         }
       ]
@@ -4057,7 +3962,6 @@
     "oracleId": "119d9671-61ba-4629-89b1-f94bdec5cb74",
     "name": "Chimil, the Inner Sun",
     "handledLines": [
-      "unrecognized rules text: \"At the beginning of your end step, discover 5.\"",
       "unrecognized rules text: \"Spells you control can't be countered.\""
     ],
     "def": {
@@ -5560,73 +5464,6 @@
     }
   },
   {
-    "oracleId": "16e9c452-6288-4da8-813d-2eb6b7a538c3",
-    "name": "Valley Mightcaller",
-    "handledLines": [
-      "Whenever another Frog, Rabbit, Raccoon, or Squirrel you control enters, put a +1/+1 counter on this creature."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever another Frog, Rabbit, Raccoon, or Squirrel you control enters, put a +1/+1 counter on this creature.",
-          "effects": [
-            {
-              "count": 1,
-              "counter": "+1/+1",
-              "op": "putCountersEach",
-              "selector": {
-                "kind": "self"
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "other"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "anyOf",
-                    "of": [
-                      {
-                        "kind": "subtype",
-                        "value": "Frog"
-                      },
-                      {
-                        "kind": "subtype",
-                        "value": "Rabbit"
-                      },
-                      {
-                        "kind": "subtype",
-                        "value": "Raccoon"
-                      },
-                      {
-                        "kind": "subtype",
-                        "value": "Squirrel"
-                      }
-                    ]
-                  }
-                ]
-              }
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "177248b7-f3fd-42f8-b325-2625a2bb28ff",
     "name": "Jade Avenger",
     "handledLines": [
@@ -5761,69 +5598,6 @@
             },
             {
               "kind": "tap"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "17917b7a-2b2b-4a96-a21e-10cd91375660",
-    "name": "Dark-Dweller Oracle",
-    "handledLines": [
-      "{1}, Sacrifice a creature: Exile the top card of your library. You may play that card this turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{1}, Sacrifice a creature: Exile the top card of your library. You may play that card this turn.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 1
-                },
-                "op": "exileTopNPlayableUntilEot"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 1
-              },
-              "kind": "mana"
-            },
-            {
-              "allowSelf": true,
-              "count": 1,
-              "kind": "sacrificeOther",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  }
-                ]
-              }
             }
           ],
           "timing": "any"
@@ -6606,57 +6380,6 @@
             },
             "when": "castsSpell"
           }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "1a26e2d6-6bfc-4cdc-9bd6-8b37a9be2961",
-    "name": "Hidden Nursery",
-    "handledLines": [
-      "{4}{G}, {T}, Sacrifice this land: Discover 4. Activate only as a sorcery."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{4}{G}, {T}, Sacrifice this land: Discover 4. Activate only as a sorcery.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 4
-                },
-                "op": "discover"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 1,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 4
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            },
-            {
-              "kind": "sacrificeSelf"
-            }
-          ],
-          "timing": "sorcery"
         }
       ]
     },
@@ -11808,199 +11531,6 @@
               ]
             },
             "when": "castsSpell"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "322f44f0-e6da-4ee0-b474-e7d5e9a461c5",
-    "name": "Morbid Opportunist",
-    "handledLines": [
-      "Whenever one or more other creatures die, draw a card. This ability triggers only once each turn."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever one or more other creatures die, draw a card",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "draw"
-            }
-          ],
-          "kind": "triggered",
-          "targets": [],
-          "trigger": {
-            "aggregate": true,
-            "oncePerTurn": true,
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "other"
-                  }
-                ]
-              }
-            },
-            "when": "dies"
-          }
-        }
-      ]
-    }
-  },
-  {
-    "oracleId": "3292d795-4fdc-4e42-959a-dd5e8591c5cc",
-    "name": "Boomer Scrapper",
-    "handledLines": [
-      "Whenever this creature enters or attacks, you lose 1 life and create a Junk token."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature enters or attacks, you lose 1 life and create a Junk token.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "loseLife"
-            },
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "createToken",
-              "spec": {
-                "activatedAbilities": [
-                  {
-                    "ability": {
-                      "description": "{T}, Sacrifice this token: Exile the top card of your library. You may play that card this turn. Activate only as a sorcery.",
-                      "effects": [
-                        {
-                          "count": {
-                            "kind": "const",
-                            "n": 1
-                          },
-                          "op": "exileTopNPlayableUntilEot"
-                        }
-                      ],
-                      "kind": "activated",
-                      "targets": []
-                    },
-                    "costs": [
-                      {
-                        "kind": "tap"
-                      },
-                      {
-                        "kind": "sacrificeSelf"
-                      }
-                    ],
-                    "timing": "sorcery"
-                  }
-                ],
-                "colors": [],
-                "name": "Junk",
-                "power": null,
-                "subtypes": [
-                  "Junk"
-                ],
-                "toughness": null,
-                "typeLine": "Artifact — Junk",
-                "types": [
-                  "Artifact"
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        },
-        {
-          "description": "Whenever this creature enters or attacks, you lose 1 life and create a Junk token.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "loseLife"
-            },
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "createToken",
-              "spec": {
-                "activatedAbilities": [
-                  {
-                    "ability": {
-                      "description": "{T}, Sacrifice this token: Exile the top card of your library. You may play that card this turn. Activate only as a sorcery.",
-                      "effects": [
-                        {
-                          "count": {
-                            "kind": "const",
-                            "n": 1
-                          },
-                          "op": "exileTopNPlayableUntilEot"
-                        }
-                      ],
-                      "kind": "activated",
-                      "targets": []
-                    },
-                    "costs": [
-                      {
-                        "kind": "tap"
-                      },
-                      {
-                        "kind": "sacrificeSelf"
-                      }
-                    ],
-                    "timing": "sorcery"
-                  }
-                ],
-                "colors": [],
-                "name": "Junk",
-                "power": null,
-                "subtypes": [
-                  "Junk"
-                ],
-                "toughness": null,
-                "typeLine": "Artifact — Junk",
-                "types": [
-                  "Artifact"
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "attacks"
           }
         }
       ]
@@ -18415,76 +17945,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "4d7a5b14-8fce-41f2-a0d5-fff3d15f41f6",
-    "name": "Field of Souls",
-    "handledLines": [
-      "Whenever a nontoken creature is put into your graveyard from the battlefield, create a 1/1 white Spirit creature token with flying."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever a nontoken creature is put into your graveyard from the battlefield, create a 1/1 white Spirit creature token with flying.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "createToken",
-              "spec": {
-                "colors": [
-                  "W"
-                ],
-                "keywords": [
-                  "flying"
-                ],
-                "name": "Spirit",
-                "power": 1,
-                "subtypes": [
-                  "Spirit"
-                ],
-                "toughness": 1,
-                "typeLine": "Creature — Spirit",
-                "types": [
-                  "Creature"
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "not",
-                    "of": {
-                      "kind": "isToken"
-                    }
-                  },
-                  {
-                    "kind": "owner",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            },
-            "when": "dies"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "4d877c28-5276-4ea6-91c6-eeed890ca545",
     "name": "Dead of Winter",
     "handledLines": [
@@ -19703,47 +19163,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "5443557e-440f-4fdd-a29b-7740d7cec085",
-    "name": "Biotransference",
-    "handledLines": [
-      "Creatures you control are artifacts in addition to their other types. The same is true for creature spells you control and creature cards you own that aren't on the battlefield."
-    ],
-    "def": {
-      "ruleStatics": [
-        {
-          "addTypes": [
-            "Artifact"
-          ],
-          "ifType": "Creature",
-          "kind": "alsoTypesOffBattlefield"
-        }
-      ],
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "type",
-                "value": "Creature"
-              },
-              {
-                "kind": "controller",
-                "who": "you"
-              }
-            ]
-          },
-          "op": {
-            "addTypes": [
-              "Artifact"
-            ],
-            "layer": 4
-          }
-        }
-      ]
-    }
-  },
-  {
     "oracleId": "5453550f-9136-4568-baf8-c3d20e33fbb6",
     "name": "Yip Yip!",
     "handledLines": [
@@ -20406,138 +19825,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "57d0c688-6206-4c83-9fcb-27fd29e2a9ed",
-    "name": "Basri's Lieutenant",
-    "handledLines": [
-      "unrecognized rules text: \"Whenever this creature or another creature you control dies, if it had a +1/+1 counter on it, create a 2/2 white Knight creature token with vigilance.\""
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this or another creature you control dies with a +1/+1 counter, create a 2/2 white Knight with vigilance",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "createToken",
-              "spec": {
-                "colors": [
-                  "W"
-                ],
-                "keywords": [
-                  "vigilance"
-                ],
-                "name": "Knight",
-                "power": 2,
-                "subtypes": [
-                  "Knight"
-                ],
-                "toughness": 2,
-                "typeLine": "Creature — Knight",
-                "types": [
-                  "Creature"
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "targets": [],
-          "trigger": {
-            "condition": {
-              "kind": "triggerObjectMatches",
-              "selector": {
-                "counter": "+1/+1",
-                "kind": "hasCounter"
-              }
-            },
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  }
-                ]
-              }
-            },
-            "when": "dies"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "5818b31e-2e86-4230-937e-478e14534f91",
-    "name": "Scion of Opulence",
-    "handledLines": [
-      "{R}, Sacrifice two artifacts: Exile the top card of your library. You may play that card this turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{R}, Sacrifice two artifacts: Exile the top card of your library. You may play that card this turn.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 1
-                },
-                "op": "exileTopNPlayableUntilEot"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 1,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 0
-              },
-              "kind": "mana"
-            },
-            {
-              "count": 2,
-              "kind": "sacrificeOther",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Artifact"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  }
-                ]
-              }
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "5825d718-6a32-4f4c-9b56-1a50051cfe28",
     "name": "Wall of Tears",
     "handledLines": [
@@ -20563,38 +19850,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "58447f16-1df9-4e9a-bb22-b9aad042055a",
-    "name": "Mr. Orfeo, the Boulder",
-    "handledLines": [
-      "Whenever you attack, double target creature's power until end of turn."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever you attack, double target creature's power until end of turn.",
-          "effects": [
-            {
-              "op": "doublePowerTarget",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "kind": "creature"
-            }
-          ],
-          "trigger": {
-            "attacker": "you",
-            "when": "attackDeclared"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "5859fd59-8732-414a-8932-007980af495d",
@@ -22234,36 +21489,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "5f15125e-ae89-471e-b055-226a783bc7c1",
-    "name": "Aetherflux Reservoir",
-    "handledLines": [
-      "Whenever you cast a spell, you gain 1 life for each spell you've cast this turn."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever you cast a spell, you gain 1 life for each spell you've cast this turn.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "spellsCastThisTurn"
-              },
-              "op": "gainLife"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "caster": "you",
-            "when": "castsSpell"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "5f725d51-e133-488c-9ca9-1c7b0523b5bd",
     "name": "Split Decision",
     "handledLines": [
@@ -22438,61 +21663,6 @@
               "kind": "self"
             },
             "when": "attacks"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "605c1ee0-5e8a-4e0a-a99b-42a38873f822",
-    "name": "Welcoming Vampire",
-    "handledLines": [
-      "Whenever one or more other creatures you control with power 2 or less enter, draw a card. This ability triggers only once each turn."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever one or more other creatures you control with power 2 or less enter, draw a card. This ability triggers only once each turn.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "draw"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "aggregate": true,
-            "oncePerTurn": true,
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "other"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "powerAtMost",
-                    "n": 2
-                  }
-                ]
-              }
-            },
-            "when": "enters"
           }
         }
       ]
@@ -24898,7 +24068,6 @@
     "oracleId": "6c948f71-5c86-450c-8828-df4d8deaf1dd",
     "name": "Intermediate Chirography",
     "handledLines": [
-      "unrecognized rules text: \"At the beginning of each end step, if a modified creature died under your control this turn, create a 2/1 white and black Inkling creature token with flying.\"",
       "unrecognized rules text: \"When this Class enters, create a 2/1 white and black Inkling creature token with flying.\"",
       "unrecognized rules text: \"{1}{B}: Level 2\"",
       "unrecognized rules text: \"{2}{B}: Level 3\"",
@@ -26759,78 +25928,6 @@
           }
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "73094bde-5466-41a4-88f9-a98e67f5ed2e",
-    "name": "Break Down",
-    "handledLines": [
-      "Destroy target artifact or enchantment. Create a Junk token."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Destroy target artifact or enchantment. Create a Junk token. (It's an artifact with \"{T}, Sacrifice this token: Exile the top card of your library. You may play that card this turn. Activate only as a sorcery.\")",
-        "effects": [
-          {
-            "op": "destroy",
-            "target": 0
-          },
-          {
-            "count": {
-              "kind": "const",
-              "n": 1
-            },
-            "op": "createToken",
-            "spec": {
-              "activatedAbilities": [
-                {
-                  "ability": {
-                    "description": "{T}, Sacrifice this token: Exile the top card of your library. You may play that card this turn. Activate only as a sorcery.",
-                    "effects": [
-                      {
-                        "count": {
-                          "kind": "const",
-                          "n": 1
-                        },
-                        "op": "exileTopNPlayableUntilEot"
-                      }
-                    ],
-                    "kind": "activated",
-                    "targets": []
-                  },
-                  "costs": [
-                    {
-                      "kind": "tap"
-                    },
-                    {
-                      "kind": "sacrificeSelf"
-                    }
-                  ],
-                  "timing": "sorcery"
-                }
-              ],
-              "colors": [],
-              "name": "Junk",
-              "power": null,
-              "subtypes": [
-                "Junk"
-              ],
-              "toughness": null,
-              "typeLine": "Artifact — Junk",
-              "types": [
-                "Artifact"
-              ]
-            }
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "artifactOrEnchantment"
-          }
-        ]
-      }
     },
     "compose": "append"
   },
@@ -31249,52 +30346,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "8a05ec32-7b0c-4f23-a4f7-413301c2a70a",
-    "name": "Coastal Piracy",
-    "handledLines": [
-      "Whenever a creature you control deals combat damage to an opponent, you may draw a card."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever a creature you control deals combat damage to an opponent, you may draw a card.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "draw"
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            },
-            "when": "dealsCombatDamageToPlayer"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "8a29bd35-33ef-4317-9fe5-8aaff5d7d64d",
     "name": "Tragic Arrogance",
     "handledLines": [
@@ -32544,20 +31595,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "9070c98b-fd01-4eeb-a4ec-fc464946c7c0",
-    "name": "Stridehangar Automaton",
-    "handledLines": [
-      "If one or more artifact tokens would be created under your control, those tokens plus an additional 1/1 colorless Thopter artifact creature token with flying are created instead."
-    ],
-    "def": {
-      "ruleStatics": [
-        {
-          "kind": "artifactTokenCreatesThopter"
-        }
-      ]
-    }
-  },
-  {
     "oracleId": "9097243a-39fa-4e18-8316-c0e57699c783",
     "name": "Tectonic Hazard",
     "handledLines": [
@@ -32940,75 +31977,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "9259e918-ace5-4f13-9035-d8bc8c820d25",
-    "name": "March from the Black Gate",
-    "handledLines": [
-      "When this enchantment enters and whenever an Army you control attacks, amass Orcs 1."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this enchantment enters and whenever an Army you control attacks, amass Orcs 1.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "amass",
-              "subtype": "Orc"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        },
-        {
-          "description": "When this enchantment enters and whenever an Army you control attacks, amass Orcs 1.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "amass",
-              "subtype": "Orc"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "subtype",
-                    "value": "Army"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  }
-                ]
-              }
-            },
-            "when": "attacks"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "925f11c3-fd32-4aa7-a130-6554b81ad3eb",
     "name": "Necrologia",
     "handledLines": [
@@ -33030,57 +31998,6 @@
           }
         ]
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "927979d7-9b5c-4448-aef0-baf2907a89f1",
-    "name": "Hidden Cataract",
-    "handledLines": [
-      "{4}{U}, {T}, Sacrifice this land: Discover 4. Activate only as a sorcery."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{4}{U}, {T}, Sacrifice this land: Discover 4. Activate only as a sorcery.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 4
-                },
-                "op": "discover"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 1,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 4
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            },
-            {
-              "kind": "sacrificeSelf"
-            }
-          ],
-          "timing": "sorcery"
-        }
-      ]
     },
     "compose": "append"
   },
@@ -35465,24 +34382,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "9b06f2bf-146d-4b30-b467-e16f1a942253",
-    "name": "Dracogenesis",
-    "handledLines": [
-      "You may cast Dragon spells without paying their mana costs."
-    ],
-    "def": {
-      "ruleStatics": [
-        {
-          "filter": {
-            "kind": "subtype",
-            "value": "Dragon"
-          },
-          "kind": "castWithoutPayingManaCost"
-        }
-      ]
-    }
-  },
-  {
     "oracleId": "9b1f0780-072a-4fe6-91d8-e546a8aaea20",
     "name": "Rampaging Aetherhood",
     "handledLines": [
@@ -36724,60 +35623,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "a11d890e-38d4-467c-bc04-948979c142e0",
-    "name": "Marit Lage's Slumber",
-    "handledLines": [
-      "Whenever ~ or another snow permanent you control enters, scry 1."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever Marit Lage's Slumber or another snow permanent you control enters, scry 1.",
-          "effects": [
-            {
-              "count": 1,
-              "op": "scry"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "self"
-                  },
-                  {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "other"
-                      },
-                      {
-                        "kind": "controller",
-                        "who": "you"
-                      },
-                      {
-                        "kind": "supertype",
-                        "value": "Snow"
-                      }
-                    ]
-                  }
-                ]
-              }
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "a13cbac0-4c76-4970-b61e-5f4e020ee95c",
     "name": "Phyrexian Delver",
     "handledLines": [
@@ -36844,57 +35689,6 @@
         "kind": "spell",
         "targets": []
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "a1c7cd7a-0795-4135-b787-effeb981d95b",
-    "name": "Hidden Volcano",
-    "handledLines": [
-      "{4}{R}, {T}, Sacrifice this land: Discover 4. Activate only as a sorcery."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{4}{R}, {T}, Sacrifice this land: Discover 4. Activate only as a sorcery.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 4
-                },
-                "op": "discover"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 1,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 4
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            },
-            {
-              "kind": "sacrificeSelf"
-            }
-          ],
-          "timing": "sorcery"
-        }
-      ]
     },
     "compose": "append"
   },
@@ -37837,72 +36631,6 @@
       "spellAdditionalCosts": [
         {
           "kind": "discardCard"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "a6e654fb-3567-4b92-ae9b-d064bba7112a",
-    "name": "Neverwinter Dryad",
-    "handledLines": [
-      "{2}, Sacrifice this creature: Search your library for a basic Forest card, put it onto the battlefield tapped, then shuffle."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{2}, Sacrifice this creature: Search your library for a basic Forest card, put it onto the battlefield tapped, then shuffle.",
-            "effects": [
-              {
-                "destinations": [
-                  {
-                    "tapped": true,
-                    "zone": "battlefield"
-                  }
-                ],
-                "filter": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "supertype",
-                      "value": "Basic"
-                    },
-                    {
-                      "kind": "subtype",
-                      "value": "Forest"
-                    }
-                  ]
-                },
-                "op": "searchLibrary"
-              },
-              {
-                "op": "shuffle"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 2
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "sacrificeSelf"
-            }
-          ],
-          "timing": "any"
         }
       ]
     },
@@ -39828,41 +38556,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "af20f452-5cb9-47cc-9a81-71f23204ddd0",
-    "name": "Franklin Richards, Ascendant",
-    "handledLines": [
-      "unrecognized rules text: \"At the beginning of combat on your turn, if you've cast a noncreature spell this turn, discover 6.\""
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "If you cast a noncreature spell this turn, discover six",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 6
-              },
-              "op": "discover"
-            }
-          ],
-          "kind": "triggered",
-          "targets": [],
-          "trigger": {
-            "condition": {
-              "category": "noncreature",
-              "cmp": ">=",
-              "kind": "castSpellThisTurn",
-              "n": 1
-            },
-            "player": "you",
-            "when": "beginningOfCombat"
-          }
-        }
-      ]
-    }
-  },
-  {
     "oracleId": "af98156b-3064-4f16-940e-10039241f2b0",
     "name": "Burning Inquiry",
     "handledLines": [
@@ -40691,61 +39384,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "b2f2645f-5f74-456a-bd02-83169d8b8a7e",
-    "name": "Vraan, Executioner Thane",
-    "handledLines": [
-      "Whenever one or more other creatures you control die, each opponent loses 2 life and you gain 2 life. This ability triggers only once each turn."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever one or more other creatures you control die, each opponent loses 2 life and you gain 2 life. This ability triggers only once each turn.",
-          "effects": [
-            {
-              "amount": 2,
-              "op": "eachOpponentLosesLife"
-            },
-            {
-              "amount": {
-                "kind": "const",
-                "n": 2
-              },
-              "op": "gainLife"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "aggregate": true,
-            "oncePerTurn": true,
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "other"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  }
-                ]
-              }
-            },
-            "when": "dies"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "b3329240-c812-45ea-a7f8-4d79cd4ed515",
@@ -49290,70 +47928,6 @@
     }
   },
   {
-    "oracleId": "d7337b13-5459-434a-aa56-e1547b875594",
-    "name": "Thorn Mammoth",
-    "handledLines": [
-      "Whenever this creature or another creature you control enters, this creature fights up to one target creature you don't control."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature or another creature you control enters, this creature fights up to one target creature you don't control.",
-          "effects": [
-            {
-              "a": "source",
-              "bSlot": 0,
-              "op": "fightUpToOneChosen"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "controller": "opponent",
-              "count": {
-                "max": 1,
-                "min": 0
-              },
-              "kind": "creature"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "self"
-                  },
-                  {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "other"
-                      },
-                      {
-                        "kind": "controller",
-                        "who": "you"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Creature"
-                      }
-                    ]
-                  }
-                ]
-              }
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "d74c3871-018a-4450-a613-f67703bb0d72",
     "name": "Dragonstorm",
     "handledLines": [
@@ -49980,54 +48554,6 @@
           }
         }
       ]
-    }
-  },
-  {
-    "oracleId": "da1e019c-2ffb-412d-90d7-f2e5e5c44c4b:back",
-    "name": "Claim Territory",
-    "handledLines": [
-      "Search your library for up to two basic Forest cards, reveal them, put one onto the battlefield tapped and the other into your hand, then shuffle."
-    ],
-    "def": {
-      "spellAbility": {
-        "effects": [
-          {
-            "count": {
-              "kind": "const",
-              "n": 2
-            },
-            "destinations": [
-              {
-                "tapped": true,
-                "zone": "battlefield"
-              },
-              {
-                "zone": "hand"
-              }
-            ],
-            "filter": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "supertype",
-                  "value": "Basic"
-                },
-                {
-                  "kind": "subtype",
-                  "value": "Forest"
-                }
-              ]
-            },
-            "op": "searchLibrary",
-            "reveal": true
-          },
-          {
-            "op": "shuffle"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
     }
   },
   {
@@ -51253,39 +49779,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "df98b93b-0aa6-4bea-9d8d-798ebc795b0b",
-    "name": "Etali's Favor",
-    "handledLines": [
-      "When this Aura enters, discover 3."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this Aura enters, discover 3.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 3
-              },
-              "op": "discover"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "e0445c80-fa53-4c3e-881e-940e9fce7f57",
     "name": "Braids, Arisen Nightmare",
     "handledLines": [
@@ -52030,57 +50523,6 @@
     }
   },
   {
-    "oracleId": "e19d5071-4ea1-4883-b067-a21e553f96e0",
-    "name": "Hidden Courtyard",
-    "handledLines": [
-      "{4}{W}, {T}, Sacrifice this land: Discover 4. Activate only as a sorcery."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{4}{W}, {T}, Sacrifice this land: Discover 4. Activate only as a sorcery.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 4
-                },
-                "op": "discover"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 1
-                },
-                "colorless": 0,
-                "generic": 4
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            },
-            {
-              "kind": "sacrificeSelf"
-            }
-          ],
-          "timing": "sorcery"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "e1a776d2-fb3a-4215-a14e-4b6e9bda95df",
     "name": "Hunter's Prowess",
     "handledLines": [
@@ -52209,58 +50651,6 @@
         "targets": []
       }
     }
-  },
-  {
-    "oracleId": "e1e0dc37-20c9-4236-ae01-e0891ce83afb",
-    "name": "Devilish Valet",
-    "handledLines": [
-      "Whenever another creature you control enters, double this creature's power until end of turn."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever another creature you control enters, double this creature's power until end of turn.",
-          "effects": [
-            {
-              "op": "pumpEachUntilEot",
-              "power": {
-                "kind": "powerOfSource"
-              },
-              "selector": {
-                "kind": "self"
-              },
-              "toughness": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "other"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "e1e96802-fd0c-41f1-aa21-3287d75a0e88",
@@ -56994,94 +55384,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "f2ef8bda-373d-4387-900d-0f1b6ccf72e9",
-    "name": "Trumpeting Carnosaur",
-    "handledLines": [
-      "unrecognized rules text: \"When this creature enters, discover 5.\""
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "Discard this card and pay {2}{R}: deal three to target creature or planeswalker",
-            "effects": [
-              {
-                "amount": {
-                  "kind": "const",
-                  "n": 3
-                },
-                "op": "dealDamage",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "filter": {
-                  "kind": "anyOf",
-                  "of": [
-                    {
-                      "kind": "type",
-                      "value": "Creature"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Planeswalker"
-                    }
-                  ]
-                },
-                "kind": "permanent"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 1,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 2
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "discardSelf"
-            }
-          ],
-          "timing": "any",
-          "zone": "hand"
-        }
-      ],
-      "triggers": [
-        {
-          "description": "Discover five",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 5
-              },
-              "op": "discover"
-            }
-          ],
-          "kind": "triggered",
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    }
-  },
-  {
     "oracleId": "f3073e4f-ca7e-4fde-88a4-bd7b6ebfbc8c",
     "name": "Grizzly Fate",
     "handledLines": [
@@ -58056,57 +56358,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "f780ee53-62b0-4c32-b5b7-047651f48e5f",
-    "name": "Hidden Necropolis",
-    "handledLines": [
-      "{4}{B}, {T}, Sacrifice this land: Discover 4. Activate only as a sorcery."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{4}{B}, {T}, Sacrifice this land: Discover 4. Activate only as a sorcery.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 4
-                },
-                "op": "discover"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 1,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 4
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            },
-            {
-              "kind": "sacrificeSelf"
-            }
-          ],
-          "timing": "sorcery"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "f7cd7ede-51c1-4117-99b5-484d0d80c95f",
     "name": "Thrakkus the Butcher",
     "handledLines": [
@@ -58876,31 +57127,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "fade8af0-5fdb-4237-9dd6-48bfd1d62767",
-    "name": "Bulk Up",
-    "handledLines": [
-      "Double target creature's power until end of turn."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Double target creature's power until end of turn.",
-        "effects": [
-          {
-            "op": "doublePowerTarget",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "creature"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "fae37e28-e137-4177-b973-fa8b4dd8f409",
     "name": "Generous Gift",
     "handledLines": [],
@@ -59604,88 +57830,6 @@
             }
           ],
           "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "fde2653f-5270-4b8f-9642-0835dbb076c2",
-    "name": "Spiteful Banditry",
-    "handledLines": [
-      "Whenever one or more creatures your opponents control die, you create a Treasure token. This ability triggers only once each turn."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever one or more creatures your opponents control die, you create a Treasure token. This ability triggers only once each turn.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "createToken",
-              "spec": {
-                "colors": [],
-                "manaAbilities": [
-                  {
-                    "costs": [
-                      {
-                        "kind": "tap"
-                      },
-                      {
-                        "kind": "sacrificeSelf"
-                      }
-                    ],
-                    "units": [
-                      [
-                        "W",
-                        "U",
-                        "B",
-                        "R",
-                        "G"
-                      ]
-                    ]
-                  }
-                ],
-                "name": "Treasure",
-                "power": null,
-                "subtypes": [
-                  "Treasure"
-                ],
-                "toughness": null,
-                "typeLine": "Artifact — Treasure",
-                "types": [
-                  "Artifact"
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "aggregate": true,
-            "oncePerTurn": true,
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "opponents"
-                  }
-                ]
-              }
-            },
-            "when": "dies"
-          }
         }
       ]
     },
@@ -61003,36 +59147,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "oracle-aetherflux-reservoir",
-    "name": "Aetherflux Reservoir",
-    "handledLines": [
-      "Whenever you cast a spell, you gain 1 life for each spell you've cast this turn."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever you cast a spell, you gain 1 life for each spell you've cast this turn.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "spellsCastThisTurn"
-              },
-              "op": "gainLife"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "caster": "you",
-            "when": "castsSpell"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-aetherspouts",
@@ -64183,76 +62297,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-basri-s-lieutenant",
-    "name": "Basri's Lieutenant",
-    "handledLines": [
-      "unrecognized rules text: \"Whenever this creature or another creature you control dies, if it had a +1/+1 counter on it, create a 2/2 white Knight creature token with vigilance.\""
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this or another creature you control dies with a +1/+1 counter, create a 2/2 white Knight with vigilance",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "createToken",
-              "spec": {
-                "colors": [
-                  "W"
-                ],
-                "keywords": [
-                  "vigilance"
-                ],
-                "name": "Knight",
-                "power": 2,
-                "subtypes": [
-                  "Knight"
-                ],
-                "toughness": 2,
-                "typeLine": "Creature — Knight",
-                "types": [
-                  "Creature"
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "targets": [],
-          "trigger": {
-            "condition": {
-              "kind": "triggerObjectMatches",
-              "selector": {
-                "counter": "+1/+1",
-                "kind": "hasCounter"
-              }
-            },
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  }
-                ]
-              }
-            },
-            "when": "dies"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-batterbone",
     "name": "Batterbone",
     "handledLines": [
@@ -64884,47 +62928,6 @@
     }
   },
   {
-    "oracleId": "oracle-biotransference",
-    "name": "Biotransference",
-    "handledLines": [
-      "Creatures you control are artifacts in addition to their other types. The same is true for creature spells you control and creature cards you own that aren't on the battlefield."
-    ],
-    "def": {
-      "ruleStatics": [
-        {
-          "addTypes": [
-            "Artifact"
-          ],
-          "ifType": "Creature",
-          "kind": "alsoTypesOffBattlefield"
-        }
-      ],
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "type",
-                "value": "Creature"
-              },
-              {
-                "kind": "controller",
-                "who": "you"
-              }
-            ]
-          },
-          "op": {
-            "addTypes": [
-              "Artifact"
-            ],
-            "layer": 4
-          }
-        }
-      ]
-    }
-  },
-  {
     "oracleId": "oracle-bitterthorn-nissa-s-animus",
     "name": "Bitterthorn, Nissa's Animus",
     "handledLines": [
@@ -65271,54 +63274,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-bloomvine-regent-claim-territory:back",
-    "name": "Claim Territory",
-    "handledLines": [
-      "Search your library for up to two basic Forest cards, reveal them, put one onto the battlefield tapped and the other into your hand, then shuffle."
-    ],
-    "def": {
-      "spellAbility": {
-        "effects": [
-          {
-            "count": {
-              "kind": "const",
-              "n": 2
-            },
-            "destinations": [
-              {
-                "tapped": true,
-                "zone": "battlefield"
-              },
-              {
-                "zone": "hand"
-              }
-            ],
-            "filter": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "supertype",
-                  "value": "Basic"
-                },
-                {
-                  "kind": "subtype",
-                  "value": "Forest"
-                }
-              ]
-            },
-            "op": "searchLibrary",
-            "reveal": true
-          },
-          {
-            "op": "shuffle"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    }
-  },
-  {
     "oracleId": "oracle-bogardan-hellkite",
     "name": "Bogardan Hellkite",
     "handledLines": [
@@ -65448,154 +63403,6 @@
         ]
       }
     }
-  },
-  {
-    "oracleId": "oracle-boomer-scrapper",
-    "name": "Boomer Scrapper",
-    "handledLines": [
-      "Whenever this creature enters or attacks, you lose 1 life and create a Junk token."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature enters or attacks, you lose 1 life and create a Junk token.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "loseLife"
-            },
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "createToken",
-              "spec": {
-                "activatedAbilities": [
-                  {
-                    "ability": {
-                      "description": "{T}, Sacrifice this token: Exile the top card of your library. You may play that card this turn. Activate only as a sorcery.",
-                      "effects": [
-                        {
-                          "count": {
-                            "kind": "const",
-                            "n": 1
-                          },
-                          "op": "exileTopNPlayableUntilEot"
-                        }
-                      ],
-                      "kind": "activated",
-                      "targets": []
-                    },
-                    "costs": [
-                      {
-                        "kind": "tap"
-                      },
-                      {
-                        "kind": "sacrificeSelf"
-                      }
-                    ],
-                    "timing": "sorcery"
-                  }
-                ],
-                "colors": [],
-                "name": "Junk",
-                "power": null,
-                "subtypes": [
-                  "Junk"
-                ],
-                "toughness": null,
-                "typeLine": "Artifact — Junk",
-                "types": [
-                  "Artifact"
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        },
-        {
-          "description": "Whenever this creature enters or attacks, you lose 1 life and create a Junk token.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "loseLife"
-            },
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "createToken",
-              "spec": {
-                "activatedAbilities": [
-                  {
-                    "ability": {
-                      "description": "{T}, Sacrifice this token: Exile the top card of your library. You may play that card this turn. Activate only as a sorcery.",
-                      "effects": [
-                        {
-                          "count": {
-                            "kind": "const",
-                            "n": 1
-                          },
-                          "op": "exileTopNPlayableUntilEot"
-                        }
-                      ],
-                      "kind": "activated",
-                      "targets": []
-                    },
-                    "costs": [
-                      {
-                        "kind": "tap"
-                      },
-                      {
-                        "kind": "sacrificeSelf"
-                      }
-                    ],
-                    "timing": "sorcery"
-                  }
-                ],
-                "colors": [],
-                "name": "Junk",
-                "power": null,
-                "subtypes": [
-                  "Junk"
-                ],
-                "toughness": null,
-                "typeLine": "Artifact — Junk",
-                "types": [
-                  "Artifact"
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "attacks"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-boon-bringer-valkyrie",
@@ -66143,78 +63950,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-break-down",
-    "name": "Break Down",
-    "handledLines": [
-      "Destroy target artifact or enchantment. Create a Junk token."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Destroy target artifact or enchantment. Create a Junk token. (It's an artifact with \"{T}, Sacrifice this token: Exile the top card of your library. You may play that card this turn. Activate only as a sorcery.\")",
-        "effects": [
-          {
-            "op": "destroy",
-            "target": 0
-          },
-          {
-            "count": {
-              "kind": "const",
-              "n": 1
-            },
-            "op": "createToken",
-            "spec": {
-              "activatedAbilities": [
-                {
-                  "ability": {
-                    "description": "{T}, Sacrifice this token: Exile the top card of your library. You may play that card this turn. Activate only as a sorcery.",
-                    "effects": [
-                      {
-                        "count": {
-                          "kind": "const",
-                          "n": 1
-                        },
-                        "op": "exileTopNPlayableUntilEot"
-                      }
-                    ],
-                    "kind": "activated",
-                    "targets": []
-                  },
-                  "costs": [
-                    {
-                      "kind": "tap"
-                    },
-                    {
-                      "kind": "sacrificeSelf"
-                    }
-                  ],
-                  "timing": "sorcery"
-                }
-              ],
-              "colors": [],
-              "name": "Junk",
-              "power": null,
-              "subtypes": [
-                "Junk"
-              ],
-              "toughness": null,
-              "typeLine": "Artifact — Junk",
-              "types": [
-                "Artifact"
-              ]
-            }
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "artifactOrEnchantment"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-breena-the-demagogue",
     "name": "Breena, the Demagogue",
     "handledLines": [
@@ -66671,31 +64406,6 @@
               "kind": "combatRole",
               "role": "attacking"
             },
-            "kind": "creature"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-bulk-up",
-    "name": "Bulk Up",
-    "handledLines": [
-      "Double target creature's power until end of turn."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Double target creature's power until end of turn.",
-        "effects": [
-          {
-            "op": "doublePowerTarget",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
             "kind": "creature"
           }
         ]
@@ -68116,7 +65826,6 @@
     "oracleId": "oracle-chimil-the-inner-sun",
     "name": "Chimil, the Inner Sun",
     "handledLines": [
-      "unrecognized rules text: \"At the beginning of your end step, discover 5.\"",
       "unrecognized rules text: \"Spells you control can't be countered.\""
     ],
     "def": {
@@ -68884,52 +66593,6 @@
           },
           "kind": "costReduction",
           "selfOnly": true
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-coastal-piracy",
-    "name": "Coastal Piracy",
-    "handledLines": [
-      "Whenever a creature you control deals combat damage to an opponent, you may draw a card."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever a creature you control deals combat damage to an opponent, you may draw a card.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "draw"
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            },
-            "when": "dealsCombatDamageToPlayer"
-          }
         }
       ]
     },
@@ -71230,69 +68893,6 @@
     }
   },
   {
-    "oracleId": "oracle-dark-dweller-oracle",
-    "name": "Dark-Dweller Oracle",
-    "handledLines": [
-      "{1}, Sacrifice a creature: Exile the top card of your library. You may play that card this turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{1}, Sacrifice a creature: Exile the top card of your library. You may play that card this turn.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 1
-                },
-                "op": "exileTopNPlayableUntilEot"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 1
-              },
-              "kind": "mana"
-            },
-            {
-              "allowSelf": true,
-              "count": 1,
-              "kind": "sacrificeOther",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  }
-                ]
-              }
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-dark-fortress",
     "name": "Dark Fortress",
     "handledLines": [
@@ -72715,58 +70315,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-devilish-valet",
-    "name": "Devilish Valet",
-    "handledLines": [
-      "Whenever another creature you control enters, double this creature's power until end of turn."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever another creature you control enters, double this creature's power until end of turn.",
-          "effects": [
-            {
-              "op": "pumpEachUntilEot",
-              "power": {
-                "kind": "powerOfSource"
-              },
-              "selector": {
-                "kind": "self"
-              },
-              "toughness": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "other"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-diabolic-vision",
     "name": "Diabolic Vision",
     "handledLines": [
@@ -73827,24 +71375,6 @@
       }
     },
     "compose": "append"
-  },
-  {
-    "oracleId": "oracle-dracogenesis",
-    "name": "Dracogenesis",
-    "handledLines": [
-      "You may cast Dragon spells without paying their mana costs."
-    ],
-    "def": {
-      "ruleStatics": [
-        {
-          "filter": {
-            "kind": "subtype",
-            "value": "Dragon"
-          },
-          "kind": "castWithoutPayingManaCost"
-        }
-      ]
-    }
   },
   {
     "oracleId": "oracle-draconic-destiny",
@@ -76151,39 +73681,6 @@
     }
   },
   {
-    "oracleId": "oracle-etali-s-favor",
-    "name": "Etali's Favor",
-    "handledLines": [
-      "When this Aura enters, discover 3."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this Aura enters, discover 3.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 3
-              },
-              "op": "discover"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-ethereal-investigator",
     "name": "Ethereal Investigator",
     "handledLines": [
@@ -77716,76 +75213,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-field-of-souls",
-    "name": "Field of Souls",
-    "handledLines": [
-      "Whenever a nontoken creature is put into your graveyard from the battlefield, create a 1/1 white Spirit creature token with flying."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever a nontoken creature is put into your graveyard from the battlefield, create a 1/1 white Spirit creature token with flying.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "createToken",
-              "spec": {
-                "colors": [
-                  "W"
-                ],
-                "keywords": [
-                  "flying"
-                ],
-                "name": "Spirit",
-                "power": 1,
-                "subtypes": [
-                  "Spirit"
-                ],
-                "toughness": 1,
-                "typeLine": "Creature — Spirit",
-                "types": [
-                  "Creature"
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "not",
-                    "of": {
-                      "kind": "isToken"
-                    }
-                  },
-                  {
-                    "kind": "owner",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            },
-            "when": "dies"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-fierce-guardianship",
     "name": "Fierce Guardianship",
     "handledLines": [],
@@ -79148,41 +76575,6 @@
       }
     },
     "compose": "append"
-  },
-  {
-    "oracleId": "oracle-franklin-richards-ascendant",
-    "name": "Franklin Richards, Ascendant",
-    "handledLines": [
-      "unrecognized rules text: \"At the beginning of combat on your turn, if you've cast a noncreature spell this turn, discover 6.\""
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "If you cast a noncreature spell this turn, discover six",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 6
-              },
-              "op": "discover"
-            }
-          ],
-          "kind": "triggered",
-          "targets": [],
-          "trigger": {
-            "condition": {
-              "category": "noncreature",
-              "cmp": ">=",
-              "kind": "castSpellThisTurn",
-              "n": 1
-            },
-            "player": "you",
-            "when": "beginningOfCombat"
-          }
-        }
-      ]
-    }
   },
   {
     "oracleId": "oracle-frenzied-goblin",
@@ -83744,108 +81136,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-hidden-cataract",
-    "name": "Hidden Cataract",
-    "handledLines": [
-      "{4}{U}, {T}, Sacrifice this land: Discover 4. Activate only as a sorcery."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{4}{U}, {T}, Sacrifice this land: Discover 4. Activate only as a sorcery.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 4
-                },
-                "op": "discover"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 1,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 4
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            },
-            {
-              "kind": "sacrificeSelf"
-            }
-          ],
-          "timing": "sorcery"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-hidden-courtyard",
-    "name": "Hidden Courtyard",
-    "handledLines": [
-      "{4}{W}, {T}, Sacrifice this land: Discover 4. Activate only as a sorcery."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{4}{W}, {T}, Sacrifice this land: Discover 4. Activate only as a sorcery.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 4
-                },
-                "op": "discover"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 1
-                },
-                "colorless": 0,
-                "generic": 4
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            },
-            {
-              "kind": "sacrificeSelf"
-            }
-          ],
-          "timing": "sorcery"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-hidden-footblade",
     "name": "Hidden Footblade",
     "handledLines": [
@@ -83930,159 +81220,6 @@
               "B"
             ]
           ]
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-hidden-necropolis",
-    "name": "Hidden Necropolis",
-    "handledLines": [
-      "{4}{B}, {T}, Sacrifice this land: Discover 4. Activate only as a sorcery."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{4}{B}, {T}, Sacrifice this land: Discover 4. Activate only as a sorcery.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 4
-                },
-                "op": "discover"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 1,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 4
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            },
-            {
-              "kind": "sacrificeSelf"
-            }
-          ],
-          "timing": "sorcery"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-hidden-nursery",
-    "name": "Hidden Nursery",
-    "handledLines": [
-      "{4}{G}, {T}, Sacrifice this land: Discover 4. Activate only as a sorcery."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{4}{G}, {T}, Sacrifice this land: Discover 4. Activate only as a sorcery.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 4
-                },
-                "op": "discover"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 1,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 4
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            },
-            {
-              "kind": "sacrificeSelf"
-            }
-          ],
-          "timing": "sorcery"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-hidden-volcano",
-    "name": "Hidden Volcano",
-    "handledLines": [
-      "{4}{R}, {T}, Sacrifice this land: Discover 4. Activate only as a sorcery."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{4}{R}, {T}, Sacrifice this land: Discover 4. Activate only as a sorcery.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 4
-                },
-                "op": "discover"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 1,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 4
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            },
-            {
-              "kind": "sacrificeSelf"
-            }
-          ],
-          "timing": "sorcery"
         }
       ]
     },
@@ -85850,7 +82987,6 @@
     "oracleId": "oracle-intermediate-chirography",
     "name": "Intermediate Chirography",
     "handledLines": [
-      "unrecognized rules text: \"At the beginning of each end step, if a modified creature died under your control this turn, create a 2/1 white and black Inkling creature token with flying.\"",
       "unrecognized rules text: \"When this Class enters, create a 2/1 white and black Inkling creature token with flying.\"",
       "unrecognized rules text: \"{1}{B}: Level 2\"",
       "unrecognized rules text: \"{2}{B}: Level 3\"",
@@ -91516,75 +88652,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-march-from-the-black-gate",
-    "name": "March from the Black Gate",
-    "handledLines": [
-      "When this enchantment enters and whenever an Army you control attacks, amass Orcs 1."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this enchantment enters and whenever an Army you control attacks, amass Orcs 1.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "amass",
-              "subtype": "Orc"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        },
-        {
-          "description": "When this enchantment enters and whenever an Army you control attacks, amass Orcs 1.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "amass",
-              "subtype": "Orc"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "subtype",
-                    "value": "Army"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  }
-                ]
-              }
-            },
-            "when": "attacks"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-marchesa-the-black-rose",
     "name": "Marchesa, the Black Rose",
     "handledLines": [
@@ -91772,60 +88839,6 @@
               }
             },
             "when": "dealsCombatDamageToPlayer"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-marit-lage-s-slumber",
-    "name": "Marit Lage's Slumber",
-    "handledLines": [
-      "Whenever ~ or another snow permanent you control enters, scry 1."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever Marit Lage's Slumber or another snow permanent you control enters, scry 1.",
-          "effects": [
-            {
-              "count": 1,
-              "op": "scry"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "self"
-                  },
-                  {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "other"
-                      },
-                      {
-                        "kind": "controller",
-                        "who": "you"
-                      },
-                      {
-                        "kind": "supertype",
-                        "value": "Snow"
-                      }
-                    ]
-                  }
-                ]
-              }
-            },
-            "when": "enters"
           }
         }
       ]
@@ -93652,51 +90665,6 @@
     }
   },
   {
-    "oracleId": "oracle-morbid-opportunist",
-    "name": "Morbid Opportunist",
-    "handledLines": [
-      "Whenever one or more other creatures die, draw a card. This ability triggers only once each turn."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever one or more other creatures die, draw a card",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "draw"
-            }
-          ],
-          "kind": "triggered",
-          "targets": [],
-          "trigger": {
-            "aggregate": true,
-            "oncePerTurn": true,
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "other"
-                  }
-                ]
-              }
-            },
-            "when": "dies"
-          }
-        }
-      ]
-    }
-  },
-  {
     "oracleId": "oracle-mordant-dragon",
     "name": "Mordant Dragon",
     "handledLines": [
@@ -93831,38 +90799,6 @@
         }
       }
     }
-  },
-  {
-    "oracleId": "oracle-mr-orfeo-the-boulder",
-    "name": "Mr. Orfeo, the Boulder",
-    "handledLines": [
-      "Whenever you attack, double target creature's power until end of turn."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever you attack, double target creature's power until end of turn.",
-          "effects": [
-            {
-              "op": "doublePowerTarget",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "kind": "creature"
-            }
-          ],
-          "trigger": {
-            "attacker": "you",
-            "when": "attackDeclared"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-ms-bumbleflower",
@@ -95436,72 +92372,6 @@
                   }
                 ]
               }
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-neverwinter-dryad",
-    "name": "Neverwinter Dryad",
-    "handledLines": [
-      "{2}, Sacrifice this creature: Search your library for a basic Forest card, put it onto the battlefield tapped, then shuffle."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{2}, Sacrifice this creature: Search your library for a basic Forest card, put it onto the battlefield tapped, then shuffle.",
-            "effects": [
-              {
-                "destinations": [
-                  {
-                    "tapped": true,
-                    "zone": "battlefield"
-                  }
-                ],
-                "filter": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "supertype",
-                      "value": "Basic"
-                    },
-                    {
-                      "kind": "subtype",
-                      "value": "Forest"
-                    }
-                  ]
-                },
-                "op": "searchLibrary"
-              },
-              {
-                "op": "shuffle"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 2
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "sacrificeSelf"
             }
           ],
           "timing": "any"
@@ -99242,52 +96112,6 @@
       ]
     },
     "compose": "append"
-  },
-  {
-    "oracleId": "oracle-professional-face-breaker",
-    "name": "Professional Face-Breaker",
-    "handledLines": [
-      "Sacrifice a Treasure: Exile the top card of your library. You may play that card this turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "Sacrifice a Treasure: Exile the top card of your library. You may play that card this turn",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 1
-                },
-                "op": "exileTopNPlayableUntilEot"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "kind": "sacrificeOther",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "subtype",
-                    "value": "Treasure"
-                  }
-                ]
-              }
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    }
   },
   {
     "oracleId": "oracle-progenitor-mimic",
@@ -103410,68 +100234,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "oracle-scion-of-opulence",
-    "name": "Scion of Opulence",
-    "handledLines": [
-      "{R}, Sacrifice two artifacts: Exile the top card of your library. You may play that card this turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{R}, Sacrifice two artifacts: Exile the top card of your library. You may play that card this turn.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 1
-                },
-                "op": "exileTopNPlayableUntilEot"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 1,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 0
-              },
-              "kind": "mana"
-            },
-            {
-              "count": 2,
-              "kind": "sacrificeOther",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Artifact"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  }
-                ]
-              }
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-scion-of-the-ur-dragon",
@@ -107784,88 +104546,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-spiteful-banditry",
-    "name": "Spiteful Banditry",
-    "handledLines": [
-      "Whenever one or more creatures your opponents control die, you create a Treasure token. This ability triggers only once each turn."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever one or more creatures your opponents control die, you create a Treasure token. This ability triggers only once each turn.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "createToken",
-              "spec": {
-                "colors": [],
-                "manaAbilities": [
-                  {
-                    "costs": [
-                      {
-                        "kind": "tap"
-                      },
-                      {
-                        "kind": "sacrificeSelf"
-                      }
-                    ],
-                    "units": [
-                      [
-                        "W",
-                        "U",
-                        "B",
-                        "R",
-                        "G"
-                      ]
-                    ]
-                  }
-                ],
-                "name": "Treasure",
-                "power": null,
-                "subtypes": [
-                  "Treasure"
-                ],
-                "toughness": null,
-                "typeLine": "Artifact — Treasure",
-                "types": [
-                  "Artifact"
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "aggregate": true,
-            "oncePerTurn": true,
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "opponents"
-                  }
-                ]
-              }
-            },
-            "when": "dies"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-split-decision",
     "name": "Split Decision",
     "handledLines": [
@@ -108479,55 +105159,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-stocking-the-pantry",
-    "name": "Stocking the Pantry",
-    "handledLines": [
-      "Whenever you put one or more +1/+1 counters on a creature you control, put a supply counter on this enchantment."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever you put one or more +1/+1 counters on a creature you control, put a supply counter on this enchantment.",
-          "effects": [
-            {
-              "count": 1,
-              "counter": "supply",
-              "op": "putCountersEach",
-              "selector": {
-                "kind": "self"
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "byYou": true,
-            "counter": "+1/+1",
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            },
-            "when": "countersPut"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-stone-of-erech",
     "name": "Stone of Erech",
     "handledLines": [
@@ -108753,20 +105384,6 @@
       }
     },
     "compose": "append"
-  },
-  {
-    "oracleId": "oracle-stridehangar-automaton",
-    "name": "Stridehangar Automaton",
-    "handledLines": [
-      "If one or more artifact tokens would be created under your control, those tokens plus an additional 1/1 colorless Thopter artifact creature token with flying are created instead."
-    ],
-    "def": {
-      "ruleStatics": [
-        {
-          "kind": "artifactTokenCreatesThopter"
-        }
-      ]
-    }
   },
   {
     "oracleId": "oracle-stroke-of-midnight",
@@ -111997,70 +108614,6 @@
     "def": {}
   },
   {
-    "oracleId": "oracle-thorn-mammoth",
-    "name": "Thorn Mammoth",
-    "handledLines": [
-      "Whenever this creature or another creature you control enters, this creature fights up to one target creature you don't control."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature or another creature you control enters, this creature fights up to one target creature you don't control.",
-          "effects": [
-            {
-              "a": "source",
-              "bSlot": 0,
-              "op": "fightUpToOneChosen"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "controller": "opponent",
-              "count": {
-                "max": 1,
-                "min": 0
-              },
-              "kind": "creature"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "self"
-                  },
-                  {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "other"
-                      },
-                      {
-                        "kind": "controller",
-                        "who": "you"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Creature"
-                      }
-                    ]
-                  }
-                ]
-              }
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-thorn-of-the-black-rose",
     "name": "Thorn of the Black Rose",
     "handledLines": [
@@ -114386,94 +110939,6 @@
     }
   },
   {
-    "oracleId": "oracle-trumpeting-carnosaur",
-    "name": "Trumpeting Carnosaur",
-    "handledLines": [
-      "unrecognized rules text: \"When this creature enters, discover 5.\""
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "Discard this card and pay {2}{R}: deal three to target creature or planeswalker",
-            "effects": [
-              {
-                "amount": {
-                  "kind": "const",
-                  "n": 3
-                },
-                "op": "dealDamage",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "filter": {
-                  "kind": "anyOf",
-                  "of": [
-                    {
-                      "kind": "type",
-                      "value": "Creature"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Planeswalker"
-                    }
-                  ]
-                },
-                "kind": "permanent"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 1,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 2
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "discardSelf"
-            }
-          ],
-          "timing": "any",
-          "zone": "hand"
-        }
-      ],
-      "triggers": [
-        {
-          "description": "Discover five",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 5
-              },
-              "op": "discover"
-            }
-          ],
-          "kind": "triggered",
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    }
-  },
-  {
     "oracleId": "oracle-trygon-prime",
     "name": "Trygon Prime",
     "handledLines": [
@@ -115929,73 +112394,6 @@
         "targets": []
       }
     }
-  },
-  {
-    "oracleId": "oracle-valley-mightcaller",
-    "name": "Valley Mightcaller",
-    "handledLines": [
-      "Whenever another Frog, Rabbit, Raccoon, or Squirrel you control enters, put a +1/+1 counter on this creature."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever another Frog, Rabbit, Raccoon, or Squirrel you control enters, put a +1/+1 counter on this creature.",
-          "effects": [
-            {
-              "count": 1,
-              "counter": "+1/+1",
-              "op": "putCountersEach",
-              "selector": {
-                "kind": "self"
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "other"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "anyOf",
-                    "of": [
-                      {
-                        "kind": "subtype",
-                        "value": "Frog"
-                      },
-                      {
-                        "kind": "subtype",
-                        "value": "Rabbit"
-                      },
-                      {
-                        "kind": "subtype",
-                        "value": "Raccoon"
-                      },
-                      {
-                        "kind": "subtype",
-                        "value": "Squirrel"
-                      }
-                    ]
-                  }
-                ]
-              }
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-valley-rotcaller",
@@ -117546,61 +113944,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-vraan-executioner-thane",
-    "name": "Vraan, Executioner Thane",
-    "handledLines": [
-      "Whenever one or more other creatures you control die, each opponent loses 2 life and you gain 2 life. This ability triggers only once each turn."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever one or more other creatures you control die, each opponent loses 2 life and you gain 2 life. This ability triggers only once each turn.",
-          "effects": [
-            {
-              "amount": 2,
-              "op": "eachOpponentLosesLife"
-            },
-            {
-              "amount": {
-                "kind": "const",
-                "n": 2
-              },
-              "op": "gainLife"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "aggregate": true,
-            "oncePerTurn": true,
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "other"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  }
-                ]
-              }
-            },
-            "when": "dies"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-vraska-s-fall",
     "name": "Vraska's Fall",
     "handledLines": [
@@ -118567,61 +114910,6 @@
             }
           ],
           "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-welcoming-vampire",
-    "name": "Welcoming Vampire",
-    "handledLines": [
-      "Whenever one or more other creatures you control with power 2 or less enter, draw a card. This ability triggers only once each turn."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever one or more other creatures you control with power 2 or less enter, draw a card. This ability triggers only once each turn.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "draw"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "aggregate": true,
-            "oncePerTurn": true,
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "other"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "powerAtMost",
-                    "n": 2
-                  }
-                ]
-              }
-            },
-            "when": "enters"
-          }
         }
       ]
     },

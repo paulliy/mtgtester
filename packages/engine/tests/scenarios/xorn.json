@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "card": "Xorn",
+  "supportCards": [
+    {
+      "name": "Scenario Hoard",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Create a Treasure token."
+    },
+    {
+      "name": "Scenario Feast",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Create two Food tokens."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "xorn-adds-a-treasure",
+      "title": "Xorn: one more Treasure",
+      "clauses": [1],
+      "instructions": ["Cast Xorn, then Scenario Hoard, which creates a Treasure."],
+      "expectedOutcome": "P1 has two Treasures.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain"],
+          "hand": ["Xorn", "Scenario Hoard"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Xorn/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Hoard/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Treasure", "Treasure"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "xorn-ignores-food",
+      "title": "Xorn: other tokens are unchanged",
+      "clauses": [1],
+      "instructions": [
+        "Cast Scenario Feast, which creates two Foods, with Xorn on the battlefield."
+      ],
+      "expectedOutcome": "P1 has two Foods and no Treasure.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Xorn", "Mountain"],
+          "hand": ["Scenario Feast"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Feast/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Food", "Food"],
+            "lacks": ["Treasure"]
+          }
+        }
+      ]
+    }
+  ]
+}

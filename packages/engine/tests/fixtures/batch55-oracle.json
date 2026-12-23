@@ -1,0 +1,1643 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-13",
+  "cards": [
+    {
+      "sha256": "be15ef5c095cba75c1d0707d0cca57f780783740c6f6bcd7f802135e81a3fadb",
+      "card": {
+        "oracleId": "13a3f2c1-0454-4661-a462-542254f8360d",
+        "scryfallId": "0de47f44-8c5e-4114-9064-145d2d8813c6",
+        "name": "Whirlpool Rider",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Merfolk",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Merfolk"
+        ],
+        "oracleText": "When this creature enters, shuffle the cards from your hand into your library, then draw that many cards.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b6d165e2c68318ee26eac34d525314d3fb1010374d6b0a4d0e6eeede782870b8",
+      "card": {
+        "oracleId": "8c31fec9-e4b3-4761-990e-7be38eb05604",
+        "scryfallId": "b26d50dd-54a1-43ce-9884-3999f698d97b",
+        "name": "Karmic Guide",
+        "manaCost": "{3}{W}{W}",
+        "cmc": 5,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Angel Spirit",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Angel",
+          "Spirit"
+        ],
+        "oracleText": "Flying, protection from black\nEcho {3}{W}{W} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)\nWhen this creature enters, return target creature card from your graveyard to the battlefield.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Echo",
+          "Flying",
+          "Protection"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "80b0143c8a0b7f4bac3291da62e840109c10d25fa9471c72c8bd09efa8aea0c9",
+      "card": {
+        "oracleId": "aa44171d-1c76-40a7-82fc-5ef2abbca647",
+        "scryfallId": "1e06d6be-c2a3-4c73-a916-89674c0ddfed",
+        "name": "Patrolling Peacemaker",
+        "manaCost": "{2}{W}",
+        "cmc": 3,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Artifact Creature — Robot Soldier",
+        "supertypes": [],
+        "types": [
+          "Artifact",
+          "Creature"
+        ],
+        "subtypes": [
+          "Robot",
+          "Soldier"
+        ],
+        "oracleText": "This creature enters with two +1/+1 counters on it.\nWhenever an opponent commits a crime, proliferate. (They commit a crime if they target an opponent, anything an opponent controls, and/or cards in an opponent's graveyard. To proliferate, you choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+        "power": "0",
+        "toughness": "0",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Proliferate"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "4ea208b20d15595e7f9a9d086572ab6503f85779d1eb00591591c523c3b8ba03",
+      "card": {
+        "oracleId": "c4d2fdf9-637d-4e97-ae33-45f2d27bf8cd",
+        "scryfallId": "99a90d13-891c-45cc-b1d5-6080ebae5862",
+        "name": "Airbender Ascension",
+        "manaCost": "{1}{W}",
+        "cmc": 2,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "When this enchantment enters, airbend up to one target creature.\nWhenever a creature you control enters, put a quest counter on this enchantment.\nAt the beginning of your end step, if this enchantment has four or more quest counters on it, exile up to one target creature you control, then return it to the battlefield under its owner's control.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Airbend"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "688daa55bb1cb4edb3e3906343f578edfcbb4e0786ab2dbff9ad469d8908c078",
+      "card": {
+        "oracleId": "e101b744-9175-4aa5-bf80-d6944359e538",
+        "scryfallId": "e2bcd0a6-e94d-4a21-a334-a57459c1b8cc",
+        "name": "Airbending Lesson",
+        "manaCost": "{2}{W}",
+        "cmc": 3,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Instant — Lesson",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [
+          "Lesson"
+        ],
+        "oracleText": "Airbend target nonland permanent. (Exile it. While it's exiled, its owner may cast it for {2} rather than its mana cost.)\nDraw a card.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Airbend"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "52b85681647d9c67ad6677c983b76e8fe109ddb7a7d83a17c045e92f769607bd",
+      "card": {
+        "oracleId": "7488ce54-37c6-475c-b327-59f52f2b1424",
+        "scryfallId": "9657a0c0-2c26-4331-8e62-f032265a01af",
+        "name": "Haru, Hidden Talent",
+        "manaCost": "{1}{G}",
+        "cmc": 2,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Legendary Creature — Human Peasant Ally",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Peasant",
+          "Ally"
+        ],
+        "oracleText": "Whenever another Ally you control enters, earthbend 1. (Target land you control becomes a 0/0 creature with haste that's still a land. Put a +1/+1 counter on it. When it dies or is exiled, return it to the battlefield tapped.)",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Earthbend"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f98697a76b47d1f2d6ff67ea2089702922fc9739e04fb110565daab67245ab4a",
+      "card": {
+        "oracleId": "796009b3-73b5-42c0-a490-66f12be5a42e",
+        "scryfallId": "41bab8de-6e0f-4ccd-a303-01e9c8c82d3f",
+        "name": "Braid of Fire",
+        "manaCost": "{1}{R}",
+        "cmc": 2,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Cumulative upkeep—Add {R}. (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Cumulative upkeep"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "3fe2579ae0e4fa848e75d3bc9c1accca3ac177474a7fc8d85d482515efc01352",
+      "card": {
+        "oracleId": "5e113f0f-4469-4276-82e1-0a804f3de444",
+        "scryfallId": "eccd63b3-3a3a-4661-9d6e-fb8152429bdb",
+        "name": "Earthbending Lesson",
+        "manaCost": "{3}{G}",
+        "cmc": 4,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Sorcery — Lesson",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [
+          "Lesson"
+        ],
+        "oracleText": "Earthbend 4. (Target land you control becomes a 0/0 creature with haste that's still a land. Put four +1/+1 counters on it. When it dies or is exiled, return it to the battlefield tapped.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Earthbend"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "405286aba49f9c5ae5c5fca8e171a99fbe631224e3d4b908f73d3d65e070bd65",
+      "card": {
+        "oracleId": "fbc7350c-d392-44bf-92f7-8dd4743a73b4",
+        "scryfallId": "d326bff1-5370-4817-8370-6da87a061058",
+        "name": "Serum Snare",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Return target nonland permanent to its owner's hand. If that permanent had mana value 3 or less, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Proliferate"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "30e77063915bb4a398462ac0e636dd5313797495a8f397240b60955672f3ae0c",
+      "card": {
+        "oracleId": "d33ee141-a880-4368-a274-a6ae2f2c624b",
+        "scryfallId": "ec27a466-5457-44c6-a842-1de7d3788d66",
+        "name": "The Boulder, Ready to Rumble",
+        "manaCost": "{3}{G}",
+        "cmc": 4,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Legendary Creature — Human Warrior Performer",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Warrior",
+          "Performer"
+        ],
+        "oracleText": "Whenever The Boulder attacks, earthbend X, where X is the number of creatures you control with power 4 or greater. (Target land you control becomes a 0/0 creature with haste that's still a land. Put X +1/+1 counters on it. When it dies or is exiled, return it to the battlefield tapped.)",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Earthbend"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e65d75a505e68e0b3aa978243c342ccd55d76080a4cd3e8ce5c55c69a6c920cd",
+      "card": {
+        "oracleId": "1b30210d-10e9-4703-8967-032063bb4f26",
+        "scryfallId": "753db072-5d6a-4f37-8f7d-255572ecd3bd",
+        "name": "Cut Down",
+        "manaCost": "{B}",
+        "cmc": 1,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Destroy target creature with total power and toughness 5 or less.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "2b6df95fcea8820a4a094e170e6cc38a995d44c3e681a416c1a3fdb940a2a423",
+      "card": {
+        "oracleId": "d1ecfad3-e79a-447b-a932-68ef728eaf1f",
+        "scryfallId": "52b213d3-6f68-43e6-91e9-435d8fe1f34c",
+        "name": "Rockalanche",
+        "manaCost": "{2}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Sorcery — Lesson",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [
+          "Lesson"
+        ],
+        "oracleText": "Earthbend X, where X is the number of Forests you control. (Target land you control becomes a 0/0 creature with haste that's still a land. Put X +1/+1 counters on it. When it dies or is exiled, return it to the battlefield tapped.)\nFlashback {5}{G} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Earthbend",
+          "Flashback"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "682f5f0cbc3a41507c35500e267db69e9255695a94eb2d3240fe33419b463df5",
+      "card": {
+        "oracleId": "b828ba28-e98d-498b-9ab4-d4aa7143e407",
+        "scryfallId": "2524645e-b066-4351-885b-10faa8d819d7",
+        "name": "Pantlaza, Sun-Favored",
+        "manaCost": "{2}{R}{G}{W}",
+        "cmc": 5,
+        "colors": [
+          "G",
+          "R",
+          "W"
+        ],
+        "colorIdentity": [
+          "G",
+          "R",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Dinosaur",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Dinosaur"
+        ],
+        "oracleText": "Whenever Pantlaza or another Dinosaur you control enters, you may discover X, where X is that creature's toughness. Do this only once each turn. (Exile cards from the top of your library until you exile a nonland card with that mana value or less. Cast it without paying its mana cost or put it into your hand. Put the rest on the bottom in a random order.)",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Discover"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "533a5cee530c3444c8b08a49b96b8ef3732d50b3a260230f7da729549b457460",
+      "card": {
+        "oracleId": "afbc348a-7b27-4577-8c24-cd6d5b894dc1",
+        "scryfallId": "ef261999-1c18-46f3-bbd6-72911e14328f",
+        "name": "Expansion Algorithm",
+        "manaCost": "{X}{U}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Proliferate X times. (To proliferate, choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Proliferate"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "6800576eeb669f5242d5a9e99e62445593a16e40962dcef6ef03e09ea0d0ffe6",
+      "card": {
+        "oracleId": "ff92fa60-f0fe-496e-8155-d9d6f5af651b",
+        "scryfallId": "e27ed185-eb2b-42dd-b48e-3c8d4456268b",
+        "name": "Monk Gyatso",
+        "manaCost": "{3}{W}",
+        "cmc": 4,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Human Monk",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Monk"
+        ],
+        "oracleText": "Whenever another creature you control becomes the target of a spell or ability, you may airbend that creature. (Exile it. While it's exiled, its owner may cast it for {2} rather than its mana cost.)",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Airbend"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "513bcd3223f6fd54df4001f6a613bc90e3ae981a6a41a081f75d5af477f51e63",
+      "card": {
+        "oracleId": "35bba442-1aec-4d33-b502-4c580d61644b",
+        "scryfallId": "eca8d6f8-c6f1-437c-99e2-4281eae14a6f",
+        "name": "Fateful Absence",
+        "manaCost": "{1}{W}",
+        "cmc": 2,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Destroy target creature or planeswalker. Its controller investigates. (They create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Investigate"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b252674fb4032260dd5b12e4b12a09a5672e293374b1b1102d30cfa71df42b32",
+      "card": {
+        "oracleId": "b6e36e77-0cea-4b7a-b968-774b1e74a992",
+        "scryfallId": "9d4325ea-2e84-4871-a8d6-a42b1d3d6765",
+        "name": "Phyrexian Soulgorger",
+        "manaCost": "{3}",
+        "cmc": 3,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Snow Artifact Creature — Phyrexian Construct",
+        "supertypes": [
+          "Snow"
+        ],
+        "types": [
+          "Artifact",
+          "Creature"
+        ],
+        "subtypes": [
+          "Phyrexian",
+          "Construct"
+        ],
+        "oracleText": "Cumulative upkeep—Sacrifice a creature. (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.)",
+        "power": "8",
+        "toughness": "8",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Cumulative upkeep"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "80547f19a3f9650d9698e54a76a5676c5b86094d093c4d27f4defc1fb04dbc99",
+      "card": {
+        "oracleId": "60bfcaef-9014-4707-b681-cc3920bf223e",
+        "scryfallId": "5fea0c66-c776-4dc7-a235-f3822521cacd",
+        "name": "Foray of Orcs",
+        "manaCost": "{3}{R}",
+        "cmc": 4,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Amass Orcs 2. When you do, Foray of Orcs deals X damage to target creature an opponent controls, where X is the amassed Army's power. (To amass Orcs 2, put two +1/+1 counters on an Army you control. It's also an Orc. If you don't control an Army, create a 0/0 black Orc Army creature token first.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Amass"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "20d8a94f460f8082737e5f74a7d4ce107a31163e81beaa6041bb00550e55a1ac",
+      "card": {
+        "oracleId": "fd809587-773c-47ec-8676-cefef6d1e38f",
+        "scryfallId": "a8007012-39c5-4247-ba77-1cfcaade37fa",
+        "name": "Hall of Tagsin",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: Add {C}.\n{1}, {T}: Add one mana of any color.\n{4}, {T}: Create a tapped Powerstone token. (It's an artifact with \"{T}: Add {C}. This mana can't be spent to cast a nonartifact spell.\")",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "2f2721624d3f0b2115f3bb506878bd0b87e17948bebbd11e4f6c4ddd3bfbc1ec",
+      "card": {
+        "oracleId": "d5314006-afe0-4cdc-88f0-ff1f7d85fba9",
+        "scryfallId": "cfcd77b0-0081-4146-880f-71c51e78bfad",
+        "name": "Cracked Earth Technique",
+        "manaCost": "{4}{G}",
+        "cmc": 5,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Sorcery — Lesson",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [
+          "Lesson"
+        ],
+        "oracleText": "Earthbend 3, then earthbend 3. You gain 3 life. (To earthbend 3, target land you control becomes a 0/0 creature with haste that's still a land. Put three +1/+1 counters on it. When it dies or is exiled, return it to the battlefield tapped.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Earthbend"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c0c08a1eb0bfd363092a43c390b7985336dc1d0ca4fdf6e4749b6a5c82c64bec",
+      "card": {
+        "oracleId": "cf4a3b1a-4b87-473e-be1f-3aa3da45c28e",
+        "scryfallId": "8de80f71-82b5-499c-afc0-6bbae6b896ad",
+        "name": "Scheming Aspirant",
+        "manaCost": "{1}{B}",
+        "cmc": 2,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Phyrexian Advisor",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Phyrexian",
+          "Advisor"
+        ],
+        "oracleText": "Whenever you proliferate, each opponent loses 2 life and you gain 2 life.",
+        "power": "1",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Proliferate"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "9ce9479f38e95fb6b14a3bcc7de03886c189b0e5349d19598a2d9ed8e6e5d97f",
+      "card": {
+        "oracleId": "ba58f508-8036-496c-8a2f-c1e410165e93",
+        "scryfallId": "d068192a-6270-4981-819d-4945fa4a2b83",
+        "name": "Repel Calamity",
+        "manaCost": "{1}{W}",
+        "cmc": 2,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Destroy target creature with power or toughness 4 or greater.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e1a6cd021e1c42300f1c1cee060ac107ad9b23a5020633a9f2730fbb7a538929",
+      "card": {
+        "oracleId": "399fba23-fc13-440b-ab67-192eede6ecab",
+        "scryfallId": "9cc10845-8989-46ca-a57a-fd728fca0729",
+        "name": "Fire Nation Attacks",
+        "manaCost": "{4}{R}",
+        "cmc": 5,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Create two 2/2 red Soldier creature tokens with firebending 1. (Whenever a creature with firebending 1 attacks, add {R}. This mana lasts until end of combat.)\nFlashback {8}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flashback"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "58c8414ac4cf12570f15d5079218d56820565dfa94bb47e45865e927cfb1b9ef",
+      "card": {
+        "oracleId": "3a06f4c1-2af1-495f-914f-1ac4e26f87d4",
+        "scryfallId": "97715d22-f432-4f67-b4ea-47b8fe6edca5",
+        "name": "Widespread Brutality",
+        "manaCost": "{1}{B}{R}{R}",
+        "cmc": 4,
+        "colors": [
+          "B",
+          "R"
+        ],
+        "colorIdentity": [
+          "B",
+          "R"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Amass Zombies 2, then the Army you amassed deals damage equal to its power to each non-Army creature. (To amass Zombies 2, put two +1/+1 counters on an Army you control. It's also a Zombie. If you don't control an Army, create a 0/0 black Zombie Army creature token first.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Amass"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f5d3d1e923747128c2d7a230c64b52eb484c0bb9971975c2e0b1171f737289a8",
+      "card": {
+        "oracleId": "3debd5c7-da3c-4130-8ed9-e156e10034b6",
+        "scryfallId": "6168b472-0930-4db5-9920-407340b99050",
+        "name": "Arnyn, Deathbloom Botanist",
+        "manaCost": "{2}{B}",
+        "cmc": 3,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Legendary Creature — Vampire Druid",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Vampire",
+          "Druid"
+        ],
+        "oracleText": "Deathtouch\nWhenever a creature you control with power or toughness 1 or less dies, target opponent loses 2 life and you gain 2 life.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Deathtouch"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "3616835a3e6063961933412208aa3279055ba33531ad447b64967cb88148811e",
+      "card": {
+        "oracleId": "d2aa50d2-d22d-495e-afc9-23a51c8c8f32",
+        "scryfallId": "2549b70a-6bd0-4c9b-96b7-4ab775a30cd3",
+        "name": "Assault on Osgiliath",
+        "manaCost": "{X}{R}{R}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Amass Orcs X, then Goblins and Orcs you control gain double strike and haste until end of turn. (To amass Orcs X, put X +1/+1 counters on an Army you control. It's also an Orc. If you don't control an Army, create a 0/0 black Orc Army creature token first.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Amass"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "cfd881986f31e000e120ef1afcedd97831e9a92dc523376a7aa0abd8030133f8",
+      "card": {
+        "oracleId": "513a2fca-fea4-434e-9b25-b0c0d7f322b2",
+        "scryfallId": "e477d750-42d2-48c8-bc1f-8148d15d5f53",
+        "name": "Sun Warriors",
+        "manaCost": "{2}{R}{W}",
+        "cmc": 4,
+        "colors": [
+          "R",
+          "W"
+        ],
+        "colorIdentity": [
+          "R",
+          "W"
+        ],
+        "typeLine": "Creature — Human Warrior Ally",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Warrior",
+          "Ally"
+        ],
+        "oracleText": "Firebending X, where X is the number of creatures you control. (Whenever this creature attacks, add X {R}. This mana lasts until end of combat.)\n{5}: Create a 1/1 white Ally creature token.",
+        "power": "3",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Firebending"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "bbf9df3e6048a1895e39798250e4d2cd419e4d1344882219fb38730c92bc9d47",
+      "card": {
+        "oracleId": "823006a8-098c-457a-8546-77ae2457c459",
+        "scryfallId": "7517f2eb-a24d-49f6-82bf-08de55d3789a",
+        "name": "Glider Staff",
+        "manaCost": "{2}{W}",
+        "cmc": 3,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Artifact — Equipment",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Equipment"
+        ],
+        "oracleText": "When this Equipment enters, airbend up to one target creature. (Exile it. While it's exiled, its owner may cast it for {2} rather than its mana cost.)\nEquipped creature gets +1/+1 and has flying.\nEquip {2}",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Airbend",
+          "Equip"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "cfe98f357306191b99a726000248b0e1d304bace4e8181806c4fc159b02e1d40",
+      "card": {
+        "oracleId": "8a98ddac-7341-4118-b188-51d8d03afd1d",
+        "scryfallId": "5c88672c-0eba-4e93-a0ec-30bbb1bb7661",
+        "name": "Uncle Iroh",
+        "manaCost": "{1}{R/G}{R/G}",
+        "cmc": 3,
+        "colors": [
+          "G",
+          "R"
+        ],
+        "colorIdentity": [
+          "G",
+          "R"
+        ],
+        "typeLine": "Legendary Creature — Human Noble Ally",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Noble",
+          "Ally"
+        ],
+        "oracleText": "Firebending 1 (Whenever this creature attacks, add {R}. This mana lasts until end of combat.)\nLesson spells you cast cost {1} less to cast.",
+        "power": "4",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Firebending"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "0abaa7e5af6e0fb2685e3dee363a91f89be754cef9c0f7cad5223c9af3283927",
+      "card": {
+        "oracleId": "8561b088-56b3-4732-82e9-8da1e3affd55",
+        "scryfallId": "4f88ec3a-44a7-4ae5-a68c-24294dabaeed",
+        "name": "Beifong's Bounty Hunters",
+        "manaCost": "{2}{B}{G}",
+        "cmc": 4,
+        "colors": [
+          "B",
+          "G"
+        ],
+        "colorIdentity": [
+          "B",
+          "G"
+        ],
+        "typeLine": "Creature — Human Mercenary",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Mercenary"
+        ],
+        "oracleText": "Whenever a nonland creature you control dies, earthbend X, where X is that creature's power. (Target land you control becomes a 0/0 creature with haste that's still a land. Put X +1/+1 counters on it. When it dies or is exiled, return it to the battlefield tapped.)",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Earthbend"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "436f3c49f5ddad52dda1fed3890ebe01bfd229f4e756b89028d987768385b99f",
+      "card": {
+        "oracleId": "a23c4378-9242-46a0-9f62-ca91f0baa428",
+        "scryfallId": "d7dbfa72-2025-455c-8cc4-afbf6c8e141a",
+        "name": "Slagstone Refinery",
+        "manaCost": "{4}",
+        "cmc": 4,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "Whenever this artifact or another nontoken artifact you control is put into a graveyard from the battlefield or is put into exile from the battlefield, create a tapped Powerstone token. (It's an artifact with \"{T}: Add {C}. This mana can't be spent to cast a nonartifact spell.\")",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "d383b0355b524db717ca0e1af2a0cdd19f3c8da9788a1159f4535292882d2a6f",
+      "card": {
+        "oracleId": "8fab68ad-169d-46d3-93c4-5bdee4eea2ce",
+        "scryfallId": "884ee8d8-4c0d-4e44-8321-bccd18195693",
+        "name": "Wall of Shards",
+        "manaCost": "{1}{W}",
+        "cmc": 2,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Snow Creature — Wall",
+        "supertypes": [
+          "Snow"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Wall"
+        ],
+        "oracleText": "Defender, flying\nCumulative upkeep—An opponent gains 1 life. (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.)",
+        "power": "1",
+        "toughness": "8",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Cumulative upkeep",
+          "Flying",
+          "Defender"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b8bae9f620e2dcc2c1dbbf19409e772e64a65a5da191b9f0a36cf05e1ed7b7a7",
+      "card": {
+        "oracleId": "08d1940a-ddc6-4b6d-b6c9-9d2aa470b906",
+        "scryfallId": "71a9fa44-306f-417a-a9d9-991aff95025c",
+        "name": "Fire Sages",
+        "manaCost": "{1}{R}",
+        "cmc": 2,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Human Cleric",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Cleric"
+        ],
+        "oracleText": "Firebending 1 (Whenever this creature attacks, add {R}. This mana lasts until end of combat.)\n{1}{R}{R}: Put a +1/+1 counter on this creature.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Firebending"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ff3c55ee37f65952606073b42772b6fe000aa4292ea2a0177de4153303792bdb",
+      "card": {
+        "oracleId": "8cbac2e8-5755-433b-9f42-7fd5c214aab3",
+        "scryfallId": "c91cf95f-5007-409c-b891-00e10a3477e0",
+        "name": "Chromeshell Crab",
+        "manaCost": "{4}{U}",
+        "cmc": 5,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Crab Beast",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Crab",
+          "Beast"
+        ],
+        "oracleText": "Morph {4}{U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\nWhen this creature is turned face up, you may exchange control of target creature you control and target creature an opponent controls.",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Morph"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "1a2cbdf14040ea1f553ec46de5d2eb32e4022c18b924b80f42446ec3bf6997bc",
+      "card": {
+        "oracleId": "8315aa34-08b8-403e-a2e6-796a2d6978ad",
+        "scryfallId": "3151caa2-10ed-4f30-83eb-cd1bd3f642ce",
+        "name": "Stern Lesson",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Draw two cards, then discard a card. Create a tapped Powerstone token. (It's an artifact with \"{T}: Add {C}. This mana can't be spent to cast a nonartifact spell.\")",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e1d2ee6b38fb794044c6cd9de2e391d955b5591460a2c32fb9a3da1962ac60c6",
+      "card": {
+        "oracleId": "65c5e120-7a3d-475f-9bb2-8ddb5062e4ba",
+        "scryfallId": "1c50d4c8-2311-4394-b73f-389eb81e898b",
+        "name": "Surrounded by Orcs",
+        "manaCost": "{3}{U}",
+        "cmc": 4,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Amass Orcs 3, then target player mills X cards, where X is the amassed Army's power. (To amass Orcs 3, put three +1/+1 counters on an Army you control. It's also an Orc. If you don't control an Army, create a 0/0 black Orc Army creature token first.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Amass",
+          "Mill"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "9aa6347ae5ff9363e41bee0628153489cde9ef133fbb0791fd4accec6753b4c7",
+      "card": {
+        "oracleId": "4554ce06-4992-4689-8a40-558a1545b968",
+        "scryfallId": "d16535ae-6e03-4992-9459-d31626a3222e",
+        "name": "Sheltering Ancient",
+        "manaCost": "{1}{G}",
+        "cmc": 2,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Treefolk",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Treefolk"
+        ],
+        "oracleText": "Trample\nCumulative upkeep—Put a +1/+1 counter on a creature an opponent controls. (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.)",
+        "power": "5",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Trample",
+          "Cumulative upkeep"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "86bef5076722dd29936dce6aba086a216da6a7e648d172de76d837ed1469eea7",
+      "card": {
+        "oracleId": "43b339ec-4d7d-41ac-a5ab-96c6a6de00e2",
+        "scryfallId": "0f34de05-39a9-425f-a3b4-3a9d46c917ac",
+        "name": "Vindictive Warden",
+        "manaCost": "{2}{B/R}",
+        "cmc": 3,
+        "colors": [
+          "B",
+          "R"
+        ],
+        "colorIdentity": [
+          "B",
+          "R"
+        ],
+        "typeLine": "Creature — Human Soldier",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Soldier"
+        ],
+        "oracleText": "Menace (This creature can't be blocked except by two or more creatures.)\nFirebending 1 (Whenever this creature attacks, add {R}. This mana lasts until end of combat.)\n{3}: This creature deals 1 damage to each opponent.",
+        "power": "2",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Firebending",
+          "Menace"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "fb9959f85e1efe8556e43b309356cd023e4876f5c573834cb23ca4788c6aad19",
+      "card": {
+        "oracleId": "41f53bb5-8a62-4e6b-b9c3-5aa530a036bc",
+        "scryfallId": "f29ba4cb-112a-4065-883b-94d1e154b83f",
+        "name": "Bumi's Feast Lecture",
+        "manaCost": "{1}{G}",
+        "cmc": 2,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Sorcery — Lesson",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [
+          "Lesson"
+        ],
+        "oracleText": "Create a Food token. Then earthbend X, where X is twice the number of Foods you control. (A Food token is an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\" To earthbend X, target land you control becomes a 0/0 creature with haste that's still a land. Put X +1/+1 counters on it. When it dies or is exiled, return it to the battlefield tapped.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Food",
+          "Earthbend"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "9734a9bcb33c82e16317c079dfd8f46a7fdabda08e902ab7dc3d9bcfb35449c3",
+      "card": {
+        "oracleId": "5ebfa3f5-f80a-4845-bba7-75c4ddb88682",
+        "scryfallId": "1a3a862c-9c9a-41cd-94d1-2d0cff22a6cd",
+        "name": "Fire Nation Cadets",
+        "manaCost": "{R}",
+        "cmc": 1,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Human Soldier",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Soldier"
+        ],
+        "oracleText": "This creature has firebending 2 as long as there's a Lesson card in your graveyard. (Whenever this creature attacks, add {R}{R}. This mana lasts until end of combat.)\n{2}: This creature gets +1/+0 until end of turn.",
+        "power": "1",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "6b47b92c290cee3e3cef819dc9215f550f95e8785283583d235dd4e844661264",
+      "card": {
+        "oracleId": "b9cd714b-2ad8-4fdb-a8aa-82b17730e071",
+        "scryfallId": "c25df202-0dd4-448d-8cb3-11fd7df0d505",
+        "name": "Deranged Hermit",
+        "manaCost": "{3}{G}{G}",
+        "cmc": 5,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Elf",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elf"
+        ],
+        "oracleText": "Echo {3}{G}{G} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)\nWhen this creature enters, create four 1/1 green Squirrel creature tokens.\nSquirrel creatures get +1/+1.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Echo"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b33f7a094fe32d3c4d7bcc5cce7a05b5cfa7bcada00ff7f936ad2be0e1c7487b",
+      "card": {
+        "oracleId": "5b5b9390-bb3a-4f71-809a-cfe2a6566b59",
+        "scryfallId": "eaee6fcb-23de-4347-84b6-1e9849a537fc",
+        "name": "Sarinth Greatwurm",
+        "manaCost": "{4}{R}{G}",
+        "cmc": 6,
+        "colors": [
+          "G",
+          "R"
+        ],
+        "colorIdentity": [
+          "G",
+          "R"
+        ],
+        "typeLine": "Creature — Wurm",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Wurm"
+        ],
+        "oracleText": "Trample\nWhenever a land enters, create a tapped Powerstone token. (It's an artifact with \"{T}: Add {C}. This mana can't be spent to cast a nonartifact spell.\")",
+        "power": "7",
+        "toughness": "6",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Trample"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "2813b03985792a3d8015dafef551df2b1e34ca62a3abcac97158cd767d038e03",
+      "card": {
+        "oracleId": "7d0a1ae5-cd93-4789-9666-fc7bbbc6b613",
+        "scryfallId": "cf5aa4a2-f5fb-4771-9dd8-f41d8c65e687",
+        "name": "Eyes Everywhere",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "At the beginning of your upkeep, scry 1.\n{5}{U}: Exchange control of this enchantment and target nonland permanent. Activate only as a sorcery.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Scry"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b03685ad68cd1875704e9d637e8562ed2178063962ef3856e507c451f8d72257",
+      "card": {
+        "oracleId": "3501ed98-473c-4a17-8b5f-1e0c00ee75da",
+        "scryfallId": "f0336e07-8eaf-4b90-af54-4764e5ba50f2",
+        "name": "Salvaging Station",
+        "manaCost": "{6}",
+        "cmc": 6,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: Return target noncreature artifact card with mana value 1 or less from your graveyard to the battlefield.\nWhenever a creature dies, you may untap this artifact.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f7217e882e60a623ffe3a81091da33ccb2740f543a9b5f99f952dfc444dab4a8",
+      "card": {
+        "oracleId": "3f85b92d-7212-4fc7-a5e8-6350e1acfdd3",
+        "scryfallId": "85bba39e-73bd-48e5-97ce-4b4661bab71b",
+        "name": "Vedalken Plotter",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Vedalken Wizard",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Vedalken",
+          "Wizard"
+        ],
+        "oracleText": "When this creature enters, exchange control of target land you control and target land an opponent controls.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "89a343bad9f632804c5ebd946b29f67fb3d5019283a87c4debd53e96369a3753",
+      "card": {
+        "oracleId": "93cc6425-a13b-4b32-bb8f-fdc9bfa0ef9b",
+        "scryfallId": "e94e53f0-cfca-4b40-9867-94ea771463cd",
+        "name": "Extruder",
+        "manaCost": "{4}",
+        "cmc": 4,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact Creature — Juggernaut",
+        "supertypes": [],
+        "types": [
+          "Artifact",
+          "Creature"
+        ],
+        "subtypes": [
+          "Juggernaut"
+        ],
+        "oracleText": "Echo {4} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)\nSacrifice an artifact: Put a +1/+1 counter on target creature.",
+        "power": "4",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Echo"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "8843aa1bf341160f2fb9d039b6fda1e3716fa27337de14e3d35f921ab3ff32e9",
+      "card": {
+        "oracleId": "ce657a2e-461b-45fd-ab98-35b5c8512777",
+        "scryfallId": "71a6f85b-5ef8-4526-9c86-7cb71508b4c0",
+        "name": "Walk with the Ancestors",
+        "manaCost": "{4}{G}",
+        "cmc": 5,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Return up to one target permanent card from your graveyard to your hand. Discover 4. (Exile cards from the top of your library until you exile a nonland card with mana value 4 or less. Cast it without paying its mana cost or put it into your hand. Put the rest on the bottom in a random order.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Discover"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

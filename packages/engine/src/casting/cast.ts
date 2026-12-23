@@ -32,6 +32,7 @@ import type { ParsedManaCost } from '../mana/cost';
 import {
   addGeneric,
   describeManaCost,
+  AIRBEND_COST,
   emptyCost,
   manaValueOf,
   subtractColored,
@@ -57,12 +58,13 @@ import {
   getDefByOracleId,
   spellCostIncreaseFor,
   hasInstantTiming,
-  mayCastWithoutPayingManaCost,
+  alternativeCostPermissions,
   playFromZonePermission,
   wardCostOf,
   requireModeled,
   targetingFromDefinition,
   preparedCopyHolder,
+  spellDefinitionOf,
 } from '../state/queries';
 import type {
   DamageKeyword,
@@ -203,7 +205,10 @@ export function queueBecomesTargetedTriggers(
   sourceControllerId: PlayerId,
   targets: readonly ObjectId[],
   targetingKind: 'spell' | 'ability',
+  /** The targeting spell's card types, for "of an instant or sorcery spell" (Wild Defiance). */
+  spellTypes: readonly string[] = [],
 ): void {
+  const instantOrSorcery = spellTypes.includes('Instant') || spellTypes.includes('Sorcery');
   const subjects = [...new Set(targets)]
     .map((id) => ctx.state.battlefield.find((p) => p.id === id))
     .filter((p): p is EnginePermanent => p !== undefined)
@@ -220,6 +225,7 @@ export function queueBecomesTargetedTriggers(
         sourceControllerId,
         playerId: sourceControllerId,
         targetingKind,
+        ...(instantOrSorcery ? { targetingInstantOrSorcery: true as const } : {}),
         ...(first ? { firstTargetingByControllerThisTurn: true as const } : {}),
       };
     });
@@ -520,6 +526,22 @@ function* proposeCast(
     !['adventure', 'omen', 'mdfc', 'split'].includes(payload.alternativeCast)
   )
     throw new Error('plot cannot combine alternative costs');
+  const airbendCast = payload.airbendCast === true;
+  if (
+    airbendCast &&
+    (resolutionPermission !== undefined ||
+      plotCast ||
+      payload.fromExile !== true ||
+      obj.ownerId !== player.id ||
+      obj.airbent !== true)
+  )
+    throw new Error('airbend casting permission is not legal');
+  if (
+    airbendCast &&
+    payload.alternativeCast !== undefined &&
+    !['adventure', 'omen', 'mdfc', 'split'].includes(payload.alternativeCast)
+  )
+    throw new Error('airbend cannot combine alternative costs');
   if (
     resolutionPermission === undefined &&
     payload.fromCommand &&
@@ -533,17 +555,21 @@ function* proposeCast(
     resolutionPermission === undefined &&
     payload.alternativeCast === undefined &&
     !plotCast &&
+    !airbendCast &&
     def.manaCost === null
   ) {
     throw new Error('a spell with no mana cost requires an alternative cost');
   }
-  // Bolas's Citadel's pay-life cast of one spell face (`altIndex`): the face is chosen as for a
-  // mana cast (CR 709.3, 715.3, 712.11), and its own mana value is the life paid.
-  const lifeFace = payload.alternativeCast === 'libraryTopLife' && payload.altIndex !== undefined;
+  // One spell face (`altIndex`) cast for Bolas's Citadel's life or another permanent's
+  // alternative cost (Omniscience): the face is chosen as for a mana cast (CR 709.3, 715.3,
+  // 712.11), and its own characteristics decide the cost.
+  const facePaidOtherwise =
+    (payload.alternativeCast === 'libraryTopLife' || payload.alternativeCast === 'staticFree') &&
+    payload.altIndex !== undefined;
   // A split card is cast as one half or both, never as the combined card (CR 709.3).
   if (
     payload.alternativeCast !== 'split' &&
-    !lifeFace &&
+    !facePaidOtherwise &&
     def.alternativeCasts?.some((alternative) => alternative.kind === 'split') === true
   )
     throw new Error('a split card is cast as one of its halves');
@@ -584,37 +610,38 @@ function* proposeCast(
     payload.alternativeCast === 'mdfc' ||
     payload.alternativeCast === 'bestow' ||
     payload.alternativeCast === 'split';
-  if (payload.altIndex !== undefined && !authoredAlternative && !lifeFace) {
+  if (payload.altIndex !== undefined && !authoredAlternative && !facePaidOtherwise) {
     throw new Error('unexpected alternative index');
   }
   const selectedAlternative = authoredAlternative
     ? payload.altIndex === undefined
       ? def.alternativeCasts?.find((alternative) => alternative.kind === payload.alternativeCast)
       : def.alternativeCasts?.[payload.altIndex]
-    : lifeFace
+    : facePaidOtherwise
       ? def.alternativeCasts?.[payload.altIndex!]
       : undefined;
   if (authoredAlternative && selectedAlternative?.kind !== payload.alternativeCast) {
     throw new Error('missing or mismatched casting alternative');
   }
-  // Bestow is an alternative cost of its own and cannot join the life one (CR 118.9a); a fused
-  // split card is cast only from a hand (CR 702.102a).
+  // Bestow is an alternative cost of its own and cannot join another (CR 118.9a); a fused split
+  // card is cast only from a hand (CR 702.102a), so never for life from the library.
   if (
-    lifeFace &&
+    facePaidOtherwise &&
     !(
       selectedAlternative?.kind === 'adventure' ||
       selectedAlternative?.kind === 'omen' ||
       selectedAlternative?.kind === 'mdfc' ||
-      (selectedAlternative?.kind === 'split' && selectedAlternative.fused !== true)
+      (selectedAlternative?.kind === 'split' &&
+        (selectedAlternative.fused !== true || payload.alternativeCast === 'staticFree'))
     )
   )
-    throw new Error('a pay-life cast names a spell face');
+    throw new Error('this alternative cost names a spell face');
   if (selectedAlternative?.kind === 'mdfc' && selectedAlternative.spellFace === undefined)
     throw new Error('a modal land face cannot be cast as a spell');
   if (selectedAlternative !== undefined) {
     const from = selectedAlternative.from;
     const freeSpellFace =
-      (resolutionPermission !== undefined || plotCast) &&
+      (resolutionPermission !== undefined || plotCast || airbendCast) &&
       (selectedAlternative.kind === 'adventure' ||
         selectedAlternative.kind === 'omen' ||
         selectedAlternative.kind === 'mdfc' ||
@@ -685,7 +712,7 @@ function* proposeCast(
   // Without paying the mana cost, an X in the mana cost is 0 (CR 107.3b); an X announced only
   // for an additional cost ("pay X life", Toxic Deluge) is still chosen (CR 601.2b).
   if (
-    (resolutionPermission !== undefined || plotCast) &&
+    (resolutionPermission !== undefined || plotCast || airbendCast) &&
     (payload.x ?? 0) !== 0 &&
     (printedSpellDef.manaCost?.x !== undefined || printedSpellDef.announcesX !== true)
   ) {
@@ -703,9 +730,25 @@ function* proposeCast(
   if (payload.alternativeCast === 'commanderFree' && payload.fromGraveyard === true) {
     throw new Error('commander-free alternative is not supported from this zone');
   }
+  // "You may cast spells from your hand without paying their mana costs" (Omniscience).
+  const alternativeCost =
+    payload.alternativeCast !== 'staticFree' ||
+    plotCast ||
+    airbendCast ||
+    resolutionPermission !== undefined
+      ? undefined
+      : alternativeCostPermissions(
+          ctx,
+          player.id,
+          { def: printedSpellDef, cardId: obj.cardId },
+          obj.zone,
+        ).find((permission) => permission.sourceCardId === payload.altSource);
+  if (payload.alternativeCast === 'staticFree' && alternativeCost === undefined)
+    throw new Error('cast-without-paying alternative cost is not legal');
   if (resolutionPermission === undefined) {
     // A flash permission (Vedalken Orrery, CR 601.3b) changes only when the spell may be cast.
     const instantSpeed =
+      alternativeCost?.asThoughFlash === true ||
       selectedAlternative?.instantTiming === true ||
       hasInstantTiming(ctx, player.id, { def: printedSpellDef, cardId: obj.cardId });
     if (
@@ -791,6 +834,7 @@ function* proposeCast(
   ];
   // A foretold card is cast on a later turn for its foretell cost (CR 702.143a).
   const foretold =
+    !airbendCast &&
     resolutionPermission === undefined &&
     payload.fromExile === true &&
     obj.ownerId === player.id &&
@@ -805,6 +849,7 @@ function* proposeCast(
     obj.playableUntilEotBy !== player.id &&
     preparedCopyHolder(ctx, obj)?.controllerId !== player.id &&
     !plotCast &&
+    !airbendCast &&
     foretold === null
   ) {
     throw new Error('exile cast permission is not legal');
@@ -933,7 +978,7 @@ function* proposeCast(
       ...(life > 0 ? [{ kind: 'payLife' as const, amount: life }] : []),
     ];
     cost = emptyCost();
-    if (lifeFace) {
+    if (facePaidOtherwise) {
       if (selectedAlternative?.ability === undefined)
         throw new Error('alternative spell face has no executable ability');
       abilityDef = printedSpellDef;
@@ -947,23 +992,20 @@ function* proposeCast(
       throw new Error('commander-free alternate cost is not legal');
     }
     cost = emptyCost();
-  } else if (payload.alternativeCast === 'staticFree') {
-    // Dracogenesis (CR 118.9): no mana cost, so an {X} in it is 0 (CR 107.3b); an X announced
-    // only for an additional cost is still chosen (CR 601.2b).
-    if (
-      plotCast ||
-      resolutionPermission !== undefined ||
-      selectedAlternative !== undefined ||
-      !mayCastWithoutPayingManaCost(ctx, player.id, { def: printedSpellDef, cardId: obj.cardId })
-    ) {
-      throw new Error('cast-without-paying alternative cost is not legal');
-    }
+  } else if (alternativeCost !== undefined) {
+    // An alternative cost (CR 118.9) without {X}, so an {X} in the mana cost is 0 (CR 107.3b); an
+    // X announced only for an additional cost is still chosen (CR 601.2b).
     if (
       (payload.x ?? 0) !== 0 &&
       (printedSpellDef.manaCost?.x !== undefined || printedSpellDef.announcesX !== true)
     )
       throw new Error('a spell cast without paying its mana cost has X=0');
-    cost = emptyCost();
+    cost = alternativeCost.cost;
+    if (facePaidOtherwise) {
+      if (selectedAlternative?.ability === undefined)
+        throw new Error('alternative spell face has no executable ability');
+      abilityDef = printedSpellDef;
+    }
   } else if (payload.alternativeCast === 'nonMana') {
     const alt = selectedAlternative;
     if (alt?.kind !== 'nonMana') throw new Error('missing non-mana alternative cost');
@@ -1023,6 +1065,7 @@ function* proposeCast(
   // Every alternative cost still announces modes, pays additional costs, and includes the
   // commander tax (CR 118.9d, 601.2b/f). Only the printed mana-cost component is replaced.
   if (resolutionPermission !== undefined || plotCast) cost = emptyCost();
+  if (airbendCast) cost = AIRBEND_COST;
   if ((payload.x ?? 0) > 0 && (cost.x ?? 0) === 0 && abilityDef.announcesX !== true)
     throw new Error('this spell does not announce X');
   cost = withX(
@@ -1155,7 +1198,7 @@ function* proposeCast(
     { cardId: obj.cardId, name: abilityDef.name },
     targets,
     selectedModeTargetSlots(abilityDef, selectedModes),
-    targetingFromDefinition(abilityDef, 'spell'),
+    targetingFromDefinition(ctx, abilityDef, player.id, 'spell'),
     payableTargets,
     payload.x ?? 0,
   );
@@ -1168,7 +1211,13 @@ function* proposeCast(
   // CR 601.2c: target triggers are recorded now, even if their sources leave during payment.
   // They are placed only at the enclosing priority checkpoint after this cast/resolution ends.
   queueWardTriggers(ctx, player.id, spellCard.id, allTargets);
-  queueBecomesTargetedTriggers(ctx, player.id, allTargets, 'spell');
+  queueBecomesTargetedTriggers(
+    ctx,
+    player.id,
+    allTargets,
+    'spell',
+    spellDefinitionOf(ctx, spellEntry).types,
+  );
   // CR 601.2f: reductions apply once, to the TOTAL — mana cost with X announced plus every
   // additional cost — exactly as `computePriorityOptions` priced the offered action.
   cost = subtractGeneric(
@@ -1285,8 +1334,8 @@ function* proposeCast(
     sourceOracleId: obj.oracleId,
     sourceCardId: obj.cardId,
     isCommanderCast: payload.fromCommand,
-    // A face cast for life resolves as that face (an adventure goes on an adventure, CR 715.4).
-    ...(lifeFace && selectedAlternative !== undefined
+    // A face cast for another cost resolves as that face (an adventure goes on an adventure, CR 715.4).
+    ...(facePaidOtherwise && selectedAlternative !== undefined
       ? { alternativeCastKind: selectedAlternative.kind }
       : payload.alternativeCast
         ? { alternativeCastKind: payload.alternativeCast }
@@ -1318,6 +1367,8 @@ function* proposeCast(
     },
   });
   delete spellEntry.castInProgress;
+  if (alternativeCost?.onceKey !== undefined)
+    (s.onceEachTurnActionsTaken ??= []).push(alternativeCost.onceKey);
   breakYieldsForStop(ctx, spellEntry);
   emit(
     ctx,

@@ -458,6 +458,17 @@ function addEffect(
       const size = Number(value.kind === 'powerOfTarget' ? placed?.power : placed?.toughness);
       return Number.isInteger(size) && size > 0 ? size : null;
     }
+    // "That much damage" of the source's own unblocked combat damage: its printed power.
+    if (
+      typeof value === 'object' &&
+      value !== null &&
+      value.kind === 'damageDealt' &&
+      ability.trigger?.when === 'dealsCombatDamageToPlayer' &&
+      ability.trigger.subject.kind === 'self'
+    ) {
+      const power = Number(draft.sourcePower);
+      return Number.isInteger(power) && power > 0 ? power : null;
+    }
     const n = constant(value);
     return n === null || n < 0 ? null : n;
   };
@@ -560,12 +571,25 @@ function addEffect(
       if (e['emptyHandOnly'] !== undefined) return 'a condition on the opponents';
       const n = amountOf(e['amount'] as Value);
       if (n === null) return `${effect.op} a non-constant amount`;
-      for (const seat of OPPONENTS) draft.lifeDelta[seat] -= n;
+      // "Each other opponent" (Hydra Omnivore): all but P2, the player its trigger's event names.
+      const spared = e['exceptEventPlayer'] === true ? 'P2' : null;
+      for (const seat of OPPONENTS) if (seat !== spared) draft.lifeDelta[seat] -= n;
       draft.outcome.push(
         effect.op === 'eachOpponentLosesLife'
           ? `each opponent loses ${n} life`
-          : `${sourceName} deals ${n} damage to each opponent`,
+          : `${sourceName} deals ${n} damage to each ${spared === null ? '' : 'other '}opponent`,
       );
+      return null;
+    }
+    case 'exileTargetPlayerGraveyard': {
+      // P2 has one card in the graveyard to lose.
+      const target = targetSlot(e['target']);
+      if (target === null) return 'a graveyard not targeted';
+      draft.slotChoice.set(target.slot, 'P2');
+      draft.support.set(FIND, creatureSpec(FIND, 1));
+      (draft.seats.P2.graveyard ??= []).push(FIND);
+      draft.expect.push({ zone: { player: 'P2', zone: 'exile', has: [FIND] } });
+      draft.outcome.push(`the target player (P2) has ${FIND} exiled from the graveyard`);
       return null;
     }
     case 'ringTemptsYou': {
@@ -921,6 +945,18 @@ function addEffect(
         { zone: { player: 'P1', zone: 'graveyard', lacks: [spec.name] } },
       );
       draft.outcome.push(`${spec.name} returns from P1's graveyard to the ${zone}`);
+      return null;
+    }
+    case 'doublePowerTarget': {
+      // "Double this creature's power" (Tifa Lockhart): the printed size, with twice the power.
+      const power = Number(draft.sourcePower);
+      const toughness = Number(draft.sourceToughness);
+      if (e['target'] !== 'source' || !(power > 0) || !Number.isInteger(toughness))
+        return 'doubling the power of another creature';
+      draft.expect.push({
+        stats: { card: sourceName, power: 2 * power, toughness, player: 'P1' },
+      });
+      draft.outcome.push(`${sourceName} becomes ${2 * power}/${toughness}`);
       return null;
     }
     case 'changeCharacteristics': {
@@ -1631,7 +1667,7 @@ function primerFor(condition: Condition | undefined): Primer | null {
 
 /**
  * Whether `selector` surely matches `card` itself as a creature P1 controls: only controller-you,
- * creature type, and subtype leaves (or a list of subtypes) the card's own type line satisfies.
+ * creature type, subtype and supertype leaves (or a list of them) its own type line satisfies.
  * Anything else is refused, so the draft never relies on a guess.
  */
 function selectorMatchesOwnCreature(selector: Selector | undefined, card: OracleCard): boolean {
@@ -1644,6 +1680,8 @@ function selectorMatchesOwnCreature(selector: Selector | undefined, card: Oracle
         return card.types.includes(part.value);
       case 'subtype':
         return card.subtypes.includes(part.value);
+      case 'supertype':
+        return card.supertypes.includes(part.value);
       case 'anyOf':
         return part.of.some(leaf);
       case 'allOf':
@@ -1695,7 +1733,9 @@ function phaseStart(trigger: Record<string, unknown>, card?: OracleCard): PhaseS
         says: "combat on P1's turn begins",
       };
     case 'attacks':
-      if (keys !== 'subject,when' || subject?.kind !== 'self') return null;
+      // The draft attacks with the card only, so "attacks alone" is the same event.
+      if ((keys !== 'subject,when' && keys !== 'alone,subject,when') || subject?.kind !== 'self')
+        return null;
       return {
         continue: { throughCombat: true },
         attack: true,
@@ -1722,7 +1762,10 @@ function phaseStart(trigger: Record<string, unknown>, card?: OracleCard): PhaseS
         !card.keywords.some((keyword) => keyword.toLowerCase() === 'double strike') &&
         selectorMatchesOwnCreature(selector as Selector | undefined, card);
       const plainKeys =
-        keys === 'subject,when' || (sourceMatches && keys === 'aggregate,subject,when');
+        keys === 'subject,when' ||
+        // P2 is an opponent, so "to an opponent" is the same event.
+        (keys === 'subject,toOpponent,when' && subject?.kind === 'self') ||
+        (sourceMatches && keys === 'aggregate,subject,when');
       if (!plainKeys || (subject?.kind !== 'self' && !bearer && !sourceMatches)) return null;
       return {
         continue: { throughCombat: true },
@@ -1748,7 +1791,7 @@ interface Watcher {
   /** The basics it costs. */
   lands: string[];
   play: boolean;
-  /** It targets P4 with "gains 1 life", so the draft's P4 life moves by one. */
+  /** It targets P4 and moves P4's life by this much (0: it has no target). */
   p4Life: number;
 }
 
@@ -1832,6 +1875,44 @@ const WATCHERS: Watcher[] = [
   {
     spec: { name: 'Scaffold Heirloom', typeLine: 'Legendary Artifact', manaCost: '{1}' },
     lands: ['Plains'],
+    play: false,
+    p4Life: 0,
+  },
+  {
+    // Eight mana spent on one spell, for "whenever you expend 4" and "8" (CR 700.14).
+    spec: {
+      name: 'Scaffold Feast',
+      typeLine: 'Sorcery',
+      manaCost: '{8}',
+      oracleText: 'Target player gains 1 life.',
+    },
+    lands: Array.from({ length: 8 }, () => 'Plains'),
+    play: false,
+    p4Life: 1,
+  },
+  {
+    // Noncombat damage to one opponent, for "whenever an opponent is dealt noncombat damage".
+    spec: {
+      name: 'Scaffold Sting',
+      typeLine: 'Sorcery',
+      manaCost: '{R}',
+      oracleText: 'Scaffold Sting deals 1 damage to target player.',
+    },
+    lands: ['Mountain'],
+    play: false,
+    p4Life: -1,
+  },
+  {
+    // A spell with flash, for "whenever you cast another spell that has flash" (Slitherwisp).
+    spec: {
+      name: 'Scaffold Wisp',
+      typeLine: 'Creature — Spirit',
+      manaCost: '{U}',
+      power: '1',
+      toughness: '1',
+      oracleText: 'Flash',
+    },
+    lands: ['Island'],
     play: false,
     p4Life: 0,
   },
@@ -1984,10 +2065,10 @@ function draftPart(
       : {
           match: (description, type) =>
             type === 'castSpell' && description.startsWith(`Cast ${watcher.spec.name} (`),
-          ...(watcher.p4Life > 0 && { targets: ['P4'] }),
+          ...(watcher.p4Life !== 0 && { targets: ['P4'] }),
         };
     instructions.push(
-      `${watcher.play ? 'Play' : 'Cast'} ${watcher.spec.name}${watcher.p4Life > 0 ? ' targeting P4' : ''} with ${card.name} on the battlefield, and let everything resolve.`,
+      `${watcher.play ? 'Play' : 'Cast'} ${watcher.spec.name}${watcher.p4Life !== 0 ? ' targeting P4' : ''} with ${card.name} on the battlefield, and let everything resolve.`,
     );
     const copies = draft.copiesOfWatched ?? 0;
     if (copies > 0 && (watcher.play || /Sorcery|Instant/.test(watcher.spec.typeLine)))
@@ -2946,14 +3027,20 @@ export function scaffoldCard(card: OracleCard, resolve: CardResolver): ScaffoldR
     const watches =
       (trigger?.when === 'enters' && trigger.subject?.kind === 'permanent') ||
       (trigger?.when === 'castsSpell' && (caster === 'you' || caster === 'each')) ||
-      (trigger?.when === 'playsLand' && (lander === 'you' || lander === 'each'));
+      (trigger?.when === 'playsLand' && (lander === 'you' || lander === 'each')) ||
+      (trigger?.when === 'expends' && lander === 'you') ||
+      (trigger?.when === 'playerDealtDamage' && lander === 'opponent');
     if (watches) {
       const candidates = triggerLines.filter((line) =>
         trigger.when === 'enters'
           ? /\benters\b/i.test(lines[line - 1]!)
           : trigger.when === 'playsLand'
             ? /\bplays?\b/i.test(lines[line - 1]!)
-            : /\bcasts?\b/i.test(lines[line - 1]!),
+            : trigger.when === 'expends'
+              ? /\bexpend\b/i.test(lines[line - 1]!)
+              : trigger.when === 'playerDealtDamage'
+                ? /\bdamage\b/i.test(lines[line - 1]!)
+                : /\bcasts?\b/i.test(lines[line - 1]!),
       );
       parts.push({
         part,

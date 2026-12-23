@@ -5572,14 +5572,14 @@
     },
     {
       "sourceFile": "packages/engine/src/cards/overrides/living-energy.ts",
-      "uniqueOracleIds": 45,
+      "uniqueOracleIds": 44,
       "reviewedOracleIds": 54,
       "grandfatheredOracleIds": 0,
       "status": "reviewed"
     },
     {
       "sourceFile": "packages/engine/src/cards/overrides/necron-dynasties-remaining.ts",
-      "uniqueOracleIds": 18,
+      "uniqueOracleIds": 17,
       "reviewedOracleIds": 42,
       "grandfatheredOracleIds": 0,
       "status": "reviewed"
@@ -5774,6 +5774,27 @@
     }
   ],
   "interpreterRestored": [
+    {
+      "oracleId": "57d0c688-6206-4c83-9fcb-27fd29e2a9ed",
+      "name": "Basri's Lieutenant",
+      "sourceFile": "packages/engine/src/cards/overrides/coverage-pr11.ts",
+      "restoredIn": "coverage-batch58",
+      "note": "Registration deleted: the interpreter reads 'if it had a +1/+1 counter on it' as the same check of the dying creature's last known counters; its tests in packages/engine/tests/pr11-protection.test.ts still pass."
+    },
+    {
+      "oracleId": "af20f452-5cb9-47cc-9a81-71f23204ddd0",
+      "name": "Franklin Richards, Ascendant",
+      "sourceFile": "packages/engine/src/cards/overrides/coverage-pr09.ts",
+      "restoredIn": "coverage-batch55",
+      "note": "Registration deleted: the interpreter reads 'discover 6' behind the same condition the override authored; its tests in packages/engine/tests/pr09-library-composition-contract.test.ts still pass."
+    },
+    {
+      "oracleId": "f2ef8bda-373d-4387-900d-0f1b6ccf72e9",
+      "name": "Trumpeting Carnosaur",
+      "sourceFile": "packages/engine/src/cards/overrides/coverage-pr09.ts",
+      "restoredIn": "coverage-batch55",
+      "note": "Registration deleted: the interpreter reads 'discover 5' and the discard ability as the same IR the override authored; its tests in packages/engine/tests/pr09-discover-explore.test.ts still pass."
+    },
     {
       "oracleId": "71bc69a5-7cec-4abd-b97d-13f8e1f9afac",
       "name": "Baxter Building",
@@ -7088,7 +7109,7 @@
       "name": "Bloomvine Regent // Claim Territory",
       "sourceFile": "packages/engine/src/cards/overrides/unsupported-spell-faces.ts",
       "restoredIn": "coverage-pr12",
-      "note": "Containment deleted: coverage-pr12.ts authors Claim Territory's two-Forest search (one onto the battlefield tapped, one into hand, revealed, then shuffle); engine evidence in packages/engine/tests/pr12-spell-faces.test.ts."
+      "note": "Containment deleted: the interpreter reads Claim Territory's two-Forest search (one onto the battlefield tapped, one into hand, revealed, then shuffle; the coverage-pr12.ts face override was removed in coverage-batch56); engine evidence in packages/engine/tests/pr12-spell-faces.test.ts."
     },
     {
       "oracleId": "099b8d2c-b482-48dd-b6bc-dedf546d66c5",
@@ -7271,6 +7292,20 @@
       "sourceFile": "packages/engine/src/cards/overrides/living-energy.ts",
       "restoredIn": "coverage-lane2-batch7",
       "note": "Registration deleted: the interpreter reads 'costs {1} less to cast for each creature on the battlefield' as the same cost reduction the override authored."
+    },
+    {
+      "oracleId": "5443557e-440f-4fdd-a29b-7740d7cec085",
+      "name": "Biotransference",
+      "sourceFile": "packages/engine/src/cards/overrides/necron-dynasties-remaining.ts",
+      "restoredIn": "coverage-lane2-batch11",
+      "note": "Registration deleted: the interpreter reads the artifact types its creatures, creature spells and creature cards have in every zone."
+    },
+    {
+      "oracleId": "9070c98b-fd01-4eeb-a4ec-fc464946c7c0",
+      "name": "Stridehangar Automaton",
+      "sourceFile": "packages/engine/src/cards/overrides/living-energy.ts",
+      "restoredIn": "coverage-lane2-batch11",
+      "note": "Registration deleted: the interpreter reads 'those tokens plus an additional Thopter are created instead' as the same token-creation replacement."
     }
   ]
 }

@@ -12,6 +12,7 @@
 
 import type { Color } from '@mtg/shared';
 import type { ManaUnit, ParsedManaCost } from '../mana/cost';
+import type { TokenSpec } from './ability';
 import type { Condition } from './condition';
 import type { Selector } from './selector';
 import type { Value } from './value';
@@ -153,14 +154,30 @@ export type RuleStatic =
       firstMatchingSpellOfTurn?: true;
     }
   /**
-   * "You may cast Dragon spells without paying their mana costs" (Dracogenesis): its controller
-   * may cast a matching spell for the alternative cost of nothing (CR 118.9). It is a cost
-   * permission only: it never lets a card be cast from another zone or at another time, it
+   * "You may cast Dragon spells without paying their mana costs" (Dracogenesis), "you may pay
+   * {W}{U}{B}{R}{G} rather than pay the mana cost for spells you cast" (Fist of Suns): its
+   * controller may cast a matching spell for the alternative cost `cost`, nothing by default (CR
+   * 118.9). It is a cost permission only: it never lets a card be cast from another zone, it
    * cannot combine with another alternative cost (CR 118.9a), additional costs and commander tax
    * are still paid (CR 118.9d, 903.8), and an {X} in the mana cost is 0 (CR 107.3b). `filter` is
-   * read against the spell as it would be cast.
+   * read against the spell face as it would be cast (CR 709.3b, 715.3c); without one it covers
+   * every spell.
    */
-  | { kind: 'castWithoutPayingManaCost'; filter: Selector }
+  | {
+      kind: 'castWithoutPayingManaCost';
+      filter?: Selector;
+      cost?: ParsedManaCost;
+      /** "from your hand" (Omniscience), "from exile" (Tlincalli Hunter): only from there. */
+      from?: 'hand' | 'exile';
+      /** "Once each turn" (As Foretold): one spell a turn for each object with this ability. */
+      oncePerTurn?: true;
+      /** "with mana value X or less, where X is …" (As Foretold), read as the spell is cast. */
+      maxManaValue?: Value;
+      /** "Any player may cast …" (Aluren). */
+      allPlayers?: true;
+      /** "… and as though they had flash" (Aluren): only when cast for this cost. */
+      asThoughFlash?: true;
+    }
   /**
    * CR 103.6a: a Leyline begins the game on the battlefield. Gemstone Caverns adds conditions and
    * a cost: only for a player who isn't the starting player, with one counter of `withCounter`,
@@ -345,9 +362,17 @@ export type RuleStatic =
    * "The same is true for creature spells you control and creature cards you own that aren't on
    * the battlefield" (Biotransference): an object of `ifType` gains `addTypes` on the stack (if
    * this permanent's controller controls it) and in every other zone but the battlefield (if they
-   * own it). The battlefield half is an ordinary layer 4 static.
+   * own it). The battlefield half is an ordinary layer 4 static. `unlessType` leaves out objects
+   * of that type ("nonland permanent cards", Encroaching Mycosynth); `creatureTypes` adds every
+   * creature type (Maskwood Nexus) or the one chosen as this permanent entered (Arcane Adaptation).
    */
-  | { kind: 'alsoTypesOffBattlefield'; ifType: string; addTypes: string[] }
+  | {
+      kind: 'alsoTypesOffBattlefield';
+      ifType: string;
+      unlessType?: string;
+      addTypes: string[];
+      creatureTypes?: 'all' | 'chosen';
+    }
   /**
    * "Each nonland card in your hand without foretell has foretell. Its foretell cost is equal to
    * its mana cost reduced by {2}." (Dream Devourer, CR 702.143a): the foretell special action
@@ -427,6 +452,20 @@ export type RuleStatic =
     }
   /** "If an effect would create one or more tokens under your control, it creates twice that many instead." */
   | { kind: 'tokenCountMultiplier'; multiplier: number }
+  /**
+   * "If you would create one or more Treasure tokens, instead create those tokens plus an
+   * additional Treasure token" (Xorn), "if one or more creature tokens would be created under your
+   * control, that many 4/4 white Angel creature tokens … are created instead" (Divine Visitation),
+   * CR 614.1a. `when` is the kind of token watched: a card type, a subtype, or any token. `how`
+   * adds one `token` to the event, adds one for each watched token (Bilbo's Food and Treasure), or
+   * replaces the characteristics of each watched token.
+   */
+  | {
+      kind: 'tokenCreationReplacement';
+      when: 'token' | 'Creature' | 'Artifact' | 'Treasure' | 'Food' | 'Clue';
+      how: 'plusOne' | 'plusEach' | 'instead';
+      token: TokenSpec;
+    }
   /** A CR 616 replacement for counters placed on a matching permanent. */
   | {
       kind: 'counterPlacementReplacement';
@@ -606,7 +645,6 @@ export type RuleStatic =
    * ignores its controller's permanents that match `filter` from this permanent's view.
    */
   | { kind: 'legendRuleDoesntApply'; filter: Selector }
-  | { kind: 'artifactTokenCreatesThopter' }
   /**
    * "If you would create a Clue, Food, or Treasure token, instead create one of each" (Academy
    * Manufactor): a replacement on its controller's token creation (CR 614.1a). Each one applies

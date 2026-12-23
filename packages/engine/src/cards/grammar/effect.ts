@@ -94,9 +94,11 @@ import {
   CLUE,
   FOOD,
   GOLD,
+  JUNK,
   LANDER,
   MAP,
   MUTAGEN,
+  POWERSTONE,
   TREASURE,
 } from '../tokens';
 import { noteSlotFailure } from './diagnostics';
@@ -111,8 +113,10 @@ import { parseCounterListSentence } from './counter-lists';
 import { parseEachPlayerSentence } from './each-player';
 import { parseMassEffect } from './mass';
 import { knowsX, parsePlayerVerbSentence } from './player-verb';
+import { firebendingAbility, parseSetMechanicSentence } from './set-mechanics';
 import { parseStackTargetSentence } from './stack-targets';
 import { parseDamageSentence } from './damage';
+import { parseDoublePower } from './double-power';
 import { parseDig } from './dig';
 import { parseCopyExceptions } from './copy';
 import { parseCharacteristicPredicates } from './characteristics';
@@ -425,6 +429,14 @@ function parseEmblemStatics(text: string, card: OracleCard): StaticEffect[] | nu
   return out.some(({ op }) => selectorIsEventOnlyInLayer(affects, op.layer)) ? null : out;
 }
 
+/** "Goblins and Orcs you control" (Assault on Osgiliath): creatures of either type, once each. */
+function parseTwoTribes(subject: string, card: OracleCard): Selector | null {
+  const m = subject.match(/^([a-z]+) and ([a-z]+) you control$/);
+  if (m === null) return null;
+  const tribes = [m[1], m[2]].map((tribe) => parseSubject(`${tribe as string} you control`, card));
+  return tribes.some((tribe) => tribe === null) ? null : anyOf(...(tribes as Selector[]));
+}
+
 /** The spell form of `ANTHEM_RE` — "Creatures you control get +3/+3 … until end of turn". */
 export const MASS_UNTIL_EOT_RE =
   /^(.+?) (?:gets? ([+-]\d+)\/([+-]\d+)(?: and gains? (.+?))?|gains? (.+?)) until end of turn$/;
@@ -446,6 +458,8 @@ export const PREDEFINED_TOKENS: Record<string, TokenSpec> = {
   gold: GOLD,
   lander: LANDER,
   map: MAP,
+  junk: JUNK,
+  powerstone: POWERSTONE,
 };
 
 /** "1/1 black and green Pest creature token" → a `TokenSpec`, or null if any part is unread. */
@@ -825,7 +839,7 @@ export function parseCreateTokenSentence(
   // "Create a 0/1 red Kobold creature token named Kobolds of Kher Keep" (Kher Keep): the same token
   // under its own name, read back from the printed text for its casing.
   {
-    const named = s.match(/^(create .+? tokens?) named ([^."]+)$/i);
+    const named = s.match(/^(create .+? tokens?(?: with [a-z, ]+)?) named ([^."]+)$/i);
     if (named !== null) {
       const made = parseCreateTokenSentence(named[1] as string, card, opts);
       const only = made?.length === 1 ? made[0] : undefined;
@@ -851,6 +865,16 @@ export function parseCreateTokenSentence(
       const spec = parseTokenFace((forEach[1] as string) + ' token', card);
       if (count !== null && spec !== null) return [{ op: 'createToken', spec, count }];
     }
+  }
+  // "… Soldier creature tokens with firebending 1" (Fire Nation Attacks): a triggered ability.
+  const firebending = s.match(/^(create .+? tokens?) with firebending (\d+)$/);
+  if (firebending !== null) {
+    const created = parseCreateTokenSentence(firebending[1] as string, card, opts);
+    const only = created?.length === 1 ? created[0] : undefined;
+    if (only === undefined || only.op !== 'createToken') return null;
+    const n = Number(firebending[2]);
+    const triggers = [firebendingAbility(constant(n), `Firebending ${n}`)];
+    return [{ ...only, spec: { ...only.spec, triggers } }];
   }
   const m = s.match(
     /^create (an|a|two|three|four|five|\d+|x|that many|a number of [^,]+ equal to [^,]+)?\s*(tapped )?(?:([a-z\s]+),\s+(?:a|an)\s+)?(.+?)(?: with (?:(?:toxic (\d+) and )?"(.+)"|([a-z]+(?:,\s*[a-z]+)*(?:\s+and\s+[a-z]+)*)))?$/i,
@@ -893,7 +917,7 @@ export function parseCreateTokenSentence(
   // rather than mutate `parsedSpec` in place; mutating it would corrupt the shared catalog const
   // for every other card that references the same token afterward in this process.
   const spec = customName
-    ? { ...parsedSpec, name: customName.trim(), legendary: true }
+    ? { ...parsedSpec, name: asPrinted(customName.trim(), card), legendary: true }
     : parsedSpec;
 
   const bareKeywords = m[7];
@@ -1183,8 +1207,21 @@ export const EXILE_TOP_PLAYABLE_RE =
 const EXILE_TOP_PLAYABLE_NEXT_TURN_RE =
   /^exile the top (?:(\w+) cards|card) of your library\. until the end of your next turn, you may play (?:those cards|that card|them|it)$/;
 
-export function parseExileTopPlayableBlock(lower: string, announcedX = false): Effect[] | null {
+export function parseExileTopPlayableBlock(
+  lower: string,
+  announcedX = false,
+  card?: OracleCard,
+): Effect[] | null {
   const body = lower.replace(/\.$/, '');
+  // "Exile the top X cards of your library, where X is … Until …": bound here.
+  const where = body.match(/^(exile the top x cards of your library), where x is ([^.]+)(\. .+)$/);
+  if (where !== null) {
+    const value = card === undefined ? null : parseDynamicCountValue(where[2] as string, card);
+    const block = parseExileTopPlayableBlock(`${where[1] as string}${where[3] as string}`, true);
+    if (value === null || block === null) return null;
+    const { effects, replaced } = bindX(block, value);
+    return replaced > 0 ? effects : null;
+  }
   // "Exile the top X cards of your library. Until …" (Commune with Lava): the announced X.
   if (/^exile the top x cards /.test(body)) {
     if (!announcedX) return null;
@@ -1966,7 +2003,8 @@ export function parseModalSpellBlock(
     // ("...you may play THEM this turn") cannot be parsed sentence by sentence.
     // The block parsers match lowercased text, the way `parseEffectSentence` does internally.
     const blockText = text.toLowerCase();
-    const block = parseLookAtTopBlock(blockText, card) ?? parseExileTopPlayableBlock(blockText);
+    const block =
+      parseLookAtTopBlock(blockText, card) ?? parseExileTopPlayableBlock(blockText, false, card);
     const parsed: Effect[] = [];
     if (block !== null) {
       parsed.push(...block);
@@ -2216,6 +2254,13 @@ export function parseDepartedSourceToLibraryBlock(
   const other = text.match(
     /^(put) (?:it|~) on the bottom of its owner's library$|^(shuffle) (?:it|~) into its owner's library$/,
   );
+  // "Shuffle it into its owner's library, then scry 2" (Cavalier of Gales).
+  const scry = text.match(/^(shuffle (?:it|~) into its owner's library), then scry (\w+)$/);
+  if (scry !== null) {
+    const count = parseAmount(scry[2] as string);
+    const first = parseDepartedSourceToLibraryBlock(scry[1] as string, heads);
+    return count === null || first === null ? null : [...first, { op: 'scry', count }];
+  }
   if (m === null && other === null) return null;
   const sourceLeaves = heads.every(
     (head) =>
@@ -2452,6 +2497,15 @@ function parseEffectSentenceUntraced(
       const target =
         edict[1] === 'target opponent' ? alloc('player', undefined, 'opponent') : alloc('player');
       return [{ op: 'sacrificeTargetPlayerCreature', target }];
+    }
+  }
+  // "that player sacrifices a creature of their choice and loses 10 life" (Ob Nixilis, Unshackled).
+  {
+    const both = s.match(/^(that player sacrifices .+? of their choice) and (loses \w+ life)$/);
+    if (both !== null) {
+      const first = parseEffectSentence(both[1] as string, alloc, card, opts);
+      const second = parseEffectSentence(`that player ${both[2] as string}`, alloc, card, opts);
+      return first === null || second === null ? null : [...first, ...second];
     }
   }
   // "that player sacrifices an artifact, creature, or land of their choice" (Braids, Cabal
@@ -2721,6 +2775,15 @@ function parseEffectSentenceUntraced(
     if (first !== null && second !== null) return [...first, ...second];
   }
   if (s === "goad all creatures you don't control") return [{ op: 'goadEachOpponent' }];
+  // "goad each creature target player controls" (Geode Rager).
+  if (/^goad each creature target (?:player|opponent) controls$/.test(s))
+    return [
+      {
+        op: 'goadEach',
+        selector: ofType('Creature'),
+        controlledBy: alloc('player', undefined, /opponent/.test(s) ? 'opponent' : undefined),
+      },
+    ];
   // "goad each creature that player controls" (Marisi): the event player's creatures.
   if (s === 'goad each creature that player controls' && opts.eventPlayer === true)
     return [
@@ -2806,6 +2869,32 @@ function parseEffectSentenceUntraced(
   // effects): a control change ending at cleanup (CR 514.2); without the duration it lasts
   // indefinitely (CR 611.2). Only a permanent can be stolen.
   {
+    // "… for as long as you control ~" (Dragonlord Silumgar, Roil Elemental): CR 611.2b.
+    const held = s.match(
+      /^gain control of (?:target (.+?)|(that creature)) for as long as you control (?:~|this (?:creature|artifact|enchantment|vehicle|permanent))$/,
+    );
+    if (held !== null) {
+      if (held[2] !== undefined)
+        // Willbreaker: the creature the trigger watched.
+        return opts.triggerObject === true && opts.lastTarget === undefined
+          ? [
+              {
+                op: 'gainControlTarget',
+                target: 'triggerObject',
+                duration: 'whileYouControlSource',
+              },
+            ]
+          : null;
+      const clause = parseTargetClause(held[1] as string);
+      if (clause === null || !STEALABLE_TARGET_KINDS.has(clause.kind)) return null;
+      return [
+        {
+          op: 'gainControlTarget',
+          target: alloc(clause.kind, clause.filter, clause.controller),
+          duration: 'whileYouControlSource',
+        },
+      ];
+    }
     const m = s.match(/^gain control of target (.+?)( until end of turn)?$/);
     if (m !== null) {
       const clause = parseTargetClause(m[1] as string);
@@ -2999,6 +3088,15 @@ function parseEffectSentenceUntraced(
     const first = alloc('creature', undefined, 'you');
     const secondSlot = opts.allocCount('creature', { min: 0, max: 1 }, 'opponent');
     return [{ op: 'fightUpToOne', first, secondSlot }];
+  }
+  // Gargos, Vicious Watcher: the ability's own source fights.
+  if (
+    s === "~ fights up to one target creature you don't control" &&
+    card.types.includes('Creature') &&
+    opts.allocCount !== undefined
+  ) {
+    const secondSlot = opts.allocCount('creature', { min: 0, max: 1 }, 'opponent');
+    return [{ op: 'fightUpToOneChosen', a: 'source', bSlot: secondSlot }];
   }
   if (
     s === "it fights up to one target creature you don't control" &&
@@ -3234,6 +3332,13 @@ function parseEffectSentenceUntraced(
     return [{ op: 'shuffleGraveyardIntoLibrary', player: alloc('player') }];
   if (s === 'shuffle your graveyard into your library')
     return [{ op: 'shuffleGraveyardIntoLibrary' }];
+  // "Shuffle this artifact and your graveyard into their owner's library" (Elixir of Immortality).
+  if (
+    /^shuffle (?:~|this (?:artifact|creature|enchantment)) and your graveyard into their owner's library$/.test(
+      s,
+    )
+  )
+    return [{ op: 'shuffleGraveyardIntoLibrary', withSource: true }];
   if (s === 'target player takes an extra turn after this one')
     return [{ op: 'takeExtraTurn', player: alloc('player') }];
   // "Each player draws a card" (Faerie Mastermind) / "each opponent draws two cards".
@@ -3768,6 +3873,13 @@ function parseEffectSentenceUntraced(
   // (Horobi, Death's Wail): the trigger's subject.
   if (opts.triggerObject === true && /^destroy (?:that creature|it)$/.test(s))
     return [{ op: 'destroy', target: 'triggerObject' }];
+  // "Whenever a permanent deals damage to you, return it to its owner's hand" (Dissipation Field).
+  if (
+    opts.triggerObject === true &&
+    opts.departedTriggerObject !== true &&
+    /^return (?:that (?:creature|permanent)|it) to its owner's hand$/.test(s)
+  )
+    return [{ op: 'returnToHand', target: 'triggerObject' }];
   // "it gains double strike until end of turn" — the trigger's subject (Atarka, World Render).
   if (opts.triggerObject === true) {
     const m = s.match(/^it gains ([a-z ]+) until end of turn$/);
@@ -4341,12 +4453,14 @@ function parseEffectSentenceUntraced(
         ];
     }
     const m = s.match(MASS_UNTIL_EOT_RE);
-    if (m) {
+    // "Amass Orcs X, then Goblins and Orcs you control gain …": the ", then " split reads it.
+    if (m && !(m[1] as string).includes(', then ')) {
       // "All creatures get -4/-4 until end of turn" (Languish): "all" adds nothing to the subject.
       const subject = m[1] as string;
       const selector =
         parseSubject(subject, card) ??
-        (subject.startsWith('all ') ? parseSubject(subject.slice('all '.length), card) : null);
+        (subject.startsWith('all ') ? parseSubject(subject.slice('all '.length), card) : null) ??
+        parseTwoTribes(subject, card);
       if (selector === null) return null;
       const effects: Effect[] = [];
       if (m[2] !== undefined) {
@@ -4895,7 +5009,9 @@ function parseEffectSentenceUntraced(
     // "return target card from your graveyard to your hand" (Eternal Witness) has no type word
     // between "target" and "card" at all — the filter group is optional, and its absence means
     // an unrestricted `cardInGraveyard` slot (any card, CR 608.2b), not "any permanent card".
-    const m = s.match(
+    // "… with mana value less than or equal to ~'s power" (Carmen): the source's power.
+    const underPower = s.replace(/ with mana value less than or equal to (?:~'s|its) power /, ' ');
+    const m = underPower.match(
       /^return (?:up to (\w+) )?(other |another )?target(?: (.+?))? (?:card|cards)(?: with mana value (\d+) or (less|greater))? from (your|a) graveyard to (the battlefield|your hand)( tapped)?(?: with an? ([+-]\d+\/[+-]\d+|[a-z]+) counter on it)?$/,
     );
     // "… to the battlefield tapped" (Undergrowth Recon, Helping Hand).
@@ -4910,9 +5026,11 @@ function parseEffectSentenceUntraced(
       const typePhrase = m[3]?.replace(/ and\/or /g, ' or ');
       const typeFilter = typePhrase === undefined ? null : parseCardFilterPhrase(typePhrase, card);
       // "with mana value 3 or less" (Sun Titan): a bound on the same graveyard card.
-      const bound =
+      const bound: Selector | undefined =
         m[4] === undefined
-          ? undefined
+          ? underPower === s
+            ? undefined
+            : { kind: 'manaValueAtMostSourcePower' }
           : m[5] === 'less'
             ? manaValueAtMost(Number(m[4]))
             : manaValueAtLeast(Number(m[4]));
@@ -4959,6 +5077,26 @@ function parseEffectSentenceUntraced(
             : { op: 'graveyardToHand', target },
         ];
       }
+    }
+    // "Return all artifact and enchantment cards from all graveyards to the battlefield under their
+    // owners' control." (Open the Vaults)
+    const vaults = s.match(
+      /^return all (.+?) cards from all graveyards to the battlefield( tapped)? under their owners' control$/,
+    );
+    if (vaults !== null) {
+      const kinds = (vaults[1] as string)
+        .split(/, and |, | and /)
+        .map((kind) => parseCardFilterPhrase(kind, card));
+      if (kinds.some((kind) => kind === null)) return null;
+      return [
+        {
+          op: 'graveyardToBattlefieldEach',
+          filter: kinds.length === 1 ? (kinds[0] as Selector) : anyOf(...(kinds as Selector[])),
+          scope: 'all',
+          under: 'owner',
+          ...(vaults[2] === undefined ? {} : { tapped: true as const }),
+        },
+      ];
     }
     const mMass = s.match(
       /^return all (.+?) (?:card|cards) from (your|a) graveyard to (the battlefield|your hand)( tapped)?$/,
@@ -5558,6 +5696,8 @@ function parseEffectSentenceUntraced(
   // aristocrats drain template: Zulaport Cutthroat, Cauldron of Essence, Syr Konrad's activated
   // ability). "Target player loses 1 life and you gain 1 life" (Blood Artist) is the same
   // template with a targeted victim instead of every opponent.
+  if (s === 'each opponent loses life equal to the life they lost this turn')
+    return [{ op: 'eachOpponentLosesLifeLostThisTurn' }];
   // The Gray Merchant / Exsanguinate drain, whose amount is a Value rather than a number.
   // Its "you gain life equal to the life lost this way" half is a separate sentence and is
   // matched on its own below — the two communicate through the resolution-scoped total, not
@@ -5573,6 +5713,13 @@ function parseEffectSentenceUntraced(
     if (s === 'each opponent loses x life') {
       return [{ op: 'eachOpponentLosesLife', amount: { kind: 'xValue' } }];
     }
+  }
+  {
+    const m = s.match(/^each opponent who has (\w+) or more poison counters loses (\w+) life$/);
+    const minPoison = m === null ? null : parseAmount(m[1] as string);
+    const amount = m === null ? null : parseAmount(m[2] as string);
+    if (minPoison !== null && amount !== null)
+      return [{ op: 'eachOpponentLosesLife', amount, minPoison }];
   }
   // "put the exiled card into its owner's hand" (Watcher for Tomorrow): the card this permanent's
   // Hideaway exiled — a linked ability (CR 607.2a), so only a card with Hideaway can say it.
@@ -5779,6 +5926,9 @@ const GRAVEYARD_TRIGGER_EVENTS: ReadonlySet<TriggerHead['when']> = new Set([
   'gainsLife',
   'losesLife',
   'scries',
+  'searchesLibrary',
+  'countersSpell',
+  'proliferates',
   'surveils',
   'commitsCrime',
   'fullyUnlocksRoom',
@@ -5862,6 +6012,10 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     '~',
   );
 
+  // "Whenever Smaug attacks, he deals damage …": the character's own pronoun.
+  if (heads.every((head) => 'subject' in head && head.subject.kind === 'self'))
+    body = body.replace(/^(?:he|she) (deals|gets|gains)\b/, 'it $1');
+
   // Intervening-if (CR 603.4) sits between the head and the effect.
   let condition: Condition | undefined = implicitCondition;
   const iff = body.match(INTERVENING_IF_RE);
@@ -5873,7 +6027,7 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     body = iff[2] as string;
   } else if (
     iff !== null &&
-    iff[1] === 'it had counters on it' &&
+    /^it had (?:counters|an? \S+ counter) on it$/.test(iff[1] as string) &&
     heads.every(
       (head) =>
         (head.when === 'dies' || head.when === 'leavesBattlefield') &&
@@ -5884,7 +6038,13 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     // "Whenever a creature you control leaves the battlefield, if it had counters on it"
     // (The Ozolith): the departed trigger object's last-known counters (CR 603.10a), of any kind.
     // One departing object per firing, so not for an aggregate head.
-    condition = { kind: 'triggerObjectMatches', selector: { kind: 'hasAnyCounter' } };
+    // "if it had a -1/-1 counter on it" (Blowfly Infestation): that kind.
+    const kind = /^it had an? (\S+) counter on it$/.exec(iff[1] as string)?.[1];
+    condition = {
+      kind: 'triggerObjectMatches',
+      selector:
+        kind === undefined ? { kind: 'hasAnyCounter' } : { kind: 'hasCounter', counter: kind },
+    };
     body = iff[2] as string;
   } else if (
     iff !== null &&
@@ -5906,6 +6066,21 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
   ) {
     // "Whenever another nontoken creature you control enters, if it wasn't cast" (Preston).
     condition = { kind: 'triggerObjectWasNotCast' };
+    body = iff[2] as string;
+  } else if (
+    iff !== null &&
+    /^(?:you cast it|you cast it from your hand)$/.test(iff[1] as string) &&
+    heads.every(
+      (head) =>
+        head.when === 'enters' && head.subject.kind === 'permanent' && head.aggregate === undefined,
+    )
+  ) {
+    // "Whenever a creature you control enters, if you cast it" (The Sibsig Ceremony): "it" is the
+    // creature that entered. Its own token was not cast, so it does not trigger this again.
+    condition = {
+      kind: 'triggerObjectWasCast',
+      ...(iff[1] === 'you cast it from your hand' ? { fromZone: 'hand' as const } : {}),
+    };
     body = iff[2] as string;
   } else if (
     iff !== null &&
@@ -6014,7 +6189,7 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     / that (?:creature|land|artifact|enchantment|permanent)'s controller\b/.test(body) &&
     heads.every(
       (head) =>
-        (head.when === 'dies' || head.when === 'enters') &&
+        (head.when === 'dies' || head.when === 'enters' || head.when === 'dealtDamage') &&
         'subject' in head &&
         head.subject.kind === 'permanent' &&
         head.aggregate === undefined,
@@ -6321,7 +6496,7 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
           heads.every((head) => head.when === 'dealsCombatDamageToPlayer'),
         ) ??
         parseLookAtTopBlock(body, card, opts) ??
-        parseExileTopPlayableBlock(body, opts.xBound === true) ??
+        parseExileTopPlayableBlock(body, opts.xBound === true, card) ??
         parseAddManaTriggerBlock(body, card) ??
         parseHellkiteCourserBlock(body, alloc, card) ??
         parseDoublePowerThoseGainBlock(body) ??
@@ -6553,6 +6728,9 @@ export function parseEffectSentence(
   const xTargets = parseXTargetsSentence(...args);
   if (xTargets !== undefined) return xTargets;
   const lower = args[0].toLowerCase().replace(/’/g, "'");
+  // "Its controller investigates" (Fateful Absence): that player creates a Clue (CR 701.16a).
+  if (/^its controller investigates\.?$/.test(lower))
+    return parseEffectSentence('its controller creates a Clue token', args[1], args[2], args[3]);
   // "If excess damage was dealt to a permanent this way, create that many tapped Treasure
   // tokens" (Bottle-Cap Blast): with no excess, "that many" is zero tokens.
   const excess = lower.match(
@@ -6787,7 +6965,10 @@ export function parseEffectSentence(
   }
   // "For each nontoken creature destroyed this way, you create a tapped Treasure token" (Blood
   // Money): the same instruction as "you create … for each …", with the count fronted.
-  const fronted = lower.match(/^for each ([^,]+ destroyed this way), (.+)$/);
+  // "For each spell you've cast this turn, create …" (Murmuration): the same.
+  const fronted = lower.match(
+    /^for each ([^,]+ destroyed this way|spell you've cast this turn), (.+)$/,
+  );
   if (fronted !== null) {
     const rewritten = `${fronted[2] as string} for each ${fronted[1] as string}`;
     return parseEffectSentence(rewritten, args[1], args[2], args[3]);
@@ -6806,7 +6987,13 @@ export function parseEffectSentence(
     parseBatch4Forms(lower, args[1], args[2], args[3] ?? {}) ??
     parseMassEffect(plainLower, args[1], args[2], args[3] ?? {}) ??
     parseStackTargetSentence(plainLower, args[1], args[2]) ??
+    parseSetMechanicSentence(plainLower, args[1], args[2], args[3] ?? {}, (text) =>
+      parseReflexiveAbility(text, args[2]),
+    ) ??
     parseCounterListSentence(plainLower, args[1], args[2]) ??
+    parseDoublePower(plainLower, args[1], args[2], args[3] ?? {}, (text, alloc, card) =>
+      parseEffectSentence(text, alloc, card, args[3]),
+    ) ??
     parseEachPlayerSentence(plainLower, args[2], args[3] ?? {}, (text) =>
       parseEffectSentence(text, args[1], args[2], args[3]),
     ) ??
@@ -7199,9 +7386,17 @@ function parseAmountForm(
   }
   const equal = rewriteEqualTo(s);
   if (equal !== null) return bound(equal.body, equal.value);
-  const forEach = s.match(/^(.+?) for each (.+)$/);
+  // "investigate once for each opponent who …" (Wojek Investigator).
+  const forEach = s.replace(/^investigate once /, 'investigate ').match(/^(.+?) for each (.+)$/);
   if (forEach !== null && !/\bfor each\b/.test(forEach[2] as string)) {
-    const per = parseForEachCount(forEach[2] as string, card);
+    // "They lose 1 life for each spell they've cast this turn" (Rug of Smothering): the player
+    // whose cast triggered it, whom the subject names again.
+    const per: Value | null =
+      forEach[2] === "spell they've cast this turn"
+        ? opts?.eventPlayer === true && /^(?:they|that player)\b/.test(forEach[1] as string)
+          ? { kind: 'spellsCastThisTurn', player: 'eventPlayer' }
+          : null
+        : parseForEachCount(forEach[2] as string, card);
     if (per === null) return null;
     const parsed = parseEffectSentence(forEach[1] as string, alloc, card, opts);
     return parsed === null ? null : scaleByCount(parsed, per);
@@ -7441,6 +7636,13 @@ const TYPE_WORDS: Record<string, string> = {
   artifact: 'Artifact',
   enchantment: 'Enchantment',
 };
+
+/** A name read off a lowercased line, in the card's own capitals ("Marit Lage"). */
+function asPrinted(name: string, card: OracleCard): string {
+  const text = card.oracleText;
+  const at = text.toLowerCase().indexOf(name.toLowerCase());
+  return at < 0 ? name : text.slice(at, at + name.length);
+}
 
 function titleCaseWord(word: string): string {
   return word.charAt(0).toUpperCase() + word.slice(1);

@@ -117,7 +117,7 @@ const TRIAL_02_AUDITED = [
 ];
 
 /**
- * Campaign chunks 001 to 003: patches the chunks' full audits read and found correct. The set
+ * Campaign chunks: patches the chunks' full audits read and found correct. The set
  * shrinks as the grammar learns to read these cards, so refill it from patches whose review in
  * `docs/reviews/compiled-card-queue.json` is `accepted` with status `compiled-checked`.
  */
@@ -149,6 +149,46 @@ const CAMPAIGN_AUDITED: { slug: string; trial: string }[] = [
     'samwise-gamgee',
     'volatile-fault',
   ].map((slug) => ({ slug, trial: 'docs/reviews/card-compiler-trial-chunk-003' })),
+  ...['ob-nixilis-reignited'].map((slug) => ({
+    slug,
+    trial: 'docs/reviews/card-compiler-trial-chunk-005',
+  })),
+  ...['march-of-the-canonized', 'thopter-assembly'].map((slug) => ({
+    slug,
+    trial: 'docs/reviews/card-compiler-trial-chunk-006',
+  })),
+  ...['burning-earth', 'mary-read-and-anne-bonny'].map((slug) => ({
+    slug,
+    trial: 'docs/reviews/card-compiler-trial-chunk-007',
+  })),
+  ...['cryptic-trilobite'].map((slug) => ({
+    slug,
+    trial: 'docs/reviews/card-compiler-trial-chunk-008',
+  })),
+  ...['host-of-the-hereafter'].map((slug) => ({
+    slug,
+    trial: 'docs/reviews/card-compiler-trial-chunk-009',
+  })),
+  ...['doc-ock-s-tentacles'].map((slug) => ({
+    slug,
+    trial: 'docs/reviews/card-compiler-trial-chunk-010',
+  })),
+  ...['gatewatch-beacon'].map((slug) => ({
+    slug,
+    trial: 'docs/reviews/card-compiler-trial-chunk-011',
+  })),
+  ...['prompto-argentum', 'scouting-hawk', 'termination-facilitator'].map((slug) => ({
+    slug,
+    trial: 'docs/reviews/card-compiler-trial-chunk-012',
+  })),
+  ...['goblin-kaboomist'].map((slug) => ({
+    slug,
+    trial: 'docs/reviews/card-compiler-trial-chunk-013',
+  })),
+  ...['ebony-owl-netsuke'].map((slug) => ({
+    slug,
+    trial: 'docs/reviews/card-compiler-trial-chunk-016',
+  })),
 ];
 
 interface PatchFile {

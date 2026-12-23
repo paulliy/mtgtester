@@ -49,6 +49,7 @@ import {
   makePermanent,
   moveObject,
   queueActivationTriggers,
+  queueLandPlayed,
   queuePlayerTriggersForEvent,
   queueTriggersForObject,
   unlockRoomDoor,
@@ -212,7 +213,12 @@ function* applyPriorityActionBody(
 
     case 'playLand': {
       const temporaryExileCard = ctx.state.exile.find((card) => card.id === payload.objectId);
-      if (payload.fromExile === true && temporaryExileCard?.castOnlyUntilEot === true) {
+      if (
+        payload.fromExile === true &&
+        (temporaryExileCard?.castOnlyUntilEot === true ||
+          (temporaryExileCard?.airbent === true &&
+            temporaryExileCard.playableUntilEotBy !== player.id))
+      ) {
         throw new Error('a cast-only permission does not allow playing a land');
       }
       const sourceZone =
@@ -267,12 +273,13 @@ function* applyPriorityActionBody(
         player.id,
       );
       debug(ctx, 'legalActions', `${player.id} plays ${mdfc?.landFace?.name ?? obj.name}`);
-      yield* moveObject(ctx, obj, {
+      const from = obj.zone;
+      const played = yield* moveObject(ctx, obj, {
         zone: 'battlefield',
         controllerId: player.id,
         ...(mdfc?.kind === 'mdfc' ? { face: 'back' as const } : {}),
       });
-      queuePlayerTriggersForEvent(ctx, 'playsLand', player.id);
+      queueLandPlayed(ctx, player.id, played, from);
       return;
     }
 
@@ -309,7 +316,7 @@ function* applyPriorityActionBody(
               ctx,
               spec,
               player.id,
-              targetingFromDefinition(def, 'ability'),
+              targetingFromDefinition(ctx, def, player.id, 'ability'),
             ).includes(choice)
           ) {
             throw new Error(`illegal target ${choice} for slot ${slot} of ${card.name}`);
@@ -324,7 +331,7 @@ function* applyPriorityActionBody(
           card,
           targets,
           undefined,
-          targetingFromDefinition(def, 'ability'),
+          targetingFromDefinition(ctx, def, player.id, 'ability'),
         );
         const allTargets = [...targets, ...Object.values(counted.countTargets).flat()];
 
@@ -458,7 +465,7 @@ function* applyPriorityActionBody(
               ctx,
               spec,
               player.id,
-              targetingFromDefinition(def, 'ability'),
+              targetingFromDefinition(ctx, def, player.id, 'ability'),
               undefined,
               undefined,
               card.cardId,
@@ -475,7 +482,7 @@ function* applyPriorityActionBody(
           card,
           targets,
           undefined,
-          targetingFromDefinition(def, 'ability'),
+          targetingFromDefinition(ctx, def, player.id, 'ability'),
         );
         const allTargets = [...targets, ...Object.values(counted.countTargets).flat()];
 
@@ -754,7 +761,7 @@ function* applyPriorityActionBody(
       queueWardTriggers(ctx, player.id, id, allTargets);
       queueBecomesTargetedTriggers(ctx, player.id, allTargets, 'ability');
       noteCrime(ctx, player.id, allTargets);
-      queueActivationTriggers(ctx, stackEntry, lifePaid);
+      queueActivationTriggers(ctx, stackEntry, lifePaid, perm);
       return;
     }
 

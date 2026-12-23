@@ -88,6 +88,7 @@ import type {
   EnginePlayerState,
   GameContext,
 } from '../state/types';
+import { endCombatMana } from '../mana/pool';
 import { emptyManaPools, runPrioritySequence } from '../turn/priority';
 import { queueStepTriggers } from '../turn/turn';
 
@@ -2973,6 +2974,7 @@ export function* runCombatPhase(ctx: GameContext): GameGen<void> {
   // "At end of combat" delayed triggers (Wall of Tears) fire as the step begins (CR 511.1).
   queueStepTriggers(ctx, 'endOfCombat');
   yield* runPrioritySequence(ctx);
+  for (const player of ctx.state.players) endCombatMana(player);
   emptyManaPools(ctx);
   endCombatCleanup(ctx);
 }

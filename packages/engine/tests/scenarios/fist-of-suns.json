@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "card": "Fist of Suns",
+  "supportCards": [
+    {
+      "name": "Scenario Titan",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{9}",
+      "power": "9",
+      "toughness": "9"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "fist-of-suns-replaces-the-cost",
+      "title": "Fist of Suns: one of each color for a nine-drop",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Titan, which costs {9}, with one basic land of each type."],
+      "expectedOutcome": "Scenario Titan is on the battlefield.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Fist of Suns", "Plains", "Island", "Swamp", "Mountain", "Forest"],
+          "hand": ["Scenario Titan"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Titan/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Titan"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "fist-of-suns-is-optional",
+      "title": "Fist of Suns: the printed cost still works",
+      "clauses": [1],
+      "instructions": [
+        "Cast Fist of Suns with three Islands.",
+        "Cast Scenario Bear for {G}, its printed cost."
+      ],
+      "expectedOutcome": "Scenario Bear is on the battlefield.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Island", "Island", "Island", "Forest"],
+          "hand": ["Fist of Suns", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Fist of Suns/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Fist of Suns", "Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -26,6 +26,7 @@
 
 import type { Color, ManaCostString } from '@mtg/shared';
 import type { Effect, KeywordAbility, ManaAbilitySpec, TokenSpec } from './ability';
+import { ofType } from './selector';
 import type { Value } from './value';
 import type { ParsedManaCost } from '../mana/cost';
 import { parseManaCost } from '../mana/cost';
@@ -621,6 +622,27 @@ export const CLUE: TokenSpec = {
   ],
 };
 
+/**
+ * Powerstone (CR 111.10h) — "{T}: Add {C}. This mana can't be spent to cast a nonartifact spell."
+ * The mana pays for anything else, so the restriction is about spells alone.
+ */
+export const POWERSTONE: TokenSpec = artifactToken({
+  name: 'Powerstone',
+  subtypes: ['Powerstone'],
+  manaAbilities: [
+    {
+      units: [['C']],
+      costs: [{ kind: 'tap' }],
+      restriction: {
+        purposes: ['castSpell'],
+        filter: ofType('Artifact'),
+        limitsSpellsOnly: true,
+        description: "This mana can't be spent to cast a nonartifact spell",
+      },
+    },
+  ],
+});
+
 /** Gold (CR 111.10c) — "Sacrifice this token: Add one mana of any color." No tap, unlike Treasure. */
 export const GOLD: TokenSpec = artifactToken({
   name: 'Gold',
@@ -648,6 +670,24 @@ export const BLOOD: TokenSpec = {
         targets: [],
         effects: [{ op: 'draw', count: { kind: 'const', n: 1 } }],
         description: '{1}, {T}, Discard a card, Sacrifice this token: Draw a card.',
+      },
+    },
+  ],
+};
+
+/** Junk (CR 111.10t): an impulse draw at sorcery speed. */
+export const JUNK: TokenSpec = {
+  ...artifactToken({ name: 'Junk', subtypes: ['Junk'] }),
+  activatedAbilities: [
+    {
+      costs: [{ kind: 'tap' }, { kind: 'sacrificeSelf' }],
+      timing: 'sorcery',
+      ability: {
+        kind: 'activated',
+        targets: [],
+        effects: [{ op: 'exileTopNPlayableUntilEot', count: { kind: 'const', n: 1 } }],
+        description:
+          '{T}, Sacrifice this token: Exile the top card of your library. You may play that card this turn. Activate only as a sorcery.',
       },
     },
   ],
@@ -780,6 +820,7 @@ export const ALL_TOKENS: TokenSpec[] = [
   FOOD,
   GOLD,
   BLOOD,
+  JUNK,
   LANDER,
   MAP,
 ];

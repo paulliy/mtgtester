@@ -1,8 +1,11 @@
-import { CREATURE_TYPES } from '../cards/creature-types';
 import { protectedCardType } from '../cards/continuous-types';
 import { readScopeToken, withReadScope } from '../effects/layer-cache';
 import { playerLifeLocked } from './phasing';
-import { offBattlefieldTypes } from './off-battlefield-types';
+import {
+  offBattlefieldSubtypes,
+  offBattlefieldTypes,
+  printedSubtypes,
+} from './off-battlefield-types';
 import { counterCount } from './counters';
 import { assertNever } from '../utils/assert-never';
 import { assertManaRiders } from '../cards/mana-riders';
@@ -49,7 +52,14 @@ import type {
   ProductionSpec,
   ProductionStep,
 } from '../mana/cost';
-import { manaCostComponent, manaCostTextOf, subtractGeneric, totalPips } from '../mana/cost';
+import {
+  describeManaCost,
+  emptyCost,
+  manaCostComponent,
+  manaCostTextOf,
+  subtractGeneric,
+  totalPips,
+} from '../mana/cost';
 import { orderByKeepValue } from '../mana/tap-preference';
 import type {
   DamageKeyword,
@@ -212,13 +222,6 @@ export interface ProtectionSource {
   subtypes: readonly string[];
 }
 
-/** A card's subtypes off the battlefield, where changeling still applies (CR 702.73a, 604.3). */
-function printedSubtypes(def: Pick<CardDefinition, 'subtypes' | 'keywords'>): readonly string[] {
-  return def.keywords.includes('changeling')
-    ? [...new Set([...def.subtypes, ...CREATURE_TYPES])]
-    : def.subtypes;
-}
-
 /**
  * Protection (CR 702.16): does `perm` have protection from `source`?
  *
@@ -311,8 +314,8 @@ export function stackSourceTraits(ctx: GameContext, top: EngineStackObject): Pro
     const def = top.spellDefinition ?? ctx.defs.get(top.sourceOracleId as OracleId);
     return {
       colors: [...(top.sourceColors ?? def?.colors ?? [])],
-      types: [...(def?.types ?? [])],
-      subtypes: def === undefined ? [] : [...printedSubtypes(def)],
+      types: def === undefined ? [] : [...offBattlefieldTypes(ctx, def.types, top.controllerId)],
+      subtypes: def === undefined ? [] : [...offBattlefieldSubtypes(ctx, def, top.controllerId)],
     };
   }
   return sourceTraitsOf(ctx, top.sourceCardId, top.sourceOracleId, {
@@ -335,16 +338,18 @@ export function abilityOfPermanent(ctx: GameContext, perm: EnginePermanent): Tar
   };
 }
 
-/** A card's spell, or an ability of a card off the battlefield, is targeting: printed traits. */
+/** A card's spell, or an ability of a card off the battlefield, of `holderId`'s is targeting. */
 export function targetingFromDefinition(
+  ctx: GameContext,
   def: Pick<CardDefinition, 'colors' | 'types' | 'subtypes' | 'keywords'>,
+  holderId: PlayerId,
   kind: TargetingSource['kind'],
 ): TargetingSource {
   return {
     traits: {
       colors: [...def.colors],
-      types: [...def.types],
-      subtypes: [...printedSubtypes(def)],
+      types: [...offBattlefieldTypes(ctx, def.types, holderId)],
+      subtypes: [...offBattlefieldSubtypes(ctx, def, holderId)],
     },
     kind,
   };
@@ -425,7 +430,7 @@ export function cardZoneCandidate(
     // "Creature cards you own that aren't on the battlefield" (Biotransference).
     types: offBattlefieldTypes(ctx, def.types, card.ownerId),
     supertypes: def.supertypes,
-    subtypes: def.subtypes,
+    subtypes: offBattlefieldSubtypes(ctx, def, card.ownerId),
     colors: def.colors,
     power: def.power ?? 0,
     ...(def.power === null ? { powerUnknown: true } : {}),
@@ -461,6 +466,7 @@ export function manaRestrictionAllows(
   /** Whose "your commander" this is — the player making the payment. */
   playerId: PlayerId,
 ): boolean {
+  if (restriction.limitsSpellsOnly === true && purpose.kind !== 'castSpell') return true;
   if (purpose.kind === 'other') return false;
   if (!restriction.purposes.includes(purpose.kind)) return false;
 
@@ -481,7 +487,8 @@ export function manaRestrictionAllows(
     // A spell being paid for is controlled by the payer (Biotransference's creature spells).
     types: purpose.kind === 'castSpell' ? offBattlefieldTypes(ctx, def.types, playerId) : def.types,
     supertypes: def.supertypes,
-    subtypes: def.subtypes,
+    subtypes:
+      purpose.kind === 'castSpell' ? offBattlefieldSubtypes(ctx, def, playerId) : def.subtypes,
     colors: def.colors,
     power: def.power ?? 0,
     keywords: def.keywords,
@@ -502,9 +509,11 @@ export function manaRestrictionAllows(
     for (const cardId of owner.commanderCardIds) {
       const commander = findObjectByCardId(ctx, cardId);
       if (commander === undefined) continue;
-      for (const t of ctx.defs.get(commander.oracleId)?.subtypes ?? []) commanderTypes.add(t);
+      const commanderDef = ctx.defs.get(commander.oracleId);
+      if (commanderDef === undefined) continue;
+      for (const t of offBattlefieldSubtypes(ctx, commanderDef, playerId)) commanderTypes.add(t);
     }
-    if (!def.subtypes.some((t) => commanderTypes.has(t))) return false;
+    if (!candidate.subtypes.some((t) => commanderTypes.has(t))) return false;
   }
   return true;
 }
@@ -1938,7 +1947,7 @@ export function spellCandidate(
     controllerId: casterId,
     types: offBattlefieldTypes(ctx, def.types, casterId),
     supertypes: def.supertypes,
-    subtypes: def.subtypes,
+    subtypes: offBattlefieldSubtypes(ctx, def, casterId),
     colors: def.colors,
     power: def.power ?? 0,
     keywords: def.keywords,
@@ -2038,25 +2047,84 @@ export function flashPermissionsFor(ctx: GameContext, playerId: PlayerId): Flash
   return all || filtered.length > 0 ? { all, filtered } : null;
 }
 
+/** One way a `castWithoutPayingManaCost` rule static lets a player pay for a spell. */
+export interface AlternativeCostPermission {
+  /** The permanent whose ability this is. */
+  sourceCardId: string;
+  sourceName: string;
+  cost: ParsedManaCost;
+  asThoughFlash: boolean;
+  /** "Once each turn": what `state.onceEachTurnActionsTaken` records when it is used. */
+  onceKey?: string;
+}
+
 /**
- * Does a `castWithoutPayingManaCost` rule static of `playerId`'s (Dracogenesis) let them cast
- * `spell` for no mana cost? The filter reads the spell as it would be cast.
+ * The alternative costs `playerId` may pay for `spell`, cast from `zone`, by a rule static
+ * (Dracogenesis, Omniscience, Fist of Suns). The filters read the spell as it would be cast. A
+ * permission that another one makes pointless (the same cost, at no fewer times) is left out.
  */
-export function mayCastWithoutPayingManaCost(
+export function alternativeCostPermissions(
   ctx: GameContext,
   playerId: PlayerId,
   spell: SpellBeingCast,
-): boolean {
-  if (spell.def.types.includes('Land')) return false;
-  const candidate = spellCandidate(ctx, playerId, spell.def, spell.cardId);
-  return gatherRuleStatics(ctx).some(
-    (entry) =>
-      entry.controllerId === playerId &&
-      entry.static.kind === 'castWithoutPayingManaCost' &&
-      selectMatches(candidate, entry.static.filter, {
+  zone: string,
+): AlternativeCostPermission[] {
+  if (spell.def.types.includes('Land')) return [];
+  let candidate: SelectorCandidate | undefined;
+  const found: AlternativeCostPermission[] = [];
+  for (const entry of gatherRuleStatics(ctx)) {
+    const rule = entry.static;
+    if (rule.kind !== 'castWithoutPayingManaCost') continue;
+    if (entry.controllerId !== playerId && rule.allPlayers !== true) continue;
+    if (rule.from !== undefined && rule.from !== zone) continue;
+    candidate ??= spellCandidate(ctx, playerId, spell.def, spell.cardId);
+    if (
+      rule.filter !== undefined &&
+      !selectMatches(candidate, rule.filter, {
         cardId: entry.sourceCardId,
         controllerId: entry.controllerId,
-      }),
+      })
+    )
+      continue;
+    if (
+      rule.maxManaValue !== undefined &&
+      spellManaValue(spell.def, 0) >
+        evaluateValueIn(ctx, rule.maxManaValue, {
+          controllerId: entry.controllerId,
+          sourceCardId: entry.sourceCardId,
+        })
+    )
+      continue;
+    const permanent = ctx.state.battlefield.find((perm) => perm.cardId === entry.sourceCardId);
+    const onceKey =
+      rule.oncePerTurn === true
+        ? `alternativeCost:${permanent?.id ?? entry.sourceCardId}`
+        : undefined;
+    if (onceKey !== undefined && ctx.state.onceEachTurnActionsTaken?.includes(onceKey) === true)
+      continue;
+    found.push({
+      sourceCardId: entry.sourceCardId,
+      sourceName: permanent?.name ?? '',
+      cost: rule.cost ?? emptyCost(),
+      asThoughFlash: rule.asThoughFlash === true,
+      ...(onceKey === undefined ? {} : { onceKey }),
+    });
+  }
+  const sameCost = (a: AlternativeCostPermission, b: AlternativeCostPermission): boolean =>
+    describeManaCost(a.cost) === describeManaCost(b.cost);
+  return found.filter(
+    (permission, index) =>
+      !found.some(
+        (other, at) =>
+          other !== permission &&
+          other.onceKey === undefined &&
+          sameCost(other, permission) &&
+          (other.asThoughFlash || !permission.asThoughFlash) &&
+          // Two that do the same: the first stays.
+          (at < index ||
+            permission.onceKey !== undefined ||
+            (other.asThoughFlash && !permission.asThoughFlash)),
+      ),
   );
 }
 
@@ -2406,7 +2474,7 @@ export function spellProtectedFromCounter(
     controllerId: casterId,
     types: offBattlefieldTypes(ctx, def.types, casterId),
     supertypes: def.supertypes,
-    subtypes: def.subtypes,
+    subtypes: offBattlefieldSubtypes(ctx, def, casterId),
     colors: def.colors,
     power: spellPower(ctx, def, casterId),
     keywords: def.keywords,
@@ -2536,7 +2604,7 @@ function spellIsGranted(
       controllerId: playerId,
       types: offBattlefieldTypes(ctx, def.types, playerId),
       supertypes: def.supertypes,
-      subtypes: def.subtypes,
+      subtypes: offBattlefieldSubtypes(ctx, def, playerId),
       colors: def.colors,
       power: def.power ?? 0,
       keywords: def.keywords,

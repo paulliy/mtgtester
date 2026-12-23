@@ -69,6 +69,14 @@ test('a seeded player game plays a land, casts a spell, and abandons cleanly', a
   await page.setViewportSize(desktop);
   await keep.click();
 
+  // Leaving the game stays reachable at every width, on tablets in both orientations too.
+  const leave = page.getByRole('button', { name: 'Leave game', exact: true });
+  for (const width of [390, 768, 820, 1024, 1180]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect(leave).toBeInViewport({ ratio: 1 });
+  }
+  await page.setViewportSize(desktop);
+
   const playable = page.locator('.playable-now');
   // Whichever basic land the seed's deck has: its colors move with the supported pool.
   const playBasic = playable

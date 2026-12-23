@@ -69,8 +69,14 @@ export function removeMana(holder: ManaPoolHolder, entries: readonly ManaEntry[]
 export function drainPool(holder: ManaPoolHolder, includePersistent: boolean): void {
   holder.manaEntries = includePersistent
     ? []
-    : holder.manaEntries.filter((e) => e.persistent === true);
+    : holder.manaEntries.filter((e) => e.persistent === true || e.persistent === 'combat');
   resync(holder);
+}
+
+/** "Until end of combat, you don't lose this mana" ends with the combat phase (CR 702.189a). */
+export function endCombatMana(holder: ManaPoolHolder): void {
+  for (const entry of holder.manaEntries)
+    if (entry.persistent === 'combat') delete entry.persistent;
 }
 
 /**
