@@ -2646,7 +2646,21 @@ function applyTokenReplacement(
               .filter((group) => tokenReplacementWatches(group, replacement))
               .reduce((total, group) => total + group.count, 0)
           : 1;
-      return [...groups, { spec: replacement.extra, count, named: false, added: true }];
+      // "Instead create a Food token and a Treasure token" (Bilbo) makes the predefined Food
+      // (CR 111.10) even in place of a token copy that is a Food (Gingerbrute).
+      const kind =
+        replacement.each === true
+          ? CLUE_FOOD_TREASURE.find((token) => token.name === replacement.requires)
+          : undefined;
+      const kept =
+        kind === undefined
+          ? groups
+          : groups.map((group) =>
+              tokenReplacementWatches(group, replacement)
+                ? { ...group, spec: tokenMadeInstead(group.spec, kind) }
+                : group,
+            );
+      return [...kept, { spec: replacement.extra, count, named: false, added: true }];
     }
     case 'instead':
       return groups.map((group) =>

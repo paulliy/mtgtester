@@ -464,6 +464,19 @@ test('after a mulligan the hand screen waits for the others, and the host can un
   const secondSeat = hostFirst ? 'P2' : 'P1';
   const secondName = hostFirst ? 'Bob' : 'Ann';
 
+  // On a phone the seats bar stays above this screen without covering its title or its choices.
+  const wide = first.viewportSize()!;
+  await first.setViewportSize({ width: 390, height: 844 });
+  const title = first.getByRole('heading', { name: 'Opening hand', exact: true });
+  await expect
+    .poll(async () => {
+      const bar = (await first.getByTestId('table-bar').boundingBox())!;
+      return (await title.boundingBox())!.y - (bar.y + bar.height);
+    })
+    .toBeGreaterThanOrEqual(0);
+  await expect(keepOf(first)).toBeInViewport({ ratio: 1 });
+  await first.setViewportSize(wide);
+
   // The mulligan keeps the hand screen up, with no choices, while the others decide.
   await first.getByRole('button', { name: 'Mulligan', exact: true }).click();
   await expect(first.getByTestId('mulligan-waiting')).toBeVisible();
