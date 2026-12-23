@@ -772,7 +772,7 @@ export function sacrificeCandidateAllowed(
   source: EnginePermanent,
   candidate: EnginePermanent,
 ): boolean {
-  if (!canBeSacrificed(ctx, candidate)) return false;
+  if (!canBeSacrificedAsCost(ctx, candidate)) return false;
   if (cost.onlyCardId !== undefined && candidate.cardId !== cost.onlyCardId) return false;
   return cost.allowSelf === true || candidate.id !== source.id;
 }
@@ -836,7 +836,24 @@ export function lifeGainProhibited(ctx: GameContext, playerId: PlayerId): boolea
  * (Sigarda, Host of Herons) also rules it out.
  */
 export function canBeSacrificed(ctx: GameContext, permanent: EnginePermanent): boolean {
-  const cause = ctx.resolvingControllerId;
+  return sacrificeAllowed(ctx, permanent, ctx.resolvingControllerId);
+}
+
+/**
+ * May `permanent` be sacrificed to pay one of its controller's own costs? Nobody causes a payment
+ * its player chooses to make, so the answer is the same while an opponent's effect resolves: a
+ * spell cast from that effect, or a mana ability that pays its tax. `payingCosts` runs the payment
+ * itself the same way.
+ */
+export function canBeSacrificedAsCost(ctx: GameContext, permanent: EnginePermanent): boolean {
+  return sacrificeAllowed(ctx, permanent, undefined);
+}
+
+function sacrificeAllowed(
+  ctx: GameContext,
+  permanent: EnginePermanent,
+  cause: PlayerId | undefined,
+): boolean {
   const forced = cause !== undefined && cause !== permanent.controllerId;
   return !gatherRuleStatics(ctx).some(
     (entry) =>
@@ -1026,7 +1043,7 @@ export function canPayNonManaCosts(
         }
         break;
       case 'sacrificeSelf':
-        if (!canBeSacrificed(ctx, perm)) return false;
+        if (!canBeSacrificedAsCost(ctx, perm)) return false;
         break;
       case 'exileSelf':
         break;

@@ -7,6 +7,13 @@
       "typeLine": "Sorcery",
       "manaCost": "{1}",
       "oracleText": "You gain 1 life."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
     }
   ],
   "scenarios": [
@@ -51,6 +58,42 @@
           "tapped": {
             "card": "Potioner's Trove",
             "equals": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "potioners-trove-creature-spell-is-not-enough",
+      "title": "Potioner's Trove: no life after only a creature spell",
+      "clauses": [2],
+      "instructions": [
+        "Cast Scenario Bear, the only spell this turn.",
+        "Look for Potioner's Trove's life ability."
+      ],
+      "expectedOutcome": "The life ability isn't offered: Potioner's Trove stays untapped and P1 stays at 40 life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Potioner's Trove", "Forest"],
+          "hand": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "tapped": {
+            "card": "Potioner's Trove",
+            "equals": false
           }
         }
       ]

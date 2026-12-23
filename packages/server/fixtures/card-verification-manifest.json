@@ -32027,9 +32027,13 @@
             "interpreter: +1/+1 counter on a colorless creature that entered this turn"
           ],
           "engineTestIds": [
-            "cards/ruins-of-oran-rief.test.ts::ruins-of-oran-rief-grows-a-new-creature"
+            "cards/ruins-of-oran-rief.test.ts::ruins-of-oran-rief-grows-a-new-creature",
+            "cards/ruins-of-oran-rief.test.ts::ruins-of-oran-rief-no-legal-creature"
           ],
-          "viewerScenarioIds": ["ruins-of-oran-rief-grows-a-new-creature"]
+          "viewerScenarioIds": [
+            "ruins-of-oran-rief-grows-a-new-creature",
+            "ruins-of-oran-rief-no-legal-creature"
+          ]
         }
       ],
       "gameplayAiScenarioIds": []
@@ -32070,8 +32074,14 @@
           "implementation": [
             "interpreter: activation condition on the instants and sorceries cast this turn"
           ],
-          "engineTestIds": ["cards/potioners-trove.test.ts::potioners-trove-after-a-sorcery"],
-          "viewerScenarioIds": ["potioners-trove-after-a-sorcery"]
+          "engineTestIds": [
+            "cards/potioners-trove.test.ts::potioners-trove-after-a-sorcery",
+            "cards/potioners-trove.test.ts::potioners-trove-creature-spell-is-not-enough"
+          ],
+          "viewerScenarioIds": [
+            "potioners-trove-after-a-sorcery",
+            "potioners-trove-creature-spell-is-not-enough"
+          ]
         }
       ],
       "gameplayAiScenarioIds": []
