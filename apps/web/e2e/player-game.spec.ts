@@ -76,6 +76,16 @@ test('a seeded player game plays a land, casts a spell, and abandons cleanly', a
     await page.setViewportSize({ width, height: 900 });
     await expect(leave).toBeInViewport({ ratio: 1 });
   }
+  // Across a tablet each opponent's counts are whole, and your board's labels stay in their columns.
+  await page.setViewportSize({ width: 1024, height: 768 });
+  const cutOff = (selector: string) =>
+    page
+      .locator(selector)
+      .evaluateAll((parts) => parts.filter((el) => el.scrollWidth > el.clientWidth + 1).length);
+  await expect.poll(() => cutOff('.opponent .seat-sub')).toBe(0);
+  await expect.poll(() => cutOff('.me-cols > .me-zone')).toBe(0);
+  await page.setViewportSize(desktop);
+
   // On a phone the decision stays on screen from the first opponent's board to your own hand,
   // which scrolls clear of it. On its side, the bar above keeps to one line.
   const pass = page.getByRole('button', { name: 'Pass priority', exact: true });
@@ -171,8 +181,16 @@ test('a seeded player game plays a land, casts a spell, and abandons cleanly', a
   await expect(castButton).toBeVisible({ timeout: 60_000 });
   const castLabel = (await castButton.innerText()).trim();
   const castName = castLabel.replace(/^Cast\s+/, '').replace(/\s+×\d+$/, '');
+  // On a short tablet the list of playable cards scrolls. Picking one opens its payment and
+  // targets at the top of the decision, in view.
+  await page.setViewportSize({ width: 1024, height: 640 });
+  await castButton.scrollIntoViewIfNeeded();
+  const scrolledTo = () => page.locator('.decision').evaluate((decision) => decision.scrollTop);
+  expect(await scrolledTo()).toBeGreaterThan(0);
   await castButton.click();
   await expect(page.getByText(/Auto-pay:/)).toBeVisible();
+  await expect.poll(scrolledTo).toBe(0);
+  await page.setViewportSize(desktop);
   const confirmCast = page.locator('.tray-actions').getByRole('button', { name: 'Confirm' });
   await staysOnScreen(confirmCast);
   await confirmCast.click();
