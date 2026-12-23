@@ -123,6 +123,7 @@ export function writesOf(op: ContinuousOp): number {
         'addTrigger' in op ||
         'addActivatedAbility' in op ||
         'addManaAbility' in op ||
+        'addActivatedAbilitiesOf' in op ||
         'setCantBeBlocked' in op ||
         'setMustAttackEachCombat' in op ||
         'addGoad' in op
@@ -146,7 +147,12 @@ interface ReadableEffect {
 export function readsOf(effect: ReadableEffect): number {
   const op = effect.op;
   const opReads =
-    op.layer === 7 && !('setToughness' in op) ? valueReads(op.power) | valueReads(op.toughness) : 0;
+    op.layer === 7 && !('setToughness' in op)
+      ? valueReads(op.power) | valueReads(op.toughness)
+      : 'addActivatedAbilitiesOf' in op
+        ? // It copies abilities other layer-6 effects may still add or remove.
+          EVERYTHING
+        : 0;
   // A fixed effect (CR 611.2c) exists whatever its source does and applies to named objects.
   if (effect.applies.kind === 'fixed') return opReads;
   return (

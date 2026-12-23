@@ -86,7 +86,9 @@ export function hasPermanentOnlyCost(costs: readonly AbilityCost[]): boolean {
 function spellPayable(costs: AbilityCost[] | null): AbilityCost[] | null {
   return costs === null ||
     hasPermanentOnlyCost(costs) ||
-    costs.some((cost) => cost.kind === 'exertSelf')
+    costs.some(
+      (cost) => cost.kind === 'exertSelf' || (cost.kind === 'mana' && cost.aid !== undefined),
+    )
     ? null
     : costs;
 }
@@ -112,6 +114,14 @@ function parseActivationCostsUntraced(costText: string, card?: OracleCard): Abil
     );
   for (const raw of components.split(',')) {
     const part = raw.trim();
+    // "Waterbend {5}": the player may tap artifacts and creatures to pay its generic mana.
+    const waterbend = part.match(/^waterbend ((?:\{[^}]+\})+)$/);
+    if (waterbend !== null) {
+      const { cost } = parseManaCost((waterbend[1] as string).toUpperCase() as never);
+      if (cost === null) return null;
+      costs.push({ kind: 'mana', cost, aid: 'waterbend' });
+      continue;
+    }
     if (part === 'tap an untapped legendary creature you control') {
       costs.push({
         kind: 'tapOther',

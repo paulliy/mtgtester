@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "card": "Mycoloth",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Rat",
+      "typeLine": "Creature — Rat",
+      "manaCost": "{B}",
+      "oracleText": "",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "mycoloth-devours-two",
+      "title": "Mycoloth: devour two creatures",
+      "clauses": [1],
+      "instructions": ["Cast Mycoloth, sacrificing Scenario Bear and Scenario Rat."],
+      "expectedOutcome": "It enters with four +1/+1 counters as an 8/8.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Scenario Bear",
+            "Scenario Rat"
+          ],
+          "hand": ["Mycoloth"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Mycoloth/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Rat/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Mycoloth",
+            "power": 8,
+            "toughness": 8
+          }
+        },
+        {
+          "counters": {
+            "card": "Mycoloth",
+            "counter": "+1/+1",
+            "equals": 4
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear", "Scenario Rat"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mycoloth-devours-nothing",
+      "title": "Mycoloth: sacrifice nothing",
+      "clauses": [1],
+      "instructions": ["Cast Mycoloth and sacrifice no creatures."],
+      "expectedOutcome": "It is a 4/4 and Scenario Bear is still there.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Forest", "Forest", "Forest", "Forest", "Forest", "Scenario Bear"],
+          "hand": ["Mycoloth"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Mycoloth/"
+        },
+        {
+          "player": "P1",
+          "choose": "Sacrifice no creatures"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Mycoloth",
+            "power": 4,
+            "toughness": 4
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mycoloth-makes-saprolings",
+      "title": "Mycoloth: your upkeep",
+      "clauses": [2],
+      "instructions": ["Go to P1's next main phase with two +1/+1 counters on Mycoloth."],
+      "expectedOutcome": "P1 has two Saprolings.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "Mycoloth",
+              "counters": {
+                "+1/+1": 2
+              }
+            }
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true,
+        "throughPrecombatMains": 4
+      },
+      "end": {
+        "turn": 8
+      },
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Saproling", "Saproling"]
+          }
+        }
+      ]
+    }
+  ]
+}

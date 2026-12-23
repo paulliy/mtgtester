@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "card": "Mycosynth Golem",
+  "supportCards": [
+    {
+      "name": "Scenario Trinket",
+      "typeLine": "Artifact",
+      "manaCost": "{2}",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Robot",
+      "typeLine": "Artifact Creature — Construct",
+      "manaCost": "{5}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "mycosynth-golem-gives-affinity",
+      "title": "Mycosynth Golem: an artifact creature spell",
+      "clauses": [2],
+      "instructions": [
+        "With two Mountains, Mycosynth Golem and two Scenario Trinkets, cast Scenario Robot, which costs {5}."
+      ],
+      "expectedOutcome": "Three artifacts make it cost {2}.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Mycosynth Golem",
+            "Mountain",
+            "Mountain",
+            "Scenario Trinket",
+            "Scenario Trinket"
+          ],
+          "hand": ["Scenario Robot"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Robot/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Robot"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mycosynth-golem-own-affinity",
+      "title": "Mycosynth Golem: its own affinity",
+      "clauses": [1],
+      "instructions": ["With nine Mountains and two Scenario Trinkets, cast Mycosynth Golem."],
+      "expectedOutcome": "It costs {9}.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Scenario Trinket",
+            "Scenario Trinket"
+          ],
+          "hand": ["Mycosynth Golem"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Mycosynth Golem/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Mycosynth Golem",
+            "power": 4,
+            "toughness": 5
+          }
+        }
+      ]
+    }
+  ]
+}

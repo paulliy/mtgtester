@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "card": "Marvin, Murderous Mimic",
+  "supportCards": [
+    {
+      "name": "Scenario Healer",
+      "typeLine": "Creature — Elf Druid",
+      "manaCost": "{G}",
+      "power": "1",
+      "toughness": "1",
+      "oracleText": "{T}: You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "marvin-murderous-mimic-copies-abilities",
+      "title": "Marvin, Murderous Mimic: another creature's ability",
+      "clauses": [1],
+      "instructions": ["Activate the life gain ability of Marvin, then that of Scenario Healer."],
+      "expectedOutcome": "Both are tapped and P1 has 46 life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Marvin, Murderous Mimic", "Scenario Healer"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Marvin, Murderous Mimic.*3 life/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Healer.*3 life/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 46
+          }
+        },
+        {
+          "tapped": {
+            "card": "Marvin, Murderous Mimic",
+            "equals": true,
+            "player": "P1"
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Healer",
+            "equals": true,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "card": "Dregscape Sliver",
+  "supportCards": [
+    {
+      "name": "Scenario Sliver",
+      "typeLine": "Creature — Sliver",
+      "manaCost": "{1}{G}",
+      "oracleText": "",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "dregscape-sliver-unearths-another",
+      "title": "Dregscape Sliver: unearth another Sliver",
+      "clauses": [1],
+      "instructions": ["Unearth Scenario Sliver for {2} and attack P2 with it."],
+      "expectedOutcome": "It has haste, so P2 has 37 life. At the end step it is exiled.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "Dregscape Sliver",
+              "tapped": true
+            },
+            "Swamp",
+            "Swamp"
+          ],
+          "graveyard": ["Scenario Sliver"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Scenario Sliver.*[Uu]nearth/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true,
+        "throughPrecombatMains": 1
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Sliver"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "dregscape-sliver-unearths-itself",
+      "title": "Dregscape Sliver: its own unearth",
+      "clauses": [2],
+      "instructions": ["Unearth Dregscape Sliver from the graveyard and attack P2 with it."],
+      "expectedOutcome": "P2 has 38 life, and Dregscape Sliver is exiled at the end step.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Swamp", "Swamp"],
+          "graveyard": ["Dregscape Sliver"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Dregscape Sliver.*[Uu]nearth/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true,
+        "throughPrecombatMains": 1
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Dregscape Sliver"]
+          }
+        }
+      ]
+    }
+  ]
+}

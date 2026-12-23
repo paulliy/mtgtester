@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "card": "Yue, the Moon Spirit",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{4}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Trinket",
+      "typeLine": "Artifact",
+      "manaCost": "{2}",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Boon",
+      "typeLine": "Sorcery",
+      "manaCost": "{5}",
+      "oracleText": "You gain 7 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "yue-the-moon-spirit-waterbends",
+      "title": "Yue, the Moon Spirit: tap creatures and artifacts to help",
+      "clauses": [2],
+      "instructions": [
+        "With three Islands, Scenario Ogre and Scenario Trinket, activate Yue and cast Scenario Boon for free."
+      ],
+      "expectedOutcome": "All five tapped to pay {5}. P1 has 47 life.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Yue, the Moon Spirit",
+            "Island",
+            "Island",
+            "Island",
+            "Scenario Ogre",
+            "Scenario Trinket"
+          ],
+          "hand": ["Scenario Boon"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Yue, the Moon Spirit/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Boon/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 47
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Ogre",
+            "equals": true,
+            "player": "P1"
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Trinket",
+            "equals": true,
+            "player": "P1"
+          }
+        },
+        {
+          "tapped": {
+            "card": "Yue, the Moon Spirit",
+            "equals": true,
+            "player": "P1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "yue-the-moon-spirit-attacks",
+      "title": "Yue, the Moon Spirit: vigilance",
+      "clauses": [1],
+      "instructions": ["Attack P2 with Yue."],
+      "expectedOutcome": "P2 has 37 life and Yue is untapped.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Yue, the Moon Spirit"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        },
+        {
+          "tapped": {
+            "card": "Yue, the Moon Spirit",
+            "equals": false,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

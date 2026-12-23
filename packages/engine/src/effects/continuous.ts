@@ -38,8 +38,13 @@ import { selectedPermanentDefinition } from '../cards/spell-faces';
 import { counterCount, KEYWORD_COUNTERS } from '../state/counters';
 import { boardConditionOf, compare, evaluateCondition } from '../cards/condition';
 import type { BoardCondition } from '../cards/condition';
-import type { ManaAbilitySpec, WardCost } from '../cards/ability';
-import type { Characteristics, ContinuousOp, StaticEffect } from '../cards/continuous-types';
+import type { ActivatedAbility, ManaAbilitySpec, WardCost } from '../cards/ability';
+import type {
+  ActivatedAbilitySource,
+  Characteristics,
+  ContinuousOp,
+  StaticEffect,
+} from '../cards/continuous-types';
 import type { Selector, SelectorCandidate, SelectorSource } from '../cards/selector';
 import {
   gameStateReadCount,
@@ -849,6 +854,45 @@ function affects(
   return selectMatches(candidate, effect.applies.selector, effect.applies.source);
 }
 
+/** The abilities an "all activated abilities of …" effect gives, as `work` stands now. */
+function abilitiesOf(
+  ctx: GameContext,
+  work: WorkMap,
+  effect: LayerEffect,
+  from: ActivatedAbilitySource,
+): { activated: ActivatedAbility[]; mana: ManaAbilitySpec[] } {
+  const activated: ActivatedAbility[] = [];
+  const mana: ManaAbilitySpec[] = [];
+  if (effect.applies.kind === 'fixed') return { activated, mana };
+  const source = effect.applies.source;
+  if (from.from === 'battlefield') {
+    for (const entry of work.values()) {
+      if (!selectMatches(candidateOf(ctx, entry.perm, entry.chars), from.filter, source)) continue;
+      activated.push(...(entry.chars.activatedAbilities ?? []));
+      mana.push(...entry.chars.manaAbilities);
+    }
+    return { activated, mana };
+  }
+  const you = ctx.state.players.find((player) => player.id === source.controllerId);
+  const linked =
+    ctx.state.battlefield.find((perm) => perm.cardId === source.cardId)?.exiledWithIds ?? [];
+  const cards =
+    from.from === 'allGraveyards'
+      ? ctx.state.players.flatMap((player) => player.graveyard)
+      : from.from === 'exiledWithSource'
+        ? ctx.state.exile.filter((card) => linked.includes(card.id))
+        : (you?.library.slice(0, 1) ?? []);
+  for (const card of cards) {
+    const def = ctx.defs.get(card.oracleId);
+    if (def === undefined) continue;
+    if (!selectMatches(cardZoneCandidate(ctx, card, card.ownerId, def), from.filter, source))
+      continue;
+    activated.push(...def.activatedAbilities);
+    mana.push(...def.manaAbilities);
+  }
+  return { activated, mana };
+}
+
 /** How many permanents match, as the pass has them now, that `counts` accepts. */
 function countMatching(
   ctx: GameContext,
@@ -1170,6 +1214,19 @@ function applyOne(
     !('setToughness' in op) &&
     (readsAffectedObject(op.power) || readsAffectedObject(op.toughness));
   const passCandidates = PASS_CANDIDATES.get(work);
+  if ('addActivatedAbilitiesOf' in op) {
+    // Read once, before any affected permanent changes.
+    const given = abilitiesOf(ctx, work, effect, op.addActivatedAbilitiesOf);
+    for (const entry of work.values()) {
+      if (!affects(ctx, effect, entry, candidates ?? passCandidates)) continue;
+      entry.chars.activatedAbilities = [
+        ...(entry.chars.activatedAbilities ?? []),
+        ...given.activated,
+      ];
+      entry.chars.manaAbilities.push(...given.mana);
+    }
+    return;
+  }
   for (const entry of work.values()) {
     if (!affects(ctx, effect, entry, candidates ?? passCandidates)) continue;
     applyOpTo(
@@ -1215,7 +1272,9 @@ function fingerprint(
   const action =
     op.layer === 7 && op.sublayer !== 'd' && !('setToughness' in op)
       ? `7${op.sublayer}:${evaluateValue(ctx, op.power, scopeOf(ctx, work, effect))}/${evaluateValue(ctx, op.toughness, scopeOf(ctx, work, effect))}`
-      : JSON.stringify(op);
+      : 'addActivatedAbilitiesOf' in op
+        ? JSON.stringify(abilitiesOf(ctx, work, effect, op.addActivatedAbilitiesOf))
+        : JSON.stringify(op);
   return `${targets.sort().join(',')}|${action}`;
 }
 
@@ -1448,10 +1507,12 @@ function applyCounters(work: WorkMap): void {
 function readsGameState(effects: LayerEffect[]): boolean {
   return effects.some(
     (e) =>
-      e.op.layer === 7 &&
-      e.op.sublayer !== 'd' &&
-      !('setToughness' in e.op) &&
-      (isDynamicValue(e.op.power) || isDynamicValue(e.op.toughness)),
+      // Abilities taken from graveyard, exiled or library cards.
+      ('addActivatedAbilitiesOf' in e.op && e.op.addActivatedAbilitiesOf.from !== 'battlefield') ||
+      (e.op.layer === 7 &&
+        e.op.sublayer !== 'd' &&
+        !('setToughness' in e.op) &&
+        (isDynamicValue(e.op.power) || isDynamicValue(e.op.toughness))),
   );
 }
 

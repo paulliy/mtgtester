@@ -16460,12 +16460,12 @@
             "kind": "allOf",
             "of": [
               {
-                "kind": "type",
-                "value": "Planeswalker"
-              },
-              {
                 "kind": "controller",
                 "who": "you"
+              },
+              {
+                "kind": "type",
+                "value": "Planeswalker"
               }
             ]
           }
@@ -56146,10 +56146,19 @@
       {
         "amount": {
           "kind": "countPermanents",
-          "scope": "you",
+          "scope": "all",
           "selector": {
-            "kind": "subtype",
-            "value": "Aura"
+            "kind": "allOf",
+            "of": [
+              {
+                "kind": "controller",
+                "who": "you"
+              },
+              {
+                "kind": "subtype",
+                "value": "Aura"
+              }
+            ]
           }
         },
         "filter": {

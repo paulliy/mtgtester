@@ -540,6 +540,8 @@ const RULES_IRRELEVANT_TO_PRODUCTION: ReadonlySet<string> = new Set([
   'costReduction',
   'delve',
   'grantForetell',
+  // Abilities of cards in a hand or graveyard; none of them makes mana.
+  'cardsInZoneHave',
   'improvise',
   'kicker',
   'legendRuleDoesntApply',

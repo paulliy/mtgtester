@@ -25,7 +25,7 @@ import {
   discardedThisTurn,
   mayCastCommanderFromCommand,
   mayCastWarped,
-  withTemporaryFlashback,
+  withGrantedGraveyardCasts,
 } from './permissions';
 
 import { evaluateValueIn } from '../effects/values';
@@ -552,7 +552,7 @@ function* proposeCast(
   ) {
     throw new Error('command-zone casting permission is not legal');
   }
-  const def = withTemporaryFlashback(ctx, obj, getDefByOracleId(ctx, obj.oracleId, obj.name));
+  const def = withGrantedGraveyardCasts(ctx, obj, getDefByOracleId(ctx, obj.oracleId, obj.name));
   requireModeled(def, 'casting a spell');
   if (
     resolutionPermission === undefined &&
@@ -1065,7 +1065,7 @@ function* proposeCast(
     if (alt.ability === undefined)
       throw new Error('alternative spell face has no executable ability');
     // A split half cast with a granted flashback (Snapcaster Mage) is the only half offered from
-    // a graveyard (`withTemporaryFlashback`); it is exiled as it leaves the stack (CR 702.34a).
+    // a graveyard (`withGrantedGraveyardCasts`); it is exiled as it leaves the stack (CR 702.34a).
     exileOnResolution = alt.kind === 'split' && alt.from === 'graveyard';
     abilityDef = printedSpellDef;
   } else {

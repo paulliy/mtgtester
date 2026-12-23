@@ -1,7 +1,9 @@
 import type { PlayerId } from '@mtg/shared';
 import { evaluateCondition } from '../cards/condition';
 import type { CardDefinition } from '../cards/definition';
+import { retraceCast } from '../cards/grammar/zone-grants';
 import type { EngineCardObject, EnginePlayerState, GameContext } from '../state/types';
+import { grantedGraveyardCast } from '../state/zone-grants';
 
 /** CR 903.8: ordinary command-zone casting permission belongs to the designated owner. */
 export function mayCastCommanderFromCommand(
@@ -38,17 +40,40 @@ export function castsItselfFromGraveyard(
 }
 
 /**
- * A graveyard card that "gains flashback until end of turn" with "the flashback cost equal to its
- * mana cost" (Snapcaster Mage, Past in Flames; CR 702.34a): its definition gains that one
- * graveyard alternative cost, exiled as it leaves the stack like any flashback spell. A card with
- * no mana cost has no flashback cost to pay, so it gains nothing castable.
+ * A graveyard card's definition with the ways to cast it that effects give it there: flashback,
+ * then retrace for a card a static gives it to (Deeproot Historian; CR 702.81a).
  */
-export function withTemporaryFlashback(
+export function withGrantedGraveyardCasts(
   ctx: GameContext,
   card: EngineCardObject,
   def: CardDefinition,
 ): CardDefinition {
-  if (card.zone !== 'graveyard' || ctx.state.temporaryFlashback?.[card.cardId] !== true) return def;
+  if (card.zone !== 'graveyard') return def;
+  const flashback = withGrantedFlashback(ctx, card, def);
+  if (def.manaCost === null || !grantedGraveyardCast(ctx, card, 'retrace')) return flashback;
+  return {
+    ...flashback,
+    alternativeCasts: [...(flashback.alternativeCasts ?? []), retraceCast(def.manaCost)],
+  };
+}
+
+/**
+ * A graveyard card that "gains flashback until end of turn" with "the flashback cost equal to its
+ * mana cost" (Snapcaster Mage, Past in Flames; CR 702.34a), or has it from a static (Return the
+ * Past): its definition gains that one
+ * graveyard alternative cost, exiled as it leaves the stack like any flashback spell. A card with
+ * no mana cost has no flashback cost to pay, so it gains nothing castable.
+ */
+function withGrantedFlashback(
+  ctx: GameContext,
+  card: EngineCardObject,
+  def: CardDefinition,
+): CardDefinition {
+  if (
+    ctx.state.temporaryFlashback?.[card.cardId] !== true &&
+    !grantedGraveyardCast(ctx, card, 'flashback')
+  )
+    return def;
   // A split card is cast as one of its halves (CR 709.3), each for that half's mana cost
   // (CR 709.3a): flashback offers each half from the graveyard, never fused, which only a
   // hand allows (CR 702.102a).
@@ -75,7 +100,7 @@ export function withTemporaryFlashback(
         from: 'graveyard',
         manaCost: def.manaCost,
         exileOnResolution: true,
-        description: 'Flashback (its mana cost, until end of turn)',
+        description: 'Flashback (its mana cost)',
       },
     ],
   };

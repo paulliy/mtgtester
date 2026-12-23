@@ -15,6 +15,7 @@ import { activationInvariantProduction } from '../cards/mana-production';
  * 613 layer engine — see `effects/continuous.ts`), players in the game, and mana sources.
  */
 
+import type { ManaPaymentAid } from '../cards/ability';
 import type { GameGen } from '../decisions';
 import type { Color, ObjectId, OracleId, PlayerId } from '@mtg/shared';
 import type { ManaRestriction, PaymentPurpose, WardCost } from '../cards/ability';
@@ -2000,6 +2001,15 @@ function gatherRuleStaticsNow(ctx: GameContext): RuleStaticEntry[] {
         }
       }
     }
+    // An emblem's abilities function from the command zone, for its owner (CR 114.4).
+    for (const emblem of player.emblems)
+      for (const rs of emblem.ruleStatics ?? [])
+        out.push({
+          static: rs,
+          sourceCardId: emblem.id,
+          sourceOracleId: emblem.id as OracleId,
+          controllerId: emblem.controllerId,
+        });
   }
   return out;
 }
@@ -2585,10 +2595,11 @@ export function activatingAbilitiesBlockedFor(
 }
 
 /**
- * The power a creature spell has on the stack: printed, or what its characteristic-defining
- * ability says, which works in every zone (CR 604.3). "You" there is the spell's controller.
+ * The power of a creature spell, or of a creature card outside the battlefield: printed, or what
+ * its characteristic-defining ability says, which works in every zone (CR 604.3). "You" there is
+ * the spell's controller, or the card's owner.
  */
-function spellPower(ctx: GameContext, def: CardDefinition, casterId: PlayerId): number {
+export function spellPower(ctx: GameContext, def: CardDefinition, casterId: PlayerId): number {
   if (def.power !== null) return def.power;
   for (const { affects, condition, op } of def.staticEffects)
     if (affects.kind === 'self' && condition === undefined && op.layer === 7 && op.sublayer === 'a')
@@ -2837,6 +2848,32 @@ export function convokeSourcesFor(
         })
       : [];
   return [...convoke, ...improvise, ...delve];
+}
+
+/** The aid a cost's mana component allows, if any. */
+export function paymentAidOf(costs: readonly AbilityCost[]): ManaPaymentAid | undefined {
+  for (const cost of costs) if (cost.kind === 'mana' && cost.aid !== undefined) return cost.aid;
+  return undefined;
+}
+
+/**
+ * The permanents that may be tapped to help pay a cost with `aid`, each for {1}. Like convoke's
+ * creatures they aren't mana sources, so a creature that came under its controller's control this
+ * turn may be tapped (CR 302.6).
+ */
+export function paymentAidSources(
+  ctx: GameContext,
+  playerId: PlayerId,
+  aid: ManaPaymentAid | undefined,
+): ManaSource[] {
+  if (aid === undefined) return [];
+  return ctx.state.battlefield.flatMap((perm): ManaSource[] => {
+    if (perm.controllerId !== playerId || perm.tapped) return [];
+    const { types } = computeCharacteristics(ctx, perm);
+    if (!types.includes('Creature') && !(aid === 'waterbend' && types.includes('Artifact')))
+      return [];
+    return [{ cardId: perm.cardId, units: [['C']], costs: [{ kind: 'tap' }], convoke: true }];
+  });
 }
 
 function convokeCreatureSources(ctx: GameContext, playerId: PlayerId): ManaSource[] {

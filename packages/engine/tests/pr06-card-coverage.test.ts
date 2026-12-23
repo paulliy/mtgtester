@@ -5044,8 +5044,8 @@ describe('Tomik, Wielder of Law', () => {
           selector: {
             kind: 'allOf',
             of: [
-              { kind: 'type', value: 'Planeswalker' },
               { kind: 'controller', who: 'you' },
+              { kind: 'type', value: 'Planeswalker' },
             ],
           },
           scope: 'all',
