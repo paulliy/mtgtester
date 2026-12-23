@@ -121,7 +121,8 @@ describe('devotion mana beside sacrifices', () => {
     }
     // Both answers come up often enough to mean something.
     expect(Math.min(payable, unpayable)).toBeGreaterThan(BOARDS / 6);
-  });
+    // About 3 s alone, and more on a busy machine.
+  }, 30_000);
 
   it('casts a spell from the Lotus and one sacrifice, and offers none it cannot pay for', () => {
     const ctx = board((c) => {

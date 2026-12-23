@@ -653,6 +653,7 @@ export const SOURCE_FILES = [
   'packages/engine/tests/scenarios/green-suns-zenith.json',
   'packages/engine/tests/scenarios/gremlin-tamer.json',
   'packages/engine/tests/scenarios/grim-monolith.json',
+  'packages/engine/tests/scenarios/grove-of-the-guardian.json',
   'packages/engine/tests/scenarios/growth-curve.json',
   'packages/engine/tests/scenarios/gruesome-fate.json',
   'packages/engine/tests/scenarios/guardian-of-faith.json',

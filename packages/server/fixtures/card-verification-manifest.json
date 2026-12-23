@@ -39015,6 +39015,37 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "f746612a-fbed-44ca-b2cc-5928e10cf4bb": {
+      "name": "Grove of the Guardian",
+      "oracleSha256": "505842e99251ea66ff1ed4966233d56188162558a3effba22b5d756ea0fe49e1",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {C}.",
+          "implementation": ["interpreter: mana ability (existing grammar)"],
+          "engineTestIds": [
+            "cards/grove-of-the-guardian.test.ts::grove-of-the-guardian-makes-colorless"
+          ],
+          "viewerScenarioIds": ["grove-of-the-guardian-makes-colorless"]
+        },
+        {
+          "oracleText": "{3}{G}{W}, {T}, Tap two untapped creatures you control, Sacrifice this land: Create an 8/8 green and white Elemental creature token with vigilance.",
+          "implementation": [
+            "interpreter: activated mana, tap, tapOthers 2 creatures, sacrifice self: create token (existing grammar)",
+            "mana/activation.ts: a creature its own cost taps is never sacrificed or tapped for that cost's mana"
+          ],
+          "engineTestIds": [
+            "cards/grove-of-the-guardian.test.ts::grove-of-the-guardian-beside-a-sacrifice",
+            "cards/grove-of-the-guardian.test.ts::grove-of-the-guardian-cannot-sacrifice-what-it-taps"
+          ],
+          "viewerScenarioIds": [
+            "grove-of-the-guardian-beside-a-sacrifice",
+            "grove-of-the-guardian-cannot-sacrifice-what-it-taps"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

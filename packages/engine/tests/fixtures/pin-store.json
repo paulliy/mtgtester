@@ -740,6 +740,7 @@
     "Grim Haruspex": "a82c1aeef591b7eaeb584f94d66076ac45cfafde3a65de88cdb36f4ae14866ef",
     "Grim Monolith": "4af9be2430222103074c75495f96eb8eee6979fb403fa94993ef6b8770a07617",
     "Grisly Spectacle": "2eadec9e0d09aed703ac289c5c7b91c748f824975211f2c712db9c0916476b56",
+    "Grove of the Guardian": "505842e99251ea66ff1ed4966233d56188162558a3effba22b5d756ea0fe49e1",
     "Growth Curve": "b3f5650b3e43a7ca89d7066dc7cef3bd43d699e320a819c4204885923bf3af1a",
     "Gruesome Fate": "9ea5034e3a0969f98e1707a0c20024d5136d51a0e6059f91b680993e05efff9c",
     "Gryff's Boon": "5dededbb391eca795849a1725defabce691a1c50e2649cbbaf57cb53e6b8fc83",
@@ -19908,6 +19909,33 @@
       ],
       "subtypes": [],
       "oracleText": "Nonbasic lands don't untap during their controllers' untap steps.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "505842e99251ea66ff1ed4966233d56188162558a3effba22b5d756ea0fe49e1": {
+      "oracleId": "f746612a-fbed-44ca-b2cc-5928e10cf4bb",
+      "scryfallId": "3cf60ca0-e01f-499c-8d04-d59050f38c33",
+      "name": "Grove of the Guardian",
+      "manaCost": null,
+      "cmc": 0,
+      "colors": [],
+      "colorIdentity": [
+        "G",
+        "W"
+      ],
+      "typeLine": "Land",
+      "supertypes": [],
+      "types": [
+        "Land"
+      ],
+      "subtypes": [],
+      "oracleText": "{T}: Add {C}.\n{3}{G}{W}, {T}, Tap two untapped creatures you control, Sacrifice this land: Create an 8/8 green and white Elemental creature token with vigilance.",
       "power": null,
       "toughness": null,
       "loyalty": null,

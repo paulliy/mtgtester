@@ -4184,6 +4184,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'grove-of-the-guardian.json',
+    file: scenarioFile(
+      'grove-of-the-guardian.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/grove-of-the-guardian.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'growth-curve.json',
     file: scenarioFile(
       'growth-curve.json',
