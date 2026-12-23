@@ -41,7 +41,7 @@
         {
           "player": "P1",
           "choose": "/^Cast Tale's End/",
-          "targets": ["Scenario Sage — When ~ enters, you gain 3 life."]
+          "targets": ["Scenario Sage — When Scenario Sage enters, you gain 3 life."]
         }
       ],
       "expect": [

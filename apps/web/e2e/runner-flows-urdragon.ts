@@ -775,7 +775,7 @@ export function urdragonFlows(h: Helpers): Record<string, Flow> {
         [SILUMGAR, 'P2'],
         ['Scenario Whelp', 'P3'],
       ]);
-      await press(page, /event player: P2/);
+      await press(page, /\(for P2\)/);
       await gameOver(page);
       await expect(statsOf(page, 'P2', 'Scenario Ox')).toHaveText('1/2');
       await expect(statsOf(page, 'P3', 'Scenario Ox')).toHaveText('1/2');

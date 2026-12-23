@@ -334,7 +334,10 @@ describe('Spirit Mantle and Unquestioned Authority — protection from creatures
     ctx.defs.set(golem.oracleId as never, {
       ...relicDef,
       staticEffects: [
-        { affects: { kind: 'self' }, op: { layer: 4, addTypes: ['Creature'] } },
+        {
+          affects: { kind: 'self' },
+          op: { layer: 4, addTypes: ['Creature'], addSubtypes: ['Dog'] },
+        },
         {
           affects: { kind: 'self' },
           op: {
@@ -366,6 +369,19 @@ describe('Spirit Mantle and Unquestioned Authority — protection from creatures
       ],
     });
     const witness = spawn(ctx, 'P2', redCreature());
+    // The creature type it had as it died counts too, though its card has none.
+    const cat = spawn(
+      ctx,
+      'P2',
+      oracle({
+        name: 'Test Wary Cat',
+        typeLine: 'Creature — Cat',
+        manaCost: '{G}',
+        power: '2',
+        toughness: '2',
+        oracleText: 'Protection from Dogs',
+      }),
+    );
     expect(computeCharacteristics(ctx, relic).types).toContain('Creature');
     pumpStrict(moveObject(ctx, relic, { zone: 'graveyard' }));
     checkpoint(ctx);
@@ -373,6 +389,7 @@ describe('Spirit Mantle and Unquestioned Authority — protection from creatures
     resolve(ctx);
     expect(witness.damageMarked).toBe(2);
     expect(host.damageMarked).toBe(0);
+    expect(cat.damageMarked).toBe(0);
   });
 
   it('unquestioned-authority-c02/c03 — its enters trigger draws and the creature gains protection from creatures', () => {

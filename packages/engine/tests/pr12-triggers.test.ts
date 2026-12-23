@@ -264,7 +264,7 @@ describe('Black Bolt, Inhuman King', () => {
     // Only its own noncreature-spell pump triggers.
     expect(ctx.state.stack.map((entry) => entry.description)).toEqual([
       'Shock Test',
-      'Black Bolt, Inhuman King — Whenever you cast a noncreature spell, ~ gets +2/+2 until end of turn.',
+      'Black Bolt, Inhuman King — Whenever you cast a noncreature spell, Black Bolt, Inhuman King gets +2/+2 until end of turn.',
     ]);
     resolve(ctx);
     resolve(ctx);

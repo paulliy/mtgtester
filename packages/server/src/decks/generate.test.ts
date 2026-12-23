@@ -156,6 +156,31 @@ describe('generateCommanderDeck', () => {
     ).toThrow(/not a modeled legendary creature/);
   });
 
+  it('plans only until a commander fits, not a deck for every commander in the pool', () => {
+    const { cards } = testPool();
+    const commanders = Array.from({ length: 200 }, (_, i) => ({
+      ...cards.find((entry) => entry.canBeCommander)!,
+      card: card({
+        name: `Spare Commander ${i}`,
+        typeLine: 'Legendary Creature — Test',
+        supertypes: ['Legendary'],
+        types: ['Creature'],
+        colorIdentity: ['G'],
+      }),
+    }));
+    let scans = 0;
+    const pool = {
+      considered: 0,
+      get cards() {
+        scans += 1;
+        return [...cards, ...commanders];
+      },
+    };
+    generateCommanderDeck(pool, { seed: 'one-plan' });
+    // The commander list, the basics, and one plan; every further plan scans the pool again.
+    expect(scans).toBeLessThan(10);
+  });
+
   it('passes over a drawn commander whose identity cannot fill the 99', () => {
     // A white commander, with no Plains and too few cards to fill all 99, sits beside the green one.
     const base = testPool();

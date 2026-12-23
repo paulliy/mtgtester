@@ -8765,7 +8765,7 @@ test('Scourge of Valkas: it and another Dragon each deal X damage as they enter'
   await expect(page.locator('.human-zone .life-badge')).toHaveText('42');
 
   // The seventh Mountain pays for the {R} pump: Scourge is a 5/4 flier until end of turn.
-  await activate(page, 'Scourge of Valkas', /\{R\}: ~ gets \+1\/\+0/);
+  await activate(page, 'Scourge of Valkas', /\{R\}: Scourge of Valkas gets \+1\/\+0/);
   await passUntil(page, permanent(page, 'Scourge of Valkas').getByText('5/4'));
   await expect(permanent(page, 'Scourge of Valkas')).toContainText(/flying/i);
 });

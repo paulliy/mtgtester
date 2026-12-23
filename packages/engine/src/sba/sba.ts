@@ -693,7 +693,7 @@ function* placePendingTriggers(ctx: GameContext): GameGen<boolean> {
             const affected = t.scope?.eventPlayerId;
             return {
               type: 'placeTrigger',
-              description: `${t.sourceName}: ${t.ability.description ?? ''}${affected === undefined ? '' : ` (event player: ${affected})`}`,
+              description: `${t.sourceName}: ${t.ability.description ?? ''}${affected === undefined ? '' : ` (for ${affected})`}`,
               interaction: { kind: 'order' as const, subjectIds: [t.sourceCardId] },
             };
           }),
