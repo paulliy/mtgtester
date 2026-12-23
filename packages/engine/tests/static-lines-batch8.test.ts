@@ -8,6 +8,9 @@ import { describe, expect, it } from 'vitest';
 import { interpretCard } from '../src/cards/interpret';
 import { parseCardScenarioFile } from '../src/testing/card-scenario';
 import { runScenario, scenarioFailures } from './scenario/runner';
+import { freeCardIsCastable } from '../src/casting/free';
+import { createGame } from '../src/state/game';
+import { conjure, copies, forest, gameConfig, oracle, spawn } from './fixtures';
 
 const fixture = JSON.parse(
   readFileSync(new URL('./fixtures/static-lines-batch8-oracle.json', import.meta.url), 'utf8'),
@@ -46,6 +49,14 @@ const support = [
     '{W}',
     'If you would gain life, you gain twice that much life instead.',
   ),
+  card('Scenario Leak', 'Instant', '{U}', 'Counter target spell unless its controller pays {1}.'),
+  card(
+    'Scenario Trinket',
+    'Artifact',
+    '{1}',
+    'Sacrifice this artifact: Add one mana of any color.',
+  ),
+  card('Scenario Relic', 'Artifact Creature — Golem', '{0}', '', ['2', '2']),
   card('Scenario Altar', 'Artifact', '{1}', 'Sacrifice a creature: You gain 1 life.'),
 ];
 
@@ -289,6 +300,80 @@ describe('sacrifices', () => {
         expect: [life('P1', 41), battlefield({ lacks: ['Scenario Bear'] })],
       }),
     ).toEqual([]);
+  });
+});
+
+describe('a sacrifice you choose to make while an opponent’s effect resolves', () => {
+  it('Sigarda, Host of Herons lets you sacrifice a Treasure to pay an opponent’s tax', () => {
+    const leak = (permanents: string[]) =>
+      play('Sigarda, Host of Herons', {
+        seats: {
+          P1: { battlefield: ['Swamp', ...permanents], hand: ['Scenario Drain'] },
+          P2: { battlefield: ['Island'], hand: ['Scenario Leak'] },
+        },
+        script: [
+          p1('/^Cast Scenario Drain/'),
+          { player: 'P2', choose: '/^Cast Scenario Leak/', targets: ['Scenario Drain'] },
+          p1('/^Pay/'),
+        ],
+        expect: [life('P2', 38), battlefield({ lacks: ['Scenario Trinket'] })],
+      });
+    expect(leak(['Scenario Trinket'])).toEqual([]);
+    expect(leak(['Scenario Trinket', 'Sigarda, Host of Herons'])).toEqual([]);
+  });
+
+  it('Sigarda, Host of Herons lets you cast a spell with a sacrifice cost from an opponent’s effect', () => {
+    const ctx = createGame(
+      gameConfig(Array.from({ length: 4 }, () => ({ cards: copies(8, forest) }))),
+    );
+    const sigarda = pinned('Sigarda, Host of Herons');
+    spawn(ctx, 'P1', sigarda);
+    const rite = conjure(
+      ctx,
+      'P1',
+      oracle({
+        name: 'Scenario Rite',
+        typeLine: 'Sorcery',
+        manaCost: '{1}',
+        cmc: 1,
+        oracleText:
+          'As an additional cost to cast this spell, sacrifice a creature.\nYou gain 1 life.',
+      }),
+      'exile',
+    );
+    ctx.resolvingControllerId = 'P2';
+    expect(freeCardIsCastable(ctx, rite, 'P1')).toBe(true);
+  });
+});
+
+describe('abilities that are refused', () => {
+  const trove = (hand: string[], casts: string[]) =>
+    play("Potioner's Trove", {
+      seats: { P1: { battlefield: ["Potioner's Trove", 'Forest', 'Plains'], hand } },
+      script: [...casts.map((name) => p1(`/^Cast ${name}/`)), p1("/^Potioner's Trove: /")],
+      expect: [],
+    });
+  it("Potioner's Trove needs an instant or sorcery cast this turn", () => {
+    expect(() => trove([], [])).toThrow();
+    expect(() => trove(['Scenario Bear'], ['Scenario Bear'])).toThrow();
+    expect(() => trove(['Scenario Salve'], ['Scenario Salve'])).not.toThrow();
+  });
+
+  const ruins = (battlefield: string[], cast: string, target: string) =>
+    play('Ruins of Oran-Rief', {
+      seats: {
+        P1: { battlefield: ['Ruins of Oran-Rief', 'Forest', ...battlefield], hand: [cast] },
+      },
+      script: [
+        p1(`/^Cast ${cast}/`),
+        { player: 'P1', choose: '/^Ruins of Oran-Rief: /', targets: [target] },
+      ],
+      expect: [],
+    });
+  it('Ruins of Oran-Rief takes neither a colored creature nor one from an earlier turn', () => {
+    expect(() => ruins([], 'Scenario Bear', 'Scenario Bear')).toThrow();
+    expect(() => ruins(['Scenario Relic'], 'Scenario Bear', 'Scenario Relic')).toThrow();
+    expect(() => ruins([], 'Scenario Relic', 'Scenario Relic')).not.toThrow();
   });
 });
 
