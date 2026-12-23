@@ -238,6 +238,7 @@ export function hasProtectionFrom(
   const from = computeCharacteristics(ctx, perm).protectionFrom;
   return from.some((quality) => {
     if (quality === 'multicolored') return new Set(source.colors).size >= 2;
+    if (quality === 'colorless') return source.colors.length === 0;
     const type = protectedCardType(quality);
     if (type !== undefined) return source.types.includes(type);
     if (quality.startsWith('subtype:'))
@@ -2151,6 +2152,14 @@ export function hasInstantTiming(
 
 /** Number of land plays available to a player this turn, including the normal play. */
 export function landPlayLimitFor(ctx: GameContext, playerId: PlayerId): number {
+  if (
+    gatherRuleStatics(ctx).some(
+      (entry) =>
+        entry.static.kind === 'cantPlayLands' &&
+        (entry.static.who === 'all' || entry.controllerId === playerId),
+    )
+  )
+    return 0;
   const player = ctx.state.players.find((candidate) => candidate.id === playerId);
   const thisTurn =
     player?.additionalLandPlays?.turn === ctx.state.turnNumber
@@ -2268,10 +2277,37 @@ export function splitSecondOnStack(ctx: GameContext): boolean {
   });
 }
 
+/** What a rule static's source is attached to: an object, a player, or nothing. */
+function attachedToOf(ctx: GameContext, entry: RuleStaticEntry): string | null {
+  const source = ctx.state.battlefield.find((perm) => perm.cardId === entry.sourceCardId);
+  return source?.attachedTo ?? null;
+}
+
+/** May nobody activate abilities of cards in graveyards (Ashes of the Abhorrent)? */
+export function graveyardAbilitiesBlocked(ctx: GameContext): boolean {
+  return gatherRuleStatics(ctx).some(
+    (entry) => entry.static.kind === 'cantActivateGraveyardAbilities',
+  );
+}
+
+/** How many more cards `playerId` may draw this turn (Spirit of the Labyrinth). */
+export function drawsLeftThisTurn(ctx: GameContext, playerId: PlayerId): number {
+  const drawn = ctx.state.players.find((player) => player.id === playerId)?.cardsDrawnThisTurn ?? 0;
+  let left = Infinity;
+  for (const entry of gatherRuleStatics(ctx)) {
+    if (entry.static.kind !== 'drawLimit') continue;
+    if (entry.static.who === 'opponents' && entry.controllerId === playerId) continue;
+    left = Math.min(left, Math.max(0, entry.static.limit - drawn));
+  }
+  return left;
+}
+
 export function castingSpellsBlockedFor(
   ctx: GameContext,
   playerId: PlayerId,
   definition?: Pick<CardDefinition, 'types'> & Partial<Pick<CardDefinition, 'supertypes'>>,
+  /** The card being cast, for a rule about where it is cast from (Drannith Magistrate). */
+  card?: Pick<EngineCardObject, 'id' | 'zone'>,
 ): boolean {
   if (ctx.state.spellsProhibitedTurn === ctx.state.turnNumber) return true;
   if (ctx.state.spellsProhibitedPlayers?.[playerId] === ctx.state.turnNumber) return true;
@@ -2296,6 +2332,16 @@ export function castingSpellsBlockedFor(
     if (entry.static.kind === 'spellCastLimit') {
       const player = ctx.state.players.find((candidate) => candidate.id === playerId);
       if (player === undefined) return true;
+      if (entry.static.who === 'enchantedPlayer' && attachedToOf(ctx, entry) !== playerId)
+        return false;
+      if (entry.static.category === 'nonartifact')
+        return (
+          definition !== undefined &&
+          !definition.types.includes('Artifact') &&
+          (player.spellsCastThisTurnRecords ?? []).filter(
+            ({ candidate }) => !candidate.types.includes('Artifact'),
+          ).length >= entry.static.limit
+        );
       if (entry.static.category === 'noncreature')
         return (
           definition !== undefined &&
@@ -2317,6 +2363,20 @@ export function castingSpellsBlockedFor(
     )
       return false;
     if (entry.static.duringCombatOnly === true && ctx.state.phase !== 'combat') return false;
+    if (entry.static.offTurnOnly === true && ctx.state.currentTurnPlayer === playerId) return false;
+    if (entry.static.whileAttached === true && attachedToOf(ctx, entry) === null) return false;
+    // A rule about the zone a spell is cast from says nothing about casting as a whole.
+    if (entry.static.from !== undefined) {
+      if (card === undefined) return false;
+      if (entry.static.from === 'graveyard' && card.zone !== 'graveyard') return false;
+      if (
+        entry.static.from === 'notHand' &&
+        ctx.state.players.some(
+          (player) => player.id === playerId && player.hand.some((held) => held.id === card.id),
+        )
+      )
+        return false;
+    }
     return entry.static.yourTurnOnly !== true || ctx.state.currentTurnPlayer === entry.controllerId;
   });
 }
@@ -2338,6 +2398,10 @@ export function ruleStaticView(ctx: GameContext, entry: RuleStaticEntry): Select
     cardId: entry.sourceCardId,
     controllerId: entry.controllerId,
     ...(attachedToCardId !== undefined ? { attachedToCardId } : {}),
+    ...(source?.attachedTo != null &&
+    ctx.state.players.some((player) => player.id === source.attachedTo)
+      ? { enchantedPlayerId: source.attachedTo }
+      : {}),
   };
 }
 

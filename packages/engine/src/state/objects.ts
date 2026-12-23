@@ -2083,6 +2083,8 @@ export function* paysEntersUnlessDiscard(
   if (enterCost === undefined) return true;
   if (copiedCost === undefined && losesAbilitiesAsItEnters(ctx, obj, controllerId)) return true;
   const source = { cardId: obj.cardId, controllerId };
+  if (enterCost.sacrifice !== undefined)
+    return yield* sacrificesToEnter(ctx, obj, controllerId, enterCost.filter, enterCost.sacrifice);
   const discard = yield* chooseCard(ctx, {
     player: controllerId,
     prompt: `${obj.name} would enter: you may discard a card instead. If you don't, it goes to its owner's graveyard.`,
@@ -2101,6 +2103,54 @@ export function* paysEntersUnlessDiscard(
   });
   if (discard === null) return false;
   yield* discardCard(ctx, discard, controllerId);
+  return true;
+}
+
+/**
+ * "If this land would enter, sacrifice two untapped lands instead" (Lotus Vale): all of them at
+ * once, or none, and then it never enters. The entering permanent never pays with itself.
+ */
+function* sacrificesToEnter(
+  ctx: GameContext,
+  obj: EngineObject,
+  controllerId: PlayerId,
+  filter: Selector,
+  count: number,
+): GameGen<boolean> {
+  const source = { cardId: obj.cardId, controllerId };
+  const able = ctx.state.battlefield.filter(
+    (perm) =>
+      perm.cardId !== obj.cardId &&
+      perm.controllerId === controllerId &&
+      canBeSacrificed(ctx, perm) &&
+      matchesSelector(ctx, perm, filter, source),
+  );
+  if (able.length < count) return false;
+  const chosen: EnginePermanent[] = [];
+  while (chosen.length < count) {
+    const next: EnginePermanent | null = yield* chooseCard(ctx, {
+      player: controllerId,
+      prompt:
+        chosen.length === 0
+          ? `${obj.name} would enter: sacrifice ${count === 1 ? 'a permanent' : `${count} permanents`} instead. If you don't, it goes to its owner's graveyard.`
+          : `Sacrifice for ${obj.name} (${chosen.length + 1} of ${count})`,
+      cards: able.filter((perm) => !chosen.includes(perm)),
+      type: 'sacrifice',
+      verb: 'Sacrifice',
+      ...(chosen.length > 0
+        ? {}
+        : {
+            decline: {
+              type: 'declineSacrifice',
+              description: `Sacrifice nothing: put ${obj.name} into its owner's graveyard`,
+              verb: 'Sacrifice nothing',
+            },
+          }),
+    });
+    if (next === null) return false;
+    chosen.push(next);
+  }
+  yield* moveObjects(ctx, chosen, { zone: 'graveyard', reason: 'sacrifice' });
   return true;
 }
 
@@ -3070,6 +3120,31 @@ function* chooseAsItEnters(
       perm.counters['+1/+1'] = (perm.counters['+1/+1'] ?? 0) + count;
       emit(ctx, 'putCounter', { target: perm.name, counter: '+1/+1', count });
     }
+  }
+
+  // "Enters with your choice of a trample counter or a menace counter on it" (CR 614.1c).
+  const kinds = chars.loseAbilities ? undefined : def?.entersWithCounterOfChoice;
+  if (kinds !== undefined && kinds.length > 0) {
+    const outcome = yield {
+      decisionType: 'general',
+      player: controllerId,
+      prompt: `${perm.name}: choose the counter it enters with`,
+      options: kinds.map((kind) => ({
+        type: 'chooseOption',
+        description: `Enter with ${/^[aeiou]/.test(kind) ? 'an' : 'a'} ${kind} counter`,
+      })),
+    };
+    const kind = kinds[outcome.index] ?? kinds[0]!;
+    const count = yield* chooseCounterReplacementOrder(
+      ctx,
+      perm.controllerId,
+      perm.name,
+      kind,
+      1,
+      counterReplacementsFor(ctx, perm, kind),
+    );
+    setCounterCount(perm.counters, kind, counterCount(perm.counters, kind) + count);
+    emit(ctx, 'putCounter', { target: perm.name, counter: kind, count });
   }
 
   // As-enters modal choice (CR 614.1c), e.g. Caged Sun's color or Frontier Siege's mode.

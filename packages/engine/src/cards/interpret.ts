@@ -9,6 +9,7 @@
  * behavior is needed â€” a visible failure is more useful than a wrong game (brief Â§6.3),
  * and the reasons form the backlog of mechanics to implement next.
  */
+import { KEYWORD_COUNTERS } from '../state/counters';
 import { createsTokens } from './grammar/follow-ups';
 import { parseCumulativeUpkeep, parseEcho, parseFirebending } from './grammar/set-mechanics';
 import {
@@ -1601,6 +1602,9 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
     timing = 'sorcery';
     lower = sorceryOnly[1] as string;
   }
+  // "Activate only if this card is in your graveyard" (Glory) names where the ability functions.
+  const inGraveyard = lower.match(/^(.+)\. activate only if this card is in your graveyard$/);
+  if (inGraveyard !== null) lower = inGraveyard[1] as string;
   // "Activate only if <condition>." (CR 602.5b) — checked when activation is offered and paid.
   let condition: Condition | undefined;
   const onlyIf = lower.match(/^(.+)\. activate only if (.+)$/);
@@ -1791,7 +1795,8 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
   // ability functions only from the graveyard. The graveyard payment path pays mana and the
   // exile, nothing else, so any other cost (or a once-per-turn limit it doesn't track) fails
   // closed.
-  const fromGraveyard = costs.some((c) => c.kind === 'exileSelfFromGraveyard');
+  const fromGraveyard =
+    inGraveyard !== null || costs.some((c) => c.kind === 'exileSelfFromGraveyard');
   if (
     fromGraveyard &&
     (oncePerTurn ||
@@ -1822,6 +1827,23 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
  * have haste" is one layer-7d effect and one layer-6 effect over the same subject.
  */
 /**
+ * A count that reads each creature the buff reaches, not the board as a whole: "for each other
+ * creature [on the battlefield / you control] that shares a creature type with it" (Coat of Arms,
+ * Stoneforge Masterwork) and "for each of its colors" (Knight of New Alara).
+ */
+function parsePerAffectedCount(text: string): Value | null {
+  const sharing = text.match(
+    /^other creature (on the battlefield|you control) that shares (?:a|at least one) creature type with it$/,
+  );
+  if (sharing !== null)
+    return {
+      kind: 'othersSharingCreatureType',
+      scope: sharing[1] === 'you control' ? 'you' : 'all',
+    };
+  return text === 'of its colors' ? { kind: 'colorsOfAffected' } : null;
+}
+
+/**
  * A permanent-shaped static line. A reading whose affected set depends on what another effect in
  * the same or a later layer decides ("creatures you control with first strike have double strike",
  * Kwende: a layer 6 grant gated on layer 6 keywords) needs dependency ordering (CR 613.8) the layer
@@ -1848,9 +1870,11 @@ function parseCharacteristicStatic(lower: string, card: OracleCard): StaticEffec
   const subject = m[1] as string;
   const affects: Selector | null = /^(?:enchanted|equipped) (?:creature|permanent)$/.test(subject)
     ? { kind: 'attachedToSource' }
-    : subject === 'commander creatures you own'
-      ? allOf(IS_COMMANDER, ofType('Creature'), { kind: 'owner', who: 'you' })
-      : parseSubject(subject, card);
+    : subject === 'all permanents'
+      ? { kind: 'allOf', of: [] }
+      : subject === 'commander creatures you own'
+        ? allOf(IS_COMMANDER, ofType('Creature'), { kind: 'owner', who: 'you' })
+        : parseSubject(subject, card);
   if (affects === null) return null;
   const changes = parseCharacteristicPredicates(m[2] as string);
   if (changes === null || changes.some((change) => change.live === true)) return null;
@@ -1953,6 +1977,22 @@ function parseQuotedGrant(
 }
 
 function parseStaticLineShapes(lower: string, card: OracleCard): StaticEffect[] | null {
+  // "Creatures enchanted player controls get -1/-1" (Curse of Death's Hold): the line without its
+  // "enchanted player controls", over that player's permanents only.
+  {
+    const m = card.subtypes.includes('Aura')
+      ? lower.match(/^(creatures|lands|artifacts|permanents) enchanted player controls (.+)$/)
+      : null;
+    if (m !== null) {
+      const all = parseStaticLineShapes(`${m[1] as string} ${m[2] as string}`, card);
+      return (
+        all?.map((effect) => ({
+          ...effect,
+          affects: allOf(effect.affects, { kind: 'controller', who: 'enchantedPlayer' }),
+        })) ?? null
+      );
+    }
+  }
   // "Creatures your opponents control lose flying and can't have or gain flying" (Archetype of
   // Imagination): a "can't have" denial holds against every grant, whatever its timestamp, so it
   // is the layer-6 `denyKeywords` op that applies after all of that layer's other effects.
@@ -2154,7 +2194,8 @@ function parseStaticLineShapes(lower: string, card: OracleCard): StaticEffect[] 
           ? { kind: 'aurasAttachedToSource' }
           : (m[1] as string) === '~' && (m[4] as string) === 'aura and equipment attached to it'
             ? { kind: 'aurasAttachedToSource', subtype: 'AuraOrEquipment' }
-            : parseDynamicCountValue('the number of ' + (m[4] as string), card);
+            : (parsePerAffectedCount(m[4] as string) ??
+              parseDynamicCountValue('the number of ' + (m[4] as string), card));
       if (affects !== null && count !== null) {
         // "-X/-X" keeps its sign: the count is negated, never applied as a bonus.
         const signed = (part: string): Value =>
@@ -2170,14 +2211,20 @@ function parseStaticLineShapes(lower: string, card: OracleCard): StaticEffect[] 
     }
   }
   {
-    const m = lower.match(/^(.+?) gets? ([+-]?x)\/([+-]?x), where x is (.+)$/);
+    const m = lower.match(/^(.+?) gets? ([+-]?x|\+0)\/([+-]?x|\+0), where x is (.+)$/);
     if (m !== null) {
       const affects =
         (m[1] as string) === '~' ? { kind: 'self' as const } : parseSubject(m[1] as string, card);
       const count = parseDynamicCountValue(m[4] as string, card);
       // "This creature gets -X/-X, where X is your life total" (Death's Shadow): the sign stays.
       const signed = (part: string): Value | null =>
-        count === null ? null : part.startsWith('-') ? { kind: 'negate', of: count } : count;
+        count === null
+          ? null
+          : part === '+0'
+            ? constant(0)
+            : part.startsWith('-')
+              ? { kind: 'negate', of: count }
+              : count;
       const power = signed(m[2] as string);
       const toughness = signed(m[3] as string);
       if (affects !== null && power !== null && toughness !== null)
@@ -2193,8 +2240,8 @@ function parseStaticLineShapes(lower: string, card: OracleCard): StaticEffect[] 
       ];
     }
   }
-  if (lower === 'creatures your opponents control attack each combat if able') {
-    const affects = parseSubject('creatures your opponents control', card);
+  if (/^(?:all )?creatures(?: your opponents control)? attack each combat if able$/.test(lower)) {
+    const affects = parseSubject(lower.slice(0, lower.indexOf(' attack')), card);
     if (affects !== null) return [{ affects, op: { layer: 6, setMustAttackEachCombat: true } }];
   }
   // "~ attacks each combat if able" (Toski, Darksteel Juggernaut) and "enchanted creature attacks
@@ -2937,6 +2984,65 @@ function parseSpellCostIncrease(lower: string, card: OracleCard): RuleStatic[] |
  * Tor Wauki, Valley Flamecaller's "a Lizard, Mouse, Otter, or Raccoon you control").
  */
 function parseDamageReplacement(lower: string, card: OracleCard): RuleStatic[] | null {
+  // "If a source would deal damage to enchanted player, …" (Curse of Bloodletting): any source.
+  if (
+    lower ===
+      'if a source would deal damage to enchanted player, it deals double that damage to that player instead' &&
+    card.subtypes.includes('Curse')
+  )
+    return [{ kind: 'damageReplacement', recipient: 'enchantedPlayer', factor: 2 }];
+  // "If a red instant or sorcery spell you control would deal damage, …" (Fire Servant).
+  {
+    const spell = lower.match(
+      /^if an? (.+) spell you control would deal damage, it deals (double|triple) that damage instead$/,
+    );
+    const filter = spell === null ? null : parseSpellFilter(`${spell[1]} spell`, card);
+    if (spell !== null)
+      return filter === null || filter === undefined
+        ? null
+        : [
+            {
+              kind: 'damageReplacement',
+              sourceFilter: allOf(filter, YOURS),
+              spellSource: true,
+              recipient: 'any',
+              factor: spell[2] === 'double' ? 2 : 3,
+            },
+          ];
+  }
+  // "Double all damage that sources you control of the chosen type would deal" (Collective
+  // Inferno): any source of the type, a spell or a card in another zone included.
+  if (lower === 'double all damage that sources you control of the chosen type would deal')
+    return [
+      {
+        kind: 'damageReplacement',
+        sourceFilter: allOf(YOURS, CHOSEN_SUBTYPE),
+        recipient: 'any',
+        factor: 2,
+      },
+    ];
+  // An added amount this permanent's own state gives: "… plus an amount of damage equal to the
+  // number of fire counters on ~ instead" (Fated Firepower), "instead it deals that much damage
+  // plus X, where X is ~'s power" (Hawkeye, Young Avenger).
+  {
+    const added = lower.match(
+      /^(if .+? would deal (?:noncombat )?damage to .+?), (?:it deals that much damage plus an amount of damage equal to (.+) instead|instead it deals that much damage plus x, where x is (.+))$/,
+    );
+    if (added !== null) {
+      const amount = parseDynamicCountValue((added[2] ?? added[3]) as string, card);
+      const fixed = parseDamageReplacement(
+        `${added[1]}, it deals that much damage plus 1 instead`,
+        card,
+      )?.[0];
+      if (
+        fixed?.kind !== 'damageReplacement' ||
+        (amount?.kind !== 'countersOnSelf' && amount?.kind !== 'powerOfSource')
+      )
+        return null;
+      const { plus: _fixedPlus, ...rest } = fixed;
+      return [{ ...rest, plusValue: amount }];
+    }
+  }
   const m = lower.match(
     /^if (?:(another) |an? )(.+?) would deal (noncombat )?damage to (a permanent or player|an opponent or a permanent an opponent controls|an opponent), it deals (double that damage|triple that damage|that much damage plus (\d+))(?: to that (?:permanent or player|player or permanent|player))? instead$/,
   );
@@ -2998,6 +3104,84 @@ function parseDamageReplacement(lower: string, card: OracleCard): RuleStatic[] |
       ...damageReplacementAmount(m[5] as string, m[6]),
     },
   ];
+}
+
+/**
+ * Prevention statics that name the player, prevent only part of the damage, or do something else
+ * besides (CR 615.5): Blessed Sanctuary, Djeru, Temple Altisaur, Angel of Suffering, The
+ * Mindskinner, Panther Habit, Ironscale Hydra.
+ */
+function parseDamagePrevention(lower: string, card: OracleCard): RuleStatic[] | null {
+  const both = lower.match(
+    /^prevent all (combat |noncombat )?damage that would be dealt to you and (creatures|permanents) you control$/,
+  );
+  if (both !== null)
+    return [
+      {
+        kind: 'preventDamage',
+        toYou: true,
+        recipientFilter: both[2] === 'creatures' ? allOf(ofType('Creature'), YOURS) : YOURS,
+        ...(both[1] === 'combat ' ? { combatOnly: true as const } : {}),
+        ...(both[1] === 'noncombat ' ? { noncombatOnly: true as const } : {}),
+      },
+    ];
+  // "If a source would deal damage to a planeswalker you control, prevent 1 of that damage."
+  const partly = lower.match(
+    /^if a source would deal damage to (.+ you control), prevent (all but )?(\d+) of that damage$/,
+  );
+  if (partly !== null) {
+    const recipientFilter = parseTriggerSubject((partly[1] as string).replace(/^an? /, ''), card);
+    const n = Number(partly[3]);
+    if (recipientFilter === null || n < 1) return null;
+    return [
+      {
+        kind: 'preventDamage',
+        recipientFilter,
+        prevents: partly[2] === undefined ? { only: n } : { allBut: n },
+      },
+    ];
+  }
+  if (
+    lower === 'if damage would be dealt to you, prevent that damage and mill twice that many cards'
+  )
+    return [{ kind: 'preventDamage', toYou: true, andThen: { do: 'mill', who: 'you', times: 2 } }];
+  if (
+    lower ===
+    'if a source you control would deal damage to an opponent, prevent that damage and each opponent mills that many cards'
+  )
+    return [
+      {
+        kind: 'preventDamage',
+        toOpponentsFromYourSources: true,
+        andThen: { do: 'mill', who: 'eachOpponent', times: 1 },
+      },
+    ];
+  if (
+    lower ===
+    'if equipped creature would be dealt damage, prevent that damage and put that many +1/+1 counters on it'
+  )
+    return [
+      {
+        kind: 'preventDamage',
+        recipientFilter: { kind: 'attachedToSource' },
+        andThen: { do: 'plusOneCounters', count: 'prevented' },
+      },
+    ];
+  // Combat damage is only ever dealt by creatures (CR 510.2).
+  if (
+    /^if a creature would deal combat damage to (?:~|this creature), prevent that damage and put a \+1\/\+1 counter on (?:~|this creature)$/.test(
+      lower,
+    )
+  )
+    return [
+      {
+        kind: 'preventDamage',
+        recipientFilter: SELF,
+        combatOnly: true,
+        andThen: { do: 'plusOneCounters', count: 1 },
+      },
+    ];
+  return null;
 }
 
 function damageReplacementAmount(
@@ -3495,6 +3679,10 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
   }
   if (lower === 'prevent all combat damage that would be dealt to and dealt by this creature') {
     return [{ kind: 'preventDamage', recipientFilter: SELF, sourceFilter: SELF, combatOnly: true }];
+  }
+  {
+    const parsed = parseDamagePrevention(lower, card);
+    if (parsed !== null) return parsed;
   }
   // "Prevent all combat damage that would be dealt to attacking creatures you control" (Dolmen
   // Gate) / "Prevent all damage that would be dealt to creature tokens you control" (Emmara
@@ -4066,6 +4254,44 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
   // "You can't cast creature spells" (Steel Golem, Grid Monitor).
   if (lower === "you can't cast creature spells")
     return [{ kind: 'cantCastSpells', who: 'you', yourTurnOnly: false, creatureSpellsOnly: true }];
+  // Where a spell is cast from: "Your opponents can't cast spells from anywhere other than their
+  // hands" (Drannith Magistrate).
+  if (lower === "your opponents can't cast spells from anywhere other than their hands")
+    return [{ kind: 'cantCastSpells', who: 'opponents', yourTurnOnly: false, from: 'notHand' }];
+  if (
+    lower ===
+    "players can't cast spells from graveyards or activate abilities of cards in graveyards"
+  )
+    return [
+      { kind: 'cantCastSpells', who: 'all', yourTurnOnly: false, from: 'graveyard' },
+      { kind: 'cantActivateGraveyardAbilities' },
+    ];
+  if (lower === 'players can cast spells only during their own turns')
+    return [{ kind: 'cantCastSpells', who: 'all', yourTurnOnly: false, offTurnOnly: true }];
+  // Conqueror's Flail: an Equipment is attached to a creature or to nothing (CR 301.5).
+  if (
+    card.subtypes.includes('Equipment') &&
+    lower ===
+      "as long as this equipment is attached to a creature, your opponents can't cast spells during your turn"
+  )
+    return [{ kind: 'cantCastSpells', who: 'opponents', yourTurnOnly: true, whileAttached: true }];
+  if (lower === "you can't play lands") return [{ kind: 'cantPlayLands', who: 'you' }];
+  if (lower === "players can't play lands") return [{ kind: 'cantPlayLands', who: 'all' }];
+  if (lower === 'the "legend rule" doesn\'t apply')
+    return [{ kind: 'legendRuleDoesntApply', filter: { kind: 'allOf', of: [] }, allPlayers: true }];
+  {
+    const m = lower.match(/^each (player|opponent) can't draw more than (\w+) cards? each turn$/);
+    const limit = m === null ? null : parseAmount(m[2] as string);
+    if (m !== null && limit !== null)
+      return [{ kind: 'drawLimit', who: m[1] === 'player' ? 'all' : 'opponents', limit }];
+  }
+  if (
+    lower ===
+    "each player who has cast a nonartifact spell this turn can't cast additional nonartifact spells"
+  )
+    return [{ kind: 'spellCastLimit', category: 'nonartifact', limit: 1 }];
+  if (lower === "enchanted player can't cast more than one spell each turn")
+    return [{ kind: 'spellCastLimit', category: 'any', limit: 1, who: 'enchantedPlayer' }];
   // Basandra, Battle Seraph. "PLAYERS" — its own controller included, unlike Marisi's
   // opponents-only wording immediately below.
   if (
@@ -4828,6 +5054,8 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
   const additionalCountersOnEntry: { affects: Selector; counter: string; count: Value }[] = [];
   const ruleStatics: RuleStatic[] = [];
   const entersWithCounters: Record<string, number | Value> = {};
+  let entersWithCounterOfChoice: CardDefinition['entersWithCounterOfChoice'];
+  let entersUnlessDiscard: CardDefinition['entersUnlessDiscard'];
   let cantBlock = false;
   const graveyardStatics: StaticEffect[] = [];
   let entersTapped = false;
@@ -5081,6 +5309,12 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     .replace(
       /\b([Cc]opy (?:it|that spell|target [a-z ]+? (?:spell|ability)(?: you control)?))\. You may choose new targets for the copy(?=\.|$)/g,
       '$1, choosing new targets for the copy',
+    )
+    // "Choose a color. White creatures you control gain protection from the chosen color …" (Brave
+    // the Elements): one color, chosen as the grant resolves.
+    .replace(
+      /\b(C|c)hoose a color\. ([^.\n]+? gain protection from) the chosen color (until end of turn)/g,
+      '$2 the color of your choice $3',
     )
     // "This land becomes a 3/4 Elemental creature until end of turn. It's still a land.": the
     // second sentence only says the first one's object keeps its land type (CR 205.1b).
@@ -6248,6 +6482,43 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         if (per !== null && per.kind === 'const' && count !== null) {
           entersWithCounters[forEach[2] as string] =
             per.n === 1 ? count : { kind: 'times', of: count, n: per.n };
+          continue;
+        }
+      }
+      // "~ enters with a +1/+1 counter on it if you control …" (Ascendant Packleader, revolt on
+      // Narnam Renegade): the condition is read as it enters.
+      const onlyIf = lower.match(
+        /^~ enters with (\w+) ([+-]\d+\/[+-]\d+|[a-z]+) counters? on it if (.+)$/,
+      );
+      if (onlyIf !== null && entersWithCounters[onlyIf[2] as string] === undefined) {
+        const count = parseCountPhrase(onlyIf[1] as string);
+        const condition = parseConditionClause(onlyIf[3] as string, card);
+        if (count !== null && condition !== null) {
+          entersWithCounters[onlyIf[2] as string] = { kind: 'ifCondition', condition, of: count };
+          continue;
+        }
+      }
+      // "~ enters with your choice of a trample counter or a menace counter on it".
+      const either = lower.match(
+        /^~ enters with your choice of an? (.+) counter or an? (.+) counter on it$/,
+      );
+      if (either !== null && entersWithCounterOfChoice === undefined) {
+        const kinds = [either[1] as string, either[2] as string];
+        if (kinds.every((kind) => Object.hasOwn(KEYWORD_COUNTERS, kind))) {
+          entersWithCounterOfChoice = kinds;
+          continue;
+        }
+      }
+      // "If this land would enter, sacrifice two untapped lands instead. If you do, put this land
+      // onto the battlefield. If you don't, put it into its owner's graveyard." (Lotus Vale).
+      const pays = lower.match(
+        /^if (?:~|this land) would enter, sacrifice (\w+) (.+) instead\. if you do, put (?:~|this land) onto the battlefield\. if you don't, put it into its owner's graveyard$/,
+      );
+      if (pays !== null && entersUnlessDiscard === undefined) {
+        const count = parseAmount(pays[1] as string);
+        const filter = parseSubject(`${(pays[2] as string).replace(/s$/, '')}s`, card);
+        if (count !== null && count > 0 && filter !== null) {
+          entersUnlessDiscard = { filter, sacrifice: count };
           continue;
         }
       }
@@ -7438,6 +7709,8 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       entersTapped,
       ...(entersTappedUnless !== undefined ? { entersTappedUnless } : {}),
       ...(Object.keys(entersWithCounters).length > 0 ? { entersWithCounters } : {}),
+      ...(entersWithCounterOfChoice === undefined ? {} : { entersWithCounterOfChoice }),
+      ...(entersUnlessDiscard === undefined ? {} : { entersUnlessDiscard }),
       ...(additionalCountersOnEntry.length > 0 ? { additionalCountersOnEntry } : {}),
       ...(pathwayLand !== null
         ? { entersChoosingOption: pathwayLand.entersChoosingOption }

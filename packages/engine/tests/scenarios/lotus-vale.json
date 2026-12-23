@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "card": "Lotus Vale",
+  "supportCards": [
+    {
+      "name": "Scenario Tide",
+      "typeLine": "Sorcery",
+      "manaCost": "{U}{U}{U}",
+      "oracleText": "You gain 5 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "lotus-vale-two-lands",
+      "title": "Lotus Vale: two lands for one",
+      "clauses": [1],
+      "instructions": ["Play Lotus Vale and sacrifice Forest and Swamp."],
+      "expectedOutcome": "Lotus Vale is on the battlefield with Island. Forest and Swamp are in the graveyard.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Forest", "Swamp", "Island"],
+          "hand": ["Lotus Vale"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Play Lotus Vale/"
+        },
+        {
+          "player": "P1",
+          "choose": "Sacrifice Forest"
+        },
+        {
+          "player": "P1",
+          "choose": "Sacrifice Swamp"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Lotus Vale", "Island"],
+            "lacks": ["Forest", "Swamp"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Forest", "Swamp"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "lotus-vale-three-mana",
+      "title": "Lotus Vale: one land casts a three-mana spell",
+      "clauses": [2],
+      "instructions": ["Tap Lotus Vale for {U}{U}{U} to cast Scenario Tide."],
+      "expectedOutcome": "P1 has 45 life and Lotus Vale is tapped.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Lotus Vale"],
+          "hand": ["Scenario Tide"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Tide/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 45
+          }
+        },
+        {
+          "tapped": {
+            "card": "Lotus Vale",
+            "equals": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "lotus-vale-declined",
+      "title": "Lotus Vale: sacrifice nothing and it never enters",
+      "clauses": [1],
+      "instructions": ["Play Lotus Vale and sacrifice nothing."],
+      "expectedOutcome": "Forest and Swamp are still on the battlefield and Lotus Vale is in the graveyard.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Forest", "Swamp"],
+          "hand": ["Lotus Vale"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Play Lotus Vale/"
+        },
+        {
+          "player": "P1",
+          "choose": "Sacrifice nothing"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Forest", "Swamp"],
+            "lacks": ["Lotus Vale"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Lotus Vale"]
+          }
+        }
+      ]
+    }
+  ]
+}

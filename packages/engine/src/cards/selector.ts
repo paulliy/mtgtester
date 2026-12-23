@@ -133,6 +133,8 @@ export interface SelectorSource {
   controllerId: string;
   /** For an Aura/Equipment: the card id of the permanent it is attached to, if any. */
   attachedToCardId?: string | null;
+  /** For an Aura attached to a player (a Curse): that player. Statics set it; triggers don't. */
+  enchantedPlayerId?: string;
   /** Object whose event fired a trigger, when a condition refers to that object. */
   triggerObjectCardId?: string;
   /** Player whose action caused the event, for event-relative conditions. */
@@ -190,7 +192,7 @@ export type Selector =
    */
   | { kind: 'chosenSubtype' }
   /** Controlled by the source's controller, or by any of their opponents. */
-  | { kind: 'controller'; who: 'you' | 'opponents' | 'eventPlayer' }
+  | { kind: 'controller'; who: 'you' | 'opponents' | 'eventPlayer' | 'enchantedPlayer' }
   /** EVENT-ONLY (see the module comment): "with power 4 or greater". */
   | { kind: 'powerAtLeast'; n: number }
   /** EVENT-ONLY (see the module comment): "with power 2 or less". */
@@ -560,6 +562,11 @@ export function selectMatches(
       if (selector.who === 'eventPlayer')
         return (
           source.eventPlayerId !== undefined && candidate.controllerId === source.eventPlayerId
+        );
+      if (selector.who === 'enchantedPlayer')
+        return (
+          source.enchantedPlayerId !== undefined &&
+          candidate.controllerId === source.enchantedPlayerId
         );
       return selector.who === 'you'
         ? candidate.controllerId === source.controllerId

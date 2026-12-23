@@ -242,6 +242,10 @@ function parseSubjectUntraced(phrase: string, card: OracleCard): Selector | null
     parts.push({ kind: 'isColorless' });
     noun = noun.slice('colorless '.length);
   }
+  if (noun.startsWith('multicolored ')) {
+    parts.push(IS_MULTICOLORED);
+    noun = noun.slice('multicolored '.length);
+  }
   if (noun.startsWith('nonlegendary ')) {
     parts.push(not(ofSupertype('Legendary')));
     noun = noun.slice('nonlegendary '.length);

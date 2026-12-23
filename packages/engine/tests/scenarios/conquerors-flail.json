@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "card": "Conqueror's Flail",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Knight",
+      "typeLine": "Creature — Human Knight",
+      "manaCost": "{W}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "conquerors-flail-counts-colors",
+      "title": "Conqueror's Flail: two colors, +2/+2",
+      "clauses": [1, 3],
+      "instructions": [
+        "Cast Conqueror's Flail and equip Scenario Bear. You control a green and a white permanent."
+      ],
+      "expectedOutcome": "Scenario Bear is 4/4.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Scenario Bear",
+            "Scenario Knight",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains"
+          ],
+          "hand": ["Conqueror's Flail"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Conqueror's Flail/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Conqueror's Flail: /",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 4,
+            "toughness": 4
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Knight",
+            "power": 2,
+            "toughness": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "conquerors-flail-lying-idle",
+      "title": "Conqueror's Flail: unattached, it stops nobody",
+      "clauses": [2],
+      "instructions": ["With Conqueror's Flail unattached, P2 casts Scenario Salve on P1's turn."],
+      "expectedOutcome": "P2 has 43 life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Conqueror's Flail"]
+        },
+        "P2": {
+          "battlefield": ["Forest"],
+          "hand": ["Scenario Salve"]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "/^Cast Scenario Salve/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 43
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -18,10 +18,11 @@ import type { Value } from './value';
 
 /**
  * What a permanent can have protection from (CR 702.16a): a color, multicolored (two or more
- * colors, CR 105.4), a card type ("protection from creatures" — the source is a creature) or a
+ * colors, CR 105.4), colorless (no color), a card type ("protection from creatures" — the source is a creature) or a
  * subtype ("protection from Demons").
  */
-export type ProtectionQuality = Color | 'multicolored' | ProtectedCardType | `subtype:${string}`;
+export type ProtectionQuality =
+  Color | 'multicolored' | 'colorless' | ProtectedCardType | `subtype:${string}`;
 
 /** The card types a card gives protection from, as printed, and the type each one names. */
 export const PROTECTED_CARD_TYPES = {
@@ -29,6 +30,11 @@ export const PROTECTED_CARD_TYPES = {
   artifacts: 'Artifact',
   enchantments: 'Enchantment',
   planeswalkers: 'Planeswalker',
+  instants: 'Instant',
+  sorceries: 'Sorcery',
+  lands: 'Land',
+  battles: 'Battle',
+  kindred: 'Kindred',
 } as const;
 export type ProtectedCardType = keyof typeof PROTECTED_CARD_TYPES;
 

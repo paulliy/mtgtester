@@ -6,20 +6,20 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| line | 2541 | 13.86% |
-| subject | 1391 | 6.30% |
-| effect | 1312 | 5.44% |
+| line | 2564 | 13.98% |
+| subject | 1381 | 6.23% |
+| effect | 1300 | 5.39% |
 | cost | 165 | 0.70% |
 | target | 144 | 0.61% |
 | trigger event | 125 | 0.43% |
-| condition | 121 | 0.48% |
+| condition | 120 | 0.48% |
 | amount | 90 | 0.33% |
 | card filter | 18 | 0.05% |
 | spell filter | 10 | 0.09% |
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## line (2541)
+## line (2564)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -37,7 +37,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `suspend n—{m}` (Search for Tomorrow, Sol Talisman, Ancestral Vision)
 - 5 × `prowess` (Stormcatch Mentor, Queen Brahne, Monastery Swiftspear)
 
-## subject (1391)
+## subject (1381)
 
 - 27 × `target creature you control` (Bridgeworks Battle, Tyvar's Stand, Sylvan Safekeeper)
 - 27 × `~` (Yahenni, Undying Partisan, Marvin, Murderous Mimic, Paradise Druid)
@@ -47,15 +47,15 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 10 × `this creature enters or` (Stitcher's Supplier, Patron of the Arts, Vinereap Mentor)
 - 8 × `cards in your hand` (Castle Locthwain, Alandra, Sky Dreamer, Jolrael, Mwonvuli Recluse)
 - 8 × `until end of turn, target creature` (Fake Your Own Death, Supernatural Stamina, Return to Action)
-- 8 × `another target creature you control` (Giver of Runes, Selfless Savior, Pippin, Guard of the Citadel)
 - 8 × `whenever a creature` (Revenge of Ravens, Search the Premises, Angelic Renewal)
 - 7 × `whenever you` (Echoing Assault, Soaring Lightbringer, Shriekwood Devourer)
-- 7 × `you` (Absolute Virtue, Aegis of the Gods, Localized Destruction)
 - 6 × `this artifact enters or` (Ichor Wellspring, Prized Statue, Mycosynth Wellspring)
 - 6 × `as long as there` (Dragon's Rage Channeler, Quest for Renewal, The Swarmweaver)
 - 6 × `whenever this creature` (Screaming Nemesis, Pugnacious Hammerskull, Owlbear Cub)
+- 6 × `another target creature you control` (Selfless Savior, Duke Ulder Ravengard, Starry-Eyed Skyrider)
+- 6 × `you` (Absolute Virtue, Aegis of the Gods, Localized Destruction)
 
-## effect (1312)
+## effect (1300)
 
 - 23 × `look at the top n cards of your library` (Experimental Augury, Lim-Dûl's Vault, Heroes' Podium)
 - 9 × `reveal the top n cards of your library` (Fact or Fiction, Genesis Wave, Genesis Hydra)
@@ -127,7 +127,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `whenever this creature becomes tapped during your turn, untap it and put a +n/+n counter on it. this ability triggers only once each turn` (Dionus, Elvish Archdruid)
 - 1 × `whenever equipped creature deals combat damage to a player or battle, create a treasure token` (Beamtown Beatstick)
 
-## condition (121)
+## condition (120)
 
 - 5 × `this land entered this turn or if you control a basic land` (Dark Fortress, Gleaming Bastion, Hidden Lair)
 - 3 × `it was a creature` (Enduring Vitality, Enduring Curiosity, Harold and Bob, First Numens)
@@ -139,11 +139,11 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `it remains exiled` (Ramirez DePietro, Pillager, Kheru Spellsnatcher)
 - 2 × `your library has no cards in it` (Stillness in Motion, Doctor Doom, Unrivaled)
 - 2 × `you've committed a crime this turn` (Servant of the Stinger, Seize the Secrets)
-- 2 × `this card is in your graveyard` (Riftstone Portal, Glory)
 - 2 × `~ remains on the battlefield` (The Wondrous Wasp, Intet, the Dreamer)
 - 1 × `it's your first, second, or third turn of the game` (Starting Town)
 - 1 × `your devotion to red is less than n` (Purphoros, God of the Forge)
 - 1 × `you control a legendary creature` (The Shire)
+- 1 × `no mana was spent to cast it` (Vexing Bauble)
 
 ## amount (90)
 

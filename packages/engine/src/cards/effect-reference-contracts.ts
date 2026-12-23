@@ -123,6 +123,7 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   putCountersOnCreatureOfChoice: {},
   returnBlockedCreatureAtEndOfCombat: {},
   damageEachOtherOpponent: {},
+  grantProtectionUntilEot: { target: permanent },
   grantProtectionEachUntilEot: {},
   grantChosenColorProtectionUntilEot: { target: permanent },
   returnSpellToOwnerHand: { target: spell },

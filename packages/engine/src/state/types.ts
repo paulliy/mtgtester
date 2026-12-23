@@ -40,7 +40,7 @@ import type {
   CardDefinition,
   KeywordAbility,
 } from '../cards/definition';
-import type { StaticEffect } from '../cards/continuous-types';
+import type { ProtectionQuality, StaticEffect } from '../cards/continuous-types';
 import type { ObjectFacts } from '../cards/source-identity';
 import type { Selector, SelectorCandidate } from '../cards/selector';
 import type { TriggerScope } from '../cards/value';
@@ -892,7 +892,7 @@ export interface UntilEotEffect extends ContinuousEffect {
    * `KeywordAbility` — it carries an argument — so it needs its own field and its own layer-6
    * op (`addProtection`) rather than riding on `keyword`.
    */
-  protectionFrom?: Color[];
+  protectionFrom?: ProtectionQuality[];
   /** Keywords the affected permanents lose and can't have (`denyKeywords`, Arcane Lighthouse). */
   deniedKeywords?: KeywordAbility[];
   /** Keywords the affected permanents lose until end of turn (`loseKeywords`, Shadowspear). */

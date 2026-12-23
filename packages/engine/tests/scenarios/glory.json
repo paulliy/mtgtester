@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "card": "Glory",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Quake",
+      "typeLine": "Sorcery",
+      "manaCost": "{R}",
+      "oracleText": "Scenario Quake deals 2 damage to each creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "glory-protects-from-the-graveyard",
+      "title": "Glory: from the graveyard",
+      "clauses": [2],
+      "instructions": [
+        "Activate Glory in your graveyard and choose red.",
+        "Cast Scenario Quake, a red spell that deals 2 damage to each creature."
+      ],
+      "expectedOutcome": "P1's Scenario Bear survives and P2's dies.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Scenario Bear", "Plains", "Plains", "Plains", "Mountain"],
+          "hand": ["Scenario Quake"],
+          "graveyard": ["Glory"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Glory/"
+        },
+        {
+          "player": "P1",
+          "choose": "Protection from R"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Quake/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "glory-on-the-battlefield",
+      "title": "Glory: a flier until it dies",
+      "clauses": [1, 2],
+      "instructions": ["Cast Glory. Its ability can't be activated from the battlefield."],
+      "expectedOutcome": "Glory is on the battlefield with flying.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains"
+          ],
+          "hand": ["Glory"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Glory/"
+        }
+      ],
+      "expect": [
+        {
+          "keywords": {
+            "card": "Glory",
+            "player": "P1",
+            "has": ["flying"]
+          }
+        }
+      ]
+    }
+  ]
+}

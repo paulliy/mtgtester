@@ -639,8 +639,8 @@ function findBattlefieldSba(ctx: GameContext): BattlefieldSba | undefined {
       if (
         legendRuleExemptions.some(
           (entry) =>
-            entry.controllerId === player.id &&
             entry.static.kind === 'legendRuleDoesntApply' &&
+            (entry.static.allPlayers === true || entry.controllerId === player.id) &&
             matchesSelector(ctx, perm, entry.static.filter, {
               cardId: entry.sourceCardId,
               controllerId: entry.controllerId,

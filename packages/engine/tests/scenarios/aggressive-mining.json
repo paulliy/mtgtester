@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "card": "Aggressive Mining",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "aggressive-mining-trades-a-land",
+      "title": "Aggressive Mining: a land for two cards",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Aggressive Mining. The Forest in your hand can't be played any more.",
+        "Activate it once, sacrificing the Plains."
+      ],
+      "expectedOutcome": "P1 has three Mountains, both drawn cards and the Forest in hand.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Plains"],
+          "hand": ["Aggressive Mining", "Forest"],
+          "libraryTop": ["Swamp", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Aggressive Mining/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Aggressive Mining: /"
+        },
+        {
+          "player": "P1",
+          "choose": "Sacrifice Plains"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Swamp", "Scenario Bear", "Forest"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Plains"],
+            "lacks": ["Mountain"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "aggressive-mining-binds-only-you",
+      "title": "Aggressive Mining: opponents still play lands",
+      "clauses": [1],
+      "instructions": ["On P2's turn, P2 plays a Forest."],
+      "expectedOutcome": "The Forest is on P2's battlefield.",
+      "turn": {
+        "player": "P2"
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Aggressive Mining"]
+        },
+        "P2": {
+          "hand": ["Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "/^Play Forest/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Forest"]
+          }
+        }
+      ]
+    }
+  ]
+}

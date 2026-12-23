@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "card": "Pippin, Guard of the Citadel",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Quake",
+      "typeLine": "Sorcery",
+      "manaCost": "{R}",
+      "oracleText": "Scenario Quake deals 2 damage to each creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "pippin-guard-of-the-citadel-names-sorceries",
+      "title": "Pippin: protection from sorceries",
+      "clauses": [2],
+      "instructions": [
+        "Give Scenario Bear protection from sorceries.",
+        "Cast Scenario Quake, a sorcery that deals 2 damage to each creature."
+      ],
+      "expectedOutcome": "Scenario Bear survives and Pippin dies.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Pippin, Guard of the Citadel", "Scenario Bear", "Mountain"],
+          "hand": ["Scenario Quake"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Pippin, Guard of the Citadel: /",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "Protection from sorceries"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Quake/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"],
+            "lacks": ["Pippin, Guard of the Citadel"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pippin-guard-of-the-citadel-wrong-type",
+      "title": "Pippin: protection from the wrong type",
+      "clauses": [2],
+      "instructions": [
+        "Give Scenario Bear protection from instants.",
+        "Cast Scenario Quake, a sorcery."
+      ],
+      "expectedOutcome": "Scenario Bear dies.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Pippin, Guard of the Citadel", "Scenario Bear", "Mountain"],
+          "hand": ["Scenario Quake"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Pippin, Guard of the Citadel: /",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "Protection from instants"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Quake/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pippin-guard-of-the-citadel-arrives",
+      "title": "Pippin: vigilance",
+      "clauses": [1],
+      "instructions": ["Cast Pippin, Guard of the Citadel."],
+      "expectedOutcome": "Pippin has vigilance.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Plains", "Island"],
+          "hand": ["Pippin, Guard of the Citadel"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Pippin/"
+        }
+      ],
+      "expect": [
+        {
+          "keywords": {
+            "card": "Pippin, Guard of the Citadel",
+            "player": "P1",
+            "has": ["vigilance"]
+          }
+        }
+      ]
+    }
+  ]
+}

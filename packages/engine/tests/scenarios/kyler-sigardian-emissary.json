@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "card": "Kyler, Sigardian Emissary",
+  "supportCards": [
+    {
+      "name": "Scenario Knight",
+      "typeLine": "Creature — Human Warrior",
+      "manaCost": "{W}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "kyler-sigardian-emissary-grows-the-humans",
+      "title": "Kyler, Sigardian Emissary: each counter buffs the other Humans",
+      "clauses": [1, 2],
+      "instructions": ["Cast Scenario Knight, a Human."],
+      "expectedOutcome": "Kyler has three counters, so Scenario Knight is 5/5.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Plains",
+            {
+              "card": "Kyler, Sigardian Emissary",
+              "counters": {
+                "+1/+1": 2
+              }
+            }
+          ],
+          "hand": ["Scenario Knight"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Knight/"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Kyler, Sigardian Emissary",
+            "counter": "+1/+1",
+            "equals": 3
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Knight",
+            "power": 5,
+            "toughness": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "kyler-sigardian-emissary-not-a-human",
+      "title": "Kyler, Sigardian Emissary: a Bear neither counts nor grows",
+      "clauses": [1, 2],
+      "instructions": ["Cast Scenario Bear."],
+      "expectedOutcome": "Kyler still has two counters and Scenario Bear is 2/2.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Forest",
+            {
+              "card": "Kyler, Sigardian Emissary",
+              "counters": {
+                "+1/+1": 2
+              }
+            }
+          ],
+          "hand": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Kyler, Sigardian Emissary",
+            "counter": "+1/+1",
+            "equals": 2
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 2,
+            "toughness": 2
+          }
+        }
+      ]
+    }
+  ]
+}
