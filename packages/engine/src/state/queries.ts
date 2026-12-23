@@ -1107,6 +1107,23 @@ function interchangeableSignature(ability: ManaAbilitySpec): string {
 }
 
 /**
+ * The marks of an ability whose mana another permanent adds to (Overgrowth, Mirari's Wake). The
+ * total can change when that permanent leaves, but on any one board it is known, unless the
+ * ability's own amount is computed too (`riderOnFixed`).
+ */
+function ridden(ability: { stateDependentProduction?: true; riderOnFixed?: true }): {
+  stateDependentProduction: true;
+  riderOnFixed?: true;
+} {
+  return {
+    stateDependentProduction: true,
+    ...(ability.stateDependentProduction !== true || ability.riderOnFixed === true
+      ? { riderOnFixed: true as const }
+      : {}),
+  };
+}
+
+/**
  * Untapped mana sources `playerId` could activate right now. A creature's {T} mana
  * ability is unavailable while summoning-sick without haste (CR 302.6).
  *
@@ -1286,7 +1303,7 @@ function manaSources(
           const base = baseOf(ability);
           const withBonus = {
             ...fixedProduction,
-            stateDependentProduction: true as const,
+            ...ridden(ability),
             units: [...withColor, [color]],
           };
           baseUnits.set(withBonus, base);
@@ -1299,7 +1316,7 @@ function manaSources(
                     return next;
                   })({
                     ...fixedProduction,
-                    stateDependentProduction: true as const,
+                    ...ridden(ability),
                     units: without,
                   }),
                 ]
@@ -1332,7 +1349,7 @@ function manaSources(
             return symbols.map((symbol) =>
               keep({
                 ...unlinked,
-                stateDependentProduction: true as const,
+                ...ridden(ability),
                 units: [...own.map(() => [symbol]), ...added, ...add.units],
               }),
             );
@@ -1340,21 +1357,20 @@ function manaSources(
           return [
             keep({
               ...fixedProduction,
-              stateDependentProduction: true as const,
+              ...ridden(ability),
               units: [...ability.units, ...add.units],
             }),
           ];
         }
         const own = ability.units.slice(0, base);
         const added = ability.units.slice(base);
-        if (own.length === 0)
-          return [keep({ ...fixedProduction, stateDependentProduction: true as const })];
+        if (own.length === 0) return [keep({ ...fixedProduction, ...ridden(ability) })];
         // The land's own mana is fixed: the bonus is any one of the types it made.
         if (own.every((unit) => unit.length === 1))
           return [
             keep({
               ...fixedProduction,
-              stateDependentProduction: true as const,
+              ...ridden(ability),
               units: [...ability.units, [...new Set(own.flat())]],
             }),
           ];
@@ -1373,7 +1389,7 @@ function manaSources(
         return outcomes.map((outcome) =>
           keep({
             ...unlinked,
-            stateDependentProduction: true as const,
+            ...ridden(ability),
             units: [...outcome, ...added, [...new Set(outcome.flat())]],
           }),
         );
@@ -1384,7 +1400,11 @@ function manaSources(
     // Group interchangeable abilities, preserving first-seen order for determinism.
     const groups = new Map<
       string,
-      (ManaAbilitySpec & { stateDependentProduction?: true; productionSpec?: ManaAbilitySpec })[]
+      (ManaAbilitySpec & {
+        stateDependentProduction?: true;
+        riderOnFixed?: true;
+        productionSpec?: ManaAbilitySpec;
+      })[]
     >();
     for (const ability of abilities) {
       const key =
@@ -1403,6 +1423,7 @@ function manaSources(
         ...(group.some((a) => a.stateDependentProduction)
           ? { stateDependentProduction: true as const }
           : {}),
+        ...(group.every((a) => a.riderOnFixed === true) ? { riderOnFixed: true as const } : {}),
         ...(first.productionSpec === undefined ? {} : { productionSpec: first.productionSpec }),
         // Lifted out of `costs` so the payment solver can see it without knowing what an
         // `AbilityCost` is — a filter land's `{W/B}`, Cabal Coffers' `{2}`.

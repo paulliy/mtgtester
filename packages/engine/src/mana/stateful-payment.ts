@@ -90,6 +90,8 @@ function ceilingUnits(
   cannotStart: (condition: Condition) => boolean,
 ): ManaUnit[] | null {
   if (source.stateDependentProduction !== true) return source.units;
+  // A payment puts nothing onto the battlefield, so the additions can only shrink from here.
+  if (source.riderOnFixed === true) return source.units;
   const spec = source.productionSpec;
   if (spec === undefined) return null;
   if (spec.conditionalUnits !== undefined && !fixedCondition(spec.conditionalUnits.condition)) {
@@ -1020,7 +1022,9 @@ export function searchPayment(
         deduplicated.add(classKey);
       }
       if (
-        (candidate.stateDependentProduction && candidate.productionSpec === undefined) ||
+        (candidate.stateDependentProduction &&
+          candidate.productionSpec === undefined &&
+          candidate.riderOnFixed !== true) ||
         candidate.costs.some(
           (c) =>
             ![

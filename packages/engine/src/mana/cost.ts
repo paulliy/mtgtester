@@ -210,6 +210,11 @@ export interface ManaSource {
   activation?: number;
   /** Production needs a state-dependent read; the fixed-production witness cannot certify it. */
   stateDependentProduction?: true;
+  /**
+   * State dependent only through what other permanents add to a fixed production (Overgrowth on a
+   * Forest): `units` is exactly what it makes on the board it was listed for.
+   */
+  riderOnFixed?: true;
   /** Unresolved printed/granted production, evaluated after this activation pays its costs. */
   productionSpec?: ManaAbilitySpec;
   /** Shared, finite resources consumed by this activation. */
