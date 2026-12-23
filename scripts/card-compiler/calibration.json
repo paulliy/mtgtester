@@ -1614,170 +1614,6 @@
       }
     },
     {
-      "id": "demolition-field",
-      "name": "Demolition Field",
-      "expected": "same",
-      "origin": "pilot chunk audit: correct",
-      "def": {
-        "activatedAbilities": [
-          {
-            "costs": [
-              {
-                "kind": "mana",
-                "cost": {
-                  "generic": 2,
-                  "colored": {
-                    "W": 0,
-                    "U": 0,
-                    "B": 0,
-                    "R": 0,
-                    "G": 0
-                  },
-                  "colorless": 0
-                }
-              },
-              {
-                "kind": "tap"
-              },
-              {
-                "kind": "sacrificeSelf"
-              }
-            ],
-            "timing": "any",
-            "ability": {
-              "kind": "activated",
-              "targets": [
-                {
-                  "kind": "land",
-                  "controller": "opponent",
-                  "filter": {
-                    "kind": "not",
-                    "of": {
-                      "kind": "supertype",
-                      "value": "Basic"
-                    }
-                  }
-                }
-              ],
-              "effects": [
-                {
-                  "op": "removeTargetAndControllerMaySearchBasicLand",
-                  "target": 0,
-                  "action": "destroy",
-                  "entersTapped": false
-                },
-                {
-                  "op": "searchLibrary",
-                  "filter": {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "supertype",
-                        "value": "Basic"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Land"
-                      }
-                    ]
-                  },
-                  "destinations": [
-                    {
-                      "zone": "battlefield",
-                      "tapped": false
-                    }
-                  ]
-                },
-                {
-                  "op": "shuffle"
-                }
-              ],
-              "description": "{2}, {T}, Sacrifice this land: Destroy target nonbasic land an opponent controls. That land's controller may search their library for a basic land card, put it onto the battlefield, then shuffle. You may search your library for a basic land card, put it onto the battlefield, then shuffle."
-            }
-          }
-        ]
-      }
-    },
-    {
-      "id": "demolition-field~drop-effect-n",
-      "name": "Demolition Field",
-      "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: activatedAbilities[0].ability: drop effect 0",
-      "def": {
-        "activatedAbilities": [
-          {
-            "costs": [
-              {
-                "kind": "mana",
-                "cost": {
-                  "generic": 2,
-                  "colored": {
-                    "W": 0,
-                    "U": 0,
-                    "B": 0,
-                    "R": 0,
-                    "G": 0
-                  },
-                  "colorless": 0
-                }
-              },
-              {
-                "kind": "tap"
-              },
-              {
-                "kind": "sacrificeSelf"
-              }
-            ],
-            "timing": "any",
-            "ability": {
-              "kind": "activated",
-              "targets": [
-                {
-                  "kind": "land",
-                  "controller": "opponent",
-                  "filter": {
-                    "kind": "not",
-                    "of": {
-                      "kind": "supertype",
-                      "value": "Basic"
-                    }
-                  }
-                }
-              ],
-              "effects": [
-                {
-                  "op": "searchLibrary",
-                  "filter": {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "supertype",
-                        "value": "Basic"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Land"
-                      }
-                    ]
-                  },
-                  "destinations": [
-                    {
-                      "zone": "battlefield",
-                      "tapped": false
-                    }
-                  ]
-                },
-                {
-                  "op": "shuffle"
-                }
-              ],
-              "description": "{2}, {T}, Sacrifice this land: Destroy target nonbasic land an opponent controls. That land's controller may search their library for a basic land card, put it onto the battlefield, then shuffle. You may search your library for a basic land card, put it onto the battlefield, then shuffle."
-            }
-          }
-        ]
-      }
-    },
-    {
       "id": "forbidden-orchard",
       "name": "Forbidden Orchard",
       "expected": "same",
@@ -2428,10 +2264,10 @@
       }
     },
     {
-      "id": "alandra-sky-dreamer~flip-optional-to-true",
+      "id": "alandra-sky-dreamer~drop-effect-n",
       "name": "Alandra, Sky Dreamer",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: flip optional to true",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: drop effect 0",
       "def": {
         "triggers": [
           {
@@ -2441,118 +2277,9 @@
               "player": "you",
               "ordinalThisTurn": 5
             },
-            "optional": true,
+            "optional": false,
             "targets": [],
-            "effects": [
-              {
-                "op": "pumpEachUntilEot",
-                "selector": {
-                  "kind": "anyOf",
-                  "of": [
-                    {
-                      "kind": "self"
-                    },
-                    {
-                      "kind": "allOf",
-                      "of": [
-                        {
-                          "kind": "subtype",
-                          "value": "Drake"
-                        },
-                        {
-                          "kind": "controller",
-                          "who": "you"
-                        }
-                      ]
-                    }
-                  ]
-                },
-                "power": {
-                  "kind": "countCardsInZone",
-                  "zone": "hand",
-                  "selector": {
-                    "kind": "anyOf",
-                    "of": [
-                      {
-                        "kind": "type",
-                        "value": "Artifact"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Battle"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Creature"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Enchantment"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Instant"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Land"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Planeswalker"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Sorcery"
-                      }
-                    ]
-                  },
-                  "owner": "you"
-                },
-                "toughness": {
-                  "kind": "countCardsInZone",
-                  "zone": "hand",
-                  "selector": {
-                    "kind": "anyOf",
-                    "of": [
-                      {
-                        "kind": "type",
-                        "value": "Artifact"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Battle"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Creature"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Enchantment"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Instant"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Land"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Planeswalker"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Sorcery"
-                      }
-                    ]
-                  },
-                  "owner": "you"
-                }
-              }
-            ],
+            "effects": [],
             "description": "Whenever you draw your fifth card each turn, Alandra and Drakes you control each get +X/+X until end of turn, where X is the number of cards in your hand."
           }
         ]
@@ -2726,10 +2453,10 @@
       }
     },
     {
-      "id": "reyav-master-smith~widen-trigger-subject-drop-condition-n-",
+      "id": "reyav-master-smith~flip-optional-to-true",
       "name": "Reyav, Master Smith",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: widen trigger subject (drop condition 0)",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: flip optional to true",
       "def": {
         "triggers": [
           {
@@ -2741,6 +2468,10 @@
                 "selector": {
                   "kind": "allOf",
                   "of": [
+                    {
+                      "kind": "controller",
+                      "who": "you"
+                    },
                     {
                       "kind": "type",
                       "value": "Creature"
@@ -2760,7 +2491,7 @@
                 }
               }
             },
-            "optional": false,
+            "optional": true,
             "targets": [],
             "effects": [
               {
@@ -2862,202 +2593,6 @@
                 }
               ],
               "description": "Sacrifice three Foods: Return target historic card from your graveyard to your hand."
-            }
-          }
-        ]
-      }
-    },
-    {
-      "id": "volatile-fault",
-      "name": "Volatile Fault",
-      "expected": "same",
-      "origin": "pilot chunk audit: correct",
-      "def": {
-        "activatedAbilities": [
-          {
-            "costs": [
-              {
-                "kind": "mana",
-                "cost": {
-                  "generic": 1,
-                  "colored": {
-                    "W": 0,
-                    "U": 0,
-                    "B": 0,
-                    "R": 0,
-                    "G": 0
-                  },
-                  "colorless": 0
-                }
-              },
-              {
-                "kind": "tap"
-              },
-              {
-                "kind": "sacrificeSelf"
-              }
-            ],
-            "timing": "any",
-            "ability": {
-              "kind": "activated",
-              "targets": [
-                {
-                  "kind": "land",
-                  "controller": "opponent",
-                  "filter": {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "type",
-                        "value": "Land"
-                      },
-                      {
-                        "kind": "not",
-                        "of": {
-                          "kind": "supertype",
-                          "value": "Basic"
-                        }
-                      }
-                    ]
-                  }
-                }
-              ],
-              "effects": [
-                {
-                  "op": "removeTargetAndControllerMaySearchBasicLand",
-                  "target": 0,
-                  "action": "destroy",
-                  "entersTapped": false
-                },
-                {
-                  "op": "createToken",
-                  "spec": {
-                    "name": "Treasure",
-                    "typeLine": "Artifact — Treasure",
-                    "types": ["Artifact"],
-                    "subtypes": ["Treasure"],
-                    "colors": [],
-                    "power": null,
-                    "toughness": null,
-                    "manaAbilities": [
-                      {
-                        "units": [["W", "U", "B", "R", "G"]],
-                        "costs": [
-                          {
-                            "kind": "tap"
-                          },
-                          {
-                            "kind": "sacrificeSelf"
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  "count": {
-                    "kind": "const",
-                    "n": 1
-                  }
-                }
-              ],
-              "description": "{1}, {T}, Sacrifice this land: Destroy target nonbasic land an opponent controls. That player may search their library for a basic land card, put it onto the battlefield, then shuffle. You create a Treasure token."
-            }
-          }
-        ]
-      }
-    },
-    {
-      "id": "volatile-fault~const-n-n",
-      "name": "Volatile Fault",
-      "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: activatedAbilities[0].ability.effects[1].count: const 1 - 1",
-      "def": {
-        "activatedAbilities": [
-          {
-            "costs": [
-              {
-                "kind": "mana",
-                "cost": {
-                  "generic": 1,
-                  "colored": {
-                    "W": 0,
-                    "U": 0,
-                    "B": 0,
-                    "R": 0,
-                    "G": 0
-                  },
-                  "colorless": 0
-                }
-              },
-              {
-                "kind": "tap"
-              },
-              {
-                "kind": "sacrificeSelf"
-              }
-            ],
-            "timing": "any",
-            "ability": {
-              "kind": "activated",
-              "targets": [
-                {
-                  "kind": "land",
-                  "controller": "opponent",
-                  "filter": {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "type",
-                        "value": "Land"
-                      },
-                      {
-                        "kind": "not",
-                        "of": {
-                          "kind": "supertype",
-                          "value": "Basic"
-                        }
-                      }
-                    ]
-                  }
-                }
-              ],
-              "effects": [
-                {
-                  "op": "removeTargetAndControllerMaySearchBasicLand",
-                  "target": 0,
-                  "action": "destroy",
-                  "entersTapped": false
-                },
-                {
-                  "op": "createToken",
-                  "spec": {
-                    "name": "Treasure",
-                    "typeLine": "Artifact — Treasure",
-                    "types": ["Artifact"],
-                    "subtypes": ["Treasure"],
-                    "colors": [],
-                    "power": null,
-                    "toughness": null,
-                    "manaAbilities": [
-                      {
-                        "units": [["W", "U", "B", "R", "G"]],
-                        "costs": [
-                          {
-                            "kind": "tap"
-                          },
-                          {
-                            "kind": "sacrificeSelf"
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  "count": {
-                    "kind": "const",
-                    "n": 0
-                  }
-                }
-              ],
-              "description": "{1}, {T}, Sacrifice this land: Destroy target nonbasic land an opponent controls. That player may search their library for a basic land card, put it onto the battlefield, then shuffle. You create a Treasure token."
             }
           }
         ]

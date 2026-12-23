@@ -273,6 +273,7 @@ export interface ManaSource {
   spendTrigger?: ManaSpendTrigger;
   /** If this mana is spent to cast a spell, that spell becomes uncounterable. */
   uncounterableSpell?: true;
+  uncounterableWhen?: ManaRestriction;
   /** Rides onto the mana produced — it survives the end-of-step drain (Klauth). */
   persistent?: boolean;
   /**

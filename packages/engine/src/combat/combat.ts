@@ -45,6 +45,7 @@ import {
 } from '../effects/resolve';
 import { computeCharacteristics, matchesSelector } from '../effects/continuous';
 import { withReadScope } from '../effects/layer-cache';
+import { evaluateValueIn } from '../effects/values';
 import { payLife, payManaCost } from '../effects/resolve';
 import { canPay, emptyCost, totalPips } from '../mana/cost';
 import type { ManaSource, ParsedManaCost } from '../mana/cost';
@@ -357,8 +358,46 @@ function attackTax(
       );
     }
     if (!attackTaxApplies(entry, defendingPlayerId, atPlaneswalker)) return total;
-    return entry.static.kind === 'attackTax' ? total + entry.static.amount : total;
+    if (entry.static.kind !== 'attackTax') return total;
+    const counted =
+      entry.static.count === undefined
+        ? 0
+        : Math.max(
+            0,
+            evaluateValueIn(ctx, entry.static.count, {
+              controllerId: entry.controllerId,
+              sourceCardId: entry.sourceCardId,
+            }),
+          );
+    return total + entry.static.amount + counted;
   }, 0);
+}
+
+/** How many creatures may attack this player in one combat (Crawlspace); no limit is Infinity. */
+function attackerLimitFor(ctx: GameContext, defendingPlayerId: PlayerId): number {
+  return gatherRuleStatics(ctx).reduce(
+    (least, entry) =>
+      entry.static.kind === 'attackerLimit' && entry.controllerId === defendingPlayerId
+        ? Math.min(least, entry.static.max)
+        : least,
+    Infinity,
+  );
+}
+
+/** Could one more creature attack this target without passing its player's attacker limit? */
+function hasAttackRoom(
+  ctx: GameContext,
+  target: AttackTarget,
+  assignment: ReadonlyMap<ObjectId, AttackChoice | null>,
+): boolean {
+  if (target.planeswalker !== null) return true;
+  const limit = attackerLimitFor(ctx, target.player.id);
+  if (limit === Infinity) return true;
+  const attacking = [...assignment.values()].filter(
+    (choice) =>
+      choice !== null && choice.planeswalkerId === null && choice.defenderId === target.player.id,
+  ).length;
+  return attacking < limit;
 }
 
 /** The joint cost of these creatures all attacking the same defender (CR 508.1g-h). */
@@ -1106,7 +1145,9 @@ function validateAttackDeclarationIn(
     const missing = eligible.filter(
       (creature) =>
         (assignment.get(creature.id) ?? null) === null &&
-        freeAttackTargetsFor(ctx, creature, opponents).length > 0,
+        freeAttackTargetsFor(ctx, creature, opponents).some((target) =>
+          hasAttackRoom(ctx, target, assignment),
+        ),
     );
     if (missing.length > 0)
       return missing.map((creature) => ({
@@ -1117,6 +1158,36 @@ function validateAttackDeclarationIn(
   }
   if (!costs) return [];
   const groups = groupByDefender(eligible, assignment);
+  // "No more than two creatures can attack you each combat" (Crawlspace): a restriction, so it
+  // holds over any requirement to attack (CR 508.1c-d). Attacks on planeswalkers don't count.
+  for (const group of groups) {
+    const limit = attackerLimitFor(ctx, group.defenderId);
+    if (!group.atPlaneswalker && group.creatures.length > limit)
+      return group.creatures.map((creature) => ({
+        subjectId: creature.id,
+        kind: 'attackerLimit' as const,
+        message: `No more than ${limit} creature${limit === 1 ? '' : 's'} can attack ${group.defenderId} each combat`,
+      }));
+  }
+  // Under such a limit a creature that must attack may stay home only once there is no room left
+  // for it: the declaration still obeys as many requirements as it can (CR 508.1d).
+  const opponents = playersInApnapOrder(ctx).filter((p) => p.id !== attackingPlayerId);
+  if (opponents.some((opponent) => attackerLimitFor(ctx, opponent.id) < Infinity)) {
+    const idle = eligible.filter(
+      (creature) =>
+        (assignment.get(creature.id) ?? null) === null &&
+        mustAttackNow(ctx, creature, eligible, opponents) &&
+        requiredAttackTargets(ctx, creature, opponents).some((target) =>
+          hasAttackRoom(ctx, target, assignment),
+        ),
+    );
+    if (idle.length > 0)
+      return idle.map((creature) => ({
+        subjectId: creature.id,
+        kind: 'mustAttack' as const,
+        message: `${creature.name} must attack if able`,
+      }));
+  }
   const { mana: totalCost, life: totalLife } = totalAttackCost(ctx, groups);
   if (totalPips(totalCost) === 0 && totalLife === 0) return [];
   const attacking = groups.flatMap((group) => group.creatures);
@@ -1178,7 +1249,7 @@ function* applyAttackDeclaration(
  * violating creature (ties broken by id, for determinism — brief §5.9) and fix just it — redirect
  * it to a free defender if a requirement makes it mandatory that it attack someone (CR 508.1d
  * never lets a repair manufacture a cost-driven "must decline" either), otherwise stand it down.
- * Bounded by `eligible.length` retries, so a validator that can never be satisfied can't loop.
+ * Bounded by a multiple of `eligible.length` retries, so a validator that can never be satisfied can't loop.
  */
 function repairAttackDeclaration(
   ctx: GameContext,
@@ -1204,7 +1275,7 @@ function repairAttackDeclarationIn(
 ): Map<ObjectId, AttackChoice | null> {
   const repaired = new Map(assignment);
   let violations = validateAttackDeclaration(ctx, attackingPlayerId, eligible, repaired, costs);
-  let guard = eligible.length + 1;
+  let guard = 2 * eligible.length + 1;
   while (violations.length > 0 && guard-- > 0) {
     // A creature that can't attack alone, declared alone (CR 506.5): when it has a requirement
     // the declaration has to obey (CR 508.1d), another creature joins it; otherwise it stands down.
@@ -1231,6 +1302,40 @@ function repairAttackDeclarationIn(
       continue;
     }
     const violatedIds = new Set(violations.map((v) => v.subjectId));
+    // Too many creatures attack one player: the weakest that doesn't have to attack stands down,
+    // or, when every one of them has to, the weakest attacks someone else or stands down.
+    if (violations.some((v) => v.kind === 'attackerLimit')) {
+      const over = eligible
+        .filter((c) => violatedIds.has(c.id))
+        .map((creature) => ({
+          creature,
+          required: mustAttackNow(ctx, creature, eligible, opponents),
+          power: effectivePT(ctx, creature).power,
+        }))
+        .sort(
+          (a, b) =>
+            Number(a.required) - Number(b.required) ||
+            a.power - b.power ||
+            a.creature.id.localeCompare(b.creature.id),
+        )[0];
+      if (over === undefined) break; // unreachable: every violation names an eligible subject
+      const elsewhere = over.required
+        ? freeAttackTargetsFor(ctx, over.creature, opponents).find((target) =>
+            hasAttackRoom(ctx, target, repaired),
+          )
+        : undefined;
+      repaired.set(
+        over.creature.id,
+        elsewhere === undefined
+          ? null
+          : {
+              defenderId: elsewhere.player.id,
+              planeswalkerId: elsewhere.planeswalker?.id ?? null,
+            },
+      );
+      violations = validateAttackDeclaration(ctx, attackingPlayerId, eligible, repaired, costs);
+      continue;
+    }
     const candidates = eligible
       .filter((c) => violatedIds.has(c.id))
       .sort(
@@ -1242,9 +1347,9 @@ function repairAttackDeclarationIn(
     const joining = violations.some((v) => v.subjectId === pick.id && v.kind === 'attackWithAll');
     const mustAttack = joining || mustAttackNow(ctx, pick, eligible, opponents);
     const free = joining
-      ? freeAttackTargetsFor(ctx, pick, opponents)[0]
+      ? freeAttackTargetsFor(ctx, pick, opponents).find((t) => hasAttackRoom(ctx, t, repaired))
       : mustAttack
-        ? requiredAttackTargets(ctx, pick, opponents)[0]
+        ? requiredAttackTargets(ctx, pick, opponents).find((t) => hasAttackRoom(ctx, t, repaired))
         : undefined;
     repaired.set(
       pick.id,
@@ -1494,7 +1599,12 @@ function* declareAttackers(ctx: GameContext): GameGen<void> {
     let applied = false;
 
     for (let attempt = 1; attempt <= MAX_PROPOSALS; attempt++) {
-      const subjects = buildAttackSubjects(ctx, eligible, opponents);
+      // With an attacker limit there may be no room for every creature that must attack, so each
+      // may be left home and the whole declaration is judged instead.
+      const limited = opponents.some((p) => attackerLimitFor(ctx, p.id) < eligible.length);
+      const subjects = buildAttackSubjects(ctx, eligible, opponents).map((subject) =>
+        limited ? { ...subject, mustAttack: false } : subject,
+      );
       const outcome = yield {
         decisionType: 'declareAttackers',
         player: ap.id,

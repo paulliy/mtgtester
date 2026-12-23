@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "card": "Thought Reflection",
+  "supportCards": [
+    {
+      "name": "Scenario Peek",
+      "typeLine": "Sorcery",
+      "manaCost": "{U}",
+      "oracleText": "Draw a card."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "thought-reflection-doubles-a-draw",
+      "title": "Thought Reflection: one draw becomes two",
+      "clauses": [1],
+      "instructions": ["Cast Thought Reflection.", "Cast Scenario Peek, which draws a card."],
+      "expectedOutcome": "P1 draws the top two cards, a Swamp and a Plains.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island"
+          ],
+          "hand": ["Thought Reflection", "Scenario Peek"],
+          "libraryTop": ["Swamp", "Plains", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Thought Reflection/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Peek/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Swamp", "Plains"],
+            "lacks": ["Mountain"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "thought-reflection-leaves-opponents-alone",
+      "title": "Thought Reflection: an opponent draws as usual",
+      "clauses": [1],
+      "instructions": ["P2 controls Thought Reflection.", "Cast Scenario Peek."],
+      "expectedOutcome": "P1 draws only the Swamp.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Island"],
+          "hand": ["Scenario Peek"],
+          "libraryTop": ["Swamp", "Plains"]
+        },
+        "P2": {
+          "battlefield": ["Thought Reflection"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Peek/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Swamp"],
+            "lacks": ["Plains"]
+          }
+        }
+      ]
+    }
+  ]
+}

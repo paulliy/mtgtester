@@ -310,8 +310,11 @@ export function* finishSpellCard(ctx: GameContext, spell: EngineStackObject): Ga
       ctx.state.effects.push({
         id: `eff-${ctx.state.nextObjectNum++}`,
         sourceId: spell.sourceCardId,
-        description: `${moved.name} gains haste until end of turn`,
+        description: `${moved.name} gains haste${spell.grantHasteOnResolution === 'permanent' ? '' : ' until end of turn'}`,
         targetCardIds: [moved.cardId],
+        ...(spell.grantHasteOnResolution === 'permanent'
+          ? { targetObjectIds: [moved.id], duration: 'permanent' as const }
+          : {}),
         kind: 'grantKeyword',
         keyword: 'haste',
         timestamp: ctx.state.nextTimestamp++,

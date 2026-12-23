@@ -1,0 +1,552 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-23",
+  "cards": [
+    {
+      "sha256": "69b7cfa4c4123aa0b7fc601853853ef12221764128d54409051e95faf876e003",
+      "card": {
+        "oracleId": "278e51fe-3cd9-4c82-bd81-2164771f8611",
+        "scryfallId": "367ac07a-a30f-4ebf-8877-27cd9ebe2f71",
+        "name": "Alms Collector",
+        "manaCost": "{3}{W}",
+        "cmc": 4,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Cat Cleric",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Cat",
+          "Cleric"
+        ],
+        "oracleText": "Flash\nIf an opponent would draw two or more cards, instead you and that player each draw a card.",
+        "power": "3",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flash"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ea136e5030a48df20c69531487d076fb687257dd13796f329369eba30101561d",
+      "card": {
+        "oracleId": "36937483-30cb-449a-8028-75017a124922",
+        "scryfallId": "0180d9a8-992c-4d55-8ac4-33a587786993",
+        "name": "Boseiju, Who Shelters All",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Legendary Land",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "Boseiju enters tapped.\n{T}, Pay 2 life: Add {C}. If that mana is spent on an instant or sorcery spell, that spell can't be countered.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "374c45dba58993d52b86b632377957213e594313156b74d1be0a7e01f5457161",
+      "card": {
+        "oracleId": "51f561db-ca7f-4661-bc04-99b8af02b8c9",
+        "scryfallId": "d71daa57-ac02-4dd9-8c90-d38bdd45fb51",
+        "name": "Collective Restraint",
+        "manaCost": "{3}{U}",
+        "cmc": 4,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Domain — Creatures can't attack you unless their controller pays {X} for each creature they control that's attacking you, where X is the number of basic land types among lands you control.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Domain"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b8b94edea04e42dcc05c634fd18a6bf85972c996f4838a72a8c34764bfc02bb3",
+      "card": {
+        "oracleId": "2296370c-fe34-4df6-92a5-260f1634bede",
+        "scryfallId": "5b8e092a-610d-4cea-bb92-65e01954b5c4",
+        "name": "Crawlspace",
+        "manaCost": "{3}",
+        "cmc": 3,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "No more than two creatures can attack you each combat.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "2503247b24bfeed4e14979a45f01e42b3f211897394ee4d34a580b71a15a4a3e",
+      "card": {
+        "oracleId": "93953926-a644-49bb-9b5a-4c8f19114c7e",
+        "scryfallId": "0c7e51b6-4898-4632-b39c-3ce438caa882",
+        "name": "Demolition Field",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: Add {C}.\n{2}, {T}, Sacrifice this land: Destroy target nonbasic land an opponent controls. That land's controller may search their library for a basic land card, put it onto the battlefield, then shuffle. You may search your library for a basic land card, put it onto the battlefield, then shuffle.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "578eaaefe3f86773874a48d0dbc37ad6de786f45dacd04dba414897caf57b8a5",
+      "card": {
+        "oracleId": "32fe7ac4-86f5-44af-9f73-ee8f6a9ce2ba",
+        "scryfallId": "59fa5bab-8626-4b45-a3a3-621f6d9509ab",
+        "name": "Hall of the Bandit Lord",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Legendary Land",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "Hall of the Bandit Lord enters tapped.\n{T}, Pay 3 life: Add {C}. If that mana is spent on a creature spell, it gains haste.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "13acf0559c1aca87d055342b5ef560a5325f58d5c89e61d08ad47ecfd8911bdc",
+      "card": {
+        "oracleId": "aa286dd5-aa19-446d-9003-684d81eb57ca",
+        "scryfallId": "7a5be94c-08b8-4964-a79d-e22ea6e94be8",
+        "name": "Laboratory Maniac",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Human Wizard",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Wizard"
+        ],
+        "oracleText": "If you would draw a card while your library has no cards in it, you win the game instead.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "054eb922ced07e4a334375650aa894146b2d8a791634c4b37ae2f324a7c286a2",
+      "card": {
+        "oracleId": "f8dab16e-1d50-443e-9431-8b6f1cf61c9c",
+        "scryfallId": "f675f509-4343-4568-96dd-265626cb6c2b",
+        "name": "Notion Thief",
+        "manaCost": "{2}{U}{B}",
+        "cmc": 4,
+        "colors": [
+          "B",
+          "U"
+        ],
+        "colorIdentity": [
+          "B",
+          "U"
+        ],
+        "typeLine": "Creature — Human Rogue",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Rogue"
+        ],
+        "oracleText": "Flash\nIf an opponent would draw a card except the first one they draw in each of their draw steps, instead that player skips that draw and you draw a card.",
+        "power": "3",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flash"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "56a7d383dc614af2177d149e11436e8e1c7c10fd325e3d7633fc7fbfd6837bfc",
+      "card": {
+        "oracleId": "84d648c7-655e-4590-a3e0-366a8a4a4cb3",
+        "scryfallId": "5741bbad-a6e4-45e0-b827-73f48c9975bf",
+        "name": "Radagast of Rhosgobel",
+        "manaCost": "{2}{G}{G}",
+        "cmc": 4,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Legendary Creature — Avatar Wizard",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Avatar",
+          "Wizard"
+        ],
+        "oracleText": "The first creature spell you cast each turn costs {2} less to cast and can be cast as though it had flash.",
+        "power": "2",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "7bc84cd469119a328c55197406d68cfbcee783de416c7c5b872aa51ed01aa9e2",
+      "card": {
+        "oracleId": "4d81db0d-2f56-42ac-92ce-249a34d262d4",
+        "scryfallId": "bd60cd99-1511-4903-b678-ff5a1853a742",
+        "name": "Shadow in the Warp",
+        "manaCost": "{1}{R}{G}",
+        "cmc": 3,
+        "colors": [
+          "G",
+          "R"
+        ],
+        "colorIdentity": [
+          "G",
+          "R"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "The first creature spell you cast each turn costs {2} less to cast.\nWhenever an opponent casts their first noncreature spell each turn, this enchantment deals 2 damage to that player.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e39ae4d845c091f1baa88b167107dc3105a6abea2de654be433d48dd53b89bc6",
+      "card": {
+        "oracleId": "92f6c063-a740-4c3c-a60a-569fd298854d",
+        "scryfallId": "5c4e3031-ffc2-4d4d-a9f9-e85820059315",
+        "name": "Sphere of Safety",
+        "manaCost": "{4}{W}",
+        "cmc": 5,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Creatures can't attack you or planeswalkers you control unless their controller pays {X} for each of those creatures, where X is the number of enchantments you control.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "12beebaec30cff56b4e5e181397c08f3d56a8f45a170fca9f8b5d445fc0f74b1",
+      "card": {
+        "oracleId": "1c9e1f75-73f0-4846-b53f-458a0984b1bb",
+        "scryfallId": "b1a32b7c-9f26-4504-9f8d-379164d69346",
+        "name": "Teferi's Ageless Insight",
+        "manaCost": "{2}{U}{U}",
+        "cmc": 4,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Legendary Enchantment",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "If you would draw a card except the first one you draw in each of your draw steps, draw two cards instead.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "fc5f3cc1bfcb2b6f7481360fcc98e18c1618a69ff3bea34c7b3fe1942e171e87",
+      "card": {
+        "oracleId": "692a6833-3014-42f6-b1ad-333bb3292c65",
+        "scryfallId": "e169e197-5ef4-454d-a31f-fcadedb74cfc",
+        "name": "Thought Reflection",
+        "manaCost": "{4}{U}{U}{U}",
+        "cmc": 7,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "If you would draw a card, draw two cards instead.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "267732c577728e1ce8754c362c92a546d2496ae04b15ee8d0e42433c250e6717",
+      "card": {
+        "oracleId": "4dc5726e-2f7e-4c2b-9616-c3301d212f78",
+        "scryfallId": "95c2d832-5244-4236-81d5-2920aa2e281e",
+        "name": "Thousand-Year Elixir",
+        "manaCost": "{3}",
+        "cmc": 3,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "You may activate abilities of creatures you control as though those creatures had haste.\n{1}, {T}: Untap target creature.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ba2cd8a7f32da862f499f625dc5d8c6a761a5a33780bded47ed351ecf5e0ddff",
+      "card": {
+        "oracleId": "0cdece2a-0bdf-4e6d-9ddc-4a8d58b2ec29",
+        "scryfallId": "750b4c88-26c7-43ec-b6b9-ece3263dfd59",
+        "name": "Tree of Perdition",
+        "manaCost": "{3}{B}",
+        "cmc": 4,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Plant",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Plant"
+        ],
+        "oracleText": "Defender\n{T}: Exchange target opponent's life total with this creature's toughness.",
+        "power": "0",
+        "toughness": "13",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Defender"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "2a5e61aaa9003a16da9f6f89b3cfad71efe6ea7bf857076ab28e96fe587d57b2",
+      "card": {
+        "oracleId": "1372dd15-cdb9-470c-b3e8-3423697e46e8",
+        "scryfallId": "4f55dae2-e6b4-4498-8abd-86d9717691f4",
+        "name": "Tree of Redemption",
+        "manaCost": "{3}{G}",
+        "cmc": 4,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Plant",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Plant"
+        ],
+        "oracleText": "Defender\n{T}: Exchange your life total with this creature's toughness.",
+        "power": "0",
+        "toughness": "13",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Defender"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "fb086ac85ccddc33d7cb4d5f9adc1d8805be2a2e9a94ee6a66ab6c1417c6b439",
+      "card": {
+        "oracleId": "95c44f28-f7fa-4785-83b9-0d81be0db0c8",
+        "scryfallId": "9385abf3-b067-4586-bf3d-175526cf8f0a",
+        "name": "Volatile Fault",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Land — Cave",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [
+          "Cave"
+        ],
+        "oracleText": "{T}: Add {C}.\n{1}, {T}, Sacrifice this land: Destroy target nonbasic land an opponent controls. That player may search their library for a basic land card, put it onto the battlefield, then shuffle. You create a Treasure token.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Treasure"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

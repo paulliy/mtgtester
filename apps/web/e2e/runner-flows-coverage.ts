@@ -40,7 +40,8 @@ type Helpers = {
  * activations, granted cascade and convoke, smaller hand sizes, toughness as combat damage, and
  * attackers every able creature must block, spells and abilities with X targets, "twice X" tokens,
  * paying {X} as a trigger resolves, "if you do" / "when you do" riders on an optional action, mana
- * multipliers, storage lands, uncounterable spells, phasing out by an ability, and ward costs.
+ * multipliers, storage lands, uncounterable spells, phasing out by an ability, ward costs, draw
+ * replacements, attacker limits, and life totals exchanged with toughness.
  */
 export function coverageFlows(h: Helpers): Record<string, Flow> {
   const { passUntil, passStackUntil } = h;
@@ -6291,6 +6292,186 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await castOnly(page, 'Scenario Pact');
       await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Pact'));
       await expect(life(page, 'P1')).toHaveText('40');
+    },
+    'thought-reflection-doubles-a-draw': async (page) => {
+      await castOnly(page, 'Thought Reflection');
+      await passStackUntil(page, permanent(page, 'P1', 'Thought Reflection'));
+      await castOnly(page, 'Scenario Peek');
+      await passStackUntil(page, hand(page, 'Swamp'));
+      await expect(hand(page, 'Plains')).toHaveCount(1);
+      await expect(hand(page, 'Mountain')).toHaveCount(0);
+    },
+    'thought-reflection-leaves-opponents-alone': async (page) => {
+      await castOnly(page, 'Scenario Peek');
+      await passStackUntil(page, hand(page, 'Swamp'));
+      await expect(hand(page, 'Plains')).toHaveCount(0);
+    },
+    'notion-thief-steals-a-draw-spell': async (page) => {
+      await castOnly(page, 'Notion Thief');
+      await passStackUntil(page, hand(page, 'Plains'));
+      await expect(hand(page, 'Mountain')).toHaveCount(1);
+      await expect(hand(page, 'Forest')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Notion Thief')).toHaveCount(1);
+    },
+    'notion-thief-leaves-the-draw-step': async (page) => {
+      await passUntil(page, gameOver(page));
+      await expect(hand(page, 'Plains')).toHaveCount(0);
+      await expect(permanent(page, 'P1', 'Notion Thief')).toHaveCount(1);
+    },
+    'alms-collector-shares-a-draw-spell': async (page) => {
+      await castOnly(page, 'Alms Collector');
+      await passStackUntil(page, hand(page, 'Mountain'));
+      await expect(hand(page, 'Forest')).toHaveCount(0);
+      await expect(powerToughness(page, 'P1', 'Alms Collector', '3/4')).toHaveCount(1);
+    },
+    'alms-collector-ignores-one-card': async (page) => {
+      await passUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Peek'));
+      await expect(hand(page, 'Mountain')).toHaveCount(0);
+    },
+    'laboratory-maniac-wins-on-empty': async (page) => {
+      await castOnly(page, 'Laboratory Maniac');
+      await passStackUntil(page, permanent(page, 'P1', 'Laboratory Maniac'));
+      for (let left = 2; left >= 0; left--) {
+        const flood = hand(page, 'Scenario Flood').first();
+        await passUntil(page, flood.and(actionable(page)));
+        await flood.click();
+        await page.locator('.human-zone > header').click();
+        await confirmButton(page).click();
+        await passStackUntil(page, logLines(page, /Scenario Flood[^]*resolves/).nth(2 - left));
+      }
+      await castOnly(page, 'Scenario Peek');
+      await passStackUntil(page, page.getByText(/Winner P1/).first());
+    },
+    'laboratory-maniac-draws-normally': async (page) => {
+      await castOnly(page, 'Scenario Peek');
+      await passStackUntil(page, hand(page, 'Swamp'));
+    },
+    'sphere-of-safety-taxes-by-enchantments': async (page) => {
+      await attack(page, [['Scenario Bear', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+    },
+    'sphere-of-safety-spares-other-players': async (page) => {
+      await castOnly(page, 'Sphere of Safety');
+      await passStackUntil(page, permanent(page, 'P1', 'Sphere of Safety'));
+      await attack(page, [['Scenario Bear', 'P3']]);
+      await passUntil(page, life(page, 'P3').filter({ hasText: '38' }));
+    },
+    'crawlspace-lets-two-through': async (page) => {
+      await attackWithEach(page, 'Scenario Bear', 3);
+      await expect(page.getByText(/No more than 2 creatures can attack P2/).first()).toBeVisible();
+      const declare = page.getByRole('button', { name: /Declare attackers/ });
+      if (await visibleSoon(declare)) await declare.click();
+      const rows = page.locator('.combat-assignment-row').filter({ hasText: 'Scenario Bear' });
+      await expect(rows).toHaveCount(3);
+      for (const [i, seat] of ['P2', 'P2', 'P3'].entries())
+        await rows.nth(i).getByRole('button', { name: seat }).click();
+      await page.getByRole('button', { name: 'Confirm attacks' }).click();
+      await passUntil(page, life(page, 'P2').filter({ hasText: '36' }));
+      await expect(life(page, 'P3')).toHaveText('38');
+    },
+    'crawlspace-cast': async (page) => {
+      await castOnly(page, 'Crawlspace');
+      await passStackUntil(page, permanent(page, 'P1', 'Crawlspace'));
+      await attackWithEach(page, 'Scenario Bear', 3);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '34' }));
+    },
+    'radagast-first-creature-on-an-opponents-turn': async (page) => {
+      await castOnly(page, 'Scenario Giant');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Giant'));
+      expect(await tappedCopies(page, 'P1', 'Forest')).toBe(3);
+    },
+    'radagast-second-creature-costs-full-price': async (page) => {
+      await castOnly(page, 'Radagast of Rhosgobel');
+      await passStackUntil(page, permanent(page, 'P1', 'Radagast of Rhosgobel'));
+      await castOnly(page, 'Scenario Giant');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Giant'));
+      await expect(tapBadge(page, 'P1', 'Island')).toHaveCount(1);
+      expect(await tappedCopies(page, 'P1', 'Forest')).toBe(8);
+    },
+    'tree-of-perdition-trades-toughness-for-life': async (page) => {
+      await activateAtPlayer(page, 'Tree of Perdition', 'P2');
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '13' }));
+      await expect(powerToughness(page, 'P1', 'Tree of Perdition', '0/40')).toHaveCount(1);
+    },
+    'tree-of-perdition-cast': async (page) => {
+      await castOnly(page, 'Tree of Perdition');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Tree of Perdition', '0/13'));
+      await expect(keyword(page, 'P1', 'Tree of Perdition', 'defender')).toHaveCount(1);
+    },
+    'boseiju-shelters-all-protects-a-sorcery': async (page) => {
+      await castOnly(page, 'Scenario Pact');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '43' }));
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Denial')).toHaveCount(1);
+    },
+    'boseiju-shelters-all-ignores-a-creature': async (page) => {
+      await castOnly(page, 'Scenario Cub');
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Cub'));
+      await expect(life(page, 'P1')).toHaveText('38');
+      await expect(permanent(page, 'P1', 'Scenario Cub')).toHaveCount(0);
+    },
+    'boseiju-shelters-all-enters-tapped': async (page) => {
+      await playLand(page, 'Boseiju, Who Shelters All');
+      await expect(tapBadge(page, 'P1', 'Boseiju, Who Shelters All')).toHaveCount(1);
+    },
+    'hall-of-the-bandit-lord-grants-haste': async (page) => {
+      await castOnly(page, 'Scenario Cub');
+      await passStackUntil(page, keyword(page, 'P1', 'Scenario Cub', 'haste'));
+      await expect(life(page, 'P1')).toHaveText('37');
+      await attack(page, [['Scenario Cub', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+    },
+    'hall-of-the-bandit-lord-other-mana': async (page) => {
+      await playLand(page, 'Hall of the Bandit Lord');
+      await expect(tapBadge(page, 'P1', 'Hall of the Bandit Lord')).toHaveCount(1);
+      await castOnly(page, 'Scenario Cub');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Cub'));
+      await expect(keyword(page, 'P1', 'Scenario Cub', 'haste')).toHaveCount(0);
+    },
+    'thousand-year-elixir-no-waiting': async (page) => {
+      await castOnly(page, 'Thousand-Year Elixir');
+      await passStackUntil(page, permanent(page, 'P1', 'Thousand-Year Elixir'));
+      await castOnly(page, 'Scenario Healer');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Healer'));
+      await activateOnly(page, 'Scenario Healer');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '43' }));
+      const elixir = permanent(page, 'P1', 'Thousand-Year Elixir').first();
+      await passUntil(page, elixir.and(actionable(page)));
+      await elixir.click();
+      await permanent(page, 'P1', 'Scenario Healer').click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, logLine(page, /Thousand-Year Elixir[^]*resolves/));
+      await activateOnly(page, 'Scenario Healer');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '46' }));
+    },
+    'thousand-year-elixir-cant-attack-sooner': async (page) => {
+      await castOnly(page, 'Scenario Healer');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Healer'));
+      await passUntil(page, gameOver(page));
+      await expect(life(page, 'P2')).toHaveText('40');
+      await expect(keyword(page, 'P1', 'Scenario Healer', 'haste')).toHaveCount(0);
+    },
+    'demolition-field-trades-lands': async (page) => {
+      const field = permanent(page, 'P1', 'Demolition Field').first();
+      await passUntil(page, field.and(actionable(page)));
+      await field.click();
+      const mill = permanent(page, 'P2', 'Scenario Mill').first();
+      await expect(mill).toHaveClass(/targetable|actionable/);
+      await mill.click();
+      await confirmButton(page).click();
+      const search = page.getByRole('button', { name: /^Search your library/ }).first();
+      await passStackUntil(page, search);
+      await search.click();
+      const plains = panelPick(page, 'Plains');
+      await expect(plains).toBeVisible();
+      await plains.click();
+      await passStackUntil(page, permanent(page, 'P1', 'Plains'));
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Mill')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Demolition Field')).toHaveCount(0);
+    },
+    'demolition-field-taps-for-mana': async (page) => {
+      await playLand(page, 'Demolition Field');
+      await castOnly(page, 'Scenario Pact');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '45' }));
     },
   };
 }

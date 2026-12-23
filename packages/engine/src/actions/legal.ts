@@ -107,6 +107,7 @@ import {
   activationCostReductionFor,
   unblockedAttackersOf,
   lifeBudget,
+  castMatchingSpellThisTurn,
 } from '../state/queries';
 import { spellManaValue, faceDownSpellOracleId } from '../state/objects';
 import type {
@@ -510,6 +511,14 @@ export function costReductionFor(
         entry.static.nthSpellOfTurn - 1
     )
       continue;
+    if (
+      entry.static.firstMatchingSpellOfTurn === true &&
+      castMatchingSpellThisTurn(ctx, casterId, entry.static.filter, {
+        cardId: entry.sourceCardId,
+        controllerId: entry.controllerId,
+      })
+    )
+      continue;
     if (entry.static.excludesSelf === true && entry.sourceCardId === castCardId) continue;
     // "This spell costs {3} less to cast if you control a creature with power 4 or greater"
     // (Bolt Bend): checked as the total cost is determined (CR 601.2f).
@@ -632,6 +641,14 @@ export function targetedCostReductionFor(
       entry.static.nthSpellOfTurn !== undefined &&
       (ctx.state.players.find((p) => p.id === casterId)?.spellsCastThisTurn ?? 0) !==
         entry.static.nthSpellOfTurn - 1
+    )
+      continue;
+    if (
+      entry.static.firstMatchingSpellOfTurn === true &&
+      castMatchingSpellThisTurn(ctx, casterId, entry.static.filter, {
+        cardId: entry.sourceCardId,
+        controllerId: entry.controllerId,
+      })
     )
       continue;
     const source: SelectorSource = { cardId: entry.sourceCardId, controllerId: entry.controllerId };

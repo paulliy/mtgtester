@@ -33014,6 +33014,303 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "692a6833-3014-42f6-b1ad-333bb3292c65": {
+      "name": "Thought Reflection",
+      "oracleSha256": "fc5f3cc1bfcb2b6f7481360fcc98e18c1618a69ff3bea34c7b3fe1942e171e87",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "If you would draw a card, draw two cards instead.",
+          "implementation": [
+            "interpreter: each card its controller would draw becomes two (CR 614.5, 616.1)"
+          ],
+          "engineTestIds": [
+            "cards/thought-reflection.test.ts::thought-reflection-doubles-a-draw",
+            "cards/thought-reflection.test.ts::thought-reflection-leaves-opponents-alone"
+          ],
+          "viewerScenarioIds": [
+            "thought-reflection-doubles-a-draw",
+            "thought-reflection-leaves-opponents-alone"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f8dab16e-1d50-443e-9431-8b6f1cf61c9c": {
+      "name": "Notion Thief",
+      "oracleSha256": "054eb922ced07e4a334375650aa894146b2d8a791634c4b37ae2f324a7c286a2",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flash",
+          "implementation": ["keyword: flash"],
+          "engineTestIds": ["cards/notion-thief.test.ts::notion-thief-steals-a-draw-spell"],
+          "viewerScenarioIds": ["notion-thief-steals-a-draw-spell"]
+        },
+        {
+          "oracleText": "If an opponent would draw a card except the first one they draw in each of their draw steps, instead that player skips that draw and you draw a card.",
+          "implementation": [
+            "interpreter: an opponent's draw, except the first in their own draw step, is skipped and its controller draws instead (CR 614.6)"
+          ],
+          "engineTestIds": [
+            "cards/notion-thief.test.ts::notion-thief-steals-a-draw-spell",
+            "cards/notion-thief.test.ts::notion-thief-leaves-the-draw-step"
+          ],
+          "viewerScenarioIds": [
+            "notion-thief-steals-a-draw-spell",
+            "notion-thief-leaves-the-draw-step"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "278e51fe-3cd9-4c82-bd81-2164771f8611": {
+      "name": "Alms Collector",
+      "oracleSha256": "69b7cfa4c4123aa0b7fc601853853ef12221764128d54409051e95faf876e003",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flash",
+          "implementation": ["keyword: flash"],
+          "engineTestIds": ["cards/alms-collector.test.ts::alms-collector-shares-a-draw-spell"],
+          "viewerScenarioIds": ["alms-collector-shares-a-draw-spell"]
+        },
+        {
+          "oracleText": "If an opponent would draw two or more cards, instead you and that player each draw a card.",
+          "implementation": [
+            "interpreter: an instruction to draw two or more cards becomes one card for each of the two players (CR 121.2, 614.6)"
+          ],
+          "engineTestIds": [
+            "cards/alms-collector.test.ts::alms-collector-shares-a-draw-spell",
+            "cards/alms-collector.test.ts::alms-collector-ignores-one-card"
+          ],
+          "viewerScenarioIds": [
+            "alms-collector-shares-a-draw-spell",
+            "alms-collector-ignores-one-card"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "aa286dd5-aa19-446d-9003-684d81eb57ca": {
+      "name": "Laboratory Maniac",
+      "oracleSha256": "13acf0559c1aca87d055342b5ef560a5325f58d5c89e61d08ad47ecfd8911bdc",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "If you would draw a card while your library has no cards in it, you win the game instead.",
+          "implementation": [
+            "interpreter: a draw from an empty library wins the game instead (CR 104.2b, 614.6)"
+          ],
+          "engineTestIds": [
+            "cards/laboratory-maniac.test.ts::laboratory-maniac-wins-on-empty",
+            "cards/laboratory-maniac.test.ts::laboratory-maniac-draws-normally"
+          ],
+          "viewerScenarioIds": [
+            "laboratory-maniac-wins-on-empty",
+            "laboratory-maniac-draws-normally"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "92f6c063-a740-4c3c-a60a-569fd298854d": {
+      "name": "Sphere of Safety",
+      "oracleSha256": "e39ae4d845c091f1baa88b167107dc3105a6abea2de654be433d48dd53b89bc6",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Creatures can't attack you or planeswalkers you control unless their controller pays {X} for each of those creatures, where X is the number of enchantments you control.",
+          "implementation": [
+            "interpreter: an attack tax counted from the enchantments its controller has as attackers are declared (CR 508.1h)"
+          ],
+          "engineTestIds": [
+            "cards/sphere-of-safety.test.ts::sphere-of-safety-taxes-by-enchantments",
+            "cards/sphere-of-safety.test.ts::sphere-of-safety-spares-other-players"
+          ],
+          "viewerScenarioIds": [
+            "sphere-of-safety-taxes-by-enchantments",
+            "sphere-of-safety-spares-other-players"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "2296370c-fe34-4df6-92a5-260f1634bede": {
+      "name": "Crawlspace",
+      "oracleSha256": "b8b94edea04e42dcc05c634fd18a6bf85972c996f4838a72a8c34764bfc02bb3",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "No more than two creatures can attack you each combat.",
+          "implementation": [
+            "interpreter: at most two creatures may be declared as attackers against its controller (CR 508.1c)"
+          ],
+          "engineTestIds": [
+            "cards/crawlspace.test.ts::crawlspace-lets-two-through",
+            "cards/crawlspace.test.ts::crawlspace-cast"
+          ],
+          "viewerScenarioIds": ["crawlspace-lets-two-through", "crawlspace-cast"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "84d648c7-655e-4590-a3e0-366a8a4a4cb3": {
+      "name": "Radagast of Rhosgobel",
+      "oracleSha256": "56a7d383dc614af2177d149e11436e8e1c7c10fd325e3d7633fc7fbfd6837bfc",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "The first creature spell you cast each turn costs {2} less to cast and can be cast as though it had flash.",
+          "implementation": [
+            "interpreter: the first creature spell each turn costs {2} less and has flash timing"
+          ],
+          "engineTestIds": [
+            "cards/radagast-of-rhosgobel.test.ts::radagast-first-creature-on-an-opponents-turn",
+            "cards/radagast-of-rhosgobel.test.ts::radagast-second-creature-costs-full-price"
+          ],
+          "viewerScenarioIds": [
+            "radagast-first-creature-on-an-opponents-turn",
+            "radagast-second-creature-costs-full-price"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "0cdece2a-0bdf-4e6d-9ddc-4a8d58b2ec29": {
+      "name": "Tree of Perdition",
+      "oracleSha256": "ba2cd8a7f32da862f499f625dc5d8c6a761a5a33780bded47ed351ecf5e0ddff",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Defender",
+          "implementation": ["keyword: defender"],
+          "engineTestIds": ["cards/tree-of-perdition.test.ts::tree-of-perdition-cast"],
+          "viewerScenarioIds": ["tree-of-perdition-cast"]
+        },
+        {
+          "oracleText": "{T}: Exchange target opponent's life total with this creature's toughness.",
+          "implementation": [
+            "interpreter: target opponent's life total becomes the toughness and the toughness becomes the old life total (CR 701.12, 613.4b)"
+          ],
+          "engineTestIds": [
+            "cards/tree-of-perdition.test.ts::tree-of-perdition-trades-toughness-for-life"
+          ],
+          "viewerScenarioIds": ["tree-of-perdition-trades-toughness-for-life"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "36937483-30cb-449a-8028-75017a124922": {
+      "name": "Boseiju, Who Shelters All",
+      "oracleSha256": "ea136e5030a48df20c69531487d076fb687257dd13796f329369eba30101561d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Boseiju enters tapped.",
+          "implementation": ["interpreter: enters tapped"],
+          "engineTestIds": [
+            "cards/boseiju-who-shelters-all.test.ts::boseiju-shelters-all-enters-tapped"
+          ],
+          "viewerScenarioIds": ["boseiju-shelters-all-enters-tapped"]
+        },
+        {
+          "oracleText": "{T}, Pay 2 life: Add {C}. If that mana is spent on an instant or sorcery spell, that spell can't be countered.",
+          "implementation": [
+            "interpreter: an instant or sorcery spell its mana pays for can't be countered (CR 106.6)"
+          ],
+          "engineTestIds": [
+            "cards/boseiju-who-shelters-all.test.ts::boseiju-shelters-all-protects-a-sorcery",
+            "cards/boseiju-who-shelters-all.test.ts::boseiju-shelters-all-ignores-a-creature"
+          ],
+          "viewerScenarioIds": [
+            "boseiju-shelters-all-protects-a-sorcery",
+            "boseiju-shelters-all-ignores-a-creature"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "32fe7ac4-86f5-44af-9f73-ee8f6a9ce2ba": {
+      "name": "Hall of the Bandit Lord",
+      "oracleSha256": "578eaaefe3f86773874a48d0dbc37ad6de786f45dacd04dba414897caf57b8a5",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Hall of the Bandit Lord enters tapped.",
+          "implementation": ["interpreter: enters tapped"],
+          "engineTestIds": [
+            "cards/hall-of-the-bandit-lord.test.ts::hall-of-the-bandit-lord-other-mana"
+          ],
+          "viewerScenarioIds": ["hall-of-the-bandit-lord-other-mana"]
+        },
+        {
+          "oracleText": "{T}, Pay 3 life: Add {C}. If that mana is spent on a creature spell, it gains haste.",
+          "implementation": [
+            "interpreter: a creature spell its mana pays for gains haste, for as long as it stays (CR 106.6, 611.2a)"
+          ],
+          "engineTestIds": [
+            "cards/hall-of-the-bandit-lord.test.ts::hall-of-the-bandit-lord-grants-haste",
+            "cards/hall-of-the-bandit-lord.test.ts::hall-of-the-bandit-lord-other-mana"
+          ],
+          "viewerScenarioIds": [
+            "hall-of-the-bandit-lord-grants-haste",
+            "hall-of-the-bandit-lord-other-mana"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "4dc5726e-2f7e-4c2b-9616-c3301d212f78": {
+      "name": "Thousand-Year Elixir",
+      "oracleSha256": "267732c577728e1ce8754c362c92a546d2496ae04b15ee8d0e42433c250e6717",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "You may activate abilities of creatures you control as though those creatures had haste.",
+          "implementation": [
+            "interpreter: its controller's creatures ignore summoning sickness for {T} abilities (CR 302.6)"
+          ],
+          "engineTestIds": [
+            "cards/thousand-year-elixir.test.ts::thousand-year-elixir-no-waiting",
+            "cards/thousand-year-elixir.test.ts::thousand-year-elixir-cant-attack-sooner"
+          ],
+          "viewerScenarioIds": [
+            "thousand-year-elixir-no-waiting",
+            "thousand-year-elixir-cant-attack-sooner"
+          ]
+        },
+        {
+          "oracleText": "{1}, {T}: Untap target creature.",
+          "implementation": ["interpreter: untaps a target creature"],
+          "engineTestIds": ["cards/thousand-year-elixir.test.ts::thousand-year-elixir-no-waiting"],
+          "viewerScenarioIds": ["thousand-year-elixir-no-waiting"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "93953926-a644-49bb-9b5a-4c8f19114c7e": {
+      "name": "Demolition Field",
+      "oracleSha256": "2503247b24bfeed4e14979a45f01e42b3f211897394ee4d34a580b71a15a4a3e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {C}.",
+          "implementation": ["interpreter: {T}: Add {C}"],
+          "engineTestIds": ["cards/demolition-field.test.ts::demolition-field-taps-for-mana"],
+          "viewerScenarioIds": ["demolition-field-taps-for-mana"]
+        },
+        {
+          "oracleText": "{2}, {T}, Sacrifice this land: Destroy target nonbasic land an opponent controls. That land's controller may search their library for a basic land card, put it onto the battlefield, then shuffle. You may search your library for a basic land card, put it onto the battlefield, then shuffle.",
+          "implementation": [
+            "interpreter: destroys an opponent's nonbasic land, then that player and you may each search for a basic land"
+          ],
+          "engineTestIds": ["cards/demolition-field.test.ts::demolition-field-trades-lands"],
+          "viewerScenarioIds": ["demolition-field-trades-lands"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

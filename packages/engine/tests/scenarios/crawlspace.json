@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "card": "Crawlspace",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "crawlspace-lets-two-through",
+      "title": "Crawlspace: the third attacker is sent back",
+      "clauses": [1],
+      "instructions": [
+        "P2 controls Crawlspace. Declare three Scenario Bears attacking P2, which is refused.",
+        "Declare two of them attacking P2 and the third attacking P3."
+      ],
+      "expectedOutcome": "P2 loses 4 life, to 36, and P3 loses 2, to 38.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Scenario Bear", "Scenario Bear", "Scenario Bear"]
+        },
+        "P2": {
+          "battlefield": ["Crawlspace"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "P2", "P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "P2", "P3"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 38
+          }
+        }
+      ]
+    },
+    {
+      "id": "crawlspace-cast",
+      "title": "Crawlspace: your own attackers are not limited",
+      "clauses": [1],
+      "instructions": ["Cast Crawlspace.", "Attack P2 with three Scenario Bears."],
+      "expectedOutcome": "P2 loses 6 life, to 34.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Scenario Bear",
+            "Scenario Bear",
+            "Scenario Bear",
+            "Plains",
+            "Plains",
+            "Plains"
+          ],
+          "hand": ["Crawlspace"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Crawlspace/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "P2", "P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 34
+          }
+        }
+      ]
+    }
+  ]
+}

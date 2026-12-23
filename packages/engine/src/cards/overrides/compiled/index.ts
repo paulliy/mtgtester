@@ -1104,51 +1104,6 @@ const BATCH_CHUNK_001: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '2ec4288e-34c6-4831-a2c0-ba1ca1d9d1dc',
-    name: 'Ghost Quarter',
-    handledLines: [
-      '{T}, Sacrifice this land: Destroy target land. Its controller may search their library for a basic land card, put it onto the battlefield, then shuffle.',
-    ],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'tap',
-            },
-            {
-              kind: 'sacrificeSelf',
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [
-              {
-                kind: 'land',
-              },
-            ],
-            effects: [
-              {
-                op: 'removeTargetAndControllerMaySearchBasicLand',
-                target: 0,
-                action: 'destroy',
-                entersTapped: false,
-              },
-            ],
-            description:
-              '{T}, Sacrifice this land: Destroy target land. Its controller may search their library for a basic land card, put it onto the battlefield, then shuffle.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-001',
-    patchSha256: '66da3cf44ebfe0375eb32e747528ad7be1299cc24815690aa2a22d9f8f0b728e',
-    behaviorSha256: '576376d2533a58f3bfaf6fd61ce3a497fc315db53f44d20cd7e01fc5203086f9',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '2fc070dc-f2f7-4648-8069-31d74790a39c',
     name: "Hall of Heliod's Generosity",
     handledLines: [

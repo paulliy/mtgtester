@@ -362,6 +362,11 @@ export interface ManaAbilitySpec {
   spendTrigger?: ManaSpendTrigger;
   /** Mana spent on a spell makes that spell uncounterable. */
   uncounterableSpell?: true;
+  /**
+   * "If that mana is spent on an instant or sorcery spell, that spell can't be countered" (Boseiju,
+   * Who Shelters All): the mana may be spent on anything, and only such a spell is protected.
+   */
+  uncounterableWhen?: ManaRestriction;
   /** "Until end of turn, you don't lose this mana as steps and phases end" (Klauth). */
   persistent?: boolean;
   /**
@@ -422,6 +427,11 @@ export interface ManaEntry {
   spendTrigger?: ManaSpendTrigger;
   /** If consumed to cast a spell, that spell becomes uncounterable. */
   uncounterableSpell?: true;
+  /**
+   * "If that mana is spent on an instant or sorcery spell, that spell can't be countered" (Boseiju,
+   * Who Shelters All): the mana may be spent on anything, and only such a spell is protected.
+   */
+  uncounterableWhen?: ManaRestriction;
   /** This mana was produced by a permanent with the Treasure subtype. */
   fromTreasure?: true;
   /** Survives `emptyManaPools` at the end of a step/phase (CR 500.4 exception — Klauth). */
@@ -1090,6 +1100,13 @@ export type Effect =
    * opponent" (Magus of the Mirror), CR 701.12c.
    */
   | { op: 'exchangeLifeTotals'; target: EffectRef }
+  /**
+   * "Exchange your life total with this creature's toughness" (Tree of Redemption), or a target
+   * opponent's (Tree of Perdition). The player gains or loses the difference (CR 119.5) and the
+   * creature's toughness is set to the player's former life total (CR 701.12, layer 7b) for as long
+   * as it stays on the battlefield. Both happen or neither does (CR 701.12a).
+   */
+  | { op: 'exchangeLifeWithToughness'; target?: EffectRef }
   | { op: 'exchangeChosenLifeTotals'; targetSlot: number }
   /**
    * "Double target player's life total" (Beacon of Immortality): the player gains or loses the
@@ -2562,7 +2579,8 @@ export type Effect =
   | { op: 'commandZoneToHand' }
   | { op: 'returnToCommandZone'; target: EffectRef }
   | { op: 'grantAbilityUntilEot'; target: EffectRef; ability: Ability }
-  | { op: 'grantHasteToResolvingSpell' }
+  /** `permanent`: "it gains haste" with no duration (Hall of the Bandit Lord). */
+  | { op: 'grantHasteToResolvingSpell'; permanent?: true }
   | { op: 'grantHasteOnResolution'; target: EffectRef }
   | { op: 'overloadBounceAllNonlandOpponents' }
   | { op: 'goad'; target: EffectRef }

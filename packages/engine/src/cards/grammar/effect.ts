@@ -2309,6 +2309,8 @@ function parseEffectSentenceUntraced(
     xBound?: boolean;
     /** The sentence opens with "It" right after one that created a token: "it" is that token. */
     afterToken?: boolean;
+    /** What mana does when it is spent on a spell: "it" is that spell. */
+    spentMana?: boolean;
     /** Exactly one earlier sentence of this ability created tokens, which "it"/"them" may name. */
     afterCreateToken?: boolean;
     /** The previous sentence's one permanent target, which "its controller" names. */
@@ -2948,6 +2950,9 @@ function parseEffectSentenceUntraced(
       ? [{ op: 'grantKeywordUntilEot', target: 'triggerObject', keyword: 'haste' }]
       : [{ op: 'grantHasteToResolvingSpell' }];
   }
+  // Read only off mana spent on a creature spell (Hall of the Bandit Lord).
+  if (s === 'it gains haste' && opts.spentMana === true)
+    return [{ op: 'grantHasteToResolvingSpell', permanent: true }];
   if (s === 'that spell gains haste until end of turn') {
     return [{ op: 'grantHasteToResolvingSpell' }];
   }
@@ -6969,6 +6974,21 @@ function parseBatch4Forms(
       return [
         { op: 'removeAllCounters', target: alloc(clause.kind, clause.filter, clause.controller) },
       ];
+  }
+  // "Exchange your life total with this creature's toughness" (Tree of Redemption, Perdition).
+  {
+    const m = s.match(
+      /^exchange (?:your|target (opponent|player)'s) life total with (?:this creature|~)'s toughness$/,
+    );
+    if (m !== null)
+      return s.startsWith('exchange your')
+        ? [{ op: 'exchangeLifeWithToughness' }]
+        : [
+            {
+              op: 'exchangeLifeWithToughness',
+              target: alloc('player', undefined, m[1] === 'opponent' ? 'opponent' : undefined),
+            },
+          ];
   }
   // "Exchange life totals with target opponent" (Magus of the Mirror).
   {

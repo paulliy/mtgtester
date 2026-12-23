@@ -1381,6 +1381,13 @@
       "reason": "The grammar now reads this line itself (changeCharacteristics and the shared characteristic grammar)."
     },
     {
+      "name": "Ghost Quarter",
+      "oracleId": "2ec4288e-34c6-4831-a2c0-ba1ca1d9d1dc",
+      "patchSha256": "66da3cf44ebfe0375eb32e747528ad7be1299cc24815690aa2a22d9f8f0b728e",
+      "batch": "chunk-001",
+      "reason": "The grammar now reads this activated ability with the same target, effect and costs"
+    },
+    {
       "name": "Ghoultree",
       "oracleId": "5f2628e3-e29a-4d77-bc27-6e1ce240d192",
       "patchSha256": "ae4c52acf22a28461588deb6d5764757adb153af3966969daf2da0d08f697842",
