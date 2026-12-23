@@ -1516,6 +1516,14 @@ export function leavesBattlefieldTo(perm: EnginePermanent, zone: Zone): Zone {
   return zone;
 }
 
+/** "If that creature would die this turn, exile it instead" (`exileIfWouldDieTurn`). */
+function diesAsExile(ctx: GameContext, obj: EngineObject): boolean {
+  if (obj.zone !== 'battlefield') return false;
+  // Any permanent put into a graveyard from the battlefield dies (CR 700.4): a battle too, and a
+  // creature that has stopped being one since.
+  return (obj as EnginePermanent).exileIfWouldDieTurn === ctx.state.turnNumber;
+}
+
 /** CR 122.1h: a permanent with a finality counter that would go to a graveyard is exiled instead. */
 function finalityApplies(obj: EngineObject): boolean {
   return (
@@ -1607,7 +1615,7 @@ function* graveyardDestination(
   zone: Zone,
 ): GameGen<GraveyardReplacement> {
   if (zone !== 'graveyard') return { zone };
-  const exile = graveyardToExileApplies(ctx, obj) || finalityApplies(obj);
+  const exile = graveyardToExileApplies(ctx, obj) || finalityApplies(obj) || diesAsExile(ctx, obj);
   const shuffle = shufflesInsteadOfGraveyard(ctx, obj);
   if (exile && shuffle) {
     const outcome = yield {

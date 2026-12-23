@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "card": "Exponential Growth",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "exponential-growth-x-is-two",
+      "title": "Exponential Growth: power doubled twice",
+      "clauses": [1],
+      "instructions": ["Cast Exponential Growth with X = 2 on Scenario Ogre."],
+      "expectedOutcome": "Its power goes from 3 to 6 to 12.",
+      "seats": {
+        "P1": {
+          "hand": ["Exponential Growth"],
+          "battlefield": [
+            "Scenario Ogre",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Exponential Growth.*X ?= ?2/",
+          "targets": ["Scenario Ogre"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Ogre",
+            "power": 12,
+            "toughness": 3,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

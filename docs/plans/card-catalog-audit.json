@@ -5744,7 +5744,7 @@
     },
     {
       "sourceFile": "packages/engine/src/cards/overrides/white-black-control-protection-stack.ts",
-      "uniqueOracleIds": 1,
+      "uniqueOracleIds": 0,
       "status": "unreviewed"
     },
     {
@@ -7369,6 +7369,13 @@
       "sourceFile": "packages/engine/src/cards/overrides/token-triumph.ts",
       "restoredIn": "coverage-lane2-batch19",
       "note": "Registration deleted: the interpreter reads the 'Discard your hand' cost and the draw for each creature you control as the same IR the override authored."
+    },
+    {
+      "oracleId": "f0449cbd-855c-4c20-a1f5-f76a395d8d39",
+      "name": "Reprieve",
+      "sourceFile": "packages/engine/src/cards/overrides/white-black-control-protection-stack.ts",
+      "restoredIn": "coverage-batch62",
+      "note": "Registration deleted: the interpreter reads returning a target spell to its owner's hand and drawing a card."
     }
   ]
 }

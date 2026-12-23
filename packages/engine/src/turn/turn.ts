@@ -274,6 +274,7 @@ function* untapStep(ctx: GameContext, skipped: boolean): GameGen<void> {
         perm.controllerId === ap.id &&
         perm.tapped &&
         perm.skipsNextUntap !== true &&
+        perm.skipsUntapStepOf?.includes(ap.id) !== true &&
         perm.exertedBy?.includes(ap.id) !== true &&
         !heldTapped.has(perm.id) &&
         !staysTappedItself(perm) &&
@@ -296,6 +297,9 @@ function* untapStep(ctx: GameContext, skipped: boolean): GameGen<void> {
     }
     for (const perm of left) heldTapped.add(perm.id);
   }
+  // Permanents barred from untapping during this player's untap step, whoever controls them now
+  // (Sleep, exert): the bar also covers the extra untap that Seedborn Muse gives below.
+  const barredThisStep = new Set<string>();
   for (const perm of ctx.state.battlefield) {
     // An exerted permanent won't untap in this step, and the step uses that up even when the
     // permanent is untapped already or somebody else controls it now (CR 701.43a-b).
@@ -305,6 +309,14 @@ function* untapStep(ctx: GameContext, skipped: boolean): GameGen<void> {
       if (left.length > 0) perm.exertedBy = left;
       else delete perm.exertedBy;
     }
+    // "During that player's next untap step" (Sleep) passes even if they lost control of it.
+    const skipsThisStep = perm.skipsUntapStepOf?.includes(ap.id) === true;
+    if (skipsThisStep) {
+      const left = perm.skipsUntapStepOf?.filter((playerId) => playerId !== ap.id) ?? [];
+      if (left.length > 0) perm.skipsUntapStepOf = left;
+      else delete perm.skipsUntapStepOf;
+    }
+    if (exerted || skipsThisStep) barredThisStep.add(perm.id);
     if (perm.controllerId !== ap.id) continue;
     // CR 302.6: controlled continuously since the turn began → no longer summoning sick.
     perm.summoningSick = false;
@@ -314,7 +326,7 @@ function* untapStep(ctx: GameContext, skipped: boolean): GameGen<void> {
       delete perm.skipsNextUntap;
       continue;
     }
-    if (exerted || heldTapped.has(perm.id) || staysTappedItself(perm)) continue;
+    if (exerted || skipsThisStep || heldTapped.has(perm.id) || staysTappedItself(perm)) continue;
     if (untapPermanent(ctx, perm, untappedTogether)) untapped += 1;
   }
   emit(ctx, 'untap', { player: ap.id, count: untapped }, ap.id);
@@ -327,6 +339,7 @@ function* untapStep(ctx: GameContext, skipped: boolean): GameGen<void> {
     let count = 0;
     for (const perm of ctx.state.battlefield) {
       if (perm.controllerId !== controllerId || !perm.tapped || others.has(perm.id)) continue;
+      if (barredThisStep.has(perm.id)) continue;
       if (
         rule.filter !== undefined &&
         !matchesSelector(ctx, perm, rule.filter, { cardId: sourceCardId, controllerId })
@@ -735,7 +748,11 @@ export function* runBeginningAndPrecombatMain(ctx: GameContext): GameGen<void> {
   debug(ctx, 'turn', `--- turn ${s.turnNumber}: ${ap.id} ---`);
 
   // Beginning phase.
-  const skipsUntap = takeSkip(ctx, ap.id, 'untapStep');
+  // "Skip the untap step of that turn" (Savor the Moment) uses up no other skip (CR 614.10).
+  const skipsUntap =
+    (s.currentExtraTurnId !== undefined &&
+      s.extraTurnsWithoutUntap?.includes(s.currentExtraTurnId) === true) ||
+    takeSkip(ctx, ap.id, 'untapStep');
   if (!skipsUntap) queueStepTriggers(ctx, 'untapStep');
   yield* untapStep(ctx, skipsUntap);
 
