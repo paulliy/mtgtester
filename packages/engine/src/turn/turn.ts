@@ -251,8 +251,9 @@ function* untapStep(ctx: GameContext, skipped: boolean): GameGen<void> {
   // Mana Vault's restriction is a static ability: a permanent that has lost its abilities
   // (Song of the Dryads) untaps normally (CR 613.1f).
   const staysTappedItself = (perm: EnginePermanent): boolean =>
-    ctx.defs.get(perm.oracleId)?.doesntUntapDuringUntapStep === true &&
-    computeCharacteristics(ctx, perm).loseAbilities !== true;
+    perm.heldTappedBy !== undefined ||
+    (ctx.defs.get(perm.oracleId)?.doesntUntapDuringUntapStep === true &&
+      computeCharacteristics(ctx, perm).loseAbilities !== true);
   // "Players can't untap more than one land during their untap steps" (Winter Orb): the active
   // player picks which ones untap, before anything does. What is already untapped or stays tapped
   // anyway takes none of the allowance.

@@ -54,7 +54,8 @@ import {
   matchesSelector,
   selectPermanents,
 } from '../effects/continuous';
-import { CREATURE_TYPES } from '../cards/creature-types';
+import { CREATURE_TYPES, SUBTYPES_BY_CARD_TYPE } from '../cards/creature-types';
+import { vanishingUpkeepTrigger } from '../cards/templates';
 import { debug, emit } from '../log/log';
 import { manaCostTextOf, parseManaCost } from '../mana/cost';
 import type { ParsedManaCost } from '../mana/cost';
@@ -617,6 +618,15 @@ export function expireSourceControlEffects(ctx: GameContext, sourceObjectId: Obj
     ...ctx.state.battlefield,
     ...(ctx.state.phasedOut ?? []).map((record) => record.permanent),
   ]) {
+    if (perm.heldTappedBy?.some((hold) => hold.sourceObjectId === sourceObjectId) === true) {
+      const lasting = perm.heldTappedBy.filter((hold) =>
+        ctx.state.battlefield.some(
+          (p) => p.id === hold.sourceObjectId && p.controllerId === hold.controllerId,
+        ),
+      );
+      if (lasting.length === 0) delete perm.heldTappedBy;
+      else perm.heldTappedBy = lasting;
+    }
     if (
       !perm.controlChanges?.some(
         (entry) =>
@@ -1209,6 +1219,43 @@ export function restoreCopyBeneath(ctx: GameContext, perm: EnginePermanent): voi
   delete perm.copyBeneath;
 }
 
+/**
+ * "It's an artifact" and no longer what the copied object was: the new card types, and only the
+ * subtypes that go with one of them (CR 205.1a). A copy that isn't a creature keeps the printed
+ * power and toughness, which matter if something makes it one.
+ */
+function typesReplacedBy(
+  base: CardDefinition,
+  types: readonly string[],
+): Pick<CardDefinition, 'types' | 'subtypes' | 'typeLine'> {
+  const kept = new Set(types.flatMap((type) => SUBTYPES_BY_CARD_TYPE[type] ?? []));
+  const subtypes = base.subtypes.filter((subtype) => kept.has(subtype));
+  const front = [...base.supertypes, ...types].join(' ');
+  return {
+    types: [...types],
+    subtypes,
+    typeLine: subtypes.length === 0 ? front : `${front} — ${subtypes.join(' ')}`,
+  };
+}
+
+/** Vanishing N on a definition without it, as `interpretCard` reads the printed keyword. */
+function withVanishing(base: CardDefinition, count: number): Partial<CardDefinition> {
+  const own = base.entersWithCounters?.['time'];
+  return {
+    vanishing: 1,
+    entersWithCounters: {
+      ...base.entersWithCounters,
+      time:
+        own === undefined
+          ? count
+          : typeof own === 'number'
+            ? own + count
+            : { kind: 'plus', of: own, n: count },
+    },
+    triggers: [...base.triggers, vanishingUpkeepTrigger(count)],
+  };
+}
+
 /** The copied values with the exceptions that rewrite abilities or size folded in (CR 707.9b). */
 function withCopyExceptions(base: CardDefinition, opts: ApplyCopyOptions): CardDefinition {
   // An exception that gives a size leaves out the ability that defines it (CR 707.9d).
@@ -1216,9 +1263,21 @@ function withCopyExceptions(base: CardDefinition, opts: ApplyCopyOptions): CardD
   const copiedStatics = setsSize
     ? base.staticEffects.filter(({ op }) => !(op.layer === 7 && op.sublayer === 'a'))
     : base.staticEffects;
+  const changeling = opts.changelingIfCreature === true && base.types.includes('Creature');
+  const vanishing =
+    opts.vanishingIfNone !== undefined && (base.vanishing ?? 0) === 0 ? opts.vanishingIfNone : 0;
   return {
     ...base,
-    staticEffects: [...copiedStatics, ...(opts.addStaticEffects ?? [])],
+    ...(opts.setTypes === undefined ? {} : typesReplacedBy(base, opts.setTypes)),
+    staticEffects: [
+      ...copiedStatics,
+      ...(opts.addStaticEffects ?? []),
+      ...(changeling
+        ? [{ affects: { kind: 'self' as const }, op: { layer: 4 as const, addAllCreatureTypes: true as const } }]
+        : []),
+    ],
+    ...(changeling ? { keywords: [...new Set([...base.keywords, 'changeling' as const])] } : {}),
+    ...(vanishing === 0 ? {} : withVanishing(base, vanishing)),
     activatedAbilities: [...base.activatedAbilities, ...(opts.addActivatedAbilities ?? [])],
     manaAbilities: [...base.manaAbilities, ...(opts.addManaAbilities ?? [])],
     ...(opts.cantBeBlocked === true ? { cantBeBlocked: true } : {}),
@@ -1811,6 +1870,8 @@ export function* moveObject(
     const alreadyCopied = new Set<string>();
     const nameAsItEntered = perm.name;
     let copiedName = perm.name;
+    let copiedYours = false;
+    const whenYouDo: { ability: Ability; copied: EngineCardObject }[] = [];
     while (!target.faceDown && entryDef.entersAsCopy !== undefined) {
       if (copyConfigs.length > 0 && computeCharacteristics(ctx, perm).loseAbilities === true) break;
       const config = entryDef.entersAsCopy;
@@ -1855,19 +1916,30 @@ export function* moveObject(
       alreadyCopied.add(copyTarget.id);
       copyConfigs.push(config);
       copiedName = copyTarget.name;
+      copiedYours =
+        config.from !== 'graveyards' &&
+        (copyTarget as EnginePermanent).controllerId === controllerId;
+      if (config.whenYouDo !== undefined)
+        whenYouDo.push({ ability: config.whenYouDo, copied: copyTarget });
       if (config.from === 'graveyards') applyCopyOfCard(ctx, perm, copyTarget, config);
       else applyCopy(ctx, perm, copyTarget as EnginePermanent, config);
       entryDef = copiableDefinition(ctx, perm);
     }
     if (mayEnterAsCopy) {
       const { types, loseAbilities } = computeCharacteristics(ctx, perm);
+      const countersApply = (
+        onlyIf: NonNullable<CardDefinition['entersAsCopy']>['countersOnlyIf'],
+      ): boolean =>
+        onlyIf === undefined || (onlyIf === 'creature' ? types.includes('Creature') : copiedYours);
       yield* putEntryCountersAfterCopy(
         ctx,
         perm,
         counterChoice.own ?? {},
         copyConfigs.length === 0 ? null : { def: entryDef, losesAbilities: loseAbilities === true },
-        copyConfigs.flatMap(({ entersWithCounters, addCounterByType: byType }) => [
-          entersWithCounters ?? {},
+        copyConfigs.flatMap(({ entersWithCounters, countersOnlyIf, addCounterByType: byType }) => [
+          entersWithCounters !== undefined && countersApply(countersOnlyIf)
+            ? entersWithCounters
+            : {},
           byType === undefined
             ? {}
             : {
@@ -1926,6 +1998,18 @@ export function* moveObject(
       }
     }
 
+    // "When you do, …" (CR 603.12): it copied something, whatever became of the entry since.
+    for (const { ability, copied } of whenYouDo)
+      ctx.state.pendingTriggers.push({
+        controllerId,
+        sourceCardId: perm.cardId,
+        sourceObjectId: perm.id,
+        sourceOracleId: perm.oracleId,
+        sourceName: perm.name,
+        ability,
+        triggerObjectCardId: copied.cardId,
+        scope: { eventObjectId: copied.id },
+      });
     // It may have gone to a graveyard instead of entering (a copy of Mox Diamond).
     if (ctx.state.battlefield.includes(perm))
       yield* chooseAsItEnters(
@@ -1944,6 +2028,10 @@ export function* moveObject(
       case 'graveyard':
         if ((ctx.defs.get(next.oracleId)?.graveyardStatics?.length ?? 0) > 0)
           (next as EngineCardObject).graveyardTimestamp = ctx.state.nextTimestamp++;
+        (next as EngineCardObject).enteredGraveyard = {
+          turn: ctx.state.turnNumber,
+          fromBattlefield: from === 'battlefield',
+        };
         owner.graveyard.push(next); // last element = top of graveyard
         break;
       case 'command':

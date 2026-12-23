@@ -804,6 +804,16 @@ export interface CopyExceptions {
   nameOverride?: string;
   /** "it has this ability" (Thespian's Stage, Cryptoplasm): the ability that made the copy. */
   hasThisAbility?: true;
+  /**
+   * "it's an artifact" (Machine God's Effigy), "it's a Vehicle artifact … and it loses all other
+   * card types" (Imposter Mech): these replace the copied card types, and the subtypes of a type it
+   * no longer has go with it (CR 205.1a). Supertypes stay.
+   */
+  setTypes?: string[];
+  /** "it has vanishing 3 if that creature doesn't have vanishing" (Flesh Duplicate). */
+  vanishingIfNone?: number;
+  /** "if it's a creature, it … has changeling" (Moritte of the Frost). */
+  changelingIfCreature?: true;
 }
 
 /** Where an effect puts the card it just revealed from the top of a library. */
@@ -3088,6 +3098,11 @@ export type Effect =
   | { op: 'untapTarget'; target: EffectRef }
   /** "It doesn't untap during its controller's next untap step" (`Permanent.skipsNextUntap`). */
   | { op: 'skipNextUntapTarget'; target: EffectRef }
+  /**
+   * "It doesn't untap during its controller's untap step for as long as you control ~" (Wall of
+   * Stolen Identity, Merchant Raiders): `Permanent.heldTappedBy`.
+   */
+  | { op: 'holdTappedWhileYouControlSource'; target: EffectRef }
   | { op: 'tapTarget'; target: EffectRef }
   | ({ op: 'tapEach'; selector: Selector } & MassLimits)
   | { op: 'bounceUpTo6MV' }

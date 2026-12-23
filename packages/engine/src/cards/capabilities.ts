@@ -225,6 +225,9 @@ const shapes = {
     addManaAbilities: { array: { node: 'ManaAbilitySpec' } },
     cantBeBlocked: leaf,
     hasThisAbility: leaf,
+    setTypes: { array: leaf },
+    vanishingIfNone: leaf,
+    changelingIfCreature: leaf,
     changes: {
       array: {
         object: {
@@ -827,6 +830,11 @@ const shapes = {
         toughness: leaf,
         nameOverride: leaf,
         hasThisAbility: leaf,
+        setTypes: { array: leaf },
+        vanishingIfNone: leaf,
+        changelingIfCreature: leaf,
+        countersOnlyIf: leaf,
+        whenYouDo: { node: 'Ability' },
         from: leaf,
         tapped: leaf,
         untilEot: leaf,
@@ -1615,6 +1623,7 @@ const families = {
       blinkOneCreatureYouControl: true,
       untapTarget: true,
       skipNextUntapTarget: true,
+      holdTappedWhileYouControlSource: true,
       tapTarget: true,
       tapEach: true,
       bounceUpTo6MV: true,
@@ -1787,6 +1796,7 @@ const families = {
       isToken: true,
       tapped: true,
       enteredThisTurn: true,
+      putIntoGraveyardThisTurn: true,
       isCommander: true,
       owner: true,
       isMonocolored: true,

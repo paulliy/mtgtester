@@ -13357,6 +13357,24 @@ function* executeAbilityEffects(
         if (perm) perm.skipsNextUntap = true;
         break;
       }
+      case 'holdTappedWhileYouControlSource': {
+        const t = ref(effect.target);
+        const perm = t === null ? undefined : findPermanent(ctx, t);
+        const sourceObjectId = source.id ?? source.lastKnownFacts?.objectId;
+        // The duration never starts once the source is gone or someone else's (CR 611.2b).
+        if (
+          perm === undefined ||
+          !ctx.state.battlefield.some(
+            (p) => p.id === sourceObjectId && p.controllerId === source.controllerId,
+          )
+        )
+          break;
+        (perm.heldTappedBy ??= []).push({
+          sourceObjectId: sourceObjectId as ObjectId,
+          controllerId: source.controllerId,
+        });
+        break;
+      }
       case 'overloadBounceAllNonlandOpponents': {
         const toBounce = ctx.state.battlefield.filter((p) => {
           if (p.controllerId === source.controllerId) return false;

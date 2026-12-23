@@ -121,6 +121,7 @@ import { parseStackTargetSentence } from './stack-targets';
 import { parseDamageSentence } from './damage';
 import { parseDoublePower } from './double-power';
 import { parseDig } from './dig';
+import { triggered } from '../templates';
 import { parseCopyExceptions } from './copy';
 import { parseCharacteristicPredicates } from './characteristics';
 import { triggerProvidesEventPlayer } from '../trigger-contracts';
@@ -2156,6 +2157,26 @@ export function parseExileReturnAtNextEndStepBlock(
         target: 'source',
         returnUnder: 'owner',
         ...(self[1] === undefined ? {} : { tapped: true as const }),
+      },
+    ];
+  // "Return ~ to its owner's hand at the beginning of the next end step." (Sakashima the Impostor):
+  // only this object, while it is still on the battlefield.
+  if (
+    /^return (?:~|this creature) to its owner's hand at the beginning of the next end step\.?$/.test(
+      body.trim(),
+    )
+  )
+    return [
+      {
+        op: 'registerDelayedTrigger',
+        when: 'endStep',
+        target: 'source',
+        sameObject: true,
+        expiry: 'onFire',
+        ability: triggered(undefined, {
+          effects: [{ op: 'returnToHand', target: 'triggerObject' }],
+          description: 'Return it to its owner\'s hand',
+        }),
       },
     ];
   if (m === null) return null;
@@ -5123,7 +5144,13 @@ function parseEffectSentenceUntraced(
   // "exile up to one target nonland permanent" (Canoptek Tomb Sentinel) — a variable-count slot:
   // choosing no target is legal, and the ability still resolves (CR 115.1d, 601.2c).
   {
-    const m = s.match(/^(destroy|exile) (up to \w+|any number of) target (.+)$/);
+    // "up to one other target creature" (Callidus Assassin): other than the permanent whose trigger
+    // this is, unless an earlier target could be what it is other than (Phantom Blade).
+    const other =
+      opts.lastTarget === undefined && card.types.includes('Creature')
+        ? s.match(/^(destroy|exile) (up to \w+) other target (.+)$/)
+        : null;
+    const m = other ?? s.match(/^(destroy|exile) (up to \w+|any number of) target (.+)$/);
     if (m && opts.allocCount !== undefined) {
       const max =
         m[2] === 'any number of' ? Infinity : parseAmount((m[2] as string).slice('up to '.length));
@@ -5135,7 +5162,11 @@ function parseEffectSentenceUntraced(
           parsed.kind,
           { min: 0, max },
           parsed.controller,
-          parsed.filter,
+          other === null
+            ? parsed.filter
+            : parsed.filter === undefined
+              ? OTHER
+              : allOf(OTHER, parsed.filter),
         );
         return [{ op: m[1] === 'destroy' ? 'destroyEachChosen' : 'exileEachChosen', targetSlot }];
       }

@@ -46,6 +46,7 @@ export function selectorReads(selector: Selector): number {
     case 'hasCounter':
     case 'isToken':
     case 'enteredThisTurn':
+    case 'putIntoGraveyardThisTurn':
     case 'isCommander':
     case 'isEnchanted':
     case 'enchantedByAuraYouControl':

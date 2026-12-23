@@ -449,6 +449,13 @@ export function cardZoneCandidate(
     isCommander: card.isCommander,
     ownerId: card.ownerId,
     name: card.name,
+    ...(card.zone === 'graveyard' && card.enteredGraveyard?.turn === ctx.state.turnNumber
+      ? {
+          putIntoGraveyardThisTurn: card.enteredGraveyard.fromBattlefield
+            ? ('fromBattlefield' as const)
+            : ('fromElsewhere' as const),
+        }
+      : {}),
   };
 }
 

@@ -502,6 +502,15 @@ export const ENCHANTMENT_TYPES: readonly string[] = [
   'Shrine',
 ];
 
+/** The subtypes that go with each permanent card type (CR 205.3). */
+export const SUBTYPES_BY_CARD_TYPE: Readonly<Record<string, readonly string[]>> = {
+  Artifact: ARTIFACT_TYPES,
+  Creature: CREATURE_TYPES,
+  Enchantment: ENCHANTMENT_TYPES,
+  Land: LAND_TYPES,
+  Planeswalker: PLANESWALKER_TYPES,
+};
+
 /** Lowercased index over every non-creature subtype vocabulary above. */
 export const NONCREATURE_SUBTYPE_BY_LOWER = new Map<string, string>(
   [

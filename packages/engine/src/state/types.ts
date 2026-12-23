@@ -403,6 +403,12 @@ export interface EnginePermanent extends PermanentState, EngineObject, CastRecor
    * the next untap step of whoever controls it then skips untapping it, and clears this.
    */
   skipsNextUntap?: true;
+  /**
+   * "It doesn't untap during its controller's untap step for as long as you control ~": the sources
+   * holding it. An entry is dropped for good once its source leaves or changes controller
+   * (CR 611.2b, `expireSourceControlEffects`).
+   */
+  heldTappedBy?: { sourceObjectId: ObjectId; controllerId: PlayerId }[];
   /** Printed/static restriction: this creature cannot block. */
   cantBlock?: boolean;
   /** Printed/static evasion: this creature cannot be blocked. */
@@ -542,6 +548,8 @@ export interface EngineCardObject extends EngineObject, CastRecord {
   treasureManaSpentToCast?: number;
   /** When this card arrived in the graveyard, for a static ability that works there (Anger). */
   graveyardTimestamp?: number;
+  /** The turn this card was put into the graveyard it is in, and whether from the battlefield. */
+  enteredGraveyard?: { turn: number; fromBattlefield: boolean };
   /** Counters last held while this card was a permanent, for death-triggered effects. */
   rememberedCounters?: Record<string, number>;
   /**

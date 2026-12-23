@@ -158,6 +158,8 @@ import {
   triggered,
   whenEnters,
   whenPermanent,
+  crewAbility,
+  vanishingUpkeepTrigger,
 } from './templates';
 import { TREASURE, WARRIOR_1_1_RED } from './tokens';
 // Use the explicit module path so the registry imported by authored override modules and the
@@ -6287,16 +6289,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       ) {
         entersWithCounters['time'] = (previous ?? 0) + n;
         vanishing += 1;
-        triggers.push(
-          triggered(
-            { when: 'upkeep', player: 'you' },
-            {
-              condition: { kind: 'sourceHasCounters', counter: 'time', cmp: '>=', n: 1 },
-              effects: [{ op: 'vanishingRemoveTimeCounter' }],
-              description: `Vanishing ${n} — remove a time counter`,
-            },
-          ),
-        );
+        triggers.push(vanishingUpkeepTrigger(n));
         continue;
       }
     }
@@ -6494,6 +6487,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     if (entersAsCopy === undefined) {
       const copy = parseEntersAsCopy(lower, card, {
         activated: (text) => parseActivatedLine(text, card),
+        mana: (text) => parseManaAbilityLines(text.toLowerCase(), card),
       });
       if (copy !== null) {
         entersAsCopy = copy;
@@ -6995,17 +6989,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       const m = lower.match(/^crew (\d+)(?:\s*\(.*\))?\.?$/i);
       if (m) {
         const minPower = Number(m[1]);
-        activatedAbilities.push({
-          costs: [{ kind: 'tapCreaturesTotalPower', minPower }],
-          timing: 'any',
-          zone: 'battlefield',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [{ op: 'crewVehicle', minPower }],
-            description: line,
-          },
-        });
+        activatedAbilities.push(crewAbility(minPower, line));
         continue;
       }
     }

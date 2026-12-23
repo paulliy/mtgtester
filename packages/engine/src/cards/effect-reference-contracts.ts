@@ -507,6 +507,7 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   blinkOneCreatureYouControl: {},
   untapTarget: { target: permanent },
   skipNextUntapTarget: { target: permanent },
+  holdTappedWhileYouControlSource: { target: permanent },
   tapTarget: { target: permanent },
   tapEach: massLimits,
   bounceUpTo6MV: {},

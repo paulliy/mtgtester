@@ -359,6 +359,28 @@ export function triggered(
   return buildAbility('triggered', body, trigger);
 }
 
+/** Crew N (CR 702.122a). */
+export function crewAbility(minPower: number, description = `Crew ${minPower}`): ActivatedAbility {
+  return activated({
+    costs: [{ kind: 'tapCreaturesTotalPower', minPower }],
+    zone: 'battlefield',
+    effects: [{ op: 'crewVehicle', minPower }],
+    description,
+  });
+}
+
+/** Vanishing's "at the beginning of your upkeep, remove a time counter from it" (CR 702.63a). */
+export function vanishingUpkeepTrigger(count: number): Ability {
+  return triggered(
+    { when: 'upkeep', player: 'you' },
+    {
+      condition: { kind: 'sourceHasCounters', counter: 'time', cmp: '>=', n: 1 },
+      effects: [{ op: 'vanishingRemoveTimeCounter' }],
+      description: `Vanishing ${count} — remove a time counter`,
+    },
+  );
+}
+
 /**
  * An activated ability — the whole `ActivatedAbility` wrapper, not just its inner `Ability`.
  *
