@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "card": "Haunted Fengraf",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Trinket",
+      "typeLine": "Artifact",
+      "manaCost": "{2}",
+      "oracleText": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "haunted-fengraf-returns-a-creature",
+      "title": "Haunted Fengraf: a creature card at random",
+      "clauses": [2],
+      "instructions": ["Activate Haunted Fengraf for {3}."],
+      "expectedOutcome": "Scenario Bear, the only creature card in the graveyard, is in hand. Scenario Trinket stays.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Haunted Fengraf", "Swamp", "Swamp", "Swamp"],
+          "graveyard": ["Scenario Bear", "Scenario Trinket"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Haunted Fengraf.*at random/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Bear"],
+            "lacks": ["Scenario Trinket"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Haunted Fengraf", "Scenario Trinket"],
+            "lacks": ["Scenario Bear"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "haunted-fengraf-makes-mana",
+      "title": "Haunted Fengraf: colorless mana",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Trinket with Haunted Fengraf and Swamp."],
+      "expectedOutcome": "Scenario Trinket is on the battlefield and Haunted Fengraf is tapped.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Haunted Fengraf", "Swamp"],
+          "hand": ["Scenario Trinket"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Trinket/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Trinket"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Haunted Fengraf",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}

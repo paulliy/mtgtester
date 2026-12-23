@@ -61,6 +61,13 @@ export type DamageModifier =
       apply(amount: number): number;
     }
   | {
+      /** "Is dealt to enchanted creature instead" (Pariah): a new recipient (CR 614.9). */
+      kind: 'redirection';
+      id: string;
+      label: string;
+      to: EnginePermanent;
+    }
+  | {
       kind: 'prevention';
       id: string;
       label: string;
@@ -85,6 +92,8 @@ export interface DamageResult {
   /** The damage that will actually be dealt after every modifier; 0 when fully prevented. */
   amount: number;
   prevented: { modifierId: string; amount: number }[];
+  /** The permanent the damage is dealt to instead of the player it would have been dealt to. */
+  redirectedTo?: EnginePermanent;
 }
 
 /** The player who decides replacement order for damage to this recipient (CR 616.1). */
@@ -271,6 +280,23 @@ export function collectDamageModifiers(ctx: GameContext, event: DamageEvent): Da
       label: `${nameOf(entry.sourceCardId)}: prevent all combat damage to it`,
       reason: 'preventCombatDamageToSelf',
       outcomeBearing: false,
+    });
+  }
+
+  // "All damage that would be dealt to you is dealt to enchanted creature instead" (Pariah). With
+  // no creature to deal it to, the static does nothing.
+  for (const entry of statics) {
+    const rule = entry.static;
+    if (rule.kind !== 'redirectDamageToYou') continue;
+    if (recipient.kind !== 'player' || recipient.player.id !== entry.controllerId) continue;
+    const view = ruleStaticView(ctx, entry);
+    const to = ctx.state.battlefield.find((perm) => matchesSelector(ctx, perm, rule.to, view));
+    if (to === undefined) continue;
+    modifiers.push({
+      kind: 'redirection',
+      id: idFor(entry.sourceCardId, rule.kind),
+      label: `${nameOf(entry.sourceCardId)}: deal the damage to ${to.name} instead`,
+      to,
     });
   }
 
@@ -629,7 +655,11 @@ function signature(amount: number, order: readonly DamageModifier[]): string {
   for (const modifier of order) {
     if (amount <= 0) break;
     if (modifier.kind === 'replacement') amount = modifier.apply(amount);
-    else {
+    else if (modifier.kind === 'redirection') {
+      // What applies after it is read for the new recipient, so the order ends here.
+      preventions.push([modifier.id, amount]);
+      return JSON.stringify([amount, preventions]);
+    } else {
       const prevented = preventedBy(modifier, amount);
       if (modifier.outcomeBearing) preventions.push([modifier.id, prevented]);
       amount -= prevented;
@@ -664,6 +694,7 @@ export function* runDamageModifiers(
   runFollowUp: (followUp: PendingFollowUp, amount: number) => GameGen<void>,
 ): GameGen<DamageResult> {
   let amount = event.amount;
+  let redirectedTo: EnginePermanent | undefined;
   const applied = new Set<string>();
   const prevented: DamageResult['prevented'] = [];
   while (amount > 0) {
@@ -689,6 +720,18 @@ export function* runDamageModifiers(
     applied.add(next.id);
     if (next.kind === 'replacement') {
       amount = next.apply(amount);
+      continue;
+    }
+    if (next.kind === 'redirection') {
+      redirectedTo = next.to;
+      emit(ctx, 'damageRedirected', {
+        source: event.source.name,
+        from: recipientName(event),
+        target: next.to.name,
+        targetCardId: next.to.cardId,
+        amount,
+      });
+      event = { ...event, recipient: { kind: 'permanent', permanent: next.to } };
       continue;
     }
     const preventedAmount = preventedBy(next, amount);
@@ -725,5 +768,5 @@ export function* runDamageModifiers(
       );
     amount -= preventedAmount;
   }
-  return { amount, prevented };
+  return { amount, prevented, ...(redirectedTo === undefined ? {} : { redirectedTo }) };
 }

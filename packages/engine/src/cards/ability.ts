@@ -169,6 +169,15 @@ export interface AlternativeCast {
    * sacrificed by its own "when this enters, if its evoke cost was paid" trigger.
    */
   evoked?: true;
+  /**
+   * The keyword this alternative comes from, where the keyword does more than set a price.
+   * `warp` (CR 702.185a): the permanent is exiled at the next end step, and its owner may cast it
+   * from exile on a later turn. `mayhem` (CR 702.187b): only a card its owner discarded this turn.
+   * `sneak` (CR 702.190b): a permanent spell enters tapped and attacking what the returned creature
+   * attacked. `freerunning` (CR 702.173a) and `web-slinging` (CR 702.188a) are wholly their
+   * condition and their cost, and are named so the player sees which way to cast it is offered.
+   */
+  mechanic?: 'warp' | 'mayhem' | 'freerunning' | 'web-slinging' | 'sneak';
 }
 
 export interface MdfcLandFace {
@@ -607,6 +616,11 @@ export interface TargetSpec {
    * triggered ability, or legendary spell", Tale's End).
    */
   orSpell?: Selector;
+  /**
+   * An ability's source must match: "target activated or triggered ability you control from an
+   * enchantment source" (Weaver of Harmony). Read from its last known information once it left.
+   */
+  stackSource?: Selector;
   /**
    * "Target spell that targets a creature" (Confound) / "… that targets you or a permanent you
    * control" (Hindering Light): read as it is chosen and again on resolution (CR 608.2b).
@@ -1506,6 +1520,13 @@ export type Effect =
         >;
         wasKicked?: boolean;
         kicked?: boolean;
+        /** The alternative cost it was cast for, which a copy keeps (`keptCastChoices`). */
+        evoked?: true;
+        warped?: true;
+        escaped?: true;
+        dashed?: true;
+        alternativeCastKind?: 'bestow';
+        sneakAttack?: { defenderId: PlayerId; planeswalkerId: ObjectId | null };
         targetNames?: Record<string, string>;
       };
     }
@@ -1526,7 +1547,8 @@ export type Effect =
   | { op: 'schemingSymmetry'; targetSlot: number }
   | { op: 'kambal' }
   | { op: 'destroyAndCreateTokensEqualToManaValue'; target: EffectRef; spec: TokenSpec }
-  | { op: 'exile'; target: EffectRef } // target creature
+  /** `warp`: exiled by its warp ability, so its owner may cast it on a later turn (CR 702.185a). */
+  | { op: 'exile'; target: EffectRef; warp?: true }
   | { op: 'exileCard'; target: EffectRef }
   /**
    * "Exile target creature and put N time counters on it. If it doesn't have suspend, it gains
@@ -1865,7 +1887,30 @@ export type Effect =
    * "Look at target player's hand" (CR 402.3): only the controller learns the cards, as they are
    * now. Nothing is revealed, so no other player learns anything (CR 701.20a).
    */
-  | { op: 'lookAtHand'; target: EffectRef }
+  /** `atRandom`: "look at a card at random in target player's hand" (Urza's Bauble). */
+  | { op: 'lookAtHand'; target: EffectRef; atRandom?: true }
+  /**
+   * "Look at the top card of target player's library" (Mishra's Bauble): the controller keeps
+   * knowing it while it stays on top and nothing shuffles that library.
+   */
+  | { op: 'lookAtTopCardOf'; target: EffectRef }
+  /**
+   * "Return a creature card at random from your graveyard to your hand" (Haunted Fengraf): `count`
+   * different matching cards, or as many as there are, picked by the game's seeded PRNG.
+   */
+  | {
+      op: 'returnRandomFromGraveyard';
+      filter: Selector;
+      count: number;
+      to: 'hand' | 'battlefield';
+    }
+  /** "The next spell you cast this turn has convoke" (Wand of the Worldsoul). */
+  | { op: 'nextSpellHasPaymentAid'; aid: 'convoke' | 'improvise' }
+  /**
+   * "…, attach it to a creature you control" about a card `searchLibrary` just bound (Stonehewer
+   * Giant): the controller chooses among the matching permanents it can be attached to.
+   */
+  | { op: 'attachFoundTo'; bind: string; selector: Selector }
   /** Players choose hidden cards in APNAP order before any chosen cards are discarded. */
   | {
       op: 'discardEachPlayer';
@@ -2563,6 +2608,8 @@ export type Effect =
   | { op: 'selfToLibraryTop' }
   | { op: 'putCountersEachChosen'; targetSlot: number; counter: string; count: Value | number }
   | { op: 'grantKeywordEachChosenUntilEot'; targetSlot: number; keyword: KeywordAbility }
+  /** "Each of those creatures gains persist until end of turn" (Cauldron of Souls). */
+  | { op: 'grantAbilityEachChosenUntilEot'; targetSlot: number; ability: Ability }
   /** "Up to two target creatures each get +2/+2 until end of turn" (Quickbeam). */
   | {
       op: 'pumpEachChosenUntilEot';

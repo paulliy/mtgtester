@@ -697,9 +697,13 @@ function solveWithCostly(
     ...sources.filter((s) => s.manaCost !== undefined),
     ...sources.filter((s) => s.manaCost === undefined),
   ];
-  return costlyFirst.every((source, index) => source === sources[index])
+  const reordered = costlyFirst.every((source, index) => source === sources[index])
     ? null
     : solveFrom(cost, entries, costlyFirst, covers, executionCost);
+  // Last, sources that only change what color is needed: "{1}, {T}: Add one mana of any color"
+  // makes no more mana than it spends, so the passes above decline it, yet a Forest and that land
+  // do pay {W}. Asked only when nothing else pays, so no other payment's tap choices change.
+  return reordered ?? solveFrom(cost, entries, costlyFirst, covers, executionCost, true);
 }
 
 /**
@@ -904,6 +908,8 @@ function solveFrom(
   allSources: readonly ManaSource[],
   covers: LifeCheck,
   executionCost: ParsedManaCost = cost,
+  /** Also use a source that spends as much mana as it makes, to turn generic mana into a color. */
+  fixingColors = false,
 ): PaymentPlan | null {
   const usableSources = withoutEquivalentAlternatives(allSources, executionCost);
   // Work on a mutable remaining-cost copy. Strategy: satisfy colored + {C} pips first
@@ -1236,7 +1242,9 @@ function solveFrom(
       forced?: Color | 'C',
     ): boolean => {
       if (unitIdx >= src.units.length) {
-        if (totalPips(needNow) >= totalPips(need2)) return false;
+        const gained = totalPips(need2) - totalPips(needNow);
+        if (gained < 0) return false;
+        if (gained === 0 && !(fixingColors && needNow.generic > need2.generic)) return false;
         return solve(srcIdx + 1, needNow);
       }
       const unit = src.units[unitIdx] as ManaUnit;
@@ -1318,7 +1326,8 @@ function solveFrom(
     // the payment as a whole must cover `cost` PLUS every activation cost it pays along the
     // way. `assignUnits`'s terminal test still compares against the un-augmented `need2`, so
     // a source that does not net-reduce the need is pruned — a Cabal Coffers with one Swamp
-    // costs {2} to make {B} and is correctly declined.
+    // costs {2} to make {B} and is correctly declined. Under `fixingColors`, one that breaks
+    // even stays if it leaves more of the need generic.
     if (assignUnits(0, src.manaCost === undefined ? need2 : addCosts(need2, src.manaCost))) {
       return true;
     }

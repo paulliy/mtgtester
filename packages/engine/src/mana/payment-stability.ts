@@ -483,6 +483,8 @@ const RULES_IRRELEVANT_TO_PRODUCTION: ReadonlySet<string> = new Set([
   'cantBlockAlone',
   'cantBlockCreatures',
   'cantBlockMatching',
+  'canBlockOnly',
+  'redirectDamageToYou',
   'cantAttackMatching',
   'doesntUntapMatching',
   'untapLimit',

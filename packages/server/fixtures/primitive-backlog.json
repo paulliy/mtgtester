@@ -9,6 +9,7 @@
   ],
   "multiFeatureCards": 4,
   "clearedFeatures": [
+    "Ability and spell copying with source filters",
     "Blocker restriction by creature selector",
     "Global alternative cost for spells",
     "Incubate",
@@ -137,94 +138,6 @@
     },
     {
       "rank": 4,
-      "feature": "Dynamic mana-value comparand in selectors",
-      "description": "Let manaValueAtMost/AtLeast/equals take a Value (announced X, count of Shrines, graveyard permanent count, dead target's mana value) instead of a fixed number.",
-      "cards": 5,
-      "weightedCards": 5,
-      "weightedDecks": 127378,
-      "slotShare": 0.00015151,
-      "xmageKnown": 4,
-      "members": [
-        {
-          "name": "Blue Sun's Twilight",
-          "rank": 4254,
-          "decks": 37975,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The target filter manaValueAtMost takes a fixed number, so 'mana value X or less' cannot use the announced X."
-        },
-        {
-          "name": "Go-Shintai of Hidden Cruelty",
-          "rank": 5467,
-          "decks": 28667,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "Target selection needs toughness at most a dynamic count of Shrines, but the selector only has toughnessAtLeast with a fixed n, so 'toughness X or less' cannot be said."
-        },
-        {
-          "name": "Squirming Emergence",
-          "rank": 5548,
-          "decks": 28141,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The target's mana value bound is the dynamic count of permanent cards in your graveyard, but manaValueAtMost takes only a fixed number and no graveyard return effect accepts a dynamic bound."
-        },
-        {
-          "name": "Gorilla Shaman",
-          "rank": 8062,
-          "decks": 17129,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The selector can only compare mana value to a fixed number (manaValueAtMost/AtLeast), so 'mana value X' against the announced X cannot be said exactly."
-        },
-        {
-          "name": "Rushed Rebirth",
-          "rank": 8620,
-          "decks": 15466,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The search filter 'creature card with lesser mana value' compares against the dead target's mana value, and manaValueAtMost takes only a fixed number, not a value taken from another object."
-        }
-      ]
-    },
-    {
-      "rank": 5,
-      "feature": "Alternative-cost keyword mechanics",
-      "description": "Model evoke (sacrifice on entry), ninjutsu-style return, mayhem, buyback, encore and paradigm as alternative casts with their rider ops.",
-      "cards": 3,
-      "weightedCards": 3,
-      "weightedDecks": 118003,
-      "slotShare": 0.00014036,
-      "xmageKnown": 3,
-      "members": [
-        {
-          "name": "Germination Practicum",
-          "rank": 2947,
-          "decks": 56369,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-01",
-          "reason": "Paradigm needs the resolved spell exiled and then copied from exile for free at each first main phase; the only paradigm op (capstoneParadigm) is hardwired to the Improvisation Capstone's mana-value exile step, so it cannot express this card's behavior exactly."
-        },
-        {
-          "name": "Decorum Dissertation",
-          "rank": 3116,
-          "decks": 53136,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "Paradigm is modeled only by capstoneParadigm, which requires a minimum mana value exile rule this card does not have."
-        },
-        {
-          "name": "Swarm, Being of Bees",
-          "rank": 12190,
-          "decks": 8498,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "Mayhem (casting from the graveyard for {B} only if discarded this turn) has no alternative-cast condition in the schema; discarded-this-turn exists only for opponents."
-        }
-      ]
-    },
-    {
-      "rank": 6,
       "feature": "Temporary or permanent characteristic-setting effects",
       "description": "Add set-base-P/T, add/lose types and abilities, set color, and become-copy effects with durations (EOT, until next turn, permanent) and X-valued P/T.",
       "cards": 4,
@@ -268,6 +181,78 @@
       ]
     },
     {
+      "rank": 5,
+      "feature": "Dynamic mana-value comparand in selectors",
+      "description": "Let manaValueAtMost/AtLeast/equals take a Value (announced X, count of Shrines, graveyard permanent count, dead target's mana value) instead of a fixed number.",
+      "cards": 4,
+      "weightedCards": 4,
+      "weightedDecks": 110249,
+      "slotShare": 0.00013113,
+      "xmageKnown": 3,
+      "members": [
+        {
+          "name": "Blue Sun's Twilight",
+          "rank": 4254,
+          "decks": 37975,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The target filter manaValueAtMost takes a fixed number, so 'mana value X or less' cannot use the announced X."
+        },
+        {
+          "name": "Go-Shintai of Hidden Cruelty",
+          "rank": 5467,
+          "decks": 28667,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "Target selection needs toughness at most a dynamic count of Shrines, but the selector only has toughnessAtLeast with a fixed n, so 'toughness X or less' cannot be said."
+        },
+        {
+          "name": "Squirming Emergence",
+          "rank": 5548,
+          "decks": 28141,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The target's mana value bound is the dynamic count of permanent cards in your graveyard, but manaValueAtMost takes only a fixed number and no graveyard return effect accepts a dynamic bound."
+        },
+        {
+          "name": "Rushed Rebirth",
+          "rank": 8620,
+          "decks": 15466,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The search filter 'creature card with lesser mana value' compares against the dead target's mana value, and manaValueAtMost takes only a fixed number, not a value taken from another object."
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "feature": "Alternative-cost keyword mechanics",
+      "description": "Model evoke (sacrifice on entry), ninjutsu-style return, mayhem, buyback, encore and paradigm as alternative casts with their rider ops.",
+      "cards": 2,
+      "weightedCards": 2,
+      "weightedDecks": 109505,
+      "slotShare": 0.00013025,
+      "xmageKnown": 2,
+      "members": [
+        {
+          "name": "Germination Practicum",
+          "rank": 2947,
+          "decks": 56369,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-01",
+          "reason": "Paradigm needs the resolved spell exiled and then copied from exile for free at each first main phase; the only paradigm op (capstoneParadigm) is hardwired to the Improvisation Capstone's mana-value exile step, so it cannot express this card's behavior exactly."
+        },
+        {
+          "name": "Decorum Dissertation",
+          "rank": 3116,
+          "decks": 53136,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "Paradigm is modeled only by capstoneParadigm, which requires a minimum mana value exile rule this card does not have."
+        }
+      ]
+    },
+    {
       "rank": 7,
       "feature": "Division/halving Value",
       "description": "Add Value division with round-down (half the Zombies, half the non-God creatures).",
@@ -297,34 +282,6 @@
     },
     {
       "rank": 8,
-      "feature": "Ability and spell copying with source filters",
-      "description": "Allow copying activated and triggered abilities filtered by source (enchantment, other legendary non-commander) and a copied permanent spell rider.",
-      "cards": 2,
-      "weightedCards": 2,
-      "weightedDecks": 100536,
-      "slotShare": 0.00011958,
-      "xmageKnown": 2,
-      "members": [
-        {
-          "name": "Weaver of Harmony",
-          "rank": 2130,
-          "decks": 77931,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema cannot restrict a stack-object target to activated or triggered abilities whose source is an enchantment."
-        },
-        {
-          "name": "The Peregrine Dynamo",
-          "rank": 6635,
-          "decks": 22605,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "copyTargetAbility is documented only for triggered abilities, and no stack-object target filter is documented for requiring another legendary, non-commander source."
-        }
-      ]
-    },
-    {
-      "rank": 9,
       "feature": "Devour",
       "description": "Add devour N: choose creatures to sacrifice on entry and count them for counters.",
       "cards": 2,
@@ -352,7 +309,7 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 9,
       "feature": "Per-player scope and chooser on effects",
       "description": "Add player-scope/chooser fields so each player (or the event player/chosen opponent) performs hand-shuffle, sacrifice choice, return-to-hand, draw, mana and graveyard returns.",
       "cards": 4,
@@ -396,7 +353,7 @@
       ]
     },
     {
-      "rank": 11,
+      "rank": 10,
       "feature": "Voting generalization",
       "description": "Add per-vote effects for council's dilemma and a players-finish-voting trigger.",
       "cards": 2,
@@ -424,7 +381,7 @@
       ]
     },
     {
-      "rank": 12,
+      "rank": 11,
       "feature": "Grant landwalk, horsemanship and afflict keywords",
       "description": "Add landwalk (forestwalk, mountainwalk), horsemanship and afflict to IMPLEMENTED_KEYWORDS so addKeyword/static grants work.",
       "cards": 2,
@@ -452,7 +409,7 @@
       ]
     },
     {
-      "rank": 13,
+      "rank": 12,
       "feature": "Exile-and-return with delayed riders",
       "description": "Add exile with a delayed return including optional immediate return, attached Auras and returning all cards exiled by the source.",
       "cards": 3,
@@ -488,7 +445,7 @@
       ]
     },
     {
-      "rank": 14,
+      "rank": 13,
       "feature": "Conditions on the triggering object or event player",
       "description": "Add conditions on the trigger object/event player: power equals toughness, 'other than the entering permanent', event player's own turn, defending player poisoned, cast from hand.",
       "cards": 2,
@@ -517,7 +474,7 @@
       ]
     },
     {
-      "rank": 15,
+      "rank": 14,
       "feature": "Turn-history conditions",
       "description": "Add conditions for this-turn history: attacked, descended, any player (incl. you) lost N life, nonland permanent left battlefield / spell warped, Pirates dealt combat damage, creatures died under your control.",
       "cards": 4,
@@ -561,7 +518,7 @@
       ]
     },
     {
-      "rank": 16,
+      "rank": 15,
       "feature": "Random selection of permanent, player or card",
       "description": "Add random-choice ops: random one of chosen permanents, random player per permanent with control change, random card from hand to reveal/cast.",
       "cards": 4,
@@ -605,7 +562,7 @@
       ]
     },
     {
-      "rank": 17,
+      "rank": 16,
       "feature": "Reveal/exile/mill-until loops with leftovers handling",
       "description": "Add a repeat-until-predicate reveal/exile/mill op (until creature/land/instant card or N cards) with rest to bottom/graveyard and optional cast or hand.",
       "cards": 4,
@@ -650,7 +607,7 @@
       ]
     },
     {
-      "rank": 18,
+      "rank": 17,
       "feature": "Mana spend restrictions by spell/cost predicate",
       "description": "Extend ManaRestriction with predicates: costs containing X, colored spells without X, nonartifact spells only (abilities/artifact spells allowed).",
       "cards": 4,
@@ -695,7 +652,7 @@
       ]
     },
     {
-      "rank": 19,
+      "rank": 18,
       "feature": "Announced X where a fixed number is required",
       "description": "Allow announced X (or a Value) for look-at-top counts, target counts and repeat counts (populate X times).",
       "cards": 2,
@@ -723,7 +680,7 @@
       ]
     },
     {
-      "rank": 20,
+      "rank": 19,
       "feature": "Damage prevention variants",
       "description": "Add permanent prevent combat damage dealt by self and colored-source damage shields.",
       "cards": 1,
@@ -743,7 +700,7 @@
       ]
     },
     {
-      "rank": 21,
+      "rank": 20,
       "feature": "Shares-a-creature-type selector",
       "description": "Add a selector for cards sharing a creature type with the source or dying creature.",
       "cards": 2,
@@ -771,7 +728,7 @@
       ]
     },
     {
-      "rank": 22,
+      "rank": 21,
       "feature": "Enter-with-counters rider on blink, reanimation and copy",
       "description": "Let blink/graveyardToBattlefield/copy-as-enters ops place (variable) +1/+1 counters on the returned object.",
       "cards": 2,
@@ -799,7 +756,7 @@
       ]
     },
     {
-      "rank": 23,
+      "rank": 22,
       "feature": "Variable-count target slots and chosen-count value",
       "description": "Support 'any number of target' slots, distributing counters among them, and a Value counting the cards/targets chosen.",
       "cards": 3,
@@ -835,7 +792,7 @@
       ]
     },
     {
-      "rank": 24,
+      "rank": 23,
       "feature": "Counterspell riders",
       "description": "Add counter variants: counter then put on battlefield under your control, counter unless pay X with tap-lands penalty, lose life per creature for countered object's controller.",
       "cards": 3,
@@ -871,7 +828,7 @@
       ]
     },
     {
-      "rank": 25,
+      "rank": 24,
       "feature": "Grant retrace and umbra armor",
       "description": "Add static grants of retrace (cast from graveyard by discarding a land) and umbra armor to cards/Auras.",
       "cards": 2,
@@ -899,7 +856,7 @@
       ]
     },
     {
-      "rank": 26,
+      "rank": 25,
       "feature": "Conditional spell cost modification",
       "description": "Extend costReduction/tax with conditions: spell cast from graveyard, target is tapped, spells targeting this creature, spells the drawing player casts.",
       "cards": 3,
@@ -936,7 +893,7 @@
       ]
     },
     {
-      "rank": 27,
+      "rank": 26,
       "feature": "Cross-player hand and graveyard comparison values",
       "description": "Add Values for hand-size difference vs a chosen opponent, opponents with more cards in hand, and a single opponent's graveyard count.",
       "cards": 1,
@@ -956,7 +913,7 @@
       ]
     },
     {
-      "rank": 28,
+      "rank": 27,
       "feature": "Protection from creature types and players",
       "description": "Let protection name a creature type (Dogs) or a player set (each of your opponents), not only a color, multicolored or creatures.",
       "cards": 1,
@@ -976,7 +933,7 @@
       ]
     },
     {
-      "rank": 29,
+      "rank": 28,
       "feature": "Hand-size rule changes",
       "description": "Add maximum-hand-size reduction and time-limited no-maximum-hand-size.",
       "cards": 1,
@@ -996,7 +953,7 @@
       ]
     },
     {
-      "rank": 30,
+      "rank": 29,
       "feature": "Trigger events and filters that do not exist yet",
       "description": "Add trigger events/filters for combat damage to a planeswalker or creature, playing a land, a permanent entering tapped, cycling a card, and a land-entering filter on trigger doubling.",
       "cards": 2,
@@ -1024,7 +981,7 @@
       ]
     },
     {
-      "rank": 31,
+      "rank": 30,
       "feature": "Face-down pile split with opponent choice",
       "description": "Add two-pile split where an opponent chooses which pile goes to hand.",
       "cards": 2,
@@ -1052,7 +1009,7 @@
       ]
     },
     {
-      "rank": 32,
+      "rank": 31,
       "feature": "Token creation replacement generalization",
       "description": "Generalize tokenCreationReplacement to any token type (Food, Treasure, Clue), add-extra-token and choose-between-token-specs variants.",
       "cards": 1,
@@ -1072,7 +1029,7 @@
       ]
     },
     {
-      "rank": 33,
+      "rank": 32,
       "feature": "Damage-would-kill replacement: exile instead",
       "description": "Add a this-turn replacement exiling creatures damaged by the effect that would die.",
       "cards": 2,
@@ -1100,7 +1057,7 @@
       ]
     },
     {
-      "rank": 34,
+      "rank": 33,
       "feature": "Modern keyword actions (venture, ring tempts, suspect, crime)",
       "description": "Add venture, the Ring tempts you, suspect state and commit-a-crime trigger.",
       "cards": 3,
@@ -1136,7 +1093,7 @@
       ]
     },
     {
-      "rank": 35,
+      "rank": 34,
       "feature": "Count of objects affected by the previous effect",
       "description": "Add a Value for 'for each creature destroyed/sacrificed this way' counting results of the preceding effect.",
       "cards": 1,
@@ -1156,7 +1113,7 @@
       ]
     },
     {
-      "rank": 36,
+      "rank": 35,
       "feature": "Mana production variants",
       "description": "Add single-shared-color X mana and optional addMana.",
       "cards": 1,
@@ -1176,7 +1133,7 @@
       ]
     },
     {
-      "rank": 37,
+      "rank": 36,
       "feature": "Put onto battlefield tapped and attacking or attached",
       "description": "Add ops to put a card onto the battlefield tapped and attacking, or attached to a chosen creature.",
       "cards": 1,
@@ -1196,7 +1153,7 @@
       ]
     },
     {
-      "rank": 38,
+      "rank": 37,
       "feature": "Static permission to cast spells with flash",
       "description": "Add static rule letting players cast (matching) spells as though they had flash, optionally only during a given step.",
       "cards": 1,
@@ -1216,7 +1173,7 @@
       ]
     },
     {
-      "rank": 39,
+      "rank": 38,
       "feature": "Select-by-target-player scope",
       "description": "Let selectors/ops scope to a targeted player's permanents (tap all, destroy all, return each commander).",
       "cards": 1,
@@ -1236,7 +1193,7 @@
       ]
     },
     {
-      "rank": 40,
+      "rank": 39,
       "feature": "Counters read from events and other permanents",
       "description": "Add Values for number/kind of counters placed in the triggering event and counters on another permanent (token P/T).",
       "cards": 2,
@@ -1264,7 +1221,7 @@
       ]
     },
     {
-      "rank": 41,
+      "rank": 40,
       "feature": "Count of distinct names/powers",
       "description": "Add Values counting differently named lands and different powers among creatures.",
       "cards": 1,
@@ -1284,7 +1241,7 @@
       ]
     },
     {
-      "rank": 42,
+      "rank": 41,
       "feature": "Unless-you-do non-mana payments",
       "description": "Support 'unless you return a land / tap two creatures' as a choice with sacrifice-or-draw fallback.",
       "cards": 1,
@@ -1653,6 +1610,10 @@
       "by": "modeled"
     },
     {
+      "name": "Gorilla Shaman",
+      "by": "modeled"
+    },
+    {
       "name": "Graf Harvest",
       "by": "modeled"
     },
@@ -1837,6 +1798,10 @@
       "by": "modeled"
     },
     {
+      "name": "Swarm, Being of Bees",
+      "by": "modeled"
+    },
+    {
       "name": "Sword Coast Sailor",
       "by": "modeled"
     },
@@ -1862,6 +1827,10 @@
     },
     {
       "name": "The Eternity Elevator",
+      "by": "modeled"
+    },
+    {
+      "name": "The Peregrine Dynamo",
       "by": "modeled"
     },
     {
@@ -1902,6 +1871,10 @@
     },
     {
       "name": "Wall of Shards",
+      "by": "modeled"
+    },
+    {
+      "name": "Weaver of Harmony",
       "by": "modeled"
     },
     {

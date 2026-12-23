@@ -8,7 +8,13 @@ import { playerProtectedFromEverything } from './phasing';
 import { roomDefinition, selectedPermanentDefinition } from '../cards/spell-faces';
 import type { RoomDoor } from '../cards/spell-faces';
 import { assertTriggerEventFamily } from '../cards/trigger-contracts';
-import { attackedPlaneswalker, spellDefinitionOf, canBeSacrificed, isModified } from './queries';
+import {
+  attackedPlaneswalker,
+  keptCastChoices,
+  spellDefinitionOf,
+  canBeSacrificed,
+  isModified,
+} from './queries';
 /**
  * Object identity and zone movement (CR 400.7, brief §5.2). A card changing zones becomes
  * a NEW object with a new `ObjectId`; the stable `cardId` links its zone-visits together.
@@ -233,6 +239,13 @@ export function knownHandOf(
   if (entries === undefined || viewer.hasLost || owner.id === viewer.id) return [];
   const ids = new Set(entries.filter((entry) => entry.owner === owner.id).map((e) => e.objectId));
   return owner.hand.filter((card) => ids.has(card.id));
+}
+
+/** `owner`'s library was shuffled: nobody knows what is on top of it any more. */
+export function forgetLibraryTop(ctx: GameContext, owner: EnginePlayerState): void {
+  for (const viewer of ctx.state.players)
+    if (viewer.knownLibraryTops !== undefined)
+      viewer.knownLibraryTops = viewer.knownLibraryTops.filter((entry) => entry.owner !== owner.id);
 }
 
 /** Where a moved object should land. */
@@ -1481,6 +1494,7 @@ function revealAndShuffleIn(
     owner.id,
   );
   ctx.rng.shuffle(owner.library);
+  forgetLibraryTop(ctx, owner);
   emit(ctx, 'shuffle', { player: owner.id }, owner.id);
 }
 
@@ -3738,6 +3752,8 @@ export function* discardCard(
         ? { zone: 'exile' }
         : { zone: 'graveyard' },
   );
+  if (discarded !== null && discarded.zone === 'graveyard')
+    (discarded as EngineCardObject).discardedTurn = ctx.state.turnNumber;
   if (!hidden && discarded !== null) {
     for (const trigger of ctx.state.pendingTriggers) {
       if (trigger.scope?.eventObjectId === card.id)
@@ -4945,6 +4961,9 @@ export function queueCastTriggers(ctx: GameContext, spell: EngineStackObject): v
     delete ctx.state.nextSpellUncounterable[caster.id];
     spell.cantBeCountered = true;
   }
+  // "The next spell you cast this turn has convoke" is this one, whether or not it was used.
+  if (ctx.state.nextSpellPaymentAids !== undefined)
+    delete ctx.state.nextSpellPaymentAids[caster.id];
   // Addendum: "if you cast this spell during your main phase" is a fact of the cast itself.
   if (
     ctx.state.currentTurnPlayer === caster.id &&
@@ -5159,6 +5178,7 @@ function castSpellSnapshot(
       : { optionalCostCounts: { ...spell.optionalCostCounts } }),
     ...(spell.wasKicked === undefined ? {} : { wasKicked: spell.wasKicked }),
     ...(spell.kicked === undefined ? {} : { kicked: spell.kicked }),
+    ...keptCastChoices(spell),
     targetNames: Object.fromEntries(ctx.state.battlefield.map((perm) => [perm.id, perm.name])),
     oracleText: spell.card?.oracleText ?? '',
     manaCost: spell.card?.manaCost ?? null,
@@ -5574,6 +5594,8 @@ function recordGraveyardHistory(ctx: GameContext, card: EngineObject, from: Zone
     (card.typeLine.split(' // ')[0] ?? '').split(' — ')[0]!.split(' ');
   if (PERMANENT_CARD_TYPES.some((type) => types.includes(type)))
     ((ctx.state.turnHistory ??= {}).descended ??= {})[card.ownerId] = true;
+  if (types.includes('Creature'))
+    ((ctx.state.turnHistory ??= {}).creatureCardToGraveyard ??= {})[card.ownerId] = true;
 }
 
 /**

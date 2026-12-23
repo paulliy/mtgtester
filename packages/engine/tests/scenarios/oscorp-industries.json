@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "card": "Oscorp Industries",
+  "supportCards": [
+    {
+      "name": "Scenario Chore",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Discard a card. You gain 3 life."
+    },
+    {
+      "name": "Scenario Rat",
+      "typeLine": "Creature — Rat",
+      "manaCost": "{B}",
+      "oracleText": "",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "oscorp-industries-from-the-graveyard",
+      "title": "Oscorp Industries: discarded, then played",
+      "clauses": [1, 2, 4],
+      "instructions": [
+        "Cast Scenario Chore and discard Oscorp Industries, then play it from your graveyard."
+      ],
+      "expectedOutcome": "Oscorp Industries is on the battlefield tapped, and P1 has 41 life after gaining 3 and losing 2.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Mountain"],
+          "hand": ["Scenario Chore", "Oscorp Industries"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Chore/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Play Oscorp Industries/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 41
+          }
+        },
+        {
+          "tapped": {
+            "card": "Oscorp Industries",
+            "equals": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "oscorp-industries-from-hand",
+      "title": "Oscorp Industries: from hand",
+      "clauses": [1, 2, 3],
+      "instructions": [
+        "Play Oscorp Industries from your hand, then cast Scenario Rat with another Oscorp Industries."
+      ],
+      "expectedOutcome": "P1 still has 40 life, and the untapped one paid {B} for Scenario Rat.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Oscorp Industries"],
+          "hand": ["Oscorp Industries", "Scenario Rat"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Play Oscorp Industries/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Rat/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Rat", "Oscorp Industries", "Oscorp Industries"]
+          }
+        }
+      ]
+    }
+  ]
+}

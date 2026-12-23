@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "card": "Drix Fatemaker",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "drix-fatemaker-warped-and-exiled",
+      "title": "Drix Fatemaker: warped for {1}{G}",
+      "clauses": [1, 2, 3],
+      "instructions": [
+        "Cast Drix Fatemaker with warp and put its counter on Scenario Bear, attack with nothing, and go to the end step."
+      ],
+      "expectedOutcome": "Scenario Bear is a 3/3 with a +1/+1 counter, and Drix Fatemaker is in exile.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Forest", "Forest", "Scenario Bear"],
+          "hand": ["Drix Fatemaker"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Drix Fatemaker.*warp/"
+        },
+        {
+          "player": "P1",
+          "choose": "Targets for Drix Fatemaker",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 3,
+            "toughness": 3
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Drix Fatemaker"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "lacks": ["Drix Fatemaker"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "drix-fatemaker-cast-normally",
+      "title": "Drix Fatemaker: cast for its mana cost",
+      "clauses": [1, 2],
+      "instructions": ["Cast Drix Fatemaker for {3}{G} and put its counter on Scenario Bear."],
+      "expectedOutcome": "Scenario Bear is a 3/3 with trample, and Drix Fatemaker, with no counter, has no trample.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Forest", "Forest", "Forest", "Forest", "Scenario Bear"],
+          "hand": ["Drix Fatemaker"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Drix Fatemaker \\(\\{3\\}\\{G\\}\\)/"
+        },
+        {
+          "player": "P1",
+          "choose": "Targets for Drix Fatemaker",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 3,
+            "toughness": 3
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Bear",
+            "player": "P1",
+            "has": ["trample"]
+          }
+        },
+        {
+          "keywords": {
+            "card": "Drix Fatemaker",
+            "player": "P1",
+            "lacks": ["trample"]
+          }
+        }
+      ]
+    }
+  ]
+}

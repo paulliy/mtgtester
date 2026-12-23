@@ -43,7 +43,7 @@
         },
         {
           "player": "P1",
-          "choose": "/^Cast Splinter's Technique .*\\(alternate cost\\)$/"
+          "choose": "/^Cast Splinter's Technique .*\\(sneak\\)$/"
         },
         {
           "player": "P1",
@@ -137,7 +137,7 @@
       "instructions": [
         "Look at P1's options in the precombat main phase with Scenario Bear on the battlefield."
       ],
-      "expectedOutcome": "Only the printed cost is offered; no (alternate cost) action appears, because sneak is castable only in the declare blockers step.",
+      "expectedOutcome": "Only the printed cost is offered; no (sneak) action appears, because sneak is castable only in the declare blockers step.",
       "seats": {
         "P1": {
           "hand": ["Splinter's Technique"],

@@ -611,6 +611,7 @@ export function boundedPr09Library(id: Pr09LibraryCompositionId): CardDefinition
     definition.alternativeCasts = [
       {
         kind: 'nonMana',
+        mechanic: 'sneak',
         manaCost: manaCost('{2}{G}'),
         costs: [{ kind: 'returnUnblockedAttacker' }],
         instantTiming: true,

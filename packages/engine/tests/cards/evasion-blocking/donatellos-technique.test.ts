@@ -33,7 +33,7 @@ describe("Donatello's Technique", () => {
         : 'null',
     );
     expect(
-      run.stoppedAt!.legalActions.some((action) => action.description.includes('(alternate cost)')),
+      run.stoppedAt!.legalActions.some((action) => action.description.includes('(sneak)')),
     ).toBe(true);
   });
 
@@ -51,17 +51,13 @@ describe("Donatello's Technique", () => {
         : 'null',
     );
     expect(
-      run.stoppedAt?.legalActions.some((action) =>
-        action.description.includes('(alternate cost)'),
-      ) ?? false,
+      run.stoppedAt?.legalActions.some((action) => action.description.includes('(sneak)')) ?? false,
     ).toBe(false);
   });
 
   it('sneak is not offered in the precombat main phase', () => {
     expect(
-      offered('donatellos-technique-sneak-main-phase').some((text) =>
-        text.includes('(alternate cost)'),
-      ),
+      offered('donatellos-technique-sneak-main-phase').some((text) => text.includes('(sneak)')),
     ).toBe(false);
   });
 });

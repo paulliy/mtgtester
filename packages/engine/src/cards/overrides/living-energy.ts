@@ -704,7 +704,6 @@ export function registerLIVING_ENERGYOverrides(): void {
     'Arcane Denial',
     [
       "Counter target spell. Its controller may draw up to two cards at the beginning of the next turn's upkeep.",
-      "You draw a card at the beginning of the next turn's upkeep.",
     ],
     ARCANE_DENIAL_DEF,
   );
