@@ -54,6 +54,7 @@ export const VALUE_SCOPE_NEEDS: Record<Value['kind'], ScopeField | null> = {
   greatestToughnessAmong: null,
   greatestPowerAmong: null,
   differentAmong: null,
+  countersAmong: null,
   poisonCountersOfOpponents: null,
   opponentsWithCardsInHand: null,
   greatestManaValueAmong: null,

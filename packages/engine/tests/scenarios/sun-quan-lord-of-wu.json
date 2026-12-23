@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "card": "Sun Quan, Lord of Wu",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Colossus",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{4}{G}",
+      "oracleText": "",
+      "power": "5",
+      "toughness": "5"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "sun-quan-lord-of-wu-unblocked",
+      "title": "Sun Quan, Lord of Wu: horsemanship",
+      "clauses": [1],
+      "instructions": [
+        "Attack P2 with Scenario Bear. P2's Scenario Colossus has no horsemanship, so it can't block."
+      ],
+      "expectedOutcome": "P2 has 38 life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Sun Quan, Lord of Wu", "Scenario Bear"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Colossus"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__", "P2"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Bear",
+            "player": "P1",
+            "has": ["horsemanship"]
+          }
+        }
+      ]
+    }
+  ]
+}

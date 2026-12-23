@@ -4977,42 +4977,6 @@ const BATCH_CHUNK_003: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '1228bd6f-565d-4ad5-bd24-e5aa1ead5dee',
-    name: 'Herald of War',
-    handledLines: [
-      'Angel spells and Human spells you cast cost {1} less to cast for each +1/+1 counter on this creature.',
-    ],
-    def: {
-      ruleStatics: [
-        {
-          kind: 'costReduction',
-          amount: {
-            kind: 'countersOnSelf',
-            counter: '+1/+1',
-          },
-          filter: {
-            kind: 'anyOf',
-            of: [
-              {
-                kind: 'subtype',
-                value: 'Angel',
-              },
-              {
-                kind: 'subtype',
-                value: 'Human',
-              },
-            ],
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-003',
-    patchSha256: '62fff9da3023e84efa4053373f6e09c96a6707f76727b78c7b7a3b74c26d3c0a',
-    behaviorSha256: '40d2d98849c17094c7fb53eb12b01cfc225e804bfbde3cb28a9b388dc288120d',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'c3c802ba-dfbb-4f63-ae9a-e29c2e30013d',
     name: 'Jeskai Ascendancy',
     handledLines: [
@@ -5231,42 +5195,6 @@ const BATCH_CHUNK_003: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-003',
     patchSha256: '50a21bc903d6610460f0cde04cf765f2f81c6fd6ecce9a64a03039e4a90d8c28',
     behaviorSha256: '65876738f4cdada18c275fe9a1fd1076e01d1c2bf0830b19c6263072673bfc7a',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '4d0760fb-4e04-4f29-a268-14c13c30232d',
-    name: 'Mindsplice Apparatus',
-    handledLines: [
-      'Instant and sorcery spells you cast cost {1} less to cast for each oil counter on this artifact.',
-    ],
-    def: {
-      ruleStatics: [
-        {
-          kind: 'costReduction',
-          amount: {
-            kind: 'countersOnSelf',
-            counter: 'oil',
-          },
-          filter: {
-            kind: 'anyOf',
-            of: [
-              {
-                kind: 'type',
-                value: 'Instant',
-              },
-              {
-                kind: 'type',
-                value: 'Sorcery',
-              },
-            ],
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-003',
-    patchSha256: 'd085b97181c1f6acb9a07dcc28da2572af58cef421d62659a464f7fc2d356a8d',
-    behaviorSha256: 'b1cd23af08815b6fef2b8623a48c2dd3d8d16100f263269e626f37137e22f885',
     acceptedBy: 'main-thread',
   },
   {
@@ -6623,31 +6551,6 @@ const BATCH_CHUNK_004: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-004',
     patchSha256: 'ca2a950a95b9c4e1d5fc84da79db6071e0df98ed6bb50af552535bc1dcb30ae7',
     behaviorSha256: '8cb5220375a36c087f7a25a2c49891ef3e9cb21102689f5494d97325324b932f',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '725880b2-1675-414f-b61b-cf6533797dbf',
-    name: 'Animar, Soul of Elements',
-    handledLines: ['Creature spells you cast cost {1} less to cast for each +1/+1 counter on ~.'],
-    def: {
-      ruleStatics: [
-        {
-          kind: 'costReduction',
-          amount: {
-            kind: 'countersOnSelf',
-            counter: '+1/+1',
-          },
-          filter: {
-            kind: 'type',
-            value: 'Creature',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-004',
-    patchSha256: '9851f2f9c338e24392d6d9939b612e50f24c9fa1ea96d9f6d150d332b243471e',
-    behaviorSha256: '8eac9e6a04faaf3ba04cd1dd43261964aedc70f8e0b37fb4ced933012ec5eea9',
     acceptedBy: 'main-thread',
   },
   {
@@ -18627,67 +18530,6 @@ const BATCH_CHUNK_009: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'f73416a8-40e5-4791-948f-147ef2221ee7',
-    name: 'Might of the Masses',
-    handledLines: ['Target creature gets +1/+1 until end of turn for each creature you control.'],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [
-          {
-            kind: 'creature',
-          },
-        ],
-        effects: [
-          {
-            op: 'pumpUntilEot',
-            target: 0,
-            power: {
-              kind: 'countPermanents',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                ],
-              },
-              scope: 'you',
-            },
-            toughness: {
-              kind: 'countPermanents',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                ],
-              },
-              scope: 'you',
-            },
-          },
-        ],
-        description: 'Target creature gets +1/+1 until end of turn for each creature you control.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-009',
-    patchSha256: '6c27fe5c9de9cd13b86b28896aad39498caa742912e6d5afe3894b238eaec239',
-    behaviorSha256: 'b7298fd8423dbca2662b364ce84f51fedaaffe62d8a6903a182d4e74afc9b683',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '485233bf-dc4b-4f31-8dfb-5054aee70c08',
     name: 'Molten-Core Maestro',
     handledLines: [
@@ -19010,67 +18852,6 @@ const BATCH_CHUNK_009: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-009',
     patchSha256: 'f106f406eeeb3d8e79361ac07f0eb3ef7edd93c6cf2a528e09dc1d25888caa34',
     behaviorSha256: '58001229c38aa8f261413f9a93ef2774d8a7950f63c2ce48b9bd3817d2d9195d',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '5cd064b9-1277-4edc-bf2c-82eb5e62f9d7',
-    name: 'Primal Bellow',
-    handledLines: ['Target creature gets +1/+1 until end of turn for each Forest you control.'],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [
-          {
-            kind: 'creature',
-          },
-        ],
-        effects: [
-          {
-            op: 'pumpUntilEot',
-            target: 0,
-            power: {
-              kind: 'countPermanents',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'subtype',
-                    value: 'Forest',
-                  },
-                ],
-              },
-              scope: 'you',
-            },
-            toughness: {
-              kind: 'countPermanents',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'subtype',
-                    value: 'Forest',
-                  },
-                ],
-              },
-              scope: 'you',
-            },
-          },
-        ],
-        description: 'Target creature gets +1/+1 until end of turn for each Forest you control.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-009',
-    patchSha256: '21dc52449bdb42746a14085fb5ee4e8a511afd89f06fe55b17a18e1b0ec1b789',
-    behaviorSha256: 'fb0a4b7adbe68937177fcfb5bf5a9688602e79e88519957d91645d315fd85fa8',
     acceptedBy: 'main-thread',
   },
   {
@@ -34376,148 +34157,6 @@ const BATCH_CHUNK_016: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-016',
     patchSha256: 'd88bcd52ffbacfea30d806a14938a4c604ae00ae557c82f94d07c569126747a9',
     behaviorSha256: '21591df94cfcab751d0e19b5e9b33d9f368752a80629c08f641deaa878faf705',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '4b1603f3-a246-449b-a109-99adb49e5ea4',
-    name: 'Eastfarthing Farmer',
-    handledLines: [
-      'When this creature enters, create a Food token. When you do, target creature you control gets +1/+1 until end of turn for each Food you control.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'createToken',
-              spec: {
-                name: 'Food',
-                typeLine: 'Artifact — Food',
-                types: ['Artifact'],
-                subtypes: ['Food'],
-                colors: [],
-                power: null,
-                toughness: null,
-                activatedAbilities: [
-                  {
-                    costs: [
-                      {
-                        kind: 'mana',
-                        cost: {
-                          generic: 2,
-                          colored: {
-                            W: 0,
-                            U: 0,
-                            B: 0,
-                            R: 0,
-                            G: 0,
-                          },
-                          colorless: 0,
-                        },
-                      },
-                      {
-                        kind: 'tap',
-                      },
-                      {
-                        kind: 'sacrificeSelf',
-                      },
-                    ],
-                    timing: 'any',
-                    ability: {
-                      kind: 'activated',
-                      targets: [],
-                      effects: [
-                        {
-                          op: 'gainLife',
-                          amount: {
-                            kind: 'const',
-                            n: 3,
-                          },
-                        },
-                      ],
-                      description: '{2}, {T}, Sacrifice this token: You gain 3 life.',
-                    },
-                  },
-                ],
-              },
-              count: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-            {
-              op: 'reflexiveOnCreatedToken',
-              then: {
-                kind: 'triggered',
-                targets: [
-                  {
-                    kind: 'creature',
-                    controller: 'you',
-                  },
-                ],
-                effects: [
-                  {
-                    op: 'pumpUntilEot',
-                    target: 0,
-                    power: {
-                      kind: 'countPermanents',
-                      selector: {
-                        kind: 'allOf',
-                        of: [
-                          {
-                            kind: 'controller',
-                            who: 'you',
-                          },
-                          {
-                            kind: 'subtype',
-                            value: 'Food',
-                          },
-                        ],
-                      },
-                      scope: 'you',
-                    },
-                    toughness: {
-                      kind: 'countPermanents',
-                      selector: {
-                        kind: 'allOf',
-                        of: [
-                          {
-                            kind: 'controller',
-                            who: 'you',
-                          },
-                          {
-                            kind: 'subtype',
-                            value: 'Food',
-                          },
-                        ],
-                      },
-                      scope: 'you',
-                    },
-                  },
-                ],
-                description:
-                  'When you do, target creature you control gets +1/+1 until end of turn for each Food you control.',
-              },
-            },
-          ],
-          description:
-            'When this creature enters, create a Food token. When you do, target creature you control gets +1/+1 until end of turn for each Food you control.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-016',
-    patchSha256: '0f2cc301601b2a6e44f1b82a26687ab52812298212f770e74cd0a2bfc09e8154',
-    behaviorSha256: '9c9d1c81e779e12d5af912c7bc0eeabb9f209a94155686c2aefff3d2054f1d94',
     acceptedBy: 'main-thread',
   },
   {

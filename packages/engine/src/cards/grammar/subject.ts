@@ -153,6 +153,13 @@ function parseSubjectUntraced(phrase: string, card: OracleCard): Selector | null
   }
   if (/^(equipped|enchanted|fortified) /.test(noun)) return null;
 
+  // "Each Fungus and Saproling you control" (Brightcap Badger): either tribe.
+  {
+    const m = noun.match(/^each ([a-z]+) and ([a-z]+) you control$/);
+    const tribes = m === null ? [] : [m[1], m[2]].map((tribe) => resolveSubtype(tribe!, card));
+    if (m !== null && tribes.every((tribe) => tribe !== null))
+      return allOf(anyOf(...tribes.map((tribe) => ofSubtype(tribe as string))), YOURS);
+  }
   if (noun.startsWith('each ')) noun = noun.slice('each '.length);
   // "All Sliver creatures get +1/+1" (Muscle Sliver): "all" adds nothing to the subject.
   if (noun.startsWith('all ')) noun = noun.slice('all '.length);
@@ -167,7 +174,7 @@ function parseSubjectUntraced(phrase: string, card: OracleCard): Selector | null
   if (noun === 'commander creatures you control')
     return allOf({ kind: 'isCommander' }, ofType('Creature'), YOURS);
   // "creatures that are enchanted by an Aura you control" (Killian, Decisive Mentor).
-  const enchantedByYours = noun.match(/^(.+) that are enchanted by an aura you control$/);
+  const enchantedByYours = noun.match(/^(.+) that are enchanted by (?:an aura|auras) you control$/);
   if (enchantedByYours !== null) {
     parts.push({ kind: 'enchantedByAuraYouControl' });
     noun = enchantedByYours[1] as string;
@@ -509,6 +516,11 @@ function parseTriggerSubjectUntraced(phrase: string, card: OracleCard): Selector
   if (/^(?:an|another) equipped creature you control/.test(phrase)) {
     parts.push(IS_EQUIPPED);
     noun = noun.replace(/^equipped /, '');
+  }
+  // "an attacking modified creature you control" (Goro-Goro, Disciple of Ryusei).
+  if (noun.startsWith('attacking modified ')) {
+    parts.push({ kind: 'combatRole', role: 'attacking' });
+    noun = noun.slice('attacking '.length);
   }
   // "a **historic** creature you control" (Aya of Alexandria, CR 700.6), "a **modified** creature
   // you control" (SP//dr, CR 700.9), "a **nonbasic** land" (Spectrum Sentinel), "another **snow**

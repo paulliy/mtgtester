@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "card": "Doctor Doom, Unrivaled",
+  "scenarios": [
+    {
+      "id": "doctor-doom-unrivaled-draws",
+      "title": "Doctor Doom, Unrivaled: cards left",
+      "clauses": [2],
+      "instructions": ["Activate Doctor Doom."],
+      "expectedOutcome": "P1 draws Island and has 39 life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Doctor Doom, Unrivaled"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Doctor Doom/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 39
+          }
+        }
+      ]
+    },
+    {
+      "id": "doctor-doom-unrivaled-lifelink",
+      "title": "Doctor Doom, Unrivaled: lifelink",
+      "clauses": [1],
+      "instructions": ["Attack P2 with Doctor Doom."],
+      "expectedOutcome": "P2 has 36 life and P1 has 44.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Doctor Doom, Unrivaled"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 44
+          }
+        }
+      ]
+    }
+  ]
+}

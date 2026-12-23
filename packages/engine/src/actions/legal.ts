@@ -2303,9 +2303,15 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
       // {X} is announced as part of activating (CR 602.1b), same treatment casting gives it —
       // every affordable value is its own option (Steel Hellkite).
       const xSymbols = baseManaCost.x ?? 0;
+      // "Tap X untapped artifacts you control" (Secluded Starforge) announces X without any {X}.
+      const tapsX = activated.costs.some((c) => c.kind === 'tapXOthers');
+      const announcesX = xSymbols > 0 || tapsX;
       const xChoices: number[] = [];
-      if (xSymbols === 0) xChoices.push(0);
-      else {
+      if (!announcesX) xChoices.push(0);
+      else if (xSymbols === 0) {
+        for (let x = activated.minX ?? 0; canPayNonManaCosts(ctx, perm, activated.costs, x); x++)
+          xChoices.push(x);
+      } else {
         for (let x = activated.minX ?? 0; ; x++) {
           if (!canPay(reducedWithX(x), player.manaEntries, usable, allows, lifeBudget(ctx, player)))
             break;
@@ -2386,12 +2392,12 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
             type: 'activateAbility',
             description:
               `${perm.name}: ${modeLabel ?? ability.description ?? 'activate ability'}` +
-              (xSymbols > 0 ? ` with X=${x}` : ''),
+              (announcesX ? ` with X=${x}` : ''),
             payload: {
               kind: 'activateAbility',
               objectId: perm.id,
               index,
-              ...(xSymbols > 0 ? { x } : {}),
+              ...(announcesX ? { x } : {}),
               ...(selectedModes !== undefined ? { modes: selectedModes } : {}),
             },
             data: {
@@ -2408,7 +2414,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
                 ...ability.effects,
                 ...(ability.modes?.options.flatMap((mode) => mode.effects) ?? []),
               ].map((effect) => effect.op),
-              ...(xSymbols > 0 ? { x } : {}),
+              ...(announcesX ? { x } : {}),
             },
             interaction: {
               kind: 'source',

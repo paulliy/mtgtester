@@ -38925,6 +38925,491 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "3e72ec1f-9941-42e6-b832-58b79b44066b": {
+      "name": "Ezzaroot Channeler",
+      "oracleSha256": "658155528083672e71a4f8e2a206a40fa8dc246d5efed532158321bdf039b77c",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Reach",
+          "implementation": ["interpreter: reach"],
+          "engineTestIds": ["cards/ezzaroot-channeler.test.ts::ezzaroot-channeler-reach"],
+          "viewerScenarioIds": ["ezzaroot-channeler-reach"]
+        },
+        {
+          "oracleText": "Creature spells you cast cost {X} less to cast, where X is the amount of life you gained this turn.",
+          "implementation": [
+            "interpreter: creature spells cost {X} less, X being the life you gained this turn (CR 601.2f)"
+          ],
+          "engineTestIds": ["cards/ezzaroot-channeler.test.ts::ezzaroot-channeler-discount"],
+          "viewerScenarioIds": ["ezzaroot-channeler-discount"]
+        },
+        {
+          "oracleText": "{T}: You gain 2 life.",
+          "implementation": ["interpreter: gain 2 life"],
+          "engineTestIds": ["cards/ezzaroot-channeler.test.ts::ezzaroot-channeler-discount"],
+          "viewerScenarioIds": ["ezzaroot-channeler-discount"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "6492c381-0fa1-4d43-bf72-d8956d8a34b6": {
+      "name": "Lumbering Megasloth",
+      "oracleSha256": "9140d64a6a6db72abad3abba657e72b3867e82a16fb748fcc374ad85eacddf2c",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This spell costs {1} less to cast for each counter among players and permanents.",
+          "implementation": [
+            "interpreter: {1} less for each counter on players and permanents, of any kind and under any control"
+          ],
+          "engineTestIds": ["cards/lumbering-megasloth.test.ts::lumbering-megasloth-counters"],
+          "viewerScenarioIds": ["lumbering-megasloth-counters"]
+        },
+        {
+          "oracleText": "Trample",
+          "implementation": ["interpreter: trample"],
+          "engineTestIds": ["cards/lumbering-megasloth.test.ts::lumbering-megasloth-trample"],
+          "viewerScenarioIds": ["lumbering-megasloth-trample"]
+        },
+        {
+          "oracleText": "This creature enters tapped.",
+          "implementation": ["interpreter: enters tapped"],
+          "engineTestIds": ["cards/lumbering-megasloth.test.ts::lumbering-megasloth-counters"],
+          "viewerScenarioIds": ["lumbering-megasloth-counters"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "4a6887e3-7a65-4f24-be71-183b00a0ad56": {
+      "name": "Deepwood Denizen",
+      "oracleSha256": "70198f61775aa6a24f8b98c403bb26a648f1675e08eeac6cd57047faaf8d945c",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Vigilance (Attacking doesn't cause this creature to tap.)",
+          "implementation": ["interpreter: vigilance"],
+          "engineTestIds": ["cards/deepwood-denizen.test.ts::deepwood-denizen-vigilance"],
+          "viewerScenarioIds": ["deepwood-denizen-vigilance"]
+        },
+        {
+          "oracleText": "{5}{G}, {T}: Draw a card. This ability costs {1} less to activate for each +1/+1 counter on creatures you control.",
+          "implementation": [
+            "interpreter: draw a card, {1} less for each +1/+1 counter on creatures you control (CR 602.2b)"
+          ],
+          "engineTestIds": ["cards/deepwood-denizen.test.ts::deepwood-denizen-discount"],
+          "viewerScenarioIds": ["deepwood-denizen-discount"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "0f5ac364-447b-4c43-9aed-6098dc0bab82": {
+      "name": "Daybreak Coronet",
+      "oracleSha256": "23f4e7a521f8f76688b7e082b0892d111771c2ef0e30e9d2bea0f1c56d95c372",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Enchant creature with another Aura attached to it",
+          "implementation": [
+            "interpreter: enchants only a creature with another Aura attached to it (CR 303.4a)"
+          ],
+          "engineTestIds": ["cards/daybreak-coronet.test.ts::daybreak-coronet-second-aura"],
+          "viewerScenarioIds": ["daybreak-coronet-second-aura"]
+        },
+        {
+          "oracleText": "Enchanted creature gets +3/+3 and has first strike, vigilance, and lifelink. (Damage dealt by the creature also causes its controller to gain that much life.)",
+          "implementation": ["interpreter: +3/+3, first strike, vigilance and lifelink"],
+          "engineTestIds": ["cards/daybreak-coronet.test.ts::daybreak-coronet-second-aura"],
+          "viewerScenarioIds": ["daybreak-coronet-second-aura"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "8ad0d89b-beef-40f7-8ce8-65589e3970be": {
+      "name": "Walking Bulwark",
+      "oracleSha256": "39f494522aed33f33fb86ad24f070815cb60d0079d2bf90270d39644eb05a745",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Defender",
+          "implementation": ["interpreter: defender"],
+          "engineTestIds": ["cards/walking-bulwark.test.ts::walking-bulwark-blocks"],
+          "viewerScenarioIds": ["walking-bulwark-blocks"]
+        },
+        {
+          "oracleText": "{2}: Until end of turn, target creature with defender gains haste, can attack as though it didn't have defender, and assigns combat damage equal to its toughness rather than its power. Activate only as a sorcery.",
+          "implementation": [
+            "interpreter: haste, attacking despite defender, and damage by toughness for the turn (CR 510.1a, 611.2)"
+          ],
+          "engineTestIds": ["cards/walking-bulwark.test.ts::walking-bulwark-sends-a-wall"],
+          "viewerScenarioIds": ["walking-bulwark-sends-a-wall"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "11284767-7095-4e0e-bc60-c69d58098348": {
+      "name": "Wakestone Gargoyle",
+      "oracleSha256": "59e26771eccfba59aa6aa320bdbbd8e806d293ea2b099ad5e22844c59fad3fb3",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Defender, flying",
+          "implementation": ["interpreter: defender and flying"],
+          "engineTestIds": ["cards/wakestone-gargoyle.test.ts::wakestone-gargoyle-attacks"],
+          "viewerScenarioIds": ["wakestone-gargoyle-attacks"]
+        },
+        {
+          "oracleText": "{1}{W}: Creatures you control with defender can attack this turn as though they didn't have defender.",
+          "implementation": [
+            "interpreter: creatures you control with defender can attack for the turn, including later ones (CR 611.2c)"
+          ],
+          "engineTestIds": ["cards/wakestone-gargoyle.test.ts::wakestone-gargoyle-attacks"],
+          "viewerScenarioIds": ["wakestone-gargoyle-attacks"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "cf4b538d-7115-406d-94bf-bfa25197b6ef": {
+      "name": "Evra, Halcyon Witness",
+      "oracleSha256": "c8ab73dd25c7570314a58bc8fb0d79e13713438526e85525dd0e4b66cad9053d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Lifelink",
+          "implementation": ["interpreter: lifelink"],
+          "engineTestIds": ["cards/evra-halcyon-witness.test.ts::evra-halcyon-witness-lifelink"],
+          "viewerScenarioIds": ["evra-halcyon-witness-lifelink"]
+        },
+        {
+          "oracleText": "{4}: Exchange your life total with Evra's power.",
+          "implementation": ["interpreter: exchange your life total with its power (CR 701.12c)"],
+          "engineTestIds": ["cards/evra-halcyon-witness.test.ts::evra-halcyon-witness-exchange"],
+          "viewerScenarioIds": ["evra-halcyon-witness-exchange"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "68b41a04-8cb0-4edf-b488-a219494453ae": {
+      "name": "Varragoth, Bloodsky Sire",
+      "oracleSha256": "183563735c114f449f90ce047ddb595a8c8d41c269e490e8bf9a1a529776c1ef",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Deathtouch",
+          "implementation": ["interpreter: deathtouch"],
+          "engineTestIds": [
+            "cards/varragoth-bloodsky-sire.test.ts::varragoth-bloodsky-sire-deathtouch"
+          ],
+          "viewerScenarioIds": ["varragoth-bloodsky-sire-deathtouch"]
+        },
+        {
+          "oracleText": "Boast — {1}{B}: Target player searches their library for a card, then shuffles and puts that card on top. (Activate only if this creature attacked this turn and only once each turn.)",
+          "implementation": [
+            "interpreter: boast, target player puts a card they search for on top of their library (CR 702.142)"
+          ],
+          "engineTestIds": ["cards/varragoth-bloodsky-sire.test.ts::varragoth-bloodsky-sire-boast"],
+          "viewerScenarioIds": ["varragoth-bloodsky-sire-boast"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "e9bdb194-745d-4abb-9312-a65a68c40a18": {
+      "name": "Shielding Plax",
+      "oracleSha256": "25e77dde59113d0d394e830a28d965f133099961ccde2d942d89e49440a35182",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "({G/U} can be paid with either {G} or {U}.)",
+          "implementation": ["interpreter: hybrid mana reminder text"],
+          "engineTestIds": ["cards/shielding-plax.test.ts::shielding-plax-draws"],
+          "viewerScenarioIds": ["shielding-plax-draws"]
+        },
+        {
+          "oracleText": "Enchant creature",
+          "implementation": ["interpreter: enchant creature"],
+          "engineTestIds": ["cards/shielding-plax.test.ts::shielding-plax-draws"],
+          "viewerScenarioIds": ["shielding-plax-draws"]
+        },
+        {
+          "oracleText": "When this Aura enters, draw a card.",
+          "implementation": ["interpreter: draw a card as it enters"],
+          "engineTestIds": ["cards/shielding-plax.test.ts::shielding-plax-draws"],
+          "viewerScenarioIds": ["shielding-plax-draws"]
+        },
+        {
+          "oracleText": "Enchanted creature can't be the target of spells or abilities your opponents control.",
+          "implementation": [
+            "interpreter: the enchanted creature can't be targeted by opponents' spells or abilities (CR 115.4)"
+          ],
+          "engineTestIds": ["cards/shielding-plax.test.ts::shielding-plax-protects"],
+          "viewerScenarioIds": ["shielding-plax-protects"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "cba4ab80-09e8-4868-a082-a9a3bade9571": {
+      "name": "Quest for Renewal",
+      "oracleSha256": "46172ec320abb5900bf36213035323f1559a255f243f5107b0b06e9ab40fd334",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever a creature you control becomes tapped, you may put a quest counter on this enchantment.",
+          "implementation": [
+            "interpreter: you may put a quest counter on it whenever a creature you control becomes tapped"
+          ],
+          "engineTestIds": ["cards/quest-for-renewal.test.ts::quest-for-renewal-counter"],
+          "viewerScenarioIds": ["quest-for-renewal-counter"]
+        },
+        {
+          "oracleText": "As long as there are four or more quest counters on this enchantment, untap all creatures you control during each other player's untap step.",
+          "implementation": [
+            "interpreter: with four or more quest counters, untap your creatures during each other player's untap step (CR 502.3)"
+          ],
+          "engineTestIds": ["cards/quest-for-renewal.test.ts::quest-for-renewal-untaps"],
+          "viewerScenarioIds": ["quest-for-renewal-untaps"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "8026533d-c0e7-48b7-9e1a-9a370899aa57": {
+      "name": "Prosthetic Injector",
+      "oracleSha256": "f39d93e01523afac35ba641ee7dbdd50debc6fd6e22f88ccde5e70cbe295e552",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Equipped creature gets +0/+2 and has toxic 1. (Players dealt combat damage by equipped creature also get a poison counter.)",
+          "implementation": ["interpreter: +0/+2 and toxic 1 (CR 702.164)"],
+          "engineTestIds": ["cards/prosthetic-injector.test.ts::prosthetic-injector-poison"],
+          "viewerScenarioIds": ["prosthetic-injector-poison"]
+        },
+        {
+          "oracleText": "Equip {1}",
+          "implementation": ["interpreter: equip {1}"],
+          "engineTestIds": ["cards/prosthetic-injector.test.ts::prosthetic-injector-poison"],
+          "viewerScenarioIds": ["prosthetic-injector-poison"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "70503280-6bdf-431d-8213-367a9783463a": {
+      "name": "Sun Quan, Lord of Wu",
+      "oracleSha256": "fe68d5479a5aff05e4b6fa78cf0f792df13fe5619aab3940a4d8257dc80f81f9",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Creatures you control have horsemanship. (They can't be blocked except by creatures with horsemanship.)",
+          "implementation": ["interpreter: your creatures have horsemanship (CR 702.31)"],
+          "engineTestIds": ["cards/sun-quan-lord-of-wu.test.ts::sun-quan-lord-of-wu-unblocked"],
+          "viewerScenarioIds": ["sun-quan-lord-of-wu-unblocked"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "3aef097b-711a-4463-a59c-831e4dd5e69a": {
+      "name": "Full Moon's Rise",
+      "oracleSha256": "19864578945aa5e478c318d61f4a3ce0be4e0a9373f309187fff02bd08b5ce09",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Werewolf creatures you control get +1/+0 and have trample.",
+          "implementation": ["interpreter: +1/+0 and trample for your Werewolves"],
+          "engineTestIds": [
+            "cards/full-moons-rise.test.ts::full-moons-rise-regenerates",
+            "cards/full-moons-rise.test.ts::full-moons-rise-werewolves"
+          ],
+          "viewerScenarioIds": ["full-moons-rise-regenerates", "full-moons-rise-werewolves"]
+        },
+        {
+          "oracleText": "Sacrifice this enchantment: Regenerate all Werewolf creatures you control.",
+          "implementation": [
+            "interpreter: regenerate each Werewolf creature you control (CR 701.15)"
+          ],
+          "engineTestIds": ["cards/full-moons-rise.test.ts::full-moons-rise-regenerates"],
+          "viewerScenarioIds": ["full-moons-rise-regenerates"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "cb3dd50b-ce78-4727-b174-06f99fc5ec74": {
+      "name": "Doctor Doom, Unrivaled",
+      "oracleSha256": "56e8919c4404df7ca16817c8e032c89f1edbd651e5ac771a70905c14069e4ae4",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Lifelink",
+          "implementation": ["interpreter: lifelink"],
+          "engineTestIds": ["cards/doctor-doom-unrivaled.test.ts::doctor-doom-unrivaled-lifelink"],
+          "viewerScenarioIds": ["doctor-doom-unrivaled-lifelink"]
+        },
+        {
+          "oracleText": "{T}: You draw a card and lose 1 life. Then if your library has no cards in it, you win the game. (You win even if you have 0 life or didn't draw a card.)",
+          "implementation": [
+            "interpreter: draw a card and lose 1 life, then win with an empty library (CR 104.2b)"
+          ],
+          "engineTestIds": ["cards/doctor-doom-unrivaled.test.ts::doctor-doom-unrivaled-draws"],
+          "viewerScenarioIds": ["doctor-doom-unrivaled-draws"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "69f55a7c-6ddf-412e-b63b-b395731a1ff2": {
+      "name": "Secluded Starforge",
+      "oracleSha256": "b8f5bd5d395e4d9daafa685ca7bfe32da2ef8eeba1104490f6ea466abd564783",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {C}.",
+          "implementation": ["interpreter: {C} mana ability"],
+          "engineTestIds": ["cards/secluded-starforge.test.ts::secluded-starforge-mana"],
+          "viewerScenarioIds": ["secluded-starforge-mana"]
+        },
+        {
+          "oracleText": "{2}, {T}, Tap X untapped artifacts you control: Target creature gets +X/+0 until end of turn. Activate only as a sorcery.",
+          "implementation": [
+            "interpreter: tap X untapped artifacts as a cost, then +X/+0 (CR 107.3a)"
+          ],
+          "engineTestIds": ["cards/secluded-starforge.test.ts::secluded-starforge-taps-two"],
+          "viewerScenarioIds": ["secluded-starforge-taps-two"]
+        },
+        {
+          "oracleText": "{5}, {T}: Create a 2/2 colorless Robot artifact creature token.",
+          "implementation": ["interpreter: create a 2/2 Robot artifact creature token"],
+          "engineTestIds": ["cards/secluded-starforge.test.ts::secluded-starforge-robot"],
+          "viewerScenarioIds": ["secluded-starforge-robot"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "10fe402e-8d6f-4058-9f42-86f229055359": {
+      "name": "Friendly Neighborhood",
+      "oracleSha256": "d98c28eb05a5661c74237e3de6d52c4573c835b635b7fadfc2e7bb0cdbd6084c",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Enchant land",
+          "implementation": ["interpreter: enchant land"],
+          "engineTestIds": ["cards/friendly-neighborhood.test.ts::friendly-neighborhood-tokens"],
+          "viewerScenarioIds": ["friendly-neighborhood-tokens"]
+        },
+        {
+          "oracleText": "When this Aura enters, create three 1/1 green and white Human Citizen creature tokens.",
+          "implementation": ["interpreter: create three Human Citizen tokens"],
+          "engineTestIds": ["cards/friendly-neighborhood.test.ts::friendly-neighborhood-tokens"],
+          "viewerScenarioIds": ["friendly-neighborhood-tokens"]
+        },
+        {
+          "oracleText": "Enchanted land has \"{1}, {T}: Target creature gets +1/+1 until end of turn for each creature you control. Activate only as a sorcery.\"",
+          "implementation": [
+            "interpreter: the land gains a sorcery-speed pump for each creature you control"
+          ],
+          "engineTestIds": ["cards/friendly-neighborhood.test.ts::friendly-neighborhood-pump"],
+          "viewerScenarioIds": ["friendly-neighborhood-pump"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b80df711-af51-4f9a-9a3f-f7a4cddc9c2c": {
+      "name": "Goro-Goro, Disciple of Ryusei",
+      "oracleSha256": "b367ddd8764783b7c72cdfc74e86b17dc48455d0f5155844d3eb4d156d31be8d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{R}: Creatures you control gain haste until end of turn.",
+          "implementation": ["interpreter: haste for your creatures"],
+          "engineTestIds": [
+            "cards/goro-goro-disciple-of-ryusei.test.ts::goro-goro-disciple-of-ryusei-haste"
+          ],
+          "viewerScenarioIds": ["goro-goro-disciple-of-ryusei-haste"]
+        },
+        {
+          "oracleText": "{3}{R}{R}: Create a 5/5 red Dragon Spirit creature token with flying. Activate only if you control an attacking modified creature. (Equipment, Auras you control, and counters are modifications.)",
+          "implementation": [
+            "interpreter: a Dragon Spirit token while you control an attacking modified creature (CR 700.9)"
+          ],
+          "engineTestIds": [
+            "cards/goro-goro-disciple-of-ryusei.test.ts::goro-goro-disciple-of-ryusei-dragon"
+          ],
+          "viewerScenarioIds": ["goro-goro-disciple-of-ryusei-dragon"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "82259c84-773d-4670-9b09-d73f5a3be7ea": {
+      "name": "Mushroom Watchdogs",
+      "oracleSha256": "fbd3afaa5fdfa9f6787de2360c48a94aacea9039de26039f436be8e1a40d9baa",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Sacrifice a Food: Put a +1/+1 counter on this creature. It gains vigilance until end of turn. Activate only as a sorcery.",
+          "implementation": ["interpreter: a +1/+1 counter and vigilance for itself"],
+          "engineTestIds": ["cards/mushroom-watchdogs.test.ts::mushroom-watchdogs-eats"],
+          "viewerScenarioIds": ["mushroom-watchdogs-eats"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "75a7fdd4-046a-433b-b16f-a0424a05c904": {
+      "name": "Tel-Jilad Stylus",
+      "oracleSha256": "9d503137d358f2c08ffb1c64d4aa3c8a72cdb75fdd024087c605945c3d744a4b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Put target permanent you own on the bottom of your library.",
+          "implementation": ["interpreter: a permanent you own goes to the bottom of your library"],
+          "engineTestIds": ["cards/tel-jilad-stylus.test.ts::tel-jilad-stylus-bottom"],
+          "viewerScenarioIds": ["tel-jilad-stylus-bottom"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "180efbd4-0f77-41cc-8ae2-2e6ccf853d10": {
+      "name": "Archon of the Wild Rose",
+      "oracleSha256": "2de9a7c6e9f09ef453d04fbf14660cd5e0485816132727aa505eae21530fdd8e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: flying"],
+          "engineTestIds": [
+            "cards/archon-of-the-wild-rose.test.ts::archon-of-the-wild-rose-enchanted"
+          ],
+          "viewerScenarioIds": ["archon-of-the-wild-rose-enchanted"]
+        },
+        {
+          "oracleText": "Other creatures you control that are enchanted by Auras you control have base power and toughness 4/4 and have flying.",
+          "implementation": [
+            "interpreter: other creatures you control enchanted by your Auras are 4/4 with flying (CR 613.4b)"
+          ],
+          "engineTestIds": [
+            "cards/archon-of-the-wild-rose.test.ts::archon-of-the-wild-rose-enchanted"
+          ],
+          "viewerScenarioIds": ["archon-of-the-wild-rose-enchanted"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "adf731a1-fc4d-4260-bb85-535edb1d82e9": {
+      "name": "Feral Appetite",
+      "oracleSha256": "ac9792e00450790b28db1589671847418af62c754584a8cc907c1aefa8035a02",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Attacking Pests you control get +1/+0 and have deathtouch.",
+          "implementation": ["interpreter: attacking Pests get +1/+0 and deathtouch"],
+          "engineTestIds": ["cards/feral-appetite.test.ts::feral-appetite-attacking-pest"],
+          "viewerScenarioIds": ["feral-appetite-attacking-pest"]
+        },
+        {
+          "oracleText": "{1}{G}: Exile target card from a graveyard. If a creature card is exiled this way, create a 1/1 black and green Pest creature token with \"When this token dies, you gain 1 life.\"",
+          "implementation": [
+            "interpreter: exile a graveyard card, and a creature card makes a Pest"
+          ],
+          "engineTestIds": ["cards/feral-appetite.test.ts::feral-appetite-creature-card"],
+          "viewerScenarioIds": ["feral-appetite-creature-card"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

@@ -380,6 +380,8 @@ function parseIfItWas(
   sentence: Sentence,
 ): Effect[] | null {
   const target = opts.lastCardTarget;
+  // "If a creature card is exiled this way, …" (Feral Appetite) after exiling that one target.
+  s = s.replace(/^if an? ([^,]+? card) (?:is|was) exiled this way, /, 'if it was a $1, ');
   if (target === undefined || !/^if (?:it|that spell)\b/.test(s)) return null;
   const parts = s.split('; ');
   const branches: { condition: Condition; then: Effect[] }[] = [];

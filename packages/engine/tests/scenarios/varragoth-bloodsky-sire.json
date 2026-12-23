@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "card": "Varragoth, Bloodsky Sire",
+  "supportCards": [
+    {
+      "name": "Scenario Colossus",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{4}{G}",
+      "oracleText": "",
+      "power": "5",
+      "toughness": "5"
+    },
+    {
+      "name": "Scenario Gizmo",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "varragoth-bloodsky-sire-boast",
+      "title": "Varragoth, Bloodsky Sire: boast",
+      "clauses": [2],
+      "instructions": [
+        "Attack P2 with Varragoth, then activate its boast ability, targeting P1, and find Scenario Gizmo."
+      ],
+      "expectedOutcome": "P2 has 38 life and Scenario Gizmo is in P1's library.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Varragoth, Bloodsky Sire", "Swamp", "Swamp"],
+          "libraryTop": ["Island", "Scenario Gizmo"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Varragoth/",
+          "targets": ["P1"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Gizmo/"
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        }
+      ]
+    },
+    {
+      "id": "varragoth-bloodsky-sire-deathtouch",
+      "title": "Varragoth, Bloodsky Sire: deathtouch",
+      "clauses": [1],
+      "instructions": ["Attack P2 with Varragoth, a 2/3. P2 blocks with Scenario Colossus, a 5/5."],
+      "expectedOutcome": "Both creatures die.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Varragoth, Bloodsky Sire"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Colossus"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P2",
+          "choose": "Declare blockers",
+          "targets": ["Varragoth, Bloodsky Sire"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Colossus"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Varragoth, Bloodsky Sire"]
+          }
+        }
+      ]
+    }
+  ]
+}
