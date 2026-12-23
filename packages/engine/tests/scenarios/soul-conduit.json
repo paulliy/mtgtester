@@ -7,6 +7,12 @@
       "typeLine": "Sorcery",
       "manaCost": "{B}",
       "oracleText": "You draw a card and you lose 2 life."
+    },
+    {
+      "name": "Scenario Pact",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 1 life."
     }
   ],
   "scenarios": [
@@ -16,9 +22,9 @@
       "clauses": [1],
       "instructions": [
         "Cast Scenario Bond, which leaves P1 at 38 life.",
-        "Activate Soul Conduit for P1 and P2."
+        "Cast Scenario Pact, with which P1 gains 1 life, and activate Soul Conduit for P1 and P2 in response."
       ],
-      "expectedOutcome": "P1 has 40 life and P2 has 38.",
+      "expectedOutcome": "The swap gives P1 40 life and P2 38. Then P1 gains 1, to 41.",
       "seats": {
         "P1": {
           "battlefield": [
@@ -29,15 +35,20 @@
             "Swamp",
             "Swamp",
             "Swamp",
+            "Swamp",
             "Swamp"
           ],
-          "hand": ["Scenario Bond"]
+          "hand": ["Scenario Bond", "Scenario Pact"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "/^Cast Scenario Bond/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Pact/"
         },
         {
           "player": "P1",
@@ -56,7 +67,7 @@
         {
           "life": {
             "player": "P1",
-            "equals": 40
+            "equals": 41
           }
         },
         {

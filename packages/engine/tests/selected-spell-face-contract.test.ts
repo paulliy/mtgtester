@@ -786,6 +786,10 @@ describe('independent selected spell face contracts', () => {
     'Ardenvale Tactician // Dizzying Swoop',
     // Batch 51 reads "up to two target artifact and/or enchantment cards"; tests/batch51.test.ts.
     'Ishgard, the Holy See // Faith & Grief',
+    // Batch 53 searches for a legendary creature card and puts counters on a created token;
+    // tests/batch53.test.ts casts both faces.
+    'The Arkenstone // Seek the Heart',
+    'Zanarkand, Ancient Metropolis // Lasting Fayth',
     // "becomes a 0/0 artifact creature"; tests/characteristic-changes.test.ts casts it.
     'Animating Faerie // Bring to Life',
   ];

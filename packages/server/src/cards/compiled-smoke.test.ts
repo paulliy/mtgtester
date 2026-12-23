@@ -59,10 +59,10 @@ describe('whether smoke exercised a patch', () => {
 
 describe('the baseline card', () => {
   it('is the card without its unparsed line, modeled by the interpreter alone', () => {
-    const target = targetOf('Novijen, Heart of Progress');
+    const target = targetOf('Perception Bobblehead');
     const baseline = baselineCard(target)!;
-    expect(baseline.oracleText).not.toContain('+1/+1 counter');
-    expect(baseline.oracleText).toContain('{T}: Add {C}.');
+    expect(baseline.oracleText).not.toContain('Bobbleheads');
+    expect(baseline.oracleText).toContain('{T}: Add one mana of any color.');
     expect(baseline.oracleId).toBe(target.card.oracleId);
     expect(interpretCard(baseline).modeled).toBe(true);
   });
@@ -76,8 +76,8 @@ describe('the baseline card', () => {
 
 describe('smoke games for a patch', () => {
   it('pass, show the patch changed the game, and are reproducible', () => {
-    const target = targetOf('Novijen, Heart of Progress');
-    const { def } = patchOf('novijen-heart-of-progress', '02');
+    const target = targetOf('Perception Bobblehead');
+    const { def } = patchOf('perception-bobblehead', '02');
     const runs = smokeTest(target, def);
     expect(runs.map((result) => result.scenario)).toEqual([
       'from-hand',
@@ -197,6 +197,6 @@ describe('what the judge is shown', () => {
     const minas = reminderTextFor(targetOf('Minas Morgul, Dark Fortress'));
     expect(minas).toHaveLength(1);
     expect(minas[0]).toContain('shadow');
-    expect(reminderTextFor(targetOf('Novijen, Heart of Progress'))).toEqual([]);
+    expect(reminderTextFor(targetOf('Perception Bobblehead'))).toEqual([]);
   });
 });

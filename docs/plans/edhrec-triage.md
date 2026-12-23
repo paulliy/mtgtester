@@ -6,20 +6,20 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| line | 2222 | 12.13% |
-| subject | 1490 | 6.74% |
-| effect | 1453 | 6.25% |
+| line | 2287 | 12.34% |
+| subject | 1473 | 6.69% |
+| effect | 1425 | 6.18% |
 | trigger event | 180 | 0.77% |
 | cost | 177 | 0.74% |
-| target | 149 | 0.63% |
-| condition | 120 | 0.51% |
-| amount | 93 | 0.34% |
-| card filter | 22 | 0.08% |
+| target | 142 | 0.60% |
+| condition | 107 | 0.45% |
+| amount | 94 | 0.34% |
+| card filter | 21 | 0.08% |
 | spell filter | 11 | 0.09% |
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## line (2222)
+## line (2287)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -37,7 +37,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `suspend n—{m}` (Search for Tomorrow, Sol Talisman, Ancestral Vision)
 - 5 × `prowess` (Stormcatch Mentor, Queen Brahne, Monastery Swiftspear)
 
-## subject (1490)
+## subject (1473)
 
 - 28 × `~` (Yahenni, Undying Partisan, Marvin, Murderous Mimic, Paradise Druid)
 - 28 × `target creature` (Fists of Flame, Basilisk Gate, Renegade Tactics)
@@ -51,14 +51,14 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 8 × `another target creature you control` (Giver of Runes, Selfless Savior, Pippin, Guard of the Citadel)
 - 8 × `this creature` (Temur Sabertooth, Roil Elemental, Mind Flayer)
 - 8 × `this spacecraft` (Extinguisher Battleship, Larval Scoutlander, Sledge-Class Seedship)
-- 8 × `when this creature` (Willbender, Market Gnome, Chromeshell Crab)
-- 7 × `players` (Everybody Lives!, Winter Moon, Winter Orb)
 - 7 × `whenever you` (Echoing Assault, Soaring Lightbringer, Shriekwood Devourer)
+- 7 × `you` (Absolute Virtue, Aegis of the Gods, Localized Destruction)
+- 7 × `when this creature` (Willbender, Market Gnome, Chromeshell Crab)
 
-## effect (1453)
+## effect (1425)
 
-- 34 × `look at the top n cards of your library` (Loot, Exuberant Explorer, Experimental Augury, Lim-Dûl's Vault)
-- 12 × `reveal the top n cards of your library` (Fact or Fiction, Genesis Wave, Genesis Hydra)
+- 22 × `look at the top n cards of your library` (Experimental Augury, Lim-Dûl's Vault, Heroes' Podium)
+- 9 × `reveal the top n cards of your library` (Fact or Fiction, Genesis Wave, Genesis Hydra)
 - 9 × `exile the top card of your library` (Cori Mountain Monastery, Tavern Brawler, Rundvelt Hordemaster)
 - 8 × `exile the top n cards of your library` (Bonehoard Dracosaur, Sword of Forge and Frontier, Ignite the Future)
 - 8 × `attach it to target creature you control` (Celestial Armor, Maul of the Skyclaves, Cliffhaven Kitesail)
@@ -109,7 +109,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `{m}, {m}, exert this land` (Arena of Glory)
 - 1 × `discard your hand, sacrifice this artifact` (Lion's Eye Diamond)
 
-## target (149)
+## target (142)
 
 - 7 × `creatures` (Protection Magic, Armaggon, Future Shark, Quickbeam, Upstart Ent)
 - 5 × `creature card from a graveyard` (Cemetery Reaper, Ardyn, the Usurper, Summoner's Sending)
@@ -124,28 +124,28 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `spell or permanent` (Venser, Shaper Savant, Jeskai Revelation)
 - 2 × `lands` (Magus of the Candelabra, Candelabra of Tawnos)
 - 2 × `nonland permanent and all other permanents with the same name as that permanent` (Maelstrom Pulse, Echoing Truth)
-- 2 × `creature with a +n/+n counter on it` (Plaxcaster Frogling, Crumbling Ashes)
 - 2 × `creature with mana value n` (Stolen by the Fae, Entrancing Melody)
+- 1 × `noncreature artifact or noncreature enchantment` (Haywire Mite)
 
-## condition (120)
+## condition (107)
 
 - 5 × `this land entered this turn or if you control a basic land` (Dark Fortress, Gleaming Bastion, Hidden Lair)
 - 3 × `it was a creature` (Enduring Vitality, Enduring Curiosity, Harold and Bob, First Numens)
-- 2 × `there are n or more cards in your graveyard` (Cephalid Coliseum, Barbarian Ring)
 - 2 × `this equipment is attached to a creature` (Conqueror's Flail, Mirrormind Crown)
 - 2 × `this creature remains on the battlefield` (Tishana's Tidebinder, Sower of Temptation)
 - 2 × `you attacked with creatures with total power n or greater this combat` (Battle Cry Goblin, Minion of the Mighty)
 - 2 × `it remains exiled` (Ramirez DePietro, Pillager, Kheru Spellsnatcher)
-- 2 × `creatures you control have total power n or greater` (Shaman of Forgotten Ways, Dragon-Scarred Bear)
 - 2 × `your library has no cards in it` (Stillness in Motion, Doctor Doom, Unrivaled)
-- 2 × `a creature died this turn` (Skirsdag High Priest, Undercity Scrounger)
 - 2 × `you've committed a crime this turn` (Servant of the Stinger, Seize the Secrets)
 - 2 × `this card is in your graveyard` (Riftstone Portal, Glory)
 - 2 × `~ remains on the battlefield` (The Wondrous Wasp, Intet, the Dreamer)
 - 1 × `it's your first, second, or third turn of the game` (Starting Town)
 - 1 × `your devotion to red is less than n` (Purphoros, God of the Forge)
+- 1 × `it's the first combat phase of the turn` (Genji Glove)
+- 1 × `you control a legendary creature` (The Shire)
+- 1 × `no mana was spent to cast it` (Vexing Bauble)
 
-## amount (93)
+## amount (94)
 
 - 16 × `its power` (Threefold Thunderhulk, Murderous Redcap, Caldera Pyremaw)
 - 5 × `that many` (Elder Brain, Hex Magic, Illuminate History)
@@ -163,7 +163,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `the amassed army's power` (Foray of Orcs, Surrounded by Orcs)
 - 2 × `half their` (Fraying Omnipotence, Pox Plague)
 
-## card filter (22)
+## card filter (21)
 
 - 3 × `nonland permanent` (Emeria Shepherd, Return to the Light Realms, Pull Through the Weft)
 - 2 × `historic` (Abstergo Entertainment, Samwise Gamgee)
@@ -175,11 +175,11 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `creature card and all other cards with the same name as that` (Echoing Return)
 - 1 × `number of zombie creature cards equal to the number of zombies sacrificed this way` (Empty the Laboratory)
 - 1 × `activate abilities` (Cryptic Trilobite)
-- 1 × `card that shares a creature type with that creature` (Conjurer's Mantle)
 - 1 × `instant, sorcery,` (Scholar of the Lost Trove)
 - 1 × `historic permanent card` (Thran Temporal Gateway)
 - 1 × `nonlegendary creature card with lesser mana value` (Kethek, Crucible Goliath)
 - 1 × `artifact, creature,` (Excava, the Risen Past)
+- 1 × `artifact, enchantment, and planeswalker` (Triumphant Reckoning)
 
 ## spell filter (11)
 

@@ -1302,7 +1302,35 @@
     "Zodiac Monkey": "0908ac70cfca320931f000ebcae12d36c9789408e3e48d8627479f254a11557d",
     "Zopandrel, Hunger Dominus": "3fb2373850b97ba8e69853c7ea2f6fdbdc3cd32ea4c88e968bf47bde8436347f",
     "Zuko's Exile": "00beb89f7451f9831d99bcdf884761bcd86ab6b8f8ec3dba3cb68d18a239d52d",
-    "Zurgo and Ojutai": "45392f93794edf49d1b74a1d73be74a4c4ce7f0815f3f49262a78b6a94618493"
+    "Zurgo and Ojutai": "45392f93794edf49d1b74a1d73be74a4c4ce7f0815f3f49262a78b6a94618493",
+    "Ankh of Mishra": "0040a63d5389cc55b4c52f7dc7797420c011f82b899841fe151f373a0a123f95",
+    "Applied Geometry": "7e9fa9935572ac24e1c0e3e3b3eaa755ef32f85ec3904dbb8dfb737db32e31a4",
+    "Body of Research": "1a8b799c5a976a61bd2291d6dea08f4998d7ccce0009b1513946ebe8df0e25b7",
+    "Croaking Counterpart": "0cc76714bc2dc80205a250dfbc155df6a67bd93560370da13d31c0bc9b6d6bcc",
+    "Devastating Onslaught": "2b25f907c9edf4364d1e19779a7301851dd34af0c6bf6fadbeefd1ddfcd3e842",
+    "Dryad Arbor": "989a109bec91371f25030cd86ec47294c92f20a9590facf02e5f7076dbbc4983",
+    "Electroduplicate": "5b32e4add9490ab56c32ba0eb1c771b815ce068680700467e05105afc480d5a8",
+    "Esika's Chariot": "e95587af8b88b8daa747e07608e8deb321742ff6acc3dbae7cdc4f666c50cf13",
+    "Followed Footsteps": "76ef72da9516c5a7bf3472d3a5133e5ffbde6fe6c84ebe41675fd9cdef132df2",
+    "Genesis Wave": "b3e86bcf0d26672596b880c53fc9f94caf956d5f33bb20c4f74735fd97ecd360",
+    "Gleeful Demolition": "e726d3537febc1cfc8440bd4e7f26cc28f993055c8cf6228d0d338aeaf335b87",
+    "Goblin Ringleader": "577872775137ad5fbe8490d6fdd88c484566124ce460d7c9649e70b382db6030",
+    "Heat Shimmer": "30a4ebe2f2c355eba41dd4c06b69662562094d8434e69068a264434e6e8e7cd8",
+    "Horn of the Mark": "cdd465d1caf4c616c674dc094302bc79da0a76b9ca6e44d1e4da904fe2eb3620",
+    "Horrific Assault": "7ce928eac14d81dc037c45aaca549e1b1ed99bd3987a136a6cb861b3d522bc57",
+    "Kamahl's Druidic Vow": "ae11930dd660aacc997983f83b0d78760a26bc6fea4fb05f2b2088e8e77ef964",
+    "Loki, the Deceiver": "a60153ccdf4087f27c3c11fdcbb9ad1b8743132dd461350ab7dd01517a21f3e2",
+    "Match the Odds": "a089db7f5d83d80b6a84a79697c37953ab8866c7e90a4b1a7909df66a4532f87",
+    "Mulch": "1ba39e16c21bd0aad506757ebc206259f261617b92dcc97fdff2368beeb6de2a",
+    "Necrosynthesis": "0170068595d2fb826d0469edb070ca7f429d9a264dae1bac4e781b3d32d7ae1f",
+    "Preston, the Vanisher": "0ab5519016d526565eab23ab8a8c9f7a2ff014428b1b309343154bd3f3f6bf9d",
+    "Ratadrabik of Urborg": "976d19df841a008ec4dd9856cec6b21292f50c1725e2b88c7df1cd3029810d8b",
+    "Reality Heist": "b0bb9acaf45c0025a1c738d1fa4815f1432ade28e8e2caa5c2a0fce77a0d1916",
+    "Seismic Sense": "d8b64c2d4225f8a18572581c6cce28617946a9216dab448039b9d9cfce7ebadd",
+    "Unlicensed Disintegration": "3d5c48085a0bbf07a7c345b4f75b7695e7cd568f6d93dc51354b0e9026a1d0a3",
+    "Urza, Prince of Kroog": "bc95d171578f3443713a053395065392cc68886dda70af0b0524a17df3855e09",
+    "Vaultborn Tyrant": "457ad00920a376b792eba29b002a43e219073030f9b32f34e160565dd346ef88",
+    "Zo-Zu the Punisher": "b37f8e7fbb67bae4e4a8d22841e4652cb67f4648c7de53e0d1ba37e325406cab"
   },
   "cards": {
     "00655037d7422a06b8926f8538613d5998a3c10bd7cdf633b10aa75e91e592d9": {
@@ -42755,6 +42783,867 @@
       "defense": null,
       "keywords": [
         "Flying"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "0040a63d5389cc55b4c52f7dc7797420c011f82b899841fe151f373a0a123f95": {
+      "oracleId": "63c1eda1-3e6f-4e9c-adf3-a43164df98bb",
+      "scryfallId": "a6f86a32-8863-45da-99be-ef886c89f2c5",
+      "name": "Ankh of Mishra",
+      "manaCost": "{2}",
+      "cmc": 2,
+      "colors": [],
+      "colorIdentity": [],
+      "typeLine": "Artifact",
+      "supertypes": [],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [],
+      "oracleText": "Whenever a land enters, this artifact deals 2 damage to that land's controller.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "0170068595d2fb826d0469edb070ca7f429d9a264dae1bac4e781b3d32d7ae1f": {
+      "oracleId": "661618a2-54c7-4136-beff-fff5ff7d84cb",
+      "scryfallId": "b75b89f1-e032-4d8c-b2b6-1b76e8644801",
+      "name": "Necrosynthesis",
+      "manaCost": "{1}{B}",
+      "cmc": 2,
+      "colors": [
+        "B"
+      ],
+      "colorIdentity": [
+        "B"
+      ],
+      "typeLine": "Enchantment — Aura",
+      "supertypes": [],
+      "types": [
+        "Enchantment"
+      ],
+      "subtypes": [
+        "Aura"
+      ],
+      "oracleText": "Enchant creature\nEnchanted creature has \"Whenever another creature dies, put a +1/+1 counter on this creature.\"\nWhen enchanted creature dies, look at the top X cards of your library, where X is its power. Put one of those cards into your hand and the rest on the bottom of your library in a random order.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Enchant"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "0ab5519016d526565eab23ab8a8c9f7a2ff014428b1b309343154bd3f3f6bf9d": {
+      "oracleId": "2e00ccc9-6d5f-4de3-bbec-48b49d363244",
+      "scryfallId": "952cb0b3-a6b7-4279-8833-3d8890b2d005",
+      "name": "Preston, the Vanisher",
+      "manaCost": "{3}{W}",
+      "cmc": 4,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Legendary Creature — Rabbit Wizard",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Rabbit",
+        "Wizard"
+      ],
+      "oracleText": "Whenever another nontoken creature you control enters, if it wasn't cast, create a token that's a copy of that creature, except it's a 0/1 white Illusion.\n{1}{W}, Sacrifice five Illusions: Exile target nonland permanent.",
+      "power": "2",
+      "toughness": "5",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "0cc76714bc2dc80205a250dfbc155df6a67bd93560370da13d31c0bc9b6d6bcc": {
+      "oracleId": "142b2f24-49f6-4ef8-9731-9ae2e513f796",
+      "scryfallId": "9847b22f-6660-4654-91a9-e0adb8606bab",
+      "name": "Croaking Counterpart",
+      "manaCost": "{1}{G}{U}",
+      "cmc": 3,
+      "colors": [
+        "G",
+        "U"
+      ],
+      "colorIdentity": [
+        "G",
+        "U"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Create a token that's a copy of target non-Frog creature, except it's a 1/1 green Frog.\nFlashback {3}{G}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flashback"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "1a8b799c5a976a61bd2291d6dea08f4998d7ccce0009b1513946ebe8df0e25b7": {
+      "oracleId": "e0c21b32-f672-4496-91ed-7b7f351eb539",
+      "scryfallId": "98b56823-0076-49cc-b5aa-4accb8e2782e",
+      "name": "Body of Research",
+      "manaCost": "{G}{G}{G}{U}{U}{U}",
+      "cmc": 6,
+      "colors": [
+        "G",
+        "U"
+      ],
+      "colorIdentity": [
+        "G",
+        "U"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Create a 0/0 green and blue Fractal creature token. Put X +1/+1 counters on it, where X is the number of cards in your library.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "1ba39e16c21bd0aad506757ebc206259f261617b92dcc97fdff2368beeb6de2a": {
+      "oracleId": "12c03a03-36bf-487e-b8be-e55399525da5",
+      "scryfallId": "9f6afdab-b41f-4713-b74a-e90e8bbbaf0a",
+      "name": "Mulch",
+      "manaCost": "{1}{G}",
+      "cmc": 2,
+      "colors": [
+        "G"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Reveal the top four cards of your library. Put all land cards revealed this way into your hand and the rest into your graveyard.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "2b25f907c9edf4364d1e19779a7301851dd34af0c6bf6fadbeefd1ddfcd3e842": {
+      "oracleId": "2e17cd4c-ebf0-40d0-b52d-b4d84bbcf7b3",
+      "scryfallId": "fc779971-24e2-46a8-86be-16f0b244a3d2",
+      "name": "Devastating Onslaught",
+      "manaCost": "{X}{X}{R}",
+      "cmc": 1,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Create X tokens that are copies of target artifact or creature you control. Those tokens gain haste until end of turn. Sacrifice them at the beginning of the next end step.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "30a4ebe2f2c355eba41dd4c06b69662562094d8434e69068a264434e6e8e7cd8": {
+      "oracleId": "5c80d39e-f3af-4d24-bca0-19f0bd0f5082",
+      "scryfallId": "86956f26-3761-4841-a9b5-f8205bf01f19",
+      "name": "Heat Shimmer",
+      "manaCost": "{2}{R}",
+      "cmc": 3,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Create a token that's a copy of target creature, except it has haste and \"At the beginning of the end step, exile this token.\"",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "3d5c48085a0bbf07a7c345b4f75b7695e7cd568f6d93dc51354b0e9026a1d0a3": {
+      "oracleId": "eaa2ff39-c3cf-428b-a2f1-a6a99a2c806b",
+      "scryfallId": "402c2c37-9439-4393-b9d7-d7abe8045d4d",
+      "name": "Unlicensed Disintegration",
+      "manaCost": "{1}{B}{R}",
+      "cmc": 3,
+      "colors": [
+        "B",
+        "R"
+      ],
+      "colorIdentity": [
+        "B",
+        "R"
+      ],
+      "typeLine": "Instant",
+      "supertypes": [],
+      "types": [
+        "Instant"
+      ],
+      "subtypes": [],
+      "oracleText": "Destroy target creature. If you control an artifact, Unlicensed Disintegration deals 3 damage to that creature's controller.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "457ad00920a376b792eba29b002a43e219073030f9b32f34e160565dd346ef88": {
+      "oracleId": "e8d0accc-b320-4c07-8a71-a09db860351e",
+      "scryfallId": "62b3f560-262b-4bc3-9aef-535fd7082c28",
+      "name": "Vaultborn Tyrant",
+      "manaCost": "{5}{G}{G}",
+      "cmc": 7,
+      "colors": [
+        "G"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "typeLine": "Creature — Dinosaur",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Dinosaur"
+      ],
+      "oracleText": "Trample\nWhenever this creature or another creature you control with power 4 or greater enters, you gain 3 life and draw a card.\nWhen this creature dies, if it's not a token, create a token that's a copy of it, except it's an artifact in addition to its other types.",
+      "power": "6",
+      "toughness": "6",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Trample"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "577872775137ad5fbe8490d6fdd88c484566124ce460d7c9649e70b382db6030": {
+      "oracleId": "4100e486-0d27-436c-8429-76bc2c1a26ab",
+      "scryfallId": "6911af4e-4abd-4cf9-8a86-ae5d680c6f12",
+      "name": "Goblin Ringleader",
+      "manaCost": "{3}{R}",
+      "cmc": 4,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Creature — Goblin",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Goblin"
+      ],
+      "oracleText": "Haste (This creature can attack and {T} as soon as it comes under your control.)\nWhen this creature enters, reveal the top four cards of your library. Put all Goblin cards revealed this way into your hand and the rest on the bottom of your library in any order.",
+      "power": "2",
+      "toughness": "2",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Haste"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "5b32e4add9490ab56c32ba0eb1c771b815ce068680700467e05105afc480d5a8": {
+      "oracleId": "112f2b3f-32e7-40b1-b80e-0b99184a840c",
+      "scryfallId": "abb06b1c-5d4e-49b9-9c4a-e60ab656a257",
+      "name": "Electroduplicate",
+      "manaCost": "{2}{R}",
+      "cmc": 3,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Create a token that's a copy of target creature you control, except it has haste and \"At the beginning of the end step, sacrifice this token.\"\nFlashback {2}{R}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flashback"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "76ef72da9516c5a7bf3472d3a5133e5ffbde6fe6c84ebe41675fd9cdef132df2": {
+      "oracleId": "732b1314-68bb-4d3d-9f3f-7e66e763caf5",
+      "scryfallId": "fe153c49-da2d-42b0-a6d1-77508b0fe8a9",
+      "name": "Followed Footsteps",
+      "manaCost": "{3}{U}{U}",
+      "cmc": 5,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Enchantment — Aura",
+      "supertypes": [],
+      "types": [
+        "Enchantment"
+      ],
+      "subtypes": [
+        "Aura"
+      ],
+      "oracleText": "Enchant creature\nAt the beginning of your upkeep, create a token that's a copy of enchanted creature.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Enchant"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "7ce928eac14d81dc037c45aaca549e1b1ed99bd3987a136a6cb861b3d522bc57": {
+      "oracleId": "4c7e091e-e3c1-446d-a442-4aacb3cdd575",
+      "scryfallId": "cfa6ed13-7bba-40c0-8e0e-4ffd3cea6241",
+      "name": "Horrific Assault",
+      "manaCost": "{G}",
+      "cmc": 1,
+      "colors": [
+        "G"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Target creature you control deals damage equal to its power to target creature or planeswalker you don't control. If you control an Eldrazi, you gain 3 life.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "7e9fa9935572ac24e1c0e3e3b3eaa755ef32f85ec3904dbb8dfb737db32e31a4": {
+      "oracleId": "88fc179c-055b-47c2-b830-1fd2b1377147",
+      "scryfallId": "f109f2eb-895b-44a6-b6b5-81bf3831ccd5",
+      "name": "Applied Geometry",
+      "manaCost": "{2}{G}{U}",
+      "cmc": 4,
+      "colors": [
+        "G",
+        "U"
+      ],
+      "colorIdentity": [
+        "G",
+        "U"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Create a token that's a copy of target non-Aura permanent you control, except it's a 0/0 Fractal creature in addition to its other types. Put six +1/+1 counters on it.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "976d19df841a008ec4dd9856cec6b21292f50c1725e2b88c7df1cd3029810d8b": {
+      "oracleId": "b3ab43f2-4f2b-4439-9254-0110ce443fdb",
+      "scryfallId": "9315812d-03e8-4eb4-a693-e7adf281f7fb",
+      "name": "Ratadrabik of Urborg",
+      "manaCost": "{2}{W}{B}",
+      "cmc": 4,
+      "colors": [
+        "B",
+        "W"
+      ],
+      "colorIdentity": [
+        "B",
+        "W"
+      ],
+      "typeLine": "Legendary Creature — Zombie Wizard",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Zombie",
+        "Wizard"
+      ],
+      "oracleText": "Vigilance, ward {2}\nOther Zombies you control have vigilance.\nWhenever another legendary creature you control dies, create a token that's a copy of that creature, except it's not legendary and it's a 2/2 black Zombie in addition to its other colors and types.",
+      "power": "3",
+      "toughness": "3",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Vigilance",
+        "Ward"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "989a109bec91371f25030cd86ec47294c92f20a9590facf02e5f7076dbbc4983": {
+      "oracleId": "e996cd67-739c-40f4-b276-0042acf26c71",
+      "scryfallId": "e3ddbebf-72cd-4d1b-ba0d-d94934654ab7",
+      "name": "Dryad Arbor",
+      "manaCost": null,
+      "cmc": 0,
+      "colors": [
+        "G"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "typeLine": "Land Creature — Forest Dryad",
+      "supertypes": [],
+      "types": [
+        "Land",
+        "Creature"
+      ],
+      "subtypes": [
+        "Forest",
+        "Dryad"
+      ],
+      "oracleText": "(This land isn't a spell, it's affected by summoning sickness, and it has \"{T}: Add {G}.\")",
+      "power": "1",
+      "toughness": "1",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "a089db7f5d83d80b6a84a79697c37953ab8866c7e90a4b1a7909df66a4532f87": {
+      "oracleId": "797d8776-9dcf-45b1-8c5e-1d025f916773",
+      "scryfallId": "28494ff6-efb7-4d3b-a7b3-21425df80490",
+      "name": "Match the Odds",
+      "manaCost": "{2}{G}",
+      "cmc": 3,
+      "colors": [
+        "G"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "typeLine": "Sorcery — Lesson",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [
+        "Lesson"
+      ],
+      "oracleText": "Create a 1/1 white Ally creature token. Put a +1/+1 counter on it for each creature your opponents control.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "a60153ccdf4087f27c3c11fdcbb9ad1b8743132dd461350ab7dd01517a21f3e2": {
+      "oracleId": "17e45fd8-c924-4b42-87ad-189469a8dd18",
+      "scryfallId": "c0cd3d41-909b-4f20-a44b-db82807d10ae",
+      "name": "Loki, the Deceiver",
+      "manaCost": "{1}{U}{B}{R}",
+      "cmc": 4,
+      "colors": [
+        "B",
+        "R",
+        "U"
+      ],
+      "colorIdentity": [
+        "B",
+        "R",
+        "U"
+      ],
+      "typeLine": "Legendary Creature — God Sorcerer Villain",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "God",
+        "Sorcerer",
+        "Villain"
+      ],
+      "oracleText": "Whenever Loki attacks, create a tapped and attacking token that's a copy of another target Villain you control, except it isn't legendary and it's an Illusion in addition to its other types. Sacrifice that token at the beginning of the next end step.\nWhenever one or more Villains you control deal combat damage to a player, draw a card.",
+      "power": "4",
+      "toughness": "4",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "ae11930dd660aacc997983f83b0d78760a26bc6fea4fb05f2b2088e8e77ef964": {
+      "oracleId": "7d012731-f921-47bf-a2da-ce494650cd4f",
+      "scryfallId": "bf95ef60-e67b-466d-a6cb-d487ffa88b72",
+      "name": "Kamahl's Druidic Vow",
+      "manaCost": "{X}{G}{G}",
+      "cmc": 2,
+      "colors": [
+        "G"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "typeLine": "Legendary Sorcery",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "(You may cast a legendary sorcery only if you control a legendary creature or planeswalker.)\nLook at the top X cards of your library. You may put any number of land and/or legendary permanent cards with mana value X or less from among them onto the battlefield. Put the rest into your graveyard.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "b0bb9acaf45c0025a1c738d1fa4815f1432ade28e8e2caa5c2a0fce77a0d1916": {
+      "oracleId": "569da5d3-6af2-4021-a464-b30ebaaf6fa0",
+      "scryfallId": "5bc954d7-322a-45b8-9e25-6e9a97fbde61",
+      "name": "Reality Heist",
+      "manaCost": "{5}{U}{U}",
+      "cmc": 7,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Instant",
+      "supertypes": [],
+      "types": [
+        "Instant"
+      ],
+      "subtypes": [],
+      "oracleText": "Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)\nLook at the top seven cards of your library. You may reveal up to two artifact cards from among them and put them into your hand. Put the rest on the bottom of your library in a random order.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Affinity"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "b37f8e7fbb67bae4e4a8d22841e4652cb67f4648c7de53e0d1ba37e325406cab": {
+      "oracleId": "0e412b68-9179-4094-960a-95692428855b",
+      "scryfallId": "e7c927d6-911d-4a37-89a2-6c500edf4dd7",
+      "name": "Zo-Zu the Punisher",
+      "manaCost": "{1}{R}{R}",
+      "cmc": 3,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Legendary Creature — Goblin Warrior",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Goblin",
+        "Warrior"
+      ],
+      "oracleText": "Whenever a land enters, Zo-Zu deals 2 damage to that land's controller.",
+      "power": "2",
+      "toughness": "2",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "b3e86bcf0d26672596b880c53fc9f94caf956d5f33bb20c4f74735fd97ecd360": {
+      "oracleId": "e2487868-f386-438e-a73f-b494f6d35fac",
+      "scryfallId": "d46f7ddb-f986-4f1f-b096-ae1a02d0bdc8",
+      "name": "Genesis Wave",
+      "manaCost": "{X}{G}{G}{G}",
+      "cmc": 3,
+      "colors": [
+        "G"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Reveal the top X cards of your library. You may put any number of permanent cards with mana value X or less from among them onto the battlefield. Then put all cards revealed this way that weren't put onto the battlefield into your graveyard.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "bc95d171578f3443713a053395065392cc68886dda70af0b0524a17df3855e09": {
+      "oracleId": "6a448862-e8d8-4a08-8e3d-5460afa29b4d",
+      "scryfallId": "5a7329cd-95af-4d71-984f-f5f28982520c",
+      "name": "Urza, Prince of Kroog",
+      "manaCost": "{2}{W}{U}",
+      "cmc": 4,
+      "colors": [
+        "U",
+        "W"
+      ],
+      "colorIdentity": [
+        "U",
+        "W"
+      ],
+      "typeLine": "Legendary Creature — Human Artificer",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Artificer"
+      ],
+      "oracleText": "Artifact creatures you control get +2/+2.\n{6}: Create a token that's a copy of target artifact you control, except it's a 1/1 Soldier creature in addition to its other types.",
+      "power": "2",
+      "toughness": "3",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "cdd465d1caf4c616c674dc094302bc79da0a76b9ca6e44d1e4da904fe2eb3620": {
+      "oracleId": "9b836c32-84f0-41ae-b7d9-67b92c743c60",
+      "scryfallId": "dd86b71f-d736-426f-bf15-013bc8da1a08",
+      "name": "Horn of the Mark",
+      "manaCost": "{2}",
+      "cmc": 2,
+      "colors": [],
+      "colorIdentity": [],
+      "typeLine": "Legendary Artifact",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [],
+      "oracleText": "Whenever two or more creatures you control attack a player, look at the top five cards of your library. You may reveal a creature card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "d8b64c2d4225f8a18572581c6cce28617946a9216dab448039b9d9cfce7ebadd": {
+      "oracleId": "9d586c74-b1dd-4fcb-a24a-c703d250fa63",
+      "scryfallId": "a7b93c2a-c478-4734-8aca-03f3e9c11b20",
+      "name": "Seismic Sense",
+      "manaCost": "{G}",
+      "cmc": 1,
+      "colors": [
+        "G"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "typeLine": "Sorcery — Lesson",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [
+        "Lesson"
+      ],
+      "oracleText": "Look at the top X cards of your library, where X is the number of lands you control. You may reveal a creature or land card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "e726d3537febc1cfc8440bd4e7f26cc28f993055c8cf6228d0d338aeaf335b87": {
+      "oracleId": "66465bc1-4a34-4951-be53-57f90002976a",
+      "scryfallId": "a3e4efa6-5783-4a51-99c6-116d1a8f01cf",
+      "name": "Gleeful Demolition",
+      "manaCost": "{R}",
+      "cmc": 1,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Destroy target artifact. If you controlled that artifact, create three 1/1 red Phyrexian Goblin creature tokens.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "e95587af8b88b8daa747e07608e8deb321742ff6acc3dbae7cdc4f666c50cf13": {
+      "oracleId": "8e7b079d-9ede-421c-bd2b-f9a5126a8e6f",
+      "scryfallId": "a87606cc-fbf0-4e2c-9798-f1c935d0573d",
+      "name": "Esika's Chariot",
+      "manaCost": "{3}{G}",
+      "cmc": 4,
+      "colors": [
+        "G"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "typeLine": "Legendary Artifact — Vehicle",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Vehicle"
+      ],
+      "oracleText": "When Esika's Chariot enters, create two 2/2 green Cat creature tokens.\nWhenever Esika's Chariot attacks, create a token that's a copy of target token you control.\nCrew 4",
+      "power": "4",
+      "toughness": "4",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Crew"
       ],
       "layout": "normal",
       "commanderLegality": "legal",

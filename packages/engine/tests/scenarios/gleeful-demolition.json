@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "card": "Gleeful Demolition",
+  "supportCards": [
+    {
+      "name": "Scenario Trinket",
+      "typeLine": "Artifact",
+      "manaCost": "{1}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "gleeful-demolition-own-artifact",
+      "title": "Gleeful Demolition: destroy your own artifact",
+      "clauses": [1],
+      "instructions": ["Cast Gleeful Demolition on your own Scenario Trinket."],
+      "expectedOutcome": "Scenario Trinket is destroyed and P1 has three Phyrexian Goblin tokens.",
+      "seats": {
+        "P1": {
+          "hand": ["Gleeful Demolition"],
+          "battlefield": ["Mountain", "Scenario Trinket"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Gleeful Demolition/",
+          "targets": ["Scenario Trinket"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Trinket"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Phyrexian Goblin", "Phyrexian Goblin", "Phyrexian Goblin"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gleeful-demolition-their-artifact",
+      "title": "Gleeful Demolition: destroy an opponent's artifact",
+      "clauses": [1],
+      "instructions": ["Cast Gleeful Demolition on P2's Scenario Trinket."],
+      "expectedOutcome": "Scenario Trinket is destroyed and no Goblin tokens are made.",
+      "seats": {
+        "P1": {
+          "hand": ["Gleeful Demolition"],
+          "battlefield": ["Mountain"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Trinket"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Gleeful Demolition/",
+          "targets": ["Scenario Trinket"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Trinket"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "lacks": ["Phyrexian Goblin"]
+          }
+        }
+      ]
+    }
+  ]
+}

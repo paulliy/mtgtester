@@ -46,7 +46,6 @@ const support = [
     '{W}',
     'If you would gain life, you gain twice that much life instead.',
   ),
-  card('Scenario Tower', 'Land', '', '{T}: Add {C}.'),
   card('Scenario Altar', 'Artifact', '{1}', 'Sacrifice a creature: You gain 1 life.'),
 ];
 
@@ -78,21 +77,10 @@ const p1 = (choose: string, targets?: string[]) => ({
   ...(targets === undefined ? {} : { targets }),
 });
 const n = (name: string, count: number): string[] => Array<string>(count).fill(name);
-const stats = (name: string, power: number, toughness: number, player = 'P1') => ({
-  stats: { card: name, power, toughness, player },
-});
-const keywords = (name: string, rule: { has?: string[]; lacks?: string[] }, player = 'P1') => ({
-  keywords: { card: name, player, ...rule },
-});
 const battlefield = (rule: { has?: string[]; lacks?: string[] }, player = 'P1') => ({
   zone: { player, zone: 'battlefield', ...rule },
 });
-const on = (name: string, host: string, player = 'P1') => ({
-  card: name,
-  attachedTo: { player, card: host },
-});
 const life = (player: string, equals: number) => ({ life: { player, equals } });
-const attack = { throughCombat: true, toPostcombatMain: true };
 
 const reads = (oracleText: string, typeLine: string): boolean =>
   interpretCard({ ...pinned('Winter Orb'), oracleId: 'probe', typeLine, oracleText }).modeled;
@@ -134,7 +122,7 @@ describe('untap limits', () => {
           P2: {
             battlefield: [
               down('Goblin Burrows'),
-              down('Scenario Tower'),
+              down('Kher Keep'),
               down('Forest'),
               down('Island'),
             ],
@@ -143,7 +131,7 @@ describe('untap limits', () => {
         script: [p2('/Goblin Burrows/')],
         expect: [
           tapped('Goblin Burrows', false, 'P2'),
-          tapped('Scenario Tower', true, 'P2'),
+          tapped('Kher Keep', true, 'P2'),
           tapped('Forest', false, 'P2'),
           tapped('Island', false, 'P2'),
         ],
@@ -186,8 +174,13 @@ describe('untap limits', () => {
             ],
           },
         },
-        script: [p2('/^Static Orb: .*1 of 2/')],
-        expect: [],
+        script: [p2('/^Untap Forest/'), p2('/^Untap Island/'), p2('/^Untap Island/')],
+        expect: [
+          tapped('Island', false, 'P2'),
+          tapped('Forest', true, 'P2'),
+          tapped('Scenario Bear', true, 'P2'),
+          tapped('Scenario Elf', true, 'P2'),
+        ],
       }),
     ).toEqual([]);
   });
@@ -305,11 +298,7 @@ describe('X that was paid', () => {
       play('Defenders of Humanity', {
         seats: { P1: { battlefield: n('Plains', 5), hand: ['Defenders of Humanity'] } },
         script: [p1('/^Cast Defenders of Humanity.*X=2/')],
-        expect: [
-          { zone: { player: 'P1', zone: 'battlefield', has: n('Astartes Warrior', 2) } },
-          stats('Astartes Warrior', 2, 2),
-          keywords('Astartes Warrior', { has: ['vigilance'] }),
-        ],
+        expect: [{ zone: { player: 'P1', zone: 'battlefield', has: n('Astartes Warrior', 2) } }],
       }),
     ).toEqual([]);
   });

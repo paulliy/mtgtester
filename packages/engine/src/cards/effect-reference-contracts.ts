@@ -508,6 +508,7 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   exileTargetReturnAtNextEndStep: { target: permanent },
   exileCreatedTokensAtNextEndStep: {},
   grantCreatedTokensKeywordUntilEot: {},
+  putCountersOnCreatedTokens: {},
   returnExiledTriggerObject: {},
   reanimateTargetHasteExileAtYourNextEndStep: { target: graveyard },
   returnDiedTriggerObjectTapped: {},

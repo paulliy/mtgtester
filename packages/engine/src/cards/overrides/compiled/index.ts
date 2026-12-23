@@ -5941,65 +5941,6 @@ const BATCH_CHUNK_003: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'f6747295-d21d-40d7-bc70-baa4a37ae668',
-    name: 'Gimli of the Glittering Caves',
-    handledLines: [
-      'Whenever another legendary creature you control enters, put a +1/+1 counter on ~.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'permanent',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'other',
-                  },
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'supertype',
-                    value: 'Legendary',
-                  },
-                  {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                ],
-              },
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'putCountersEach',
-              selector: {
-                kind: 'self',
-              },
-              counter: '+1/+1',
-              count: 1,
-            },
-          ],
-          description:
-            'Whenever another legendary creature you control enters, put a +1/+1 counter on Gimli.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-003',
-    patchSha256: '5fce2d9d3b05c1919c58d023e294e5ab23f83ae7e0e54251a29a8cb195efe1ef',
-    behaviorSha256: '889f62fbc2bbdc4a4942efff7b6d034ec4d140cf57a834e8695154128480952b',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '79e69a91-d580-47fb-be76-1e32c50d2fa0',
     name: 'Great Divide Guide',
     handledLines: ['Each land and Ally you control has "{T}: Add one mana of any color."'],
@@ -14339,53 +14280,6 @@ const BATCH_CHUNK_006: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '4f2adfd0-c8ab-4bcc-ae55-cb0e798aec7f',
-    name: 'Time of Need',
-    handledLines: [
-      'Search your library for a legendary creature card, reveal it, put it into your hand, then shuffle.',
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [],
-        effects: [
-          {
-            op: 'searchLibrary',
-            filter: {
-              kind: 'allOf',
-              of: [
-                {
-                  kind: 'supertype',
-                  value: 'Legendary',
-                },
-                {
-                  kind: 'type',
-                  value: 'Creature',
-                },
-              ],
-            },
-            destinations: [
-              {
-                zone: 'hand',
-              },
-            ],
-            reveal: true,
-          },
-          {
-            op: 'shuffle',
-          },
-        ],
-        description:
-          'Search your library for a legendary creature card, reveal it, put it into your hand, then shuffle.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-006',
-    patchSha256: '58c1b0ca320943a2dcd5955eed17c1bf597e06c72dd7b57946f0a3807bd7fbf9',
-    behaviorSha256: '91df43daeab553db0257c6239fcab22dc1bf124f002b9982368f2b3fec47f2db',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '991efbf1-299d-4892-aeab-8ff9827f7168',
     name: 'Transit Mage',
     handledLines: [
@@ -16129,59 +16023,6 @@ const BATCH_CHUNK_007: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '96ebcd8b-ae3c-47b0-b895-bfc9848713e5',
-    name: 'Gimli, Counter of Kills',
-    handledLines: [
-      "Whenever a creature an opponent controls dies, ~ deals 1 damage to that creature's controller.",
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'dies',
-            subject: {
-              kind: 'permanent',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'controller',
-                    who: 'opponents',
-                  },
-                  {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                ],
-              },
-            },
-            subjectControllerIsEventPlayer: true,
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'dealDamage',
-              target: 'eventPlayer',
-              amount: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-          ],
-          description:
-            "Whenever a creature an opponent controls dies, Gimli deals 1 damage to that creature's controller.",
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-007',
-    patchSha256: '1a324e7fe278300eceb1fa4853827d3b5790ff3a0d672b748b0369267f21aeb0',
-    behaviorSha256: '00a4a502932c775a07e7e9bb91e78339714a9fbda96bb7567307d5280c4e8243',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '7785ffd4-f169-475d-9558-ce4877b3378a',
     name: 'Gleaming Bastion',
     handledLines: [
@@ -16808,101 +16649,6 @@ const BATCH_CHUNK_007: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-007',
     patchSha256: '6bd3f5f3281cb09e2fca4dc3fb6d4018439a6066b81b5338bcdfe3cdea22e179',
     behaviorSha256: '8b8b6767c3117ce6560ffc449cd2df8150bd1478cedf7c11e11922f8d67e692b',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'fec6a4a7-4ded-4062-b99b-c1826dea7113',
-    name: 'Meriadoc Brandybuck',
-    handledLines: [
-      'Whenever one or more Halflings you control attack a player, create a Food token.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'attackDeclared',
-            attacker: 'you',
-            attacking: {
-              who: 'opponent',
-              planeswalkers: false,
-            },
-            attackerFilter: {
-              kind: 'subtype',
-              value: 'Halfling',
-            },
-            perDefender: true,
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'createToken',
-              spec: {
-                name: 'Food',
-                typeLine: 'Artifact — Food',
-                types: ['Artifact'],
-                subtypes: ['Food'],
-                colors: [],
-                power: null,
-                toughness: null,
-                activatedAbilities: [
-                  {
-                    costs: [
-                      {
-                        kind: 'mana',
-                        cost: {
-                          generic: 2,
-                          colored: {
-                            W: 0,
-                            U: 0,
-                            B: 0,
-                            R: 0,
-                            G: 0,
-                          },
-                          colorless: 0,
-                        },
-                      },
-                      {
-                        kind: 'tap',
-                      },
-                      {
-                        kind: 'sacrificeSelf',
-                      },
-                    ],
-                    timing: 'any',
-                    ability: {
-                      kind: 'activated',
-                      targets: [],
-                      effects: [
-                        {
-                          op: 'gainLife',
-                          amount: {
-                            kind: 'const',
-                            n: 3,
-                          },
-                        },
-                      ],
-                      description: '{2}, {T}, Sacrifice this token: You gain 3 life.',
-                    },
-                  },
-                ],
-              },
-              count: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-          ],
-          description:
-            'Whenever one or more Halflings you control attack a player, create a Food token.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-007',
-    patchSha256: 'a7c08e80d3cb32d401f59f8121ff4006ad0f01b0e4a6bd70edcb682083a2beaa',
-    behaviorSha256: 'dbc105862c38a5a646f23a3fc813540f1799513b0879bdfc339e98b15805bed4',
     acceptedBy: 'main-thread',
   },
   {
@@ -26167,63 +25913,6 @@ const BATCH_CHUNK_011: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'f5e2fb92-4678-410c-8c83-42aead9d29d3',
-    name: 'Arterial Flow',
-    handledLines: [
-      'Each opponent discards two cards. If you control a Vampire, each opponent loses 2 life and you gain 2 life.',
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [],
-        effects: [
-          {
-            op: 'discardEachPlayer',
-            scope: 'opponents',
-            count: {
-              kind: 'const',
-              n: 2,
-            },
-          },
-          {
-            op: 'conditionalEffect',
-            condition: {
-              kind: 'countPermanents',
-              selector: {
-                kind: 'subtype',
-                value: 'Vampire',
-              },
-              scope: 'you',
-              cmp: '>=',
-              n: 1,
-            },
-            then: [
-              {
-                op: 'eachOpponentLosesLife',
-                amount: 2,
-              },
-              {
-                op: 'gainLife',
-                amount: {
-                  kind: 'const',
-                  n: 2,
-                },
-              },
-            ],
-            else: [],
-          },
-        ],
-        description:
-          'Each opponent discards two cards. If you control a Vampire, each opponent loses 2 life and you gain 2 life.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-011',
-    patchSha256: '0f6120c1ca3b417282ae305aba735d3ea2c5e4d4fdaf742cc32b697ad8e1fda7',
-    behaviorSha256: '11d280314032016aa1a7639794efc4b1de28a6adeb086e725ea3f5126b41db2a',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '3f008b57-6471-4785-9571-3b90193da7e2',
     name: 'Ashroot Animist',
     handledLines: [
@@ -32043,84 +31732,6 @@ const BATCH_CHUNK_013: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '7165fade-ea96-4026-bc80-620729b8f70c',
-    name: 'Destructive Revelry',
-    handledLines: [
-      "Destroy target artifact or enchantment. ~ deals 2 damage to that permanent's controller.",
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [
-          {
-            kind: 'artifactOrEnchantment',
-          },
-        ],
-        effects: [
-          {
-            op: 'destroy',
-            target: 0,
-          },
-          {
-            op: 'dealDamage',
-            target: {
-              controllerOf: 0,
-            },
-            amount: {
-              kind: 'const',
-              n: 2,
-            },
-          },
-        ],
-        description:
-          "Destroy target artifact or enchantment. Destructive Revelry deals 2 damage to that permanent's controller.",
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-013',
-    patchSha256: '31a207952de7caf30766edac2d5e27da42611d6a52bbf4673d840200777c77fa',
-    behaviorSha256: '445e8d260eb75dfbf05d841c7bf18dd96524149af31a334662829a85a44d2a91',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '77acdc13-e1b5-4a6c-9be1-b987e8256f10',
-    name: 'Drawn from Dreams',
-    handledLines: [
-      'Look at the top seven cards of your library. Put two of them into your hand and the rest on the bottom of your library in a random order.',
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [],
-        effects: [
-          {
-            op: 'lookAtTopN',
-            count: 7,
-            mayPut: {
-              filter: {
-                kind: 'allOf',
-                of: [],
-              },
-              destination: {
-                zone: 'hand',
-              },
-              required: true,
-              count: 2,
-            },
-            rest: 'bottomRandom',
-          },
-        ],
-        description:
-          'Look at the top seven cards of your library. Put two of them into your hand and the rest on the bottom of your library in a random order.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-013',
-    patchSha256: '034298cef876e40e109c274166189612481fda667500062ae71dabec8e367a01',
-    behaviorSha256: '0314c0e68c5e9a8c61c2413fbe4bb4f2f1f2b1c0ce99fa107acfb603dea4ebee',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '9fa3286b-ee10-4f68-bfc3-974cdc39d986',
     name: 'Drillworks Mole',
     handledLines: [
@@ -34116,48 +33727,6 @@ const BATCH_CHUNK_014: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'e3b70a85-4296-411f-a673-7992b0c8a9aa',
-    name: 'Attuma, Atlantean Warlord',
-    handledLines: ['Whenever one or more Merfolk you control attack a player, draw a card.'],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'attackDeclared',
-            attacker: 'you',
-            attacking: {
-              who: 'opponent',
-              planeswalkers: false,
-            },
-            attackerFilter: {
-              kind: 'subtype',
-              value: 'Merfolk',
-            },
-            perDefender: true,
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'draw',
-              count: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-          ],
-          description: 'Whenever one or more Merfolk you control attack a player, draw a card.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-014',
-    patchSha256: '8c34c47e8b6351fd4646c3f4194131bac7773236003aa2a734cb2c2ece52b59b',
-    behaviorSha256: '508e031ee178a6d5c719c08fa6c164b765b558755adf910ba1a30b3050a17593',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'cf0936ea-2741-43a4-ad6a-a1258b54945b',
     name: 'Aura Thief',
     handledLines: ['When this creature dies, you gain control of all enchantments.'],
@@ -34539,50 +34108,6 @@ const BATCH_CHUNK_014: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-014',
     patchSha256: 'd34b786b265f084b0a6382a7db09f1064b8b0bf99dcb418dd29ece0e07a82705',
     behaviorSha256: '0eeca6d0933d984b2fc201c9ed67610fa565c66f9184ad014bad437782cb5519',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '0248bf01-14e0-4a39-ba3a-5177fe272fe9',
-    name: 'Commune with Evil',
-    handledLines: [
-      'Look at the top four cards of your library. Put one of them into your hand and the rest into your graveyard. You gain 3 life.',
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [],
-        effects: [
-          {
-            op: 'lookAtTopN',
-            count: 4,
-            mayPut: {
-              filter: {
-                kind: 'allOf',
-                of: [],
-              },
-              destination: {
-                zone: 'hand',
-              },
-              required: true,
-            },
-            rest: 'graveyard',
-          },
-          {
-            op: 'gainLife',
-            amount: {
-              kind: 'const',
-              n: 3,
-            },
-          },
-        ],
-        description:
-          'Look at the top four cards of your library. Put one of them into your hand and the rest into your graveyard. You gain 3 life.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-014',
-    patchSha256: '05ac643752f14f15ab7736980e69724237964a687ee182143c9a618999a26732',
-    behaviorSha256: '8050e5d6dad7f05ac2c39db4e5d57b3e9e6a67571031ac8e4fcb1df8f9e1c4e7',
     acceptedBy: 'main-thread',
   },
   {
@@ -41192,70 +40717,6 @@ const BATCH_CHUNK_016: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'a74494ef-aa35-4830-9b4c-47bff5270efc',
-    name: 'Memorial to Unity',
-    handledLines: [
-      '{2}{G}, {T}, Sacrifice this land: Look at the top five cards of your library. You may reveal a creature card from among them and put it into your hand. Then put the rest on the bottom of your library in a random order.',
-    ],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 2,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 0,
-                  R: 0,
-                  G: 1,
-                },
-                colorless: 0,
-              },
-            },
-            {
-              kind: 'tap',
-            },
-            {
-              kind: 'sacrificeSelf',
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'lookAtTopN',
-                count: 5,
-                mayPut: {
-                  filter: {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                  destination: {
-                    zone: 'hand',
-                  },
-                  reveal: true,
-                },
-                rest: 'bottomRandom',
-              },
-            ],
-            description:
-              '{2}{G}, {T}, Sacrifice this land: Look at the top five cards of your library. You may reveal a creature card from among them and put it into your hand. Then put the rest on the bottom of your library in a random order.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-016',
-    patchSha256: '3a3cedcd03515d1fa3a6bf1005cd3a9b7a56969a49b56fc0089eecdcc8370070',
-    behaviorSha256: '61749ae050942cd0e11f87ddfcbbee7d9afdd2cbba9ebaba5dc97e600687478e',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '31f3d37f-e613-427f-b34c-cc87611ea078',
     name: 'Muse Seeker',
     handledLines: [
@@ -41688,44 +41149,6 @@ const BATCH_CHUNK_016: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-016',
     patchSha256: '1c2304ff7888ec22b08e27b83aeccf47d8465b17ceb044f587f34f04c4ebf7e0',
     behaviorSha256: 'f8bd82c70b011d7da1200e392896229642238dece3a81cde78ba059ca6dd5be6',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'e0583f29-c344-4b56-b0dc-bef1089a95c7',
-    name: 'Smash to Smithereens',
-    handledLines: ["Destroy target artifact. ~ deals 3 damage to that artifact's controller."],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [
-          {
-            kind: 'artifact',
-          },
-        ],
-        effects: [
-          {
-            op: 'destroy',
-            target: 0,
-          },
-          {
-            op: 'dealDamage',
-            target: {
-              controllerOf: 0,
-            },
-            amount: {
-              kind: 'const',
-              n: 3,
-            },
-          },
-        ],
-        description:
-          "Destroy target artifact. Smash to Smithereens deals 3 damage to that artifact's controller.",
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-016',
-    patchSha256: '1ec0bb6970486976727982231a5e4419299bdc00862a792b1125f934bf29d429',
-    behaviorSha256: 'd2f853ca03085f2af60590dd68b2b091053c7b1f69489edb95dc7105bf4098c5',
     acceptedBy: 'main-thread',
   },
   {

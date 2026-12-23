@@ -2027,9 +2027,20 @@ export type Effect =
       count: Value;
       exceptNonLegendary?: boolean;
       addTypes?: string[];
+      /** "it's a Spirit in addition to its other types". */
+      addSubtypes?: string[];
+      /** "it's a 1/1 green Frog" (Croaking Counterpart): its only creature types (CR 707.9b). */
+      setCreatureSubtypes?: string[];
+      /** "… a 1/1 green Frog" sets its colors; "… to its other colors and types" adds one. */
+      setColors?: Color[];
+      addColors?: Color[];
+      /** `except it has "At the beginning of the end step, sacrifice this token."` */
+      addTriggers?: Ability[];
       powerOverride?: number | Value;
       toughnessOverride?: number | Value;
       addKeywords?: KeywordAbility[];
+      /** "Create a tapped and attacking token that's a copy of …": never declared (CR 508.4). */
+      attacking?: true;
       sacrificeAt?: 'endStep';
       /** "Create a tapped token that's a copy of …" (Compy Swarm). */
       tapped?: true;
@@ -2215,7 +2226,7 @@ export type Effect =
    */
   | {
       op: 'lookAtTopN';
-      count: number;
+      count: number | Value;
       /** What may be taken from among them, and where it goes. Optional — "you may". */
       mayPut?: {
         filter: Selector;
@@ -2226,8 +2237,18 @@ export type Effect =
         attachEquipment?: true;
         /** "Put one of them into your hand": a matching card must be taken, with no decline. */
         required?: true;
-        /** "Put two of them into your hand" (Stock Up): that many picks, hand destination only. */
+        /**
+         * "Put two of them into your hand" (Stock Up): that many picks, hand destination only. With
+         * `pick: 'any'`, the most that may be taken ("up to two land cards", Expand the Sphere).
+         */
         count?: number;
+        /**
+         * `any`: any number of matching cards, chosen and then moved together (Genesis Wave).
+         * `all`: every matching card, with no choice (Mulch, Goblin Ringleader).
+         */
+        pick?: 'any' | 'all';
+        /** "with mana value X or less": an upper bound read as the effect resolves. */
+        maxManaValue?: Value;
       };
       /**
        * Where everything not taken ends up; `graveyard`: "and the rest into your graveyard".
@@ -2245,7 +2266,9 @@ export type Effect =
         | 'bottom'
         | 'mayHand'
         | 'mayGraveyard'
-        | 'mayBottom';
+        | 'mayBottom'
+        /** "Then shuffle the rest into your library" (Genesis Hydra). */
+        | 'shuffle';
       /** "Reveal the top card" rather than look: every looked-at card is shown (CR 701.16). */
       revealAll?: true;
       /** After replacing the looked-at cards, offer to shuffle the whole library. */
@@ -3002,6 +3025,12 @@ export type Effect =
       /** "It gains haste." with no duration (Saheeli, the Sun's Brilliance): for good. */
       permanent?: true;
     }
+  /**
+   * "Create a 0/0 … Fractal creature token. Put X +1/+1 counters on it" (Body of Research, Applied
+   * Geometry): counters on every token this resolution created and still on the battlefield. The
+   * count is read once.
+   */
+  | { op: 'putCountersOnCreatedTokens'; counter: string; count: Value | number }
   /**
    * "Return this card [from your graveyard] to the battlefield [attached to that creature] [at the
    * beginning of the next end step]" once the source has left the battlefield (Screams from

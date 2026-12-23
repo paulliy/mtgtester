@@ -3,8 +3,8 @@
  * - "Create a token that's a copy of <target permanent | it | equipped creature>, except …"
  *   (Molten Duplication, Helm of the Host, Impostor Syndrome, Irenicus's Vile Duplication): the
  *   exceptions — not legendary, an added card type, added keywords, a set power and toughness —
- *   are part of the token's copiable values (CR 707.9b). A creature type, a color or a quoted
- *   ability stays unparsed.
+ *   are part of the token's copiable values (CR 707.9b). Creature types, colors and quoted
+ *   abilities came with batch 53.
  * - After a created token, "It gains haste" with no duration lasts (Saheeli, the Sun's
  *   Brilliance), and "Sacrifice it at the beginning of the next end step" is one delayed trigger
  *   for the tokens this resolution created (CR 603.7); "it" there is the token, not the target
@@ -51,12 +51,6 @@ describe('batch 36', () => {
   });
 
   it('batch36-refusals', () => {
-    // A creature type added to a copy is not an exception the token copy carries.
-    expect(
-      probe(
-        "Whenever another nontoken creature you control dies, create a token that's a copy of that creature, except it's a Nightmare in addition to its other types.",
-      ).modeled,
-    ).toBe(false);
     // "Except it's legendary" adds a supertype, which the token copy can't.
     expect(
       probe(

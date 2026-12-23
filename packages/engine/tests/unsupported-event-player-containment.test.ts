@@ -39,7 +39,13 @@ const pinnedNames = [
 ];
 // Coverage PR12 models these two with engine and Card Test Lab evidence (pr12-*.test.ts).
 const retired = ['Black Bolt, Inhuman King', 'Dingus Staff'];
-const names = pinnedNames.filter((name) => !retired.includes(name));
+// Batch 53 reads "that creature's controller" after a targeting sentence as the target's controller,
+// which needs no event player; batch53.test.ts plays that reading with Unlicensed Disintegration.
+const readsTheTarget: Record<string, string> = {
+  'Blur of Blades': 'blur-of-blades-damages-the-targets-controller',
+  'Consign to the Pit': 'consign-to-the-pit-damages-the-targets-controller',
+};
+const names = pinnedNames.filter((name) => !retired.includes(name) && !(name in readsTheTarget));
 describe('printed clauses with unsupported event-player provenance remain contained', () => {
   it('covers exactly the six independently identified Oracle consumers', () =>
     expect(fixture.cards.map(({ card }) => card.name)).toEqual(pinnedNames));
@@ -51,6 +57,19 @@ describe('printed clauses with unsupported event-player provenance remain contai
         expect(interpretCard({ ...pin.card, oracleId }).unmodeledReasons, name).toEqual([]);
     }
   });
+  for (const [name, id] of Object.entries(readsTheTarget))
+    it(`${id} — ${name} damages the target's controller, not an event player`, () => {
+      const pin = fixture.cards.find(({ card }) => card.name === name)!;
+      expect(pin.sha256).toBe(expectedPins[name]);
+      for (const oracleId of [pin.card.oracleId, fixtureOracleId(name)]) {
+        const def = interpretCard({ ...pin.card, oracleId });
+        expect(def.unmodeledReasons).toEqual([]);
+        expect(def.spellAbility!.effects.at(-1)).toMatchObject({
+          op: 'dealDamage',
+          target: { controllerOf: 0 },
+        });
+      }
+    });
   for (const name of names)
     it(`${caseIds[name]} — ${name} rejects normal action generation for both Oracle identities without mutation`, () => {
       const pin = fixture.cards.find(({ card }) => card.name === name)!;
@@ -65,7 +84,7 @@ describe('printed clauses with unsupported event-player provenance remain contai
           // (coverage PR06), and is contained explicitly until it has evidence.
           becomesTargeted.includes(name)
             ? 'explicitly unsupported: No focused engine or Card Test Lab evidence yet'
-            : 'event player reference has no owning event player scope',
+            : 'unrecognized rules text: "Whenever enchanted creature becomes tapped',
         );
         const ctx = createGame(gameConfig([0, 1].map(() => ({ cards: copies(8, forest) }))));
         ctx.state.currentTurnPlayer = 'P1';

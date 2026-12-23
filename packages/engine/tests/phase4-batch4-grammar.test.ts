@@ -350,11 +350,16 @@ describe('Phase 4 batch 4: short shapes', () => {
     expect(back.id).not.toBe(stolen.id);
   });
 
-  it('"put a +1/+1 counter on it" after creating a token is not read as a new target', () => {
+  it('"put a +1/+1 counter on it" after creating a token means the token, not a new target', () => {
     const def = interpretCard(
       sorcery('P4 Odds', 'Create a 1/1 white Ally creature token. Put a +1/+1 counter on it.'),
     );
-    expect(def.modeled).toBe(false);
+    expect(def.modeled).toBe(true);
+    expect(def.spellAbility!.targets).toEqual([]);
+    expect(def.spellAbility!.effects.at(-1)).toMatchObject({
+      op: 'putCountersOnCreatedTokens',
+      counter: '+1/+1',
+    });
   });
 
   it('"Shuffle ~ into its owner\'s library" moves the resolving spell, not just the library', () => {

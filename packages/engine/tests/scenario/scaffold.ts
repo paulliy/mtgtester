@@ -218,6 +218,8 @@ interface Draft {
   copiesOfWatched?: number;
   /** Whom "that player" names: P1, who plays or casts the support card that fires the trigger. */
   eventPlayer?: Seat;
+  /** The one token an earlier effect created, for "put a counter on it". */
+  createdToken?: string;
 }
 
 const BASIC_TYPES: Record<string, string> = {
@@ -319,6 +321,68 @@ function graveyardCard(filter: unknown): SupportCardSpec | null {
     ...(type === 'Instant' || type === 'Sorcery' ? { oracleText: 'You gain 1 life.' } : {}),
   };
 }
+
+const FIND = 'Scaffold Find';
+
+/** A card a library search or dig with this filter accepts, or null for one it cannot read. */
+function findCard(selector: Selector): SupportCardSpec | null {
+  const read = (part: Selector): { types: string[]; subtypes: string[] } | null => {
+    switch (part.kind) {
+      case 'type':
+        return { types: [part.value], subtypes: [] };
+      case 'subtype':
+        return { types: [], subtypes: [part.value] };
+      case 'anyOf':
+        return part.of.map(read).find((option) => option !== null) ?? null;
+      case 'allOf': {
+        const parts = part.of.map(read);
+        if (parts.some((option) => option === null)) return null;
+        return {
+          types: parts.flatMap((option) => option!.types),
+          subtypes: parts.flatMap((option) => option!.subtypes),
+        };
+      }
+      default:
+        return null;
+    }
+  };
+  const wanted = read(selector);
+  if (wanted === null || wanted.types.length > 1 || wanted.subtypes.length > 1) return null;
+  const subtype = wanted.subtypes[0];
+  const implied =
+    subtype === 'Equipment' || subtype === 'Vehicle'
+      ? 'Artifact'
+      : subtype === 'Aura'
+        ? null
+        : 'Creature';
+  const type = wanted.types[0] ?? implied;
+  if (type === null || type === 'Planeswalker' || type === 'Battle') return null;
+  if (type === 'Land' && subtype !== undefined) return null;
+  const typeLine = subtype === undefined ? type : `${type} — ${subtype}`;
+  return {
+    name: FIND,
+    typeLine,
+    ...(type === 'Land' ? {} : { manaCost: '{1}' }),
+    ...(type === 'Creature' ? { power: '1', toughness: '1' } : {}),
+    ...(type === 'Instant' || type === 'Sorcery' ? { oracleText: 'You gain 1 life.' } : {}),
+  };
+}
+
+/** Whether a plain sorcery card could match: such a filter would take the draft's other cards. */
+const acceptsSorcery = (selector: Selector): boolean => {
+  switch (selector.kind) {
+    case 'type':
+      return selector.value === 'Sorcery';
+    case 'subtype':
+      return false;
+    case 'anyOf':
+      return selector.of.some(acceptsSorcery);
+    case 'allOf':
+      return selector.of.every(acceptsSorcery);
+    default:
+      return true;
+  }
+};
 
 /** Places a support permanent for a slot (once) and returns its name. */
 function placeTarget(draft: Draft, slot: number, name: string, toughness = 2): string {
@@ -566,6 +630,70 @@ function addEffect(
       });
       draft.outcome.push(
         `the target player (${seat}) draws exactly ${n} card${n === 1 ? '' : 's'}`,
+      );
+      return null;
+    }
+    case 'putCountersOnCreatedTokens': {
+      const n = amountOf(e['count'] as Value);
+      if (n === null || n === 0) return 'counters of a non-constant count';
+      if (draft.createdToken === undefined) return 'counters on tokens other than one plain token';
+      const counter = e['counter'] as string;
+      draft.expect.push({
+        counters: { card: draft.createdToken, counter, equals: n, player: 'P1' },
+      });
+      draft.outcome.push(`the ${draft.createdToken} token gets ${n} ${counter} counter(s)`);
+      return null;
+    }
+    case 'lookAtTopN': {
+      // P1's library top is one card the pick accepts, then sorceries it does not, then one card
+      // past the depth of the look, which must stay where it is.
+      const n = amountOf(effect.count);
+      const pick = effect.mayPut;
+      if (n === null || n === 0) return 'a look at a non-constant number of cards';
+      if (pick === undefined) return 'a look with nothing to take';
+      if (draft.libraryUsed || draft.pagesTaken > 0) return 'two library effects in one ability';
+      const others = Object.keys(e).filter(
+        (key) =>
+          e[key] !== undefined && !['op', 'count', 'mayPut', 'rest', 'revealAll'].includes(key),
+      );
+      if (others.length > 0) return `a look with ${others.join(', ')}`;
+      if (pick.maxManaValue !== undefined || (pick.pick === undefined && pick.count !== undefined))
+        return 'a look with a bounded or fixed pick';
+      const { zone } = pick.destination;
+      if (zone !== 'hand' && zone !== 'battlefield') return `a look that puts a card into ${zone}`;
+      const find = findCard(pick.filter);
+      if (find === null) return 'a look whose filter it cannot read';
+      if (pick.pick !== undefined && acceptsSorcery(pick.filter))
+        return 'a look that could take every card';
+      const duds = Array.from({ length: n }, (_, index) => `Scaffold Dud ${index + 1}`);
+      draft.support.set(FIND, find);
+      for (const dud of duds)
+        draft.support.set(dud, {
+          name: dud,
+          typeLine: 'Sorcery',
+          manaCost: '{1}',
+          oracleText: 'You gain 1 life.',
+        });
+      draft.seats.P1.libraryTop = [FIND, ...duds];
+      draft.libraryUsed = true;
+      draft.prefer.push(FIND);
+      if (effect.rest === 'bottomAnyOrder') draft.choices.push('Keep the current bottom order');
+      const seen = duds.slice(0, n - 1);
+      draft.expect.push({ zone: { player: 'P1', zone, has: [FIND] } });
+      draft.expect.push(
+        effect.rest === 'graveyard'
+          ? {
+              zone: {
+                player: 'P1',
+                zone: 'graveyard',
+                ...(seen.length > 0 && { has: seen }),
+                lacks: [duds[n - 1]!],
+              },
+            }
+          : { zone: { player: 'P1', zone: 'hand', lacks: duds } },
+      );
+      draft.outcome.push(
+        `P1 looks at the top ${n} card${n === 1 ? '' : 's'} and puts ${FIND} ${zone === 'hand' ? 'into their hand' : 'onto the battlefield'}${effect.rest === 'graveyard' ? ', the rest into the graveyard' : ''}`,
       );
       return null;
     }
@@ -967,6 +1095,45 @@ function addEffect(
     }
     case 'createTokenCopyOf': {
       // "Create a token that's a copy of that creature" (Necroduality): the watched permanent.
+      const copied = targetSlot(e['ref']);
+      if (copied !== null) {
+        // "Create a token that's a copy of target creature": P1 gets a token by that name.
+        const exceptions = Object.keys(e).filter(
+          (key) => e[key] !== undefined && !['op', 'ref', 'count'].includes(key),
+        );
+        if (exceptions.includes('attacking')) return 'an attacking token copy';
+        const side = (copied.spec as { controller?: string }).controller;
+        const original = permanentFor(copied.spec.kind, side !== 'you');
+        if (original === null) return `a token copy of a ${copied.spec.kind} slot`;
+        const made = amountOf(e['count'] as Value);
+        if (made === null || made === 0) return 'token copies of a non-constant count';
+        if (draft.support.has(original)) return 'a token copy of a target another effect uses';
+        placeTarget(draft, copied.slot, original);
+        const own = ownerOf(original) === 'P1' ? 1 : 0;
+        draft.expect.push(
+          { event: { type: 'tokenCreated', payload: escapeRegex(`"${original}`), count: made } },
+          {
+            zone: {
+              player: 'P1',
+              zone: 'battlefield',
+              has: Array<string>(made + own).fill(original),
+            },
+          },
+        );
+        const power = constant(e['powerOverride'] as Value);
+        const toughness = constant(e['toughnessOverride'] as Value);
+        // The token is the only permanent of that name P1 has, so its own size can be read.
+        const sized = own === 0 && made === 1 && power !== null && toughness !== null;
+        if (sized && toughness > 0)
+          draft.expect.push({ stats: { card: original, power, toughness, player: 'P1' } });
+        const unchecked = exceptions.filter(
+          (key) => !(sized && (key === 'powerOverride' || key === 'toughnessOverride')),
+        );
+        draft.outcome.push(
+          `P1 creates ${made} token cop${made === 1 ? 'y' : 'ies'} of the target${sized ? `, ${power}/${toughness}` : ''}${unchecked.length > 0 ? ` (not checked here: ${unchecked.join(', ')})` : ''}`,
+        );
+        return null;
+      }
       if (e['ref'] !== 'triggerObject')
         return 'a token copy of something other than the trigger object';
       const extras = ['tapped', 'exceptNonLegendary', 'addTypes', 'addKeywords', 'powerOverride'];
@@ -990,6 +1157,7 @@ function addEffect(
       draft.expect.push({
         zone: { player: 'P1', zone: 'battlefield', has: Array<string>(n).fill(spec.name) },
       });
+      if (n === 1) draft.createdToken = spec.name;
       if (e['tapped'] === true)
         draft.outcome.push(`P1 creates ${n} tapped ${spec.name} token${n === 1 ? '' : 's'}`);
       else draft.outcome.push(`P1 creates ${n} ${spec.name} token${n === 1 ? '' : 's'}`);
@@ -1911,7 +2079,9 @@ function draftPart(
     const costs = activated.costs.filter((cost) => cost.kind !== 'mana');
     const zone = activated.zone ?? 'battlefield';
     const allowed = zone === 'hand' ? new Set(['discardSelf']) : ALLOWED_COSTS;
-    const extra = costs.find((cost) => !allowed.has(cost.kind));
+    // A loyalty cost (CR 606.4): the planeswalker sits there with enough counters to pay it.
+    const loyalty = costs.find((cost) => cost.kind === 'loyalty');
+    const extra = costs.find((cost) => cost !== loyalty && !allowed.has(cost.kind));
     if (extra !== undefined) return { gap: `the ${extra.kind} cost` };
     if (zone !== 'battlefield' && zone !== 'hand')
       return { gap: `an ability activated from the ${zone}` };
@@ -1926,6 +2096,16 @@ function draftPart(
     if (zone === 'hand') {
       p1.hand = [card.name, ...(p1.hand ?? [])];
       p1.battlefield = [...lands, ...(p1.battlefield ?? [])];
+    } else if (loyalty !== undefined) {
+      const before = Math.max(definition.loyalty ?? 1, 1 - loyalty.delta);
+      p1.battlefield = [
+        { card: card.name, counters: { loyalty: before } },
+        ...lands,
+        ...(p1.battlefield ?? []),
+      ];
+      const after = before + loyalty.delta;
+      draft.expect.unshift({ counters: { card: card.name, counter: 'loyalty', equals: after } });
+      draft.outcome.unshift(`${card.name} has ${after} loyalty`);
     } else p1.battlefield = [card.name, ...lands, ...(p1.battlefield ?? [])];
     const index = definition.activatedAbilities.indexOf(activated);
     const description = part.ability.description;

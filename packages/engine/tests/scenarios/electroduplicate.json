@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "card": "Electroduplicate",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "electroduplicate-hasty-copy-attacks",
+      "title": "Electroduplicate: the hasty copy attacks, then is sacrificed",
+      "clauses": [1],
+      "instructions": [
+        "Cast Electroduplicate on Scenario Ogre. Attack P2 with the token and continue to the end step."
+      ],
+      "expectedOutcome": "P2 loses 3 life. The token is gone and Scenario Ogre stays.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Electroduplicate"],
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            {
+              "card": "Scenario Ogre",
+              "tapped": true
+            }
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Electroduplicate/",
+          "targets": ["Scenario Ogre"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Ogre",
+            "power": 3,
+            "toughness": 3,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

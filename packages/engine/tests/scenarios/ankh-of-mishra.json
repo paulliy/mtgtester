@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "card": "Ankh of Mishra",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "ankh-of-mishra-damages-the-lands-controller",
+      "title": "Ankh of Mishra: playing a land costs 2 life",
+      "clauses": [1],
+      "instructions": ["Play Forest."],
+      "expectedOutcome": "P1 is dealt 2 damage. Nobody else is.",
+      "seats": {
+        "P1": {
+          "hand": ["Forest"]
+        },
+        "P2": {
+          "battlefield": ["Ankh of Mishra"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Play Forest/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 38
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}
