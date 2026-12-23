@@ -148,7 +148,7 @@ const myFallback = computed(() => {
             { on: entry.connected || entry.kind === 'bot' || entry.kind === 'model' },
           ]"
         />
-        <strong>{{ entry.name }}</strong>
+        <strong :title="entry.name">{{ entry.name }}</strong>
         <span class="badge">{{
           entry.kind === 'human'
             ? 'player'
@@ -360,15 +360,16 @@ const myFallback = computed(() => {
   background: var(--ink);
   color: var(--paper);
 }
-.stuck {
-  position: relative;
-}
+/* Placed against the bar, not its button: the button can wrap to the left edge, where a menu
+   hanging from it would leave the screen. */
 .stuck-menu {
   position: absolute;
   z-index: 5;
-  top: calc(100% + 4px);
-  right: 0;
+  top: 100%;
+  right: 1.25rem;
   min-width: 14rem;
+  max-width: calc(100% - 2.5rem);
+  box-sizing: border-box;
   margin: 0;
   padding: 0.35rem 0;
   list-style: none;
@@ -396,8 +397,51 @@ const myFallback = computed(() => {
   .table-bar {
     padding: 0.45rem 1rem;
   }
+  .stuck-menu {
+    right: 1rem;
+    left: 1rem;
+    max-width: none;
+  }
+}
+/* A phone, either way up: the seats share one row and long names shorten, so the bar leaves the
+   screen to the boards. Only a seat whose player is away still says who is playing it. */
+@media (max-width: 640px), (max-width: 900px) and (max-height: 480px) {
+  .table-bar {
+    row-gap: 0.35rem;
+    padding-block: 0.35rem;
+  }
+  .seats {
+    flex: 1 1 20rem;
+    flex-wrap: nowrap;
+    min-width: 0;
+  }
   .seat {
-    padding: 0 0.5rem;
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0 0.4rem;
+  }
+  .seat strong {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .dot {
+    flex-shrink: 0;
+  }
+  .seat:not(.fallback) .badge {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .seat.fallback {
+    flex: 0 1 auto;
+  }
+  .seat.fallback .badge {
+    flex-shrink: 0;
+    white-space: nowrap;
   }
 }
 </style>

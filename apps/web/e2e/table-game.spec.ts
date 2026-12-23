@@ -485,6 +485,18 @@ test('after a mulligan the hand screen waits for the others, and the host can un
     })
     .toBeGreaterThanOrEqual(0);
   await expect(keepOf(first)).toBeInViewport({ ratio: 1 });
+  // The seats share one row there, so the bar leaves the screen to the boards.
+  const seatTops = await first
+    .getByTestId(/^bar-seat-/)
+    .evaluateAll((seats) => seats.map((seat) => Math.round(seat.getBoundingClientRect().top)));
+  expect(seatTops.length).toBeGreaterThan(1);
+  expect(new Set(seatTops).size).toBe(1);
+  // The host's "Stuck?" menu opens inside the screen, not off its left edge.
+  if (hostFirst) {
+    await first.getByTestId('stuck-menu').click();
+    await expect(first.getByTestId('resolve-seat-P1')).toBeInViewport({ ratio: 1 });
+    await first.getByTestId('stuck-menu').click();
+  }
   await first.setViewportSize(wide);
 
   // The mulligan keeps the hand screen up, with no choices, while the others decide.
