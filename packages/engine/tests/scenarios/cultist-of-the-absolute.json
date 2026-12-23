@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "card": "Cultist of the Absolute",
+  "supportCards": [
+    {
+      "name": "Scenario Chief",
+      "typeLine": "Legendary Creature — Bear",
+      "manaCost": "{2}{G}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Bolt",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "cultist-of-the-absolute-commander-is-bigger",
+      "title": "Cultist of the Absolute: your commander gets the bonuses",
+      "clauses": [1],
+      "instructions": ["With Scenario Chief as P1's commander, cast Cultist of the Absolute."],
+      "expectedOutcome": "Scenario Chief is 6/6 with flying and deathtouch. Scenario Bear is unchanged.",
+      "commanders": {
+        "P1": ["Scenario Chief"]
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Swamp", "Scenario Chief", "Scenario Bear"],
+          "hand": ["Cultist of the Absolute"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Cultist of the Absolute/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Chief",
+            "power": 6,
+            "toughness": 6
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Chief",
+            "player": "P1",
+            "has": ["flying", "deathtouch"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 2,
+            "toughness": 2
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Bear",
+            "player": "P1",
+            "lacks": ["flying"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cultist-of-the-absolute-ward-costs-life",
+      "title": "Cultist of the Absolute: ward costs 3 life",
+      "clauses": [1],
+      "instructions": [
+        "On P2's turn, P2 casts Scenario Bolt on P1's commander and pays 3 life for ward."
+      ],
+      "expectedOutcome": "P2 is at 37 and Scenario Chief is destroyed.",
+      "turn": {
+        "player": "P2"
+      },
+      "commanders": {
+        "P1": ["Scenario Chief"]
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Cultist of the Absolute", "Scenario Chief"]
+        },
+        "P2": {
+          "battlefield": ["Swamp"],
+          "hand": ["Scenario Bolt"]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "/^Cast Scenario Bolt/",
+          "targets": ["Scenario Chief"]
+        },
+        {
+          "player": "P2",
+          "choose": "/^Pay 3 life/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "lacks": ["Scenario Chief"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cultist-of-the-absolute-upkeep-sacrifice",
+      "title": "Cultist of the Absolute: the commander demands a creature each upkeep",
+      "clauses": [1],
+      "instructions": [
+        "Go to P1's next upkeep and sacrifice Scenario Bear to the commander's ability."
+      ],
+      "expectedOutcome": "Scenario Bear is in P1's graveyard and Scenario Chief is still there.",
+      "continue": {
+        "throughUpkeeps": 4
+      },
+      "commanders": {
+        "P1": ["Scenario Chief"]
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Cultist of the Absolute", "Scenario Chief", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Sacrifice Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Chief"]
+          }
+        }
+      ]
+    }
+  ]
+}

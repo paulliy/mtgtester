@@ -19,7 +19,6 @@ import {
   NALAAR_AETHERJET,
   SERVO_1_1,
   THOPTER_1_1_FLYING,
-  TREASURE,
 } from '../tokens';
 import { defineCard, extendCard, replaceCard, unimplemented, unsupportedCard } from './index';
 import { allOf, anyOf, not, ofSubtype, ofSupertype, ofType, OTHER, SELF, YOURS } from '../selector';
@@ -188,27 +187,6 @@ const BLASPHEMOUS_ACT_DEF: Partial<CardDefinition> = {
       kind: 'costReduction',
       amount: { kind: 'countPermanents', selector: ofType('Creature'), scope: 'all' },
       selfOnly: true,
-    },
-  ],
-};
-
-const BOOTLEGGERS_STASH_DEF: Partial<CardDefinition> = {
-  staticEffects: [
-    {
-      affects: allOf(ofType('Land'), YOURS),
-      op: {
-        layer: 6,
-        addActivatedAbility: {
-          costs: [TAP],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [{ op: 'createToken', count: constant(1), spec: TREASURE }],
-            description: 'Tap — create a Treasure token',
-          },
-        },
-      },
     },
   ],
 };
@@ -1002,13 +980,6 @@ export function registerLIVING_ENERGYOverrides(): void {
     '07a0cba9-8768-4fd9-a3d5-b0f83b4bf8e8',
     'Chaos Warp',
     'The top card is not revealed; a nonpermanent remains hidden on top of the library.',
-  );
-
-  defineCard(
-    'd1deba03-b26a-4a0d-b242-24bb3a3f9ea6',
-    "Bootleggers' Stash",
-    ['Lands you control have "{T}: Create a Treasure token."'],
-    BOOTLEGGERS_STASH_DEF,
   );
 
   unimplemented('a3da7d5b-2c2b-45fe-b9c5-413b8c8fc0a2', 'Academy Ruins', [

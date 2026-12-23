@@ -235,8 +235,11 @@ export type Value =
   /** "for each Aura attached to it" (Kor Spiritdancer): every Aura on the source, any controller. */
   | {
       kind: 'aurasAttachedToSource';
-      /** "for each Equipment attached to it" (Golem-Skin Gauntlets); Auras otherwise. */
-      subtype?: 'Equipment';
+      /**
+       * "for each Equipment attached to it" (Golem-Skin Gauntlets), "for each Aura and Equipment
+       * attached to it" (Champion of the Flame); Auras otherwise.
+       */
+      subtype?: 'Equipment' | 'AuraOrEquipment';
       /**
        * "it" is the creature this Aura or Equipment is attached to (Auramancer's Guise), not the
        * source itself.
@@ -526,6 +529,16 @@ export function layerEvaluable(value: Value): boolean {
     default:
       return false;
   }
+}
+
+/** Whether an attachment with these subtypes is one `aurasAttachedToSource` counts. */
+export function isCountedAttachment(
+  value: Extract<Value, { kind: 'aurasAttachedToSource' }>,
+  subtypes: readonly string[],
+): boolean {
+  return value.subtype === 'AuraOrEquipment'
+    ? subtypes.includes('Aura') || subtypes.includes('Equipment')
+    : subtypes.includes(value.subtype ?? 'Aura');
 }
 
 /**

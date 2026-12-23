@@ -99,7 +99,8 @@ import type { Condition } from './condition';
 import { countPermanents } from './condition';
 import { CREATURE_TYPE_BY_LOWER, CREATURE_TYPES, LAND_TYPES } from './creature-types';
 import { parseCharacteristicPredicates } from './grammar/characteristics';
-import type { ProtectionQuality, StaticEffect } from './continuous-types';
+import { parseStaticSentence } from './grammar/static-sentence';
+import type { ContinuousOp, ProtectionQuality, StaticEffect } from './continuous-types';
 import type { RuleStatic } from './rule-statics';
 import type { Selector } from './selector';
 import {
@@ -1770,6 +1771,31 @@ function parseSelfStaticBody(body: string, card: OracleCard): StaticEffect[] | n
   return effects.map((effect) => ({ ...effect, affects: SELF }));
 }
 
+/**
+ * A quoted ability a static grants ("Equipped creature has "Whenever this creature attacks, …""),
+ * in its printed casing so it reads as printed on the board. The self name inside the quotes is
+ * the granting card, not the creature that has the ability (CR 201.5a), so such text is refused.
+ */
+function parseQuotedGrant(
+  quoted: string,
+  card: OracleCard,
+  selfName: string,
+): ContinuousOp[] | null {
+  const shortName = selfName.split(',')[0] as string;
+  const names = (card.oracleText.match(/"[^"]*"/g) ?? []).some((text) => text.includes(shortName));
+  if (names && quoted.includes('~')) return null;
+  const at = card.oracleText.toLowerCase().indexOf(quoted);
+  const printed = at < 0 ? quoted : card.oracleText.slice(at, at + quoted.length);
+  const mana = parseManaAbilityLines(printed, card);
+  if (mana !== null && mana.length === 1)
+    return [{ layer: 6, addManaAbility: mana[0] as ManaAbilitySpec }];
+  const activated = parseActivatedLine(printed, card);
+  if (activated !== null) return [{ layer: 6, addActivatedAbility: activated }];
+  const triggers = parseTriggerLine(printed, card);
+  if (triggers === null || triggers.length === 0) return null;
+  return triggers.map((ability) => ({ layer: 6, addTrigger: ability }));
+}
+
 function parseStaticLineShapes(lower: string, card: OracleCard): StaticEffect[] | null {
   // "Creatures your opponents control lose flying and can't have or gain flying" (Archetype of
   // Imagination): a "can't have" denial holds against every grant, whatever its timestamp, so it
@@ -1881,6 +1907,18 @@ function parseStaticLineShapes(lower: string, card: OracleCard): StaticEffect[] 
       ];
     }
   }
+  // "Enchanted land is an Island" (Spreading Seas): it loses its other land types and the
+  // abilities its rules text gives it, and has the new type's mana ability (CR 305.7).
+  {
+    const m = lower.match(/^enchanted land is an? (plains|island|swamp|mountain|forest)$/);
+    if (m !== null)
+      return [
+        {
+          affects: { kind: 'attachedToSource' },
+          op: { layer: 4, setLandSubtype: titleCase(m[1] as string), loseAbilities: true },
+        },
+      ];
+  }
   if (lower === 'nonbasic lands are mountains') {
     return [
       {
@@ -1957,7 +1995,9 @@ function parseStaticLineShapes(lower: string, card: OracleCard): StaticEffect[] 
       const count: Value | null =
         (m[1] as string) === '~' && (m[4] as string) === 'aura attached to it'
           ? { kind: 'aurasAttachedToSource' }
-          : parseDynamicCountValue('the number of ' + (m[4] as string), card);
+          : (m[1] as string) === '~' && (m[4] as string) === 'aura and equipment attached to it'
+            ? { kind: 'aurasAttachedToSource', subtype: 'AuraOrEquipment' }
+            : parseDynamicCountValue('the number of ' + (m[4] as string), card);
       if (affects !== null && count !== null) {
         // "-X/-X" keeps its sign: the count is negated, never applied as a bonus.
         const signed = (part: string): Value =>
@@ -2211,7 +2251,9 @@ function parseStaticLineShapes(lower: string, card: OracleCard): StaticEffect[] 
         // "for each <noun>" counts like the general arm above; a non-X amount multiplies it.
         // "for each Equipment attached to it" (Golem-Skin Gauntlets): "it" is the creature this
         // source is attached to, so the count is that creature's attachments, any controller.
-        const attachedTo = countClause.match(/^(aura|equipment) attached to it$/);
+        const attachedTo = countClause.match(
+          /^(aura|equipment|aura and equipment) attached to it$/,
+        );
         const countVal: Value | null =
           m[4] !== 'for each'
             ? null
@@ -2219,6 +2261,9 @@ function parseStaticLineShapes(lower: string, card: OracleCard): StaticEffect[] 
               ? {
                   kind: 'aurasAttachedToSource',
                   ...(attachedTo[1] === 'equipment' ? { subtype: 'Equipment' as const } : {}),
+                  ...(attachedTo[1] === 'aura and equipment'
+                    ? { subtype: 'AuraOrEquipment' as const }
+                    : {}),
                   host: 'attachedTo' as const,
                 }
               : parseDynamicCountValue('the number of ' + countClause, card);
@@ -6642,6 +6687,20 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         if (choosesCreatureType)
           spellEffects.push({ op: 'chooseCreatureTypeThen', then: [...lineEffects] });
         else spellEffects.push(...lineEffects);
+        continue;
+      }
+    }
+    // Several predicates about one subject, a trailing "as long as", or a condition that names the
+    // object it goes on to describe. Last, so every line another reader knows keeps its reading.
+    {
+      const sentence = parseStaticSentence(lower, card, {
+        statics: (text) => parseStaticLine(text, card),
+        rules: (text) => parseRuleStaticLine(text, card),
+        quoted: (text) => parseQuotedGrant(text, card, selfName),
+      });
+      if (sentence !== null) {
+        staticEffects.push(...sentence.statics);
+        ruleStatics.push(...sentence.rules);
         continue;
       }
     }

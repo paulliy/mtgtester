@@ -1660,171 +1660,6 @@
       }
     },
     {
-      "id": "champion-s-helm",
-      "name": "Champion's Helm",
-      "expected": "same",
-      "origin": "pilot chunk audit: correct",
-      "def": {
-        "staticEffects": [
-          {
-            "affects": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "attachedToSource"
-                },
-                {
-                  "kind": "supertype",
-                  "value": "Legendary"
-                }
-              ]
-            },
-            "op": {
-              "layer": 6,
-              "addKeyword": "hexproof"
-            }
-          }
-        ]
-      }
-    },
-    {
-      "id": "combat-research",
-      "name": "Combat Research",
-      "expected": "same",
-      "origin": "pilot chunk audit: correct",
-      "def": {
-        "staticEffects": [
-          {
-            "affects": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "attachedToSource"
-                },
-                {
-                  "kind": "supertype",
-                  "value": "Legendary"
-                }
-              ]
-            },
-            "op": {
-              "layer": 7,
-              "sublayer": "d",
-              "power": 1,
-              "toughness": 1
-            }
-          },
-          {
-            "affects": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "attachedToSource"
-                },
-                {
-                  "kind": "supertype",
-                  "value": "Legendary"
-                }
-              ]
-            },
-            "op": {
-              "layer": 6,
-              "addWard": {
-                "kind": "mana",
-                "cost": {
-                  "generic": 1,
-                  "colored": {
-                    "W": 0,
-                    "U": 0,
-                    "B": 0,
-                    "R": 0,
-                    "G": 0
-                  },
-                  "colorless": 0
-                }
-              }
-            }
-          }
-        ]
-      }
-    },
-    {
-      "id": "elvish-reclaimer",
-      "name": "Elvish Reclaimer",
-      "expected": "same",
-      "origin": "pilot chunk audit: correct",
-      "def": {
-        "staticEffects": [
-          {
-            "affects": {
-              "kind": "self"
-            },
-            "op": {
-              "layer": 7,
-              "sublayer": "d",
-              "power": 2,
-              "toughness": 2
-            },
-            "condition": {
-              "kind": "compareValues",
-              "left": {
-                "kind": "countCardsInZone",
-                "zone": "graveyard",
-                "selector": {
-                  "kind": "type",
-                  "value": "Land"
-                },
-                "owner": "you"
-              },
-              "cmp": ">=",
-              "right": {
-                "kind": "const",
-                "n": 3
-              }
-            }
-          }
-        ]
-      }
-    },
-    {
-      "id": "elvish-reclaimer~const-n-n",
-      "name": "Elvish Reclaimer",
-      "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: staticEffects[0].condition.right: const 3 + 1",
-      "def": {
-        "staticEffects": [
-          {
-            "affects": {
-              "kind": "self"
-            },
-            "op": {
-              "layer": 7,
-              "sublayer": "d",
-              "power": 2,
-              "toughness": 2
-            },
-            "condition": {
-              "kind": "compareValues",
-              "left": {
-                "kind": "countCardsInZone",
-                "zone": "graveyard",
-                "selector": {
-                  "kind": "type",
-                  "value": "Land"
-                },
-                "owner": "you"
-              },
-              "cmp": ">=",
-              "right": {
-                "kind": "const",
-                "n": 4
-              }
-            }
-          }
-        ]
-      }
-    },
-    {
       "id": "loyal-warhound",
       "name": "Loyal Warhound",
       "expected": "same",
@@ -1976,7 +1811,7 @@
       "id": "ominous-seas~const-n-n",
       "name": "Ominous Seas",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: activatedAbilities[0].ability.effects[0].count: const 1 - 1",
+      "origin": "broken variant of the pilot chunk audit's correct patch: activatedAbilities[0].ability.effects[0].count: const 1 + 1",
       "def": {
         "activatedAbilities": [
           {
@@ -2005,7 +1840,7 @@
                   },
                   "count": {
                     "kind": "const",
-                    "n": 0
+                    "n": 2
                   }
                 }
               ],
