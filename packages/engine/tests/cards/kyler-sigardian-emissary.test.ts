@@ -11,7 +11,9 @@ import {
   type ScenarioRun,
 } from '../scenario/runner';
 
-const file = loadScenarioFile(new URL('../scenarios/kyler-sigardian-emissary.json', import.meta.url));
+const file = loadScenarioFile(
+  new URL('../scenarios/kyler-sigardian-emissary.json', import.meta.url),
+);
 
 describe('Kyler, Sigardian Emissary', () => {
   it.each(file.scenarios.map((entry) => [entry.id, entry] as const))('%s', (_id, entry) => {

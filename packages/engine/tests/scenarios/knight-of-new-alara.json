@@ -22,25 +22,13 @@
     {
       "id": "knight-of-new-alara-counts-colors",
       "title": "Knight of New Alara: three colors, +3/+3",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Cast Knight of New Alara."
-      ],
+      "clauses": [1],
+      "instructions": ["Cast Knight of New Alara."],
       "expectedOutcome": "Scenario Drake is white, blue and red, so it is 4/7.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Forest",
-            "Forest",
-            "Plains",
-            "Plains",
-            "Scenario Drake"
-          ],
-          "hand": [
-            "Knight of New Alara"
-          ]
+          "battlefield": ["Forest", "Forest", "Plains", "Plains", "Scenario Drake"],
+          "hand": ["Knight of New Alara"]
         }
       },
       "script": [
@@ -62,25 +50,13 @@
     {
       "id": "knight-of-new-alara-one-color",
       "title": "Knight of New Alara: one color gets nothing, and neither does the Knight",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Cast Knight of New Alara."
-      ],
+      "clauses": [1],
+      "instructions": ["Cast Knight of New Alara."],
       "expectedOutcome": "Scenario Bear is still 2/2 and Knight of New Alara, itself green and white, is still 2/2.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Forest",
-            "Forest",
-            "Plains",
-            "Plains",
-            "Scenario Bear"
-          ],
-          "hand": [
-            "Knight of New Alara"
-          ]
+          "battlefield": ["Forest", "Forest", "Plains", "Plains", "Scenario Bear"],
+          "hand": ["Knight of New Alara"]
         }
       },
       "script": [

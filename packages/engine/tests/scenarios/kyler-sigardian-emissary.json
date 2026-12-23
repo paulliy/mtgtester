@@ -22,13 +22,8 @@
     {
       "id": "kyler-sigardian-emissary-grows-the-humans",
       "title": "Kyler, Sigardian Emissary: each counter buffs the other Humans",
-      "clauses": [
-        1,
-        2
-      ],
-      "instructions": [
-        "Cast Scenario Knight, a Human."
-      ],
+      "clauses": [1, 2],
+      "instructions": ["Cast Scenario Knight, a Human."],
       "expectedOutcome": "Kyler has three counters, so Scenario Knight is 5/5.",
       "seats": {
         "P1": {
@@ -41,9 +36,7 @@
               }
             }
           ],
-          "hand": [
-            "Scenario Knight"
-          ]
+          "hand": ["Scenario Knight"]
         }
       },
       "script": [
@@ -72,13 +65,8 @@
     {
       "id": "kyler-sigardian-emissary-not-a-human",
       "title": "Kyler, Sigardian Emissary: a Bear neither counts nor grows",
-      "clauses": [
-        1,
-        2
-      ],
-      "instructions": [
-        "Cast Scenario Bear."
-      ],
+      "clauses": [1, 2],
+      "instructions": ["Cast Scenario Bear."],
       "expectedOutcome": "Kyler still has two counters and Scenario Bear is 2/2.",
       "seats": {
         "P1": {
@@ -91,9 +79,7 @@
               }
             }
           ],
-          "hand": [
-            "Scenario Bear"
-          ]
+          "hand": ["Scenario Bear"]
         }
       },
       "script": [

@@ -26,23 +26,13 @@
     {
       "id": "knowledge-is-power-two-draws",
       "title": "Knowledge Is Power: two cards drawn, +2/+2",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Cast Scenario Study."
-      ],
+      "clauses": [1],
+      "instructions": ["Cast Scenario Study."],
       "expectedOutcome": "You drew two cards, so Scenario Bear is 4/4.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Island",
-            "Knowledge Is Power",
-            "Scenario Bear"
-          ],
-          "hand": [
-            "Scenario Study"
-          ]
+          "battlefield": ["Island", "Knowledge Is Power", "Scenario Bear"],
+          "hand": ["Scenario Study"]
         }
       },
       "script": [
@@ -64,26 +54,13 @@
     {
       "id": "knowledge-is-power-no-draws",
       "title": "Knowledge Is Power: nothing drawn, no bonus",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Cast Knowledge Is Power without drawing a card this turn."
-      ],
+      "clauses": [1],
+      "instructions": ["Cast Knowledge Is Power without drawing a card this turn."],
       "expectedOutcome": "Scenario Bear is still 2/2.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Island",
-            "Island",
-            "Plains",
-            "Plains",
-            "Plains",
-            "Scenario Bear"
-          ],
-          "hand": [
-            "Knowledge Is Power"
-          ]
+          "battlefield": ["Island", "Island", "Plains", "Plains", "Plains", "Scenario Bear"],
+          "hand": ["Knowledge Is Power"]
         }
       },
       "script": [

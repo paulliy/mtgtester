@@ -22,10 +22,7 @@
     {
       "id": "collective-inferno-chosen-type",
       "title": "Collective Inferno: a Goblin deals double",
-      "clauses": [
-        2,
-        3
-      ],
+      "clauses": [2, 3],
       "instructions": [
         "Cast Collective Inferno and choose Goblin.",
         "Play a Swamp, then have Scenario Pinger, a Goblin, deal 1 damage to P2."
@@ -42,10 +39,7 @@
             "Scenario Pinger",
             "Scenario Bear"
           ],
-          "hand": [
-            "Collective Inferno",
-            "Swamp"
-          ]
+          "hand": ["Collective Inferno", "Swamp"]
         }
       },
       "script": [
@@ -65,9 +59,7 @@
         {
           "player": "P1",
           "choose": "/^Scenario Pinger/",
-          "targets": [
-            "P2"
-          ]
+          "targets": ["P2"]
         }
       ],
       "expect": [
@@ -82,25 +74,15 @@
     {
       "id": "collective-inferno-convoke",
       "title": "Collective Inferno: a creature helps cast it",
-      "clauses": [
-        1
-      ],
+      "clauses": [1],
       "instructions": [
         "Cast Collective Inferno with four Mountains, tapping Scenario Bear for the rest. Choose Bear."
       ],
       "expectedOutcome": "Collective Inferno is on the battlefield and Scenario Bear is tapped.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Mountain",
-            "Mountain",
-            "Mountain",
-            "Mountain",
-            "Scenario Bear"
-          ],
-          "hand": [
-            "Collective Inferno"
-          ]
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain", "Scenario Bear"],
+          "hand": ["Collective Inferno"]
         }
       },
       "script": [
@@ -114,9 +96,7 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Collective Inferno"
-            ]
+            "has": ["Collective Inferno"]
           }
         },
         {
@@ -130,10 +110,7 @@
     {
       "id": "collective-inferno-another-type",
       "title": "Collective Inferno: a Goblin is not a Bear",
-      "clauses": [
-        2,
-        3
-      ],
+      "clauses": [2, 3],
       "instructions": [
         "Cast Collective Inferno and choose Bear.",
         "Play a Swamp, then have Scenario Pinger, a Goblin, deal 1 damage to P2."
@@ -150,10 +127,7 @@
             "Scenario Pinger",
             "Scenario Bear"
           ],
-          "hand": [
-            "Collective Inferno",
-            "Swamp"
-          ]
+          "hand": ["Collective Inferno", "Swamp"]
         }
       },
       "script": [
@@ -173,9 +147,7 @@
         {
           "player": "P1",
           "choose": "/^Scenario Pinger/",
-          "targets": [
-            "P2"
-          ]
+          "targets": ["P2"]
         }
       ],
       "expect": [

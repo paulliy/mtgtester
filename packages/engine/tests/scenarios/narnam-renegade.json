@@ -13,10 +13,7 @@
     {
       "id": "narnam-renegade-after-a-land-left",
       "title": "Narnam Renegade: a land left, so it enters bigger",
-      "clauses": [
-        1,
-        2
-      ],
+      "clauses": [1, 2],
       "instructions": [
         "Cast Scenario Clearing on your own Swamp, then play a Forest.",
         "Cast Narnam Renegade."
@@ -24,25 +21,15 @@
       "expectedOutcome": "Narnam Renegade has a +1/+1 counter and deathtouch.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Forest",
-            "Forest",
-            "Swamp"
-          ],
-          "hand": [
-            "Scenario Clearing",
-            "Forest",
-            "Narnam Renegade"
-          ]
+          "battlefield": ["Forest", "Forest", "Swamp"],
+          "hand": ["Scenario Clearing", "Forest", "Narnam Renegade"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "/^Cast Scenario Clearing/",
-          "targets": [
-            "Swamp"
-          ]
+          "targets": ["Swamp"]
         },
         {
           "player": "P1",
@@ -65,9 +52,7 @@
           "keywords": {
             "card": "Narnam Renegade",
             "player": "P1",
-            "has": [
-              "deathtouch"
-            ]
+            "has": ["deathtouch"]
           }
         }
       ]
@@ -75,21 +60,13 @@
     {
       "id": "narnam-renegade-nothing-left",
       "title": "Narnam Renegade: nothing left, no counter",
-      "clauses": [
-        2
-      ],
-      "instructions": [
-        "Cast Narnam Renegade."
-      ],
+      "clauses": [2],
+      "instructions": ["Cast Narnam Renegade."],
       "expectedOutcome": "Narnam Renegade is 1/2.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Forest"
-          ],
-          "hand": [
-            "Narnam Renegade"
-          ]
+          "battlefield": ["Forest"],
+          "hand": ["Narnam Renegade"]
         }
       },
       "script": [

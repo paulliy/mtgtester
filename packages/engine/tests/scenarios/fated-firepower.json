@@ -13,10 +13,7 @@
     {
       "id": "fated-firepower-adds-its-counters",
       "title": "Fated Firepower: cast for X = 2, it adds 2 damage",
-      "clauses": [
-        2,
-        3
-      ],
+      "clauses": [2, 3],
       "instructions": [
         "Cast Fated Firepower with X = 2.",
         "Play a Mountain, then cast Scenario Bolt at P2."
@@ -24,18 +21,8 @@
       "expectedOutcome": "P2 has 35 life.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Mountain",
-            "Mountain",
-            "Mountain",
-            "Mountain",
-            "Mountain"
-          ],
-          "hand": [
-            "Fated Firepower",
-            "Mountain",
-            "Scenario Bolt"
-          ]
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain", "Mountain"],
+          "hand": ["Fated Firepower", "Mountain", "Scenario Bolt"]
         }
       },
       "script": [
@@ -50,9 +37,7 @@
         {
           "player": "P1",
           "choose": "/^Cast Scenario Bolt/",
-          "targets": [
-            "P2"
-          ]
+          "targets": ["P2"]
         }
       ],
       "expect": [
@@ -74,28 +59,16 @@
     {
       "id": "fated-firepower-flash",
       "title": "Fated Firepower: cast on another player's turn",
-      "clauses": [
-        1,
-        2
-      ],
-      "instructions": [
-        "On P2's turn, cast Fated Firepower with X = 1."
-      ],
+      "clauses": [1, 2],
+      "instructions": ["On P2's turn, cast Fated Firepower with X = 1."],
       "expectedOutcome": "Fated Firepower is on the battlefield with one fire counter.",
       "turn": {
         "player": "P2"
       },
       "seats": {
         "P1": {
-          "battlefield": [
-            "Mountain",
-            "Mountain",
-            "Mountain",
-            "Mountain"
-          ],
-          "hand": [
-            "Fated Firepower"
-          ]
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain"],
+          "hand": ["Fated Firepower"]
         }
       },
       "script": [
@@ -117,12 +90,8 @@
     {
       "id": "fated-firepower-not-against-you",
       "title": "Fated Firepower: damage to you is not increased",
-      "clauses": [
-        3
-      ],
-      "instructions": [
-        "Cast Scenario Bolt at yourself."
-      ],
+      "clauses": [3],
+      "instructions": ["Cast Scenario Bolt at yourself."],
       "expectedOutcome": "P1 has 37 life.",
       "seats": {
         "P1": {
@@ -135,18 +104,14 @@
               }
             }
           ],
-          "hand": [
-            "Scenario Bolt"
-          ]
+          "hand": ["Scenario Bolt"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "/^Cast Scenario Bolt/",
-          "targets": [
-            "P1"
-          ]
+          "targets": ["P1"]
         }
       ],
       "expect": [

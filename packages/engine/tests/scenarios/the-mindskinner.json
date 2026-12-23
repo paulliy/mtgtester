@@ -28,45 +28,26 @@
     {
       "id": "the-mindskinner-everyone-mills",
       "title": "The Mindskinner: each opponent mills the damage",
-      "clauses": [
-        2
-      ],
-      "instructions": [
-        "Cast Scenario Ray, which deals 3 damage, at P2."
-      ],
+      "clauses": [2],
+      "instructions": ["Cast Scenario Ray, which deals 3 damage, at P2."],
       "expectedOutcome": "P2 still has 40 life. P2 and P3 each milled three cards.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "The Mindskinner",
-            "Island"
-          ],
-          "hand": [
-            "Scenario Ray"
-          ]
+          "battlefield": ["The Mindskinner", "Island"],
+          "hand": ["Scenario Ray"]
         },
         "P2": {
-          "libraryTop": [
-            "Forest",
-            "Forest",
-            "Forest"
-          ]
+          "libraryTop": ["Forest", "Forest", "Forest"]
         },
         "P3": {
-          "libraryTop": [
-            "Forest",
-            "Forest",
-            "Forest"
-          ]
+          "libraryTop": ["Forest", "Forest", "Forest"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "/^Cast Scenario Ray/",
-          "targets": [
-            "P2"
-          ]
+          "targets": ["P2"]
         }
       ],
       "expect": [
@@ -80,22 +61,14 @@
           "zone": {
             "player": "P2",
             "zone": "graveyard",
-            "has": [
-              "Forest",
-              "Forest",
-              "Forest"
-            ]
+            "has": ["Forest", "Forest", "Forest"]
           }
         },
         {
           "zone": {
             "player": "P3",
             "zone": "graveyard",
-            "has": [
-              "Forest",
-              "Forest",
-              "Forest"
-            ]
+            "has": ["Forest", "Forest", "Forest"]
           }
         }
       ]
@@ -103,24 +76,15 @@
     {
       "id": "the-mindskinner-unblocked",
       "title": "The Mindskinner: it attacks past a blocker, and 10 damage mills ten",
-      "clauses": [
-        1,
-        2
-      ],
-      "instructions": [
-        "Attack P2, who controls Scenario Bear, with The Mindskinner."
-      ],
+      "clauses": [1, 2],
+      "instructions": ["Attack P2, who controls Scenario Bear, with The Mindskinner."],
       "expectedOutcome": "P2 can't block. P2 still has 40 life, and P2 and P3 each milled ten cards.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "The Mindskinner"
-          ]
+          "battlefield": ["The Mindskinner"]
         },
         "P2": {
-          "battlefield": [
-            "Scenario Bear"
-          ],
+          "battlefield": ["Scenario Bear"],
           "libraryTop": [
             "Forest",
             "Forest",
@@ -153,9 +117,7 @@
         {
           "player": "P1",
           "choose": "Declare attackers",
-          "targets": [
-            "P2"
-          ]
+          "targets": ["P2"]
         }
       ],
       "continue": {
@@ -210,39 +172,24 @@
     {
       "id": "the-mindskinner-creatures-still-hurt",
       "title": "The Mindskinner: damage to a creature is dealt",
-      "clauses": [
-        2
-      ],
-      "instructions": [
-        "Cast Scenario Ray at P2's Scenario Bear."
-      ],
+      "clauses": [2],
+      "instructions": ["Cast Scenario Ray at P2's Scenario Bear."],
       "expectedOutcome": "Scenario Bear dies and P2 mills nothing.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "The Mindskinner",
-            "Island"
-          ],
-          "hand": [
-            "Scenario Ray"
-          ]
+          "battlefield": ["The Mindskinner", "Island"],
+          "hand": ["Scenario Ray"]
         },
         "P2": {
-          "battlefield": [
-            "Scenario Bear"
-          ],
-          "libraryTop": [
-            "Forest"
-          ]
+          "battlefield": ["Scenario Bear"],
+          "libraryTop": ["Forest"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "/^Cast Scenario Ray/",
-          "targets": [
-            "Scenario Bear"
-          ]
+          "targets": ["Scenario Bear"]
         }
       ],
       "expect": [
@@ -250,12 +197,8 @@
           "zone": {
             "player": "P2",
             "zone": "graveyard",
-            "has": [
-              "Scenario Bear"
-            ],
-            "lacks": [
-              "Forest"
-            ]
+            "has": ["Scenario Bear"],
+            "lacks": ["Forest"]
           }
         }
       ]

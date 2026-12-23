@@ -13,10 +13,7 @@
     {
       "id": "curse-of-bloodletting-doubles",
       "title": "Curse of Bloodletting: the enchanted player takes double",
-      "clauses": [
-        1,
-        2
-      ],
+      "clauses": [1, 2],
       "instructions": [
         "Cast Curse of Bloodletting on P2.",
         "Play a Mountain, then cast Scenario Bolt at P2."
@@ -24,27 +21,15 @@
       "expectedOutcome": "P2 has 34 life.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Mountain",
-            "Mountain",
-            "Mountain",
-            "Mountain",
-            "Mountain"
-          ],
-          "hand": [
-            "Curse of Bloodletting",
-            "Mountain",
-            "Scenario Bolt"
-          ]
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain", "Mountain"],
+          "hand": ["Curse of Bloodletting", "Mountain", "Scenario Bolt"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "/^Cast Curse of Bloodletting/",
-          "targets": [
-            "P2"
-          ]
+          "targets": ["P2"]
         },
         {
           "player": "P1",
@@ -53,9 +38,7 @@
         {
           "player": "P1",
           "choose": "/^Cast Scenario Bolt/",
-          "targets": [
-            "P2"
-          ]
+          "targets": ["P2"]
         }
       ],
       "expect": [
@@ -70,12 +53,8 @@
     {
       "id": "curse-of-bloodletting-spares-others",
       "title": "Curse of Bloodletting: another player takes the usual damage",
-      "clauses": [
-        2
-      ],
-      "instructions": [
-        "Curse of Bloodletting enchants P2. Cast Scenario Bolt at P3."
-      ],
+      "clauses": [2],
+      "instructions": ["Curse of Bloodletting enchants P2. Cast Scenario Bolt at P3."],
       "expectedOutcome": "P3 has 37 life.",
       "seats": {
         "P1": {
@@ -86,18 +65,14 @@
               "enchantedPlayer": "P2"
             }
           ],
-          "hand": [
-            "Scenario Bolt"
-          ]
+          "hand": ["Scenario Bolt"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "/^Cast Scenario Bolt/",
-          "targets": [
-            "P3"
-          ]
+          "targets": ["P3"]
         }
       ],
       "expect": [

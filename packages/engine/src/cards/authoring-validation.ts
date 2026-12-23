@@ -941,8 +941,7 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
       )
         issues.push({
           path: `${path}.recipient`,
-          message:
-            'damage replacement requires any, opponents, opponentPlayers or enchantedPlayer',
+          message: 'damage replacement requires any, opponents, opponentPlayers or enchantedPlayer',
         });
       if (record['sourceFilter'] !== undefined)
         validateExpression('selector', record['sourceFilter'], `${path}.sourceFilter`, issues);

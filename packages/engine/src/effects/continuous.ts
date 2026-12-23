@@ -1122,7 +1122,9 @@ function othersSharingCreatureType(
   affected: Working,
   controllerId: PlayerId | undefined | null,
 ): number {
-  const own = new Set(affected.chars.subtypes.filter((subtype) => CREATURE_TYPES.includes(subtype)));
+  const own = new Set(
+    affected.chars.subtypes.filter((subtype) => CREATURE_TYPES.includes(subtype)),
+  );
   if (own.size === 0) return 0;
   let count = 0;
   for (const other of work.values())

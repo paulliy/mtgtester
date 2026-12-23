@@ -21,24 +21,15 @@
     {
       "id": "emissary-escort-greatest-artifact",
       "title": "Emissary Escort: the biggest other artifact counts",
-      "clauses": [
-        1
-      ],
+      "clauses": [1],
       "instructions": [
         "Cast Emissary Escort beside Scenario Trinket (mana value 2) and Scenario Golem (mana value 5)."
       ],
       "expectedOutcome": "Emissary Escort is 5/4.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Island",
-            "Island",
-            "Scenario Trinket",
-            "Scenario Golem"
-          ],
-          "hand": [
-            "Emissary Escort"
-          ]
+          "battlefield": ["Island", "Island", "Scenario Trinket", "Scenario Golem"],
+          "hand": ["Emissary Escort"]
         }
       },
       "script": [
@@ -60,27 +51,16 @@
     {
       "id": "emissary-escort-alone",
       "title": "Emissary Escort: it never counts itself",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Cast Emissary Escort with no other artifact."
-      ],
+      "clauses": [1],
+      "instructions": ["Cast Emissary Escort with no other artifact."],
       "expectedOutcome": "Emissary Escort is 0/4.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Island",
-            "Island"
-          ],
-          "hand": [
-            "Emissary Escort"
-          ]
+          "battlefield": ["Island", "Island"],
+          "hand": ["Emissary Escort"]
         },
         "P2": {
-          "battlefield": [
-            "Scenario Golem"
-          ]
+          "battlefield": ["Scenario Golem"]
         }
       },
       "script": [

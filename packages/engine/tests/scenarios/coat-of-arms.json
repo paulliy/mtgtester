@@ -38,12 +38,8 @@
     {
       "id": "coat-of-arms-counts-each-creature",
       "title": "Coat of Arms: one for each creature that shares a type",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Cast Coat of Arms."
-      ],
+      "clauses": [1],
+      "instructions": ["Cast Coat of Arms."],
       "expectedOutcome": "Scenario Cub is a Bear Warrior, so it is 3/3. Scenario Bear and Scenario Knight each share one type with it and are 3/3.",
       "seats": {
         "P1": {
@@ -57,9 +53,7 @@
             "Scenario Cub",
             "Scenario Knight"
           ],
-          "hand": [
-            "Coat of Arms"
-          ]
+          "hand": ["Coat of Arms"]
         }
       },
       "script": [
@@ -95,12 +89,8 @@
     {
       "id": "coat-of-arms-nothing-shared",
       "title": "Coat of Arms: no type in common, no bonus",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Cast Coat of Arms."
-      ],
+      "clauses": [1],
+      "instructions": ["Cast Coat of Arms."],
       "expectedOutcome": "Scenario Bear is still 2/2 and Scenario Golem is still 3/5.",
       "seats": {
         "P1": {
@@ -113,9 +103,7 @@
             "Scenario Bear",
             "Scenario Golem"
           ],
-          "hand": [
-            "Coat of Arms"
-          ]
+          "hand": ["Coat of Arms"]
         }
       },
       "script": [
