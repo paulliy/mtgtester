@@ -158,35 +158,11 @@ export interface ReferenceCard {
   reproduced: number;
 }
 
-/**
- * Let the event loop run between cards. The whole probe takes about a minute, and a test worker that
- * answers nothing for a minute fails the run (vitest's "Timeout calling onTaskUpdate").
- */
-const breathe = (): Promise<void> => new Promise((resolve) => setImmediate(resolve));
-
 /** Every card with a committed scenario file: the scaffold's kills against the hand-written ones. */
 export async function measureReference(): Promise<ReferenceCard[]> {
   const names = readdirSync(SCENARIO_DIR)
     .filter((name) => name.endsWith('.json'))
     .sort();
-<<<<<<< HEAD
-  const measured: ReferenceCard[] = [];
-  for (const name of names) {
-    const file = loadScenarioFile(new URL(`../../../../${SCENARIO_DIR}/${name}`, import.meta.url));
-    if (!pinStore.has(file.card)) continue;
-    await breathe();
-    const card = pinStore.get(file.card);
-    const definition = interpretCard(card);
-    const authoring = measureCard(card, resolveScenarioCard);
-    const committed = new Set(mutantKills(definition, file, resolveScenarioCard));
-    measured.push({
-      authoring,
-      committedKilled: committed.size,
-      reproduced: authoring.killedIndexes.filter((index) => committed.has(index)).length,
-    });
-  }
-  return measured;
-=======
   return (
     await mapYielding(names, (name) => {
       const file = loadScenarioFile(
@@ -206,7 +182,6 @@ export async function measureReference(): Promise<ReferenceCard[]> {
       ];
     })
   ).flat();
->>>>>>> origin/main
 }
 
 const exact = (value: number, unit: string, better: Metric['better']): Metric => ({
@@ -227,16 +202,7 @@ export async function authoringProbe(poolStride: number, log: (line: string) => 
   const resolve = poolResolver(
     JSON.parse(readFileSync(PINNED_ORACLE_PATH, 'utf8')) as PinnedCard[],
   );
-<<<<<<< HEAD
-  const measured: ReturnType<typeof measureCard>[] = [];
-  for (const card of pool) {
-    await breathe();
-    measured.push(measureCard(card, resolve));
-  }
-  const poolSummary = summarize(measured);
-=======
   const poolSummary = summarize(await mapYielding(pool, (card) => measureCard(card, resolve)));
->>>>>>> origin/main
   log(
     `  authoring pool: ${poolSummary.cards} cards, ${poolSummary.killed}/${poolSummary.mutants} mutants killed by scaffolds`,
   );
