@@ -131,7 +131,6 @@ function registerPr11bClass(): void {
       'unrecognized rules text: "When this Class enters, create a 2/1 white and black Inkling creature token with flying."',
       'unrecognized rules text: "{1}{B}: Level 2"',
       'unrecognized rules text: "{2}{B}: Level 3"',
-      'unrecognized rules text: "At the beginning of each end step, if a modified creature died under your control this turn, create a 2/1 white and black Inkling creature token with flying."',
     ],
     {
       triggers: [

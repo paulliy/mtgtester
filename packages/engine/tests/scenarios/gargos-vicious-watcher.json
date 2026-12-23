@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "card": "Gargos, Vicious Watcher",
+  "supportCards": [
+    {
+      "name": "Scenario Growth",
+      "typeLine": "Sorcery",
+      "manaCost": "{G}",
+      "oracleText": "Put a +1/+1 counter on target creature."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Titan",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{6}",
+      "power": "6",
+      "toughness": "6"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "gargos-vicious-watcher-fights",
+      "title": "Gargos, Vicious Watcher: fight when a spell targets your creature",
+      "clauses": [3],
+      "instructions": [
+        "Cast Scenario Growth on your Scenario Bear and have Gargos fight Scenario Titan."
+      ],
+      "expectedOutcome": "Gargos deals 8 damage to Scenario Titan, which dies, and survives its 6 damage.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Growth"],
+          "battlefield": ["Gargos, Vicious Watcher", "Scenario Bear", "Forest"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Titan"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Growth/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Titan"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Titan"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Gargos, Vicious Watcher"]
+          }
+        }
+      ]
+    }
+  ]
+}

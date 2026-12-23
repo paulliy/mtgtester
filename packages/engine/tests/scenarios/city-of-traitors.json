@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "card": "City of Traitors",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "city-of-traitors-another-land",
+      "title": "City of Traitors: playing another land",
+      "clauses": [1],
+      "instructions": ["Play Island."],
+      "expectedOutcome": "City of Traitors is sacrificed.",
+      "seats": {
+        "P1": {
+          "hand": ["Island"],
+          "battlefield": ["City of Traitors"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Play Island"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Island"],
+            "lacks": ["City of Traitors"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["City of Traitors"]
+          }
+        }
+      ]
+    }
+  ]
+}

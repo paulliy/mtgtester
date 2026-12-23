@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "card": "Slitherwisp",
+  "supportCards": [
+    {
+      "name": "Scenario Wisp",
+      "typeLine": "Creature — Spirit",
+      "manaCost": "{1}",
+      "power": "1",
+      "toughness": "1",
+      "oracleText": "Flash"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "slitherwisp-flash-spell",
+      "title": "Slitherwisp: another spell that has flash",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Wisp."],
+      "expectedOutcome": "Scenario Wisp has flash, so P1 draws Island and each opponent loses 1 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Wisp"],
+          "battlefield": ["Slitherwisp", "Island"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Wisp/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 39
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 39
+          }
+        },
+        {
+          "life": {
+            "player": "P4",
+            "equals": 39
+          }
+        }
+      ]
+    }
+  ]
+}

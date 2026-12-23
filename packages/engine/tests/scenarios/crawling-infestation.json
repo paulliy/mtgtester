@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "card": "Crawling Infestation",
+  "supportCards": [
+    {
+      "name": "Scenario Grind",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Mill three cards."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "crawling-infestation-one-insect",
+      "title": "Crawling Infestation: two creature cards, one Insect",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Grind to mill three cards."],
+      "expectedOutcome": "Two creature cards go to the graveyard, but the ability triggers only once, so P1 creates one Insect.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Grind"],
+          "battlefield": ["Crawling Infestation", "Swamp"],
+          "libraryTop": ["Scenario Bear", "Scenario Ogre", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Grind/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Insect"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear", "Scenario Ogre", "Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

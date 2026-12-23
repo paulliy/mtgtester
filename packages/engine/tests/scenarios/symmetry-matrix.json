@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "card": "Symmetry Matrix",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "symmetry-matrix-equal-stats",
+      "title": "Symmetry Matrix: power equal to toughness",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Bear and pay {1}."],
+      "expectedOutcome": "Scenario Bear is 2/2, so P1 may pay {1} and draws Island.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Bear"],
+          "battlefield": ["Symmetry Matrix", "Forest", "Forest"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Pay|Yes)/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

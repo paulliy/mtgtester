@@ -252,7 +252,12 @@ export interface EngineObject extends GameObject {
 export type ControlChangeDuration =
   | { kind: 'permanent' }
   | { kind: 'untilEndOfTurn' }
-  | { kind: 'whileSourceOnBattlefield'; sourceObjectId: ObjectId }
+  | {
+      kind: 'whileSourceOnBattlefield';
+      sourceObjectId: ObjectId;
+      /** "for as long as you control ~": it also ends once this player no longer controls it. */
+      sourceControllerId?: PlayerId;
+    }
   /**
    * A static "you control enchanted creature" (RuleStatic `controlsAttached`): lasts while that
    * exact source is on the battlefield attached to this permanent and has the ability. Kept in
@@ -375,8 +380,8 @@ export interface EnginePermanent extends PermanentState, EngineObject, CastRecor
   classLevel?: number;
   /** `state.turnNumber` when this object entered the battlefield — "entered this turn" (Neriv). */
   enteredTurnNumber: number;
-  /** The turn it last changed controllers, once it has (echo, CR 702.30a). */
-  controlledSinceTurn?: number;
+  /** How many upkeeps its controller had begun when it came under their control (echo). */
+  controlledFromUpkeep?: number;
   /**
    * The zone this object moved from to enter the battlefield ("enters from a graveyard",
    * CR 603.6a): `stack` for a resolving permanent spell. Absent for a token or a permanent-spell
@@ -607,6 +612,8 @@ export interface EngineCardObject extends EngineObject, CastRecord {
   foretold?: { turn: number; cost: import('../mana/cost').ParsedManaCost };
   /** A public exile incarnation plotted by an effect (CR 702.170c–d). */
   plottedTurn?: number;
+  /** Airbent: for as long as it stays exiled, its owner may cast it for {2} (CR 701.65a). */
+  airbent?: true;
 }
 
 /** The keywords that change how a source's damage is dealt (CR 702.2, 702.15, 702.90). */
@@ -778,6 +785,8 @@ export interface EnginePlayerState extends PlayerState {
    * module that writes either, so the two cannot drift.
    */
   manaEntries: ManaEntry[];
+  /** How many upkeeps this player has begun, for "since the beginning of your last upkeep". */
+  upkeepsBegun?: number;
   /** Energy counters a player has (CR 122.8). */
   energy: number;
   /** Named global counters tracked by cards and exposed to player-facing views. */
@@ -810,9 +819,6 @@ export interface EnginePlayerState extends PlayerState {
   spellsCastThisTurn: number;
   /** Of those, the ones that were not creature spells ("you've cast a noncreature spell"). */
   noncreatureSpellsCastThisTurn: number;
-  /** The turns of this player's latest upkeep and of the one before it (echo, CR 702.30a). */
-  lastUpkeepTurn?: number;
-  previousUpkeepTurn?: number;
   /** Discard actions this turn, irrespective of a replacement's destination. */
   discardedCardsThisTurn?: number;
   /**
@@ -983,6 +989,8 @@ export interface DelayedTrigger {
    * (Rebound's "at the beginning of your next upkeep") needs.
    */
   expiry: 'endStep' | 'cleanup' | 'onFire' | 'permanent';
+  /** A `leavesBattlefield` trigger: only a permanent that went to this zone. */
+  leavesTo?: 'exile';
   /** Player affected by/deciding the delayed effect, independent of controller and step owner. */
   affectedPlayerId?: PlayerId;
   /**

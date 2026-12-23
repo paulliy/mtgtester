@@ -489,6 +489,10 @@ export function retainAttackDefender(perm: EnginePermanent): void {
   if (perm.attacking !== null) perm.lastAttackingDefendingPlayerId = perm.attacking;
 }
 
+function upkeepsBegunBy(ctx: GameContext, playerId: PlayerId): number {
+  return ctx.state.players.find((player) => player.id === playerId)?.upkeepsBegun ?? 0;
+}
+
 /** Both a new effect and an expired effect can cause a controller transition (CR 302.6, 506.4). */
 function applyControllerTransition(
   ctx: GameContext,
@@ -501,8 +505,8 @@ function applyControllerTransition(
   const transition = perm.controllerId !== controllerId;
   perm.controllerId = controllerId;
   if (!transition) return;
-  perm.controlledSinceTurn = ctx.state.turnNumber;
   perm.summoningSick = true;
+  perm.controlledFromUpkeep = upkeepsBegunBy(ctx, controllerId);
   // Another player gaining control ends the Ring-bearer designation (CR 701.54a).
   delete perm.ringBearer;
   retainAttackDefender(perm);
@@ -518,6 +522,8 @@ function applyControllerTransition(
       attacker.attackedPlaneswalkerRemoved = true;
     }
   }
+  // "For as long as you control ~" (Dragonlord Silumgar) ends with that control (CR 611.2b).
+  expireSourceControlEffects(ctx, perm.id);
 }
 
 /** Current controller, with a record/entry fallback for card-shaped control-history queries. */
@@ -563,8 +569,12 @@ export function refreshControlEffects(
       case 'permanent':
         return true;
       case 'whileSourceOnBattlefield': {
-        const { sourceObjectId } = entry.duration;
-        return ctx.state.battlefield.some((p) => p.id === sourceObjectId);
+        const { sourceObjectId, sourceControllerId } = entry.duration;
+        return ctx.state.battlefield.some(
+          (p) =>
+            p.id === sourceObjectId &&
+            (sourceControllerId === undefined || p.controllerId === sourceControllerId),
+        );
       }
       case 'whileAttachedSource': {
         const { sourceObjectId } = entry.duration;
@@ -889,6 +899,7 @@ export function makePermanent(
     timestamp: ctx.state.nextTimestamp++,
     activationsThisTurn: [],
     enteredTurnNumber: ctx.state.turnNumber,
+    controlledFromUpkeep: upkeepsBegunBy(ctx, controllerId),
     // A token stub or permanent-spell copy is built in the battlefield zone: it entered from
     // nowhere, so no origin-zone trigger condition can match it.
     ...(obj.zone === 'battlefield' ? {} : { enteredFromZone: obj.zone }),
@@ -3555,6 +3566,8 @@ export interface TriggerEventSubject {
   sourceControllerId?: PlayerId;
   /** `becomesTargeted`: whether a spell or an ability made this permanent a target. */
   targetingKind?: 'spell' | 'ability';
+  /** `becomesTargeted`: the targeting spell is an instant or sorcery. */
+  targetingInstantOrSorcery?: true;
   /** `becomesTargeted`: its controller's first targeting of it this turn (Valiant). */
   firstTargetingByControllerThisTurn?: true;
   /** `blocks`: the attacking creature this blocker blocked, by object. */
@@ -3943,7 +3956,7 @@ function queueCardZoneTriggers(
     );
     if (!hasWatcher) return;
     for (const source of sources) {
-      for (const ability of triggersOf(ctx, source)) {
+      for (const [abilityIndex, ability] of triggersOf(ctx, source).entries()) {
         const spec = ability.trigger;
         if (spec === undefined || spec.when !== when || !('subject' in spec)) continue;
         if (fromBattlefield && spec.fromAnyOrigin !== true) continue;
@@ -3991,22 +4004,33 @@ function queueCardZoneTriggers(
         for (const firing of firings) {
           const first = firing[0] as EngineCardObject;
           if (
-            spec.condition !== undefined &&
-            !evaluateCondition(ctx, spec.condition, {
-              ...from,
-              triggerObjectCardId: first.cardId,
-            })
+            [spec.eventCondition, spec.condition].some(
+              (condition) =>
+                condition !== undefined &&
+                !evaluateCondition(ctx, condition, {
+                  ...from,
+                  triggerObjectCardId: first.cardId,
+                }),
+            )
           ) {
             continue;
+          }
+          // "This ability triggers only once each turn" (Crawling Infestation): additional
+          // copies are capped too (CR 603.2d), as in `queueObjectEventTriggers`.
+          const once = spec.oncePerTurn === true;
+          if (once) {
+            if (source.triggeredOnceThisTurn?.includes(abilityIndex) === true) break;
+            source.triggeredOnceThisTurn = [...(source.triggeredOnceThisTurn ?? []), abilityIndex];
           }
           // "Put into a graveyard from anywhere" seen on a permanent that died: a creature dying.
           const died = fromBattlefield
             ? firing.map((card) => ({ candidate: departureFacts.get(card.cardId)!.candidate }))
             : [];
-          const copies =
-            1 +
-            additionalTypedTriggerCopies(ctx, source) +
-            (died.length === 0 ? 0 : additionalEventTriggerCopies(ctx, source, 'dies', died));
+          const copies = once
+            ? 1
+            : 1 +
+              additionalTypedTriggerCopies(ctx, source) +
+              (died.length === 0 ? 0 : additionalEventTriggerCopies(ctx, source, 'dies', died));
           for (let copy = 0; copy < copies; copy++) {
             ctx.state.pendingTriggers.push({
               controllerId: source.controllerId,
@@ -4165,6 +4189,8 @@ function queueObjectEventTriggers(
           const yours = s.sourceControllerId === source.controllerId;
           if (by === 'anySpell') {
             if (s.targetingKind !== 'spell') return false;
+          } else if (by === 'instantOrSorcerySpell') {
+            if (s.targetingInstantOrSorcery !== true) return false;
           } else if (by === 'anySpellOrAbility') {
             // Any player's spell or ability.
           } else if (by === 'yourSpellOrAbility') {
@@ -4180,8 +4206,7 @@ function queueObjectEventTriggers(
         }
         if (!matchesEntryRestrictions(spec, s.permanent, source.controllerId)) return false;
         if ('leavesTo' in spec && spec.leavesTo !== undefined) {
-          if (s.toZone !== 'graveyard' && s.toZone !== 'exile') return false;
-          if (!spec.leavesTo.includes(s.toZone)) return false;
+          if (!spec.leavesTo.some((zone) => zone === s.toZone)) return false;
         }
         if (
           'counter' in spec &&
@@ -4512,6 +4537,7 @@ function queueObjectEventTriggers(
         : subjects[0];
 
     if (matchingSubject === undefined) continue;
+    if (delayed.leavesTo !== undefined && matchingSubject.toZone !== delayed.leavesTo) continue;
 
     const scope: TriggerScope = {
       ...eventObjectScope(ctx, matchingSubject.permanent),
@@ -4723,6 +4749,9 @@ function stackSpellCandidate(
     enteredThisTurn: false,
     // "When you cast your commander" (Skyfire Phoenix), wherever it is cast from.
     ...(spell.card?.isCommander === true ? { isCommander: true } : {}),
+    ...(def.alternativeCasts?.some((alt) => alt.kind === 'adventure') === true
+      ? { hasAdventure: true as const }
+      : {}),
     ...(spell.card === null || spell.card === undefined ? {} : { ownerId: spell.card.ownerId }),
   };
 }
@@ -5716,18 +5745,25 @@ export function queueActivationTriggers(
   ctx: GameContext,
   ability: EngineStackObject,
   lifePaid: number,
+  source?: EnginePermanent,
 ): void {
   assertTriggerEventFamily('activatesAbility', 'player');
   // Queueing changes only the pending triggers, which no layer reads (`withReadScope`).
-  withReadScope(ctx, () => queueActivationTriggersIn(ctx, ability, lifePaid));
+  withReadScope(ctx, () => queueActivationTriggersIn(ctx, ability, lifePaid, source));
 }
 
 function queueActivationTriggersIn(
   ctx: GameContext,
   ability: EngineStackObject,
   lifePaid: number,
+  source: EnginePermanent | undefined,
 ): void {
   const playerId = ability.controllerId;
+  // The permanent as it is, or last was when its own cost removed it (CR 608.2h).
+  const sourceCandidate = (): SelectorCandidate | undefined =>
+    source === undefined
+      ? undefined
+      : (source.lastKnownFacts ?? captureObjectFacts(ctx, source)).candidate;
   const watchers: {
     controllerId: PlayerId;
     sourceCardId: string;
@@ -5761,13 +5797,17 @@ function queueActivationTriggersIn(
     for (const watched of watcher.abilities) {
       const spec = watched.trigger;
       if (spec === undefined || spec.when !== 'activatesAbility') continue;
-      if (spec.player === 'you' && watcher.controllerId !== playerId) continue;
+      if ((spec.player === 'you') !== (watcher.controllerId === playerId)) continue;
       if (spec.lifePaid === true && lifePaid <= 0) continue;
       const from: SelectorSource = {
         cardId: watcher.sourceCardId,
         controllerId: watcher.controllerId,
         eventPlayerId: playerId,
       };
+      if (spec.sourceFilter !== undefined) {
+        const candidate = sourceCandidate();
+        if (candidate === undefined || !selectMatches(candidate, spec.sourceFilter, from)) continue;
+      }
       if (spec.condition !== undefined && !evaluateCondition(ctx, spec.condition, from)) continue;
       const copies =
         1 +
@@ -5845,6 +5885,47 @@ export function noteCrime(
   queuePlayerTriggersForEvent(ctx, 'commitsCrime', playerId);
 }
 
+/** "Whenever you play a land" (CR 305.4): `played` is what entered, from the zone `from`. */
+export function queueLandPlayed(
+  ctx: GameContext,
+  playerId: PlayerId,
+  played: EngineObject | null,
+  from: Zone,
+): void {
+  const permanent = ctx.state.battlefield.find((candidate) => candidate.id === played?.id);
+  queuePlayerTriggersForEvent(
+    ctx,
+    'playsLand',
+    playerId,
+    undefined,
+    undefined,
+    undefined,
+    undefined,
+    undefined,
+    permanent === undefined ? {} : { land: { permanent, from } },
+  );
+}
+
+/** Mana `playerId` spent to cast one spell, which may reach an expend threshold (CR 700.14). */
+export function noteManaSpent(ctx: GameContext, playerId: PlayerId, spent: number): void {
+  if (spent <= 0) return;
+  const player = playerById(ctx, playerId);
+  const before = player.manaSpentThisTurn ?? 0;
+  const after = before + spent;
+  player.manaSpentThisTurn = after;
+  queuePlayerTriggersForEvent(
+    ctx,
+    'expends',
+    playerId,
+    undefined,
+    undefined,
+    undefined,
+    undefined,
+    undefined,
+    { expended: { before, after } },
+  );
+}
+
 export function queuePlayerTriggersForEvent(
   ctx: GameContext,
   when:
@@ -5853,11 +5934,16 @@ export function queuePlayerTriggersForEvent(
     | 'drawsCard'
     | 'foretells'
     | 'scries'
+    | 'searchesLibrary'
+    | 'countersSpell'
+    | 'proliferates'
     | 'surveils'
     | 'damagePreventedToPlayer'
     | 'playerDealtDamage'
     | 'commitsCrime'
     | 'playsLand'
+    | 'expends'
+    | 'rollsDice'
     | 'fullyUnlocksRoom',
   playerId: PlayerId,
   amount?: number,
@@ -5869,6 +5955,12 @@ export function queuePlayerTriggersForEvent(
   combatDamage?: boolean,
   /** `playerDealtDamage`: the permanent that dealt it, when it is one. */
   damagedBy?: EnginePermanent,
+  facts: {
+    /** `playsLand`: the land as it entered, and the zone it was played from. */
+    land?: { permanent: EnginePermanent; from: Zone };
+    /** `expends`: the player's total mana spent this turn before and after this payment. */
+    expended?: { before: number; after: number };
+  } = {},
 ): void {
   assertTriggerEventFamily(when, 'player');
   /** The event as `ability` sees it from a source `controllerId` controls, or null: no trigger. */
@@ -5911,10 +6003,31 @@ export function queuePlayerTriggersForEvent(
       return null;
     if (spec.when === 'playerDealtDamage' && spec.noncombat === true && combatDamage !== false)
       return null;
+    if (spec.when === 'playerDealtDamage' && (amount ?? 0) < (spec.minAmount ?? 0)) return null;
     const eventPlayerId =
       spec.when === 'playerDealtDamage' && sourceControllerId !== undefined
         ? sourceControllerId
         : playerId;
+    if (
+      spec.when === 'expends' &&
+      (facts.expended === undefined ||
+        facts.expended.before >= spec.threshold ||
+        facts.expended.after < spec.threshold)
+    )
+      return null;
+    if (spec.when === 'playsLand') {
+      if (spec.playedFrom !== undefined && facts.land?.from !== spec.playedFrom) return null;
+      if (
+        spec.filter !== undefined &&
+        (facts.land === undefined ||
+          !selectMatches(captureObjectFacts(ctx, facts.land.permanent).candidate, spec.filter, {
+            cardId: watcher.cardId,
+            objectId: watcher.id,
+            controllerId: watcher.controllerId,
+          }))
+      )
+        return null;
+    }
     const source: SelectorSource = {
       cardId: watcher.cardId,
       objectId: watcher.id,

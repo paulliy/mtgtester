@@ -19,7 +19,6 @@ import {
   beginPostcombatMain,
   cleanupStep,
   expireDepartedPlayerEffects,
-  noteUpkeep,
   queueStepTriggers,
   queueSuspendUpkeepTriggers,
   runCombatAndExtraCombats,
@@ -301,7 +300,6 @@ function* playPreparedScenarioBody(
     state.turnNumber += 1;
     state.phase = 'beginning';
     state.step = 'upkeep';
-    noteUpkeep(ctx);
     queueStepTriggers(ctx, 'upkeep');
     // As the production upkeep does (`runBeginningAndPrecombatMain`): suspended cards lose a
     // time counter at their owner's upkeep.

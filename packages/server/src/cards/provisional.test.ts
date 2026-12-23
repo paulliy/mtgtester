@@ -152,8 +152,12 @@ describe('loadProvisionalCatalog', () => {
       PINNED.map((r) => r.card),
       { root: REPO },
     );
-    // The queue shrinks as the grammar learns to read its cards, so this only asks for plenty.
-    expect(catalog.definitions.size).toBeGreaterThan(50);
+    // Coverage work moves cards out of here as the engine learns to read them, so those count too.
+    const graduated = catalog.skipped.filter(
+      (entry) => entry.reason === 'the engine now models this card without the patch',
+    );
+    expect(catalog.definitions.size).toBeGreaterThan(0);
+    expect(catalog.definitions.size + graduated.length).toBeGreaterThan(300);
     for (const def of catalog.definitions.values()) {
       expect(def.trust).toBe('provisional');
       expect(def.modeled).toBe(true);

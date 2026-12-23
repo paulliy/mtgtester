@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "card": "Vedalken Plotter",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "vedalken-plotter-swaps-two-lands",
+      "title": "Vedalken Plotter: exchange control of two lands",
+      "clauses": [1],
+      "instructions": ["Cast Vedalken Plotter. Exchange Wastes for P2's Mountain."],
+      "expectedOutcome": "P1 controls Mountain and P2 controls Wastes.",
+      "seats": {
+        "P1": {
+          "hand": ["Vedalken Plotter"],
+          "battlefield": ["Island", "Island", "Island", "Wastes"]
+        },
+        "P2": {
+          "battlefield": ["Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Vedalken Plotter/"
+        },
+        {
+          "player": "P1",
+          "choose": "Targets for Vedalken Plotter",
+          "targets": ["Wastes", "Mountain"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Mountain"],
+            "lacks": ["Wastes"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Wastes"],
+            "lacks": ["Mountain"]
+          }
+        }
+      ]
+    }
+  ]
+}

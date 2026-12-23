@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "card": "Teapot Slinger",
+  "supportCards": [
+    {
+      "name": "Scenario Study",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}{U}",
+      "oracleText": "You gain 3 life."
+    },
+    {
+      "name": "Scenario Feast",
+      "typeLine": "Sorcery",
+      "manaCost": "{3}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "teapot-slinger-expend-four",
+      "title": "Teapot Slinger: the fourth mana spent on spells",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Study for 2 mana, then Scenario Feast for 3 mana."],
+      "expectedOutcome": "The second spell spends the fourth mana, so each opponent takes 2 damage once.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Study", "Scenario Feast"],
+          "battlefield": ["Teapot Slinger", "Island", "Island", "Island", "Island", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Study/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Feast/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 46
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 38
+          }
+        },
+        {
+          "life": {
+            "player": "P4",
+            "equals": 38
+          }
+        }
+      ]
+    }
+  ]
+}

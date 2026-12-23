@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "card": "Baral, Chief of Compliance",
+  "supportCards": [
+    {
+      "name": "Scenario Study",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}{U}",
+      "oracleText": "You gain 3 life."
+    },
+    {
+      "name": "Scenario Denial",
+      "typeLine": "Instant",
+      "manaCost": "{U}",
+      "oracleText": "Counter target spell."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "baral-chief-of-compliance-counters-a-spell",
+      "title": "Baral, Chief of Compliance: your spell counters a spell",
+      "clauses": [2],
+      "instructions": [
+        "Cast Scenario Study, then counter it with Scenario Denial. Draw a card with Baral and discard Island."
+      ],
+      "expectedOutcome": "Scenario Study is countered. P1 draws Forest and discards Island.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Study", "Scenario Denial", "Island"],
+          "battlefield": ["Baral, Chief of Compliance", "Island", "Island", "Island"],
+          "libraryTop": ["Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Study/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Denial/",
+          "targets": ["Scenario Study"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Accept)/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Discard Island/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Forest"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Study", "Scenario Denial", "Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

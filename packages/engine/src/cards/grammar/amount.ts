@@ -7,7 +7,7 @@
 
 import type { Color, OracleCard } from '@mtg/shared';
 import { COLOR_WORDS, parseAmount } from './words';
-import { parseCardFilterPhrase, parseSubject } from './subject';
+import { parseCardFilterPhrase, parseSpellFilter, parseSubject } from './subject';
 import { ENTERED_THIS_TURN, YOURS, allOf, anyOf } from '../selector';
 import type { Selector } from '../selector';
 import type { Value } from '../value';
@@ -266,6 +266,19 @@ function parseDynamicCountValueUntraced(
     const of = parseDynamicCountValue(minus[1] as string, card, opts);
     const n = parseAmount(minus[2] as string);
     return of === null || n === null ? null : { kind: 'minus', of, n };
+  }
+  {
+    const hands = text.match(/^the number of your opponents with (\w+) or more cards in hand$/);
+    const n = hands === null ? null : parseAmount(hands[1] as string);
+    if (n !== null) return { kind: 'opponentsWithCardsInHand', n };
+  }
+  // "the number of noncreature spells they've cast this turn" (Magebane Lizard): the trigger's
+  // player, whom the caller has checked "they" names.
+  const theirSpells = text.match(/^the number of (?:(.+) )?spells they've cast this turn$/);
+  if (theirSpells !== null && opts.eventPlayerHand === true) {
+    if (theirSpells[1] === undefined) return { kind: 'spellsCastThisTurn', player: 'eventPlayer' };
+    const filter = parseSpellFilter(`${theirSpells[1]} spells`, card);
+    return filter === null ? null : { kind: 'spellsCastThisTurn', player: 'eventPlayer', filter };
   }
   if (text === 'the number of cards in their hand' && opts.eventPlayerHand === true)
     return {

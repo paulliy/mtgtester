@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "card": "Walk with the Ancestors",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Titan",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{6}",
+      "power": "6",
+      "toughness": "6"
+    },
+    {
+      "name": "Scenario Elf",
+      "typeLine": "Creature — Elf",
+      "manaCost": "{G}",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "walk-with-the-ancestors-discover-four",
+      "title": "Walk with the Ancestors: return a card, then discover 4",
+      "clauses": [1],
+      "instructions": [
+        "Cast Walk with the Ancestors on Scenario Elf in your graveyard. Cast the discovered Scenario Ogre."
+      ],
+      "expectedOutcome": "Discover passes Forest and Scenario Titan (mana value 6) and stops at Scenario Ogre, which is cast for free.",
+      "seats": {
+        "P1": {
+          "hand": ["Walk with the Ancestors"],
+          "battlefield": ["Forest", "Forest", "Forest", "Forest", "Forest"],
+          "graveyard": ["Scenario Elf"],
+          "libraryTop": ["Forest", "Scenario Titan", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Walk with the Ancestors/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Elf/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Ogre/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Elf"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"],
+            "lacks": ["Scenario Titan"]
+          }
+        }
+      ]
+    }
+  ]
+}

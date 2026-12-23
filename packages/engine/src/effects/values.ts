@@ -213,6 +213,27 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
         (best, perm) => Math.max(best, effectivePT(ctx, perm).power),
         0,
       );
+    case 'differentAmong': {
+      const group = scopedPermanents(ctx, scope, value.selector, value.scope);
+      return new Set<number | string>(
+        value.by === 'power'
+          ? group.map((perm) => effectivePT(ctx, perm).power)
+          : // A face-down permanent has no name (CR 708.2a), and so none in common (CR 201.2b).
+            group.filter((perm) => !perm.faceDown).map((perm) => perm.name),
+      ).size;
+    }
+    case 'poisonCountersOfOpponents':
+      return opponentsOf(ctx, scope.controllerId).reduce(
+        (total, opponent) => total + opponent.poisonCounters,
+        0,
+      );
+    case 'opponentsWithCardsInHand': {
+      const yours = ctx.state.players.find((player) => player.id === scope.controllerId)?.hand;
+      const least = value.n ?? (yours?.length ?? 0) + 1;
+      return opponentsOf(ctx, scope.controllerId).filter(
+        (opponent) => opponent.hand.length >= least,
+      ).length;
+    }
     case 'greatestNoncreatureManaValueYouControlOrInGraveyard':
       return greatestNoncreatureManaValue(
         ctx,
@@ -480,11 +501,23 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
       }
       return size;
     }
-    case 'spellsCastThisTurn':
-      return (
-        ctx.state.players.find((player) => player.id === scope.controllerId)?.spellsCastThisTurn ??
-        0
-      );
+    case 'spellsCastThisTurn': {
+      if (value.player === 'eventPlayer' && scope.eventPlayerId === undefined)
+        throw new EngineInvariantError(
+          'values.spellsCastThisTurn',
+          'the spells an event player cast were counted without an event player',
+        );
+      const casterId = value.player === 'eventPlayer' ? scope.eventPlayerId : scope.controllerId;
+      const caster = ctx.state.players.find((player) => player.id === casterId);
+      const { filter } = value;
+      if (filter === undefined) return caster?.spellsCastThisTurn ?? 0;
+      return (caster?.spellsCastThisTurnRecords ?? []).filter((record) =>
+        selectMatches(record.candidate, filter, {
+          cardId: scope.sourceCardId ?? '',
+          controllerId: scope.controllerId,
+        }),
+      ).length;
+    }
     case 'countersOnTriggerObject': {
       const facts = eventObjectFacts(ctx, scope);
       if (facts !== undefined) return counterCount(facts.counters, value.counter);
