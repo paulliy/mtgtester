@@ -520,7 +520,7 @@ export async function measure(options: MeasureOptions): Promise<Report> {
       Object.assign(metrics, setupProbe(decks, profile, options.repeats));
     else if (probe === 'model') Object.assign(metrics, await modelProbe(decks, profile));
     else if (probe === 'authoring')
-      Object.assign(metrics, authoringProbe(profile.authoringStride, log).metrics);
+      Object.assign(metrics, (await authoringProbe(profile.authoringStride, log)).metrics);
     else if (probe === 'compiler') Object.assign(metrics, compilerProbe());
     else Object.assign(metrics, coverageProbe(decks));
   }
