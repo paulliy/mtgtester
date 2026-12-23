@@ -1266,12 +1266,9 @@ export function* drawCards(
     if (whole !== null) return yield* applyDrawReplacement(ctx, player, whole, applied);
   }
   for (let i = 0; i < count; i++) {
-<<<<<<< HEAD
     if (drawsLeftThisTurn(ctx, player.id) === 0) break;
-=======
     // Dredge (CR 702.52a): a dredge card in the drawer's graveyard may replace this draw. It is
     // not a draw, so nothing below (the draw event, the counts, "whenever you draw") happens.
->>>>>>> local/batch11
     // The drawing player picks among everything that would replace the draw (CR 616.1), so dredge is
     // offered before an effect that would double the draw or take it away (Notion Thief).
     if (yield* replaceDrawWithDredge(ctx, player)) continue;
@@ -1391,7 +1388,6 @@ function* chooseDrawReplacement(
   return optionAt(options, outcome, 'resolve.chooseDrawReplacement');
 }
 
-<<<<<<< HEAD
 /** Choose what a protection effect protects from: a color, or whatever else it offers. */
 function* chooseProtection(
   playerId: PlayerId,
@@ -1432,7 +1428,8 @@ function grantProtection(
     protectionFrom: [...from],
     timestamp: ctx.state.nextTimestamp++,
   });
-=======
+}
+
 /** Out of the Tombs: "instead return a creature card … If you can't, you lose the game." */
 function* returnCreatureInsteadOfDrawing(
   ctx: GameContext,
@@ -1453,7 +1450,6 @@ function* returnCreatureInsteadOfDrawing(
   if (chosen === null) {
     if (!playerCantLose(ctx, player.id)) player.hasLost = true;
   } else yield* moveObject(ctx, chosen, { zone: 'battlefield', controllerId: player.id });
->>>>>>> local/batch11
 }
 
 /** Carry out a replaced draw; returns how many cards `player` drew. */

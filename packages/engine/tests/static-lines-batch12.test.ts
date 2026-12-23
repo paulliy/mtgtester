@@ -127,8 +127,7 @@ describe('static lines: grammar', () => {
 });
 
 describe('where and when spells are cast', () => {
-  const blocked = (run: () => unknown) =>
-    expect(run).toThrow(/unused step|matches 0/i);
+  const blocked = (run: () => unknown) => expect(run).toThrow(/unused step|matches 0/i);
 
   it('Drannith Magistrate: a hand card is fine, flashback and the command zone are not', () => {
     const cast = (
@@ -350,7 +349,7 @@ describe('draws and lands', () => {
         },
         script: [
           p2('/^Cast Scenario King/'),
-          ...(gallery.length === 0 ? [p2('/Scenario King/')] : []),
+          ...(gallery.length === 0 ? [p2('/^Keep Scenario King \\(o-100\\)/')] : []),
         ],
         expect: [
           gallery.length === 0
@@ -393,6 +392,7 @@ describe('echo (CR 702.30a)', () => {
   });
 
   it('is due again when another player takes control', () => {
+    // P1's only land paid for the theft, so the echo can't be paid.
     expect(
       play('Extruder', {
         ...upkeeps(4),
