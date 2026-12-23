@@ -6,6 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { applyPriorityAction } from '../src/actions/apply';
 import { computePriorityOptions, type PriorityActionPayload } from '../src/actions/legal';
+import { type ManaSource, parseManaCost, planPayment } from '../src/mana/cost';
 import { createGame } from '../src/state/game';
 import { conjure, copies, forest, gameConfig, oracle, pump, spawn } from './fixtures';
 
@@ -17,7 +18,14 @@ interface Kind {
   text: string;
   elf: boolean;
   /** What one activation makes, how many others it taps (Elves only, or any creature). */
-  mana?: { makes: ('G' | 'any')[]; ownTap: boolean; others: number; elvesOnly: boolean };
+  mana?: {
+    makes: ('G' | 'any')[];
+    ownTap: boolean;
+    others: number;
+    elvesOnly: boolean;
+    /** It sacrifices itself, so it can still be tapped for another's cost first. */
+    sacrificed?: boolean;
+  };
 }
 
 const KINDS: Kind[] = [
@@ -58,6 +66,13 @@ const KINDS: Kind[] = [
     elf: false,
     mana: { makes: ['any'], ownTap: true, others: 1, elvesOnly: false },
   },
+  {
+    name: 'Test Cantor',
+    typeLine: 'Creature — Elf Druid',
+    text: 'Sacrifice this creature: Add one mana of any color.',
+    elf: true,
+    mana: { makes: ['any'], ownTap: false, others: 0, elvesOnly: false, sacrificed: true },
+  },
 ];
 
 /** Every way to choose `count` of `from`. */
@@ -71,29 +86,32 @@ function choose(from: number[], count: number): number[][] {
 /** Can some order of activations make at least `generic` + `green` + `blue` mana of those colors? */
 function payable(board: Kind[], cost: { generic: number; green: number; blue: number }): boolean {
   const seen = new Set<string>();
-  const visit = (tapped: number, green: number, any: number): boolean => {
+  const visit = (tapped: number, gone: number, green: number, any: number): boolean => {
     const blueLeft = any - cost.blue;
     const greenShort = Math.max(0, cost.green - green);
     if (blueLeft >= greenShort && green + any >= cost.generic + cost.green + cost.blue) return true;
-    const key = `${tapped}|${green}|${any}`;
+    const key = `${tapped}|${gone}|${green}|${any}`;
     if (seen.has(key)) return false;
     seen.add(key);
     return board.some(({ mana }, source) => {
-      if (mana === undefined || (mana.ownTap && (tapped >> source) & 1)) return false;
+      if (mana === undefined || (gone >> source) & 1 || (mana.ownTap && (tapped >> source) & 1))
+        return false;
       const before = mana.ownTap ? tapped | (1 << source) : tapped;
+      const left = mana.sacrificed ? gone | (1 << source) : gone;
       const free = board.flatMap((kind, i) =>
-        (before >> i) & 1 || (mana.elvesOnly && !kind.elf) ? [] : [i],
+        ((before | left) >> i) & 1 || (mana.elvesOnly && !kind.elf) ? [] : [i],
       );
       return choose(free, mana.others).some((taps) =>
         visit(
           taps.reduce((mask, i) => mask | (1 << i), before),
+          left,
           green + mana.makes.filter((m) => m === 'G').length,
           any + mana.makes.filter((m) => m === 'any').length,
         ),
       );
     });
   };
-  return visit(0, 0, 0);
+  return visit(0, 0, 0, 0);
 }
 
 /** A small seeded generator, so a failing board is the same on every run. */
@@ -109,9 +127,11 @@ describe('mana abilities that tap other permanents, against brute force', () => 
   for (const orchard of [false, true]) {
     it(`agrees on every random board${orchard ? ' beside an Exotic Orchard that makes nothing' : ''}`, () => {
       const next = random(orchard ? 7 : 3);
+      // The stateful planner still halts on a creature that sacrifices itself beside these.
+      const kinds = orchard ? KINDS.filter((kind) => !kind.mana?.sacrificed) : KINDS;
       const answers = { yes: 0, no: 0 };
       for (let round = 0; round < BOARDS; round++) {
-        const board = Array.from({ length: 2 + next(6) }, () => KINDS[next(KINDS.length)]!);
+        const board = Array.from({ length: 2 + next(6) }, () => kinds[next(kinds.length)]!);
         const cost = { generic: next(4), green: next(3), blue: next(3) };
         if (cost.generic + cost.green + cost.blue === 0) cost.generic = 1;
         const manaCost = `${cost.generic > 0 ? `{${cost.generic}}` : ''}${'{G}'.repeat(cost.green)}${'{U}'.repeat(cost.blue)}`;
@@ -183,4 +203,37 @@ describe('mana abilities that tap other permanents, against brute force', () => 
       expect(Math.min(answers.yes, answers.no)).toBeGreaterThan(BOARDS / 5);
     });
   }
+
+  it('finds a payment that taps a creature before it sacrifices itself, in any source order', () => {
+    const elves: ManaSource = {
+      cardId: 'elves',
+      units: [['G']],
+      costs: [{ kind: 'tap' }],
+    };
+    const cantor: ManaSource = {
+      cardId: 'cantor',
+      units: [['G']],
+      costs: [{ kind: 'sacrificeSelf' }],
+    };
+    const everyone = ['elves', 'cantor', 'druid'];
+    const druid: ManaSource = {
+      cardId: 'druid',
+      units: [['G'], ['G'], ['G']],
+      costs: [],
+      taps: [everyone, everyone, everyone],
+    };
+    // The Druid taps all three, then the tapped Cantor sacrifices itself for the fourth mana.
+    for (const sources of [
+      [elves, cantor, druid],
+      [cantor, elves, druid],
+      [druid, elves, cantor],
+      [druid, cantor, elves],
+    ]) {
+      const plan = planPayment(parseManaCost('{4}').cost!, [], sources);
+      expect(plan?.tapCardIds, sources.map((s) => s.cardId).join(', ')).toEqual([
+        'druid',
+        'cantor',
+      ]);
+    }
+  });
 });

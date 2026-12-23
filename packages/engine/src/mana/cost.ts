@@ -739,6 +739,11 @@ function addCosts(a: ParsedManaCost, b: ParsedManaCost): ParsedManaCost {
   };
 }
 
+/** Does activating this source tap its own permanent, so that it cannot also pay a tap cost? */
+function spendsOwnTap(source: ManaSource): boolean {
+  return source.convoke === true || source.costs.some((c) => c.kind === 'tap');
+}
+
 /**
  * Put a plan's activations in an order that can be executed, and verify it end to end.
  *
@@ -768,11 +773,7 @@ function orderForActivation(
   // A source the plan taps for its own {T} (or for convoke) may not pay a tap cost too. One without
   // a {T} may, its own cost included (CR 602.5a, `allowSelf`): Heritage Druid is an Elf that both it
   // and Birchlore Rangers can tap, and works tapped.
-  const plannedIds = new Set(
-    plan.tapSources
-      .filter((s) => s.convoke === true || s.costs.some((c) => c.kind === 'tap'))
-      .map((s) => s.cardId),
-  );
+  const plannedIds = new Set(plan.tapSources.filter(spendsOwnTap).map((s) => s.cardId));
   const search = (
     available: readonly ManaEntry[],
     remaining: readonly ManaSource[],
@@ -1036,8 +1037,10 @@ function solveFrom(
   // Tap costs on mana sources (Springleaf Drum) make a plan's success depend on which tap-cost
   // sources it uses and on which of their candidates it already taps for mana. Candidates that the
   // same groups can tap are interchangeable ("an untapped creature you control"; the Elves among
-  // them, for Heritage Druid), so the key counts how many of each kind the plan uses; keying on
-  // every chosen source instead made the search exponential in mana creatures. A candidate that has
+  // them, for Heritage Druid), so the key counts how many of each kind the plan uses, those
+  // that spend their own tap apart from those that only sacrifice themselves (Wild Cantor can still
+  // be tapped first); keying on every chosen source instead made the search exponential in mana
+  // creatures. A candidate that has
   // a tap cost of its own is told apart by `tapSources`.
   const tapGroups = usableSources.flatMap((s) => [...(s.taps ?? [])]);
   const tapUniverse = new Set(tapGroups.flat());
@@ -1052,9 +1055,11 @@ function solveFrom(
       .map((s) => `${usableSources.indexOf(s)}`)
       .join(',');
     const used = new Map<string, number>();
-    for (const { cardId } of chosen) {
-      const kind = tapKind.get(cardId);
-      if (kind !== undefined) used.set(kind, (used.get(kind) ?? 0) + 1);
+    for (const source of chosen) {
+      const group = tapKind.get(source.cardId);
+      if (group === undefined) continue;
+      const kind = `${group}${spendsOwnTap(source) ? 't' : ''}`;
+      used.set(kind, (used.get(kind) ?? 0) + 1);
     }
     return `|t${tapSources}|${[...used]
       .map(([kind, count]) => `${kind}:${count}`)

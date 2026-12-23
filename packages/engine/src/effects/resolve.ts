@@ -15938,7 +15938,19 @@ export function* payManaCost(
             0,
           );
           const own = ownLeft === 0 ? [] : (source.taps ?? []).slice(-ownLeft);
-          const groups = [...own, ...future.flatMap((s) => [...(s.taps ?? [])])].map((group) =>
+          // A source that leaves by its own cost (Wild Cantor) can only be tapped before it does.
+          const later = future.flatMap((s, index) => {
+            const left = new Set(
+              future
+                .slice(0, index)
+                .filter((other) =>
+                  other.costs.some((c) => c.kind === 'sacrificeSelf' || c.kind === 'exileSelf'),
+                )
+                .map((other) => other.cardId),
+            );
+            return (s.taps ?? []).map((group) => group.filter((id) => !left.has(id)));
+          });
+          const groups = [...own, ...later].map((group) =>
             group.filter((id) => untapped.has(id) && mayTap(id)),
           );
           return sacrificesArePayable(groups, new Set([candidate.cardId]));
