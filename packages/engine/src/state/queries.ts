@@ -950,12 +950,11 @@ function expandRemovedCounters<T extends ManaAbilitySpec>(perm: EnginePermanent,
   const removal = costs.find((cost) => cost.kind === 'removeCounters');
   const unit = ability.units[0];
   if (removal === undefined || removal.kind !== 'removeCounters' || unit === undefined) return [];
-  const { amountFromCountersRemoved: _dropped, ...base } = ability;
   return Array.from(
     { length: counterCount(perm.counters, removal.counter) },
     (_, index) =>
       ({
-        ...base,
+        ...ability,
         units: Array.from({ length: index + 1 }, () => unit),
         costs: costs.map((cost) => (cost === removal ? { ...removal, count: index + 1 } : cost)),
       }) as T,
@@ -1559,6 +1558,9 @@ function manaSources(
         ...(first.uncounterableSpell === true ? { uncounterableSpell: true as const } : {}),
         ...(first.persistent === true ? { persistent: true } : {}),
         ...(first.linked === true ? { linked: true as const } : {}),
+        ...(first.amountFromCountersRemoved === true
+          ? { countersRemovedForMana: true as const }
+          : {}),
         ...(first.onActivate !== undefined ? { onActivate: first.onActivate } : {}),
       };
       // Collapse only when every member makes exactly one mana; otherwise the members differ in
@@ -1657,6 +1659,17 @@ function manaSources(
       ...(sacrifices.length > 0 ? { sacrifices } : {}),
       ...(taps.length > 0 ? { taps } : {}),
     };
+    // One activation removing X counters does all that several removing fewer would, so a payment
+    // is offered one. Without {T} in its cost it is separate from the permanent's {T} abilities:
+    // Dreadship Reef's own {C} may pay the {1}.
+    if (source.countersRemovedForMana === true)
+      return [
+        {
+          ...source,
+          ...shared,
+          ...(source.costs.some((cost) => cost.kind === 'tap') ? {} : { activation: 0 }),
+        },
+      ];
     if (!Number.isFinite(limit) || limit <= 1) return [{ ...source, ...shared }];
     return Array.from({ length: limit }, (_, activation) => ({ ...source, ...shared, activation }));
   });

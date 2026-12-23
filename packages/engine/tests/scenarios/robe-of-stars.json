@@ -58,7 +58,10 @@
             "Scenario Bear",
             {
               "card": "Robe of Stars",
-              "attachedTo": "Scenario Bear"
+              "attachedTo": {
+                "player": "P1",
+                "card": "Scenario Bear"
+              }
             }
           ]
         }
@@ -66,7 +69,7 @@
       "script": [
         {
           "player": "P1",
-          "choose": "/Astral Projection/"
+          "choose": "/phases out/"
         }
       ],
       "expect": [

@@ -43,15 +43,17 @@
         },
         {
           "player": "P1",
-          "choose": "/Scenario Bear/"
+          "choose": "/^Sacrifice a creature/"
         },
         {
           "player": "P2",
-          "choose": "/P1/"
+          "choose": "Targets for Vein Ripper",
+          "targets": ["P1"]
         },
         {
           "player": "P2",
-          "choose": "/P1/"
+          "choose": "Targets for Vein Ripper",
+          "targets": ["P1"]
         }
       ],
       "expect": [

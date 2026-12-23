@@ -212,6 +212,8 @@ export interface ManaSource {
   stateDependentProduction?: true;
   /** Unresolved printed/granted production, evaluated after this activation pays its costs. */
   productionSpec?: ManaAbilitySpec;
+  /** One of the alternatives of "Remove X storage counters …: Add X mana", with its X fixed. */
+  countersRemovedForMana?: true;
   /** Shared, finite resources consumed by this activation. */
   resources?: readonly { key: string; amount: number; available: number }[];
   /** Eligible physical cards for each sacrifice in the activation cost. */
@@ -616,7 +618,18 @@ function solveWithCostly(
 ): PaymentPlan | null {
   const entries = usableEntries.filter((e) => e.restriction === undefined);
   const sources = usableSources.filter((s) => s.restriction === undefined);
-  return solveFrom(cost, entries, sources, covers, executionCost);
+  const plan = solveFrom(cost, entries, sources, covers, executionCost);
+  if (plan !== null) return plan;
+  // The search takes sources in order, and a free source that covers nothing of `cost` is passed
+  // over before a later source's activation cost is known. A Plains that could only pay the {1} of
+  // Dreadship Reef needs the Reef to come first, so try once more with those sources in front.
+  const costlyFirst = [
+    ...sources.filter((s) => s.manaCost !== undefined),
+    ...sources.filter((s) => s.manaCost === undefined),
+  ];
+  return costlyFirst.every((source, index) => source === sources[index])
+    ? null
+    : solveFrom(cost, entries, costlyFirst, covers, executionCost);
 }
 
 /**
