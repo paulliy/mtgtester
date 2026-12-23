@@ -77,6 +77,8 @@ export interface SelectorCandidate {
   isToken: boolean;
   /** Did this permanent enter the battlefield during the CURRENT turn (Neriv)? */
   enteredThisTurn: boolean;
+  /** A card put into its graveyard this turn, and from where. Only card-zone candidates have it. */
+  putIntoGraveyardThisTurn?: 'fromBattlefield' | 'fromElsewhere';
   /** Is this permanent/card a Commander (CR 903.3)? */
   isCommander?: boolean;
   /** Its owner (CR 108.3). Absent when a builder does not know it, which never matches `owner`. */
@@ -268,6 +270,11 @@ export type Selector =
   | { kind: 'tapped' }
   /** "a creature you control that entered this turn" (Neriv, Heart of the Storm). */
   | { kind: 'enteredThisTurn' }
+  /**
+   * "that was put there from the battlefield this turn" (Activated Sleeper), or "from anywhere": a
+   * card in a graveyard, by when it arrived.
+   */
+  | { kind: 'putIntoGraveyardThisTurn'; from: 'battlefield' | 'anywhere' }
   | { kind: 'isCommander' }
   /** "you own" (Candlekeep Sage): ownership, not control (CR 108.3); a layer cannot change it. */
   | { kind: 'owner'; who: 'you' }
@@ -541,6 +548,7 @@ export function selectorIsEventOnly(selector: Selector): boolean {
     case 'hasCounter':
     case 'isToken':
     case 'enteredThisTurn':
+    case 'putIntoGraveyardThisTurn':
     case 'isCommander':
     case 'owner':
     case 'isMonocolored':
@@ -688,6 +696,11 @@ export function selectMatches(
     case 'enteredThisTurn':
       gameStateRead();
       return candidate.enteredThisTurn;
+    case 'putIntoGraveyardThisTurn':
+      gameStateRead();
+      return selector.from === 'battlefield'
+        ? candidate.putIntoGraveyardThisTurn === 'fromBattlefield'
+        : candidate.putIntoGraveyardThisTurn !== undefined;
     case 'isCommander':
       return candidate.isCommander === true;
     case 'owner':

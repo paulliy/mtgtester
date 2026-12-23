@@ -60,7 +60,8 @@ import {
   matchesSelector,
   selectPermanents,
 } from '../effects/continuous';
-import { CREATURE_TYPES } from '../cards/creature-types';
+import { CREATURE_TYPES, SUBTYPES_BY_CARD_TYPE } from '../cards/creature-types';
+import { vanishingUpkeepTrigger } from '../cards/templates';
 import { debug, emit } from '../log/log';
 import { manaCostTextOf, parseManaCost } from '../mana/cost';
 import type { ParsedManaCost } from '../mana/cost';
@@ -437,6 +438,7 @@ function reincarnate(ctx: GameContext, obj: EngineObject, zone: Zone): EngineCar
       : {}),
     ...(zone === 'battlefield' && obj.escaped === true ? { escaped: true } : {}),
     ...(zone === 'battlefield' && obj.evoked === true ? { evoked: true } : {}),
+    ...(zone === 'battlefield' && obj.impended === true ? { impended: true } : {}),
     // How a spell was cast — its X and any kicker-style payments — describes the permanent that
     // spell becomes (CR 107.3m, 702.33d), and nothing after: a kicked creature that dies and is
     // reanimated was not kicked, and an X creature put onto the battlefield later has X = 0.
@@ -623,6 +625,15 @@ export function expireSourceControlEffects(ctx: GameContext, sourceObjectId: Obj
     ...ctx.state.battlefield,
     ...(ctx.state.phasedOut ?? []).map((record) => record.permanent),
   ]) {
+    if (perm.heldTappedBy?.some((hold) => hold.sourceObjectId === sourceObjectId) === true) {
+      const lasting = perm.heldTappedBy.filter((hold) =>
+        ctx.state.battlefield.some(
+          (p) => p.id === hold.sourceObjectId && p.controllerId === hold.controllerId,
+        ),
+      );
+      if (lasting.length === 0) delete perm.heldTappedBy;
+      else perm.heldTappedBy = lasting;
+    }
     if (
       !perm.controlChanges?.some(
         (entry) =>
@@ -809,6 +820,15 @@ export function makePermanent(
       : {}),
     // Mana from a Treasure spent to cast it: none when it was not cast, or cast without any.
     treasureManaSpent: (obj as EngineCardObject).treasureManaSpentToCast ?? 0,
+    // How the spell that becomes it was cast (impending's time counters, CR 702.176a): the spell
+    // has left the stack, and the permanent isn't on the battlefield yet.
+    sourceCastState: {
+      wasKicked: ((obj as EngineCardObject).optionalCostCounts?.kicker ?? 0) > 0,
+      announcedX: (obj as EngineCardObject).announcedX ?? 0,
+      escaped: obj.escaped === true,
+      ...(obj.evoked === true ? { evoked: true } : {}),
+      ...(obj.impended === true ? { impended: true as const } : {}),
+    },
     // "enters with a charge counter on it for each time it was kicked" (Everflowing Chalice):
     // the spell has left the stack, so its paid optional costs ride on the entering card.
     ...((obj as EngineCardObject).optionalCostCounts !== undefined
@@ -986,6 +1006,14 @@ export function removeShieldCounter(
   emit(ctx, 'removeCounter', { target: perm.name, counter: 'shield', count: 1 });
   emit(ctx, 'shieldCounterReplaced', { permanent: perm.name, replaced }, perm.controllerId);
   return true;
+}
+
+/** Exert a permanent (CR 701.43a): it won't untap during `playerId`'s next untap step. */
+export function exertPermanent(ctx: GameContext, perm: EnginePermanent, playerId: PlayerId): void {
+  if (perm.exertedBy?.includes(playerId) !== true)
+    perm.exertedBy = [...(perm.exertedBy ?? []), playerId];
+  perm.exertedThisTurn = true;
+  emit(ctx, 'exerted', { name: perm.name, cardId: perm.cardId }, playerId);
 }
 
 /**
@@ -1215,6 +1243,43 @@ export function restoreCopyBeneath(ctx: GameContext, perm: EnginePermanent): voi
   delete perm.copyBeneath;
 }
 
+/**
+ * "It's an artifact" and no longer what the copied object was: the new card types, and only the
+ * subtypes that go with one of them (CR 205.1a). A copy that isn't a creature keeps the printed
+ * power and toughness, which matter if something makes it one.
+ */
+function typesReplacedBy(
+  base: CardDefinition,
+  types: readonly string[],
+): Pick<CardDefinition, 'types' | 'subtypes' | 'typeLine'> {
+  const kept = new Set(types.flatMap((type) => SUBTYPES_BY_CARD_TYPE[type] ?? []));
+  const subtypes = base.subtypes.filter((subtype) => kept.has(subtype));
+  const front = [...base.supertypes, ...types].join(' ');
+  return {
+    types: [...types],
+    subtypes,
+    typeLine: subtypes.length === 0 ? front : `${front} — ${subtypes.join(' ')}`,
+  };
+}
+
+/** Vanishing N on a definition without it, as `interpretCard` reads the printed keyword. */
+function withVanishing(base: CardDefinition, count: number): Partial<CardDefinition> {
+  const own = base.entersWithCounters?.['time'];
+  return {
+    vanishing: 1,
+    entersWithCounters: {
+      ...base.entersWithCounters,
+      time:
+        own === undefined
+          ? count
+          : typeof own === 'number'
+            ? own + count
+            : { kind: 'plus', of: own, n: count },
+    },
+    triggers: [...base.triggers, vanishingUpkeepTrigger(count)],
+  };
+}
+
 /** The copied values with the exceptions that rewrite abilities or size folded in (CR 707.9b). */
 function withCopyExceptions(base: CardDefinition, opts: ApplyCopyOptions): CardDefinition {
   // An exception that gives a size leaves out the ability that defines it (CR 707.9d).
@@ -1222,9 +1287,26 @@ function withCopyExceptions(base: CardDefinition, opts: ApplyCopyOptions): CardD
   const copiedStatics = setsSize
     ? base.staticEffects.filter(({ op }) => !(op.layer === 7 && op.sublayer === 'a'))
     : base.staticEffects;
+  const changeling = opts.changelingIfCreature === true && base.types.includes('Creature');
+  const vanishing =
+    opts.vanishingIfNone !== undefined && (base.vanishing ?? 0) === 0 ? opts.vanishingIfNone : 0;
   return {
     ...base,
-    staticEffects: [...copiedStatics, ...(opts.addStaticEffects ?? [])],
+    ...(opts.setTypes === undefined ? {} : typesReplacedBy(base, opts.setTypes)),
+    staticEffects: [
+      ...copiedStatics,
+      ...(opts.addStaticEffects ?? []),
+      ...(changeling
+        ? [
+            {
+              affects: { kind: 'self' as const },
+              op: { layer: 4 as const, addAllCreatureTypes: true as const },
+            },
+          ]
+        : []),
+    ],
+    ...(changeling ? { keywords: [...new Set([...base.keywords, 'changeling' as const])] } : {}),
+    ...(vanishing === 0 ? {} : withVanishing(base, vanishing)),
     activatedAbilities: [...base.activatedAbilities, ...(opts.addActivatedAbilities ?? [])],
     manaAbilities: [...base.manaAbilities, ...(opts.addManaAbilities ?? [])],
     ...(opts.cantBeBlocked === true ? { cantBeBlocked: true } : {}),
@@ -1817,6 +1899,8 @@ export function* moveObject(
     const alreadyCopied = new Set<string>();
     const nameAsItEntered = perm.name;
     let copiedName = perm.name;
+    let copiedYours = false;
+    const whenYouDo: { ability: Ability; copied: EngineCardObject }[] = [];
     while (!target.faceDown && entryDef.entersAsCopy !== undefined) {
       if (copyConfigs.length > 0 && computeCharacteristics(ctx, perm).loseAbilities === true) break;
       const config = entryDef.entersAsCopy;
@@ -1861,19 +1945,30 @@ export function* moveObject(
       alreadyCopied.add(copyTarget.id);
       copyConfigs.push(config);
       copiedName = copyTarget.name;
+      copiedYours =
+        config.from !== 'graveyards' &&
+        (copyTarget as EnginePermanent).controllerId === controllerId;
+      if (config.whenYouDo !== undefined)
+        whenYouDo.push({ ability: config.whenYouDo, copied: copyTarget });
       if (config.from === 'graveyards') applyCopyOfCard(ctx, perm, copyTarget, config);
       else applyCopy(ctx, perm, copyTarget as EnginePermanent, config);
       entryDef = copiableDefinition(ctx, perm);
     }
     if (mayEnterAsCopy) {
       const { types, loseAbilities } = computeCharacteristics(ctx, perm);
+      const countersApply = (
+        onlyIf: NonNullable<CardDefinition['entersAsCopy']>['countersOnlyIf'],
+      ): boolean =>
+        onlyIf === undefined || (onlyIf === 'creature' ? types.includes('Creature') : copiedYours);
       yield* putEntryCountersAfterCopy(
         ctx,
         perm,
         counterChoice.own ?? {},
         copyConfigs.length === 0 ? null : { def: entryDef, losesAbilities: loseAbilities === true },
-        copyConfigs.flatMap(({ entersWithCounters, addCounterByType: byType }) => [
-          entersWithCounters ?? {},
+        copyConfigs.flatMap(({ entersWithCounters, countersOnlyIf, addCounterByType: byType }) => [
+          entersWithCounters !== undefined && countersApply(countersOnlyIf)
+            ? entersWithCounters
+            : {},
           byType === undefined
             ? {}
             : {
@@ -1932,6 +2027,18 @@ export function* moveObject(
       }
     }
 
+    // "When you do, …" (CR 603.12): it copied something, whatever became of the entry since.
+    for (const { ability, copied } of whenYouDo)
+      ctx.state.pendingTriggers.push({
+        controllerId,
+        sourceCardId: perm.cardId,
+        sourceObjectId: perm.id,
+        sourceOracleId: perm.oracleId,
+        sourceName: perm.name,
+        ability,
+        triggerObjectCardId: copied.cardId,
+        scope: { eventObjectId: copied.id },
+      });
     // It may have gone to a graveyard instead of entering (a copy of Mox Diamond).
     if (ctx.state.battlefield.includes(perm))
       yield* chooseAsItEnters(
@@ -1950,6 +2057,10 @@ export function* moveObject(
       case 'graveyard':
         if ((ctx.defs.get(next.oracleId)?.graveyardStatics?.length ?? 0) > 0)
           (next as EngineCardObject).graveyardTimestamp = ctx.state.nextTimestamp++;
+        (next as EngineCardObject).enteredGraveyard = {
+          turn: ctx.state.turnNumber,
+          fromBattlefield: from === 'battlefield',
+        };
         owner.graveyard.push(next); // last element = top of graveyard
         break;
       case 'command':
@@ -2950,6 +3061,15 @@ function createPlannedTokens(
   return { created, named, effects };
 }
 
+/** It has reconfigure now: a permanent that lost its abilities lost it too (CR 702.151a). */
+function hasReconfigure(ctx: GameContext, perm: EnginePermanent): boolean {
+  return (
+    getDefByOracleId(ctx, perm.oracleId, perm.name).reconfigure === true &&
+    perm.faceDown !== true &&
+    computeCharacteristics(ctx, perm).loseAbilities !== true
+  );
+}
+
 /**
  * Whether `attachment` could be attached to `host` (CR 701.3a): an Aura to what its enchant ability
  * allows, chosen without targeting (CR 303.4), and not while it is a creature (CR 303.4d); an
@@ -2964,7 +3084,7 @@ export function canAttach(
   if (host.id === attachment.id || attachment.attachedTo === host.id) return false;
   if (!ctx.state.battlefield.includes(host)) return false;
   const chars = computeCharacteristics(ctx, attachment);
-  if (chars.types.includes('Creature')) return false;
+  if (chars.types.includes('Creature') && !hasReconfigure(ctx, attachment)) return false;
   // Protection: can't be Enchanted or Equipped by something it is protected from (CR 702.16d).
   if (hasProtectionFrom(ctx, host, chars)) return false;
   if (chars.subtypes.includes('Aura')) return enchantAllows(ctx, attachment, host) === true;
@@ -3025,8 +3145,13 @@ export function attachPermanent(
   host: EnginePermanent,
 ): boolean {
   if (!canAttach(ctx, attachment, host)) return false;
+  // An Equipment that lost reconfigure while it was attached stays what that made it only until it
+  // moves; one that has it stops being a creature (CR 702.151b).
+  const reconfigures = hasReconfigure(ctx, attachment) || attachment.reconfigured === true;
   attachment.attachedTo = host.id;
   attachment.timestamp = ctx.state.nextTimestamp++;
+  if (reconfigures) attachment.reconfigured = true;
+  else delete attachment.reconfigured;
   emit(ctx, 'attach', { equipment: attachment.name, to: host.name });
   return true;
 }
@@ -3663,6 +3788,8 @@ export function* discardCard(
   card: EngineCardObject,
   playerId: PlayerId,
   cause: 'effect' | 'cost' | 'cyclingCost' | 'cleanup' = 'effect',
+  /** The X announced for the cycling cost, which its own "when you cycle this card" reads. */
+  cyclingX?: number,
 ): GameGen<boolean> {
   if (!ctx.state.players.find((player) => player.id === playerId)?.hand.includes(card))
     throw new Error("discard requires a card in that player's hand");
@@ -3775,7 +3902,11 @@ export function* discardCard(
         sourceName: card.name,
         ability,
         triggerObjectCardId: discarded.cardId,
-        scope: { eventPlayerId: playerId, eventObjectId: discarded.id },
+        scope: {
+          eventPlayerId: playerId,
+          eventObjectId: discarded.id,
+          ...(cyclingX === undefined ? {} : { x: cyclingX }),
+        },
       });
     }
   }

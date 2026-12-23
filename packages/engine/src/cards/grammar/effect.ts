@@ -121,7 +121,9 @@ import { parseStackTargetSentence } from './stack-targets';
 import { parseDamageSentence } from './damage';
 import { parseDoublePower } from './double-power';
 import { parseDig } from './dig';
+import { triggered } from '../templates';
 import { parseCopyExceptions } from './copy';
+import { parseCrewPower } from './crew';
 import { parseCharacteristicPredicates } from './characteristics';
 import { triggerProvidesEventPlayer } from '../trigger-contracts';
 
@@ -706,6 +708,15 @@ export function parseCreateTokenSentence(
   card: OracleCard,
   opts: { triggerObject?: boolean; thatMany?: Value; departedSelf?: boolean },
 ): Effect[] | null {
+  // "Create a Treasure token and a 1/1 colorless Pilot creature token with "…"" (Reckoner
+  // Bankbuster): two creations, one after the other.
+  const both = s.match(/^(create an? [^"]+? token) and (an? (?:[^" ]+ )+token(?: with ".+")?)$/);
+  if (both !== null) {
+    const made = [both[1] as string, `create ${both[2] as string}`].map((each) =>
+      parseCreateTokenSentence(each, card, opts),
+    );
+    return made.some((each) => each === null) ? null : made.flatMap((each) => each as Effect[]);
+  }
   // The copy form first: it shares the "create a token" prefix but nothing else.
   // Per-opponent attacking tokens (Adeline, Ainok Strike Leader, Endless Foot Assault).
   {
@@ -988,6 +999,21 @@ export function parseCreateTokenSentence(
       },
     ];
   }
+  // "… Pilot creature token with "This token crews Vehicles as though its power were 2 greater.""
+  const crewing = granted === undefined ? null : parseCrewPower(granted);
+  if (crewing !== null)
+    return [
+      {
+        op: 'createToken',
+        spec: {
+          ...spec,
+          ...(m[5] === undefined ? {} : { toxic: Number(m[5]) }),
+          ruleStatics: [crewing],
+        },
+        count,
+        ...(tapped ? { tapped: true } : {}),
+      },
+    ];
   // Toxic beside any other quoted ability (a mana ability above, a trigger here) isn't read.
   if (granted !== undefined && m[5] !== undefined) return null;
   if (granted !== undefined) {
@@ -1150,6 +1176,9 @@ export function parseManaSpendClause(clause: string, card: OracleCard): ManaRest
     if (spell?.kind !== 'subtype' || spell.value !== subtype) return null;
     return { purposes: ['castSpell', 'activateAbility'], filter: spell, description };
   }
+
+  // "activate abilities" (Cryptic Trilobite): of any source.
+  if (clause === 'activate abilities') return { purposes: ['activateAbility'], description };
 
   // "…that shares a creature type with your commander" (Path of Ancestry) is the outermost
   // clause, so it comes off before the noun phrase it qualifies.
@@ -2158,6 +2187,34 @@ export function parseExileReturnAtNextEndStepBlock(
         ...(self[1] === undefined ? {} : { tapped: true as const }),
       },
     ];
+  // "[You may] exile this enchantment. If you do, return it to the battlefield under its owner's
+  // control." (Estrid's Invocation): at once, as a new object (CR 400.7).
+  if (
+    /^exile (?:~|this (?:creature|enchantment|artifact|permanent))(?:\. if you do, |, then )return it to the battlefield under its owner's control\.?$/.test(
+      body.trim(),
+    )
+  )
+    return [{ op: 'blinkTarget', target: 'source', returnUnder: 'owner' }];
+  // "Return ~ to its owner's hand at the beginning of the next end step." (Sakashima the Impostor):
+  // only this object, while it is still on the battlefield.
+  if (
+    /^return (?:~|this creature) to its owner's hand at the beginning of the next end step\.?$/.test(
+      body.trim(),
+    )
+  )
+    return [
+      {
+        op: 'registerDelayedTrigger',
+        when: 'endStep',
+        target: 'source',
+        sameObject: true,
+        expiry: 'onFire',
+        ability: triggered(undefined, {
+          effects: [{ op: 'returnToHand', target: 'triggerObject' }],
+          description: "Return it to its owner's hand",
+        }),
+      },
+    ];
   if (m === null) return null;
   const under = m[4] ?? m[6];
   const parts: Selector[] = [];
@@ -2667,9 +2724,13 @@ function parseEffectSentenceUntraced(
   // battlefield" (Conclave Tribunal): it returns when the source leaves (CR 610.3).
   {
     const until = s.match(
-      /^exile target (.+) until (?:~|this (?:enchantment|artifact|creature|permanent|aura)) leaves the battlefield$/,
+      /^exile (another )?target (.+) until (?:~|this (?:enchantment|artifact|creature|permanent|aura)) leaves the battlefield$/,
     );
-    const clause = until === null ? null : parseTargetClause(until[1] as string);
+    // "Exile another target creature" (Angel of Condemnation): any but the source.
+    const clause =
+      until === null
+        ? null
+        : parseTargetClause(`${until[1] === undefined ? '' : 'another '}${until[2] as string}`);
     if (clause !== null) {
       const slot = alloc(clause.kind, clause.filter, clause.controller);
       if (typeof slot === 'number') return [{ op: 'exileUntilSourceLeaves', targetSlot: slot }];
@@ -4134,6 +4195,9 @@ function parseEffectSentenceUntraced(
   if (s === "players can't gain life this turn") {
     return [{ op: 'playersCantGainLifeThisTurn' }];
   }
+  // 'The "legend rule" doesn't apply to permanents you control this turn.' (Hall of Echoes).
+  if (s === 'the "legend rule" doesn\'t apply to permanents you control this turn')
+    return [{ op: 'legendRuleOffThisTurn' }];
   if (s === "damage can't be prevented this turn") {
     return [{ op: 'damageCantBePreventedThisTurn' }];
   }
@@ -5123,7 +5187,13 @@ function parseEffectSentenceUntraced(
   // "exile up to one target nonland permanent" (Canoptek Tomb Sentinel) — a variable-count slot:
   // choosing no target is legal, and the ability still resolves (CR 115.1d, 601.2c).
   {
-    const m = s.match(/^(destroy|exile) (up to \w+|any number of) target (.+)$/);
+    // "up to one other target creature" (Callidus Assassin): other than the permanent whose trigger
+    // this is, unless an earlier target could be what it is other than (Phantom Blade).
+    const other =
+      opts.lastTarget === undefined && card.types.includes('Creature')
+        ? s.match(/^(destroy|exile) (up to \w+) other target (.+)$/)
+        : null;
+    const m = other ?? s.match(/^(destroy|exile) (up to \w+|any number of) target (.+)$/);
     if (m && opts.allocCount !== undefined) {
       const max =
         m[2] === 'any number of' ? Infinity : parseAmount((m[2] as string).slice('up to '.length));
@@ -5135,7 +5205,11 @@ function parseEffectSentenceUntraced(
           parsed.kind,
           { min: 0, max },
           parsed.controller,
-          parsed.filter,
+          other === null
+            ? parsed.filter
+            : parsed.filter === undefined
+              ? OTHER
+              : allOf(OTHER, parsed.filter),
         );
         return [{ op: m[1] === 'destroy' ? 'destroyEachChosen' : 'exileEachChosen', targetSlot }];
       }

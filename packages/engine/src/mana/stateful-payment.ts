@@ -480,6 +480,7 @@ export function searchPayment(
         (cost) =>
           cost.kind !== 'tap' &&
           cost.kind !== 'mana' &&
+          cost.kind !== 'exertSelf' &&
           cost.kind !== 'payLife' &&
           cost.kind !== 'payEnergy',
       ),
@@ -654,6 +655,8 @@ export function searchPayment(
   const keepsCapacity = (cost: AbilityCost): boolean =>
     cost.kind === 'tap' ||
     cost.kind === 'mana' ||
+    // Exerting only changes the next untap step, which no payment reaches.
+    cost.kind === 'exertSelf' ||
     (cost.kind === 'payEnergy' && Number.isSafeInteger(cost.amount) && cost.amount >= 0) ||
     (cost.kind === 'payLife' &&
       !lifeCanRise &&
@@ -1052,6 +1055,7 @@ export function searchPayment(
               'payLife',
               'payLifeValue',
               'payEnergy',
+              'exertSelf',
               'mill',
               'removeCounters',
               'sacrificeSelf',

@@ -37549,6 +37549,343 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "64ebdd6f-acde-4aab-a86b-2798bad5f70c": {
+      "name": "Machine God's Effigy",
+      "oracleSha256": "45542bade8d3881a15a54b9814e2693f9d193618cb4c6de1513e02ca57a76b2f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "You may have this artifact enter as a copy of any creature on the battlefield, except it's an artifact and it has \"{T}: Add {U}.\" (It's not a creature.)",
+          "implementation": [
+            "interpreter: enters as a copy, except it's an artifact with a mana ability (CR 707.9b, 205.1a)"
+          ],
+          "engineTestIds": [
+            "cards/machine-gods-effigy.test.ts::machine-gods-effigy-is-not-a-creature"
+          ],
+          "viewerScenarioIds": ["machine-gods-effigy-is-not-a-creature"]
+        },
+        {
+          "oracleText": "{T}: Add {U}.",
+          "implementation": ["interpreter: {T}: Add {U}"],
+          "engineTestIds": [
+            "cards/machine-gods-effigy.test.ts::machine-gods-effigy-copies-nothing"
+          ],
+          "viewerScenarioIds": ["machine-gods-effigy-copies-nothing"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "1869eb1e-7786-4fea-8a92-2bd839de47df": {
+      "name": "Flesh Duplicate",
+      "oracleSha256": "71f12ac6adc0c20a83abfdedb5a9912c8fcaa5e6c14ef577958c5f8cc905b8a1",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "You may have this creature enter as a copy of any creature on the battlefield, except it has vanishing 3 if that creature doesn't have vanishing. (A permanent with vanishing 3 enters with three time counters on it. At the beginning of your upkeep, remove a time counter from it. When the last is removed, sacrifice it.)",
+          "implementation": [
+            "interpreter: enters as a copy with vanishing 3 if the copied creature has none (CR 707.9b, 702.63)"
+          ],
+          "engineTestIds": [
+            "cards/flesh-duplicate.test.ts::flesh-duplicate-gains-vanishing",
+            "cards/flesh-duplicate.test.ts::flesh-duplicate-keeps-its-own-vanishing"
+          ],
+          "viewerScenarioIds": [
+            "flesh-duplicate-gains-vanishing",
+            "flesh-duplicate-keeps-its-own-vanishing"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "92c58354-e106-402f-8348-6c7cdb67c6df": {
+      "name": "Wall of Stolen Identity",
+      "oracleSha256": "3cdd2c44ccef387755814ce5fc0e2775435f1098cbf317fc8d5aafe26b89f29b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "You may have this creature enter as a copy of any creature on the battlefield, except it's a Wall in addition to its other types and has defender. When you do, tap the copied creature and it doesn't untap during its controller's untap step for as long as you control this creature.",
+          "implementation": [
+            "interpreter: enters as a copy that is a Wall with defender; a linked trigger taps the copied creature and holds it (CR 707.9b, 603.12, 611.2b)"
+          ],
+          "engineTestIds": [
+            "cards/wall-of-stolen-identity.test.ts::wall-of-stolen-identity-holds-the-original",
+            "cards/wall-of-stolen-identity.test.ts::wall-of-stolen-identity-lets-go"
+          ],
+          "viewerScenarioIds": [
+            "wall-of-stolen-identity-holds-the-original",
+            "wall-of-stolen-identity-lets-go"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "e12da2a1-e390-4487-b154-69e439cb7b05": {
+      "name": "Activated Sleeper",
+      "oracleSha256": "883fd10990ca4bca039e7ef6a1d05ccc389d42442f65b6efad9c74a6f6d9cd54",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flash",
+          "implementation": ["interpreter: flash"],
+          "engineTestIds": ["cards/activated-sleeper.test.ts::activated-sleeper-copies-the-dead"],
+          "viewerScenarioIds": ["activated-sleeper-copies-the-dead"]
+        },
+        {
+          "oracleText": "You may have this creature enter as a copy of any creature card in a graveyard that was put there from the battlefield this turn, except it's a Phyrexian in addition to its other types.",
+          "implementation": [
+            "interpreter: enters as a copy of a creature card put into a graveyard from the battlefield this turn (CR 707.9b)"
+          ],
+          "engineTestIds": [
+            "cards/activated-sleeper.test.ts::activated-sleeper-copies-the-dead",
+            "cards/activated-sleeper.test.ts::activated-sleeper-ignores-old-cards"
+          ],
+          "viewerScenarioIds": [
+            "activated-sleeper-copies-the-dead",
+            "activated-sleeper-ignores-old-cards"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "dc0a51d4-5b7e-4987-b1fe-349fd118a625": {
+      "name": "Hall of Echoes",
+      "oracleSha256": "f76f9f3f62a8c3e3a6d49ccc584201542b69b970bf3fde382a78e79408a569da",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {C}.",
+          "implementation": ["interpreter: {T}: Add {C}"],
+          "engineTestIds": ["cards/hall-of-echoes.test.ts::hall-of-echoes-makes-mana"],
+          "viewerScenarioIds": ["hall-of-echoes-makes-mana"]
+        },
+        {
+          "oracleText": "{5}: This land becomes a copy of target creature you control until end of turn. The \"legend rule\" doesn't apply to permanents you control this turn.",
+          "implementation": [
+            "interpreter: becomes a copy until end of turn, and the legend rule is off for its controller this turn (CR 704.5j, 611.2)"
+          ],
+          "engineTestIds": [
+            "cards/hall-of-echoes.test.ts::hall-of-echoes-doubles-a-legend",
+            "cards/hall-of-echoes.test.ts::hall-of-echoes-ends-with-the-turn"
+          ],
+          "viewerScenarioIds": [
+            "hall-of-echoes-doubles-a-legend",
+            "hall-of-echoes-ends-with-the-turn"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b42bdf54-9055-405c-87e6-0912dbe2bd68": {
+      "name": "Giant Ox",
+      "oracleSha256": "5fde9f9b10d2e78ed2374ed59bbec644f1504ec998df43ca648831f5902bca92",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This creature crews Vehicles using its toughness rather than its power.",
+          "implementation": ["interpreter: crews Vehicles using its toughness (CR 702.122a)"],
+          "engineTestIds": [
+            "cards/giant-ox.test.ts::giant-ox-crews-with-toughness",
+            "cards/giant-ox.test.ts::giant-ox-crews-with-help"
+          ],
+          "viewerScenarioIds": ["giant-ox-crews-with-toughness", "giant-ox-crews-with-help"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b6be94dc-7162-4887-b959-3bda709724eb": {
+      "name": "Reckoner Bankbuster",
+      "oracleSha256": "2163df7122848742d8dc4fbe11e6ff6df469bc60c103e309628437110a90b606",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This Vehicle enters with three charge counters on it.",
+          "implementation": ["interpreter: enters with three charge counters"],
+          "engineTestIds": ["cards/reckoner-bankbuster.test.ts::reckoner-bankbuster-draws"],
+          "viewerScenarioIds": ["reckoner-bankbuster-draws"]
+        },
+        {
+          "oracleText": "{2}, {T}, Remove a charge counter from this Vehicle: Draw a card. Then if there are no charge counters on this Vehicle, create a Treasure token and a 1/1 colorless Pilot creature token with \"This token crews Vehicles as though its power were 2 greater.\"",
+          "implementation": [
+            "interpreter: draw, then a Treasure and a Pilot once no charge counters are left"
+          ],
+          "engineTestIds": [
+            "cards/reckoner-bankbuster.test.ts::reckoner-bankbuster-draws",
+            "cards/reckoner-bankbuster.test.ts::reckoner-bankbuster-last-counter"
+          ],
+          "viewerScenarioIds": ["reckoner-bankbuster-draws", "reckoner-bankbuster-last-counter"]
+        },
+        {
+          "oracleText": "Crew 3",
+          "implementation": ["interpreter: crew 3"],
+          "engineTestIds": ["cards/reckoner-bankbuster.test.ts::reckoner-bankbuster-crewed"],
+          "viewerScenarioIds": ["reckoner-bankbuster-crewed"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b75c3902-633e-4d24-acde-d7a9cc8f466e": {
+      "name": "Glorybringer",
+      "oracleSha256": "92b2cf8436e54d0b392aeac9f6f25c8d50ad54ef2f6383362c33aa7e2426eb35",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying, haste",
+          "implementation": ["interpreter: flying and haste"],
+          "engineTestIds": ["cards/glorybringer.test.ts::glorybringer-exerted"],
+          "viewerScenarioIds": ["glorybringer-exerted"]
+        },
+        {
+          "oracleText": "You may exert this creature as it attacks. When you do, it deals 4 damage to target non-Dragon creature an opponent controls. (An exerted creature won't untap during your next untap step.)",
+          "implementation": [
+            "interpreter: an optional exert as it attacks, with a linked trigger (CR 701.43, 508.1g, 607.2h)"
+          ],
+          "engineTestIds": [
+            "cards/glorybringer.test.ts::glorybringer-exerted",
+            "cards/glorybringer.test.ts::glorybringer-stays-tapped",
+            "cards/glorybringer.test.ts::glorybringer-not-exerted"
+          ],
+          "viewerScenarioIds": [
+            "glorybringer-exerted",
+            "glorybringer-stays-tapped",
+            "glorybringer-not-exerted"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "63dfe794-5f56-41ec-9883-5523b41cc3e0": {
+      "name": "Arena of Glory",
+      "oracleSha256": "8043c413fe1a082b781d386df8e70c4f5b4150385ad61e4f2bba4a8c1b38bbd2",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This land enters tapped unless you control a Mountain.",
+          "implementation": ["interpreter: enters tapped unless you control a Mountain"],
+          "engineTestIds": [
+            "cards/arena-of-glory.test.ts::arena-of-glory-enters-tapped",
+            "cards/arena-of-glory.test.ts::arena-of-glory-taps-for-red"
+          ],
+          "viewerScenarioIds": ["arena-of-glory-enters-tapped", "arena-of-glory-taps-for-red"]
+        },
+        {
+          "oracleText": "{T}: Add {R}.",
+          "implementation": ["interpreter: {T}: Add {R}"],
+          "engineTestIds": ["cards/arena-of-glory.test.ts::arena-of-glory-taps-for-red"],
+          "viewerScenarioIds": ["arena-of-glory-taps-for-red"]
+        },
+        {
+          "oracleText": "{R}, {T}, Exert this land: Add {R}{R}. If any of that mana is spent on a creature spell, it gains haste until end of turn. (An exerted permanent won't untap during your next untap step.)",
+          "implementation": [
+            "interpreter: an exert cost, and mana that gives a creature spell haste (CR 701.43a, 106.6)"
+          ],
+          "engineTestIds": ["cards/arena-of-glory.test.ts::arena-of-glory-gives-haste"],
+          "viewerScenarioIds": ["arena-of-glory-gives-haste"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f6314e50-a610-4fff-8f60-803d23460ff0": {
+      "name": "Lizard Blades",
+      "oracleSha256": "22bedade928ba508d77b90bc51f5f667f5318ee4e538163e632d9d1992f43c51",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Double strike",
+          "implementation": ["interpreter: double strike"],
+          "engineTestIds": ["cards/lizard-blades.test.ts::lizard-blades-unattach"],
+          "viewerScenarioIds": ["lizard-blades-unattach"]
+        },
+        {
+          "oracleText": "Equipped creature has double strike.",
+          "implementation": ["interpreter: the equipped creature has double strike"],
+          "engineTestIds": ["cards/lizard-blades.test.ts::lizard-blades-attach"],
+          "viewerScenarioIds": ["lizard-blades-attach"]
+        },
+        {
+          "oracleText": "Reconfigure {2} ({2}: Attach to target creature you control; or unattach from a creature. Reconfigure only as a sorcery. While attached, this isn't a creature.)",
+          "implementation": [
+            "interpreter: reconfigure, two sorcery-speed abilities; attached, it is no creature (CR 702.151)"
+          ],
+          "engineTestIds": [
+            "cards/lizard-blades.test.ts::lizard-blades-attach",
+            "cards/lizard-blades.test.ts::lizard-blades-not-a-creature",
+            "cards/lizard-blades.test.ts::lizard-blades-unattach"
+          ],
+          "viewerScenarioIds": [
+            "lizard-blades-attach",
+            "lizard-blades-not-a-creature",
+            "lizard-blades-unattach"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "7e64b1dc-a238-4bff-98ff-2bea44340568": {
+      "name": "Overlord of the Mistmoors",
+      "oracleSha256": "f70674cb7df3a8af68296d9199f3d1fe0ad19003bffcb6b42bd3bcf7ae866c33",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Impending 4—{2}{W}{W} (If you cast this spell for its impending cost, it enters with four time counters and isn't a creature until the last is removed. At the beginning of your end step, remove a time counter from it.)",
+          "implementation": ["interpreter: impending 4 (CR 702.176)"],
+          "engineTestIds": [
+            "cards/overlord-of-the-mistmoors.test.ts::overlord-of-the-mistmoors-impending",
+            "cards/overlord-of-the-mistmoors.test.ts::overlord-of-the-mistmoors-counts-down",
+            "cards/overlord-of-the-mistmoors.test.ts::overlord-of-the-mistmoors-full-price",
+            "static-lines-batch17.test.ts::Overlord of the Mistmoors: a creature once the last time counter is gone"
+          ],
+          "viewerScenarioIds": [
+            "overlord-of-the-mistmoors-impending",
+            "overlord-of-the-mistmoors-counts-down",
+            "overlord-of-the-mistmoors-full-price"
+          ]
+        },
+        {
+          "oracleText": "Whenever this permanent enters or attacks, create two 2/1 white Insect creature tokens with flying.",
+          "implementation": ["interpreter: two flying Insects whenever it enters or attacks"],
+          "engineTestIds": [
+            "cards/overlord-of-the-mistmoors.test.ts::overlord-of-the-mistmoors-impending",
+            "cards/overlord-of-the-mistmoors.test.ts::overlord-of-the-mistmoors-counts-down",
+            "cards/overlord-of-the-mistmoors.test.ts::overlord-of-the-mistmoors-full-price"
+          ],
+          "viewerScenarioIds": [
+            "overlord-of-the-mistmoors-impending",
+            "overlord-of-the-mistmoors-counts-down",
+            "overlord-of-the-mistmoors-full-price"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "74c7a029-59aa-4511-8e4c-f8f167cda4e2": {
+      "name": "Slickshot Show-Off",
+      "oracleSha256": "bfead198ad5dd8dbe7866615ccdf8de3177d804a74f28f47bbd4dbe95c8767a4",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying, haste",
+          "implementation": ["interpreter: flying and haste"],
+          "engineTestIds": ["cards/slickshot-show-off.test.ts::slickshot-show-off-grows"],
+          "viewerScenarioIds": ["slickshot-show-off-grows"]
+        },
+        {
+          "oracleText": "Whenever you cast a noncreature spell, this creature gets +2/+0 until end of turn.",
+          "implementation": ["interpreter: +2/+0 whenever you cast a noncreature spell"],
+          "engineTestIds": ["cards/slickshot-show-off.test.ts::slickshot-show-off-grows"],
+          "viewerScenarioIds": ["slickshot-show-off-grows"]
+        },
+        {
+          "oracleText": "Plot {1}{R} (You may pay {1}{R} and exile this card from your hand. Cast it as a sorcery on a later turn without paying its mana cost. Plot only as a sorcery.)",
+          "implementation": ["interpreter: plot (CR 702.170)"],
+          "engineTestIds": [
+            "cards/slickshot-show-off.test.ts::slickshot-show-off-plotted",
+            "static-lines-batch17.test.ts::Slickshot Show-Off: a plotted card waits for a later turn, and a main phase"
+          ],
+          "viewerScenarioIds": ["slickshot-show-off-plotted"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

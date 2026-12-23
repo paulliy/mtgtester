@@ -464,6 +464,7 @@ function* putPermanentSpellCopyOntoBattlefield(
       : { optionalCostCounts: { ...spell.optionalCostCounts } }),
     // A copy of an evoked permanent spell is evoked too (CR 707.10, 702.74a).
     ...(spell.evoked === true ? { evoked: true } : {}),
+    ...(spell.impended === true ? { impended: true } : {}),
     // One of an escaped spell "escapes with" its counters.
     ...(spell.escaped === true ? { escaped: true } : {}),
   };

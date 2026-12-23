@@ -47,6 +47,7 @@ export function triggerEventFamily(
     case 'becomesTapped':
     case 'becomesUntapped':
     case 'becomesCrewed':
+    case 'exertedAsItAttacks':
     case 'turnedFaceUp':
     case 'fights':
     case 'becomesTargeted':
@@ -166,6 +167,7 @@ export function triggerProvidesEventPlayer(when: TriggerHead['when']): boolean {
     case 'becomesTapped':
     case 'becomesUntapped':
     case 'becomesCrewed':
+    case 'exertedAsItAttacks':
     case 'turnedFaceUp':
     case 'fights':
     case 'dealtDamage':

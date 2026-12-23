@@ -595,12 +595,23 @@ export type RuleStatic =
   | { kind: 'cantAttackAlone' }
   | { kind: 'cantBlockAlone' }
   /**
+   * "This token crews Vehicles as though its power were 2 greater" (Pilot tokens), "using its
+   * toughness rather than its power" (Giant Ox): what it counts for toward a crew cost
+   * (`crewPower`). "Saddles Mounts and crews Vehicles" is the same rule; Saddle isn't modeled.
+   */
+  | { kind: 'crewPower'; plus?: number; byToughness?: true; saddlesToo?: true }
+  /**
    * "~ can't attack or block unless you control seven or more lands" (Topiary Stomper, Rhonas,
    * Bontu): a restriction of THIS creature, lost with its abilities. `unless` is checked as
    * attackers (`attack`) or blockers (`block`) are declared (CR 508.1c, 509.1b); a later change
    * never removes it from combat.
    */
   | { kind: 'cantAttackOrBlockUnless'; attack: boolean; block: boolean; unless: Condition }
+  /**
+   * "You may exert ~ as it attacks" (Glorybringer): an optional cost to attack with THIS creature
+   * (CR 508.1g, 701.43d). `firstEachTurn`: "If ~ hasn't been exerted this turn" (Combat Celebrant).
+   */
+  | { kind: 'mayExertAsItAttacks'; firstEachTurn?: true }
   /**
    * "~ attacks an opponent with the most life among your opponents each combat if able, unless
    * <condition>" (Galactus): a requirement of THIS creature, lost with its abilities. Attacking a
