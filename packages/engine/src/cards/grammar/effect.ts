@@ -94,6 +94,7 @@ import {
   CLUE,
   FOOD,
   GOLD,
+  JUNK,
   LANDER,
   MAP,
   MUTAGEN,
@@ -446,6 +447,7 @@ export const PREDEFINED_TOKENS: Record<string, TokenSpec> = {
   gold: GOLD,
   lander: LANDER,
   map: MAP,
+  junk: JUNK,
 };
 
 /** "1/1 black and green Pest creature token" → a `TokenSpec`, or null if any part is unread. */
@@ -3239,6 +3241,13 @@ function parseEffectSentenceUntraced(
     return [{ op: 'shuffleGraveyardIntoLibrary', player: alloc('player') }];
   if (s === 'shuffle your graveyard into your library')
     return [{ op: 'shuffleGraveyardIntoLibrary' }];
+  // "Shuffle this artifact and your graveyard into their owner's library" (Elixir of Immortality).
+  if (
+    /^shuffle (?:~|this (?:artifact|creature|enchantment)) and your graveyard into their owner's library$/.test(
+      s,
+    )
+  )
+    return [{ op: 'shuffleGraveyardIntoLibrary', withSource: true }];
   if (s === 'target player takes an extra turn after this one')
     return [{ op: 'takeExtraTurn', player: alloc('player') }];
   // "Each player draws a card" (Faerie Mastermind) / "each opponent draws two cards".

@@ -1,7 +1,7 @@
 import { countBounds, isCountSlot } from '../targets/count-bounds';
 import { targetingSourceFields } from '../targets/context';
 import type { TargetingSource } from '../targets/context';
-import { offBattlefieldTypes } from '../state/off-battlefield-types';
+import { offBattlefieldSubtypes, offBattlefieldTypes } from '../state/off-battlefield-types';
 import { UnmodeledCardError } from '../errors';
 import type { ObjectFacts } from '../cards/source-identity';
 import { supportsAdditionalXAnnouncement } from '../cards/cost-contracts';
@@ -93,7 +93,7 @@ import {
   spellCostIncreaseFor,
   flashPermissionsFor,
   hasInstantTiming,
-  mayCastWithoutPayingManaCost,
+  alternativeCostPermissions,
   landPlayLimitFor,
   manaSourcesFor,
   previewLandManaSymbols,
@@ -168,6 +168,8 @@ export type PriorityActionPayload =
         | 'split'
         | 'libraryTopLife';
       altIndex?: number;
+      /** The permanent whose ability allows a `staticFree` cast (Omniscience). */
+      altSource?: string;
       /**
        * The option priced with target-dependent reductions (Killian): the target slot that must
        * hold a matching target, or -1 for the variant that targets nothing matching.
@@ -471,7 +473,7 @@ export function costReductionFor(
     controllerId: casterId,
     types: offBattlefieldTypes(ctx, def.types, casterId),
     supertypes: def.supertypes,
-    subtypes: def.subtypes,
+    subtypes: offBattlefieldSubtypes(ctx, def, casterId),
     colors: def.colors,
     power: def.power ?? 0,
     keywords: def.keywords,
@@ -1509,7 +1511,9 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
                   {
                     controllerId: player.id,
                     sourceCardId: obj.cardId,
-                    ...targetingSourceFields(targetingFromDefinition(castingDef, 'spell')),
+                    ...targetingSourceFields(
+                      targetingFromDefinition(castCtx, castingDef, player.id, 'spell'),
+                    ),
                     x,
                   },
                   selectedModeTargetSlots(castingDef, selectedModes),
@@ -1744,25 +1748,47 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
         ' without paying its mana cost (you control a commander)',
       );
     }
-    // "You may cast Dragon spells without paying their mana costs" (Dracogenesis): an alternative
-    // cost (CR 118.9) offered wherever the card's normal cast is, so a zone permission below
-    // still decides whether it may be cast from there. It cannot combine with plot, rebound or
-    // foretell, which are themselves the way the card is cast; a split card is cast as a half.
-    if (
-      !splitCard &&
-      !plotCast &&
-      !reboundCast &&
-      foretold === null &&
-      mayCastWithoutPayingManaCost(ctx, player.id, { def, cardId: obj.cardId })
-    ) {
-      offerCast(
-        emptyCost(),
-        spellAdditionalCosts,
-        def,
-        { alternativeCast: 'staticFree' },
-        ' without paying its mana cost',
+    // "You may cast Dragon spells without paying their mana costs" (Dracogenesis), "you may pay
+    // {W}{U}{B}{R}{G} rather than pay the mana cost for spells you cast" (Fist of Suns): an
+    // alternative cost (CR 118.9) offered wherever the card's normal cast is, so a zone permission
+    // below still decides whether it may be cast from there. It cannot combine with plot, rebound
+    // or foretell, which are themselves the way the card is cast.
+    const offerStaticAlternatives = (face: CardDefinition, altIndex?: number): void => {
+      if (plotCast || reboundCast || foretold !== null) return;
+      const flash = hasInstantTiming(
+        ctx,
+        player.id,
+        { def: face, cardId: obj.cardId },
+        flashPermissions,
       );
-    }
+      const permissions = alternativeCostPermissions(
+        ctx,
+        player.id,
+        { def: face, cardId: obj.cardId },
+        obj.zone,
+      );
+      for (const permission of permissions) {
+        const free = totalPips(permission.cost) === 0;
+        offerCast(
+          permission.cost,
+          altIndex === undefined ? spellAdditionalCosts : (face.spellAdditionalCosts ?? []),
+          face,
+          {
+            alternativeCast: 'staticFree',
+            altSource: permission.sourceCardId,
+            ...(altIndex === undefined ? {} : { altIndex }),
+          },
+          `${altIndex === undefined ? '' : ` as ${face.name}`}${
+            free ? ' without paying its mana cost' : ' rather than paying its mana cost'
+          }${permission.onceKey === undefined ? '' : ` (${permission.sourceName})`}`,
+          0,
+          flash || permission.asThoughFlash,
+          altIndex === undefined ? obj.name : face.name,
+        );
+      }
+    };
+    // A split card is cast as a half, so only its halves are offered below.
+    if (!splitCard) offerStaticAlternatives(def);
     // A card's own "you may cast this card from your graveyard" needs no outside permission and
     // spends no budget of one.
     if ((fromGraveyard && !ownGraveyardCast) || fromLibraryTop) {
@@ -1839,6 +1865,8 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
           hasInstantTiming(ctx, player.id, { def: face, cardId: obj.cardId }, flashPermissions),
           face.name,
         );
+        // A bestow cost is an alternative cost of its own (CR 118.9a).
+        if (alt.kind !== 'bestow') offerStaticAlternatives(face, index);
         applyZonePermission(
           start,
           playFromZonePermission(
@@ -1945,6 +1973,15 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
           })
         )
           continue;
+        // Which face is cast is no alternative cost, so another one may pay for it (CR 709.3b,
+        // 715.3a, 712.11b); fused halves are one spell (CR 702.102b).
+        if (
+          alt.kind === 'adventure' ||
+          alt.kind === 'omen' ||
+          alt.kind === 'split' ||
+          (alt.kind === 'mdfc' && alt.spellFace !== undefined)
+        )
+          offerStaticAlternatives(selectedSpellDefinition(def, alt), index);
         switch (alt.kind) {
           case 'nonMana':
             offerCast(
@@ -2405,7 +2442,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
           ctx,
           spec,
           player.id,
-          targetingFromDefinition(def, 'ability'),
+          targetingFromDefinition(ctx, def, player.id, 'ability'),
         );
         if (spec.count !== undefined) {
           if (targetOptions.length < spec.count.min) missingTarget = true;
@@ -2499,7 +2536,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
           ctx,
           spec,
           player.id,
-          targetingFromDefinition(def, 'ability'),
+          targetingFromDefinition(ctx, def, player.id, 'ability'),
           undefined,
           undefined,
           card.cardId,
@@ -2725,7 +2762,7 @@ export function validateChosenTargets(
     if (
       !targetIsLegal(ctx, spec, choice, {
         controllerId: casterId,
-        ...targetingSourceFields(targetingFromDefinition(def, 'spell')),
+        ...targetingSourceFields(targetingFromDefinition(ctx, def, casterId, 'spell')),
         ...(sourceCardId === undefined ? {} : { sourceCardId }),
         chosenTargets: targets,
         phase: 'announcement',

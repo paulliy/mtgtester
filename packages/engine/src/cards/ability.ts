@@ -2715,8 +2715,10 @@ export type Effect =
    * "Target player shuffles their graveyard into their library" (Clear the Mind, Learn from the
    * Past); absent `player`, the controller ("shuffle your graveyard into your library"). The
    * cards go to the library, then it is shuffled (CR 701.20a), even when the graveyard is empty.
+   * `withSource`: "shuffle this artifact and your graveyard into their owner's library" (Elixir of
+   * Immortality): the source goes too if it is still on the battlefield, to its owner's library.
    */
-  | { op: 'shuffleGraveyardIntoLibrary'; player?: EffectRef }
+  | { op: 'shuffleGraveyardIntoLibrary'; player?: EffectRef; withSource?: true }
   | { op: 'chaosWarp'; target: EffectRef }
   | { op: 'manifestTop'; player: 'you' | 'eventPlayer' }
   | { op: 'manifestTopForTargetController'; target: EffectRef }

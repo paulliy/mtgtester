@@ -893,9 +893,21 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
       issues.push({ path: `${path}.allPlayers`, message: 'allPlayers must be true when present' });
   }
   if (valueKind === 'castWithoutPayingManaCost') {
-    if (record['filter'] === undefined)
-      issues.push({ path: `${path}.filter`, message: 'castWithoutPayingManaCost needs a filter' });
-    else validateExpression('selector', record['filter'], `${path}.filter`, issues);
+    if (record['filter'] !== undefined)
+      validateExpression('selector', record['filter'], `${path}.filter`, issues);
+    if (record['cost'] !== undefined) {
+      validateManaCost(record['cost'], `${path}.cost`, issues);
+      // CR 107.3b: nothing announces an {X} in this cost.
+      if ((record['cost'] as { x?: unknown } | null)?.x !== undefined)
+        issues.push({ path: `${path}.cost`, message: 'an alternative cost here has no X' });
+    }
+    if (record['maxManaValue'] !== undefined)
+      validateExpression('value', record['maxManaValue'], `${path}.maxManaValue`, issues);
+    if (record['from'] !== undefined && record['from'] !== 'hand' && record['from'] !== 'exile')
+      issues.push({ path: `${path}.from`, message: 'from must be hand or exile' });
+    for (const key of ['oncePerTurn', 'allPlayers', 'asThoughFlash'])
+      if (record[key] !== undefined && record[key] !== true)
+        issues.push({ path: `${path}.${key}`, message: `${key} must be true when present` });
   }
   if (valueKind === 'damageReplacement' || valueKind === 'lifeGainReplacement') {
     // Exactly one of a factor of at least 2 ("double", "twice") or an addition of at least 1.

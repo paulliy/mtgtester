@@ -653,6 +653,24 @@ export const BLOOD: TokenSpec = {
   ],
 };
 
+/** Junk (CR 111.10t): an impulse draw at sorcery speed. */
+export const JUNK: TokenSpec = {
+  ...artifactToken({ name: 'Junk', subtypes: ['Junk'] }),
+  activatedAbilities: [
+    {
+      costs: [{ kind: 'tap' }, { kind: 'sacrificeSelf' }],
+      timing: 'sorcery',
+      ability: {
+        kind: 'activated',
+        targets: [],
+        effects: [{ op: 'exileTopNPlayableUntilEot', count: { kind: 'const', n: 1 } }],
+        description:
+          '{T}, Sacrifice this token: Exile the top card of your library. You may play that card this turn. Activate only as a sorcery.',
+      },
+    },
+  ],
+};
+
 /**
  * Lander (CR 111.10u) — "{2}, {T}, Sacrifice this token: Search your library for a basic land
  * card, put it onto the battlefield tapped, then shuffle."
@@ -780,6 +798,7 @@ export const ALL_TOKENS: TokenSpec[] = [
   FOOD,
   GOLD,
   BLOOD,
+  JUNK,
   LANDER,
   MAP,
 ];

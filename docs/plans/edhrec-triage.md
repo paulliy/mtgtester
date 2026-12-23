@@ -6,20 +6,20 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| line | 2390 | 13.01% |
+| line | 2413 | 13.17% |
 | subject | 1438 | 6.55% |
-| effect | 1360 | 5.70% |
+| effect | 1341 | 5.57% |
 | trigger event | 176 | 0.74% |
 | cost | 166 | 0.70% |
 | target | 142 | 0.60% |
 | condition | 119 | 0.48% |
-| amount | 93 | 0.34% |
-| card filter | 22 | 0.07% |
+| amount | 92 | 0.33% |
+| card filter | 19 | 0.05% |
 | spell filter | 11 | 0.09% |
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## line (2390)
+## line (2413)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -55,15 +55,15 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 7 × `when this creature` (Willbender, Market Gnome, Chromeshell Crab)
 - 6 × `this artifact enters or` (Ichor Wellspring, Prized Statue, Mycosynth Wellspring)
 
-## effect (1360)
+## effect (1341)
 
 - 23 × `look at the top n cards of your library` (Experimental Augury, Lim-Dûl's Vault, Heroes' Podium)
 - 9 × `reveal the top n cards of your library` (Fact or Fiction, Genesis Wave, Genesis Hydra)
-- 9 × `exile the top card of your library` (Cori Mountain Monastery, Tavern Brawler, Rundvelt Hordemaster)
 - 8 × `exile the top n cards of your library` (Bonehoard Dracosaur, Sword of Forge and Frontier, Ignite the Future)
 - 8 × `attach it to target creature you control` (Celestial Armor, Maul of the Skyclaves, Cliffhaven Kitesail)
 - 7 × `discover n` (Hidden Nursery, Hidden Volcano, Hidden Cataract)
 - 7 × `ninjutsu {m}{m}` (Ingenious Infiltrator, Ninja of the Deep Hours, Moonsnare Specialist)
+- 6 × `exile the top card of your library` (Tavern Brawler, Rundvelt Hordemaster, Primal Surge)
 - 6 × `venture into the dungeon` (Dungeon Map, Dungeon Descent, Fly)
 - 5 × `target player draws n cards` (Blue Sun's Zenith, Damnable Pact, Stroke of Genius)
 - 5 × `each player shuffles their hand` (Echo of Eons, Timetwister, Day's Undoing)
@@ -145,7 +145,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `it's the first combat phase of the turn` (Genji Glove)
 - 1 × `you control a legendary creature` (The Shire)
 
-## amount (93)
+## amount (92)
 
 - 16 × `its power` (Threefold Thunderhulk, Murderous Redcap, Caldera Pyremaw)
 - 5 × `that many` (Elder Brain, Hex Magic, Illuminate History)
@@ -163,10 +163,9 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `the amassed army's power` (Foray of Orcs, Surrounded by Orcs)
 - 2 × `half their` (Fraying Omnipotence, Pox Plague)
 
-## card filter (22)
+## card filter (19)
 
 - 3 × `nonland permanent` (Emeria Shepherd, Return to the Light Realms, Pull Through the Weft)
-- 2 × `historic` (Abstergo Entertainment, Samwise Gamgee)
 - 2 × `creature card with mana value n` (Kinscaer Sentry, Paladin Elizabeth Taggerdy)
 - 1 × `permanent with mana value n` (Ulamog's Dreadsire)
 - 1 × `island, pirate,` (Mary Read and Anne Bonny)
@@ -176,10 +175,11 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `number of zombie creature cards equal to the number of zombies sacrificed this way` (Empty the Laboratory)
 - 1 × `activate abilities` (Cryptic Trilobite)
 - 1 × `instant, sorcery,` (Scholar of the Lost Trove)
-- 1 × `historic permanent card` (Thran Temporal Gateway)
 - 1 × `nonbattle permanent` (Invasion of Tolvada)
 - 1 × `nonlegendary creature card with lesser mana value` (Kethek, Crucible Goliath)
 - 1 × `artifact, creature,` (Excava, the Risen Past)
+- 1 × `artifact, enchantment, and planeswalker` (Triumphant Reckoning)
+- 1 × `noncreature artifact` (Salvaging Station)
 
 ## spell filter (11)
 

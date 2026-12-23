@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "card": "Divine Visitation",
+  "supportCards": [
+    {
+      "name": "Scenario Spore",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Create a 1/1 green Saproling creature token."
+    },
+    {
+      "name": "Scenario Hoard",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Create a Treasure token."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "divine-visitation-makes-angels",
+      "title": "Divine Visitation: an Angel, not a Saproling",
+      "clauses": [1],
+      "instructions": [
+        "Cast Divine Visitation.",
+        "Cast Scenario Spore, which creates a Saproling."
+      ],
+      "expectedOutcome": "P1 has a 4/4 Angel with flying and vigilance, and no Saproling.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Plains", "Plains", "Plains", "Plains", "Plains", "Plains"],
+          "hand": ["Divine Visitation", "Scenario Spore"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Divine Visitation/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Spore/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Angel"],
+            "lacks": ["Saproling"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Angel",
+            "power": 4,
+            "toughness": 4
+          }
+        },
+        {
+          "keywords": {
+            "card": "Angel",
+            "player": "P1",
+            "has": ["flying", "vigilance"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "divine-visitation-ignores-treasure",
+      "title": "Divine Visitation: a Treasure stays a Treasure",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Hoard with Divine Visitation on the battlefield."],
+      "expectedOutcome": "P1 has a Treasure and no Angel.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Divine Visitation", "Plains"],
+          "hand": ["Scenario Hoard"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Hoard/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Treasure"],
+            "lacks": ["Angel"]
+          }
+        }
+      ]
+    }
+  ]
+}

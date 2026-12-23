@@ -174,6 +174,7 @@ import {
   restoreCopyBeneath,
   type ApplyCopyOptions,
   applyTokenCreationReplacements,
+  tokenCreatedInstead,
   chooseTokenReplacementOrder,
   planTokenCreation,
   attachPermanent,
@@ -9030,14 +9031,14 @@ function* executeAbilityEffects(
         // Its creator orders a doubler and a "those tokens plus" replacement (CR 616.1).
         const order = yield* chooseTokenReplacementOrder(ctx, spec, count, owner.id);
         const groups = planTokenCreation(ctx, spec, count, owner.id, order);
-        const madeCount = groups
-          .filter((group) => group.added !== true)
-          .reduce((total, group) => total + group.count, 0);
-        for (let i = 0; i < madeCount; i++) {
+        const madeSpecs = groups.flatMap((group) =>
+          group.added === true ? [] : Array<TokenSpec>(group.count).fill(group.spec),
+        );
+        for (const madeSpec of madeSpecs) {
           // "Create a tapped … token that's attacking" enters tapped; "a token that's attacking"
           // without "tapped" (Inquisitorial Rosette) enters untapped. Either way it enters that
           // way and never becomes tapped (CR 508.4).
-          const token = createToken(ctx, spec, owner.id, false, false, false, !effect.untapped);
+          const token = createToken(ctx, madeSpec, owner.id, false, false, false, !effect.untapped);
           if (defenders.length > 0) {
             const choice =
               effect.defender === 'attackedPlayer'
@@ -9094,8 +9095,9 @@ function* executeAbilityEffects(
         if (attachedTo === undefined) break;
         const created: EnginePermanent[] = [];
         const multiplier = tokenCreationMultiplierFor(ctx, controller.id);
+        const made = tokenCreatedInstead(ctx, effect.spec, controller.id);
         for (let i = 0; i < multiplier; i++) {
-          const token = createToken(ctx, effect.spec, controller.id, false, false, false);
+          const token = createToken(ctx, made, controller.id, false, false, false);
           token.attachedTo = attachedTo.id;
           created.push(token);
           emit(ctx, 'attach', { equipment: token.name, to: attachedTo.name });
@@ -9344,6 +9346,7 @@ function* executeAbilityEffects(
         // once at the end rather than once per opponent.
         const opponents = opponentsOf(ctx, controller.id);
         const multiplier = tokenCreationMultiplierFor(ctx, controller.id);
+        const made = tokenCreatedInstead(ctx, effect.spec, controller.id);
         const created: EnginePermanent[] = [];
         for (const opponent of opponents) {
           // Adeline: "attacking that player or a planeswalker they control" — one choice per
@@ -9353,7 +9356,7 @@ function* executeAbilityEffects(
               ? yield* chooseEnteringAttackTarget(ctx, controller, source.name, [opponent.id], true)
               : { defenderId: opponent.id, planeswalkerId: null };
           for (let i = 0; i < multiplier; i++) {
-            const token = createToken(ctx, effect.spec, controller.id, false, false);
+            const token = createToken(ctx, made, controller.id, false, false);
             created.push(token);
             if (effect.attacking === true) {
               // Adeline / Ainok Strike Leader: "tapped AND attacking that player". The token is
@@ -10717,8 +10720,17 @@ function* executeAbilityEffects(
         if (shufflerId === null) break;
         const shuffler = playerById(ctx, shufflerId);
         if (shuffler.hasLost) break;
-        yield* moveObjects(ctx, [...shuffler.graveyard], { zone: 'library' });
+        // The source only if it is the same object still (CR 400.7).
+        const self =
+          effect.withSource === true
+            ? ctx.state.battlefield.find((permanent) => permanent.id === source.id)
+            : undefined;
+        yield* moveObjects(ctx, [...(self === undefined ? [] : [self]), ...shuffler.graveyard], {
+          zone: 'library',
+        });
         shuffleLibrary(ctx, shuffler);
+        if (self !== undefined && self.ownerId !== shuffler.id)
+          shuffleLibrary(ctx, playerById(ctx, self.ownerId));
         break;
       }
       case 'chaosWarp': {
@@ -14355,7 +14367,7 @@ function* replicateCopies(
             copyIndex,
             effect.count,
             ability,
-            targetingFromDefinition(def, 'spell'),
+            targetingFromDefinition(ctx, def, controllerId, 'spell'),
             // The copy is a new object (its id comes later), so the original spell is a legal
             // target for it; only a spell targeting itself is barred (CR 115.5).
             '',

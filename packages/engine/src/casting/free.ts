@@ -142,7 +142,7 @@ function legalFreeCastSelections(
             preview,
             spec,
             controllerId,
-            targetingFromDefinition(definition, 'spell'),
+            targetingFromDefinition(preview, definition, controllerId, 'spell'),
             undefined,
             earlier,
             card.cardId,
@@ -192,7 +192,9 @@ function legalFreeCastSelections(
                 {
                   controllerId,
                   sourceCardId: card.cardId,
-                  ...targetingSourceFields(targetingFromDefinition(definition, 'spell')),
+                  ...targetingSourceFields(
+                    targetingFromDefinition(preview, definition, controllerId, 'spell'),
+                  ),
                   chosenTargets: ordinary,
                   x: 0,
                 },

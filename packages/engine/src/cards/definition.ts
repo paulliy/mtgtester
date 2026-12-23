@@ -193,8 +193,6 @@ export interface CardDefinition {
     counter: string;
     count: import('./value').Value;
   }[];
-  /** Additional 1/1 token replacement generated whenever a creature token is created. */
-  tokenCreationReplacement?: import('./ability').TokenSpec;
   /**
    * Duplicant: "As long as a card exiled with this creature is a creature card, this creature
    * has the power, toughness, and creature types of the last creature card exiled with it. It's

@@ -33311,6 +33311,324 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "730e39e6-c61d-48b5-8827-bfd952bf1be7": {
+      "name": "Omniscience",
+      "oracleSha256": "90477216568cc507869137c170ca0ac5f97c9b51c891abcdc5f1298d10f7983c",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "You may cast spells from your hand without paying their mana costs.",
+          "implementation": [
+            "interpreter: an alternative cost of nothing for spells cast from its controller's hand (CR 118.9)"
+          ],
+          "engineTestIds": [
+            "cards/omniscience.test.ts::omniscience-casts-for-free",
+            "cards/omniscience.test.ts::omniscience-can-still-be-paid"
+          ],
+          "viewerScenarioIds": ["omniscience-casts-for-free", "omniscience-can-still-be-paid"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "6fd5e591-fae8-4128-a4d3-a848c8a8ffda": {
+      "name": "Fist of Suns",
+      "oracleSha256": "7698cbf400e6a363bcf8565a9f110024af2322bb6fedb827fdb60dc2ea501839",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "You may pay {W}{U}{B}{R}{G} rather than pay the mana cost for spells you cast.",
+          "implementation": [
+            "interpreter: {W}{U}{B}{R}{G} as an alternative cost for any spell its controller casts (CR 118.9)"
+          ],
+          "engineTestIds": [
+            "cards/fist-of-suns.test.ts::fist-of-suns-replaces-the-cost",
+            "cards/fist-of-suns.test.ts::fist-of-suns-is-optional"
+          ],
+          "viewerScenarioIds": ["fist-of-suns-replaces-the-cost", "fist-of-suns-is-optional"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "44e02e70-07ab-4795-8037-55185bd11d54": {
+      "name": "Aluren",
+      "oracleSha256": "ca748bcc76d7ae6eda18f581d7ef2b77e022911c4aa3393698b1a5bcbb7eedfe",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Any player may cast creature spells with mana value 3 or less without paying their mana costs and as though they had flash.",
+          "implementation": [
+            "interpreter: any player may cast a creature spell with mana value 3 or less for nothing, with flash timing (CR 118.9, 702.8)"
+          ],
+          "engineTestIds": [
+            "cards/aluren.test.ts::aluren-serves-every-player",
+            "cards/aluren.test.ts::aluren-stops-at-three"
+          ],
+          "viewerScenarioIds": ["aluren-serves-every-player", "aluren-stops-at-three"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "e4b3e0af-5caa-47c1-b5be-c56a875cbb15": {
+      "name": "As Foretold",
+      "oracleSha256": "75f860eddc36c66a952a00ff5171c2d7b1b68ee26fe9e7437d82288fd52fff9a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of your upkeep, put a time counter on this enchantment.",
+          "implementation": ["interpreter: a time counter each upkeep"],
+          "engineTestIds": ["cards/as-foretold.test.ts::as-foretold-gains-a-counter"],
+          "viewerScenarioIds": ["as-foretold-gains-a-counter"]
+        },
+        {
+          "oracleText": "Once each turn, you may pay {0} rather than pay the mana cost for a spell you cast with mana value X or less, where X is the number of time counters on this enchantment.",
+          "implementation": [
+            "interpreter: {0} as an alternative cost once each turn, up to the mana value of its time counters (CR 118.9)"
+          ],
+          "engineTestIds": ["cards/as-foretold.test.ts::as-foretold-one-free-spell"],
+          "viewerScenarioIds": ["as-foretold-one-free-spell"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "11d8fab8-93af-4291-80bd-cf9436e99f4b": {
+      "name": "Xorn",
+      "oracleSha256": "274cbf8b6a5833ae06b2888512d7945e49d7320df90ef1af71f25fd29bf92a21",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "If you would create one or more Treasure tokens, instead create those tokens plus an additional Treasure token.",
+          "implementation": [
+            "interpreter: an effect that creates Treasures creates one more (CR 614.1a)"
+          ],
+          "engineTestIds": [
+            "cards/xorn.test.ts::xorn-adds-a-treasure",
+            "cards/xorn.test.ts::xorn-ignores-food"
+          ],
+          "viewerScenarioIds": ["xorn-adds-a-treasure", "xorn-ignores-food"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "5917216f-5b42-41fa-8976-401bdbeb782e": {
+      "name": "Divine Visitation",
+      "oracleSha256": "a486e51a0a7c10a812a53abcb31f9dfd4474ead34f0cc6c2b1359747079b619d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "If one or more creature tokens would be created under your control, that many 4/4 white Angel creature tokens with flying and vigilance are created instead.",
+          "implementation": [
+            "interpreter: creature tokens become that many 4/4 Angels (CR 614.1a)"
+          ],
+          "engineTestIds": [
+            "cards/divine-visitation.test.ts::divine-visitation-makes-angels",
+            "cards/divine-visitation.test.ts::divine-visitation-ignores-treasure"
+          ],
+          "viewerScenarioIds": [
+            "divine-visitation-makes-angels",
+            "divine-visitation-ignores-treasure"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d273f87d-1271-49d2-a628-2d1bd888f56c": {
+      "name": "Bilbo, Fellow Conspirator",
+      "oracleSha256": "5bb66c119e4fdb6e1abe68c042ad3200a014a4d7b55fbdb90852c3f527a602c5",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "If you would create a Food token, instead create a Food token and a Treasure token.",
+          "implementation": ["interpreter: a Treasure comes with each Food created (CR 614.1a)"],
+          "engineTestIds": [
+            "cards/bilbo-fellow-conspirator.test.ts::bilbo-fellow-conspirator-pairs-food-with-treasure",
+            "cards/bilbo-fellow-conspirator.test.ts::bilbo-fellow-conspirator-ignores-treasure"
+          ],
+          "viewerScenarioIds": [
+            "bilbo-fellow-conspirator-pairs-food-with-treasure",
+            "bilbo-fellow-conspirator-ignores-treasure"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "9b2cdbed-c733-409b-b0e4-2c8960c25111": {
+      "name": "Maskwood Nexus",
+      "oracleSha256": "d39d964ee7d32d97309a5f60c203a4ba51675d8db2cf7b3fec587013f24c1dbf",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Creatures you control are every creature type. The same is true for creature spells you control and creature cards you own that aren't on the battlefield.",
+          "implementation": [
+            "interpreter: every creature type on the battlefield, on the stack and in every other zone (CR 205.3m, 613.1d)"
+          ],
+          "engineTestIds": [
+            "cards/maskwood-nexus.test.ts::maskwood-nexus-reaches-the-graveyard",
+            "cards/maskwood-nexus.test.ts::maskwood-nexus-token-and-opponents"
+          ],
+          "viewerScenarioIds": [
+            "maskwood-nexus-reaches-the-graveyard",
+            "maskwood-nexus-token-and-opponents"
+          ]
+        },
+        {
+          "oracleText": "{3}, {T}: Create a 2/2 blue Shapeshifter creature token with changeling. (It is every creature type.)",
+          "implementation": ["interpreter: creates a 2/2 Shapeshifter with changeling"],
+          "engineTestIds": ["cards/maskwood-nexus.test.ts::maskwood-nexus-token-and-opponents"],
+          "viewerScenarioIds": ["maskwood-nexus-token-and-opponents"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "1f0bb053-4967-4289-b2b1-f6309f2eca7d": {
+      "name": "Encroaching Mycosynth",
+      "oracleSha256": "2bf281c6d7b6c541d2256f62ee70f87f36bde0234b8e33ddaad700c8e04d0866",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Nonland permanents you control are artifacts in addition to their other types. The same is true for permanent spells you control and nonland permanent cards you own that aren't on the battlefield.",
+          "implementation": [
+            "interpreter: nonland permanents, permanent spells and nonland permanent cards of its controller are artifacts too (CR 205.1b, 613.1d)"
+          ],
+          "engineTestIds": [
+            "cards/encroaching-mycosynth.test.ts::encroaching-mycosynth-makes-artifacts",
+            "cards/encroaching-mycosynth.test.ts::encroaching-mycosynth-absent"
+          ],
+          "viewerScenarioIds": [
+            "encroaching-mycosynth-makes-artifacts",
+            "encroaching-mycosynth-absent"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c470a802-931f-4b63-92fd-ef9cf2e796dd": {
+      "name": "Junktown",
+      "oracleSha256": "2bda2c4837fa20109dae723e67076fe5c0d47a7f4afc37ec92b2779c3ec951ad",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {C}.",
+          "implementation": ["interpreter: {T}: Add {C}"],
+          "engineTestIds": ["cards/junktown.test.ts::junktown-taps-for-mana"],
+          "viewerScenarioIds": ["junktown-taps-for-mana"]
+        },
+        {
+          "oracleText": "{4}{R}, {T}, Sacrifice this land: Create three Junk tokens. (They're artifacts with \"{T}, Sacrifice this token: Exile the top card of your library. You may play that card this turn. Activate only as a sorcery.\")",
+          "implementation": ["interpreter: creates three Junk tokens (CR 111.10t)"],
+          "engineTestIds": ["cards/junktown.test.ts::junktown-makes-junk"],
+          "viewerScenarioIds": ["junktown-makes-junk"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d44a8f89-b9c0-4e8a-9179-baa0c448a3c9": {
+      "name": "Children of Korlis",
+      "oracleSha256": "4831aad80fe1aae59c5d6c3f32585b0d07553378f956338d7763102e3e2966cb",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Sacrifice this creature: You gain life equal to the life you've lost this turn. (Damage causes loss of life.)",
+          "implementation": ["interpreter: gains the life its controller has lost this turn"],
+          "engineTestIds": [
+            "cards/children-of-korlis.test.ts::children-of-korlis-restores-life",
+            "cards/children-of-korlis.test.ts::children-of-korlis-counts-only-your-loss"
+          ],
+          "viewerScenarioIds": [
+            "children-of-korlis-restores-life",
+            "children-of-korlis-counts-only-your-loss"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "7ce37c26-91ea-493f-bfc3-a890d4538bc1": {
+      "name": "Samwise Gamgee",
+      "oracleSha256": "ae955bae2d7609e83234fed8e74f624e674c8784f6f012e94a86d5f1dfbb51e1",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever another nontoken creature you control enters, create a Food token. (It's an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")",
+          "implementation": ["interpreter: a Food for each other nontoken creature"],
+          "engineTestIds": [
+            "cards/samwise-gamgee.test.ts::samwise-gamgee-returns-a-historic-card",
+            "cards/samwise-gamgee.test.ts::samwise-gamgee-ignores-tokens"
+          ],
+          "viewerScenarioIds": [
+            "samwise-gamgee-returns-a-historic-card",
+            "samwise-gamgee-ignores-tokens"
+          ]
+        },
+        {
+          "oracleText": "Sacrifice three Foods: Return target historic card from your graveyard to your hand. (Artifacts, legendaries, and Sagas are historic.)",
+          "implementation": [
+            "interpreter: returns a target artifact, legendary or Saga card (CR 700.6)"
+          ],
+          "engineTestIds": ["cards/samwise-gamgee.test.ts::samwise-gamgee-returns-a-historic-card"],
+          "viewerScenarioIds": ["samwise-gamgee-returns-a-historic-card"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "204b71fc-4d5f-40dd-903d-56c733171d84": {
+      "name": "Elixir of Immortality",
+      "oracleSha256": "9047c5b0e0bfd5bf313ad0145944c390af384eabf1cd7f0b756f64cebce5d9ee",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{2}, {T}: You gain 5 life. Shuffle this artifact and your graveyard into their owner's library.",
+          "implementation": [
+            "interpreter: gains 5 life and shuffles itself and the graveyard into the library (CR 701.24a)"
+          ],
+          "engineTestIds": [
+            "cards/elixir-of-immortality.test.ts::elixir-of-immortality-shuffles-everything",
+            "cards/elixir-of-immortality.test.ts::elixir-of-immortality-spares-opponents"
+          ],
+          "viewerScenarioIds": [
+            "elixir-of-immortality-shuffles-everything",
+            "elixir-of-immortality-spares-opponents"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "35c60b66-8c85-432e-90fe-99c19d21ed15": {
+      "name": "Cori Mountain Monastery",
+      "oracleSha256": "ffd5bf44147477c90912be0f99facd2b32e7de6e223642ebf2ae8f013fa5a7f8",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This land enters tapped unless you control a Plains or an Island.",
+          "implementation": ["interpreter: enters tapped unless a Plains or Island is controlled"],
+          "engineTestIds": [
+            "cards/cori-mountain-monastery.test.ts::cori-mountain-monastery-plays-from-exile",
+            "cards/cori-mountain-monastery.test.ts::cori-mountain-monastery-enters-tapped"
+          ],
+          "viewerScenarioIds": [
+            "cori-mountain-monastery-plays-from-exile",
+            "cori-mountain-monastery-enters-tapped"
+          ]
+        },
+        {
+          "oracleText": "{T}: Add {R}.",
+          "implementation": ["interpreter: {T}: Add {R}"],
+          "engineTestIds": [
+            "cards/cori-mountain-monastery.test.ts::cori-mountain-monastery-taps-for-red"
+          ],
+          "viewerScenarioIds": ["cori-mountain-monastery-taps-for-red"]
+        },
+        {
+          "oracleText": "{3}{R}, {T}: Exile the top card of your library. Until the end of your next turn, you may play that card.",
+          "implementation": [
+            "interpreter: exiles the top card, playable until the end of the next turn (CR 118.9)"
+          ],
+          "engineTestIds": [
+            "cards/cori-mountain-monastery.test.ts::cori-mountain-monastery-plays-from-exile"
+          ],
+          "viewerScenarioIds": ["cori-mountain-monastery-plays-from-exile"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

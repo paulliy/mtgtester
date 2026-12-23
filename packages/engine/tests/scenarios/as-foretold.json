@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "card": "As Foretold",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Cub",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "as-foretold-one-free-spell",
+      "title": "As Foretold: one free spell a turn",
+      "clauses": [2],
+      "instructions": [
+        "As Foretold has two time counters. Cast Scenario Cub, which has mana value 2, for {0}.",
+        "Cast Scenario Bear, which now costs its {G}."
+      ],
+      "expectedOutcome": "Both are on the battlefield and the Forest is tapped.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "As Foretold",
+              "counters": {
+                "time": 2
+              }
+            },
+            "Forest"
+          ],
+          "hand": ["Scenario Cub", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Cub .*As Foretold/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Cub", "Scenario Bear"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Forest",
+            "equals": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "as-foretold-gains-a-counter",
+      "title": "As Foretold: a time counter each upkeep",
+      "clauses": [1],
+      "instructions": ["Cast As Foretold and play on until your next turn."],
+      "expectedOutcome": "It has one time counter.",
+      "continue": {
+        "throughUpkeeps": 4
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Island", "Island", "Island"],
+          "hand": ["As Foretold"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast As Foretold/"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "As Foretold",
+            "counter": "time",
+            "equals": 1
+          }
+        }
+      ]
+    }
+  ]
+}

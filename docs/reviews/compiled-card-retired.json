@@ -471,6 +471,13 @@
       "reason": "The engine-features stack (PRs #93, #94, #96) now parses the line this patch claims; the interpreter's own reading replaces it."
     },
     {
+      "name": "Boomer Scrapper",
+      "oracleId": "3292d795-4fdc-4e42-959a-dd5e8591c5cc",
+      "patchSha256": "6ff336171f0bc355fc9b4822efb8aa742147a38720e1986d2f2e7a86f354b625",
+      "batch": "chunk-015",
+      "reason": "The rules-text reader now reads this line directly."
+    },
+    {
       "name": "Boompile",
       "oracleId": "85b8902f-2515-4ded-b28a-a83334f089f1",
       "patchSha256": "1c5907970d2808dc0390db099c2b876467022fce472f91f814af3e63fa30adac",
@@ -504,6 +511,13 @@
       "patchSha256": "a40143b29ad0136a8d1b5bece063e8dd1100d9526f66ed6e13266b8b2a17a360",
       "batch": "chunk-015",
       "reason": "The interpreter now reads +X/+X and -X/-X target pumps (batch 34)."
+    },
+    {
+      "name": "Break Down",
+      "oracleId": "73094bde-5466-41a4-88f9-a98e67f5ed2e",
+      "patchSha256": "566cab8af0885de2acffad4b59d91e2c91fcd03a2aa9f413406ee36065b72bda",
+      "batch": "chunk-011",
+      "reason": "The rules-text reader now reads this line directly."
     },
     {
       "name": "Breath Weapon",
@@ -840,6 +854,13 @@
       "patchSha256": "8d1db0b3a017b3383a5a09bcb9e4b8c3a4750542a4c42a39ad03544007d9c043",
       "batch": "chunk-014",
       "reason": "The shared grammar reads this line now."
+    },
+    {
+      "name": "Dark-Dweller Oracle",
+      "oracleId": "17917b7a-2b2b-4a96-a21e-10cd91375660",
+      "patchSha256": "cdb8b2227266cea08203a24c3cbc64ee62a54ed22ab5f03738348a2740ad444c",
+      "batch": "chunk-009",
+      "reason": "The rules-text reader now reads this line directly."
     },
     {
       "name": "Dawn's Reflection",
@@ -2940,6 +2961,13 @@
       "patchSha256": "f8703113094ea42589548cc96ceb821b2d7ad068946160efd2447eadb79fdf94",
       "batch": "chunk-014",
       "reason": "The interpreter reads this card's token-copy line since coverage batch 36."
+    },
+    {
+      "name": "Scion of Opulence",
+      "oracleId": "5818b31e-2e86-4230-937e-478e14534f91",
+      "patchSha256": "816bea05a5ada2421fb2b333b52367fb9bccb686825efee6f31b457e650cd31b",
+      "batch": "chunk-014",
+      "reason": "The rules-text reader now reads this line directly."
     },
     {
       "name": "Scrollshift",

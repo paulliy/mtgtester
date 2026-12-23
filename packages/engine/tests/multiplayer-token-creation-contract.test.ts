@@ -71,7 +71,17 @@ describe('independent multiplayer token creation contracts', () => {
   it('multiplayer-token-additional-replacement — each creator replacement applies once to their batch', () => {
     const ctx = pod(),
       card = oracle({ name: 'Independent additive token replacement', typeLine: 'Enchantment' });
-    registerCustomDef(ctx, { ...interpretCard(card), tokenCreationReplacement: SOLDIER_1_1 });
+    registerCustomDef(ctx, {
+      ...interpretCard(card),
+      ruleStatics: [
+        {
+          kind: 'tokenCreationReplacement',
+          when: 'Creature',
+          how: 'plusOne',
+          token: SOLDIER_1_1,
+        },
+      ],
+    });
     spawn(ctx, 'P3', card);
     const tokens = cast(ctx, 2);
     // P3's additional Soldier is created with P3's own tokens, all in the one event.

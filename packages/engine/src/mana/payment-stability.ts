@@ -361,7 +361,6 @@ const RULES_IRRELEVANT_TO_PRODUCTION: ReadonlySet<string> = new Set([
   'opponentsAttackWithAll',
   'playFromZone',
   'additionalLandDrops',
-  'artifactTokenCreatesThopter',
   'counterPlacementReplacement',
   // Damage modifiers change only how much damage is dealt. No source's production reads damage,
   // and ending one never raises a life total, so the life checks keep their premise too (Neriv,
@@ -393,6 +392,9 @@ const RULES_IRRELEVANT_TO_PRODUCTION: ReadonlySet<string> = new Set([
   'revealTopLibrary',
   'otherPermanentsEnterTapped',
   'tokenCountMultiplier',
+  'tokenCreationReplacement',
+  // Another way to pay for a spell, which no mana source reads.
+  'castWithoutPayingManaCost',
   'untapDuringOthersUntapSteps',
   'spellCastLimit',
   'spellCostIncrease',

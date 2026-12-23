@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "card": "Children of Korlis",
+  "supportCards": [
+    {
+      "name": "Scenario Jolt",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Scenario Jolt deals 7 damage to target player."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "children-of-korlis-restores-life",
+      "title": "Children of Korlis: win back what was lost",
+      "clauses": [1],
+      "instructions": [
+        "Cast Children of Korlis.",
+        "Cast Scenario Jolt on yourself, which deals 7 damage.",
+        "Once it has resolved, play a Forest and sacrifice Children of Korlis."
+      ],
+      "expectedOutcome": "P1 is back at 40 life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Plains", "Mountain"],
+          "hand": ["Children of Korlis", "Scenario Jolt", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Children of Korlis/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Jolt/",
+          "targets": ["P1"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Play Forest/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Children of Korlis: /"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Children of Korlis"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "children-of-korlis-counts-only-your-loss",
+      "title": "Children of Korlis: an opponent's loss doesn't count",
+      "clauses": [1],
+      "instructions": [
+        "Cast Scenario Jolt on P2.",
+        "Once it has resolved, play a Forest and sacrifice Children of Korlis."
+      ],
+      "expectedOutcome": "P1 stays at 40 life and P2 has 33.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Children of Korlis", "Mountain"],
+          "hand": ["Scenario Jolt", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Jolt/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Play Forest/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Children of Korlis: /"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 33
+          }
+        }
+      ]
+    }
+  ]
+}

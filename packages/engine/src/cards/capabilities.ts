@@ -539,6 +539,7 @@ const shapes = {
     oncePerTurn: leaf,
     position: leaf,
     who: leaf,
+    withSource: leaf,
   } satisfies Fields<Objects<Effect>>,
   // eslint-disable-next-line no-restricted-syntax -- field-schema table describing TokenSpec's own properties, not a token
   TokenSpec: {
@@ -743,7 +744,6 @@ const shapes = {
         } satisfies Fields<Objects<Element<Property<CardDefinition, 'additionalCountersOnEntry'>>>>,
       },
     },
-    tokenCreationReplacement: { node: 'TokenSpec' },
     copyLastExiledCreature: leaf,
     energyAlternativeCost: leaf,
     counterThresholdTriggers: {
@@ -991,6 +991,15 @@ const shapes = {
     cant: leaf,
     attack: leaf,
     block: leaf,
+    from: leaf,
+    maxManaValue: { node: 'Value' },
+    oncePerTurn: leaf,
+    asThoughFlash: leaf,
+    token: { node: 'TokenSpec' },
+    when: leaf,
+    how: leaf,
+    unlessType: leaf,
+    creatureTypes: leaf,
   } satisfies Fields<Objects<RuleStatic>>,
   ContinuousOp: {
     layer: leaf,
@@ -1924,6 +1933,7 @@ const families = {
       preventCombatDamageToSelf: true,
       preventDamage: true,
       tokenCountMultiplier: true,
+      tokenCreationReplacement: true,
       counterPlacementReplacement: true,
       attackTax: true,
       attackRestriction: true,
@@ -1951,7 +1961,6 @@ const families = {
       triggerAdditionalTime: true,
       triggerAdditionalOnEvent: true,
       legendRuleDoesntApply: true,
-      artifactTokenCreatesThopter: true,
       createClueFoodAndTreasure: true,
       grantForetell: true,
     } satisfies Record<Extract<RuleStatic['kind'], string | number>, true>,

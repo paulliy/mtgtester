@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "card": "Junktown",
+  "supportCards": [
+    {
+      "name": "Scenario Hoard",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Create a Treasure token."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "junktown-makes-junk",
+      "title": "Junktown: three Junk, one opened",
+      "clauses": [2],
+      "instructions": [
+        "Activate Junktown, which is sacrificed for three Junk tokens.",
+        "Activate one of the Junk tokens and play the Mountain it exiles."
+      ],
+      "expectedOutcome": "P1 has two Junk tokens left and the Mountain is on the battlefield.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Junktown", "Mountain", "Mountain", "Mountain", "Mountain", "Mountain"],
+          "libraryTop": ["Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Junktown: /"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Junk: /"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Play Swamp/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Junk", "Junk", "Swamp"],
+            "lacks": ["Junktown"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "junktown-taps-for-mana",
+      "title": "Junktown: colorless mana",
+      "clauses": [1],
+      "instructions": ["Play Junktown and cast Scenario Hoard with its mana."],
+      "expectedOutcome": "P1 has a Treasure and Junktown is tapped.",
+      "seats": {
+        "P1": {
+          "hand": ["Junktown", "Scenario Hoard"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Play Junktown/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Hoard/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Junktown", "Treasure"],
+            "lacks": ["Junk"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Junktown",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}

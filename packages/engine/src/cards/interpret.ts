@@ -20,7 +20,13 @@ import { graveyardAlternativeCost } from './effect-builders';
 import type { Color, OracleCard } from '@mtg/shared';
 import { enforceInterpretedDefinition } from './overload';
 import { offsetEffectSlots } from './effect-reference-contracts';
-import { colorsOfManaCost, combinedManaCost, emptyCost, parseManaCost } from '../mana/cost';
+import {
+  colorsOfManaCost,
+  combinedManaCost,
+  emptyCost,
+  parseManaCost,
+  totalPips,
+} from '../mana/cost';
 import type { ManaUnit, ParsedManaCost } from '../mana/cost';
 import type {
   AbilityCost,
@@ -32,7 +38,7 @@ import type {
 import { transformDefinition } from '../testing/definition-transform';
 import { cachedDefinition } from './definition-cache';
 import { SELF_SUBJECT } from './ability';
-import type { Ability, Effect, KeywordAbility, TargetSpec, TokenSpec } from './ability';
+import type { Ability, Effect, KeywordAbility, TargetSpec } from './ability';
 import { linkExileAndReturn } from './grammar/linked-abilities';
 import { parseEntersAsCopy } from './grammar/copy';
 import { knowsX } from './grammar/player-verb';
@@ -147,11 +153,12 @@ import {
   whenEnters,
   whenPermanent,
 } from './templates';
-import { SOLDIER_1_1, TREASURE, WARRIOR_1_1_RED } from './tokens';
+import { TREASURE, WARRIOR_1_1_RED } from './tokens';
 // Use the explicit module path so the registry imported by authored override modules and the
 // interpreter share one module instance under Bun/TypeScript path resolution.
 import { applyOverride, getOverride } from './overrides/index';
 import type { BackFace, CardDefinition, ManaAbilitySpec } from './definition';
+import { PERMANENT_CARD_TYPES } from './definition';
 
 /** Basic land subtypes â†’ intrinsic mana ability (CR 305.6). */
 const BASIC_LAND_MANA: Record<string, ManaUnit> = {
@@ -1723,6 +1730,8 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
     // ("them", "the rest"), so it must be matched whole rather than sentence by sentence.
     // Sensei's Divining Top prints it as an activated ability, not as a spell.
     parseLookAtTopBlock(split.effectText, card) ??
+    // "Exile the top card of your library. … you may play that card" (Cori Mountain Monastery).
+    parseExileTopPlayableBlock(split.effectText.toLowerCase()) ??
     parseDoThenBlock(split.effectText.toLowerCase(), alloc, card, { allocCount }) ??
     [];
   if (effects.length === 0) {
@@ -2724,6 +2733,162 @@ function parseCastAsThoughFlash(lower: string, card: OracleCard): RuleStatic[] |
 }
 
 /**
+ * Replacements that change which tokens are created (CR 614.1a): "If one or more [creature] tokens
+ * would be created under your control, those tokens plus a 1/1 white Soldier creature token are
+ * created instead" (Queen Allenal), "… that many 4/4 white Angel creature tokens … are created
+ * instead" (Divine Visitation), "If you would create one or more Treasure tokens, instead create
+ * those tokens plus an additional Treasure token" (Xorn) and "If you would create a Food token,
+ * instead create a Food token and a Treasure token" (Bilbo), which adds one for each.
+ */
+function parseTokenCreationReplacement(lower: string, card: OracleCard): RuleStatic[] | null {
+  const WATCHED = {
+    '': 'token',
+    creature: 'Creature',
+    artifact: 'Artifact',
+    treasure: 'Treasure',
+    food: 'Food',
+    clue: 'Clue',
+  } as const;
+  const kind = '(?:(creature|artifact|treasure|food|clue) )?';
+  const passive = lower.match(
+    new RegExp(
+      `^if one or more ${kind}tokens would be created under your control, (those tokens plus an? (?:additional )?|that many )(.+?) are created instead$`,
+    ),
+  );
+  const active = lower.match(
+    new RegExp(
+      `^if you would create one or more ${kind}tokens, instead create those tokens plus an? (?:additional )?(.+)$`,
+    ),
+  );
+  const each = lower.match(
+    /^if you would create an? (treasure|food|clue) token, instead create an? \1 token and an? (.+)$/,
+  );
+  const [when, how, face] =
+    passive !== null
+      ? [passive[1], passive[2] === 'that many ' ? 'instead' : 'plusOne', passive[3]!]
+      : active !== null
+        ? [active[1], 'plusOne', active[2]!]
+        : each !== null
+          ? [each[1], 'plusEach', each[2]!]
+          : [undefined, undefined, ''];
+  if (how === undefined) return null;
+  // Read as the sentence that would create one, for the keywords it is made with.
+  const [created, ...more] =
+    parseCreateTokenSentence(`create a ${face.replace(/\btokens\b/, 'token')}`, card, {}) ?? [];
+  if (created?.op !== 'createToken' || created.tapped === true || more.length > 0) return null;
+  const token = created.spec;
+  // Nothing fixes a power or toughness that has to be counted.
+  if ([token.power, token.toughness].some((value) => typeof value === 'object' && value !== null))
+    return null;
+  return [
+    {
+      kind: 'tokenCreationReplacement',
+      when: WATCHED[(when ?? '') as keyof typeof WATCHED],
+      how: how as 'plusOne' | 'plusEach' | 'instead',
+      token,
+    },
+  ];
+}
+
+/**
+ * Types your permanents have, and your spells and cards everywhere else too: "Creatures you control
+ * are every creature type. The same is true for creature spells you control and creature cards you
+ * own that aren't on the battlefield." (Maskwood Nexus), "… are the chosen type in addition to their
+ * other types" (Arcane Adaptation), "… are artifacts in addition …" (Biotransference), and
+ * Encroaching Mycosynth for nonland permanents. The battlefield half is a layer 4 effect.
+ */
+function parseTypesInEveryZone(
+  lower: string,
+  choseCreatureType: boolean,
+): { battlefield: StaticEffect; elsewhere: RuleStatic[] } | null {
+  const m = lower.match(
+    /^(creature|nonland permanent)s you control are (every creature type|the chosen type in addition to their other types|artifacts in addition to their other types)\. the same is true for (creature|permanent) spells you control and (creature|nonland permanent) cards you own that aren't on the battlefield$/,
+  );
+  if (m === null) return null;
+  const creatures = m[1] === 'creature';
+  if ((m[3] === 'creature') !== creatures || m[4] !== m[1]) return null;
+  const what = m[2]!;
+  const change = what.startsWith('every')
+    ? { op: { layer: 4, addAllCreatureTypes: true } as const, creatureTypes: 'all' as const }
+    : what.startsWith('the chosen')
+      ? { op: { layer: 4, addChosenSubtype: true } as const, creatureTypes: 'chosen' as const }
+      : { op: { layer: 4, addTypes: ['Artifact'] }, addTypes: ['Artifact'] };
+  // Only a creature has creature types, and the chosen one has to have been chosen.
+  if ('creatureTypes' in change && !creatures) return null;
+  if (what.startsWith('the chosen') && !choseCreatureType) return null;
+  return {
+    battlefield: {
+      affects: allOf(creatures ? ofType('Creature') : not(ofType('Land')), YOURS),
+      op: change.op as StaticEffect['op'],
+    },
+    elsewhere: (creatures
+      ? ['Creature']
+      : PERMANENT_CARD_TYPES.filter((type) => type !== 'Land' && type !== 'Artifact')
+    ).map((ifType) => ({
+      kind: 'alsoTypesOffBattlefield' as const,
+      ifType,
+      ...(creatures ? {} : { unlessType: 'Land' }),
+      addTypes: 'addTypes' in change ? change.addTypes : [],
+      ...('creatureTypes' in change ? { creatureTypes: change.creatureTypes } : {}),
+    })),
+  };
+}
+
+/**
+ * Alternative costs for a class of spells (CR 118.9): "You may cast Dragon spells without paying
+ * their mana costs" (Dracogenesis), "Any player may cast creature spells with mana value 3 or
+ * less without paying their mana costs and as though they had flash" (Aluren), "You may pay {0}
+ * rather than pay the mana cost for Zombie creature spells you cast" (Rooftop Storm) and "Once
+ * each turn, you may pay {0} rather than pay the mana cost for a spell you cast with mana value X
+ * or less, where X is …" (As Foretold).
+ */
+function parseAlternativeCostStatic(lower: string, card: OracleCard): RuleStatic[] | null {
+  const without = lower.match(
+    /^(you|any player) may cast (.+? spells|spells)( with mana value \d+ or (?:less|greater))?( from your hand)? without paying their mana costs( and as though they had flash)?$/,
+  );
+  const pay = lower.match(
+    /^(once each turn, )?you may pay ((?:\{[0-9wubrgc]+\})+) rather than pay the mana cost for (.+?)( you cast)( from your hand| from exile)?( with mana value x or less, where x is (.+))?$/,
+  );
+  if (without === null && pay === null) return null;
+  const phrase = without === null ? pay![3]! : `${without[2]}${without[3] ?? ''}`;
+  const filter = parseSpellFilter(
+    // "Spells with mana value 3 or less": the filter grammar reads one spell.
+    phrase.replace(/\bspells(?= with )/, 'spell'),
+    card,
+  );
+  if (filter === null) return null;
+  const spells = filter === ANY_SPELL ? {} : { filter };
+  if (without !== null)
+    return [
+      {
+        kind: 'castWithoutPayingManaCost',
+        ...spells,
+        ...(without[4] === undefined ? {} : { from: 'hand' as const }),
+        ...(without[1] === 'you' ? {} : { allPlayers: true as const }),
+        ...(without[5] === undefined ? {} : { asThoughFlash: true as const }),
+      },
+    ];
+  // "A spell" is one a turn and "spells" is every one: any other pairing is another rule.
+  if ((pay![1] !== undefined) !== /^an? /.test(phrase)) return null;
+  const { cost } = parseManaCost(pay![2]!.toUpperCase());
+  if (cost === null) return null;
+  const maxManaValue = pay![7] === undefined ? undefined : parseDynamicCountValue(pay![7], card);
+  if (maxManaValue === null) return null;
+  return [
+    {
+      kind: 'castWithoutPayingManaCost',
+      ...spells,
+      ...(totalPips(cost) === 0 ? {} : { cost }),
+      ...(pay![5] === undefined
+        ? {}
+        : { from: pay![5] === ' from exile' ? ('exile' as const) : ('hand' as const) }),
+      ...(pay![1] === undefined ? {} : { oncePerTurn: true as const }),
+      ...(maxManaValue === undefined ? {} : { maxManaValue }),
+    },
+  ];
+}
+
+/**
  * Spell cost increases (CR 601.2f): "[filter] spells [your opponents cast] cost {N} more to cast"
  * (Thalia, Grand Arbiter Augustin IV, Aura of Silence) and "Each spell costs {N} more to cast
  * except during its controller's turn" (Defense Grid). A target-dependent increase ("spells your
@@ -3298,6 +3463,7 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
   {
     const parsed =
       parseCastAsThoughFlash(lower, card) ??
+      parseAlternativeCostStatic(lower, card) ??
       parseSpellCostIncrease(lower, card) ??
       parseDamageReplacement(lower, card) ??
       parseLifeGainReplacement(lower) ??
@@ -3574,6 +3740,8 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
         },
       ];
   }
+  const madeTokens = parseTokenCreationReplacement(lower, card);
+  if (madeTokens !== null) return madeTokens;
   if (TOKEN_COUNT_DOUBLED_RE.test(lower)) {
     return [{ kind: 'tokenCountMultiplier', multiplier: 2 }];
   }
@@ -4655,7 +4823,6 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
   const graveyardStatics: StaticEffect[] = [];
   let entersTapped = false;
   let entersTappedUnless: Condition | undefined;
-  let tokenCreationReplacement: TokenSpec | undefined;
   let chosenCreatureType = false;
   let ward: ParsedManaCost | undefined;
   let wardLife: number | undefined;
@@ -6013,6 +6180,14 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       staticEffects.push({ affects: SELF, op: { layer: 4, addChosenSubtype: true } });
       continue;
     }
+    {
+      const everywhere = parseTypesInEveryZone(lower, chosenCreatureType);
+      if (everywhere !== null) {
+        staticEffects.push(everywhere.battlefield);
+        ruleStatics.push(...everywhere.elsewhere);
+        continue;
+      }
+    }
     // 3b. "~ enters with three +1/+1 counters on it" â€” a replacement effect (CR 614.1c),
     //     applied in `makePermanent`, never a trigger. See `CardDefinition.entersWithCounters`.
     {
@@ -6065,13 +6240,6 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
           continue;
         }
       }
-    }
-    if (
-      lower ===
-      'if one or more creature tokens would be created under your control, those tokens plus a 1/1 white soldier creature token are created instead'
-    ) {
-      tokenCreationReplacement = SOLDIER_1_1;
-      continue;
     }
     if (lower === 'you have no maximum hand size') {
       ruleStatics.push({ kind: 'noMaximumHandSize' });
@@ -7250,7 +7418,6 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       ...(entersTappedUnless !== undefined ? { entersTappedUnless } : {}),
       ...(Object.keys(entersWithCounters).length > 0 ? { entersWithCounters } : {}),
       ...(additionalCountersOnEntry.length > 0 ? { additionalCountersOnEntry } : {}),
-      ...(tokenCreationReplacement !== undefined ? { tokenCreationReplacement } : {}),
       ...(pathwayLand !== null
         ? { entersChoosingOption: pathwayLand.entersChoosingOption }
         : chosenCreatureType
