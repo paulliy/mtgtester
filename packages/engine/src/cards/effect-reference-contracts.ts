@@ -369,6 +369,7 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   becomeCopyOfTarget: { target: permanent, ref: permanent },
   becomeCopyEach: { ref: permanent },
   untapEach: {},
+  regenerateEach: {},
   untapBoundIf: {},
   gainControl: {},
   graveyardToBattlefield: { target: { ...graveyard, nonTargetRefs: ['triggerObject'] } },

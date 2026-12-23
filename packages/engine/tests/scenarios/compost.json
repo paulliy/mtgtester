@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "card": "Compost",
+  "supportCards": [
+    {
+      "name": "Scenario Shade",
+      "typeLine": "Creature — Shade",
+      "manaCost": "{1}{B}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Shock",
+      "typeLine": "Instant",
+      "manaCost": "{R}",
+      "oracleText": "Scenario Shock deals 2 damage to any target."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "compost-black-card",
+      "title": "Compost: an opponent's black card goes to the graveyard",
+      "clauses": [1],
+      "instructions": ["Kill P2's black Scenario Shade with Scenario Shock."],
+      "expectedOutcome": "P1 draws Island.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Shock"],
+          "battlefield": ["Compost", "Mountain"],
+          "libraryTop": ["Island"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Shade"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Shock/",
+          "targets": ["Scenario Shade"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Accept)/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

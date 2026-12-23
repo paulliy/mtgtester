@@ -723,6 +723,8 @@ export function* dealDamageToCreature(
     if (!opts.combat) noteExcessDamageDealt(ctx, amount - neededToKill);
   }
   target.dealtDamageTurn = ctx.state.turnNumber;
+  if (source.id !== undefined && target.damagedByThisTurn?.includes(source.id) !== true)
+    (target.damagedByThisTurn ??= []).push(source.id);
   if (opts.sourceHasInfect === true) yield* addCounters(ctx, source, target, '-1/-1', amount);
   else target.damageMarked += amount;
   if (opts.sourceHasDeathtouch) target.damagedByDeathtouch = true;
@@ -731,7 +733,10 @@ export function* dealDamageToCreature(
   // -1/-1 counters instead of damage.
   if (opts.dealtTotals !== undefined)
     opts.dealtTotals.set(target, (opts.dealtTotals.get(target) ?? 0) + amount);
-  else queueTriggersForEvent(ctx, 'dealtDamage', [{ permanent: target, amount }]);
+  else
+    queueTriggersForEvent(ctx, 'dealtDamage', [
+      { permanent: target, amount, ...(opts.combat ? {} : { noncombat: true as const }) },
+    ]);
   if (!opts.combat) noteNoncombatDamageDealt(ctx, source, amount);
   emit(ctx, 'damage', {
     source: source.name,
@@ -4561,11 +4566,14 @@ function* executeAbilityEffects(
         yield* destroyPermanent(ctx, source, perm, effect.cantRegenerate === true);
         break;
       }
-      case 'regenerate': {
-        const t = ref(effect.target);
-        if (t === null) break;
-        const perm = findPermanent(ctx, t);
-        if (perm !== undefined) {
+      case 'regenerate':
+      case 'regenerateEach': {
+        const t = effect.op === 'regenerate' ? ref(effect.target) : null;
+        const perms =
+          effect.op === 'regenerateEach'
+            ? affectedBy(ctx, source, effect.selector)
+            : [t === null ? undefined : findPermanent(ctx, t)].filter((p) => p !== undefined);
+        for (const perm of perms) {
           perm.regenerationShields++;
           emit(
             ctx,
@@ -4646,6 +4654,17 @@ function* executeAbilityEffects(
         if (targetId === null) break;
         const player = ctx.state.players.find((candidate) => candidate.id === targetId);
         if (player === undefined) break;
+        removedThisWay = {
+          how: 'exiled',
+          objects: player.graveyard.map((card) => ({
+            controllerId: player.id,
+            creature: offBattlefieldTypes(
+              ctx,
+              getDefByOracleId(ctx, card.oracleId, card.name).types,
+              card.ownerId,
+            ).includes('Creature'),
+          })),
+        };
         yield* moveObjects(ctx, [...player.graveyard], { zone: 'exile' });
         break;
       }
@@ -5791,6 +5810,9 @@ function* executeAbilityEffects(
         }
         if (nonland > 0 && conniver !== undefined && findPermanent(ctx, conniver.id) !== undefined)
           yield* addCounters(ctx, source, conniver, '+1/+1', nonland);
+        // Connived once the whole process is complete, whatever parts of it were impossible
+        // (CR 701.50f), and as it last existed if it has left (CR 701.50b).
+        if (conniver !== undefined) queueTriggersForObject(ctx, 'connives', conniver);
         break;
       }
       case 'putAnyFromHandOnBottomThenDraw':
@@ -13586,6 +13608,11 @@ function* executeAbilityEffects(
           ),
           type: 'returnToHand',
           verb: 'Return',
+          ...(effect.optional === true
+            ? {
+                decline: { type: 'decline', description: "Don't return a card", verb: 'Decline' },
+              }
+            : {}),
         });
         if (chosen !== null) yield* moveObject(ctx, chosen, { zone: 'hand' });
         break;

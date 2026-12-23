@@ -31723,7 +31723,6 @@
     "ruleStatics": [],
     "scryfallId": "69b3f7b9-9499-4883-b5c5-c5474e470b21",
     "spellAbility": {
-      "description": "Target creature you control gets +X/+X until end of turn, then fights up to one target creature you don't control",
       "effects": [
         {
           "op": "pumpUntilEot",
@@ -31736,9 +31735,9 @@
           }
         },
         {
-          "a": 0,
-          "bSlot": 1,
-          "op": "fightUpToOneChosen"
+          "first": 0,
+          "op": "fightUpToOne",
+          "secondSlot": 1
         }
       ],
       "kind": "spell",

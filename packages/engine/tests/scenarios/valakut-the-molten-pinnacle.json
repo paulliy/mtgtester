@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "card": "Valakut, the Molten Pinnacle",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "valakut-the-molten-pinnacle-sixth-mountain",
+      "title": "Valakut, the Molten Pinnacle: a sixth Mountain",
+      "clauses": [2],
+      "instructions": ["Play a Mountain while you control five others. Target P2."],
+      "expectedOutcome": "Valakut deals 3 damage to P2.",
+      "seats": {
+        "P1": {
+          "hand": ["Mountain"],
+          "battlefield": [
+            "Valakut, the Molten Pinnacle",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Play Mountain/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Targets for Valakut/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Accept)/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        }
+      ]
+    }
+  ]
+}

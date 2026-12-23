@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "card": "Smaug the Impenetrable",
+  "supportCards": [
+    {
+      "name": "Scenario Shock",
+      "typeLine": "Instant",
+      "manaCost": "{R}",
+      "oracleText": "Scenario Shock deals 2 damage to any target."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "smaug-the-impenetrable-treasures",
+      "title": "Smaug the Impenetrable: noncombat damage makes Treasures",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Shock on Smaug the Impenetrable."],
+      "expectedOutcome": "P1 creates two Treasure tokens.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Shock"],
+          "battlefield": ["Smaug the Impenetrable", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Shock/",
+          "targets": ["Smaug the Impenetrable"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Smaug the Impenetrable", "Treasure", "Treasure"]
+          }
+        }
+      ]
+    }
+  ]
+}

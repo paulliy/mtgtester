@@ -771,6 +771,7 @@ export function candidateOf(
     ...(attachedToControllerId === undefined ? {} : { attachedToControllerId }),
     isEquipped,
     inCombat: perm.attacking !== null || perm.blocking !== null,
+    blocked: perm.attacking !== null && perm.blockedByOrdered.length > 0,
     combatRole: perm.attacking !== null ? 'attacking' : perm.blocking !== null ? 'blocking' : null,
     // The player attacked itself: null when it attacks a planeswalker, so "attacking you / an
     // opponent / that player" selectors don't match an attack on their planeswalker.

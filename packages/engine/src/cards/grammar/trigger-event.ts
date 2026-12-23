@@ -5,10 +5,10 @@
  * returns null, and null leaves the card unmodeled.
  */
 
-import type { OracleCard } from '@mtg/shared';
+import type { Color, OracleCard } from '@mtg/shared';
 import { SELF_SUBJECT } from '../ability';
 import type { ObjectTriggerWhen, TriggerHead, TriggerSubject } from '../ability';
-import { CARD_TYPE_SINGULARS, parseAmount } from './words';
+import { CARD_TYPE_SINGULARS, COLOR_WORDS, parseAmount } from './words';
 import {
   ANY_SPELL,
   parseCardFilterPhrase,
@@ -30,6 +30,7 @@ import {
   hasCounter,
   anyOf,
   not,
+  ofColor,
   ofType,
 } from '../selector';
 import { noteSlotFailure } from './diagnostics';
@@ -87,7 +88,7 @@ export const GRAVEYARD_CROSSING_TRIGGER_HEAD_RE =
   /^whenever another creature dies, or a creature card is put into a graveyard from anywhere other than the battlefield, or a creature card leaves your graveyard, (.*)$/;
 
 export const ORDINAL_CAST_TRIGGER_HEAD_RE =
-  /^whenever (you|an opponent) casts? (?:your|their) (first|second|third|fourth|fifth|sixth) (.+?) each turn, (.*)$/;
+  /^whenever (you|an opponent|a player) casts? (?:your|their) (first|second|third|fourth|fifth|sixth) (.+?) each turn, (.*)$/;
 
 // The spell phrase may itself hold a comma list: "an instant, sorcery, or Wizard spell".
 export const CAST_TRIGGER_HEAD_RE =
@@ -596,7 +597,8 @@ function parseTriggerHeadUntraced(firstLine: string, card: OracleCard): ParsedTr
     heads = [
       {
         when: 'castsSpell',
-        caster: ordinalCast[1] === 'you' ? 'you' : 'opponent',
+        caster:
+          ordinalCast[1] === 'you' ? 'you' : ordinalCast[1] === 'a player' ? 'each' : 'opponent',
         ...(filter === ANY_SPELL ? {} : { filter }),
         ordinal,
       },
@@ -926,7 +928,10 @@ function parseMoreTriggerHeads(firstLine: string, card: OracleCard): ParsedTrigg
     const filter =
       intoGraveyard[1] === undefined
         ? undefined
-        : parseCardFilterPhrase(`${intoGraveyard[1]} card`, card);
+        : COLOR_WORDS[intoGraveyard[1]] !== undefined
+          ? // "Whenever a black card is put into an opponent's graveyard" (Compost).
+            ofColor(COLOR_WORDS[intoGraveyard[1]] as Color)
+          : parseCardFilterPhrase(`${intoGraveyard[1]} card`, card);
     if (filter === null) return null;
     const whose =
       intoGraveyard[2] === 'your' ? YOURS : intoGraveyard[2] === 'a' ? undefined : OPPONENTS;

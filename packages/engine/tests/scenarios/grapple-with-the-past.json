@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "card": "Grapple with the Past",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "grapple-with-the-past-returns",
+      "title": "Grapple with the Past: mill, then return a card",
+      "clauses": [1],
+      "instructions": [
+        "Cast Grapple with the Past and return Scenario Bear, which was already in the graveyard."
+      ],
+      "expectedOutcome": "P1 mills three cards and returns Scenario Bear.",
+      "seats": {
+        "P1": {
+          "hand": ["Grapple with the Past"],
+          "battlefield": ["Forest", "Forest"],
+          "graveyard": ["Scenario Bear"],
+          "libraryTop": ["Island", "Swamp", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Grapple with the Past/"
+        },
+        {
+          "player": "P1",
+          "choose": "Return Scenario Bear"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Island", "Swamp", "Plains"]
+          }
+        }
+      ]
+    }
+  ]
+}

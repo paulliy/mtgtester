@@ -934,7 +934,12 @@ export type Effect =
    * puts it into their hand. Not a target (CR 115.10), so it may be a card an earlier effect of the
    * same ability just put there; mandatory whenever one exists.
    */
-  | { op: 'returnCardFromGraveyardToHand'; filter: Selector }
+  | {
+      op: 'returnCardFromGraveyardToHand';
+      filter: Selector;
+      /** "You may return …" (Grapple with the Past): asked as it resolves. */
+      optional?: true;
+    }
   | {
       op: 'pumpUntilEot';
       target: EffectRef;
@@ -1111,6 +1116,8 @@ export type Effect =
     }
   /** Create one "next destruction this turn" replacement shield (CR 701.19a). */
   | { op: 'regenerate'; target: EffectRef }
+  /** "Regenerate each creature you control" (Wrap in Vigor): fixed as it resolves (CR 611.2c). */
+  | { op: 'regenerateEach'; selector: Selector }
   | { op: 'destroyAndCreateTokenForController'; target: EffectRef; spec: TokenSpec; count: Value }
   | { op: 'exileAndGainLifeTargetController'; target: EffectRef }
   | { op: 'damageEachCreatureController'; amount: Value }
@@ -3484,6 +3491,12 @@ export type ObjectTriggerWhen =
   | 'attacks'
   | 'blocks'
   | 'becomesBlocked'
+  /** "Becomes blocked by a creature": once for each creature that blocks it (CR 509.3d). */
+  | 'blockedByCreature'
+  /** "Connives" (CR 701.50f): once the whole process is complete; conniving 0 is no event. */
+  | 'connives'
+  /** "Deals combat damage to a creature": once for each creature it damages in a damage step. */
+  | 'dealsCombatDamageToCreature'
   | 'dealsCombatDamageToPlayer'
   /**
    * "Whenever this creature deals combat damage to a player or planeswalker" (Grateful
@@ -3676,6 +3689,12 @@ export type TriggerHead =
        * event player.
        */
       forMana?: true;
+      /** `dealtDamage`: noncombat damage only (Smaug the Impenetrable). */
+      noncombat?: true;
+      /** `dies`: it was dealt damage this turn by the watching permanent (Predator Ooze). */
+      damagedBySourceThisTurn?: true;
+      /** `putIntoGraveyardFromAnywhere`: only cards that came from this zone (Dreadhound). */
+      cardFrom?: 'library';
       /** "This ability triggers only once each turn." */
       oncePerTurn?: true;
     }

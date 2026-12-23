@@ -95,6 +95,8 @@ export interface SelectorCandidate {
   inCombat?: boolean;
   /** Combat status is independent of layers, so continuous statics may read it. */
   combatRole?: 'attacking' | 'blocking' | null;
+  /** An attacker that was blocked this combat, even if the blocker has left (CR 509.1h). */
+  blocked?: boolean;
   /** The player this permanent is attacking, when it attacks a player (not a planeswalker). */
   attackingDefenderId?: string | null;
   attackingDefendingPlayerId?: string;
@@ -280,7 +282,7 @@ export type Selector =
   /** "a creature spell that has an Adventure" (Edgewall Innkeeper, CR 715.2): the spell's card. */
   | { kind: 'hasAdventure' }
   | { kind: 'inCombat' }
-  | { kind: 'combatRole'; role: 'attacking' | 'blocking' }
+  | { kind: 'combatRole'; role: 'attacking' | 'blocking' | 'blocked' }
   /** A resolving attack trigger's "that player": compare against the event's defender. */
   | { kind: 'attackingEventPlayer' }
   /**
@@ -669,7 +671,9 @@ export function selectMatches(
     case 'inCombat':
       return candidate.inCombat === true;
     case 'combatRole':
-      return candidate.combatRole === selector.role;
+      return selector.role === 'blocked'
+        ? candidate.blocked === true
+        : candidate.combatRole === selector.role;
     case 'attackingOpponent':
       return (
         candidate.attackingDefenderId != null &&

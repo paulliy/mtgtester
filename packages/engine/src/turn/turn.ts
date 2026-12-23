@@ -121,7 +121,9 @@ function* untapStep(ctx: GameContext, skipped: boolean): GameGen<void> {
   }
   ctx.state.excessDamageControllerIds = [];
   ctx.state.damageDealtToPlayersThisTurn = {};
+  ctx.state.lifeLostLastTurn = ctx.state.lifeLostThisTurn;
   ctx.state.lifeLostThisTurn = {};
+  delete ctx.state.combatPhasesThisTurn;
   ctx.state.lifeGainedThisTurn = {};
   ctx.state.combatDamagePlayersBySource = {};
   ctx.state.creaturesDiedThisTurn = 0;
@@ -144,6 +146,7 @@ function* untapStep(ctx: GameContext, skipped: boolean): GameGen<void> {
     if (perm.triggeredOnceThisTurn !== undefined) delete perm.triggeredOnceThisTurn;
     if (perm.attackedThisTurn === true) perm.attackedThisTurn = false;
     if (perm.timesAttackedThisTurn !== undefined) delete perm.timesAttackedThisTurn;
+    if (perm.damagedByThisTurn !== undefined) delete perm.damagedByThisTurn;
     if (perm.targetedByControllerThisTurn !== undefined) delete perm.targetedByControllerThisTurn;
     perm.mustBlockThisTurn = false;
     // CR 701.15a: a goad requirement lasts until the next turn of the player who caused it.
@@ -663,6 +666,7 @@ function* runOneCombat(ctx: GameContext, id: string, extra?: ExtraCombat): GameG
   }
   setPhase(ctx, 'combat', null);
   ctx.state.currentCombatId = id;
+  ctx.state.combatPhasesThisTurn = (ctx.state.combatPhasesThisTurn ?? 0) + 1;
   queueStepTriggers(ctx, 'beginningOfCombat');
   if (extra?.untapAllAtBeginning === true) {
     // "At the beginning of that combat, untap all creatures you control" is a triggered ability.
