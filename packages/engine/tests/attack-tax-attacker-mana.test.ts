@@ -185,4 +185,33 @@ describe('attack tax and mana abilities of the attackers themselves (CR 508.1f)'
     expect(mana.tapped).toBe(true);
     expect(forests[0]?.tapped).toBe(true);
   });
+
+  it('pays two defenders’ taxes as one total, so a Phyrexian pip leaves the lands for the rest', () => {
+    // P2 asks {G/P} and P3 asks {2} (CR 508.1h). Two Forests pay the {2} and 2 life the pip; paid
+    // defender by defender, P2's pip took a Forest and P3's {2} was unpayable (fuzz seed 5125).
+    const { ctx, forests } = board(2);
+    ctx.state.battlefield = ctx.state.battlefield.filter((p) => p.controllerId !== 'P2');
+    for (const [player, id, ruleStatic] of [
+      ['P2', 'test-phyrexian-tax', { kind: 'attackTax', amount: 0, phyrexianColor: 'G' }],
+      ['P3', 'test-generic-tax', { kind: 'attackTax', amount: 2 }],
+    ] as const) {
+      registerCustomDef(ctx, { ...attackTaxDef(id, 0), ruleStatics: [ruleStatic] });
+      spawn(
+        ctx,
+        player,
+        oracle({
+          name: 'Test Ghostly Prison',
+          oracleId: id,
+          typeLine: 'Enchantment',
+          manaCost: null,
+        }),
+      );
+    }
+    const player = ctx.state.players.find((p) => p.id === 'P1')!;
+    const life = player.life;
+    expect(attack(ctx, { 'Test Mana Elf': 'P2', 'Test Bear': 'P3' })).toHaveLength(1);
+    expect(attacked(ctx).sort()).toEqual(['Test Bear', 'Test Mana Elf']);
+    expect(forests.every((f) => f.tapped)).toBe(true);
+    expect(player.life).toBe(life - 2);
+  });
 });

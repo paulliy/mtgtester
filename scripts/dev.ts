@@ -51,8 +51,12 @@ async function pipeTagged(
   if (buffer.length > 0) (isError ? console.error : console.log)(`[${name}] ${buffer}`);
 }
 
-async function waitForServer(port: number, timeoutMs = 30_000): Promise<void> {
-  const startedAt = Date.now();
+/**
+ * Wait until the server answers. Startup reads every card, which a slow computer can take a minute
+ * over, so there is no deadline: a server that fails exits, and the caller watches for that.
+ */
+async function waitForServer(port: number): Promise<void> {
+  let noticeAt = Date.now() + 15_000;
   const healthUrl = `http://localhost:${port}/health`;
 
   for (;;) {
@@ -63,8 +67,9 @@ async function waitForServer(port: number, timeoutMs = 30_000): Promise<void> {
       // The server is still loading oracle data or has not bound the port yet.
     }
 
-    if (Date.now() - startedAt > timeoutMs) {
-      throw new Error(`Timed out waiting for server health at ${healthUrl}`);
+    if (Date.now() > noticeAt) {
+      console.log('[dev] The server is still loading the cards …');
+      noticeAt = Date.now() + 15_000;
     }
 
     await Bun.sleep(250);

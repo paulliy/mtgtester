@@ -20,6 +20,22 @@ test('a watch game plays to the end in the browser and rewinds', async ({ page }
   await page.getByRole('button', { name: 'Close results' }).click();
   await expect(result).toBeHidden();
 
+  // On a phone, a player with nothing left, or with only lands, still shows whole labels.
+  const desktop = page.viewportSize()!;
+  await page.setViewportSize({ width: 390, height: 844 });
+  const cutLabels = () =>
+    page
+      .locator('.battlefield-col > .row-header')
+      .evaluateAll((labels) =>
+        labels
+          .filter((label) => label.scrollWidth > label.clientWidth)
+          .map((label) => label.textContent),
+      );
+  await expect(page.locator('.battlefield-col > .row-header').first()).toBeAttached();
+  await expect.poll(cutLabels).toEqual([]);
+  await page.screenshot({ path: test.info().outputPath('phone-end.png') });
+  await page.setViewportSize(desktop);
+
   const last = await boardTurn(page);
   expect(last).toBeGreaterThan(2);
   await page.getByRole('button', { name: 'Playback' }).click();
