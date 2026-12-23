@@ -12,6 +12,7 @@ import TweenNumber from '../components/stats/TweenNumber.vue';
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { RouterLink, useRoute, useRouter } from 'vue-router';
 import type { BatchListItem, BatchResults } from '@mtg/shared';
+import { fetchJson, replyMessage } from '../lib/api';
 import { PROVIDER_LABELS } from '../lib/providerLabels';
 import {
   FAIR_SHARE_PERCENT,
@@ -85,19 +86,11 @@ const statsLink = computed(() =>
 
 // --- Loading ---------------------------------------------------------------------------------
 
-async function readMessage(response: Response, fallback: string): Promise<string> {
-  try {
-    return ((await response.json()) as { message?: string }).message ?? fallback;
-  } catch {
-    return fallback;
-  }
-}
-
 async function loadRuns(): Promise<void> {
   try {
-    const response = await fetch('/api/batches?limit=50');
-    if (!response.ok) throw new Error(await readMessage(response, 'Could not load batch runs.'));
-    runs.value = ((await response.json()) as { batches: BatchListItem[] }).batches;
+    const reply = await fetchJson('/api/batches?limit=50');
+    if (!reply.ok) throw new Error(replyMessage(reply, 'Could not load batch runs.'));
+    runs.value = (reply.body as { batches: BatchListItem[] }).batches;
     listError.value = null;
   } catch (reason) {
     listError.value = reason instanceof Error ? reason.message : String(reason);
@@ -107,9 +100,9 @@ async function loadRuns(): Promise<void> {
 
 async function loadResults(id: string): Promise<void> {
   try {
-    const response = await fetch(`/api/batches/${encodeURIComponent(id)}/results`);
-    if (!response.ok) throw new Error(await readMessage(response, 'Could not load this run.'));
-    const body = (await response.json()) as BatchResults;
+    const reply = await fetchJson(`/api/batches/${encodeURIComponent(id)}/results`);
+    if (!reply.ok) throw new Error(replyMessage(reply, 'Could not load this run.'));
+    const body = reply.body as BatchResults;
     // A slower answer for a run the player has since left must not replace the one on screen.
     if (id !== selectedId.value) return;
     results.value = body;
@@ -176,10 +169,10 @@ async function cancelRun(): Promise<void> {
   if (id === null) return;
   cancelError.value = null;
   try {
-    const response = await fetch(`/api/batches/${encodeURIComponent(id)}/cancel`, {
+    const reply = await fetchJson(`/api/batches/${encodeURIComponent(id)}/cancel`, {
       method: 'POST',
     });
-    if (!response.ok) throw new Error(await readMessage(response, 'Could not cancel the run.'));
+    if (!reply.ok) throw new Error(replyMessage(reply, 'Could not cancel the run.'));
   } catch (reason) {
     cancelError.value = reason instanceof Error ? reason.message : String(reason);
   }

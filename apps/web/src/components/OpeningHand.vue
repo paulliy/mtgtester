@@ -273,18 +273,23 @@ function fanStyle(index: number): Record<string, string> {
   opacity: 1;
 }
 .choices {
+  width: 100%;
   display: flex;
-  gap: 3rem;
+  justify-content: center;
+  gap: clamp(1rem, 6vw, 3rem);
   align-items: flex-start;
 }
 .choice {
-  width: 15rem;
+  /* Two side by side, narrowing together on a phone. */
+  flex: 0 1 15rem;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0.7rem;
 }
 .big {
+  box-sizing: border-box;
   width: 100%;
   min-height: 52px;
   padding: 0 1rem;
@@ -325,5 +330,15 @@ function fanStyle(index: number): Record<string, string> {
 }
 .waiting-note {
   max-width: 24rem;
+}
+/* A phone on its side: tighter spacing keeps the title and both buttons on screen. */
+@media (max-height: 480px) {
+  .opening-hand {
+    gap: 1rem;
+    padding-block: 0.75rem;
+  }
+  .title {
+    font-size: 1.6rem;
+  }
 }
 </style>

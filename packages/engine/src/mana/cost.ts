@@ -383,14 +383,39 @@ type LifeCheck = (sourcePayments: readonly number[]) => boolean;
  *
  * Each payment needs a life total at least its own size (CR 119.4), measured after the losses the
  * earlier ones caused. So every payment but the last counts at its multiplied loss, and the last
- * at what is paid. The sources' order isn't known here, so the smallest is taken to be last.
+ * at what is paid. With `largestLast` the plan is put in that order (`largestLifeLast`); otherwise
+ * activation costs may fix the order, so the smallest is taken to be last.
  */
-function lifeCovers(budget: LifeBudget, sources: readonly number[], phyrexian: number): boolean {
+function lifeCovers(
+  budget: LifeBudget,
+  sources: readonly number[],
+  phyrexian: number,
+  largestLast = false,
+): boolean {
   const paid = sources.filter((amount) => amount > 0);
   const total = paid.reduce((sum, amount) => sum + amount, phyrexian);
   if (total === 0) return true;
-  const last = budget.moreToPay ? 0 : phyrexian > 0 ? phyrexian : Math.min(...paid);
+  const lastSource = largestLast ? Math.max(...paid) : Math.min(...paid);
+  const last = budget.moreToPay ? 0 : phyrexian > 0 ? phyrexian : lastSource;
   return budget.factor * (total - last) + last <= budget.life;
+}
+
+/** The life one activation of `source` pays. */
+function lifePaidBy(source: ManaSource): number {
+  return (source.resources ?? [])
+    .filter((resource) => resource.key === 'life')
+    .reduce((sum, resource) => sum + resource.amount, 0);
+}
+
+/**
+ * The plan with its activations ordered so the largest life payment comes last, the order that
+ * needs the least life when each payment loses a multiple of what is paid. Only for a plan whose
+ * sources cost no mana, which can be activated in any order.
+ */
+function largestLifeLast(plan: PaymentPlan | null, budget: LifeBudget): PaymentPlan | null {
+  if (plan === null || budget.factor <= 1) return plan;
+  const tapSources = [...plan.tapSources].sort((a, b) => lifePaidBy(a) - lifePaidBy(b));
+  return { ...plan, tapSources, tapCardIds: tapSources.map((source) => source.cardId) };
 }
 
 /** Is this mana spendable on the payment in progress? Unrestricted mana always is. */
@@ -548,7 +573,11 @@ function planPaymentWith(
   // the first pass is byte-identical to the payment this function has always planned, so every
   // existing card's tap choices are unchanged and a filter land is only reached for.
   const freeSources = usableSources.filter((s) => s.manaCost === undefined && s.fromHand !== true);
-  const firstPass = solveFrom(paymentCost, usableEntries, freeSources, covers, cost);
+  const coversInOrder: LifeCheck = (paid) => lifeCovers(budget, paid, phyrexianLife, true);
+  const firstPass = largestLifeLast(
+    solveFrom(paymentCost, usableEntries, freeSources, coversInOrder, cost),
+    budget,
+  );
   if (firstPass !== null || freeSources.length === usableSources.length) return firstPass;
   const boardSources = usableSources.filter((s) => s.fromHand !== true);
   if (boardSources.length !== freeSources.length) {

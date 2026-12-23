@@ -82,12 +82,12 @@ function clone(ctx: GameContext): GameContext {
  * ability too. Counting the dynamic source as "any type" instead let an Orchard that makes only
  * {G} pass for a white source, and the search tried every subset of the other lands to disprove
  * it. An amount, or production replaced "instead if" a condition holds, counts the same way when
- * `fixedAmount` or `fixedCondition` says no activation can change it. Null for production no
+ * `amountCannotRise` or `fixedCondition` says no activation can raise it. Null for production no
  * ceiling covers: any other state-dependent amount or condition, or a rider's addition.
  */
 function ceilingUnits(
   source: ManaSource,
-  fixedAmount: (amount: NonNullable<ManaAbilitySpec['amount']>) => boolean,
+  amountCannotRise: (amount: NonNullable<ManaAbilitySpec['amount']>) => boolean,
   fixedCondition: (condition: Condition) => boolean,
   cannotStart: (condition: Condition) => boolean,
 ): ManaUnit[] | null {
@@ -116,7 +116,7 @@ function ceilingUnits(
       ...new Set(alternatives.flatMap((units) => units[position] ?? [])),
     ]);
   }
-  if (spec.amount !== undefined && !fixedAmount(spec.amount)) return null;
+  if (spec.amount !== undefined && !amountCannotRise(spec.amount)) return null;
   if (
     spec.amount === undefined &&
     spec.conditionalUnits === undefined &&
@@ -595,6 +595,17 @@ export function searchPayment(
     gateCannotOpenDuringPayment(condition) &&
     condition.kind === 'countPermanents' &&
     selectorOnlyFallsAsPermanentsLeave(condition.selector);
+  // A counted amount falls the same way: "X is the number of other creatures you control" beside a
+  // Treasure is not fixed (the Treasure may be a creature), but no departure raises it, so what it
+  // makes now is still its ceiling. Without this one Treasure next to Brigid dropped the bound, and
+  // {12}{W} from twelve mana searched until the state budget halted the game (fuzz-1024). Only the
+  // bounds may use it; the static solve needs the exact amount (`fixedAmount`).
+  const amountCannotRise = (amount: NonNullable<ManaAbilitySpec['amount']>): boolean =>
+    fixedAmount(amount) ||
+    (departuresLowerCounts &&
+      amount.kind === 'countPermanents' &&
+      stableSelector(amount.selector) &&
+      selectorOnlyFallsAsPermanentsLeave(amount.selector));
   // Under fixed capacity the only cost that touches energy pays it and the only riders gain life or
   // deal damage to the controller, so energy never rises and life rises only through a life-gain
   // rider or a damage rider from a lifelink source (with infect it gives poison, not life loss). A
@@ -639,7 +650,7 @@ export function searchPayment(
     (selfSacrificeBounded && cost.kind === 'sacrificeSelf');
   /**
    * Whether every mana ability of the payer's permanents has fixed capacity. `strict` also
-   * requires each conditional amount to be fixed (`fixedCondition`), which the static solve needs
+   * requires each counted or conditional amount to be fixed (`fixedCondition`), which the static solve needs
    * because it reads production once, at the root. The capacity bound does not: under the premise
    * it counts a conditional source at every alternative it can make (`ceilingUnits`).
    */
@@ -651,7 +662,8 @@ export function searchPayment(
   ): boolean =>
     ownAbilities.every(
       (ability) =>
-        (ability.amount === undefined || fixedAmount(ability.amount)) &&
+        (ability.amount === undefined ||
+          (strict ? fixedAmount(ability.amount) : amountCannotRise(ability.amount))) &&
         (ability.conditionalUnits === undefined ||
           (!strict && premise && ability.amount === undefined && ability.dynamic === undefined) ||
           fixedCondition(ability.conditionalUnits.condition)) &&
@@ -926,7 +938,7 @@ export function searchPayment(
       (boundedCapacity || (premise && boundedCapacityWithTaps)) && (premise || !current);
     const ceilings = bounded
       ? availableSources.map((source) =>
-          ceilingUnits(source, fixedAmount, fixedCondition, conditionCannotStart),
+          ceilingUnits(source, amountCannotRise, fixedCondition, conditionCannotStart),
         )
       : [];
     if (bounded && ceilings.every((units) => units !== null)) {
@@ -1187,7 +1199,7 @@ export function searchPayment(
     const listed = sourcesFor(ctx, payer);
     if (listed.some((source) => !source.costs.some((c) => c.kind === 'tap'))) return false;
     const ceilings = listed.map((source) =>
-      ceilingUnits(source, fixedAmount, fixedCondition, conditionCannotStart),
+      ceilingUnits(source, amountCannotRise, fixedCondition, conditionCannotStart),
     );
     if (ceilings.some((units) => units === null)) return false;
     const mostPerCard = new Map<string, number>();

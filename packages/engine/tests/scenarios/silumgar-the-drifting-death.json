@@ -188,7 +188,7 @@
         {
           "player": "P1",
           "prompt": "/triggered simultaneously/",
-          "choose": "/event player: P2/"
+          "choose": "/\\(for P2\\)/"
         }
       ],
       "expect": [

@@ -39,6 +39,10 @@ test("dragging Wasteland onto an opponent's land name targets that land", async 
   await expect(wasteland).toHaveClass(/actionable/, { timeout: 15_000 });
   await expect(dual).toBeVisible();
 
+  // While the board is still arriving Chromium may not start a drag, so let its entrance finish.
+  await page.evaluate(() =>
+    Promise.allSettled(document.getAnimations().map((animation) => animation.finished)),
+  );
   await wasteland.dragTo(dual);
   await expect(dual).toHaveClass(/chosen-target/);
   await page.getByRole('button', { name: 'Confirm', exact: true }).click();

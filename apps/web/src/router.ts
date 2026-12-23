@@ -1,6 +1,6 @@
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router';
 import { LOCAL_GAMES } from './lib/localMode';
-import { IMPORT_REPORT_PATH } from './lib/navigation';
+import { documentTitle, IMPORT_REPORT_PATH } from './lib/navigation';
 import { tableRoutes } from './table/routes';
 
 /**
@@ -67,9 +67,19 @@ const routes: RouteRecordRaw[] = [
         },
       ]
     : []),
+  // Any other address says so, instead of an empty page under the header.
+  {
+    path: '/:unknown(.*)*',
+    name: 'not-found',
+    component: () => import('./views/NotFoundView.vue'),
+  },
 ];
 
 export const router = createRouter({
   history: createWebHistory(),
   routes,
+});
+
+router.afterEach((to) => {
+  document.title = documentTitle(typeof to.name === 'string' ? to.name : undefined);
 });

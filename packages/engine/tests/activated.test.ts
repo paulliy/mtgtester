@@ -24,6 +24,7 @@ import { effectivePT, isCreaturePermanent, manaSourcesFor } from '../src/state/q
 import { parseManaCost, planPayment } from '../src/mana/cost';
 import type { EnginePlayerState, GameContext } from '../src/state/types';
 import { runPrioritySequence } from '../src/turn/priority';
+import { engineWork, engineWorkSince } from '../src/work-counters';
 import { conjure, copies, forest, gameConfig, mountain, oracle, pump, spawn } from './fixtures';
 
 function pod(seed = 'activated'): GameContext {
@@ -545,6 +546,57 @@ describe('crewing a vehicle', () => {
 
     // Paid for and resolved — the ability is no longer on offer for free, closing the loop.
     expect(optionsFor(ctx).some((d) => d.includes('Crew 1'))).toBe(false);
+  });
+});
+
+describe('crewing on a wide board', () => {
+  it('digests the board a few times, not once per pair of creatures', () => {
+    const ctx = pod('crew-wide');
+    spawn(
+      ctx,
+      'P1',
+      oracle({
+        name: 'Wide Chariot',
+        typeLine: 'Artifact — Vehicle',
+        manaCost: '{4}',
+        power: '5',
+        toughness: '5',
+        oracleText: 'Crew 2',
+      }),
+    );
+    const crewman = oracle({
+      name: 'Wide Crewman',
+      typeLine: 'Creature — Human',
+      manaCost: '{1}',
+      power: '1',
+      toughness: '1',
+    });
+    for (let i = 0; i < 30; i++) spawn(ctx, 'P1', crewman);
+
+    let crewed = false;
+    const before = engineWork();
+    const { decisions } = pump(
+      runPrioritySequence(ctx),
+      (d) => {
+        // Crew once with the first two creatures offered, stop at enough power, then pass.
+        const crew = d.options.findIndex((o) => o.description.includes('Crew 2'));
+        if (!crewed && crew >= 0) {
+          crewed = true;
+          return { index: crew, targets: new Map() };
+        }
+        if (d.prompt.includes('to tap to crew')) return { index: 0, targets: new Map() };
+        if (d.prompt.endsWith('or stop.'))
+          return { index: d.options.length - 1, targets: new Map() };
+        const pass = d.options.findIndex((o) => o.type === 'pass');
+        return pass < 0 ? undefined : { index: pass, targets: new Map() };
+      },
+      { strict: true },
+    );
+    const prompts = decisions.filter((d) => d.prompt.includes('to tap to crew'));
+    expect(prompts).toHaveLength(2);
+    expect(prompts[0]!.options).toHaveLength(30);
+    // Asking each creature about each other one took a digest per question: thousands here.
+    expect(engineWorkSince(before).layerDigests).toBeLessThan(500);
   });
 });
 
