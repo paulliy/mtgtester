@@ -1,8 +1,9 @@
 import type { ManaAbilitySpec } from '../cards/ability';
 import type { Condition } from '../cards/condition';
+import type { CardDefinition } from '../cards/definition';
 import type { Selector } from '../cards/selector';
 import { selectedPermanentDefinition } from '../cards/spell-faces';
-import type { GameContext } from '../state/types';
+import type { EnginePermanent, GameContext } from '../state/types';
 import type { ParsedManaCost } from './cost';
 
 /**
@@ -107,13 +108,16 @@ export function countFixedWhileNothingLeaves(condition: Condition): boolean {
  *
  * "You control a Dragon" (`countPermanents`, `>=`) qualifies: such a payment neither adds a
  * permanent nor changes which permanents match a stable selector, so the count cannot rise. A
- * `<=` count, a count over a tapped-status selector, or any other condition kind does not.
+ * `<=` count, a count over a tapped-status selector, or any other condition kind does not. "You
+ * control three or more lands with the same name" (Sceptre of Eternal Glory) is such a count too: it
+ * reads only which lands you control and their names.
  */
 export function gateCannotOpenDuringPayment(condition: Condition): boolean {
   return (
-    condition.kind === 'countPermanents' &&
-    condition.cmp === '>=' &&
-    stableSelector(condition.selector)
+    condition.kind === 'controlsLandsWithSameName' ||
+    (condition.kind === 'countPermanents' &&
+      condition.cmp === '>=' &&
+      stableSelector(condition.selector))
   );
 }
 
@@ -349,12 +353,63 @@ export function paymentLeavesLifeAlone(
  * breaks that ("while this is untapped, lands you control lose all abilities": tapping it gives the
  * lands their mana abilities back), and then the search copies the game with no bound at all.
  */
-export function definitionsInPlay(ctx: GameContext) {
+export function definitionsInPlay(ctx: GameContext): CardDefinition[] {
+  return ctx.state.battlefield.flatMap((permanent) => definitionsOf(ctx, permanent));
+}
+
+function definitionsOf(ctx: GameContext, permanent: EnginePermanent): CardDefinition[] {
+  if (permanent.faceDown) return [];
+  const printed = ctx.defs.get(permanent.oracleId);
+  if (printed === undefined) return [];
+  return [printed, selectedPermanentDefinition(printed, permanent.face, permanent.unlockedDoors)];
+}
+
+/** "As long as your devotion to red and green is less than seven, this isn't a creature." */
+function sleepsOnDevotion(effect: CardDefinition['staticEffects'][number]): boolean {
+  const { affects, condition, op } = effect;
+  return (
+    affects.kind === 'self' &&
+    op.layer === 4 &&
+    Object.keys(op).every((key) => key === 'layer' || key === 'removeCreatureType') &&
+    condition?.kind === 'compareValues' &&
+    condition.left.kind === 'devotionTo' &&
+    condition.cmp === '<=' &&
+    condition.right.kind === 'const'
+  );
+}
+
+const awakeStatics = new WeakMap<CardDefinition, CardDefinition>();
+
+/**
+ * `definitionsInPlay`, without the one static no departure can move: a Theros God that isn't a
+ * creature now (Xenagos, God of Revels). A permanent leaving only lowers its controller's devotion,
+ * so the God stays asleep, and the static reaches nothing but the God itself. With it, a sleeping
+ * God beside Phyrexian Altar dropped the sacrifice bounds and halted the game (league b21-20). A God
+ * that is a creature keeps its static here: a departure can put it to sleep, and then it can no
+ * longer be sacrificed.
+ */
+export function definitionsDeparturesCanMove(
+  ctx: GameContext,
+  isCreature: (permanent: EnginePermanent) => boolean,
+): CardDefinition[] {
   return ctx.state.battlefield.flatMap((permanent) => {
-    if (permanent.faceDown) return [];
-    const printed = ctx.defs.get(permanent.oracleId);
-    if (printed === undefined) return [];
-    return [printed, selectedPermanentDefinition(printed, permanent.face, permanent.unlockedDoors)];
+    const definitions = definitionsOf(ctx, permanent);
+    if (
+      !definitions.some((def) => def.staticEffects.some(sleepsOnDevotion)) ||
+      isCreature(permanent)
+    )
+      return definitions;
+    return definitions.map((definition) => {
+      let rest = awakeStatics.get(definition);
+      if (rest === undefined) {
+        rest = {
+          ...definition,
+          staticEffects: definition.staticEffects.filter((effect) => !sleepsOnDevotion(effect)),
+        };
+        awakeStatics.set(definition, rest);
+      }
+      return rest;
+    });
   });
 }
 
@@ -540,6 +595,16 @@ function conditionNeverMoves(condition: Condition): boolean {
   return !BOARD_CONDITION_KINDS.has(condition.kind);
 }
 
+/**
+ * "Your opponents can't activate abilities of artifacts" (Grand Abolisher) never holds back its own
+ * controller's sources, and a payment only sacrifices permanents its payer controls. So the payer's
+ * own ban restricts nobody the bound counts, and an opponent's ban stays through the payment.
+ */
+function bansOnlyOpponents(rule: unknown): boolean {
+  const { kind, who } = rule as { kind?: unknown; who?: unknown };
+  return kind === 'cantActivateAbilities' && who === 'opponents';
+}
+
 function leavingKeepsProduction(
   staticEffects: readonly unknown[],
   ruleStatics: readonly unknown[],
@@ -551,8 +616,10 @@ function leavingKeepsProduction(
       staticEffects.every((effect) =>
         conditionOnlyEnds((effect as { condition?: Condition }).condition),
       ) &&
-      ruleStatics.every((rule) =>
-        RULES_IRRELEVANT_TO_PRODUCTION.has(String((rule as { kind?: unknown }).kind)),
+      ruleStatics.every(
+        (rule) =>
+          RULES_IRRELEVANT_TO_PRODUCTION.has(String((rule as { kind?: unknown }).kind)) ||
+          bansOnlyOpponents(rule),
       ),
     power: ops.every((op) => !endingCanRaisePower(op)),
   };

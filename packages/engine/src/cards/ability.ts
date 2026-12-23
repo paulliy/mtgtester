@@ -1520,6 +1520,9 @@ export type Effect =
         >;
         wasKicked?: boolean;
         kicked?: boolean;
+        /** Cast for its evoke or warp cost; a copy was too (CR 707.10). */
+        evoked?: true;
+        warped?: true;
         targetNames?: Record<string, string>;
       };
     }
