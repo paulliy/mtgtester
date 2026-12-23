@@ -817,6 +817,30 @@ function parseMoreTriggerHeads(firstLine: string, card: OracleCard): ParsedTrigg
       ...none,
     };
   }
+  // "Whenever two or more creatures you control attack a player" (Horn of the Mark): once for each
+  // player attacked by that many of your creatures; planeswalkers and battles don't count.
+  const attackPlayer = firstLine.match(
+    /^whenever (\w+) or more (.+?) you control attack a player, (.*)$/,
+  );
+  if (attackPlayer !== null) {
+    const minAttackers = parseAmount(attackPlayer[1] as string);
+    const attackerFilter = parseSubject(attackPlayer[2] as string, card);
+    if (minAttackers === null || minAttackers < 1 || attackerFilter === null) return null;
+    return {
+      heads: [
+        {
+          when: 'attackDeclared',
+          attacker: 'you',
+          attacking: { who: 'opponent', planeswalkers: false },
+          perDefender: true,
+          minAttackers,
+          ...(attackPlayer[2] === 'creatures' ? {} : { attackerFilter }),
+        },
+      ],
+      body: attackPlayer[3] as string,
+      ...none,
+    };
+  }
   // "When you cast your commander" (Skyfire Phoenix): a commander you own.
   const castCommander = firstLine.match(/^when(?:ever)? you cast your commander, (.*)$/);
   if (castCommander !== null)

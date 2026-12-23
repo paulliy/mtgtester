@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "card": "Esika's Chariot",
+  "supportCards": [
+    {
+      "name": "Scenario Titan",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{6}",
+      "power": "6",
+      "toughness": "6"
+    },
+    {
+      "name": "Scenario Rally",
+      "typeLine": "Sorcery",
+      "manaCost": "{W}",
+      "oracleText": "Create a 1/1 white Soldier creature token."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "esikas-chariot-copies-a-token",
+      "title": "Esika's Chariot: attack and copy a token you control",
+      "clauses": [2, 3],
+      "instructions": [
+        "Cast Scenario Rally to make a Soldier token. Crew Esika's Chariot with Scenario Titan and attack P2."
+      ],
+      "expectedOutcome": "P1 has two Soldier tokens, and P2 loses 4 life.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Rally"],
+          "battlefield": ["Esika's Chariot", "Scenario Titan", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Rally/"
+        },
+        {
+          "player": "P1",
+          "choose": "Pass priority"
+        },
+        {
+          "player": "P1",
+          "choose": "/Crew 4/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Tap Scenario Titan/"
+        },
+        {
+          "player": "P1",
+          "choose": "Stop tapping creatures"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Soldier", "Soldier"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        }
+      ]
+    }
+  ]
+}

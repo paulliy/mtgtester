@@ -116,9 +116,9 @@ const TRIAL_02_AUDITED = [
   'the-fifth-doctor',
 ];
 
-/** Campaign chunks 001 and 002: patches the pilot chunks' full audits read and found correct. */
+/** Campaign chunks 001 to 003: patches the chunks' full audits read and found correct. */
 const CAMPAIGN_AUDITED: { slug: string; trial: string }[] = [
-  ...['champion-s-helm', 'demolition-field', 'forbidden-orchard'].map((slug) => ({
+  ...['champion-s-helm', 'demolition-field', 'forbidden-orchard', 'leyline-axe'].map((slug) => ({
     slug,
     trial: 'docs/reviews/card-compiler-trial-chunk-001',
   })),
@@ -131,6 +131,10 @@ const CAMPAIGN_AUDITED: { slug: string; trial: string }[] = [
     'simulacrum-synthesizer',
     'vaultborn-tyrant',
   ].map((slug) => ({ slug, trial: 'docs/reviews/card-compiler-trial-chunk-002' })),
+  ...['reyav-master-smith', 'volatile-fault'].map((slug) => ({
+    slug,
+    trial: 'docs/reviews/card-compiler-trial-chunk-003',
+  })),
 ];
 
 interface PatchFile {

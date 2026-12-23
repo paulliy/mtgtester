@@ -46,6 +46,7 @@ const support = [
   card('Scenario Tide', 'Sorcery', '{X}{G}', 'You gain X life.'),
   card('Scenario Counter', 'Instant', '{U}', 'Counter target spell.'),
   card('Scenario Horde', 'Sorcery', '{G}', 'Create two 1/1 green Saproling creature tokens.'),
+  card('Scenario Grove', 'Enchantment', '{G}', 'Dryads you control get +2/+2.'),
   card('Scenario Census', 'Sorcery', '{G}', 'You gain 1 life for each Saproling you control.'),
 ];
 
@@ -313,6 +314,27 @@ describe('tribes', () => {
         },
         script: [p1('/^Geralf, Visionary Stitcher: /')],
         expect: [stats('Zombie', 4, 4), keywords('Zombie', { has: ['flying'] })],
+      }),
+    ).toEqual([]);
+  });
+});
+
+describe('lands become Islands', () => {
+  it('Harbinger of the Seas leaves the creature type of Dryad Arbor (CR 305.7)', () => {
+    expect(
+      play('Harbinger of the Seas', {
+        seats: {
+          P1: {
+            battlefield: ['Harbinger of the Seas', 'Dryad Arbor', 'Scenario Grove'],
+            hand: ['Scenario Wizard'],
+          },
+        },
+        script: [p1('/^Cast Scenario Wizard/')],
+        expect: [
+          stats('Dryad Arbor', 3, 3),
+          battlefield({ has: ['Scenario Wizard'] }),
+          { tapped: { card: 'Dryad Arbor', equals: true } },
+        ],
       }),
     ).toEqual([]);
   });

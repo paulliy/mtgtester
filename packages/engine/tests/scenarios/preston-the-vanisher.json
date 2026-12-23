@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "card": "Preston, the Vanisher",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Raise",
+      "typeLine": "Sorcery",
+      "manaCost": "{B}",
+      "oracleText": "Return target creature card from your graveyard to the battlefield."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "preston-copies-a-reanimated-creature",
+      "title": "Preston, the Vanisher: a creature that wasn't cast gets an Illusion copy",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Raise on Scenario Ogre in your graveyard."],
+      "expectedOutcome": "Scenario Ogre returns and P1 also has a 0/1 Illusion copy of it.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Raise"],
+          "battlefield": ["Preston, the Vanisher", "Swamp"],
+          "graveyard": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Raise/",
+          "targets": ["Scenario Ogre"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre", "Scenario Ogre"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "preston-ignores-a-cast-creature",
+      "title": "Preston, the Vanisher: a creature that was cast gets no copy",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Ogre."],
+      "expectedOutcome": "P1 has only the one Scenario Ogre, a 3/3.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Ogre"],
+          "battlefield": ["Preston, the Vanisher", "Mountain", "Mountain", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Ogre/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Ogre",
+            "power": 3,
+            "toughness": 3,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

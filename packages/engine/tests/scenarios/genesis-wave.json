@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "card": "Genesis Wave",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Titan",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{6}",
+      "power": "6",
+      "toughness": "6"
+    },
+    {
+      "name": "Scenario Study",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}{U}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "genesis-wave-x-three",
+      "title": "Genesis Wave: X is 3",
+      "clauses": [1],
+      "instructions": [
+        "Cast Genesis Wave with X = 3. The top three cards are Scenario Bear, Scenario Titan and Scenario Study. Put Scenario Bear onto the battlefield, then stop."
+      ],
+      "expectedOutcome": "Scenario Bear enters. Scenario Titan costs more than 3 and Scenario Study is not a permanent card, so both go to the graveyard. Island stays on top.",
+      "seats": {
+        "P1": {
+          "hand": ["Genesis Wave"],
+          "battlefield": ["Forest", "Forest", "Forest", "Forest", "Forest", "Forest"],
+          "libraryTop": ["Scenario Bear", "Scenario Titan", "Scenario Study", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Genesis Wave.*X ?= ?3/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Titan", "Scenario Study"],
+            "lacks": ["Island"]
+          }
+        }
+      ]
+    }
+  ]
+}
