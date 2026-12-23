@@ -86,6 +86,13 @@ export function expireDepartedPlayerEffects(ctx: GameContext): void {
   }
 }
 
+/** Note that the active player's upkeep began, for "since the beginning of your last upkeep". */
+export function noteUpkeep(ctx: GameContext): void {
+  const player = playerById(ctx, ctx.state.currentTurnPlayer);
+  if (player.lastUpkeepTurn !== undefined) player.previousUpkeepTurn = player.lastUpkeepTurn;
+  player.lastUpkeepTurn = ctx.state.turnNumber;
+}
+
 function* untapStep(ctx: GameContext): GameGen<void> {
   const ap = playerById(ctx, ctx.state.currentTurnPlayer);
   setPhase(ctx, 'beginning', 'untap');
@@ -691,6 +698,7 @@ export function* runBeginningAndPrecombatMain(ctx: GameContext): GameGen<void> {
     for (const player of ctx.state.players) ctx.state.createdTokenThisTurn[player.id] = false;
   }
   setStep(ctx, 'upkeep');
+  noteUpkeep(ctx);
   queueStepTriggers(ctx, 'upkeep');
   queueSuspendUpkeepTriggers(ctx);
   yield* runPrioritySequence(ctx);

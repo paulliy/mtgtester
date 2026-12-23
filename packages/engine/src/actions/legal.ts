@@ -86,6 +86,7 @@ import {
   playFromZonePermission,
   castFromLibraryTopCandidates,
   castingSpellsBlockedFor,
+  graveyardAbilitiesBlocked,
   splitSecondOnStack,
   findPermanent,
   gatherRuleStatics,
@@ -1116,6 +1117,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
         ctx,
         player.id,
         getDefByOracleId(ctx, faceDownSpellOracleId(ctx), 'face-down spell'),
+        obj,
       ) &&
       !fromCommand &&
       !fromLibraryTop &&
@@ -1286,7 +1288,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
       )
         return;
       if (plotCast) baseCost = emptyCost();
-      if (castingSpellsBlockedFor(ctx, player.id, castingDef)) return;
+      if (castingSpellsBlockedFor(ctx, player.id, castingDef, obj)) return;
       const castCtx = castingPreviewContext(ctx, obj, player.id, castingDef);
       // Pricing the spell, bounding its payment, gathering its sources and building its options
       // only read the preview, so one read scope shares one layer digest of it across all of them.
@@ -2483,7 +2485,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
   // Activated abilities that function from the graveyard (CR 112.6a/602.5c, Runehorn Hellkite)
   // — the same enumeration, but the source is a graveyard card rather than a battlefield
   // permanent, so it has no `activationsThisTurn`/tap/sacrifice machinery to reuse.
-  for (const card of player.graveyard) {
+  for (const card of graveyardAbilitiesBlocked(ctx) ? [] : player.graveyard) {
     const def = getDefByOracleId(ctx, card.oracleId, card.name);
     const activatedAbilities = [
       ...def.activatedAbilities,
@@ -2616,7 +2618,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
       const def = getDefByOracleId(ctx, card.oracleId, card.name);
       if (def.suspend === undefined) continue;
       // The card's own prohibitions too (Deafening Silence's one noncreature spell, CR 702.62c).
-      if (castingSpellsBlockedFor(ctx, player.id, def)) continue;
+      if (castingSpellsBlockedFor(ctx, player.id, def, card)) continue;
       if (
         !sorcerySpeed &&
         !hasInstantTiming(ctx, player.id, { def, cardId: card.cardId }, flashPermissions)

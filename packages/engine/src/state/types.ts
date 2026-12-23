@@ -40,7 +40,7 @@ import type {
   CardDefinition,
   KeywordAbility,
 } from '../cards/definition';
-import type { StaticEffect } from '../cards/continuous-types';
+import type { ProtectionQuality, StaticEffect } from '../cards/continuous-types';
 import type { ObjectFacts } from '../cards/source-identity';
 import type { Selector, SelectorCandidate } from '../cards/selector';
 import type { TriggerScope } from '../cards/value';
@@ -375,6 +375,8 @@ export interface EnginePermanent extends PermanentState, EngineObject, CastRecor
   classLevel?: number;
   /** `state.turnNumber` when this object entered the battlefield — "entered this turn" (Neriv). */
   enteredTurnNumber: number;
+  /** The turn it last changed controllers, once it has (echo, CR 702.30a). */
+  controlledSinceTurn?: number;
   /**
    * The zone this object moved from to enter the battlefield ("enters from a graveyard",
    * CR 603.6a): `stack` for a resolving permanent spell. Absent for a token or a permanent-spell
@@ -803,6 +805,9 @@ export interface EnginePlayerState extends PlayerState {
   spellsCastThisTurn: number;
   /** Of those, the ones that were not creature spells ("you've cast a noncreature spell"). */
   noncreatureSpellsCastThisTurn: number;
+  /** The turns of this player's latest upkeep and of the one before it (echo, CR 702.30a). */
+  lastUpkeepTurn?: number;
+  previousUpkeepTurn?: number;
   /** Discard actions this turn, irrespective of a replacement's destination. */
   discardedCardsThisTurn?: number;
   /**
@@ -876,7 +881,7 @@ export interface UntilEotEffect extends ContinuousEffect {
    * `KeywordAbility` — it carries an argument — so it needs its own field and its own layer-6
    * op (`addProtection`) rather than riding on `keyword`.
    */
-  protectionFrom?: Color[];
+  protectionFrom?: ProtectionQuality[];
   /** Keywords the affected permanents lose and can't have (`denyKeywords`, Arcane Lighthouse). */
   deniedKeywords?: KeywordAbility[];
   /** Keywords the affected permanents lose until end of turn (`loseKeywords`, Shadowspear). */

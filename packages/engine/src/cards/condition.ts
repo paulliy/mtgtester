@@ -159,6 +159,11 @@ export type Condition =
   | { kind: 'castFromGraveyard' }
   | { kind: 'hasCounters'; selector: Selector; counter: string; cmp: '>=' | '<='; n: number }
   | { kind: 'enteredThisTurn' }
+  /**
+   * Echo's "if this came under your control since the beginning of your last upkeep" (CR 702.30a),
+   * judged during a later upkeep of its controller.
+   */
+  | { kind: 'underControlSinceLastUpkeep' }
   | { kind: 'createdTokenThisTurn' }
   /** "If you put a counter on a creature this turn" (Lasting Tarfire): any counter, any creature. */
   | { kind: 'putCounterOnCreatureThisTurn' }
@@ -466,6 +471,7 @@ export function isChoiceCondition(condition: Condition): boolean {
     case 'castFromGraveyard':
     case 'hasCounters':
     case 'enteredThisTurn':
+    case 'underControlSinceLastUpkeep':
     case 'putCounterOnCreatureThisTurn':
     case 'triggerObjectWasNotCast':
     case 'createdTokenThisTurn':
@@ -797,6 +803,15 @@ export function evaluateCondition(
         player !== undefined &&
         !player.hasLost &&
         compare(player.hand.length, condition.cmp, condition.n)
+      );
+    }
+    case 'underControlSinceLastUpkeep': {
+      const perm = ctx.state.battlefield.find((candidate) => candidate.cardId === source?.cardId);
+      if (perm === undefined) return false;
+      const player = ctx.state.players.find((candidate) => candidate.id === perm.controllerId);
+      // With no earlier upkeep, everything they control has come since then.
+      return (
+        (perm.controlledSinceTurn ?? perm.enteredTurnNumber) >= (player?.previousUpkeepTurn ?? 0)
       );
     }
     case 'enteredThisTurn': {

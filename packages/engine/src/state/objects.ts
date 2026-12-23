@@ -501,6 +501,7 @@ function applyControllerTransition(
   const transition = perm.controllerId !== controllerId;
   perm.controllerId = controllerId;
   if (!transition) return;
+  perm.controlledSinceTurn = ctx.state.turnNumber;
   perm.summoningSick = true;
   // Another player gaining control ends the Ring-bearer designation (CR 701.54a).
   delete perm.ringBearer;

@@ -825,7 +825,7 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
       message: 'spell cost increase requires a nonnegative integer',
     });
   if (valueKind === 'spellCastLimit') {
-    if (!['any', 'noncreature'].includes(record['category'] as string))
+    if (!['any', 'noncreature', 'nonartifact'].includes(record['category'] as string))
       issues.push({
         path: `${path}.category`,
         message: 'spell cast limit requires a supported category',

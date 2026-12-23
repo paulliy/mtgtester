@@ -200,6 +200,14 @@ function attachedCardId(ctx: GameContext, perm: EnginePermanent): string | null 
   return ctx.state.battlefield.find((p) => p.id === perm.attachedTo)?.cardId ?? null;
 }
 
+/** The player an Aura is attached to, for "creatures enchanted player controls". */
+function enchantedPlayer(ctx: GameContext, perm: EnginePermanent): { enchantedPlayerId?: string } {
+  const host = perm.attachedTo;
+  return host !== null && ctx.state.players.some((player) => player.id === host)
+    ? { enchantedPlayerId: host }
+    : {};
+}
+
 /** `KEYWORD_COUNTERS` as pairs, listed once rather than for every permanent in every pass. */
 const KEYWORD_COUNTER_ENTRIES = Object.entries(KEYWORD_COUNTERS);
 
@@ -328,6 +336,7 @@ function gatherEffects(ctx: GameContext): LayerEffect[] {
               cardId: source.cardId,
               controllerId: source.controllerId,
               attachedToCardId: attachedCardId(ctx, source),
+              ...enchantedPlayer(ctx, source),
             },
           },
           op: { layer: 6, addProtection: [source.chosenOption as Color] },
@@ -362,6 +371,7 @@ function gatherEffects(ctx: GameContext): LayerEffect[] {
             controllerId: source.controllerId,
             // Equipment/Auras: `attachedTo` is an ObjectId, and selectors work in card ids.
             attachedToCardId: attachedCardId(ctx, source),
+            ...enchantedPlayer(ctx, source),
             ...(source.chosenOption !== undefined ? { chosenOption: source.chosenOption } : {}),
             sourceName: source.name,
           },

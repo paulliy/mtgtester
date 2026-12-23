@@ -28,6 +28,8 @@ const CARD_TYPE_WORDS: Record<string, string> = {
   artifacts: 'Artifact',
   creature: 'Creature',
   creatures: 'Creature',
+  enchantment: 'Enchantment',
+  enchantments: 'Enchantment',
 };
 
 const COLOR = '(?:white|blue|black|red|green)';

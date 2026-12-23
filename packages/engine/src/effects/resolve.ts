@@ -1,3 +1,4 @@
+import { PROTECTED_CARD_TYPES, type ProtectionQuality } from '../cards/continuous-types';
 import { playersInTurnOrderFrom } from '../targets/per-player';
 import { withReadScope } from './layer-cache';
 import { targetingSourceFields } from '../targets/context';
@@ -225,6 +226,7 @@ import {
   spellProtectedFromCounter,
   requireModeled,
   castingSpellsBlockedFor,
+  drawsLeftThisTurn,
   convokeSourcesFor,
   spellHasConvoke,
   sacrificeCandidateAllowed,
@@ -1257,11 +1259,14 @@ export function* drawCards(
   applied: ReadonlySet<string> = new Set(),
 ): GameGen<number> {
   let drawnCount = 0;
+  // A draw that can't happen can't be replaced either (CR 614.17b): no dredge, no Notion Thief.
+  if (drawsLeftThisTurn(ctx, player.id) === 0) return 0;
   if (count >= 2) {
     const whole = yield* chooseDrawReplacement(ctx, player, count, applied);
     if (whole !== null) return yield* applyDrawReplacement(ctx, player, whole, applied);
   }
   for (let i = 0; i < count; i++) {
+    if (drawsLeftThisTurn(ctx, player.id) === 0) break;
     // The drawing player picks among everything that would replace the draw (CR 616.1), so dredge is
     // offered before an effect that would take the draw away from them (Notion Thief).
     const losesDraw = drawReplacementsFor(ctx, player, 1, applied).some(
@@ -1397,6 +1402,48 @@ function* chooseDrawReplacement(
     })),
   };
   return optionAt(options, outcome, 'resolve.chooseDrawReplacement');
+}
+
+/** Choose what a protection effect protects from: a color, or whatever else it offers. */
+function* chooseProtection(
+  playerId: PlayerId,
+  forWhat: string,
+  qualities: readonly ProtectionQuality[],
+  what: 'color' | 'card type',
+): GameGen<ProtectionQuality> {
+  const outcome = yield {
+    decisionType: 'general' as const,
+    player: playerId,
+    prompt: `Choose a ${what} for ${forWhat}'s protection.`,
+    options: qualities.map((quality) => ({
+      type: 'chooseColor',
+      description: `Protection from ${quality}`,
+      payload: quality,
+      interaction: { kind: 'choice' as const },
+    })),
+  };
+  const chosen = qualities[outcome.index];
+  if (chosen === undefined) throw new Error('engine bug: invalid protection choice');
+  return chosen;
+}
+
+/** Those permanents gain protection from `from` until end of turn (CR 702.16, 611.2c). */
+function grantProtection(
+  ctx: GameContext,
+  source: EffectSource,
+  affected: EnginePermanent[],
+  from: readonly ProtectionQuality[],
+): void {
+  if (affected.length === 0) return;
+  ctx.state.effects.push({
+    id: `eff-${ctx.state.nextObjectNum++}`,
+    sourceId: source.cardId,
+    description: describeMassEffect(affected, `gain protection from ${from.join(' and ')}`),
+    targetCardIds: affected.map((perm) => perm.cardId),
+    kind: 'grantProtection',
+    protectionFrom: [...from],
+    timestamp: ctx.state.nextTimestamp++,
+  });
 }
 
 /** Carry out a replaced draw; returns how many cards `player` drew. */
@@ -3652,52 +3699,35 @@ function* executeAbilityEffects(
         });
         break;
       }
+      case 'grantProtectionUntilEot': {
+        const target = ref(effect.target);
+        const permanent = target === null ? undefined : findPermanent(ctx, target);
+        if (permanent !== undefined) grantProtection(ctx, source, [permanent], effect.qualities);
+        break;
+      }
       case 'grantProtectionEachUntilEot': {
+        const from: ProtectionQuality[] =
+          effect.chosenColor === true
+            ? [yield* chooseProtection(controller.id, source.name, ALL_COLORS, 'color')]
+            : effect.colors;
         // Same shape as `grantKeywordEachUntilEot`; the affected set is fixed at resolution
         // (CR 611.2c), so a creature that enters afterwards is not protected.
-        const affected = affectedBy(ctx, source, effect.selector);
-        if (affected.length > 0) {
-          ctx.state.effects.push({
-            id: `eff-${ctx.state.nextObjectNum++}`,
-            sourceId: source.cardId,
-            description: describeMassEffect(
-              affected,
-              `gain protection from ${effect.colors.join('')}`,
-            ),
-            targetCardIds: affected.map((p) => p.cardId),
-            kind: 'grantProtection',
-            protectionFrom: [...effect.colors],
-            timestamp: ctx.state.nextTimestamp++,
-          });
-        }
+        grantProtection(ctx, source, affectedBy(ctx, source, effect.selector), from);
         break;
       }
       case 'grantChosenColorProtectionUntilEot': {
         const target = ref(effect.target);
         const permanent = target === null ? undefined : findPermanent(ctx, target);
         if (permanent === undefined) break;
-        const outcome = yield {
-          decisionType: 'general',
-          player: controller.id,
-          prompt: `Choose a color for ${permanent.name}'s protection.`,
-          options: ALL_COLORS.map((color) => ({
-            type: 'chooseColor',
-            description: `Protection from ${color}`,
-            payload: color,
-            interaction: { kind: 'choice' as const },
-          })),
-        };
-        const color = ALL_COLORS[outcome.index];
-        if (color === undefined) throw new Error('engine bug: invalid protection color choice');
-        ctx.state.effects.push({
-          id: `eff-${ctx.state.nextObjectNum++}`,
-          sourceId: source.cardId,
-          description: `${permanent.name} gains protection from ${color}`,
-          targetCardIds: [permanent.cardId],
-          kind: 'grantProtection',
-          protectionFrom: [color],
-          timestamp: ctx.state.nextTimestamp++,
-        });
+        const from = yield* chooseProtection(
+          controller.id,
+          permanent.name,
+          effect.choose === 'cardType'
+            ? (Object.keys(PROTECTED_CARD_TYPES) as ProtectionQuality[])
+            : [...ALL_COLORS, ...(effect.or ?? [])],
+          effect.choose === 'cardType' ? 'card type' : 'color',
+        );
+        grantProtection(ctx, source, [permanent], [from]);
         break;
       }
       case 'changeSingleTarget': {
@@ -5196,6 +5226,14 @@ function* executeAbilityEffects(
         if (t === null) break;
         const perm = findPermanent(ctx, t);
         if (perm === undefined) break;
+        if (
+          effect.onlyIf !== undefined &&
+          !matchesSelector(ctx, perm, effect.onlyIf, {
+            cardId: source.cardId,
+            controllerId: controller.id,
+          })
+        )
+          break;
         yield* addCounters(ctx, source, perm, effect.counter, amountOf(effect.count));
         break;
       }
@@ -14428,8 +14466,15 @@ function* searchLibraryCastFree(
   // offered as a find (CR 101.2).
   const matches = castingSpellsBlockedFor(ctx, player.id)
     ? []
-    : player.library.filter((card) =>
-        selectMatches(offBattlefieldCandidate(ctx, card, player.id), filter, selectorSource),
+    : player.library.filter(
+        (card) =>
+          selectMatches(offBattlefieldCandidate(ctx, card, player.id), filter, selectorSource) &&
+          !castingSpellsBlockedFor(
+            ctx,
+            player.id,
+            getDefByOracleId(ctx, card.oracleId, card.name),
+            card,
+          ),
       );
   if (matches.length === 0) return;
 

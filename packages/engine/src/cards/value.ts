@@ -519,6 +519,7 @@ export function layerEvaluable(value: Value): boolean {
     case 'timesAttackedThisTurn':
     case 'countersOnSelf':
     case 'countPermanents':
+    case 'colorsAmongPermanents':
     case 'countCardsInZone':
     case 'aurasYouControlAttachedToCreatures':
     case 'aurasAttachedToSource':
@@ -842,9 +843,17 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
       const player = ctx.state.players.find((p) => p.id === scope.controllerId);
       return player?.commanderColorIdentity.length ?? 0;
     }
+    // "+1/+1 for each color among permanents you control" (Conqueror's Flail).
+    case 'colorsAmongPermanents': {
+      const count = scope?.countPermanents;
+      if (count === undefined)
+        throw new Error('engine bug: counting colors needs a permanent counter');
+      return (['W', 'U', 'B', 'R', 'G'] as const).filter(
+        (color) => count({ kind: 'color', value: color }, 'you') > 0,
+      ).length;
+    }
     case 'countTappedPermanents':
     case 'countPermanentsControlledByTarget':
-    case 'colorsAmongPermanents':
     case 'colorsAmongPermanentsAndSpellsCastThisTurn':
     case 'basicLandTypesAmongLandsYouControl':
     case 'countOpponents':

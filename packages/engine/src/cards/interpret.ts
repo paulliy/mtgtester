@@ -1600,6 +1600,9 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
     timing = 'sorcery';
     lower = sorceryOnly[1] as string;
   }
+  // "Activate only if this card is in your graveyard" (Glory) names where the ability functions.
+  const inGraveyard = lower.match(/^(.+)\. activate only if this card is in your graveyard$/);
+  if (inGraveyard !== null) lower = inGraveyard[1] as string;
   // "Activate only if <condition>." (CR 602.5b) — checked when activation is offered and paid.
   let condition: Condition | undefined;
   const onlyIf = lower.match(/^(.+)\. activate only if (.+)$/);
@@ -1790,7 +1793,8 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
   // ability functions only from the graveyard. The graveyard payment path pays mana and the
   // exile, nothing else, so any other cost (or a once-per-turn limit it doesn't track) fails
   // closed.
-  const fromGraveyard = costs.some((c) => c.kind === 'exileSelfFromGraveyard');
+  const fromGraveyard =
+    inGraveyard !== null || costs.some((c) => c.kind === 'exileSelfFromGraveyard');
   if (
     fromGraveyard &&
     (oncePerTurn ||
@@ -1847,9 +1851,11 @@ function parseCharacteristicStatic(lower: string, card: OracleCard): StaticEffec
   const subject = m[1] as string;
   const affects: Selector | null = /^(?:enchanted|equipped) (?:creature|permanent)$/.test(subject)
     ? { kind: 'attachedToSource' }
-    : subject === 'commander creatures you own'
-      ? allOf(IS_COMMANDER, ofType('Creature'), { kind: 'owner', who: 'you' })
-      : parseSubject(subject, card);
+    : subject === 'all permanents'
+      ? { kind: 'allOf', of: [] }
+      : subject === 'commander creatures you own'
+        ? allOf(IS_COMMANDER, ofType('Creature'), { kind: 'owner', who: 'you' })
+        : parseSubject(subject, card);
   if (affects === null) return null;
   const changes = parseCharacteristicPredicates(m[2] as string);
   if (changes === null || changes.some((change) => change.live === true)) return null;
@@ -1952,6 +1958,22 @@ function parseQuotedGrant(
 }
 
 function parseStaticLineShapes(lower: string, card: OracleCard): StaticEffect[] | null {
+  // "Creatures enchanted player controls get -1/-1" (Curse of Death's Hold): the line without its
+  // "enchanted player controls", over that player's permanents only.
+  {
+    const m = card.subtypes.includes('Aura')
+      ? lower.match(/^(creatures|lands|artifacts|permanents) enchanted player controls (.+)$/)
+      : null;
+    if (m !== null) {
+      const all = parseStaticLineShapes(`${m[1] as string} ${m[2] as string}`, card);
+      return (
+        all?.map((effect) => ({
+          ...effect,
+          affects: allOf(effect.affects, { kind: 'controller', who: 'enchantedPlayer' }),
+        })) ?? null
+      );
+    }
+  }
   // "Creatures your opponents control lose flying and can't have or gain flying" (Archetype of
   // Imagination): a "can't have" denial holds against every grant, whatever its timestamp, so it
   // is the layer-6 `denyKeywords` op that applies after all of that layer's other effects.
@@ -2192,8 +2214,8 @@ function parseStaticLineShapes(lower: string, card: OracleCard): StaticEffect[] 
       ];
     }
   }
-  if (lower === 'creatures your opponents control attack each combat if able') {
-    const affects = parseSubject('creatures your opponents control', card);
+  if (/^(?:all )?creatures(?: your opponents control)? attack each combat if able$/.test(lower)) {
+    const affects = parseSubject(lower.slice(0, lower.indexOf(' attack')), card);
     if (affects !== null) return [{ affects, op: { layer: 6, setMustAttackEachCombat: true } }];
   }
   // "~ attacks each combat if able" (Toski, Darksteel Juggernaut) and "enchanted creature attacks
@@ -4061,6 +4083,44 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
   // "You can't cast creature spells" (Steel Golem, Grid Monitor).
   if (lower === "you can't cast creature spells")
     return [{ kind: 'cantCastSpells', who: 'you', yourTurnOnly: false, creatureSpellsOnly: true }];
+  // Where a spell is cast from: "Your opponents can't cast spells from anywhere other than their
+  // hands" (Drannith Magistrate).
+  if (lower === "your opponents can't cast spells from anywhere other than their hands")
+    return [{ kind: 'cantCastSpells', who: 'opponents', yourTurnOnly: false, from: 'notHand' }];
+  if (
+    lower ===
+    "players can't cast spells from graveyards or activate abilities of cards in graveyards"
+  )
+    return [
+      { kind: 'cantCastSpells', who: 'all', yourTurnOnly: false, from: 'graveyard' },
+      { kind: 'cantActivateGraveyardAbilities' },
+    ];
+  if (lower === 'players can cast spells only during their own turns')
+    return [{ kind: 'cantCastSpells', who: 'all', yourTurnOnly: false, offTurnOnly: true }];
+  // Conqueror's Flail: an Equipment is attached to a creature or to nothing (CR 301.5).
+  if (
+    card.subtypes.includes('Equipment') &&
+    lower ===
+      "as long as this equipment is attached to a creature, your opponents can't cast spells during your turn"
+  )
+    return [{ kind: 'cantCastSpells', who: 'opponents', yourTurnOnly: true, whileAttached: true }];
+  if (lower === "you can't play lands") return [{ kind: 'cantPlayLands', who: 'you' }];
+  if (lower === "players can't play lands") return [{ kind: 'cantPlayLands', who: 'all' }];
+  if (lower === 'the "legend rule" doesn\'t apply')
+    return [{ kind: 'legendRuleDoesntApply', filter: { kind: 'allOf', of: [] }, allPlayers: true }];
+  {
+    const m = lower.match(/^each (player|opponent) can't draw more than (\w+) cards? each turn$/);
+    const limit = m === null ? null : parseAmount(m[2] as string);
+    if (m !== null && limit !== null)
+      return [{ kind: 'drawLimit', who: m[1] === 'player' ? 'all' : 'opponents', limit }];
+  }
+  if (
+    lower ===
+    "each player who has cast a nonartifact spell this turn can't cast additional nonartifact spells"
+  )
+    return [{ kind: 'spellCastLimit', category: 'nonartifact', limit: 1 }];
+  if (lower === "enchanted player can't cast more than one spell each turn")
+    return [{ kind: 'spellCastLimit', category: 'any', limit: 1, who: 'enchantedPlayer' }];
   // Basandra, Battle Seraph. "PLAYERS" — its own controller included, unlike Marisi's
   // opponents-only wording immediately below.
   if (
@@ -5077,6 +5137,12 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       /\b([Cc]opy (?:it|that spell|target [a-z ]+? (?:spell|ability)(?: you control)?))\. You may choose new targets for the copy(?=\.|$)/g,
       '$1, choosing new targets for the copy',
     )
+    // "Choose a color. White creatures you control gain protection from the chosen color …" (Brave
+    // the Elements): one color, chosen as the grant resolves.
+    .replace(
+      /\b(C|c)hoose a color\. ([^.\n]+? gain protection from) the chosen color (until end of turn)/g,
+      '$2 the color of your choice $3',
+    )
     // "This land becomes a 3/4 Elemental creature until end of turn. It's still a land.": the
     // second sentence only says the first one's object keeps its land type (CR 205.1b).
     .replace(STILL_A_LAND_RE, " that's still a land$1");
@@ -5889,6 +5955,32 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
               condition: { kind: 'sourceHasCounters', counter: 'time', cmp: '>=', n: 1 },
               effects: [{ op: 'vanishingRemoveTimeCounter' }],
               description: `Vanishing ${n} — remove a time counter`,
+            },
+          ),
+        );
+        continue;
+      }
+    }
+    // Echo (CR 702.30a): "At the beginning of your upkeep, if this permanent came under your control
+    // since the beginning of your last upkeep, sacrifice it unless you pay [cost]."
+    {
+      const m = lower.match(/^echo ((?:\{[^}]+\})+)(?:\s*\(.*\))?\.?$/);
+      const cost = m === null ? null : parseManaCost((m[1] as string).toUpperCase() as never).cost;
+      if (m !== null && cost !== null) {
+        triggers.push(
+          triggered(
+            { when: 'upkeep', player: 'you' },
+            {
+              condition: { kind: 'underControlSinceLastUpkeep' },
+              effects: [
+                {
+                  op: 'unlessPays',
+                  payer: 'controller',
+                  cost,
+                  then: [{ op: 'sacrifice', target: 'source' }],
+                },
+              ],
+              description: `Echo ${(m[1] as string).toUpperCase()}`,
             },
           ),
         );

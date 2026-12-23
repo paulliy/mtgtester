@@ -301,9 +301,30 @@ export type RuleStatic =
       yourTurnOnly: boolean;
       duringCombatOnly?: boolean;
       creatureSpellsOnly?: true;
+      /**
+       * Only spells cast from some zones: "from anywhere other than their hands" (Drannith
+       * Magistrate) or "from graveyards" (Ashes of the Abhorrent).
+       */
+      from?: 'notHand' | 'graveyard';
+      /** "Players can cast spells only during their own turns" (Dosan the Falling Leaf). */
+      offTurnOnly?: true;
+      /** "As long as this Equipment is attached to a creature" (Conqueror's Flail). */
+      whileAttached?: true;
     }
   /** Each player's own cast tally applies, including spells cast before the source entered. */
-  | { kind: 'spellCastLimit'; category: 'any' | 'noncreature'; limit: number }
+  | {
+      kind: 'spellCastLimit';
+      category: 'any' | 'noncreature' | 'nonartifact';
+      limit: number;
+      /** "Enchanted player can't cast more than one spell each turn" (Curse of Exhaustion). */
+      who?: 'enchantedPlayer';
+    }
+  /** "Each player can't draw more than one card each turn" (Spirit of the Labyrinth). */
+  | { kind: 'drawLimit'; who: 'all' | 'opponents'; limit: number }
+  /** "You can't play lands" (Aggressive Mining). Putting one onto the battlefield is not a play. */
+  | { kind: 'cantPlayLands'; who: 'all' | 'you' }
+  /** "Players can't … activate abilities of cards in graveyards" (Ashes of the Abhorrent). */
+  | { kind: 'cantActivateGraveyardAbilities' }
   | { kind: 'otherPermanentsEnterTapped'; filter: Selector }
   /**
    * "Untap all permanents you control during each other player's untap step" (Seedborn Muse,
@@ -644,7 +665,12 @@ export type RuleStatic =
    * "The 'legend rule' doesn't apply to [filter] you control" (Council of Reeds): CR 704.5j
    * ignores its controller's permanents that match `filter` from this permanent's view.
    */
-  | { kind: 'legendRuleDoesntApply'; filter: Selector }
+  | {
+      kind: 'legendRuleDoesntApply';
+      filter: Selector;
+      /** "The 'legend rule' doesn't apply" (Mirror Gallery): to any player's permanents. */
+      allPlayers?: true;
+    }
   /**
    * "If you would create a Clue, Food, or Treasure token, instead create one of each" (Academy
    * Manufactor): a replacement on its controller's token creation (CR 614.1a). Each one applies
