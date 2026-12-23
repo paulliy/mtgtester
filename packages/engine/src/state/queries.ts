@@ -879,6 +879,30 @@ export function cantBeTargetedByOpponentAbilities(
   );
 }
 
+/**
+ * "Enchanted creature can't be the target of spells or abilities your opponents control"
+ * (Shielding Plax): `controllerId` is an opponent of an attached Aura's controller.
+ */
+export function hostCantBeTargetedBy(
+  ctx: GameContext,
+  permanent: EnginePermanent,
+  controllerId: PlayerId,
+): boolean {
+  const kind = 'attachedCantBeTargetedByOpponents';
+  // Cheap printed pre-check, as above.
+  const auras = ctx.state.battlefield.filter(
+    (perm) =>
+      perm.attachedTo === permanent.id &&
+      perm.controllerId !== controllerId &&
+      ctx.defs.get(perm.oracleId)?.ruleStatics.some((rs) => rs.kind === kind) === true,
+  );
+  if (auras.length === 0) return false;
+  return gatherRuleStatics(ctx).some(
+    (entry) =>
+      entry.static.kind === kind && auras.some((aura) => aura.cardId === entry.sourceCardId),
+  );
+}
+
 /** "You have hexproof" (Aegis of the Gods): a rule static of a permanent this player controls. */
 export function playerHasHexproofStatic(ctx: GameContext, playerId: PlayerId): boolean {
   // Cheap printed pre-check: targeting legality runs often, and almost no card has this static.

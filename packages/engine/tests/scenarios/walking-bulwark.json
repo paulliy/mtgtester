@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "card": "Walking Bulwark",
+  "supportCards": [
+    {
+      "name": "Scenario Wall",
+      "typeLine": "Creature — Wall",
+      "manaCost": "{W}",
+      "oracleText": "Defender",
+      "power": "0",
+      "toughness": "5"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "walking-bulwark-sends-a-wall",
+      "title": "Walking Bulwark: a Wall attacks",
+      "clauses": [2],
+      "instructions": [
+        "Activate Walking Bulwark, targeting Scenario Wall, a 0/5 with defender. Attack P2 with Scenario Wall."
+      ],
+      "expectedOutcome": "P2 has 35 life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Walking Bulwark", "Scenario Wall", "Plains", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Walking Bulwark/",
+          "targets": ["Scenario Wall"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 35
+          }
+        },
+        {
+          "tapped": {
+            "card": "Walking Bulwark",
+            "equals": false,
+            "player": "P1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "walking-bulwark-blocks",
+      "title": "Walking Bulwark: defender",
+      "clauses": [1],
+      "instructions": ["P2 attacks P1 with Scenario Bear, a 2/2. Block it with Walking Bulwark."],
+      "expectedOutcome": "P1 has 40 life and Walking Bulwark, a 0/3, survives.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Walking Bulwark"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "turn": {
+        "player": "P2"
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "Declare attackers",
+          "targets": ["P1"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare blockers",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "keywords": {
+            "card": "Walking Bulwark",
+            "player": "P1",
+            "has": ["defender"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Walking Bulwark"]
+          }
+        }
+      ]
+    }
+  ]
+}

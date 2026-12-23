@@ -536,6 +536,8 @@ export const IMPLEMENTED_KEYWORDS = [
   'mountainwalk',
   'forestwalk',
   'nonbasic landwalk',
+  // Horsemanship (CR 702.31b).
+  'horsemanship',
   // Umbra armor (CR 702.89a): an Aura's destruction replacement for the permanent it enchants,
   // applied in `replaceDestruction` and the state-based lethal-damage check.
   'umbra armor',
@@ -1016,6 +1018,17 @@ export type Effect =
   | { op: 'addSubtypesUntilEot'; target: EffectRef; subtypes: string[] }
   /** Target creature cannot be blocked this turn. */
   | { op: 'cantBeBlockedUntilEot'; target: EffectRef }
+  /**
+   * A combat rule for one permanent, or for each permanent matching `selector` as this resolves
+   * (CR 611.2c), until end of turn: "assigns combat damage equal to its toughness rather than its
+   * power" (Bill the Pony) or "can attack as though it didn't have defender" (Walking Bulwark).
+   */
+  | {
+      op: 'combatRuleUntilEot';
+      rule: 'damageByToughness' | 'ignoreDefender';
+      target?: EffectRef;
+      selector?: Selector;
+    }
   /** "Creatures can't be blocked this turn" — every creature, including later arrivals. */
   | {
       op: 'creaturesCantBeBlockedThisTurn';
@@ -1288,7 +1301,8 @@ export type Effect =
    * creature's toughness is set to the player's former life total (CR 701.12, layer 7b) for as long
    * as it stays on the battlefield. Both happen or neither does (CR 701.12a).
    */
-  | { op: 'exchangeLifeWithToughness'; target?: EffectRef }
+  /** `stat: 'power'`: the exchange is with its power (Evra, Halcyon Witness). */
+  | { op: 'exchangeLifeWithToughness'; target?: EffectRef; stat?: 'power' }
   | { op: 'exchangeChosenLifeTotals'; targetSlot: number }
   /**
    * "Double target player's life total" (Beacon of Immortality): the player gains or loses the

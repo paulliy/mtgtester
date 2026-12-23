@@ -120,6 +120,7 @@ import { parseMassEffect } from './mass';
 import { knowsX, parsePlayerVerbSentence } from './player-verb';
 import { firebendingAbility, prowessAbility, parseSetMechanicSentence } from './set-mechanics';
 import { parseActivatedSentence } from './activated-sentences';
+import { parseCombatRuleSentence } from './combat-rules';
 import { parseOneShotSentence } from './one-shot-sentences';
 import { parseStackTargetSentence } from './stack-targets';
 import { parseDamageSentence } from './damage';
@@ -698,7 +699,7 @@ function parseTokenCopyExceptions(text: string, card: OracleCard): TokenCopyExce
 }
 
 /** An effect whose only object is the ability's own source ("put a counter on this creature"). */
-function actsOnlyOnSource(effect: Effect): boolean {
+export function actsOnlyOnSource(effect: Effect): boolean {
   if (
     (effect.op === 'putCountersEach' ||
       effect.op === 'pumpEachUntilEot' ||
@@ -2807,6 +2808,19 @@ function parseEffectSentenceUntraced(
         },
       ];
   }
+  // "Target player searches their library for a card, then shuffles and puts that card on top"
+  // (Varragoth, Bloodsky Sire).
+  if (
+    s === 'target player searches their library for a card, then shuffles and puts that card on top'
+  )
+    return [
+      {
+        op: 'playersSearchLibrary',
+        players: alloc('player'),
+        filter: { kind: 'allOf', of: [] },
+        destination: { zone: 'libraryTop' },
+      },
+    ];
   // "Each player sacrifices thirteen creatures of their choice" (Blasphemous Edict).
   {
     const many = s.match(/^each player sacrifices (\w+) creatures(?: of their choice)?$/);
@@ -3646,6 +3660,20 @@ function parseEffectSentenceUntraced(
     if (m) {
       const loss = parseAmount(m[1] as string);
       const gain = m[2] === undefined ? null : parseAmount(m[2]);
+      // After "destroy target creature an opponent controls" with no player in the event, "that
+      // player" is that creature's controller (Dalek Drone).
+      if (
+        opts.eventPlayer !== true &&
+        opts.lastTarget !== undefined &&
+        opts.lastPlayerTarget === undefined &&
+        m[2] === undefined
+      )
+        return parseEffectSentence(
+          `Its controller loses ${m[1] as string} life`,
+          alloc,
+          card,
+          opts,
+        );
       if (loss !== null && (m[2] === undefined || gain !== null)) {
         return [
           { op: 'loseLifeTarget', target: 'eventPlayer', amount: constant(loss) },
@@ -7391,6 +7419,8 @@ export function parseEffectSentence(
     }
     return parsed;
   }
+  const combatRule = parseCombatRuleSentence(lower.replace(/\.$/, ''), args[1], args[2]);
+  if (combatRule !== null) return combatRule;
   // "Until end of turn, target creature gets +1/+0 and gains indestructible" (Armor of Shadows):
   // the fronted duration says the same as the trailing one. Only a plain gets/gains instruction
   // is moved; a granted ability in quotes or a delayed trigger keeps its own reading.
@@ -7654,6 +7684,8 @@ function parseBatch4Forms(
             },
           ];
   }
+  if (/^exchange your life total with (?:this creature|~)'s power$/.test(s))
+    return [{ op: 'exchangeLifeWithToughness', stat: 'power' }];
   // "Exchange life totals with target opponent" (Magus of the Mirror).
   {
     const m = s.match(/^exchange life totals with target (opponent|player)$/);
@@ -7874,6 +7906,14 @@ function parseAmountForm(
   // "you may gain life equal to …" (Orchard Warden) arrives without its "you may".
   const equal = rewriteEqualTo(s.replace(/^gain life equal/, 'you gain life equal'));
   if (equal !== null) return bound(equal.body, equal.value);
+  // "Target creature gets +1/+1 until end of turn for each creature you control" (Friendly
+  // Neighborhood) is a +X/+X pump, X being the count.
+  const pump = s.match(/^(target .+?) gets \+1\/\+1 until end of turn for each (.+)$/);
+  if (pump !== null)
+    return bound(
+      `${pump[1] as string} gets +x/+x until end of turn`,
+      `the number of ${pump[2] as string}`,
+    );
   // "investigate once for each opponent who …" (Wojek Investigator).
   const forEach = s.replace(/^investigate once /, 'investigate ').match(/^(.+?) for each (.+)$/);
   if (forEach !== null && !/\bfor each\b/.test(forEach[2] as string)) {

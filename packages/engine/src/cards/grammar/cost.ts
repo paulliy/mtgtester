@@ -154,6 +154,12 @@ function parseActivationCostsUntraced(costText: string, card?: OracleCard): Abil
       });
       continue;
     }
+    // "Tap X untapped artifacts you control" (Secluded Starforge): X is announced as the ability is
+    // activated. With {T} in the same cost the source is already tapped, so it can't be one of them.
+    if (part === 'tap x untapped artifacts you control' && /\{t\}/.test(costText)) {
+      costs.push({ kind: 'tapXOthers', selector: allOf(ofType('Artifact'), YOURS) });
+      continue;
+    }
     // "Tap two untapped artifacts and/or creatures you control" (Sunshot Militia).
     if (part === 'tap two untapped artifacts and/or creatures you control') {
       costs.push({

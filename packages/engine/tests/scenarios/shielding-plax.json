@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "card": "Shielding Plax",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Cub",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Strike",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "shielding-plax-draws",
+      "title": "Shielding Plax: cast it",
+      "clauses": [1, 2, 3],
+      "instructions": ["Cast Shielding Plax on Scenario Bear with three Forests."],
+      "expectedOutcome": "P1 draws Island.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Scenario Bear", "Forest", "Forest", "Forest"],
+          "hand": ["Shielding Plax"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Shielding Plax/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Shielding Plax"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "shielding-plax-protects",
+      "title": "Shielding Plax: an opponent",
+      "clauses": [4],
+      "instructions": [
+        "P2 casts Scenario Strike. Scenario Bear has Shielding Plax, so only Scenario Cub can be targeted."
+      ],
+      "expectedOutcome": "Scenario Cub dies and Scenario Bear survives.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Scenario Bear",
+            {
+              "card": "Shielding Plax",
+              "attachedTo": {
+                "player": "P1",
+                "card": "Scenario Bear"
+              }
+            },
+            "Scenario Cub"
+          ]
+        },
+        "P2": {
+          "battlefield": ["Mountain"],
+          "hand": ["Scenario Strike"]
+        }
+      },
+      "turn": {
+        "player": "P2"
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "/^Cast Scenario Strike/",
+          "targets": ["Scenario Cub"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Cub"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

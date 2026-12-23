@@ -2,183 +2,6 @@
   "schemaVersion": 1,
   "cases": [
     {
-      "id": "archon-of-the-wild-rose",
-      "name": "Archon of the Wild Rose",
-      "expected": "same",
-      "origin": "trial 01 audit: correct",
-      "def": {
-        "staticEffects": [
-          {
-            "affects": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "other"
-                },
-                {
-                  "kind": "controller",
-                  "who": "you"
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                },
-                {
-                  "kind": "enchantedByAuraYouControl"
-                }
-              ]
-            },
-            "op": {
-              "layer": 7,
-              "sublayer": "b",
-              "power": {
-                "kind": "const",
-                "n": 4
-              },
-              "toughness": {
-                "kind": "const",
-                "n": 4
-              }
-            }
-          },
-          {
-            "affects": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "other"
-                },
-                {
-                  "kind": "controller",
-                  "who": "you"
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                },
-                {
-                  "kind": "enchantedByAuraYouControl"
-                }
-              ]
-            },
-            "op": {
-              "layer": 6,
-              "addKeyword": "flying"
-            }
-          }
-        ]
-      }
-    },
-    {
-      "id": "archon-of-the-wild-rose~const-n-n",
-      "name": "Archon of the Wild Rose",
-      "expected": "different",
-      "origin": "broken variant of the trial 01 audit's correct patch: staticEffects[0].op.power: const 4 + 1",
-      "def": {
-        "staticEffects": [
-          {
-            "affects": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "other"
-                },
-                {
-                  "kind": "controller",
-                  "who": "you"
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                },
-                {
-                  "kind": "enchantedByAuraYouControl"
-                }
-              ]
-            },
-            "op": {
-              "layer": 7,
-              "sublayer": "b",
-              "power": {
-                "kind": "const",
-                "n": 5
-              },
-              "toughness": {
-                "kind": "const",
-                "n": 4
-              }
-            }
-          },
-          {
-            "affects": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "other"
-                },
-                {
-                  "kind": "controller",
-                  "who": "you"
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                },
-                {
-                  "kind": "enchantedByAuraYouControl"
-                }
-              ]
-            },
-            "op": {
-              "layer": 6,
-              "addKeyword": "flying"
-            }
-          }
-        ]
-      }
-    },
-    {
-      "id": "on-thin-ice",
-      "name": "On Thin Ice",
-      "expected": "same",
-      "origin": "trial 01 audit: correct",
-      "def": {
-        "spellAbility": {
-          "kind": "spell",
-          "targets": [
-            {
-              "kind": "land",
-              "controller": "you",
-              "filter": {
-                "kind": "supertype",
-                "value": "Snow"
-              }
-            }
-          ],
-          "effects": [],
-          "description": "Enchant snow land you control"
-        }
-      }
-    },
-    {
-      "id": "on-thin-ice~widen-target-n-to-its-kind-drop-filter-controller-",
-      "name": "On Thin Ice",
-      "expected": "different",
-      "origin": "broken variant of the trial 01 audit's correct patch: spellAbility: widen target 0 to its kind (drop filter, controller)",
-      "def": {
-        "spellAbility": {
-          "kind": "spell",
-          "targets": [
-            {
-              "kind": "land"
-            }
-          ],
-          "effects": [],
-          "description": "Enchant snow land you control"
-        }
-      }
-    },
-    {
       "id": "thran-turbine",
       "name": "Thran Turbine",
       "expected": "different",
@@ -740,7 +563,7 @@
       "id": "curse-of-opulence~const-n-n",
       "name": "Curse of Opulence",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0].effects[0].count: const 1 - 1",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0].effects[0].count: const 1 + 1",
       "def": {
         "triggers": [
           {
@@ -777,7 +600,7 @@
                 },
                 "count": {
                   "kind": "const",
-                  "n": 0
+                  "n": 2
                 }
               },
               {
@@ -810,19 +633,6 @@
               }
             ],
             "description": "Whenever enchanted player is attacked, create a Gold token. Each opponent attacking that player does the same."
-          }
-        ]
-      }
-    },
-    {
-      "id": "leyline-axe",
-      "name": "Leyline Axe",
-      "expected": "same",
-      "origin": "pilot chunk audit: correct",
-      "def": {
-        "ruleStatics": [
-          {
-            "kind": "beginOnBattlefieldFromOpeningHand"
           }
         ]
       }
@@ -1365,7 +1175,7 @@
       "id": "mary-read-and-anne-bonny~const-n-n",
       "name": "Mary Read and Anne Bonny",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0].effects[0].count: const 1 + 1",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0].effects[0].count: const 1 - 1",
       "def": {
         "triggers": [
           {
@@ -1419,7 +1229,7 @@
                 },
                 "count": {
                   "kind": "const",
-                  "n": 2
+                  "n": 0
                 },
                 "tapped": true
               }
@@ -2295,7 +2105,7 @@
       "id": "vincent-vengeful-atoner~const-n-n",
       "name": "Vincent, Vengeful Atoner",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0].trigger.condition.right: const 7 - 1",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0].trigger.condition.right: const 7 + 1",
       "def": {
         "triggers": [
           {
@@ -2313,7 +2123,7 @@
                 "cmp": ">=",
                 "right": {
                   "kind": "const",
-                  "n": 6
+                  "n": 8
                 }
               }
             },
@@ -2927,7 +2737,7 @@
       "id": "bello-bard-of-the-brambles~const-n-n",
       "name": "Bello, Bard of the Brambles",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: staticEffects[1].op.power: const 4 + 1",
+      "origin": "broken variant of the pilot chunk audit's correct patch: staticEffects[1].op.power: const 4 - 1",
       "def": {
         "staticEffects": [
           {
@@ -3046,7 +2856,7 @@
               "sublayer": "b",
               "power": {
                 "kind": "const",
-                "n": 5
+                "n": 3
               },
               "toughness": {
                 "kind": "const",
@@ -3253,6 +3063,384 @@
             "condition": {
               "kind": "yourTurn"
             }
+          }
+        ]
+      }
+    },
+    {
+      "id": "aether-membrane",
+      "name": "Aether Membrane",
+      "expected": "same",
+      "origin": "pilot chunk audit: correct",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "blocks",
+              "subject": {
+                "kind": "self"
+              }
+            },
+            "optional": false,
+            "targets": [],
+            "effects": [
+              {
+                "op": "returnBlockedCreatureAtEndOfCombat"
+              }
+            ],
+            "description": "Whenever this creature blocks a creature, return that creature to its owner's hand at end of combat."
+          }
+        ]
+      }
+    },
+    {
+      "id": "aether-membrane~flip-optional-to-true",
+      "name": "Aether Membrane",
+      "expected": "different",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: flip optional to true",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "blocks",
+              "subject": {
+                "kind": "self"
+              }
+            },
+            "optional": true,
+            "targets": [],
+            "effects": [
+              {
+                "op": "returnBlockedCreatureAtEndOfCombat"
+              }
+            ],
+            "description": "Whenever this creature blocks a creature, return that creature to its owner's hand at end of combat."
+          }
+        ]
+      }
+    },
+    {
+      "id": "battle-screech",
+      "name": "Battle Screech",
+      "expected": "same",
+      "origin": "pilot chunk audit: correct",
+      "def": {
+        "alternativeCasts": [
+          {
+            "kind": "nonMana",
+            "from": "graveyard",
+            "manaCost": {
+              "generic": 0,
+              "colored": {
+                "W": 0,
+                "U": 0,
+                "B": 0,
+                "R": 0,
+                "G": 0
+              },
+              "colorless": 0
+            },
+            "costs": [
+              {
+                "kind": "tapOthers",
+                "selector": {
+                  "kind": "allOf",
+                  "of": [
+                    {
+                      "kind": "type",
+                      "value": "Creature"
+                    },
+                    {
+                      "kind": "controller",
+                      "who": "you"
+                    },
+                    {
+                      "kind": "color",
+                      "value": "W"
+                    }
+                  ]
+                },
+                "count": 3
+              }
+            ],
+            "exileOnResolution": true,
+            "description": "Flashback—Tap three untapped white creatures you control."
+          }
+        ]
+      }
+    },
+    {
+      "id": "darien-king-of-kjeldor",
+      "name": "Darien, King of Kjeldor",
+      "expected": "same",
+      "origin": "pilot chunk audit: correct",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "playerDealtDamage",
+              "player": "you"
+            },
+            "optional": true,
+            "targets": [],
+            "effects": [
+              {
+                "op": "createToken",
+                "spec": {
+                  "name": "Soldier",
+                  "typeLine": "Token Creature — Soldier",
+                  "types": ["Creature"],
+                  "subtypes": ["Soldier"],
+                  "colors": ["W"],
+                  "power": 1,
+                  "toughness": 1
+                },
+                "count": {
+                  "kind": "damageDealt"
+                }
+              }
+            ],
+            "description": "Whenever you're dealt damage, you may create that many 1/1 white Soldier creature tokens."
+          }
+        ]
+      }
+    },
+    {
+      "id": "darien-king-of-kjeldor~flip-optional-to-false",
+      "name": "Darien, King of Kjeldor",
+      "expected": "different",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: flip optional to false",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "playerDealtDamage",
+              "player": "you"
+            },
+            "targets": [],
+            "effects": [
+              {
+                "op": "createToken",
+                "spec": {
+                  "name": "Soldier",
+                  "typeLine": "Token Creature — Soldier",
+                  "types": ["Creature"],
+                  "subtypes": ["Soldier"],
+                  "colors": ["W"],
+                  "power": 1,
+                  "toughness": 1
+                },
+                "count": {
+                  "kind": "damageDealt"
+                }
+              }
+            ],
+            "description": "Whenever you're dealt damage, you may create that many 1/1 white Soldier creature tokens."
+          }
+        ]
+      }
+    },
+    {
+      "id": "geosurge",
+      "name": "Geosurge",
+      "expected": "same",
+      "origin": "pilot chunk audit: correct",
+      "def": {
+        "spellAbility": {
+          "kind": "spell",
+          "targets": [],
+          "effects": [
+            {
+              "op": "addMana",
+              "amount": {
+                "kind": "const",
+                "n": 7
+              },
+              "colors": ["R"],
+              "fixedSymbols": ["R", "R", "R", "R", "R", "R", "R"],
+              "restriction": {
+                "purposes": ["castSpell"],
+                "filter": {
+                  "kind": "anyOf",
+                  "of": [
+                    {
+                      "kind": "type",
+                      "value": "Artifact"
+                    },
+                    {
+                      "kind": "type",
+                      "value": "Creature"
+                    }
+                  ]
+                },
+                "description": "Spend this mana only to cast artifact or creature spells."
+              }
+            }
+          ],
+          "description": "Add {R}{R}{R}{R}{R}{R}{R}. Spend this mana only to cast artifact or creature spells."
+        }
+      }
+    },
+    {
+      "id": "geosurge~const-n-n",
+      "name": "Geosurge",
+      "expected": "different",
+      "origin": "broken variant of the pilot chunk audit's correct patch: spellAbility.effects[0].amount: const 7 + 1",
+      "def": {
+        "spellAbility": {
+          "kind": "spell",
+          "targets": [],
+          "effects": [
+            {
+              "op": "addMana",
+              "amount": {
+                "kind": "const",
+                "n": 8
+              },
+              "colors": ["R"],
+              "fixedSymbols": ["R", "R", "R", "R", "R", "R", "R"],
+              "restriction": {
+                "purposes": ["castSpell"],
+                "filter": {
+                  "kind": "anyOf",
+                  "of": [
+                    {
+                      "kind": "type",
+                      "value": "Artifact"
+                    },
+                    {
+                      "kind": "type",
+                      "value": "Creature"
+                    }
+                  ]
+                },
+                "description": "Spend this mana only to cast artifact or creature spells."
+              }
+            }
+          ],
+          "description": "Add {R}{R}{R}{R}{R}{R}{R}. Spend this mana only to cast artifact or creature spells."
+        }
+      }
+    },
+    {
+      "id": "invisible-woman-sue-storm",
+      "name": "Invisible Woman, Sue Storm",
+      "expected": "same",
+      "origin": "pilot chunk audit: correct",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "countersPut",
+              "subject": {
+                "kind": "permanent",
+                "selector": {
+                  "kind": "allOf",
+                  "of": [
+                    {
+                      "kind": "other"
+                    },
+                    {
+                      "kind": "controller",
+                      "who": "you"
+                    },
+                    {
+                      "kind": "subtype",
+                      "value": "Hero"
+                    }
+                  ]
+                }
+              },
+              "aggregate": true,
+              "counter": "+1/+1",
+              "byYou": true
+            },
+            "optional": true,
+            "targets": [],
+            "effects": [
+              {
+                "op": "createToken",
+                "spec": {
+                  "name": "Wall",
+                  "typeLine": "Token Creature — Wall",
+                  "types": ["Creature"],
+                  "subtypes": ["Wall"],
+                  "colors": [],
+                  "power": 0,
+                  "toughness": 4,
+                  "keywords": ["defender"]
+                },
+                "count": {
+                  "kind": "const",
+                  "n": 1
+                }
+              }
+            ],
+            "description": "Whenever you put one or more +1/+1 counters on one or more other Heroes you control, you may create a 0/4 colorless Wall creature token with defender."
+          }
+        ]
+      }
+    },
+    {
+      "id": "invisible-woman-sue-storm~drop-trigger-aggregate",
+      "name": "Invisible Woman, Sue Storm",
+      "expected": "different",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: drop trigger aggregate",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "countersPut",
+              "subject": {
+                "kind": "permanent",
+                "selector": {
+                  "kind": "allOf",
+                  "of": [
+                    {
+                      "kind": "other"
+                    },
+                    {
+                      "kind": "controller",
+                      "who": "you"
+                    },
+                    {
+                      "kind": "subtype",
+                      "value": "Hero"
+                    }
+                  ]
+                }
+              },
+              "counter": "+1/+1",
+              "byYou": true
+            },
+            "optional": true,
+            "targets": [],
+            "effects": [
+              {
+                "op": "createToken",
+                "spec": {
+                  "name": "Wall",
+                  "typeLine": "Token Creature — Wall",
+                  "types": ["Creature"],
+                  "subtypes": ["Wall"],
+                  "colors": [],
+                  "power": 0,
+                  "toughness": 4,
+                  "keywords": ["defender"]
+                },
+                "count": {
+                  "kind": "const",
+                  "n": 1
+                }
+              }
+            ],
+            "description": "Whenever you put one or more +1/+1 counters on one or more other Heroes you control, you may create a 0/4 colorless Wall creature token with defender."
           }
         ]
       }

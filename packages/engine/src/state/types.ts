@@ -814,6 +814,8 @@ export interface EnginePlayerState extends PlayerState {
   noMaximumHandSizeForRestOfGame?: true;
   /** "You have no maximum hand size until your next turn" (Enter the Infinite). */
   noMaximumHandSizeUntilNextTurn?: true;
+  /** An effect said this player wins the game (CR 104.2b), so nothing can make them lose it. */
+  wonGame?: true;
   /** How many times the Ring has tempted this player (CR 701.54c); absent before the first. */
   ringTemptations?: number;
   /**
@@ -939,6 +941,7 @@ export interface UntilEotEffect extends ContinuousEffect {
     | 'rewrite'
     | 'grantAbility'
     | 'cantBeBlocked'
+    | 'combatRule'
     | 'becomeCreature'
     | 'changeCharacteristics'
     | 'addTypes'
@@ -946,6 +949,13 @@ export interface UntilEotEffect extends ContinuousEffect {
     | 'grantManaAbility';
   power?: number;
   toughness?: number;
+  /** `combatRule`: what combat reads for the affected creatures until end of turn. */
+  combatRule?: 'damageByToughness' | 'ignoreDefender';
+  /**
+   * `combatRule` for a class of creatures. It changes the rules rather than any characteristic, so
+   * it also covers creatures that match only later in the turn (CR 611.2c).
+   */
+  combatRuleFor?: { selector: Selector; sourceCardId: CardId; controllerId: PlayerId };
   keyword?: KeywordAbility;
   /**
    * "…gain protection from each color until end of turn" (Akroma's Will). Protection is not a

@@ -133,7 +133,7 @@ function parseGroupOnce(s: string, card: OracleCard): Effect[] | null {
   if (s === 'destroy all blocking creatures and all blocked creatures')
     return [{ op: 'destroyEach', selector: anyOf(role('blocking'), role('blocked')) }];
   // "Regenerate each creature you control" (Wrap in Vigor).
-  const m = s.match(/^regenerate (each .+)$/);
+  const m = s.match(/^regenerate ((?:each|all) .+)$/);
   const selector = m === null ? null : parseMassSubject(m[1] as string, card);
   return selector === null ? null : [{ op: 'regenerateEach', selector }];
 }
@@ -203,6 +203,12 @@ function parseSmallRewrites(
         op: 'targetToLibraryBottom',
         target: alloc(tucked.kind, tucked.filter, tucked.controller),
       },
+    ];
+  // "Put target permanent you own on the bottom of your library" (Tel-Jilad Stylus): ownership, not
+  // control (CR 108.3).
+  if (s === 'put target permanent you own on the bottom of your library')
+    return [
+      { op: 'targetToLibraryBottom', target: alloc('permanent', { kind: 'owner', who: 'you' }) },
     ];
   // "Tap this creature and put a +1/+1 counter on it" (Desecration Demon): the ability's own source.
   const spell = card.types.includes('Instant') || card.types.includes('Sorcery');

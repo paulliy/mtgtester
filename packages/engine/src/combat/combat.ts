@@ -255,9 +255,29 @@ function minBlockersOf(ctx: GameContext, attacker: EnginePermanent): number {
   );
 }
 
+/** Is an until-end-of-turn combat rule (`combatRuleUntilEot`) on this very object? */
+function hasCombatRule(
+  ctx: GameContext,
+  perm: EnginePermanent,
+  rule: 'damageByToughness' | 'ignoreDefender',
+): boolean {
+  return ctx.state.effects.some(
+    (effect) =>
+      effect.kind === 'combatRule' &&
+      effect.combatRule === rule &&
+      (effect.targetObjectIds?.includes(perm.id) === true ||
+        (effect.combatRuleFor !== undefined &&
+          matchesSelector(ctx, perm, effect.combatRuleFor.selector, {
+            cardId: effect.combatRuleFor.sourceCardId,
+            controllerId: effect.combatRuleFor.controllerId,
+          }))),
+  );
+}
+
 function canAttack(ctx: GameContext, perm: EnginePermanent): boolean {
   if (perm.tapped) return false;
-  if (hasKeyword(ctx, perm, 'defender')) return false;
+  if (hasKeyword(ctx, perm, 'defender') && !hasCombatRule(ctx, perm, 'ignoreDefender'))
+    return false;
   if (perm.summoningSick && !hasKeyword(ctx, perm, 'haste')) return false;
   if (restrictedUnless(ctx, perm, 'attack')) return false;
   if (
@@ -843,6 +863,8 @@ function evasionAllows(
   const a = computeCharacteristics(ctx, attacker);
   const b = computeCharacteristics(ctx, blocker);
   if (a.keywords.includes('shadow') !== b.keywords.includes('shadow')) return false;
+  // Horsemanship (CR 702.31b): only a creature with horsemanship can block it.
+  if (a.keywords.includes('horsemanship') && !b.keywords.includes('horsemanship')) return false;
   const artifactBlocker = b.types.includes('Artifact');
   if (a.keywords.includes('fear') && !artifactBlocker && !b.colors.includes('B')) return false;
   if (
@@ -2566,7 +2588,7 @@ function combatDamageAmount(ctx: GameContext, perm: EnginePermanent): number {
       (entry.static.toughnessGreater !== true || toughness > power) &&
       matchesSelector(ctx, perm, entry.static.filter, ruleStaticView(ctx, entry)),
   );
-  return byToughness ? toughness : power;
+  return byToughness || hasCombatRule(ctx, perm, 'damageByToughness') ? toughness : power;
 }
 
 /**

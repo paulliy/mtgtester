@@ -109,6 +109,8 @@ export type ContinuousOp =
   | { layer: 6; addGoad: true }
   /** "Other Dragons you control have ward {2}" — parameterized, so not an `addKeyword`. */
   | { layer: 6; addWard: WardCost }
+  /** "Has toxic 1" (Prosthetic Injector): adds to the total toxic value (CR 702.164b). */
+  | { layer: 6; addToxic: number }
   /** "Protection from white and from black" (CR 702.16). */
   | { layer: 6; addProtection: ProtectionQuality[] }
   /**
@@ -139,6 +141,8 @@ export type ContinuousOp =
   | { layer: 7; sublayer: 'b'; power: Value; toughness: Value }
   /** Set toughness alone (Tree of Redemption's exchange with a life total); power is untouched. */
   | { layer: 7; sublayer: 'b'; setToughness: number }
+  /** Set power alone (Evra, Halcyon Witness's exchange with a life total); toughness is untouched. */
+  | { layer: 7; sublayer: 'b'; setPower: number }
   // Layer 7d — modify (but not set) P/T (Giant Growth pump). 7c is counters, applied inline.
   | { layer: 7; sublayer: 'd'; power: number | Value; toughness: number | Value };
 

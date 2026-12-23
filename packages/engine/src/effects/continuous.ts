@@ -666,12 +666,14 @@ interface Attachments {
   isEnchanted: boolean;
   isEquipped: boolean;
   auraControllerIds: string[];
+  auraCardIds: string[];
 }
 
 const NO_ATTACHMENTS: Attachments = {
   isEnchanted: false,
   isEquipped: false,
   auraControllerIds: [],
+  auraCardIds: [],
 };
 
 /** Fold `other`, attached to the object `into` describes, into it. */
@@ -680,7 +682,10 @@ function addAttachment(ctx: GameContext, into: Attachments, other: EnginePermane
   if (def === undefined) return;
   // A bestowed permanent is an Aura while bestowed (CR 702.103b), though printed a creature.
   const isAura = def.subtypes.includes('Aura') || other.bestowed === true;
-  if (isAura) into.auraControllerIds.push(other.controllerId);
+  if (isAura) {
+    into.auraControllerIds.push(other.controllerId);
+    into.auraCardIds.push(other.cardId);
+  }
   if (isAura || def.types.includes('Enchantment')) into.isEnchanted = true;
   if (def.subtypes.includes('Equipment') || def.types.includes('Artifact')) into.isEquipped = true;
 }
@@ -700,7 +705,7 @@ function withAttachmentIndex<T>(ctx: GameContext, run: () => T): T {
     if (other.attachedTo === null) continue;
     let entry = byTarget.get(other.attachedTo);
     if (entry === undefined) {
-      entry = { isEnchanted: false, isEquipped: false, auraControllerIds: [] };
+      entry = { isEnchanted: false, isEquipped: false, auraControllerIds: [], auraCardIds: [] };
       byTarget.set(other.attachedTo, entry);
     }
     addAttachment(ctx, entry, other);
@@ -715,7 +720,12 @@ function withAttachmentIndex<T>(ctx: GameContext, run: () => T): T {
 
 function attachmentsOf(ctx: GameContext, perm: EnginePermanent): Attachments {
   if (attachmentIndex?.ctx === ctx) return attachmentIndex.byTarget.get(perm.id) ?? NO_ATTACHMENTS;
-  const found: Attachments = { isEnchanted: false, isEquipped: false, auraControllerIds: [] };
+  const found: Attachments = {
+    isEnchanted: false,
+    isEquipped: false,
+    auraControllerIds: [],
+    auraCardIds: [],
+  };
   for (const other of ctx.state.battlefield)
     if (other.attachedTo === perm.id) addAttachment(ctx, found, other);
   return found;
@@ -729,7 +739,7 @@ export function candidateOf(
   includeCombatDefender = false,
 ): SelectorCandidate {
   countWork('selectorCandidates');
-  const { isEnchanted, isEquipped, auraControllerIds } = attachmentsOf(ctx, perm);
+  const { isEnchanted, isEquipped, auraControllerIds, auraCardIds } = attachmentsOf(ctx, perm);
   const attachedToControllerId =
     perm.attachedTo === null
       ? undefined
@@ -779,7 +789,9 @@ export function candidateOf(
     // copy effect has already rewritten (CR 707.2).
     ...(perm.faceDown ? {} : { name: perm.name }),
     isEnchanted,
-    ...(auraControllerIds.length === 0 ? {} : { auraControllerIds: [...auraControllerIds] }),
+    ...(auraControllerIds.length === 0
+      ? {}
+      : { auraControllerIds: [...auraControllerIds], auraCardIds: [...auraCardIds] }),
     ...(attachedToControllerId === undefined ? {} : { attachedToControllerId }),
     isEquipped,
     inCombat: perm.attacking !== null || perm.blocking !== null,
@@ -1117,6 +1129,9 @@ function applyOpTo(
         if (!chars.keywords.includes(op.addKeyword)) {
           chars.keywords.push(op.addKeyword);
         }
+      } else if ('addToxic' in op) {
+        // Instances of toxic add up (CR 702.164b).
+        chars.toxic = (chars.toxic ?? 0) + op.addToxic;
       } else if ('setCantBeBlocked' in op) {
         chars.cantBeBlocked = true;
         chars.imposedCantBeBlocked = true;
@@ -1132,6 +1147,10 @@ function applyOpTo(
     case 7:
       if ('setToughness' in op) {
         chars.toughness = op.setToughness;
+        break;
+      }
+      if ('setPower' in op) {
+        chars.power = op.setPower;
         break;
       }
       if (op.sublayer === 'd') {
@@ -1212,6 +1231,7 @@ function applyOne(
     scope !== undefined &&
     op.layer === 7 &&
     !('setToughness' in op) &&
+    !('setPower' in op) &&
     (readsAffectedObject(op.power) || readsAffectedObject(op.toughness));
   const passCandidates = PASS_CANDIDATES.get(work);
   if ('addActivatedAbilitiesOf' in op) {
@@ -1270,7 +1290,7 @@ function fingerprint(
   const op = effect.op;
   // Resolve any `Value`s, so an effect whose *magnitude* changes counts as changed too.
   const action =
-    op.layer === 7 && op.sublayer !== 'd' && !('setToughness' in op)
+    op.layer === 7 && op.sublayer !== 'd' && !('setToughness' in op) && !('setPower' in op)
       ? `7${op.sublayer}:${evaluateValue(ctx, op.power, scopeOf(ctx, work, effect))}/${evaluateValue(ctx, op.toughness, scopeOf(ctx, work, effect))}`
       : 'addActivatedAbilitiesOf' in op
         ? JSON.stringify(abilitiesOf(ctx, work, effect, op.addActivatedAbilitiesOf))
@@ -1512,6 +1532,7 @@ function readsGameState(effects: LayerEffect[]): boolean {
       (e.op.layer === 7 &&
         e.op.sublayer !== 'd' &&
         !('setToughness' in e.op) &&
+        !('setPower' in e.op) &&
         (isDynamicValue(e.op.power) || isDynamicValue(e.op.toughness))),
   );
 }

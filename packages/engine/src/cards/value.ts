@@ -305,6 +305,18 @@ export type Value =
       scope: 'you' | 'opponents' | 'all';
     }
   /** "for each poison counter your opponents have" (Phyrexian Swarmlord). */
+  /**
+   * "+1/+1 counter on creatures you control" (Deepwood Denizen): the counters of one kind, or of
+   * every kind, on matching permanents. `players` adds the counters players have (Lumbering
+   * Megasloth, CR 122.1).
+   */
+  | {
+      kind: 'countersAmong';
+      counter?: string;
+      selector: Selector;
+      scope: 'you' | 'opponents' | 'all';
+      players?: true;
+    }
   | { kind: 'poisonCountersOfOpponents' }
   /**
    * "the number of your opponents with four or more cards in hand" (Wolfcaller's Howl); without
@@ -521,6 +533,7 @@ export function isDynamicValue(value: Value): boolean {
     case 'greatestToughnessAmong':
     case 'greatestPowerAmong':
     case 'differentAmong':
+    case 'countersAmong':
     case 'poisonCountersOfOpponents':
     case 'opponentsWithCardsInHand':
     case 'greatestManaValueAmong':
@@ -711,6 +724,7 @@ export function needsScope(value: Value): boolean {
     case 'greatestToughnessAmong':
     case 'greatestPowerAmong':
     case 'differentAmong':
+    case 'countersAmong':
     case 'poisonCountersOfOpponents':
     case 'opponentsWithCardsInHand':
     case 'greatestManaValueAmong':
@@ -1005,6 +1019,7 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
     case 'greatestToughnessAmong':
     case 'greatestPowerAmong':
     case 'differentAmong':
+    case 'countersAmong':
     case 'poisonCountersOfOpponents':
     case 'opponentsWithCardsInHand':
     case 'totalPowerOfAttackers':

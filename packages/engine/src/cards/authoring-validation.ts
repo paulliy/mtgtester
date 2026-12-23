@@ -870,8 +870,12 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
         message: 'suppression supports enters and dies events only',
       });
   }
-  if (valueKind === 'untapDuringOthersUntapSteps' && record['filter'] !== undefined)
-    validateExpression('selector', record['filter'], `${path}.filter`, issues);
+  if (valueKind === 'untapDuringOthersUntapSteps') {
+    if (record['filter'] !== undefined)
+      validateExpression('selector', record['filter'], `${path}.filter`, issues);
+    if (record['condition'] !== undefined)
+      validateExpression('condition', record['condition'], `${path}.condition`, issues);
+  }
   if (valueKind === 'spellCostIncrease') {
     if (!Number.isSafeInteger(record['amount']) || (record['amount'] as number) < 1)
       issues.push({

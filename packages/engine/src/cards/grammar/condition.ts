@@ -254,6 +254,15 @@ function parseConditionClauseUntraced(clause: string, card: OracleCard): Conditi
     if (none !== null)
       return { kind: 'sourceHasCounters', counter: none[1] as string, cmp: '<=', n: 0 };
   }
+  // "as long as there are four or more quest counters on this enchantment" (Quest for Renewal).
+  {
+    const some = clause.match(
+      /^there are (\w+) or more ([a-z]+) counters on (?:~|this (?:artifact|creature|enchantment|land|permanent|vehicle))$/,
+    );
+    const n = some === null ? null : parseAmount(some[1] as string);
+    if (some !== null && n !== null)
+      return { kind: 'sourceHasCounters', counter: some[2] as string, cmp: '>=', n };
+  }
   // "if you have seven or more cards in your graveyard" (Search for Azcanta).
   {
     const graveyard = clause.match(/^you have (\w+) or more cards in your graveyard$/);
@@ -476,6 +485,19 @@ function parseMoreConditions(clause: string, card: OracleCard): Condition | null
     return { kind: 'turnHistoryHappened', event: 'permanentToHand' };
   if (clause === "you've drawn more than one card this turn")
     return { kind: 'playerStat', who: 'you', stat: 'cardsDrawnThisTurn', cmp: '>=', n: 2 };
+  // "Then if your library has no cards in it, you win the game" (Doctor Doom, Unrivaled).
+  if (clause === 'your library has no cards in it')
+    return {
+      kind: 'compareValues',
+      left: {
+        kind: 'countCardsInZone',
+        zone: 'library',
+        selector: { kind: 'allOf', of: [] },
+        owner: 'you',
+      },
+      cmp: '<=',
+      right: { kind: 'const', n: 0 },
+    };
   if (clause === '~ is tapped') return { kind: 'not', of: { kind: 'isUntapped' } };
   // "your devotion to white and black is seven or greater" (March of the Canonized): a hybrid
   // symbol of both counts once (CR 700.5b).
