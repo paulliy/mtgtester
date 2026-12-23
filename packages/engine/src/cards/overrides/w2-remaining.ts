@@ -171,18 +171,8 @@ export function registerW2RemainingOverrides(): void {
   defineCard(
     '9bdc1e63-1cf9-4ddb-a7d5-f2a2eb91bdfd',
     'Pearl-Ear, Imperial Advisor',
-    [
-      'Enchantment spells you cast have affinity for Auras.',
-      'Whenever you cast an Aura spell that targets a modified permanent you control, draw a card.',
-    ],
+    ['Whenever you cast an Aura spell that targets a modified permanent you control, draw a card.'],
     {
-      ruleStatics: [
-        {
-          kind: 'costReduction',
-          amount: { kind: 'countPermanents', selector: AURA, scope: 'you' },
-          filter: ofType('Enchantment'),
-        },
-      ],
       triggers: [
         {
           kind: 'triggered',

@@ -7344,8 +7344,9 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       const m = lower.match(/^scavenge ((?:\{[^}]+\})+)(?:\s*\(.*\))?\.?$/i);
       if (m) {
         const cost = parseManaCost((m[1] as string).toUpperCase() as never);
-        if (cost.cost !== null && cost.unsupportedSymbols.length === 0) {
-          activatedAbilities.push(scavengeAbility(cost.cost, line));
+        const power = Number(card.power ?? Number.NaN);
+        if (cost.cost !== null && cost.unsupportedSymbols.length === 0 && Number.isInteger(power)) {
+          activatedAbilities.push(scavengeAbility(cost.cost, Math.max(0, power), line));
           continue;
         }
       }

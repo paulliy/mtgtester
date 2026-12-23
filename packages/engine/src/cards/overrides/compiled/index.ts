@@ -27984,41 +27984,6 @@ const BATCH_CHUNK_013: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '499d76c1-97ff-4006-922c-be1684a7754c',
-    name: 'Claws Out',
-    handledLines: ['Affinity for Cats'],
-    def: {
-      ruleStatics: [
-        {
-          kind: 'costReduction',
-          amount: {
-            kind: 'countPermanents',
-            selector: {
-              kind: 'allOf',
-              of: [
-                {
-                  kind: 'subtype',
-                  value: 'Cat',
-                },
-                {
-                  kind: 'controller',
-                  who: 'you',
-                },
-              ],
-            },
-            scope: 'all',
-          },
-          selfOnly: true,
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-013',
-    patchSha256: 'f091f40b7b388c27598834a8aae950d69df29253fec29ceff3aa3be33b32fa94',
-    behaviorSha256: '4492d29da7e5fc677f60b9661c7b9cc97c0bb11fc9465320d66e37331e3830ac',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '2a885729-0618-4a25-b18d-b0587f14718d',
     name: 'Clot Sliver',
     handledLines: ['All Slivers have "{2}: Regenerate this permanent."'],

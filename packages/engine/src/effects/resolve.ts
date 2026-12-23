@@ -190,6 +190,7 @@ import {
   refreshControlEffects,
   copiableDefinition,
   createTokens,
+  createTokensThatMayDevour,
   paysEntersUnlessDiscard,
   createTokenGroups,
   incubate,
@@ -9229,7 +9230,7 @@ function* executeAbilityEffects(
         // Its controller orders a doubler and a "those tokens plus" replacement (CR 616.1).
         const order = yield* chooseTokenReplacementOrder(ctx, spec, tokenCount, controller.id);
         const battlefieldBefore = new Set(ctx.state.battlefield.map((permanent) => permanent.id));
-        const made = createTokens(
+        const made = yield* createTokensThatMayDevour(
           ctx,
           spec,
           tokenCount,
@@ -10049,7 +10050,14 @@ function* executeAbilityEffects(
           }
           if (perOpponent.length === 0) break;
           const battlefieldBefore = new Set(ctx.state.battlefield.map((permanent) => permanent.id));
-          const created = createTokens(ctx, spec, perOpponent.length, controller.id, false, true);
+          const created = yield* createTokensThatMayDevour(
+            ctx,
+            spec,
+            perOpponent.length,
+            controller.id,
+            false,
+            true,
+          );
           for (const [index, token] of created.entries()) {
             const choice = yield* chooseEnteringAttackTarget(
               ctx,
@@ -10084,7 +10092,14 @@ function* executeAbilityEffects(
           for (const opponent of opponentsOf(ctx, controller.id)) {
             for (let i = 0; i < amountOf(effect.count); i++) {
               const entering = yield* tokensEntering(opponent.id);
-              for (const token of createTokens(ctx, spec, entering, opponent.id, false, true)) {
+              for (const token of yield* createTokensThatMayDevour(
+                ctx,
+                spec,
+                entering,
+                opponent.id,
+                false,
+                true,
+              )) {
                 if (copyOptions.goadedForRestOfGame === true)
                   addGoadRequirement(ctx, token, controller.id, true);
               }
@@ -10100,7 +10115,7 @@ function* executeAbilityEffects(
         for (let i = 0; i < amountOf(effect.count); i++)
           entering += yield* tokensEntering(controller.id);
         const battlefieldBeforeCopies = new Set(ctx.state.battlefield.map((perm) => perm.id));
-        const madeCopies = createTokens(
+        const madeCopies = yield* createTokensThatMayDevour(
           ctx,
           spec,
           entering,
@@ -12833,7 +12848,14 @@ function* executeAbilityEffects(
         }
         if (perOpponent.length === 0) break;
         const battlefieldBefore = new Set(ctx.state.battlefield.map((permanent) => permanent.id));
-        const created = createTokens(ctx, spec, perOpponent.length, controller.id, false, true);
+        const created = yield* createTokensThatMayDevour(
+          ctx,
+          spec,
+          perOpponent.length,
+          controller.id,
+          false,
+          true,
+        );
         const extras = tokensCreatedSince(ctx, battlefieldBefore).filter(
           (token) => !created.includes(token),
         );
@@ -13068,14 +13090,7 @@ function* executeAbilityEffects(
         if (outcome.index < eligible.length) {
           const chosen = eligible[outcome.index];
           if (chosen !== undefined)
-            yield* resolveFreeCard(
-              ctx,
-              chosen,
-              controller.id,
-              manaValueLimit,
-              0,
-              allowed(chosen),
-            );
+            yield* resolveFreeCard(ctx, chosen, controller.id, manaValueLimit, 0, allowed(chosen));
         }
         break;
       }

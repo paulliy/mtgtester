@@ -37886,6 +37886,321 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "10da681b-50bd-4a1b-9934-f0c90e0af55c": {
+      "name": "Tectonic Reformation",
+      "oracleSha256": "7f99c723c61962384dcdac1ae454f5133a19341dab1e3bb1ccb88164ca4c93ef",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each land card in your hand has cycling {R}.",
+          "implementation": [
+            "interpreter: land cards in your hand have cycling {R}, a static that functions on cards in hand (CR 113.6, 702.29a)"
+          ],
+          "engineTestIds": [
+            "cards/tectonic-reformation.test.ts::tectonic-reformation-cycles-a-land"
+          ],
+          "viewerScenarioIds": ["tectonic-reformation-cycles-a-land"]
+        },
+        {
+          "oracleText": "Cycling {2} ({2}, Discard this card: Draw a card.)",
+          "implementation": ["interpreter: cycling {2}"],
+          "engineTestIds": [
+            "cards/tectonic-reformation.test.ts::tectonic-reformation-cycles-itself"
+          ],
+          "viewerScenarioIds": ["tectonic-reformation-cycles-itself"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d1678eed-a335-454c-9fa1-749317500a36": {
+      "name": "Dregscape Sliver",
+      "oracleSha256": "22669b8b3c4f118380cda11dbf20e33ebe245aa4584d5292b6f3df8ed257cf46",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each Sliver creature card in your graveyard has unearth {2}.",
+          "implementation": [
+            "interpreter: Sliver creature cards in your graveyard have unearth {2} (CR 113.6, 702.84a)"
+          ],
+          "engineTestIds": ["cards/dregscape-sliver.test.ts::dregscape-sliver-unearths-another"],
+          "viewerScenarioIds": ["dregscape-sliver-unearths-another"]
+        },
+        {
+          "oracleText": "Unearth {2} ({2}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+          "implementation": ["interpreter: unearth {2}"],
+          "engineTestIds": ["cards/dregscape-sliver.test.ts::dregscape-sliver-unearths-itself"],
+          "viewerScenarioIds": ["dregscape-sliver-unearths-itself"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "4b8d82fe-571d-4fd6-8d0c-77b7e5ef3e23": {
+      "name": "Deeproot Historian",
+      "oracleSha256": "0abfd79ad9149b48e13d014632f61982987146139201653e53f55d8a687b9152",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Merfolk and Druid cards in your graveyard have retrace. (You may cast cards with retrace from your graveyard by discarding a land card in addition to paying their other costs.)",
+          "implementation": [
+            "interpreter: Merfolk and Druid cards in your graveyard have retrace (CR 702.81a)"
+          ],
+          "engineTestIds": ["cards/deeproot-historian.test.ts::deeproot-historian-retrace"],
+          "viewerScenarioIds": ["deeproot-historian-retrace"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "be2b3954-e4d7-438c-a549-252bd7f4a9bd": {
+      "name": "Return the Past",
+      "oracleSha256": "bd295f64c1d926cca78b6f7bfce9316be0e55b578ab27df1fca40635e0b41d41",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "During your turn, each instant and sorcery card in your graveyard has flashback. Its flashback cost is equal to its mana cost.",
+          "implementation": [
+            "interpreter: on your turn, instant and sorcery cards in your graveyard have flashback for their mana cost (CR 702.34a)"
+          ],
+          "engineTestIds": [
+            "cards/return-the-past.test.ts::return-the-past-flashback",
+            "static-lines-batch18.test.ts::Return the Past: no flashback on another player's turn"
+          ],
+          "viewerScenarioIds": ["return-the-past-flashback"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f24fc213-6341-482c-a056-946d0f1dd76b": {
+      "name": "Young Deathclaws",
+      "oracleSha256": "f8778424929fe6d814a72038fb568819a9e49526f43988d77aadcf576a74a60e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Menace (This creature can't be blocked except by two or more creatures.)",
+          "implementation": ["interpreter: menace"],
+          "engineTestIds": ["cards/young-deathclaws.test.ts::young-deathclaws-menace"],
+          "viewerScenarioIds": ["young-deathclaws-menace"]
+        },
+        {
+          "oracleText": "Each creature card in your graveyard has scavenge. The scavenge cost is equal to its mana cost. (Exile a creature card from your graveyard and pay its mana cost: Put a number of +1/+1 counters equal to that card's power on target creature. Scavenge only as a sorcery.)",
+          "implementation": [
+            "interpreter: creature cards in your graveyard have scavenge for their mana cost (CR 702.97a)"
+          ],
+          "engineTestIds": ["cards/young-deathclaws.test.ts::young-deathclaws-scavenge"],
+          "viewerScenarioIds": ["young-deathclaws-scavenge"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "65481ae1-54b2-44d2-91e1-20cd486386da": {
+      "name": "Ob Nixilis Reignited",
+      "oracleSha256": "6fe296f6652bd3fc3a028d5fefe6f57843ada6b541df97619c5203224c4a18d0",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "+1: You draw a card and you lose 1 life.",
+          "implementation": ["interpreter: +1: draw a card and lose 1 life"],
+          "engineTestIds": ["cards/ob-nixilis-reignited.test.ts::ob-nixilis-reignited-plus"],
+          "viewerScenarioIds": ["ob-nixilis-reignited-plus"]
+        },
+        {
+          "oracleText": "−3: Destroy target creature.",
+          "implementation": ["interpreter: −3: destroy target creature"],
+          "engineTestIds": ["cards/ob-nixilis-reignited.test.ts::ob-nixilis-reignited-minus"],
+          "viewerScenarioIds": ["ob-nixilis-reignited-minus"]
+        },
+        {
+          "oracleText": "−8: Target opponent gets an emblem with \"Whenever a player draws a card, you lose 2 life.\"",
+          "implementation": [
+            "interpreter: −8: a target opponent's emblem with a triggered ability (CR 114.1, 114.4)"
+          ],
+          "engineTestIds": ["cards/ob-nixilis-reignited.test.ts::ob-nixilis-reignited-emblem"],
+          "viewerScenarioIds": ["ob-nixilis-reignited-emblem"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "961f1883-2f97-4249-90f9-416279d7a9dd": {
+      "name": "Yue, the Moon Spirit",
+      "oracleSha256": "e7802cea20d1ba9ec4da25ec9711838ad8aecc671179ccb8b75fa99a58f69e3a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying, vigilance",
+          "implementation": ["interpreter: flying and vigilance"],
+          "engineTestIds": ["cards/yue-the-moon-spirit.test.ts::yue-the-moon-spirit-attacks"],
+          "viewerScenarioIds": ["yue-the-moon-spirit-attacks"]
+        },
+        {
+          "oracleText": "Waterbend {5}, {T}: You may cast a noncreature spell from your hand without paying its mana cost. (While paying a waterbend cost, you can tap your artifacts and creatures to help. Each one pays for {1}.)",
+          "implementation": [
+            "interpreter: a waterbend cost, whose generic mana untapped artifacts and creatures may pay, and a free noncreature spell (CR 118.12, 601.2b)"
+          ],
+          "engineTestIds": ["cards/yue-the-moon-spirit.test.ts::yue-the-moon-spirit-waterbends"],
+          "viewerScenarioIds": ["yue-the-moon-spirit-waterbends"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "43037ef5-09e8-4881-beff-ed38cf7574c6": {
+      "name": "Heirloom Epic",
+      "oracleSha256": "299ac9afa88b4ac0d2ba6f12ff163acfd6ac8af1384c97868cc6b9ec63c6019c",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{4}, {T}: Draw a card. For each mana in this ability's activation cost, you may tap an untapped creature you control rather than pay that mana. Activate only as a sorcery.",
+          "implementation": [
+            "interpreter: draw a card, and untapped creatures may be tapped for the mana (CR 118.12)"
+          ],
+          "engineTestIds": ["cards/heirloom-epic.test.ts::heirloom-epic-taps-creatures"],
+          "viewerScenarioIds": ["heirloom-epic-taps-creatures"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "3d28886c-46bf-4d2e-a257-cb9016cc3573": {
+      "name": "Waterbending Lesson",
+      "oracleSha256": "d695e373ce9eb6b2008d5026e9b782fabab5c3dd5730cf7bd485c978906a1600",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Draw three cards. Then discard a card unless you waterbend {2}. (While paying a waterbend cost, you can tap your artifacts and creatures to help. Each one pays for {1}.)",
+          "implementation": ["interpreter: draw three, then discard unless you waterbend {2}"],
+          "engineTestIds": [
+            "cards/waterbending-lesson.test.ts::waterbending-lesson-pays",
+            "cards/waterbending-lesson.test.ts::waterbending-lesson-discards"
+          ],
+          "viewerScenarioIds": ["waterbending-lesson-pays", "waterbending-lesson-discards"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "2fdeb920-2e48-4308-9517-743eec219c04": {
+      "name": "Necrotic Ooze",
+      "oracleSha256": "0b785d14ede7b34a4a5a271e9fb08f74ffc0f9a4e8549859044cc237f95330c4",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "As long as this creature is on the battlefield, it has all activated abilities of all creature cards in all graveyards.",
+          "implementation": [
+            "interpreter: a layer 6 effect that gives it the activated abilities of creature cards in all graveyards (CR 613.1f)"
+          ],
+          "engineTestIds": ["cards/necrotic-ooze.test.ts::necrotic-ooze-uses-a-dead-creature"],
+          "viewerScenarioIds": ["necrotic-ooze-uses-a-dead-creature"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "22f0dbbb-9d8d-42bc-8903-fc0b65e00952": {
+      "name": "Marvin, Murderous Mimic",
+      "oracleSha256": "9222b69857b435eace7eb68d29510d578f4163c72015eda17702f72ce1eb99c8",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Marvin has all activated abilities of creatures you control that don't have the same name as this creature.",
+          "implementation": [
+            "interpreter: a layer 6 effect that gives it the activated abilities of your creatures with other names (CR 613.1f)"
+          ],
+          "engineTestIds": [
+            "cards/marvin-murderous-mimic.test.ts::marvin-murderous-mimic-copies-abilities"
+          ],
+          "viewerScenarioIds": ["marvin-murderous-mimic-copies-abilities"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d7fd16ce-282d-49cd-b2b4-0d25935e7a72": {
+      "name": "Mycoloth",
+      "oracleSha256": "7bb4ed10e5d892eba036d7e1b87285db5524b8c1d9328758c340881a1d474d99",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Devour 2 (As this creature enters, you may sacrifice any number of creatures. It enters with twice that many +1/+1 counters on it.)",
+          "implementation": ["interpreter: devour 2, an as-enters replacement (CR 702.82a)"],
+          "engineTestIds": [
+            "cards/mycoloth.test.ts::mycoloth-devours-two",
+            "cards/mycoloth.test.ts::mycoloth-devours-nothing"
+          ],
+          "viewerScenarioIds": ["mycoloth-devours-two", "mycoloth-devours-nothing"]
+        },
+        {
+          "oracleText": "At the beginning of your upkeep, create a 1/1 green Saproling creature token for each +1/+1 counter on this creature.",
+          "implementation": ["interpreter: a Saproling for each +1/+1 counter at your upkeep"],
+          "engineTestIds": ["cards/mycoloth.test.ts::mycoloth-makes-saprolings"],
+          "viewerScenarioIds": ["mycoloth-makes-saprolings"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "04ea21b3-084b-4746-9b49-99b6ef4f0885": {
+      "name": "Thrumming Hivepool",
+      "oracleSha256": "c2229525229cb5d60b0edcb3a627d9581b9c85929378ecfbc1b546b4160a4b55",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Affinity for Slivers (This spell costs {1} less to cast for each Sliver you control.)",
+          "implementation": ["interpreter: affinity for Slivers (CR 702.41a)"],
+          "engineTestIds": ["cards/thrumming-hivepool.test.ts::thrumming-hivepool-affinity"],
+          "viewerScenarioIds": ["thrumming-hivepool-affinity"]
+        },
+        {
+          "oracleText": "Slivers you control have double strike and haste.",
+          "implementation": ["interpreter: Slivers you control have double strike and haste"],
+          "engineTestIds": ["cards/thrumming-hivepool.test.ts::thrumming-hivepool-affinity"],
+          "viewerScenarioIds": ["thrumming-hivepool-affinity"]
+        },
+        {
+          "oracleText": "At the beginning of your upkeep, create two 1/1 colorless Sliver creature tokens.",
+          "implementation": ["interpreter: two Slivers at your upkeep"],
+          "engineTestIds": ["cards/thrumming-hivepool.test.ts::thrumming-hivepool-upkeep"],
+          "viewerScenarioIds": ["thrumming-hivepool-upkeep"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ebcd864a-b7dd-4330-89e1-80576a9437ec": {
+      "name": "Mycosynth Golem",
+      "oracleSha256": "371b93b0bbda4da274310a2cc6f38fe59c7e61c548ad0928be43c6f89dc47ea0",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)",
+          "implementation": ["interpreter: affinity for artifacts"],
+          "engineTestIds": ["cards/mycosynth-golem.test.ts::mycosynth-golem-own-affinity"],
+          "viewerScenarioIds": ["mycosynth-golem-own-affinity"]
+        },
+        {
+          "oracleText": "Artifact creature spells you cast have affinity for artifacts. (They cost {1} less to cast for each artifact you control.)",
+          "implementation": [
+            "interpreter: artifact creature spells you cast cost {1} less for each artifact you control (CR 702.41a)"
+          ],
+          "engineTestIds": ["cards/mycosynth-golem.test.ts::mycosynth-golem-gives-affinity"],
+          "viewerScenarioIds": ["mycosynth-golem-gives-affinity"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "2309436e-3442-46d7-8ffc-9dc4a2314ae9": {
+      "name": "Haruspex",
+      "oracleSha256": "91607feb629a339aeb5ca04ca6dd0793390f1b069443718456ff41f20dc3f97d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Rapacious Hunger — Whenever another creature dies, put a +1/+1 counter on this creature.",
+          "implementation": ["interpreter: a +1/+1 counter whenever another creature dies"],
+          "engineTestIds": ["cards/haruspex.test.ts::haruspex-grows"],
+          "viewerScenarioIds": ["haruspex-grows"]
+        },
+        {
+          "oracleText": "Devouring Monster — {T}, Remove X +1/+1 counters from this creature: Add X mana of any one color.",
+          "implementation": [
+            "interpreter: a mana ability that removes X counters for X mana of one color (CR 605.1a, 107.3a)"
+          ],
+          "engineTestIds": ["cards/haruspex.test.ts::haruspex-pays-with-counters"],
+          "viewerScenarioIds": ["haruspex-pays-with-counters"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

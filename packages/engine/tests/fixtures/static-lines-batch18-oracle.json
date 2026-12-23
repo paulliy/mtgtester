@@ -1,0 +1,987 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-23",
+  "cards": [
+    {
+      "sha256": "457ec00dd35bd3ed5cfa82a7bc3d389b8bb9069a021abd30d9ee77b6a93f8889",
+      "card": {
+        "oracleId": "f5d1bd3c-0e65-4999-a810-881b2389b40e",
+        "scryfallId": "5d878dab-5ed2-4ef3-b2c7-472290892854",
+        "name": "Conspicuous Snoop",
+        "manaCost": "{R}{R}",
+        "cmc": 2,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Goblin Rogue",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Goblin",
+          "Rogue"
+        ],
+        "oracleText": "Play with the top card of your library revealed.\nYou may cast Goblin spells from the top of your library.\nAs long as the top card of your library is a Goblin card, this creature has all activated abilities of that card.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "41c59bc064df61ca73f5050fae328918f18db71172f1ffc15ee9f49fcefea10b",
+      "card": {
+        "oracleId": "96e25887-e556-423a-8a69-0cd148216f6a",
+        "scryfallId": "bd9384c2-1b55-4da3-91f1-db3d65e98a85",
+        "name": "Dark Impostor",
+        "manaCost": "{2}{B}",
+        "cmc": 3,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Vampire Assassin",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Vampire",
+          "Assassin"
+        ],
+        "oracleText": "{4}{B}{B}: Exile target creature and put a +1/+1 counter on this creature.\nThis creature has all activated abilities of all creature cards exiled with it.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "0abfd79ad9149b48e13d014632f61982987146139201653e53f55d8a687b9152",
+      "card": {
+        "oracleId": "4b8d82fe-571d-4fd6-8d0c-77b7e5ef3e23",
+        "scryfallId": "fffb73ed-5748-4c2a-afe5-e29bf954b578",
+        "name": "Deeproot Historian",
+        "manaCost": "{3}{G}",
+        "cmc": 4,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Merfolk Druid",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Merfolk",
+          "Druid"
+        ],
+        "oracleText": "Merfolk and Druid cards in your graveyard have retrace. (You may cast cards with retrace from your graveyard by discarding a land card in addition to paying their other costs.)",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "59403ae2150eba51e0518fc5b5ffd172b94fb87781a529559d4e22f9b9c88b8e",
+      "card": {
+        "oracleId": "a9a6c2ba-30ba-4e45-9ea0-ea9833342069",
+        "scryfallId": "f7f99431-ae43-4b68-82f0-faf940216c91",
+        "name": "Dragon Broodmother",
+        "manaCost": "{2}{R}{R}{R}{G}",
+        "cmc": 6,
+        "colors": [
+          "G",
+          "R"
+        ],
+        "colorIdentity": [
+          "G",
+          "R"
+        ],
+        "typeLine": "Creature — Dragon",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Dragon"
+        ],
+        "oracleText": "Flying\nAt the beginning of each upkeep, create a 1/1 red and green Dragon creature token with flying and devour 2. (As the token enters, you may sacrifice any number of creatures. It enters with twice that many +1/+1 counters on it.)",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "22669b8b3c4f118380cda11dbf20e33ebe245aa4584d5292b6f3df8ed257cf46",
+      "card": {
+        "oracleId": "d1678eed-a335-454c-9fa1-749317500a36",
+        "scryfallId": "4a835b7e-cd63-486d-8b58-2f443f686e32",
+        "name": "Dregscape Sliver",
+        "manaCost": "{1}{B}",
+        "cmc": 2,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Sliver",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Sliver"
+        ],
+        "oracleText": "Each Sliver creature card in your graveyard has unearth {2}.\nUnearth {2} ({2}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Unearth"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c6aa391e9e66d77712cc0bd8c853a9acf9b7d72462372daa8f268abc30487327",
+      "card": {
+        "oracleId": "93cfa771-067f-44ed-9e29-6caf698ee9aa",
+        "scryfallId": "6d938197-2557-421a-985e-5add932d4bac",
+        "name": "Experiment Kraj",
+        "manaCost": "{2}{G}{G}{U}{U}",
+        "cmc": 6,
+        "colors": [
+          "G",
+          "U"
+        ],
+        "colorIdentity": [
+          "G",
+          "U"
+        ],
+        "typeLine": "Legendary Creature — Ooze Mutant",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Ooze",
+          "Mutant"
+        ],
+        "oracleText": "Experiment Kraj has all activated abilities of each other creature with a +1/+1 counter on it.\n{T}: Put a +1/+1 counter on target creature.",
+        "power": "4",
+        "toughness": "6",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e1ffd32eb9bad325f77db8de6d7fb9438cc71a685fcde1b25517d8ad6fd11e06",
+      "card": {
+        "oracleId": "93438939-3909-4e59-bfe4-760ec73eb57d",
+        "scryfallId": "958cef68-8417-40c1-8943-c816a3c8a2fd",
+        "name": "Graywater's Fixer",
+        "manaCost": "{2}{B}{R}",
+        "cmc": 4,
+        "colors": [
+          "B",
+          "R"
+        ],
+        "colorIdentity": [
+          "B",
+          "R"
+        ],
+        "typeLine": "Creature — Lizard Mercenary",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Lizard",
+          "Mercenary"
+        ],
+        "oracleText": "Each outlaw creature card in your graveyard has encore {X}, where X is its mana value. (Exile it and pay its encore cost: For each opponent, create a token copy that attacks that opponent this turn if able. They gain haste. Sacrifice them at the beginning of the next end step. Activate only as a sorcery.)",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "91607feb629a339aeb5ca04ca6dd0793390f1b069443718456ff41f20dc3f97d",
+      "card": {
+        "oracleId": "2309436e-3442-46d7-8ffc-9dc4a2314ae9",
+        "scryfallId": "76e93d5d-c255-45a6-9217-84ac270740a7",
+        "name": "Haruspex",
+        "manaCost": "{3}{G}",
+        "cmc": 4,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Tyranid",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Tyranid"
+        ],
+        "oracleText": "Rapacious Hunger — Whenever another creature dies, put a +1/+1 counter on this creature.\nDevouring Monster — {T}, Remove X +1/+1 counters from this creature: Add X mana of any one color.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Rapacious Hunger",
+          "Devouring Monster"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "299ac9afa88b4ac0d2ba6f12ff163acfd6ac8af1384c97868cc6b9ec63c6019c",
+      "card": {
+        "oracleId": "43037ef5-09e8-4881-beff-ed38cf7574c6",
+        "scryfallId": "7839ce48-0175-494a-ab89-9bdfb7a50cb1",
+        "name": "Heirloom Epic",
+        "manaCost": "{1}",
+        "cmc": 1,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact — Book",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Book"
+        ],
+        "oracleText": "{4}, {T}: Draw a card. For each mana in this ability's activation cost, you may tap an untapped creature you control rather than pay that mana. Activate only as a sorcery.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e9387bd58685092ac7dd1a5d992007337234e1a5e0f40d1be8f3caa3f1a4fb35",
+      "card": {
+        "oracleId": "234fb291-0b62-4092-9071-81311c71bd53",
+        "scryfallId": "9ec03308-59a2-417a-938f-bdda75080e43",
+        "name": "Katara, Water Tribe's Hope",
+        "manaCost": "{2}{W}{U}{U}",
+        "cmc": 5,
+        "colors": [
+          "U",
+          "W"
+        ],
+        "colorIdentity": [
+          "U",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Human Warrior Ally",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Warrior",
+          "Ally"
+        ],
+        "oracleText": "Vigilance\nWhen Katara enters, create a 1/1 white Ally creature token.\nWaterbend {X}: Creatures you control have base power and toughness X/X until end of turn. X can't be 0. Activate only during your turn. (While paying a waterbend cost, you can tap your artifacts and creatures to help. Each one pays for {1}.)",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Vigilance",
+          "Waterbend"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "9222b69857b435eace7eb68d29510d578f4163c72015eda17702f72ce1eb99c8",
+      "card": {
+        "oracleId": "22f0dbbb-9d8d-42bc-8903-fc0b65e00952",
+        "scryfallId": "66898970-b99b-48f2-9240-68c301c95500",
+        "name": "Marvin, Murderous Mimic",
+        "manaCost": "{2}",
+        "cmc": 2,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Legendary Artifact Creature — Toy",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Artifact",
+          "Creature"
+        ],
+        "subtypes": [
+          "Toy"
+        ],
+        "oracleText": "Marvin has all activated abilities of creatures you control that don't have the same name as this creature.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "7bb4ed10e5d892eba036d7e1b87285db5524b8c1d9328758c340881a1d474d99",
+      "card": {
+        "oracleId": "d7fd16ce-282d-49cd-b2b4-0d25935e7a72",
+        "scryfallId": "924976cf-9b46-4cbf-ab27-07ca72a21608",
+        "name": "Mycoloth",
+        "manaCost": "{3}{G}{G}",
+        "cmc": 5,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Fungus",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Fungus"
+        ],
+        "oracleText": "Devour 2 (As this creature enters, you may sacrifice any number of creatures. It enters with twice that many +1/+1 counters on it.)\nAt the beginning of your upkeep, create a 1/1 green Saproling creature token for each +1/+1 counter on this creature.",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Devour"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "371b93b0bbda4da274310a2cc6f38fe59c7e61c548ad0928be43c6f89dc47ea0",
+      "card": {
+        "oracleId": "ebcd864a-b7dd-4330-89e1-80576a9437ec",
+        "scryfallId": "c3200fa2-182f-4515-b326-ab4fdb95c8c1",
+        "name": "Mycosynth Golem",
+        "manaCost": "{11}",
+        "cmc": 11,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact Creature — Golem",
+        "supertypes": [],
+        "types": [
+          "Artifact",
+          "Creature"
+        ],
+        "subtypes": [
+          "Golem"
+        ],
+        "oracleText": "Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)\nArtifact creature spells you cast have affinity for artifacts. (They cost {1} less to cast for each artifact you control.)",
+        "power": "4",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Affinity"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "0b785d14ede7b34a4a5a271e9fb08f74ffc0f9a4e8549859044cc237f95330c4",
+      "card": {
+        "oracleId": "2fdeb920-2e48-4308-9517-743eec219c04",
+        "scryfallId": "acc3557d-49c6-49cd-a540-1b24897f4e86",
+        "name": "Necrotic Ooze",
+        "manaCost": "{2}{B}{B}",
+        "cmc": 4,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Ooze",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Ooze"
+        ],
+        "oracleText": "As long as this creature is on the battlefield, it has all activated abilities of all creature cards in all graveyards.",
+        "power": "4",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "6fe296f6652bd3fc3a028d5fefe6f57843ada6b541df97619c5203224c4a18d0",
+      "card": {
+        "oracleId": "65481ae1-54b2-44d2-91e1-20cd486386da",
+        "scryfallId": "5af237ad-9294-47f5-a338-f9ca4fce3e70",
+        "name": "Ob Nixilis Reignited",
+        "manaCost": "{3}{B}{B}",
+        "cmc": 5,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Legendary Planeswalker — Nixilis",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Planeswalker"
+        ],
+        "subtypes": [
+          "Nixilis"
+        ],
+        "oracleText": "+1: You draw a card and you lose 1 life.\n−3: Destroy target creature.\n−8: Target opponent gets an emblem with \"Whenever a player draws a card, you lose 2 life.\"",
+        "power": null,
+        "toughness": null,
+        "loyalty": "5",
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "bd295f64c1d926cca78b6f7bfce9316be0e55b578ab27df1fca40635e0b41d41",
+      "card": {
+        "oracleId": "be2b3954-e4d7-438c-a549-252bd7f4a9bd",
+        "scryfallId": "74de4341-d10a-47c6-8a60-9dfa491f1d02",
+        "name": "Return the Past",
+        "manaCost": "{4}{R}{R}",
+        "cmc": 6,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "During your turn, each instant and sorcery card in your graveyard has flashback. Its flashback cost is equal to its mana cost.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e0427bf4762b934c9053077c0413e923b052318f22ed9f1d704eec56eb83715c",
+      "card": {
+        "oracleId": "e445825a-e70e-4796-99be-4a7c4080b8cc",
+        "scryfallId": "131a68e6-09ee-4afd-a0e1-d63bbc0775e8",
+        "name": "Rhet-Tomb Mystic",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Zombie Bird Wizard",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Zombie",
+          "Bird",
+          "Wizard"
+        ],
+        "oracleText": "Flying\nEach creature card in your hand has cycling {1}{U}. ({1}{U}, Discard that card: Draw a card.)",
+        "power": "2",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f8a9af70455791f503a0558c343d6267ee79088579434cec94d9d32496c15a0f",
+      "card": {
+        "oracleId": "c3e4a6ce-4a36-43a4-8e80-3c16a9101b79",
+        "scryfallId": "b467929d-5fc3-4104-8a29-a8157835f274",
+        "name": "Solemn Doomguide",
+        "manaCost": "{3}{B}{B}",
+        "cmc": 5,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Tiefling Cleric",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Tiefling",
+          "Cleric"
+        ],
+        "oracleText": "Flying\nEach creature card in your graveyard that's a Cleric, Rogue, Warrior, and/or Wizard has unearth {1}{B}. ({1}{B}: Return the card to the battlefield. The creature gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+        "power": "4",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "7f99c723c61962384dcdac1ae454f5133a19341dab1e3bb1ccb88164ca4c93ef",
+      "card": {
+        "oracleId": "10da681b-50bd-4a1b-9934-f0c90e0af55c",
+        "scryfallId": "656c3e32-8928-4b99-b79c-5761c592aa3d",
+        "name": "Tectonic Reformation",
+        "manaCost": "{1}{R}",
+        "cmc": 2,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Each land card in your hand has cycling {R}.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Cycling"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c72a98bfc3e670112b1aacd116f950d7cf39231014d2fb309dd9a6cbed6dbb4a",
+      "card": {
+        "oracleId": "be922360-ee9f-4cfb-bf10-d481c5de5cb1",
+        "scryfallId": "0ecd8b38-9ee5-41a5-9b93-21c33fc1a6ff",
+        "name": "The Unagi of Kyoshi Island",
+        "manaCost": "{3}{U}{U}",
+        "cmc": 5,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Legendary Creature — Serpent",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Serpent"
+        ],
+        "oracleText": "Flash\nWard—Waterbend {4}. (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {4}. They can tap their artifacts and creatures to help. Each one pays for {1}.)\nWhenever an opponent draws their second card each turn, you draw two cards.",
+        "power": "5",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Ward",
+          "Flash",
+          "Waterbend"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c2229525229cb5d60b0edcb3a627d9581b9c85929378ecfbc1b546b4160a4b55",
+      "card": {
+        "oracleId": "04ea21b3-084b-4746-9b49-99b6ef4f0885",
+        "scryfallId": "85caf659-7b43-462e-a342-34703d46eb57",
+        "name": "Thrumming Hivepool",
+        "manaCost": "{6}",
+        "cmc": 6,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "Affinity for Slivers (This spell costs {1} less to cast for each Sliver you control.)\nSlivers you control have double strike and haste.\nAt the beginning of your upkeep, create two 1/1 colorless Sliver creature tokens.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Affinity"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "5860daa2ecb98cabed5286e6bdb7da960c2a57aef9141e3086a35e70e31f2c89",
+      "card": {
+        "oracleId": "61e3709e-7ecd-4a59-bca1-019d16795740",
+        "scryfallId": "aa5086e0-e2f2-498f-9035-1b31e1d21e0a",
+        "name": "Travel the Overworld",
+        "manaCost": "{5}{U}{U}",
+        "cmc": 7,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Affinity for Towns (This spell costs {1} less to cast for each Town you control.)\nDraw four cards.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Affinity"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "09d2776e1a9705ca9619162e72b51f57974cc2054f23a445f6d49521e798b6c6",
+      "card": {
+        "oracleId": "64acb083-a0a3-46ec-9c93-b2ac36878703",
+        "scryfallId": "4e744b6c-1c2f-451a-818a-5ee7785b5213",
+        "name": "Water Tribe Rallier",
+        "manaCost": "{1}{W}",
+        "cmc": 2,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Human Soldier Ally",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Soldier",
+          "Ally"
+        ],
+        "oracleText": "Waterbend {5}: Look at the top four cards of your library. You may reveal a creature card with power 3 or less from among them and put it into your hand. Put the rest on the bottom of your library in a random order. (While paying a waterbend cost, you can tap your artifacts and creatures to help. Each one pays for {1}.)",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Waterbend"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f02ea0e0686b1bb39f8279dafade6feb23d85a806bbfee50977a8366d9d3802a",
+      "card": {
+        "oracleId": "aeddfdc2-149b-4703-ba57-8d844b25ef08",
+        "scryfallId": "3f57e0f9-e232-489c-b991-d0d23f75d8dd",
+        "name": "Waterbender Ascension",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Whenever a creature you control deals combat damage to a player, put a quest counter on this enchantment. Then if it has four or more quest counters on it, draw a card.\nWaterbend {4}: Target creature can't be blocked this turn. (While paying a waterbend cost, you can tap your artifacts and creatures to help. Each one pays for {1}.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Waterbend"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "d695e373ce9eb6b2008d5026e9b782fabab5c3dd5730cf7bd485c978906a1600",
+      "card": {
+        "oracleId": "3d28886c-46bf-4d2e-a257-cb9016cc3573",
+        "scryfallId": "4f81e3b5-a0a9-4764-8c2d-b499ce1740b4",
+        "name": "Waterbending Lesson",
+        "manaCost": "{3}{U}",
+        "cmc": 4,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Sorcery — Lesson",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [
+          "Lesson"
+        ],
+        "oracleText": "Draw three cards. Then discard a card unless you waterbend {2}. (While paying a waterbend cost, you can tap your artifacts and creatures to help. Each one pays for {1}.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Waterbend"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "1d306934db021e94d52d4d2211c117211cac7bd4d8eadf65d31f4e3c9d538c7d",
+      "card": {
+        "oracleId": "108ae90a-50fa-4cfd-b751-d630e41425fe",
+        "scryfallId": "5bd498cc-a609-4457-9325-6888d59ca36f",
+        "name": "Wrenn and Six",
+        "manaCost": "{R}{G}",
+        "cmc": 2,
+        "colors": [
+          "G",
+          "R"
+        ],
+        "colorIdentity": [
+          "G",
+          "R"
+        ],
+        "typeLine": "Legendary Planeswalker — Wrenn",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Planeswalker"
+        ],
+        "subtypes": [
+          "Wrenn"
+        ],
+        "oracleText": "+1: Return up to one target land card from your graveyard to your hand.\n−1: Wrenn and Six deals 1 damage to any target.\n−7: You get an emblem with \"Instant and sorcery cards in your graveyard have retrace.\" (You may cast instant and sorcery cards from your graveyard by discarding a land card in addition to paying their other costs.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": "3",
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f8778424929fe6d814a72038fb568819a9e49526f43988d77aadcf576a74a60e",
+      "card": {
+        "oracleId": "f24fc213-6341-482c-a056-946d0f1dd76b",
+        "scryfallId": "64d5e6bd-de46-4bc2-854b-cc6cae713f98",
+        "name": "Young Deathclaws",
+        "manaCost": "{2}{B}{G}",
+        "cmc": 4,
+        "colors": [
+          "B",
+          "G"
+        ],
+        "colorIdentity": [
+          "B",
+          "G"
+        ],
+        "typeLine": "Creature — Lizard Mutant",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Lizard",
+          "Mutant"
+        ],
+        "oracleText": "Menace (This creature can't be blocked except by two or more creatures.)\nEach creature card in your graveyard has scavenge. The scavenge cost is equal to its mana cost. (Exile a creature card from your graveyard and pay its mana cost: Put a number of +1/+1 counters equal to that card's power on target creature. Scavenge only as a sorcery.)",
+        "power": "4",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Menace"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e7802cea20d1ba9ec4da25ec9711838ad8aecc671179ccb8b75fa99a58f69e3a",
+      "card": {
+        "oracleId": "961f1883-2f97-4249-90f9-416279d7a9dd",
+        "scryfallId": "ecdac50f-c639-43fc-a03e-d488fac96ae2",
+        "name": "Yue, the Moon Spirit",
+        "manaCost": "{3}{U}",
+        "cmc": 4,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Legendary Creature — Spirit Ally",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Spirit",
+          "Ally"
+        ],
+        "oracleText": "Flying, vigilance\nWaterbend {5}, {T}: You may cast a noncreature spell from your hand without paying its mana cost. (While paying a waterbend cost, you can tap your artifacts and creatures to help. Each one pays for {1}.)",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Vigilance",
+          "Waterbend"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

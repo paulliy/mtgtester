@@ -2587,10 +2587,11 @@ export function activatingAbilitiesBlockedFor(
 }
 
 /**
- * The power a creature spell has on the stack: printed, or what its characteristic-defining
- * ability says, which works in every zone (CR 604.3). "You" there is the spell's controller.
+ * The power of a creature spell, or of a creature card outside the battlefield: printed, or what
+ * its characteristic-defining ability says, which works in every zone (CR 604.3). "You" there is
+ * the spell's controller, or the card's owner.
  */
-function spellPower(ctx: GameContext, def: CardDefinition, casterId: PlayerId): number {
+export function spellPower(ctx: GameContext, def: CardDefinition, casterId: PlayerId): number {
   if (def.power !== null) return def.power;
   for (const { affects, condition, op } of def.staticEffects)
     if (affects.kind === 'self' && condition === undefined && op.layer === 7 && op.sublayer === 'a')

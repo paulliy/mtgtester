@@ -52,9 +52,14 @@ export function encoreAbility(cost: ParsedManaCost, description: string): Activa
 
 /**
  * Scavenge (CR 702.97a): "{cost}, Exile this card from your graveyard: Put a number of +1/+1
- * counters equal to this card's power on target creature. Activate only as a sorcery."
+ * counters equal to this card's power on target creature. Activate only as a sorcery." The card is
+ * in exile once the cost is paid, so its printed `power` is passed in.
  */
-export function scavengeAbility(cost: ParsedManaCost, description: string): ActivatedAbility {
+export function scavengeAbility(
+  cost: ParsedManaCost,
+  power: number,
+  description: string,
+): ActivatedAbility {
   return {
     costs: [{ kind: 'mana', cost }, { kind: 'exileSelfFromGraveyard' }],
     timing: 'sorcery',
@@ -62,9 +67,7 @@ export function scavengeAbility(cost: ParsedManaCost, description: string): Acti
     ability: {
       kind: 'activated',
       targets: [{ kind: 'creature' }],
-      effects: [
-        { op: 'putCounters', target: 0, counter: '+1/+1', count: { kind: 'powerOfSource' } },
-      ],
+      effects: [{ op: 'putCounters', target: 0, counter: '+1/+1', count: constant(power) }],
       description,
     },
   };
@@ -115,9 +118,7 @@ export function parseZoneGrant(lower: string, card: OracleCard): RuleStatic[] | 
   const zone = m[3] as 'hand' | 'graveyard';
   const filter = cardFilter(m[2] as string, m[4], card);
   if (filter === null) return null;
-  const rule = (
-    grant: Extract<RuleStatic, { kind: 'cardsInZoneHave' }>['grant'],
-  ): RuleStatic[] => [
+  const rule = (grant: Extract<RuleStatic, { kind: 'cardsInZoneHave' }>['grant']): RuleStatic[] => [
     {
       kind: 'cardsInZoneHave',
       zone,

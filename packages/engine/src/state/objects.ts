@@ -3225,6 +3225,48 @@ export function attachPermanent(
   return true;
 }
 
+/** The tokens one "create `count` tokens" event makes, its replacements applied. */
+function plannedTokens(
+  ctx: GameContext,
+  spec: TokenSpec,
+  count: number,
+  controllerId: PlayerId,
+  countIncludesMultiplier: boolean,
+  order: readonly string[] | undefined,
+): TokenGroup[] {
+  if (!countIncludesMultiplier) return planTokenCreation(ctx, spec, count, controllerId, order);
+  return withReadScope(ctx, () =>
+    replaceTokenEvent(
+      [{ spec, count, named: true }],
+      tokenReplacementsFor(ctx, controllerId).filter(({ kind }) => kind !== 'multiply'),
+      defaultTokenReplacement,
+    ),
+  );
+}
+
+/** Create the tokens of one planned event, and queue what sees them. */
+function createAsOneEvent(
+  ctx: GameContext,
+  groups: readonly TokenGroup[],
+  controllerId: PlayerId,
+  entersTapped: boolean,
+): EnginePermanent[] {
+  const { created, effects } = createPlannedTokens(ctx, groups, controllerId, entersTapped);
+  if (created.length > 0) {
+    // A replacement's extra tokens join the same modified creation event (CR 614.1c), so they
+    // enter simultaneously with the rest and every observer sees one event. The return value
+    // stays the tokens the effect made (doubled, or made instead); callers find the additional
+    // tokens on the battlefield.
+    queueTokenCreatedEvent(ctx, created);
+    queueTriggersForEvent(
+      ctx,
+      'enters',
+      created.map((permanent) => ({ permanent })),
+    );
+  }
+  return effects;
+}
+
 /**
  * Create `count` tokens as ONE creation event: each token is a separate object with its own ETB
  * trigger (CR 707.2), but the "one or more tokens would be created" replacements above see a
@@ -3242,42 +3284,19 @@ export function createTokens(
   order?: readonly string[],
 ): EnginePermanent[] {
   if (count <= 0) return [];
-  let created: EnginePermanent[];
-  let effects: EnginePermanent[];
-  if (countIncludesMultiplier) {
-    ({ created, effects } = createPlannedTokens(
-      ctx,
-      withReadScope(ctx, () =>
-        replaceTokenEvent(
-          [{ spec, count, named: true }],
-          tokenReplacementsFor(ctx, controllerId).filter(({ kind }) => kind !== 'multiply'),
-          defaultTokenReplacement,
-        ),
-      ),
-      controllerId,
-      entersTapped,
-    ));
-  } else {
-    ({ created, effects } = createPlannedTokens(
-      ctx,
-      planTokenCreation(ctx, spec, count, controllerId, order),
-      controllerId,
-      entersTapped,
-    ));
-  }
-  if (created.length > 0) {
-    // A replacement's extra tokens join the same modified creation event (CR 614.1c), so they
-    // enter simultaneously with the rest and every observer sees one event. The return value
-    // stays the tokens the effect made (doubled, or made instead); callers find the additional
-    // tokens on the battlefield.
-    queueTokenCreatedEvent(ctx, created);
-    queueTriggersForEvent(
-      ctx,
-      'enters',
-      created.map((permanent) => ({ permanent })),
-    );
-  }
-  return effects;
+  const groups = plannedTokens(ctx, spec, count, controllerId, countIncludesMultiplier, order);
+  return createAsOneEvent(ctx, groups, controllerId, entersTapped);
+}
+
+/** `createTokens` for a token that may have devour: its controller sacrifices as it enters. */
+export function* createTokensThatMayDevour(
+  ...args: Parameters<typeof createTokens>
+): GameGen<EnginePermanent[]> {
+  const [ctx, spec, count, controllerId, entersTapped = false, multiplied = false, order] = args;
+  if (count <= 0) return [];
+  const planned = plannedTokens(ctx, spec, count, controllerId, multiplied, order);
+  const groups = yield* devouringTokenGroups(ctx, planned, controllerId);
+  return createAsOneEvent(ctx, groups, controllerId, entersTapped);
 }
 
 /**
@@ -3432,13 +3451,13 @@ function* devouringTokenGroups(
 ): GameGen<TokenGroup[]> {
   const out: TokenGroup[] = [];
   for (const group of groups) {
-    const { nextObjectNum } = ctx.state;
-    const { stub } = tokenObject(ctx, group.spec, controllerId);
-    ctx.state.nextObjectNum = nextObjectNum;
-    if (ctx.defs.get(stub.oracleId)?.devour === undefined) {
+    if ((group.spec.devour ?? (group.spec as CopyTokenSpec).copyDefinition?.devour) === undefined) {
       out.push(group);
       continue;
     }
+    const { nextObjectNum } = ctx.state;
+    const { stub } = tokenObject(ctx, group.spec, controllerId);
+    ctx.state.nextObjectNum = nextObjectNum;
     for (let i = 0; i < group.count; i++)
       out.push({
         ...group,
@@ -6284,7 +6303,7 @@ export function queuePlayerTriggersForEvent(
   /** The event as `ability` sees it from a source `controllerId` controls, or null: no trigger. */
   const eventFor = (
     ability: Ability,
-    watcher: { cardId: CardId; id: ObjectId; controllerId: PlayerId },
+    watcher: { cardId: CardId; id?: ObjectId; controllerId: PlayerId },
   ): { eventPlayerId: PlayerId; oncePerTurn: boolean } | null => {
     const spec = ability.trigger;
     if (spec === undefined || spec.when !== when) return null;
@@ -6340,7 +6359,7 @@ export function queuePlayerTriggersForEvent(
         (facts.land === undefined ||
           !selectMatches(captureObjectFacts(ctx, facts.land.permanent).candidate, spec.filter, {
             cardId: watcher.cardId,
-            objectId: watcher.id,
+            ...(watcher.id === undefined ? {} : { objectId: watcher.id }),
             controllerId: watcher.controllerId,
           }))
       )
@@ -6348,7 +6367,7 @@ export function queuePlayerTriggersForEvent(
     }
     const source: SelectorSource = {
       cardId: watcher.cardId,
-      objectId: watcher.id,
+      ...(watcher.id === undefined ? {} : { objectId: watcher.id }),
       controllerId: watcher.controllerId,
       eventPlayerId,
     };
@@ -6365,13 +6384,15 @@ export function queuePlayerTriggersForEvent(
   };
   const queue = (
     ability: Ability,
-    watcher: Pick<TriggerWatcher, 'id' | 'cardId' | 'oracleId' | 'name' | 'controllerId'>,
+    watcher: Pick<TriggerWatcher, 'cardId' | 'oracleId' | 'name' | 'controllerId'> & {
+      id?: ObjectId;
+    },
     eventPlayerId: PlayerId,
   ): void => {
     ctx.state.pendingTriggers.push({
       controllerId: watcher.controllerId,
       sourceCardId: watcher.cardId,
-      sourceObjectId: watcher.id,
+      ...(watcher.id === undefined ? {} : { sourceObjectId: watcher.id }),
       sourceOracleId: watcher.oracleId,
       sourceName: watcher.name,
       ability,
@@ -6414,6 +6435,21 @@ export function queuePlayerTriggersForEvent(
       for (const ability of watcher.abilities) {
         const event = eventFor(ability, watcher);
         if (event !== null) queue(ability, watcher, event.eventPlayerId);
+      }
+    }
+    // Emblems (CR 114.4): "Whenever a player draws a card, you lose 2 life" (Ob Nixilis Reignited).
+    for (const { emblems } of ctx.state.players) {
+      for (const emblem of emblems) {
+        const watcher = {
+          cardId: emblem.id,
+          oracleId: '' as OracleId,
+          name: emblem.name,
+          controllerId: emblem.controllerId,
+        };
+        for (const ability of emblem.abilities) {
+          const event = eventFor(ability, watcher);
+          if (event !== null) queue(ability, watcher, event.eventPlayerId);
+        }
       }
     }
   });

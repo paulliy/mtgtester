@@ -4,7 +4,7 @@ import { encoreAbility, scavengeAbility } from '../cards/grammar/zone-grants';
 import type { RuleStatic } from '../cards/rule-statics';
 import { emptyCost } from '../mana/cost';
 import { selectMatches } from '../cards/selector';
-import { cardZoneCandidate, gatherRuleStatics, getDefByOracleId } from './queries';
+import { cardZoneCandidate, gatherRuleStatics, getDefByOracleId, spellPower } from './queries';
 import { spellManaValue } from './objects';
 import type { EngineCardObject, GameContext } from './types';
 
@@ -43,9 +43,19 @@ export function zoneActivatedAbilities(
         return [grant.activatedAbility];
       case 'scavenge':
         // Without a mana cost there is no scavenge cost to pay (CR 118.6).
-        return def.manaCost === null ? [] : [scavengeAbility(def.manaCost, 'Scavenge')];
+        return def.manaCost === null
+          ? []
+          : [
+              scavengeAbility(
+                def.manaCost,
+                Math.max(0, spellPower(ctx, def, card.ownerId)),
+                'Scavenge',
+              ),
+            ];
       case 'encore':
-        return [encoreAbility({ ...emptyCost(), generic: spellManaValue(def, undefined) }, 'Encore')];
+        return [
+          encoreAbility({ ...emptyCost(), generic: spellManaValue(def, undefined) }, 'Encore'),
+        ];
       case 'flashback':
       case 'retrace':
         return [];
