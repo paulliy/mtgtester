@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "card": "Scheming Aspirant",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "scheming-aspirant-proliferate-twice",
+      "title": "Scheming Aspirant: triggers for each time you proliferate",
+      "clauses": [1],
+      "instructions": [
+        "Cast Expansion Algorithm with X = 2 and add to the +1/+1 counter on Scenario Bear each time."
+      ],
+      "expectedOutcome": "Scenario Bear goes from one counter to three. Scheming Aspirant triggers twice, so each opponent loses 4 life and P1 gains 4.",
+      "seats": {
+        "P1": {
+          "hand": ["Expansion Algorithm"],
+          "battlefield": [
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Scheming Aspirant",
+            {
+              "card": "Scenario Bear",
+              "counters": {
+                "+1/+1": 1
+              }
+            }
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Expansion Algorithm.*X ?= ?2$/"
+        },
+        {
+          "player": "P1",
+          "choose": "Proliferate Scenario Bear"
+        },
+        {
+          "player": "P1",
+          "choose": "Proliferate Scenario Bear"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Scheming Aspirant/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 5,
+            "toughness": 5,
+            "player": "P1"
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 44
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        }
+      ]
+    }
+  ]
+}

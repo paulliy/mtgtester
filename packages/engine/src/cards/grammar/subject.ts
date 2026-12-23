@@ -197,9 +197,10 @@ function parseSubjectUntraced(phrase: string, card: OracleCard): Selector | null
     parts.push({ kind: 'attackingEventPlayer' });
     noun = attackingEventPlayer[1] as string;
   }
-  const powerClause = noun.match(/^(.+) with power (\d+) or greater$/);
+  const powerClause = noun.match(/^(.+) with power (\d+) or (greater|less)$/);
   if (powerClause !== null) {
-    parts.push(powerAtLeast(Number(powerClause[2])));
+    const power = Number(powerClause[2]);
+    parts.push(powerClause[3] === 'less' ? { kind: 'powerAtMost', n: power } : powerAtLeast(power));
     noun = powerClause[1] as string;
   }
 
@@ -413,6 +414,14 @@ function parseSubjectUntraced(phrase: string, card: OracleCard): Selector | null
  * Returns null for anything unrecognized, leaving the card unmodeled: a trigger with a subject
  * that silently matches nothing would never fire, which is a misplay every game.
  */
+/** Adjectives of a trigger subject that no card type or subtype covers. */
+const QUALIFIERS: Record<string, Selector> = {
+  historic: anyOf(ofType('Artifact'), ofSupertype('Legendary'), ofSubtype('Saga')),
+  modified: { kind: 'isModified' },
+  nonbasic: not(ofSupertype('Basic')),
+  snow: ofSupertype('Snow'),
+};
+
 /** "Outlaw" (CR 700.12): an Assassin, Mercenary, Pirate, Rogue, or Warlock. */
 const OUTLAW: Selector = anyOf(
   ...['Assassin', 'Mercenary', 'Pirate', 'Rogue', 'Warlock'].map((subtype) => ofSubtype(subtype)),
@@ -481,6 +490,41 @@ function parseTriggerSubjectUntraced(phrase: string, card: OracleCard): Selector
     }
   }
 
+  // "a Kraken, Leviathan, Octopus, or Serpent you control" (Spawning Kraken): any of the tribes.
+  {
+    const m = noun.match(/^((?:[a-z-]+, )+or [a-z-]+)( you control| an opponent controls)?$/);
+    const tribes = m === null ? [] : (m[1] as string).split(/, or |, /);
+    const subtypes = tribes.map((tribe) => resolveSubtype(titleCase(tribe), card));
+    if (m !== null && subtypes.every((subtype) => subtype !== null)) {
+      parts.push(anyOf(...subtypes.map((subtype) => ofSubtype(subtype as string))));
+      if (m[2] === ' you control') parts.push(YOURS);
+      else if (m[2] !== undefined) parts.push(OPPONENTS);
+      return parts.length === 1 ? (parts[0] as Selector) : allOf(...parts);
+    }
+  }
+
+  // "Whenever an equipped creature you control dies" (Stone Haven Outfitter): any of them, unlike
+  // "equipped creature" alone, which is the one this Equipment is attached to.
+  if (/^(?:an|another) equipped creature you control/.test(phrase)) {
+    parts.push(IS_EQUIPPED);
+    noun = noun.replace(/^equipped /, '');
+  }
+  // "a **historic** creature you control" (Aya of Alexandria, CR 700.6), "a **modified** creature
+  // you control" (SP//dr, CR 700.9), "a **nonbasic** land" (Spectrum Sentinel), "another **snow**
+  // permanent" (Iceberg Cancrix).
+  {
+    const m = noun.match(/^(historic|modified|nonbasic|snow) (.+)$/);
+    if (m !== null) {
+      parts.push(QUALIFIERS[m[1] as string] as Selector);
+      noun = m[2] as string;
+    }
+  }
+  // "a creature you control with power equal to its toughness" (Symmetry Matrix).
+  if (noun.endsWith(' with power equal to its toughness')) {
+    parts.push({ kind: 'powerEqualsToughness' });
+    noun = noun.slice(0, -' with power equal to its toughness'.length);
+  }
+
   // "Whenever an enchanted creature dies" (Hateful Eidolon): any creature with an Aura attached,
   // read off the leaving creature's last-known facts.
   if (noun === 'enchanted creature') {
@@ -491,6 +535,15 @@ function parseTriggerSubjectUntraced(phrase: string, card: OracleCard): Selector
   if (noun.startsWith('nontoken ')) {
     parts.push(not(IS_TOKEN));
     noun = noun.slice('nontoken '.length);
+  }
+  // "a **nonland** creature you control" (Beifong's Bounty Hunters): one negated card type.
+  {
+    const m = noun.match(/^non(land|creature|artifact|enchantment) (.+)$/);
+    const type = m === null ? undefined : CARD_TYPE_SINGULARS[m[1] as string];
+    if (m !== null && type !== undefined && !/^permanents?\b/.test(m[2] as string)) {
+      parts.push(not(ofType(type)));
+      noun = m[2] as string;
+    }
   }
   // "another **non-Hydra** creature you control" (Hydra Trainer's kin): a hyphenated negated tribe.
   {
@@ -535,6 +588,12 @@ function parseTriggerSubjectUntraced(phrase: string, card: OracleCard): Selector
         : powerAtLeast(Number(powerMatch[2])),
     );
     noun = powerMatch[1] as string;
+  }
+  // "Whenever a creature you control with power or toughness 1 or less dies" (Arnyn).
+  const eitherMatch = noun.match(/^(.+) with power or toughness (\d+) or (greater|less)$/);
+  if (eitherMatch !== null) {
+    parts.push(powerOrToughness(Number(eitherMatch[2]), eitherMatch[3] as string));
+    noun = eitherMatch[1] as string;
   }
   // "Whenever a creature you control with toughness 4 or greater dies" (Ulvenwald Observer): the
   // same event-time check on toughness, last-known for a leaving creature (CR 603.10a).
@@ -639,9 +698,10 @@ function parseMassSubjectUntraced(phrase: string, card: OracleCard): Selector | 
     noun = equippedClause[1] as string;
   }
 
-  const powerClause = noun.match(/^(.+) with power (\d+) or greater$/i);
+  const powerClause = noun.match(/^(.+) with power (\d+) or (greater|less)$/i);
   if (powerClause !== null) {
-    parts.push(powerAtLeast(Number(powerClause[2])));
+    const power = Number(powerClause[2]);
+    parts.push(powerClause[3] === 'less' ? { kind: 'powerAtMost', n: power } : powerAtLeast(power));
     noun = powerClause[1] as string;
   }
 
@@ -951,6 +1011,17 @@ function parseSearchFilterUntraced(phrase: string, card: OracleCard): Selector |
 
   // "basic land" — a supertype plus a type, not a subtype.
   if (noun === 'basic land') return allOf(ofSupertype('Basic'), ofType('Land'));
+  // "a snow land card" (Into the North): the supertype beside the rest of the filter.
+  if (/^snow [a-z ]+$/.test(noun)) {
+    const rest = parseSearchFilter(`${noun.slice('snow '.length)} card`, card);
+    if (rest !== null) return allOf(ofSupertype('Snow'), rest);
+  }
+  // "a basic Plains card" (Loyal Warhound).
+  {
+    const type = titleCase(noun.replace(/^basic /, ''));
+    if (noun.startsWith('basic ') && LAND_SUBTYPES.includes(type))
+      return allOf(ofSupertype('Basic'), ofSubtype(type));
+  }
   // "a basic Forest, Island, or Mountain card" (the Landscapes, Riveteers Overlook): a basic land
   // of one of the named basic land types (CR 205.3i).
   {
@@ -1072,6 +1143,34 @@ function parseCompoundSpellFilter(phrase: string, noun: string, card: OracleCard
     return base === ANY_SPELL
       ? withKeyword(keyword[2] as string)
       : allOf(base, withKeyword(keyword[2] as string));
+  }
+  // "another spell that has flash" (Slitherwisp) / "a creature spell that has an Adventure"
+  // (Edgewall Innkeeper).
+  const that = phrase.match(/^(.+ spells?) that ha(?:s|ve) (an adventure|[a-z ]+)$/);
+  if (that !== null) {
+    const quality: Selector | null =
+      that[2] === 'an adventure'
+        ? { kind: 'hasAdventure' }
+        : KEYWORD_SET.has(that[2] as string)
+          ? withKeyword(that[2] as string)
+          : null;
+    const another = /^another /.test(that[1] as string);
+    const base =
+      quality === null
+        ? null
+        : parseSpellFilter((that[1] as string).replace(/^another /, 'a '), card);
+    if (quality === null || base === null) return null;
+    const parts = [...(another ? [OTHER] : []), ...(base === ANY_SPELL ? [] : [base]), quality];
+    return parts.length === 1 ? quality : allOf(...parts);
+  }
+  // "a noncreature spell or a Dragon spell" (Runescale Stormbrood): either of two whole filters.
+  const wholeSides = phrase.match(/^(an? .+ spell) or (an? .+ spell)$/);
+  if (wholeSides !== null) {
+    const sides = [wholeSides[1], wholeSides[2]].map((side) =>
+      parseSpellFilter(side as string, card),
+    );
+    if (sides.some((side) => side === null || side === ANY_SPELL)) return null;
+    return anyOf(...(sides as Selector[]));
   }
   // "and" joins two plural groups ("Aura and Equipment spells"); a singular "a red and green
   // spell" would instead be one spell with both, so only "or" is read there.
@@ -1296,6 +1395,13 @@ function parseTargetClauseUntraced(
   };
 }
 
+/** "with power or toughness 4 or greater": either number is enough. */
+function powerOrToughness(n: number, bound: string): Selector {
+  return bound === 'greater'
+    ? anyOf(powerAtLeast(n), toughnessAtLeast(n))
+    : anyOf(powerAtMost(n), { kind: 'toughnessAtMost', n });
+}
+
 const QUALIFIER_SUPERTYPES: Record<string, string> = {
   legendary: 'Legendary',
   basic: 'Basic',
@@ -1415,24 +1521,22 @@ function parseQualifiedTargetNoun(text: string): { kind: TargetKind; filter?: Se
   }
   // A trailing "with power N or greater/less" or "with <keyword>".
   const power = rest.match(/^(.+) with power (\d+) or (greater|less)$/);
-  const toughness = rest.match(/^(.+) with toughness (\d+) or less$/);
-  // "target creature with power or toughness 4 or greater" (Repel Calamity).
+  const toughness = rest.match(/^(.+) with toughness (\d+) or (greater|less)$/);
   const either = rest.match(/^(.+) with power or toughness (\d+) or (greater|less)$/);
+  const total = rest.match(/^(.+) with total power and toughness (\d+) or less$/);
   if (either !== null) {
-    const n = Number(either[2]);
-    filters.push(
-      either[3] === 'greater'
-        ? anyOf(powerAtLeast(n), { kind: 'toughnessAtLeast', n })
-        : anyOf({ kind: 'powerAtMost', n }, { kind: 'toughnessAtMost', n }),
-    );
+    filters.push(powerOrToughness(Number(either[2]), either[3] as string));
     rest = either[1] as string;
-  }
-  if (power !== null) {
+  } else if (total !== null) {
+    filters.push({ kind: 'powerPlusToughnessAtMost', n: Number(total[2]) });
+    rest = total[1] as string;
+  } else if (power !== null) {
     const n = Number(power[2]);
     filters.push(power[3] === 'greater' ? powerAtLeast(n) : { kind: 'powerAtMost', n });
     rest = power[1] as string;
   } else if (toughness !== null) {
-    filters.push({ kind: 'toughnessAtMost', n: Number(toughness[2]) });
+    const n = Number(toughness[2]);
+    filters.push(toughness[3] === 'greater' ? toughnessAtLeast(n) : { kind: 'toughnessAtMost', n });
     rest = toughness[1] as string;
   } else {
     const keyword = rest.match(/^(.+) with ([a-z ]+)$/);

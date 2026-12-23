@@ -131,13 +131,6 @@ export function prepareScenario(ctx: GameContext, spec: PreparedScenarioSpec): v
     }
   }
 
-  // Every player has had an upkeep in a settled mid-game position: the latest is their last turn's.
-  const seats = ctx.state.players;
-  const active = seats.findIndex((player) => player.id === spec.currentTurnPlayer);
-  seats.forEach((player, seat) => {
-    player.lastUpkeepTurn = spec.turnNumber - ((active - seat + seats.length) % seats.length);
-  });
-
   const pendingAttachments: Array<{
     permanent: EnginePermanent;
     host: { playerId: PlayerId; cardName: string };
@@ -182,6 +175,9 @@ export function prepareScenario(ctx: GameContext, spec: PreparedScenarioSpec): v
       }
     }
   }
+  // Every player has had an upkeep since these permanents arrived, so none of them owes its echo
+  // cost at the next one (CR 702.30a).
+  for (const player of ctx.state.players) player.upkeepsBegun = 1;
   // Resolved once the whole battlefield exists, so the host may be listed after its attachment.
   for (const { permanent, host } of pendingAttachments) {
     const target = ctx.state.battlefield.find(

@@ -661,8 +661,9 @@
         }
       ],
       "review": {
-        "verdict": "accepted",
-        "by": "claude-opus-main-thread"
+        "verdict": "rejected",
+        "by": "retired",
+        "note": "Retired: The grammar reads \"you gain 1 life for each spell you've cast this turn\" itself (batch 58)."
       }
     },
     {
@@ -717,8 +718,8 @@
       ],
       "review": {
         "verdict": "rejected",
-        "by": "main-thread",
-        "note": "The busy-board smoke game threw after a player was eliminated; not promotable until that is understood."
+        "by": "retired",
+        "note": "Retired: The grammar reads \"you gain 1 life for each spell you've cast this turn\" itself (batch 58)."
       }
     },
     {
@@ -20137,9 +20138,9 @@
         }
       ],
       "review": {
-        "verdict": "accepted",
-        "by": "main-thread",
-        "note": "Full audit: read against Oracle text and the engine."
+        "verdict": "rejected",
+        "by": "retired",
+        "note": "Retired: x"
       }
     },
     {

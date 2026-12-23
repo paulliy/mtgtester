@@ -261,11 +261,13 @@ describe('scaffoldCard', () => {
 
   it('drafts each mode of a modal spell through the cast action that names it', () => {
     const { file, units } = scaffold('Rakdos Charm');
-    expect(units.map((unit) => unit.status)).toEqual(['unsupported', 'scaffolded', 'unsupported']);
+    expect(units.map((unit) => unit.status)).toEqual(['scaffolded', 'scaffolded', 'unsupported']);
     expect(file.scenarios.map((scenario) => scenario.id)).toEqual([
+      'rakdos-charm-scaffold-spellability-mode-1',
       'rakdos-charm-scaffold-spellability-mode-2',
     ]);
-    expect(file.scenarios[0]!.script[0]!.choose).toMatch(/Destroy target artifact/);
+    expect(file.scenarios[0]!.script[0]!.choose).toMatch(/Exile target player's graveyard/);
+    expect(file.scenarios[1]!.script[0]!.choose).toMatch(/Destroy target artifact/);
   });
 
   it('fails a static draft under a wrong power change', () => {

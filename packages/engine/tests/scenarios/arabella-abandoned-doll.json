@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "card": "Arabella, Abandoned Doll",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "arabella-abandoned-doll-counts-small-creatures",
+      "title": "Arabella, Abandoned Doll: count creatures with power 2 or less",
+      "clauses": [1],
+      "instructions": ["Attack P2 with Arabella, Abandoned Doll only."],
+      "expectedOutcome": "Arabella and Scenario Bear count, Scenario Ogre does not. Each opponent takes 2 damage, P1 gains 2 life, and P2 takes 1 more in combat.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Arabella, Abandoned Doll",
+            {
+              "card": "Scenario Bear",
+              "tapped": true
+            },
+            {
+              "card": "Scenario Ogre",
+              "tapped": true
+            }
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 42
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 38
+          }
+        },
+        {
+          "life": {
+            "player": "P4",
+            "equals": 38
+          }
+        }
+      ]
+    }
+  ]
+}

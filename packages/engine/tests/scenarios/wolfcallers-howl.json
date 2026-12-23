@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "card": "Wolfcaller's Howl",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "wolfcallers-howl-full-hands",
+      "title": "Wolfcaller's Howl: an opponent with four cards in hand",
+      "clauses": [1],
+      "instructions": ["Reach your next upkeep. Only P3 has four or more cards in hand."],
+      "expectedOutcome": "P1 creates one Wolf.",
+      "continue": {
+        "throughUpkeeps": 4
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Wolfcaller's Howl"]
+        },
+        "P3": {
+          "hand": [
+            "Bonecrusher Giant // Stomp",
+            "Bonecrusher Giant // Stomp",
+            "Bonecrusher Giant // Stomp",
+            "Bonecrusher Giant // Stomp"
+          ]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Wolf"]
+          }
+        }
+      ]
+    }
+  ]
+}

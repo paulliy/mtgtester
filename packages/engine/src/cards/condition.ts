@@ -157,13 +157,10 @@ export type Condition =
   | { kind: 'castDuringYourMainPhase' }
   /** "If this spell was cast from a graveyard" (Increasing Devotion). A copy was not cast. */
   | { kind: 'castFromGraveyard' }
+  /** Echo: "if this came under your control since the beginning of your last upkeep". */
+  | { kind: 'controlledSinceLastUpkeep' }
   | { kind: 'hasCounters'; selector: Selector; counter: string; cmp: '>=' | '<='; n: number }
   | { kind: 'enteredThisTurn' }
-  /**
-   * Echo's "if this came under your control since the beginning of your last upkeep" (CR 702.30a),
-   * judged during a later upkeep of its controller.
-   */
-  | { kind: 'underControlSinceLastUpkeep' }
   | { kind: 'createdTokenThisTurn' }
   /** "If you put a counter on a creature this turn" (Lasting Tarfire): any counter, any creature. */
   | { kind: 'putCounterOnCreatureThisTurn' }
@@ -173,6 +170,11 @@ export type Condition =
    * cast record or, once it has left, its last-known facts.
    */
   | { kind: 'triggerObjectWasNotCast' }
+  /**
+   * "Whenever a creature you control enters, if you cast it" (The Sibsig Ceremony): the permanent
+   * that entered, not this ability's source, was a spell this ability's controller cast.
+   */
+  | { kind: 'triggerObjectWasCast'; /** "if you cast it from your hand" */ fromZone?: 'hand' }
   /** "if there are four or more creature cards exiled with this artifact" (Negative Zone Portal). */
   | { kind: 'exiledWithSourceAtLeast'; cardType: string; n: number }
   | { kind: 'hadToAttackThisCombat' }
@@ -469,11 +471,12 @@ export function isChoiceCondition(condition: Condition): boolean {
     case 'evolves':
     case 'castDuringYourMainPhase':
     case 'castFromGraveyard':
+    case 'controlledSinceLastUpkeep':
     case 'hasCounters':
     case 'enteredThisTurn':
-    case 'underControlSinceLastUpkeep':
     case 'putCounterOnCreatureThisTurn':
     case 'triggerObjectWasNotCast':
+    case 'triggerObjectWasCast':
     case 'createdTokenThisTurn':
     case 'exiledWithSourceAtLeast':
     case 'hadToAttackThisCombat':
@@ -805,19 +808,22 @@ export function evaluateCondition(
         compare(player.hand.length, condition.cmp, condition.n)
       );
     }
-    case 'underControlSinceLastUpkeep': {
-      const perm = ctx.state.battlefield.find((candidate) => candidate.cardId === source?.cardId);
-      if (perm === undefined) return false;
-      const player = ctx.state.players.find((candidate) => candidate.id === perm.controllerId);
-      // With no earlier upkeep, everything they control has come since then.
-      return (
-        (perm.controlledSinceTurn ?? perm.enteredTurnNumber) >= (player?.previousUpkeepTurn ?? 0)
-      );
-    }
     case 'enteredThisTurn': {
       if (source?.cardId === undefined) return false;
       const perm = sourceState();
       return perm !== undefined && perm.enteredTurnNumber === ctx.state.turnNumber;
+    }
+    case 'controlledSinceLastUpkeep': {
+      if (source?.cardId === undefined) return false;
+      const perm = ctx.state.battlefield.find((candidate) =>
+        source.objectId === undefined
+          ? candidate.cardId === source.cardId
+          : candidate.id === source.objectId,
+      );
+      if (perm?.controlledFromUpkeep === undefined) return false;
+      const begun = ctx.state.players.find((p) => p.id === perm.controllerId)?.upkeepsBegun ?? 0;
+      // This upkeep has begun, so the last one is the one before it.
+      return perm.controlledFromUpkeep >= begun - 1;
     }
     case 'hadToAttackThisCombat': {
       if (source?.cardId === undefined) return false;
@@ -850,6 +856,17 @@ export function evaluateCondition(
         controllerId: source.controllerId as PlayerId,
       });
       return entered !== undefined && entered.castByPlayerId === undefined;
+    }
+    case 'triggerObjectWasCast': {
+      const entered = eventObjectState(ctx, {
+        ...source,
+        controllerId: source.controllerId as PlayerId,
+      });
+      return (
+        entered?.castByPlayerId !== undefined &&
+        entered.castByPlayerId === source.controllerId &&
+        (condition.fromZone === undefined || entered.castFromZone === condition.fromZone)
+      );
     }
     case 'evolves': {
       // CR 702.100a/c: compares the entered creature (last known information once it has left)

@@ -11,6 +11,7 @@
  */
 import { KEYWORD_COUNTERS } from '../state/counters';
 import { createsTokens } from './grammar/follow-ups';
+import { parseCumulativeUpkeep, parseEcho, parseFirebending } from './grammar/set-mechanics';
 import {
   mergeLinkedSentences,
   printedWording,
@@ -2592,6 +2593,10 @@ function parseStaticLineShapes(lower: string, card: OracleCard): StaticEffect[] 
           out.push({ affects, op: { layer: 6, addTrigger: myriadAbility() } });
         return out;
       }
+      // "… has firebending 2 as long as …" (Fire Nation Cadets): a triggered ability too.
+      const firebending = keywordText === undefined ? null : parseFirebending(keywordText, card);
+      if (firebending !== null)
+        return [...out, { affects, op: { layer: 6, addTrigger: firebending } }];
       if (keywordText !== undefined) {
         const parsed = parseKeywordLine(keywordText);
         if (parsed === null) return null;
@@ -6129,29 +6134,15 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         continue;
       }
     }
-    // Echo (CR 702.30a): "At the beginning of your upkeep, if this permanent came under your control
-    // since the beginning of your last upkeep, sacrifice it unless you pay [cost]."
+    // Firebending, echo and cumulative upkeep with a cost that isn't mana (CR 702.189a, 702.30a,
+    // 702.24a).
     {
-      const m = lower.match(/^echo ((?:\{[^}]+\})+)(?:\s*\(.*\))?\.?$/);
-      const cost = m === null ? null : parseManaCost((m[1] as string).toUpperCase() as never).cost;
-      if (m !== null && cost !== null) {
-        triggers.push(
-          triggered(
-            { when: 'upkeep', player: 'you' },
-            {
-              condition: { kind: 'underControlSinceLastUpkeep' },
-              effects: [
-                {
-                  op: 'unlessPays',
-                  payer: 'controller',
-                  cost,
-                  then: [{ op: 'sacrifice', target: 'source' }],
-                },
-              ],
-              description: `Echo ${(m[1] as string).toUpperCase()}`,
-            },
-          ),
-        );
+      const ability =
+        (card.types.includes('Creature') ? parseFirebending(line, card) : null) ??
+        parseEcho(line) ??
+        parseCumulativeUpkeep(line);
+      if (ability !== null) {
+        triggers.push(ability);
         continue;
       }
     }

@@ -34,12 +34,16 @@ export function priorityHelpers(
       .poll(
         async () => {
           if (dismissReminder && (await reminder.isVisible())) await reminder.click();
+          // Look for the button before the target. The answer to the last action renders both at once,
+          // so a button seen first is never the new decision's while the target still reads as absent.
+          const requestId = frontier.requestId;
+          const canPass = await pass.isVisible();
           if (await target.isVisible()) return true;
           if (
-            (!stackOnly || (frontier.stackSize > 0 && frontier.requestId !== submitted)) &&
-            (await pass.isVisible())
+            canPass &&
+            frontier.requestId === requestId &&
+            (!stackOnly || (frontier.stackSize > 0 && requestId !== submitted))
           ) {
-            const requestId = frontier.requestId;
             try {
               await pass.click({ timeout: 1_000 });
               submitted = requestId;

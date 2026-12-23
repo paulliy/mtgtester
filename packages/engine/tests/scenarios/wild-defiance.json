@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "card": "Wild Defiance",
+  "supportCards": [
+    {
+      "name": "Scenario Growth",
+      "typeLine": "Sorcery",
+      "manaCost": "{G}",
+      "oracleText": "Put a +1/+1 counter on target creature."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "wild-defiance-sorcery-target",
+      "title": "Wild Defiance: the target of a sorcery",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Growth on Scenario Bear."],
+      "expectedOutcome": "Scenario Bear gets +3/+3 until end of turn, then a +1/+1 counter, so it is 6/6.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Growth"],
+          "battlefield": ["Wild Defiance", "Scenario Bear", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Growth/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 6,
+            "toughness": 6,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

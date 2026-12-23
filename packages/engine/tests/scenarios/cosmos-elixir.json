@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "card": "Cosmos Elixir",
+  "supportCards": [
+    {
+      "name": "Scenario Study",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}{U}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "cosmos-elixir-above-starting-life",
+      "title": "Cosmos Elixir: more life than you started with",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Study to reach 43 life, then go to the end step."],
+      "expectedOutcome": "P1 draws Island and gains no more life.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Study"],
+          "battlefield": ["Cosmos Elixir", "Island", "Island"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Study/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

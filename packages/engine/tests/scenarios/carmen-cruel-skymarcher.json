@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "card": "Carmen, Cruel Skymarcher",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Trinket",
+      "typeLine": "Artifact",
+      "manaCost": "{1}"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "carmen-cruel-skymarcher-attack-returns-card",
+      "title": "Carmen, Cruel Skymarcher: return a card up to its power",
+      "clauses": [3],
+      "instructions": ["Attack P2 with Carmen, Cruel Skymarcher. Return Scenario Trinket."],
+      "expectedOutcome": "Carmen has 2 power, so Scenario Trinket (mana value 1) can return and Scenario Ogre (mana value 3) can't.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Carmen, Cruel Skymarcher"],
+          "graveyard": ["Scenario Trinket", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Trinket"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Trinket"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        }
+      ]
+    }
+  ]
+}

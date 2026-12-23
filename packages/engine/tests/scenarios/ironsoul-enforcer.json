@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "card": "Ironsoul Enforcer",
+  "supportCards": [
+    {
+      "name": "Scenario Trinket",
+      "typeLine": "Artifact",
+      "manaCost": "{1}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "ironsoul-enforcer-attacks-alone",
+      "title": "Ironsoul Enforcer: attacking alone returns an artifact",
+      "clauses": [1],
+      "instructions": ["Attack P2 with Ironsoul Enforcer only."],
+      "expectedOutcome": "Scenario Trinket returns to the battlefield.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Ironsoul Enforcer"],
+          "graveyard": ["Scenario Trinket"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Trinket"]
+          }
+        }
+      ]
+    }
+  ]
+}

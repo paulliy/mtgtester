@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "card": "Patrolling Peacemaker",
+  "supportCards": [
+    {
+      "name": "Scenario Bolt",
+      "typeLine": "Instant",
+      "manaCost": "{R}",
+      "oracleText": "Scenario Bolt deals 5 damage to any target."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "patrolling-peacemaker-opponent-crime",
+      "title": "Patrolling Peacemaker: an opponent commits a crime",
+      "clauses": [1, 2],
+      "instructions": [
+        "On P2's turn, P2 aims Scenario Bolt at P1. Proliferate Patrolling Peacemaker's counters."
+      ],
+      "expectedOutcome": "P2 targeted an opponent, so you proliferate. Patrolling Peacemaker goes from 2/2 to 3/3.",
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "Patrolling Peacemaker",
+              "counters": {
+                "+1/+1": 2
+              }
+            }
+          ]
+        },
+        "P2": {
+          "hand": ["Scenario Bolt"],
+          "battlefield": ["Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "/^Cast Scenario Bolt/",
+          "targets": ["P1"]
+        },
+        {
+          "player": "P1",
+          "choose": "Proliferate Patrolling Peacemaker"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Patrolling Peacemaker",
+            "power": 3,
+            "toughness": 3,
+            "player": "P1"
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 35
+          }
+        }
+      ]
+    }
+  ]
+}

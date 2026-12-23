@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "card": "Airbending Lesson",
+  "supportCards": [
+    {
+      "name": "Scenario Titan",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{6}",
+      "power": "6",
+      "toughness": "6"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "airbending-lesson-cast-for-two",
+      "title": "Airbending Lesson: cast the exiled card for {2}",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Airbending Lesson on your own Scenario Titan, then cast Scenario Titan from exile with the two lands left."
+      ],
+      "expectedOutcome": "Scenario Titan costs six, but its owner casts it from exile for {2}. P1 also draws a card.",
+      "seats": {
+        "P1": {
+          "hand": ["Airbending Lesson"],
+          "battlefield": ["Plains", "Plains", "Plains", "Plains", "Plains", "Scenario Titan"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Airbending Lesson/",
+          "targets": ["Scenario Titan"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Cast Scenario Titan/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Titan"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        },
+        {
+          "event": {
+            "type": "exile",
+            "count": 1
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -81,6 +81,8 @@ export interface SelectorCandidate {
   isCommander?: boolean;
   /** Its owner (CR 108.3). Absent when a builder does not know it, which never matches `owner`. */
   ownerId?: string;
+  /** EVENT-ONLY: a spell whose card has an Adventure (CR 715.2). Only spell candidates carry it. */
+  hasAdventure?: true;
   /** Is this permanent enchanted by an Aura? */
   isEnchanted?: boolean;
   /** The controller of each Aura attached to it, one entry per Aura. */
@@ -201,6 +203,8 @@ export type Selector =
    * is unknown (a "*" card outside the battlefield) never matches.
    */
   | { kind: 'toughnessAtMost'; n: number }
+  /** EVENT-ONLY: "with total power and toughness 5 or less" (Cut Down): the two added together. */
+  | { kind: 'powerPlusToughnessAtMost'; n: number }
   /**
    * EVENT-ONLY: "with base power and toughness 1/1" (Bess, Soul Nourisher) — power and toughness
    * after characteristic-defining and setting effects (layers 7a-7b), before counters and
@@ -218,6 +222,8 @@ export type Selector =
    * unknown source power matches nothing.
    */
   | { kind: 'powerAtMostSource' }
+  /** "with mana value less than or equal to ~'s power" (Carmen): last known once it has left. */
+  | { kind: 'manaValueAtMostSourcePower' }
   /** "with mana value 4 or less" (Sunforger) — not event-only: mana value is a printed
    * characteristic, not a layer's derived output. */
   | { kind: 'manaValueAtMost'; n: number }
@@ -267,6 +273,12 @@ export type Selector =
   /** "attached to permanents you control" (Umbra Mystic): its host's controller is the source's. */
   | { kind: 'attachedToPermanentYouControl' }
   | { kind: 'isEquipped' }
+  /** Modified (CR 700.9): any counter, equipped, or enchanted by an Aura its controller controls. */
+  | { kind: 'isModified' }
+  /** "with power equal to its toughness" (Symmetry Matrix). */
+  | { kind: 'powerEqualsToughness' }
+  /** "a creature spell that has an Adventure" (Edgewall Innkeeper, CR 715.2): the spell's card. */
+  | { kind: 'hasAdventure' }
   | { kind: 'inCombat' }
   | { kind: 'combatRole'; role: 'attacking' | 'blocking' }
   /** A resolving attack trigger's "that player": compare against the event's defender. */
@@ -442,8 +454,13 @@ export function selectorIsEventOnly(selector: Selector): boolean {
     case 'powerAtLeast':
     case 'powerAtMost':
     case 'powerAtMostSource':
+    case 'manaValueAtMostSourcePower':
+    case 'isModified':
+    case 'powerEqualsToughness':
+    case 'hasAdventure':
     case 'toughnessAtLeast':
     case 'toughnessAtMost':
+    case 'powerPlusToughnessAtMost':
     case 'basePowerToughness':
     case 'powerGreaterThanBase':
     case 'hasKeyword':
@@ -568,6 +585,23 @@ export function selectMatches(
     case 'powerAtMost':
       // A "*" power outside the battlefield is unknown, not 0 (CR 604.3): refuse it.
       return candidate.powerUnknown !== true && candidate.power <= selector.n;
+    case 'isModified':
+      return (
+        candidate.hasAnyCounter === true ||
+        candidate.isEquipped === true ||
+        (candidate.controllerId !== undefined &&
+          candidate.auraControllerIds?.includes(candidate.controllerId) === true)
+      );
+    case 'hasAdventure':
+      return candidate.hasAdventure === true;
+    case 'powerEqualsToughness':
+      return candidate.power !== undefined && candidate.power === candidate.toughness;
+    case 'manaValueAtMostSourcePower':
+      return (
+        source.sourcePower !== undefined &&
+        candidate.manaValue !== undefined &&
+        candidate.manaValue <= source.sourcePower
+      );
     case 'powerAtMostSource':
       return (
         source.sourcePower !== undefined &&
@@ -584,6 +618,12 @@ export function selectMatches(
       return candidate.toughness !== undefined && candidate.toughness >= selector.n;
     case 'toughnessAtMost':
       return candidate.toughness !== undefined && candidate.toughness <= selector.n;
+    case 'powerPlusToughnessAtMost':
+      return (
+        candidate.powerUnknown !== true &&
+        candidate.toughness !== undefined &&
+        candidate.power + candidate.toughness <= selector.n
+      );
     case 'basePowerToughness':
       return (
         candidate.basePower === selector.power && candidate.baseToughness === selector.toughness
@@ -678,6 +718,7 @@ export function selectorReadsSourceIdentity(selector: Selector): boolean {
 export function selectorReadsSourcePower(selector: Selector): boolean {
   switch (selector.kind) {
     case 'powerAtMostSource':
+    case 'manaValueAtMostSourcePower':
       return true;
     case 'allOf':
     case 'anyOf':

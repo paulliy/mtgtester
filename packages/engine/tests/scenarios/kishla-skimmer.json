@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "card": "Kishla Skimmer",
+  "supportCards": [
+    {
+      "name": "Scenario Raise",
+      "typeLine": "Sorcery",
+      "manaCost": "{B}",
+      "oracleText": "Return target creature card from your graveyard to the battlefield."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "kishla-skimmer-card-leaves",
+      "title": "Kishla Skimmer: a card leaves your graveyard",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Raise on Scenario Bear."],
+      "expectedOutcome": "Scenario Bear leaves the graveyard on P1's turn, so P1 draws Island.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Raise"],
+          "battlefield": ["Kishla Skimmer", "Swamp"],
+          "graveyard": ["Scenario Bear"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Raise/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -72,7 +72,7 @@ describe('parseTokenFace canonicalizes against the shared token catalog', () => 
       'When this creature enters, create Test Named, a 1/1 white Human creature token.',
     );
 
-    expect(spec).toMatchObject({ name: 'test named', legendary: true });
+    expect(spec).toMatchObject({ name: 'Test Named', legendary: true });
     expect(spec).not.toBe(HUMAN_1_1_WHITE);
     expect(HUMAN_1_1_WHITE.name).toBe('Human');
     expect(HUMAN_1_1_WHITE.legendary).toBeUndefined();

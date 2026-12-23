@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "card": "Zhur-Taa Druid",
+  "supportCards": [
+    {
+      "name": "Scenario Elf",
+      "typeLine": "Creature — Elf",
+      "manaCost": "{G}",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "zhur-taa-druid-mana-pings",
+      "title": "Zhur-Taa Druid: tapping it for mana deals damage",
+      "clauses": [1, 2],
+      "instructions": ["Cast Scenario Elf with the mana from Zhur-Taa Druid."],
+      "expectedOutcome": "Each opponent takes 1 damage, and Scenario Elf enters.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Elf"],
+          "battlefield": ["Zhur-Taa Druid"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Elf/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 39
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 39
+          }
+        },
+        {
+          "life": {
+            "player": "P4",
+            "equals": 39
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Elf"]
+          }
+        }
+      ]
+    }
+  ]
+}

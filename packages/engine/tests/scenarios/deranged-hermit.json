@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "card": "Deranged Hermit",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "deranged-hermit-echo-paid",
+      "title": "Deranged Hermit: pay the echo cost",
+      "clauses": [1, 2, 3],
+      "instructions": ["Cast Deranged Hermit. On your next upkeep, pay its echo cost."],
+      "expectedOutcome": "Deranged Hermit stays, and its Squirrels are 2/2.",
+      "continue": {
+        "throughUpkeeps": 4
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Deranged Hermit"],
+          "battlefield": [
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Deranged Hermit/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Pay/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Deranged Hermit", "Squirrel"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "deranged-hermit-echo-unpaid",
+      "title": "Deranged Hermit: do not pay the echo cost",
+      "clauses": [1, 2, 3],
+      "instructions": ["Cast Deranged Hermit. On your next upkeep, do not pay its echo cost."],
+      "expectedOutcome": "Deranged Hermit is sacrificed. The Squirrels stay.",
+      "continue": {
+        "throughUpkeeps": 4
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Deranged Hermit"],
+          "battlefield": [
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Deranged Hermit/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Decline|Don't|Do not)/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Squirrel"],
+            "lacks": ["Deranged Hermit"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Deranged Hermit"]
+          }
+        }
+      ]
+    }
+  ]
+}
