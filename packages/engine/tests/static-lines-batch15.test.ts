@@ -44,6 +44,14 @@ const support = [
   card('Scenario Druid', 'Creature — Elf Druid', '{W}', '{T}: Add {W}.', ['1', '1']),
   card('Scenario Golem', 'Artifact Creature — Golem', '{2}', '', ['1', '1']),
   card('Scenario Shrine', 'Enchantment', '{W}'),
+  card('Scenario Prowler', 'Creature — Ninja', '{3}{B}', 'Sneak {B}', ['3', '3']),
+  card(
+    'Scenario Mirror',
+    'Enchantment',
+    '{4}{U}',
+    'Whenever you cast a Goblin or Ninja permanent spell, copy it. (The copy becomes a token.)',
+  ),
+  card('Scenario Rider', 'Creature — Goblin', '{3}{R}', 'Dash {R}', ['2', '1']),
   card('Scenario Chore', 'Sorcery', '{1}', 'Discard a card. You gain 3 life.'),
   card('Scenario Flood', 'Sorcery', '{1}', 'Target player mills two cards.'),
   card('Scenario Tale', 'Sorcery', '{W}', 'You gain 5 life.'),
@@ -587,6 +595,38 @@ describe('sneak on a creature', () => {
           life('P2', 40),
           { tapped: { card: saki, equals: true } },
           zone('hand', { has: ['Scenario Bear'] }),
+        ],
+      }),
+    ).toEqual([]);
+  });
+
+  it('a triggered copy of a sneaked creature spell attacks too, and a dashed one returns', () => {
+    const seat = (land: string, hand: string) => ({
+      P1: { battlefield: [...n(land, 2), 'Scenario Bear', 'Scenario Mirror'], hand: [hand] },
+    });
+    // Two 3/3s attack in place of the returned Bear.
+    expect(
+      play('Eusocial Engineering', {
+        seats: seat('Swamp', 'Scenario Prowler'),
+        script: [swing, p1('/^Cast Scenario Prowler.*sneak/')],
+        continue: combat,
+        expect: [life('P2', 34), zone('battlefield', { has: n('Scenario Prowler', 2) })],
+      }),
+    ).toEqual([]);
+    // Both have haste, and the token leaves with the card.
+    expect(
+      play('Eusocial Engineering', {
+        seats: seat('Mountain', 'Scenario Rider'),
+        script: [
+          p1('/^Cast Scenario Rider.*[Dd]ash/'),
+          p1('Declare attackers', n('P2', 3)),
+          p1('/^Delayed Trigger: Dash/'),
+        ],
+        continue: toEnd,
+        expect: [
+          life('P2', 34),
+          zone('battlefield', { lacks: ['Scenario Rider'] }),
+          zone('hand', { has: ['Scenario Rider'] }),
         ],
       }),
     ).toEqual([]);

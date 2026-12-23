@@ -1520,9 +1520,13 @@ export type Effect =
         >;
         wasKicked?: boolean;
         kicked?: boolean;
-        /** Cast for its evoke or warp cost; a copy was too (CR 707.10). */
+        /** The alternative cost it was cast for, which a copy keeps (`keptCastChoices`). */
         evoked?: true;
         warped?: true;
+        escaped?: true;
+        dashed?: true;
+        alternativeCastKind?: 'bestow';
+        sneakAttack?: { defenderId: PlayerId; planeswalkerId: ObjectId | null };
         targetNames?: Record<string, string>;
       };
     }
