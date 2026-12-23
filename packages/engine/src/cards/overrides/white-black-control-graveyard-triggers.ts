@@ -30,10 +30,7 @@ export function registerWhiteBlackControlGraveyardTriggerOverrides(): void {
   replaceCard(
     'e70f5520-1b9c-4351-8484-30f0dc692e01',
     'The Haunt of Hightower',
-    [
-      'unrecognized rules text: "Whenever ~ attacks, defending player discards a card."',
-      'unrecognized rules text: "Whenever a card is put into an opponent\'s graveyard from anywhere, put a +1/+1 counter on ~."',
-    ],
+    ['unrecognized rules text: "Whenever ~ attacks, defending player discards a card."'],
     {
       triggers: [
         triggered(

@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "card": "No Mercy",
+  "supportCards": [
+    {
+      "name": "Scenario Pinger",
+      "typeLine": "Creature — Goblin",
+      "manaCost": "{2}{R}",
+      "power": "1",
+      "toughness": "1",
+      "oracleText": "{T}: This creature deals 1 damage to any target."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "no-mercy-destroys-a-creature-that-damages-you",
+      "title": "No Mercy: a creature that damages you is destroyed",
+      "clauses": [1],
+      "instructions": ["Activate your own Scenario Pinger and choose yourself."],
+      "expectedOutcome": "P1 takes 1 damage, and No Mercy destroys Scenario Pinger.",
+      "seats": {
+        "P1": {
+          "battlefield": ["No Mercy", "Scenario Pinger"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Scenario Pinger/",
+          "targets": ["P1"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 39
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Pinger"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "no-mercy-ignores-damage-to-others",
+      "title": "No Mercy: damage to another player does nothing",
+      "clauses": [1],
+      "instructions": ["Activate Scenario Pinger and choose P2."],
+      "expectedOutcome": "P2 takes 1 damage, and Scenario Pinger stays.",
+      "seats": {
+        "P1": {
+          "battlefield": ["No Mercy", "Scenario Pinger"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Scenario Pinger/",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 39
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Pinger"]
+          }
+        }
+      ]
+    }
+  ]
+}

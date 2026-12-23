@@ -13,7 +13,8 @@ import {
   manaSourcesFor,
   spellHasConvoke,
   canBeSacrificed,
-  payableLife,
+  lifeBudget,
+  lossFactor,
 } from '../state/queries';
 import type { EnginePlayerState, GameContext } from '../state/types';
 import { planPayment } from './cost';
@@ -94,6 +95,11 @@ export function planSpellPayment(
   );
   let lifePaid = request.targetLifeTax ?? 0;
   if (!Number.isSafeInteger(lifePaid) || lifePaid < 0) return null;
+  // The life total these payments need when they are made one after another: each payment but the
+  // last also loses whatever multiplies it (Bloodletter of Aclazotz).
+  const lossMultiplier = lossFactor(ctx, player.id, 'loseLife');
+  let lifeNeeded = lifePaid;
+  let lifeLost = lifePaid * lossMultiplier;
   if (player.energy < (request.energyAlternativeCost ?? 0)) return null;
   const groups: ChoiceGroup[] = [];
   for (const [costIndex, cost] of lockedCosts.entries()) {
@@ -101,6 +107,8 @@ export function planSpellPayment(
     if (cost.kind === 'payLife') {
       if (!Number.isSafeInteger(cost.amount) || cost.amount < 0) return null;
       lifePaid += cost.amount;
+      if (cost.amount > 0) lifeNeeded = lifeLost + cost.amount;
+      lifeLost += cost.amount * lossMultiplier;
       continue;
     }
     let candidates: ChoiceGroup['candidates'];
@@ -162,8 +170,8 @@ export function planSpellPayment(
       groups.push({ costIndex, ordinal, kind, resource, candidates });
   }
   if (lifePaid > 0 && playerLifeLocked(ctx, player.id)) return null;
-  const statefulMana = needsStatefulManaPayment(ctx, player, request.mana, lifePaid);
-  if (!statefulMana && lifePaid > 0 && lifePaid > player.life) return null;
+  const statefulMana = needsStatefulManaPayment(ctx, player, request.mana, lifeNeeded);
+  if (!statefulMana && lifeNeeded > 0 && lifeNeeded > player.life) return null;
   // The caller cannot smuggle a nonexistent or duplicate assignment through a prefix.
   if (
     prefix.some(
@@ -276,7 +284,7 @@ export function planSpellPayment(
                   : []),
               ]),
             reservedObjectIds,
-            lifePaid,
+            lifeNeeded,
             request.energyAlternativeCost ?? 0,
           )
         : planPayment(
@@ -284,7 +292,7 @@ export function planSpellPayment(
             player.manaEntries,
             usableFrom(player, sources),
             allows,
-            Math.max(0, payableLife(ctx, player) - lifePaid),
+            lifeBudget(ctx, player, lifeNeeded),
           );
       if (manaPlan === null) return null;
       return {

@@ -40,7 +40,7 @@ import {
 } from '../effects/continuous';
 import { evaluateValueIn } from '../effects/values';
 import { UnmodeledCardError } from '../errors';
-import type { ManaAllowance, ManaSource, ManaUnit, ParsedManaCost } from '../mana/cost';
+import type { LifeBudget, ManaAllowance, ManaSource, ManaUnit, ParsedManaCost } from '../mana/cost';
 import { manaCostComponent, manaCostTextOf, subtractGeneric, totalPips } from '../mana/cost';
 import { orderByKeepValue } from '../mana/tap-preference';
 import type {
@@ -2688,13 +2688,14 @@ export function lossFactor(
 }
 
 /**
- * The most life `player` can count on paying in one cost, however the cost splits it into payments
- * (three Mana Confluences pay 1 life three times). When each payment loses a multiple of what is
- * paid (Bloodletter of Aclazotz), paying in ones is the split that runs out first: `n` payments
- * need `factor * (n - 1) + 1` life. A single larger payment could then go a little further, but
- * only by leaving the payer below 0 life.
+ * The life `player` may spend on a mana payment, `reserved` being set aside for the costs paid
+ * after it. Each payment can lose more than is paid (Bloodletter of Aclazotz), so the solver gets
+ * that factor and weighs the payments it plans one by one.
  */
-export function payableLife(ctx: GameContext, player: EnginePlayerState): number {
-  if (playerLifeLocked(ctx, player.id)) return 0;
-  return Math.ceil(player.life / lossFactor(ctx, player.id, 'loseLife'));
+export function lifeBudget(ctx: GameContext, player: EnginePlayerState, reserved = 0): LifeBudget {
+  return {
+    life: playerLifeLocked(ctx, player.id) ? 0 : player.life - reserved,
+    factor: lossFactor(ctx, player.id, 'loseLife'),
+    moreToPay: reserved > 0,
+  };
 }

@@ -41,7 +41,7 @@ import {
   getDefByOracleId,
   manaSourcesFor,
   opponentsOf,
-  payableLife,
+  lifeBudget,
 } from '../state/queries';
 import type { GameContext } from '../state/types';
 import { canPay, describeManaCost } from '../mana/cost';
@@ -155,6 +155,8 @@ export type Condition =
   | { kind: 'evolves' }
   /** Addendum: "if you cast this spell during your main phase" (Unbreakable Formation). */
   | { kind: 'castDuringYourMainPhase' }
+  /** "If this spell was cast from a graveyard" (Increasing Devotion). A copy was not cast. */
+  | { kind: 'castFromGraveyard' }
   | { kind: 'hasCounters'; selector: Selector; counter: string; cmp: '>=' | '<='; n: number }
   | { kind: 'enteredThisTurn' }
   | { kind: 'createdTokenThisTurn' }
@@ -417,6 +419,7 @@ export function isChoiceCondition(condition: Condition): boolean {
     case 'evoked':
     case 'evolves':
     case 'castDuringYourMainPhase':
+    case 'castFromGraveyard':
     case 'hasCounters':
     case 'enteredThisTurn':
     case 'putCounterOnCreatureThisTurn':
@@ -928,6 +931,13 @@ export function evaluateCondition(
       );
       return (stackObject?.announcedX ?? 0) >= condition.n;
     }
+    case 'castFromGraveyard':
+      if (source.sourceCastState !== undefined)
+        return source.sourceCastState.castFromGraveyard === true;
+      return ctx.state.stack.some(
+        (candidate) =>
+          candidate.id === source.objectId && candidate.card?.castFromZone === 'graveyard',
+      );
     case 'castDuringYourMainPhase':
       if (source.sourceCastState !== undefined)
         return source.sourceCastState.castDuringOwnMainPhase === true;
@@ -1070,7 +1080,7 @@ export function* resolveCondition(
       if (player === undefined) throw new Error(`unknown player ${source.controllerId}`);
       const sources = manaSourcesFor(ctx, player.id);
       const allows = allowanceFor(ctx, player.id, { kind: 'other' });
-      if (!canPay(condition.cost, player.manaEntries, sources, allows, payableLife(ctx, player)))
+      if (!canPay(condition.cost, player.manaEntries, sources, allows, lifeBudget(ctx, player)))
         return false;
       const outcome = yield {
         decisionType: 'general',

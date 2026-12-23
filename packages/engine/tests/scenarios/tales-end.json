@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "card": "Tale's End",
+  "supportCards": [
+    {
+      "name": "Scenario Sage",
+      "typeLine": "Creature — Human",
+      "manaCost": "{1}{W}",
+      "power": "2",
+      "toughness": "2",
+      "oracleText": "When Scenario Sage enters, you gain 3 life."
+    },
+    {
+      "name": "Scenario Baron",
+      "typeLine": "Legendary Creature — Human",
+      "manaCost": "{2}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "tales-end-counters-a-trigger",
+      "title": "Tale's End: counter a triggered ability",
+      "clauses": [1],
+      "instructions": [
+        "Cast Scenario Sage. When its enters ability goes on the stack, cast Tale's End on that ability."
+      ],
+      "expectedOutcome": "The ability is countered, so P1 gains no life. Scenario Sage stays.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Sage", "Tale's End"],
+          "battlefield": ["Plains", "Plains", "Island", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Sage/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Tale's End/",
+          "targets": ["Scenario Sage — When ~ enters, you gain 3 life."]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Sage"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "tales-end-counters-a-legendary-spell",
+      "title": "Tale's End: counter a legendary spell",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Baron, then cast Tale's End on it."],
+      "expectedOutcome": "Scenario Baron is countered.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Baron", "Tale's End"],
+          "battlefield": ["Plains", "Plains", "Island", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Baron/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Tale's End/",
+          "targets": ["Scenario Baron"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Baron"]
+          }
+        }
+      ]
+    }
+  ]
+}

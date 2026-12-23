@@ -8,6 +8,7 @@
 
 import type { OracleCard } from '@mtg/shared';
 import type { Effect, EffectRef } from '../ability';
+import type { Condition } from '../condition';
 import { CREATURE_TYPE_BY_LOWER } from '../creature-types';
 import { constant, type Value } from '../value';
 
@@ -130,13 +131,100 @@ function mergeOtherwise(line: string, fragments: Fragments): string {
   );
 }
 
+/**
+ * "Draw two cards. If the sacrificed creature was legendary, draw three cards instead." (Nasty
+ * End): the second sentence replaces the first when its condition holds. A replacement of what
+ * would happen to an object ("would be put into a graveyard, exile it instead") is another thing.
+ */
+function mergeInstead(line: string, fragments: Fragments): string {
+  return line.replace(
+    /([^."\n]+)\. (If (?!you do\b|you don't\b|x is\b)[^,."]+), (?:instead ([^."]+)|([^."]+) instead)(?=\.|$)/gi,
+    (whole, first: string, condition: string, fronted?: string, trailing?: string) => {
+      // Mana abilities, resolution counts, landfall types and Scute Swarm's copy have readers of
+      // their own that take both sentences.
+      if (
+        /\bwould\b|\bthis way\b|^if this is the\b|^if that land is\b|^if you control a commander as\b/i.test(
+          condition,
+        ) ||
+        /\badd (?:\{|one mana)/i.test(first) ||
+        /\bthat's a copy\b/i.test(fronted ?? trailing ?? '')
+      )
+        return whole;
+      const merged = `${first}; ${condition}, instead ${(fronted ?? trailing) as string}`;
+      fragments.push([merged, whole]);
+      return merged;
+    },
+  );
+}
+
+/**
+ * The merged "instead": either sentence happens, never both. What the second calls "that creature"
+ * or "those tokens" is what the first names, so it is read with the first one's wording and must
+ * reuse exactly the target slots the first one announced.
+ */
+export function parseInsteadSentence(
+  s: string,
+  alloc: SlotAllocator,
+  card: OracleCard,
+  condition: (clause: string) => Condition | null,
+  sentence: (text: string, alloc: SlotAllocator) => Effect[] | null,
+): Effect[] | null {
+  const m = s.match(/^(.+); if ([^,]+), instead (.+)$/);
+  if (m === null) return null;
+  const [, plain, clause, instead] = m as unknown as [string, string, string, string];
+  const when = condition(clause);
+  if (when === null) return null;
+  const slots: { args: string; slot: number }[] = [];
+  const otherwise = sentence(plain, (...args) => {
+    const slot = alloc(...args);
+    slots.push({ args: JSON.stringify(args), slot });
+    return slot;
+  });
+  if (otherwise === null) return null;
+
+  let text = instead;
+  // "that creature": the whole phrase the first sentence targets it with.
+  const named = text.match(/\bthat (creature|player|spell|permanent|artifact)\b/);
+  if (named !== null) {
+    const target = plain.match(new RegExp(`\\btarget (?:[a-z]+ )*?${named[1] as string}\\b`));
+    if (target === null) return null;
+    text = text.replace(named[0], target[0]);
+    if (named[1] === 'spell')
+      text = text.replace(/ unless its controller pays \{\d+\}/, (tax) =>
+        tax.replace('its', "@'s"),
+      );
+  }
+  const tokens = plain.match(/^create (?:an?|\w+) (.+ tokens?(?: with .+)?)$/);
+  if (/\bof those tokens\b/.test(text)) {
+    if (tokens === null) return null;
+    text = text.replace('of those tokens', (tokens[1] as string).replace(/\btoken\b/, 'tokens'));
+  }
+  // "Target player mills X cards. … that player mills twice that many cards" (Increasing Confusion).
+  if (/\bx cards$/.test(plain)) text = text.replace('twice that many cards', 'twice x cards');
+  if (/ on equipped creature$/.test(plain)) text = text.replace(/ on it$/, ' on equipped creature');
+  if (/\b(?:that|those|it|its|them|they)\b/.test(text)) return null;
+  text = text.replace("@'s controller", 'its controller');
+  let next = 0;
+  let same = true;
+  const then = sentence(text, (...args) => {
+    const slot = slots[next++];
+    if (slot === undefined || slot.args !== JSON.stringify(args)) same = false;
+    return slot?.slot ?? -1;
+  });
+  if (then === null || !same) return null;
+  return [{ op: 'conditionalEffect', condition: when, then, else: otherwise }];
+}
+
 /** Merge every linked form in `text`; `fragments` records each merged form with its printed one. */
 export function mergeLinkedSentences(text: string, fragments: Fragments): string {
   return text
     .split('\n')
     .map((line) =>
-      mergeOtherwise(
-        mergeTopCard(mergeCoinFlip(mergeRevealUntil(line, fragments), fragments), fragments),
+      mergeInstead(
+        mergeOtherwise(
+          mergeTopCard(mergeCoinFlip(mergeRevealUntil(line, fragments), fragments), fragments),
+          fragments,
+        ),
         fragments,
       ),
     )

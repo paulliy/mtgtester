@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "card": "River's Rebuke",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Trinket",
+      "typeLine": "Artifact",
+      "manaCost": "{1}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "rivers-rebuke-one-players-board",
+      "title": "River's Rebuke: only the target player's permanents return",
+      "clauses": [1],
+      "instructions": ["Cast River's Rebuke on P2."],
+      "expectedOutcome": "P2's Scenario Bear and Scenario Trinket return to P2's hand. P2's Island and P3's Scenario Ogre stay.",
+      "seats": {
+        "P1": {
+          "hand": ["River's Rebuke"],
+          "battlefield": ["Island", "Island", "Island", "Island", "Island", "Island"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear", "Scenario Trinket", "Island"]
+        },
+        "P3": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast River's Rebuke/",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "hand",
+            "has": ["Scenario Bear", "Scenario Trinket"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Island"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P3",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

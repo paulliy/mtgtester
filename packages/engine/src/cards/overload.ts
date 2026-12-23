@@ -36,6 +36,8 @@ const targetFields = {
   spellHasSingleTarget: 'unsupported',
   stackTargetsYouOrCreatureYouControl: 'unsupported',
   stackKind: 'unsupported',
+  orSpell: 'unsupported',
+  spellTargets: 'unsupported',
   differentFromSlots: 'unsupported',
 } satisfies Record<keyof TargetSpec, FieldRole>;
 const returnFields = {
