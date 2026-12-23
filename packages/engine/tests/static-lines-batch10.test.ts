@@ -275,6 +275,33 @@ describe('draw replacements', () => {
     ).toEqual([]);
   });
 
+  it('Out of the Tombs may replace the draw before Notion Thief does (CR 616.1)', () => {
+    const run = (pick: string, expected: unknown[]) =>
+      play('Notion Thief', {
+        turn: { player: 'P2' },
+        seats: {
+          P1: { battlefield: ['Notion Thief', 'Forest'], libraryTop: deck },
+          P2: {
+            battlefield: ['Out of the Tombs', ...n('Island', 4)],
+            hand: ['Scenario Flood', 'Scenario Flood', 'Scenario Flood', 'Scenario Peek'],
+            graveyard: ['Scenario Bear'],
+          },
+        },
+        script: [
+          ...n('flood', 3).map(() => p2('/^Cast Scenario Flood/', ['P2'])),
+          p2('/^Cast Scenario Peek/'),
+          p2(pick),
+        ],
+        expect: expected,
+      });
+    expect(
+      run('/Out of the Tombs/', [zone('battlefield', { has: ['Scenario Bear'] }, 'P2'), drawn(0)]),
+    ).toEqual([]);
+    expect(
+      run('/Notion Thief/', [zone('graveyard', { has: ['Scenario Bear'] }, 'P2'), drawn(1)]),
+    ).toEqual([]);
+  });
+
   it('Laboratory Maniac does nothing for an opponent with an empty library', () => {
     expect(
       play('Laboratory Maniac', {

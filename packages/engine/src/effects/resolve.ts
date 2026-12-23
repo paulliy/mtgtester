@@ -1273,29 +1273,6 @@ export function* drawCards(
     }
     const top = player.library[0];
     if (top === undefined) {
-      const replacement = ctx.state.battlefield.find(
-        (perm) =>
-          perm.controllerId === player.id &&
-          ctx.defs.get(perm.oracleId)?.emptyLibraryCreatureReplacement === true,
-      );
-      if (replacement !== undefined) {
-        const creatures = player.graveyard.filter((card) =>
-          getDefByOracleId(ctx, card.oracleId, card.name).types.includes('Creature'),
-        );
-        const chosen = yield* chooseCard(ctx, {
-          player: player.id,
-          prompt: `${replacement.name}: return a creature from your graveyard instead of drawing`,
-          cards: creatures,
-          type: 'returnToBattlefield',
-          verb: 'Return',
-        });
-        // "If you can't, you lose the game": a creature card must be returned when there is one.
-        if (chosen === null) {
-          if (!playerCantLose(ctx, player.id)) player.hasLost = true;
-        } else yield* moveObject(ctx, chosen, { zone: 'battlefield', controllerId: player.id });
-        // The reanimation AS A DRAW REPLACEMENT is not a draw: no card reached the hand.
-        continue;
-      }
       player.attemptedDrawFromEmptyLibrary = true;
       emit(ctx, 'drawFromEmptyLibrary', { player: player.id });
       debug(ctx, 'engine', `${player.id} attempted to draw from an empty library`);
@@ -1336,7 +1313,8 @@ interface DrawReplacement {
   id: string;
   permanent: EnginePermanent;
   controllerId: PlayerId;
-  rule: Extract<RuleStatic, { kind: 'drawReplacement' }>;
+  /** Absent for Out of the Tombs, which returns a creature card instead of drawing. */
+  rule?: Extract<RuleStatic, { kind: 'drawReplacement' }>;
 }
 
 /** The replacements that apply to `player` drawing `count` cards (one instruction) or one card. */
@@ -1351,7 +1329,7 @@ function drawReplacementsFor(
     ctx.state.step === 'draw' &&
     ctx.state.currentTurnPlayer === player.id &&
     player.cardsDrawnThisDrawStep === 0;
-  return gatherRuleStatics(ctx).flatMap((entry): DrawReplacement[] => {
+  const replacements = gatherRuleStatics(ctx).flatMap((entry): DrawReplacement[] => {
     const rule = entry.static;
     if (rule.kind !== 'drawReplacement') return [];
     if ((rule.who === 'you') !== (entry.controllerId === player.id)) return [];
@@ -1366,6 +1344,16 @@ function drawReplacementsFor(
     const id = `${permanent.id}|${JSON.stringify(rule)}`;
     return applied.has(id) ? [] : [{ id, permanent, controllerId: entry.controllerId, rule }];
   });
+  // "If you would draw a card while your library has no cards in it" (Out of the Tombs).
+  if (count === 1 && player.library.length === 0)
+    for (const permanent of ctx.state.battlefield)
+      if (
+        permanent.controllerId === player.id &&
+        ctx.defs.get(permanent.oracleId)?.emptyLibraryCreatureReplacement === true &&
+        !applied.has(permanent.id)
+      )
+        replacements.push({ id: permanent.id, permanent, controllerId: player.id });
+  return replacements;
 }
 
 /**
@@ -1394,6 +1382,28 @@ function* chooseDrawReplacement(
   return optionAt(options, outcome, 'resolve.chooseDrawReplacement');
 }
 
+/** Out of the Tombs: "instead return a creature card … If you can't, you lose the game." */
+function* returnCreatureInsteadOfDrawing(
+  ctx: GameContext,
+  player: EnginePlayerState,
+  permanent: EnginePermanent,
+): GameGen<void> {
+  const creatures = player.graveyard.filter((card) =>
+    getDefByOracleId(ctx, card.oracleId, card.name).types.includes('Creature'),
+  );
+  const chosen = yield* chooseCard(ctx, {
+    player: player.id,
+    prompt: `${permanent.name}: return a creature from your graveyard instead of drawing`,
+    cards: creatures,
+    type: 'returnToBattlefield',
+    verb: 'Return',
+  });
+  // "If you can't, you lose the game": a creature card must be returned when there is one.
+  if (chosen === null) {
+    if (!playerCantLose(ctx, player.id)) player.hasLost = true;
+  } else yield* moveObject(ctx, chosen, { zone: 'battlefield', controllerId: player.id });
+}
+
 /** Carry out a replaced draw; returns how many cards `player` drew. */
 function* applyDrawReplacement(
   ctx: GameContext,
@@ -1402,6 +1412,11 @@ function* applyDrawReplacement(
   applied: ReadonlySet<string>,
 ): GameGen<number> {
   const { rule, permanent } = replacement;
+  if (rule === undefined) {
+    // Out of the Tombs: the card returned to the battlefield is not a draw, so nothing was drawn.
+    yield* returnCreatureInsteadOfDrawing(ctx, player, permanent);
+    return 0;
+  }
   const next = new Set([...applied, replacement.id]);
   if (rule.emptyLibraryWins === true) {
     // The draw is replaced even when the player can't win, so an empty library costs nothing.
