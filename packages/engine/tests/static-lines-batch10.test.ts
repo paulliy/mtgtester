@@ -232,6 +232,26 @@ describe('draw replacements', () => {
     ).toEqual([]);
   });
 
+  it('Thought Reflection: dredging replaces the draw before it is doubled (CR 616.1)', () => {
+    expect(
+      play('Thought Reflection', {
+        seats: {
+          P1: {
+            battlefield: ['Thought Reflection', 'Island'],
+            hand: ['Scenario Peek'],
+            graveyard: ['Scenario Troll'],
+            libraryTop: deck,
+          },
+        },
+        script: [p1('/^Cast Scenario Peek/'), p1('/^Dredge 3/')],
+        expect: [
+          zone('hand', { has: ['Scenario Troll'], lacks: deck }),
+          zone('graveyard', { has: deck.slice(0, 3), lacks: deck.slice(3) }),
+        ],
+      }),
+    ).toEqual([]);
+  });
+
   it('two Notion Thieves: a draw sent back to its player still counts as drawn', () => {
     // Cut a Deal: P2 and P3 each lose their draw to the other's thief and get it straight back, so
     // P1 draws for both. Those two draws and P4's all pass from P2's thief to P3's.
