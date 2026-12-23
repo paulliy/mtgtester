@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "card": "Sardian Avenger",
+  "supportCards": [
+    {
+      "name": "Scenario Smash",
+      "typeLine": "Instant",
+      "manaCost": "{R}",
+      "oracleText": "Destroy target artifact."
+    },
+    {
+      "name": "Scenario Trinket",
+      "typeLine": "Artifact",
+      "manaCost": "{1}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "sardian-avenger-artifact-dies",
+      "title": "Sardian Avenger: an opponent's artifact goes to the graveyard",
+      "clauses": [3],
+      "instructions": ["Destroy P2's Scenario Trinket with Scenario Smash."],
+      "expectedOutcome": "Sardian Avenger deals 1 damage to P2.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Smash"],
+          "battlefield": ["Sardian Avenger", "Mountain"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Trinket"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Smash/",
+          "targets": ["Scenario Trinket"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 39
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}

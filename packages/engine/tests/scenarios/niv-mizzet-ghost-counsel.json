@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "card": "Niv-Mizzet, Ghost Counsel",
+  "supportCards": [
+    {
+      "name": "Scenario Feast",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "niv-mizzet-ghost-counsel-pays-life",
+      "title": "Niv-Mizzet, Ghost Counsel: pay the life you gained to draw",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Feast, then pay the 3 life."],
+      "expectedOutcome": "P1 gains 3 life, pays 3 life and draws three cards.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Feast"],
+          "battlefield": ["Niv-Mizzet, Ghost Counsel", "Plains"],
+          "libraryTop": ["Island", "Swamp", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Feast/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Pay/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island", "Swamp", "Forest"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1694,7 +1694,9 @@ export function parseSacrificeSelfIfYouDoBlock(
   card: OracleCard,
   opts: Parameters<typeof parseEffectSentence>[3],
 ): Effect[] | null {
-  const self = body.match(/^sacrifice ~\. if you do, (.+?)\.?$/);
+  const self = body.match(
+    /^sacrifice (?:~|this (?:creature|artifact|enchantment|land))\. if you do, (.+?)\.?$/,
+  );
   // "You may sacrifice a Food. If you do, mill three cards" (the "you may" is already the
   // ability's yes/no): one permanent you control matching the noun. A follow-up that reads the
   // sacrificed object ("that creature's power", "the sacrificed creature") isn't bound here.
@@ -2544,6 +2546,14 @@ function parseEffectSentenceUntraced(
       ];
     }
   }
+  // "each other player" (Rampage of the Valkyries) is every opponent when the ability names no
+  // other player.
+  if (
+    /^each other player\b/.test(s) &&
+    opts.eventPlayer !== true &&
+    opts.lastPlayerTarget === undefined
+  )
+    return parseEffectSentence(s.replace('each other player', 'each opponent'), alloc, card, opts);
   // "Target player sacrifices a creature of their choice" (Diabolic Edict), "…target opponent…",
   // and "that player sacrifices a creature of their choice" naming the trigger's event player
   // (Demon of Loathing) or the previous sentence's player target.
@@ -3264,13 +3274,13 @@ function parseEffectSentenceUntraced(
   }
   // "Target player mills half their library, rounded down" (Traumatize).
   {
-    const m = s.match(/^target player mills half their library, rounded (up|down)$/);
-    if (m !== null)
+    const m = s.match(/^(target|that) player mills half their library, rounded (up|down)$/);
+    if (m !== null && (m[1] === 'target' || opts?.eventPlayer === true))
       return [
         {
           op: 'millHalfLibraryTargetPlayer',
-          target: alloc('player'),
-          round: m[1] as 'up' | 'down',
+          target: m[1] === 'target' ? alloc('player') : 'eventPlayer',
+          round: m[2] as 'up' | 'down',
         },
       ];
   }
@@ -3309,11 +3319,22 @@ function parseEffectSentenceUntraced(
       ];
     }
   }
+  // "that creature's controller may draw a card" (Fecundity): their choice as it resolves.
+  if (s === "that creature's controller may draw a card" && opts?.triggerObject === true)
+    return [
+      {
+        op: 'drawTarget',
+        target: { controllerOf: 'triggerObject' },
+        count: constant(1),
+        optional: true,
+      },
+    ];
   // Karoo lands: "return a land you control to its owner's hand", chosen on resolution.
   {
     const m = s.match(/^return an? (.+) you control to its owner's hand$/);
     if (m !== null && !/\btarget\b/.test(m[1] as string)) {
-      const kind = parseSubject(m[1] as string, card);
+      const kind =
+        parseSubject(m[1] as string, card) ?? parseMassSubject(`${m[1] as string}s`, card);
       if (kind !== null) return [{ op: 'returnOneToHand', selector: allOf(kind, YOURS) }];
     }
   }
@@ -3943,7 +3964,7 @@ function parseEffectSentenceUntraced(
   }
   // "Whenever a creature becomes the target of a spell or ability, destroy that creature"
   // (Horobi, Death's Wail): the trigger's subject.
-  if (opts.triggerObject === true && /^destroy (?:that creature|it)$/.test(s))
+  if (opts.triggerObject === true && /^destroy (?:that (?:creature|land)|it)$/.test(s))
     return [{ op: 'destroy', target: 'triggerObject' }];
   // "Whenever a permanent deals damage to you, return it to its owner's hand" (Dissipation Field).
   if (
@@ -4741,7 +4762,8 @@ function parseEffectSentenceUntraced(
       // A head whose event names no player (an artifact going to a graveyard, Sardian Avenger)
       // leaves "that player" without a referent here: refused rather than an unscoped reference.
       const toThatPlayer = s.match(/^~ deals (\d+) damage to that player$/);
-      if (toThatPlayer !== null && opts.eventPlayer !== true) return null;
+      if (toThatPlayer !== null && opts.eventPlayer !== true && opts.subjectController !== true)
+        return null;
       if (toThatPlayer !== null) {
         return [
           { op: 'dealDamage', target: 'eventPlayer', amount: constant(Number(toThatPlayer[1])) },
@@ -6240,6 +6262,18 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     // "When this creature dies, if it's not a token" (Vaultborn Tyrant): the source itself.
     condition = { kind: 'sourceMatches', selector: { kind: 'not', of: { kind: 'isToken' } } };
     body = iff[2] as string;
+  } else if (
+    iff !== null &&
+    /^it's not (?:that player's|their) turn$/.test(iff[1] as string) &&
+    heads.every(
+      (head) =>
+        head.when === 'castsSpell' ||
+        (head.when === 'becomesTapped' && 'forMana' in head && head.forMana === true),
+    )
+  ) {
+    // "Whenever a player taps a land for mana, if it's not that player's turn" (Price of Glory).
+    condition = { kind: 'not', of: { kind: 'eventPlayersTurn' } };
+    body = iff[2] as string;
   } else if (iff !== null && /^this (?:card|creature) is in your graveyard$/.test(iff[1]!)) {
     condition = { kind: 'sourceInGraveyard' };
     body = iff[2] as string;
@@ -6313,6 +6347,18 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     heads = heads.map((head) => ({ ...head, defendingPlayerIsEventPlayer: true as const }));
     body = body.replace(/ defending player controls\b/g, ' that player controls');
   }
+  // "Whenever this creature attacks, defending player mills half their library" (Terisian
+  // Mindbreaker): the player the one attacking creature is attacking.
+  if (
+    /\bdefending player\b/.test(body) &&
+    !/ defending player controls\b/.test(body) &&
+    heads.every(
+      (head) => head.when === 'attacks' && 'subject' in head && head.aggregate === undefined,
+    )
+  ) {
+    heads = heads.map((head) => ({ ...head, defendingPlayerIsEventPlayer: true as const }));
+    body = body.replace(/\bdefending player\b/g, 'that player');
+  }
   // "…deals 1 damage to the player or planeswalker that creature is attacking" (Raid
   // Bombardment) / "…it's attacking" (Hellrider, Mage Slayer): the watched attacker's attack.
   // Only a single-creature attack head (not self: its scope carries no trigger-object facts;
@@ -6358,7 +6404,7 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     /(?:^| )that player\b/.test(body) &&
     heads.every(
       (head) =>
-        (head.when === 'dies' || head.when === 'enters') &&
+        (head.when === 'dies' || head.when === 'enters' || head.when === 'leavesBattlefield') &&
         'subject' in head &&
         head.subject.kind === 'permanent' &&
         opponentsControl(head.subject.selector) &&
@@ -6468,7 +6514,17 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     paidX = { cost: parsed.cost, ...(paysX[2] === undefined ? {} : { max: paysX[2] }) };
     body = paysX[3] as string;
   }
-  if (paidThen !== null) {
+  // "You may pay that much life. If you do, …" (Niv-Mizzet, Ghost Counsel), "you may pay X life,
+  // where X is its power. If you do, …" (Mask of Griselbrand).
+  let paidLife: string | null = null;
+  const paysLife = body.match(
+    /^you may pay (?:(that much) life|x life, where x is ([^.]+))\. if you do, (.+?)\.?$/,
+  );
+  if (paidTransform === null && reflexive === null && paysLife !== null) {
+    paidLife = (paysLife[1] ?? paysLife[2]) as string;
+    body = `${paysLife[3] as string}${paysLife[2] === undefined ? '' : `, where x is ${paysLife[2]}`}`;
+  }
+  if (paidThen !== null && paidLife === null) {
     const life = (paidThen[1] as string).match(/^(\w+) life$/);
     if (life !== null) {
       const n = parseAmount(life[1] as string);
@@ -6494,6 +6550,7 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     reflexive === null &&
     paidCondition === null &&
     paidX === null &&
+    paidLife === null &&
     body.startsWith('you may ') &&
     !RUMMAGE_RE.test(body) &&
     !body.startsWith('you may move any number of ');
@@ -6502,7 +6559,7 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     body = body
       .slice('you may have '.length)
       .replace(/^this (creature|artifact|enchantment|land|permanent)\b/, '~')
-      .replace(/^~ deal\b/, '~ deals')
+      .replace(/^(~|it|this [a-z]+) deal\b/, '$1 deals')
       .replace(/^(~|it) become\b/, '$1 becomes')
       // "you may have that player lose 1 life" (Suture Priest): the player verb in its
       // third-person form, the same instruction made optional (CR 603.5).
@@ -6514,7 +6571,10 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     body = body.slice('you may '.length);
     // "You may draw two cards. If you do, discard a card." (Mask of Memory): accepting the
     // optional draw is what "if you do" asks about, so the follow-up rides on the same yes.
-    const drawThen = body.match(/^(draw (?:a card|\w+ cards))\. if you do, (.+)$/);
+    // Discarding your hand is the same: an empty hand can be discarded too (Byway Barterer).
+    const drawThen = body.match(
+      /^(draw (?:a card|\w+ cards)(?:, where x is [^.]+)?|discard your hand)\. if you do, (.+)$/,
+    );
     if (drawThen !== null) body = `${drawThen[1]}. ${drawThen[2]}`;
     // "You may exile target creature. If you do, create a Gold token." (King Macar): with one
     // target, the ability resolves only while it is legal, so the same yes exiles it.
@@ -6563,7 +6623,12 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     triggerObject: 'subject' in firstHead && firstHead.subject.kind === 'permanent',
     selfSubject: heads.every((head) => 'subject' in head && head.subject.kind === 'self'),
     ...(fromGraveyard ? { sourceInGraveyard: true } : {}),
-    eventPlayer: heads.every((head) => triggerProvidesEventPlayer(head.when)),
+    eventPlayer: heads.every(
+      (head) =>
+        triggerProvidesEventPlayer(head.when) ||
+        // "Whenever a player taps a land for mana": the player who activated the mana ability.
+        (head.when === 'becomesTapped' && 'forMana' in head && head.forMana === true),
+    ),
     departedSelf: heads.every(
       (head) =>
         (head.when === 'dies' || head.when === 'leavesBattlefield') &&
@@ -6710,6 +6775,15 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     if (modalBlock !== null) return null;
     effects = [{ op: 'conditionalEffect', condition: paidCondition, then: effects, else: [] }];
   }
+  if (paidLife !== null) {
+    if (modalBlock !== null || targets.length > 0) return null;
+    const amount =
+      paidLife === 'that much'
+        ? (opts.thatMany ?? null)
+        : parseDynamicCountValue(paidLife, card, opts);
+    if (amount === null) return null;
+    effects = [{ op: 'mayPayLifeThen', amount, then: effects }];
+  }
   if (paidX !== null) {
     if (modalBlock !== null) return null;
     const max = paidX.max === undefined ? undefined : paidXBound(paidX.max, opts);
@@ -6725,6 +6799,20 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     if (triggersOncePerTurn || doOnceEachTurn || modalBlock !== null) return null;
     if (eventCondition !== undefined || !heads.every(graveyardHeadSupported)) return null;
   }
+
+  // "Target player skips their next untap step. Tap up to five target permanents that player
+  // controls." (Yosei): "that player" is another target, which a target can't be limited by here.
+  if (
+    targets.some((target) => target.controller === 'eventPlayer') &&
+    heads.every(
+      (head) =>
+        !triggerProvidesEventPlayer(head.when) &&
+        !('subjectControllerIsEventPlayer' in head) &&
+        !('defendingPlayerIsEventPlayer' in head) &&
+        !('forMana' in head),
+    )
+  )
+    return null;
 
   return heads.map((head) => ({
     kind: 'triggered' as const,
@@ -7511,6 +7599,11 @@ function parseAmountForm(
   const bound = (body: string, valuePhrase: string): Effect[] | null => {
     const value =
       lastTargetValue(body, valuePhrase, opts ?? {}) ??
+      // "where X is the number of colors that spell is" (Mana Cannons): the cast spell, kept on
+      // the trigger as cast.
+      (opts?.castSpellTrigger === true && valuePhrase === 'the number of colors that spell is'
+        ? { kind: 'spellColorCount' as const }
+        : null) ??
       parseDynamicCountValue(valuePhrase, card, {
         ...opts,
         // "Deals X damage to that player, where X is the number of cards in their hand" (Viseling).
@@ -7535,7 +7628,8 @@ function parseAmountForm(
       parseDynamicCountValue(energy[1] as string, card, opts);
     return amount === null ? null : [{ op: 'gainEnergy', amount }];
   }
-  const equal = rewriteEqualTo(s);
+  // "you may gain life equal to …" (Orchard Warden) arrives without its "you may".
+  const equal = rewriteEqualTo(s.replace(/^gain life equal/, 'you gain life equal'));
   if (equal !== null) return bound(equal.body, equal.value);
   // "investigate once for each opponent who …" (Wojek Investigator).
   const forEach = s.replace(/^investigate once /, 'investigate ').match(/^(.+?) for each (.+)$/);

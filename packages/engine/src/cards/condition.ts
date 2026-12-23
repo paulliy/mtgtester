@@ -227,6 +227,8 @@ export type Condition =
   | { kind: 'notYourTurn' }
   /** "During your turn" — checked against the trigger source's controller. */
   | { kind: 'yourTurn' }
+  /** "if it's not that player's turn" (Price of Glory), negated: the event player's own turn. */
+  | { kind: 'eventPlayersTurn' }
   /** "Cast this spell only during the declare blockers step": the game is in that step now. */
   | { kind: 'duringStep'; step: Step }
   /**
@@ -495,6 +497,7 @@ export function isChoiceCondition(condition: Condition): boolean {
     case 'opponentIsMonarch':
     case 'notYourTurn':
     case 'yourTurn':
+    case 'eventPlayersTurn':
     case 'duringStep':
     case 'beforeAttackersDeclared':
     case 'duringYourMainPhase':
@@ -668,6 +671,8 @@ export function evaluateCondition(
       return ctx.state.currentTurnPlayer !== source.controllerId;
     case 'yourTurn':
       return ctx.state.currentTurnPlayer === source.controllerId;
+    case 'eventPlayersTurn':
+      return ctx.state.currentTurnPlayer === source.eventPlayerId;
     case 'duringStep':
       return ctx.state.step === condition.step;
     case 'beforeAttackersDeclared':

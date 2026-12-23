@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "card": "Bane of Bala Ged",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Trinket",
+      "typeLine": "Artifact",
+      "manaCost": "{1}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "bane-of-bala-ged-exiles-two",
+      "title": "Bane of Bala Ged: the defending player exiles two permanents",
+      "clauses": [1],
+      "instructions": ["Attack P2 with Bane of Bala Ged. P2 exiles Scenario Trinket and Forest."],
+      "expectedOutcome": "P2 keeps Scenario Bear and exiles the two chosen permanents.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Bane of Bala Ged"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear", "Scenario Trinket", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P2",
+          "choose": "Exile Scenario Trinket"
+        },
+        {
+          "player": "P2",
+          "choose": "Exile Forest"
+        },
+        {
+          "player": "P2",
+          "choose": "Declare blockers",
+          "targets": ["__no_block__"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "exile",
+            "has": ["Scenario Trinket", "Forest"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 33
+          }
+        }
+      ]
+    }
+  ]
+}

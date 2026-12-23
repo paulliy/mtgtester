@@ -17,6 +17,8 @@ import type { Value } from '../value';
 import { parseCountPhrase } from './amount';
 import { parseRevealUntilVerb } from './linked-sentences';
 import type { SlotAllocator } from './subject';
+import { parseMassSubject } from './subject';
+import { parseAmount } from './words';
 
 type PlayerScope =
   { kind: 'you' } | { kind: 'each'; scope: 'all' | 'opponents' } | { kind: 'one'; ref: EffectRef };
@@ -133,6 +135,40 @@ function parseVerb(
     if (scope.kind === 'each' && scope.scope === 'opponents')
       return [{ op: 'prohibitSpellsThisTurn', who: 'opponents' }];
     return null;
+  }
+  // "skips their next untap step" (Yosei), "you skip your next two turns" (Eater of Days).
+  const skip = rest.match(
+    /^skips? (?:their|your) next (?:(two|three) )?(untap step|combat phase|turn)s?$/,
+  );
+  if (skip !== null) {
+    const count = skip[1] === undefined ? 1 : (parseAmount(skip[1]) as number);
+    const part = { 'untap step': 'untapStep', 'combat phase': 'combatPhase', turn: 'turn' }[
+      skip[2] as 'turn'
+    ] as 'untapStep' | 'combatPhase' | 'turn';
+    if (scope.kind === 'one') return [{ op: 'skipNext', part, count, player: scope.ref }];
+    return [{ op: 'skipNext', part, count, scope: scope.kind === 'you' ? 'you' : scope.scope }];
+  }
+  // "returns a land they control to its owner's hand" (Mana Breach), "exiles two permanents they
+  // control" (Bane of Bala Ged), "exiles a card from their hand" (Yarok's Fenlurker).
+  const back = rest.match(/^returns an? (.+) they control to its owner's hand$/);
+  const exiled = rest.match(/^exiles (a|an|two|three) (.+?) (they control|from their hand)$/);
+  if (back !== null || exiled !== null) {
+    if (scope.kind === 'you') return null;
+    const who = scope.kind === 'one' ? { player: scope.ref } : { scope: scope.scope };
+    const noun = (back?.[1] ?? exiled?.[2]) as string;
+    const word = exiled?.[1] ?? 'a';
+    const count = word === 'a' || word === 'an' ? 1 : (parseAmount(word) as number);
+    const to = back === null ? 'exile' : 'hand';
+    if (exiled?.[3] === 'from their hand')
+      return /^cards?$/.test(noun)
+        ? [{ op: 'playersMoveChosen', ...who, from: 'hand', count, to }]
+        : null;
+    if (/^permanents?$/.test(noun))
+      return [{ op: 'playersMoveChosen', ...who, from: 'battlefield', count, to }];
+    const filter = parseMassSubject(noun.endsWith('s') ? noun : `${noun}s`, card);
+    return filter === null
+      ? null
+      : [{ op: 'playersMoveChosen', ...who, from: 'battlefield', filter, count, to }];
   }
   const reveal = parseRevealUntilVerb(rest, card, knowsX(card, opts));
   if (reveal !== null) {

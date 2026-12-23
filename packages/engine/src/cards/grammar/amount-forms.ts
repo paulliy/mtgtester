@@ -46,6 +46,7 @@ const SCALABLE_AMOUNT: Partial<Record<Effect['op'], string>> = {
   eachOpponentLosesLife: 'amount',
   eachOpponentDamage: 'amount',
   dealDamage: 'amount',
+  damageController: 'amount',
   damageEachPlayer: 'amount',
   damageEach: 'amount',
   createToken: 'count',

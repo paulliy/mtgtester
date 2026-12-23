@@ -36533,6 +36533,344 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "65368569-68bf-4498-9979-d2935942ca49": {
+      "name": "Stonehorn Dignitary",
+      "oracleSha256": "b3b05ebf430e1b267b994d478eedd98f34253d23c9f2631e41feb71472ec530f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When this creature enters, target opponent skips their next combat phase.",
+          "implementation": [
+            "interpreter: enters head; target opponent skips their next combat phase (CR 614.10)"
+          ],
+          "engineTestIds": ["cards/stonehorn-dignitary.test.ts::stonehorn-dignitary-no-combat"],
+          "viewerScenarioIds": ["stonehorn-dignitary-no-combat"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a5350327-e84c-44b6-8359-87882e521048": {
+      "name": "Niv-Mizzet, Ghost Counsel",
+      "oracleSha256": "91edc9eccd5cda1925d95fc879d6783ffd5d02a7b22550a84e6d96727a7a3873",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever you gain life, you may pay that much life. If you do, draw that many cards.",
+          "implementation": [
+            "interpreter: gainsLife head; optional payment of that much life, then draw that many"
+          ],
+          "engineTestIds": [
+            "cards/niv-mizzet-ghost-counsel.test.ts::niv-mizzet-ghost-counsel-pays-life",
+            "batch59.test.ts::niv-mizzet-declines"
+          ],
+          "viewerScenarioIds": ["niv-mizzet-ghost-counsel-pays-life"]
+        },
+        {
+          "oracleText": "{T}: Each opponent loses 1 life and you gain 1 life.",
+          "implementation": [
+            "interpreter: tap ability, each opponent loses 1 life and you gain 1 life"
+          ],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d16fcb45-7fe7-4640-a325-badb64cadd62": {
+      "name": "Terisian Mindbreaker",
+      "oracleSha256": "ad3e2f083c8fc20f49a2ed163de01175c1fd88529f6c71c8d63bb5b85815b923",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever this creature attacks, defending player mills half their library, rounded up.",
+          "implementation": [
+            "interpreter: attacks head; defending player mills half their library, rounded up"
+          ],
+          "engineTestIds": ["cards/terisian-mindbreaker.test.ts::terisian-mindbreaker-mills-half"],
+          "viewerScenarioIds": ["terisian-mindbreaker-mills-half"]
+        },
+        {
+          "oracleText": "Unearth {1}{U}{U}{U} ({1}{U}{U}{U}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+          "implementation": ["interpreter: unearth"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "38839894-1706-4e11-8310-5ea8dd8866d9": {
+      "name": "Bane of Bala Ged",
+      "oracleSha256": "3e21262d1e5effde616d5ee3813377e47ad78c91a100198b32a0a542c7448f56",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever this creature attacks, defending player exiles two permanents they control.",
+          "implementation": [
+            "interpreter: attacks head; defending player exiles two permanents of their choice"
+          ],
+          "engineTestIds": ["cards/bane-of-bala-ged.test.ts::bane-of-bala-ged-exiles-two"],
+          "viewerScenarioIds": ["bane-of-bala-ged-exiles-two"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "35064a72-c052-496f-8f1a-6dbc5e617d3f": {
+      "name": "Price of Glory",
+      "oracleSha256": "759b9de8428d87d764153806523440a44f5d0395705ff62a58d61570e562d368",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever a player taps a land for mana, if it's not that player's turn, destroy that land.",
+          "implementation": [
+            "interpreter: taps a land for mana; not that player's turn; destroy that land"
+          ],
+          "engineTestIds": [
+            "cards/price-of-glory.test.ts::price-of-glory-other-turn",
+            "batch59.test.ts::price-of-glory-own-turn"
+          ],
+          "viewerScenarioIds": ["price-of-glory-other-turn"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "8c653a0d-e35a-4596-bed6-b5156192955b": {
+      "name": "Scytheclaw Raptor",
+      "oracleSha256": "76396100ce8bdcabd9dd7b970387af521a99c0e6a6db30b1d74e177463df9485",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever a player casts a spell, if it's not their turn, this creature deals 4 damage to them.",
+          "implementation": [
+            "interpreter: castsSpell by any player; not that player's turn; 4 damage to them"
+          ],
+          "engineTestIds": [
+            "cards/scytheclaw-raptor.test.ts::scytheclaw-raptor-other-turn",
+            "batch59.test.ts::scytheclaw-raptor-own-turn"
+          ],
+          "viewerScenarioIds": ["scytheclaw-raptor-other-turn"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "2e3ee458-fa3f-4452-ab95-5a7fb5a0483b": {
+      "name": "Plaguecrafter",
+      "oracleSha256": "f2b211532f1fe8a1ba18e6fe82b73f8e47bde56199716e37d1ddf07c9c192222",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When this creature enters, each player sacrifices a creature or planeswalker of their choice. Each player who can't discards a card.",
+          "implementation": [
+            "interpreter: enters head; each player sacrifices, each player who can't discards"
+          ],
+          "engineTestIds": ["cards/plaguecrafter.test.ts::plaguecrafter-sacrifice-or-discard"],
+          "viewerScenarioIds": ["plaguecrafter-sacrifice-or-discard"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "221d0305-94db-4791-9dc7-89ee96c7fcd6": {
+      "name": "Mana Breach",
+      "oracleSha256": "a651dc382748a4c327077f3a5c3cb3216468dce2af9e356e7b24e9950d246ded",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever a player casts a spell, that player returns a land they control to its owner's hand.",
+          "implementation": [
+            "interpreter: castsSpell by any player; that player returns a land they control"
+          ],
+          "engineTestIds": ["cards/mana-breach.test.ts::mana-breach-returns-a-land"],
+          "viewerScenarioIds": ["mana-breach-returns-a-land"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "939b77f1-d7c4-4e52-b487-5866145ace01": {
+      "name": "Marching Duodrone",
+      "oracleSha256": "26317cad5c83a1e56af72f22396e4209e7aa4dc859c5d81ef222e3a41dc88a50",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever this creature attacks, each player creates a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+          "implementation": ["interpreter: attacks head; each player creates a Treasure token"],
+          "engineTestIds": ["cards/marching-duodrone.test.ts::marching-duodrone-treasure-for-all"],
+          "viewerScenarioIds": ["marching-duodrone-treasure-for-all"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "2233c079-5ca6-4992-8bd2-84dbf9ed53a9": {
+      "name": "Citadel of Pain",
+      "oracleSha256": "a82ccb46dbaa56df3cc9289e049c7ecbcad20b1d43cbedf582479f90c0470a58",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of each player's end step, this enchantment deals X damage to that player, where X is the number of untapped lands they control.",
+          "implementation": [
+            "interpreter: each player's end step; damage equal to that player's untapped lands"
+          ],
+          "engineTestIds": ["cards/citadel-of-pain.test.ts::citadel-of-pain-untapped-lands"],
+          "viewerScenarioIds": ["citadel-of-pain-untapped-lands"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "464968a8-865e-4ac8-927e-7c931e3dabb3": {
+      "name": "Black Market Tycoon",
+      "oracleSha256": "9b45f0c5fa2d9b3198f228a7c56b5bf19fb7fa8c93f51491e8f5abb82f10cbf8",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of your upkeep, this creature deals 2 damage to you for each Treasure you control.",
+          "implementation": [
+            "interpreter: upkeep head; 2 damage to you for each Treasure you control"
+          ],
+          "engineTestIds": ["cards/black-market-tycoon.test.ts::black-market-tycoon-two-treasures"],
+          "viewerScenarioIds": ["black-market-tycoon-two-treasures"]
+        },
+        {
+          "oracleText": "{T}: Create a Treasure token.",
+          "implementation": ["interpreter: tap ability, create a Treasure token"],
+          "engineTestIds": ["cards/black-market-tycoon.test.ts::black-market-tycoon-two-treasures"],
+          "viewerScenarioIds": ["black-market-tycoon-two-treasures"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "e99fde0d-ca28-4a49-abe0-d01cf4e322b6": {
+      "name": "Biovisionary",
+      "oracleSha256": "953341fd504a6f23c90840907f9a53e21b7e1869a43f53782aa0347f99e9b38e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of the end step, if you control four or more creatures named Biovisionary, you win the game.",
+          "implementation": [
+            "interpreter: end step head; four or more creatures named Biovisionary; you win the game"
+          ],
+          "engineTestIds": [
+            "cards/biovisionary.test.ts::biovisionary-four-named",
+            "batch59.test.ts::biovisionary-three"
+          ],
+          "viewerScenarioIds": ["biovisionary-four-named"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "0d6dc95d-55ce-4ef8-b065-d7203f5bf642": {
+      "name": "Resolute Archangel",
+      "oracleSha256": "fe93b602a067d3d4519e148a505b9fadcbe100a8a537a4aa5c41ce20bb434620",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When this creature enters, if your life total is less than your starting life total, it becomes equal to your starting life total.",
+          "implementation": [
+            "interpreter: enters head; life total below starting becomes the starting life total"
+          ],
+          "engineTestIds": [
+            "cards/resolute-archangel.test.ts::resolute-archangel-restores-life",
+            "batch59.test.ts::resolute-archangel-above"
+          ],
+          "viewerScenarioIds": ["resolute-archangel-restores-life"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a1439ace-5880-4fb8-a321-ec8063e7ed0e": {
+      "name": "Guilty Conscience",
+      "oracleSha256": "a81479091ab4860fbecc3bf8322d043609a34e41d5fba4e25a38b60fd45ad2ef",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Enchant creature",
+          "implementation": ["interpreter: enchant creature"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever enchanted creature deals damage, this Aura deals that much damage to that creature.",
+          "implementation": [
+            "interpreter: enchanted creature deals damage; that much damage to that creature"
+          ],
+          "engineTestIds": ["cards/guilty-conscience.test.ts::guilty-conscience-damages-itself"],
+          "viewerScenarioIds": ["guilty-conscience-damages-itself"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "26d28b68-e03b-4367-ae4b-5e54f42f8a88": {
+      "name": "Mana Cannons",
+      "oracleSha256": "721f6ecffb9a09d28352fa91768922a9233c625d1ccf68726d815394f516fce2",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever you cast a multicolored spell, this enchantment deals X damage to any target, where X is the number of colors that spell is.",
+          "implementation": [
+            "interpreter: castsSpell for a multicolored spell; damage equal to its number of colors"
+          ],
+          "engineTestIds": ["cards/mana-cannons.test.ts::mana-cannons-two-colors"],
+          "viewerScenarioIds": ["mana-cannons-two-colors"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "6db90f86-205a-4e0b-944b-74742bc4e59d": {
+      "name": "Sardian Avenger",
+      "oracleSha256": "d396a25714d9000c808a13d25c638fb2124aa9cde3874309c1f483e98dafd82d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "First strike, trample",
+          "implementation": ["static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever this creature attacks, it gets +X/+0 until end of turn, where X is the number of artifacts your opponents control.",
+          "implementation": [
+            "interpreter: attacks head; +X/+0 for artifacts your opponents control"
+          ],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever an artifact an opponent controls is put into a graveyard from the battlefield, this creature deals 1 damage to that player.",
+          "implementation": [
+            "interpreter: artifact an opponent controls dies; 1 damage to that player"
+          ],
+          "engineTestIds": ["cards/sardian-avenger.test.ts::sardian-avenger-artifact-dies"],
+          "viewerScenarioIds": ["sardian-avenger-artifact-dies"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ffa64ac6-fe55-48b8-b015-849982cd7ad8": {
+      "name": "Fecundity",
+      "oracleSha256": "33bd590e1dba5a9ffe5e7cdaeab9936b764e096fba85fe3884239214b202e128",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever a creature dies, that creature's controller may draw a card.",
+          "implementation": ["interpreter: creature dies head; its controller may draw a card"],
+          "engineTestIds": [
+            "cards/fecundity.test.ts::fecundity-controller-draws",
+            "batch59.test.ts::fecundity-decline"
+          ],
+          "viewerScenarioIds": ["fecundity-controller-draws"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

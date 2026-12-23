@@ -58,6 +58,13 @@
       "reason": "Owner review on PR #72, 2026-11-17: offspring has no intervening-if, so the trigger goes on the stack when offspring was not paid."
     },
     {
+      "name": "Agate-Blade Assassin",
+      "oracleId": "381a3e8e-71dd-48e4-ab62-53478bde4a14",
+      "patchSha256": "7f50a4ce895f84c2af9c459b38835397f807c3da8ffb8089c985a53a340bfc1a",
+      "batch": "chunk-011",
+      "reason": "The grammar reads this line now."
+    },
+    {
       "name": "Agent Bishop, Man in Black",
       "oracleId": "f33217cc-175f-45e8-bc69-801f41cb4495",
       "patchSha256": "6ff5ddfd3b29483d81e5ba5ad35001a4a255548418a5a2b97eee56959ee29a3a",
@@ -315,6 +322,13 @@
       "patchSha256": "61d773365c70ea726d3a1cd20448acbe568f61aaac82fa81f6c2053cec3e010f",
       "batch": "chunk-006",
       "reason": "The interpreter now reads this card's own line (activation conditions about the graveyard)."
+    },
+    {
+      "name": "Barret Wallace",
+      "oracleId": "913672bc-cc88-4964-a331-7dbce40f2bda",
+      "patchSha256": "033dc8156220e78395efd382b0a82e27a5f6553fab97fd2945797f1def8765b1",
+      "batch": "chunk-012",
+      "reason": "The grammar reads this line now."
     },
     {
       "name": "Barrier Breach",
@@ -581,6 +595,13 @@
       "patchSha256": "5607d8e0949d908f144cb6060a15faa4d38f147f92f1d99f3113ad143c99a454",
       "batch": "chunk-012",
       "reason": "The interpreter now parses this damage-doubling line (casting-statics PR #93, damageReplacement); the compiled patch double-claims it."
+    },
+    {
+      "name": "Campaign of Vengeance",
+      "oracleId": "627e9668-5e1c-4ab6-83f4-612a42d0afce",
+      "patchSha256": "17432213df21054ff66f0bef1c2914059f7f172972a751a17e2315dd95c74066",
+      "batch": "chunk-016",
+      "reason": "The grammar reads this line now."
     },
     {
       "name": "Captain's Claws",
@@ -1416,6 +1437,13 @@
       "reason": "interpreter now parses the line (put counters on the previous target)"
     },
     {
+      "name": "Fumulus, the Infestation",
+      "oracleId": "c75f8365-71f1-415f-8bbc-9bacb8ddba0b",
+      "patchSha256": "50b7d4507e545dc23189dd72c332df1cca80b5e9bbdfcc46d81caaddef80f5d8",
+      "batch": "chunk-006",
+      "reason": "The grammar reads this line now."
+    },
+    {
       "name": "Galecaster Colossus",
       "oracleId": "d8379d8f-df17-4473-938d-7ac198d17980",
       "patchSha256": "37a386ea9ca8fcbdc10e0cd0ec9d4a1635ee2900b086563974f24f636f0ae676",
@@ -1624,6 +1652,13 @@
       "patchSha256": "27679d757b254a980d2eb66a5d617826b92c2ecf7cf38e96b82e3eed271d29e4",
       "batch": "chunk-014",
       "reason": "The rules-text grammar reads this line now (batch 51)."
+    },
+    {
+      "name": "Grismold, the Dreadsower",
+      "oracleId": "d0d28e2c-416e-432c-b4bf-07f6302c52ea",
+      "patchSha256": "eab739a6b06719e9b0e8565e484b66faa1445c4b8a582c85f1e26710c9d50a71",
+      "batch": "chunk-010",
+      "reason": "The grammar reads this line now."
     },
     {
       "name": "Groundchuck & Dirtbag",
@@ -2158,11 +2193,25 @@
       "reason": "The rules-text grammar reads this line now (batch 51)."
     },
     {
+      "name": "Layla Hassan",
+      "oracleId": "e27feb69-3120-4e8d-8ee6-0f87b58e2ae3",
+      "patchSha256": "27bf21974910af5bba9c391d7816cc166313c1775c72afb512d830e0834a26a0",
+      "batch": "chunk-008",
+      "reason": "The grammar reads the whole card since batch 59 and the static lane's PR 249."
+    },
+    {
       "name": "Lazotep Reaver",
       "oracleId": "85643f9b-49ea-434b-9f27-c1431064345e",
       "patchSha256": "deb5f0997a49d8343aa77d03df59cfa5998935141661934d12d081852c7d7214",
       "batch": "chunk-014",
       "reason": "The interpreter now parses amass sentences (CR 701.47a); the shared op replaces the compiled patch."
+    },
+    {
+      "name": "Leeching Sliver",
+      "oracleId": "f104b361-8000-4eda-b530-1502528e09f9",
+      "patchSha256": "f16a660001d42224a5ea552f92fff0af384cf388c0d8f73231e0fcde03d9bc27",
+      "batch": "chunk-014",
+      "reason": "The grammar reads this line now."
     },
     {
       "name": "Lembas",
@@ -2282,6 +2331,13 @@
       "patchSha256": "48c045a9ffb7993ae59f65329ac4fa2e7b11df114a13a925004773e7adbc7eef",
       "batch": "chunk-004",
       "reason": "Owner review on PR #72, 2026-11-17: a land's tapped-for-mana rider also augments its non-tap mana abilities (sacrifice-only abilities, mana filters); the engine has no tap-for-mana qualification."
+    },
+    {
+      "name": "Manabarbs",
+      "oracleId": "0f1afedd-c60f-454f-b84a-c8117aec0128",
+      "patchSha256": "5d4168e0518e459bb672224fec3b59751c1bd9fb38b4c352d4da72fea10aab18",
+      "batch": "chunk-002",
+      "reason": "The grammar reads this line now."
     },
     {
       "name": "March from the Black Gate",
@@ -2501,6 +2557,13 @@
       "reason": "The engine-features stack (PRs #93, #94, #96) now parses the line this patch claims; the interpreter's own reading replaces it."
     },
     {
+      "name": "Munitions Expert",
+      "oracleId": "a0b16b11-69d9-4e94-aae3-298aa44ce3d4",
+      "patchSha256": "eaa480902d6775bc03b3a10bc08d03ad8afa8bfcfe524d79ca2fd44712df1ce0",
+      "batch": "chunk-013",
+      "reason": "The grammar reads this line now."
+    },
+    {
       "name": "Muster the Departed",
       "oracleId": "f0ba9cca-b946-465c-acae-0b465d7e1622",
       "patchSha256": "6f588d21d310258680d87456d78515bbb4d03935dd8de2e7f273b9af4aac0b3e",
@@ -2557,6 +2620,13 @@
       "reason": "interpreter reads it (coverage batch 27)"
     },
     {
+      "name": "Nemesis of Reason",
+      "oracleId": "b1d70845-869b-45f7-b4bf-1549bac51d58",
+      "patchSha256": "810bb4be86049833ca6198284bd628914157a35f40b0a63deacf189024012ed8",
+      "batch": "chunk-005",
+      "reason": "The grammar reads this line now."
+    },
+    {
       "name": "Nesting Dovehawk",
       "oracleId": "fe8fc442-ed17-40b2-8624-69f2eed3f9be",
       "patchSha256": "c58c66f7e31cc0568af82581c1bbe3148a246d53cd4084ae83df674a5a802678",
@@ -2611,6 +2681,13 @@
       "patchSha256": "6aa7003812be7354d37ef73026ee7d953fc55a228000c65eef5293376fb92c71",
       "batch": "chunk-008",
       "reason": "The interpreter now reads colored trigger subjects and singular colored permanents (batch 33)."
+    },
+    {
+      "name": "Ondu Cleric",
+      "oracleId": "f4232466-dd6a-49bf-be6c-95905c3ded17",
+      "patchSha256": "e90ecf6985f9e3606dbb43a8977c708e28f577f0a2798667c493050cf0250812",
+      "batch": "chunk-009",
+      "reason": "The grammar reads this line now."
     },
     {
       "name": "Open the Armory",
@@ -3278,6 +3355,13 @@
       "reason": "Sweep 2026-11-19 (#95): created attacking tokens share one defender choice, limited to players already attacked (same as Leonin Warleader)."
     },
     {
+      "name": "Slaughter Specialist",
+      "oracleId": "ab431f93-73bb-49d9-9321-a0712f096ed7",
+      "patchSha256": "0233483f0fbf3c8809429937a54fce8d52dc58dd7c3fcd078120f0145e9287ac",
+      "batch": "chunk-005",
+      "reason": "The grammar reads this line now."
+    },
+    {
       "name": "Sliver Hive",
       "oracleId": "e7286688-ffbe-4d25-ad55-27990f005368",
       "patchSha256": "d7cc4722ea1e0bbb0594e6fa0a0b110dc7b2844482079d84089e0a79fd9d1e33",
@@ -3712,6 +3796,13 @@
       "reason": "The interpreter now reads this card's own line (tapped-permanent subjects)."
     },
     {
+      "name": "Thraximundar",
+      "oracleId": "9e0e4217-fefe-48dd-9153-032460192b19",
+      "patchSha256": "06cafd5ab2255bc022e10b796850f7f21488d2707d839080d14f2bddb31a7082",
+      "batch": "chunk-013",
+      "reason": "The grammar reads this line now."
+    },
+    {
       "name": "Three Dreams",
       "oracleId": "b3f9da94-c822-49b8-a1fc-be82189206af",
       "patchSha256": "d19906b0bbcc59d035718ead3767dbf461b08af146780ac865ef66b9a74fe1e3",
@@ -4144,6 +4235,13 @@
       "patchSha256": "cb35e1f70dc1d0da86d588ca254c8d9b0489f1445cb2a071b053797537b4a7e1",
       "batch": "chunk-005",
       "reason": "PR #89's grammar now parses the claimed line; the interpreter's reading was checked equivalent to the patch (filter factoring and redundant scope only)"
+    },
+    {
+      "name": "Words of Wisdom",
+      "oracleId": "cff1b9bb-2a4c-4522-94a4-a674f942e376",
+      "patchSha256": "2342742b776b68d2510ca6207f2918f4f3e6fa33613e72bbfacfc3995e1f6f14",
+      "batch": "chunk-008",
+      "reason": "The grammar reads this line now."
     },
     {
       "name": "Workshop Assistant",

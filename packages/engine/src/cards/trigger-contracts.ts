@@ -417,14 +417,14 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
     if (
       head['subjectControllerIsEventPlayer'] !== undefined &&
       (head['subjectControllerIsEventPlayer'] !== true ||
-        !['dies', 'enters', 'dealtDamage'].includes(head['when'] as string) ||
+        !['dies', 'enters', 'leavesBattlefield', 'dealtDamage'].includes(head['when'] as string) ||
         (head['subject'] as { kind?: string } | undefined)?.kind !== 'permanent' ||
         head['aggregate'] !== undefined)
     )
       issues.push({
         path: `${path}.subjectControllerIsEventPlayer`,
         message:
-          "the permanent's controller binding requires a per-permanent dies, enters or dealt-damage event",
+          "the permanent's controller binding requires a per-permanent dies, enters, leaves or dealt-damage event",
       });
     if (
       head['counter'] !== undefined &&
