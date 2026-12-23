@@ -316,7 +316,7 @@ function* applyPriorityActionBody(
               ctx,
               spec,
               player.id,
-              targetingFromDefinition(def, 'ability'),
+              targetingFromDefinition(ctx, def, player.id, 'ability'),
             ).includes(choice)
           ) {
             throw new Error(`illegal target ${choice} for slot ${slot} of ${card.name}`);
@@ -331,7 +331,7 @@ function* applyPriorityActionBody(
           card,
           targets,
           undefined,
-          targetingFromDefinition(def, 'ability'),
+          targetingFromDefinition(ctx, def, player.id, 'ability'),
         );
         const allTargets = [...targets, ...Object.values(counted.countTargets).flat()];
 
@@ -465,7 +465,7 @@ function* applyPriorityActionBody(
               ctx,
               spec,
               player.id,
-              targetingFromDefinition(def, 'ability'),
+              targetingFromDefinition(ctx, def, player.id, 'ability'),
               undefined,
               undefined,
               card.cardId,
@@ -482,7 +482,7 @@ function* applyPriorityActionBody(
           card,
           targets,
           undefined,
-          targetingFromDefinition(def, 'ability'),
+          targetingFromDefinition(ctx, def, player.id, 'ability'),
         );
         const allTargets = [...targets, ...Object.values(counted.countTargets).flat()];
 

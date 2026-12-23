@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "card": "Faeburrow Elder",
+  "supportCards": [
+    {
+      "name": "Scenario Knight",
+      "typeLine": "Creature — Human Knight",
+      "manaCost": "{W}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ember",
+      "typeLine": "Creature — Goblin",
+      "manaCost": "{R}",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Charter",
+      "typeLine": "Creature — Elf Knight",
+      "manaCost": "{G}{W}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "faeburrow-elder-counts-its-own-colors",
+      "title": "Faeburrow Elder: green and white by itself",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Faeburrow Elder, a green and white 0/0.",
+        "Cast Scenario Ember, which is red."
+      ],
+      "expectedOutcome": "Faeburrow Elder is 3/3 with vigilance.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Forest", "Plains", "Forest", "Mountain"],
+          "hand": ["Faeburrow Elder", "Scenario Ember"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Faeburrow Elder/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Ember/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Faeburrow Elder",
+            "power": 3,
+            "toughness": 3
+          }
+        },
+        {
+          "keywords": {
+            "card": "Faeburrow Elder",
+            "player": "P1",
+            "has": ["vigilance"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "faeburrow-elder-taps-for-each-color",
+      "title": "Faeburrow Elder: one mana of each color",
+      "clauses": [2, 3],
+      "instructions": [
+        "Cast Scenario Charter, which costs {G}{W}, with Faeburrow Elder's mana alone. P2's red creature adds nothing."
+      ],
+      "expectedOutcome": "Scenario Charter is on the battlefield and Faeburrow Elder is a tapped 2/2.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Faeburrow Elder"],
+          "hand": ["Scenario Charter"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ember"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Charter/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Charter"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Faeburrow Elder",
+            "equals": true
+          }
+        },
+        {
+          "stats": {
+            "card": "Faeburrow Elder",
+            "power": 2,
+            "toughness": 2
+          }
+        }
+      ]
+    }
+  ]
+}

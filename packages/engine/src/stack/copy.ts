@@ -78,6 +78,8 @@ export function queueSpellCopy(
   // An effect made the original uncounterable (Vexing Shusher): that is no copiable value
   // (CR 707.2). A spell that says so itself carries it on its ability, which the copy keeps.
   delete copy.cantBeCountered;
+  delete copy.grantHasteOnResolution;
+  delete copy.hasteTimestamp;
   ctx.state.stack.push(copy);
   return copy;
 }

@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "card": "Aluren",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Giant",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{4}{G}",
+      "power": "5",
+      "toughness": "5"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "aluren-serves-every-player",
+      "title": "Aluren: an opponent uses it on your turn",
+      "clauses": [1],
+      "instructions": [
+        "Cast Aluren.",
+        "P2 casts Scenario Bear during P1's turn without paying for it."
+      ],
+      "expectedOutcome": "P2 has Scenario Bear without a single land.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Forest", "Forest", "Forest", "Forest"],
+          "hand": ["Aluren"]
+        },
+        "P2": {
+          "hand": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Aluren/"
+        },
+        {
+          "player": "P2",
+          "choose": "/^Cast Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "aluren-stops-at-three",
+      "title": "Aluren: a five-drop is paid for",
+      "clauses": [1],
+      "instructions": [
+        "Cast Scenario Giant, which has mana value 5, with Aluren on the battlefield."
+      ],
+      "expectedOutcome": "It took all five lands, the Mountain included.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Aluren", "Forest", "Forest", "Forest", "Forest", "Mountain"],
+          "hand": ["Scenario Giant"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Giant/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Giant"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Mountain",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}

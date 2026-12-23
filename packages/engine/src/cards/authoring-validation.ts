@@ -827,7 +827,7 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
       message: 'spell cost increase requires a nonnegative integer',
     });
   if (valueKind === 'spellCastLimit') {
-    if (!['any', 'noncreature'].includes(record['category'] as string))
+    if (!['any', 'noncreature', 'nonartifact'].includes(record['category'] as string))
       issues.push({
         path: `${path}.category`,
         message: 'spell cast limit requires a supported category',
@@ -896,14 +896,36 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
       issues.push({ path: `${path}.allPlayers`, message: 'allPlayers must be true when present' });
   }
   if (valueKind === 'castWithoutPayingManaCost') {
-    if (record['filter'] === undefined)
-      issues.push({ path: `${path}.filter`, message: 'castWithoutPayingManaCost needs a filter' });
-    else validateExpression('selector', record['filter'], `${path}.filter`, issues);
+    if (record['filter'] !== undefined)
+      validateExpression('selector', record['filter'], `${path}.filter`, issues);
+    if (record['cost'] !== undefined) {
+      validateManaCost(record['cost'], `${path}.cost`, issues);
+      // CR 107.3b: nothing announces an {X} in this cost.
+      if ((record['cost'] as { x?: unknown } | null)?.x !== undefined)
+        issues.push({ path: `${path}.cost`, message: 'an alternative cost here has no X' });
+    }
+    if (record['maxManaValue'] !== undefined)
+      validateExpression('value', record['maxManaValue'], `${path}.maxManaValue`, issues);
+    if (record['from'] !== undefined && record['from'] !== 'hand' && record['from'] !== 'exile')
+      issues.push({ path: `${path}.from`, message: 'from must be hand or exile' });
+    for (const key of ['oncePerTurn', 'allPlayers', 'asThoughFlash'])
+      if (record[key] !== undefined && record[key] !== true)
+        issues.push({ path: `${path}.${key}`, message: `${key} must be true when present` });
   }
   if (valueKind === 'damageReplacement' || valueKind === 'lifeGainReplacement') {
     // Exactly one of a factor of at least 2 ("double", "twice") or an addition of at least 1.
     const factor = record['factor'];
-    const plus = record['plus'];
+    const plusValue = record['plusValue'];
+    const plus = plusValue === undefined ? record['plus'] : 1;
+    if (
+      plusValue !== undefined &&
+      (record['plus'] !== undefined ||
+        !['countersOnSelf', 'powerOfSource'].includes((plusValue as { kind: string }).kind))
+    )
+      issues.push({
+        path: `${path}.plusValue`,
+        message: 'plusValue replaces plus and reads this permanent: its counters or its power',
+      });
     const validFactor = Number.isSafeInteger(factor) && (factor as number) >= 2;
     const validPlus = Number.isSafeInteger(plus) && (plus as number) >= 1;
     if ((factor === undefined) === (plus === undefined) || (factor !== undefined && !validFactor))
@@ -914,14 +936,18 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
     if (plus !== undefined && !validPlus)
       issues.push({ path: `${path}.plus`, message: 'replacement plus must be a positive integer' });
     if (valueKind === 'damageReplacement') {
-      if (!['any', 'opponents', 'opponentPlayers'].includes(record['recipient'] as string))
+      if (
+        !['any', 'opponents', 'opponentPlayers', 'enchantedPlayer'].includes(
+          record['recipient'] as string,
+        )
+      )
         issues.push({
           path: `${path}.recipient`,
-          message: 'damage replacement requires any, opponents or opponentPlayers',
+          message: 'damage replacement requires any, opponents, opponentPlayers or enchantedPlayer',
         });
       if (record['sourceFilter'] !== undefined)
         validateExpression('selector', record['sourceFilter'], `${path}.sourceFilter`, issues);
-      for (const flag of ['excludesSelf', 'permanentSource', 'noncombatOnly'])
+      for (const flag of ['excludesSelf', 'permanentSource', 'noncombatOnly', 'spellSource'])
         if (record[flag] !== undefined && record[flag] !== true)
           issues.push({ path: `${path}.${flag}`, message: `${flag} must be true when present` });
     }
@@ -1639,7 +1665,11 @@ function isTokenSpec(value: unknown): value is Record<string, unknown> {
 }
 
 /** Values a resolving ability cannot read: they exist only per affected object in a layer. */
-const LAYER_ONLY_VALUES = new Set(['timesAttackedThisTurn']);
+const LAYER_ONLY_VALUES = new Set([
+  'timesAttackedThisTurn',
+  'othersSharingCreatureType',
+  'colorsOfAffected',
+]);
 
 function checkTokenCharacteristics(
   spec: Record<string, unknown>,

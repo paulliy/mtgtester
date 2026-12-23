@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "card": "Enchanted Evening",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Purge",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Destroy all enchantments."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "enchanted-evening-enchants-everything",
+      "title": "Enchanted Evening: everything is an enchantment",
+      "clauses": [1],
+      "instructions": [
+        "Cast Enchanted Evening.",
+        "Cast Scenario Purge, which destroys all enchantments."
+      ],
+      "expectedOutcome": "Every permanent is destroyed: P1's Plains and P2's Scenario Bear among them.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Plains", "Plains", "Plains", "Plains", "Plains", "Plains"],
+          "hand": ["Enchanted Evening", "Scenario Purge"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Enchanted Evening/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Purge/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "lacks": ["Plains", "Enchanted Evening"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "enchanted-evening-absent",
+      "title": "Enchanted Evening: gone, nothing is changed",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Purge with Enchanted Evening in the graveyard."],
+      "expectedOutcome": "P2's Scenario Bear survives.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Plains"],
+          "hand": ["Scenario Purge"],
+          "graveyard": ["Enchanted Evening"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Purge/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Plains"]
+          }
+        }
+      ]
+    }
+  ]
+}

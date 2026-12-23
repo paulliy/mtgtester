@@ -40,7 +40,7 @@ import type {
   CardDefinition,
   KeywordAbility,
 } from '../cards/definition';
-import type { StaticEffect } from '../cards/continuous-types';
+import type { ProtectionQuality, StaticEffect } from '../cards/continuous-types';
 import type { ObjectFacts } from '../cards/source-identity';
 import type { Selector, SelectorCandidate } from '../cards/selector';
 import type { TriggerScope } from '../cards/value';
@@ -704,7 +704,12 @@ export interface EngineStackObject extends StackObject {
    * in every card this engine reads today.
    */
   divisionAmounts?: Record<ObjectId, number>;
-  grantHasteOnResolution?: boolean;
+  grantHasteOnResolution?: boolean | 'permanent';
+  /**
+   * When that haste began, if before the permanent enters: mana's "it gains haste" (Hall of the
+   * Bandit Lord) starts as the mana is spent (CR 613.7), so a later ability loss still beats it.
+   */
+  hasteTimestamp?: number;
   /**
    * A creature spell cast with suspend (CR 702.62a): the permanent it becomes has haste for as
    * long as it stays that object. (Haste ends at a control change in the rules; this engine
@@ -887,7 +892,7 @@ export interface UntilEotEffect extends ContinuousEffect {
    * `KeywordAbility` — it carries an argument — so it needs its own field and its own layer-6
    * op (`addProtection`) rather than riding on `keyword`.
    */
-  protectionFrom?: Color[];
+  protectionFrom?: ProtectionQuality[];
   /** Keywords the affected permanents lose and can't have (`denyKeywords`, Arcane Lighthouse). */
   deniedKeywords?: KeywordAbility[];
   /** Keywords the affected permanents lose until end of turn (`loseKeywords`, Shadowspear). */

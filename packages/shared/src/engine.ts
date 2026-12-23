@@ -226,11 +226,13 @@ export interface CombatViolation {
     | 'attackTax'
     | 'menace'
     | 'attackAlone'
+    | 'attackerLimit'
     | 'blockAlone'
     | 'minBlockers'
     | 'maxBlockers'
     | 'blockRequirement'
-    | 'attackWithAll';
+    | 'attackWithAll'
+    | 'mustAttack';
   message: string;
 }
 export interface CombatRejection {

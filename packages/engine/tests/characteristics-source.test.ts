@@ -20,6 +20,8 @@ const ALLOWED: Record<string, string> = {
   'cards/definition.ts': 'declares the CardDefinition model and its type predicates',
   'cards/interpret.ts':
     'buildTransformBackFace copies printed characteristics from a freshly interpreted synthetic card face',
+  'state/off-battlefield-types.ts':
+    'the types and creature types a card has in every zone but the battlefield, where no layer pass runs',
   'effects/continuous.ts': 'the layer engine itself: printed values seed the layer pass',
   'stack/stack.ts': 'finishSpellCard reads a resolving spell card before it enters the battlefield',
   'stack/copy.ts':

@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "card": "Maskwood Nexus",
+  "supportCards": [
+    {
+      "name": "Scenario Recall",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Return target Dragon card from your graveyard to your hand."
+    },
+    {
+      "name": "Scenario Chief",
+      "typeLine": "Creature — Goblin",
+      "manaCost": "{R}",
+      "power": "1",
+      "toughness": "1",
+      "oracleText": "Goblin creatures get +1/+1."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "maskwood-nexus-reaches-the-graveyard",
+      "title": "Maskwood Nexus: a Bear card is a Dragon card",
+      "clauses": [1],
+      "instructions": [
+        "Cast Maskwood Nexus.",
+        "Cast Scenario Recall on Scenario Bear, a Dragon card now, in your graveyard."
+      ],
+      "expectedOutcome": "Scenario Bear is in P1's hand.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Forest", "Forest", "Forest", "Forest", "Forest"],
+          "hand": ["Maskwood Nexus", "Scenario Recall"],
+          "graveyard": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Maskwood Nexus/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Recall/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "maskwood-nexus-token-and-opponents",
+      "title": "Maskwood Nexus: an opponent's creatures keep their types",
+      "clauses": [1, 2],
+      "instructions": [
+        "Activate Maskwood Nexus with Scenario Chief, which gives Goblins +1/+1, on the battlefield."
+      ],
+      "expectedOutcome": "The Shapeshifter is 3/3 and P1's Scenario Bear is 3/3, but P2's Scenario Bear is still 2/2.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Maskwood Nexus",
+            "Scenario Chief",
+            "Scenario Bear",
+            "Forest",
+            "Forest",
+            "Forest"
+          ]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Maskwood Nexus: /"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Shapeshifter",
+            "power": 3,
+            "toughness": 3
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 3,
+            "toughness": 3,
+            "player": "P1"
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 2,
+            "toughness": 2,
+            "player": "P2"
+          }
+        }
+      ]
+    }
+  ]
+}

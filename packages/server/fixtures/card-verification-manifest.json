@@ -19792,16 +19792,36 @@
     "70a6f08e-854d-4e2f-9d8c-c45ec3231157": {
       "name": "Faeburrow Elder",
       "oracleSha256": "1cffbb91cbe9335f998928b39dda36244f0a494df65a88cacd28ecd404a27e54",
-      "implementationStatus": "unsupported",
-      "unsupportedReason": "Its \"+1/+1 for each color among permanents you control\" static needs the colors of permanents while layers are applied, which the layer engine cannot evaluate; read as modeled, it crashed once on the battlefield (EDHREC plan Phase 4 batch 5).",
+      "implementationStatus": "implemented-unreviewed",
       "clauses": [
+        {
+          "oracleText": "Vigilance",
+          "implementation": ["interpreter: vigilance"],
+          "engineTestIds": ["cards/faeburrow-elder.test.ts::faeburrow-elder-counts-its-own-colors"],
+          "viewerScenarioIds": ["faeburrow-elder-counts-its-own-colors"]
+        },
         {
           "oracleText": "This creature gets +1/+1 for each color among permanents you control.",
           "implementation": [
-            "unsupported: Its \"+1/+1 for each color among permanents you control\" static needs the colors of permanents while layers are applied, which the layer engine cannot evaluate; read as modeled, it crashed once on the battlefield (EDHREC plan Phase 4 batch 5)."
+            "interpreter: +1/+1 for each color among its controller's permanents, counted as layers apply (CR 613.4c)"
           ],
-          "engineTestIds": ["faeburrow-elder-static-contained"],
-          "viewerScenarioIds": []
+          "engineTestIds": [
+            "cards/faeburrow-elder.test.ts::faeburrow-elder-counts-its-own-colors",
+            "cards/faeburrow-elder.test.ts::faeburrow-elder-taps-for-each-color",
+            "static-lines-batch12.test.ts::Conqueror's Flail counts each color once"
+          ],
+          "viewerScenarioIds": [
+            "faeburrow-elder-counts-its-own-colors",
+            "faeburrow-elder-taps-for-each-color"
+          ]
+        },
+        {
+          "oracleText": "{T}: For each color among permanents you control, add one mana of that color.",
+          "implementation": [
+            "interpreter: one mana of each color among those permanents (CR 605.1a)"
+          ],
+          "engineTestIds": ["cards/faeburrow-elder.test.ts::faeburrow-elder-taps-for-each-color"],
+          "viewerScenarioIds": ["faeburrow-elder-taps-for-each-color"]
         }
       ],
       "gameplayAiScenarioIds": []
@@ -33011,6 +33031,1464 @@
             "gaeas-herald-protects-creature-spells",
             "gaeas-herald-leaves-sorceries-alone"
           ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "692a6833-3014-42f6-b1ad-333bb3292c65": {
+      "name": "Thought Reflection",
+      "oracleSha256": "fc5f3cc1bfcb2b6f7481360fcc98e18c1618a69ff3bea34c7b3fe1942e171e87",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "If you would draw a card, draw two cards instead.",
+          "implementation": [
+            "interpreter: each card its controller would draw becomes two (CR 614.5, 616.1)"
+          ],
+          "engineTestIds": [
+            "cards/thought-reflection.test.ts::thought-reflection-doubles-a-draw",
+            "cards/thought-reflection.test.ts::thought-reflection-leaves-opponents-alone"
+          ],
+          "viewerScenarioIds": [
+            "thought-reflection-doubles-a-draw",
+            "thought-reflection-leaves-opponents-alone"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f8dab16e-1d50-443e-9431-8b6f1cf61c9c": {
+      "name": "Notion Thief",
+      "oracleSha256": "054eb922ced07e4a334375650aa894146b2d8a791634c4b37ae2f324a7c286a2",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flash",
+          "implementation": ["keyword: flash"],
+          "engineTestIds": ["cards/notion-thief.test.ts::notion-thief-steals-a-draw-spell"],
+          "viewerScenarioIds": ["notion-thief-steals-a-draw-spell"]
+        },
+        {
+          "oracleText": "If an opponent would draw a card except the first one they draw in each of their draw steps, instead that player skips that draw and you draw a card.",
+          "implementation": [
+            "interpreter: an opponent's draw, except the first in their own draw step, is skipped and its controller draws instead (CR 614.6)"
+          ],
+          "engineTestIds": [
+            "cards/notion-thief.test.ts::notion-thief-steals-a-draw-spell",
+            "cards/notion-thief.test.ts::notion-thief-leaves-the-draw-step"
+          ],
+          "viewerScenarioIds": [
+            "notion-thief-steals-a-draw-spell",
+            "notion-thief-leaves-the-draw-step"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "278e51fe-3cd9-4c82-bd81-2164771f8611": {
+      "name": "Alms Collector",
+      "oracleSha256": "69b7cfa4c4123aa0b7fc601853853ef12221764128d54409051e95faf876e003",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flash",
+          "implementation": ["keyword: flash"],
+          "engineTestIds": ["cards/alms-collector.test.ts::alms-collector-shares-a-draw-spell"],
+          "viewerScenarioIds": ["alms-collector-shares-a-draw-spell"]
+        },
+        {
+          "oracleText": "If an opponent would draw two or more cards, instead you and that player each draw a card.",
+          "implementation": [
+            "interpreter: an instruction to draw two or more cards becomes one card for each of the two players (CR 121.2, 614.6)"
+          ],
+          "engineTestIds": [
+            "cards/alms-collector.test.ts::alms-collector-shares-a-draw-spell",
+            "cards/alms-collector.test.ts::alms-collector-ignores-one-card"
+          ],
+          "viewerScenarioIds": [
+            "alms-collector-shares-a-draw-spell",
+            "alms-collector-ignores-one-card"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "aa286dd5-aa19-446d-9003-684d81eb57ca": {
+      "name": "Laboratory Maniac",
+      "oracleSha256": "13acf0559c1aca87d055342b5ef560a5325f58d5c89e61d08ad47ecfd8911bdc",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "If you would draw a card while your library has no cards in it, you win the game instead.",
+          "implementation": [
+            "interpreter: a draw from an empty library wins the game instead (CR 104.2b, 614.6)"
+          ],
+          "engineTestIds": [
+            "cards/laboratory-maniac.test.ts::laboratory-maniac-wins-on-empty",
+            "cards/laboratory-maniac.test.ts::laboratory-maniac-draws-normally"
+          ],
+          "viewerScenarioIds": [
+            "laboratory-maniac-wins-on-empty",
+            "laboratory-maniac-draws-normally"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "92f6c063-a740-4c3c-a60a-569fd298854d": {
+      "name": "Sphere of Safety",
+      "oracleSha256": "e39ae4d845c091f1baa88b167107dc3105a6abea2de654be433d48dd53b89bc6",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Creatures can't attack you or planeswalkers you control unless their controller pays {X} for each of those creatures, where X is the number of enchantments you control.",
+          "implementation": [
+            "interpreter: an attack tax counted from the enchantments its controller has as attackers are declared (CR 508.1h)"
+          ],
+          "engineTestIds": [
+            "cards/sphere-of-safety.test.ts::sphere-of-safety-taxes-by-enchantments",
+            "cards/sphere-of-safety.test.ts::sphere-of-safety-spares-other-players"
+          ],
+          "viewerScenarioIds": [
+            "sphere-of-safety-taxes-by-enchantments",
+            "sphere-of-safety-spares-other-players"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "2296370c-fe34-4df6-92a5-260f1634bede": {
+      "name": "Crawlspace",
+      "oracleSha256": "b8b94edea04e42dcc05c634fd18a6bf85972c996f4838a72a8c34764bfc02bb3",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "No more than two creatures can attack you each combat.",
+          "implementation": [
+            "interpreter: at most two creatures may be declared as attackers against its controller (CR 508.1c)"
+          ],
+          "engineTestIds": [
+            "cards/crawlspace.test.ts::crawlspace-lets-two-through",
+            "cards/crawlspace.test.ts::crawlspace-cast"
+          ],
+          "viewerScenarioIds": ["crawlspace-lets-two-through", "crawlspace-cast"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "84d648c7-655e-4590-a3e0-366a8a4a4cb3": {
+      "name": "Radagast of Rhosgobel",
+      "oracleSha256": "56a7d383dc614af2177d149e11436e8e1c7c10fd325e3d7633fc7fbfd6837bfc",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "The first creature spell you cast each turn costs {2} less to cast and can be cast as though it had flash.",
+          "implementation": [
+            "interpreter: the first creature spell each turn costs {2} less and has flash timing"
+          ],
+          "engineTestIds": [
+            "cards/radagast-of-rhosgobel.test.ts::radagast-first-creature-on-an-opponents-turn",
+            "cards/radagast-of-rhosgobel.test.ts::radagast-second-creature-costs-full-price"
+          ],
+          "viewerScenarioIds": [
+            "radagast-first-creature-on-an-opponents-turn",
+            "radagast-second-creature-costs-full-price"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "0cdece2a-0bdf-4e6d-9ddc-4a8d58b2ec29": {
+      "name": "Tree of Perdition",
+      "oracleSha256": "ba2cd8a7f32da862f499f625dc5d8c6a761a5a33780bded47ed351ecf5e0ddff",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Defender",
+          "implementation": ["keyword: defender"],
+          "engineTestIds": ["cards/tree-of-perdition.test.ts::tree-of-perdition-cast"],
+          "viewerScenarioIds": ["tree-of-perdition-cast"]
+        },
+        {
+          "oracleText": "{T}: Exchange target opponent's life total with this creature's toughness.",
+          "implementation": [
+            "interpreter: target opponent's life total becomes the toughness and the toughness becomes the old life total (CR 701.12, 613.4b)"
+          ],
+          "engineTestIds": [
+            "cards/tree-of-perdition.test.ts::tree-of-perdition-trades-toughness-for-life"
+          ],
+          "viewerScenarioIds": ["tree-of-perdition-trades-toughness-for-life"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "36937483-30cb-449a-8028-75017a124922": {
+      "name": "Boseiju, Who Shelters All",
+      "oracleSha256": "ea136e5030a48df20c69531487d076fb687257dd13796f329369eba30101561d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Boseiju enters tapped.",
+          "implementation": ["interpreter: enters tapped"],
+          "engineTestIds": [
+            "cards/boseiju-who-shelters-all.test.ts::boseiju-shelters-all-enters-tapped"
+          ],
+          "viewerScenarioIds": ["boseiju-shelters-all-enters-tapped"]
+        },
+        {
+          "oracleText": "{T}, Pay 2 life: Add {C}. If that mana is spent on an instant or sorcery spell, that spell can't be countered.",
+          "implementation": [
+            "interpreter: an instant or sorcery spell its mana pays for can't be countered (CR 106.6)"
+          ],
+          "engineTestIds": [
+            "cards/boseiju-who-shelters-all.test.ts::boseiju-shelters-all-protects-a-sorcery",
+            "cards/boseiju-who-shelters-all.test.ts::boseiju-shelters-all-ignores-a-creature"
+          ],
+          "viewerScenarioIds": [
+            "boseiju-shelters-all-protects-a-sorcery",
+            "boseiju-shelters-all-ignores-a-creature"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "32fe7ac4-86f5-44af-9f73-ee8f6a9ce2ba": {
+      "name": "Hall of the Bandit Lord",
+      "oracleSha256": "578eaaefe3f86773874a48d0dbc37ad6de786f45dacd04dba414897caf57b8a5",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Hall of the Bandit Lord enters tapped.",
+          "implementation": ["interpreter: enters tapped"],
+          "engineTestIds": [
+            "cards/hall-of-the-bandit-lord.test.ts::hall-of-the-bandit-lord-other-mana"
+          ],
+          "viewerScenarioIds": ["hall-of-the-bandit-lord-other-mana"]
+        },
+        {
+          "oracleText": "{T}, Pay 3 life: Add {C}. If that mana is spent on a creature spell, it gains haste.",
+          "implementation": [
+            "interpreter: a creature spell its mana pays for gains haste, for as long as it stays (CR 106.6, 611.2a)"
+          ],
+          "engineTestIds": [
+            "cards/hall-of-the-bandit-lord.test.ts::hall-of-the-bandit-lord-grants-haste",
+            "cards/hall-of-the-bandit-lord.test.ts::hall-of-the-bandit-lord-other-mana"
+          ],
+          "viewerScenarioIds": [
+            "hall-of-the-bandit-lord-grants-haste",
+            "hall-of-the-bandit-lord-other-mana"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "4dc5726e-2f7e-4c2b-9616-c3301d212f78": {
+      "name": "Thousand-Year Elixir",
+      "oracleSha256": "267732c577728e1ce8754c362c92a546d2496ae04b15ee8d0e42433c250e6717",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "You may activate abilities of creatures you control as though those creatures had haste.",
+          "implementation": [
+            "interpreter: its controller's creatures ignore summoning sickness for {T} abilities (CR 302.6)"
+          ],
+          "engineTestIds": [
+            "cards/thousand-year-elixir.test.ts::thousand-year-elixir-no-waiting",
+            "cards/thousand-year-elixir.test.ts::thousand-year-elixir-cant-attack-sooner"
+          ],
+          "viewerScenarioIds": [
+            "thousand-year-elixir-no-waiting",
+            "thousand-year-elixir-cant-attack-sooner"
+          ]
+        },
+        {
+          "oracleText": "{1}, {T}: Untap target creature.",
+          "implementation": ["interpreter: untaps a target creature"],
+          "engineTestIds": ["cards/thousand-year-elixir.test.ts::thousand-year-elixir-no-waiting"],
+          "viewerScenarioIds": ["thousand-year-elixir-no-waiting"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "93953926-a644-49bb-9b5a-4c8f19114c7e": {
+      "name": "Demolition Field",
+      "oracleSha256": "2503247b24bfeed4e14979a45f01e42b3f211897394ee4d34a580b71a15a4a3e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {C}.",
+          "implementation": ["interpreter: {T}: Add {C}"],
+          "engineTestIds": ["cards/demolition-field.test.ts::demolition-field-taps-for-mana"],
+          "viewerScenarioIds": ["demolition-field-taps-for-mana"]
+        },
+        {
+          "oracleText": "{2}, {T}, Sacrifice this land: Destroy target nonbasic land an opponent controls. That land's controller may search their library for a basic land card, put it onto the battlefield, then shuffle. You may search your library for a basic land card, put it onto the battlefield, then shuffle.",
+          "implementation": [
+            "interpreter: destroys an opponent's nonbasic land, then that player and you may each search for a basic land"
+          ],
+          "engineTestIds": ["cards/demolition-field.test.ts::demolition-field-trades-lands"],
+          "viewerScenarioIds": ["demolition-field-trades-lands"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "730e39e6-c61d-48b5-8827-bfd952bf1be7": {
+      "name": "Omniscience",
+      "oracleSha256": "90477216568cc507869137c170ca0ac5f97c9b51c891abcdc5f1298d10f7983c",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "You may cast spells from your hand without paying their mana costs.",
+          "implementation": [
+            "interpreter: an alternative cost of nothing for spells cast from its controller's hand (CR 118.9)"
+          ],
+          "engineTestIds": [
+            "cards/omniscience.test.ts::omniscience-casts-for-free",
+            "cards/omniscience.test.ts::omniscience-can-still-be-paid"
+          ],
+          "viewerScenarioIds": ["omniscience-casts-for-free", "omniscience-can-still-be-paid"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "6fd5e591-fae8-4128-a4d3-a848c8a8ffda": {
+      "name": "Fist of Suns",
+      "oracleSha256": "7698cbf400e6a363bcf8565a9f110024af2322bb6fedb827fdb60dc2ea501839",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "You may pay {W}{U}{B}{R}{G} rather than pay the mana cost for spells you cast.",
+          "implementation": [
+            "interpreter: {W}{U}{B}{R}{G} as an alternative cost for any spell its controller casts (CR 118.9)"
+          ],
+          "engineTestIds": [
+            "cards/fist-of-suns.test.ts::fist-of-suns-replaces-the-cost",
+            "cards/fist-of-suns.test.ts::fist-of-suns-is-optional"
+          ],
+          "viewerScenarioIds": ["fist-of-suns-replaces-the-cost", "fist-of-suns-is-optional"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "44e02e70-07ab-4795-8037-55185bd11d54": {
+      "name": "Aluren",
+      "oracleSha256": "ca748bcc76d7ae6eda18f581d7ef2b77e022911c4aa3393698b1a5bcbb7eedfe",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Any player may cast creature spells with mana value 3 or less without paying their mana costs and as though they had flash.",
+          "implementation": [
+            "interpreter: any player may cast a creature spell with mana value 3 or less for nothing, with flash timing (CR 118.9, 702.8)"
+          ],
+          "engineTestIds": [
+            "cards/aluren.test.ts::aluren-serves-every-player",
+            "cards/aluren.test.ts::aluren-stops-at-three"
+          ],
+          "viewerScenarioIds": ["aluren-serves-every-player", "aluren-stops-at-three"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "e4b3e0af-5caa-47c1-b5be-c56a875cbb15": {
+      "name": "As Foretold",
+      "oracleSha256": "75f860eddc36c66a952a00ff5171c2d7b1b68ee26fe9e7437d82288fd52fff9a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of your upkeep, put a time counter on this enchantment.",
+          "implementation": ["interpreter: a time counter each upkeep"],
+          "engineTestIds": ["cards/as-foretold.test.ts::as-foretold-gains-a-counter"],
+          "viewerScenarioIds": ["as-foretold-gains-a-counter"]
+        },
+        {
+          "oracleText": "Once each turn, you may pay {0} rather than pay the mana cost for a spell you cast with mana value X or less, where X is the number of time counters on this enchantment.",
+          "implementation": [
+            "interpreter: {0} as an alternative cost once each turn, up to the mana value of its time counters (CR 118.9)"
+          ],
+          "engineTestIds": ["cards/as-foretold.test.ts::as-foretold-one-free-spell"],
+          "viewerScenarioIds": ["as-foretold-one-free-spell"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "11d8fab8-93af-4291-80bd-cf9436e99f4b": {
+      "name": "Xorn",
+      "oracleSha256": "274cbf8b6a5833ae06b2888512d7945e49d7320df90ef1af71f25fd29bf92a21",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "If you would create one or more Treasure tokens, instead create those tokens plus an additional Treasure token.",
+          "implementation": [
+            "interpreter: an effect that creates Treasures creates one more (CR 614.1a)"
+          ],
+          "engineTestIds": [
+            "cards/xorn.test.ts::xorn-adds-a-treasure",
+            "cards/xorn.test.ts::xorn-ignores-food"
+          ],
+          "viewerScenarioIds": ["xorn-adds-a-treasure", "xorn-ignores-food"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "5917216f-5b42-41fa-8976-401bdbeb782e": {
+      "name": "Divine Visitation",
+      "oracleSha256": "a486e51a0a7c10a812a53abcb31f9dfd4474ead34f0cc6c2b1359747079b619d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "If one or more creature tokens would be created under your control, that many 4/4 white Angel creature tokens with flying and vigilance are created instead.",
+          "implementation": [
+            "interpreter: creature tokens become that many 4/4 Angels (CR 614.1a)"
+          ],
+          "engineTestIds": [
+            "cards/divine-visitation.test.ts::divine-visitation-makes-angels",
+            "cards/divine-visitation.test.ts::divine-visitation-ignores-treasure"
+          ],
+          "viewerScenarioIds": [
+            "divine-visitation-makes-angels",
+            "divine-visitation-ignores-treasure"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d273f87d-1271-49d2-a628-2d1bd888f56c": {
+      "name": "Bilbo, Fellow Conspirator",
+      "oracleSha256": "5bb66c119e4fdb6e1abe68c042ad3200a014a4d7b55fbdb90852c3f527a602c5",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "If you would create a Food token, instead create a Food token and a Treasure token.",
+          "implementation": ["interpreter: a Treasure comes with each Food created (CR 614.1a)"],
+          "engineTestIds": [
+            "cards/bilbo-fellow-conspirator.test.ts::bilbo-fellow-conspirator-pairs-food-with-treasure",
+            "cards/bilbo-fellow-conspirator.test.ts::bilbo-fellow-conspirator-ignores-treasure"
+          ],
+          "viewerScenarioIds": [
+            "bilbo-fellow-conspirator-pairs-food-with-treasure",
+            "bilbo-fellow-conspirator-ignores-treasure"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "9b2cdbed-c733-409b-b0e4-2c8960c25111": {
+      "name": "Maskwood Nexus",
+      "oracleSha256": "d39d964ee7d32d97309a5f60c203a4ba51675d8db2cf7b3fec587013f24c1dbf",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Creatures you control are every creature type. The same is true for creature spells you control and creature cards you own that aren't on the battlefield.",
+          "implementation": [
+            "interpreter: every creature type on the battlefield, on the stack and in every other zone (CR 205.3m, 613.1d)"
+          ],
+          "engineTestIds": [
+            "cards/maskwood-nexus.test.ts::maskwood-nexus-reaches-the-graveyard",
+            "cards/maskwood-nexus.test.ts::maskwood-nexus-token-and-opponents"
+          ],
+          "viewerScenarioIds": [
+            "maskwood-nexus-reaches-the-graveyard",
+            "maskwood-nexus-token-and-opponents"
+          ]
+        },
+        {
+          "oracleText": "{3}, {T}: Create a 2/2 blue Shapeshifter creature token with changeling. (It is every creature type.)",
+          "implementation": ["interpreter: creates a 2/2 Shapeshifter with changeling"],
+          "engineTestIds": ["cards/maskwood-nexus.test.ts::maskwood-nexus-token-and-opponents"],
+          "viewerScenarioIds": ["maskwood-nexus-token-and-opponents"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "1f0bb053-4967-4289-b2b1-f6309f2eca7d": {
+      "name": "Encroaching Mycosynth",
+      "oracleSha256": "2bf281c6d7b6c541d2256f62ee70f87f36bde0234b8e33ddaad700c8e04d0866",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Nonland permanents you control are artifacts in addition to their other types. The same is true for permanent spells you control and nonland permanent cards you own that aren't on the battlefield.",
+          "implementation": [
+            "interpreter: nonland permanents, permanent spells and nonland permanent cards of its controller are artifacts too (CR 205.1b, 613.1d)"
+          ],
+          "engineTestIds": [
+            "cards/encroaching-mycosynth.test.ts::encroaching-mycosynth-makes-artifacts",
+            "cards/encroaching-mycosynth.test.ts::encroaching-mycosynth-absent"
+          ],
+          "viewerScenarioIds": [
+            "encroaching-mycosynth-makes-artifacts",
+            "encroaching-mycosynth-absent"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c470a802-931f-4b63-92fd-ef9cf2e796dd": {
+      "name": "Junktown",
+      "oracleSha256": "2bda2c4837fa20109dae723e67076fe5c0d47a7f4afc37ec92b2779c3ec951ad",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {C}.",
+          "implementation": ["interpreter: {T}: Add {C}"],
+          "engineTestIds": ["cards/junktown.test.ts::junktown-taps-for-mana"],
+          "viewerScenarioIds": ["junktown-taps-for-mana"]
+        },
+        {
+          "oracleText": "{4}{R}, {T}, Sacrifice this land: Create three Junk tokens. (They're artifacts with \"{T}, Sacrifice this token: Exile the top card of your library. You may play that card this turn. Activate only as a sorcery.\")",
+          "implementation": ["interpreter: creates three Junk tokens (CR 111.10t)"],
+          "engineTestIds": ["cards/junktown.test.ts::junktown-makes-junk"],
+          "viewerScenarioIds": ["junktown-makes-junk"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d44a8f89-b9c0-4e8a-9179-baa0c448a3c9": {
+      "name": "Children of Korlis",
+      "oracleSha256": "4831aad80fe1aae59c5d6c3f32585b0d07553378f956338d7763102e3e2966cb",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Sacrifice this creature: You gain life equal to the life you've lost this turn. (Damage causes loss of life.)",
+          "implementation": ["interpreter: gains the life its controller has lost this turn"],
+          "engineTestIds": [
+            "cards/children-of-korlis.test.ts::children-of-korlis-restores-life",
+            "cards/children-of-korlis.test.ts::children-of-korlis-counts-only-your-loss"
+          ],
+          "viewerScenarioIds": [
+            "children-of-korlis-restores-life",
+            "children-of-korlis-counts-only-your-loss"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "7ce37c26-91ea-493f-bfc3-a890d4538bc1": {
+      "name": "Samwise Gamgee",
+      "oracleSha256": "ae955bae2d7609e83234fed8e74f624e674c8784f6f012e94a86d5f1dfbb51e1",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever another nontoken creature you control enters, create a Food token. (It's an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")",
+          "implementation": ["interpreter: a Food for each other nontoken creature"],
+          "engineTestIds": [
+            "cards/samwise-gamgee.test.ts::samwise-gamgee-returns-a-historic-card",
+            "cards/samwise-gamgee.test.ts::samwise-gamgee-ignores-tokens"
+          ],
+          "viewerScenarioIds": [
+            "samwise-gamgee-returns-a-historic-card",
+            "samwise-gamgee-ignores-tokens"
+          ]
+        },
+        {
+          "oracleText": "Sacrifice three Foods: Return target historic card from your graveyard to your hand. (Artifacts, legendaries, and Sagas are historic.)",
+          "implementation": [
+            "interpreter: returns a target artifact, legendary or Saga card (CR 700.6)"
+          ],
+          "engineTestIds": ["cards/samwise-gamgee.test.ts::samwise-gamgee-returns-a-historic-card"],
+          "viewerScenarioIds": ["samwise-gamgee-returns-a-historic-card"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "204b71fc-4d5f-40dd-903d-56c733171d84": {
+      "name": "Elixir of Immortality",
+      "oracleSha256": "9047c5b0e0bfd5bf313ad0145944c390af384eabf1cd7f0b756f64cebce5d9ee",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{2}, {T}: You gain 5 life. Shuffle this artifact and your graveyard into their owner's library.",
+          "implementation": [
+            "interpreter: gains 5 life and shuffles itself and the graveyard into the library (CR 701.24a)"
+          ],
+          "engineTestIds": [
+            "cards/elixir-of-immortality.test.ts::elixir-of-immortality-shuffles-everything",
+            "cards/elixir-of-immortality.test.ts::elixir-of-immortality-spares-opponents"
+          ],
+          "viewerScenarioIds": [
+            "elixir-of-immortality-shuffles-everything",
+            "elixir-of-immortality-spares-opponents"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "35c60b66-8c85-432e-90fe-99c19d21ed15": {
+      "name": "Cori Mountain Monastery",
+      "oracleSha256": "ffd5bf44147477c90912be0f99facd2b32e7de6e223642ebf2ae8f013fa5a7f8",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This land enters tapped unless you control a Plains or an Island.",
+          "implementation": ["interpreter: enters tapped unless a Plains or Island is controlled"],
+          "engineTestIds": [
+            "cards/cori-mountain-monastery.test.ts::cori-mountain-monastery-plays-from-exile",
+            "cards/cori-mountain-monastery.test.ts::cori-mountain-monastery-enters-tapped"
+          ],
+          "viewerScenarioIds": [
+            "cori-mountain-monastery-plays-from-exile",
+            "cori-mountain-monastery-enters-tapped"
+          ]
+        },
+        {
+          "oracleText": "{T}: Add {R}.",
+          "implementation": ["interpreter: {T}: Add {R}"],
+          "engineTestIds": [
+            "cards/cori-mountain-monastery.test.ts::cori-mountain-monastery-taps-for-red"
+          ],
+          "viewerScenarioIds": ["cori-mountain-monastery-taps-for-red"]
+        },
+        {
+          "oracleText": "{3}{R}, {T}: Exile the top card of your library. Until the end of your next turn, you may play that card.",
+          "implementation": [
+            "interpreter: exiles the top card, playable until the end of the next turn (CR 118.9)"
+          ],
+          "engineTestIds": [
+            "cards/cori-mountain-monastery.test.ts::cori-mountain-monastery-plays-from-exile"
+          ],
+          "viewerScenarioIds": ["cori-mountain-monastery-plays-from-exile"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "aadd10d0-6dd0-4bdc-8d93-ff08e29a5863": {
+      "name": "Drannith Magistrate",
+      "oracleSha256": "e057d46eb51b1c3cc8393c1c177fc0d4aefc562f44468e4fbcdc4b406f5a10eb",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Your opponents can't cast spells from anywhere other than their hands.",
+          "implementation": [
+            "interpreter: a casting prohibition on opponents, read from the zone the card is cast from (CR 101.2)"
+          ],
+          "engineTestIds": [
+            "cards/drannith-magistrate.test.ts::drannith-magistrate-spares-its-controller",
+            "cards/drannith-magistrate.test.ts::drannith-magistrate-opponents-use-their-hand",
+            "static-lines-batch12.test.ts::Drannith Magistrate: a hand card is fine, flashback and the command zone are not"
+          ],
+          "viewerScenarioIds": [
+            "drannith-magistrate-spares-its-controller",
+            "drannith-magistrate-opponents-use-their-hand"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a75d5b54-5cc9-49c4-8e8c-3bef22d4c01c": {
+      "name": "Ashes of the Abhorrent",
+      "oracleSha256": "0f07f60f351f5cc8487cf7204f37a7f37f8e1bfb71282e37e67f9bf5856f453a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Players can't cast spells from graveyards or activate abilities of cards in graveyards.",
+          "implementation": [
+            "interpreter: no casting from graveyards and no activating abilities of cards there, for any player (CR 101.2)"
+          ],
+          "engineTestIds": [
+            "cards/ashes-of-the-abhorrent.test.ts::ashes-of-the-abhorrent-locks-graveyards",
+            "static-lines-batch12.test.ts::Ashes of the Abhorrent: no flashback and no graveyard abilities, for anyone"
+          ],
+          "viewerScenarioIds": ["ashes-of-the-abhorrent-locks-graveyards"]
+        },
+        {
+          "oracleText": "Whenever a creature dies, you gain 1 life.",
+          "implementation": ["interpreter: gains 1 life whenever a creature dies"],
+          "engineTestIds": [
+            "cards/ashes-of-the-abhorrent.test.ts::ashes-of-the-abhorrent-counts-deaths"
+          ],
+          "viewerScenarioIds": ["ashes-of-the-abhorrent-counts-deaths"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "70e4025f-41de-4b47-a590-3c922dc1e209": {
+      "name": "Dosan the Falling Leaf",
+      "oracleSha256": "ab6aac783af82fd8c57588f0d05ff26fa35a937d877769cf756f365df3173f5d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Players can cast spells only during their own turns.",
+          "implementation": [
+            "interpreter: no player casts a spell on another player's turn (CR 101.2)"
+          ],
+          "engineTestIds": [
+            "cards/dosan-the-falling-leaf.test.ts::dosan-the-falling-leaf-own-turn",
+            "cards/dosan-the-falling-leaf.test.ts::dosan-the-falling-leaf-other-turns",
+            "static-lines-batch12.test.ts::Dosan: an instant waits for its caster's own turn"
+          ],
+          "viewerScenarioIds": [
+            "dosan-the-falling-leaf-own-turn",
+            "dosan-the-falling-leaf-other-turns"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "9aace0d3-89e6-4254-b96f-ee3a878f2f91": {
+      "name": "Conqueror's Flail",
+      "oracleSha256": "b10f2b106e34190e3c87c5d887349c63bc46cd8662ff718bbfc26df19755570e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Equipped creature gets +1/+1 for each color among permanents you control.",
+          "implementation": [
+            "interpreter: +1/+1 for each color among its controller's permanents, counted as layers apply (CR 613.4c)"
+          ],
+          "engineTestIds": [
+            "cards/conquerors-flail.test.ts::conquerors-flail-counts-colors",
+            "static-lines-batch12.test.ts::Conqueror's Flail counts each color once"
+          ],
+          "viewerScenarioIds": ["conquerors-flail-counts-colors"]
+        },
+        {
+          "oracleText": "As long as this Equipment is attached to a creature, your opponents can't cast spells during your turn.",
+          "implementation": [
+            "interpreter: opponents can't cast spells on its controller's turn while it is attached (CR 101.2)"
+          ],
+          "engineTestIds": [
+            "cards/conquerors-flail.test.ts::conquerors-flail-lying-idle",
+            "static-lines-batch12.test.ts::Conqueror's Flail: only while it is attached, and only on your turn"
+          ],
+          "viewerScenarioIds": ["conquerors-flail-lying-idle"]
+        },
+        {
+          "oracleText": "Equip {2}",
+          "implementation": ["interpreter: equip {2}"],
+          "engineTestIds": ["cards/conquerors-flail.test.ts::conquerors-flail-counts-colors"],
+          "viewerScenarioIds": ["conquerors-flail-counts-colors"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ec3471ad-b65c-4e35-a7d1-68da9555a9ec": {
+      "name": "Ethersworn Canonist",
+      "oracleSha256": "4ed5cb59206ef162df5d5772a017d2f03d8d057451f5468b4e35849ecb59e8f4",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each player who has cast a nonartifact spell this turn can't cast additional nonartifact spells.",
+          "implementation": [
+            "interpreter: one nonartifact spell a turn for each player (CR 101.2)"
+          ],
+          "engineTestIds": [
+            "cards/ethersworn-canonist.test.ts::ethersworn-canonist-artifacts-are-free",
+            "cards/ethersworn-canonist.test.ts::ethersworn-canonist-second-spell-waits",
+            "static-lines-batch12.test.ts::Ethersworn Canonist: artifact spells are free of the limit"
+          ],
+          "viewerScenarioIds": [
+            "ethersworn-canonist-artifacts-are-free",
+            "ethersworn-canonist-second-spell-waits"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "1463795b-ec0c-44d6-ae1a-55f78d9843ec": {
+      "name": "Spirit of the Labyrinth",
+      "oracleSha256": "7ab61bf040456f6925dcccec7a0de478a95f6145008a0781e3efec6313f25725",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each player can't draw more than one card each turn.",
+          "implementation": [
+            "interpreter: a player who has drawn a card this turn can't draw another (CR 121.1, 614.17b)"
+          ],
+          "engineTestIds": [
+            "cards/spirit-of-the-labyrinth.test.ts::spirit-of-the-labyrinth-one-card",
+            "cards/spirit-of-the-labyrinth.test.ts::spirit-of-the-labyrinth-opponents-too",
+            "static-lines-batch12.test.ts::Spirit of the Labyrinth: one card each, however many are drawn"
+          ],
+          "viewerScenarioIds": [
+            "spirit-of-the-labyrinth-one-card",
+            "spirit-of-the-labyrinth-opponents-too"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ff321c13-03ae-4cb9-b371-1242290f8433": {
+      "name": "Aggressive Mining",
+      "oracleSha256": "97685b9e71adbdc76e1c018779314f7c360d5cfc47d4a31bb19835ecb83472c2",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "You can't play lands.",
+          "implementation": ["interpreter: its controller can't play lands (CR 305.1)"],
+          "engineTestIds": [
+            "cards/aggressive-mining.test.ts::aggressive-mining-trades-a-land",
+            "cards/aggressive-mining.test.ts::aggressive-mining-binds-only-you",
+            "static-lines-batch12.test.ts::Aggressive Mining: its controller can't play lands, the others can"
+          ],
+          "viewerScenarioIds": [
+            "aggressive-mining-trades-a-land",
+            "aggressive-mining-binds-only-you"
+          ]
+        },
+        {
+          "oracleText": "Sacrifice a land: Draw two cards. Activate only once each turn.",
+          "implementation": ["interpreter: sacrifices a land to draw two cards, once each turn"],
+          "engineTestIds": ["cards/aggressive-mining.test.ts::aggressive-mining-trades-a-land"],
+          "viewerScenarioIds": ["aggressive-mining-trades-a-land"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "7c9c3060-ca9d-4868-84c6-2a95b0fa8885": {
+      "name": "Mirror Gallery",
+      "oracleSha256": "6d801581de8e51191e589c89e17275e4af6a00e7588d7b55e0a381164e554170",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "The \"legend rule\" doesn't apply.",
+          "implementation": [
+            "interpreter: the legend rule is off for every player's permanents (CR 704.5j)"
+          ],
+          "engineTestIds": [
+            "cards/mirror-gallery.test.ts::mirror-gallery-keeps-both",
+            "cards/mirror-gallery.test.ts::mirror-gallery-serves-opponents",
+            "static-lines-batch12.test.ts::Mirror Gallery: the legend rule is off for every player's permanents"
+          ],
+          "viewerScenarioIds": ["mirror-gallery-keeps-both", "mirror-gallery-serves-opponents"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "6659fae5-09d9-4095-8de3-643afd6ad3be": {
+      "name": "Curse of Exhaustion",
+      "oracleSha256": "4c13a7242c4bffd990fb8ffc8e8d18df18f1c49e43a1c5c595dacfe6ceba232d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Enchant player",
+          "implementation": ["interpreter: enchant player (CR 303.4)"],
+          "engineTestIds": [
+            "cards/curse-of-exhaustion.test.ts::curse-of-exhaustion-spares-its-controller"
+          ],
+          "viewerScenarioIds": ["curse-of-exhaustion-spares-its-controller"]
+        },
+        {
+          "oracleText": "Enchanted player can't cast more than one spell each turn.",
+          "implementation": [
+            "interpreter: the enchanted player's second spell each turn is prohibited (CR 101.2)"
+          ],
+          "engineTestIds": [
+            "cards/curse-of-exhaustion.test.ts::curse-of-exhaustion-spares-its-controller",
+            "cards/curse-of-exhaustion.test.ts::curse-of-exhaustion-one-spell",
+            "static-lines-batch12.test.ts::Curse of Exhaustion: one spell a turn, for the enchanted player only"
+          ],
+          "viewerScenarioIds": [
+            "curse-of-exhaustion-spares-its-controller",
+            "curse-of-exhaustion-one-spell"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "7194cf15-69fc-46f0-987a-2cea8b498f50": {
+      "name": "Curse of Death's Hold",
+      "oracleSha256": "4bca5a5803d156d84fdb687150ac142bc20153744451a40fdcaa8146f1a7187a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Enchant player",
+          "implementation": ["interpreter: enchant player (CR 303.4)"],
+          "engineTestIds": [
+            "cards/curse-of-deaths-hold.test.ts::curse-of-deaths-hold-shrinks-their-creatures"
+          ],
+          "viewerScenarioIds": ["curse-of-deaths-hold-shrinks-their-creatures"]
+        },
+        {
+          "oracleText": "Creatures enchanted player controls get -1/-1.",
+          "implementation": [
+            "interpreter: -1/-1 for creatures the enchanted player controls (CR 613.4c)"
+          ],
+          "engineTestIds": [
+            "cards/curse-of-deaths-hold.test.ts::curse-of-deaths-hold-shrinks-their-creatures",
+            "cards/curse-of-deaths-hold.test.ts::curse-of-deaths-hold-other-opponents"
+          ],
+          "viewerScenarioIds": [
+            "curse-of-deaths-hold-shrinks-their-creatures",
+            "curse-of-deaths-hold-other-opponents"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "4ec85850-f274-4c0c-9a03-0488267caa14": {
+      "name": "Giver of Runes",
+      "oracleSha256": "81b350de5df22b008a93dc5fe6ef76d10815429ec0b2dbd698f9458613fb5831",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Another target creature you control gains protection from colorless or from the color of your choice until end of turn.",
+          "implementation": [
+            "interpreter: protection from colorless or a chosen color for another creature you control (CR 702.16, 105.2c)"
+          ],
+          "engineTestIds": [
+            "cards/giver-of-runes.test.ts::giver-of-runes-protects-from-colorless",
+            "cards/giver-of-runes.test.ts::giver-of-runes-one-quality",
+            "static-lines-batch12.test.ts::Giver of Runes: colorless is not a color, and each color is only itself"
+          ],
+          "viewerScenarioIds": [
+            "giver-of-runes-protects-from-colorless",
+            "giver-of-runes-one-quality"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "25afddd2-6e48-4742-b34e-e3b5def7c0fd": {
+      "name": "Pippin, Guard of the Citadel",
+      "oracleSha256": "dc59557bfff6686443d301fc76c439def2750bcb55df3660162f4d46f25fbbd1",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Vigilance, ward {1}",
+          "implementation": ["interpreter: vigilance and ward {1} (CR 702.20, 702.21)"],
+          "engineTestIds": [
+            "cards/pippin-guard-of-the-citadel.test.ts::pippin-guard-of-the-citadel-arrives"
+          ],
+          "viewerScenarioIds": ["pippin-guard-of-the-citadel-arrives"]
+        },
+        {
+          "oracleText": "{T}: Another target creature you control gains protection from the card type of your choice until end of turn. (It can't be blocked, targeted, dealt damage, enchanted, or equipped by anything of that type.)",
+          "implementation": [
+            "interpreter: protection from a chosen card type for another creature you control (CR 702.16)"
+          ],
+          "engineTestIds": [
+            "cards/pippin-guard-of-the-citadel.test.ts::pippin-guard-of-the-citadel-names-sorceries",
+            "cards/pippin-guard-of-the-citadel.test.ts::pippin-guard-of-the-citadel-wrong-type",
+            "static-lines-batch12.test.ts::Pippin: a card type covers spells of that type, whatever their color"
+          ],
+          "viewerScenarioIds": [
+            "pippin-guard-of-the-citadel-names-sorceries",
+            "pippin-guard-of-the-citadel-wrong-type"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "9d73a51a-1c8e-40cd-8124-aeff406a0884": {
+      "name": "Brave the Elements",
+      "oracleSha256": "e0f67d872531895acedf53fc638c21a56a4844f97c97b663c172e5a54bac196d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Choose a color. White creatures you control gain protection from the chosen color until end of turn.",
+          "implementation": [
+            "interpreter: protection from a color chosen on resolution for the white creatures you control (CR 702.16, 608.2d)"
+          ],
+          "engineTestIds": [
+            "cards/brave-the-elements.test.ts::brave-the-elements-white-creatures-only",
+            "cards/brave-the-elements.test.ts::brave-the-elements-wrong-color",
+            "static-lines-batch12.test.ts::Brave the Elements: one color, for white creatures only"
+          ],
+          "viewerScenarioIds": [
+            "brave-the-elements-white-creatures-only",
+            "brave-the-elements-wrong-color"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "3853ef6a-6771-4708-8ed5-d667f646de5a": {
+      "name": "Glory",
+      "oracleSha256": "27ec9eec94905064b717e390a2d16a8e3758af0f6f7473bd0114fc89907031e5",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: flying"],
+          "engineTestIds": ["cards/glory.test.ts::glory-on-the-battlefield"],
+          "viewerScenarioIds": ["glory-on-the-battlefield"]
+        },
+        {
+          "oracleText": "{2}{W}: Choose a color. Creatures you control gain protection from the chosen color until end of turn. Activate only if this card is in your graveyard.",
+          "implementation": [
+            "interpreter: an ability that functions from the graveyard and protects your creatures from a chosen color (CR 113.6, 702.16)"
+          ],
+          "engineTestIds": [
+            "cards/glory.test.ts::glory-protects-from-the-graveyard",
+            "cards/glory.test.ts::glory-on-the-battlefield",
+            "static-lines-batch12.test.ts::Glory works only from the graveyard"
+          ],
+          "viewerScenarioIds": ["glory-protects-from-the-graveyard", "glory-on-the-battlefield"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c56ea5ce-c8de-46c2-a8dd-bdd41467a28c": {
+      "name": "Enchanted Evening",
+      "oracleSha256": "06e02d735f1c918b7bc57aa768cecc7c04be1f4e5b3f6f3afc8b1023a9be314b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "All permanents are enchantments in addition to their other types.",
+          "implementation": [
+            "interpreter: every permanent is an enchantment too, a layer 4 effect (CR 613.1d, 205.1b)"
+          ],
+          "engineTestIds": [
+            "cards/enchanted-evening.test.ts::enchanted-evening-enchants-everything",
+            "cards/enchanted-evening.test.ts::enchanted-evening-absent"
+          ],
+          "viewerScenarioIds": ["enchanted-evening-enchants-everything", "enchanted-evening-absent"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "5f7f133e-58ea-41ab-b1be-be4b400fac4c": {
+      "name": "Coat of Arms",
+      "oracleSha256": "fdc45ad96cfdeb87d8e0bf48152b29b7639bd5297c6a788ed6fd6cd9394d2f83",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each creature gets +1/+1 for each other creature on the battlefield that shares at least one creature type with it. (For example, if two Goblin Warriors and a Goblin Shaman are on the battlefield, each gets +2/+2.)",
+          "implementation": [
+            "interpreter: a layer 7c buff counted afresh for each creature: other creatures sharing a creature type with it (CR 613.4c)"
+          ],
+          "engineTestIds": [
+            "cards/coat-of-arms.test.ts::coat-of-arms-counts-each-creature",
+            "cards/coat-of-arms.test.ts::coat-of-arms-nothing-shared",
+            "static-lines-batch13.test.ts::Coat of Arms: counts creatures, not shared types, and every player’s",
+            "static-lines-batch13.test.ts::Coat of Arms: a changeling shares a type with everything that has one"
+          ],
+          "viewerScenarioIds": ["coat-of-arms-counts-each-creature", "coat-of-arms-nothing-shared"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "170856f4-7c9d-494b-9bae-20e4d9eba0da": {
+      "name": "Knight of New Alara",
+      "oracleSha256": "0675500f40409834e76a75cd7c9ee7166ce4edd0d79390a0ede35a1258ab59da",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each other multicolored creature you control gets +1/+1 for each of its colors.",
+          "implementation": [
+            "interpreter: a layer 7c buff to your other multicolored creatures, counted from each one's own colors"
+          ],
+          "engineTestIds": [
+            "cards/knight-of-new-alara.test.ts::knight-of-new-alara-counts-colors",
+            "cards/knight-of-new-alara.test.ts::knight-of-new-alara-one-color",
+            "static-lines-batch13.test.ts::Knight of New Alara: one for each color, nothing for a single color"
+          ],
+          "viewerScenarioIds": [
+            "knight-of-new-alara-counts-colors",
+            "knight-of-new-alara-one-color"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "726cd041-5d0b-436c-bced-9335f56c0b0d": {
+      "name": "Kyler, Sigardian Emissary",
+      "oracleSha256": "7884e4162186ad5a2acfaaec7c1684c39f78171c86901c2881fce215819a4bd8",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever another Human you control enters, put a +1/+1 counter on Kyler.",
+          "implementation": [
+            "interpreter: a +1/+1 counter whenever another Human you control enters"
+          ],
+          "engineTestIds": [
+            "cards/kyler-sigardian-emissary.test.ts::kyler-sigardian-emissary-grows-the-humans",
+            "cards/kyler-sigardian-emissary.test.ts::kyler-sigardian-emissary-not-a-human"
+          ],
+          "viewerScenarioIds": [
+            "kyler-sigardian-emissary-grows-the-humans",
+            "kyler-sigardian-emissary-not-a-human"
+          ]
+        },
+        {
+          "oracleText": "Other Humans you control get +1/+1 for each counter on Kyler.",
+          "implementation": [
+            "interpreter: a layer 7c buff to your other Humans for each counter of any kind on Kyler"
+          ],
+          "engineTestIds": [
+            "cards/kyler-sigardian-emissary.test.ts::kyler-sigardian-emissary-grows-the-humans",
+            "cards/kyler-sigardian-emissary.test.ts::kyler-sigardian-emissary-not-a-human",
+            "static-lines-batch13.test.ts::Kyler and Hancock count every kind of counter on themselves"
+          ],
+          "viewerScenarioIds": [
+            "kyler-sigardian-emissary-grows-the-humans",
+            "kyler-sigardian-emissary-not-a-human"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "8806ee05-10d5-4492-b672-2f6bcab94be0": {
+      "name": "Knowledge Is Power",
+      "oracleSha256": "751beba19722ba56f85ac4fa3cdf26a04302974bb796e3a4758176dbce523e35",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Creatures you control get +X/+X, where X is the number of cards you've drawn this turn.",
+          "implementation": [
+            "interpreter: a layer 7c buff that reads how many cards you've drawn this turn"
+          ],
+          "engineTestIds": [
+            "cards/knowledge-is-power.test.ts::knowledge-is-power-two-draws",
+            "cards/knowledge-is-power.test.ts::knowledge-is-power-no-draws",
+            "static-lines-batch13.test.ts::Knowledge Is Power: grows with your draws this turn"
+          ],
+          "viewerScenarioIds": ["knowledge-is-power-two-draws", "knowledge-is-power-no-draws"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "7d8b53f4-bdb5-4ba1-b6c0-f4846d8d3565": {
+      "name": "Emissary Escort",
+      "oracleSha256": "e9f4f34830e001914a1d857ec133e91d087a4356f5ada724e825db7430f05855",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This creature gets +X/+0, where X is the greatest mana value among other artifacts you control.",
+          "implementation": [
+            "interpreter: power from the greatest mana value among your other artifacts, read in layer 7c"
+          ],
+          "engineTestIds": [
+            "cards/emissary-escort.test.ts::emissary-escort-greatest-artifact",
+            "cards/emissary-escort.test.ts::emissary-escort-alone",
+            "static-lines-batch13.test.ts::Emissary Escort: the greatest mana value among your other artifacts"
+          ],
+          "viewerScenarioIds": ["emissary-escort-greatest-artifact", "emissary-escort-alone"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "1b70d7fa-ba2c-4945-b8fd-23623b88c036": {
+      "name": "Blessed Sanctuary",
+      "oracleSha256": "05e1e860eed514b59ec3075b06350d821b51eabc07c570992cccbef3460f7227",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Prevent all noncombat damage that would be dealt to you and creatures you control.",
+          "implementation": [
+            "interpreter: prevents noncombat damage to you and to creatures you control (CR 615.1)"
+          ],
+          "engineTestIds": [
+            "cards/blessed-sanctuary.test.ts::blessed-sanctuary-stops-a-bolt",
+            "cards/blessed-sanctuary.test.ts::blessed-sanctuary-combat-still-hurts",
+            "static-lines-batch13.test.ts::Blessed Sanctuary: noncombat damage to you and your creatures, not to others",
+            "static-lines-batch13.test.ts::Blessed Sanctuary: combat damage is still dealt"
+          ],
+          "viewerScenarioIds": [
+            "blessed-sanctuary-stops-a-bolt",
+            "blessed-sanctuary-combat-still-hurts"
+          ]
+        },
+        {
+          "oracleText": "Whenever a nontoken creature you control enters, create a 2/2 white Unicorn creature token.",
+          "implementation": [
+            "interpreter: a 2/2 Unicorn whenever a nontoken creature you control enters"
+          ],
+          "engineTestIds": ["cards/blessed-sanctuary.test.ts::blessed-sanctuary-makes-a-unicorn"],
+          "viewerScenarioIds": ["blessed-sanctuary-makes-a-unicorn"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "1f499d39-b963-45c0-9604-d3cab98c9e05": {
+      "name": "Temple Altisaur",
+      "oracleSha256": "1a2756b9de278a30f919bf9a4cb2e1e6359343476b0bdfb1f06154d4c6cf8d28",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "If a source would deal damage to another Dinosaur you control, prevent all but 1 of that damage.",
+          "implementation": [
+            "interpreter: prevents all but 1 of the damage each source would deal to another Dinosaur you control (CR 615.1)"
+          ],
+          "engineTestIds": [
+            "cards/temple-altisaur.test.ts::temple-altisaur-all-but-one",
+            "cards/temple-altisaur.test.ts::temple-altisaur-not-itself",
+            "static-lines-batch13.test.ts::Djeru prevents 1, Temple Altisaur all but 1 and never for itself"
+          ],
+          "viewerScenarioIds": ["temple-altisaur-all-but-one", "temple-altisaur-not-itself"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "92380c57-0a92-48eb-b562-2be149b5792a": {
+      "name": "Angel of Suffering",
+      "oracleSha256": "1ccd7d311c121e0305bf307f2c1e811d226ce629f502be2425a22d140d23690d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: flying"],
+          "engineTestIds": ["cards/angel-of-suffering.test.ts::angel-of-suffering-only-you"],
+          "viewerScenarioIds": ["angel-of-suffering-only-you"]
+        },
+        {
+          "oracleText": "If damage would be dealt to you, prevent that damage and mill twice that many cards.",
+          "implementation": [
+            "interpreter: prevents damage to you and mills twice that many cards, even when it can't be prevented (CR 615.5, 615.12)"
+          ],
+          "engineTestIds": [
+            "cards/angel-of-suffering.test.ts::angel-of-suffering-mills-instead",
+            "cards/angel-of-suffering.test.ts::angel-of-suffering-only-you",
+            "static-lines-batch13.test.ts::Angel of Suffering: mills twice the damage instead of losing life",
+            "static-lines-batch13.test.ts::Angel of Suffering: unpreventable damage is dealt and still mills (CR 615.12)",
+            "static-lines-batch13.test.ts::Angel of Suffering: a painful land mills instead, and the spell is still paid for"
+          ],
+          "viewerScenarioIds": ["angel-of-suffering-mills-instead", "angel-of-suffering-only-you"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "2e3ec514-fc9e-4964-a493-2a6cc9e63630": {
+      "name": "The Mindskinner",
+      "oracleSha256": "e66aa26334ee0dbaacc214eefc061082936754bca47c221a552d885501308968",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "The Mindskinner can't be blocked.",
+          "implementation": ["interpreter: can't be blocked"],
+          "engineTestIds": ["cards/the-mindskinner.test.ts::the-mindskinner-unblocked"],
+          "viewerScenarioIds": ["the-mindskinner-unblocked"]
+        },
+        {
+          "oracleText": "If a source you control would deal damage to an opponent, prevent that damage and each opponent mills that many cards.",
+          "implementation": [
+            "interpreter: prevents damage a source you control would deal to an opponent, and each opponent mills that many cards"
+          ],
+          "engineTestIds": [
+            "cards/the-mindskinner.test.ts::the-mindskinner-everyone-mills",
+            "cards/the-mindskinner.test.ts::the-mindskinner-unblocked",
+            "cards/the-mindskinner.test.ts::the-mindskinner-creatures-still-hurt",
+            "static-lines-batch13.test.ts::The Mindskinner: every opponent mills what one of them would have been dealt",
+            "static-lines-batch13.test.ts::The Mindskinner: damage to you and to creatures is dealt"
+          ],
+          "viewerScenarioIds": [
+            "the-mindskinner-everyone-mills",
+            "the-mindskinner-unblocked",
+            "the-mindskinner-creatures-still-hurt"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "75ec25b3-ae91-46be-af8b-2649727638f4": {
+      "name": "Panther Habit",
+      "oracleSha256": "04f958d145c07e0f1e9ba3fc90cd0a02309d7337f8259ed586fc72f6bab5ded2",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "If equipped creature would be dealt damage, prevent that damage and put that many +1/+1 counters on it.",
+          "implementation": [
+            "interpreter: prevents damage to the equipped creature and puts that many +1/+1 counters on it (CR 615.5)"
+          ],
+          "engineTestIds": [
+            "cards/panther-habit.test.ts::panther-habit-turns-damage-into-counters",
+            "cards/panther-habit.test.ts::panther-habit-only-the-equipped",
+            "static-lines-batch13.test.ts::Panther Habit: that many counters on the equipped creature, none on another"
+          ],
+          "viewerScenarioIds": [
+            "panther-habit-turns-damage-into-counters",
+            "panther-habit-only-the-equipped"
+          ]
+        },
+        {
+          "oracleText": "Equip {2}",
+          "implementation": ["interpreter: equip {2}"],
+          "engineTestIds": [
+            "cards/panther-habit.test.ts::panther-habit-turns-damage-into-counters"
+          ],
+          "viewerScenarioIds": ["panther-habit-turns-damage-into-counters"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "3383a72f-fb83-4b9a-aca6-b736ed929c2e": {
+      "name": "Curse of Bloodletting",
+      "oracleSha256": "8e094065c2bbdde25346452d1774e3c463c7f5ba0eb3a0508f5d44f07b35d244",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Enchant player",
+          "implementation": ["interpreter: an Aura that enchants a player"],
+          "engineTestIds": ["cards/curse-of-bloodletting.test.ts::curse-of-bloodletting-doubles"],
+          "viewerScenarioIds": ["curse-of-bloodletting-doubles"]
+        },
+        {
+          "oracleText": "If a source would deal damage to enchanted player, it deals double that damage to that player instead.",
+          "implementation": [
+            "interpreter: doubles damage any source would deal to the enchanted player (CR 614.1a)"
+          ],
+          "engineTestIds": [
+            "cards/curse-of-bloodletting.test.ts::curse-of-bloodletting-doubles",
+            "cards/curse-of-bloodletting.test.ts::curse-of-bloodletting-spares-others",
+            "static-lines-batch13.test.ts::Curse of Bloodletting: doubles for the enchanted player only, whoever deals it"
+          ],
+          "viewerScenarioIds": [
+            "curse-of-bloodletting-doubles",
+            "curse-of-bloodletting-spares-others"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "dbf64afa-ace6-44b9-b47f-750c7e52cc29": {
+      "name": "Fire Servant",
+      "oracleSha256": "17d2dd1ce60479a33ee5f36c6a2b84e361723c729f4b28b6910f8825a75c8dea",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "If a red instant or sorcery spell you control would deal damage, it deals double that damage instead.",
+          "implementation": [
+            "interpreter: doubles damage from a red instant or sorcery spell you control (CR 614.1a)"
+          ],
+          "engineTestIds": [
+            "cards/fire-servant.test.ts::fire-servant-doubles-a-red-spell",
+            "cards/fire-servant.test.ts::fire-servant-red-only",
+            "static-lines-batch13.test.ts::Fire Servant: a red instant or sorcery spell, not a colorless one or an ability"
+          ],
+          "viewerScenarioIds": ["fire-servant-doubles-a-red-spell", "fire-servant-red-only"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "13daa21c-278d-45bd-9a6e-a77d6a558453": {
+      "name": "Fated Firepower",
+      "oracleSha256": "c27364695224bc139a0a64da9997bf9e567746e9a659a8602373f4f3e7ad65c1",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flash",
+          "implementation": ["interpreter: flash"],
+          "engineTestIds": ["cards/fated-firepower.test.ts::fated-firepower-flash"],
+          "viewerScenarioIds": ["fated-firepower-flash"]
+        },
+        {
+          "oracleText": "This enchantment enters with X fire counters on it.",
+          "implementation": ["interpreter: enters with X fire counters"],
+          "engineTestIds": [
+            "cards/fated-firepower.test.ts::fated-firepower-adds-its-counters",
+            "cards/fated-firepower.test.ts::fated-firepower-flash"
+          ],
+          "viewerScenarioIds": ["fated-firepower-adds-its-counters", "fated-firepower-flash"]
+        },
+        {
+          "oracleText": "If a source you control would deal damage to an opponent or a permanent an opponent controls, it deals that much damage plus an amount of damage equal to the number of fire counters on this enchantment instead.",
+          "implementation": [
+            "interpreter: adds its fire counters to damage your sources would deal to opponents and their permanents (CR 614.1a)"
+          ],
+          "engineTestIds": [
+            "cards/fated-firepower.test.ts::fated-firepower-adds-its-counters",
+            "cards/fated-firepower.test.ts::fated-firepower-not-against-you",
+            "static-lines-batch13.test.ts::Fated Firepower: adds its fire counters, and nothing without them"
+          ],
+          "viewerScenarioIds": [
+            "fated-firepower-adds-its-counters",
+            "fated-firepower-not-against-you"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "649e4969-71d4-434f-85b0-205ec2c6b24f": {
+      "name": "Collective Inferno",
+      "oracleSha256": "089e896ef83c30d04f65f02a90add1a4f4e9083d4e1be1dd9fd05250be51cc39",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)",
+          "implementation": ["interpreter: convoke"],
+          "engineTestIds": ["cards/collective-inferno.test.ts::collective-inferno-convoke"],
+          "viewerScenarioIds": ["collective-inferno-convoke"]
+        },
+        {
+          "oracleText": "As this enchantment enters, choose a creature type.",
+          "implementation": ["interpreter: a creature type chosen as it enters"],
+          "engineTestIds": [
+            "cards/collective-inferno.test.ts::collective-inferno-chosen-type",
+            "cards/collective-inferno.test.ts::collective-inferno-another-type"
+          ],
+          "viewerScenarioIds": ["collective-inferno-chosen-type", "collective-inferno-another-type"]
+        },
+        {
+          "oracleText": "Double all damage that sources you control of the chosen type would deal.",
+          "implementation": [
+            "interpreter: doubles damage from your sources of the chosen type (CR 614.1a)"
+          ],
+          "engineTestIds": [
+            "cards/collective-inferno.test.ts::collective-inferno-chosen-type",
+            "cards/collective-inferno.test.ts::collective-inferno-another-type",
+            "static-lines-batch13.test.ts::Collective Inferno: sources of the chosen type, a permanent of another type left alone"
+          ],
+          "viewerScenarioIds": ["collective-inferno-chosen-type", "collective-inferno-another-type"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "01fc5bb3-ebd7-4ab4-8aef-2ece1e1d9b7c": {
+      "name": "Lotus Vale",
+      "oracleSha256": "dc558d0b42e7d99d5aa5d554e8fce05508a58cfafb77dceb1a26541e7705359e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "If this land would enter, sacrifice two untapped lands instead. If you do, put this land onto the battlefield. If you don't, put it into its owner's graveyard.",
+          "implementation": [
+            "interpreter: enters only if its controller sacrifices two untapped lands, otherwise goes to its owner's graveyard (CR 614.1c)"
+          ],
+          "engineTestIds": [
+            "cards/lotus-vale.test.ts::lotus-vale-two-lands",
+            "cards/lotus-vale.test.ts::lotus-vale-declined",
+            "static-lines-batch13.test.ts::Lotus Vale: two untapped lands, or it never enters"
+          ],
+          "viewerScenarioIds": ["lotus-vale-two-lands", "lotus-vale-declined"]
+        },
+        {
+          "oracleText": "{T}: Add three mana of any one color.",
+          "implementation": ["interpreter: three mana of any one color"],
+          "engineTestIds": ["cards/lotus-vale.test.ts::lotus-vale-three-mana"],
+          "viewerScenarioIds": ["lotus-vale-three-mana"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a4f99939-4b70-41ee-ad38-2dda56dbc9ce": {
+      "name": "Narnam Renegade",
+      "oracleSha256": "926904acc6557d2a8f7405ecf26928a03c72c0f99c39f44f86f036385f7ce5ce",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Deathtouch",
+          "implementation": ["interpreter: deathtouch"],
+          "engineTestIds": ["cards/narnam-renegade.test.ts::narnam-renegade-after-a-land-left"],
+          "viewerScenarioIds": ["narnam-renegade-after-a-land-left"]
+        },
+        {
+          "oracleText": "Revolt — This creature enters with a +1/+1 counter on it if a permanent left the battlefield under your control this turn.",
+          "implementation": [
+            "interpreter: a +1/+1 counter as it enters if a permanent left under your control this turn (CR 614.1c)"
+          ],
+          "engineTestIds": [
+            "cards/narnam-renegade.test.ts::narnam-renegade-after-a-land-left",
+            "cards/narnam-renegade.test.ts::narnam-renegade-nothing-left",
+            "static-lines-batch13.test.ts::Narnam Renegade: only after a permanent of yours left this turn"
+          ],
+          "viewerScenarioIds": ["narnam-renegade-after-a-land-left", "narnam-renegade-nothing-left"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "4a7fef1e-3f11-4350-86da-6f1315fedc53": {
+      "name": "Ferocious Tigorilla",
+      "oracleSha256": "510dae8d1b092b3981adcf41aace2b2c822bef7ac8aef9f349e4d14846dbbfcf",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This creature enters with your choice of a trample counter or a menace counter on it. (A creature with menace can't be blocked except by two or more creatures.)",
+          "implementation": [
+            "interpreter: a trample or menace counter chosen as it enters (CR 614.1c, 122.1b)"
+          ],
+          "engineTestIds": [
+            "cards/ferocious-tigorilla.test.ts::ferocious-tigorilla-trample",
+            "cards/ferocious-tigorilla.test.ts::ferocious-tigorilla-menace",
+            "static-lines-batch13.test.ts::Ferocious Tigorilla: the counter chosen gives the keyword"
+          ],
+          "viewerScenarioIds": ["ferocious-tigorilla-trample", "ferocious-tigorilla-menace"]
         }
       ],
       "gameplayAiScenarioIds": []

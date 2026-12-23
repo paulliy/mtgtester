@@ -245,11 +245,18 @@ function parseDynamicCountValueUntraced(
       ? { kind: 'countersOnTriggerObject', counter: counters[1] as string }
       : { kind: 'countersOnSelf', counter: counters[1] as string };
   }
+  // "For each counter on Kyler", "the number of counters on Hancock": every kind counts.
+  if (/^the number of counters? on ~$/.test(text)) return { kind: 'allCountersOnSelf' };
+  // "The number of cards you've drawn this turn" (Knowledge Is Power).
+  if (text === "the number of cards you've drawn this turn") return { kind: 'cardsDrawnThisTurn' };
   if (
     text === 'the amount of life you gained this turn' ||
     text === 'the life you gained this turn'
   )
     return { kind: 'lifeGainedThisTurn' };
+  // "The life you've lost this turn" (Children of Korlis): every loss, whatever was gained since.
+  if (/^the (?:amount of )?life you(?:'ve)? lost this turn$/.test(text))
+    return { kind: 'mostLifeLostThisTurn', who: 'you' };
   if (text === 'the number of opponents who lost life this turn')
     return { kind: 'opponentsLostLifeThisTurn' };
   // EDHREC plan Phase 4 batch 5: value phrases the amount forms reach most often.

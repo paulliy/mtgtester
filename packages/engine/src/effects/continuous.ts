@@ -49,7 +49,7 @@ import {
 } from '../cards/selector';
 import { CREATURE_TYPES, LAND_TYPES } from '../cards/creature-types';
 import { evaluateValue, isCountedAttachment, isDynamicValue } from '../cards/value';
-import type { LayerValueScope } from '../cards/value';
+import type { LayerValueScope, Value } from '../cards/value';
 import type { ManaUnit } from '../mana/cost';
 import { manaValueOf, parseManaCost, type ParsedManaCost } from '../mana/cost';
 import type { EnginePermanent, GameContext } from '../state/types';
@@ -200,6 +200,14 @@ function attachedCardId(ctx: GameContext, perm: EnginePermanent): string | null 
   return ctx.state.battlefield.find((p) => p.id === perm.attachedTo)?.cardId ?? null;
 }
 
+/** The player an Aura is attached to, for "creatures enchanted player controls". */
+function enchantedPlayer(ctx: GameContext, perm: EnginePermanent): { enchantedPlayerId?: string } {
+  const host = perm.attachedTo;
+  return host !== null && ctx.state.players.some((player) => player.id === host)
+    ? { enchantedPlayerId: host }
+    : {};
+}
+
 /** `KEYWORD_COUNTERS` as pairs, listed once rather than for every permanent in every pass. */
 const KEYWORD_COUNTER_ENTRIES = Object.entries(KEYWORD_COUNTERS);
 
@@ -328,6 +336,7 @@ function gatherEffects(ctx: GameContext): LayerEffect[] {
               cardId: source.cardId,
               controllerId: source.controllerId,
               attachedToCardId: attachedCardId(ctx, source),
+              ...enchantedPlayer(ctx, source),
             },
           },
           op: { layer: 6, addProtection: [source.chosenOption as Color] },
@@ -362,6 +371,7 @@ function gatherEffects(ctx: GameContext): LayerEffect[] {
             controllerId: source.controllerId,
             // Equipment/Auras: `attachedTo` is an ObjectId, and selectors work in card ids.
             attachedToCardId: attachedCardId(ctx, source),
+            ...enchantedPlayer(ctx, source),
             ...(source.chosenOption !== undefined ? { chosenOption: source.chosenOption } : {}),
             sourceName: source.name,
           },
@@ -922,6 +932,17 @@ function scopeOf(
       }
       return count;
     },
+    // "The greatest mana value among other artifacts you control" (Emissary Escort).
+    greatestManaValueAmong: (selector, who) => {
+      let greatest = 0;
+      countMatching(ctx, work, selector, source, (perm) => {
+        const mine = perm.controllerId === source.controllerId;
+        if (who === 'you' ? !mine : who === 'opponents' && mine) return false;
+        greatest = Math.max(greatest, printedManaValue(ctx, perm) ?? 0);
+        return true;
+      });
+      return greatest;
+    },
     greatestNoncreatureManaValue: () =>
       counted(SCAN_GREATEST_MV, '', TYPES, () =>
         greatestNoncreatureManaValue(
@@ -1057,6 +1078,10 @@ function applyOpTo(
       }
       break;
     case 7:
+      if ('setToughness' in op) {
+        chars.toughness = op.setToughness;
+        break;
+      }
       if (op.sublayer === 'd') {
         const pDelta =
           typeof op.power === 'number' ? op.power : evaluateValue(ctx, op.power, scope);
@@ -1073,6 +1098,46 @@ function applyOpTo(
   }
 }
 
+/** Does this value read the one object the effect is being applied to? */
+function readsAffectedObject(value: number | Value): boolean {
+  if (typeof value === 'number') return false;
+  switch (value.kind) {
+    case 'plus':
+    case 'minus':
+    case 'negate':
+    case 'times':
+      return readsAffectedObject(value.of);
+    case 'timesAttackedThisTurn':
+    case 'othersSharingCreatureType':
+    case 'colorsOfAffected':
+      return true;
+    default:
+      return false;
+  }
+}
+
+/** Creatures other than `affected` that share at least one creature type with it (CR 205.3m). */
+function othersSharingCreatureType(
+  work: WorkMap,
+  affected: Working,
+  controllerId: PlayerId | undefined | null,
+): number {
+  const own = new Set(
+    affected.chars.subtypes.filter((subtype) => CREATURE_TYPES.includes(subtype)),
+  );
+  if (own.size === 0) return 0;
+  let count = 0;
+  for (const other of work.values())
+    if (
+      other !== affected &&
+      other.chars.types.includes('Creature') &&
+      (controllerId === null || other.perm.controllerId === controllerId) &&
+      other.chars.subtypes.some((subtype) => own.has(subtype))
+    )
+      count += 1;
+  return count;
+}
+
 /**
  * Apply `effect` to every entry of `work` it affects. `candidates`, when given, must describe
  * `work` as it is on entry: each entry is matched before the op changes it, and the op changes
@@ -1087,13 +1152,14 @@ function applyOne(
 ): void {
   if (!effectExists(ctx, work, effect)) return;
   const scope = scopeOf(ctx, work, effect, true);
-  // "For each time it has attacked this turn" reads the affected object, not the source.
+  // "For each time it has attacked this turn", "for each other creature that shares a creature
+  // type with it" and "for each of its colors" read the affected object, not the source.
   const op = effect.op;
   const perObject =
     scope !== undefined &&
     op.layer === 7 &&
-    ((typeof op.power !== 'number' && op.power.kind === 'timesAttackedThisTurn') ||
-      (typeof op.toughness !== 'number' && op.toughness.kind === 'timesAttackedThisTurn'));
+    !('setToughness' in op) &&
+    (readsAffectedObject(op.power) || readsAffectedObject(op.toughness));
   const passCandidates = PASS_CANDIDATES.get(work);
   for (const entry of work.values()) {
     if (!affects(ctx, effect, entry, candidates ?? passCandidates)) continue;
@@ -1102,7 +1168,13 @@ function applyOne(
       entry.chars,
       effect.op,
       perObject
-        ? { ...scope, affectedTimesAttacked: entry.perm.timesAttackedThisTurn ?? 0 }
+        ? {
+            ...scope,
+            affectedTimesAttacked: entry.perm.timesAttackedThisTurn ?? 0,
+            affectedColors: entry.chars.colors.length,
+            affectedSharesCreatureType: (who) =>
+              othersSharingCreatureType(work, entry, who === 'you' ? scope.controllerId : null),
+          }
         : scope,
     );
     if (op.layer === 6 && 'loseAllAbilities' in op)
@@ -1132,7 +1204,7 @@ function fingerprint(
   const op = effect.op;
   // Resolve any `Value`s, so an effect whose *magnitude* changes counts as changed too.
   const action =
-    op.layer === 7 && op.sublayer !== 'd'
+    op.layer === 7 && op.sublayer !== 'd' && !('setToughness' in op)
       ? `7${op.sublayer}:${evaluateValue(ctx, op.power, scopeOf(ctx, work, effect))}/${evaluateValue(ctx, op.toughness, scopeOf(ctx, work, effect))}`
       : JSON.stringify(op);
   return `${targets.sort().join(',')}|${action}`;
@@ -1369,6 +1441,7 @@ function readsGameState(effects: LayerEffect[]): boolean {
     (e) =>
       e.op.layer === 7 &&
       e.op.sublayer !== 'd' &&
+      !('setToughness' in e.op) &&
       (isDynamicValue(e.op.power) || isDynamicValue(e.op.toughness)),
   );
 }

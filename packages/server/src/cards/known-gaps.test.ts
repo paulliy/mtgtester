@@ -48,7 +48,6 @@ const KEPT: Record<string, string> = {
   'Slobad, Goblin Tinkerer': 'owner backlog (#95 section 5): self-eligible cost, pending review',
   'Hearthhull, the Worldseed': 'owner backlog (#95 section 5): self-eligible cost, pending review',
   'Jinxed Idol': 'owner backlog (#95 section 5): self-eligible cost, pending review',
-  'Scion of Opulence': 'owner backlog (#95 section 5): self-eligible cost, pending review',
 };
 
 describe('known engine gap detectors', () => {

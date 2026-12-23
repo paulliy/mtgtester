@@ -18,10 +18,11 @@ import type { Value } from './value';
 
 /**
  * What a permanent can have protection from (CR 702.16a): a color, multicolored (two or more
- * colors, CR 105.4), a card type ("protection from creatures" — the source is a creature) or a
+ * colors, CR 105.4), colorless (no color), a card type ("protection from creatures" — the source is a creature) or a
  * subtype ("protection from Demons").
  */
-export type ProtectionQuality = Color | 'multicolored' | ProtectedCardType | `subtype:${string}`;
+export type ProtectionQuality =
+  Color | 'multicolored' | 'colorless' | ProtectedCardType | `subtype:${string}`;
 
 /** The card types a card gives protection from, as printed, and the type each one names. */
 export const PROTECTED_CARD_TYPES = {
@@ -29,6 +30,11 @@ export const PROTECTED_CARD_TYPES = {
   artifacts: 'Artifact',
   enchantments: 'Enchantment',
   planeswalkers: 'Planeswalker',
+  instants: 'Instant',
+  sorceries: 'Sorcery',
+  lands: 'Land',
+  battles: 'Battle',
+  kindred: 'Kindred',
 } as const;
 export type ProtectedCardType = keyof typeof PROTECTED_CARD_TYPES;
 
@@ -124,6 +130,8 @@ export type ContinuousOp =
   | { layer: 7; sublayer: 'a'; power: Value; toughness: Value }
   // Layer 7b — set P/T to a specific value (Mutavault becomes 2/2).
   | { layer: 7; sublayer: 'b'; power: Value; toughness: Value }
+  /** Set toughness alone (Tree of Redemption's exchange with a life total); power is untouched. */
+  | { layer: 7; sublayer: 'b'; setToughness: number }
   // Layer 7d — modify (but not set) P/T (Giant Growth pump). 7c is counters, applied inline.
   | { layer: 7; sublayer: 'd'; power: number | Value; toughness: number | Value };
 

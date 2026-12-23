@@ -10,6 +10,7 @@
   "multiFeatureCards": 4,
   "clearedFeatures": [
     "Blocker restriction by creature selector",
+    "Global alternative cost for spells",
     "Incubate",
     "Sacrificed cost object's power/mana value",
     "Win/lose-game effects and static"
@@ -356,34 +357,6 @@
     },
     {
       "rank": 9,
-      "feature": "Global alternative cost for spells",
-      "description": "Add a static alternative cost for all/some spells (pay WUBRG, pay {0} once per turn for colorless from hand).",
-      "cards": 2,
-      "weightedCards": 2,
-      "weightedDecks": 107758,
-      "slotShare": 0.00012817,
-      "xmageKnown": 1,
-      "members": [
-        {
-          "name": "Darksteel Monolith",
-          "rank": 2340,
-          "decks": 70872,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema has no way to grant a pay-{0} alternative cost to colorless spells cast from hand, limited to once each turn."
-        },
-        {
-          "name": "Fist of Suns",
-          "rank": 4375,
-          "decks": 36886,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema has no global alternative cost that lets the controller pay {W}{U}{B}{R}{G} rather than the mana cost of each spell they cast (alternativeCasts exists only on individual cards)."
-        }
-      ]
-    },
-    {
-      "rank": 10,
       "feature": "Division/halving Value",
       "description": "Add Value division with round-down (half the Zombies, half the non-God creatures).",
       "cards": 2,
@@ -411,7 +384,7 @@
       ]
     },
     {
-      "rank": 11,
+      "rank": 10,
       "feature": "Per-player scope and chooser on effects",
       "description": "Add player-scope/chooser fields so each player (or the event player/chosen opponent) performs hand-shuffle, sacrifice choice, return-to-hand, draw, mana and graveyard returns.",
       "cards": 5,
@@ -463,7 +436,7 @@
       ]
     },
     {
-      "rank": 12,
+      "rank": 11,
       "feature": "Ability and spell copying with source filters",
       "description": "Allow copying activated and triggered abilities filtered by source (enchantment, other legendary non-commander) and a copied permanent spell rider.",
       "cards": 2,
@@ -491,7 +464,7 @@
       ]
     },
     {
-      "rank": 13,
+      "rank": 12,
       "feature": "Devour",
       "description": "Add devour N: choose creatures to sacrifice on entry and count them for counters.",
       "cards": 2,
@@ -519,7 +492,7 @@
       ]
     },
     {
-      "rank": 14,
+      "rank": 13,
       "feature": "Voting generalization",
       "description": "Add per-vote effects for council's dilemma and a players-finish-voting trigger.",
       "cards": 2,
@@ -547,7 +520,7 @@
       ]
     },
     {
-      "rank": 15,
+      "rank": 14,
       "feature": "Grant landwalk, horsemanship and afflict keywords",
       "description": "Add landwalk (forestwalk, mountainwalk), horsemanship and afflict to IMPLEMENTED_KEYWORDS so addKeyword/static grants work.",
       "cards": 2,
@@ -575,7 +548,7 @@
       ]
     },
     {
-      "rank": 16,
+      "rank": 15,
       "feature": "Exile-and-return with delayed riders",
       "description": "Add exile with a delayed return including optional immediate return, attached Auras and returning all cards exiled by the source.",
       "cards": 3,
@@ -611,43 +584,7 @@
       ]
     },
     {
-      "rank": 17,
-      "feature": "Token creation replacement generalization",
-      "description": "Generalize tokenCreationReplacement to any token type (Food, Treasure, Clue), add-extra-token and choose-between-token-specs variants.",
-      "cards": 3,
-      "weightedCards": 3,
-      "weightedDecks": 70524,
-      "slotShare": 0.00008388,
-      "xmageKnown": 0,
-      "members": [
-        {
-          "name": "Jinnie Fay, Jetmir's Second",
-          "rank": 5002,
-          "decks": 31612,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "tokenCreationReplacement only adds a fixed 1/1 token, and the schema cannot offer a choice between 2/2 green Cats with haste and 3/1 green Dogs with vigilance."
-        },
-        {
-          "name": "Quina, Qu Gourmet",
-          "rank": 6385,
-          "decks": 23723,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "tokenCreationReplacement covers only creature tokens, but the line applies to tokens of any type (such as Treasures or Clues), so the replacement cannot be stated exactly."
-        },
-        {
-          "name": "Bilbo, Fellow Conspirator",
-          "rank": 8722,
-          "decks": 15189,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No replacement covers only Food token creation: tokenCreationReplacement is limited to creature tokens, and createClueFoodAndTreasure also adds Clues and Treasures."
-        }
-      ]
-    },
-    {
-      "rank": 18,
+      "rank": 16,
       "feature": "Turn-history conditions",
       "description": "Add conditions for this-turn history: attacked, descended, any player (incl. you) lost N life, nonland permanent left battlefield / spell warped, Pirates dealt combat damage, creatures died under your control.",
       "cards": 4,
@@ -691,7 +628,7 @@
       ]
     },
     {
-      "rank": 19,
+      "rank": 17,
       "feature": "Random selection of permanent, player or card",
       "description": "Add random-choice ops: random one of chosen permanents, random player per permanent with control change, random card from hand to reveal/cast.",
       "cards": 4,
@@ -735,7 +672,7 @@
       ]
     },
     {
-      "rank": 20,
+      "rank": 18,
       "feature": "Reveal/exile/mill-until loops with leftovers handling",
       "description": "Add a repeat-until-predicate reveal/exile/mill op (until creature/land/instant card or N cards) with rest to bottom/graveyard and optional cast or hand.",
       "cards": 4,
@@ -780,7 +717,7 @@
       ]
     },
     {
-      "rank": 21,
+      "rank": 19,
       "feature": "Mana spend restrictions by spell/cost predicate",
       "description": "Extend ManaRestriction with predicates: costs containing X, colored spells without X, nonartifact spells only (abilities/artifact spells allowed).",
       "cards": 4,
@@ -825,7 +762,7 @@
       ]
     },
     {
-      "rank": 22,
+      "rank": 20,
       "feature": "Announced X where a fixed number is required",
       "description": "Allow announced X (or a Value) for look-at-top counts, target counts and repeat counts (populate X times).",
       "cards": 2,
@@ -853,7 +790,7 @@
       ]
     },
     {
-      "rank": 23,
+      "rank": 21,
       "feature": "Damage prevention variants",
       "description": "Add permanent prevent combat damage dealt by self and colored-source damage shields.",
       "cards": 1,
@@ -873,7 +810,7 @@
       ]
     },
     {
-      "rank": 24,
+      "rank": 22,
       "feature": "Shares-a-creature-type selector",
       "description": "Add a selector for cards sharing a creature type with the source or dying creature.",
       "cards": 2,
@@ -901,7 +838,7 @@
       ]
     },
     {
-      "rank": 25,
+      "rank": 23,
       "feature": "Enter-with-counters rider on blink, reanimation and copy",
       "description": "Let blink/graveyardToBattlefield/copy-as-enters ops place (variable) +1/+1 counters on the returned object.",
       "cards": 2,
@@ -929,7 +866,7 @@
       ]
     },
     {
-      "rank": 26,
+      "rank": 24,
       "feature": "Variable-count target slots and chosen-count value",
       "description": "Support 'any number of target' slots, distributing counters among them, and a Value counting the cards/targets chosen.",
       "cards": 3,
@@ -965,7 +902,7 @@
       ]
     },
     {
-      "rank": 27,
+      "rank": 25,
       "feature": "Counterspell riders",
       "description": "Add counter variants: counter then put on battlefield under your control, counter unless pay X with tap-lands penalty, lose life per creature for countered object's controller.",
       "cards": 3,
@@ -1001,7 +938,7 @@
       ]
     },
     {
-      "rank": 28,
+      "rank": 26,
       "feature": "Grant retrace and umbra armor",
       "description": "Add static grants of retrace (cast from graveyard by discarding a land) and umbra armor to cards/Auras.",
       "cards": 2,
@@ -1029,7 +966,7 @@
       ]
     },
     {
-      "rank": 29,
+      "rank": 27,
       "feature": "Conditional spell cost modification",
       "description": "Extend costReduction/tax with conditions: spell cast from graveyard, target is tapped, spells targeting this creature, spells the drawing player casts.",
       "cards": 3,
@@ -1066,7 +1003,7 @@
       ]
     },
     {
-      "rank": 30,
+      "rank": 28,
       "feature": "Cross-player hand and graveyard comparison values",
       "description": "Add Values for hand-size difference vs a chosen opponent, opponents with more cards in hand, and a single opponent's graveyard count.",
       "cards": 1,
@@ -1086,7 +1023,7 @@
       ]
     },
     {
-      "rank": 31,
+      "rank": 29,
       "feature": "Protection from creature types and players",
       "description": "Let protection name a creature type (Dogs) or a player set (each of your opponents), not only a color, multicolored or creatures.",
       "cards": 1,
@@ -1106,7 +1043,7 @@
       ]
     },
     {
-      "rank": 32,
+      "rank": 30,
       "feature": "Hand-size rule changes",
       "description": "Add maximum-hand-size reduction and time-limited no-maximum-hand-size.",
       "cards": 1,
@@ -1126,7 +1063,7 @@
       ]
     },
     {
-      "rank": 33,
+      "rank": 31,
       "feature": "Trigger events and filters that do not exist yet",
       "description": "Add trigger events/filters for combat damage to a planeswalker or creature, playing a land, a permanent entering tapped, cycling a card, and a land-entering filter on trigger doubling.",
       "cards": 2,
@@ -1154,7 +1091,7 @@
       ]
     },
     {
-      "rank": 34,
+      "rank": 32,
       "feature": "Face-down pile split with opponent choice",
       "description": "Add two-pile split where an opponent chooses which pile goes to hand.",
       "cards": 2,
@@ -1182,7 +1119,27 @@
       ]
     },
     {
-      "rank": 35,
+      "rank": 33,
+      "feature": "Token creation replacement generalization",
+      "description": "Generalize tokenCreationReplacement to any token type (Food, Treasure, Clue), add-extra-token and choose-between-token-specs variants.",
+      "cards": 1,
+      "weightedCards": 1,
+      "weightedDecks": 31612,
+      "slotShare": 0.0000376,
+      "xmageKnown": 0,
+      "members": [
+        {
+          "name": "Jinnie Fay, Jetmir's Second",
+          "rank": 5002,
+          "decks": 31612,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "tokenCreationReplacement only adds a fixed 1/1 token, and the schema cannot offer a choice between 2/2 green Cats with haste and 3/1 green Dogs with vigilance."
+        }
+      ]
+    },
+    {
+      "rank": 34,
       "feature": "Damage-would-kill replacement: exile instead",
       "description": "Add a this-turn replacement exiling creatures damaged by the effect that would die.",
       "cards": 2,
@@ -1210,7 +1167,7 @@
       ]
     },
     {
-      "rank": 36,
+      "rank": 35,
       "feature": "Modern keyword actions (venture, ring tempts, suspect, crime)",
       "description": "Add venture, the Ring tempts you, suspect state and commit-a-crime trigger.",
       "cards": 3,
@@ -1246,7 +1203,7 @@
       ]
     },
     {
-      "rank": 37,
+      "rank": 36,
       "feature": "Count of objects affected by the previous effect",
       "description": "Add a Value for 'for each creature destroyed/sacrificed this way' counting results of the preceding effect.",
       "cards": 1,
@@ -1266,7 +1223,7 @@
       ]
     },
     {
-      "rank": 38,
+      "rank": 37,
       "feature": "Put onto battlefield tapped and attacking or attached",
       "description": "Add ops to put a card onto the battlefield tapped and attacking, or attached to a chosen creature.",
       "cards": 1,
@@ -1286,7 +1243,7 @@
       ]
     },
     {
-      "rank": 39,
+      "rank": 38,
       "feature": "Static permission to cast spells with flash",
       "description": "Add static rule letting players cast (matching) spells as though they had flash, optionally only during a given step.",
       "cards": 1,
@@ -1306,7 +1263,7 @@
       ]
     },
     {
-      "rank": 40,
+      "rank": 39,
       "feature": "Select-by-target-player scope",
       "description": "Let selectors/ops scope to a targeted player's permanents (tap all, destroy all, return each commander).",
       "cards": 1,
@@ -1326,7 +1283,7 @@
       ]
     },
     {
-      "rank": 41,
+      "rank": 40,
       "feature": "Counters read from events and other permanents",
       "description": "Add Values for number/kind of counters placed in the triggering event and counters on another permanent (token P/T).",
       "cards": 2,
@@ -1354,7 +1311,7 @@
       ]
     },
     {
-      "rank": 42,
+      "rank": 41,
       "feature": "Count of distinct names/powers",
       "description": "Add Values counting differently named lands and different powers among creatures.",
       "cards": 1,
@@ -1374,7 +1331,7 @@
       ]
     },
     {
-      "rank": 43,
+      "rank": 42,
       "feature": "Selector predicates in targets and statics",
       "description": "Make powerAtMost and hasKeyword predicates usable in target filters and continuous statics (layer-aware).",
       "cards": 1,
@@ -1394,7 +1351,7 @@
       ]
     },
     {
-      "rank": 44,
+      "rank": 43,
       "feature": "Unless-you-do non-mana payments",
       "description": "Support 'unless you return a land / tap two creatures' as a choice with sacrifice-or-draw fallback.",
       "cards": 1,
@@ -1510,14 +1467,6 @@
       "xmageBucket": "xmage-custom-classes",
       "trial": "docs/reviews/card-compiler-trial-02",
       "reason": "The schema cannot exclude the targeted creature from 'each other creature' damage, and has no delayed exile-and-play effect for your creatures that die this turn."
-    },
-    {
-      "name": "Knight of New Alara",
-      "rank": 6921,
-      "decks": 21270,
-      "xmageBucket": "xmage-custom-classes",
-      "trial": "docs/reviews/card-compiler-trial-02",
-      "reason": "No selector matches multicolored creatures, and no value counts a creature's colors for a +1/+1 per color bonus."
     },
     {
       "name": "Town Greeter",
@@ -1663,6 +1612,10 @@
       "by": "modeled"
     },
     {
+      "name": "Bilbo, Fellow Conspirator",
+      "by": "modeled"
+    },
+    {
       "name": "Bitter Triumph",
       "by": "modeled"
     },
@@ -1703,6 +1656,10 @@
       "by": "modeled"
     },
     {
+      "name": "Darksteel Monolith",
+      "by": "modeled"
+    },
+    {
       "name": "Death Begets Life",
       "by": "modeled"
     },
@@ -1740,6 +1697,10 @@
     },
     {
       "name": "Feline Sovereign",
+      "by": "modeled"
+    },
+    {
+      "name": "Fist of Suns",
       "by": "modeled"
     },
     {
@@ -1796,6 +1757,10 @@
     },
     {
       "name": "Jin-Gitaxias, Core Augur",
+      "by": "modeled"
+    },
+    {
+      "name": "Knight of New Alara",
       "by": "modeled"
     },
     {
@@ -1872,6 +1837,10 @@
     },
     {
       "name": "Quick Sliver",
+      "by": "modeled"
+    },
+    {
+      "name": "Quina, Qu Gourmet",
       "by": "modeled"
     },
     {

@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "card": "Bilbo, Fellow Conspirator",
+  "supportCards": [
+    {
+      "name": "Scenario Feast",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Create two Food tokens."
+    },
+    {
+      "name": "Scenario Hoard",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Create a Treasure token."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "bilbo-fellow-conspirator-pairs-food-with-treasure",
+      "title": "Bilbo: a Treasure with every Food",
+      "clauses": [1],
+      "instructions": [
+        "Cast Bilbo, Fellow Conspirator.",
+        "Cast Scenario Feast, which creates two Foods."
+      ],
+      "expectedOutcome": "P1 has two Foods and two Treasures.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Forest", "Forest", "Forest", "Forest"],
+          "hand": ["Bilbo, Fellow Conspirator", "Scenario Feast"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Bilbo/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Feast/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Food", "Food", "Treasure", "Treasure"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "bilbo-fellow-conspirator-ignores-treasure",
+      "title": "Bilbo: a Treasure alone brings nothing",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Hoard with Bilbo on the battlefield."],
+      "expectedOutcome": "P1 has one Treasure and no Food.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Bilbo, Fellow Conspirator", "Forest"],
+          "hand": ["Scenario Hoard"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Hoard/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Treasure"],
+            "lacks": ["Food"]
+          }
+        }
+      ]
+    }
+  ]
+}

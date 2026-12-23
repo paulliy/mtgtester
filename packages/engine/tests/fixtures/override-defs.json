@@ -956,52 +956,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "04152e7a-969c-4858-841b-0a569a9fc1bf",
-    "name": "Professional Face-Breaker",
-    "handledLines": [
-      "Sacrifice a Treasure: Exile the top card of your library. You may play that card this turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "Sacrifice a Treasure: Exile the top card of your library. You may play that card this turn",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 1
-                },
-                "op": "exileTopNPlayableUntilEot"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "kind": "sacrificeOther",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "subtype",
-                    "value": "Treasure"
-                  }
-                ]
-              }
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    }
-  },
-  {
     "oracleId": "04260930-ff38-4b35-9ec4-e89196a4f2c7",
     "name": "Zegana, Utopian Speaker",
     "handledLines": [
@@ -5644,69 +5598,6 @@
             },
             {
               "kind": "tap"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "17917b7a-2b2b-4a96-a21e-10cd91375660",
-    "name": "Dark-Dweller Oracle",
-    "handledLines": [
-      "{1}, Sacrifice a creature: Exile the top card of your library. You may play that card this turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{1}, Sacrifice a creature: Exile the top card of your library. You may play that card this turn.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 1
-                },
-                "op": "exileTopNPlayableUntilEot"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 1
-              },
-              "kind": "mana"
-            },
-            {
-              "allowSelf": true,
-              "count": 1,
-              "kind": "sacrificeOther",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  }
-                ]
-              }
             }
           ],
           "timing": "any"
@@ -10623,46 +10514,6 @@
     }
   },
   {
-    "oracleId": "2ec4288e-34c6-4831-a2c0-ba1ca1d9d1dc",
-    "name": "Ghost Quarter",
-    "handledLines": [
-      "{T}, Sacrifice this land: Destroy target land. Its controller may search their library for a basic land card, put it onto the battlefield, then shuffle."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{T}, Sacrifice this land: Destroy target land. Its controller may search their library for a basic land card, put it onto the battlefield, then shuffle.",
-            "effects": [
-              {
-                "action": "destroy",
-                "entersTapped": false,
-                "op": "removeTargetAndControllerMaySearchBasicLand",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "kind": "land"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "kind": "tap"
-            },
-            {
-              "kind": "sacrificeSelf"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "2ee08dcd-5558-45be-b619-8a550f3865ad",
     "name": "Experimental Augury",
     "handledLines": [
@@ -11680,154 +11531,6 @@
               ]
             },
             "when": "castsSpell"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "3292d795-4fdc-4e42-959a-dd5e8591c5cc",
-    "name": "Boomer Scrapper",
-    "handledLines": [
-      "Whenever this creature enters or attacks, you lose 1 life and create a Junk token."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature enters or attacks, you lose 1 life and create a Junk token.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "loseLife"
-            },
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "createToken",
-              "spec": {
-                "activatedAbilities": [
-                  {
-                    "ability": {
-                      "description": "{T}, Sacrifice this token: Exile the top card of your library. You may play that card this turn. Activate only as a sorcery.",
-                      "effects": [
-                        {
-                          "count": {
-                            "kind": "const",
-                            "n": 1
-                          },
-                          "op": "exileTopNPlayableUntilEot"
-                        }
-                      ],
-                      "kind": "activated",
-                      "targets": []
-                    },
-                    "costs": [
-                      {
-                        "kind": "tap"
-                      },
-                      {
-                        "kind": "sacrificeSelf"
-                      }
-                    ],
-                    "timing": "sorcery"
-                  }
-                ],
-                "colors": [],
-                "name": "Junk",
-                "power": null,
-                "subtypes": [
-                  "Junk"
-                ],
-                "toughness": null,
-                "typeLine": "Artifact — Junk",
-                "types": [
-                  "Artifact"
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        },
-        {
-          "description": "Whenever this creature enters or attacks, you lose 1 life and create a Junk token.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "loseLife"
-            },
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "createToken",
-              "spec": {
-                "activatedAbilities": [
-                  {
-                    "ability": {
-                      "description": "{T}, Sacrifice this token: Exile the top card of your library. You may play that card this turn. Activate only as a sorcery.",
-                      "effects": [
-                        {
-                          "count": {
-                            "kind": "const",
-                            "n": 1
-                          },
-                          "op": "exileTopNPlayableUntilEot"
-                        }
-                      ],
-                      "kind": "activated",
-                      "targets": []
-                    },
-                    "costs": [
-                      {
-                        "kind": "tap"
-                      },
-                      {
-                        "kind": "sacrificeSelf"
-                      }
-                    ],
-                    "timing": "sorcery"
-                  }
-                ],
-                "colors": [],
-                "name": "Junk",
-                "power": null,
-                "subtypes": [
-                  "Junk"
-                ],
-                "toughness": null,
-                "typeLine": "Artifact — Junk",
-                "types": [
-                  "Artifact"
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "attacks"
           }
         }
       ]
@@ -19460,47 +19163,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "5443557e-440f-4fdd-a29b-7740d7cec085",
-    "name": "Biotransference",
-    "handledLines": [
-      "Creatures you control are artifacts in addition to their other types. The same is true for creature spells you control and creature cards you own that aren't on the battlefield."
-    ],
-    "def": {
-      "ruleStatics": [
-        {
-          "addTypes": [
-            "Artifact"
-          ],
-          "ifType": "Creature",
-          "kind": "alsoTypesOffBattlefield"
-        }
-      ],
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "type",
-                "value": "Creature"
-              },
-              {
-                "kind": "controller",
-                "who": "you"
-              }
-            ]
-          },
-          "op": {
-            "addTypes": [
-              "Artifact"
-            ],
-            "layer": 4
-          }
-        }
-      ]
-    }
-  },
-  {
     "oracleId": "5453550f-9136-4568-baf8-c3d20e33fbb6",
     "name": "Yip Yip!",
     "handledLines": [
@@ -20157,68 +19819,6 @@
               "zone": "graveyard"
             }
           }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "5818b31e-2e86-4230-937e-478e14534f91",
-    "name": "Scion of Opulence",
-    "handledLines": [
-      "{R}, Sacrifice two artifacts: Exile the top card of your library. You may play that card this turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{R}, Sacrifice two artifacts: Exile the top card of your library. You may play that card this turn.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 1
-                },
-                "op": "exileTopNPlayableUntilEot"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 1,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 0
-              },
-              "kind": "mana"
-            },
-            {
-              "count": 2,
-              "kind": "sacrificeOther",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Artifact"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  }
-                ]
-              }
-            }
-          ],
-          "timing": "any"
         }
       ]
     },
@@ -26332,78 +25932,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "73094bde-5466-41a4-88f9-a98e67f5ed2e",
-    "name": "Break Down",
-    "handledLines": [
-      "Destroy target artifact or enchantment. Create a Junk token."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Destroy target artifact or enchantment. Create a Junk token. (It's an artifact with \"{T}, Sacrifice this token: Exile the top card of your library. You may play that card this turn. Activate only as a sorcery.\")",
-        "effects": [
-          {
-            "op": "destroy",
-            "target": 0
-          },
-          {
-            "count": {
-              "kind": "const",
-              "n": 1
-            },
-            "op": "createToken",
-            "spec": {
-              "activatedAbilities": [
-                {
-                  "ability": {
-                    "description": "{T}, Sacrifice this token: Exile the top card of your library. You may play that card this turn. Activate only as a sorcery.",
-                    "effects": [
-                      {
-                        "count": {
-                          "kind": "const",
-                          "n": 1
-                        },
-                        "op": "exileTopNPlayableUntilEot"
-                      }
-                    ],
-                    "kind": "activated",
-                    "targets": []
-                  },
-                  "costs": [
-                    {
-                      "kind": "tap"
-                    },
-                    {
-                      "kind": "sacrificeSelf"
-                    }
-                  ],
-                  "timing": "sorcery"
-                }
-              ],
-              "colors": [],
-              "name": "Junk",
-              "power": null,
-              "subtypes": [
-                "Junk"
-              ],
-              "toughness": null,
-              "typeLine": "Artifact — Junk",
-              "types": [
-                "Artifact"
-              ]
-            }
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "artifactOrEnchantment"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "7324abaa-48da-439d-9339-b0ea5eea612e",
     "name": "Unnatural Growth",
     "handledLines": [
@@ -32067,20 +31595,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "9070c98b-fd01-4eeb-a4ec-fc464946c7c0",
-    "name": "Stridehangar Automaton",
-    "handledLines": [
-      "If one or more artifact tokens would be created under your control, those tokens plus an additional 1/1 colorless Thopter artifact creature token with flying are created instead."
-    ],
-    "def": {
-      "ruleStatics": [
-        {
-          "kind": "artifactTokenCreatesThopter"
-        }
-      ]
-    }
-  },
-  {
     "oracleId": "9097243a-39fa-4e18-8316-c0e57699c783",
     "name": "Tectonic Hazard",
     "handledLines": [
@@ -34866,24 +34380,6 @@
       ]
     },
     "compose": "append"
-  },
-  {
-    "oracleId": "9b06f2bf-146d-4b30-b467-e16f1a942253",
-    "name": "Dracogenesis",
-    "handledLines": [
-      "You may cast Dragon spells without paying their mana costs."
-    ],
-    "def": {
-      "ruleStatics": [
-        {
-          "filter": {
-            "kind": "subtype",
-            "value": "Dragon"
-          },
-          "kind": "castWithoutPayingManaCost"
-        }
-      ]
-    }
   },
   {
     "oracleId": "9b1f0780-072a-4fe6-91d8-e546a8aaea20",
@@ -63432,47 +62928,6 @@
     }
   },
   {
-    "oracleId": "oracle-biotransference",
-    "name": "Biotransference",
-    "handledLines": [
-      "Creatures you control are artifacts in addition to their other types. The same is true for creature spells you control and creature cards you own that aren't on the battlefield."
-    ],
-    "def": {
-      "ruleStatics": [
-        {
-          "addTypes": [
-            "Artifact"
-          ],
-          "ifType": "Creature",
-          "kind": "alsoTypesOffBattlefield"
-        }
-      ],
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "type",
-                "value": "Creature"
-              },
-              {
-                "kind": "controller",
-                "who": "you"
-              }
-            ]
-          },
-          "op": {
-            "addTypes": [
-              "Artifact"
-            ],
-            "layer": 4
-          }
-        }
-      ]
-    }
-  },
-  {
     "oracleId": "oracle-bitterthorn-nissa-s-animus",
     "name": "Bitterthorn, Nissa's Animus",
     "handledLines": [
@@ -63948,154 +63403,6 @@
         ]
       }
     }
-  },
-  {
-    "oracleId": "oracle-boomer-scrapper",
-    "name": "Boomer Scrapper",
-    "handledLines": [
-      "Whenever this creature enters or attacks, you lose 1 life and create a Junk token."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature enters or attacks, you lose 1 life and create a Junk token.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "loseLife"
-            },
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "createToken",
-              "spec": {
-                "activatedAbilities": [
-                  {
-                    "ability": {
-                      "description": "{T}, Sacrifice this token: Exile the top card of your library. You may play that card this turn. Activate only as a sorcery.",
-                      "effects": [
-                        {
-                          "count": {
-                            "kind": "const",
-                            "n": 1
-                          },
-                          "op": "exileTopNPlayableUntilEot"
-                        }
-                      ],
-                      "kind": "activated",
-                      "targets": []
-                    },
-                    "costs": [
-                      {
-                        "kind": "tap"
-                      },
-                      {
-                        "kind": "sacrificeSelf"
-                      }
-                    ],
-                    "timing": "sorcery"
-                  }
-                ],
-                "colors": [],
-                "name": "Junk",
-                "power": null,
-                "subtypes": [
-                  "Junk"
-                ],
-                "toughness": null,
-                "typeLine": "Artifact — Junk",
-                "types": [
-                  "Artifact"
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        },
-        {
-          "description": "Whenever this creature enters or attacks, you lose 1 life and create a Junk token.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "loseLife"
-            },
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "createToken",
-              "spec": {
-                "activatedAbilities": [
-                  {
-                    "ability": {
-                      "description": "{T}, Sacrifice this token: Exile the top card of your library. You may play that card this turn. Activate only as a sorcery.",
-                      "effects": [
-                        {
-                          "count": {
-                            "kind": "const",
-                            "n": 1
-                          },
-                          "op": "exileTopNPlayableUntilEot"
-                        }
-                      ],
-                      "kind": "activated",
-                      "targets": []
-                    },
-                    "costs": [
-                      {
-                        "kind": "tap"
-                      },
-                      {
-                        "kind": "sacrificeSelf"
-                      }
-                    ],
-                    "timing": "sorcery"
-                  }
-                ],
-                "colors": [],
-                "name": "Junk",
-                "power": null,
-                "subtypes": [
-                  "Junk"
-                ],
-                "toughness": null,
-                "typeLine": "Artifact — Junk",
-                "types": [
-                  "Artifact"
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "attacks"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-boon-bringer-valkyrie",
@@ -64639,78 +63946,6 @@
           }
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-break-down",
-    "name": "Break Down",
-    "handledLines": [
-      "Destroy target artifact or enchantment. Create a Junk token."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Destroy target artifact or enchantment. Create a Junk token. (It's an artifact with \"{T}, Sacrifice this token: Exile the top card of your library. You may play that card this turn. Activate only as a sorcery.\")",
-        "effects": [
-          {
-            "op": "destroy",
-            "target": 0
-          },
-          {
-            "count": {
-              "kind": "const",
-              "n": 1
-            },
-            "op": "createToken",
-            "spec": {
-              "activatedAbilities": [
-                {
-                  "ability": {
-                    "description": "{T}, Sacrifice this token: Exile the top card of your library. You may play that card this turn. Activate only as a sorcery.",
-                    "effects": [
-                      {
-                        "count": {
-                          "kind": "const",
-                          "n": 1
-                        },
-                        "op": "exileTopNPlayableUntilEot"
-                      }
-                    ],
-                    "kind": "activated",
-                    "targets": []
-                  },
-                  "costs": [
-                    {
-                      "kind": "tap"
-                    },
-                    {
-                      "kind": "sacrificeSelf"
-                    }
-                  ],
-                  "timing": "sorcery"
-                }
-              ],
-              "colors": [],
-              "name": "Junk",
-              "power": null,
-              "subtypes": [
-                "Junk"
-              ],
-              "toughness": null,
-              "typeLine": "Artifact — Junk",
-              "types": [
-                "Artifact"
-              ]
-            }
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "artifactOrEnchantment"
-          }
-        ]
-      }
     },
     "compose": "append"
   },
@@ -69658,69 +68893,6 @@
     }
   },
   {
-    "oracleId": "oracle-dark-dweller-oracle",
-    "name": "Dark-Dweller Oracle",
-    "handledLines": [
-      "{1}, Sacrifice a creature: Exile the top card of your library. You may play that card this turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{1}, Sacrifice a creature: Exile the top card of your library. You may play that card this turn.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 1
-                },
-                "op": "exileTopNPlayableUntilEot"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 1
-              },
-              "kind": "mana"
-            },
-            {
-              "allowSelf": true,
-              "count": 1,
-              "kind": "sacrificeOther",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  }
-                ]
-              }
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-dark-fortress",
     "name": "Dark Fortress",
     "handledLines": [
@@ -72203,24 +71375,6 @@
       }
     },
     "compose": "append"
-  },
-  {
-    "oracleId": "oracle-dracogenesis",
-    "name": "Dracogenesis",
-    "handledLines": [
-      "You may cast Dragon spells without paying their mana costs."
-    ],
-    "def": {
-      "ruleStatics": [
-        {
-          "filter": {
-            "kind": "subtype",
-            "value": "Dragon"
-          },
-          "kind": "castWithoutPayingManaCost"
-        }
-      ]
-    }
   },
   {
     "oracleId": "oracle-draconic-destiny",
@@ -78965,46 +78119,6 @@
             },
             "layer": 6
           }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-ghost-quarter",
-    "name": "Ghost Quarter",
-    "handledLines": [
-      "{T}, Sacrifice this land: Destroy target land. Its controller may search their library for a basic land card, put it onto the battlefield, then shuffle."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{T}, Sacrifice this land: Destroy target land. Its controller may search their library for a basic land card, put it onto the battlefield, then shuffle.",
-            "effects": [
-              {
-                "action": "destroy",
-                "entersTapped": false,
-                "op": "removeTargetAndControllerMaySearchBasicLand",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "kind": "land"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "kind": "tap"
-            },
-            {
-              "kind": "sacrificeSelf"
-            }
-          ],
-          "timing": "any"
         }
       ]
     },
@@ -97000,52 +96114,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-professional-face-breaker",
-    "name": "Professional Face-Breaker",
-    "handledLines": [
-      "Sacrifice a Treasure: Exile the top card of your library. You may play that card this turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "Sacrifice a Treasure: Exile the top card of your library. You may play that card this turn",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 1
-                },
-                "op": "exileTopNPlayableUntilEot"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "kind": "sacrificeOther",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "subtype",
-                    "value": "Treasure"
-                  }
-                ]
-              }
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    }
-  },
-  {
     "oracleId": "oracle-progenitor-mimic",
     "name": "Progenitor Mimic",
     "handledLines": [
@@ -101166,68 +100234,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "oracle-scion-of-opulence",
-    "name": "Scion of Opulence",
-    "handledLines": [
-      "{R}, Sacrifice two artifacts: Exile the top card of your library. You may play that card this turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{R}, Sacrifice two artifacts: Exile the top card of your library. You may play that card this turn.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 1
-                },
-                "op": "exileTopNPlayableUntilEot"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 1,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 0
-              },
-              "kind": "mana"
-            },
-            {
-              "count": 2,
-              "kind": "sacrificeOther",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Artifact"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  }
-                ]
-              }
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-scion-of-the-ur-dragon",
@@ -106378,20 +105384,6 @@
       }
     },
     "compose": "append"
-  },
-  {
-    "oracleId": "oracle-stridehangar-automaton",
-    "name": "Stridehangar Automaton",
-    "handledLines": [
-      "If one or more artifact tokens would be created under your control, those tokens plus an additional 1/1 colorless Thopter artifact creature token with flying are created instead."
-    ],
-    "def": {
-      "ruleStatics": [
-        {
-          "kind": "artifactTokenCreatesThopter"
-        }
-      ]
-    }
   },
   {
     "oracleId": "oracle-stroke-of-midnight",

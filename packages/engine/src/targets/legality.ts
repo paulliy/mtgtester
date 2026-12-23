@@ -1,5 +1,5 @@
 import { playerProtectedFromEverything } from '../state/phasing';
-import { offBattlefieldTypes } from '../state/off-battlefield-types';
+import { offBattlefieldSubtypes, offBattlefieldTypes } from '../state/off-battlefield-types';
 import { playerHasHexproofStatic, spellDefinitionOf } from '../state/queries';
 import type { ObjectId, PlayerId } from '@mtg/shared';
 import type { TargetKind, TargetSpec } from '../cards/ability';
@@ -442,7 +442,7 @@ export function spellMatchesSelector(
     controllerId: entry.controllerId,
     types: offBattlefieldTypes(ctx, def.types, entry.controllerId),
     supertypes: def.supertypes,
-    subtypes: def.subtypes,
+    subtypes: offBattlefieldSubtypes(ctx, def, entry.controllerId),
     colors: def.colors,
     power: def.power ?? 0,
     keywords: def.keywords,

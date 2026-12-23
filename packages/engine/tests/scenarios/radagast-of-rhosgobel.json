@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "card": "Radagast of Rhosgobel",
+  "supportCards": [
+    {
+      "name": "Scenario Giant",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{4}{G}",
+      "power": "5",
+      "toughness": "5"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "radagast-first-creature-on-an-opponents-turn",
+      "title": "Radagast: a cheaper creature at instant speed",
+      "clauses": [1],
+      "instructions": [
+        "On P2's turn, cast Scenario Giant, which costs {4}{G}, with three Forests."
+      ],
+      "expectedOutcome": "Scenario Giant is on the battlefield.",
+      "turn": {
+        "player": "P2"
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Radagast of Rhosgobel", "Forest", "Forest", "Forest"],
+          "hand": ["Scenario Giant"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Giant/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Giant"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "radagast-second-creature-costs-full-price",
+      "title": "Radagast: only the first creature spell counts",
+      "clauses": [1],
+      "instructions": [
+        "Cast Radagast, the first creature spell this turn, for four Forests.",
+        "Cast Scenario Giant with four more Forests and an Island. It costs its full {4}{G}."
+      ],
+      "expectedOutcome": "Both are on the battlefield and the Island is tapped too.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Island"
+          ],
+          "hand": ["Radagast of Rhosgobel", "Scenario Giant"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Radagast of Rhosgobel/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Giant/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Radagast of Rhosgobel", "Scenario Giant"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Island",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}

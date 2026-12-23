@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "card": "Samwise Gamgee",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Spores",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Create two 1/1 green Saproling creature tokens."
+    },
+    {
+      "name": "Scenario Feast",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Create two Food tokens."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "samwise-gamgee-returns-a-historic-card",
+      "title": "Samwise Gamgee: three Foods for a legend",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Scenario Bear, which brings a third Food.",
+        "Sacrifice the three Foods to return Fist of Suns, an artifact card, from your graveyard."
+      ],
+      "expectedOutcome": "Fist of Suns is in P1's hand and Scenario Titan is still in the graveyard.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Samwise Gamgee", "Forest", "Plains"],
+          "hand": ["Scenario Bear", "Scenario Feast"],
+          "graveyard": ["Fist of Suns", "Scenario Spores"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Feast/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Samwise Gamgee: /",
+          "targets": ["Fist of Suns"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Fist of Suns"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Spores"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "lacks": ["Food"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "samwise-gamgee-ignores-tokens",
+      "title": "Samwise Gamgee: tokens bring no Food",
+      "clauses": [1],
+      "instructions": [
+        "Cast Samwise Gamgee, then Scenario Spores, which creates two creature tokens."
+      ],
+      "expectedOutcome": "P1 has no Food.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Forest", "Plains", "Forest"],
+          "hand": ["Samwise Gamgee", "Scenario Spores"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Samwise Gamgee/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Spores/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Samwise Gamgee", "Saproling", "Saproling"],
+            "lacks": ["Food"]
+          }
+        }
+      ]
+    }
+  ]
+}

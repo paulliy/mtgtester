@@ -242,6 +242,10 @@ function parseSubjectUntraced(phrase: string, card: OracleCard): Selector | null
     parts.push({ kind: 'isColorless' });
     noun = noun.slice('colorless '.length);
   }
+  if (noun.startsWith('multicolored ')) {
+    parts.push(IS_MULTICOLORED);
+    noun = noun.slice('multicolored '.length);
+  }
   if (noun.startsWith('nonlegendary ')) {
     parts.push(not(ofSupertype('Legendary')));
     noun = noun.slice('nonlegendary '.length);
@@ -823,6 +827,9 @@ function parseMassSubjectUntraced(phrase: string, card: OracleCard): Selector | 
  * Distinct from `parseTriggerSubject`: "permanent" is not a real card type (CR 110), so a bare
  * "permanent card" means "any of the six permanent card types", not a single `ofType`.
  */
+/** CR 700.6: artifacts, legendaries and Sagas. */
+const HISTORIC: Selector = anyOf(ofType('Artifact'), ofSupertype('Legendary'), ofSubtype('Saga'));
+
 function parseCardFilterPhraseUntraced(phrase: string, card: OracleCard): Selector | null {
   // "a Dragon creature card or Ugin planeswalker card" / "a Dragon spell or an Omen spell" —
   // alternatives, any of which qualifies. Split before anything else so each side is read whole.
@@ -875,6 +882,13 @@ function parseCardFilterPhraseUntraced(phrase: string, card: OracleCard): Select
   // "legendary creature card" combines a supertype with the ordinary card filter. Keep this
   // here rather than teaching trigger subjects about card-zone-only wording.
   if (noun === 'legendary') return ofSupertype('Legendary');
+  // "Target historic card from your graveyard" (Samwise Gamgee), "a historic permanent card".
+  const historic = noun.match(/^historic(?: (.+))?$/);
+  if (historic !== null) {
+    if (historic[1] === undefined) return HISTORIC;
+    const rest = parseCardFilterPhrase(historic[1], card);
+    return rest === null ? null : allOf(HISTORIC, rest);
+  }
   const nonlegendary = noun.match(/^nonlegendary (.+)$/);
   if (nonlegendary !== null) {
     const rest = parseCardFilterPhrase(nonlegendary[1] as string, card);
@@ -1096,8 +1110,7 @@ function parseSpellFilterUntraced(phrase: string, card: OracleCard): Selector | 
   if (noun === 'legendary') return ofSupertype('Legendary');
   // "Whenever you cast a historic spell" (Jhoira's Familiar): artifacts, legendaries and Sagas
   // are historic (CR 700.6).
-  if (noun === 'historic')
-    return anyOf(ofType('Artifact'), ofSupertype('Legendary'), ofSubtype('Saga'));
+  if (noun === 'historic') return HISTORIC;
   // "Red spells you cast cost {1} less to cast" (Ruby Medallion): the spell's color (CR 105.2).
   if (COLOR_WORDS[noun] !== undefined) return ofColor(COLOR_WORDS[noun] as Color);
   // "Whenever you cast an Aura spell" (Kor Spiritdancer): the spell's subtype (CR 205.3h).

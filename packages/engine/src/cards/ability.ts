@@ -13,7 +13,7 @@ import type { ManaUnit, ParsedManaCost } from '../mana/cost';
 import type { Condition } from './condition';
 import type { Selector } from './selector';
 import type { Value } from './value';
-import type { ContinuousOp, StaticEffect } from './continuous-types';
+import type { ContinuousOp, ProtectionQuality, StaticEffect } from './continuous-types';
 import type { RuleStatic } from './rule-statics';
 import type { ObjectFacts } from './source-identity';
 import type { DamageKeyword } from '../state/types';
@@ -323,6 +323,15 @@ export interface ManaRestriction {
 }
 
 /**
+ * Haste for the spell this mana pays for, given as the cost is paid and so to that very spell
+ * (CR 106.6). `permanent`: no "until end of turn".
+ */
+export interface ManaHasteGrant {
+  when: ManaRestriction;
+  permanent?: true;
+}
+
+/**
  * "When you spend this mana to cast a Dragon creature spell, you gain 2 life" (Scaled Nurturer)
  * — a *reflexive* trigger that fires as the mana is consumed, not as it is produced.
  *
@@ -367,6 +376,13 @@ export interface ManaAbilitySpec {
   spendTrigger?: ManaSpendTrigger;
   /** Mana spent on a spell makes that spell uncounterable. */
   uncounterableSpell?: true;
+  /**
+   * "If that mana is spent on an instant or sorcery spell, that spell can't be countered" (Boseiju,
+   * Who Shelters All): the mana may be spent on anything, and only such a spell is protected.
+   */
+  uncounterableWhen?: ManaRestriction;
+  /** "If that mana is spent on a creature spell, it gains haste" (Hall of the Bandit Lord). */
+  hasteWhen?: ManaHasteGrant;
   /** "Until end of turn, you don't lose this mana as steps and phases end" (Klauth). */
   persistent?: boolean;
   /**
@@ -427,6 +443,13 @@ export interface ManaEntry {
   spendTrigger?: ManaSpendTrigger;
   /** If consumed to cast a spell, that spell becomes uncounterable. */
   uncounterableSpell?: true;
+  /**
+   * "If that mana is spent on an instant or sorcery spell, that spell can't be countered" (Boseiju,
+   * Who Shelters All): the mana may be spent on anything, and only such a spell is protected.
+   */
+  uncounterableWhen?: ManaRestriction;
+  /** "If that mana is spent on a creature spell, it gains haste" (Hall of the Bandit Lord). */
+  hasteWhen?: ManaHasteGrant;
   /** This mana was produced by a permanent with the Treasure subtype. */
   fromTreasure?: true;
   /** Survives `emptyManaPools` at the end of a step/phase (CR 500.4 exception — Klauth). */
@@ -993,8 +1016,28 @@ export type Effect =
    * Separate from `grantKeywordEachUntilEot` because protection carries an ARGUMENT: it is not a
    * `KeywordAbility` name, and layer 6 applies it through `addProtection`, not `addKeyword`.
    */
-  | { op: 'grantProtectionEachUntilEot'; selector: Selector; colors: Color[] }
-  | { op: 'grantChosenColorProtectionUntilEot'; target: EffectRef }
+  /** "Target creature gains protection from artifacts until end of turn" (Tower of the Magistrate). */
+  | { op: 'grantProtectionUntilEot'; target: EffectRef; qualities: ProtectionQuality[] }
+  /**
+   * `chosenColor`: "Choose a color. White creatures you control gain protection from the chosen
+   * color until end of turn" (Brave the Elements), a color chosen as this resolves.
+   */
+  | {
+      op: 'grantProtectionEachUntilEot';
+      selector: Selector;
+      colors: Color[];
+      chosenColor?: true;
+    }
+  /**
+   * `or` lists what else may be chosen: "from colorless or from the color of your choice" (Giver of
+   * Runes). `choose: 'cardType'` is "from the card type of your choice" (Pippin) instead.
+   */
+  | {
+      op: 'grantChosenColorProtectionUntilEot';
+      target: EffectRef;
+      or?: ProtectionQuality[];
+      choose?: 'cardType';
+    }
   | { op: 'returnSpellToOwnerHand'; target: EffectRef }
   /** "Change the target of target spell or ability with a single target" (CR 115.7a). */
   | { op: 'changeSingleTarget'; target: EffectRef }
@@ -1132,6 +1175,13 @@ export type Effect =
    * opponent" (Magus of the Mirror), CR 701.12c.
    */
   | { op: 'exchangeLifeTotals'; target: EffectRef }
+  /**
+   * "Exchange your life total with this creature's toughness" (Tree of Redemption), or a target
+   * opponent's (Tree of Perdition). The player gains or loses the difference (CR 119.5) and the
+   * creature's toughness is set to the player's former life total (CR 701.12, layer 7b) for as long
+   * as it stays on the battlefield. Both happen or neither does (CR 701.12a).
+   */
+  | { op: 'exchangeLifeWithToughness'; target?: EffectRef }
   | { op: 'exchangeChosenLifeTotals'; targetSlot: number }
   /**
    * "Double target player's life total" (Beacon of Immortality): the player gains or loses the
@@ -1575,7 +1625,14 @@ export type Effect =
        */
       recipient?: { targetPlayer: number } | { chooseOpponent: true };
     }
-  | { op: 'putCounters'; target: EffectRef; counter: string; count: Value | number }
+  | {
+      op: 'putCounters';
+      target: EffectRef;
+      counter: string;
+      count: Value | number;
+      /** "If it's a creature, put a +1/+1 counter on it" (Angelic Intervention). */
+      onlyIf?: Selector;
+    }
   | { op: 'putCountersEach'; selector: Selector; counter: string; count: Value | number }
   | {
       op: 'putCountersOnCreaturesTargetPlayerControls';
@@ -2772,8 +2829,10 @@ export type Effect =
    * "Target player shuffles their graveyard into their library" (Clear the Mind, Learn from the
    * Past); absent `player`, the controller ("shuffle your graveyard into your library"). The
    * cards go to the library, then it is shuffled (CR 701.20a), even when the graveyard is empty.
+   * `withSource`: "shuffle this artifact and your graveyard into their owner's library" (Elixir of
+   * Immortality): the source goes too if it is still on the battlefield, to its owner's library.
    */
-  | { op: 'shuffleGraveyardIntoLibrary'; player?: EffectRef }
+  | { op: 'shuffleGraveyardIntoLibrary'; player?: EffectRef; withSource?: true }
   | { op: 'chaosWarp'; target: EffectRef }
   | { op: 'manifestTop'; player: 'you' | 'eventPlayer' }
   | { op: 'manifestTopForTargetController'; target: EffectRef }

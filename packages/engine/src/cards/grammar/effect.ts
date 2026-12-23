@@ -94,6 +94,7 @@ import {
   CLUE,
   FOOD,
   GOLD,
+  JUNK,
   LANDER,
   MAP,
   MUTAGEN,
@@ -153,6 +154,8 @@ const TARGET_STAYS_OPS: ReadonlySet<string> = new Set([
   'putCounters',
   'pumpUntilEot',
   'grantKeywordUntilEot',
+  'grantProtectionUntilEot',
+  'grantChosenColorProtectionUntilEot',
   'changeCharacteristics',
 ]);
 
@@ -342,7 +345,7 @@ export function parseKeywordLine(text: string): ParsedKeywordLine | null {
       }
       // "protection from multicolored" (CR 105.4) and "protection from creatures" (a card
       // type, CR 702.16a) are qualities of their own, never joined with a color.
-      if (argument === 'multicolored' || argument === 'creatures') {
+      if (argument === 'multicolored' || argument === 'colorless' || argument === 'creatures') {
         out.protectionFrom = [...(out.protectionFrom ?? []), argument];
         continue;
       }
@@ -457,6 +460,7 @@ export const PREDEFINED_TOKENS: Record<string, TokenSpec> = {
   gold: GOLD,
   lander: LANDER,
   map: MAP,
+  junk: JUNK,
   powerstone: POWERSTONE,
 };
 
@@ -3330,6 +3334,13 @@ function parseEffectSentenceUntraced(
     return [{ op: 'shuffleGraveyardIntoLibrary', player: alloc('player') }];
   if (s === 'shuffle your graveyard into your library')
     return [{ op: 'shuffleGraveyardIntoLibrary' }];
+  // "Shuffle this artifact and your graveyard into their owner's library" (Elixir of Immortality).
+  if (
+    /^shuffle (?:~|this (?:artifact|creature|enchantment)) and your graveyard into their owner's library$/.test(
+      s,
+    )
+  )
+    return [{ op: 'shuffleGraveyardIntoLibrary', withSource: true }];
   if (s === 'target player takes an extra turn after this one')
     return [{ op: 'takeExtraTurn', player: alloc('player') }];
   // "Each player draws a card" (Faerie Mastermind) / "each opponent draws two cards".
@@ -4273,14 +4284,53 @@ function parseEffectSentenceUntraced(
   // "Target creature you control gains protection from the color of your choice until end of
   // turn" (Gods Willing, Shelter): the color is chosen on resolution, the same op Mother of Runes
   // uses.
+  // "… from colorless or from the color of your choice" (Giver of Runes), "… from the card type of
+  // your choice" (Pippin) and "… from artifacts" (Tower of the Magistrate) are the same grant.
   {
     const m = s.match(
-      /^(another )?target (.+?) gains protection from the color of your choice until end of turn$/,
+      /^(another )?target (.+?) gains protection from (?:(?:(colorless|artifacts) or from )?the (color|card type) of your choice|(artifacts|creatures|enchantments|colorless|multicolored)) until end of turn$/,
     );
-    const clause = m === null ? null : parseTargetClause(`${m[1] ?? ''}${m[2] as string}`);
-    if (clause !== null && (clause.kind === 'creature' || clause.kind === 'permanent')) {
+    const clause =
+      m === null || (m[3] !== undefined && m[4] !== 'color')
+        ? null
+        : parseTargetClause(`${m[1] ?? ''}${m[2] as string}`);
+    if (
+      m !== null &&
+      clause !== null &&
+      (clause.kind === 'creature' || clause.kind === 'permanent')
+    ) {
       const target = alloc(clause.kind, clause.filter, clause.controller);
-      return [{ op: 'grantChosenColorProtectionUntilEot', target }];
+      if (m[5] !== undefined)
+        return [{ op: 'grantProtectionUntilEot', target, qualities: [m[5] as ProtectionQuality] }];
+      return [
+        {
+          op: 'grantChosenColorProtectionUntilEot',
+          target,
+          ...(m[3] === undefined ? {} : { or: [m[3] as ProtectionQuality] }),
+          ...(m[4] === 'color' ? {} : { choose: 'cardType' as const }),
+        },
+      ];
+    }
+  }
+  // "White creatures you control gain protection from the color of your choice until end of turn":
+  // Brave the Elements and Glory, whose "Choose a color." sentence is merged into this one.
+  {
+    const m = s.match(/^(.+?) gain protection from the color of your choice until end of turn$/);
+    const selector = m === null ? null : parseMassSubject(m[1] as string, card);
+    if (selector !== null)
+      return [{ op: 'grantProtectionEachUntilEot', selector, colors: [], chosenColor: true }];
+  }
+  // "If it's a creature, put a +1/+1 counter on it" (Angelic Intervention): the target of the
+  // sentence before, judged as this one resolves.
+  {
+    const m =
+      opts.lastTarget === undefined || opts.triggerObject === true
+        ? null
+        : s.match(/^if it's an? (artifact|creature|enchantment|land), (put .+ on it)$/);
+    const put = m === null ? null : parseEffectSentence(m[2] as string, alloc, card, opts);
+    if (m !== null && put?.length === 1 && put[0]?.op === 'putCounters') {
+      const word = m[1] as string;
+      return [{ ...put[0], onlyIf: ofType(word[0]!.toUpperCase() + word.slice(1)) }];
     }
   }
   // "target creature gains flying until end of turn"
@@ -7147,6 +7197,21 @@ function parseBatch4Forms(
       return [
         { op: 'removeAllCounters', target: alloc(clause.kind, clause.filter, clause.controller) },
       ];
+  }
+  // "Exchange your life total with this creature's toughness" (Tree of Redemption, Perdition).
+  {
+    const m = s.match(
+      /^exchange (?:your|target (opponent|player)'s) life total with (?:this creature|~)'s toughness$/,
+    );
+    if (m !== null)
+      return s.startsWith('exchange your')
+        ? [{ op: 'exchangeLifeWithToughness' }]
+        : [
+            {
+              op: 'exchangeLifeWithToughness',
+              target: alloc('player', undefined, m[1] === 'opponent' ? 'opponent' : undefined),
+            },
+          ];
   }
   // "Exchange life totals with target opponent" (Magus of the Mirror).
   {
