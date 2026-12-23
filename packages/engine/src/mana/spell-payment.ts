@@ -4,7 +4,7 @@ import type { AbilityCost } from '../cards/ability';
 import type { GameGen } from '../decisions';
 import { chooseCard } from '../effects/choose';
 import { selectMatches } from '../cards/selector';
-import { computeCharacteristics, matchesSelector } from '../effects/continuous';
+import { candidateOf, computeCharacteristics, matchesSelector } from '../effects/continuous';
 import { evaluateValueIn } from '../effects/values';
 import {
   allowanceFor,
@@ -45,6 +45,7 @@ export interface SpellPaymentChoice {
     | 'tapOther'
     | 'sacrificeOther'
     | 'returnUnblockedAttacker'
+    | 'returnPermanentToHand'
     | 'discardCard'
     | 'exileCardFromHand'
     | 'exileOtherCardsFromGraveyard';
@@ -102,6 +103,8 @@ export function planSpellPayment(
   let lifeLost = lifePaid * lossMultiplier;
   if (player.energy < (request.energyAlternativeCost ?? 0)) return null;
   const groups: ChoiceGroup[] = [];
+  /** Untapped permanents that can be returned only if this payment's mana abilities tap them. */
+  const tappedByPayment = new Set<string>();
   for (const [costIndex, cost] of lockedCosts.entries()) {
     if (cost.kind === 'mana') continue;
     if (cost.kind === 'payLife') {
@@ -144,6 +147,31 @@ export function planSpellPayment(
                   computeCharacteristics(ctx, permanent).types.includes('Creature'),
               )
             : [];
+        break;
+      case 'returnPermanentToHand':
+        // An activated ability pays this through its own source (`payNonManaCosts`).
+        if (request.activation === true) return null;
+        kind = cost.kind;
+        candidates = ctx.state.battlefield.filter((permanent) => {
+          if (permanent.controllerId !== player.id) return false;
+          if (matchesSelector(ctx, permanent, cost.selector, source)) return true;
+          // Mana abilities are activated before costs are paid (CR 601.2g-h), so a creature tapped
+          // for this very payment is tapped by the time it's returned.
+          if (
+            permanent.tapped ||
+            !selectMatches(
+              {
+                ...candidateOf(ctx, permanent, computeCharacteristics(ctx, permanent)),
+                tapped: true,
+              },
+              cost.selector,
+              source,
+            )
+          )
+            return false;
+          tappedByPayment.add(permanent.cardId);
+          return true;
+        });
         break;
       case 'discardCard':
       case 'exileCardFromHand':
@@ -218,8 +246,13 @@ export function planSpellPayment(
           .filter((p) => consumed.has(p.cardId) || taps.has(p.cardId))
           .map((p) => p.cardId),
       );
-      const usableFrom = (payer: EnginePlayerState, currentSources: readonly ManaSource[]) =>
+      const usableFrom = (
+        payer: EnginePlayerState,
+        currentSources: readonly ManaSource[],
+        left: ReadonlySet<string>,
+      ) =>
         currentSources.flatMap((manaSource): ManaSource[] => {
+          if (left.has(manaSource.cardId)) return [];
           if (taps.has(manaSource.cardId) && manaSource.costs.some((cost) => cost.kind === 'tap'))
             return [];
           // A card discarded or exiled from hand for this cost cannot also make its mana.
@@ -259,41 +292,55 @@ export function planSpellPayment(
       const reservedObjectIds = new Set(
         ctx.state.battlefield.filter((p) => reserved.has(p.cardId)).map((p) => p.id),
       );
-      const manaPlan = statefulMana
-        ? planStatefulManaPayment(
-            ctx,
-            player,
-            request.mana,
-            allows,
-            (context, payer) =>
-              usableFrom(payer, [
-                // The replay planner proves board activations only; a card in hand that makes
-                // mana (Spirit Guide) is not offered to it (fail closed).
-                ...manaSourcesFor(context, payer.id, true, 'payment', false),
-                // Convoke creatures and delve's graveyard cards join the final payment only (they
-                // carry `convoke`), read from the replayed board: a card a mana ability put into
-                // the graveyard during the payment may be delved (CR 601.2g-h).
-                ...(request.spellDefinition !== undefined &&
-                spellHasConvoke(context, payer.id, request.spellDefinition)
-                  ? convokeSourcesFor(
-                      context,
-                      payer.id,
-                      request.spellDefinition,
-                      request.sourceCardId,
-                    )
-                  : []),
-              ]),
-            reservedObjectIds,
-            lifeNeeded,
-            request.energyAlternativeCost ?? 0,
-          )
-        : planPayment(
-            request.mana,
-            player.manaEntries,
-            usableFrom(player, sources),
-            allows,
-            lifeBudget(ctx, player, lifeNeeded),
-          );
+      const planWithout = (left: ReadonlySet<string>) =>
+        statefulMana
+          ? planStatefulManaPayment(
+              ctx,
+              player,
+              request.mana,
+              allows,
+              (context, payer) =>
+                usableFrom(
+                  payer,
+                  [
+                    // The replay planner proves board activations only; a card in hand that makes
+                    // mana (Spirit Guide) is not offered to it (fail closed).
+                    ...manaSourcesFor(context, payer.id, true, 'payment', false),
+                    // Convoke creatures and delve's graveyard cards join the final payment only (they
+                    // carry `convoke`), read from the replayed board: a card a mana ability put into
+                    // the graveyard during the payment may be delved (CR 601.2g-h).
+                    ...(request.spellDefinition !== undefined &&
+                    spellHasConvoke(context, payer.id, request.spellDefinition)
+                      ? convokeSourcesFor(
+                          context,
+                          payer.id,
+                          request.spellDefinition,
+                          request.sourceCardId,
+                        )
+                      : []),
+                  ],
+                  left,
+                ),
+              reservedObjectIds,
+              lifeNeeded,
+              request.energyAlternativeCost ?? 0,
+            )
+          : planPayment(
+              request.mana,
+              player.manaEntries,
+              usableFrom(player, sources, left),
+              allows,
+              lifeBudget(ctx, player, lifeNeeded),
+            );
+      const mustTap = groups.flatMap((entry, at) => {
+        const chosen = entry.candidates.find((card) => card.id === choices[at]?.objectId);
+        return entry.kind === 'returnPermanentToHand' &&
+          chosen !== undefined &&
+          tappedByPayment.has(chosen.cardId)
+          ? [chosen.cardId]
+          : [];
+      });
+      const manaPlan = planTapping(mustTap, planWithout);
       if (manaPlan === null) return null;
       return {
         lockedCosts,
@@ -327,6 +374,40 @@ export function planSpellPayment(
   return search(0);
 }
 
+/**
+ * A plan whose mana abilities tap every permanent of `mustTap`. A plan that pays without one of
+ * them is retried with its other sources left out, one at a time, for as long as it still pays.
+ */
+function planTapping(
+  mustTap: readonly string[],
+  planWithout: (left: ReadonlySet<string>) => PaymentPlan | null,
+): PaymentPlan | null {
+  const left = new Set<string>();
+  const needed = new Set(mustTap);
+  let plan = planWithout(left);
+  const tapsAll = (paid: PaymentPlan): boolean =>
+    mustTap.every((cardId) =>
+      paid.tapSources.some(
+        (entry) =>
+          entry.cardId === cardId &&
+          entry.convoke === undefined &&
+          entry.costs.some((cost) => cost.kind === 'tap'),
+      ),
+    );
+  while (plan !== null && !tapsAll(plan)) {
+    const next = plan.tapCardIds.find((cardId) => !needed.has(cardId));
+    if (next === undefined) return null;
+    const without: PaymentPlan | null = planWithout(new Set([...left, next]));
+    // A source the payment can't do without stays.
+    if (without === null) needed.add(next);
+    else {
+      left.add(next);
+      plan = without;
+    }
+  }
+  return plan;
+}
+
 /** Select cost assignments while every resource is still present, offering only completions. */
 export function* chooseSpellPayment(
   ctx: GameContext,
@@ -339,7 +420,10 @@ export function* chooseSpellPayment(
   for (const group of witness.choices) {
     const kind = group.kind;
     const pool =
-      kind === 'tapOther' || kind === 'sacrificeOther' || kind === 'returnUnblockedAttacker'
+      kind === 'tapOther' ||
+      kind === 'sacrificeOther' ||
+      kind === 'returnUnblockedAttacker' ||
+      kind === 'returnPermanentToHand'
         ? ctx.state.battlefield
         : kind === 'exileOtherCardsFromGraveyard'
           ? player.graveyard
@@ -367,7 +451,7 @@ export function* chooseSpellPayment(
         ? 'Tap'
         : kind === 'sacrificeOther'
           ? 'Sacrifice'
-          : kind === 'returnUnblockedAttacker'
+          : kind === 'returnUnblockedAttacker' || kind === 'returnPermanentToHand'
             ? 'Return to hand'
             : kind === 'discardCard'
               ? 'Discard'

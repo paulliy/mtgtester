@@ -775,6 +775,21 @@ export function formatSpectatorLine(event: GameEvent): SpectatorLogLine | null {
         ...base,
         text: `looks at ${str(p, 'target') ?? 'a player'}'s hand (${num(p, 'count') ?? 0} cards)`,
       };
+    case 'lookAtLibraryTop':
+      return {
+        ...base,
+        text: `looks at the top card of ${str(p, 'target') ?? 'a player'}'s library`,
+      };
+    case 'nextSpellHasPaymentAid':
+      return {
+        ...base,
+        text: `the next spell they cast this turn has ${str(p, 'aid') ?? 'an aid'}`,
+      };
+    case 'damageRedirected':
+      return {
+        ...base,
+        text: `${num(p, 'amount') ?? 0} damage from ${str(p, 'source') ?? 'a source'} to ${str(p, 'from') ?? 'a player'} is dealt to ${str(p, 'target') ?? 'a creature'} instead`,
+      };
     case 'revealHandNoEligible':
       return {
         ...base,

@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "card": "Wand of the Worldsoul",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Rat",
+      "typeLine": "Creature — Rat",
+      "manaCost": "{B}",
+      "oracleText": "",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Giant",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{4}{G}",
+      "power": "5",
+      "toughness": "5"
+    },
+    {
+      "name": "Scenario Trinket",
+      "typeLine": "Artifact",
+      "manaCost": "{2}",
+      "oracleText": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "wand-of-the-worldsoul-convokes",
+      "title": "Wand of the Worldsoul: the next spell has convoke",
+      "clauses": [3],
+      "instructions": [
+        "Activate Wand of the Worldsoul for convoke, then cast Scenario Trinket by tapping Scenario Bear and Scenario Rat."
+      ],
+      "expectedOutcome": "Scenario Trinket is on the battlefield, and both creatures are tapped.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Wand of the Worldsoul", "Scenario Bear", "Scenario Rat"],
+          "hand": ["Scenario Trinket"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Wand of the Worldsoul.*convoke/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Trinket/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Trinket"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Bear",
+            "equals": true
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Rat",
+            "equals": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "wand-of-the-worldsoul-enters-tapped",
+      "title": "Wand of the Worldsoul: enters tapped",
+      "clauses": [1, 2],
+      "instructions": ["Cast Wand of the Worldsoul."],
+      "expectedOutcome": "It is on the battlefield tapped.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Plains", "Plains", "Plains"],
+          "hand": ["Wand of the Worldsoul"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Wand of the Worldsoul/"
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Wand of the Worldsoul",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}

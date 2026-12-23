@@ -225,6 +225,8 @@ export interface CardDefinition {
    * consumed when it is used.
    */
   castFromGraveyard?: true;
+  /** Mayhem without a cost (CR 702.187c): playable from the graveyard the turn it's discarded. */
+  mayhemPlay?: true;
   /**
    * "… as long as you control a Zombie" (Gravecrawler) / "… if you gained life this turn"
    * (Oathsworn Vampire): the `castFromGraveyard` permission exists only while this holds, read as

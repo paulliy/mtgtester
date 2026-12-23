@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "card": "Oroku Saki, Shredder Rising",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Wall",
+      "typeLine": "Creature — Wall",
+      "manaCost": "{W}",
+      "oracleText": "Defender",
+      "power": "0",
+      "toughness": "5"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "oroku-saki-shredder-rising-sneaks-in",
+      "title": "Oroku Saki, Shredder Rising: sneak",
+      "clauses": [1, 2],
+      "instructions": [
+        "Attack P2 with Scenario Bear, then in the declare blockers step cast Oroku Saki for {1}{B}, returning the Bear."
+      ],
+      "expectedOutcome": "Oroku Saki enters tapped and attacking: P2 has 37 life, and P1 drew a card and has 39 life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Swamp", "Swamp", "Scenario Bear"],
+          "hand": ["Oroku Saki, Shredder Rising"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Oroku Saki, Shredder Rising.*sneak/"
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 39
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Bear", "Island"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Oroku Saki, Shredder Rising",
+            "equals": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "oroku-saki-shredder-rising-cast-normally",
+      "title": "Oroku Saki, Shredder Rising: for its mana cost",
+      "clauses": [2],
+      "instructions": ["Cast Oroku Saki for {2}{B}, then attack with Scenario Bear only."],
+      "expectedOutcome": "Oroku Saki is untapped, P2 has 38 life, and P1 still has 40 life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Scenario Bear"],
+          "hand": ["Oroku Saki, Shredder Rising"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Oroku Saki, Shredder Rising/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "tapped": {
+            "card": "Oroku Saki, Shredder Rising",
+            "equals": false
+          }
+        }
+      ]
+    }
+  ]
+}

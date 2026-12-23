@@ -292,6 +292,14 @@ function parseDynamicCountValueUntraced(
   if (text === 'the number of opponents who lost life this turn')
     return { kind: 'opponentsLostLifeThisTurn' };
   // EDHREC plan Phase 4 batch 5: value phrases the amount forms reach most often.
+  // "The number of differently named lands you control" (All-Fates Scroll).
+  const named = text.match(/^the number of differently named (.+) you control$/);
+  if (named !== null) {
+    const selector = parseMassSubject(named[1] as string, card);
+    return selector === null
+      ? null
+      : { kind: 'differentAmong', by: 'name', selector, scope: 'you' };
+  }
   if (text === 'the number of opponents you have') return { kind: 'countOpponents' };
   if (text === 'your life total') return { kind: 'lifeTotal', scope: 'you' };
   if (text === 'the number of card types among cards in your graveyard')

@@ -26392,50 +26392,6 @@ const BATCH_CHUNK_012: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '5e57a8cd-f4f0-40b2-84a0-e002751c0d40',
-    name: 'Portable Hole',
-    handledLines: [
-      'When this artifact enters, exile target nonland permanent an opponent controls with mana value 2 or less until this artifact leaves the battlefield.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [
-            {
-              kind: 'nonlandPermanent',
-              controller: 'opponent',
-              filter: {
-                kind: 'manaValueAtMost',
-                n: 2,
-              },
-            },
-          ],
-          effects: [
-            {
-              op: 'exileUntilSourceLeaves',
-              targetSlot: 0,
-            },
-          ],
-          description:
-            'When this artifact enters, exile target nonland permanent an opponent controls with mana value 2 or less until this artifact leaves the battlefield.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-012',
-    patchSha256: 'bb369fa02aada8418fe0e55f77af8c46df4834e54a5c9861bd388117c9a5ea88',
-    behaviorSha256: 'ca5c86a5e6525cbbbfddc890e5004b627ec43e00bb56c6cfc8d5b70067d8dd1f',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '217e76ca-ea94-417c-b5b0-82e2302eeee8',
     name: 'Return to the Light Realms',
     handledLines: ['Return all nonland permanent cards from your graveyard to the battlefield.'],
@@ -30249,76 +30205,6 @@ const BATCH_CHUNK_014: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-014',
     patchSha256: 'c29f1bb25024019d271871c6e0508b89cc6e454f0fa1da1f152c492d06bfa413',
     behaviorSha256: '31efd111353abd24799b4d37befe9a5db78f9fc93c682dafb2dc7806aca56f37',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '1b799c30-4a43-403d-b822-0555bd513913',
-    name: 'Earth Kingdom Jailer',
-    handledLines: [
-      'When this creature enters, exile up to one target artifact, creature, or enchantment an opponent controls with mana value 3 or greater until this creature leaves the battlefield.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [
-            {
-              kind: 'permanent',
-              controller: 'opponent',
-              count: {
-                min: 0,
-                max: 1,
-              },
-              filter: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'anyOf',
-                    of: [
-                      {
-                        kind: 'type',
-                        value: 'Artifact',
-                      },
-                      {
-                        kind: 'type',
-                        value: 'Creature',
-                      },
-                      {
-                        kind: 'type',
-                        value: 'Enchantment',
-                      },
-                    ],
-                  },
-                  {
-                    kind: 'manaValueAtLeast',
-                    n: 3,
-                  },
-                ],
-              },
-            },
-          ],
-          effects: [
-            {
-              op: 'exileEachChosenUntilSourceLeaves',
-              targetSlot: 0,
-            },
-          ],
-          description:
-            'When this creature enters, exile up to one target artifact, creature, or enchantment an opponent controls with mana value 3 or greater until this creature leaves the battlefield.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-014',
-    patchSha256: 'f310bbbae71e7b8b8290774f2cdf5a9ead95372ab08e21e09d97633504244175',
-    behaviorSha256: '3868388585b40ec8668f559ce9653ea759ca552b9e41b53a8c3a08a50b435624',
     acceptedBy: 'main-thread',
   },
   {

@@ -22,7 +22,9 @@ import type { DecisionOutcome, GameGen } from '../decisions';
 import { payLife, payManaCost, paySpellAdditionalCosts } from '../effects/resolve';
 import {
   castsItselfFromGraveyard,
+  discardedThisTurn,
   mayCastCommanderFromCommand,
+  mayCastWarped,
   withTemporaryFlashback,
 } from './permissions';
 
@@ -684,6 +686,8 @@ function* proposeCast(
     ) {
       throw new Error('casting alternative is not supported from this zone');
     }
+    if (selectedAlternative.mechanic === 'mayhem' && !discardedThisTurn(ctx, obj))
+      throw new Error('mayhem needs a card discarded this turn');
     if (
       selectedAlternative.condition !== undefined &&
       !evaluateCondition(
@@ -855,6 +859,7 @@ function* proposeCast(
     preparedCopyHolder(ctx, obj)?.controllerId !== player.id &&
     !plotCast &&
     !airbendCast &&
+    !mayCastWarped(ctx, obj, player.id) &&
     foretold === null
   ) {
     throw new Error('exile cast permission is not legal');
@@ -951,6 +956,7 @@ function* proposeCast(
   let escaped = false;
   let dashed = false;
   let evoked = false;
+  let warped = false;
   let energyAlternativeCostToPay = 0;
   if (payload.alternativeCast === 'energy') {
     const energyAlternativeCost = s.battlefield
@@ -1026,6 +1032,7 @@ function* proposeCast(
     escaped = alt.escaped === true;
     dashed = alt.dashed === true;
     evoked = alt.evoked === true;
+    warped = alt.mechanic === 'warp';
   } else if (payload.alternativeCast === 'overload') {
     const alt = selectedAlternative;
     if (alt?.kind !== 'overload') throw new Error('missing overload cost');
@@ -1275,7 +1282,7 @@ function* proposeCast(
     spellEntry.grantHasteOnResolution = manaPayment.spellHaste;
     spellEntry.hasteTimestamp = s.nextTimestamp++;
   }
-  const costFacts = yield* paySpellAdditionalCosts(
+  const { returnedAttacker, ...costFacts } = yield* paySpellAdditionalCosts(
     ctx,
     player,
     payment.lockedCosts,
@@ -1357,6 +1364,8 @@ function* proposeCast(
     ...(escaped ? { escaped: true } : {}),
     ...(dashed ? { dashed: true } : {}),
     ...(evoked ? { evoked: true } : {}),
+    ...(warped ? { warped: true } : {}),
+    ...(returnedAttacker === undefined ? {} : { sneakAttack: returnedAttacker }),
     ...(resolutionPermission === undefined &&
     payload.fromExile !== true &&
     payload.fromLibraryTop !== true &&

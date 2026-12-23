@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "card": "Pariah",
+  "supportCards": [
+    {
+      "name": "Scenario Bolt",
+      "typeLine": "Instant",
+      "manaCost": "{R}",
+      "oracleText": "Scenario Bolt deals 3 damage to any target."
+    },
+    {
+      "name": "Scenario Flare",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Scenario Flare deals 3 damage to any target."
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{4}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "pariah-takes-the-damage",
+      "title": "Pariah: a spell",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Pariah on P2's Scenario Ogre, then cast Scenario Flare, targeting yourself."
+      ],
+      "expectedOutcome": "The 3 damage is dealt to Scenario Ogre, and P1 still has 40 life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Plains", "Plains", "Plains", "Plains"],
+          "hand": ["Pariah", "Scenario Flare"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Pariah/",
+          "targets": ["Scenario Ogre"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Flare/",
+          "targets": ["P1"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "event": {
+            "type": "damageRedirected",
+            "payload": "Scenario Ogre",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "pariah-the-creature-dies",
+      "title": "Pariah: the creature dies",
+      "clauses": [2],
+      "instructions": ["P2's Scenario Bolt targets P1 while Pariah enchants Scenario Bear."],
+      "expectedOutcome": "Scenario Bear dies, Pariah goes to the graveyard with it, and P1 still has 40 life.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Scenario Bear",
+            {
+              "card": "Pariah",
+              "attachedTo": {
+                "player": "P1",
+                "card": "Scenario Bear"
+              }
+            }
+          ]
+        },
+        "P2": {
+          "battlefield": ["Mountain"],
+          "hand": ["Scenario Bolt"]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "/^Cast Scenario Bolt/",
+          "targets": ["P1"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear", "Pariah"]
+          }
+        }
+      ]
+    }
+  ]
+}

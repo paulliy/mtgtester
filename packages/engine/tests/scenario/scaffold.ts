@@ -3049,7 +3049,8 @@ export function scaffoldCard(card: OracleCard, resolve: CardResolver): ScaffoldR
   }
   definition.triggers.forEach((ability, index) => {
     const part = `triggers[${index}]`;
-    const trigger = ability.trigger as { when?: string; subject?: { kind: string } } | undefined;
+    const trigger = ability.trigger as
+      { when?: string; subject?: { kind: string }; entersFrom?: { zone?: string } } | undefined;
     if (trigger?.when === 'dies' && trigger.subject?.kind === 'self') {
       const dies = triggerLines.filter((line) => /\bdies\b/i.test(lines[line - 1]!));
       parts.push({
@@ -3101,7 +3102,12 @@ export function scaffoldCard(card: OracleCard, resolve: CardResolver): ScaffoldR
       });
       return;
     }
-    if (trigger?.when !== 'enters' || trigger.subject?.kind !== 'self') {
+    // The draft plays the card from hand, which is no entry from a graveyard (Oscorp Industries).
+    if (
+      trigger?.when !== 'enters' ||
+      trigger.subject?.kind !== 'self' ||
+      trigger.entersFrom?.zone === 'graveyard'
+    ) {
       units.push({
         part,
         clause: null,

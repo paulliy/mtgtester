@@ -1,6 +1,6 @@
 import { playerProtectedFromEverything } from '../state/phasing';
 import { offBattlefieldSubtypes, offBattlefieldTypes } from '../state/off-battlefield-types';
-import { playerHasHexproofStatic, spellDefinitionOf } from '../state/queries';
+import { getDefByOracleId, playerHasHexproofStatic, spellDefinitionOf } from '../state/queries';
 import type { ObjectId, PlayerId } from '@mtg/shared';
 import type { TargetKind, TargetSpec } from '../cards/ability';
 import { playerFilterAlwaysTrue } from '../cards/effect-reference-contracts';
@@ -142,6 +142,28 @@ export function offBattlefieldCandidate(
 
 const graveyardCandidate = offBattlefieldCandidate;
 
+/** The source of an ability whose source was never a permanent (a cycled card), as its card reads. */
+function departedSourceCandidate(ctx: GameContext, entry: EngineStackObject): SelectorCandidate {
+  const card = ctx.state.players
+    .flatMap((player) => [...player.graveyard, ...player.hand, ...player.commandZone])
+    .concat(ctx.state.exile)
+    .find((object) => object.cardId === entry.sourceCardId);
+  if (card !== undefined) return cardZoneCandidate(ctx, card, entry.controllerId);
+  const def = getDefByOracleId(ctx, entry.sourceOracleId, '');
+  return {
+    cardId: entry.sourceCardId,
+    controllerId: entry.controllerId,
+    types: def.types,
+    supertypes: def.supertypes,
+    subtypes: def.subtypes,
+    colors: def.colors,
+    power: def.power ?? 0,
+    keywords: def.keywords,
+    isToken: false,
+    enteredThisTurn: false,
+  };
+}
+
 /** Authoritative domain/characteristic predicate at preview, announcement, and resolution. */
 export function targetIsLegal(
   ctx: GameContext,
@@ -255,6 +277,18 @@ export function targetIsLegal(
         )
       )
         return false;
+      if (spec.stackSource !== undefined && entry.kind !== 'spell') {
+        const from = findPermanent(ctx, entry.sourceId);
+        const matches =
+          from !== undefined
+            ? matchesSelector(ctx, from, spec.stackSource, source)
+            : selectMatches(
+                entry.sourceFacts?.candidate ?? departedSourceCandidate(ctx, entry),
+                spec.stackSource,
+                source,
+              );
+        if (!matches) return false;
+      }
       if (spec.spellTargets !== undefined) {
         const targeted = [...entry.targets, ...Object.values(entry.countTargets ?? {}).flat()];
         const qualifies = (id: ObjectId): boolean => {

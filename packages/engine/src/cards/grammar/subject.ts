@@ -61,7 +61,7 @@ export type SlotAllocator = (
   controller?: TargetSpec['controller'],
   graveyardOwnerScope?: TargetSpec['graveyardOwnerScope'],
   /** What else a stack target must be ("target activated or triggered ability"). */
-  extra?: Pick<TargetSpec, 'stackKind' | 'orSpell' | 'spellTargets'>,
+  extra?: Pick<TargetSpec, 'stackKind' | 'orSpell' | 'spellTargets' | 'stackSource'>,
 ) => number;
 
 /**
@@ -736,6 +736,11 @@ function parseMassSubjectUntraced(phrase: string, card: OracleCard): Selector | 
   }
 
   // "destroy all creatures with mana value 3 or less" / "…4 or greater" (Austere Command).
+  const announced = noun.match(ANNOUNCED_MANA_VALUE_RE);
+  if (announced !== null) {
+    parts.push(announcedManaValue(announced[2]));
+    noun = announced[1] as string;
+  }
   const manaValueClause = noun.match(/^(.+) with mana value (\d+) or (less|greater)$/i);
   if (manaValueClause !== null) {
     const n = Number(manaValueClause[2]);
@@ -784,12 +789,18 @@ function parseMassSubjectUntraced(phrase: string, card: OracleCard): Selector | 
   // single modes and the conservative sentence splitter never sees this conjunction.
   // "artifacts, creatures, and enchantments" (Nevinyrral's Disk) is the same list with commas.
   const typeAlternation = noun.split(/,? and |, /);
+  // "each artifact, creature, and enchantment" (Pernicious Deed) names them in the singular.
   const typeNames: Record<string, string> = {
     creatures: 'Creature',
+    creature: 'Creature',
     artifacts: 'Artifact',
+    artifact: 'Artifact',
     enchantments: 'Enchantment',
+    enchantment: 'Enchantment',
     lands: 'Land',
+    land: 'Land',
     planeswalkers: 'Planeswalker',
+    planeswalker: 'Planeswalker',
   };
   // "creatures and Spacecraft" (Beyond the Quiet): an artifact subtype beside a card type.
   const spacecraft = noun.match(/^creatures and (spacecraft|vehicles)$/i);
@@ -833,7 +844,23 @@ function parseMassSubjectUntraced(phrase: string, card: OracleCard): Selector | 
 /** CR 700.6: artifacts, legendaries and Sagas. */
 const HISTORIC: Selector = anyOf(ofType('Artifact'), ofSupertype('Legendary'), ofSubtype('Saga'));
 
+/**
+ * "… with mana value X [or less]", where X is what the ability's own cost announced. The activated
+ * ability reader rewrites the printed words to `ANNOUNCED_X` once it has seen {X} in the cost, so a
+ * spell's, a trigger's or a "where X is …" X never reads as one.
+ */
+export const ANNOUNCED_X = 'the announced x';
+const ANNOUNCED_MANA_VALUE_RE = new RegExp(`^(.+) with mana value ${ANNOUNCED_X}( or less)?$`);
+const announcedManaValue = (orLess: string | undefined): Selector => ({
+  kind: orLess === undefined ? 'manaValueIsX' : 'manaValueAtMostX',
+});
+
 function parseCardFilterPhraseUntraced(phrase: string, card: OracleCard): Selector | null {
+  const announced = phrase.match(ANNOUNCED_MANA_VALUE_RE);
+  if (announced !== null) {
+    const base = parseCardFilterPhrase(announced[1] as string, card);
+    return base === null ? null : allOf(base, announcedManaValue(announced[2]));
+  }
   // "a Dragon creature card or Ugin planeswalker card" / "a Dragon spell or an Omen spell" —
   // alternatives, any of which qualifies. Split before anything else so each side is read whole.
   // "Bat, Lizard, Rat, or Squirrel card" (Mudflat Village): any of the creature types.
@@ -1295,6 +1322,12 @@ function parseTargetClauseUntraced(
     /^(.+?)( you control| you don't control| an opponent controls)( that was dealt damage this turn)$/,
     '$1$3$2',
   );
+  // "nontoken artifact you control with mana value 3 or less" (The Mycosynth Gardens): the
+  // controller is read off the end.
+  cleaned = cleaned.replace(
+    /^(.+) (you control|you don't control|an opponent controls) (with mana value .+)$/,
+    '$1 $3 $2',
+  );
   let controller: TargetSpec['controller'] | undefined = undefined;
   if (cleaned.endsWith("you don't control") || cleaned.endsWith('an opponent controls')) {
     controller = 'opponent';
@@ -1330,6 +1363,12 @@ function parseTargetClauseUntraced(
   // "target permanent with mana value 4 or greater" (Despark) / "target nonland permanent with
   // mana value 3 or less" (Abrupt Decay) — the targeted counterpart to `parseMassSubject`'s
   // identical clause for the untargeted "destroy all …" form.
+  const announced = cleaned.match(ANNOUNCED_MANA_VALUE_RE);
+  if (announced !== null) {
+    const bound = announcedManaValue(announced[2]);
+    filter = filter === undefined ? bound : allOf(filter, bound);
+    cleaned = announced[1] as string;
+  }
   const manaValueClause = cleaned.match(/^(.+) with mana value (\d+) or (less|greater)$/i);
   if (manaValueClause !== null) {
     const n = Number(manaValueClause[2]);
