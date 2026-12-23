@@ -1845,6 +1845,13 @@ export function* moveObject(
           };
     // One that may enter as a copy has its counters placed once that is decided, below.
     const mayEnterAsCopy = target.faceDown !== true && def.entersAsCopy !== undefined;
+    const entryCounters =
+      target.faceDown === true || mayEnterAsCopy || def.devour === undefined
+        ? target.withCounters
+        : withMoreCounters(
+            target.withCounters,
+            yield* devoursAsItEnters(ctx, incoming, controllerId),
+          );
     const counterTotals = mayEnterAsCopy
       ? undefined
       : yield* chooseEnteringCounterTotals(
@@ -1852,7 +1859,7 @@ export function* moveObject(
           incoming,
           controllerId,
           target.faceDown,
-          target.withCounters,
+          entryCounters,
         );
     const counterChoice: EnteringCounterChoice =
       counterTotals === undefined ? {} : { totals: counterTotals };
@@ -1862,7 +1869,7 @@ export function* moveObject(
       controllerId,
       entersTappedOverride,
       target.faceDown,
-      target.withCounters,
+      entryCounters,
       counterChoice,
     );
     perm.attachedTo = target.attachedTo ?? null;
@@ -1956,6 +1963,8 @@ export function* moveObject(
     }
     if (mayEnterAsCopy) {
       const { types, loseAbilities } = computeCharacteristics(ctx, perm);
+      const devoured =
+        loseAbilities === true ? {} : yield* devoursAsItEnters(ctx, perm, controllerId, entryDef);
       const countersApply = (
         onlyIf: NonNullable<CardDefinition['entersAsCopy']>['countersOnlyIf'],
       ): boolean =>
@@ -1965,18 +1974,23 @@ export function* moveObject(
         perm,
         counterChoice.own ?? {},
         copyConfigs.length === 0 ? null : { def: entryDef, losesAbilities: loseAbilities === true },
-        copyConfigs.flatMap(({ entersWithCounters, countersOnlyIf, addCounterByType: byType }) => [
-          entersWithCounters !== undefined && countersApply(countersOnlyIf)
-            ? entersWithCounters
-            : {},
-          byType === undefined
-            ? {}
-            : {
-                [types.includes('Planeswalker')
-                  ? byType.planeswalkerCounter
-                  : byType.creatureCounter]: byType.count,
-              },
-        ]),
+        [
+          devoured,
+          ...copyConfigs.flatMap(
+            ({ entersWithCounters, countersOnlyIf, addCounterByType: byType }) => [
+              entersWithCounters !== undefined && countersApply(countersOnlyIf)
+                ? entersWithCounters
+                : {},
+              byType === undefined
+                ? {}
+                : {
+                    [types.includes('Planeswalker')
+                      ? byType.planeswalkerCounter
+                      : byType.creatureCounter]: byType.count,
+                  },
+            ],
+          ),
+        ],
         (obj as EngineCardObject).announcedX ?? 0,
         (obj as EngineCardObject).treasureManaSpentToCast ?? 0,
       );
@@ -2284,6 +2298,60 @@ function* sacrificesToEnter(
   return true;
 }
 
+/**
+ * Devour N (CR 702.82a): as this enters, its controller may sacrifice any number of creatures, and
+ * it enters with N +1/+1 counters for each. Returns those counters. Copied characteristics are
+ * passed as `copied`, since they replace the object's own (CR 707.5).
+ */
+export function* devoursAsItEnters(
+  ctx: GameContext,
+  obj: EngineObject,
+  controllerId: PlayerId,
+  copied?: CardDefinition,
+): GameGen<Record<string, number>> {
+  const devour = (copied ?? ctx.defs.get(obj.oracleId))?.devour;
+  if (devour === undefined) return {};
+  if (copied === undefined && losesAbilitiesAsItEnters(ctx, obj, controllerId)) return {};
+  const able = ctx.state.battlefield.filter(
+    (perm) =>
+      perm.cardId !== obj.cardId &&
+      perm.controllerId === controllerId &&
+      canBeSacrificed(ctx, perm) &&
+      computeCharacteristics(ctx, perm).types.includes('Creature'),
+  );
+  const chosen: EnginePermanent[] = [];
+  while (chosen.length < able.length) {
+    const next: EnginePermanent | null = yield* chooseCard(ctx, {
+      player: controllerId,
+      prompt: `${obj.name} devours: sacrifice any number of creatures (${chosen.length} chosen)`,
+      cards: able.filter((perm) => !chosen.includes(perm)),
+      type: 'sacrifice',
+      verb: 'Sacrifice',
+      decline: {
+        type: 'doneSacrificing',
+        description: chosen.length === 0 ? 'Sacrifice no creatures' : 'Sacrifice no more creatures',
+        verb: 'Done',
+      },
+    });
+    if (next === null) break;
+    chosen.push(next);
+  }
+  if (chosen.length === 0) return {};
+  yield* moveObjects(ctx, chosen, { zone: 'graveyard', reason: 'sacrifice' });
+  return { '+1/+1': devour * chosen.length };
+}
+
+/** `counters` with `more` added, as the counters one effect has a permanent enter with. */
+function withMoreCounters(
+  counters: Readonly<Record<string, number>> | undefined,
+  more: Readonly<Record<string, number>>,
+): Record<string, number> {
+  const total = { ...counters };
+  for (const [counter, count] of Object.entries(more))
+    setCounterCount(total, counter, counterCount(total, counter) + count);
+  return total;
+}
+
 function losesAbilitiesAsItEnters(
   ctx: GameContext,
   obj: EngineObject,
@@ -2488,6 +2556,7 @@ function registerTokenDef(ctx: GameContext, spec: TokenSpec): OracleId {
         staticEffects: [...(copyDefinition?.staticEffects ?? []), ...(spec.staticEffects ?? [])],
         ruleStatics: [...(copyDefinition?.ruleStatics ?? []), ...(spec.ruleStatics ?? [])],
         ...(spec.toxic === undefined ? {} : { toxic: spec.toxic }),
+        ...(spec.devour === undefined ? {} : { devour: spec.devour }),
         modeled: true,
         unmodeledReasons: [],
       }),
@@ -3355,6 +3424,34 @@ function* choosePlannedCounterTotals(
   return totals;
 }
 
+/** `groups` with each token that has devour in a group of its own, entering with its counters. */
+function* devouringTokenGroups(
+  ctx: GameContext,
+  groups: readonly TokenGroup[],
+  controllerId: PlayerId,
+): GameGen<TokenGroup[]> {
+  const out: TokenGroup[] = [];
+  for (const group of groups) {
+    const { nextObjectNum } = ctx.state;
+    const { stub } = tokenObject(ctx, group.spec, controllerId);
+    ctx.state.nextObjectNum = nextObjectNum;
+    if (ctx.defs.get(stub.oracleId)?.devour === undefined) {
+      out.push(group);
+      continue;
+    }
+    for (let i = 0; i < group.count; i++)
+      out.push({
+        ...group,
+        count: 1,
+        withCounters: withMoreCounters(
+          group.withCounters,
+          yield* devoursAsItEnters(ctx, stub, controllerId),
+        ),
+      });
+  }
+  return out;
+}
+
 /**
  * One creation event in which each creator makes their own tokens, which may differ ("For each
  * creature destroyed this way, its controller creates …", "for each token you control, create a
@@ -3384,12 +3481,15 @@ export function* createTokenGroups(
     orders.set(id, yield* chooseTokenEventOrder(ctx, groupsOf(tokens), id));
   // Read every creator's multiplier before any token enters. All entries precede any ETB or
   // token-created observation, including additional tokens from the existing replacements.
-  const plans = living.map(({ id, tokens }) => ({
+  const planned = living.map(({ id, tokens }) => ({
     id,
     groups: withReadScope(ctx, () =>
       planTokenCreationIn(ctx, groupsOf(tokens), id, orders.get(id)),
     ),
   }));
+  const plans: typeof planned = [];
+  for (const { id, groups } of planned)
+    plans.push({ id, groups: yield* devouringTokenGroups(ctx, groups, id) });
   // Each token's controller orders its entering-counter replacements before any token enters.
   const totals: (Record<string, number> | undefined)[][] = [];
   for (const { id, groups } of plans)

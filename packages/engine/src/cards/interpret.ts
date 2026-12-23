@@ -43,6 +43,11 @@ import { transformDefinition } from '../testing/definition-transform';
 import { cachedDefinition } from './definition-cache';
 import { SELF_SUBJECT } from './ability';
 import type { Ability, Effect, KeywordAbility, TargetSpec } from './ability';
+import {
+  linkExiledAbilities,
+  parseAffinity,
+  parseHasAllActivatedAbilities,
+} from './grammar/ability-gifts';
 import { linkExileAndReturn } from './grammar/linked-abilities';
 import { parseEntersAsCopy } from './grammar/copy';
 import {
@@ -1435,25 +1440,27 @@ function parseManaProduction(effectText: string, card: OracleCard): ManaAbilityS
 function parseManaPerRemovedCounter(
   split: { costText: string; effectText: string },
   card: OracleCard,
-): ManaAbilitySpec | null {
-  const cost = split.costText.match(/^(.*?)remove (x|any number of) (\w+) counters from (.+)$/);
+): ManaAbilitySpec[] | null {
+  const cost = split.costText.match(/^(.*?)remove (x|any number of) (\S+) counters from (.+)$/);
   if (cost === null) return null;
   const counter = cost[3] as string;
   const spend = split.effectText.match(MANA_SPEND_ONLY_RE);
   const made = (spend === null ? split.effectText : (spend[1] as string)).trim();
-  let unit: ManaUnit;
+  let units: ManaUnit[];
   if (cost[2] === 'x') {
     const pair = made.match(
       /^add x mana in any combination of \{([wubrg])\} and\/or \{([wubrg])\}$/,
     );
     if (pair !== null)
-      unit = [pair[1], pair[2]].map((symbol) => (symbol as string).toUpperCase() as Color);
-    else if (made === 'add x mana in any combination of colors') unit = ALL_COLORS;
+      units = [[pair[1], pair[2]].map((symbol) => (symbol as string).toUpperCase() as Color)];
+    else if (made === 'add x mana in any combination of colors') units = [ALL_COLORS];
+    // "Add X mana of any one color" (Haruspex): one alternative ability for each color.
+    else if (made === 'add x mana of any one color') units = ALL_COLORS.map((symbol) => [symbol]);
     else return null;
   } else {
     const each = made.match(/^add \{([wubrgc])\} for each (\w+) counter removed this way$/);
     if (each === null || each[2] !== counter) return null;
-    unit = [(each[1] as string).toUpperCase() as Color | 'C'];
+    units = [[(each[1] as string).toUpperCase() as Color | 'C']];
   }
   // One counter stands for X here: `amountFromCountersRemoved` sets the count of each alternative.
   const costs = parseActivationCosts(
@@ -1463,19 +1470,19 @@ function parseManaPerRemovedCounter(
   if (costs === null || hasPermanentOnlyCost(costs)) return null;
   const restriction = spend === null ? undefined : parseManaSpendClause(spend[2] as string, card);
   if (restriction === null) return null;
-  return {
+  return units.map((unit) => ({
     units: [unit],
     costs,
-    amountFromCountersRemoved: true,
+    amountFromCountersRemoved: true as const,
     ...(restriction === undefined ? {} : { restriction }),
-  };
+  }));
 }
 
 function parseManaAbilityLines(lower: string, card: OracleCard): ManaAbilitySpec[] | null {
   const split = splitActivation(lower);
   if (split === null) return null;
   const perCounter = parseManaPerRemovedCounter(split, card);
-  if (perCounter !== null) return [perCounter];
+  if (perCounter !== null) return perCounter;
   const costs = parseActivationCosts(split.costText, card);
   if (costs === null) return null;
   // A mana ability activated from a graveyard has no zone here (CR 605.1a): leave it unread.
@@ -2045,6 +2052,8 @@ function parseQuotedGrant(
 }
 
 function parseStaticLineShapes(lower: string, card: OracleCard): StaticEffect[] | null {
+  const allActivated = parseHasAllActivatedAbilities(lower, card);
+  if (allActivated !== null) return allActivated;
   // "Creatures enchanted player controls get -1/-1" (Curse of Death's Hold): the line without its
   // "enchanted player controls", over that player's permanents only.
   {
@@ -3807,21 +3816,8 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
         ];
     }
   }
-  // Affinity for [permanent type] (CR 702.41a): costs {1} less for each such permanent you control.
-  const affinity = lower.match(/^affinity for (artifacts|planeswalkers)$/);
-  if (affinity !== null) {
-    return [
-      {
-        kind: 'costReduction',
-        amount: {
-          kind: 'countPermanents',
-          selector: allOf(ofType(affinity[1] === 'artifacts' ? 'Artifact' : 'Planeswalker'), YOURS),
-          scope: 'all',
-        },
-        selfOnly: true,
-      },
-    ];
-  }
+  const affinity = parseAffinity(lower, card);
+  if (affinity !== null) return affinity;
   if (LOOK_AT_TOP_ANY_TIME_RE.test(lower)) return [{ kind: 'lookTopLibrary' }];
   if (DAMAGE_DOUBLED_RE.test(lower)) {
     return [
@@ -5297,6 +5293,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
   let vanishing = 0;
   let faceDownVariant: CardDefinition['faceDownVariant'];
   let toxic = 0;
+  let devour: number | undefined;
   let doesntUntapDuringUntapStep = false;
   let asTurnedFaceUpCounters: Record<string, number> | undefined;
   let shuffleIntoLibraryInsteadOfGraveyard = false;
@@ -6483,6 +6480,14 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       const n = m === null ? null : parseAmount(m[1] as string);
       if (n !== null && n > 0) {
         toxic += n;
+        continue;
+      }
+    }
+    // Devour N (CR 702.82a): an as-enters replacement. Two instances would each apply.
+    {
+      const m = lower.match(/^devour (\d+)$/);
+      if (m !== null && devour === undefined) {
+        devour = Number(m[1]);
         continue;
       }
     }
@@ -7933,6 +7938,8 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     });
   if (!linkExileAndReturn(triggers))
     reasons.push('unrecognized rules text: "return the exiled card" (no single linked exile)');
+  if (!linkExiledAbilities(staticEffects, activatedAbilities))
+    reasons.push('unrecognized rules text: "cards exiled with it" (nothing it does exiles them)');
   // An authored override may implement lines the grammar cannot read (ADR 0010). It clears
   // only the specific reasons it names, so an errata'd card re-opens loudly rather than
   // silently keeping stale behavior â€” see `overrides/index.ts`.
@@ -8020,6 +8027,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       ...(miracle !== undefined ? { miracle } : {}),
       ...(vanishing > 0 ? { vanishing } : {}),
       ...(toxic > 0 ? { toxic } : {}),
+      ...(devour === undefined ? {} : { devour }),
       ...(doesntUntapDuringUntapStep ? { doesntUntapDuringUntapStep: true } : {}),
       ...(faceDownVariant !== undefined && morphCost !== undefined ? { faceDownVariant } : {}),
       ...(asTurnedFaceUpCounters !== undefined ? { asTurnedFaceUpCounters } : {}),

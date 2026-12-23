@@ -905,6 +905,14 @@ export function parseCreateTokenSentence(
     const triggers = [firebendingAbility(constant(n), `Firebending ${n}`)];
     return [{ ...only, spec: { ...only.spec, triggers } }];
   }
+  // "… Dragon creature token with flying and devour 2" (Dragon Broodmother).
+  const devouring = s.match(/^(create .+? tokens?(?: with .+?)?) (?:and|with) devour (\d+)$/);
+  if (devouring !== null) {
+    const created = parseCreateTokenSentence(devouring[1] as string, card, opts);
+    const only = created?.length === 1 ? created[0] : undefined;
+    if (only === undefined || only.op !== 'createToken') return null;
+    return [{ ...only, spec: { ...only.spec, devour: Number(devouring[2]) } }];
+  }
   const m = s.match(
     /^create (an|a|two|three|four|five|\d+|x|that many|a number of [^,]+ equal to [^,]+)?\s*(tapped )?(?:([a-z\s]+),\s+(?:a|an)\s+)?(.+?)(?: with (?:(?:toxic (\d+) and )?"(.+)"|([a-z]+(?:,\s*[a-z]+)*(?:\s+and\s+[a-z]+)*)))?$/i,
   );
@@ -5798,9 +5806,7 @@ function parseEffectSentenceUntraced(
     );
     const filter = kind === null ? null : parseSpellFilter(kind[1] as string, card);
     if (filter !== null) {
-      return [
-        { op: 'castOneFromHandFreeUpTo', ...(filter === ANY_SPELL ? {} : { filter }) },
-      ];
+      return [{ op: 'castOneFromHandFreeUpTo', ...(filter === ANY_SPELL ? {} : { filter }) }];
     }
   }
   // "Discard a card unless you waterbend {2}" (Waterbending Lesson).

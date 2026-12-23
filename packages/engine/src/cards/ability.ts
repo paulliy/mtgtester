@@ -3526,6 +3526,8 @@ export interface TokenSpec {
   activatedAbilities?: ActivatedAbility[];
   /** Total toxic value (CR 702.164b): "… Phyrexian Mite … with toxic 1". */
   toxic?: number;
+  /** Devour N (CR 702.82): "… Dragon creature token with flying and devour 2". */
+  devour?: number;
   /**
    * The token's own static abilities ("Creatures you control attack each combat if able."). A
    * selector in them is relative to the token's controller; they end when the token leaves.
