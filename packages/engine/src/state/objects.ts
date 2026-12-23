@@ -8,7 +8,13 @@ import { playerProtectedFromEverything } from './phasing';
 import { roomDefinition, selectedPermanentDefinition } from '../cards/spell-faces';
 import type { RoomDoor } from '../cards/spell-faces';
 import { assertTriggerEventFamily } from '../cards/trigger-contracts';
-import { attackedPlaneswalker, spellDefinitionOf, canBeSacrificed, isModified } from './queries';
+import {
+  attackedPlaneswalker,
+  keptCastChoices,
+  spellDefinitionOf,
+  canBeSacrificed,
+  isModified,
+} from './queries';
 /**
  * Object identity and zone movement (CR 400.7, brief §5.2). A card changing zones becomes
  * a NEW object with a new `ObjectId`; the stable `cardId` links its zone-visits together.
@@ -5172,8 +5178,7 @@ function castSpellSnapshot(
       : { optionalCostCounts: { ...spell.optionalCostCounts } }),
     ...(spell.wasKicked === undefined ? {} : { wasKicked: spell.wasKicked }),
     ...(spell.kicked === undefined ? {} : { kicked: spell.kicked }),
-    ...(spell.evoked === true ? { evoked: true as const } : {}),
-    ...(spell.warped === true ? { warped: true as const } : {}),
+    ...keptCastChoices(spell),
     targetNames: Object.fromEntries(ctx.state.battlefield.map((perm) => [perm.id, perm.name])),
     oracleText: spell.card?.oracleText ?? '',
     manaCost: spell.card?.manaCost ?? null,
