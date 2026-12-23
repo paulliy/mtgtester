@@ -11,7 +11,7 @@
 import type { OracleCard } from '@mtg/shared';
 import type { Effect, EffectRef } from '../ability';
 import { playerFilterAlwaysTrue } from '../effect-reference-contracts';
-import { not } from '../selector';
+import { allOf, anyOf, not, ofType, YOURS, type Selector } from '../selector';
 import type { Value } from '../value';
 import { parseCountPhrase } from './amount';
 import type { SlotAllocator } from './subject';
@@ -97,6 +97,25 @@ export function parseDamageSentence(
   if (amount === null) return null;
   const recipient = m[3] as string;
   const one = (target: EffectRef): Effect[] => [{ op: 'dealDamage', target, amount, ...source }];
+  // "each opponent and each creature and planeswalker they control" (Goblin Chainwhirler), "each
+  // opponent and 1 damage to each creature your opponents control" (Dagger Caster).
+  const both = recipient.match(
+    /^each opponent and (?:(\S+) damage to )?(each creature)( and planeswalker)? (?:they|your opponents) control$/,
+  );
+  if (both !== null) {
+    if (both[1] !== undefined && both[1] !== word) return null;
+    const theirs = (type: string): Selector => allOf(ofType(type), not(YOURS));
+    const creature = theirs('Creature');
+    return [
+      {
+        op: 'damageEach',
+        selector: both[3] === undefined ? creature : anyOf(creature, theirs('Planeswalker')),
+        amount,
+        ...source,
+        andEachOpponent: true,
+      },
+    ];
+  }
   switch (recipient) {
     case 'any target':
       return one(alloc('anyTarget'));

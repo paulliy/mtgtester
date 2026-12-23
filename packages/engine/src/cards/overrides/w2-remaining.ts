@@ -384,7 +384,6 @@ export function registerW2RemainingOverrides(): void {
     'Zopandrel, Hunger Dominus',
     [
       'At the beginning of each combat, double the power and toughness of each creature you control until end of turn.',
-      '{G/P}{G/P}, Sacrifice two other creatures: Put an indestructible counter on ~.',
     ],
     {
       triggers: [
@@ -394,18 +393,6 @@ export function registerW2RemainingOverrides(): void {
           targets: [],
           effects: [{ op: 'doublePowerAndToughnessEachUntilEot', selector: YOUR_CREATURES }],
           description: 'Each combat — double the power and toughness of your creatures',
-        },
-      ],
-      activatedAbilities: [
-        {
-          costs: [mana('{G/P}{G/P}'), sacOther(allOf(OTHER, CREATURE), 2)],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [{ op: 'putCounters', target: 'source', counter: 'indestructible', count: 1 }],
-            description: 'Put an indestructible counter on Zopandrel',
-          },
         },
       ],
     },

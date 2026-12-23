@@ -113,6 +113,7 @@ import {
 } from './follow-ups';
 import { parseCounterListSentence } from './counter-lists';
 import { parseEachPlayerSentence } from './each-player';
+import { parseSharedChoice } from './shared-choices';
 import { parseMassEffect } from './mass';
 import { knowsX, parsePlayerVerbSentence } from './player-verb';
 import { firebendingAbility, parseSetMechanicSentence } from './set-mechanics';
@@ -3896,7 +3897,7 @@ function parseEffectSentenceUntraced(
     // the clause parser already composes those (and any "you control" / "an opponent controls"
     // suffix) into a kind plus a filter.
     const m = s.match(
-      /^return (?:up to (\w+) )?(other )?target (.+?)s?(?: from the battlefield)? to (?:its owner's hand|their owners' hands)$/,
+      /^return (?:up to (\w+) )?(other |another )?target (.+?)s?(?: from the battlefield)? to (?:its owner's hand|their owners' hands)$/,
     );
     if (m) {
       // The optional "s" is a plural noun's, but "an opponent controls" ends in one too.
@@ -7002,12 +7003,32 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     optional,
     targets,
     effects,
-    ...(modalBlock !== null ? { modes: modalBlock.modes } : {}),
+    ...(modalBlock !== null ? { modes: withPrintedModes(modalBlock.modes, line) } : {}),
     ...(triggersOncePerTurn ? { triggersOncePerTurn: true as const } : {}),
     ...(doOnceEachTurn ? { doOnceEachTurn: true as const } : {}),
     ...(fromGraveyard ? { functionsInGraveyard: true as const } : {}),
     description: line,
   }));
+}
+
+/**
+ * A trigger's body is read in lower case; the modes a player picks from keep the printed
+ * capitals of `line` ("Create a 1/1 white Bird creature token with flying", Aether Channeler).
+ */
+function withPrintedModes(
+  modes: NonNullable<Ability['modes']>,
+  line: string,
+): NonNullable<Ability['modes']> {
+  const lower = line.toLowerCase();
+  return {
+    ...modes,
+    options: modes.options.map((option) => {
+      const read = option.description ?? '';
+      const at = lower.indexOf(`\u2022 ${read.toLowerCase()}`);
+      if (read === '' || at < 0) return option;
+      return { ...option, description: line.slice(at + 2, at + 2 + read.length) };
+    }),
+  };
 }
 
 /**
@@ -7358,10 +7379,12 @@ export function parseEffectSentence(
   const frontedDuration = lower.match(/^until end of turn, ([^"]+? (?:gets?|gains?) [^"]+?)\.?$/);
   if (
     frontedDuration !== null &&
-    !/\b(?:whenever|until|when|where)\b/.test(frontedDuration[1] as string)
+    !/\b(?:whenever|until|when)\b/.test(frontedDuration[1] as string)
   ) {
+    // "… gets +X/+X, where X is …" (Treeguard Duo) keeps its definition last.
+    const [action, defined] = (frontedDuration[1] as string).split(/(?=, where x is )/);
     return parseEffectSentence(
-      `${frontedDuration[1] as string} until end of turn`,
+      `${action as string} until end of turn${defined ?? ''}`,
       args[1],
       args[2],
       args[3],
@@ -7414,6 +7437,9 @@ export function parseEffectSentence(
     parseCounterListSentence(plainLower, args[1], args[2]) ??
     parseDoublePower(plainLower, args[1], args[2], args[3] ?? {}, (text, alloc, card) =>
       parseEffectSentence(text, alloc, card, args[3]),
+    ) ??
+    parseSharedChoice(plainLower, args[2], args[3] ?? {}, (text) =>
+      parseEffectSentence(text, args[1], args[2], args[3]),
     ) ??
     parseEachPlayerSentence(plainLower, args[2], args[3] ?? {}, (text) =>
       parseEffectSentence(text, args[1], args[2], args[3]),

@@ -154,18 +154,18 @@ function hidePreview(): void {
   display: flex;
   align-items: center;
   gap: 0.3rem;
-  width: 90px;
+  width: 11rem;
   flex: 0 0 auto;
   font-size: 0.65rem;
   text-align: left;
 }
 .group-card :deep(.card-image) {
   width: 60px;
+  flex-shrink: 0;
 }
 .group-card span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 .group-player,
 .group-value {

@@ -4435,6 +4435,36 @@ function enteredWithCounters(subjects: TriggerEventSubject[]): TriggerEventSubje
   });
 }
 
+/**
+ * A permanent that has left, as it last existed, for an event that still happens to it: a creature
+ * whose own connive ability resolves after it left still connives (CR 701.50b).
+ */
+export function departedPermanent(facts: ObjectFacts): EnginePermanent {
+  return {
+    id: facts.objectId as ObjectId,
+    cardId: facts.candidate.cardId as EnginePermanent['cardId'],
+    oracleId: facts.oracleId as EnginePermanent['oracleId'],
+    name: facts.name ?? '',
+    ownerId: facts.candidate.ownerId as PlayerId,
+    controllerId: facts.candidate.controllerId as PlayerId,
+    zone: 'battlefield',
+    isToken: facts.candidate.isToken === true,
+    isCommander: false,
+    transformed: false,
+    tapped: facts.tapped,
+    power: facts.power,
+    toughness: facts.toughness,
+    damageMarked: 0,
+    counters: facts.counters,
+    statuses: [],
+    summoningSick: false,
+    attachedTo: null,
+    attacking: null,
+    attackingPlaneswalker: null,
+    lastKnownFacts: facts,
+  } as unknown as EnginePermanent;
+}
+
 /** Remember who put a counter on a creature this turn (Lasting Tarfire). */
 function notePutCounters(ctx: GameContext, subjects: TriggerEventSubject[]): void {
   for (const { permanent, playerId } of subjects) {
@@ -4455,9 +4485,12 @@ function queueObjectEventTriggers(
 
   // A dying permanent is gone from the battlefield but is still an ability source for its own
   // "when this dies" trigger, so it has to be added back as a candidate source.
+  // Conniving is not a departure, so a creature that has left can't watch its own (CR 603.10).
   const missing = subjects
     .map((s) => s.permanent)
-    .filter((perm) => !ctx.state.battlefield.some((p) => p.cardId === perm.cardId));
+    .filter(
+      (perm) => when !== 'connives' && !ctx.state.battlefield.some((p) => p.cardId === perm.cardId),
+    );
   const sources = [...ctx.state.battlefield, ...missing];
   if (when === 'enters' || when === 'dies') {
     const suppressors = sources.flatMap((source) =>
@@ -5773,6 +5806,7 @@ function recordCreatureDeath(ctx: GameContext, perm: EnginePermanent): void {
   const candidate = (perm.lastKnownFacts ?? captureObjectFacts(ctx, perm)).candidate;
   ((ctx.state.turnHistory ??= {}).died ??= []).push({
     ...candidate,
+    ownerId: perm.ownerId,
     controllerId: perm.controllerId,
   });
 }

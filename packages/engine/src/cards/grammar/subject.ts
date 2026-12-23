@@ -114,6 +114,7 @@ export const PERMANENT_TYPE_NOUNS: Record<string, string> = {
   enchantment: 'Enchantment',
   land: 'Land',
   planeswalker: 'Planeswalker',
+  battle: 'Battle',
 };
 
 /** Sentinel for "whenever you cast **a spell**" — no filter at all, which is not the same as an
@@ -826,7 +827,9 @@ function parseMassSubjectUntraced(phrase: string, card: OracleCard): Selector | 
   }
 
   const subject = parseSubject(noun, card) ?? parseTriggerSubject(noun, card);
-  if (subject === null && !compoundTypeSelected) return null;
+  // "All multicolored permanents" (Ravnica at War): the qualifier is the whole group.
+  const anyPermanent = noun === 'permanents' && negations.length > 0;
+  if (subject === null && !compoundTypeSelected && !anyPermanent) return null;
   if (subject !== null) parts.push(subject);
   parts.push(...negations);
   return parts.length === 1 ? (parts[0] as Selector) : allOf(...parts);
@@ -1338,6 +1341,11 @@ function parseTargetClauseUntraced(
       relative[2] === undefined ? CHOSEN_SUBTYPE : { kind: 'sameNameAsSource' };
     return { ...rest, filter: rest.filter === undefined ? same : allOf(rest.filter, same) };
   }
+  // "creature an opponent controls that was dealt damage this turn" (Rooftop Assassin).
+  cleaned = cleaned.replace(
+    /^(.+?)( you control| you don't control| an opponent controls)( that was dealt damage this turn)$/,
+    '$1$3$2',
+  );
   // "nontoken artifact you control with mana value 3 or less" (The Mycosynth Gardens): the
   // controller is read off the end.
   cleaned = cleaned.replace(

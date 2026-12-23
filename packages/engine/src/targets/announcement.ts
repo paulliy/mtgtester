@@ -4,6 +4,7 @@ import { evaluateValueIn } from '../effects/values';
 import type { GameContext } from '../state/types';
 import type { TargetContext } from './context';
 import { countBounds, isCountSlot } from './count-bounds';
+import { dividedOver } from './division';
 import { targetCandidates, withinGroupLimits } from './legality';
 
 export type CountedTargetChoices = Readonly<Record<number, readonly ObjectId[]>>;
@@ -33,12 +34,10 @@ export function countTargetsCanComplete(
     const { spec, slot } = entry;
     const bounds = countBounds(spec, context.x ?? 0);
     const picked = [...(prefix[slot] ?? [])];
-    const division = ability.effects.find(
-      (effect) => effect.op === 'dealDamageDivided' && effect.targetSlot === slot,
-    );
+    const division = dividedOver(ability, slot);
     const maximum = Math.min(
       bounds.max,
-      division?.op === 'dealDamageDivided'
+      division !== undefined
         ? evaluateValueIn(ctx, division.total, {
             controllerId: context.controllerId,
             ...(context.sourceCardId === undefined ? {} : { sourceCardId: context.sourceCardId }),

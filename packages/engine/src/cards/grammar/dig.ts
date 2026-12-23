@@ -5,6 +5,7 @@
  */
 import type { OracleCard } from '@mtg/shared';
 import type { Effect, SearchDestination } from '../ability';
+import { allOf, manaValueAtMost } from '../selector';
 import type { Value } from '../value';
 import { parseDynamicCountValue } from './amount';
 import { parseSearchFilter } from './subject';
@@ -81,7 +82,11 @@ export function parseDig(
   const may = body.match(TAKE_MAY);
   if (may === null) return null;
   const amount = may[2] as string;
-  const filter = parseSearchFilter(`${may[3]} card`, card);
+  // "creature cards with mana value 3 or less" (Collected Company): a printed bound.
+  const bounded = (may[3] as string).match(/^(.+?) cards? with mana value (\d+) or less$/);
+  const kind = parseSearchFilter(`${bounded === null ? may[3] : bounded[1]} card`, card);
+  const filter =
+    kind === null || bounded === null ? kind : allOf(kind, manaValueAtMost(Number(bounded[2])));
   const rest = parseRest(may[9] as string);
   if (filter === null || rest === null) return null;
   const toHand = may[5] !== undefined || may[8] !== undefined;

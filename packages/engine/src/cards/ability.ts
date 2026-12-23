@@ -986,6 +986,10 @@ export type Effect =
       optional?: true;
       /** "Put an artifact card from your graveyard on top of your library" (Sequestered Stash). */
       to?: 'libraryTop';
+      /** "Return an instant or sorcery card at random …" (Charmbreaker Devils). */
+      random?: true;
+      /** "Return up to two creature cards …" (Unseal the Necropolis): chosen, then moved together. */
+      upTo?: number;
     }
   | {
       op: 'pumpUntilEot';
@@ -1395,7 +1399,8 @@ export type Effect =
    * is a transforming double-faced token (CR 111.10i): "{2}: Transform this token" turns it into a
    * 0/0 colorless Phyrexian artifact creature.
    */
-  | { op: 'incubate'; count: Value }
+  /** `player`: "its controller incubates X" (Excise the Imperfect) instead of you. */
+  | { op: 'incubate'; count: Value; player?: EffectRef }
   /**
    * Exile the top card of a library. `player: 'each'` exiles the top card of each player's library;
    * with `castFree`, "then you may cast any number of spells from among those cards without paying
@@ -1757,6 +1762,8 @@ export type Effect =
   | ({ op: 'exileEach'; selector: Selector } & MassLimits)
   | { op: 'exileEachOpponentGraveyard' }
   | { op: 'exileAllGraveyards' }
+  /** "Put target creature on the bottom of its owner's library" (Condemn). */
+  | { op: 'targetToLibraryBottom'; target: EffectRef }
   /** Put the currently resolving spell card on the bottom of its owner's library. */
   | { op: 'resolvingSpellToLibraryBottom' }
   /**
@@ -1777,7 +1784,8 @@ export type Effect =
    * fizzles never reaches this instruction and goes to its owner's graveyard as usual.
    */
   | { op: 'resolvingSpellShuffleIntoLibrary' }
-  | { op: 'exileTargetPlayerGraveyard'; target: EffectRef }
+  /** With `filter`, only those cards ("exile all creature cards from target player's graveyard"). */
+  | { op: 'exileTargetPlayerGraveyard'; target: EffectRef; filter?: Selector }
   | ({ op: 'returnToHandEach'; selector: Selector } & MassLimits)
   /**
    * "Return all <filter> cards from your graveyard to the battlefield". `scope: 'all'` reads every
@@ -2738,6 +2746,29 @@ export type Effect =
    * split rides on `EngineStackObject.divisionAmounts`.
    */
   | { op: 'dealDamageDivided'; targetSlot: number; total: Value }
+  /**
+   * "Distribute four +1/+1 counters among any number of target creatures you control" (Verdurous
+   * Gearhulk): divided at announcement like divided damage (CR 601.2d); an illegal target's share
+   * is lost.
+   */
+  | { op: 'putCountersDivided'; targetSlot: number; counter: string; total: Value }
+  /**
+   * "Any opponent may sacrifice a creature of their choice. If a player does, …" (Desecration
+   * Demon): each opponent in turn order may, even after another did; `then` runs once.
+   */
+  | { op: 'anyOpponentMaySacrifice'; filter: Selector; then: Effect[] }
+  /**
+   * "Each player may put an artifact, creature, enchantment, or land card from their hand onto the
+   * battlefield" (Show and Tell): chosen in turn order, then all put there together under their
+   * owners' control. `player` is one named player instead of a group; `any` is any number of cards.
+   */
+  | {
+      op: 'playersPutFromHand';
+      scope?: 'all' | 'opponents';
+      player?: EffectRef;
+      filter: Selector;
+      count: 'one' | 'any';
+    }
   /**
    * "Ferocious — if you control a creature with power 4 or greater, `<do this>` instead"
    * (Stubborn Denial) — the smallest general shape that composes two already-tested effect

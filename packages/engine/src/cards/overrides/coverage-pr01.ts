@@ -116,15 +116,13 @@ export function registerCoveragePr01Overrides(): void {
   );
 
   // Kogla, the Titan Ape: the enters fight is "up to one" (a 0..1 slot), the attack trigger
-  // reads the DEFENDING player, and the activation's indestructible needs its target to still
-  // be legal (CR 608.2b: the whole ability fizzles otherwise).
+  // reads the DEFENDING player. The activated ability is interpreted.
   defineCard(
     '8b21062e-97b0-4967-96df-30e8309f4fba',
     'Kogla, the Titan Ape',
     [
       "When ~ enters, it fights up to one target creature you don't control.",
       'Whenever ~ attacks, destroy target artifact or enchantment defending player controls.',
-      "{1}{G}: Return target Human you control to its owner's hand. ~ gains indestructible until end of turn.",
     ],
     {
       triggers: [
@@ -146,18 +144,6 @@ export function registerCoveragePr01Overrides(): void {
           effects: [{ op: 'destroy', target: 0 }],
           description: 'Destroy target artifact or enchantment defending player controls',
         },
-      ],
-      activatedAbilities: [
-        activated({
-          costs: [mana('{1}{G}')],
-          targets: [{ kind: 'permanent', controller: 'you', filter: ofSubtype('Human') }],
-          effects: [
-            { op: 'returnToHand', target: 0 },
-            { op: 'grantKeywordUntilEot', target: 'source', keyword: 'indestructible' },
-          ],
-          description:
-            "Return target Human you control to its owner's hand; Kogla gains indestructible until end of turn",
-        }),
       ],
     },
   );

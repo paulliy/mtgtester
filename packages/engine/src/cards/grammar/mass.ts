@@ -77,6 +77,14 @@ function parseScopedMass(
     limits.maxToughness = value;
   }
 
+  // "each creature your opponents control with toughness X or less" (Scourge of Fleets).
+  const smallToughness = noun.match(/^(.+) with toughness x or less$/);
+  if (smallToughness !== null) {
+    if (!knowsX(card, opts)) return null;
+    noun = smallToughness[1] as string;
+    limits.maxToughness = { kind: 'xValue' };
+  }
+
   const selector =
     noun === 'nonland permanents' || noun === 'nonland permanent'
       ? NONLAND

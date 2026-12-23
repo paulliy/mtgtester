@@ -134,25 +134,8 @@ export function registerQUEEN_MARCHESA_QUEENS_GAMBIT_REMAININGOverrides(): void 
   );
   // Arcbond: restored in coverage PR06 (see coverage-pr06.ts).
   // Backlash: restored in coverage PR06 (see coverage-pr06.ts).
-  // Brash Taunter: its dealt-damage trigger is interpreted (coverage batch 30). "Another target
-  // creature" is any creature but the Taunter, whoever controls it, so the fight target carries an
-  // OTHER filter (CR 701.14).
-  const fightTarget = targetSlots({ creature: { kind: 'creature', filter: OTHER } });
-  defineCard(
-    '3e41648f-c5a9-4b26-b97e-8176fe5e9c85',
-    'Brash Taunter',
-    ['{2}{R}, {T}: ~ fights another target creature.'],
-    {
-      activatedAbilities: [
-        activated({
-          costs: [mana('{2}{R}'), TAP],
-          targets: fightTarget.targets,
-          effects: [{ op: 'fight', first: 'source', second: fightTarget.slot.creature }],
-          description: 'This creature fights another target creature',
-        }),
-      ],
-    },
-  );
+  // Brash Taunter: both abilities are interpreted (its fight since coverage batch 19 of the static
+  // and activated lane).
   // Breena, the Demagogue: restored in coverage PR06 (see coverage-pr06.ts).
   // Combat Calligrapher: restored in coverage PR07 (see coverage-pr07.ts).
   // Comeuppance: restored in coverage PR06 (see coverage-pr06.ts).

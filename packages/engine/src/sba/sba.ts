@@ -21,8 +21,9 @@ import {
   slotIsActive,
 } from '../actions/ability-modes';
 import { computeTargetOptions, withinGroupLimits } from '../actions/legal';
+import { describeTargetForLog, dividedOver } from '../targets/division';
 import { completingGroup } from '../targets/legality';
-import type { Ability, Effect } from '../cards/ability';
+import type { Ability } from '../cards/ability';
 import type { GameGen } from '../decisions';
 import { optionAt } from '../decisions';
 import { battlefieldCharacteristics, matchesSelector } from '../effects/continuous';
@@ -713,26 +714,6 @@ function* placePendingTriggers(ctx: GameContext): GameGen<boolean> {
   return true;
 }
 
-/**
- * Put one trigger on the stack, choosing its targets on the way (CR 603.3d — a triggered
- * ability's targets are chosen as it is put on the stack, not when it resolves).
- *
- * CR 603.3d also says an ability whose targets cannot all be chosen is simply removed from
- * the stack. So a slot with zero legal options means the trigger never arrives at all —
- * distinct from fizzling, which happens later if the chosen targets stop being legal.
- */
-/** A permanent's or player's name, for a variable-target decision's prompt/description. */
-function describeTargetForLog(ctx: GameContext, id: ObjectId): string {
-  const perm = ctx.state.battlefield.find((p) => p.id === id);
-  if (perm !== undefined) return perm.name;
-  // A card target in a graveyard or exile (Victimize, Forum Filibuster) is named, not its id.
-  const card = [...ctx.state.players.flatMap((p) => p.graveyard), ...ctx.state.exile].find(
-    (candidate) => candidate.id === id,
-  );
-  if (card !== undefined) return card.name;
-  return ctx.state.players.find((p) => p.id === id)?.id ?? id;
-}
-
 function playerLife(ctx: GameContext, playerId: PlayerId): number | undefined {
   return ctx.state.players.find((p) => p.id === playerId)?.life;
 }
@@ -763,6 +744,14 @@ function reflectsDamageAtLethal(
   );
 }
 
+/**
+ * Put one trigger on the stack, choosing its targets on the way (CR 603.3d — a triggered
+ * ability's targets are chosen as it is put on the stack, not when it resolves).
+ *
+ * CR 603.3d also says an ability whose targets cannot all be chosen is simply removed from
+ * the stack. So a slot with zero legal options means the trigger never arrives at all —
+ * distinct from fizzling, which happens later if the chosen targets stop being legal.
+ */
 function* pushTriggerOnStack(ctx: GameContext, trigger: PendingTrigger): GameGen<void> {
   const s = ctx.state;
   // A modal trigger's controller chooses the mode as the ability is put on the stack, BEFORE
@@ -1011,20 +1000,23 @@ function* pushTriggerOnStack(ctx: GameContext, trigger: PendingTrigger): GameGen
       ...Object.values(countTargets).flat(),
     ]);
 
-    // A `dealDamageDivided` effect over this slot caps the count at the total available — CR
+    // A dividing effect over this slot caps the count at the total available — CR
     // 601.2d requires every target to receive at least 1, so choosing more targets than the
     // total supports is not a legal announcement. The total is knowable now: it never depends
     // on which targets get chosen, only on the board.
-    const dividedEffect = ability.effects.find(
-      (e): e is Extract<Effect, { op: 'dealDamageDivided' }> =>
-        e.op === 'dealDamageDivided' && e.targetSlot === i,
-    );
+    const divided = dividedOver(ability, i);
     const total =
-      dividedEffect === undefined
+      divided === undefined
         ? undefined
-        : evaluateValueIn(ctx, dividedEffect.total, {
+        : evaluateValueIn(ctx, divided.total, {
+            ...trigger.scope,
             controllerId: trigger.controllerId,
             sourceCardId: trigger.sourceCardId,
+            ...(trigger.sourceObjectId === undefined
+              ? {}
+              : { sourceObjectId: trigger.sourceObjectId }),
+            // "X is the number of +1/+1 counters on this creature" as it died (Quirion Beastcaller).
+            ...(trigger.sourceFacts === undefined ? {} : { sourceFacts: trigger.sourceFacts }),
           });
     const effectiveMax = total === undefined ? count.max : Math.min(count.max, total);
 
@@ -1063,7 +1055,9 @@ function* pushTriggerOnStack(ctx: GameContext, trigger: PendingTrigger): GameGen
             type: 'pickTarget',
             description:
               `Target ${describeTargetForLog(ctx, id)}` +
-              (total !== undefined && reflectsDamageAtLethal(ctx, id, trigger.controllerId, total)
+              (total !== undefined &&
+              divided?.type === 'assignDamage' &&
+              reflectsDamageAtLethal(ctx, id, trigger.controllerId, total)
                 ? ` ⚠ sends the damage back to you (you are at ${playerLife(ctx, trigger.controllerId)})`
                 : ''),
           })),
@@ -1094,7 +1088,7 @@ function* pushTriggerOnStack(ctx: GameContext, trigger: PendingTrigger): GameGen
 
     // The division itself (CR 601.2d): each target gets at least 1, and the split is decided
     // now, alongside the targets, then replayed unchanged at resolution.
-    if (dividedEffect !== undefined && total !== undefined && picked.length > 0) {
+    if (divided !== undefined && total !== undefined && picked.length > 0) {
       let remaining = total;
       for (const [idx, targetId] of picked.entries()) {
         const targetsLeft = picked.length - idx;
@@ -1108,9 +1102,9 @@ function* pushTriggerOnStack(ctx: GameContext, trigger: PendingTrigger): GameGen
           decisionType: 'general',
           player: trigger.controllerId,
           prompt:
-            `${trigger.sourceName}: how much of the remaining ${remaining} damage to ` +
+            `${trigger.sourceName}: ${divided.ask(remaining)} ` +
             `${describeTargetForLog(ctx, targetId)}?`,
-          options: choices.map((n) => ({ type: 'assignDamage', description: `${n}` })),
+          options: choices.map((n) => ({ type: divided.type, description: `${n}` })),
         };
         const amount = optionAt(choices, outcome, 'sba.pushTriggerOnStack.division');
         divisionAmounts[targetId] = amount;

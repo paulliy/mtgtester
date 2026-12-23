@@ -92,6 +92,8 @@ export interface ValueScope {
   excessDamageDealtThisWay?: number;
   /** What a `destroyEach` earlier in this same resolution destroyed, as last known. */
   destroyedThisWay?: Array<{ controllerId: PlayerId; token: boolean; creature: boolean }>;
+  /** What the latest exiling effect of this resolution exiled. */
+  exiledThisWay?: Array<{ controllerId: PlayerId; creature: boolean }>;
   stationPower?: number;
   /**
    * The power and toughness the permanent sacrificed to pay this spell's or ability's one
@@ -221,6 +223,8 @@ export type Value =
   | { kind: 'negate'; of: Value }
   /** `of` multiplied — Thrakkus's "double the power of each Dragon". */
   | { kind: 'times'; of: Value; n: number }
+  /** "Half the number of Zombies you control, rounded down" (Endless Ranks of the Dead). */
+  | { kind: 'half'; of: Value; round: 'up' | 'down' }
   /**
    * `of` while the condition holds, else 0: "enters with a +1/+1 counter on it if you control a
    * permanent with mana value 4 or greater" (Ascendant Packleader), read as it enters.
@@ -358,6 +362,22 @@ export type Value =
    * (Blood Money), as they last existed on the battlefield (CR 608.2h).
    */
   | { kind: 'destroyedThisWay'; controlledByYou?: true; nontoken?: true; creature?: true }
+  /**
+   * "The number of [creature] cards exiled this way" (Sunfall, Crypt Incursion): what the latest
+   * exiling effect of this resolution exiled.
+   */
+  | { kind: 'exiledThisWay'; creature?: true }
+  /**
+   * "The number of creatures that died under your control this turn" (Liliana's Standard Bearer),
+   * "each nontoken creature put into your graveyard from the battlefield this turn" (Caller of the
+   * Claw): the turn's records, as the creatures last existed.
+   */
+  | {
+      kind: 'turnHistoryCount';
+      event: 'died';
+      selector: Selector;
+      who: 'yourControl' | 'yourGraveyard';
+    }
   | { kind: 'energyAvailable' }
   /** Power of the creature tapped to pay a Station activation cost, captured at announcement. */
   | { kind: 'stationPower' }
@@ -436,6 +456,9 @@ export type Value =
 
 export const constant = (n: number): Value => ({ kind: 'const', n });
 
+export const halfOf = (n: number, round: 'up' | 'down'): number =>
+  round === 'up' ? Math.ceil(n / 2) : Math.floor(n / 2);
+
 /**
  * The card types a card can have, for graveyard-type counting (CR 205.2a). Kindred was named
  * Tribal on older cards; both count as the one type.
@@ -465,6 +488,7 @@ export function isDynamicValue(value: Value): boolean {
     case 'minus':
     case 'negate':
     case 'times':
+    case 'half':
       return isDynamicValue(value.of);
     case 'cardTypesInAllGraveyards':
     case 'cardTypesInYourGraveyard':
@@ -504,6 +528,8 @@ export function isDynamicValue(value: Value): boolean {
     case 'damageDealtThisWay':
     case 'excessDamageDealtThisWay':
     case 'destroyedThisWay':
+    case 'exiledThisWay':
+    case 'turnHistoryCount':
     case 'energyAvailable':
     case 'stationPower':
     case 'sacrificedPower':
@@ -561,6 +587,7 @@ export function layerEvaluable(value: Value): boolean {
     case 'minus':
     case 'negate':
     case 'times':
+    case 'half':
       return layerEvaluable(value.of);
     case 'lifeTotal':
       return value.scope !== 'eventPlayer';
@@ -614,6 +641,7 @@ export function manaAmountEvaluable(value: Value): boolean {
     case 'minus':
     case 'negate':
     case 'times':
+    case 'half':
       return manaAmountEvaluable(value.of);
     case 'lifeTotal':
       return value.scope !== 'eventPlayer';
@@ -647,6 +675,7 @@ export function needsScope(value: Value): boolean {
     case 'minus':
     case 'negate':
     case 'times':
+    case 'half':
       return needsScope(value.of);
     case 'cardTypesInYourGraveyard':
     case 'manaValuesInYourGraveyard':
@@ -685,6 +714,8 @@ export function needsScope(value: Value): boolean {
     case 'damageDealtThisWay':
     case 'excessDamageDealtThisWay':
     case 'destroyedThisWay':
+    case 'exiledThisWay':
+    case 'turnHistoryCount':
     case 'energyAvailable':
     case 'stationPower':
     case 'sacrificedPower':
@@ -839,6 +870,8 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
       return -evaluateValue(ctx, value.of, scope);
     case 'times':
       return evaluateValue(ctx, value.of, scope) * value.n;
+    case 'half':
+      return halfOf(evaluateValue(ctx, value.of, scope), value.round);
     case 'cardTypesInAllGraveyards':
       return cardTypesInAllGraveyards(ctx);
     case 'cardTypesInYourGraveyard':
@@ -970,6 +1003,8 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
     case 'damageDealtThisWay':
     case 'excessDamageDealtThisWay':
     case 'destroyedThisWay':
+    case 'exiledThisWay':
+    case 'turnHistoryCount':
     case 'energyAvailable':
     case 'stationPower':
     case 'sacrificedPower':

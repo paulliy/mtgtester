@@ -887,6 +887,7 @@ export function tokenCharacteristicFixed(value: Value): boolean {
     case 'plus':
     case 'negate':
     case 'times':
+    case 'half':
       return tokenCharacteristicFixed(value.of);
     case 'const':
     case 'cardTypesInAllGraveyards':
