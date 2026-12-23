@@ -121,14 +121,23 @@ export function generateCommanderDeck(
   // A drawn commander whose identity cannot fill the 99 is passed over for the next one in the
   // seeded order (a newly modeled commander can have a thin identity pool). A requested
   // commander has no fallback, and when no commander can fill a deck the first one's shortfall
-  // is the error.
-  const plans = order.map((commander) => planDeck(pool, basics, commander, landCount));
-  const plan = plans.find((candidate) => candidate.spellPool.length >= candidate.needed);
+  // is the error. Each plan filters the whole pool, so stop at the first that fits: planning
+  // every commander up front cost over a second per deck on the full pool.
+  let first: DeckPlan | undefined;
+  let plan: DeckPlan | undefined;
+  for (const candidate of order) {
+    const planned = planDeck(pool, basics, candidate, landCount);
+    first ??= planned;
+    if (planned.spellPool.length >= planned.needed) {
+      plan = planned;
+      break;
+    }
+  }
   if (plan === undefined) {
-    const first = plans[0] as DeckPlan;
+    const short = first as DeckPlan;
     throw new Error(
-      `pool for identity {${first.commander.identity || 'C'}} has ${first.spellPool.length} nonland cards, ` +
-        `need ${first.needed} — lower landCount or widen the pool`,
+      `pool for identity {${short.commander.identity || 'C'}} has ${short.spellPool.length} nonland cards, ` +
+        `need ${short.needed} — lower landCount or widen the pool`,
     );
   }
   const { commander, lands, spellPool, needed } = plan;

@@ -3,6 +3,8 @@
  * test-only transform still applies on every read, and a runtime override registration is never
  * answered with a definition interpreted before it.
  */
+import { readFileSync } from 'node:fs';
+import type { OracleCard } from '@mtg/shared';
 import { afterEach, describe, expect, it } from 'vitest';
 import { interpretCard, interpretCardWithDiagnostics } from '../src/cards/interpret';
 import { clearDefinitionCache, definitionCacheSize } from '../src/cards/definition-cache';
@@ -83,5 +85,36 @@ describe('definition cache', () => {
     const { definition, failures } = interpretCardWithDiagnostics(shrineCard);
     expect(definition).toEqual(interpretCard(shrineCard));
     expect(failures.length).toBeGreaterThan(0);
+  });
+});
+
+describe('descriptions name the card', () => {
+  const pinned = JSON.parse(
+    readFileSync(new URL('../../server/fixtures/coverage-oracle.json', import.meta.url), 'utf8'),
+  ) as OracleCard[] | { cards: OracleCard[] };
+  const cards = Array.isArray(pinned) ? pinned : pinned.cards;
+  const descriptions = (value: unknown): string[] =>
+    value === null || typeof value !== 'object'
+      ? []
+      : Object.entries(value).flatMap(([key, item]) =>
+          key === 'description' && typeof item === 'string' ? [item] : descriptions(item),
+        );
+  const named = (name: string) =>
+    descriptions(interpretCard(cards.find((candidate) => candidate.name === name)!));
+
+  it('never shows the "~" placeholder on a pinned card', () => {
+    const leaks = cards.filter((candidate) =>
+      descriptions(interpretCard(candidate)).some((text) => text.includes('~')),
+    );
+    expect(leaks.map((candidate) => candidate.name)).toEqual([]);
+  });
+
+  it('uses the name an authored "~" stands for, and each face its own', () => {
+    expect(named('Loran of the Third Path')).toContain(
+      'When Loran of the Third Path enters, destroy up to one target artifact or enchantment.',
+    );
+    const brigid = named("Brigid, Clachan's Heart // Brigid, Doun's Mind").join('\n');
+    expect(brigid).toContain("pay {G}. If you do, transform Brigid, Clachan's Heart.");
+    expect(brigid).toContain("pay {W}. If you do, transform Brigid, Doun's Mind.");
   });
 });

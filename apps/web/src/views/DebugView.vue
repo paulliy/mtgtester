@@ -4,6 +4,7 @@ import PageFoot from '../components/shell/PageFoot.vue';
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import type { DebugFlags, GameListItem } from '@mtg/shared';
 import { useRoute, useRouter } from 'vue-router';
+import { fetchJson, replyMessage } from '../lib/api';
 import { useGameStore } from '../stores/game';
 import {
   buildLabel,
@@ -103,9 +104,9 @@ async function message(response: Response, fallback: string): Promise<string> {
 
 async function loadGames(): Promise<void> {
   try {
-    const response = await fetch('/api/games?limit=30');
-    if (!response.ok) throw new Error(await message(response, 'Could not list games.'));
-    games.value = ((await response.json()) as { games: GameListItem[] }).games;
+    const reply = await fetchJson('/api/games?limit=30');
+    if (!reply.ok) throw new Error(replyMessage(reply, 'Could not list games.'));
+    games.value = (reply.body as { games: GameListItem[] }).games;
     gamesError.value = null;
   } catch (reason) {
     gamesError.value = reason instanceof Error ? reason.message : String(reason);
@@ -122,9 +123,9 @@ async function load(): Promise<void> {
   }
   loading.value = true;
   try {
-    const response = await fetch(`/api/games/${encodeURIComponent(id)}/debug`);
-    if (!response.ok) throw new Error(await message(response, 'Could not load debug data.'));
-    const body = (await response.json()) as DebugPayload;
+    const reply = await fetchJson(`/api/games/${encodeURIComponent(id)}/debug`);
+    if (!reply.ok) throw new Error(replyMessage(reply, 'Could not load debug data.'));
+    const body = reply.body as DebugPayload;
     if (id === activeGameId.value) {
       data.value = body;
       error.value = null;

@@ -14,6 +14,21 @@ test('setup loads and navigation reaches the empty statistics view', async ({ pa
   await expect(page.getByText('No finished games yet.')).toBeVisible();
 });
 
+test('an unknown address says so and leads back to a new game', async ({ page }) => {
+  await page.goto('/no-such-page');
+  await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible();
+  await expect(page.getByText('/no-such-page')).toBeVisible();
+  await expect(page).toHaveTitle('Page not found · Decktank');
+  await page.getByRole('link', { name: 'Start a new game' }).click();
+  await expect(page).toHaveURL(/\/$/);
+});
+
+test('a stopped server reads as unreachable, not as a parser error', async ({ page }) => {
+  await page.route('**/api/stats*', (route) => route.fulfill({ status: 500, body: '' }));
+  await page.goto('/stats');
+  await expect(page.getByText(/game server could not be reached/)).toBeVisible();
+});
+
 test('a deck-only statistics body still renders, with no mana-rate claims', async ({ page }) => {
   await page.route('**/api/stats', (route) =>
     route.fulfill({

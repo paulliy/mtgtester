@@ -20,8 +20,38 @@ async function fromWorker(op: LocalOp, body?: unknown): Promise<ApiReply> {
   return { ok: reply.status >= 200 && reply.status < 300, ...reply };
 }
 
-async function fromServer(path: string, body?: unknown): Promise<ApiReply> {
-  const response = await fetch(
+const UNREACHABLE =
+  'The game server could not be reached. Check that it is running, then try again.';
+
+/**
+ * Fetch JSON from the game server. A stopped server, or the proxy in front of it, answers with no
+ * JSON or not at all; that throws a sentence a player can act on, not the parser's own error.
+ */
+export async function fetchJson(path: string, init?: RequestInit): Promise<ApiReply> {
+  let response: Response;
+  try {
+    response = await fetch(path, init);
+  } catch {
+    throw new Error(UNREACHABLE);
+  }
+  try {
+    return { ok: response.ok, status: response.status, body: await response.json() };
+  } catch {
+    throw new Error(
+      response.status >= 400 && response.status < 500
+        ? `The game server refused the request (${response.status}).`
+        : UNREACHABLE,
+    );
+  }
+}
+
+/** The `message` a refused request carries, or `fallback`. */
+export function replyMessage(reply: ApiReply, fallback: string): string {
+  return (reply.body as { message?: string } | null)?.message ?? fallback;
+}
+
+function fromServer(path: string, body?: unknown): Promise<ApiReply> {
+  return fetchJson(
     path,
     body === undefined
       ? undefined
@@ -31,7 +61,6 @@ async function fromServer(path: string, body?: unknown): Promise<ApiReply> {
           body: JSON.stringify(body),
         },
   );
-  return { ok: response.ok, status: response.status, body: await response.json() };
 }
 
 /** The modeled decks the deck chooser offers: `{ decks }`. */
