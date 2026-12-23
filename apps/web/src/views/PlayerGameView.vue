@@ -370,6 +370,20 @@ function zonesShown(seat: string): boolean {
   ];
   return seatCards.some((card) => wanted.includes(card.id));
 }
+/** The most card strips open under any one opponent, so the board can make room for them. */
+const openOpponentStrips = computed(() =>
+  Math.max(
+    0,
+    ...opponents.value
+      .filter((opponent) => zonesShown(opponent.seat))
+      .map(
+        ({ seat, graveyard }) =>
+          [graveyard, exileFor(seat), revealedLibraryTopsFor(seat), knownHandFor(seat)].filter(
+            (cards) => cards.length > 0,
+          ).length,
+      ),
+  ),
+);
 const isYourTurn = computed(() => state.value?.activePlayer === state.value?.viewerSeat);
 const selectedAction = computed(
   () => request.value?.legalActions.find((action) => action.id === selectedActionId.value) ?? null,
@@ -2077,6 +2091,7 @@ function abandon(): void {
         ref="tableRef"
         class="table"
         :class="{ 'has-combat': laneShowing }"
+        :style="{ '--opponent-strips': openOpponentStrips }"
         @dragover="onBoardDragOver"
         @pointermove="onBoardPointerMove"
       >
@@ -4288,11 +4303,13 @@ button.primary {
   /* What your side needs at least: its header, a row of tiles, a row of lands, and the hand. */
   --human-min: 27.5rem;
   --strip: 0rem;
-  min-height: max(44rem, calc(13rem + var(--strip) + var(--human-min)));
-  grid-template-rows: minmax(0, 33fr) auto minmax(var(--human-min), 54fr);
+  /* An opponent's header, a row of tiles and its lands line, then each open strip of cards. */
+  --opponents-min: calc(13rem + 7.5rem * var(--opponent-strips, 0));
+  min-height: max(44rem, calc(var(--opponents-min) + var(--strip) + var(--human-min)));
+  grid-template-rows: minmax(var(--opponents-min), 33fr) auto minmax(var(--human-min), 54fr);
   gap: 0;
 }
-/* The combat strip and an open graveyard or exile make the board taller, and it scrolls. Squeezed
+/* The combat strip and an open graveyard or exile, yours or an opponent's, make the board taller, and it scrolls. Squeezed
    into the same height, they pushed your lands or the open pile out of reach. */
 .table.has-combat {
   --strip: 7.5rem;

@@ -5957,7 +5957,11 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
         'Scenario Ogre',
       ]);
       await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Ogre'));
-      await expect(permanent(page, 'P2', 'Scenario Bear')).toHaveCount(1);
+      const bear = permanent(page, 'P2', 'Scenario Bear');
+      await expect(bear).toHaveCount(1);
+      // P2's graveyard is open below it: the board makes room instead of cutting the tile off.
+      await bear.scrollIntoViewIfNeeded();
+      await expect(bear).toBeInViewport({ ratio: 0.95 });
       await expect(powerToughness(page, 'P1', 'Scenario Ogre', '5/5')).toHaveCount(1);
     },
     'evil-twin-declined-dies': async (page) => {
