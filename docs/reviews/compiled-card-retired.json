@@ -730,6 +730,13 @@
       "reason": "The grammar reads this line (batch 48)"
     },
     {
+      "name": "Claws Out",
+      "oracleId": "499d76c1-97ff-4006-922c-be1684a7754c",
+      "patchSha256": "f091f40b7b388c27598834a8aae950d69df29253fec29ceff3aa3be33b32fa94",
+      "batch": "chunk-013",
+      "reason": "The grammar reads \"Affinity for Cats\" itself now, with the same behavior."
+    },
+    {
       "name": "Coalition Relic",
       "oracleId": "008cb342-79f5-4df6-a6b7-0e9e22ed693f",
       "patchSha256": "315c03edf87ce9762509f30065f2a84de0746a2a48680c00da81f3dfdaec8485",

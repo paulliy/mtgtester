@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "card": "Tectonic Reformation",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "tectonic-reformation-cycles-a-land",
+      "title": "Tectonic Reformation: cycle a land",
+      "clauses": [1],
+      "instructions": ["Cycle the Forest in hand for {R}."],
+      "expectedOutcome": "Forest is in the graveyard and P1 draws Island. Scenario Bear, not a land, has no cycling.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Tectonic Reformation", "Mountain"],
+          "hand": ["Forest", "Scenario Bear"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Forest.*[Cc]ycling/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Forest"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island", "Scenario Bear"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Mountain",
+            "equals": true,
+            "player": "P1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tectonic-reformation-cycles-itself",
+      "title": "Tectonic Reformation: its own cycling",
+      "clauses": [2],
+      "instructions": ["Cycle Tectonic Reformation for {2}."],
+      "expectedOutcome": "It is in the graveyard and P1 draws Island.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Mountain", "Mountain"],
+          "hand": ["Tectonic Reformation"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Tectonic Reformation.*[Cc]ycling/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Tectonic Reformation"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -123,6 +123,13 @@ export type ContinuousOp =
   | { layer: 6; addActivatedAbility: ActivatedAbility }
   /** Grant a mana ability — Chromatic Lantern's "Lands you control have '{T}: Add …'". */
   | { layer: 6; addManaAbility: ManaAbilitySpec }
+  /**
+   * "Has all activated abilities of …" (CR 613.1f): those of other permanents as layer 6 has them
+   * when this applies (Marvin, Murderous Mimic), or of cards in every graveyard (Necrotic Ooze),
+   * exiled with the source (Dark Impostor) or on top of your library (Conspicuous Snoop).
+   * Mana abilities are activated abilities too (CR 605.1a).
+   */
+  | { layer: 6; addActivatedAbilitiesOf: ActivatedAbilitySource }
   /** "Loses all abilities" as an effect in its own right (Humility), distinct from the
    *  CR 305.7 consequence of a layer-4 subtype change. */
   | { layer: 6; loseAllAbilities: true }
@@ -134,6 +141,12 @@ export type ContinuousOp =
   | { layer: 7; sublayer: 'b'; setToughness: number }
   // Layer 7d — modify (but not set) P/T (Giant Growth pump). 7c is counters, applied inline.
   | { layer: 7; sublayer: 'd'; power: number | Value; toughness: number | Value };
+
+/** Whose activated abilities `addActivatedAbilitiesOf` gives. */
+export interface ActivatedAbilitySource {
+  from: 'battlefield' | 'allGraveyards' | 'exiledWithSource' | 'yourLibraryTop';
+  filter: Selector;
+}
 
 /** A continuous effect a card contributes while it is a permanent (static ability or CDA). */
 export interface StaticEffect {

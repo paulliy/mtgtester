@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "card": "Heirloom Epic",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{4}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Trinket",
+      "typeLine": "Artifact",
+      "manaCost": "{2}",
+      "oracleText": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "heirloom-epic-taps-creatures",
+      "title": "Heirloom Epic: creatures pay",
+      "clauses": [1],
+      "instructions": [
+        "With two Islands, Scenario Ogre and Scenario Bear, activate Heirloom Epic."
+      ],
+      "expectedOutcome": "P1 draws Island, and both creatures are tapped.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Heirloom Epic", "Island", "Island", "Scenario Ogre", "Scenario Bear"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Heirloom Epic/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Ogre",
+            "equals": true,
+            "player": "P1"
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Bear",
+            "equals": true,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

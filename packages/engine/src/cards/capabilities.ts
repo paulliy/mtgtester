@@ -75,6 +75,7 @@ const leaf = { leaf: true } as const;
 const shapes = {
   WardCost: {
     kind: leaf,
+    aid: leaf,
     cost: { node: 'ParsedManaCost' },
     amount: leaf,
     filter: { node: 'Selector' },
@@ -82,6 +83,7 @@ const shapes = {
   } satisfies Fields<Objects<WardCost>>,
   AbilityCost: {
     kind: leaf,
+    aid: leaf,
     selector: { node: 'Selector' },
     capturePowerForStation: leaf,
     count: { union: [leaf, { node: 'Value' }] },
@@ -141,6 +143,7 @@ const shapes = {
     oncePerTurn: leaf,
     zone: leaf,
     requiresAttackedThisTurn: leaf,
+    minX: leaf,
     boast: leaf,
     exhaust: leaf,
     costReduction: { node: 'Value' },
@@ -223,6 +226,7 @@ const shapes = {
     addTriggers: { array: { node: 'Ability' } },
     addStaticEffects: { array: { node: 'StaticEffect' } },
     staticEffects: { array: { node: 'StaticEffect' } },
+    ruleStatics: { array: { node: 'RuleStatic' } },
     addActivatedAbilities: { array: { node: 'ActivatedAbility' } },
     addManaAbilities: { array: { node: 'ManaAbilitySpec' } },
     cantBeBlocked: leaf,
@@ -607,6 +611,7 @@ const shapes = {
     ruleStatics: { array: { node: 'RuleStatic' } },
     legendary: leaf,
     toxic: leaf,
+    devour: leaf,
     grantHasteUntilEot: leaf,
     manaCost: { node: 'ParsedManaCost' },
     manaCostText: leaf,
@@ -768,6 +773,7 @@ const shapes = {
     entersTapped: leaf,
     entersTappedUnless: { node: 'Condition' },
     entersUnlessDiscard: { object: { filter: { node: 'Selector' }, sacrifice: leaf } },
+    devour: leaf,
     entersWithCounterOfChoice: { array: leaf },
     shuffleIntoLibraryInsteadOfGraveyard: leaf,
     handManaAbility: { object: { units: { array: { array: leaf } } } },
@@ -1083,6 +1089,7 @@ const shapes = {
     creatureTypes: leaf,
     to: { node: 'Selector' },
     blockers: { node: 'Selector' },
+    grant: { object: { kind: leaf, activatedAbility: { node: 'ActivatedAbility' } } },
   } satisfies Fields<Objects<RuleStatic>>,
   ContinuousOp: {
     layer: leaf,
@@ -1111,6 +1118,7 @@ const shapes = {
     addTrigger: { node: 'Ability' },
     addActivatedAbility: { node: 'ActivatedAbility' },
     addManaAbility: { node: 'ManaAbilitySpec' },
+    addActivatedAbilitiesOf: { object: { from: leaf, filter: { node: 'Selector' } } },
     loseAllAbilities: leaf,
     sublayer: leaf,
     setToughness: leaf,
@@ -2123,6 +2131,7 @@ const families = {
       legendRuleDoesntApply: true,
       createClueFoodAndTreasure: true,
       grantForetell: true,
+      cardsInZoneHave: true,
     } satisfies Record<Extract<RuleStatic['kind'], string | number>, true>,
   },
   ContinuousOp: {

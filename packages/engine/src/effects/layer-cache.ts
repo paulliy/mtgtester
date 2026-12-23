@@ -583,6 +583,8 @@ function foldGameState(ctx: GameContext, includeGameState: boolean): void {
     for (const player of s.players) {
       feed(player.graveyard.length);
       for (const card of player.graveyard) feedString(card.oracleId);
+      // Conspicuous Snoop has the abilities of the card on top of its controller's library.
+      feedString(player.library[0]?.oracleId ?? '');
     }
   }
 }

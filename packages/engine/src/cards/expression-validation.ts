@@ -954,7 +954,7 @@ const effectExpressions = {
   },
   castAnyFromHandFree: {},
   castForLifeFromZones: { selector: selector },
-  castOneFromHandFreeUpTo: {},
+  castOneFromHandFreeUpTo: { filter: optional(selector) },
   setMustBlockThisTurn: {},
   extraCombatPhase: {},
   becomeMonarch: {},

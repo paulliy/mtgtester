@@ -11,6 +11,7 @@
  * physical card (brief §5.7) and must survive re-zoning.
  */
 
+import type { RuleStatic } from '../cards/rule-statics';
 import type {
   Color,
   ContinuousEffect,
@@ -794,6 +795,8 @@ export interface EngineEmblem {
   abilities: Ability[];
   /** Static abilities that affect the battlefield from the command zone (CR 114.4). */
   staticEffects?: StaticEffect[];
+  /** "Instant and sorcery cards in your graveyard have retrace" (Wrenn and Six). */
+  ruleStatics?: RuleStatic[];
   /** When the emblem was created (CR 613.7), set with `staticEffects`. */
   timestamp?: number;
 }
