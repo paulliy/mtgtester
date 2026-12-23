@@ -20,9 +20,7 @@
     {
       "id": "sphere-of-safety-taxes-by-enchantments",
       "title": "Sphere of Safety: {X} for each attacker",
-      "clauses": [
-        1
-      ],
+      "clauses": [1],
       "instructions": [
         "P2 controls Sphere of Safety and Scenario Shrine, two enchantments.",
         "Attack P2 with Scenario Bear and pay {2} with two of three lands."
@@ -34,27 +32,17 @@
       },
       "seats": {
         "P1": {
-          "battlefield": [
-            "Scenario Bear",
-            "Forest",
-            "Forest",
-            "Plains"
-          ]
+          "battlefield": ["Scenario Bear", "Forest", "Forest", "Plains"]
         },
         "P2": {
-          "battlefield": [
-            "Sphere of Safety",
-            "Scenario Shrine"
-          ]
+          "battlefield": ["Sphere of Safety", "Scenario Shrine"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "Declare attackers",
-          "targets": [
-            "P2"
-          ]
+          "targets": ["P2"]
         }
       ],
       "expect": [
@@ -69,13 +57,8 @@
     {
       "id": "sphere-of-safety-spares-other-players",
       "title": "Sphere of Safety: only its controller is protected",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Cast Sphere of Safety with five Plains.",
-        "Attack P3 with Scenario Bear."
-      ],
+      "clauses": [1],
+      "instructions": ["Cast Sphere of Safety with five Plains.", "Attack P3 with Scenario Bear."],
       "expectedOutcome": "P3 loses 2 life, to 38, and nothing is paid.",
       "continue": {
         "throughCombat": true,
@@ -83,17 +66,8 @@
       },
       "seats": {
         "P1": {
-          "battlefield": [
-            "Scenario Bear",
-            "Plains",
-            "Plains",
-            "Plains",
-            "Plains",
-            "Plains"
-          ],
-          "hand": [
-            "Sphere of Safety"
-          ]
+          "battlefield": ["Scenario Bear", "Plains", "Plains", "Plains", "Plains", "Plains"],
+          "hand": ["Sphere of Safety"]
         }
       },
       "script": [
@@ -104,9 +78,7 @@
         {
           "player": "P1",
           "choose": "Declare attackers",
-          "targets": [
-            "P3"
-          ]
+          "targets": ["P3"]
         }
       ],
       "expect": [
@@ -120,9 +92,7 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Sphere of Safety"
-            ]
+            "has": ["Sphere of Safety"]
           }
         }
       ]

@@ -13,10 +13,7 @@
     {
       "id": "notion-thief-steals-a-draw-spell",
       "title": "Notion Thief: flashed in, it takes the cards",
-      "clauses": [
-        1,
-        2
-      ],
+      "clauses": [1, 2],
       "instructions": [
         "On P2's turn, P2 casts Scenario Study, which draws three cards.",
         "Cast Notion Thief with flash in response."
@@ -27,33 +24,14 @@
       },
       "seats": {
         "P1": {
-          "battlefield": [
-            "Island",
-            "Island",
-            "Swamp",
-            "Swamp"
-          ],
-          "hand": [
-            "Notion Thief"
-          ],
-          "libraryTop": [
-            "Plains",
-            "Mountain",
-            "Forest"
-          ]
+          "battlefield": ["Island", "Island", "Swamp", "Swamp"],
+          "hand": ["Notion Thief"],
+          "libraryTop": ["Plains", "Mountain", "Forest"]
         },
         "P2": {
-          "battlefield": [
-            "Island"
-          ],
-          "hand": [
-            "Scenario Study"
-          ],
-          "libraryTop": [
-            "Swamp",
-            "Swamp",
-            "Swamp"
-          ]
+          "battlefield": ["Island"],
+          "hand": ["Scenario Study"],
+          "libraryTop": ["Swamp", "Swamp", "Swamp"]
         }
       },
       "script": [
@@ -71,20 +49,14 @@
           "zone": {
             "player": "P1",
             "zone": "hand",
-            "has": [
-              "Plains",
-              "Mountain",
-              "Forest"
-            ]
+            "has": ["Plains", "Mountain", "Forest"]
           }
         },
         {
           "zone": {
             "player": "P2",
             "zone": "hand",
-            "lacks": [
-              "Swamp"
-            ]
+            "lacks": ["Swamp"]
           }
         }
       ]
@@ -92,30 +64,19 @@
     {
       "id": "notion-thief-leaves-the-draw-step",
       "title": "Notion Thief: the draw step draw is safe",
-      "clauses": [
-        2
-      ],
-      "instructions": [
-        "Pass the turn to P2 with Notion Thief on the battlefield."
-      ],
+      "clauses": [2],
+      "instructions": ["Pass the turn to P2 with Notion Thief on the battlefield."],
       "expectedOutcome": "P2 draws a Swamp for the turn.",
       "continue": {
         "throughPrecombatMains": 1
       },
       "seats": {
         "P1": {
-          "battlefield": [
-            "Notion Thief"
-          ],
-          "libraryTop": [
-            "Plains"
-          ]
+          "battlefield": ["Notion Thief"],
+          "libraryTop": ["Plains"]
         },
         "P2": {
-          "libraryTop": [
-            "Swamp",
-            "Mountain"
-          ]
+          "libraryTop": ["Swamp", "Mountain"]
         }
       },
       "script": [],
@@ -124,21 +85,15 @@
           "zone": {
             "player": "P2",
             "zone": "hand",
-            "has": [
-              "Swamp"
-            ],
-            "lacks": [
-              "Mountain"
-            ]
+            "has": ["Swamp"],
+            "lacks": ["Mountain"]
           }
         },
         {
           "zone": {
             "player": "P1",
             "zone": "hand",
-            "lacks": [
-              "Plains"
-            ]
+            "lacks": ["Plains"]
           }
         }
       ]

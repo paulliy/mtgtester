@@ -6340,7 +6340,7 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
         await passStackUntil(page, logLines(page, /Scenario Flood[^]*resolves/).nth(2 - left));
       }
       await castOnly(page, 'Scenario Peek');
-      await passStackUntil(page, gameOver(page));
+      await passStackUntil(page, page.getByText(/Winner P1/).first());
     },
     'laboratory-maniac-draws-normally': async (page) => {
       await castOnly(page, 'Scenario Peek');

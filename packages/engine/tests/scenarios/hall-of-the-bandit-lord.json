@@ -14,9 +14,7 @@
     {
       "id": "hall-of-the-bandit-lord-grants-haste",
       "title": "Hall of the Bandit Lord: attack right away",
-      "clauses": [
-        2
-      ],
+      "clauses": [2],
       "instructions": [
         "Cast Scenario Cub with a Forest and the Hall, which costs 3 life.",
         "Attack P2 with it."
@@ -28,13 +26,8 @@
       },
       "seats": {
         "P1": {
-          "battlefield": [
-            "Forest",
-            "Hall of the Bandit Lord"
-          ],
-          "hand": [
-            "Scenario Cub"
-          ]
+          "battlefield": ["Forest", "Hall of the Bandit Lord"],
+          "hand": ["Scenario Cub"]
         }
       },
       "script": [
@@ -45,9 +38,7 @@
         {
           "player": "P1",
           "choose": "Declare attackers",
-          "targets": [
-            "P2"
-          ]
+          "targets": ["P2"]
         }
       ],
       "expect": [
@@ -67,9 +58,7 @@
           "keywords": {
             "card": "Scenario Cub",
             "player": "P1",
-            "has": [
-              "haste"
-            ]
+            "has": ["haste"]
           }
         }
       ]
@@ -77,10 +66,7 @@
     {
       "id": "hall-of-the-bandit-lord-other-mana",
       "title": "Hall of the Bandit Lord: other mana gives no haste",
-      "clauses": [
-        1,
-        2
-      ],
+      "clauses": [1, 2],
       "instructions": [
         "Play Hall of the Bandit Lord, which enters tapped.",
         "Cast Scenario Cub with two Forests."
@@ -88,14 +74,8 @@
       "expectedOutcome": "Scenario Cub has no haste.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Forest",
-            "Forest"
-          ],
-          "hand": [
-            "Hall of the Bandit Lord",
-            "Scenario Cub"
-          ]
+          "battlefield": ["Forest", "Forest"],
+          "hand": ["Hall of the Bandit Lord", "Scenario Cub"]
         }
       },
       "script": [
@@ -119,9 +99,7 @@
           "keywords": {
             "card": "Scenario Cub",
             "player": "P1",
-            "lacks": [
-              "haste"
-            ]
+            "lacks": ["haste"]
           }
         },
         {

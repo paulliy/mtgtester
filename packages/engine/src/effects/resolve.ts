@@ -1357,7 +1357,9 @@ function* chooseDrawReplacement(
     const rule = entry.static;
     if (rule.kind !== 'drawReplacement') return [];
     if ((rule.who === 'you') !== (entry.controllerId === player.id)) return [];
-    if (count >= 2 ? rule.minimum === undefined || count < rule.minimum : rule.minimum !== undefined)
+    if (
+      count >= 2 ? rule.minimum === undefined || count < rule.minimum : rule.minimum !== undefined
+    )
       return [];
     if (rule.exceptFirstInDrawStep === true && firstInDrawStep) return [];
     if (rule.emptyLibraryWins === true && player.library.length > 0) return [];

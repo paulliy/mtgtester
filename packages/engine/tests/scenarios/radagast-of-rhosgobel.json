@@ -14,9 +14,7 @@
     {
       "id": "radagast-first-creature-on-an-opponents-turn",
       "title": "Radagast: a cheaper creature at instant speed",
-      "clauses": [
-        1
-      ],
+      "clauses": [1],
       "instructions": [
         "On P2's turn, cast Scenario Giant, which costs {4}{G}, with three Forests."
       ],
@@ -26,15 +24,8 @@
       },
       "seats": {
         "P1": {
-          "battlefield": [
-            "Radagast of Rhosgobel",
-            "Forest",
-            "Forest",
-            "Forest"
-          ],
-          "hand": [
-            "Scenario Giant"
-          ]
+          "battlefield": ["Radagast of Rhosgobel", "Forest", "Forest", "Forest"],
+          "hand": ["Scenario Giant"]
         }
       },
       "script": [
@@ -48,9 +39,7 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Scenario Giant"
-            ]
+            "has": ["Scenario Giant"]
           }
         }
       ]
@@ -58,9 +47,7 @@
     {
       "id": "radagast-second-creature-costs-full-price",
       "title": "Radagast: only the first creature spell counts",
-      "clauses": [
-        1
-      ],
+      "clauses": [1],
       "instructions": [
         "Cast Radagast, the first creature spell this turn, for four Forests.",
         "Cast Scenario Giant with four more Forests and an Island. It costs its full {4}{G}."
@@ -79,10 +66,7 @@
             "Forest",
             "Island"
           ],
-          "hand": [
-            "Radagast of Rhosgobel",
-            "Scenario Giant"
-          ]
+          "hand": ["Radagast of Rhosgobel", "Scenario Giant"]
         }
       },
       "script": [
@@ -100,10 +84,7 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Radagast of Rhosgobel",
-              "Scenario Giant"
-            ]
+            "has": ["Radagast of Rhosgobel", "Scenario Giant"]
           }
         },
         {

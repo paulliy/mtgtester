@@ -6,27 +6,19 @@
     {
       "id": "tree-of-perdition-trades-toughness-for-life",
       "title": "Tree of Perdition: 40 life for 13",
-      "clauses": [
-        2
-      ],
-      "instructions": [
-        "Activate Tree of Perdition, a 0/13, for P2, who has 40 life."
-      ],
+      "clauses": [2],
+      "instructions": ["Activate Tree of Perdition, a 0/13, for P2, who has 40 life."],
       "expectedOutcome": "P2 has 13 life and Tree of Perdition is 0/40.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Tree of Perdition"
-          ]
+          "battlefield": ["Tree of Perdition"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "/^Tree of Perdition: /",
-          "targets": [
-            "P2"
-          ]
+          "targets": ["P2"]
         }
       ],
       "expect": [
@@ -54,24 +46,13 @@
     {
       "id": "tree-of-perdition-cast",
       "title": "Tree of Perdition: a defender",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Cast Tree of Perdition."
-      ],
+      "clauses": [1],
+      "instructions": ["Cast Tree of Perdition."],
       "expectedOutcome": "It is a 0/13 with defender, and nobody has lost life.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Swamp",
-            "Swamp",
-            "Swamp",
-            "Swamp"
-          ],
-          "hand": [
-            "Tree of Perdition"
-          ]
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Swamp"],
+          "hand": ["Tree of Perdition"]
         }
       },
       "script": [
@@ -92,9 +73,7 @@
           "keywords": {
             "card": "Tree of Perdition",
             "player": "P1",
-            "has": [
-              "defender"
-            ]
+            "has": ["defender"]
           }
         },
         {

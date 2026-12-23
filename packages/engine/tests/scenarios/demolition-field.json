@@ -18,9 +18,7 @@
     {
       "id": "demolition-field-trades-lands",
       "title": "Demolition Field: both players fetch a basic",
-      "clauses": [
-        2
-      ],
+      "clauses": [2],
       "instructions": [
         "Activate Demolition Field for P2's Scenario Mill, a nonbasic land.",
         "P2 searches for a Swamp, then P1 searches for a Plains."
@@ -28,25 +26,17 @@
       "expectedOutcome": "Scenario Mill and Demolition Field are in graveyards. P2 has a Swamp and P1 has a Plains.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Demolition Field",
-            "Island",
-            "Island"
-          ]
+          "battlefield": ["Demolition Field", "Island", "Island"]
         },
         "P2": {
-          "battlefield": [
-            "Scenario Mill"
-          ]
+          "battlefield": ["Scenario Mill"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "/^Demolition Field: /",
-          "targets": [
-            "Scenario Mill"
-          ]
+          "targets": ["Scenario Mill"]
         },
         {
           "player": "P2",
@@ -66,30 +56,22 @@
           "zone": {
             "player": "P2",
             "zone": "graveyard",
-            "has": [
-              "Scenario Mill"
-            ]
+            "has": ["Scenario Mill"]
           }
         },
         {
           "zone": {
             "player": "P2",
             "zone": "battlefield",
-            "has": [
-              "Swamp"
-            ]
+            "has": ["Swamp"]
           }
         },
         {
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Plains"
-            ],
-            "lacks": [
-              "Demolition Field"
-            ]
+            "has": ["Plains"],
+            "lacks": ["Demolition Field"]
           }
         }
       ]
@@ -97,19 +79,12 @@
     {
       "id": "demolition-field-taps-for-mana",
       "title": "Demolition Field: colorless mana",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Play Demolition Field and cast Scenario Pact with its mana."
-      ],
+      "clauses": [1],
+      "instructions": ["Play Demolition Field and cast Scenario Pact with its mana."],
       "expectedOutcome": "P1 gains 5 life, to 45.",
       "seats": {
         "P1": {
-          "hand": [
-            "Demolition Field",
-            "Scenario Pact"
-          ]
+          "hand": ["Demolition Field", "Scenario Pact"]
         }
       },
       "script": [

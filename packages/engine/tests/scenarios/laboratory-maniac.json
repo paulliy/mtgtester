@@ -19,9 +19,7 @@
     {
       "id": "laboratory-maniac-wins-on-empty",
       "title": "Laboratory Maniac: drawing from an empty library wins",
-      "clauses": [
-        1
-      ],
+      "clauses": [1],
       "instructions": [
         "Cast Laboratory Maniac.",
         "Cast three Scenario Floods on yourself, which empty your library.",
@@ -31,15 +29,7 @@
       "end": "gameOver",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Island",
-            "Island",
-            "Island",
-            "Island",
-            "Island",
-            "Island",
-            "Island"
-          ],
+          "battlefield": ["Island", "Island", "Island", "Island", "Island", "Island", "Island"],
           "hand": [
             "Laboratory Maniac",
             "Scenario Flood",
@@ -57,23 +47,17 @@
         {
           "player": "P1",
           "choose": "/^Cast Scenario Flood/",
-          "targets": [
-            "P1"
-          ]
+          "targets": ["P1"]
         },
         {
           "player": "P1",
           "choose": "/^Cast Scenario Flood/",
-          "targets": [
-            "P1"
-          ]
+          "targets": ["P1"]
         },
         {
           "player": "P1",
           "choose": "/^Cast Scenario Flood/",
-          "targets": [
-            "P1"
-          ]
+          "targets": ["P1"]
         },
         {
           "player": "P1",
@@ -92,25 +76,14 @@
     {
       "id": "laboratory-maniac-draws-normally",
       "title": "Laboratory Maniac: with cards left, a draw is a draw",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Cast Scenario Peek with cards in the library."
-      ],
+      "clauses": [1],
+      "instructions": ["Cast Scenario Peek with cards in the library."],
       "expectedOutcome": "P1 draws a Swamp and the game goes on.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Laboratory Maniac",
-            "Island"
-          ],
-          "hand": [
-            "Scenario Peek"
-          ],
-          "libraryTop": [
-            "Swamp"
-          ]
+          "battlefield": ["Laboratory Maniac", "Island"],
+          "hand": ["Scenario Peek"],
+          "libraryTop": ["Swamp"]
         }
       },
       "script": [
@@ -124,9 +97,7 @@
           "zone": {
             "player": "P1",
             "zone": "hand",
-            "has": [
-              "Swamp"
-            ]
+            "has": ["Swamp"]
           }
         }
       ]

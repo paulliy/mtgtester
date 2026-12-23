@@ -15,10 +15,7 @@
     {
       "id": "thousand-year-elixir-no-waiting",
       "title": "Thousand-Year Elixir: use a fresh creature twice",
-      "clauses": [
-        1,
-        2
-      ],
+      "clauses": [1, 2],
       "instructions": [
         "Cast Thousand-Year Elixir and Scenario Healer, whose {T} ability gains 3 life.",
         "Activate Scenario Healer, untap it with the Elixir and activate it again."
@@ -26,17 +23,8 @@
       "expectedOutcome": "P1 gains 6 life, to 46.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Plains",
-            "Plains",
-            "Plains",
-            "Plains",
-            "Forest"
-          ],
-          "hand": [
-            "Thousand-Year Elixir",
-            "Scenario Healer"
-          ]
+          "battlefield": ["Plains", "Plains", "Plains", "Plains", "Forest"],
+          "hand": ["Thousand-Year Elixir", "Scenario Healer"]
         }
       },
       "script": [
@@ -55,9 +43,7 @@
         {
           "player": "P1",
           "choose": "/^Thousand-Year Elixir: /",
-          "targets": [
-            "Scenario Healer"
-          ]
+          "targets": ["Scenario Healer"]
         },
         {
           "player": "P1",
@@ -82,9 +68,7 @@
     {
       "id": "thousand-year-elixir-cant-attack-sooner",
       "title": "Thousand-Year Elixir: no haste for attacking",
-      "clauses": [
-        1
-      ],
+      "clauses": [1],
       "instructions": [
         "Cast Scenario Healer with the Elixir on the battlefield and move to combat."
       ],
@@ -95,13 +79,8 @@
       },
       "seats": {
         "P1": {
-          "battlefield": [
-            "Thousand-Year Elixir",
-            "Forest"
-          ],
-          "hand": [
-            "Scenario Healer"
-          ]
+          "battlefield": ["Thousand-Year Elixir", "Forest"],
+          "hand": ["Scenario Healer"]
         }
       },
       "script": [
@@ -121,9 +100,7 @@
           "keywords": {
             "card": "Scenario Healer",
             "player": "P1",
-            "lacks": [
-              "haste"
-            ]
+            "lacks": ["haste"]
           }
         },
         {

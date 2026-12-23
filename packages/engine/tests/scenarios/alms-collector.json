@@ -19,10 +19,7 @@
     {
       "id": "alms-collector-shares-a-draw-spell",
       "title": "Alms Collector: flashed in, each player draws one",
-      "clauses": [
-        1,
-        2
-      ],
+      "clauses": [1, 2],
       "instructions": [
         "On P2's turn, P2 casts Scenario Study, which draws three cards.",
         "Cast Alms Collector with flash in response."
@@ -33,31 +30,14 @@
       },
       "seats": {
         "P1": {
-          "battlefield": [
-            "Plains",
-            "Plains",
-            "Plains",
-            "Plains"
-          ],
-          "hand": [
-            "Alms Collector"
-          ],
-          "libraryTop": [
-            "Mountain",
-            "Forest"
-          ]
+          "battlefield": ["Plains", "Plains", "Plains", "Plains"],
+          "hand": ["Alms Collector"],
+          "libraryTop": ["Mountain", "Forest"]
         },
         "P2": {
-          "battlefield": [
-            "Island"
-          ],
-          "hand": [
-            "Scenario Study"
-          ],
-          "libraryTop": [
-            "Swamp",
-            "Forest"
-          ]
+          "battlefield": ["Island"],
+          "hand": ["Scenario Study"],
+          "libraryTop": ["Swamp", "Forest"]
         }
       },
       "script": [
@@ -75,24 +55,16 @@
           "zone": {
             "player": "P1",
             "zone": "hand",
-            "has": [
-              "Mountain"
-            ],
-            "lacks": [
-              "Forest"
-            ]
+            "has": ["Mountain"],
+            "lacks": ["Forest"]
           }
         },
         {
           "zone": {
             "player": "P2",
             "zone": "hand",
-            "has": [
-              "Swamp"
-            ],
-            "lacks": [
-              "Forest"
-            ]
+            "has": ["Swamp"],
+            "lacks": ["Forest"]
           }
         }
       ]
@@ -100,35 +72,21 @@
     {
       "id": "alms-collector-ignores-one-card",
       "title": "Alms Collector: a single card is not shared",
-      "clauses": [
-        2
-      ],
-      "instructions": [
-        "On P2's turn, P2 casts Scenario Peek, which draws one card."
-      ],
+      "clauses": [2],
+      "instructions": ["On P2's turn, P2 casts Scenario Peek, which draws one card."],
       "expectedOutcome": "P2 draws it and P1 draws nothing.",
       "turn": {
         "player": "P2"
       },
       "seats": {
         "P1": {
-          "battlefield": [
-            "Alms Collector"
-          ],
-          "libraryTop": [
-            "Mountain"
-          ]
+          "battlefield": ["Alms Collector"],
+          "libraryTop": ["Mountain"]
         },
         "P2": {
-          "battlefield": [
-            "Island"
-          ],
-          "hand": [
-            "Scenario Peek"
-          ],
-          "libraryTop": [
-            "Swamp"
-          ]
+          "battlefield": ["Island"],
+          "hand": ["Scenario Peek"],
+          "libraryTop": ["Swamp"]
         }
       },
       "script": [
@@ -142,18 +100,14 @@
           "zone": {
             "player": "P1",
             "zone": "hand",
-            "lacks": [
-              "Mountain"
-            ]
+            "lacks": ["Mountain"]
           }
         },
         {
           "zone": {
             "player": "P2",
             "zone": "hand",
-            "has": [
-              "Swamp"
-            ]
+            "has": ["Swamp"]
           }
         }
       ]
