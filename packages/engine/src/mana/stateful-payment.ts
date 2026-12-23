@@ -22,11 +22,13 @@ import { totalPips } from './cost';
 import { resolveProduction, lifeBudget } from '../state/queries';
 import {
   characteristicsFixedDuringPayment,
+  counterIsInert,
   countFixedWhileNothingLeaves,
   definitionsDeparturesCanMove,
   definitionsInPlay,
   departuresCannotAddCapacity,
   gateCannotOpenDuringPayment,
+  gateReadsPower,
   leavingPermanentsKeepProduction,
   paymentLeavesLifeAlone,
   selectorOnlyFallsAsPermanentsLeave,
@@ -552,12 +554,10 @@ export function searchPayment(
   const departing = definitionsDeparturesCanMove(ctx, player.id, (permanent) =>
     charsOf(permanent).types.includes('Creature'),
   );
+  // Mox Opal's "three or more artifacts" reads no power, so an anthem beside it moves no gate.
+  const powerGated = ownAbilities.some((ability) => gateReadsPower(ability.condition));
   const leavingBound =
-    characteristicsFixed &&
-    leavingPermanentsKeepProduction(
-      departing,
-      ownAbilities.some((ability) => ability.condition !== undefined),
-    );
+    characteristicsFixed && leavingPermanentsKeepProduction(departing, powerGated);
   const sacrificeBound =
     leavingBound &&
     ownAbilities.some((ability) => ability.costs?.some((cost) => cost.kind === 'sacrificeOther'));
@@ -568,12 +568,7 @@ export function searchPayment(
   // bound, and seven Treasures searched every order and color trying to pay nine pips before the
   // state budget halted the game (fuzz-173); an unpayable spell on the menu cost about a tenth of
   // a second each.
-  const selfSacrificeBounded =
-    leavingBound &&
-    departuresCannotAddCapacity(
-      departing,
-      ownAbilities.some((ability) => ability.condition !== undefined),
-    );
+  const selfSacrificeBounded = leavingBound && departuresCannotAddCapacity(departing, powerGated);
   // A count of permanents ("X is the number of other creatures you control", Brigid, Doun's Mind)
   // stays what it is now when no mana ability sacrifices anything and the count does not read
   // tapped status: under the premise nothing else an activation does can enter, leave or change a
@@ -582,12 +577,17 @@ export function searchPayment(
   const nothingLeaves = !ownAbilities.some((ability) =>
     ability.costs?.some((cost) => cost.kind === 'sacrificeSelf' || cost.kind === 'sacrificeOther'),
   );
+  /** A rider that only puts counters nothing in this payment reads on its own source. */
+  const inertRider = (effect: NonNullable<ManaSource['onActivate']>[number]): boolean =>
+    effect.op === 'putCounters' &&
+    premise &&
+    counterIsInert(effect.counter, definitionsInPlay(ctx), ownAbilities);
   // A source's own power ("add an amount of {G} equal to its power", Marwyn) is as fixed under the
   // same premise, unless a cost takes counters off a permanent or a rider puts some on.
   const countersStay = !ownAbilities.some(
     (ability) =>
       ability.costs?.some((cost) => cost.kind.startsWith('removeCounter')) ||
-      ability.onActivate?.some((effect) => effect.op === 'putCounters'),
+      ability.onActivate?.some((effect) => effect.op === 'putCounters' && !inertRider(effect)),
   );
   const fixedAmount = (amount: NonNullable<ManaAbilitySpec['amount']>): boolean =>
     premise &&
@@ -708,7 +708,8 @@ export function searchPayment(
         (ability.costs === undefined ||
           (ability.costs.some(needsActivation) && ability.costs.every(keeps))) &&
         (ability.onActivate ?? []).every(
-          (effect) => effect.op === 'gainLife' || effect.op === 'damageController',
+          (effect) =>
+            effect.op === 'gainLife' || effect.op === 'damageController' || inertRider(effect),
         ),
     );
   const keepsActivation = (cost: AbilityCost): boolean =>
@@ -1331,10 +1332,12 @@ export function searchPayment(
     // life total it must keep or spend: with no life reserved and no Phyrexian pip, the ordinary
     // payment ignores it too (`needsStatefulManaPayment`), and `payManaCost` still applies it.
     const lifeBlind = lifeReserved === 0 && (cost.phyrexian?.length ?? 0) === 0;
+    // An inert counter matters to no payment.
     const bare = (source: ManaSource): ManaSource =>
-      lifeBlind &&
       (source.onActivate ?? []).every(
-        (effect) => effect.op === 'gainLife' || effect.op === 'damageController',
+        (effect) =>
+          inertRider(effect) ||
+          (lifeBlind && (effect.op === 'gainLife' || effect.op === 'damageController')),
       )
         ? { ...source, onActivate: [] }
         : source;

@@ -249,6 +249,46 @@ type StaticHolder = {
   backFace?: { staticEffects: readonly unknown[]; ruleStatics: readonly unknown[] };
 };
 
+/** Counters that change what a permanent is (CR 122.1a, 122.1b): power and toughness, keywords. */
+const COUNTERS_THAT_CHANGE_PERMANENTS =
+  /^([+-]\d+\/[+-]\d+|flying|first strike|double strike|deathtouch|decayed|exalted|haste|hexproof|indestructible|lifelink|menace|reach|shadow|trample|vigilance)$/;
+
+function readsCounter(value: unknown, counter: string): boolean {
+  if (Array.isArray(value)) return value.some((entry) => readsCounter(entry, counter));
+  if (value === null || typeof value !== 'object') return false;
+  const { kind, counter: named } = value as { kind?: unknown; counter?: unknown };
+  if (typeof kind === 'string' && /counter(?!ed)/i.test(kind)) {
+    // "For each charge counter on this" does not read nest counters; "with a counter on it" does.
+    if (typeof named !== 'string' || named === counter) return true;
+  }
+  return Object.values(value).some((entry) => readsCounter(entry, counter));
+}
+
+/**
+ * Nothing a payment looks at changes when a mana ability puts `counter` on its source ("{T}: Add
+ * one mana of any color. Put a nest counter on this", Twitching Doll): the counter changes no
+ * characteristic by itself, and no static in play and none of the payer's mana abilities reads it.
+ */
+export function counterIsInert(
+  counter: string,
+  definitions: readonly StaticHolder[],
+  manaAbilities: readonly ManaAbilitySpec[],
+): boolean {
+  return (
+    !COUNTERS_THAT_CHANGE_PERMANENTS.test(counter) &&
+    !readsCounter(manaAbilities, counter) &&
+    definitions.every(
+      ({ staticEffects, ruleStatics, graveyardStatics, backFace }) =>
+        !readsCounter([staticEffects, ruleStatics, graveyardStatics, backFace], counter),
+    )
+  );
+}
+
+/** A gate that reads power or toughness, so a static that moves only those can open it. */
+export function gateReadsPower(condition: Condition | undefined): boolean {
+  return condition !== undefined && /power|toughness/i.test(JSON.stringify(condition));
+}
+
 /** Definitions are replaced whole, never edited (`ctx.defs.set`), so one answer per object. */
 const fixedByDefinition = new WeakMap<object, boolean>();
 /** The same answer for a payment that changes no player's life. */
