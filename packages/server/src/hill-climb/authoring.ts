@@ -144,28 +144,33 @@ export interface ReferenceCard {
   reproduced: number;
 }
 
+/**
+ * Let the event loop run between cards. The whole probe takes about a minute, and a test worker that
+ * answers nothing for a minute fails the run (vitest's "Timeout calling onTaskUpdate").
+ */
+const breathe = (): Promise<void> => new Promise((resolve) => setImmediate(resolve));
+
 /** Every card with a committed scenario file: the scaffold's kills against the hand-written ones. */
-export function measureReference(): ReferenceCard[] {
-  return readdirSync(SCENARIO_DIR)
+export async function measureReference(): Promise<ReferenceCard[]> {
+  const names = readdirSync(SCENARIO_DIR)
     .filter((name) => name.endsWith('.json'))
-    .sort()
-    .flatMap((name) => {
-      const file = loadScenarioFile(
-        new URL(`../../../../${SCENARIO_DIR}/${name}`, import.meta.url),
-      );
-      if (!pinStore.has(file.card)) return [];
-      const card = pinStore.get(file.card);
-      const definition = interpretCard(card);
-      const authoring = measureCard(card, resolveScenarioCard);
-      const committed = new Set(mutantKills(definition, file, resolveScenarioCard));
-      return [
-        {
-          authoring,
-          committedKilled: committed.size,
-          reproduced: authoring.killedIndexes.filter((index) => committed.has(index)).length,
-        },
-      ];
+    .sort();
+  const measured: ReferenceCard[] = [];
+  for (const name of names) {
+    const file = loadScenarioFile(new URL(`../../../../${SCENARIO_DIR}/${name}`, import.meta.url));
+    if (!pinStore.has(file.card)) continue;
+    await breathe();
+    const card = pinStore.get(file.card);
+    const definition = interpretCard(card);
+    const authoring = measureCard(card, resolveScenarioCard);
+    const committed = new Set(mutantKills(definition, file, resolveScenarioCard));
+    measured.push({
+      authoring,
+      committedKilled: committed.size,
+      reproduced: authoring.killedIndexes.filter((index) => committed.has(index)).length,
     });
+  }
+  return measured;
 }
 
 const exact = (value: number, unit: string, better: Metric['better']): Metric => ({
@@ -181,16 +186,21 @@ const pct = (part: number, whole: number) =>
  * The probe's metrics. `poolStride` samples the pool (1 = every modeled EDHREC card); the quick
  * profile samples, the standard profile measures all of it.
  */
-export function authoringProbe(poolStride: number, log: (line: string) => void = () => {}) {
+export async function authoringProbe(poolStride: number, log: (line: string) => void = () => {}) {
   const pool = poolCards(poolStride);
   const resolve = poolResolver(
     JSON.parse(readFileSync(PINNED_ORACLE_PATH, 'utf8')) as PinnedCard[],
   );
-  const poolSummary = summarize(pool.map((card) => measureCard(card, resolve)));
+  const measured: ReturnType<typeof measureCard>[] = [];
+  for (const card of pool) {
+    await breathe();
+    measured.push(measureCard(card, resolve));
+  }
+  const poolSummary = summarize(measured);
   log(
     `  authoring pool: ${poolSummary.cards} cards, ${poolSummary.killed}/${poolSummary.mutants} mutants killed by scaffolds`,
   );
-  const reference = measureReference();
+  const reference = await measureReference();
   const committed = reference.reduce((sum, card) => sum + card.committedKilled, 0);
   const reproduced = reference.reduce((sum, card) => sum + card.reproduced, 0);
   const referenceSummary = summarize(reference.map((card) => card.authoring));
