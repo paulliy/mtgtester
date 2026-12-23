@@ -119,6 +119,7 @@ import { parseMassEffect } from './mass';
 import { knowsX, parsePlayerVerbSentence } from './player-verb';
 import { firebendingAbility, parseSetMechanicSentence } from './set-mechanics';
 import { parseActivatedSentence } from './activated-sentences';
+import { parseOneShotSentence } from './one-shot-sentences';
 import { parseStackTargetSentence } from './stack-targets';
 import { parseDamageSentence } from './damage';
 import { parseDoublePower } from './double-power';
@@ -1933,7 +1934,7 @@ export function parseDoThenBlock(
   )
     return null;
   if ((back !== null || exile !== null) && /\b(?:it|its)\b/.test(sentence)) return null;
-  const parsed = parseEffectSentence(sentence, alloc, card, opts);
+  const parsed = parseEffectSentence(sentence.replace(/^this creature /, '~ '), alloc, card, opts);
   if (parsed === null) return null;
   const then: Effect[] = [];
   appendSentenceEffects(then, sentence, parsed);
@@ -5010,7 +5011,9 @@ function parseEffectSentenceUntraced(
   // "Counter target creature spell" (Essence Scatter): a spell target narrowed by the spell
   // filter slot, read from the spell as it is on the stack.
   {
-    const m = s.match(/^counter target (.+?) spell(?: unless its controller pays (\{[^}]+\}))?$/);
+    const m = s.match(
+      /^counter target (.+?) spell(?: unless its controller pays (?:\{x\}, where x is (this creature's|~'s) power|(\{[^}]+\})))?$/,
+    );
     if (
       m !== null &&
       m[1] !== 'noncreature' &&
@@ -5019,8 +5022,19 @@ function parseEffectSentenceUntraced(
       const filter = parseSpellFilter(`${m[1] as string} spell`, card);
       if (filter === null || filter === ANY_SPELL) return null;
       const target = alloc('spell', filter);
-      if (m[2] === undefined) return [{ op: 'counter', target }];
-      const parsedCost = parseManaCost((m[2] as string).toUpperCase() as never);
+      // "… pays {X}, where X is this creature's power" (Mausoleum Wanderer): counted as the
+      // ability resolves, from last-known information once the source is gone (CR 608.2h).
+      if (m[2] !== undefined)
+        return [
+          {
+            op: 'counterUnlessControllerPays',
+            target,
+            cost: emptyCost(),
+            genericValue: { kind: 'powerOfSource' },
+          },
+        ];
+      if (m[3] === undefined) return [{ op: 'counter', target }];
+      const parsedCost = parseManaCost((m[3] as string).toUpperCase() as never);
       if (parsedCost.cost === null) return null;
       return [{ op: 'counterUnlessControllerPays', target, cost: parsedCost.cost }];
     }
@@ -7020,7 +7034,7 @@ function withPrintedModes(
  * the op's own decline, so it is not also a "use this ability?" prompt.
  */
 const RUMMAGE_RE = /^you may discard a card\. if you do, draw (a card|two cards|three cards)\.?$/;
-function parseRummageBlock(body: string): Effect[] | null {
+export function parseRummageBlock(body: string): Effect[] | null {
   const m = body.match(RUMMAGE_RE);
   if (m === null) return null;
   // "… If you do, draw two cards." (Bitter Reunion): the same op, drawing that many.
@@ -7414,6 +7428,7 @@ export function parseEffectSentence(
     parseActivatedSentence(plainLower, args[1], args[2], args[3] ?? {}, (text) =>
       parseEffectSentence(text, args[1], args[2], args[3]),
     ) ??
+    parseOneShotSentence(plainLower, args[1], args[2], args[3] ?? {}) ??
     parseSetMechanicSentence(plainLower, args[1], args[2], args[3] ?? {}, (text) =>
       parseReflexiveAbility(text, args[2]),
     ) ??

@@ -89,6 +89,12 @@ function parseStaticSubject(text: string, card: OracleCard): Selector | null {
   // Ownership, not control (CR 108.3).
   if (text === 'commander creatures you own')
     return allOf(IS_COMMANDER, ofType('Creature'), { kind: 'owner', who: 'you' });
+  // "This creature and other Vampire creatures you control" (Vampire Nocturnus).
+  const withSelf = text.match(/^(?:~|this creature) and (other .+ you control)$/);
+  if (withSelf !== null) {
+    const others = parseSubject(withSelf[1] as string, card);
+    return others === null ? null : anyOf(SELF, others);
+  }
   // "Skeletons you control and other Zombies you control" (Death Baron): "other" belongs to the
   // second group alone.
   const pair = text.match(/^(.+ you control) and (other .+ you control)$/);

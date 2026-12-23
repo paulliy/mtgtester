@@ -256,7 +256,7 @@ describe("Tyrant's Familiar Card Test Lab scenario", () => {
 describe('Brash Taunter Card Test Lab scenario', () => {
   it('brash-taunter-viewer-fight-and-reflect — fighting Lab Ox, the indestructible Taunter survives 4 damage and reflects exactly 4 at P3', () => {
     const steps: Step[] = [
-      { action: 'Brash Taunter: This creature fights', targets: ['Lab Ox'] },
+      { action: 'Brash Taunter fights', targets: ['Lab Ox'] },
       { action: 'Targets for Brash Taunter', targets: ['P3'] },
     ];
     const targetOptions: string[][] = [];

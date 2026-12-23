@@ -12,6 +12,9 @@ const fields = {
     Extract<ManaRider, { op: 'damageController' }>
   >,
   gainLife: { op: true, amount: true } satisfies Fields<Extract<ManaRider, { op: 'gainLife' }>>,
+  eachOpponentGainsLife: { op: true, amount: true } satisfies Fields<
+    Extract<ManaRider, { op: 'eachOpponentGainsLife' }>
+  >,
   putCounters: { op: true, target: true, counter: true, count: true } satisfies Fields<
     Omit<Extract<ManaRider, { op: 'putCounters' }>, 'onlyIf'>
   >,
@@ -51,6 +54,7 @@ export function validateManaRiders(riders: unknown, path: string, issues: Author
         nonnegative(effect.amount, `${at}.amount`);
         break;
       case 'gainLife':
+      case 'eachOpponentGainsLife':
         scopeFree(effect.amount, `${at}.amount`);
         break;
       case 'putCounters':

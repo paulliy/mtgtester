@@ -82,7 +82,11 @@ function threatensLifeOrHand(stackEntry: EngineStackObject, playerId: string): b
 
   for (const effect of flattenEffects(effects)) {
     // Hits every player, including the controller.
-    if (effect.op === 'damageEachPlayer' || effect.op === 'eachPlayerDiscardHandThenDraw')
+    if (
+      effect.op === 'damageEachPlayer' ||
+      effect.op === 'damageEachPlayerHalfLife' ||
+      effect.op === 'eachPlayerDiscardHandThenDraw'
+    )
       return true;
     // Hits every opponent of the controller.
     if (

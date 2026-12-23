@@ -4,7 +4,7 @@
  * enters tapped. Each parser returns a `Condition` or null, and null leaves the card unmodeled.
  */
 
-import type { OracleCard } from '@mtg/shared';
+import type { Color, OracleCard } from '@mtg/shared';
 import {
   CARD_TYPE_SINGULARS,
   LAND_SUBTYPES,
@@ -29,7 +29,9 @@ import {
   not,
   ofSubtype,
   ofSupertype,
+  ofColor,
   ofType,
+  SELF,
 } from '../selector';
 import { noteSlotFailure } from './diagnostics';
 
@@ -362,6 +364,8 @@ function parseEntersUnlessClauseUntraced(clause: string, card: OracleCard): Cond
   }
   // "~ enters tapped unless it's your turn" (Horned Loch-Whale).
   if (clause === "it's your turn") return { kind: 'yourTurn' };
+  if (clause === "it's your first, second, or third turn of the game")
+    return { kind: 'yourEarlyTurn', n: 3 };
   // "you have two or more opponents"
   {
     const m = clause.match(/^you have (\w+) or (more|fewer) opponents$/);
@@ -590,6 +594,18 @@ function parseMoreConditions(clause: string, card: OracleCard): Condition | null
   if (clause === 'you control your commander') return { kind: 'controlsYourCommander' };
   if (/^(?:~|this (?:artifact|creature|enchantment|land|permanent)) is untapped$/.test(clause))
     return { kind: 'isUntapped' };
+  // "As long as this creature is modified" (Orochi Merge-Keeper): the source, on the battlefield.
+  if (/^(?:~|this creature) is modified$/.test(clause))
+    return countPermanents(allOf(SELF, { kind: 'isModified' }), 'all', '>=', 1);
+  // "As long as the top card of your library is black" (Vampire Nocturnus).
+  const topColor = clause.match(
+    /^the top card of your library is (white|blue|black|red|green)$/,
+  )?.[1];
+  if (topColor !== undefined)
+    return {
+      kind: 'libraryTopMatches',
+      selector: ofColor(COLOR_WORDS[topColor] as Color),
+    };
   if (clause === 'an opponent controls more lands than you')
     return { kind: 'opponentControlsMore', selector: ofType('Land') };
   // "if you have exactly thirteen cards in your hand" (Triskaidekaphile).

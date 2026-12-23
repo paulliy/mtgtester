@@ -9139,5 +9139,163 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Ogre'));
       await passStackUntil(page, powerToughness(page, 'P1', 'Haruspex', '3/3'));
     },
+    'kwain-itinerant-meddler-some-draw': async (page) => {
+      await activateOnly(page, 'Kwain, Itinerant Meddler');
+      await passStackUntil(page, page.getByRole('button', { name: /^Draw/ }).first());
+      await page.getByRole('button', { name: /^Draw/ }).first().click();
+      await passStackUntil(page, hand(page, 'Island'));
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '41' }));
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '40' }));
+    },
+    'stonespeaker-crystal-two-graveyards': async (page) => {
+      await activateChoosing(page, 'Stonespeaker Crystal', ['P1', 'P2'], true);
+      await passStackUntil(page, inZone(page, 'P2', 'Exile', 'Scenario Bear'));
+      await passStackUntil(page, hand(page, 'Island'));
+    },
+    'stonespeaker-crystal-mana': async (page) => {
+      await castOnly(page, 'Scenario Trinket');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Trinket'));
+      await expect(tapBadge(page, 'P1', 'Stonespeaker Crystal')).toHaveCount(1);
+    },
+    'heartless-hidetsugu-halves': async (page) => {
+      await activateOnly(page, 'Heartless Hidetsugu');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '4' }));
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '20' }));
+    },
+    'grove-of-the-burnwillows-colored': async (page) => {
+      await castOnly(page, 'Scenario Archer');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Archer'));
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '41' }));
+    },
+    'grove-of-the-burnwillows-colorless': async (page) => {
+      await castOnly(page, 'Scenario Gizmo');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Gizmo'));
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '40' }));
+    },
+    'ensnaring-bridge-small-attacker': async (page) => {
+      await attack(page, [['Scenario Bear', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+      await expect(tapBadge(page, 'P1', 'Scenario Ogre')).toHaveCount(0);
+    },
+    'aether-vial-exact-mana-value': async (page) => {
+      await activateOnly(page, 'Aether Vial');
+      await passStackUntil(page, page.getByRole('button', { name: 'Put none of them' }));
+      await hand(page, 'Scenario Cub').click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Cub'));
+      await expect(hand(page, 'Scenario Ogre')).toHaveCount(1);
+    },
+    'aether-vial-upkeep': async (page) => {
+      await passUntil(page, page.getByRole('button', { name: /^(Yes|Use|Put)/ }).first());
+      await page
+        .getByRole('button', { name: /^(Yes|Use|Put)/ })
+        .first()
+        .click();
+      await passUntil(
+        page,
+        permanent(page, 'P1', 'Aether Vial').locator('.counters').filter({ hasText: 'charge' }),
+      );
+    },
+    'mausoleum-wanderer-counters': async (page) => {
+      await activateAtStack(page, 'Mausoleum Wanderer', /[Cc]ounter/, /Scenario Tale/);
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Tale'));
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Mausoleum Wanderer'));
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '40' }));
+    },
+    'mausoleum-wanderer-grows': async (page) => {
+      await castOnly(page, 'Scenario Wisp');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Mausoleum Wanderer', '2/2'));
+      await attack(page, [['Mausoleum Wanderer', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+    },
+    'door-to-nothingness-ends-a-player': async (page) => {
+      await activateAtPlayer(page, 'Door to Nothingness', 'P2');
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Door to Nothingness'));
+      await passStackUntil(page, logLine(page, /P2.*(loses the game|lost)/).first());
+    },
+    'door-to-nothingness-enters-tapped': async (page) => {
+      await castOnly(page, 'Door to Nothingness');
+      await passStackUntil(page, permanent(page, 'P1', 'Door to Nothingness'));
+      await expect(tapBadge(page, 'P1', 'Door to Nothingness')).toHaveCount(1);
+    },
+    'erratic-portal-returns': async (page) => {
+      await activateAtPermanent(page, 'Erratic Portal', /Return/, ['P2', 'Scenario Bear']);
+      await expect(permanent(page, 'P2', 'Scenario Bear')).toHaveCount(0);
+    },
+    'erratic-portal-paid': async (page) => {
+      await activateAtPermanent(page, 'Erratic Portal', /Return/, ['P2', 'Scenario Bear']);
+      await passStackUntil(page, permanent(page, 'P2', 'Scenario Bear'));
+      await expect(tapBadge(page, 'P2', 'Forest')).toHaveCount(1);
+    },
+    'vampire-nocturnus-black-card': async (page) => {
+      await passStackUntil(page, powerToughness(page, 'P1', 'Vampire Nocturnus', '5/4'));
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Fledgling', '4/3'));
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Bear', '2/2'));
+      await expect(keyword(page, 'P1', 'Scenario Fledgling', 'flying')).toHaveCount(1);
+      await expect(libraryTop(page, 'Scenario Fledgling')).toBeVisible();
+    },
+    'vampire-nocturnus-land-on-top': async (page) => {
+      await passStackUntil(page, powerToughness(page, 'P1', 'Vampire Nocturnus', '3/3'));
+      await expect(keyword(page, 'P1', 'Vampire Nocturnus', 'flying')).toHaveCount(0);
+    },
+    'temur-sabertooth-survives': async (page) => {
+      await activateOnly(page, 'Temur Sabertooth');
+      await passStackUntil(page, cardChoice(page, 'Scenario Bear', 'Return'));
+      await cardChoice(page, 'Scenario Bear', 'Return').click();
+      await passStackUntil(page, hand(page, 'Scenario Bear'));
+      await passStackUntil(page, permanent(page, 'P1', 'Temur Sabertooth'));
+    },
+    'ominous-cemetery-shuffles-away': async (page) => {
+      await activateAtPermanent(page, 'Ominous Cemetery', /shuffles/, ['P2', 'Scenario Bear']);
+      await expect(permanent(page, 'P2', 'Scenario Bear')).toHaveCount(0);
+      await passStackUntil(page, inZone(page, 'P1', 'Exile', 'Ominous Cemetery'));
+    },
+    'ominous-cemetery-mana': async (page) => {
+      await castOnly(page, 'Scenario Gizmo');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Gizmo'));
+      await expect(tapBadge(page, 'P1', 'Ominous Cemetery')).toHaveCount(1);
+    },
+    'scrabbling-claws-player-chooses': async (page) => {
+      await activateAtPlayer(page, 'Scrabbling Claws', 'P2');
+      await passStackUntil(
+        page,
+        page.locator('.opponent[data-seat="P2"]').getByRole('button', { name: /Exile 1/ }),
+      );
+      await expect(tapBadge(page, 'P1', 'Scrabbling Claws')).toHaveCount(1);
+    },
+    'scrabbling-claws-targets-a-card': async (page) => {
+      await permanent(page, 'P1', 'Scrabbling Claws').first().click();
+      await page.locator('.source-actions').getByRole('button', { name: /Draw/i }).first().click();
+      await inZone(page, 'P2', 'Graveyard', 'Scenario Bear').click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, inZone(page, 'P2', 'Exile', 'Scenario Bear'));
+      await passStackUntil(page, hand(page, 'Island'));
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scrabbling Claws'));
+    },
+    'thranduils-company-two-lands': async (page) => {
+      await playLand(page, 'Forest');
+      await chooseOnBoard(page, "Thranduil's Company");
+      await passStackUntil(page, powerToughness(page, 'P1', "Thranduil's Company", '5/6'));
+      await playLand(page, 'Island');
+      await chooseOnBoard(page, "Thranduil's Company");
+      await passStackUntil(page, powerToughness(page, 'P1', "Thranduil's Company", '7/8'));
+      await expect(keyword(page, 'P1', "Thranduil's Company", 'vigilance')).toHaveCount(1);
+    },
+    'mazes-end-fetches-a-gate': async (page) => {
+      await activateOnly(page, "Maze's End");
+      await passStackUntil(page, cardChoice(page, 'Scenario Gate', 'Put onto the battlefield'));
+      await cardChoice(page, 'Scenario Gate', 'Put onto the battlefield').click();
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Gate'));
+      await passStackUntil(page, hand(page, "Maze's End"));
+    },
+    'mazes-end-enters-tapped': async (page) => {
+      await playLand(page, "Maze's End");
+      await passStackUntil(page, permanent(page, 'P1', "Maze's End"));
+      await expect(tapBadge(page, 'P1', "Maze's End")).toHaveCount(1);
+    },
+    'mazes-end-mana': async (page) => {
+      await castOnly(page, 'Scenario Gizmo');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Gizmo'));
+    },
   };
 }

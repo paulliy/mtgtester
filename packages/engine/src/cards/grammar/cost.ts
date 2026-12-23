@@ -23,6 +23,7 @@ import type { Selector } from '../selector';
 import {
   CHOSEN_SUBTYPE,
   IS_TOKEN,
+  SELF,
   YOURS,
   allOf,
   anyOf,
@@ -172,6 +173,12 @@ function parseActivationCostsUntraced(costText: string, card?: OracleCard): Abil
       costs.push({ kind: 'returnPermanentToHand', selector: allOf(noun, YOURS) });
       continue;
     }
+    // "Return this land to its owner's hand" (Maze's End): the permanent that can pay is the source.
+    const returnedSelf = part.match(/^return (.+) to its owner's hand$/);
+    if (returnedSelf !== null && SELF_OBJECT_RE.test(returnedSelf[1] as string)) {
+      costs.push({ kind: 'returnPermanentToHand', selector: SELF });
+      continue;
+    }
     // "Exile a creature card from your graveyard" (Moorland Haunt), "Exile two cards from your
     // graveyard" (Bearscape).
     const exiledCards = part.match(
@@ -232,6 +239,13 @@ function parseActivationCostsUntraced(costText: string, card?: OracleCard): Abil
       });
       continue;
     }
+    // "Remove a counter from this creature" (Glen Elendra Guardian): any kind, off the source.
+    const ownCounter = part.match(/^remove a counter from (.+)$/);
+    if (ownCounter !== null) {
+      if (!SELF_OBJECT_RE.test(ownCounter[1] as string)) return null;
+      costs.push({ kind: 'removeAnyCounterFromAmong', selector: SELF });
+      continue;
+    }
     const tapOthers = part.match(
       /^tap (two|three|four|five|six|seven|eight|nine|ten) untapped (.+) you control$/,
     );
@@ -285,7 +299,7 @@ function parseActivationCostsUntraced(costText: string, card?: OracleCard): Abil
       // The count word runs the full number vocabulary, not just one-to-three: Westvale Abbey
       // asks for FIVE creatures, and a truncated list silently left the whole cost unparsed.
       const picked = phrase.match(
-        /^(?:(a|an|one|two|three|four|five|six|seven|eight|nine|ten) )?(another )?(.+)$/,
+        /^(?:(a|an|one|two|three|four|five|six|seven|eight|nine|ten) )?(another |other )?(.+)$/,
       );
       if (picked === null) return null;
       const countWord = picked[1] ?? 'one';
@@ -348,6 +362,11 @@ function parseActivationCostsUntraced(costText: string, card?: OracleCard): Abil
         ...(count > 1 ? { count } : {}),
         ...(picked[2] === undefined ? { allowSelf: true } : {}),
       });
+      continue;
+    }
+    // "Discard your hand": payable with no cards in it (CR 118.3).
+    if (part === 'discard your hand') {
+      costs.push({ kind: 'discardHand' });
       continue;
     }
     // "Discard this card" (channel lands - Boseiju, Otawara) is the SOURCE leaving hand, not a
