@@ -103,6 +103,15 @@ const game = useGameStore();
   padding: 0.35rem 1.25rem;
   border-top: 1px solid var(--rule);
 }
+/* In a game the header is that row alone, as on the tester's board: the brand and the theme control
+   (which the board's Settings has too) took a tenth of a laptop's window from your cards. */
+.topbar:has(> .status-slot:not(:empty)) > .brand,
+.topbar:has(> .status-slot:not(:empty)) > .topbar-theme {
+  display: none;
+}
+.topbar:has(> .status-slot:not(:empty)) > .status-slot {
+  border-top: 0;
+}
 @media (max-width: 760px) {
   .topbar {
     padding: 0 1rem;

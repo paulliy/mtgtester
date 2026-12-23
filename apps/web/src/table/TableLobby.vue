@@ -6,6 +6,7 @@
  */
 import { computed, onMounted, ref } from 'vue';
 import type { PlayerId, TablePremadeDeck } from '@mtg/shared';
+import ConfirmDialog from '../components/ConfirmDialog.vue';
 import { tableHttpUrl } from '../lib/tableOrigin';
 import { useTableStore } from '../stores/table';
 import { tablePath } from './routes';
@@ -43,6 +44,13 @@ onMounted(async () => {
     // No list: pasting a decklist still works.
   }
 });
+
+/** Ending the game ends it for every player, so one stray click must not. */
+const confirmingEnd = ref(false);
+function endGame(): void {
+  confirmingEnd.value = false;
+  table.abandon();
+}
 
 const state = computed(() => table.state);
 const openSeats = computed(() =>
@@ -356,10 +364,19 @@ const filled = computed(
           type="button"
           class="dt-btn danger"
           data-testid="abandon"
-          @click="table.abandon()"
+          @click="confirmingEnd = true"
         >
           End the game
         </button>
+        <ConfirmDialog
+          v-if="confirmingEnd"
+          title="End the game?"
+          message="This ends the game for everyone at the table. It cannot be resumed."
+          confirm-label="End the game"
+          cancel-label="Keep playing"
+          @confirm="endGame"
+          @cancel="confirmingEnd = false"
+        />
       </div>
     </aside>
   </section>

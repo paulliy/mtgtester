@@ -516,10 +516,16 @@ const roundLabel = computed(() => {
   height: 100%;
 }
 /* A seat's open graveyard and exile sit under its board. The rows grow to fit both and the seats
-   scroll, rather than the zones squeezing the board to a strip. */
+   scroll, rather than the zones squeezing the board to a strip, however many cards they hold. */
 .seats:has(.detail) {
-  grid-template-rows: repeat(2, minmax(24rem, 1fr));
+  grid-template-rows: repeat(2, minmax(max-content, 1fr));
   overflow-y: auto;
+}
+.seats:has(.detail) :deep(.seat) {
+  min-height: 24rem;
+}
+.seats:has(.detail) :deep(.battlefield-grid) {
+  flex: 1 0 10.5rem;
 }
 /* The stack as one slim row above the seats: its heading, then the objects left to right. */
 .stack-strip {
@@ -577,7 +583,7 @@ const roundLabel = computed(() => {
     height: 38rem;
   }
   .seats:has(.detail) {
-    height: 48.6rem;
+    height: auto;
   }
   /* The log scrolls inside the panel here too, rather than stretching the page. */
   .info-panel {

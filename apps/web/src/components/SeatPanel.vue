@@ -45,11 +45,18 @@ const props = defineProps<{
 }>();
 
 const zonesExpanded = ref(false);
-/** The board grows for open zones and may scroll, so an opened seat comes into view. */
+/**
+ * The board grows for open zones and may scroll, so an opened seat comes into view: its zones above
+ * all, when the seat is taller than the window.
+ */
 function toggleZones(event: MouseEvent): void {
   zonesExpanded.value = !zonesExpanded.value;
   const panel = (event.currentTarget as HTMLElement).closest('.seat');
-  if (zonesExpanded.value) void nextTick(() => panel?.scrollIntoView({ block: 'nearest' }));
+  if (!zonesExpanded.value) return;
+  void nextTick(() => {
+    panel?.scrollIntoView({ block: 'nearest' });
+    panel?.querySelector('.detail')?.scrollIntoView({ block: 'nearest' });
+  });
 }
 const cardPreview = useCardPreviewStore();
 
