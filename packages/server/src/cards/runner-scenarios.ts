@@ -34,10 +34,16 @@ const pool = JSON.parse(
   readFileSync(new URL('../../fixtures/coverage-oracle.json', import.meta.url), 'utf8'),
 ) as OracleCard[];
 
+// The lab sets up every scenario to list them, and each one's decks are padded with basics, so these
+// are looked up by name instead of searching the whole pool for every copy.
+const basics = new Map<string, OracleCard>();
+for (const card of pool)
+  if (card.isBasicLand && !basics.has(card.name)) basics.set(card.name, card);
+
 function resolveCard(name: string): OracleCard {
   const sha = store.names[name];
   if (sha !== undefined) return store.cards[sha]!;
-  const basic = pool.find((card) => card.name === name && card.isBasicLand);
+  const basic = basics.get(name);
   if (basic !== undefined) return basic;
   throw new Error(`Scenario card "${name}" is neither pinned nor a basic land`);
 }
@@ -9190,10 +9196,15 @@ function scriptedSeat(seat: PlayerId, scenario: CardScenario, engine: () => Engi
   };
 }
 
+const scenarioById = new Map<string, { file: CardScenarioFile; scenario: CardScenario }>();
+for (const file of FILES)
+  for (const scenario of file.scenarios)
+    if (!scenarioById.has(scenario.id)) scenarioById.set(scenario.id, { file, scenario });
+
 export function runnerScenario(id: string, gameId: GameId): CardTestScenario {
-  for (const file of FILES) {
-    const scenario = file.scenarios.find((candidate) => candidate.id === id);
-    if (scenario === undefined) continue;
+  const found = scenarioById.get(id);
+  if (found !== undefined) {
+    const { file, scenario } = found;
     const built = buildCardScenario(file, scenario, resolveCard, { gameId });
     const engine = built.engine;
     const sha = store.names[file.card];
