@@ -250,6 +250,7 @@ export function planSpellPayment(
         payer: EnginePlayerState,
         currentSources: readonly ManaSource[],
         left: ReadonlySet<string>,
+        tappers: ReadonlyMap<string, string>,
       ) =>
         currentSources.flatMap((manaSource): ManaSource[] => {
           if (left.has(manaSource.cardId)) return [];
@@ -281,9 +282,11 @@ export function planSpellPayment(
                 }
               : resource,
           );
+          const tapCosts = tapsOnly(manaSource, tappers);
           return [
             {
               ...manaSource,
+              ...(tapCosts === undefined ? {} : { taps: tapCosts }),
               ...(sacrifices === undefined ? {} : { sacrifices }),
               ...(resources === undefined ? {} : { resources }),
             },
@@ -292,7 +295,7 @@ export function planSpellPayment(
       const reservedObjectIds = new Set(
         ctx.state.battlefield.filter((p) => reserved.has(p.cardId)).map((p) => p.id),
       );
-      const planWithout = (left: ReadonlySet<string>) =>
+      const planWithout = (left: ReadonlySet<string>, tappers: ReadonlyMap<string, string>) =>
         statefulMana
           ? planStatefulManaPayment(
               ctx,
@@ -320,6 +323,7 @@ export function planSpellPayment(
                       : []),
                   ],
                   left,
+                  tappers,
                 ),
               reservedObjectIds,
               lifeNeeded,
@@ -328,7 +332,7 @@ export function planSpellPayment(
           : planPayment(
               request.mana,
               player.manaEntries,
-              usableFrom(player, sources, left),
+              usableFrom(player, sources, left, tappers),
               allows,
               lifeBudget(ctx, player, lifeNeeded),
             );
@@ -340,7 +344,7 @@ export function planSpellPayment(
           ? [chosen.cardId]
           : [];
       });
-      const manaPlan = planTapping(mustTap, planWithout);
+      const manaPlan = planTapping(mustTap, sources, planWithout);
       if (manaPlan === null) return null;
       return {
         lockedCosts,
@@ -374,30 +378,78 @@ export function planSpellPayment(
   return search(0);
 }
 
+/** `source`'s tap costs, with the first that can take its creature in `tappers` taking only that. */
+function tapsOnly(
+  source: ManaSource,
+  tappers: ReadonlyMap<string, string>,
+): ManaSource['taps'] | undefined {
+  const cardId = [...tappers].find(([, tapper]) => tapper === source.cardId)?.[0];
+  if (cardId === undefined || source.taps === undefined) return source.taps;
+  const at = source.taps.findIndex((group) => group.includes(cardId));
+  return source.taps.map((group, index) => (index === at ? [cardId] : group));
+}
+
 /**
- * A plan whose mana abilities tap every permanent of `mustTap`. A plan that pays without one of
- * them is retried with its other sources left out, one at a time, for as long as it still pays.
+ * A plan whose mana abilities tap every permanent of `mustTap`: with its own {T} ability, or as
+ * another source's cost (Springleaf Drum). Each way to tap them is tried until one pays.
  */
 function planTapping(
   mustTap: readonly string[],
-  planWithout: (left: ReadonlySet<string>) => PaymentPlan | null,
+  sources: readonly ManaSource[],
+  planWithout: (
+    left: ReadonlySet<string>,
+    tappers: ReadonlyMap<string, string>,
+  ) => PaymentPlan | null,
+): PaymentPlan | null {
+  const assign = (index: number, tappers: ReadonlyMap<string, string>): PaymentPlan | null => {
+    const cardId = mustTap[index];
+    if (cardId === undefined) return planTappingWith(mustTap, tappers, planWithout);
+    const others = sources.filter(
+      (source) => source.taps?.some((group) => group.includes(cardId)) === true,
+    );
+    const itself = assign(index + 1, tappers);
+    if (itself !== null) return itself;
+    for (const tapper of new Set(others.map((source) => source.cardId))) {
+      if (tapper === cardId || [...tappers.values()].includes(tapper)) continue;
+      const plan = assign(index + 1, new Map([...tappers, [cardId, tapper]]));
+      if (plan !== null) return plan;
+    }
+    return null;
+  };
+  return assign(0, new Map());
+}
+
+/**
+ * The plan for one choice of `tappers`. A plan that pays without tapping one of `mustTap` is
+ * retried with its other sources left out, one at a time, for as long as it still pays.
+ */
+function planTappingWith(
+  mustTap: readonly string[],
+  tappers: ReadonlyMap<string, string>,
+  planWithout: (
+    left: ReadonlySet<string>,
+    tappers: ReadonlyMap<string, string>,
+  ) => PaymentPlan | null,
 ): PaymentPlan | null {
   const left = new Set<string>();
-  const needed = new Set(mustTap);
-  let plan = planWithout(left);
+  const needed = new Set(mustTap.map((cardId) => tappers.get(cardId) ?? cardId));
+  let plan = planWithout(left, tappers);
   const tapsAll = (paid: PaymentPlan): boolean =>
-    mustTap.every((cardId) =>
-      paid.tapSources.some(
-        (entry) =>
-          entry.cardId === cardId &&
-          entry.convoke === undefined &&
-          entry.costs.some((cost) => cost.kind === 'tap'),
-      ),
-    );
+    mustTap.every((cardId) => {
+      const tapper = tappers.get(cardId);
+      return paid.tapSources.some((entry) =>
+        tapper === undefined
+          ? entry.cardId === cardId &&
+            entry.convoke === undefined &&
+            entry.costs.some((cost) => cost.kind === 'tap')
+          : entry.cardId === tapper &&
+            entry.taps?.some((group) => group.length === 1 && group[0] === cardId) === true,
+      );
+    });
   while (plan !== null && !tapsAll(plan)) {
     const next = plan.tapCardIds.find((cardId) => !needed.has(cardId));
     if (next === undefined) return null;
-    const without: PaymentPlan | null = planWithout(new Set([...left, next]));
+    const without: PaymentPlan | null = planWithout(new Set([...left, next]), tappers);
     // A source the payment can't do without stays.
     if (without === null) needed.add(next);
     else {

@@ -755,8 +755,10 @@ export function handActivationCost(
   activated: ActivatedAbility,
   playerId: PlayerId,
   cardId: string,
+  /** The X announced for it (CR 602.2b, 601.2b): it is part of the total before a reduction. */
+  x = 0,
 ): ParsedManaCost {
-  const base = manaPortionOf(activated.costs);
+  const base = withX(manaPortionOf(activated.costs), x);
   let reduction =
     activated.costReduction === undefined
       ? 0
@@ -2468,54 +2470,67 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
         unblockedAttackersOf(ctx, player.id).length === 0
       )
         continue;
-      const manaCost = handActivationCost(ctx, def, activated, player.id, card.cardId);
-      if (!canPay(manaCost, player.manaEntries, sources, allows, lifeBudget(ctx, player))) continue;
+      // Every affordable X is its own option ("Cycling {X}{2}{W}", Valor's Flagship).
+      const xSymbols = manaPortionOf(activated.costs).x ?? 0;
+      for (let x = 0; x === 0 || xSymbols > 0; x++) {
+        const manaCost = handActivationCost(ctx, def, activated, player.id, card.cardId, x);
+        if (!canPay(manaCost, player.manaEntries, sources, allows, lifeBudget(ctx, player))) break;
+        const ability = bindAnnouncedX(activated.ability, x);
 
-      // CR 602.2b — an ability with no legal target for a slot cannot be activated at all.
-      // Channel lands (Otawara) target; cycling does not.
-      const slots: { slot: number; options: ObjectId[] }[] = [];
-      let missingTarget = false;
-      for (const [slot, spec] of activated.ability.targets.entries()) {
-        const targetOptions = computeTargetOptions(
-          ctx,
-          spec,
-          player.id,
-          targetingFromDefinition(ctx, def, player.id, 'ability'),
-        );
-        if (spec.count !== undefined) {
-          if (completingGroup(ctx, spec, [], targetOptions).length < spec.count.min)
+        // CR 602.2b — an ability with no legal target for a slot cannot be activated at all.
+        // Channel lands (Otawara) target; cycling does not.
+        const slots: { slot: number; options: ObjectId[] }[] = [];
+        let missingTarget = false;
+        for (const [slot, spec] of ability.targets.entries()) {
+          const targetOptions = computeTargetOptions(
+            ctx,
+            spec,
+            player.id,
+            targetingFromDefinition(ctx, def, player.id, 'ability'),
+          );
+          if (spec.count !== undefined) {
+            if (completingGroup(ctx, spec, [], targetOptions).length < spec.count.min)
+              missingTarget = true;
+            continue;
+          }
+          if (targetOptions.length === 0) {
             missingTarget = true;
-          continue;
+            break;
+          }
+          slots.push({ slot, options: targetOptions });
         }
-        if (targetOptions.length === 0) {
-          missingTarget = true;
-          break;
-        }
-        slots.push({ slot, options: targetOptions });
-      }
-      if (missingTarget) continue;
+        if (missingTarget) continue;
 
-      const option: EngineActionOption = {
-        type: 'activateAbility',
-        description: `${card.name} (hand): ${activated.ability.description ?? 'activate ability'}`,
-        payload: { kind: 'activateAbility', objectId: card.id, index, fromHand: true },
-        data: {
-          sourceName: card.name,
-          sourceZone: 'hand',
-          abilityDescription: activated.ability.description ?? 'activate ability',
-          manaCost: describeManaCost(manaCost),
-          ...paymentPreview(ctx, player, manaCost, sources, allows),
-          abilityCosts: activated.costs,
-        },
-        interaction: {
-          kind: 'source',
-          sourceId: card.id,
-          sourceCardId: card.cardId,
-          abilityIndex: index,
-        },
-      };
-      if (slots.length > 0) option.targets = slots;
-      options.push(option);
+        const option: EngineActionOption = {
+          type: 'activateAbility',
+          description:
+            `${card.name} (hand): ${ability.description ?? 'activate ability'}` +
+            (xSymbols > 0 ? ` with X=${x}` : ''),
+          payload: {
+            kind: 'activateAbility',
+            objectId: card.id,
+            index,
+            fromHand: true,
+            ...(xSymbols > 0 ? { x } : {}),
+          },
+          data: {
+            sourceName: card.name,
+            sourceZone: 'hand',
+            abilityDescription: ability.description ?? 'activate ability',
+            manaCost: describeManaCost(manaCost),
+            ...paymentPreview(ctx, player, manaCost, sources, allows),
+            abilityCosts: activated.costs,
+          },
+          interaction: {
+            kind: 'source',
+            sourceId: card.id,
+            sourceCardId: card.cardId,
+            abilityIndex: index,
+          },
+        };
+        if (slots.length > 0) option.targets = slots;
+        options.push(option);
+      }
     }
   }
 

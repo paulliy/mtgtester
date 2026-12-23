@@ -15966,6 +15966,10 @@ export function* payManaCost(
                   : 0),
             0,
           );
+          // The plan may leave this cost fewer permanents than it could take: one it has to tap
+          // for the spell's own cost (web-slinging paid with Springleaf Drum).
+          const planned = source.taps?.[source.taps.length - ownLeft - 1];
+          if (planned !== undefined && !planned.includes(candidate.cardId)) return false;
           const own = ownLeft === 0 ? [] : (source.taps ?? []).slice(-ownLeft);
           const groups = [...own, ...future.flatMap((s) => [...(s.taps ?? [])])].map((group) =>
             group.filter((id) => untapped.has(id)),

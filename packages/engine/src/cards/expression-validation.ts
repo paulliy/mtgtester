@@ -330,6 +330,7 @@ const conditionShapes = {
   escaped: {},
   evoked: {},
   impended: {},
+  sourceAttachedToCreature: {},
   evolves: {},
   castDuringYourMainPhase: {},
   castFromGraveyard: {},

@@ -304,10 +304,11 @@ function* applyPriorityActionBody(
         const def = getDefByOracleId(ctx, card.oracleId, card.name);
         const activated = def.activatedAbilities[payload.index];
         if (activated === undefined) throw new Error('engine bug: activated ability index invalid');
+        const ability = bindAnnouncedX(activated.ability, payload.x ?? 0);
 
         // CR 601.2c — targets first, then costs. Same validation as the battlefield path below.
         const targets: ObjectId[] = [];
-        for (const [slot, spec] of activated.ability.targets.entries()) {
+        for (const [slot, spec] of ability.targets.entries()) {
           if (spec.count !== undefined) continue;
           const choice = outcome.targets.get(slot);
           if (choice === undefined)
@@ -327,7 +328,7 @@ function* applyPriorityActionBody(
 
         const counted = yield* chooseCountTargets(
           ctx,
-          activated.ability,
+          ability,
           player.id,
           card,
           targets,
@@ -341,7 +342,14 @@ function* applyPriorityActionBody(
         // for each legendary creature you control" is on a card in HAND, which
         // `activationCostReductionFor` cannot see. Read BEFORE the discard, because the card
         // leaving hand must not change what it costs.
-        const manaCost = handActivationCost(ctx, def, activated, player.id, card.cardId);
+        const manaCost = handActivationCost(
+          ctx,
+          def,
+          activated,
+          player.id,
+          card.cardId,
+          payload.x ?? 0,
+        );
         let ninjutsu: NinjutsuEntry | undefined;
 
         const [, lifePaid] = yield* withLifePaidTally(
@@ -355,6 +363,7 @@ function* applyPriorityActionBody(
                 card,
                 player.id,
                 isCyclingAbility(activated) ? 'cyclingCost' : 'cost',
+                payload.x,
               );
             }
             if (totalPips(manaCost) > 0) {
@@ -385,7 +394,7 @@ function* applyPriorityActionBody(
           })(),
         );
 
-        const description = activated.ability.description ?? 'activated ability';
+        const description = ability.description ?? 'activated ability';
         const id = `o-${s.nextObjectNum++}` as ObjectId;
         const stackEntry: EngineStackObject = {
           id,
@@ -402,7 +411,8 @@ function* applyPriorityActionBody(
             ? { divisionAmounts: counted.divisionAmounts }
             : {}),
           card: null,
-          ability: activated.ability,
+          ability,
+          ...(payload.x === undefined ? {} : { announcedX: payload.x }),
           sourceOracleId: card.oracleId,
           sourceCardId: card.cardId,
           isCommanderCast: false,

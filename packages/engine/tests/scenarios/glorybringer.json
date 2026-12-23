@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "card": "Glorybringer",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{4}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "glorybringer-exerted",
+      "title": "Glorybringer: exert it",
+      "clauses": [
+        1,
+        2
+      ],
+      "instructions": [
+        "Cast Glorybringer, attack P2 with it, and exert it, targeting P2's Scenario Ogre."
+      ],
+      "expectedOutcome": "Scenario Ogre dies and P2 has 36 life.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain"
+          ],
+          "hand": [
+            "Glorybringer"
+          ]
+        },
+        "P2": {
+          "battlefield": [
+            "Scenario Ogre"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Glorybringer/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": [
+            "P2"
+          ]
+        },
+        {
+          "player": "P1",
+          "choose": "Exert Glorybringer"
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": [
+              "Scenario Ogre"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "glorybringer-stays-tapped",
+      "title": "Glorybringer: the next untap step",
+      "clauses": [
+        2
+      ],
+      "instructions": [
+        "Attack P2 with Glorybringer and exert it, then go to P1's next main phase."
+      ],
+      "expectedOutcome": "Glorybringer is still tapped.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Glorybringer"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": [
+            "P2"
+          ]
+        },
+        {
+          "player": "P1",
+          "choose": "Exert Glorybringer"
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true,
+        "throughPrecombatMains": 4
+      },
+      "end": {
+        "turn": 8
+      },
+      "expect": [
+        {
+          "tapped": {
+            "card": "Glorybringer",
+            "equals": true,
+            "player": "P1"
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        }
+      ]
+    },
+    {
+      "id": "glorybringer-not-exerted",
+      "title": "Glorybringer: don't exert it",
+      "clauses": [
+        2
+      ],
+      "instructions": [
+        "Attack P2 with Glorybringer without exerting it, then go to P1's next main phase."
+      ],
+      "expectedOutcome": "Scenario Ogre is unharmed, and Glorybringer untapped.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Glorybringer"
+          ]
+        },
+        "P2": {
+          "battlefield": [
+            "Scenario Ogre"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": [
+            "P2"
+          ]
+        },
+        {
+          "player": "P1",
+          "choose": "Don't exert it"
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true,
+        "throughPrecombatMains": 4
+      },
+      "end": {
+        "turn": 8
+      },
+      "expect": [
+        {
+          "tapped": {
+            "card": "Glorybringer",
+            "equals": false,
+            "player": "P1"
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": [
+              "Scenario Ogre"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

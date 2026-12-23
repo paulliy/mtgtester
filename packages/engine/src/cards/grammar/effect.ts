@@ -1177,6 +1177,9 @@ export function parseManaSpendClause(clause: string, card: OracleCard): ManaRest
     return { purposes: ['castSpell', 'activateAbility'], filter: spell, description };
   }
 
+  // "activate abilities" (Cryptic Trilobite): of any source.
+  if (clause === 'activate abilities') return { purposes: ['activateAbility'], description };
+
   // "…that shares a creature type with your commander" (Path of Ancestry) is the outermost
   // clause, so it comes off before the noun phrase it qualifies.
   let sharesWithCommander = false;

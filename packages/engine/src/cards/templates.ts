@@ -63,7 +63,6 @@ import type {
 import type { Condition } from './condition';
 import type { StaticEffect } from './continuous-types';
 import type { RuleStatic } from './rule-statics';
-import { allOf, ofType } from './selector';
 import type { Selector } from './selector';
 import { constant } from './value';
 import type { Value } from './value';
@@ -418,16 +417,7 @@ export function reconfigureAbilities(cost: ParsedManaCost, text: string): Activa
     {
       costs,
       timing: 'sorcery',
-      condition: {
-        kind: 'compareValues',
-        left: {
-          kind: 'countPermanents',
-          selector: allOf({ kind: 'attachedToSource' }, ofType('Creature')),
-          scope: 'all',
-        },
-        cmp: '>=',
-        right: constant(1),
-      },
+      condition: { kind: 'sourceAttachedToCreature' },
       ability: {
         kind: 'activated',
         targets: [],

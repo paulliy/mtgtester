@@ -6832,7 +6832,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     // its linked trigger (CR 508.1g, 607.2h).
     {
       const m = line.match(
-        /^(if (?:~|this creature) hasn't been exerted this turn, )?you may exert (?:~|this creature|it) as it attacks(?:\. when you do, (.+))?$/is,
+        /^(if (?:~|this creature) hasn't been exerted this turn, )?you may exert (?:~|this creature|it) as it attacks(?:\. when you do, (.+?))?\.?$/is,
       );
       if (m !== null) {
         const body = m[2];

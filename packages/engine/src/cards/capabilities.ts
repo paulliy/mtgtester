@@ -1949,6 +1949,7 @@ const families = {
       escaped: true,
       evoked: true,
       impended: true,
+      sourceAttachedToCreature: true,
       evolves: true,
       castDuringYourMainPhase: true,
       castFromGraveyard: true,

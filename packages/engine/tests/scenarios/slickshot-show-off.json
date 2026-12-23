@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "card": "Slickshot Show-Off",
+  "supportCards": [
+    {
+      "name": "Scenario Tale",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 5 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "slickshot-show-off-plotted",
+      "title": "Slickshot Show-Off: plot it, then cast it",
+      "clauses": [
+        3
+      ],
+      "instructions": [
+        "Plot Slickshot Show-Off for {1}{R}. On P1's next turn, cast it from exile."
+      ],
+      "expectedOutcome": "It is on the battlefield, cast without paying its mana cost.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Mountain",
+            "Mountain"
+          ],
+          "hand": [
+            "Slickshot Show-Off"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Plot Slickshot Show-Off/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Slickshot Show-Off/"
+        }
+      ],
+      "continue": {
+        "throughPrecombatMains": 4
+      },
+      "end": {
+        "turn": 8
+      },
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": [
+              "Slickshot Show-Off"
+            ]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "lacks": [
+              "Slickshot Show-Off"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "slickshot-show-off-grows",
+      "title": "Slickshot Show-Off: a noncreature spell",
+      "clauses": [
+        1,
+        2
+      ],
+      "instructions": [
+        "Cast Slickshot Show-Off, cast Scenario Tale, then attack P2."
+      ],
+      "expectedOutcome": "It has haste and is a 3/2, so P2 has 37 life.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Mountain"
+          ],
+          "hand": [
+            "Slickshot Show-Off",
+            "Scenario Tale"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Slickshot Show-Off/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Tale/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": [
+            "P2"
+          ]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 45
+          }
+        }
+      ]
+    }
+  ]
+}

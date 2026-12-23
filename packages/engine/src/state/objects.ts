@@ -820,6 +820,15 @@ export function makePermanent(
       : {}),
     // Mana from a Treasure spent to cast it: none when it was not cast, or cast without any.
     treasureManaSpent: (obj as EngineCardObject).treasureManaSpentToCast ?? 0,
+    // How the spell that becomes it was cast (impending's time counters, CR 702.176a): the spell
+    // has left the stack, and the permanent isn't on the battlefield yet.
+    sourceCastState: {
+      wasKicked: ((obj as EngineCardObject).optionalCostCounts?.kicker ?? 0) > 0,
+      announcedX: (obj as EngineCardObject).announcedX ?? 0,
+      escaped: obj.escaped === true,
+      ...(obj.evoked === true ? { evoked: true } : {}),
+      ...(obj.impended === true ? { impended: true as const } : {}),
+    },
     // "enters with a charge counter on it for each time it was kicked" (Everflowing Chalice):
     // the spell has left the stack, so its paid optional costs ride on the entering card.
     ...((obj as EngineCardObject).optionalCostCounts !== undefined
@@ -3779,6 +3788,8 @@ export function* discardCard(
   card: EngineCardObject,
   playerId: PlayerId,
   cause: 'effect' | 'cost' | 'cyclingCost' | 'cleanup' = 'effect',
+  /** The X announced for the cycling cost, which its own "when you cycle this card" reads. */
+  cyclingX?: number,
 ): GameGen<boolean> {
   if (!ctx.state.players.find((player) => player.id === playerId)?.hand.includes(card))
     throw new Error("discard requires a card in that player's hand");
@@ -3891,7 +3902,11 @@ export function* discardCard(
         sourceName: card.name,
         ability,
         triggerObjectCardId: discarded.cardId,
-        scope: { eventPlayerId: playerId, eventObjectId: discarded.id },
+        scope: {
+          eventPlayerId: playerId,
+          eventObjectId: discarded.id,
+          ...(cyclingX === undefined ? {} : { x: cyclingX }),
+        },
       });
     }
   }
