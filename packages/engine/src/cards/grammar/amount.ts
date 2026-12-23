@@ -203,6 +203,8 @@ function parseDynamicCountValueUntraced(
   // ability's cost sacrificed, as it last existed. The validator refuses it on an ability whose
   // cost does not sacrifice exactly one permanent.
   if (text === "the sacrificed creature's power") return { kind: 'sacrificedPower' };
+  if (/^the mana value of the sacrificed (?:creature|artifact|permanent)$/.test(text))
+    return { kind: 'sacrificedManaValue' };
   if (text === "the sacrificed creature's toughness") return { kind: 'sacrificedToughness' };
   {
     const sacrificedMv = text.match(

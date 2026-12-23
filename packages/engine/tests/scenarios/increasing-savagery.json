@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "card": "Increasing Savagery",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "increasing-savagery-from-hand",
+      "title": "Increasing Savagery: cast from hand",
+      "clauses": [1],
+      "instructions": ["Cast Increasing Savagery from your hand on Scenario Bear."],
+      "expectedOutcome": "Scenario Bear gets five +1/+1 counters and is 7/7.",
+      "seats": {
+        "P1": {
+          "hand": ["Increasing Savagery"],
+          "battlefield": ["Forest", "Forest", "Forest", "Forest", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Increasing Savagery/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 7,
+            "toughness": 7,
+            "player": "P1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "increasing-savagery-from-graveyard",
+      "title": "Increasing Savagery: cast from the graveyard with flashback",
+      "clauses": [1, 2],
+      "instructions": ["Cast Increasing Savagery from your graveyard on Scenario Bear."],
+      "expectedOutcome": "Scenario Bear gets ten +1/+1 counters instead and is 12/12. The card is exiled.",
+      "seats": {
+        "P1": {
+          "graveyard": ["Increasing Savagery"],
+          "battlefield": [
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Scenario Bear"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Increasing Savagery/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 12,
+            "toughness": 12,
+            "player": "P1"
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Increasing Savagery"]
+          }
+        }
+      ]
+    }
+  ]
+}

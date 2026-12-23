@@ -32,6 +32,9 @@ import type {
 import { assertNever } from '../utils/assert-never';
 import type { TargetContext } from './context';
 
+const isSpellOrPermanentKind = (kind: TargetKind): boolean =>
+  kind === 'spellOrNonlandPermanent' || kind === 'spellOrCreature' || kind === 'spellOrPermanent';
+
 /** Generate only the domain; every restriction is applied by targetIsLegal. */
 export function targetDomainCandidates(ctx: GameContext, kind: TargetKind): ObjectId[] {
   switch (kind) {
@@ -40,6 +43,8 @@ export function targetDomainCandidates(ctx: GameContext, kind: TargetKind): Obje
     case 'noncreatureSpell':
       return ctx.state.stack.map((entry) => entry.id);
     case 'spellOrNonlandPermanent':
+    case 'spellOrCreature':
+    case 'spellOrPermanent':
       return [
         ...ctx.state.stack.map((entry) => entry.id),
         ...ctx.state.battlefield.map((p) => p.id),
@@ -228,7 +233,7 @@ export function targetIsLegal(
     kind === 'stackObject' ||
     kind === 'spell' ||
     kind === 'noncreatureSpell' ||
-    kind === 'spellOrNonlandPermanent'
+    isSpellOrPermanentKind(kind)
   ) {
     const entry = ctx.state.stack.find((entry) => entry.id === candidate);
     if (entry !== undefined) {
@@ -241,9 +246,26 @@ export function targetIsLegal(
         return false;
       if (
         spec.stackKind !== undefined &&
-        (spec.stackKind === 'ability' ? entry.kind === 'spell' : entry.kind !== spec.stackKind)
+        (spec.stackKind === 'ability' ? entry.kind === 'spell' : entry.kind !== spec.stackKind) &&
+        !(
+          spec.orSpell !== undefined &&
+          entry.kind === 'spell' &&
+          spellMatchesSelector(ctx, entry, spec.orSpell, controllerId)
+        )
       )
         return false;
+      if (spec.spellTargets !== undefined) {
+        const targeted = [...entry.targets, ...Object.values(entry.countTargets ?? {}).flat()];
+        const qualifies = (id: ObjectId): boolean => {
+          if (spec.spellTargets === 'youOrYourPermanent' && id === controllerId) return true;
+          const permanent = findPermanent(ctx, id);
+          if (permanent === undefined) return false;
+          return spec.spellTargets === 'youOrYourPermanent'
+            ? permanent.controllerId === controllerId
+            : computeCharacteristics(ctx, permanent).types.includes('Creature');
+        };
+        if (!targeted.some((id) => id !== null && qualifies(id))) return false;
+      }
       if (spec.stackTargetsYouOrCreatureYouControl === true) {
         const targets = [...entry.targets, ...Object.values(entry.countTargets ?? {}).flat()];
         if (
@@ -276,7 +298,7 @@ export function targetIsLegal(
         (entry.kind === 'spell' && spellMatchesSelector(ctx, entry, filter, controllerId))
       );
     }
-    if (kind !== 'spellOrNonlandPermanent') return false;
+    if (!isSpellOrPermanentKind(kind)) return false;
   }
   const player = ctx.state.players.find((player) => player.id === candidate);
   if (player !== undefined) {
@@ -351,6 +373,7 @@ export function permanentMatchesKind(
   const types = computeCharacteristics(ctx, perm).types;
   switch (kind) {
     case 'creature':
+    case 'spellOrCreature':
       return types.includes('Creature');
     case 'artifact':
       return types.includes('Artifact');
@@ -372,6 +395,7 @@ export function permanentMatchesKind(
     case 'spellOrNonlandPermanent':
       return !types.includes('Land');
     case 'permanent':
+    case 'spellOrPermanent':
       return true;
     case 'anyTarget':
       // CR 115.4: "any target" is a creature, player, planeswalker, or battle.

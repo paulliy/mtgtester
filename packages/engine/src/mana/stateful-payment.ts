@@ -3,6 +3,7 @@ import { getCached, setCached, shareDefinitionIds, withReadScope } from '../effe
 import { playerLifeLocked } from '../state/phasing';
 import type { EnginePlayerState, GameContext } from '../state/types';
 import type {
+  LifeBudget,
   ManaAllowance,
   ManaSource,
   ManaUnit,
@@ -22,7 +23,7 @@ import {
   resolveConditionalUnits,
   resolveDynamicAmount,
   resolveDynamicUnits,
-  payableLife,
+  lifeBudget,
 } from '../state/queries';
 import {
   characteristicsFixedDuringPayment,
@@ -715,8 +716,8 @@ export function searchPayment(
   // The life the colored bound lets a pay-life source spend: what the payer has beyond the spell's
   // own life (no life comes back when this bound runs). The solver reads a `payLife` cost against
   // this total, and its default of 0 would call every such source unpayable.
-  const lifeCeiling = (state: GameContext, payer: EnginePlayerState): number =>
-    Math.max(0, payableLife(state, payer) - lifeReserved);
+  const lifeCeiling = (state: GameContext, payer: EnginePlayerState): LifeBudget =>
+    lifeBudget(state, payer, lifeReserved);
   /**
    * A source's symbol choices, those the cost still needs first: the colored pips it asks for
    * beyond what the pool already holds. A depth-first search that tried each source's first
@@ -852,7 +853,7 @@ export function searchPayment(
         payer.manaEntries,
         availableSources.filter((source) => source.convoke === true || leftToFinal(source)),
         allows,
-        Math.max(0, payableLife(snapshot, payer) - lifeReserved),
+        lifeBudget(snapshot, payer, lifeReserved),
       );
       if (final) {
         const lifeGainOrders: Record<number, number[]> = {};
@@ -1334,13 +1335,7 @@ export function searchPayment(
     )
       return null;
     const solve = (stage: readonly ManaSource[]): PaymentPlan | null =>
-      planPayment(
-        cost,
-        payer.manaEntries,
-        stage,
-        allows,
-        Math.max(0, payableLife(ctx, payer) - lifeReserved),
-      );
+      planPayment(cost, payer.manaEntries, stage, allows, lifeBudget(ctx, payer, lifeReserved));
     if (!extended) {
       if (trace) trace.staticSolve = true;
       return solve(rootSources);

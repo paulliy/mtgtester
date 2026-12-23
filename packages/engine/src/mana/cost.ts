@@ -358,6 +358,39 @@ export type ManaAllowance = (restriction: ManaRestriction) => boolean;
 
 const ALLOW_NOTHING: ManaAllowance = () => false;
 
+/** The life a payment may spend: on Phyrexian pips and on mana sources that cost life. */
+export interface LifeBudget {
+  /** What the payer has, less any life set aside for the costs paid after the mana. */
+  life: number;
+  /** How much life is lost per life paid (Bloodletter of Aclazotz makes it 2). */
+  factor: number;
+  /** True when more life is paid after the mana, so every payment here counts at its full loss. */
+  moreToPay: boolean;
+}
+
+/** A plain life total is a budget nothing multiplies. */
+function budgetOf(life: LifeBudget | number): LifeBudget {
+  return typeof life === 'number' ? { life, factor: 1, moreToPay: false } : life;
+}
+
+/** Can these life payments, one per source, be made as part of the payment being solved? */
+type LifeCheck = (sourcePayments: readonly number[]) => boolean;
+
+/**
+ * Can `budget` cover paying life for these mana sources, then `phyrexian` life in one payment?
+ *
+ * Each payment needs a life total at least its own size (CR 119.4), measured after the losses the
+ * earlier ones caused. So every payment but the last counts at its multiplied loss, and the last
+ * at what is paid. The sources' order isn't known here, so the smallest is taken to be last.
+ */
+function lifeCovers(budget: LifeBudget, sources: readonly number[], phyrexian: number): boolean {
+  const paid = sources.filter((amount) => amount > 0);
+  const total = paid.reduce((sum, amount) => sum + amount, phyrexian);
+  if (total === 0) return true;
+  const last = budget.moreToPay ? 0 : phyrexian > 0 ? phyrexian : Math.min(...paid);
+  return budget.factor * (total - last) + last <= budget.life;
+}
+
 /** Is this mana spendable on the payment in progress? Unrestricted mana always is. */
 export function entryIsUsable(entry: ManaEntry, allows: ManaAllowance): boolean {
   return entry.restriction === undefined || allows(entry.restriction);
@@ -398,10 +431,22 @@ export function planPayment(
   poolEntries: readonly ManaEntry[],
   sources: readonly ManaSource[],
   allows: ManaAllowance = ALLOW_NOTHING,
-  lifeTotal = 0,
+  life: LifeBudget | number = 0,
+): PaymentPlan | null {
+  return planPaymentWith(cost, poolEntries, sources, allows, budgetOf(life), 0);
+}
+
+/** `planPayment` once `phyrexianLife` life is already committed to Phyrexian pips. */
+function planPaymentWith(
+  cost: ParsedManaCost,
+  poolEntries: readonly ManaEntry[],
+  sources: readonly ManaSource[],
+  allows: ManaAllowance,
+  budget: LifeBudget,
+  phyrexianLife: number,
 ): PaymentPlan | null {
   // CR 119.4b: even below zero, no-life payments and Phyrexian pips paid with mana are legal.
-  lifeTotal = Math.max(0, lifeTotal);
+  const covers: LifeCheck = (paid) => lifeCovers(budget, paid, phyrexianLife);
   if ((cost.phyrexian?.length ?? 0) > 0) {
     const pips = cost.phyrexian as Color[];
     // Each pip is paid with its mana or 2 life, so the choices form a binary tree, but the rest of
@@ -416,7 +461,7 @@ export function planPayment(
       colored: ParsedManaCost['colored'],
       lifePaid: number,
     ): PaymentPlan | null => {
-      if (lifePaid > lifeTotal) return null;
+      if (!lifeCovers(budget, [], lifePaid)) return null;
       const key = `${index}|${ALL_COLORS.map((c) => colored[c]).join(',')}|${lifePaid}`;
       if (failed.has(key)) return null;
       const plan = expandAt(index, colored, lifePaid);
@@ -434,7 +479,7 @@ export function planPayment(
           colored,
         };
         delete resolvedCost.phyrexian;
-        const plan = planPayment(resolvedCost, poolEntries, sources, allows, lifeTotal - lifePaid);
+        const plan = planPaymentWith(resolvedCost, poolEntries, sources, allows, budget, lifePaid);
         return plan === null
           ? null
           : {
@@ -459,7 +504,7 @@ export function planPayment(
         const key = ALL_COLORS.map((c) => colored[c]).join(',');
         if (tried.has(key)) return null;
         tried.add(key);
-        return planPayment(
+        return planPaymentWith(
           {
             generic: cost.generic,
             colorless: cost.colorless,
@@ -469,7 +514,8 @@ export function planPayment(
           poolEntries,
           sources,
           allows,
-          lifeTotal,
+          budget,
+          phyrexianLife,
         );
       }
       for (const color of cost.hybrid![index]!) {
@@ -500,11 +546,11 @@ export function planPayment(
   // the first pass is byte-identical to the payment this function has always planned, so every
   // existing card's tap choices are unchanged and a filter land is only reached for.
   const freeSources = usableSources.filter((s) => s.manaCost === undefined && s.fromHand !== true);
-  const firstPass = solveFrom(paymentCost, usableEntries, freeSources, lifeTotal, cost);
+  const firstPass = solveFrom(paymentCost, usableEntries, freeSources, covers, cost);
   if (firstPass !== null || freeSources.length === usableSources.length) return firstPass;
   const boardSources = usableSources.filter((s) => s.fromHand !== true);
   if (boardSources.length !== freeSources.length) {
-    const costly = solveWithCostly(paymentCost, usableEntries, boardSources, lifeTotal, cost);
+    const costly = solveWithCostly(paymentCost, usableEntries, boardSources, covers, cost);
     if (costly !== null || boardSources.length === usableSources.length) return costly;
   }
   return solveWithHandSources(
@@ -512,7 +558,7 @@ export function planPayment(
     usableEntries,
     boardSources,
     usableSources.filter((s) => s.fromHand === true),
-    lifeTotal,
+    covers,
     cost,
   );
 }
@@ -527,14 +573,14 @@ function solveWithHandSources(
   usableEntries: readonly ManaEntry[],
   boardSources: readonly ManaSource[],
   handSources: readonly ManaSource[],
-  lifeTotal: number,
+  covers: LifeCheck,
   executionCost: ParsedManaCost,
 ): PaymentPlan | null {
   const costly = boardSources.some((s) => s.manaCost !== undefined);
   const solve = (extra: readonly ManaSource[]): PaymentPlan | null =>
     costly
-      ? solveWithCostly(cost, usableEntries, [...boardSources, ...extra], lifeTotal, executionCost)
-      : solveFrom(cost, usableEntries, [...boardSources, ...extra], lifeTotal, executionCost);
+      ? solveWithCostly(cost, usableEntries, [...boardSources, ...extra], covers, executionCost)
+      : solveFrom(cost, usableEntries, [...boardSources, ...extra], covers, executionCost);
   const choose = (start: number, size: number, chosen: ManaSource[]): PaymentPlan | null => {
     if (chosen.length === size) return solve(chosen);
     for (let i = start; i < handSources.length; i++) {
@@ -565,12 +611,12 @@ function solveWithCostly(
   cost: ParsedManaCost,
   usableEntries: readonly ManaEntry[],
   usableSources: readonly ManaSource[],
-  lifeTotal: number,
+  covers: LifeCheck,
   executionCost: ParsedManaCost = cost,
 ): PaymentPlan | null {
   const entries = usableEntries.filter((e) => e.restriction === undefined);
   const sources = usableSources.filter((s) => s.restriction === undefined);
-  return solveFrom(cost, entries, sources, lifeTotal, executionCost);
+  return solveFrom(cost, entries, sources, covers, executionCost);
 }
 
 /**
@@ -737,7 +783,7 @@ function solveFrom(
   cost: ParsedManaCost,
   usableEntries: readonly ManaEntry[],
   usableSources: readonly ManaSource[],
-  lifeTotal: number,
+  covers: LifeCheck,
   executionCost: ParsedManaCost = cost,
 ): PaymentPlan | null {
   // Work on a mutable remaining-cost copy. Strategy: satisfy colored + {C} pips first
@@ -1045,16 +1091,17 @@ function solveFrom(
 
     chosen.push(src);
     const used = new Map<string, number>();
+    const lifePayments: number[] = [];
     let resourcesAvailable = true;
     for (const source of chosen) {
       for (const resource of source.resources ?? []) {
         const amount = (used.get(resource.key) ?? 0) + resource.amount;
         used.set(resource.key, amount);
-        const available =
-          resource.key === 'life' ? Math.min(resource.available, lifeTotal) : resource.available;
-        if (amount > available) resourcesAvailable = false;
+        if (resource.key === 'life') lifePayments.push(resource.amount);
+        if (amount > resource.available) resourcesAvailable = false;
       }
     }
+    if (!covers(lifePayments)) resourcesAvailable = false;
     if (!resourcesAvailable) {
       chosen.pop();
       return solve(srcIdx + 1, need2);
@@ -1176,9 +1223,9 @@ export function canPay(
   poolEntries: readonly ManaEntry[],
   sources: readonly ManaSource[],
   allows: ManaAllowance = ALLOW_NOTHING,
-  lifeTotal = 0,
+  life: LifeBudget | number = 0,
 ): boolean {
-  return planPayment(cost, poolEntries, sources, allows, lifeTotal) !== null;
+  return planPayment(cost, poolEntries, sources, allows, life) !== null;
 }
 
 /** The colors of a mana cost's symbols (CR 105.2, 202.2): a split half's or door's own colors. */

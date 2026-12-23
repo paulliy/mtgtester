@@ -106,7 +106,7 @@ import {
   preparedCopyHolder,
   activationCostReductionFor,
   unblockedAttackersOf,
-  payableLife,
+  lifeBudget,
 } from '../state/queries';
 import { spellManaValue, faceDownSpellOracleId } from '../state/objects';
 import type {
@@ -427,8 +427,7 @@ function paymentPreview(
   preparedPlan?: PaymentPlan,
 ): Record<string, unknown> {
   const plan =
-    preparedPlan ??
-    planPayment(cost, player.manaEntries, sources, allows, payableLife(ctx, player));
+    preparedPlan ?? planPayment(cost, player.manaEntries, sources, allows, lifeBudget(ctx, player));
   if (plan === null || plan.tapCardIds.length === 0) return {};
   const permanents = plan.tapCardIds
     .map((cardId) => ctx.state.battlefield.find((permanent) => permanent.cardId === cardId))
@@ -1142,7 +1141,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
         isCommander: false,
       });
       if (
-        canPay(cost, player.manaEntries, faceDownSources, faceDownAllows, payableLife(ctx, player))
+        canPay(cost, player.manaEntries, faceDownSources, faceDownAllows, lifeBudget(ctx, player))
       ) {
         options.push({
           type: 'castSpell',
@@ -2141,7 +2140,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
           oracleId: cand.oracleId,
           isCommander: cand.isCommander,
         });
-        if (canPay(cost, player.manaEntries, augmentedSources, allows, payableLife(ctx, player)))
+        if (canPay(cost, player.manaEntries, augmentedSources, allows, lifeBudget(ctx, player)))
           unlocks.push(cand.name);
       }
       if (unlocks.length > 0) option.data = { ...option.data, unlocks };
@@ -2210,9 +2209,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
       if (xSymbols === 0) xChoices.push(0);
       else {
         for (let x = 0; ; x++) {
-          if (
-            !canPay(reducedWithX(x), player.manaEntries, usable, allows, payableLife(ctx, player))
-          )
+          if (!canPay(reducedWithX(x), player.manaEntries, usable, allows, lifeBudget(ctx, player)))
             break;
           xChoices.push(x);
         }
@@ -2221,7 +2218,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
 
       for (const x of xChoices) {
         const manaCost = reducedWithX(x);
-        if (!canPay(manaCost, player.manaEntries, usable, allows, payableLife(ctx, player)))
+        if (!canPay(manaCost, player.manaEntries, usable, allows, lifeBudget(ctx, player)))
           continue;
         if (!canPayNonManaCosts(ctx, perm, activated.costs, x)) continue;
         const jointSources = activationManaSources(ctx, player, perm, activated.costs, manaCost, x);
@@ -2380,8 +2377,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
       )
         continue;
       const manaCost = handActivationCost(ctx, def, activated, player.id, card.cardId);
-      if (!canPay(manaCost, player.manaEntries, sources, allows, payableLife(ctx, player)))
-        continue;
+      if (!canPay(manaCost, player.manaEntries, sources, allows, lifeBudget(ctx, player))) continue;
 
       // CR 602.2b — an ability with no legal target for a slot cannot be activated at all.
       // Channel lands (Otawara) target; cycling does not.
@@ -2473,7 +2469,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
           }) === null
         )
           continue;
-      } else if (!canPay(manaCost, player.manaEntries, sources, allows, payableLife(ctx, player)))
+      } else if (!canPay(manaCost, player.manaEntries, sources, allows, lifeBudget(ctx, player)))
         continue;
       // CR 602.2b — an ability with no legal target for a slot cannot be activated at all
       // (Renew: "put a +1/+1 counter on target creature"). Same enumeration as the hand path.
@@ -2533,7 +2529,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
   if (ctx.state.currentTurnPlayer === player.id && player.hand.length > 0) {
     const allows = allowanceFor(ctx, player.id, { kind: 'other' });
     if (
-      canPay(FORETELL_COST, player.manaEntries, baseCastSources, allows, payableLife(ctx, player))
+      canPay(FORETELL_COST, player.manaEntries, baseCastSources, allows, lifeBudget(ctx, player))
     ) {
       for (const card of player.hand) {
         const def = getDefByOracleId(ctx, card.oracleId, card.name);
@@ -2573,7 +2569,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
       )
         continue;
       const cost = def.suspend.cost;
-      if (!canPay(cost, player.manaEntries, baseCastSources, allows, payableLife(ctx, player)))
+      if (!canPay(cost, player.manaEntries, baseCastSources, allows, lifeBudget(ctx, player)))
         continue;
       options.push({
         type: 'activateAbility',
@@ -2600,7 +2596,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
     // Neither casting nor activating: restricted mana cannot pay it.
     const allows = allowanceFor(ctx, player.id, { kind: 'other' });
     for (const way of turnFaceUpCosts(perm, faceUpDef)) {
-      if (!canPay(way.cost, player.manaEntries, baseCastSources, allows, payableLife(ctx, player)))
+      if (!canPay(way.cost, player.manaEntries, baseCastSources, allows, lifeBudget(ctx, player)))
         continue;
       options.push({
         type: 'activateAbility',
@@ -2631,7 +2627,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
     // Neither casting nor activating: restricted mana cannot pay it.
     const allows = allowanceFor(ctx, player.id, { kind: 'other' });
     for (const way of roomUnlockCosts(ctx, perm)) {
-      if (!canPay(way.cost, player.manaEntries, baseCastSources, allows, payableLife(ctx, player)))
+      if (!canPay(way.cost, player.manaEntries, baseCastSources, allows, lifeBudget(ctx, player)))
         continue;
       options.push({
         type: 'activateAbility',
@@ -2656,7 +2652,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
     !player.companionMovedToHand &&
     // No purpose: the companion {3} is neither casting nor activating, so restricted mana
     // cannot pay it — which is correct, and is what the default allowance expresses.
-    canPay(COMPANION_COST, player.manaEntries, sources, undefined, payableLife(ctx, player))
+    canPay(COMPANION_COST, player.manaEntries, sources, undefined, lifeBudget(ctx, player))
   ) {
     options.push({
       type: 'companionToHand',

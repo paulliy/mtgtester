@@ -50,7 +50,9 @@ export function knowsX(card: OracleCard, opts: { xBound?: boolean }): boolean {
   return (
     opts.xBound === true ||
     ((card.types.includes('Instant') || card.types.includes('Sorcery')) &&
-      (card.manaCost ?? '').includes('{X}'))
+      ((card.manaCost ?? '').includes('{X}') ||
+        // "As an additional cost to cast this spell, pay X life." (Vicious Rivalry)
+        /additional cost to cast this spell, pay x life/i.test(card.oracleText ?? '')))
   );
 }
 

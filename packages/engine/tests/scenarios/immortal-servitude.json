@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "card": "Immortal Servitude",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Elf",
+      "typeLine": "Creature — Elf",
+      "manaCost": "{G}",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Pinger",
+      "typeLine": "Creature — Goblin",
+      "manaCost": "{2}{R}",
+      "power": "1",
+      "toughness": "1",
+      "oracleText": "{T}: This creature deals 1 damage to any target."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "immortal-servitude-x-three",
+      "title": "Immortal Servitude: X is 3",
+      "clauses": [1],
+      "instructions": ["Cast Immortal Servitude with X = 3."],
+      "expectedOutcome": "Both creature cards with mana value 3 return. Scenario Elf costs 1 and stays in the graveyard.",
+      "seats": {
+        "P1": {
+          "hand": ["Immortal Servitude"],
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Swamp", "Swamp", "Swamp"],
+          "graveyard": ["Scenario Ogre", "Scenario Elf", "Scenario Pinger"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Immortal Servitude.*X ?= ?3/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre", "Scenario Pinger"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Elf"]
+          }
+        }
+      ]
+    }
+  ]
+}
