@@ -5,7 +5,7 @@ import { pump, spawn } from './fixtures';
 import { bear, pod } from './pr10-helpers';
 import { script } from './script';
 
-const source = { traits: { colors: [], types: [] }, kind: 'spell' as const };
+const source = { traits: { colors: [], types: [], subtypes: [] }, kind: 'spell' as const };
 
 function request(
   ctx: ReturnType<typeof pod>,

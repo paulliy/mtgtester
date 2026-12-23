@@ -152,8 +152,10 @@ function parseDescription(text: string, out: Parsed, opts: CharacteristicOpts): 
     subtypes.push(subtype);
   }
   if (cardTypes.length === 0 && subtypes.length === 0) return false;
-  // "Is an artifact" says nothing about power and toughness; only creatures are read here.
-  if (cardTypes.length > 0 && !cardTypes.includes('Creature')) return false;
+  // "Is an artifact" that replaces the other types is not read; "becomes an artifact in addition to
+  // its other types" (Liquimetal Coating) only adds one.
+  if (cardTypes.length > 0 && !cardTypes.includes('Creature') && (!additive || pt !== null))
+    return false;
   const supertypes = legendary ? { addSupertypes: ['Legendary'] } : {};
   if (additive) {
     describe({

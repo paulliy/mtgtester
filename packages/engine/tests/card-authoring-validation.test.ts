@@ -91,9 +91,9 @@ describe('card authoring validation', () => {
   });
 
   it('rejects a mana amount that a mana ability has no scope to evaluate', () => {
-    // Viridian Joiner, "{T}: Add an amount of {G} equal to this creature's power", compiled as a
-    // mana ability with `powerOfSource`. It validated, then threw as the engine listed mana
-    // sources: a mana ability is not a resolving ability, so nothing answers that value.
+    // A compiled Viridian Joiner once used an amount that validated, then threw as the engine
+    // listed mana sources: a mana ability is not a resolving ability, so only some values have an
+    // answer there. Its `powerOfSource` has one now; an announced X or an event's player has none.
     const withAmount = (amount: unknown): CardOverride =>
       ({
         oracleId: 'oracle-mana-amount-probe',
@@ -106,16 +106,16 @@ describe('card authoring validation', () => {
       message: 'mana amount a mana ability cannot evaluate',
     };
     for (const amount of [
-      { kind: 'powerOfSource' },
       { kind: 'xValue' },
-      { kind: 'plus', of: { kind: 'powerOfSource' }, n: 1 },
+      { kind: 'plus', of: { kind: 'xValue' }, n: 1 },
       { kind: 'lifeTotal', scope: 'eventPlayer' },
     ])
       expect(validateOverrideDefinition(withAmount(amount)), JSON.stringify(amount)).toContainEqual(
         issue,
       );
-    // The amounts modeled cards use: Gaea's Cradle, Nykthos, Everflowing Chalice.
+    // The amounts modeled cards use: Viridian Joiner, Gaea's Cradle, Nykthos, Everflowing Chalice.
     for (const amount of [
+      { kind: 'powerOfSource' },
       { kind: 'countPermanents', selector: { kind: 'creature' }, scope: 'you' },
       { kind: 'devotionTo', color: 'G' },
       { kind: 'countersOnSelf', counter: 'charge' },

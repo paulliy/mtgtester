@@ -1,3 +1,5 @@
+import { CREATURE_TYPES } from '../cards/creature-types';
+import { protectedCardType } from '../cards/continuous-types';
 import { readScopeToken, withReadScope } from '../effects/layer-cache';
 import { playerLifeLocked } from './phasing';
 import { offBattlefieldTypes } from './off-battlefield-types';
@@ -37,7 +39,7 @@ import {
 } from '../effects/continuous';
 import { evaluateValueIn } from '../effects/values';
 import { UnmodeledCardError } from '../errors';
-import type { ManaAllowance, ManaSource, ManaUnit, ParsedManaCost } from '../mana/cost';
+import type { LifeBudget, ManaAllowance, ManaSource, ManaUnit, ParsedManaCost } from '../mana/cost';
 import { manaCostComponent, manaCostTextOf, subtractGeneric, totalPips } from '../mana/cost';
 import { orderByKeepValue } from '../mana/tap-preference';
 import type {
@@ -194,10 +196,18 @@ export function wardCostOf(ctx: GameContext, perm: EnginePermanent): WardCost | 
   return computeCharacteristics(ctx, perm).ward;
 }
 
-/** What protection reads from a source (CR 702.16a): its colors and its card types. */
+/** What protection reads from a source (CR 702.16a): its colors, card types and subtypes. */
 export interface ProtectionSource {
   colors: readonly Color[];
   types: readonly string[];
+  subtypes: readonly string[];
+}
+
+/** A card's subtypes off the battlefield, where changeling still applies (CR 702.73a, 604.3). */
+function printedSubtypes(def: Pick<CardDefinition, 'subtypes' | 'keywords'>): readonly string[] {
+  return def.keywords.includes('changeling')
+    ? [...new Set([...def.subtypes, ...CREATURE_TYPES])]
+    : def.subtypes;
 }
 
 /**
@@ -214,13 +224,14 @@ export function hasProtectionFrom(
   source: ProtectionSource,
 ): boolean {
   const from = computeCharacteristics(ctx, perm).protectionFrom;
-  return from.some((quality) =>
-    quality === 'multicolored'
-      ? new Set(source.colors).size >= 2
-      : quality === 'creatures'
-        ? source.types.includes('Creature')
-        : source.colors.includes(quality),
-  );
+  return from.some((quality) => {
+    if (quality === 'multicolored') return new Set(source.colors).size >= 2;
+    const type = protectedCardType(quality);
+    if (type !== undefined) return source.types.includes(type);
+    if (quality.startsWith('subtype:'))
+      return source.subtypes.includes(quality.slice('subtype:'.length));
+    return source.colors.includes(quality as Color);
+  });
 }
 
 /** The current colors of a permanent, through the layer engine. */
@@ -259,17 +270,26 @@ export function sourceTraitsOf(
   cardId: string,
   oracleId: string,
   /** Characteristics captured while the source still existed (last known information). */
-  lastKnown?: { colors?: readonly Color[]; types?: readonly string[] },
+  lastKnown?: {
+    colors?: readonly Color[];
+    types?: readonly string[];
+    subtypes?: readonly string[];
+  },
 ): ProtectionSource {
   const perm = ctx.state.battlefield.find((p) => p.cardId === cardId);
   if (perm !== undefined) {
     const chars = computeCharacteristics(ctx, perm);
-    return { colors: [...chars.colors], types: [...chars.types] };
+    return {
+      colors: [...chars.colors],
+      types: [...chars.types],
+      subtypes: [...chars.subtypes],
+    };
   }
   const def = ctx.defs.get(oracleId as OracleId);
   return {
     colors: [...(lastKnown?.colors ?? def?.colors ?? [])],
     types: [...(lastKnown?.types ?? def?.types ?? [])],
+    subtypes: [...(lastKnown?.subtypes ?? (def === undefined ? [] : printedSubtypes(def)))],
   };
 }
 
@@ -283,26 +303,42 @@ export function stackSourceTraits(ctx: GameContext, top: EngineStackObject): Pro
     return {
       colors: [...(top.sourceColors ?? def?.colors ?? [])],
       types: [...(def?.types ?? [])],
+      subtypes: def === undefined ? [] : [...printedSubtypes(def)],
     };
   }
   return sourceTraitsOf(ctx, top.sourceCardId, top.sourceOracleId, {
     ...(top.sourceColors === undefined ? {} : { colors: top.sourceColors }),
-    ...(top.sourceFacts === undefined ? {} : { types: top.sourceFacts.candidate.types }),
+    ...(top.sourceFacts === undefined
+      ? {}
+      : {
+          types: top.sourceFacts.candidate.types,
+          subtypes: top.sourceFacts.candidate.subtypes,
+        }),
   });
 }
 
 /** A permanent's ability is targeting: its current colors and card types (CR 702.16b). */
 export function abilityOfPermanent(ctx: GameContext, perm: EnginePermanent): TargetingSource {
   const chars = computeCharacteristics(ctx, perm);
-  return { traits: { colors: [...chars.colors], types: [...chars.types] }, kind: 'ability' };
+  return {
+    traits: { colors: [...chars.colors], types: [...chars.types], subtypes: [...chars.subtypes] },
+    kind: 'ability',
+  };
 }
 
 /** A card's spell, or an ability of a card off the battlefield, is targeting: printed traits. */
 export function targetingFromDefinition(
-  def: Pick<CardDefinition, 'colors' | 'types'>,
+  def: Pick<CardDefinition, 'colors' | 'types' | 'subtypes' | 'keywords'>,
   kind: TargetingSource['kind'],
 ): TargetingSource {
-  return { traits: { colors: [...def.colors], types: [...def.types] }, kind };
+  return {
+    traits: {
+      colors: [...def.colors],
+      types: [...def.types],
+      subtypes: [...printedSubtypes(def)],
+    },
+    kind,
+  };
 }
 
 /** Players still in the game, in turn order starting from the active player (APNAP). */
@@ -664,6 +700,10 @@ export function resolveDynamicAmount(
     evaluateValue(ctx, amount, {
       controllerId: perm.controllerId,
       sourceCounters: perm.counters ?? {},
+      sourcePower: () => {
+        const source = ctx.state.battlefield.find((candidate) => candidate.cardId === perm.cardId);
+        return source === undefined ? 0 : effectivePT(ctx, source).power;
+      },
       // Counted through the layer engine, so a permanent that has BECOME a creature (or lost
       // the type) counts as it currently is — the same rule `landPlayLimitFor` uses.
       countPermanents: (selector, scope) =>
@@ -2150,6 +2190,8 @@ export function spellProtectedFromCounter(
   casterId: PlayerId,
   spellOracleId: OracleId,
   spellDefinition?: CardDefinition,
+  /** The X announced for it, part of its mana value (CR 202.3e). */
+  x?: number,
 ): boolean {
   const def = spellDefinition ?? getDefByOracleId(ctx, spellOracleId, spellOracleId);
   const candidate: SelectorCandidate = {
@@ -2161,6 +2203,7 @@ export function spellProtectedFromCounter(
     colors: def.colors,
     power: def.power ?? 0,
     keywords: def.keywords,
+    manaValue: spellManaValue(def, x),
     isToken: false,
     enteredThisTurn: false,
   };
@@ -2596,4 +2639,38 @@ export function unblockedAttackersOf(ctx: GameContext, playerId: PlayerId): Engi
       permanent.blockedByOrdered.length === 0 &&
       computeCharacteristics(ctx, permanent).types.includes('Creature'),
   );
+}
+
+/**
+ * How many times over `playerId` loses life or mills (Bloodletter of Aclazotz, Bruvac the
+ * Grandiloquent). Every such replacement multiplies, so their order never matters (CR 616.1).
+ */
+export function lossFactor(
+  ctx: GameContext,
+  playerId: PlayerId,
+  event: 'loseLife' | 'mill',
+): number {
+  let factor = 1;
+  for (const entry of gatherRuleStatics(ctx))
+    if (
+      entry.static.kind === 'opponentLossMultiplier' &&
+      entry.static.event === event &&
+      entry.controllerId !== playerId &&
+      (entry.static.yourTurnOnly !== true || activePlayer(ctx).id === entry.controllerId)
+    )
+      factor *= entry.static.factor;
+  return factor;
+}
+
+/**
+ * The life `player` may spend on a mana payment, `reserved` being set aside for the costs paid
+ * after it. Each payment can lose more than is paid (Bloodletter of Aclazotz), so the solver gets
+ * that factor and weighs the payments it plans one by one.
+ */
+export function lifeBudget(ctx: GameContext, player: EnginePlayerState, reserved = 0): LifeBudget {
+  return {
+    life: playerLifeLocked(ctx, player.id) ? 0 : player.life - reserved,
+    factor: lossFactor(ctx, player.id, 'loseLife'),
+    moreToPay: reserved > 0,
+  };
 }

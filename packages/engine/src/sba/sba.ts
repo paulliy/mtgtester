@@ -770,7 +770,12 @@ function* pushTriggerOnStack(ctx: GameContext, trigger: PendingTrigger): GameGen
   const source: TargetingSource = {
     traits: sourceTraitsOf(ctx, trigger.sourceCardId, trigger.sourceOracleId, {
       ...(trigger.sourceColors === undefined ? {} : { colors: trigger.sourceColors }),
-      ...(trigger.sourceFacts === undefined ? {} : { types: trigger.sourceFacts.candidate.types }),
+      ...(trigger.sourceFacts === undefined
+        ? {}
+        : {
+            types: trigger.sourceFacts.candidate.types,
+            subtypes: trigger.sourceFacts.candidate.subtypes,
+          }),
     }),
     kind: 'ability',
   };

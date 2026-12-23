@@ -225,7 +225,7 @@ describe('white-black-control protection and stack cards — pinned Oracle', () 
     );
     expect(colors).not.toContain('Protection from C');
     expect(computeCharacteristics(ctx, mother).protectionFrom).toEqual(['W']);
-    expect(hasProtectionFrom(ctx, mother, { colors: ['W'], types: [] })).toBe(true);
+    expect(hasProtectionFrom(ctx, mother, { colors: ['W'], types: [], subtypes: [] })).toBe(true);
   });
 
   it('mother-of-runes-c03/c04-positive — protection prevents white damage/targeting, survives source departure, blinks away, and expires at cleanup', () => {
@@ -280,20 +280,20 @@ describe('white-black-control protection and stack cards — pinned Oracle', () 
         combat: false,
         sourceHasDeathtouch: false,
         sourceHasLifelink: false,
-        sourceTraits: { colors: ['W'], types: ['Creature'] },
+        sourceTraits: { colors: ['W'], types: ['Creature'], subtypes: [] },
       },
     );
     expect(target.damageMarked).toBe(0);
     const whiteTargetSpec: TargetSpec = { kind: 'creature' };
     expect(
       computeTargetOptions(ctx, whiteTargetSpec, 'P2', {
-        traits: { colors: ['W'], types: [] },
+        traits: { colors: ['W'], types: [], subtypes: [] },
         kind: 'spell',
       }),
     ).not.toContain(target.id);
     expect(
       computeTargetOptions(ctx, whiteTargetSpec, 'P2', {
-        traits: { colors: ['B'], types: [] },
+        traits: { colors: ['B'], types: [], subtypes: [] },
         kind: 'spell',
       }),
     ).toContain(target.id);
@@ -572,7 +572,7 @@ describe('white-black-control protection and stack cards — pinned Oracle', () 
     const spec: TargetSpec = { kind: 'spell', spellTargetsPermanentYouControl: true };
     expect(
       computeTargetOptions(ctx, spec, 'P1', {
-        traits: { colors: ['W'], types: [] },
+        traits: { colors: ['W'], types: [], subtypes: [] },
         kind: 'spell',
       }),
     ).not.toContain(ownSpell);
@@ -598,7 +598,7 @@ describe('white-black-control protection and stack cards — pinned Oracle', () 
     expect(activatedAbility.kind).toBe('activatedAbility');
     expect(
       computeTargetOptions(ctx, spec, 'P1', {
-        traits: { colors: ['W'], types: [] },
+        traits: { colors: ['W'], types: [], subtypes: [] },
         kind: 'spell',
       }),
     ).not.toContain(activatedAbility.id);
@@ -629,7 +629,7 @@ describe('white-black-control protection and stack cards — pinned Oracle', () 
     const spellOnPlayer = ctx.state.stack.at(-1)!;
     expect(
       computeTargetOptions(ctx, spec, 'P1', {
-        traits: { colors: ['W'], types: [] },
+        traits: { colors: ['W'], types: [], subtypes: [] },
         kind: 'spell',
       }),
     ).not.toContain(spellOnPlayer.id);
@@ -647,7 +647,7 @@ describe('white-black-control protection and stack cards — pinned Oracle', () 
     const targetless = castToStack(ctx, 'P2', targetlessCard);
     expect(
       computeTargetOptions(ctx, spec, 'P1', {
-        traits: { colors: ['W'], types: [] },
+        traits: { colors: ['W'], types: [], subtypes: [] },
         kind: 'spell',
       }),
     ).not.toContain(targetless);
@@ -696,7 +696,7 @@ describe('white-black-control protection and stack cards — pinned Oracle', () 
     const rebuffId = castPinnedToStack(ctx, 'P1', 'Rebuff the Wicked', new Map([[0, spellId]]));
     expect(
       computeTargetOptions(ctx, { kind: 'spell', spellTargetsPermanentYouControl: true }, 'P1', {
-        traits: { colors: ['W'], types: [] },
+        traits: { colors: ['W'], types: [], subtypes: [] },
         kind: 'spell',
       }),
     ).toContain(spellId);

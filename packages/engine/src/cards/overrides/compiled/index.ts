@@ -3,62 +3,6 @@ import type { CompiledBatch, CompiledCard } from './types';
 
 const BATCH_API_01: readonly CompiledCard[] = [
   {
-    oracleId: 'ed9cc560-f30b-4b60-a094-ccf93ed656a7',
-    name: 'Access Tunnel',
-    handledLines: ["{3}, {T}: Target creature with power 3 or less can't be blocked this turn."],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 3,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 0,
-                  R: 0,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-            {
-              kind: 'tap',
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [
-              {
-                kind: 'creature',
-                filter: {
-                  kind: 'powerAtMost',
-                  n: 3,
-                },
-              },
-            ],
-            effects: [
-              {
-                op: 'cantBeBlockedUntilEot',
-                target: 0,
-              },
-            ],
-            description:
-              "{3}, {T}: Target creature with power 3 or less can't be blocked this turn.",
-          },
-        },
-      ],
-    },
-    source: 'compiler-api@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-api-01',
-    patchSha256: '0d4a0703a9554de45d80a9d7f23f695ec7584d73e658720b491980167315d080',
-    behaviorSha256: 'af66c84e0495f30186d1468a6ef6355ed6d25a980a1a916f3d9deef19ebc1fed',
-    acceptedBy: 'claude-opus-main-thread',
-  },
-  {
     oracleId: '5f15125e-ae89-471e-b055-226a783bc7c1',
     name: 'Aetherflux Reservoir',
     handledLines: [
@@ -259,54 +203,6 @@ const BATCH_API_01: readonly CompiledCard[] = [
 ];
 
 const BATCH_CHUNK_001: readonly CompiledCard[] = [
-  {
-    oracleId: '9396546c-d067-4ce3-9c3d-b62cca970b4f',
-    name: 'Asceticism',
-    handledLines: ['{1}{G}: Regenerate target creature.'],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 1,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 0,
-                  R: 0,
-                  G: 1,
-                },
-                colorless: 0,
-              },
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [
-              {
-                kind: 'creature',
-              },
-            ],
-            effects: [
-              {
-                op: 'regenerate',
-                target: 0,
-              },
-            ],
-            description: '{1}{G}: Regenerate target creature.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-001',
-    patchSha256: '0f59d6833a37f2de5f7796e19ca952025bb17da6f67330040e25851cda3f1e90',
-    behaviorSha256: 'c8bdee3b1acf4b2fbb3bef4c537f1087f666dc2c355d29f65ba8cecf62df708a',
-    acceptedBy: 'main-thread',
-  },
   {
     oracleId: '162572f2-1757-42e9-bd97-e6bd9a762c0e',
     name: 'Ashaya, Soul of the Wild',
@@ -2198,31 +2094,6 @@ const BATCH_CHUNK_001: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '3a198a16-17b9-481e-b516-5bc945c7e247',
-    name: 'Priest of Titania',
-    handledLines: ['{T}: Add {G} for each Elf on the battlefield.'],
-    def: {
-      manaAbilities: [
-        {
-          units: [['G']],
-          amount: {
-            kind: 'countPermanents',
-            selector: {
-              kind: 'subtype',
-              value: 'Elf',
-            },
-            scope: 'all',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-001',
-    patchSha256: 'f36ae1b7bd938bd4682a70ede84fa84237eaa5a945c5d7e666f7d7834e347e80',
-    behaviorSha256: '302d3ecf60ec68dba7e6b3bce95cd945dc62b0d4f35149e879a106fa6959f023',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '4fdbbec2-e921-4b63-958d-f9ba1e417197',
     name: 'Purphoros, God of the Forge',
     handledLines: ["As long as your devotion to red is less than five, ~ isn't a creature."],
@@ -2476,64 +2347,6 @@ const BATCH_CHUNK_001: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-001',
     patchSha256: '2c948c04ef658e2a6707ce29c4334d2d0c5c9a53d312843cf36587397f6bf159',
     behaviorSha256: '5f319ca89bd86eec576351918245663ec2fc02aa445bc5194c90fcac7f8e7e53',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '4b508087-99da-4eb1-8b12-29162f2ec85d',
-    name: 'Swarmyard',
-    handledLines: ['{T}: Regenerate target Insect, Rat, Spider, or Squirrel.'],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'tap',
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [
-              {
-                kind: 'permanent',
-                filter: {
-                  kind: 'anyOf',
-                  of: [
-                    {
-                      kind: 'subtype',
-                      value: 'Insect',
-                    },
-                    {
-                      kind: 'subtype',
-                      value: 'Rat',
-                    },
-                    {
-                      kind: 'subtype',
-                      value: 'Spider',
-                    },
-                    {
-                      kind: 'subtype',
-                      value: 'Squirrel',
-                    },
-                  ],
-                },
-              },
-            ],
-            effects: [
-              {
-                op: 'regenerate',
-                target: 0,
-              },
-            ],
-            description: '{T}: Regenerate target Insect, Rat, Spider, or Squirrel.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-001',
-    patchSha256: 'a3fb378d1eaeabaa6d2ab89cb6de0a1bf827a3c80aad1900bcaff236c8d563bf',
-    behaviorSha256: '1b3f25094faf08ad1681cad93383189936b438f163988ed2a566f0dda84e9d32',
     acceptedBy: 'main-thread',
   },
   {
@@ -2849,71 +2662,6 @@ const BATCH_CHUNK_001: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '32fbb638-ab14-4e8b-a07a-d4c44e3496f2',
-    name: "Urza's Tower",
-    handledLines: [
-      "{T}: Add {C}. If you control an Urza's Mine and an Urza's Power-Plant, add {C}{C}{C} instead.",
-    ],
-    def: {
-      manaAbilities: [
-        {
-          units: [['C']],
-          conditionalUnits: {
-            condition: {
-              kind: 'allOf',
-              of: [
-                {
-                  kind: 'countPermanents',
-                  selector: {
-                    kind: 'allOf',
-                    of: [
-                      {
-                        kind: 'subtype',
-                        value: "Urza's",
-                      },
-                      {
-                        kind: 'subtype',
-                        value: 'Mine',
-                      },
-                    ],
-                  },
-                  scope: 'you',
-                  cmp: '>=',
-                  n: 1,
-                },
-                {
-                  kind: 'countPermanents',
-                  selector: {
-                    kind: 'allOf',
-                    of: [
-                      {
-                        kind: 'subtype',
-                        value: "Urza's",
-                      },
-                      {
-                        kind: 'subtype',
-                        value: 'Power-Plant',
-                      },
-                    ],
-                  },
-                  scope: 'you',
-                  cmp: '>=',
-                  n: 1,
-                },
-              ],
-            },
-            units: [['C'], ['C'], ['C']],
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-001',
-    patchSha256: '450f81b3ea58b87bf1102853c031b3ace98a93294f8a6ad89fe061d0ab20ee9a',
-    behaviorSha256: '83b508b1529b6cc55e551fd7fc955a3c1f081a60a4fc5a2fb23e030e4f65144f',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'df08ac72-010f-42f8-beb3-6d645c638e1e',
     name: 'Uthros, Titanic Godcore',
     handledLines: ['12+ | {U}, {T}: Add {U} for each artifact you control.'],
@@ -2973,32 +2721,6 @@ const BATCH_CHUNK_001: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-001',
     patchSha256: 'd71fd67e21d4df6e2d0a6f1ebdf7ff0e7cde7cc485c00c57d1129719db535cd0',
     behaviorSha256: 'd67e19f070220bfd67ecf85dacb7d25b33842ea8299c99a8eeea315fe78832b5',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'a332e80a-dc51-4dc6-bc85-e114a1c6fdb8',
-    name: 'Vanquish the Horde',
-    handledLines: ['This spell costs {1} less to cast for each creature on the battlefield.'],
-    def: {
-      ruleStatics: [
-        {
-          kind: 'costReduction',
-          amount: {
-            kind: 'countPermanents',
-            selector: {
-              kind: 'type',
-              value: 'Creature',
-            },
-            scope: 'all',
-          },
-          selfOnly: true,
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-001',
-    patchSha256: '8f16086e1ce5b96bde5314674f1e18702ebe823e0d7aa400f23602f7fd66ad59',
-    behaviorSha256: '9489a7f03535cca33f9e4324dff29698bc0b8d2b3d0ccc9d1e9617e8b67350f6',
     acceptedBy: 'main-thread',
   },
   {
@@ -3115,69 +2837,6 @@ const BATCH_CHUNK_001: readonly CompiledCard[] = [
 ];
 
 const BATCH_CHUNK_002: readonly CompiledCard[] = [
-  {
-    oracleId: 'db5380ed-ba28-4ea2-abc3-4998e2022903',
-    name: 'Ancestral Mask',
-    handledLines: ['Enchanted creature gets +2/+2 for each other enchantment on the battlefield.'],
-    def: {
-      staticEffects: [
-        {
-          affects: {
-            kind: 'attachedToSource',
-          },
-          op: {
-            layer: 7,
-            sublayer: 'd',
-            power: {
-              kind: 'times',
-              of: {
-                kind: 'countPermanents',
-                selector: {
-                  kind: 'allOf',
-                  of: [
-                    {
-                      kind: 'other',
-                    },
-                    {
-                      kind: 'type',
-                      value: 'Enchantment',
-                    },
-                  ],
-                },
-                scope: 'all',
-              },
-              n: 2,
-            },
-            toughness: {
-              kind: 'times',
-              of: {
-                kind: 'countPermanents',
-                selector: {
-                  kind: 'allOf',
-                  of: [
-                    {
-                      kind: 'other',
-                    },
-                    {
-                      kind: 'type',
-                      value: 'Enchantment',
-                    },
-                  ],
-                },
-                scope: 'all',
-              },
-              n: 2,
-            },
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-002',
-    patchSha256: '06cb55bab4e9dd0f68b105ef1c92a6d14bbd13b4ff4355b7233a18c71aabd438',
-    behaviorSha256: '0e621693a9214fe5290e752f2749ceafa720307b6a4cdd002f5dfe28ca503fc7',
-    acceptedBy: 'main-thread',
-  },
   {
     oracleId: '75d667ec-86f4-4850-a3b6-e7a9fc7053b0',
     name: 'Army of the Damned',
@@ -5828,93 +5487,6 @@ const BATCH_CHUNK_002: readonly CompiledCard[] = [
 
 const BATCH_CHUNK_003: readonly CompiledCard[] = [
   {
-    oracleId: '48edc348-93f6-4dce-9cc4-7244d76b6f4a',
-    name: 'Accursed Duneyard',
-    handledLines: [
-      '{2}, {T}: Regenerate target Shade, Skeleton, Specter, Spirit, Vampire, Wraith, or Zombie.',
-    ],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 2,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 0,
-                  R: 0,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-            {
-              kind: 'tap',
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [
-              {
-                kind: 'permanent',
-                filter: {
-                  kind: 'anyOf',
-                  of: [
-                    {
-                      kind: 'subtype',
-                      value: 'Shade',
-                    },
-                    {
-                      kind: 'subtype',
-                      value: 'Skeleton',
-                    },
-                    {
-                      kind: 'subtype',
-                      value: 'Specter',
-                    },
-                    {
-                      kind: 'subtype',
-                      value: 'Spirit',
-                    },
-                    {
-                      kind: 'subtype',
-                      value: 'Vampire',
-                    },
-                    {
-                      kind: 'subtype',
-                      value: 'Wraith',
-                    },
-                    {
-                      kind: 'subtype',
-                      value: 'Zombie',
-                    },
-                  ],
-                },
-              },
-            ],
-            effects: [
-              {
-                op: 'regenerate',
-                target: 0,
-              },
-            ],
-            description:
-              '{2}, {T}: Regenerate target Shade, Skeleton, Specter, Spirit, Vampire, Wraith, or Zombie. (The next time it would be destroyed this turn, instead tap it, remove it from combat, and heal all damage on it.)',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-003',
-    patchSha256: 'b4e25c2a13b35014a0582f2403484ffa71177961fe7c006cf0f8db278346f78d',
-    behaviorSha256: 'b7f6245aa1133bc9b73df96734d5d900ebe3940c317628664ee02a1c6775c5ed',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '19d8937e-23fb-4758-a306-0e7af9bb44c4',
     name: 'Aettir and Priwen',
     handledLines: [
@@ -6020,74 +5592,6 @@ const BATCH_CHUNK_003: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'd371031e-78be-4964-b521-b1eaa22a5480',
-    name: "Alseid of Life's Bounty",
-    handledLines: [
-      '{1}, Sacrifice this creature: Target creature or enchantment you control gains protection from the color of your choice until end of turn.',
-    ],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 1,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 0,
-                  R: 0,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-            {
-              kind: 'sacrificeSelf',
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [
-              {
-                kind: 'permanent',
-                controller: 'you',
-                filter: {
-                  kind: 'anyOf',
-                  of: [
-                    {
-                      kind: 'type',
-                      value: 'Creature',
-                    },
-                    {
-                      kind: 'type',
-                      value: 'Enchantment',
-                    },
-                  ],
-                },
-              },
-            ],
-            effects: [
-              {
-                op: 'grantChosenColorProtectionUntilEot',
-                target: 0,
-              },
-            ],
-            description:
-              '{1}, Sacrifice this creature: Target creature or enchantment you control gains protection from the color of your choice until end of turn.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-003',
-    patchSha256: '23c0b2ca45b4923b99f41585905b6ca5a477ac4db966413438ed0155c334db1c',
-    behaviorSha256: '48b95960935ee875be0deabd20622406cbacc619d400cbd71b391ea8e59a9cbf',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '69aa6809-5468-413a-94c9-562e6de93957',
     name: 'Baird, Steward of Argive',
     handledLines: [
@@ -6106,37 +5610,6 @@ const BATCH_CHUNK_003: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-003',
     patchSha256: '943a1777eef98252c7ba5e98d4d7ca08f1457595eadc6e2eb2af0aa5cf7d59d7',
     behaviorSha256: 'e9999a8b2ec96be1edbce893784ab715085a4316e7ef21393cf3b490719330c1',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '08e90e85-4103-4acb-a8a7-e1329b460aa7',
-    name: 'Brightstone Ritual',
-    handledLines: ['Add {R} for each Goblin on the battlefield.'],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [],
-        effects: [
-          {
-            op: 'addMana',
-            amount: {
-              kind: 'countPermanents',
-              selector: {
-                kind: 'subtype',
-                value: 'Goblin',
-              },
-              scope: 'all',
-            },
-            colors: ['R'],
-          },
-        ],
-        description: 'Add {R} for each Goblin on the battlefield.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-003',
-    patchSha256: '1722f321b0ab0afd3b64dadf8031180e908bce2910100263b541359980239e59',
-    behaviorSha256: '79a60751b42fed6112d125e8fbf2da149f3880384d130c9f89eb1842b3da736d',
     acceptedBy: 'main-thread',
   },
   {
@@ -6957,27 +6430,6 @@ const BATCH_CHUNK_003: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-003',
     patchSha256: '1d272ef3c54f93cea042853c1060ac93580ce458dfda75053d114e2d6fade1cf',
     behaviorSha256: 'e8f4d5b1816868db9108482cac7fcfbfa62185bfea4ccfd72a7e4dd9c2fece23',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'e8cf80a1-6908-4adb-88e7-2015672d4905',
-    name: "Karametra's Acolyte",
-    handledLines: ['{T}: Add an amount of {G} equal to your devotion to green.'],
-    def: {
-      manaAbilities: [
-        {
-          units: [['G']],
-          amount: {
-            kind: 'devotionTo',
-            color: 'G',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-003',
-    patchSha256: '1c338f00504f12b03a161a308b5195ef5b87fa8c82d33a28fca087878ad0fe14',
-    behaviorSha256: '9a20a2d9410b872426d0ad4ab01e716a2d0e3d88d188b2f7ee6a347a5e6d8ac2',
     acceptedBy: 'main-thread',
   },
   {
@@ -9058,57 +8510,6 @@ const BATCH_CHUNK_004: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-004',
     patchSha256: 'affca414b529120bf2cea5053a93687a382938ef09a7829506e46146a8c865fc',
     behaviorSha256: 'c95976aa79c322a0a1e472e5e369a9801dad960964f289689bb90a34a1f5294e',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'ea55db87-a5c3-49f7-b968-77510cdeb469',
-    name: 'Goblin Chirurgeon',
-    handledLines: ['Sacrifice a Goblin: Regenerate target creature.'],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'sacrificeOther',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'subtype',
-                    value: 'Goblin',
-                  },
-                ],
-              },
-              allowSelf: true,
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [
-              {
-                kind: 'creature',
-              },
-            ],
-            effects: [
-              {
-                op: 'regenerate',
-                target: 0,
-              },
-            ],
-            description: 'Sacrifice a Goblin: Regenerate target creature.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-004',
-    patchSha256: '72b2bd54e8cb4f6d22eab35574093c94af977aca727369e2cb2a8de6d0f27599',
-    behaviorSha256: 'c8f9412ac656c7292a6831d87e78a211db0f02110975bc401bd8948335ec5675',
     acceptedBy: 'main-thread',
   },
   {
@@ -12358,62 +11759,6 @@ const BATCH_CHUNK_005: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '50cee3ac-cba0-4abb-babf-de1928b1590e',
-    name: 'Timberwatch Elf',
-    handledLines: [
-      '{T}: Target creature gets +X/+X until end of turn, where X is the number of Elves on the battlefield.',
-    ],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'tap',
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [
-              {
-                kind: 'creature',
-              },
-            ],
-            effects: [
-              {
-                op: 'pumpUntilEot',
-                target: 0,
-                power: {
-                  kind: 'countPermanents',
-                  selector: {
-                    kind: 'subtype',
-                    value: 'Elf',
-                  },
-                  scope: 'all',
-                },
-                toughness: {
-                  kind: 'countPermanents',
-                  selector: {
-                    kind: 'subtype',
-                    value: 'Elf',
-                  },
-                  scope: 'all',
-                },
-              },
-            ],
-            description:
-              '{T}: Target creature gets +X/+X until end of turn, where X is the number of Elves on the battlefield.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-005',
-    patchSha256: '3fc3230f6e1f87a1ad54703ebd440ed3e668004babf5563ac801061a982d5e28',
-    behaviorSha256: 'ac1f1dab0face4bd5a0a3209fd3132d23eeeb0a5be6647ffc97a2bd1b30b5f13',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '46c3a69a-4984-40b0-905f-4b0762c7ad72',
     name: "Titania, Nature's Force",
     handledLines: ['You may play Forests from your graveyard.'],
@@ -13350,56 +12695,6 @@ const BATCH_CHUNK_006: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-006',
     patchSha256: '60b892ee2d3ccc2ee90323d1a03eec58440aed9e419de18d21e0b45fb8280f8c',
     behaviorSha256: 'e6a6e3515aa59cae920b3df04bfeff1da64e7dfc539749193a7b2582712a86a7',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'b0bc2d60-20d0-4ca2-be86-65b297226ac7',
-    name: 'Crypt Sliver',
-    handledLines: ['All Slivers have "{T}: Regenerate target Sliver."'],
-    def: {
-      staticEffects: [
-        {
-          affects: {
-            kind: 'subtype',
-            value: 'Sliver',
-          },
-          op: {
-            layer: 6,
-            addActivatedAbility: {
-              costs: [
-                {
-                  kind: 'tap',
-                },
-              ],
-              timing: 'any',
-              ability: {
-                kind: 'activated',
-                targets: [
-                  {
-                    kind: 'permanent',
-                    filter: {
-                      kind: 'subtype',
-                      value: 'Sliver',
-                    },
-                  },
-                ],
-                effects: [
-                  {
-                    op: 'regenerate',
-                    target: 0,
-                  },
-                ],
-                description: '{T}: Regenerate target Sliver.',
-              },
-            },
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-006',
-    patchSha256: '998835af07c207a361f60fff45dc51b02c929ffd1bbdc5dd8a481f100947b377',
-    behaviorSha256: '856876e9dd5a76f63a10af66a5d32c9fcc949a1e3ccf217398c8673990fd33f5',
     acceptedBy: 'main-thread',
   },
   {
@@ -15163,69 +14458,6 @@ const BATCH_CHUNK_006: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '451486df-6160-4ff7-b47c-dd3760417a31',
-    name: 'Squirrel Mob',
-    handledLines: ['~ gets +1/+1 for each other Squirrel on the battlefield.'],
-    def: {
-      staticEffects: [
-        {
-          affects: {
-            kind: 'self',
-          },
-          op: {
-            layer: 7,
-            sublayer: 'd',
-            power: {
-              kind: 'times',
-              of: {
-                kind: 'countPermanents',
-                selector: {
-                  kind: 'allOf',
-                  of: [
-                    {
-                      kind: 'other',
-                    },
-                    {
-                      kind: 'subtype',
-                      value: 'Squirrel',
-                    },
-                  ],
-                },
-                scope: 'all',
-              },
-              n: 1,
-            },
-            toughness: {
-              kind: 'times',
-              of: {
-                kind: 'countPermanents',
-                selector: {
-                  kind: 'allOf',
-                  of: [
-                    {
-                      kind: 'other',
-                    },
-                    {
-                      kind: 'subtype',
-                      value: 'Squirrel',
-                    },
-                  ],
-                },
-                scope: 'all',
-              },
-              n: 1,
-            },
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-006',
-    patchSha256: '3117654d4f5351d4584657e8f611b4b5b6727b07233bba55feddc69e45891cc9',
-    behaviorSha256: '0b184f7d85aaf24548dab80fcf9f34ff5612bcd3d3f3c2cd818d97fb888c0fd1',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '241d00bf-3301-4385-b559-d50565603dcc',
     name: 'Stonehoof Chieftain',
     handledLines: [
@@ -15427,70 +14659,6 @@ const BATCH_CHUNK_006: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-006',
     patchSha256: '156198c5506b5e3088a57726c8e8934a891f42c802bdd047c5fcb5b882f4fba4',
     behaviorSha256: 'dd9b01122bceece4bffd55791ea973ecd688969baedf6cda0a240ea7093abc17',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'eb002bbc-08df-4bf0-bea3-46494ad261b6',
-    name: 'Turtle Lair',
-    handledLines: ["{3}, {T}: Target Ninja or Turtle can't be blocked this turn."],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 3,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 0,
-                  R: 0,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-            {
-              kind: 'tap',
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [
-              {
-                kind: 'creature',
-                filter: {
-                  kind: 'anyOf',
-                  of: [
-                    {
-                      kind: 'subtype',
-                      value: 'Ninja',
-                    },
-                    {
-                      kind: 'subtype',
-                      value: 'Turtle',
-                    },
-                  ],
-                },
-              },
-            ],
-            effects: [
-              {
-                op: 'cantBeBlockedUntilEot',
-                target: 0,
-              },
-            ],
-            description: "{3}, {T}: Target Ninja or Turtle can't be blocked this turn.",
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-006',
-    patchSha256: 'd98593ec4a3b33b7c8a21fef6ceed585ac02ee3c5f4775d296feb50a91eef775',
-    behaviorSha256: 'd56aa92da064687b900d6b87a6833159eade0dda47110024d7a5ad704aa087c5',
     acceptedBy: 'main-thread',
   },
   {
@@ -16256,48 +15424,6 @@ const BATCH_CHUNK_007: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '135cb4af-f4b6-455b-8fea-84fcef78ee03',
-    name: 'Deploy to the Front',
-    handledLines: [
-      'Create X 1/1 white Soldier creature tokens, where X is the number of creatures on the battlefield.',
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [],
-        effects: [
-          {
-            op: 'createToken',
-            spec: {
-              name: 'Soldier',
-              typeLine: 'Creature — Soldier',
-              types: ['Creature'],
-              subtypes: ['Soldier'],
-              colors: ['W'],
-              power: 1,
-              toughness: 1,
-            },
-            count: {
-              kind: 'countPermanents',
-              selector: {
-                kind: 'type',
-                value: 'Creature',
-              },
-              scope: 'all',
-            },
-          },
-        ],
-        description:
-          'Create X 1/1 white Soldier creature tokens, where X is the number of creatures on the battlefield.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-007',
-    patchSha256: '3f4b54514a86a8f2e9d01ea9087b8ce34c59a92e9d8ca7b7f6a154f9d6148cf1',
-    behaviorSha256: 'd30a8db77f7e1bd4ae621a318d4ffc7cc477982faf7346aabd6c53713f02706a',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '4c7f3fbf-6b68-492f-893d-853c73cfa463',
     name: 'Distortion Strike',
     handledLines: ["Target creature gets +1/+0 until end of turn and can't be blocked this turn."],
@@ -16650,57 +15776,6 @@ const BATCH_CHUNK_007: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-007',
     patchSha256: '99d1c03ea97240a03d3ee6ef793de4390dbba290f46e5550df83083494cfadb9',
     behaviorSha256: 'fe3810110f1681b3e8058aafc4524937c7dd2516a24e21cd5fbdc710124fd29f',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '34e56412-4649-481d-be51-357b331d0b75',
-    name: 'Fanatical Devotion',
-    handledLines: ['Sacrifice a creature: Regenerate target creature.'],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'sacrificeOther',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                ],
-              },
-              allowSelf: true,
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [
-              {
-                kind: 'creature',
-              },
-            ],
-            effects: [
-              {
-                op: 'regenerate',
-                target: 0,
-              },
-            ],
-            description: 'Sacrifice a creature: Regenerate target creature.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-007',
-    patchSha256: '39feeaf5188ca76f9e1d458a1b7cf4d443f876c856eaf59e697ace5812ebea11',
-    behaviorSha256: '40361a5540441be2e33b032bc0c86b664ecfcb9232eca695ed194d2bd46393e6',
     acceptedBy: 'main-thread',
   },
   {
@@ -18080,56 +17155,6 @@ const BATCH_CHUNK_007: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '5be6f245-31cf-4294-ace0-ca6ce3463fed',
-    name: 'Raucous Audience',
-    handledLines: [
-      '{T}: Add {G}. If you control a creature with power 4 or greater, add {G}{G} instead.',
-    ],
-    def: {
-      manaAbilities: [
-        {
-          units: [['G']],
-          costs: [
-            {
-              kind: 'tap',
-            },
-          ],
-          conditionalUnits: {
-            condition: {
-              kind: 'countPermanents',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'powerAtLeast',
-                    n: 4,
-                  },
-                ],
-              },
-              scope: 'you',
-              cmp: '>=',
-              n: 1,
-            },
-            units: [['G'], ['G']],
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-007',
-    patchSha256: 'c0004ee60d52b85ba2c1223da0cb512dd412553a7191906741de6848b7a55eac',
-    behaviorSha256: 'e10d932ac750cd157e14d4aa7a2fffb007cd1d3cae81cca3b9955199e59af3a3',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '7eadffcb-1e15-44c1-b1db-78c71b8ec1ce',
     name: 'Rupture Spire',
     handledLines: ['When this land enters, sacrifice it unless you pay {1}.'],
@@ -18195,46 +17220,6 @@ const BATCH_CHUNK_007: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-007',
     patchSha256: 'af9a496ed1f18d30c3d2c5b96cffd2c5af51222d86feff9e2d0b512e3c15d57e',
     behaviorSha256: '5ca1d436e9b32a6b5e1022842440313b033288e0ceee82de200031dbc9ce5fb0',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'af18e496-fef9-4869-867b-bdac653cafd0',
-    name: 'Shepherd of Rot',
-    handledLines: ['{T}: Each player loses 1 life for each Zombie on the battlefield.'],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'tap',
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'eachPlayerLosesLife',
-                amount: {
-                  kind: 'countPermanents',
-                  selector: {
-                    kind: 'subtype',
-                    value: 'Zombie',
-                  },
-                  scope: 'all',
-                },
-              },
-            ],
-            description: '{T}: Each player loses 1 life for each Zombie on the battlefield.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-007',
-    patchSha256: '54f117e6fe3a3709a1ea0bb1dccd98a39d639d581dfb60dd8333335f2f3a4389',
-    behaviorSha256: '8db5bc9fe2598123782d911621562c602cf33b6f8f95f60256986191781c5a37',
     acceptedBy: 'main-thread',
   },
   {
@@ -19361,45 +18346,6 @@ const BATCH_CHUNK_008: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-008',
     patchSha256: '6c78d7906a75fa7549db652f9c1d0652ace70b0b06ca91e639921c34396f7c6b',
     behaviorSha256: '0a4638f1673073bbcbbeec89f1636fc840796209e90eb6992e32ded9d14f0cd0',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '92c9aad6-35ec-425d-be7d-393328992820',
-    name: 'Glimmerpost',
-    handledLines: ['When this land enters, you gain 1 life for each Locus on the battlefield.'],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'gainLife',
-              amount: {
-                kind: 'countPermanents',
-                selector: {
-                  kind: 'subtype',
-                  value: 'Locus',
-                },
-                scope: 'all',
-              },
-            },
-          ],
-          description: 'When this land enters, you gain 1 life for each Locus on the battlefield.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-008',
-    patchSha256: 'b9595acd73da59eff83de4e303ae81094361b98271d9e6c4168364f51e5b1801',
-    behaviorSha256: '0236b3de7e2111735bcb1c33d504f6020498b4b92003373ea35b8b82ea23b55a',
     acceptedBy: 'main-thread',
   },
   {
@@ -21446,36 +20392,6 @@ const BATCH_CHUNK_009: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '7f715f72-5444-4ab3-a6ca-3d5bfd0d4851',
-    name: 'Airborne Aid',
-    handledLines: ['Draw a card for each Bird on the battlefield.'],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [],
-        effects: [
-          {
-            op: 'draw',
-            count: {
-              kind: 'countPermanents',
-              selector: {
-                kind: 'subtype',
-                value: 'Bird',
-              },
-              scope: 'all',
-            },
-          },
-        ],
-        description: 'Draw a card for each Bird on the battlefield.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-009',
-    patchSha256: '486f36924bd247a2dc5cdf7b2f72ee2b0628740e00f272449b5472478ba28d31',
-    behaviorSha256: '99ae0053dc4f9a3bdad7a4c7872e53d6d8a0ace7678e1a6a4679e8da8a3127ff',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '389d459d-446a-4b84-82b2-a30fe6ced11f',
     name: 'Batterbone',
     handledLines: ['Living weapon'],
@@ -21731,84 +20647,6 @@ const BATCH_CHUNK_009: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-009',
     patchSha256: '060a60e3afec8e2a19f396142e4ac54d581294814c019b0dacd8b41aeb1284fb',
     behaviorSha256: '59343bc1dd9214aeae773d86ea4502dfc2e69e1e0278b87e77bd392cf410f308',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '9bd013df-ad75-4099-940b-1765c58faf26',
-    name: 'Castle Doom',
-    handledLines: [
-      '{3}, {T}, Sacrifice an artifact: Create a 3/3 colorless Robot Villain artifact creature token named Doombot. Activate only as a sorcery.',
-    ],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 3,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 0,
-                  R: 0,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-            {
-              kind: 'tap',
-            },
-            {
-              kind: 'sacrificeOther',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'type',
-                    value: 'Artifact',
-                  },
-                ],
-              },
-            },
-          ],
-          timing: 'sorcery',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'createToken',
-                spec: {
-                  name: 'Doombot',
-                  typeLine: 'Token Artifact Creature — Robot Villain',
-                  types: ['Artifact', 'Creature'],
-                  subtypes: ['Robot', 'Villain'],
-                  colors: [],
-                  power: 3,
-                  toughness: 3,
-                },
-                count: {
-                  kind: 'const',
-                  n: 1,
-                },
-              },
-            ],
-            description:
-              '{3}, {T}, Sacrifice an artifact: Create a 3/3 colorless Robot Villain artifact creature token named Doombot. Activate only as a sorcery.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-009',
-    patchSha256: '7ec875812b85aa7029a71f76861ab44fc9ab3560b81117aea9a5ee7f446eee65',
-    behaviorSha256: '0a4b8e47b521182e397caa819d2e95e4330159eb4af8402e16993a54d68fa3cf',
     acceptedBy: 'main-thread',
   },
   {
@@ -29809,50 +28647,6 @@ const BATCH_CHUNK_012: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '923b725a-e189-4b61-b01a-c5056f1328ba',
-    name: 'Blessing of Leeches',
-    handledLines: ['{0}: Regenerate enchanted creature.'],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 0,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 0,
-                  R: 0,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'regenerate',
-                target: 'attachedToSource',
-              },
-            ],
-            description: '{0}: Regenerate enchanted creature.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-012',
-    patchSha256: '02506585547b322a265f083e80082b2a753ba7da01f7d7cdcc1a9ff995e0c3b4',
-    behaviorSha256: 'e5d1e2a09a324203c57c796da5c07bc218cab3de144be3ec238e515f93c81673',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'eec7500b-418d-4387-beb2-d53e047c1d22',
     name: 'Brand',
     handledLines: ['Gain control of all permanents you own.'],
@@ -30513,89 +29307,6 @@ const BATCH_CHUNK_012: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-012',
     patchSha256: 'f3166cfe09fc310dc914c9e3cc484d8edaa5465bb9a449b979bd726cb235bd00',
     behaviorSha256: '11b59ee2f8b571808d4e7fe8b88b502c93b72f1aacbf6f1e3292214487d4a858',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'f746612a-fbed-44ca-b2cc-5928e10cf4bb',
-    name: 'Grove of the Guardian',
-    handledLines: [
-      '{3}{G}{W}, {T}, Tap two untapped creatures you control, Sacrifice this land: Create an 8/8 green and white Elemental creature token with vigilance.',
-    ],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 3,
-                colored: {
-                  W: 1,
-                  U: 0,
-                  B: 0,
-                  R: 0,
-                  G: 1,
-                },
-                colorless: 0,
-              },
-            },
-            {
-              kind: 'tap',
-            },
-            {
-              kind: 'tapOthers',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                ],
-              },
-              count: 2,
-            },
-            {
-              kind: 'sacrificeSelf',
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'createToken',
-                spec: {
-                  name: 'Elemental',
-                  typeLine: 'Token Creature — Elemental',
-                  types: ['Creature'],
-                  subtypes: ['Elemental'],
-                  colors: ['G', 'W'],
-                  power: 8,
-                  toughness: 8,
-                  keywords: ['vigilance'],
-                },
-                count: {
-                  kind: 'const',
-                  n: 1,
-                },
-              },
-            ],
-            description:
-              '{3}{G}{W}, {T}, Tap two untapped creatures you control, Sacrifice this land: Create an 8/8 green and white Elemental creature token with vigilance.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-012',
-    patchSha256: '0653feb0efd4c6ed893dbb002f436a402c50bf50504b67ea8ec34a37136abdde',
-    behaviorSha256: '1907c1d07d0ab14c9d5c80caf2df42333d9e2ab3a137f6e986814ae77577b73a',
     acceptedBy: 'main-thread',
   },
   {
@@ -33581,57 +32292,6 @@ const BATCH_CHUNK_013: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '4a8e1f8e-3740-4ff3-b7fa-390ea278fb95',
-    name: 'Herbal Poultice',
-    handledLines: ['{3}, Sacrifice this artifact: Regenerate target creature.'],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 3,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 0,
-                  R: 0,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-            {
-              kind: 'sacrificeSelf',
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [
-              {
-                kind: 'creature',
-              },
-            ],
-            effects: [
-              {
-                op: 'regenerate',
-                target: 0,
-              },
-            ],
-            description: '{3}, Sacrifice this artifact: Regenerate target creature.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-013',
-    patchSha256: 'bb55969dd8e5988df85fa12a8de59d5023254b78485b5479c0f36a4cbc971c0a',
-    behaviorSha256: '1d8b866ce05b05092d8fd5c122843ede63fd460f0d3b454a537e9366d2ce9ea2',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'b9ea0d4c-cd71-4817-8213-96899e1a14bb',
     name: 'Hour of Devastation',
     handledLines: [
@@ -34498,62 +33158,6 @@ const BATCH_CHUNK_013: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'd0732ebf-91ad-4e3c-a09a-f410d20587fc',
-    name: 'Ragged Playmate',
-    handledLines: ["{1}, {T}: Target creature with power 2 or less can't be blocked this turn."],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 1,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 0,
-                  R: 0,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-            {
-              kind: 'tap',
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [
-              {
-                kind: 'creature',
-                filter: {
-                  kind: 'powerAtMost',
-                  n: 2,
-                },
-              },
-            ],
-            effects: [
-              {
-                op: 'cantBeBlockedUntilEot',
-                target: 0,
-              },
-            ],
-            description:
-              "{1}, {T}: Target creature with power 2 or less can't be blocked this turn.",
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-013',
-    patchSha256: '41ae75e738d05fb5d5263810079cc315423cc87cf7518493e26dba7dee48e7dc',
-    behaviorSha256: 'a72cd11156562dbc14f32c1a5e4cdbc0297797922890358c4f7421b84a08cef2',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '5a7f09d3-e4a8-4987-a731-a68fc748277d',
     name: 'Raphael, Tag Team Tough',
     handledLines: [
@@ -35352,57 +33956,6 @@ const BATCH_CHUNK_014: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '776aa036-08aa-4fa0-82bd-c09e6e3e2c5e',
-    name: "Bessie, the Doctor's Roadster",
-    handledLines: [
-      "Whenever ~ attacks, another target legendary creature can't be blocked this turn.",
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'attacks',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [
-            {
-              kind: 'creature',
-              filter: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'other',
-                  },
-                  {
-                    kind: 'supertype',
-                    value: 'Legendary',
-                  },
-                ],
-              },
-            },
-          ],
-          effects: [
-            {
-              op: 'cantBeBlockedUntilEot',
-              target: 0,
-            },
-          ],
-          description:
-            "Whenever Bessie attacks, another target legendary creature can't be blocked this turn.",
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-014',
-    patchSha256: '0e038673b817103c1c479c345580a42ecf98df7efd2f0c5bc6c0a9585e637d63',
-    behaviorSha256: 'bf27f052f8f6af3a814bf172c60c632dbc55d64184d823bfa6e5158076e4c775',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'c792229b-4a0f-48d5-93e5-60bd4cae9c42',
     name: 'Bretagard Stronghold',
     handledLines: [
@@ -35646,103 +34199,6 @@ const BATCH_CHUNK_014: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-014',
     patchSha256: 'd34b786b265f084b0a6382a7db09f1064b8b0bf99dcb418dd29ece0e07a82705',
     behaviorSha256: '0eeca6d0933d984b2fc201c9ed67610fa565c66f9184ad014bad437782cb5519',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'afe4a60c-747a-439b-bf61-cd323b8dffe7',
-    name: 'Clammy Prowler',
-    handledLines: [
-      "Whenever this creature attacks, another target attacking creature can't be blocked this turn.",
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'attacks',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [
-            {
-              kind: 'creature',
-              filter: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'other',
-                  },
-                  {
-                    kind: 'combatRole',
-                    role: 'attacking',
-                  },
-                ],
-              },
-            },
-          ],
-          effects: [
-            {
-              op: 'cantBeBlockedUntilEot',
-              target: 0,
-            },
-          ],
-          description:
-            "Whenever this creature attacks, another target attacking creature can't be blocked this turn.",
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-014',
-    patchSha256: '9d2cc9888669bd2038f5d6f58f8214a1c9d7a44c1357059cefb4c66f26c899bc',
-    behaviorSha256: 'ea9a99f55dfccd5ff19fa251dbfed61c0c5b41ff29859da683a1966605e74103',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '29f4c69a-ca59-4e9f-a808-87ba85b34f2f',
-    name: 'Dark Privilege',
-    handledLines: ['Sacrifice a creature: Regenerate enchanted creature.'],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'sacrificeOther',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                ],
-              },
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'regenerate',
-                target: 'attachedToSource',
-              },
-            ],
-            description: 'Sacrifice a creature: Regenerate enchanted creature.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-014',
-    patchSha256: '8d1db0b3a017b3383a5a09bcb9e4b8c3a4750542a4c42a39ad03544007d9c043',
-    behaviorSha256: '8485f29547926c2509d621175b7e098e5d6b2a5e580aa0e153b8d34517aff5fd',
     acceptedBy: 'main-thread',
   },
   {
@@ -36890,58 +35346,6 @@ const BATCH_CHUNK_014: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '88350861-244c-4634-9bc9-e9a79401bd02',
-    name: 'Krosan Warchief',
-    handledLines: ['{1}{G}: Regenerate target Beast.'],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 1,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 0,
-                  R: 0,
-                  G: 1,
-                },
-                colorless: 0,
-              },
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [
-              {
-                kind: 'creature',
-                filter: {
-                  kind: 'subtype',
-                  value: 'Beast',
-                },
-              },
-            ],
-            effects: [
-              {
-                op: 'regenerate',
-                target: 0,
-              },
-            ],
-            description: '{1}{G}: Regenerate target Beast.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-014',
-    patchSha256: '850d713bc809a78eaa7796385bc45b5b69b1a1ff70b249bacca9a19c9b4af4ce',
-    behaviorSha256: '272f302edb2b687db15203dc8b43262b514a8aee1fcb6584dc7237b88b13a4bf',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'f104b361-8000-4eda-b530-1502528e09f9',
     name: 'Leeching Sliver',
     handledLines: ['Whenever a Sliver you control attacks, defending player loses 1 life.'],
@@ -37372,61 +35776,6 @@ const BATCH_CHUNK_014: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-014',
     patchSha256: '42c0c855105760a3dddc710079b33ef226923e485f6f7ef8afe4430fbb5bc344',
     behaviorSha256: 'ab6d7d98064d7e7acc95c7aabd3af634725adfe7cef8df25a951797f3a8d0b15',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '309a57cb-cc08-4892-bc63-c424ca9c5b43',
-    name: 'Savage Thallid',
-    handledLines: ['Sacrifice a Saproling: Regenerate target Fungus.'],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'sacrificeOther',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'subtype',
-                    value: 'Saproling',
-                  },
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                ],
-              },
-              count: 1,
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [
-              {
-                kind: 'creature',
-                filter: {
-                  kind: 'subtype',
-                  value: 'Fungus',
-                },
-              },
-            ],
-            effects: [
-              {
-                op: 'regenerate',
-                target: 0,
-              },
-            ],
-            description: 'Sacrifice a Saproling: Regenerate target Fungus.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-014',
-    patchSha256: '84f11998f9b5fdafffbbacee27a2aa92ccdeef74710031d03bc83228a489e613',
-    behaviorSha256: 'bb0744f869b66e158598c681530ecbc6973b7a04f8efef4f653909741136328d',
     acceptedBy: 'main-thread',
   },
   {
@@ -39501,47 +37850,6 @@ const BATCH_CHUNK_015: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '1005bc16-8a6a-476a-a647-4ed40d2e96de',
-    name: 'Goblin Tunneler',
-    handledLines: ["{T}: Target creature with power 2 or less can't be blocked this turn."],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'tap',
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [
-              {
-                kind: 'creature',
-                filter: {
-                  kind: 'powerAtMost',
-                  n: 2,
-                },
-              },
-            ],
-            effects: [
-              {
-                op: 'cantBeBlockedUntilEot',
-                target: 0,
-              },
-            ],
-            description: "{T}: Target creature with power 2 or less can't be blocked this turn.",
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-015',
-    patchSha256: '005bb2dd1b9db431a3f7bf804ad983f11acb97e6e0446e8722c7cc5e6527023c',
-    behaviorSha256: 'e33bfefdaafc63ce1677aa0f7d8d35a36b57982e0c3ea7cbf9fe019bf70c3463',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '40e0665d-57b8-4c19-9fb8-b3155d7bbb94',
     name: 'Graduation Day',
     handledLines: [
@@ -41401,42 +39709,6 @@ const BATCH_CHUNK_016: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-016',
     patchSha256: '3e91aa5d932d1ab274da3df3c3fa2601285e76ac8f10ab4da2e46e3d2d788bf7',
     behaviorSha256: 'f0f8f22e53bfa4c1e15a4b69c5b059df78f701be8393cfc1bcccb4280100fd04',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'dccd0533-fda0-41ff-b540-c4f1bb32fc95',
-    name: 'Blunt the Assault',
-    handledLines: [
-      'You gain 1 life for each creature on the battlefield. Prevent all combat damage that would be dealt this turn.',
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [],
-        effects: [
-          {
-            op: 'gainLife',
-            amount: {
-              kind: 'countPermanents',
-              selector: {
-                kind: 'type',
-                value: 'Creature',
-              },
-              scope: 'all',
-            },
-          },
-          {
-            op: 'preventCombatDamageAll',
-          },
-        ],
-        description:
-          'You gain 1 life for each creature on the battlefield. Prevent all combat damage that would be dealt this turn.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-016',
-    patchSha256: 'c87e9ecfb9b8f6318c2efc5acaf1fab824e0de890218d5f9571e4294cb104f07',
-    behaviorSha256: '9d66bb2b441dc9927c38f5d53208fa62df5c389b7346801cfc44efc0f343fa4d',
     acceptedBy: 'main-thread',
   },
   {
@@ -43497,59 +41769,6 @@ const BATCH_CHUNK_016: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-016',
     patchSha256: '9f6aa269709a2c83db201f6a577f074ced8bb95b6ad69721bf71dfc99dd41f8a',
     behaviorSha256: '40a935f77a0d9282e89eb7ee1912fd611f57d526d0a08c1c72044d4b66bc3b21',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'e1899133-635d-46ff-b90d-6f8d46a1ffe1',
-    name: 'Vital Splicer',
-    handledLines: ['{1}: Regenerate target Golem you control.'],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 1,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 0,
-                  R: 0,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [
-              {
-                kind: 'creature',
-                controller: 'you',
-                filter: {
-                  kind: 'subtype',
-                  value: 'Golem',
-                },
-              },
-            ],
-            effects: [
-              {
-                op: 'regenerate',
-                target: 0,
-              },
-            ],
-            description: '{1}: Regenerate target Golem you control.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-016',
-    patchSha256: 'ca7096d6820c353e53d3d79d0bd532c8762892d6a83babd7c69b9ec0677ecdc5',
-    behaviorSha256: '8b3dbb5c7b1a1c6325aa5efd34cac659985037cca85535b08734d00faa82bbb7',
     acceptedBy: 'main-thread',
   },
   {

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "card": "Harbinger of the Seas",
+  "supportCards": [
+    {
+      "name": "Scenario Grove",
+      "typeLine": "Land — Forest",
+      "oracleText": "{T}: Add {G}{G}."
+    },
+    {
+      "name": "Scenario Grind",
+      "typeLine": "Sorcery",
+      "manaCost": "{U}",
+      "oracleText": "Target player mills two cards."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "harbinger-of-the-seas-turns-a-land-into-an-island",
+      "title": "Harbinger of the Seas: a nonbasic land taps for blue",
+      "clauses": [1],
+      "instructions": [
+        "Cast Harbinger of the Seas with three Islands.",
+        "Cast Scenario Grind, which costs {U}, with Scenario Grove, which taps for {G}{G}."
+      ],
+      "expectedOutcome": "Scenario Grove is only an Island, so it pays {U} and P2 mills two cards.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Scenario Grove", "Island", "Island", "Island"],
+          "hand": ["Harbinger of the Seas", "Scenario Grind"]
+        },
+        "P2": {
+          "libraryTop": ["Plains", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Harbinger of the Seas/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Grind/",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Plains", "Swamp"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Grove",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}

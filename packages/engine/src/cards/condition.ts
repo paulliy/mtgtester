@@ -41,6 +41,7 @@ import {
   getDefByOracleId,
   manaSourcesFor,
   opponentsOf,
+  lifeBudget,
 } from '../state/queries';
 import type { GameContext } from '../state/types';
 import { canPay, describeManaCost } from '../mana/cost';
@@ -350,7 +351,12 @@ export type Condition =
   | {
       kind: 'playerStat';
       who: 'you' | 'anOpponent';
-      stat: 'cardsInGraveyard' | 'poisonCounters' | 'cardsDrawnThisTurn' | 'spellsCastThisTurn';
+      stat:
+        | 'cardsInGraveyard'
+        | 'poisonCounters'
+        | 'cardsDrawnThisTurn'
+        | 'spellsCastThisTurn'
+        | 'landsPlayedThisTurn';
       cmp: Comparison;
       n: number;
     }
@@ -676,6 +682,8 @@ export function evaluateCondition(
             return player.cardsDrawnThisTurn;
           case 'spellsCastThisTurn':
             return player.spellsCastThisTurn;
+          case 'landsPlayedThisTurn':
+            return player.landsPlayedThisTurn;
           default:
             return assertNever(which, 'playerStat stat');
         }
@@ -1063,15 +1071,7 @@ export function* resolveCondition(
       if (player === undefined) throw new Error(`unknown player ${source.controllerId}`);
       const sources = manaSourcesFor(ctx, player.id);
       const allows = allowanceFor(ctx, player.id, { kind: 'other' });
-      if (
-        !canPay(
-          condition.cost,
-          player.manaEntries,
-          sources,
-          allows,
-          playerLifeLocked(ctx, player.id) ? 0 : player.life,
-        )
-      )
+      if (!canPay(condition.cost, player.manaEntries, sources, allows, lifeBudget(ctx, player)))
         return false;
       const outcome = yield {
         decisionType: 'general',

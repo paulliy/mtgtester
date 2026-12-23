@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "card": "River of Tears",
+  "supportCards": [
+    {
+      "name": "Scenario Shade",
+      "typeLine": "Creature — Shade",
+      "manaCost": "{B}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Grind",
+      "typeLine": "Sorcery",
+      "manaCost": "{U}",
+      "oracleText": "Target player mills two cards."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "river-of-tears-black-after-a-land-drop",
+      "title": "River of Tears: black mana after you play a land",
+      "clauses": [1],
+      "instructions": ["Play River of Tears.", "Cast Scenario Shade, which costs {B}, with it."],
+      "expectedOutcome": "River of Tears was the land played this turn, so it adds {B}.",
+      "seats": {
+        "P1": {
+          "hand": ["River of Tears", "Scenario Shade"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Play River of Tears/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Shade/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Shade"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "River of Tears",
+            "equals": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "river-of-tears-blue-before-a-land-drop",
+      "title": "River of Tears: blue mana before you play a land",
+      "clauses": [1],
+      "instructions": [
+        "Without playing a land, cast Scenario Grind, which costs {U}, with River of Tears."
+      ],
+      "expectedOutcome": "P2 mills two cards.",
+      "seats": {
+        "P1": {
+          "battlefield": ["River of Tears"],
+          "hand": ["Scenario Grind"]
+        },
+        "P2": {
+          "libraryTop": ["Plains", "Swamp", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Grind/",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Plains", "Swamp"],
+            "lacks": ["Mountain"]
+          }
+        }
+      ]
+    }
+  ]
+}

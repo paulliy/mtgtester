@@ -20,21 +20,21 @@ import {
 import type { QueueEntry } from '../../../../scripts/card-compiler/run';
 
 const root = resolve(import.meta.dirname, '../../../..');
-const PATCH = 'docs/reviews/card-compiler-trial-01/patches/yavimaya-hollow.json';
+const PATCH = 'docs/reviews/card-compiler-trial-02/patches/novijen-heart-of-progress.json';
 const patchBytes = readFileSync(resolve(root, PATCH));
 const pinned = new Map(pinnedPool().map((row) => [row.card.name, row]));
-const hollow = pinned.get('Yavimaya Hollow')!;
+const novijen = pinned.get('Novijen, Heart of Progress')!;
 
-/** Yavimaya Hollow's real queue entry, accepted. Its patch was hand-audited in trial 01. */
+/** Novijen, Heart of Progress's real queue entry, accepted. It passed trial 02's checks. */
 const accepted = (over: Partial<QueueEntry> = {}): QueueEntry => ({
-  name: 'Yavimaya Hollow',
-  oracleId: hollow.card.oracleId,
+  name: 'Novijen, Heart of Progress',
+  oracleId: novijen.card.oracleId,
   source: 'compiler@haiku-worker',
   status: 'compiled-checked',
-  handledLines: ['{G}, {T}: Regenerate target creature.'],
+  handledLines: ['{G}{U}, {T}: Put a +1/+1 counter on each creature that entered this turn.'],
   patch: PATCH,
-  patchSha256: 'a637eae16db68d9a6a8fab4d67a6a472076d8d9338043183790f192f4a9c48ad',
-  trial: 'docs/reviews/card-compiler-trial-01',
+  patchSha256: 'c02b29ac2db6bd2046e6152e6873cf0ceabcb869b2f896dec6f3de099f435ab8',
+  trial: 'docs/reviews/card-compiler-trial-02',
   smokeExercised: true,
   review: { verdict: 'accepted', by: 'test' },
   ...over,
@@ -63,12 +63,12 @@ describe('promoting compiled cards', () => {
     expect(cards).toHaveLength(1);
     const card = cards[0]!;
     expect(card).toMatchObject({
-      name: 'Yavimaya Hollow',
-      oracleId: hollow.card.oracleId,
-      handledLines: ['{G}, {T}: Regenerate target creature.'],
+      name: 'Novijen, Heart of Progress',
+      oracleId: novijen.card.oracleId,
+      handledLines: ['{G}{U}, {T}: Put a +1/+1 counter on each creature that entered this turn.'],
       source: 'compiler@haiku-worker',
-      trial: 'docs/reviews/card-compiler-trial-01',
-      patchSha256: 'a637eae16db68d9a6a8fab4d67a6a472076d8d9338043183790f192f4a9c48ad',
+      trial: 'docs/reviews/card-compiler-trial-02',
+      patchSha256: 'c02b29ac2db6bd2046e6152e6873cf0ceabcb869b2f896dec6f3de099f435ab8',
       acceptedBy: 'test',
     });
     expect(card.def.activatedAbilities).toHaveLength(1);
@@ -86,7 +86,7 @@ describe('promoting compiled cards', () => {
   it('skips a card that is already promoted, and keeps to the trial asked for', () => {
     const already = selectForPromotion(
       [accepted()],
-      context({ promoted: new Set([hollow.card.oracleId]) }),
+      context({ promoted: new Set([novijen.card.oracleId]) }),
     );
     expect(already).toEqual({ cards: [], refused: [] });
     const otherTrial = selectForPromotion([accepted()], context(), { trial: 'some/other-trial' });
@@ -162,9 +162,9 @@ describe('promoting compiled cards', () => {
   });
 
   it('refuses a patch written for lines the card no longer leaves unparsed', () => {
-    // The patch is Yavimaya Hollow's; any other unmodeled card's unparsed line is a different one.
+    // The patch is Novijen, Heart of Progress's; any other unmodeled card's unparsed line is a different one.
     const other = [...pinned.values()].find(
-      (row) => row.card.name !== 'Yavimaya Hollow' && !interpretCard(row.card).modeled,
+      (row) => row.card.name !== 'Novijen, Heart of Progress' && !interpretCard(row.card).modeled,
     )!;
     const moved = Buffer.from(
       JSON.stringify({ ...JSON.parse(patchBytes.toString()), oracleId: other.card.oracleId }),
@@ -186,11 +186,11 @@ describe('promoting compiled cards', () => {
 
 describe('a stranded compiled card', () => {
   const card = selectForPromotion([accepted()], context()).cards[0]!;
-  const alone = interpretCard(hollow.card);
+  const alone = interpretCard(novijen.card);
 
   it('is unmodeled while the interpreter still cannot read the line', () => {
     expect(alone.modeled).toBe(false);
-    expect(strandedReading(hollow, card, () => alone)).toBe('unmodeled');
+    expect(strandedReading(novijen, card, () => alone)).toBe('unmodeled');
   });
 
   it('agrees when the interpreter reads the same behavior, in any ability order', () => {
@@ -202,11 +202,10 @@ describe('a stranded compiled card', () => {
       activatedAbilities: [ability, ...alone.activatedAbilities] as typeof alone.activatedAbilities,
     });
     const ability = card.def.activatedAbilities![0]!;
-    expect(strandedReading(hollow, card, reading(ability))).toBe('agrees');
-    // Regenerating only a creature you control is a different card.
-    const narrowed = JSON.parse(JSON.stringify(ability)) as typeof ability;
-    (narrowed.ability.targets[0] as { controller?: string }).controller = 'you';
-    expect(strandedReading(hollow, card, reading(narrowed))).toBe('differs');
+    expect(strandedReading(novijen, card, reading(ability))).toBe('agrees');
+    // The same ability only at sorcery speed is a different card.
+    const narrowed = { ...ability, timing: 'sorcery' as const };
+    expect(strandedReading(novijen, card, reading(narrowed))).toBe('differs');
   });
 });
 
@@ -226,7 +225,7 @@ describe('the generated module', () => {
     // A batch left empty by `retire` is dropped, so retiring a whole batch restores the file.
     expect(module).not.toContain('CHUNK_00');
     const second = module.slice(module.indexOf('BATCH_CHUNK_02:'));
-    expect(second.indexOf('Yavimaya Hollow')).toBeLessThan(second.indexOf('Zebra'));
+    expect(second.indexOf('Novijen, Heart of Progress')).toBeLessThan(second.indexOf('Zebra'));
     expect(() => renderCompiledModule([{ id: 'Chunk 01', cards: [card] }])).toThrow(/batch id/);
   });
 });
