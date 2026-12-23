@@ -5744,7 +5744,7 @@
     },
     {
       "sourceFile": "packages/engine/src/cards/overrides/white-black-control-protection-stack.ts",
-      "uniqueOracleIds": 1,
+      "uniqueOracleIds": 0,
       "status": "unreviewed"
     },
     {
@@ -7341,6 +7341,13 @@
       "sourceFile": "packages/engine/src/cards/overrides/living-energy.ts",
       "restoredIn": "coverage-lane2-batch11",
       "note": "Registration deleted: the interpreter reads 'those tokens plus an additional Thopter are created instead' as the same token-creation replacement."
+    },
+    {
+      "oracleId": "f0449cbd-855c-4c20-a1f5-f76a395d8d39",
+      "name": "Reprieve",
+      "sourceFile": "packages/engine/src/cards/overrides/white-black-control-protection-stack.ts",
+      "restoredIn": "coverage-batch62",
+      "note": "Registration deleted: the interpreter reads returning a target spell to its owner's hand and drawing a card."
     }
   ]
 }

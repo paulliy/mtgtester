@@ -462,50 +462,6 @@
     },
     {
       "rank": 13,
-      "feature": "Random selection of permanent, player or card",
-      "description": "Add random-choice ops: random one of chosen permanents, random player per permanent with control change, random card from hand to reveal/cast.",
-      "cards": 4,
-      "weightedCards": 4,
-      "weightedDecks": 61928,
-      "slotShare": 0.00007366,
-      "xmageKnown": 0,
-      "members": [
-        {
-          "name": "Chaos Defiler",
-          "rank": 6240,
-          "decks": 24440,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "'For each opponent, choose a nonland permanent that player controls, then destroy one of them chosen at random' has no schema form."
-        },
-        {
-          "name": "Scrambleverse",
-          "rank": 9392,
-          "decks": 13529,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "Each nonland permanent is given to a player chosen at random, and no schema effect makes a per-permanent random choice of player followed by control change and untap."
-        },
-        {
-          "name": "Last One Standing",
-          "rank": 9989,
-          "decks": 12253,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema cannot choose one creature at random and destroy every other creature, because destroyEach has no way to exclude the chosen one."
-        },
-        {
-          "name": "Wild Evocation",
-          "rank": 10242,
-          "decks": 11706,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema cannot reveal a card at random from each player's hand and then cast it without paying its mana cost, or put a land onto the battlefield, as an upkeep trigger for each player."
-        }
-      ]
-    },
-    {
-      "rank": 14,
       "feature": "Reveal/exile/mill-until loops with leftovers handling",
       "description": "Add a repeat-until-predicate reveal/exile/mill op (until creature/land/instant card or N cards) with rest to bottom/graveyard and optional cast or hand.",
       "cards": 4,
@@ -550,7 +506,7 @@
       ]
     },
     {
-      "rank": 15,
+      "rank": 14,
       "feature": "Mana spend restrictions by spell/cost predicate",
       "description": "Extend ManaRestriction with predicates: costs containing X, colored spells without X, nonartifact spells only (abilities/artifact spells allowed).",
       "cards": 4,
@@ -595,35 +551,7 @@
       ]
     },
     {
-      "rank": 16,
-      "feature": "Announced X where a fixed number is required",
-      "description": "Allow announced X (or a Value) for look-at-top counts, target counts and repeat counts (populate X times).",
-      "cards": 2,
-      "weightedCards": 2,
-      "weightedDecks": 55049,
-      "slotShare": 0.00006548,
-      "xmageKnown": 0,
-      "members": [
-        {
-          "name": "Stargaze",
-          "rank": 3931,
-          "decks": 41640,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "lookAtTopN takes a fixed numeric count, so \"look at twice X cards\" and \"put X cards into your hand\" cannot be stated with X."
-        },
-        {
-          "name": "Full Flowering",
-          "rank": 9454,
-          "decks": 13409,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The populate op has no repeat count, so 'populate X times' with X from the spell cannot be expressed."
-        }
-      ]
-    },
-    {
-      "rank": 17,
+      "rank": 15,
       "feature": "Damage prevention variants",
       "description": "Add permanent prevent combat damage dealt by self and colored-source damage shields.",
       "cards": 1,
@@ -643,7 +571,7 @@
       ]
     },
     {
-      "rank": 18,
+      "rank": 16,
       "feature": "Shares-a-creature-type selector",
       "description": "Add a selector for cards sharing a creature type with the source or dying creature.",
       "cards": 2,
@@ -671,7 +599,7 @@
       ]
     },
     {
-      "rank": 19,
+      "rank": 17,
       "feature": "Enter-with-counters rider on blink, reanimation and copy",
       "description": "Let blink/graveyardToBattlefield/copy-as-enters ops place (variable) +1/+1 counters on the returned object.",
       "cards": 2,
@@ -699,7 +627,43 @@
       ]
     },
     {
-      "rank": 20,
+      "rank": 18,
+      "feature": "Random selection of permanent, player or card",
+      "description": "Add random-choice ops: random one of chosen permanents, random player per permanent with control change, random card from hand to reveal/cast.",
+      "cards": 3,
+      "weightedCards": 3,
+      "weightedDecks": 49675,
+      "slotShare": 0.00005909,
+      "xmageKnown": 0,
+      "members": [
+        {
+          "name": "Chaos Defiler",
+          "rank": 6240,
+          "decks": 24440,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "'For each opponent, choose a nonland permanent that player controls, then destroy one of them chosen at random' has no schema form."
+        },
+        {
+          "name": "Scrambleverse",
+          "rank": 9392,
+          "decks": 13529,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "Each nonland permanent is given to a player chosen at random, and no schema effect makes a per-permanent random choice of player followed by control change and untap."
+        },
+        {
+          "name": "Wild Evocation",
+          "rank": 10242,
+          "decks": 11706,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The schema cannot reveal a card at random from each player's hand and then cast it without paying its mana cost, or put a land onto the battlefield, as an upkeep trigger for each player."
+        }
+      ]
+    },
+    {
+      "rank": 19,
       "feature": "Variable-count target slots and chosen-count value",
       "description": "Support 'any number of target' slots, distributing counters among them, and a Value counting the cards/targets chosen.",
       "cards": 3,
@@ -735,7 +699,7 @@
       ]
     },
     {
-      "rank": 21,
+      "rank": 20,
       "feature": "Counterspell riders",
       "description": "Add counter variants: counter then put on battlefield under your control, counter unless pay X with tap-lands penalty, lose life per creature for countered object's controller.",
       "cards": 3,
@@ -771,7 +735,7 @@
       ]
     },
     {
-      "rank": 22,
+      "rank": 21,
       "feature": "Grant retrace and umbra armor",
       "description": "Add static grants of retrace (cast from graveyard by discarding a land) and umbra armor to cards/Auras.",
       "cards": 2,
@@ -799,7 +763,7 @@
       ]
     },
     {
-      "rank": 23,
+      "rank": 22,
       "feature": "Conditional spell cost modification",
       "description": "Extend costReduction/tax with conditions: spell cast from graveyard, target is tapped, spells targeting this creature, spells the drawing player casts.",
       "cards": 3,
@@ -832,6 +796,26 @@
           "xmageBucket": "xmage-custom-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
           "reason": "No schema rule makes spells the drawing player casts this turn cost {2} more: costReduction only lowers costs, and opponentNonHandSpellCostIncrease covers only opponents' non-hand spells."
+        }
+      ]
+    },
+    {
+      "rank": 23,
+      "feature": "Announced X where a fixed number is required",
+      "description": "Allow announced X (or a Value) for look-at-top counts, target counts and repeat counts (populate X times).",
+      "cards": 1,
+      "weightedCards": 1,
+      "weightedDecks": 41640,
+      "slotShare": 0.00004953,
+      "xmageKnown": 0,
+      "members": [
+        {
+          "name": "Stargaze",
+          "rank": 3931,
+          "decks": 41640,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "lookAtTopN takes a fixed numeric count, so \"look at twice X cards\" and \"put X cards into your hand\" cannot be stated with X."
         }
       ]
     },
@@ -993,34 +977,6 @@
     },
     {
       "rank": 31,
-      "feature": "Damage-would-kill replacement: exile instead",
-      "description": "Add a this-turn replacement exiling creatures damaged by the effect that would die.",
-      "cards": 2,
-      "weightedCards": 2,
-      "weightedDecks": 31167,
-      "slotShare": 0.00003707,
-      "xmageKnown": 2,
-      "members": [
-        {
-          "name": "Anger of the Gods",
-          "rank": 6796,
-          "decks": 21908,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "damageEach deals the damage but has no way to make creatures damaged this way be exiled instead of dying this turn."
-        },
-        {
-          "name": "Fiery Annihilation",
-          "rank": 11671,
-          "decks": 9259,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema cannot select an Equipment attached to the chosen target creature (the attachedToSource selector is relative to the source, not another target), and it has no 'if that creature would die this turn, exile it instead' replacement."
-        }
-      ]
-    },
-    {
-      "rank": 32,
       "feature": "Modern keyword actions (venture, ring tempts, suspect, crime)",
       "description": "Add venture, the Ring tempts you, suspect state and commit-a-crime trigger.",
       "cards": 3,
@@ -1056,7 +1012,7 @@
       ]
     },
     {
-      "rank": 33,
+      "rank": 32,
       "feature": "Count of objects affected by the previous effect",
       "description": "Add a Value for 'for each creature destroyed/sacrificed this way' counting results of the preceding effect.",
       "cards": 1,
@@ -1076,7 +1032,7 @@
       ]
     },
     {
-      "rank": 34,
+      "rank": 33,
       "feature": "Mana production variants",
       "description": "Add single-shared-color X mana and optional addMana.",
       "cards": 1,
@@ -1096,7 +1052,7 @@
       ]
     },
     {
-      "rank": 35,
+      "rank": 34,
       "feature": "Put onto battlefield tapped and attacking or attached",
       "description": "Add ops to put a card onto the battlefield tapped and attacking, or attached to a chosen creature.",
       "cards": 1,
@@ -1116,7 +1072,7 @@
       ]
     },
     {
-      "rank": 36,
+      "rank": 35,
       "feature": "Static permission to cast spells with flash",
       "description": "Add static rule letting players cast (matching) spells as though they had flash, optionally only during a given step.",
       "cards": 1,
@@ -1136,7 +1092,7 @@
       ]
     },
     {
-      "rank": 37,
+      "rank": 36,
       "feature": "Select-by-target-player scope",
       "description": "Let selectors/ops scope to a targeted player's permanents (tap all, destroy all, return each commander).",
       "cards": 1,
@@ -1156,7 +1112,7 @@
       ]
     },
     {
-      "rank": 38,
+      "rank": 37,
       "feature": "Counters read from events and other permanents",
       "description": "Add Values for number/kind of counters placed in the triggering event and counters on another permanent (token P/T).",
       "cards": 2,
@@ -1184,7 +1140,7 @@
       ]
     },
     {
-      "rank": 39,
+      "rank": 38,
       "feature": "Count of distinct names/powers",
       "description": "Add Values counting differently named lands and different powers among creatures.",
       "cards": 1,
@@ -1204,7 +1160,7 @@
       ]
     },
     {
-      "rank": 40,
+      "rank": 39,
       "feature": "Unless-you-do non-mana payments",
       "description": "Support 'unless you return a land / tap two creatures' as a choice with sacrifice-or-draw fallback.",
       "cards": 1,
@@ -1220,6 +1176,26 @@
           "xmageBucket": "xmage-known-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
           "reason": "The schema has no optional 'may tap two creatures and/or Treasures' choice (tapping as a trigger cost) that branches to draw a card or sacrifice the enchantment."
+        }
+      ]
+    },
+    {
+      "rank": 40,
+      "feature": "Damage-would-kill replacement: exile instead",
+      "description": "Add a this-turn replacement exiling creatures damaged by the effect that would die.",
+      "cards": 1,
+      "weightedCards": 1,
+      "weightedDecks": 9259,
+      "slotShare": 0.00001101,
+      "xmageKnown": 1,
+      "members": [
+        {
+          "name": "Fiery Annihilation",
+          "rank": 11671,
+          "decks": 9259,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The schema cannot select an Equipment attached to the chosen target creature (the attachedToSource selector is relative to the source, not another target), and it has no 'if that creature would die this turn, exile it instead' replacement."
         }
       ]
     },
@@ -1466,6 +1442,10 @@
       "by": "modeled"
     },
     {
+      "name": "Anger of the Gods",
+      "by": "modeled"
+    },
+    {
       "name": "Anticognition",
       "by": "modeled"
     },
@@ -1594,6 +1574,10 @@
       "by": "modeled"
     },
     {
+      "name": "Full Flowering",
+      "by": "modeled"
+    },
+    {
       "name": "Game Over",
       "by": "modeled"
     },
@@ -1655,6 +1639,10 @@
     },
     {
       "name": "Lab Rats",
+      "by": "modeled"
+    },
+    {
+      "name": "Last One Standing",
       "by": "modeled"
     },
     {

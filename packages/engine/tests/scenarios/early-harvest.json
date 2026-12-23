@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "card": "Early Harvest",
+  "supportCards": [
+    {
+      "name": "Scenario Grove",
+      "typeLine": "Land",
+      "oracleText": "{T}: Add {G}."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "early-harvest-basics-only",
+      "title": "Early Harvest: only basic lands untap",
+      "clauses": [1],
+      "instructions": ["Tap everything for mana, then cast Early Harvest on yourself."],
+      "expectedOutcome": "The two basic lands untap. Scenario Grove, a nonbasic land, stays tapped.",
+      "seats": {
+        "P1": {
+          "hand": ["Early Harvest"],
+          "battlefield": ["Forest", "Island", "Scenario Grove"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Early Harvest/",
+          "targets": ["P1"]
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Forest",
+            "player": "P1",
+            "equals": false
+          }
+        },
+        {
+          "tapped": {
+            "card": "Island",
+            "player": "P1",
+            "equals": false
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Grove",
+            "player": "P1",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}

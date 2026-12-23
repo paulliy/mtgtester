@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "card": "Sleep",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "sleep-stays-tapped",
+      "title": "Sleep: the creatures miss that player's next untap step",
+      "clauses": [1],
+      "instructions": ["Cast Sleep on P2, then let P2's turn begin."],
+      "expectedOutcome": "P2's creatures are still tapped after P2's untap step.",
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "end": {
+        "turn": 5
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Sleep"],
+          "battlefield": ["Island", "Island", "Island", "Island"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Sleep/",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Scenario Bear",
+            "player": "P2",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}

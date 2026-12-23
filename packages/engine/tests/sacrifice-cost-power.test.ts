@@ -162,8 +162,8 @@ describe('the sacrificed creature and bite damage', () => {
     expect(
       interpretCard(pinned('Jagged-Scar Archers')).activatedAbilities[0]?.ability.effects,
     ).toEqual([{ op: 'dealDamage', target: 0, amount: { kind: 'powerOfSource' } }]);
-    // "its toughness" after the sacrificed creature stays out.
-    expect(interpretCard(pinned('Momentous Fall')).modeled).toBe(false);
+    // Momentous Fall reads both numbers; tests/batch62.test.ts casts it.
+    expect(interpretCard(pinned('Momentous Fall')).modeled).toBe(true);
     // A "where X is" over two verbs binds X for both (Dina): life and counters each read the
     // sacrificed creature's power.
     expect(

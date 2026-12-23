@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "card": "Galvanic Blast",
+  "supportCards": [
+    {
+      "name": "Scenario Relic",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "galvanic-blast-metalcraft",
+      "title": "Galvanic Blast: three artifacts",
+      "clauses": [1, 2],
+      "instructions": ["Cast Galvanic Blast on P2 while you control three artifacts."],
+      "expectedOutcome": "It deals 4 damage instead of 2.",
+      "seats": {
+        "P1": {
+          "hand": ["Galvanic Blast"],
+          "battlefield": ["Mountain", "Scenario Relic", "Scenario Relic", "Scenario Relic"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Galvanic Blast/",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        }
+      ]
+    }
+  ]
+}

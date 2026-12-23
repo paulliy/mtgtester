@@ -8212,6 +8212,163 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await yes.click();
       await passStackUntil(page, keyword(page, 'P1', 'Scenario Ogre', 'haste'));
     },
+    'bleed-dry-exiled-not-dead': async (page) => {
+      await castTargeting(page, 'Bleed Dry', ['P2', 'Scenario Bear']);
+      await passStackUntil(page, inZone(page, 'P2', 'Exile', 'Scenario Bear'));
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Bear')).toHaveCount(0);
+    },
+    'anger-of-the-gods-later-death': async (page) => {
+      await castOnly(page, 'Anger of the Gods');
+      await passStackUntil(page, inZone(page, 'P2', 'Exile', 'Scenario Bear'));
+      await castTargeting(page, 'Scenario Doom', ['P2', 'Scenario Titan']);
+      await passStackUntil(page, inZone(page, 'P2', 'Exile', 'Scenario Titan'));
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Titan')).toHaveCount(0);
+    },
+    'scarblades-malice-dies-this-turn': async (page) => {
+      await castTargeting(page, "Scarblade's Malice", ['P1', 'Scenario Bear']);
+      await passStackUntil(page, keyword(page, 'P1', 'Scenario Bear', 'deathtouch'));
+      await castTargeting(page, 'Scenario Doom', ['P1', 'Scenario Bear']);
+      await passStackUntil(page, powerToughness(page, 'P1', 'Elf', '2/2'));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
+    },
+    'duneblast-keep-one': async (page) => {
+      await castOnly(page, 'Duneblast');
+      const keep = page.getByRole('button', { name: 'Keep Scenario Titan', exact: true });
+      await passStackUntil(page, keep);
+      await keep.click();
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Bear'));
+      await expect(permanent(page, 'P1', 'Scenario Titan')).toBeVisible();
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
+    },
+    'sleep-stays-tapped': async (page) => {
+      await castAtSeat(page, 'Sleep', 'P2');
+      await passStackUntil(page, tapBadge(page, 'P2', 'Scenario Bear'));
+      await expect(tapBadge(page, 'P2', 'Scenario Ogre')).toHaveCount(1);
+      await passUntil(page, gameOver(page));
+      await expect(tapBadge(page, 'P2', 'Scenario Bear')).toHaveCount(1);
+    },
+    'savor-the-moment-no-untap': async (page) => {
+      await castOnly(page, 'Savor the Moment');
+      await passUntil(page, gameOver(page));
+      await expect(tapBadge(page, 'P1', 'Swamp')).toHaveCount(1);
+    },
+    'permission-denied-noncreature-lock': async (page) => {
+      await counterOnStack(page, 'Permission Denied', 'Scenario Study');
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Study'));
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Study')).toHaveCount(1);
+    },
+    'full-flowering-x-is-two': async (page) => {
+      await castOnly(page, 'Scenario Rally');
+      await passStackUntil(page, permanent(page, 'P1', 'Soldier'));
+      await castWithX(page, 'Full Flowering', 2);
+      const soldier = page.getByRole('button', { name: /Soldier \(1\/1\)/ }).first();
+      await passStackUntil(page, soldier);
+      await soldier.click();
+      await passStackUntil(page, stackedTokens(page, 'Soldier', 3));
+    },
+    'unwanted-remake-they-manifest': async (page) => {
+      await castTargeting(page, 'Unwanted Remake', ['P2', 'Scenario Bear']);
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Island'));
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Ogre')).toHaveCount(0);
+    },
+    'compulsive-research-discards-a-land': async (page) => {
+      await castAtSeat(page, 'Compulsive Research', 'P2');
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Island'));
+      await settled(page);
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Bear')).toHaveCount(0);
+    },
+    'depopulate-multicolored-draws': async (page) => {
+      await castOnly(page, 'Depopulate');
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Hybrid'));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
+      await expect(hand(page, 'Swamp')).toHaveCount(0);
+    },
+    'price-of-progress-per-player': async (page) => {
+      await castOnly(page, 'Price of Progress');
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '36' }));
+      await expect(life(page, 'P1')).toHaveText('38');
+      await expect(life(page, 'P3')).toHaveText('40');
+    },
+    'fell-the-mighty-greater-power': async (page) => {
+      await castTargeting(page, 'Fell the Mighty', ['P1', 'Scenario Ogre']);
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Titan'));
+      await expect(permanent(page, 'P2', 'Scenario Bear')).toBeVisible();
+      await expect(permanent(page, 'P1', 'Scenario Ogre')).toBeVisible();
+    },
+    'early-harvest-basics-only': async (page) => {
+      await castAtSeat(page, 'Early Harvest', 'P1');
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Early Harvest'));
+      await expect(tapBadge(page, 'P1', 'Forest')).toHaveCount(0);
+      await expect(tapBadge(page, 'P1', 'Island')).toHaveCount(0);
+      await expect(tapBadge(page, 'P1', 'Scenario Grove')).toHaveCount(1);
+    },
+    'aether-snap-counters-and-tokens': async (page) => {
+      await castOnly(page, 'Scenario Rally');
+      await passStackUntil(page, permanent(page, 'P1', 'Soldier'));
+      await castOnly(page, 'Aether Snap');
+      await passStackUntil(page, powerToughness(page, 'P2', 'Scenario Titan', '5/5'));
+      await expect(permanent(page, 'P1', 'Soldier')).toHaveCount(0);
+    },
+    'exponential-growth-x-is-two': async (page) => {
+      await castWithXAt(page, 'Exponential Growth', 2, ['P1', 'Scenario Ogre']);
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Ogre', '12/3'));
+    },
+    'unstable-experiment-draw-and-connive': async (page) => {
+      await castAtSeat(page, 'Unstable Experiment', 'P2');
+      await passStackUntil(page, page.getByRole('button', { name: /Target Scenario Bear/ }));
+      await chooseUpTo(page, ['Scenario Bear'], false);
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Bear', '3/3'));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
+    },
+    'coronation-of-chaos-goads-both': async (page) => {
+      await castChoosing(page, 'Coronation of Chaos', ['Scenario Bear', 'Scenario Ogre'], false);
+      await passUntil(page, life(page, 'P3').filter({ hasText: '35' }));
+      await expect(life(page, 'P1')).toHaveText('40');
+    },
+    'galvanic-blast-metalcraft': async (page) => {
+      await castAtSeat(page, 'Galvanic Blast', 'P2');
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '36' }));
+    },
+    'lunar-insight-different-values': async (page) => {
+      await castOnly(page, 'Lunar Insight');
+      await passStackUntil(page, hand(page, 'Plains'));
+      await expect(hand(page, 'Swamp')).toBeVisible();
+      await expect(hand(page, 'Mountain')).toHaveCount(0);
+    },
+    'strategic-betrayal-creature-and-graveyard': async (page) => {
+      await castAtSeat(page, 'Strategic Betrayal', 'P2');
+      await passStackUntil(page, inZone(page, 'P2', 'Exile', 'Island'));
+      await expect(inZone(page, 'P2', 'Exile', 'Scenario Bear')).toHaveCount(1);
+      await expect(permanent(page, 'P2', 'Scenario Ogre')).toBeVisible();
+    },
+    'memory-plunder-from-an-opponent': async (page) => {
+      await startCast(page, 'Memory Plunder');
+      const study = inZone(page, 'P2', 'Graveyard', 'Scenario Study');
+      if (await visibleSoon(study)) await study.click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      const cast = page.locator('.decision-panel').getByRole('button', { name: /^Cast/ }).first();
+      await passStackUntil(page, cast);
+      await cast.click();
+      await passStackUntil(page, hand(page, 'Swamp'));
+      await expect(study).toHaveCount(1);
+    },
+    'eldritch-pact-graveyard-size': async (page) => {
+      await castAtSeat(page, 'Eldritch Pact', 'P2');
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+    },
+    'adarkar-valkyrie-steals-the-dead': async (page) => {
+      await permanent(page, 'P1', 'Adarkar Valkyrie').click();
+      const bear = permanent(page, 'P2', 'Scenario Bear');
+      await expect(bear).toHaveClass(/targetable|actionable/);
+      await bear.click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      // Let the ability resolve before Scenario Doom, which is castable while it waits.
+      await passStackUntil(page, page.getByText('empty', { exact: true }));
+      await castTargeting(page, 'Scenario Doom', ['P2', 'Scenario Bear']);
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Bear'));
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Bear')).toHaveCount(0);
+    },
     'heritage-druid-pays-twice': async (page) => {
       await startCast(page, 'Scenario Titan');
       // Three Elves for the first activation and two for the second; its third is the only one left.

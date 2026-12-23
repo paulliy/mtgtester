@@ -1804,62 +1804,6 @@ const BATCH_CHUNK_001: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'fa6e2a47-a8cb-4224-ae3e-f61c90477285',
-    name: 'Tragic Slip',
-    handledLines: [
-      'That creature gets -13/-13 until end of turn instead if a creature died this turn.',
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [
-          {
-            kind: 'creature',
-          },
-        ],
-        effects: [
-          {
-            op: 'conditionalEffect',
-            condition: {
-              kind: 'compareValues',
-              left: {
-                kind: 'creaturesDiedThisTurn',
-              },
-              cmp: '>=',
-              right: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-            then: [
-              {
-                op: 'pumpUntilEot',
-                target: 0,
-                power: -13,
-                toughness: -13,
-              },
-            ],
-            else: [
-              {
-                op: 'pumpUntilEot',
-                target: 0,
-                power: -1,
-                toughness: -1,
-              },
-            ],
-          },
-        ],
-        description:
-          'Target creature gets -1/-1 until end of turn. Morbid — That creature gets -13/-13 until end of turn instead if a creature died this turn.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-001',
-    patchSha256: '068a5889c71e80e014de908a1b9d9d2157e3d63f8bc21cbec6a23a9ceae24a86',
-    behaviorSha256: '580f0bf5ab61fa0d230c127dc6fe1aa7bae99dffe076a6a2cc2d1f9777ede790',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '72deedab-7c17-4505-aeca-4bc8596d80a5',
     name: 'Tribute to the World Tree',
     handledLines: [
@@ -15831,63 +15775,6 @@ const BATCH_CHUNK_008: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'e0de0121-6185-45c5-9d88-a415b07347e0',
-    name: "Kari Zev's Expertise",
-    handledLines: [
-      'Gain control of target creature or Vehicle until end of turn. Untap it. It gains haste until end of turn.',
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [
-          {
-            kind: 'permanent',
-            filter: {
-              kind: 'anyOf',
-              of: [
-                {
-                  kind: 'type',
-                  value: 'Creature',
-                },
-                {
-                  kind: 'subtype',
-                  value: 'Vehicle',
-                },
-              ],
-            },
-          },
-        ],
-        effects: [
-          {
-            op: 'gainControlTarget',
-            target: 0,
-            duration: 'untilEndOfTurn',
-          },
-          {
-            op: 'untapTarget',
-            target: 0,
-          },
-          {
-            op: 'grantKeywordUntilEot',
-            target: 0,
-            keyword: 'haste',
-          },
-          {
-            op: 'castOneFromHandFreeUpTo',
-            maxManaValue: 2,
-          },
-        ],
-        description:
-          'Gain control of target creature or Vehicle until end of turn. Untap it. It gains haste until end of turn. You may cast a spell with mana value 2 or less from your hand without paying its mana cost.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-008',
-    patchSha256: '4549941f49cb7a0f448378152e258cb7a0f4042632a2b7c77e8d83e1e113f9d7',
-    behaviorSha256: '16f3fe234b15dc29f0a029d2c6f9575322a4be20fdb9b6eea713a9acc32168ac',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'ac50ef98-1791-4dd4-9c1f-8cea7db7ade5',
     name: 'Maelstrom Archangel',
     handledLines: [
@@ -28311,72 +28198,6 @@ const BATCH_CHUNK_013: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'f3073e4f-ca7e-4fde-88a4-bd7b6ebfbc8c',
-    name: 'Grizzly Fate',
-    handledLines: [
-      'Create four 2/2 green Bear creature tokens instead if there are seven or more cards in your graveyard.',
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [],
-        effects: [
-          {
-            op: 'conditionalEffect',
-            condition: {
-              kind: 'cardsInYourGraveyard',
-              cmp: '>=',
-              n: 7,
-            },
-            then: [
-              {
-                op: 'createToken',
-                spec: {
-                  name: 'Bear',
-                  typeLine: 'Token Creature — Bear',
-                  types: ['Creature'],
-                  subtypes: ['Bear'],
-                  colors: ['G'],
-                  power: 2,
-                  toughness: 2,
-                },
-                count: {
-                  kind: 'const',
-                  n: 4,
-                },
-              },
-            ],
-            else: [
-              {
-                op: 'createToken',
-                spec: {
-                  name: 'Bear',
-                  typeLine: 'Token Creature — Bear',
-                  types: ['Creature'],
-                  subtypes: ['Bear'],
-                  colors: ['G'],
-                  power: 2,
-                  toughness: 2,
-                },
-                count: {
-                  kind: 'const',
-                  n: 2,
-                },
-              },
-            ],
-          },
-        ],
-        description:
-          'Threshold — Create four 2/2 green Bear creature tokens instead if there are seven or more cards in your graveyard.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-013',
-    patchSha256: '6e207a4b82de280fe8757f460d1129caf6b038a86d23a65905732c0b65e6a1f6',
-    behaviorSha256: 'bbae4a4a448027fd7c2ba785c71bd393916cfabad3b76a732d4996341d2cf5f7',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'b9ea0d4c-cd71-4817-8213-96899e1a14bb',
     name: 'Hour of Devastation',
     handledLines: [
@@ -34981,75 +34802,6 @@ const BATCH_CHUNK_016: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-016',
     patchSha256: '0f2cc301601b2a6e44f1b82a26687ab52812298212f770e74cd0a2bfc09e8154',
     behaviorSha256: '9c9d1c81e779e12d5af912c7bc0eeabb9f209a94155686c2aefff3d2054f1d94',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'e1905321-180b-41d2-b7ef-0974ab90f188',
-    name: 'Felonious Rage',
-    handledLines: [
-      'Target creature you control gets +2/+0 and gains haste until end of turn. When that creature dies this turn, create a 2/2 white and blue Detective creature token.',
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [
-          {
-            kind: 'creature',
-            controller: 'you',
-          },
-        ],
-        effects: [
-          {
-            op: 'pumpUntilEot',
-            target: 0,
-            power: 2,
-            toughness: 0,
-          },
-          {
-            op: 'grantKeywordUntilEot',
-            target: 0,
-            keyword: 'haste',
-          },
-          {
-            op: 'registerDelayedTrigger',
-            when: 'dies',
-            ability: {
-              kind: 'triggered',
-              targets: [],
-              effects: [
-                {
-                  op: 'createToken',
-                  spec: {
-                    name: 'Detective',
-                    typeLine: 'Token Creature — Detective',
-                    types: ['Creature'],
-                    subtypes: ['Detective'],
-                    colors: ['W', 'U'],
-                    power: 2,
-                    toughness: 2,
-                  },
-                  count: {
-                    kind: 'const',
-                    n: 1,
-                  },
-                },
-              ],
-              description:
-                'When that creature dies this turn, create a 2/2 white and blue Detective creature token.',
-            },
-            expiry: 'cleanup',
-            target: 0,
-            sameObject: true,
-          },
-        ],
-        description:
-          'Target creature you control gets +2/+0 and gains haste until end of turn. When that creature dies this turn, create a 2/2 white and blue Detective creature token.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-016',
-    patchSha256: 'bb5ba12cff47c2b1106382391ab61b29e3c7cb9b06bfeb544f2bb1daa48e09d8',
-    behaviorSha256: 'bd179240f7333ca9c0c2901cc739b918e6dce16d319cdf225ed3b4d3f9717126',
     acceptedBy: 'main-thread',
   },
   {

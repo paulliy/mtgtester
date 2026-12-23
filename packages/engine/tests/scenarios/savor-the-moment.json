@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "card": "Savor the Moment",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "savor-the-moment-no-untap",
+      "title": "Savor the Moment: the extra turn has no untap step",
+      "clauses": [1],
+      "instructions": ["Cast Savor the Moment and let your extra turn begin."],
+      "expectedOutcome": "P1 takes the next turn, but the lands tapped for Savor the Moment stay tapped.",
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "end": {
+        "turn": 5
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Savor the Moment"],
+          "battlefield": ["Island", "Island", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Savor the Moment/"
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Swamp",
+            "player": "P1",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}

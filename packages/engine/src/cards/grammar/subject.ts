@@ -1454,7 +1454,11 @@ function parseTargetClauseUntraced(
   // Not one of the named single/compound target kinds — try reading it as an arbitrary
   // permanent-type alternation instead (see `parseCompoundPermanentTypeNoun`). `filter` can
   // already hold `IS_MONOCOLORED` from above; combine rather than overwrite.
-  const compound = parseCompoundPermanentTypeNoun(cleaned);
+  // "Target creature or Vehicle" (Bounce Off): a Vehicle whether or not it is a creature now.
+  const compound =
+    cleaned === 'creature or vehicle'
+      ? anyOf(ofType('Creature'), ofSubtype('Vehicle'))
+      : parseCompoundPermanentTypeNoun(cleaned);
   if (compound === null) {
     // EDHREC plan Phase 4 batch 5: a target noun with qualifiers ("nonblack creature",
     // "nonbasic land", "attacking or blocking creature", "Forest", "legendary permanent",

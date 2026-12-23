@@ -274,6 +274,7 @@ function* untapStep(ctx: GameContext, skipped: boolean): GameGen<void> {
         perm.controllerId === ap.id &&
         perm.tapped &&
         perm.skipsNextUntap !== true &&
+        perm.skipsNextUntap !== ap.id &&
         perm.exertedBy?.includes(ap.id) !== true &&
         !heldTapped.has(perm.id) &&
         !staysTappedItself(perm) &&
@@ -305,12 +306,16 @@ function* untapStep(ctx: GameContext, skipped: boolean): GameGen<void> {
       if (left.length > 0) perm.exertedBy = left;
       else delete perm.exertedBy;
     }
-    if (perm.controllerId !== ap.id) continue;
+    if (perm.controllerId !== ap.id) {
+      // "During that player's next untap step" (Sleep) passes even if they lost control of it.
+      if (perm.skipsNextUntap === ap.id) delete perm.skipsNextUntap;
+      continue;
+    }
     // CR 302.6: controlled continuously since the turn began → no longer summoning sick.
     perm.summoningSick = false;
     // "Doesn't untap during its controller's next untap step": this is that step, even if the
     // permanent is already untapped, so the effect is used up either way.
-    if (perm.skipsNextUntap === true) {
+    if (perm.skipsNextUntap === true || perm.skipsNextUntap === ap.id) {
       delete perm.skipsNextUntap;
       continue;
     }
@@ -734,7 +739,11 @@ export function* runBeginningAndPrecombatMain(ctx: GameContext): GameGen<void> {
   debug(ctx, 'turn', `--- turn ${s.turnNumber}: ${ap.id} ---`);
 
   // Beginning phase.
-  const skipsUntap = takeSkip(ctx, ap.id, 'untapStep');
+  // "Skip the untap step of that turn" (Savor the Moment) uses up no other skip (CR 614.10).
+  const skipsUntap =
+    (s.currentExtraTurnId !== undefined &&
+      s.extraTurnsWithoutUntap?.includes(s.currentExtraTurnId) === true) ||
+    takeSkip(ctx, ap.id, 'untapStep');
   if (!skipsUntap) queueStepTriggers(ctx, 'untapStep');
   yield* untapStep(ctx, skipsUntap);
 

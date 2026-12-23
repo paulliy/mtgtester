@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "card": "Strategic Betrayal",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "strategic-betrayal-creature-and-graveyard",
+      "title": "Strategic Betrayal: a creature and the whole graveyard",
+      "clauses": [1],
+      "instructions": ["Cast Strategic Betrayal on P2. P2 exiles Scenario Bear."],
+      "expectedOutcome": "Scenario Bear and P2's graveyard are exiled. Scenario Ogre stays.",
+      "seats": {
+        "P1": {
+          "hand": ["Strategic Betrayal"],
+          "battlefield": ["Swamp", "Swamp"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear", "Scenario Ogre"],
+          "graveyard": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Strategic Betrayal/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P2",
+          "choose": "/Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "exile",
+            "has": ["Scenario Bear", "Island"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

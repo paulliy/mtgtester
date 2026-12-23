@@ -1346,6 +1346,13 @@
       "reason": "Owner review on PR #72, 2026-11-17: the optional draw belongs to Fecundity's controller instead of the dying creature's controller."
     },
     {
+      "name": "Felonious Rage",
+      "oracleId": "e1905321-180b-41d2-b7ef-0974ab90f188",
+      "patchSha256": "bb5ba12cff47c2b1106382391ab61b29e3c7cb9b06bfeb544f2bb1daa48e09d8",
+      "batch": "chunk-016",
+      "reason": "The grammar reads its line: a delayed trigger for when the creature dies this turn."
+    },
+    {
       "name": "Felothar, Dawn of the Abzan",
       "oracleId": "fd666669-ad23-4e41-b78c-1cd7b82eb8b4",
       "patchSha256": "0d98151e9e8dfdb16f19e36fbc5074dcbc9dc4883c8d9ffcb390c498b2ab28ae",
@@ -1694,6 +1701,13 @@
       "patchSha256": "eab739a6b06719e9b0e8565e484b66faa1445c4b8a582c85f1e26710c9d50a71",
       "batch": "chunk-010",
       "reason": "The grammar reads this line now."
+    },
+    {
+      "name": "Grizzly Fate",
+      "oracleId": "f3073e4f-ca7e-4fde-88a4-bd7b6ebfbc8c",
+      "patchSha256": "6e207a4b82de280fe8757f460d1129caf6b038a86d23a65905732c0b65e6a1f6",
+      "batch": "chunk-013",
+      "reason": "The grammar reads every line now."
     },
     {
       "name": "Groundchuck & Dirtbag",
@@ -2142,6 +2156,13 @@
       "patchSha256": "1c338f00504f12b03a161a308b5195ef5b87fa8c82d33a28fca087878ad0fe14",
       "batch": "chunk-003",
       "reason": "The shared grammar reads this line now."
+    },
+    {
+      "name": "Kari Zev's Expertise",
+      "oracleId": "e0de0121-6185-45c5-9d88-a415b07347e0",
+      "patchSha256": "4549941f49cb7a0f448378152e258cb7a0f4042632a2b7c77e8d83e1e113f9d7",
+      "batch": "chunk-008",
+      "reason": "The grammar reads every line now."
     },
     {
       "name": "Kasmina's Transmutation",
@@ -3997,6 +4018,13 @@
       "patchSha256": "46b834ce0653293da4b4028b04410720eaf6aa39b66ed4ca445953b82d8da144",
       "batch": "chunk-008",
       "reason": "Owner review on PR #72, 2026-11-17: a land's tapped-for-mana rider also augments its non-tap mana abilities (sacrifice-only abilities, mana filters); the engine has no tap-for-mana qualification."
+    },
+    {
+      "name": "Tragic Slip",
+      "oracleId": "fa6e2a47-a8cb-4224-ae3e-f61c90477285",
+      "patchSha256": "068a5889c71e80e014de908a1b9d9d2157e3d63f8bc21cbec6a23a9ceae24a86",
+      "batch": "chunk-001",
+      "reason": "The grammar reads every line now."
     },
     {
       "name": "Transmogrifying Wand",
