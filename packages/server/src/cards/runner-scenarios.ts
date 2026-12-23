@@ -4016,16 +4016,6 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
-    name: 'karmic-guide.json',
-    file: scenarioFile(
-      'karmic-guide.json',
-      readFileSync(
-        new URL('../../../../packages/engine/tests/scenarios/karmic-guide.json', import.meta.url),
-        'utf8',
-      ),
-    ),
-  },
-  {
     name: 'karoo.json',
     file: scenarioFile(
       'karoo.json',
