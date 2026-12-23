@@ -35732,17 +35732,7 @@
     "loyalty": null,
     "manaAbilities": [
       {
-        "spendTrigger": {
-          "ability": {
-            "description": "it gains haste until end of turn",
-            "effects": [
-              {
-                "op": "grantHasteToResolvingSpell"
-              }
-            ],
-            "kind": "triggered",
-            "targets": []
-          },
+        "hasteWhen": {
           "when": {
             "description": "a dragon creature spell",
             "filter": {

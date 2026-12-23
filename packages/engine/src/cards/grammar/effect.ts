@@ -2311,8 +2311,6 @@ function parseEffectSentenceUntraced(
     xBound?: boolean;
     /** The sentence opens with "It" right after one that created a token: "it" is that token. */
     afterToken?: boolean;
-    /** What mana does when it is spent on a spell: "it" is that spell. */
-    spentMana?: boolean;
     /** Exactly one earlier sentence of this ability created tokens, which "it"/"them" may name. */
     afterCreateToken?: boolean;
     /** The previous sentence's one permanent target, which "its controller" names. */
@@ -2952,9 +2950,6 @@ function parseEffectSentenceUntraced(
       ? [{ op: 'grantKeywordUntilEot', target: 'triggerObject', keyword: 'haste' }]
       : [{ op: 'grantHasteToResolvingSpell' }];
   }
-  // Read only off mana spent on a creature spell (Hall of the Bandit Lord).
-  if (s === 'it gains haste' && opts.spentMana === true)
-    return [{ op: 'grantHasteToResolvingSpell', permanent: true }];
   if (s === 'that spell gains haste until end of turn') {
     return [{ op: 'grantHasteToResolvingSpell' }];
   }

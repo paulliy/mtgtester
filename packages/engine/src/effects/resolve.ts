@@ -1262,6 +1262,12 @@ export function* drawCards(
     if (whole !== null) return yield* applyDrawReplacement(ctx, player, whole, applied);
   }
   for (let i = 0; i < count; i++) {
+    // The drawing player picks among everything that would replace the draw (CR 616.1), so dredge is
+    // offered before an effect that would take the draw away from them (Notion Thief).
+    const losesDraw = drawReplacementsFor(ctx, player, 1, applied).some(
+      ({ rule }) => rule.emptyLibraryWins !== true && rule.drawerDraws === 0,
+    );
+    if (losesDraw && (yield* replaceDrawWithDredge(ctx, player))) continue;
     const replacement = yield* chooseDrawReplacement(ctx, player, 1, applied);
     if (replacement !== null) {
       drawnCount += yield* applyDrawReplacement(ctx, player, replacement, applied);
@@ -1338,22 +1344,19 @@ interface DrawReplacement {
   rule: Extract<RuleStatic, { kind: 'drawReplacement' }>;
 }
 
-/**
- * The replacement `player` applies to drawing `count` cards (one instruction) or a single card, or
- * null with none. When several apply, the drawing player picks the order (CR 616.1).
- */
-function* chooseDrawReplacement(
+/** The replacements that apply to `player` drawing `count` cards (one instruction) or one card. */
+function drawReplacementsFor(
   ctx: GameContext,
   player: EnginePlayerState,
   count: number,
   applied: ReadonlySet<string>,
-): GameGen<DrawReplacement | null> {
+): DrawReplacement[] {
   // "The first one they draw in each of their draw steps" is not replaced.
   const firstInDrawStep =
     ctx.state.step === 'draw' &&
     ctx.state.currentTurnPlayer === player.id &&
     player.cardsDrawnThisDrawStep === 0;
-  const options = gatherRuleStatics(ctx).flatMap((entry): DrawReplacement[] => {
+  return gatherRuleStatics(ctx).flatMap((entry): DrawReplacement[] => {
     const rule = entry.static;
     if (rule.kind !== 'drawReplacement') return [];
     if ((rule.who === 'you') !== (entry.controllerId === player.id)) return [];
@@ -1368,6 +1371,19 @@ function* chooseDrawReplacement(
     const id = `${permanent.id}|${JSON.stringify(rule)}`;
     return applied.has(id) ? [] : [{ id, permanent, controllerId: entry.controllerId, rule }];
   });
+}
+
+/**
+ * The replacement `player` applies to drawing `count` cards or a single card, or null with none.
+ * When several apply, the drawing player picks the order (CR 616.1).
+ */
+function* chooseDrawReplacement(
+  ctx: GameContext,
+  player: EnginePlayerState,
+  count: number,
+  applied: ReadonlySet<string>,
+): GameGen<DrawReplacement | null> {
+  const options = drawReplacementsFor(ctx, player, count, applied);
   if (options.length <= 1) return options[0] ?? null;
   const outcome = yield {
     decisionType: 'general' as const,
@@ -12652,7 +12668,7 @@ function* executeAbilityEffects(
       case 'grantHasteToResolvingSpell': {
         const spell = ctx.state.stack.find((s) => s.kind === 'spell');
         if (spell) {
-          spell.grantHasteOnResolution = effect.permanent === true ? 'permanent' : true;
+          spell.grantHasteOnResolution = true;
         }
         break;
       }
@@ -14861,7 +14877,13 @@ export function* payManaCost(
   inspectProduction?: (
     production: Pick<import('../cards/ability').ManaAbilitySpec, 'units' | 'linked'>,
   ) => void,
-): GameGen<{ spellCantBeCountered: boolean; treasureManaSpent: number; manaSpent: number }> {
+): GameGen<{
+  spellCantBeCountered: boolean;
+  /** Haste the mana gives the spell it paid for, for a turn or for good. */
+  spellHaste?: true | 'permanent';
+  treasureManaSpent: number;
+  manaSpent: number;
+}> {
   const excluded = new Set(excludedSourceCardIds);
   const allows = allowanceFor(ctx, player.id, purpose);
   // Convoke (CR 702.51): the spell's controller may tap creatures to help pay for it.
@@ -15052,6 +15074,7 @@ export function* payManaCost(
       ...(source.uncounterableWhen === undefined
         ? {}
         : { uncounterableWhen: source.uncounterableWhen }),
+      ...(source.hasteWhen === undefined ? {} : { hasteWhen: source.hasteWhen }),
       ...(fromTreasure ? { fromTreasure: true as const } : {}),
       ...(source.persistent === true ? { persistent: true } : {}),
       ...(source.convoke === true ? { convoked: true as const } : {}),
@@ -15108,7 +15131,22 @@ export function* payManaCost(
     });
     debug(ctx, 'stack', `mana spend trigger queued: ${trigger.when.description}`);
   }
+  const hasteGrants =
+    purpose.kind === 'castSpell'
+      ? spent.flatMap(({ hasteWhen }) =>
+          hasteWhen !== undefined && manaRestrictionAllows(ctx, hasteWhen.when, purpose, player.id)
+            ? [hasteWhen]
+            : [],
+        )
+      : [];
   return {
+    ...(hasteGrants.length === 0
+      ? {}
+      : {
+          spellHaste: hasteGrants.some((grant) => grant.permanent === true)
+            ? ('permanent' as const)
+            : (true as const),
+        }),
     spellCantBeCountered:
       purpose.kind === 'castSpell' &&
       spent.some(

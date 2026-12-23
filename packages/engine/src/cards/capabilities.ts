@@ -162,6 +162,7 @@ const shapes = {
     spendTrigger: { node: 'ManaSpendTrigger' },
     uncounterableSpell: leaf,
     uncounterableWhen: { node: 'ManaRestriction' },
+    hasteWhen: { object: { when: { node: 'ManaRestriction' }, permanent: leaf } },
     persistent: leaf,
     linked: leaf,
     conditionalUnits: {

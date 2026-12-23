@@ -318,6 +318,15 @@ export interface ManaRestriction {
 }
 
 /**
+ * Haste for the spell this mana pays for, given as the cost is paid and so to that very spell
+ * (CR 106.6). `permanent`: no "until end of turn".
+ */
+export interface ManaHasteGrant {
+  when: ManaRestriction;
+  permanent?: true;
+}
+
+/**
  * "When you spend this mana to cast a Dragon creature spell, you gain 2 life" (Scaled Nurturer)
  * — a *reflexive* trigger that fires as the mana is consumed, not as it is produced.
  *
@@ -367,6 +376,8 @@ export interface ManaAbilitySpec {
    * Who Shelters All): the mana may be spent on anything, and only such a spell is protected.
    */
   uncounterableWhen?: ManaRestriction;
+  /** "If that mana is spent on a creature spell, it gains haste" (Hall of the Bandit Lord). */
+  hasteWhen?: ManaHasteGrant;
   /** "Until end of turn, you don't lose this mana as steps and phases end" (Klauth). */
   persistent?: boolean;
   /**
@@ -432,6 +443,8 @@ export interface ManaEntry {
    * Who Shelters All): the mana may be spent on anything, and only such a spell is protected.
    */
   uncounterableWhen?: ManaRestriction;
+  /** "If that mana is spent on a creature spell, it gains haste" (Hall of the Bandit Lord). */
+  hasteWhen?: ManaHasteGrant;
   /** This mana was produced by a permanent with the Treasure subtype. */
   fromTreasure?: true;
   /** Survives `emptyManaPools` at the end of a step/phase (CR 500.4 exception — Klauth). */
@@ -2579,8 +2592,7 @@ export type Effect =
   | { op: 'commandZoneToHand' }
   | { op: 'returnToCommandZone'; target: EffectRef }
   | { op: 'grantAbilityUntilEot'; target: EffectRef; ability: Ability }
-  /** `permanent`: "it gains haste" with no duration (Hall of the Bandit Lord). */
-  | { op: 'grantHasteToResolvingSpell'; permanent?: true }
+  | { op: 'grantHasteToResolvingSpell' }
   | { op: 'grantHasteOnResolution'; target: EffectRef }
   | { op: 'overloadBounceAllNonlandOpponents' }
   | { op: 'goad'; target: EffectRef }

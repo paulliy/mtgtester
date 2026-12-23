@@ -1356,6 +1356,7 @@ function interchangeableSignature(ability: ManaAbilitySpec): string {
     ability.spendTrigger ?? null,
     ability.uncounterableSpell ?? false,
     ability.uncounterableWhen ?? null,
+    ability.hasteWhen ?? null,
     ability.persistent ?? false,
     ability.linked ?? false,
     // Two abilities that differ only in their ON-ACTIVATE rider are NOT interchangeable:
@@ -1615,6 +1616,7 @@ function manaSources(
         ...(first.uncounterableWhen === undefined
           ? {}
           : { uncounterableWhen: first.uncounterableWhen }),
+        ...(first.hasteWhen === undefined ? {} : { hasteWhen: first.hasteWhen }),
         ...(first.persistent === true ? { persistent: true } : {}),
         ...(first.linked === true ? { linked: true as const } : {}),
         ...(first.amountFromCountersRemoved === true
