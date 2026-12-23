@@ -109,6 +109,7 @@ import {
   parseCreateTokenSentence,
   parseEffectSentence,
   parseDoThenBlock,
+  parseRummageBlock,
   parseExileReturnAtNextEndStepBlock,
   parseExileWithTimeCountersBlock,
   parseKeywordLine,
@@ -1134,6 +1135,7 @@ const MANA_PER_PERMANENT_RE = /^add ((?:\{[wubrgc]\})+) for each (.+)$/;
 const MANA_WITH_SELF_DAMAGE_RE = /^(add [^.]+)\. ~ deals (\d+) damage to you$/;
 
 /** "{T}: Add {G}{G}. You gain 2 life." (The Great Henge): a mana ability with a life rider. */
+const MANA_OPPONENTS_GAIN_RE = /^(add [^.]+)\. each opponent gains (\d+) life$/;
 const MANA_WITH_LIFE_GAIN_RE = /^(add [^.]+)\. you gain (\d+) life$/;
 
 /** "Add one mana of any color. Activate only if you control a Dragon." (Mox Jasper) */
@@ -1410,6 +1412,16 @@ function parseManaProduction(effectText: string, card: OracleCard): ManaAbilityS
       }
     }
   }
+  // "Add {R} or {G}. Each opponent gains 1 life" (Grove of the Burnwillows).
+  {
+    const m = effectText.match(MANA_OPPONENTS_GAIN_RE);
+    const base = m === null ? null : parseManaProduction(m[1] as string, card);
+    if (m !== null && base !== null)
+      return {
+        ...base,
+        onActivate: [{ op: 'eachOpponentGainsLife', amount: constant(Number(m[2])) }],
+      };
+  }
   // The same with a life gain: still a mana ability (CR 605.1a), so the life is gained as the
   // mana is produced, without using the stack (CR 605.3a).
   {
@@ -1617,6 +1629,11 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
   // "… only during your turn and only if <condition>" (Gutterbones).
   lower = lower
     .replace(/(\. activate only if .+) and only as a sorcery$/, '$1. activate only as a sorcery')
+    // "Activate only as a sorcery and only if …" (Hall of Oracles).
+    .replace(
+      /\. activate only as a sorcery and only if (.+)$/,
+      '. activate only if $1. activate only as a sorcery',
+    )
     .replace(
       /(\. activate only if .+) and only during your turn$/,
       '$1. activate only during your turn',
@@ -1810,6 +1827,7 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
     parseLookAtTopBlock(split.effectText, card) ??
     // "Exile the top card of your library. … you may play that card" (Cori Mountain Monastery).
     parseExileTopPlayableBlock(split.effectText.toLowerCase()) ??
+    parseRummageBlock(split.effectText.toLowerCase()) ??
     parseDoThenBlock(split.effectText.toLowerCase(), alloc, card, { allocCount }) ??
     [];
   if (effects.length === 0) {
@@ -3552,6 +3570,15 @@ function parseMatchingRestriction(lower: string, card: OracleCard): RuleStatic[]
     const filter = parseMassSubject(untap[1] as string, card);
     return filter === null ? null : [{ kind: 'doesntUntapMatching', filter }];
   }
+  // "Creatures with power greater than the number of cards in your hand can't attack" (Ensnaring
+  // Bridge): the number is read as attackers are declared.
+  const outgrown = lower.match(/^creatures with power greater than (the number of .+) can't attack$/);
+  if (outgrown !== null) {
+    const powerAbove = parseDynamicCountValue(outgrown[1] as string, card);
+    return powerAbove === null
+      ? null
+      : [{ kind: 'cantAttackMatching', filter: ofType('Creature'), powerAbove }];
+  }
   // The subject is a plural group of creatures; "this creature" and "~" are other rules.
   const m = lower.match(
     /^((?:[a-z]+ )*creatures(?: you control| your opponents control)?(?: with(?:out)? .+?)?) can't (attack you(?: or planeswalkers you control)?|block creatures you control|attack or block|attack|block)$/,
@@ -4477,8 +4504,19 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
     }
   }
   {
-    const m = lower.match(ADDITIONAL_LAND_DROP_RE);
-    if (m !== null) {
+    // "As long as you control another Elf, you may play an additional land …" (Thranduil's Company):
+    // the extra play counts only while the condition holds.
+    const gated = lower.match(/^as long as ([^,]+), (you may play an additional land .+)$/);
+    const m = (gated === null ? lower : (gated[2] as string)).match(ADDITIONAL_LAND_DROP_RE);
+    const gate = gated === null ? undefined : parseConditionClause(gated[1] as string, card);
+    if (m !== null && gate !== null && gate !== undefined)
+      return [
+        {
+          kind: 'additionalLandDrops',
+          count: { kind: 'ifCondition', condition: gate, of: constant(1) },
+        },
+      ];
+    if (m !== null && gated === null) {
       const amount = (m[1] as string).startsWith('an ')
         ? 1
         : ({ one: 1, two: 2, three: 3, four: 4 }[(m[1] as string).split(' ')[0] as string] ?? 0);

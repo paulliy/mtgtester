@@ -264,7 +264,10 @@ function canAttack(ctx: GameContext, perm: EnginePermanent): boolean {
     gatherRuleStatics(ctx).some(
       (entry) =>
         entry.static.kind === 'cantAttackMatching' &&
-        matchesSelector(ctx, perm, entry.static.filter, ruleStaticView(ctx, entry)),
+        matchesSelector(ctx, perm, entry.static.filter, ruleStaticView(ctx, entry)) &&
+        (entry.static.powerAbove === undefined ||
+          (computeCharacteristics(ctx, perm).power ?? 0) >
+            evaluateValueIn(ctx, entry.static.powerAbove, { controllerId: entry.controllerId })),
     )
   )
     return false;

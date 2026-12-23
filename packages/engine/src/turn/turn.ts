@@ -730,6 +730,7 @@ export function* runInsertedPhases(ctx: GameContext, phase: Phase): GameGen<void
 export function* runBeginningAndPrecombatMain(ctx: GameContext): GameGen<void> {
   const s = ctx.state;
   const ap = playerById(ctx, s.currentTurnPlayer);
+  s.turnsBegun = { ...s.turnsBegun, [ap.id]: (s.turnsBegun?.[ap.id] ?? 0) + 1 };
   emit(ctx, 'turnBegin', { turn: s.turnNumber, player: ap.id }, ap.id);
   debug(ctx, 'turn', `--- turn ${s.turnNumber}: ${ap.id} ---`);
 
