@@ -43,7 +43,7 @@
         },
         {
           "player": "P1",
-          "choose": "/^Cast Donatello's Technique .*\\(alternate cost\\)$/"
+          "choose": "/^Cast Donatello's Technique .*\\(sneak\\)$/"
         }
       ],
       "expect": [
@@ -133,7 +133,7 @@
       "instructions": [
         "Look at P1's options in the precombat main phase with Scenario Bear on the battlefield."
       ],
-      "expectedOutcome": "Only the printed cost is offered; no (alternate cost) action appears, because sneak is castable only in the declare blockers step.",
+      "expectedOutcome": "Only the printed cost is offered; no (sneak) action appears, because sneak is castable only in the declare blockers step.",
       "seats": {
         "P1": {
           "hand": ["Donatello's Technique"],

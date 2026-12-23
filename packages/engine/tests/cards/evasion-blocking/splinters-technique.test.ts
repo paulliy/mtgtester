@@ -21,7 +21,7 @@ describe("Splinter's Technique", () => {
       script: scenario('splinters-technique-sneak').script.slice(0, 1),
     });
     expect(
-      run.stoppedAt!.legalActions.some((action) => action.description.includes('(alternate cost)')),
+      run.stoppedAt!.legalActions.some((action) => action.description.includes('(sneak)')),
     ).toBe(true);
   });
 
@@ -29,17 +29,13 @@ describe("Splinter's Technique", () => {
     const blocked = scenario('splinters-technique-sneak-blocked');
     const run = runScenario(file, blocked);
     expect(
-      run.stoppedAt?.legalActions.some((action) =>
-        action.description.includes('(alternate cost)'),
-      ) ?? false,
+      run.stoppedAt?.legalActions.some((action) => action.description.includes('(sneak)')) ?? false,
     ).toBe(false);
   });
 
   it('sneak is not offered in the precombat main phase', () => {
     expect(
-      offered('splinters-technique-sneak-main-phase').some((text) =>
-        text.includes('(alternate cost)'),
-      ),
+      offered('splinters-technique-sneak-main-phase').some((text) => text.includes('(sneak)')),
     ).toBe(false);
   });
 });
