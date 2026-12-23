@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "caseId": "priority-removal-001",
-  "contentHash": "ea224c7b703f66b2a9aa64e9b8a46c8f041edd9f3ea8f8de6c9d585c54a3dbe9",
+  "contentHash": "495665d569f517e81adaa5a363331ad9e4af78cc215d634ac0839d09b56968fd",
   "role": "tactician",
   "categories": ["interaction", "targeting", "small-board"],
   "sourceGroup": "starter-synthetic-001",
@@ -10,7 +10,7 @@
   "phase": "precombatMain",
   "step": null,
   "eventSequence": 42,
-  "supportedEngineVersion": "eeeadefdf45946b4cd25bd78e7d03f2bbb7a110116ad012cf51484e4b8388e56",
+  "supportedEngineVersion": "da17fee6149986d6f54cbbec080f20df6031f1eb7b69a33ba4fb5e7121bcb3d5",
   "supportedCardDefinitionHash": "80ec949dda035c26cfbd4fb30cac696f6172df563b0f861ae8a554fd87713f29",
   "input": {
     "request": {
