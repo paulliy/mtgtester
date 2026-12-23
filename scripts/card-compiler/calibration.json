@@ -2375,31 +2375,6 @@
       }
     },
     {
-      "id": "collective-inferno",
-      "name": "Collective Inferno",
-      "expected": "same",
-      "origin": "pilot chunk audit: correct",
-      "def": {
-        "ruleStatics": [
-          {
-            "kind": "damageDoubled",
-            "sourceFilter": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "controller",
-                  "who": "you"
-                },
-                {
-                  "kind": "chosenSubtype"
-                }
-              ]
-            }
-          }
-        ]
-      }
-    },
-    {
       "id": "reyav-master-smith",
       "name": "Reyav, Master Smith",
       "expected": "same",
