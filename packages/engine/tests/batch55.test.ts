@@ -50,6 +50,7 @@ const SUPPORT = [
   creature('Scenario Titan', 'Giant', '6'),
   creature('Scenario Ally', 'Human Ally'),
   creature('Scenario Goblin', 'Goblin', '1'),
+  { name: 'Scenario Arbor', typeLine: 'Land Creature — Dryad', power: '1', toughness: '1' },
   creature('Scenario Dino', 'Dinosaur', '3'),
   { ...creature('Scenario Lancer', 'Human', '4'), toughness: '1' },
   { ...creature('Scenario Whale', 'Whale', '4'), manaCost: '{4}' },
@@ -238,6 +239,20 @@ describe('batch 55', () => {
           continue: { throughPrecombatMains: 1 },
         }),
       ).toEqual([]);
+    });
+
+    it('airbender-ascension-land — a land Airbender Ascension exiled cannot be played', () => {
+      const airbend = (name: string, again: string) =>
+        play('Airbender Ascension', {
+          seats: {
+            P1: { hand: ['Airbender Ascension'], battlefield: [...lands('Plains', 4), name] },
+          },
+          script: [P1('/^Cast Airbender Ascension/'), P1(`Target ${name}`), P1(again)],
+          expect: [zone('P1', 'battlefield', [name])],
+        });
+      expect(airbend('Scenario Bear', '/^Cast Scenario Bear/')).toEqual([]);
+      // Airbend allows a cast, and a land is never cast (CR 701.65a, 305.1).
+      expect(() => airbend('Scenario Arbor', '/^Play Scenario Arbor/')).toThrow(/unused step/);
     });
 
     it('monk-gyatso — Monk Gyatso airbends a targeted creature out of the way', () => {

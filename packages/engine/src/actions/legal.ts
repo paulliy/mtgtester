@@ -952,7 +952,8 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
           : {};
       if (permission === null) return;
       // Lands are played, not cast -- one per turn plus active additional-land statics.
-      if (sorcerySpeed && player.landsPlayedThisTurn < landPlayLimit) {
+      // Airbend lets its owner cast the card, never play it as a land (CR 701.65a, 305.1).
+      if (!airbendCast && sorcerySpeed && player.landsPlayedThisTurn < landPlayLimit) {
         const producesMana = previewLandManaSymbols(ctx, def, player.id);
         const baseData: Record<string, unknown> = {
           producesMana,

@@ -212,7 +212,12 @@ function* applyPriorityActionBody(
 
     case 'playLand': {
       const temporaryExileCard = ctx.state.exile.find((card) => card.id === payload.objectId);
-      if (payload.fromExile === true && temporaryExileCard?.castOnlyUntilEot === true) {
+      if (
+        payload.fromExile === true &&
+        (temporaryExileCard?.castOnlyUntilEot === true ||
+          (temporaryExileCard?.airbent === true &&
+            temporaryExileCard.playableUntilEotBy !== player.id))
+      ) {
         throw new Error('a cast-only permission does not allow playing a land');
       }
       const sourceZone =
