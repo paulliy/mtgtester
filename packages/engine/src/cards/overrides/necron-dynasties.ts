@@ -359,10 +359,6 @@ export function registerNECRON_DYNASTIESOverrides(): void {
 
   // Tomb Blade: restored in coverage PR06 (see necron-dynasties-remaining.ts).
 
-  unimplemented('986f510c-e2ec-423e-a443-51a169939558', 'Tomb Fortress', [
-    '{2}{B}{B}{B}, {T}, Exile this land: Mill four cards, then return a creature card from your graveyard to the battlefield. Activate only as a sorcery.',
-  ]);
-
   unimplemented('1ef3b48a-55ef-422e-ac7f-e1c1057eec2c', 'Trazyn the Infinite', [
     'Prismatic Gallery — As long as ~ is on the battlefield, it has all activated abilities of all artifact cards in your graveyard.',
   ]);

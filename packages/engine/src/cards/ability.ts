@@ -377,6 +377,7 @@ export interface ManaSpendTrigger {
 export type ManaRider =
   | { op: 'damageController'; amount: number }
   | Extract<Effect, { op: 'gainLife' }>
+  | Extract<Effect, { op: 'eachOpponentGainsLife' }>
   | (Omit<Extract<Effect, { op: 'putCounters' }>, 'target'> & { target: 'source' });
 
 /** A mana ability: "{T}: Add …". Never uses the stack (CR 605). */
@@ -987,6 +988,8 @@ export type Effect =
       filter: Selector;
       /** "You may return …" (Grapple with the Past): asked as it resolves. */
       optional?: true;
+      /** "Put an artifact card from your graveyard on top of your library" (Sequestered Stash). */
+      to?: 'libraryTop';
       /** "Return an instant or sorcery card at random …" (Charmbreaker Devils). */
       random?: true;
       /** "Return up to two creature cards …" (Unseal the Necropolis): chosen, then moved together. */
@@ -1823,7 +1826,7 @@ export type Effect =
    * Fortress): the card is chosen as the effect resolves, after any earlier mill in the same
    * ability, from the cards then in your graveyard. Mandatory when one matches.
    */
-  | { op: 'returnOneFromYourGraveyardToBattlefield'; filter: Selector }
+  | { op: 'returnOneFromYourGraveyardToBattlefield'; filter: Selector; tapped?: true }
   /** As above, into hands: `scope: 'all'` returns each card to its owner's hand. */
   | { op: 'graveyardToHandEach'; filter: Selector; scope?: 'you' | 'all' }
   | { op: 'unearth' }
@@ -2005,6 +2008,8 @@ export type Effect =
   | { op: 'gainLife'; amount: Value } // controller gains
   /** "Each player gains N life", in APNAP order (CR 101.4). */
   | { op: 'eachPlayerGainsLife'; amount: Value }
+  /** "Each opponent gains 1 life" (Grove of the Burnwillows), also as a mana ability's rider. */
+  | { op: 'eachOpponentGainsLife'; amount: Value }
   /** "Each player loses N life", in APNAP order (CR 101.4). */
   | { op: 'eachPlayerLosesLife'; amount: Value }
   /**
@@ -2083,6 +2088,11 @@ export type Effect =
       /** The amount is counted for each player ("the number of lands they control", Acidic Soil). */
       perPlayer?: true;
     }
+  /**
+   * "~ deals damage to each player equal to half that player's life total, rounded down" (Heartless
+   * Hidetsugu): each amount is read before any of the damage is dealt.
+   */
+  | { op: 'damageEachPlayerHalfLife' }
   /**
    * "It deals that much damage to each other opponent" (Human Torch): the source deals `amount`
    * to each opponent of the ability's controller except the event player, the opponent it just
@@ -2166,7 +2176,8 @@ export type Effect =
    */
   | { op: 'loseAtExtraTurnEndStep' }
   /** "You lose the game" (CR 104.3e), unless an effect says the player can't (Platinum Angel). */
-  | { op: 'loseGame' }
+  /** `target`: "target player loses the game" (Door to Nothingness). */
+  | { op: 'loseGame'; target?: EffectRef }
   /**
    * Will of the council: "Starting with you, each player votes for A or B. If A gets more votes,
    * …. If B gets more votes or the vote is tied, …." (Plea for Power, CR 701.38). Each player
@@ -2594,6 +2605,8 @@ export type Effect =
       filter: Selector;
       /** "with mana value less than or equal to that damage" (Broodcaller). Omitted ⇒ unbounded. */
       maxManaValue?: Value;
+      /** "with mana value equal to the number of charge counters on this artifact" (Aether Vial). */
+      exactManaValue?: Value;
       count: 'one' | 'any';
       /** "…onto the battlefield tapped" (Lessons from Life). */
       tapped?: true;
@@ -2681,7 +2694,8 @@ export type Effect =
   /** Toggle this transforming permanent between its front and back faces. */
   | { op: 'transformSelf' }
   /** "This creature becomes prepared" (CR 722.3a, 722.3c). */
-  | { op: 'becomePrepared' }
+  /** `target`: "target creature becomes prepared" (Skycoach Waypoint). */
+  | { op: 'becomePrepared'; target?: EffectRef }
   /**
    * "This Saga gains '{T}: Add {C}.'" (Urza's Saga): the source permanent gains the ability for
    * as long as it remains that object (CR 611.2c, 400.7). Exactly one of the two is set.
@@ -2886,7 +2900,9 @@ export type Effect =
    */
   | {
       op: 'unlessPays';
-      payer: 'eventPlayer' | 'controller' | 'eventObjectController';
+      payer: 'eventPlayer' | 'controller' | 'eventObjectController' | 'targetController';
+      /** The permanent whose controller may pay, for `targetController` (Erratic Portal). */
+      target?: EffectRef;
       cost: ParsedManaCost;
       /** "Discard a card unless you waterbend {2}" (Waterbending Lesson). */
       aid?: ManaPaymentAid;
@@ -2984,6 +3000,17 @@ export type Effect =
    * `then` resolves only if they chose to draw.
    */
   | { op: 'eventPlayerMayDraw'; then: Effect[] }
+  /**
+   * "Each player may draw a card, then each player who drew a card this way gains 1 life" (Kwain):
+   * every player chooses in APNAP order, then those cards are drawn, then the life is gained.
+   */
+  | { op: 'eachPlayerMayDraw'; drewGainLife?: Value }
+  /** "Exile any number of target players' graveyards" (Stonespeaker Crystal). */
+  | { op: 'exileChosenPlayersGraveyards'; targetSlot: number }
+  /** "Target player exiles a card from their graveyard" (Scrabbling Claws): that player chooses. */
+  | { op: 'targetPlayerExilesFromGraveyard'; target: EffectRef }
+  /** "Target creature's owner shuffles it into their library" (Ominous Cemetery). */
+  | { op: 'shuffleTargetIntoLibrary'; target: EffectRef }
   /**
    * Partner with (CR 702.124j): "target player may search their library for a card named
    * [name], reveal it, put it into their hand, then shuffle."
@@ -3567,7 +3594,11 @@ export type Effect =
    * "Shuffle any number of target cards from your graveyard into your library" (Perpetual
    * Timepiece): each chosen card still there. On top, its owner orders them (CR 401.4).
    */
-  | { op: 'graveyardToLibraryEachChosen'; targetSlot: number; position: 'top' | 'shuffle' }
+  | {
+      op: 'graveyardToLibraryEachChosen';
+      targetSlot: number;
+      position: 'top' | 'bottom' | 'shuffle';
+    }
   /**
    * "Exile that many cards from the top of your library. Until end of turn, you may cast
    * spells from among those exiled cards" (Dream Pillager) — an impulse-draw of a DYNAMIC

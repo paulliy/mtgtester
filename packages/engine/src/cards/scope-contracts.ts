@@ -109,6 +109,7 @@ export const VALUE_SCOPE_NEEDS: Record<Value['kind'], ScopeField | null> = {
   toughnessOfTriggerObject: null,
   cardsInTargetHand: null,
   cardsInTargetGraveyard: null,
+  totalLifeLostThisTurn: null,
   cardsDrawnThisTurnByTarget: null,
   tappedCreaturesControlledByTarget: null,
   attackingCreatures: null,

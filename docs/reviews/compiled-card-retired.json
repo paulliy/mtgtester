@@ -135,6 +135,13 @@
       "reason": "The shared grammar reads this line now."
     },
     {
+      "name": "Amaranthine Wall",
+      "oracleId": "3c9fcda6-3ebc-4f9d-9f73-2bb4252d9420",
+      "patchSha256": "aca19372c8557903a9419d2cc5ea17777741d7b41d559928129e421afe0439f9",
+      "batch": "chunk-013",
+      "reason": "The interpreter reads the same ability: \"~ gains <keyword> until end of turn\" as an activated effect."
+    },
+    {
       "name": "Amphibian Downpour",
       "oracleId": "a4280cea-386b-450d-a7e9-29c7aa58ce5a",
       "patchSha256": "e84d12d580337fdc1621f667b2e623dd73496ffd3617cf5e3af428741ca54029",
@@ -371,6 +378,13 @@
       "patchSha256": "7d9703e4366e0c694031f7f929e8ffebfe5fb32adabd16033cf68f95619aca36",
       "batch": "chunk-006",
       "reason": "Sweep 2026-11-19 (#95): created attacking tokens share one defender choice, limited to players already attacked (same as Leonin Warleader)."
+    },
+    {
+      "name": "Battlefly Swarm",
+      "oracleId": "1396e7f1-ac91-4778-9f71-493c7a44bd51",
+      "patchSha256": "eb00e8bcc81c6b6130b9e4afa44fffb3455df32d2175f4f9433c13fc8e8b6dd0",
+      "batch": "chunk-011",
+      "reason": "The interpreter reads the same ability: \"~ gains <keyword> until end of turn\" as an activated effect."
     },
     {
       "name": "Bedlam",
@@ -1458,6 +1472,13 @@
       "reason": "Owner review on PR #72, 2026-11-17: vanishing is collapsed into the upkeep trigger; removing the last time counter another way never sacrifices it."
     },
     {
+      "name": "Frog Butler",
+      "oracleId": "5b865275-4114-44d0-9832-ae5d3b4efba4",
+      "patchSha256": "1301910d4f1c78566e0e324767b931adfe2b907d07eacec3ed626b7e2a5857ca",
+      "batch": "chunk-007",
+      "reason": "The interpreter reads the same ability: \"~ gains <keyword> until end of turn\" as an activated effect."
+    },
+    {
       "name": "Frogify",
       "oracleId": "32249228-e300-4865-b977-5e1f285d02f2",
       "patchSha256": "2b140235306e1f1d62ffe57dc81da0090a13f6221122c3d3e7ba206d01f5519c",
@@ -1554,6 +1575,13 @@
       "patchSha256": "e456b418cf0f932b7ccd30a05557be7fa41aa39f531e8ef5d030b6c12a6f4952",
       "batch": "chunk-003",
       "reason": "The interpreter now reads token copies of the card itself (batch 35)."
+    },
+    {
+      "name": "Gift of Paradise",
+      "oracleId": "43a86d36-9653-4498-a533-8b30b919cdbf",
+      "patchSha256": "6c78d7906a75fa7549db652f9c1d0652ace70b0b06ca91e639921c34396f7c6b",
+      "batch": "chunk-008",
+      "reason": "The interpreter reads the same mana ability on the enchanted land."
     },
     {
       "name": "Gimli of the Glittering Caves",
@@ -2641,6 +2669,13 @@
       "reason": "The interpreter now parses amass sentences (CR 701.47a); the shared op replaces the compiled patch."
     },
     {
+      "name": "Mothdust Changeling",
+      "oracleId": "52237e6b-19f6-405c-a668-545c4ccb1b6d",
+      "patchSha256": "b08527005f1c1d34decd29ac8c2d459bf42f86cee66a0172c59b4dbf3454f350",
+      "batch": "chunk-005",
+      "reason": "The interpreter reads the same ability: \"~ gains <keyword> until end of turn\" as an activated effect."
+    },
+    {
       "name": "Mother Bear",
       "oracleId": "fe742976-ef13-4c25-972f-254b1ed436de",
       "patchSha256": "e9507bde6f8e398201c709f60622416be78c0054b51aea9ca7395dac20e21451",
@@ -2744,6 +2779,13 @@
       "patchSha256": "6a5be245cf302326638a369c8ae66a0ce28a16f7a2495a522e86ef3753f730ef",
       "batch": "chunk-016",
       "reason": "The interpreter reads this line itself since batch 56."
+    },
+    {
+      "name": "New Horizons",
+      "oracleId": "8834d3c9-cdb5-423b-bc78-94a94add5e74",
+      "patchSha256": "03fafc97a253fc36d5585bc3e2854b23618ef730667e023017098899659a05d2",
+      "batch": "chunk-008",
+      "reason": "The interpreter reads the same mana ability on the enchanted land."
     },
     {
       "name": "Nin, the Pain Artist",
@@ -2912,6 +2954,13 @@
       "patchSha256": "efe226a033ada28591fd0d02fcd866843cfb79be54acefb76afc22c0bf1593b8",
       "batch": "chunk-010",
       "reason": "A battlefield selfOnly activation cost reduction is never applied (chunk 012)."
+    },
+    {
+      "name": "Poison Dart Frog",
+      "oracleId": "e88a2b71-c90d-4e16-99a3-93d11fe7a968",
+      "patchSha256": "60ca5ae3e00286fd869944113e3e01ccab2ad44dc63f770683bb22205375929c",
+      "batch": "chunk-002",
+      "reason": "The interpreter reads the same ability: \"~ gains <keyword> until end of turn\" as an activated effect."
     },
     {
       "name": "Polyraptor",
@@ -3570,6 +3619,13 @@
       "patchSha256": "07388cc2019e255ee519673c7385e54e8b00be924dfea94b8804948ae4811eda",
       "batch": "chunk-005",
       "reason": "The interpreter reads this card's text directly (coverage batch 40: Eldrazi tokens with their mana ability, graveyard exile-self abilities)."
+    },
+    {
+      "name": "Spectacular Spider-Man",
+      "oracleId": "eed5e0cc-8f88-4779-bf10-6a823c72df7f",
+      "patchSha256": "00508acbdb4110ec9e697b50bd4be8ea580e5ccfad33b49bb977899756a0813d",
+      "batch": "chunk-003",
+      "reason": "The interpreter reads the same ability: \"~ gains <keyword> until end of turn\" as an activated effect."
     },
     {
       "name": "Spectral Denial",
@@ -4321,6 +4377,13 @@
       "reason": "The interpreter reads its trigger line since batch 57 (event heads)."
     },
     {
+      "name": "Wall of Tanglecord",
+      "oracleId": "423bebcc-8fa0-49c4-aa22-728bf51a535b",
+      "patchSha256": "d86d9cfd5605696f1c4c3d99361982fc2574cd23b448b7f7583872244e208c6e",
+      "batch": "chunk-008",
+      "reason": "The interpreter reads the same ability: \"~ gains <keyword> until end of turn\" as an activated effect."
+    },
+    {
       "name": "Wand of Orcus",
       "oracleId": "9fd521d5-baa3-4054-a990-d23265863c71",
       "patchSha256": "6f0b5c766a03ed2f50162570578d43ce9452a5201932266dd6a611557a81d2f8",
@@ -4431,6 +4494,13 @@
       "patchSha256": "9e8579a81a5375c7b2c815638799fe66c2912f3ef48462396e0346f86576817a",
       "batch": "chunk-004",
       "reason": "PR #89's grammar now parses the claimed line; the interpreter's reading was checked equivalent to the patch (filter factoring and redundant scope only)"
+    },
+    {
+      "name": "Yahenni, Undying Partisan",
+      "oracleId": "fdba89eb-1cf5-46e6-9d09-1adb9bc40fcd",
+      "patchSha256": "09fe0e167e07ee6320f15e3e8c56abdcfe66a475b4987c3e3f2e9c7806980831",
+      "batch": "chunk-001",
+      "reason": "The interpreter reads the same ability: \"~ gains <keyword> until end of turn\" as an activated effect."
     },
     {
       "name": "Zhur-Taa Ancient",

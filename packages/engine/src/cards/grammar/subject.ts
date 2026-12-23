@@ -980,6 +980,12 @@ function parseSearchFilterUntraced(phrase: string, card: OracleCard): Selector |
     return rest === null ? null : allOf(rest, CHOSEN_SUBTYPE);
   }
 
+  // "a land card with a basic land type" (Perilous Forays): any of the five types (CR 305.6).
+  if (/^(?:a )?land card with a basic land type$/.test(phrase))
+    return allOf(
+      ofType('Land'),
+      anyOf(...['Plains', 'Island', 'Swamp', 'Mountain', 'Forest'].map((type) => ofSubtype(type))),
+    );
   // "a creature card with power 2 or less" (Imperial Recruiter), "… with toughness 2 or less"
   // (Recruiter of the Guard), "an artifact card with mana value 6 or greater" (Treasure Mage):
   // the printed number, read off the card in the library.

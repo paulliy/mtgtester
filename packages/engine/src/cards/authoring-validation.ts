@@ -1199,8 +1199,17 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
   }
   if (record['op'] === 'unlessPays') {
     const payer = record['payer'];
-    if (!['eventPlayer', 'controller', 'eventObjectController'].includes(payer as string))
+    if (
+      !['eventPlayer', 'controller', 'eventObjectController', 'targetController'].includes(
+        payer as string,
+      )
+    )
       issues.push({ path: `${path}.payer`, message: 'unknown payer' });
+    else if ((payer === 'targetController') !== (record['target'] !== undefined))
+      issues.push({
+        path: `${path}.payer`,
+        message: 'the target controller payer and a target go together',
+      });
     else if (payer === 'eventObjectController') {
       // A `self` subject binds no event object id, so there is no exact original permanent to
       // read a controller from at resolution; a card-scope event has no permanent at all.

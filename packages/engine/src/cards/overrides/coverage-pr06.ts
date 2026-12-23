@@ -300,7 +300,6 @@ export function registerCoveragePr06Overrides(): void {
     'd55cb52d-b35c-4602-a518-cd51f155a2d1',
     'Human Torch',
     [
-      "At the beginning of combat on your turn, if you've cast a noncreature spell this turn, ~ gains flying, double strike, and haste until end of turn.",
       'Whenever ~ attacks, you may pay {R}{G}{W}{U}. If you do, until end of turn, whenever he deals combat damage to an opponent, he deals that much damage to each other opponent.',
     ],
     {

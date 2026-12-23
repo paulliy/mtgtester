@@ -501,6 +501,8 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
       const targetId = typeof value.target === 'number' ? scope.targets?.[value.target] : undefined;
       return ctx.state.players.find((player) => player.id === targetId)?.graveyard.length ?? 0;
     }
+    case 'totalLifeLostThisTurn':
+      return Object.values(ctx.state.lifeLostThisTurn).reduce((sum, lost) => sum + lost, 0);
     case 'cardsInTargetHand': {
       const targetId = typeof value.target === 'number' ? scope.targets?.[value.target] : undefined;
       return ctx.state.players.find((player) => player.id === targetId)?.hand.length ?? 0;

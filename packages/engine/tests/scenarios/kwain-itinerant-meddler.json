@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "card": "Kwain, Itinerant Meddler",
+  "scenarios": [
+    {
+      "id": "kwain-itinerant-meddler-some-draw",
+      "title": "Kwain, Itinerant Meddler: some players draw",
+      "clauses": [1],
+      "instructions": ["Activate Kwain. P1 draws, and P2, P3 and P4 decline."],
+      "expectedOutcome": "P1 draws Island and has 41 life. P2 has 40 life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Kwain, Itinerant Meddler"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Kwain/"
+        },
+        {
+          "player": "P1",
+          "choose": "Draw a card"
+        },
+        {
+          "player": "P2",
+          "choose": "Do not draw"
+        },
+        {
+          "player": "P3",
+          "choose": "Do not draw"
+        },
+        {
+          "player": "P4",
+          "choose": "Do not draw"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 41
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}
