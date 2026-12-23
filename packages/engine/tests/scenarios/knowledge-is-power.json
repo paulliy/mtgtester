@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "card": "Knowledge Is Power",
+  "supportCards": [
+    {
+      "name": "Scenario Study",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Draw two cards."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Pact",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 5 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "knowledge-is-power-two-draws",
+      "title": "Knowledge Is Power: two cards drawn, +2/+2",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Study."],
+      "expectedOutcome": "You drew two cards, so Scenario Bear is 4/4.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Island", "Knowledge Is Power", "Scenario Bear"],
+          "hand": ["Scenario Study"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Study/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 4,
+            "toughness": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "knowledge-is-power-no-draws",
+      "title": "Knowledge Is Power: nothing drawn, no bonus",
+      "clauses": [1],
+      "instructions": ["Cast Knowledge Is Power without drawing a card this turn."],
+      "expectedOutcome": "Scenario Bear is still 2/2.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Island", "Island", "Plains", "Plains", "Plains", "Scenario Bear"],
+          "hand": ["Knowledge Is Power"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Knowledge Is Power/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 2,
+            "toughness": 2
+          }
+        }
+      ]
+    }
+  ]
+}

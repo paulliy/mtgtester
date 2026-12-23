@@ -1,6 +1,6 @@
 /**
  * The damage replacement/prevention pipeline (CR 614, 615, 616). Every damage event, combat or
- * not, to a player or a permanent, runs through `applyDamageModifiers` before anything is marked,
+ * not, to a player or a permanent, runs through `runDamageModifiers` before anything is marked,
  * lost or gained, so each effect that modifies damage lives in one place.
  *
  * When two or more effects apply to the same damage and the order changes the outcome, the
@@ -17,7 +17,14 @@ import { cardOption, plainOption, presentedSource } from '../present';
 import { createToken, queuePlayerTriggersForEvent, removeShieldCounter } from '../state/objects';
 import { counterCount } from '../state/counters';
 import { playerProtectedFromEverything } from '../state/phasing';
-import { gatherRuleStatics, hasProtectionFrom, sourceTraitsOf, triggersOf } from '../state/queries';
+import {
+  gatherRuleStatics,
+  hasProtectionFrom,
+  ruleStaticView,
+  sourceTraitsOf,
+  triggersOf,
+} from '../state/queries';
+import type { PreventionFollowUp } from '../cards/rule-statics';
 import type { ProtectionSource } from '../state/queries';
 import type { EnginePermanent, EnginePlayerState, GameContext } from '../state/types';
 import { candidateOf, computeCharacteristics, matchesSelector } from './continuous';
@@ -35,6 +42,14 @@ export interface DamageEvent {
   combat: boolean;
   /** The source's colors and types, for protection (CR 702.16e). Omitted: protection never applies. */
   sourceTraits?: ProtectionSource;
+}
+
+/** A prevention static's additional effect (CR 615.5), and what it applies to. */
+export interface PendingFollowUp {
+  effect: PreventionFollowUp;
+  /** The permanent whose static this is. */
+  sourceCardId: string;
+  recipient: DamageEvent['recipient'];
 }
 
 export type DamageModifier =
@@ -60,6 +75,8 @@ export type DamageModifier =
        * a shield counter is still removed. Without it, the prevention does nothing then.
        */
       unpreventableEffect?: () => void;
+      /** An effect of the prevention that needs the resolver (a mill, counters), run right after. */
+      followUp?: PendingFollowUp;
       /** It has a follow-up (tokens, a reflection) that depends on the amount it prevents. */
       outcomeBearing: boolean;
     };
@@ -263,22 +280,44 @@ export function collectDamageModifiers(ctx: GameContext, event: DamageEvent): Da
     const rule = entry.static;
     if (rule.kind !== 'preventDamage') continue;
     if (rule.combatOnly === true && !event.combat) continue;
-    const from: SelectorSource = { cardId: entry.sourceCardId, controllerId: entry.controllerId };
+    if (rule.noncombatOnly === true && event.combat) continue;
+    const from = ruleStaticView(ctx, entry);
     const toMatch =
-      rule.recipientFilter !== undefined &&
-      recipient.kind === 'permanent' &&
-      matchesSelector(ctx, recipient.permanent, rule.recipientFilter, from);
+      recipient.kind === 'permanent'
+        ? rule.recipientFilter !== undefined &&
+          matchesSelector(ctx, recipient.permanent, rule.recipientFilter, from)
+        : (rule.toYou === true && recipient.player.id === entry.controllerId) ||
+          (rule.toOpponentsFromYourSources === true &&
+            recipient.player.id !== entry.controllerId &&
+            (sourceCandidate ??= damageSourceCandidate(ctx, event.source)).controllerId ===
+              entry.controllerId);
     const byMatch =
       rule.sourceFilter !== undefined &&
       sourcePerm !== undefined &&
       matchesSelector(ctx, sourcePerm, rule.sourceFilter, from);
     if (!toMatch && !byMatch) continue;
+    const { prevents, andThen } = rule;
     modifiers.push({
       kind: 'prevention',
       id: idFor(entry.sourceCardId, rule.kind),
-      label: `${nameOf(entry.sourceCardId)}: prevent that damage`,
+      label: `${nameOf(entry.sourceCardId)}: prevent ${
+        prevents === undefined
+          ? ''
+          : 'only' in prevents
+            ? `${prevents.only} of `
+            : `all but ${prevents.allBut} of `
+      }that damage`,
       reason: 'preventDamage',
-      outcomeBearing: false,
+      ...(prevents === undefined
+        ? {}
+        : {
+            prevents: (amount: number) =>
+              'only' in prevents ? prevents.only : Math.max(0, amount - prevents.allBut),
+          }),
+      ...(andThen === undefined
+        ? {}
+        : { followUp: { effect: andThen, sourceCardId: entry.sourceCardId, recipient } }),
+      outcomeBearing: andThen !== undefined,
     });
   }
 
@@ -327,23 +366,37 @@ export function collectDamageModifiers(ctx: GameContext, event: DamageEvent): Da
     } else if (entry.static.kind === 'damageReplacement') {
       const rule = entry.static;
       if (rule.noncombatOnly === true && event.combat) continue;
-      if (rule.recipient !== 'any') {
+      if (rule.recipient === 'enchantedPlayer') {
+        const enchanted = ruleStaticView(ctx, entry).enchantedPlayerId;
+        if (recipient.kind !== 'player' || recipient.player.id !== enchanted) continue;
+      } else if (rule.recipient !== 'any') {
         if (targetControllerId === entry.controllerId) continue;
         if (rule.recipient === 'opponentPlayers' && recipient.kind !== 'player') continue;
       }
       if (rule.excludesSelf === true && sourceIsSelf(ctx, event.source, entry.sourceCardId))
         continue;
       if (rule.permanentSource === true && !sourceIsPermanent(ctx, event.source)) continue;
+      if (rule.spellSource === true && event.source.resolvingStackObject?.kind !== 'spell')
+        continue;
+      const self = ctx.state.battlefield.find((perm) => perm.cardId === entry.sourceCardId);
       if (rule.sourceFilter !== undefined) {
         const candidate = (sourceCandidate ??= damageSourceCandidate(ctx, event.source));
         const from: SelectorSource = {
-          cardId: entry.sourceCardId,
-          controllerId: entry.controllerId,
+          ...ruleStaticView(ctx, entry),
+          ...(self?.chosenOption === undefined ? {} : { chosenOption: self.chosenOption }),
         };
         if (!selectMatches(candidate, rule.sourceFilter, from)) continue;
       }
       const factor = rule.factor ?? 1;
-      const plus = rule.plus ?? 0;
+      const plus =
+        rule.plusValue === undefined
+          ? (rule.plus ?? 0)
+          : self === undefined
+            ? 0
+            : rule.plusValue.kind === 'countersOnSelf'
+              ? counterCount(self.counters, rule.plusValue.counter)
+              : Math.max(0, computeCharacteristics(ctx, self).power);
+      if (factor === 1 && plus === 0) continue;
       modifiers.push({
         kind: 'replacement',
         id: idFor(entry.sourceCardId, entry.static.kind),
@@ -382,7 +435,7 @@ export function collectDamageModifiers(ctx: GameContext, event: DamageEvent): Da
   )
     return modifiers.flatMap((modifier): DamageModifier[] => {
       if (modifier.kind !== 'prevention') return [modifier];
-      if (modifier.unpreventableEffect === undefined) return [];
+      if (modifier.unpreventableEffect === undefined && modifier.followUp === undefined) return [];
       return [
         {
           kind: 'prevention',
@@ -391,7 +444,10 @@ export function collectDamageModifiers(ctx: GameContext, event: DamageEvent): Da
           reason: modifier.reason,
           outcomeBearing: modifier.outcomeBearing,
           prevents: () => 0,
-          unpreventableEffect: modifier.unpreventableEffect,
+          ...(modifier.unpreventableEffect === undefined
+            ? {}
+            : { unpreventableEffect: modifier.unpreventableEffect }),
+          ...(modifier.followUp === undefined ? {} : { followUp: modifier.followUp }),
         },
       ];
     });
@@ -601,7 +657,12 @@ function choiceMatters(amount: number, candidates: readonly DamageModifier[]): b
  * Apply every modifier to one damage event (CR 616.1). A prevention prevents all of the damage it
  * applies to unless it says how much (`prevents`); the rest stays in the event.
  */
-export function* applyDamageModifiers(ctx: GameContext, event: DamageEvent): GameGen<DamageResult> {
+export function* runDamageModifiers(
+  ctx: GameContext,
+  event: DamageEvent,
+  /** Carries out a prevention's additional effect: `amount` is the damage it applied to. */
+  runFollowUp: (followUp: PendingFollowUp, amount: number) => GameGen<void>,
+): GameGen<DamageResult> {
   let amount = event.amount;
   const applied = new Set<string>();
   const prevented: DamageResult['prevented'] = [];
@@ -623,7 +684,7 @@ export function* applyDamageModifiers(ctx: GameContext, event: DamageEvent): Gam
           }),
         ),
       };
-      next = optionAt(pending, outcome, 'damageModifiers.applyDamageModifiers');
+      next = optionAt(pending, outcome, 'damageModifiers.runDamageModifiers');
     }
     applied.add(next.id);
     if (next.kind === 'replacement') {
@@ -632,7 +693,10 @@ export function* applyDamageModifiers(ctx: GameContext, event: DamageEvent): Gam
     }
     const preventedAmount = preventedBy(next, amount);
     if (preventedAmount <= 0) {
-      if (amount > 0) next.unpreventableEffect?.();
+      if (amount > 0) {
+        next.unpreventableEffect?.();
+        if (next.followUp !== undefined) yield* runFollowUp(next.followUp, amount);
+      }
       continue;
     }
     emit(ctx, 'damagePrevented', {
@@ -649,6 +713,7 @@ export function* applyDamageModifiers(ctx: GameContext, event: DamageEvent): Gam
     });
     prevented.push({ modifierId: next.id, amount: preventedAmount });
     next.onPrevented?.(preventedAmount);
+    if (next.followUp !== undefined) yield* runFollowUp(next.followUp, preventedAmount);
     // One "damage that would be dealt to you is prevented" event per prevention applied to one
     // source's damage to the player, carrying the amount it prevented.
     if (event.recipient.kind === 'player')

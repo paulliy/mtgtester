@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "card": "Ashes of the Abhorrent",
+  "supportCards": [
+    {
+      "name": "Scenario Relic",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": "{1}, Exile this card from your graveyard: You gain 2 life."
+    },
+    {
+      "name": "Scenario Echoes",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 5 life.\nFlashback {1}"
+    },
+    {
+      "name": "Scenario Zap",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target creature."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Pact",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 5 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "ashes-of-the-abhorrent-locks-graveyards",
+      "title": "Ashes of the Abhorrent: graveyards are shut",
+      "clauses": [1],
+      "instructions": [
+        "Cast Ashes of the Abhorrent.",
+        "Scenario Echoes and Scenario Relic can no longer be used from your graveyard. Cast Scenario Pact from your hand."
+      ],
+      "expectedOutcome": "P1 has 45 life and both cards are still in the graveyard.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Plains", "Plains", "Plains", "Plains", "Plains"],
+          "hand": ["Ashes of the Abhorrent", "Scenario Pact"],
+          "graveyard": ["Scenario Echoes", "Scenario Relic"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Ashes of the Abhorrent/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Pact/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 45
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Echoes", "Scenario Relic"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ashes-of-the-abhorrent-counts-deaths",
+      "title": "Ashes of the Abhorrent: a life for each death",
+      "clauses": [2],
+      "instructions": ["Destroy P2's Scenario Bear with Scenario Zap."],
+      "expectedOutcome": "P1 has 41 life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Ashes of the Abhorrent", "Plains"],
+          "hand": ["Scenario Zap"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Zap/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 41
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

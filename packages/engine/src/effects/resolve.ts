@@ -1,3 +1,4 @@
+import { PROTECTED_CARD_TYPES, type ProtectionQuality } from '../cards/continuous-types';
 import { playersInTurnOrderFrom } from '../targets/per-player';
 import { withReadScope } from './layer-cache';
 import { targetingSourceFields } from '../targets/context';
@@ -164,7 +165,8 @@ import { debug, emit } from '../log/log';
 import { isRingBearer, THE_RING } from '../state/ring';
 import { cardOption, plainOption, playerOption, presentedSource, valueOption } from '../present';
 import { chooseCard, type ChooseCardSpec } from './choose';
-import { applyDamageModifiers, chooseDamageSource } from './damage-modifiers';
+import { chooseDamageSource, runDamageModifiers } from './damage-modifiers';
+import type { DamageEvent, DamageResult, PendingFollowUp } from './damage-modifiers';
 import {
   additionalTypedTriggerCopies,
   queueSpellCopyTriggers,
@@ -226,6 +228,7 @@ import {
   spellProtectedFromCounter,
   requireModeled,
   castingSpellsBlockedFor,
+  drawsLeftThisTurn,
   convokeSourcesFor,
   spellHasConvoke,
   sacrificeCandidateAllowed,
@@ -342,6 +345,47 @@ function millBatch(ctx: GameContext, player: EnginePlayerState, count: number): 
   const cards = Math.max(0, Math.ceil(count)) * lossFactor(ctx, player.id, 'mill');
   return player.library.slice(0, cards);
 }
+
+function* millCards(ctx: GameContext, player: EnginePlayerState, count: number): GameGen<void> {
+  for (const top of millBatch(ctx, player, count)) {
+    yield* moveObject(ctx, top, { zone: 'graveyard' });
+    emit(ctx, 'mill', { player: player.id, cardId: top.cardId, name: top.name }, player.id);
+  }
+}
+
+/** Every modifier of one damage event (CR 616.1), with what a prevention does besides preventing. */
+function applyDamageModifiers(ctx: GameContext, event: DamageEvent): GameGen<DamageResult> {
+  return runDamageModifiers(ctx, event, (followUp, amount) =>
+    runPreventionFollowUp(ctx, followUp, amount),
+  );
+}
+
+/** "Prevent that damage and mill twice that many cards" (Angel of Suffering): CR 615.5. */
+function* runPreventionFollowUp(
+  ctx: GameContext,
+  { effect, sourceCardId, recipient }: PendingFollowUp,
+  amount: number,
+): GameGen<void> {
+  const permanent = ctx.state.battlefield.find((perm) => perm.cardId === sourceCardId);
+  if (permanent === undefined) return;
+  if (effect.do === 'plusOneCounters') {
+    if (recipient.kind === 'permanent')
+      yield* addCounters(
+        ctx,
+        permanentSource(permanent),
+        recipient.permanent,
+        '+1/+1',
+        effect.count === 'prevented' ? amount : effect.count,
+      );
+    return;
+  }
+  const millers =
+    effect.who === 'you'
+      ? [playerById(ctx, permanent.controllerId)]
+      : playersInApnapOrder(ctx).filter((player) => player.id !== permanent.controllerId);
+  for (const player of millers) yield* millCards(ctx, player, amount * effect.times);
+}
+
 function* destroyPermanent(
   ctx: GameContext,
   source: EffectSource,
@@ -1258,11 +1302,14 @@ export function* drawCards(
   applied: ReadonlySet<string> = new Set(),
 ): GameGen<number> {
   let drawnCount = 0;
+  // A draw that can't happen can't be replaced either (CR 614.17b): no dredge, no Notion Thief.
+  if (drawsLeftThisTurn(ctx, player.id) === 0) return 0;
   if (count >= 2) {
     const whole = yield* chooseDrawReplacement(ctx, player, count, applied);
     if (whole !== null) return yield* applyDrawReplacement(ctx, player, whole, applied);
   }
   for (let i = 0; i < count; i++) {
+    if (drawsLeftThisTurn(ctx, player.id) === 0) break;
     // Dredge (CR 702.52a): a dredge card in the drawer's graveyard may replace this draw. It is
     // not a draw, so nothing below (the draw event, the counts, "whenever you draw") happens.
     // The drawing player picks among everything that would replace the draw (CR 616.1), so dredge is
@@ -1382,6 +1429,48 @@ function* chooseDrawReplacement(
     })),
   };
   return optionAt(options, outcome, 'resolve.chooseDrawReplacement');
+}
+
+/** Choose what a protection effect protects from: a color, or whatever else it offers. */
+function* chooseProtection(
+  playerId: PlayerId,
+  forWhat: string,
+  qualities: readonly ProtectionQuality[],
+  what: 'color' | 'card type',
+): GameGen<ProtectionQuality> {
+  const outcome = yield {
+    decisionType: 'general' as const,
+    player: playerId,
+    prompt: `Choose a ${what} for ${forWhat}'s protection.`,
+    options: qualities.map((quality) => ({
+      type: 'chooseColor',
+      description: `Protection from ${quality}`,
+      payload: quality,
+      interaction: { kind: 'choice' as const },
+    })),
+  };
+  const chosen = qualities[outcome.index];
+  if (chosen === undefined) throw new Error('engine bug: invalid protection choice');
+  return chosen;
+}
+
+/** Those permanents gain protection from `from` until end of turn (CR 702.16, 611.2c). */
+function grantProtection(
+  ctx: GameContext,
+  source: EffectSource,
+  affected: EnginePermanent[],
+  from: readonly ProtectionQuality[],
+): void {
+  if (affected.length === 0) return;
+  ctx.state.effects.push({
+    id: `eff-${ctx.state.nextObjectNum++}`,
+    sourceId: source.cardId,
+    description: describeMassEffect(affected, `gain protection from ${from.join(' and ')}`),
+    targetCardIds: affected.map((perm) => perm.cardId),
+    kind: 'grantProtection',
+    protectionFrom: [...from],
+    timestamp: ctx.state.nextTimestamp++,
+  });
 }
 
 /** Out of the Tombs: "instead return a creature card … If you can't, you lose the game." */
@@ -1511,10 +1600,7 @@ function* replaceDrawWithDredge(ctx: GameContext, player: EnginePlayerState): Ga
   if (chosen === null) return false;
   const n = dredgeOf(chosen) ?? 0;
   emit(ctx, 'dredge', { player: player.id, name: chosen.name, count: n }, player.id);
-  for (const top of millBatch(ctx, player, n)) {
-    yield* moveObject(ctx, top, { zone: 'graveyard' });
-    emit(ctx, 'mill', { player: player.id, cardId: top.cardId, name: top.name }, player.id);
-  }
+  yield* millCards(ctx, player, n);
   // The dredge card returns even if the mill moved other cards (it stayed in the graveyard).
   if (player.graveyard.includes(chosen)) yield* moveObject(ctx, chosen, { zone: 'hand' });
   return true;
@@ -3683,52 +3769,35 @@ function* executeAbilityEffects(
         });
         break;
       }
+      case 'grantProtectionUntilEot': {
+        const target = ref(effect.target);
+        const permanent = target === null ? undefined : findPermanent(ctx, target);
+        if (permanent !== undefined) grantProtection(ctx, source, [permanent], effect.qualities);
+        break;
+      }
       case 'grantProtectionEachUntilEot': {
+        const from: ProtectionQuality[] =
+          effect.chosenColor === true
+            ? [yield* chooseProtection(controller.id, source.name, ALL_COLORS, 'color')]
+            : effect.colors;
         // Same shape as `grantKeywordEachUntilEot`; the affected set is fixed at resolution
         // (CR 611.2c), so a creature that enters afterwards is not protected.
-        const affected = affectedBy(ctx, source, effect.selector);
-        if (affected.length > 0) {
-          ctx.state.effects.push({
-            id: `eff-${ctx.state.nextObjectNum++}`,
-            sourceId: source.cardId,
-            description: describeMassEffect(
-              affected,
-              `gain protection from ${effect.colors.join('')}`,
-            ),
-            targetCardIds: affected.map((p) => p.cardId),
-            kind: 'grantProtection',
-            protectionFrom: [...effect.colors],
-            timestamp: ctx.state.nextTimestamp++,
-          });
-        }
+        grantProtection(ctx, source, affectedBy(ctx, source, effect.selector), from);
         break;
       }
       case 'grantChosenColorProtectionUntilEot': {
         const target = ref(effect.target);
         const permanent = target === null ? undefined : findPermanent(ctx, target);
         if (permanent === undefined) break;
-        const outcome = yield {
-          decisionType: 'general',
-          player: controller.id,
-          prompt: `Choose a color for ${permanent.name}'s protection.`,
-          options: ALL_COLORS.map((color) => ({
-            type: 'chooseColor',
-            description: `Protection from ${color}`,
-            payload: color,
-            interaction: { kind: 'choice' as const },
-          })),
-        };
-        const color = ALL_COLORS[outcome.index];
-        if (color === undefined) throw new Error('engine bug: invalid protection color choice');
-        ctx.state.effects.push({
-          id: `eff-${ctx.state.nextObjectNum++}`,
-          sourceId: source.cardId,
-          description: `${permanent.name} gains protection from ${color}`,
-          targetCardIds: [permanent.cardId],
-          kind: 'grantProtection',
-          protectionFrom: [color],
-          timestamp: ctx.state.nextTimestamp++,
-        });
+        const from = yield* chooseProtection(
+          controller.id,
+          permanent.name,
+          effect.choose === 'cardType'
+            ? (Object.keys(PROTECTED_CARD_TYPES) as ProtectionQuality[])
+            : [...ALL_COLORS, ...(effect.or ?? [])],
+          effect.choose === 'cardType' ? 'card type' : 'color',
+        );
+        grantProtection(ctx, source, [permanent], [from]);
         break;
       }
       case 'changeSingleTarget': {
@@ -5278,6 +5347,14 @@ function* executeAbilityEffects(
         if (t === null) break;
         const perm = findPermanent(ctx, t);
         if (perm === undefined) break;
+        if (
+          effect.onlyIf !== undefined &&
+          !matchesSelector(ctx, perm, effect.onlyIf, {
+            cardId: source.cardId,
+            controllerId: controller.id,
+          })
+        )
+          break;
         yield* addCounters(ctx, source, perm, effect.counter, amountOf(effect.count));
         break;
       }
@@ -14838,8 +14915,15 @@ function* searchLibraryCastFree(
   // offered as a find (CR 101.2).
   const matches = castingSpellsBlockedFor(ctx, player.id)
     ? []
-    : player.library.filter((card) =>
-        selectMatches(offBattlefieldCandidate(ctx, card, player.id), filter, selectorSource),
+    : player.library.filter(
+        (card) =>
+          selectMatches(offBattlefieldCandidate(ctx, card, player.id), filter, selectorSource) &&
+          !castingSpellsBlockedFor(
+            ctx,
+            player.id,
+            getDefByOracleId(ctx, card.oracleId, card.name),
+            card,
+          ),
       );
   if (matches.length === 0) return;
 

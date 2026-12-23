@@ -707,7 +707,7 @@ function* proposeCast(
     })
   )
     throw new Error('casting restriction is not met');
-  if (castingSpellsBlockedFor(ctx, player.id, printedSpellDef))
+  if (castingSpellsBlockedFor(ctx, player.id, printedSpellDef, obj))
     throw new Error('casting spells is prohibited');
   // Without paying the mana cost, an X in the mana cost is 0 (CR 107.3b); an X announced only
   // for an additional cost ("pay X life", Toxic Deluge) is still chosen (CR 601.2b).
@@ -1415,7 +1415,7 @@ function* castFaceDown(
   const faceDownId = faceDownSpellOracleId(ctx);
   const faceDownDef = getDefByOracleId(ctx, faceDownId, 'face-down spell');
   // A face-down spell is a creature spell (CR 708.4): "can't cast creature spells" covers it.
-  if (castingSpellsBlockedFor(ctx, player.id, faceDownDef))
+  if (castingSpellsBlockedFor(ctx, player.id, faceDownDef, obj))
     throw new Error('casting spells is prohibited');
   // The same timing `computePriorityOptions` offers it at: sorcery speed, or a flash permission
   // that covers a vanilla colorless creature spell (CR 601.3b, 708.4).

@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "card": "Curse of Death's Hold",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Cub",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "curse-of-deaths-hold-shrinks-their-creatures",
+      "title": "Curse of Death's Hold: -1/-1 for one player",
+      "clauses": [1, 2],
+      "instructions": ["Cast Curse of Death's Hold on P2."],
+      "expectedOutcome": "P2's Scenario Cub dies and P2's Scenario Bear is 1/1. P1's Scenario Bear is still 2/2.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Scenario Bear", "Swamp", "Swamp", "Swamp", "Swamp", "Swamp"],
+          "hand": ["Curse of Death's Hold"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear", "Scenario Cub"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Curse of Death's Hold/",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Cub"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 1,
+            "toughness": 1,
+            "player": "P2"
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 2,
+            "toughness": 2,
+            "player": "P1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "curse-of-deaths-hold-other-opponents",
+      "title": "Curse of Death's Hold: other opponents are untouched",
+      "clauses": [2],
+      "instructions": ["P3 is enchanted. Cast Scenario Cub."],
+      "expectedOutcome": "P2's Scenario Bear is 2/2 and P3's is 1/1. P1's Scenario Cub lives.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "Curse of Death's Hold",
+              "enchantedPlayer": "P3"
+            },
+            "Forest"
+          ],
+          "hand": ["Scenario Cub"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        },
+        "P3": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Cub/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 2,
+            "toughness": 2,
+            "player": "P2"
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 1,
+            "toughness": 1,
+            "player": "P3"
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Cub"]
+          }
+        }
+      ]
+    }
+  ]
+}

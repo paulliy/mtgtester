@@ -13,7 +13,7 @@ import type { ManaUnit, ParsedManaCost } from '../mana/cost';
 import type { Condition } from './condition';
 import type { Selector } from './selector';
 import type { Value } from './value';
-import type { ContinuousOp, StaticEffect } from './continuous-types';
+import type { ContinuousOp, ProtectionQuality, StaticEffect } from './continuous-types';
 import type { RuleStatic } from './rule-statics';
 import type { ObjectFacts } from './source-identity';
 import type { DamageKeyword } from '../state/types';
@@ -1016,8 +1016,28 @@ export type Effect =
    * Separate from `grantKeywordEachUntilEot` because protection carries an ARGUMENT: it is not a
    * `KeywordAbility` name, and layer 6 applies it through `addProtection`, not `addKeyword`.
    */
-  | { op: 'grantProtectionEachUntilEot'; selector: Selector; colors: Color[] }
-  | { op: 'grantChosenColorProtectionUntilEot'; target: EffectRef }
+  /** "Target creature gains protection from artifacts until end of turn" (Tower of the Magistrate). */
+  | { op: 'grantProtectionUntilEot'; target: EffectRef; qualities: ProtectionQuality[] }
+  /**
+   * `chosenColor`: "Choose a color. White creatures you control gain protection from the chosen
+   * color until end of turn" (Brave the Elements), a color chosen as this resolves.
+   */
+  | {
+      op: 'grantProtectionEachUntilEot';
+      selector: Selector;
+      colors: Color[];
+      chosenColor?: true;
+    }
+  /**
+   * `or` lists what else may be chosen: "from colorless or from the color of your choice" (Giver of
+   * Runes). `choose: 'cardType'` is "from the card type of your choice" (Pippin) instead.
+   */
+  | {
+      op: 'grantChosenColorProtectionUntilEot';
+      target: EffectRef;
+      or?: ProtectionQuality[];
+      choose?: 'cardType';
+    }
   | { op: 'returnSpellToOwnerHand'; target: EffectRef }
   /** "Change the target of target spell or ability with a single target" (CR 115.7a). */
   | { op: 'changeSingleTarget'; target: EffectRef }
@@ -1605,7 +1625,14 @@ export type Effect =
        */
       recipient?: { targetPlayer: number } | { chooseOpponent: true };
     }
-  | { op: 'putCounters'; target: EffectRef; counter: string; count: Value | number }
+  | {
+      op: 'putCounters';
+      target: EffectRef;
+      counter: string;
+      count: Value | number;
+      /** "If it's a creature, put a +1/+1 counter on it" (Angelic Intervention). */
+      onlyIf?: Selector;
+    }
   | { op: 'putCountersEach'; selector: Selector; counter: string; count: Value | number }
   | {
       op: 'putCountersOnCreaturesTargetPlayerControls';
