@@ -5172,6 +5172,8 @@ function castSpellSnapshot(
       : { optionalCostCounts: { ...spell.optionalCostCounts } }),
     ...(spell.wasKicked === undefined ? {} : { wasKicked: spell.wasKicked }),
     ...(spell.kicked === undefined ? {} : { kicked: spell.kicked }),
+    ...(spell.evoked === true ? { evoked: true as const } : {}),
+    ...(spell.warped === true ? { warped: true as const } : {}),
     targetNames: Object.fromEntries(ctx.state.battlefield.map((perm) => [perm.id, perm.name])),
     oracleText: spell.card?.oracleText ?? '',
     manaCost: spell.card?.manaCost ?? null,

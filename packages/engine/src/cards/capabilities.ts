@@ -531,6 +531,8 @@ const shapes = {
         optionalCostCounts: { record: leaf },
         wasKicked: leaf,
         kicked: leaf,
+        evoked: leaf,
+        warped: leaf,
         targetNames: { record: leaf },
       } satisfies Fields<Objects<Property<Effect, 'spell'>>>,
     },

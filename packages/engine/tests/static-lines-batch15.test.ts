@@ -41,6 +41,7 @@ const support = [
   card('Scenario Captain', 'Legendary Creature — Human Soldier', '{W}', '', ['3', '3']),
   card('Scenario Gem', 'Artifact', '{2}', '{T}: You gain 2 life.'),
   card('Scenario Idol', 'Artifact', '{3}', '{T}: You gain 4 life.'),
+  card('Scenario Druid', 'Creature — Elf Druid', '{W}', '{T}: Add {W}.', ['1', '1']),
   card('Scenario Golem', 'Artifact Creature — Golem', '{2}', '', ['1', '1']),
   card('Scenario Shrine', 'Enchantment', '{W}'),
   card('Scenario Chore', 'Sorcery', '{1}', 'Discard a card. You gain 3 life.'),
@@ -299,6 +300,34 @@ describe('warp', () => {
     ).toEqual([]);
   });
 
+  it('Eusocial Engineering: a copy of the warped spell is exiled too', () => {
+    const run = (mode: string) =>
+      play('Eusocial Engineering', {
+        seats: {
+          P1: {
+            battlefield: [...n('Forest', 8), 'Cosmic Crucible'],
+            hand: ['Eusocial Engineering'],
+          },
+        },
+        script: [
+          p1(`/^Cast Eusocial Engineering.*${mode}/`),
+          p1('/^Copy Eusocial Engineering/'),
+          none,
+        ],
+        continue: toEnd,
+        expect: [
+          zone(
+            'battlefield',
+            mode === 'warp'
+              ? { lacks: ['Eusocial Engineering'] }
+              : { has: n('Eusocial Engineering', 2) },
+          ),
+        ],
+      });
+    expect(run('warp')).toEqual([]);
+    expect(run('\\{3\\}')).toEqual([]);
+  });
+
   it('Drix Fatemaker: cast for its mana cost, it stays', () => {
     expect(
       play('Drix Fatemaker', {
@@ -499,6 +528,29 @@ describe('web-slinging', () => {
     expect(cast(['Plains', tapped('Scenario Gem')])).toBe(false);
     expect(cast(['Plains'], [tapped('Scenario Bear')])).toBe(false);
     expect(cast(['Forest', tapped('Scenario Bear')])).toBe(false);
+  });
+
+  it('Spider-Man, Web-Slinger: a creature tapped for this payment can be returned', () => {
+    const spider = 'Spider-Man, Web-Slinger';
+    const cast = p1(`/^Cast ${spider}.*web-slinging/`);
+    const seats = (battlefield: string[]) => ({ P1: { battlefield, hand: [spider] } });
+    // The Druid makes the mana even when Plains could.
+    for (const extra of [[], ['Plains'], ['Plains', 'Scenario Gem']])
+      expect(
+        play(spider, {
+          seats: seats(['Scenario Druid', ...extra]),
+          script: [cast],
+          expect: [
+            zone('battlefield', { has: [spider, ...extra] }),
+            zone('hand', { has: ['Scenario Druid'] }),
+            ...(extra.length > 0 ? [{ tapped: { card: 'Plains', equals: false } }] : []),
+          ],
+        }),
+      ).toEqual([]);
+    // An untapped creature that makes no mana stays untapped.
+    expect(offered(spider, { seats: seats(['Plains', 'Scenario Bear']), script: [cast] })).toBe(
+      false,
+    );
   });
 });
 

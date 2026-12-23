@@ -130,7 +130,9 @@ export function queueReplicateCopy(
       : {}),
     // An evoked spell's copy is evoked too: the alternative cost is a choice made while casting,
     // which a copy keeps (CR 707.10), so its permanent is sacrificed as it enters (CR 702.74a).
-    ...(original?.evoked === true ? { evoked: true } : {}),
+    ...((original ?? spell).evoked === true ? { evoked: true } : {}),
+    // So is a warped spell's, and its permanent is exiled at the next end step (CR 702.185a).
+    ...((original ?? spell).warped === true ? { warped: true } : {}),
     // The gift promise is a choice made while casting, which a copy keeps (CR 707.10).
     ...((original?.giftRecipientId ?? spell.giftRecipientId) !== undefined
       ? { giftRecipientId: original?.giftRecipientId ?? spell.giftRecipientId }
