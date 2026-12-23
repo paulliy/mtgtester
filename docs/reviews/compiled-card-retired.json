@@ -1136,6 +1136,13 @@
       "reason": "The interpreter now reads tribe tap costs (batch 39)."
     },
     {
+      "name": "Earth Kingdom Jailer",
+      "oracleId": "1b799c30-4a43-403d-b822-0555bd513913",
+      "patchSha256": "f310bbbae71e7b8b8290774f2cdf5a9ead95372ab08e21e09d97633504244175",
+      "batch": "chunk-014",
+      "reason": "The grammar now reads \"an opponent controls with mana value N\" and builds the same ability."
+    },
+    {
       "name": "Eaten by Piranhas",
       "oracleId": "c37eae65-1afe-4242-b677-24dd40e6f401",
       "patchSha256": "373d54368d6595ec5ecf228f8239b0a090835e109fb31a622553de3680e6cb57",
@@ -2800,6 +2807,13 @@
       "patchSha256": "1e68ab2d2e830cee1bd678f98ea815d49fae053d9c089479d64ffd6cf2dc58d9",
       "batch": "chunk-004",
       "reason": "The interpreter now reads token copies of the card itself (batch 35)."
+    },
+    {
+      "name": "Portable Hole",
+      "oracleId": "5e57a8cd-f4f0-40b2-84a0-e002751c0d40",
+      "patchSha256": "bb369fa02aada8418fe0e55f77af8c46df4834e54a5c9861bd388117c9a5ea88",
+      "batch": "chunk-012",
+      "reason": "The grammar now reads \"an opponent controls with mana value N\" and builds the same ability."
     },
     {
       "name": "Power Fist",

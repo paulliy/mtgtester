@@ -63,6 +63,7 @@ const expectedCapabilities = [
   'AlternativeCast.costs',
   'AlternativeCast.instantTiming',
   'AlternativeCast.manaCost',
+  'AlternativeCast.mechanic',
   'AlternativeCast.nonMana',
   'AlternativeCast.overload',
   'BackFace',

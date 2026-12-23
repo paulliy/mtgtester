@@ -243,6 +243,7 @@ import {
   sagaFinalChapter,
 } from '../state/queries';
 import type {
+  AttackedDefender,
   ControlChangeDuration,
   AttackRequirementEntry,
   AttackRequirementRule,
@@ -831,6 +832,19 @@ export function* dealDamageToPlayer(
     if (!bySource.includes(target.id)) {
       ctx.state.combatDamagePlayersBySource[source.cardId] = [...bySource, target.id];
     }
+  }
+  // Freerunning (CR 702.173a) reads the source as it dealt the damage.
+  if (opts.combat) {
+    const dealer = ctx.state.battlefield.find((permanent) => permanent.id === source.id);
+    if (
+      opts.sourceIsCommander ||
+      (dealer !== undefined &&
+        computeCharacteristics(ctx, dealer).types.includes('Creature') &&
+        computeCharacteristics(ctx, dealer).subtypes.includes('Assassin'))
+    )
+      ((ctx.state.turnHistory ??= {}).assassinOrCommanderDamagedPlayer ??= {})[
+        source.controllerId
+      ] = true;
   }
   // 21+ combat damage from the same commander eliminates — COMBAT damage only (§5.7).
   if (opts.combat && opts.sourceIsCommander) {
@@ -1736,6 +1750,46 @@ function* discardAtRandomCards(
 }
 
 /**
+ * Ninjutsu and Sneak (CR 702.49c, 702.190b): `permanent`, just put onto the battlefield tapped,
+ * attacks what the returned creature attacked. It is never an attacking creature if combat is
+ * over, its controller is not the attacking player (CR 506.3b), it is not a creature (CR 506.3a),
+ * or that player or planeswalker is gone or no longer a defending one (CR 508.4a).
+ */
+export function attackWhatTheReturnedCreatureAttacked(
+  ctx: GameContext,
+  permanent: EnginePermanent,
+  attacked: AttackedDefender,
+): void {
+  const combat = ctx.state.combat;
+  const defender = ctx.state.players.find((player) => player.id === attacked.defenderId);
+  const walker =
+    attacked.planeswalkerId === null
+      ? undefined
+      : ctx.state.battlefield.find((candidate) => candidate.id === attacked.planeswalkerId);
+  const walkerStands =
+    attacked.planeswalkerId === null ||
+    (walker !== undefined &&
+      walker.controllerId === attacked.defenderId &&
+      computeCharacteristics(ctx, walker).types.includes('Planeswalker'));
+  if (
+    combat === null ||
+    combat === undefined ||
+    permanent.controllerId !== ctx.state.currentTurnPlayer ||
+    !computeCharacteristics(ctx, permanent).types.includes('Creature') ||
+    defender === undefined ||
+    defender.hasLost ||
+    !walkerStands
+  )
+    return;
+  // Put onto the battlefield after blockers, it is unblocked (CR 508.4d).
+  permanent.attacking = attacked.defenderId;
+  permanent.attackingPlaneswalker = attacked.planeswalkerId;
+  permanent.statuses.push('attacking');
+  if (!combat.defendingPlayers.includes(attacked.defenderId))
+    combat.defendingPlayers.push(attacked.defenderId);
+}
+
+/**
  * Pay the non-mana components of a spell's additional casting cost. Mana components are folded
  * into the normal payment plan before this generator is called.
  */
@@ -1754,6 +1808,7 @@ function* paySpellAdditionalCostsNow(
   announcedX = 0,
   preparedChoices?: readonly SpellPaymentChoice[],
 ): GameGen<CostPaymentFacts> {
+  let returnedAttacker: AttackedDefender | undefined;
   let sacrificed: SacrificedFacts | undefined;
   function* pickCost<T extends EngineCardObject | EnginePermanent>(
     spec: ChooseCardSpec<T>,
@@ -1795,8 +1850,23 @@ function* paySpellAdditionalCostsNow(
           verb: 'Return to hand',
           prompt: 'Return an unblocked attacker you control to its owner’s hand as the Sneak cost.',
         });
-        if (chosen === null) throw new Error('Sneak return cost is not payable');
+        if (chosen === null || chosen.attacking === null)
+          throw new Error('Sneak return cost is not payable');
+        returnedAttacker = {
+          defenderId: chosen.attacking,
+          planeswalkerId: chosen.attackingPlaneswalker,
+        };
         yield* moveObject(ctx, chosen, { zone: 'hand' });
+        break;
+      }
+      case 'returnPermanentToHand': {
+        // Web-slinging (CR 702.188a). The joint payment has chosen the permanent.
+        if (preparedChoices === undefined)
+          throw new Error('engine bug: a return cost was paid without assignments');
+        const returned = ctx.state.battlefield.find((perm) => assigned(perm.id, costIndex));
+        if (returned === undefined) throw new Error('engine bug: return cost became unpayable');
+        emit(ctx, 'returnToHand', { target: returned.name });
+        yield* moveObject(ctx, returned, { zone: 'hand' });
         break;
       }
 
@@ -1965,7 +2035,10 @@ function* paySpellAdditionalCostsNow(
         throw new Error('engine bug: unsupported spell additional cost ' + cost.kind);
     }
   }
-  return sacrificedFacts(sacrificed);
+  return {
+    ...sacrificedFacts(sacrificed),
+    ...(returnedAttacker === undefined ? {} : { returnedAttacker }),
+  };
 }
 /**
  * Is `target` (an object id or player id) still a legal target (CR 608.2b)?
@@ -4708,7 +4781,9 @@ function* executeAbilityEffects(
         const perm = findPermanent(ctx, t);
         if (perm === undefined) break;
         emit(ctx, 'exile', { target: perm.name, source: source.name });
-        yield* moveObject(ctx, perm, { zone: 'exile' });
+        const exiled = yield* moveObject(ctx, perm, { zone: 'exile' });
+        if (effect.warp === true && exiled !== null && exiled.zone === 'exile')
+          (exiled as EngineCardObject).warpedTurn = ctx.state.turnNumber;
         break;
       }
       case 'exileWithTimeCounters': {
@@ -7884,35 +7959,7 @@ function* executeAbilityEffects(
         });
         if (entered === null || entered.zone !== 'battlefield') break;
         const permanent = entered as EnginePermanent;
-        // CR 702.49c: it attacks what the returned creature attacked. It is never an attacking
-        // creature if combat is over, its controller is not the attacking player (CR 506.3b), or
-        // that player or planeswalker is gone or no longer a defending one (CR 508.4a).
-        const combat = ctx.state.combat;
-        const defender = ctx.state.players.find((player) => player.id === entry.defenderId);
-        const walker =
-          entry.planeswalkerId === null
-            ? undefined
-            : ctx.state.battlefield.find((candidate) => candidate.id === entry.planeswalkerId);
-        const walkerStands =
-          entry.planeswalkerId === null ||
-          (walker !== undefined &&
-            walker.controllerId === entry.defenderId &&
-            computeCharacteristics(ctx, walker).types.includes('Planeswalker'));
-        if (
-          combat === null ||
-          combat === undefined ||
-          controller.id !== ctx.state.currentTurnPlayer ||
-          defender === undefined ||
-          defender.hasLost ||
-          !walkerStands
-        )
-          break;
-        // Put onto the battlefield after blockers, it is unblocked (CR 508.4d).
-        permanent.attacking = entry.defenderId;
-        permanent.attackingPlaneswalker = entry.planeswalkerId;
-        permanent.statuses.push('attacking');
-        if (!combat.defendingPlayers.includes(entry.defenderId))
-          combat.defendingPlayers.push(entry.defenderId);
+        attackWhatTheReturnedCreatureAttacked(ctx, permanent, entry);
         break;
       }
       case 'exileSource': {
@@ -15868,6 +15915,8 @@ export interface CostPaymentFacts {
   sacrificedToughness?: number;
   sacrificedManaValue?: number;
   sacrificedLegendary?: number;
+  /** What the creature returned for a Sneak cost was attacking. */
+  returnedAttacker?: AttackedDefender;
 }
 
 /** The scope fields recording the one permanent a sacrifice cost took, if it took one. */

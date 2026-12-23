@@ -342,7 +342,11 @@ export type Condition =
   | {
       kind: 'turnHistoryHappened';
       event:
-        'permanentLeftBattlefield' | 'descended' | 'cardLeftGraveyard' | 'enchantmentToGraveyard';
+        | 'permanentLeftBattlefield'
+        | 'descended'
+        | 'cardLeftGraveyard'
+        | 'enchantmentToGraveyard'
+        | 'assassinOrCommanderDamagedPlayer';
     }
   /**
    * "If this card is in your graveyard" (Genesis, Master of Death): the very object the ability

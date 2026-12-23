@@ -137,58 +137,6 @@
     },
     {
       "rank": 4,
-      "feature": "Dynamic mana-value comparand in selectors",
-      "description": "Let manaValueAtMost/AtLeast/equals take a Value (announced X, count of Shrines, graveyard permanent count, dead target's mana value) instead of a fixed number.",
-      "cards": 5,
-      "weightedCards": 5,
-      "weightedDecks": 127378,
-      "slotShare": 0.00015151,
-      "xmageKnown": 4,
-      "members": [
-        {
-          "name": "Blue Sun's Twilight",
-          "rank": 4254,
-          "decks": 37975,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The target filter manaValueAtMost takes a fixed number, so 'mana value X or less' cannot use the announced X."
-        },
-        {
-          "name": "Go-Shintai of Hidden Cruelty",
-          "rank": 5467,
-          "decks": 28667,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "Target selection needs toughness at most a dynamic count of Shrines, but the selector only has toughnessAtLeast with a fixed n, so 'toughness X or less' cannot be said."
-        },
-        {
-          "name": "Squirming Emergence",
-          "rank": 5548,
-          "decks": 28141,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The target's mana value bound is the dynamic count of permanent cards in your graveyard, but manaValueAtMost takes only a fixed number and no graveyard return effect accepts a dynamic bound."
-        },
-        {
-          "name": "Gorilla Shaman",
-          "rank": 8062,
-          "decks": 17129,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The selector can only compare mana value to a fixed number (manaValueAtMost/AtLeast), so 'mana value X' against the announced X cannot be said exactly."
-        },
-        {
-          "name": "Rushed Rebirth",
-          "rank": 8620,
-          "decks": 15466,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The search filter 'creature card with lesser mana value' compares against the dead target's mana value, and manaValueAtMost takes only a fixed number, not a value taken from another object."
-        }
-      ]
-    },
-    {
-      "rank": 5,
       "feature": "Temporary or permanent characteristic-setting effects",
       "description": "Add set-base-P/T, add/lose types and abilities, set color, and become-copy effects with durations (EOT, until next turn, permanent) and X-valued P/T.",
       "cards": 5,
@@ -240,14 +188,58 @@
       ]
     },
     {
+      "rank": 5,
+      "feature": "Dynamic mana-value comparand in selectors",
+      "description": "Let manaValueAtMost/AtLeast/equals take a Value (announced X, count of Shrines, graveyard permanent count, dead target's mana value) instead of a fixed number.",
+      "cards": 4,
+      "weightedCards": 4,
+      "weightedDecks": 110249,
+      "slotShare": 0.00013113,
+      "xmageKnown": 3,
+      "members": [
+        {
+          "name": "Blue Sun's Twilight",
+          "rank": 4254,
+          "decks": 37975,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The target filter manaValueAtMost takes a fixed number, so 'mana value X or less' cannot use the announced X."
+        },
+        {
+          "name": "Go-Shintai of Hidden Cruelty",
+          "rank": 5467,
+          "decks": 28667,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "Target selection needs toughness at most a dynamic count of Shrines, but the selector only has toughnessAtLeast with a fixed n, so 'toughness X or less' cannot be said."
+        },
+        {
+          "name": "Squirming Emergence",
+          "rank": 5548,
+          "decks": 28141,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The target's mana value bound is the dynamic count of permanent cards in your graveyard, but manaValueAtMost takes only a fixed number and no graveyard return effect accepts a dynamic bound."
+        },
+        {
+          "name": "Rushed Rebirth",
+          "rank": 8620,
+          "decks": 15466,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The search filter 'creature card with lesser mana value' compares against the dead target's mana value, and manaValueAtMost takes only a fixed number, not a value taken from another object."
+        }
+      ]
+    },
+    {
       "rank": 6,
       "feature": "Alternative-cost keyword mechanics",
       "description": "Model evoke (sacrifice on entry), ninjutsu-style return, mayhem, buyback, encore and paradigm as alternative casts with their rider ops.",
-      "cards": 3,
-      "weightedCards": 3,
-      "weightedDecks": 118003,
-      "slotShare": 0.00014036,
-      "xmageKnown": 3,
+      "cards": 2,
+      "weightedCards": 2,
+      "weightedDecks": 109505,
+      "slotShare": 0.00013025,
+      "xmageKnown": 2,
       "members": [
         {
           "name": "Germination Practicum",
@@ -264,14 +256,6 @@
           "xmageBucket": "xmage-known-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
           "reason": "Paradigm is modeled only by capstoneParadigm, which requires a minimum mana value exile rule this card does not have."
-        },
-        {
-          "name": "Swarm, Being of Bees",
-          "rank": 12190,
-          "decks": 8498,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "Mayhem (casting from the graveyard for {B} only if discarded this turn) has no alternative-cast condition in the schema; discarded-this-turn exists only for opponents."
         }
       ]
     },
@@ -1677,6 +1661,10 @@
       "by": "modeled"
     },
     {
+      "name": "Gorilla Shaman",
+      "by": "modeled"
+    },
+    {
       "name": "Graf Harvest",
       "by": "modeled"
     },
@@ -1846,6 +1834,10 @@
     },
     {
       "name": "Surrounded by Orcs",
+      "by": "modeled"
+    },
+    {
+      "name": "Swarm, Being of Bees",
       "by": "modeled"
     },
     {

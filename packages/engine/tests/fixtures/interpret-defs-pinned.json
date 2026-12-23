@@ -82960,7 +82960,8 @@
           },
           "colorless": 0,
           "generic": 2
-        }
+        },
+        "mechanic": "sneak"
       }
     ],
     "colorIdentity": [

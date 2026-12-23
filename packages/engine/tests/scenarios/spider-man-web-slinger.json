@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "card": "Spider-Man, Web-Slinger",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Rat",
+      "typeLine": "Creature — Rat",
+      "manaCost": "{B}",
+      "oracleText": "",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "spider-man-web-slinger-returns-the-bear",
+      "title": "Spider-Man, Web-Slinger: web-slinging",
+      "clauses": [1],
+      "instructions": [
+        "Cast Spider-Man, Web-Slinger for {W}, returning the tapped Scenario Bear to your hand."
+      ],
+      "expectedOutcome": "Spider-Man is on the battlefield, Scenario Bear is in hand, and the untapped Scenario Rat stays.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Plains",
+            {
+              "card": "Scenario Bear",
+              "tapped": true
+            },
+            "Scenario Rat"
+          ],
+          "hand": ["Spider-Man, Web-Slinger"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Spider-Man, Web-Slinger.*web-slinging/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Spider-Man, Web-Slinger", "Scenario Rat"],
+            "lacks": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "spider-man-web-slinger-picks-one",
+      "title": "Spider-Man, Web-Slinger: which creature",
+      "clauses": [1],
+      "instructions": [
+        "Cast Spider-Man, Web-Slinger for {W} and return Scenario Rat rather than Scenario Bear."
+      ],
+      "expectedOutcome": "Scenario Rat is in hand and Scenario Bear stays on the battlefield.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Plains",
+            {
+              "card": "Scenario Bear",
+              "tapped": true
+            },
+            {
+              "card": "Scenario Rat",
+              "tapped": true
+            }
+          ],
+          "hand": ["Spider-Man, Web-Slinger"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Spider-Man, Web-Slinger.*web-slinging/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Return to hand Scenario Rat/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Rat"],
+            "lacks": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Spider-Man, Web-Slinger", "Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -211,8 +211,6 @@ describe('interpretation', () => {
       );
       expect(def.modeled, text).toBe(false);
     }
-    // Sneak on a creature also enters tapped and attacking, which is not modeled.
-    expect(interpretCard(pinned('Raphael, the Nightwatcher')).modeled).toBe(false);
   });
 });
 
@@ -576,6 +574,7 @@ describe('override-proven keywords', () => {
     expect(donatello.alternativeCasts).toEqual([
       {
         kind: 'nonMana',
+        mechanic: 'sneak',
         manaCost: expect.objectContaining({}),
         costs: [{ kind: 'returnUnblockedAttacker' }],
         instantTiming: true,

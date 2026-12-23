@@ -45,6 +45,7 @@ export interface SpellPaymentChoice {
     | 'tapOther'
     | 'sacrificeOther'
     | 'returnUnblockedAttacker'
+    | 'returnPermanentToHand'
     | 'discardCard'
     | 'exileCardFromHand'
     | 'exileOtherCardsFromGraveyard';
@@ -144,6 +145,16 @@ export function planSpellPayment(
                   computeCharacteristics(ctx, permanent).types.includes('Creature'),
               )
             : [];
+        break;
+      case 'returnPermanentToHand':
+        // An activated ability pays this through its own source (`payNonManaCosts`).
+        if (request.activation === true) return null;
+        kind = cost.kind;
+        candidates = ctx.state.battlefield.filter(
+          (permanent) =>
+            permanent.controllerId === player.id &&
+            matchesSelector(ctx, permanent, cost.selector, source),
+        );
         break;
       case 'discardCard':
       case 'exileCardFromHand':
@@ -339,7 +350,10 @@ export function* chooseSpellPayment(
   for (const group of witness.choices) {
     const kind = group.kind;
     const pool =
-      kind === 'tapOther' || kind === 'sacrificeOther' || kind === 'returnUnblockedAttacker'
+      kind === 'tapOther' ||
+      kind === 'sacrificeOther' ||
+      kind === 'returnUnblockedAttacker' ||
+      kind === 'returnPermanentToHand'
         ? ctx.state.battlefield
         : kind === 'exileOtherCardsFromGraveyard'
           ? player.graveyard
@@ -367,7 +381,7 @@ export function* chooseSpellPayment(
         ? 'Tap'
         : kind === 'sacrificeOther'
           ? 'Sacrifice'
-          : kind === 'returnUnblockedAttacker'
+          : kind === 'returnUnblockedAttacker' || kind === 'returnPermanentToHand'
             ? 'Return to hand'
             : kind === 'discardCard'
               ? 'Discard'

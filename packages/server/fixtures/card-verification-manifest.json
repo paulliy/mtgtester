@@ -36266,6 +36266,274 @@
       ],
       "gameplayAiScenarioIds": []
     },
+    "62e44e0d-eda0-4275-8367-49dab9a087c3": {
+      "name": "Pernicious Deed",
+      "oracleSha256": "40b55146799676ff54271e58c1c0d03e19c20fbc3da74bcfede635038df654be",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{X}, Sacrifice this enchantment: Destroy each artifact, creature, and enchantment with mana value X or less.",
+          "implementation": [
+            "interpreter: an activated ability whose announced X bounds the mana value of what it destroys (CR 601.2b, 602.2b)"
+          ],
+          "engineTestIds": [
+            "cards/pernicious-deed.test.ts::pernicious-deed-x-two",
+            "cards/pernicious-deed.test.ts::pernicious-deed-x-zero",
+            "static-lines-batch15.test.ts::Pernicious Deed: X bounds the mana value, lands and planeswalkers stay"
+          ],
+          "viewerScenarioIds": ["pernicious-deed-x-two", "pernicious-deed-x-zero"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "03f5c566-825c-4c46-9c01-a2f9b1e70a13": {
+      "name": "The Mycosynth Gardens",
+      "oracleSha256": "f7ba5d50ead828e45f295342f819f0d418053d28aafa1bbf0e7738b7dccc703f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {C}.",
+          "implementation": ["interpreter: {T}: Add {C}"],
+          "engineTestIds": [
+            "cards/the-mycosynth-gardens.test.ts::the-mycosynth-gardens-copies-x-two",
+            "cards/the-mycosynth-gardens.test.ts::the-mycosynth-gardens-makes-mana"
+          ],
+          "viewerScenarioIds": [
+            "the-mycosynth-gardens-copies-x-two",
+            "the-mycosynth-gardens-makes-mana"
+          ]
+        },
+        {
+          "oracleText": "{1}, {T}: Add one mana of any color.",
+          "implementation": ["interpreter: a filter mana ability for one mana of any color"],
+          "engineTestIds": [
+            "cards/the-mycosynth-gardens.test.ts::the-mycosynth-gardens-makes-mana"
+          ],
+          "viewerScenarioIds": ["the-mycosynth-gardens-makes-mana"]
+        },
+        {
+          "oracleText": "{X}, {T}: This land becomes a copy of target nontoken artifact you control with mana value X.",
+          "implementation": [
+            "interpreter: becomes a copy of a target whose mana value is the announced X (CR 601.2b-c, 707.2)"
+          ],
+          "engineTestIds": [
+            "cards/the-mycosynth-gardens.test.ts::the-mycosynth-gardens-copies-x-two",
+            "static-lines-batch15.test.ts::The Mycosynth Gardens: X must be the mana value of a nontoken artifact you control"
+          ],
+          "viewerScenarioIds": ["the-mycosynth-gardens-copies-x-two"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "583102f8-7232-4fbb-a715-087448536bb2": {
+      "name": "Drix Fatemaker",
+      "oracleSha256": "3b78824c5ed8814823b7c5be9e0cd98272546c5de0bbd6384511b610ce1d6926",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When this creature enters, put a +1/+1 counter on target creature.",
+          "implementation": ["interpreter: enters trigger, a +1/+1 counter on target creature"],
+          "engineTestIds": [
+            "cards/drix-fatemaker.test.ts::drix-fatemaker-warped-and-exiled",
+            "cards/drix-fatemaker.test.ts::drix-fatemaker-cast-normally"
+          ],
+          "viewerScenarioIds": ["drix-fatemaker-warped-and-exiled", "drix-fatemaker-cast-normally"]
+        },
+        {
+          "oracleText": "Each creature you control with a +1/+1 counter on it has trample.",
+          "implementation": [
+            "interpreter: creatures you control with a +1/+1 counter have trample"
+          ],
+          "engineTestIds": [
+            "cards/drix-fatemaker.test.ts::drix-fatemaker-warped-and-exiled",
+            "cards/drix-fatemaker.test.ts::drix-fatemaker-cast-normally"
+          ],
+          "viewerScenarioIds": ["drix-fatemaker-warped-and-exiled", "drix-fatemaker-cast-normally"]
+        },
+        {
+          "oracleText": "Warp {1}{G} (You may cast this card from your hand for its warp cost. Exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)",
+          "implementation": [
+            "interpreter: Warp, an alternative cost from hand; exiled at the next end step and castable from exile on a later turn (CR 702.185a)"
+          ],
+          "engineTestIds": [
+            "cards/drix-fatemaker.test.ts::drix-fatemaker-warped-and-exiled",
+            "static-lines-batch15.test.ts::Drix Fatemaker: warped, exiled at the end step, cast from exile only on a later turn",
+            "static-lines-batch15.test.ts::Drix Fatemaker: cast for its mana cost, it stays",
+            "static-lines-batch15.test.ts::Drix Fatemaker: a warped creature that left and came back stays (CR 400.7)"
+          ],
+          "viewerScenarioIds": ["drix-fatemaker-warped-and-exiled"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "e9222f89-e495-4502-bb0c-f5e802686b01": {
+      "name": "Electro's Bolt",
+      "oracleSha256": "130f1b31b900398341221353cc06cf8a62b3f5fc336e6b42d27aacd3affe4c85",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Electro's Bolt deals 4 damage to target creature.",
+          "implementation": ["interpreter: 4 damage to target creature"],
+          "engineTestIds": [
+            "cards/electros-bolt.test.ts::electros-bolt-discarded-then-cast",
+            "cards/electros-bolt.test.ts::electros-bolt-from-hand"
+          ],
+          "viewerScenarioIds": ["electros-bolt-discarded-then-cast", "electros-bolt-from-hand"]
+        },
+        {
+          "oracleText": "Mayhem {1}{R} (You may cast this card from your graveyard for {1}{R} if you discarded it this turn. Timing rules still apply.)",
+          "implementation": [
+            "interpreter: Mayhem, an alternative cost from the graveyard the turn the card was discarded (CR 702.187b)"
+          ],
+          "engineTestIds": [
+            "cards/electros-bolt.test.ts::electros-bolt-discarded-then-cast",
+            "static-lines-batch15.test.ts::Electro's Bolt: only on the turn it was discarded, and only from being discarded"
+          ],
+          "viewerScenarioIds": ["electros-bolt-discarded-then-cast"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f432eb6a-f1bf-4ce7-b915-1488dccb4bb9": {
+      "name": "Oscorp Industries",
+      "oracleSha256": "4d23b9ceb77b6e9c3524b705f0179da3462bf5a9cb052c159bb3ade94503e621",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This land enters tapped.",
+          "implementation": ["interpreter: enters tapped"],
+          "engineTestIds": [
+            "cards/oscorp-industries.test.ts::oscorp-industries-from-the-graveyard",
+            "cards/oscorp-industries.test.ts::oscorp-industries-from-hand"
+          ],
+          "viewerScenarioIds": [
+            "oscorp-industries-from-the-graveyard",
+            "oscorp-industries-from-hand"
+          ]
+        },
+        {
+          "oracleText": "When this land enters from a graveyard, you lose 2 life.",
+          "implementation": [
+            "interpreter: enters trigger, intervening if it came from a graveyard, lose 2 life"
+          ],
+          "engineTestIds": [
+            "cards/oscorp-industries.test.ts::oscorp-industries-from-the-graveyard",
+            "cards/oscorp-industries.test.ts::oscorp-industries-from-hand"
+          ],
+          "viewerScenarioIds": [
+            "oscorp-industries-from-the-graveyard",
+            "oscorp-industries-from-hand"
+          ]
+        },
+        {
+          "oracleText": "{T}: Add {U}, {B}, or {R}.",
+          "implementation": ["interpreter: {T}: Add {U}, {B}, or {R}"],
+          "engineTestIds": ["cards/oscorp-industries.test.ts::oscorp-industries-from-hand"],
+          "viewerScenarioIds": ["oscorp-industries-from-hand"]
+        },
+        {
+          "oracleText": "Mayhem (You may play this card from your graveyard if you discarded it this turn. Timing rules still apply.)",
+          "implementation": [
+            "interpreter: Mayhem without a cost, playable from the graveyard the turn it was discarded (CR 702.187c)"
+          ],
+          "engineTestIds": [
+            "cards/oscorp-industries.test.ts::oscorp-industries-from-the-graveyard",
+            "static-lines-batch15.test.ts::Oscorp Industries: played only on the turn it was discarded, as the land for the turn"
+          ],
+          "viewerScenarioIds": ["oscorp-industries-from-the-graveyard"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "10e0ccdf-9a31-402a-9fbf-f501ce63fa52": {
+      "name": "Merciless Harlequin",
+      "oracleSha256": "bd5fafd3ab2932d2105a976fb57db2e53d697a8deb1301cfa77abab40330acfd",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Freerunning {1}{B} (You may cast this spell for its freerunning cost if you dealt combat damage to a player this turn with an Assassin or commander.)",
+          "implementation": [
+            "interpreter: Freerunning, an alternative cost once an Assassin creature or a commander you controlled dealt combat damage to a player this turn (CR 702.173a)"
+          ],
+          "engineTestIds": [
+            "cards/merciless-harlequin.test.ts::merciless-harlequin-after-an-assassin-hits",
+            "static-lines-batch15.test.ts::Merciless Harlequin: an Assassin or a commander must have dealt combat damage to a player",
+            "static-lines-batch15.test.ts::Merciless Harlequin: the damage must have been dealt under your control, this turn"
+          ],
+          "viewerScenarioIds": ["merciless-harlequin-after-an-assassin-hits"]
+        },
+        {
+          "oracleText": "When this creature enters, you draw a card and you lose 1 life.",
+          "implementation": ["interpreter: enters trigger, draw a card and lose 1 life"],
+          "engineTestIds": [
+            "cards/merciless-harlequin.test.ts::merciless-harlequin-after-an-assassin-hits",
+            "cards/merciless-harlequin.test.ts::merciless-harlequin-before-combat"
+          ],
+          "viewerScenarioIds": [
+            "merciless-harlequin-after-an-assassin-hits",
+            "merciless-harlequin-before-combat"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "505231d8-714f-4c5b-a635-d1662bd18a78": {
+      "name": "Spider-Man, Web-Slinger",
+      "oracleSha256": "b3b5de3f243ce95cbc7d351d04a0daf0309546da20b4fca42b8ae9f2a025dbee",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Web-slinging {W} (You may cast this spell for {W} if you also return a tapped creature you control to its owner's hand.)",
+          "implementation": [
+            "interpreter: Web-slinging, an alternative cost of mana and returning a tapped creature you control to its owner’s hand (CR 702.188a)"
+          ],
+          "engineTestIds": [
+            "cards/spider-man-web-slinger.test.ts::spider-man-web-slinger-returns-the-bear",
+            "cards/spider-man-web-slinger.test.ts::spider-man-web-slinger-picks-one",
+            "static-lines-batch15.test.ts::Spider-Man, Web-Slinger: only a tapped creature you control can be returned"
+          ],
+          "viewerScenarioIds": [
+            "spider-man-web-slinger-returns-the-bear",
+            "spider-man-web-slinger-picks-one"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d14f620c-0fbd-485c-9fe4-34949e742147": {
+      "name": "Oroku Saki, Shredder Rising",
+      "oracleSha256": "6e20489240d3c2e9cb9dc644554eab5319b80d0f219f64abe4f80dd37fa987b3",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Sneak {1}{B} (You may cast this spell for {1}{B} if you also return an unblocked attacker you control to hand during the declare blockers step. He enters tapped and attacking.)",
+          "implementation": [
+            "interpreter: Sneak, castable in your declare blockers step by returning an unblocked attacker; the permanent enters tapped and attacking what that creature attacked (CR 702.190)"
+          ],
+          "engineTestIds": [
+            "cards/oroku-saki-shredder-rising.test.ts::oroku-saki-shredder-rising-sneaks-in",
+            "static-lines-batch15.test.ts::Oroku Saki, Shredder Rising: only in your declare blockers step, for an unblocked attacker",
+            "static-lines-batch15.test.ts::Oroku Saki, Shredder Rising: enters tapped, attacking the same player"
+          ],
+          "viewerScenarioIds": ["oroku-saki-shredder-rising-sneaks-in"]
+        },
+        {
+          "oracleText": "Whenever Oroku Saki deals combat damage to a player, you draw a card and lose 1 life.",
+          "implementation": [
+            "interpreter: a combat damage to a player trigger, draw a card and lose 1 life"
+          ],
+          "engineTestIds": [
+            "cards/oroku-saki-shredder-rising.test.ts::oroku-saki-shredder-rising-sneaks-in",
+            "cards/oroku-saki-shredder-rising.test.ts::oroku-saki-shredder-rising-cast-normally"
+          ],
+          "viewerScenarioIds": [
+            "oroku-saki-shredder-rising-sneaks-in",
+            "oroku-saki-shredder-rising-cast-normally"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
     "65368569-68bf-4498-9979-d2935942ca49": {
       "name": "Stonehorn Dignitary",
       "oracleSha256": "b3b05ebf430e1b267b994d478eedd98f34253d23c9f2631e41feb71472ec530f",
