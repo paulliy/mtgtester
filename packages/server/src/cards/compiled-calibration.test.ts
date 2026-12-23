@@ -32,11 +32,10 @@ describe('the calibration set', () => {
     expect(committed).toEqual(JSON.parse(JSON.stringify(buildCalibrationSet())));
   }, 60_000);
 
-  it('holds the two patches the trial 01 audit found wrong, and correct ones', () => {
+  it('holds the patch the trial 01 audit found wrong that is still a target, and correct ones', () => {
     const wrong = committed.filter((item) => item.expected === 'different');
-    expect(wrong.map((item) => item.id)).toEqual(
-      expect.arrayContaining(['charmbreaker-devils', 'thran-turbine']),
-    );
+    // Its other wrong patch was for Charmbreaker Devils, which the interpreter now reads.
+    expect(wrong.map((item) => item.id)).toContain('thran-turbine');
     expect(wrong.length).toBeGreaterThanOrEqual(20);
     expect(committed.filter((item) => item.expected === 'same').length).toBeGreaterThanOrEqual(20);
     expect(new Set(committed.map((item) => item.id)).size).toBe(committed.length);
