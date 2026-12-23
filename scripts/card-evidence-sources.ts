@@ -495,6 +495,7 @@ export const SOURCE_FILES = [
   'packages/engine/tests/scenarios/evil-twin.json',
   'packages/engine/tests/scenarios/exhume.json',
   'packages/engine/tests/scenarios/exsanguinator-cavalry.json',
+  'packages/engine/tests/scenarios/faeburrow-elder.json',
   'packages/engine/tests/scenarios/faerie-mastermind.json',
   'packages/engine/tests/scenarios/fanatic-of-rhonas.json',
   'packages/engine/tests/scenarios/feline-sovereign.json',

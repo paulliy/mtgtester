@@ -2442,6 +2442,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'faeburrow-elder.json',
+    file: scenarioFile(
+      'faeburrow-elder.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/faeburrow-elder.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'faerie-mastermind.json',
     file: scenarioFile(
       'faerie-mastermind.json',

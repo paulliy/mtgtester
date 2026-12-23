@@ -6923,5 +6923,18 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await expect(permanent(page, 'P2', 'Scenario Bear')).toHaveCount(1);
       await expect(permanent(page, 'P1', 'Plains')).toHaveCount(1);
     },
+    'faeburrow-elder-counts-its-own-colors': async (page) => {
+      await castOnly(page, 'Faeburrow Elder');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Faeburrow Elder', '2/2'));
+      await castOnly(page, 'Scenario Ember');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Faeburrow Elder', '3/3'));
+      await expect(keyword(page, 'P1', 'Faeburrow Elder', 'vigilance')).toHaveCount(1);
+    },
+    'faeburrow-elder-taps-for-each-color': async (page) => {
+      await castOnly(page, 'Scenario Charter');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Charter'));
+      await expect(tapBadge(page, 'P1', 'Faeburrow Elder')).toHaveCount(1);
+      await expect(powerToughness(page, 'P1', 'Faeburrow Elder', '2/2')).toHaveCount(1);
+    },
   };
 }

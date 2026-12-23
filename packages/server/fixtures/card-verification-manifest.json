@@ -19792,16 +19792,36 @@
     "70a6f08e-854d-4e2f-9d8c-c45ec3231157": {
       "name": "Faeburrow Elder",
       "oracleSha256": "1cffbb91cbe9335f998928b39dda36244f0a494df65a88cacd28ecd404a27e54",
-      "implementationStatus": "unsupported",
-      "unsupportedReason": "Its \"+1/+1 for each color among permanents you control\" static needs the colors of permanents while layers are applied, which the layer engine cannot evaluate; read as modeled, it crashed once on the battlefield (EDHREC plan Phase 4 batch 5).",
+      "implementationStatus": "implemented-unreviewed",
       "clauses": [
+        {
+          "oracleText": "Vigilance",
+          "implementation": ["interpreter: vigilance"],
+          "engineTestIds": ["cards/faeburrow-elder.test.ts::faeburrow-elder-counts-its-own-colors"],
+          "viewerScenarioIds": ["faeburrow-elder-counts-its-own-colors"]
+        },
         {
           "oracleText": "This creature gets +1/+1 for each color among permanents you control.",
           "implementation": [
-            "unsupported: Its \"+1/+1 for each color among permanents you control\" static needs the colors of permanents while layers are applied, which the layer engine cannot evaluate; read as modeled, it crashed once on the battlefield (EDHREC plan Phase 4 batch 5)."
+            "interpreter: +1/+1 for each color among its controller's permanents, counted as layers apply (CR 613.4c)"
           ],
-          "engineTestIds": ["faeburrow-elder-static-contained"],
-          "viewerScenarioIds": []
+          "engineTestIds": [
+            "cards/faeburrow-elder.test.ts::faeburrow-elder-counts-its-own-colors",
+            "cards/faeburrow-elder.test.ts::faeburrow-elder-taps-for-each-color",
+            "static-lines-batch12.test.ts::Conqueror's Flail counts each color once"
+          ],
+          "viewerScenarioIds": [
+            "faeburrow-elder-counts-its-own-colors",
+            "faeburrow-elder-taps-for-each-color"
+          ]
+        },
+        {
+          "oracleText": "{T}: For each color among permanents you control, add one mana of that color.",
+          "implementation": [
+            "interpreter: one mana of each color among those permanents (CR 605.1a)"
+          ],
+          "engineTestIds": ["cards/faeburrow-elder.test.ts::faeburrow-elder-taps-for-each-color"],
+          "viewerScenarioIds": ["faeburrow-elder-taps-for-each-color"]
         }
       ],
       "gameplayAiScenarioIds": []

@@ -84,7 +84,10 @@ describe('Phase 4 batch 5: value phrases', () => {
 
   it('a static whose value the layer engine cannot evaluate is refused, not modeled', () => {
     const def = interpretCard(
-      creature('P5 Elder', 'This creature gets +1/+1 for each color among permanents you control.'),
+      creature(
+        'P5 Elder',
+        'This creature gets +1/+1 for each basic land type among lands you control.',
+      ),
     );
     expect(def.modeled).toBe(false);
   });
@@ -206,22 +209,5 @@ describe('Phase 4 batch 5: Devoid and player clauses', () => {
       { op: 'eachPlayerDraws', scope: 'all', count: { kind: 'const', n: 1 } },
       { op: 'discardEachPlayer', scope: 'all', count: { kind: 'const', n: 1 } },
     ]);
-  });
-});
-
-describe('Phase 4 batch 5: contained cards', () => {
-  it('faeburrow-elder-static-contained', async () => {
-    const { readFileSync } = await import('node:fs');
-    const cards = JSON.parse(
-      readFileSync(
-        new URL('../../server/fixtures/edhrec-pinned-oracle.json', import.meta.url),
-        'utf8',
-      ),
-    ) as { card: OracleCard }[];
-    const def = interpretCard(cards.find(({ card }) => card.name === 'Faeburrow Elder')!.card);
-    expect(def.modeled).toBe(false);
-    expect(def.unmodeledReasons.join('; ')).toContain(
-      'static value the layer engine cannot evaluate',
-    );
   });
 });
