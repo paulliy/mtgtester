@@ -50,6 +50,22 @@ const support = [
   card('Scenario Purge', 'Instant', '{W}', 'Destroy target creature.'),
   card('Scenario Wish', 'Artifact', '{2}', '{T}: Add one mana of any color.'),
   card('Scenario Altar', 'Artifact', '{2}', 'Sacrifice a creature: Add {C}{C}.'),
+  card('Scenario Cradle', 'Land', '', '{T}: Add {G} for each creature you control.'),
+  card(
+    'Scenario Orchard',
+    'Land',
+    '',
+    '{T}: Add one mana of any color that a land an opponent controls could produce.',
+  ),
+  card(
+    'Scenario Horde',
+    'Creature — Elemental',
+    '{G}',
+    "Scenario Horde's power and toughness are each equal to the number of creatures you control.",
+    ['*', '*'],
+  ),
+  card('Scenario Greens', 'Sorcery', '{G}{G}', 'You gain 2 life.'),
+  card('Scenario Grove', 'Sorcery', '{G}{G}{G}', 'You gain 3 life.'),
   card('Scenario Heath', 'Land', '', '{W/B}, {T}: Add {W}{W}, {W}{B}, or {B}{B}.'),
   card(
     'Scenario Shrine',
@@ -164,6 +180,24 @@ describe('mana multipliers', () => {
   it('Mana Reflection repeats the color chosen for one mana of any color', () => {
     expect(castable('Scenario Blues', ['Mana Reflection', 'Scenario Wish'])).toBe(true);
     expect(castable('Scenario Blend', ['Mana Reflection', 'Scenario Wish'])).toBe(false);
+  });
+
+  it('Mana Reflection doubles a land that counts creatures', () => {
+    const board = ['Mana Reflection', 'Scenario Cradle', 'Scenario Bear'];
+    expect(castable('Scenario Greens', board)).toBe(true);
+    expect(castable('Scenario Grove', board)).toBe(false);
+    expect(castable('Scenario Six', [...board, 'Nyxbloom Ancient'])).toBe(true);
+  });
+
+  it('a triggered bonus adds one mana to a land that counts creatures', () => {
+    const board = ['Scenario Shrine', 'Scenario Cradle', 'Scenario Bear'];
+    expect(castable('Scenario Greens', board)).toBe(true);
+    expect(castable('Scenario Grove', board)).toBe(false);
+    // Doubled first, then one more: three.
+    expect(castable('Scenario Grove', [...board, 'Mana Reflection'])).toBe(true);
+    expect(castable('Scenario Four', [...board, 'Mana Reflection'])).toBe(false);
+    // With no creature the land makes no mana, so nothing is added (CR 106.12a).
+    expect(castable('Scenario Bear', ['Scenario Shrine', 'Scenario Cradle'])).toBe(false);
   });
 
   it('Mana Reflection leaves a triggered bonus and an ability without a tap alone', () => {
@@ -286,6 +320,16 @@ describe("spells that can't be countered", () => {
     expect(giant('P1')).toEqual([]);
     expect(giant('P3')).not.toEqual([]);
     expect(answered('Spellbreaker Behemoth', 'Scenario Bear', ['Forest'])('P1')).not.toEqual([]);
+  });
+
+  it('Spellbreaker Behemoth reads a power that counts creatures', () => {
+    const horde = (bears: number) =>
+      answered('Spellbreaker Behemoth', 'Scenario Horde', ['Forest', ...n('Scenario Bear', bears)])(
+        'P1',
+      );
+    // The Behemoth is a creature too: five in all, then four.
+    expect(horde(4)).toEqual([]);
+    expect(horde(3)).not.toEqual([]);
   });
 
   it("Root Sliver covers every player's Sliver spells", () => {

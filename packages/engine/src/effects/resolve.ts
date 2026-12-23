@@ -229,9 +229,7 @@ import {
   canBeSacrificed,
   payingCosts,
   selfMayTap,
-  resolveConditionalUnits,
-  resolveDynamicAmount,
-  resolveDynamicUnits,
+  resolveProduction,
   playerCantLose,
   playerCantWin,
   sagaFinalChapter,
@@ -14879,15 +14877,7 @@ export function* payManaCost(
     const production =
       source.productionSpec === undefined
         ? source
-        : resolveDynamicAmount(
-            ctx,
-            resolveDynamicUnits(
-              ctx,
-              resolveConditionalUnits(ctx, source.productionSpec, perm),
-              perm,
-            ),
-            perm,
-          );
+        : resolveProduction(ctx, source.productionSpec, perm);
     inspectProduction?.(production);
     const selectedProduction = plan.produced.filter(
       (p) => p.cardId === source.cardId && p.activation === source.activation,
