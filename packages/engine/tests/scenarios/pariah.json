@@ -34,47 +34,30 @@
     {
       "id": "pariah-takes-the-damage",
       "title": "Pariah: a spell",
-      "clauses": [
-        1,
-        2
-      ],
+      "clauses": [1, 2],
       "instructions": [
         "Cast Pariah on P2's Scenario Ogre, then cast Scenario Flare, targeting yourself."
       ],
       "expectedOutcome": "The 3 damage is dealt to Scenario Ogre, and P1 still has 40 life.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Plains",
-            "Plains",
-            "Plains",
-            "Plains"
-          ],
-          "hand": [
-            "Pariah",
-            "Scenario Flare"
-          ]
+          "battlefield": ["Plains", "Plains", "Plains", "Plains"],
+          "hand": ["Pariah", "Scenario Flare"]
         },
         "P2": {
-          "battlefield": [
-            "Scenario Ogre"
-          ]
+          "battlefield": ["Scenario Ogre"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "/^Cast Pariah/",
-          "targets": [
-            "Scenario Ogre"
-          ]
+          "targets": ["Scenario Ogre"]
         },
         {
           "player": "P1",
           "choose": "/^Cast Scenario Flare/",
-          "targets": [
-            "P1"
-          ]
+          "targets": ["P1"]
         }
       ],
       "expect": [
@@ -88,9 +71,7 @@
           "zone": {
             "player": "P2",
             "zone": "battlefield",
-            "has": [
-              "Scenario Ogre"
-            ]
+            "has": ["Scenario Ogre"]
           }
         },
         {
@@ -105,12 +86,8 @@
     {
       "id": "pariah-the-creature-dies",
       "title": "Pariah: the creature dies",
-      "clauses": [
-        2
-      ],
-      "instructions": [
-        "P2's Scenario Bolt targets P1 while Pariah enchants Scenario Bear."
-      ],
+      "clauses": [2],
+      "instructions": ["P2's Scenario Bolt targets P1 while Pariah enchants Scenario Bear."],
       "expectedOutcome": "Scenario Bear dies, Pariah goes to the graveyard with it, and P1 still has 40 life.",
       "seats": {
         "P1": {
@@ -126,21 +103,15 @@
           ]
         },
         "P2": {
-          "battlefield": [
-            "Mountain"
-          ],
-          "hand": [
-            "Scenario Bolt"
-          ]
+          "battlefield": ["Mountain"],
+          "hand": ["Scenario Bolt"]
         }
       },
       "script": [
         {
           "player": "P2",
           "choose": "/^Cast Scenario Bolt/",
-          "targets": [
-            "P1"
-          ]
+          "targets": ["P1"]
         }
       ],
       "expect": [
@@ -154,10 +125,7 @@
           "zone": {
             "player": "P1",
             "zone": "graveyard",
-            "has": [
-              "Scenario Bear",
-              "Pariah"
-            ]
+            "has": ["Scenario Bear", "Pariah"]
           }
         }
       ]

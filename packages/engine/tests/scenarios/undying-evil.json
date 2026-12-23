@@ -20,40 +20,27 @@
     {
       "id": "undying-evil-returns-the-bear",
       "title": "Undying Evil: the creature comes back",
-      "clauses": [
-        1
-      ],
+      "clauses": [1],
       "instructions": [
         "Cast Undying Evil on Scenario Bear, then destroy the Bear with Scenario Zap."
       ],
       "expectedOutcome": "Scenario Bear is back on the battlefield as a 3/3 with a +1/+1 counter.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Swamp",
-            "Swamp",
-            "Scenario Bear"
-          ],
-          "hand": [
-            "Undying Evil",
-            "Scenario Zap"
-          ]
+          "battlefield": ["Swamp", "Swamp", "Scenario Bear"],
+          "hand": ["Undying Evil", "Scenario Zap"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "/^Cast Undying Evil/",
-          "targets": [
-            "Scenario Bear"
-          ]
+          "targets": ["Scenario Bear"]
         },
         {
           "player": "P1",
           "choose": "/^Cast Scenario Zap/",
-          "targets": [
-            "Scenario Bear"
-          ]
+          "targets": ["Scenario Bear"]
         }
       ],
       "expect": [
@@ -75,9 +62,7 @@
           "zone": {
             "player": "P1",
             "zone": "graveyard",
-            "lacks": [
-              "Scenario Bear"
-            ]
+            "lacks": ["Scenario Bear"]
           }
         }
       ]
@@ -85,9 +70,7 @@
     {
       "id": "undying-evil-with-a-counter",
       "title": "Undying Evil: a creature with a +1/+1 counter",
-      "clauses": [
-        1
-      ],
+      "clauses": [1],
       "instructions": [
         "Cast Undying Evil on Scenario Bear, which has a +1/+1 counter, then destroy it."
       ],
@@ -104,26 +87,19 @@
               }
             }
           ],
-          "hand": [
-            "Undying Evil",
-            "Scenario Zap"
-          ]
+          "hand": ["Undying Evil", "Scenario Zap"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "/^Cast Undying Evil/",
-          "targets": [
-            "Scenario Bear"
-          ]
+          "targets": ["Scenario Bear"]
         },
         {
           "player": "P1",
           "choose": "/^Cast Scenario Zap/",
-          "targets": [
-            "Scenario Bear"
-          ]
+          "targets": ["Scenario Bear"]
         }
       ],
       "expect": [
@@ -131,18 +107,14 @@
           "zone": {
             "player": "P1",
             "zone": "graveyard",
-            "has": [
-              "Scenario Bear"
-            ]
+            "has": ["Scenario Bear"]
           }
         },
         {
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "lacks": [
-              "Scenario Bear"
-            ]
+            "lacks": ["Scenario Bear"]
           }
         }
       ]

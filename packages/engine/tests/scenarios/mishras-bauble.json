@@ -6,35 +6,23 @@
     {
       "id": "mishras-bauble-looks-then-draws",
       "title": "Mishra's Bauble: look now, draw next upkeep",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Activate Mishra's Bauble, targeting P2, then go on to P2's upkeep."
-      ],
+      "clauses": [1],
+      "instructions": ["Activate Mishra's Bauble, targeting P2, then go on to P2's upkeep."],
       "expectedOutcome": "The Bauble is in the graveyard, and P1 has drawn Island. P2's Mountain is still on top of the library.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Mishra's Bauble"
-          ],
-          "libraryTop": [
-            "Island"
-          ]
+          "battlefield": ["Mishra's Bauble"],
+          "libraryTop": ["Island"]
         },
         "P2": {
-          "libraryTop": [
-            "Mountain"
-          ]
+          "libraryTop": ["Mountain"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "/Mishra's Bauble/",
-          "targets": [
-            "P2"
-          ]
+          "targets": ["P2"]
         }
       ],
       "continue": {
@@ -45,27 +33,21 @@
           "zone": {
             "player": "P1",
             "zone": "graveyard",
-            "has": [
-              "Mishra's Bauble"
-            ]
+            "has": ["Mishra's Bauble"]
           }
         },
         {
           "zone": {
             "player": "P1",
             "zone": "hand",
-            "has": [
-              "Island"
-            ]
+            "has": ["Island"]
           }
         },
         {
           "zone": {
             "player": "P2",
             "zone": "library",
-            "has": [
-              "Mountain"
-            ]
+            "has": ["Mountain"]
           }
         }
       ]
@@ -73,30 +55,20 @@
     {
       "id": "mishras-bauble-no-draw-yet",
       "title": "Mishra's Bauble: no card this turn",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Activate Mishra's Bauble, targeting yourself."
-      ],
+      "clauses": [1],
+      "instructions": ["Activate Mishra's Bauble, targeting yourself."],
       "expectedOutcome": "Nothing is drawn yet: Island is still in the library.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Mishra's Bauble"
-          ],
-          "libraryTop": [
-            "Island"
-          ]
+          "battlefield": ["Mishra's Bauble"],
+          "libraryTop": ["Island"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "/Mishra's Bauble/",
-          "targets": [
-            "P1"
-          ]
+          "targets": ["P1"]
         }
       ],
       "expect": [
@@ -104,18 +76,14 @@
           "zone": {
             "player": "P1",
             "zone": "graveyard",
-            "has": [
-              "Mishra's Bauble"
-            ]
+            "has": ["Mishra's Bauble"]
           }
         },
         {
           "zone": {
             "player": "P1",
             "zone": "hand",
-            "lacks": [
-              "Island"
-            ]
+            "lacks": ["Island"]
           }
         }
       ]

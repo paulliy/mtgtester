@@ -27,20 +27,14 @@
     {
       "id": "weaver-of-harmony-copies-the-fount",
       "title": "Weaver of Harmony: an enchantment's ability",
-      "clauses": [
-        2
-      ],
+      "clauses": [2],
       "instructions": [
         "Activate Scenario Fount, then activate Weaver of Harmony in response, targeting the Fount's ability."
       ],
       "expectedOutcome": "Both the ability and its copy resolve, so P1 has 46 life.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Weaver of Harmony",
-            "Forest",
-            "Scenario Fount"
-          ]
+          "battlefield": ["Weaver of Harmony", "Forest", "Scenario Fount"]
         }
       },
       "script": [
@@ -51,9 +45,7 @@
         {
           "player": "P1",
           "choose": "/Weaver of Harmony/",
-          "targets": [
-            "Scenario Fount — {T}: You gain 3 life."
-          ]
+          "targets": ["Scenario Fount — {T}: You gain 3 life."]
         }
       ],
       "expect": [
@@ -68,23 +60,13 @@
     {
       "id": "weaver-of-harmony-pumps-enchantment-creatures",
       "title": "Weaver of Harmony: other enchantment creatures",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Cast Weaver of Harmony."
-      ],
+      "clauses": [1],
+      "instructions": ["Cast Weaver of Harmony."],
       "expectedOutcome": "Scenario Shade is a 2/2, and Weaver of Harmony itself is still a 2/2.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Forest",
-            "Forest",
-            "Scenario Shade"
-          ],
-          "hand": [
-            "Weaver of Harmony"
-          ]
+          "battlefield": ["Forest", "Forest", "Scenario Shade"],
+          "hand": ["Weaver of Harmony"]
         }
       },
       "script": [

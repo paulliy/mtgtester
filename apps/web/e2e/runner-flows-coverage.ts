@@ -8341,7 +8341,7 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
         await passStackUntil(page, island);
         await island.click();
       }
-      await passStackUntil(page, inZone(page, 'P1', 'Exile', 'Nezahal, Primal Tide'));
+      await passStackUntil(page, logLine(page, /Nezahal, Primal Tide is exiled by/));
       await passUntil(page, permanent(page, 'P1', 'Nezahal, Primal Tide'));
       await expect(tapBadge(page, 'P1', 'Nezahal, Primal Tide')).toHaveCount(1);
       await expect(hand(page, 'Island')).toHaveCount(0);
@@ -8356,7 +8356,11 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Denial'));
     },
     'all-fates-scroll-counts-names': async (page) => {
-      await activateNamed(page, 'All-Fates Scroll', /Draw/);
+      const scroll = permanent(page, 'P1', 'All-Fates Scroll').first();
+      await passUntil(page, scroll.and(actionable(page)));
+      // The middle of the tile is its mana buttons.
+      await scroll.click({ position: { x: 12, y: 8 } });
+      await confirmButton(page).click();
       await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'All-Fates Scroll'));
       await passStackUntil(page, hand(page, 'Forest').first());
       await expect(logLines(page, /draws Forest/)).toHaveCount(3);

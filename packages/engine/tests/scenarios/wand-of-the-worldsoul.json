@@ -35,23 +35,15 @@
     {
       "id": "wand-of-the-worldsoul-convokes",
       "title": "Wand of the Worldsoul: the next spell has convoke",
-      "clauses": [
-        3
-      ],
+      "clauses": [3],
       "instructions": [
         "Activate Wand of the Worldsoul for convoke, then cast Scenario Trinket by tapping Scenario Bear and Scenario Rat."
       ],
       "expectedOutcome": "Scenario Trinket is on the battlefield, and both creatures are tapped.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Wand of the Worldsoul",
-            "Scenario Bear",
-            "Scenario Rat"
-          ],
-          "hand": [
-            "Scenario Trinket"
-          ]
+          "battlefield": ["Wand of the Worldsoul", "Scenario Bear", "Scenario Rat"],
+          "hand": ["Scenario Trinket"]
         }
       },
       "script": [
@@ -69,9 +61,7 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Scenario Trinket"
-            ]
+            "has": ["Scenario Trinket"]
           }
         },
         {
@@ -91,24 +81,13 @@
     {
       "id": "wand-of-the-worldsoul-enters-tapped",
       "title": "Wand of the Worldsoul: enters tapped",
-      "clauses": [
-        1,
-        2
-      ],
-      "instructions": [
-        "Cast Wand of the Worldsoul."
-      ],
+      "clauses": [1, 2],
+      "instructions": ["Cast Wand of the Worldsoul."],
       "expectedOutcome": "It is on the battlefield tapped.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Plains",
-            "Plains",
-            "Plains"
-          ],
-          "hand": [
-            "Wand of the Worldsoul"
-          ]
+          "battlefield": ["Plains", "Plains", "Plains"],
+          "hand": ["Wand of the Worldsoul"]
         }
       },
       "script": [

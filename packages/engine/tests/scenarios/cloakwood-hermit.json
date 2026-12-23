@@ -28,45 +28,30 @@
     {
       "id": "cloakwood-hermit-after-a-death",
       "title": "Cloakwood Hermit: a creature card went to the graveyard",
-      "clauses": [
-        1
-      ],
+      "clauses": [1],
       "instructions": [
         "Destroy your own Scenario Bear with Scenario Rite, then go to your end step."
       ],
       "expectedOutcome": "P1 has two 1/1 green Squirrel tokens.",
       "commanders": {
-        "P1": [
-          "Scenario Captain"
-        ]
+        "P1": ["Scenario Captain"]
       },
       "seats": {
         "P1": {
-          "battlefield": [
-            "Cloakwood Hermit",
-            "Scenario Captain",
-            "Swamp",
-            "Scenario Bear"
-          ],
-          "hand": [
-            "Scenario Rite"
-          ]
+          "battlefield": ["Cloakwood Hermit", "Scenario Captain", "Swamp", "Scenario Bear"],
+          "hand": ["Scenario Rite"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "/^Cast Scenario Rite/",
-          "targets": [
-            "Scenario Bear"
-          ]
+          "targets": ["Scenario Bear"]
         },
         {
           "player": "P1",
           "choose": "Declare attackers",
-          "targets": [
-            "__no_attack__"
-          ]
+          "targets": ["__no_attack__"]
         }
       ],
       "continue": {
@@ -79,10 +64,7 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Squirrel",
-              "Squirrel"
-            ]
+            "has": ["Squirrel", "Squirrel"]
           }
         }
       ]
@@ -90,33 +72,22 @@
     {
       "id": "cloakwood-hermit-no-death",
       "title": "Cloakwood Hermit: no creature card this turn",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Go to your end step."
-      ],
+      "clauses": [1],
+      "instructions": ["Go to your end step."],
       "expectedOutcome": "No Squirrel is created.",
       "commanders": {
-        "P1": [
-          "Scenario Captain"
-        ]
+        "P1": ["Scenario Captain"]
       },
       "seats": {
         "P1": {
-          "battlefield": [
-            "Cloakwood Hermit",
-            "Scenario Captain"
-          ]
+          "battlefield": ["Cloakwood Hermit", "Scenario Captain"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "Declare attackers",
-          "targets": [
-            "__no_attack__"
-          ]
+          "targets": ["__no_attack__"]
         }
       ],
       "continue": {
@@ -129,9 +100,7 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "lacks": [
-              "Squirrel"
-            ]
+            "lacks": ["Squirrel"]
           }
         }
       ]

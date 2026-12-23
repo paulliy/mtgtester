@@ -781,7 +781,10 @@ export function formatSpectatorLine(event: GameEvent): SpectatorLogLine | null {
         text: `looks at the top card of ${str(p, 'target') ?? 'a player'}'s library`,
       };
     case 'nextSpellHasPaymentAid':
-      return { ...base, text: `the next spell they cast this turn has ${str(p, 'aid') ?? 'an aid'}` };
+      return {
+        ...base,
+        text: `the next spell they cast this turn has ${str(p, 'aid') ?? 'an aid'}`,
+      };
     case 'damageRedirected':
       return {
         ...base,
