@@ -1026,8 +1026,7 @@ export function graveyardCostCards(
 /** "You may activate abilities of creatures you control as though those creatures had haste." */
 export function activatesAsThoughHaste(ctx: GameContext, playerId: PlayerId): boolean {
   return gatherRuleStatics(ctx).some(
-    (entry) =>
-      entry.static.kind === 'activateAsThoughHaste' && entry.controllerId === playerId,
+    (entry) => entry.static.kind === 'activateAsThoughHaste' && entry.controllerId === playerId,
   );
 }
 
@@ -1964,11 +1963,6 @@ export function spellCostIncreaseFor(
   return total;
 }
 
-/**
- * The flash permissions `playerId` has now (CR 601.3b): a turn-long grant (Borne Upon a Wind)
- * makes every spell instant-speed; each `castAsThoughFlash` static adds its filter. `null` when
- * there is none, the common case, so timing checks can skip the per-spell test.
- */
 /** Has `playerId` already cast a spell matching `filter` this turn ("the first … each turn")? */
 export function castMatchingSpellThisTurn(
   ctx: GameContext,
@@ -1976,11 +1970,16 @@ export function castMatchingSpellThisTurn(
   filter: Selector | undefined,
   source: SelectorSource,
 ): boolean {
-  return (
-    ctx.state.players.find((p) => p.id === playerId)?.spellsCastThisTurnRecords ?? []
-  ).some((record) => filter === undefined || selectMatches(record.candidate, filter, source));
+  return (ctx.state.players.find((p) => p.id === playerId)?.spellsCastThisTurnRecords ?? []).some(
+    (record) => filter === undefined || selectMatches(record.candidate, filter, source),
+  );
 }
 
+/**
+ * The flash permissions `playerId` has now (CR 601.3b): a turn-long grant (Borne Upon a Wind)
+ * makes every spell instant-speed; each `castAsThoughFlash` static adds its filter. `null` when
+ * there is none, the common case, so timing checks can skip the per-spell test.
+ */
 export interface FlashPermissions {
   all: boolean;
   filtered: { filter: Selector; source: SelectorSource }[];

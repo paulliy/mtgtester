@@ -231,7 +231,8 @@ export interface CombatViolation {
     | 'minBlockers'
     | 'maxBlockers'
     | 'blockRequirement'
-    | 'attackWithAll';
+    | 'attackWithAll'
+    | 'mustAttack';
   message: string;
 }
 export interface CombatRejection {

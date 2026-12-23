@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "card": "Sphere of Safety",
+  "supportCards": [
+    {
+      "name": "Scenario Shrine",
+      "typeLine": "Enchantment",
+      "manaCost": "{W}",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "sphere-of-safety-taxes-by-enchantments",
+      "title": "Sphere of Safety: {X} for each attacker",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "P2 controls Sphere of Safety and Scenario Shrine, two enchantments.",
+        "Attack P2 with Scenario Bear and pay {2} with two of three lands."
+      ],
+      "expectedOutcome": "P2 loses 2 life, to 38, and one land is left untapped.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Scenario Bear",
+            "Forest",
+            "Forest",
+            "Plains"
+          ]
+        },
+        "P2": {
+          "battlefield": [
+            "Sphere of Safety",
+            "Scenario Shrine"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": [
+            "P2"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        }
+      ]
+    },
+    {
+      "id": "sphere-of-safety-spares-other-players",
+      "title": "Sphere of Safety: only its controller is protected",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "Cast Sphere of Safety with five Plains.",
+        "Attack P3 with Scenario Bear."
+      ],
+      "expectedOutcome": "P3 loses 2 life, to 38, and nothing is paid.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Scenario Bear",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains"
+          ],
+          "hand": [
+            "Sphere of Safety"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Sphere of Safety/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": [
+            "P3"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P3",
+            "equals": 38
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": [
+              "Sphere of Safety"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

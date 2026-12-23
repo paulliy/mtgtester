@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "card": "Thousand-Year Elixir",
+  "supportCards": [
+    {
+      "name": "Scenario Healer",
+      "typeLine": "Creature — Elf Druid",
+      "manaCost": "{G}",
+      "power": "1",
+      "toughness": "1",
+      "oracleText": "{T}: You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "thousand-year-elixir-no-waiting",
+      "title": "Thousand-Year Elixir: use a fresh creature twice",
+      "clauses": [
+        1,
+        2
+      ],
+      "instructions": [
+        "Cast Thousand-Year Elixir and Scenario Healer, whose {T} ability gains 3 life.",
+        "Activate Scenario Healer, untap it with the Elixir and activate it again."
+      ],
+      "expectedOutcome": "P1 gains 6 life, to 46.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Forest"
+          ],
+          "hand": [
+            "Thousand-Year Elixir",
+            "Scenario Healer"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Thousand-Year Elixir/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Healer/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Scenario Healer: /"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Thousand-Year Elixir: /",
+          "targets": [
+            "Scenario Healer"
+          ]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Scenario Healer: /"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 46
+          }
+        },
+        {
+          "tapped": {
+            "card": "Thousand-Year Elixir",
+            "equals": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "thousand-year-elixir-cant-attack-sooner",
+      "title": "Thousand-Year Elixir: no haste for attacking",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "Cast Scenario Healer with the Elixir on the battlefield and move to combat."
+      ],
+      "expectedOutcome": "Scenario Healer has no haste and can't attack, so P2 stays at 40 life.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Thousand-Year Elixir",
+            "Forest"
+          ],
+          "hand": [
+            "Scenario Healer"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Healer/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Healer",
+            "player": "P1",
+            "lacks": [
+              "haste"
+            ]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Healer",
+            "equals": false
+          }
+        }
+      ]
+    }
+  ]
+}
