@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "card": "Fell the Mighty",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Titan",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{4}{G}",
+      "power": "5",
+      "toughness": "5"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "fell-the-mighty-greater-power",
+      "title": "Fell the Mighty: only greater power is destroyed",
+      "clauses": [1],
+      "instructions": ["Cast Fell the Mighty on P1's 3/3 Scenario Ogre."],
+      "expectedOutcome": "Scenario Titan is destroyed. Creatures with power 3 or less stay.",
+      "seats": {
+        "P1": {
+          "hand": ["Fell the Mighty"],
+          "battlefield": ["Scenario Ogre", "Plains", "Plains", "Plains", "Plains", "Plains"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Titan", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Fell the Mighty/",
+          "targets": ["Scenario Ogre"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Titan"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

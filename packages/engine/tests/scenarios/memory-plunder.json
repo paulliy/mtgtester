@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "card": "Memory Plunder",
+  "supportCards": [
+    {
+      "name": "Scenario Study",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Draw a card."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "memory-plunder-from-an-opponent",
+      "title": "Memory Plunder: a spell from an opponent's graveyard",
+      "clauses": [1],
+      "instructions": ["Cast Memory Plunder on Scenario Study in P2's graveyard, then cast it."],
+      "expectedOutcome": "P1 draws Swamp and Scenario Study returns to P2's graveyard.",
+      "seats": {
+        "P1": {
+          "hand": ["Memory Plunder"],
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Swamp"],
+          "libraryTop": ["Swamp"]
+        },
+        "P2": {
+          "graveyard": ["Scenario Study"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Memory Plunder/",
+          "targets": ["Scenario Study"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Study/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Swamp"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Study"]
+          }
+        }
+      ]
+    }
+  ]
+}

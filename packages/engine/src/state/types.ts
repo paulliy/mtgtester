@@ -406,6 +406,13 @@ export interface EnginePermanent extends PermanentState, EngineObject, CastRecor
    * the next untap step of whoever controls it then skips untapping it, and clears this.
    */
   skipsNextUntap?: true;
+  /** "… during that player's next untap step" (Sleep): whoever controls it, once per player named. */
+  skipsUntapStepOf?: PlayerId[];
+  /**
+   * "If that creature would die this turn, exile it instead" (Anger of the Gods): the turn that
+   * replacement lasts for. It is about this object only (CR 400.7).
+   */
+  exileIfWouldDieTurn?: number;
   /**
    * The players who exerted it: it won't untap during each one's next untap step, and that step
    * uses the entry up whoever controls it then (CR 701.43a-b).
@@ -1225,6 +1232,8 @@ export interface EngineState extends GameState {
   legendRuleOffTurn?: Record<PlayerId, number>;
   /** Players who can't cast spells this turn, by the turn it applies to (Silence). */
   spellsProhibitedPlayers?: Record<PlayerId, number>;
+  /** The same for noncreature spells only (Permission Denied). */
+  noncreatureSpellsProhibitedPlayers?: Record<PlayerId, number>;
   /** Players whose next spell this turn can't be countered, by the turn it applies to. */
   nextSpellUncounterable?: Record<PlayerId, number>;
   /**
@@ -1251,6 +1260,8 @@ export interface EngineState extends GameState {
    * then no id is read.
    */
   extraTurnIds?: string[];
+  /** Ids of extra turns whose untap step is skipped (Savor the Moment). */
+  extraTurnsWithoutUntap?: string[];
   /** The id of the extra turn being taken now, if it was queued with one. */
   currentExtraTurnId?: string;
   phasedOut?: { permanent: EnginePermanent; phaseInPlayerId: PlayerId }[];
@@ -1380,6 +1391,11 @@ export interface GameContext {
    * instructions as "the excess damage dealt this way" (`excessDamageDealtThisWay`).
    */
   noncombatExcessDamageTotal?: number;
+  /**
+   * Open while an ability with "dealt damage this way would die" resolves: the permanents its
+   * noncombat damage was dealt to so far.
+   */
+  damagedThisWay?: Set<ObjectId>;
   /** Set while an activation's costs are paid: the life paid as part of them (Verrak). */
   costLifePaid?: { amount: number };
   /** Copied from `GameConfig.strictInvariants`: rethrow invariant failures instead of halting. */

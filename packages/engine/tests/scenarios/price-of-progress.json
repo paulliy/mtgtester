@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "card": "Price of Progress",
+  "supportCards": [
+    {
+      "name": "Scenario Grove",
+      "typeLine": "Land",
+      "oracleText": "This land enters tapped.\n{T}: Add {G}."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "price-of-progress-per-player",
+      "title": "Price of Progress: twice your nonbasic lands",
+      "clauses": [1],
+      "instructions": [
+        "Cast Price of Progress. P1 controls one nonbasic land and P2 controls two."
+      ],
+      "expectedOutcome": "P1 loses 2 life and P2 loses 4. Basic lands don't count.",
+      "seats": {
+        "P1": {
+          "hand": ["Price of Progress"],
+          "battlefield": ["Mountain", "Mountain", "Scenario Grove"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Grove", "Scenario Grove", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Price of Progress/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 38
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}

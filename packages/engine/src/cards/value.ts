@@ -297,7 +297,7 @@ export type Value =
    */
   | {
       kind: 'differentAmong';
-      by: 'power' | 'name';
+      by: 'power' | 'name' | 'manaValue';
       selector: Selector;
       scope: 'you' | 'opponents' | 'all';
     }
