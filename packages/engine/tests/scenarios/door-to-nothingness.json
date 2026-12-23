@@ -5,9 +5,7 @@
     {
       "id": "door-to-nothingness-ends-a-player",
       "title": "Door to Nothingness: target player loses",
-      "clauses": [
-        2
-      ],
+      "clauses": [2],
       "instructions": [
         "Pay {W}{W}{U}{U}{B}{B}{R}{R}{G}{G} and activate Door to Nothingness, targeting P2."
       ],
@@ -29,18 +27,14 @@
           ]
         },
         "P2": {
-          "battlefield": [
-            "Island"
-          ]
+          "battlefield": ["Island"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "/Door to Nothingness/",
-          "targets": [
-            "P2"
-          ]
+          "targets": ["P2"]
         }
       ],
       "expect": [
@@ -48,18 +42,14 @@
           "zone": {
             "player": "P2",
             "zone": "battlefield",
-            "lacks": [
-              "Island"
-            ]
+            "lacks": ["Island"]
           }
         },
         {
           "zone": {
             "player": "P1",
             "zone": "graveyard",
-            "has": [
-              "Door to Nothingness"
-            ]
+            "has": ["Door to Nothingness"]
           }
         }
       ]
@@ -67,25 +57,13 @@
     {
       "id": "door-to-nothingness-enters-tapped",
       "title": "Door to Nothingness: enters tapped",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Cast Door to Nothingness."
-      ],
+      "clauses": [1],
+      "instructions": ["Cast Door to Nothingness."],
       "expectedOutcome": "It is tapped.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Mountain",
-            "Mountain",
-            "Mountain",
-            "Mountain",
-            "Mountain"
-          ],
-          "hand": [
-            "Door to Nothingness"
-          ]
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain", "Mountain"],
+          "hand": ["Door to Nothingness"]
         }
       },
       "script": [

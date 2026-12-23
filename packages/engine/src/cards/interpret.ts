@@ -3572,7 +3572,9 @@ function parseMatchingRestriction(lower: string, card: OracleCard): RuleStatic[]
   }
   // "Creatures with power greater than the number of cards in your hand can't attack" (Ensnaring
   // Bridge): the number is read as attackers are declared.
-  const outgrown = lower.match(/^creatures with power greater than (the number of .+) can't attack$/);
+  const outgrown = lower.match(
+    /^creatures with power greater than (the number of .+) can't attack$/,
+  );
   if (outgrown !== null) {
     const powerAbove = parseDynamicCountValue(outgrown[1] as string, card);
     return powerAbove === null

@@ -218,7 +218,13 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
   },
   {
     name: 'aether-vial.json',
-    file: scenarioFile('aether-vial.json', readFileSync(new URL('../../../../packages/engine/tests/scenarios/aether-vial.json', import.meta.url), 'utf8')),
+    file: scenarioFile(
+      'aether-vial.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/aether-vial.json', import.meta.url),
+        'utf8',
+      ),
+    ),
   },
   {
     name: 'aetherflux-reservoir.json',
@@ -2517,7 +2523,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
   },
   {
     name: 'door-to-nothingness.json',
-    file: scenarioFile('door-to-nothingness.json', readFileSync(new URL('../../../../packages/engine/tests/scenarios/door-to-nothingness.json', import.meta.url), 'utf8')),
+    file: scenarioFile(
+      'door-to-nothingness.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/door-to-nothingness.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
   },
   {
     name: 'doran-the-siege-tower.json',
@@ -3070,7 +3085,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
   },
   {
     name: 'ensnaring-bridge.json',
-    file: scenarioFile('ensnaring-bridge.json', readFileSync(new URL('../../../../packages/engine/tests/scenarios/ensnaring-bridge.json', import.meta.url), 'utf8')),
+    file: scenarioFile(
+      'ensnaring-bridge.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/ensnaring-bridge.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
   },
   {
     name: 'enterprising-scallywag.json',
@@ -3100,7 +3124,13 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
   },
   {
     name: 'erratic-portal.json',
-    file: scenarioFile('erratic-portal.json', readFileSync(new URL('../../../../packages/engine/tests/scenarios/erratic-portal.json', import.meta.url), 'utf8')),
+    file: scenarioFile(
+      'erratic-portal.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/erratic-portal.json', import.meta.url),
+        'utf8',
+      ),
+    ),
   },
   {
     name: 'esikas-chariot.json',
@@ -4043,7 +4073,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
   },
   {
     name: 'grove-of-the-burnwillows.json',
-    file: scenarioFile('grove-of-the-burnwillows.json', readFileSync(new URL('../../../../packages/engine/tests/scenarios/grove-of-the-burnwillows.json', import.meta.url), 'utf8')),
+    file: scenarioFile(
+      'grove-of-the-burnwillows.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/grove-of-the-burnwillows.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
   },
   {
     name: 'growth-curve.json',
@@ -4224,7 +4263,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
   },
   {
     name: 'heartless-hidetsugu.json',
-    file: scenarioFile('heartless-hidetsugu.json', readFileSync(new URL('../../../../packages/engine/tests/scenarios/heartless-hidetsugu.json', import.meta.url), 'utf8')),
+    file: scenarioFile(
+      'heartless-hidetsugu.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/heartless-hidetsugu.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
   },
   {
     name: 'heirloom-epic.json',
@@ -4894,7 +4942,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
   },
   {
     name: 'kwain-itinerant-meddler.json',
-    file: scenarioFile('kwain-itinerant-meddler.json', readFileSync(new URL('../../../../packages/engine/tests/scenarios/kwain-itinerant-meddler.json', import.meta.url), 'utf8')),
+    file: scenarioFile(
+      'kwain-itinerant-meddler.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/kwain-itinerant-meddler.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
   },
   {
     name: 'kyler-sigardian-emissary.json',
@@ -5416,11 +5473,26 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
   },
   {
     name: 'mausoleum-wanderer.json',
-    file: scenarioFile('mausoleum-wanderer.json', readFileSync(new URL('../../../../packages/engine/tests/scenarios/mausoleum-wanderer.json', import.meta.url), 'utf8')),
+    file: scenarioFile(
+      'mausoleum-wanderer.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/mausoleum-wanderer.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
   },
   {
     name: 'mazes-end.json',
-    file: scenarioFile('mazes-end.json', readFileSync(new URL('../../../../packages/engine/tests/scenarios/mazes-end.json', import.meta.url), 'utf8')),
+    file: scenarioFile(
+      'mazes-end.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/mazes-end.json', import.meta.url),
+        'utf8',
+      ),
+    ),
   },
   {
     name: 'megrim.json',
@@ -6134,7 +6206,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
   },
   {
     name: 'ominous-cemetery.json',
-    file: scenarioFile('ominous-cemetery.json', readFileSync(new URL('../../../../packages/engine/tests/scenarios/ominous-cemetery.json', import.meta.url), 'utf8')),
+    file: scenarioFile(
+      'ominous-cemetery.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/ominous-cemetery.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
   },
   {
     name: 'omniscience.json',
@@ -7429,7 +7510,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
   },
   {
     name: 'scrabbling-claws.json',
-    file: scenarioFile('scrabbling-claws.json', readFileSync(new URL('../../../../packages/engine/tests/scenarios/scrabbling-claws.json', import.meta.url), 'utf8')),
+    file: scenarioFile(
+      'scrabbling-claws.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/scrabbling-claws.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
   },
   {
     name: 'scytheclaw-raptor.json',
@@ -8279,7 +8369,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
   },
   {
     name: 'stonespeaker-crystal.json',
-    file: scenarioFile('stonespeaker-crystal.json', readFileSync(new URL('../../../../packages/engine/tests/scenarios/stonespeaker-crystal.json', import.meta.url), 'utf8')),
+    file: scenarioFile(
+      'stonespeaker-crystal.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/stonespeaker-crystal.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
   },
   {
     name: 'stony-silence.json',
@@ -8634,7 +8733,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
   },
   {
     name: 'temur-sabertooth.json',
-    file: scenarioFile('temur-sabertooth.json', readFileSync(new URL('../../../../packages/engine/tests/scenarios/temur-sabertooth.json', import.meta.url), 'utf8')),
+    file: scenarioFile(
+      'temur-sabertooth.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/temur-sabertooth.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
   },
   {
     name: 'terisian-mindbreaker.json',
@@ -8925,7 +9033,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
   },
   {
     name: 'thranduils-company.json',
-    file: scenarioFile('thranduils-company.json', readFileSync(new URL('../../../../packages/engine/tests/scenarios/thranduils-company.json', import.meta.url), 'utf8')),
+    file: scenarioFile(
+      'thranduils-company.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/thranduils-company.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
   },
   {
     name: 'three-tree-scribe.json',
@@ -9379,7 +9496,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
   },
   {
     name: 'vampire-nocturnus.json',
-    file: scenarioFile('vampire-nocturnus.json', readFileSync(new URL('../../../../packages/engine/tests/scenarios/vampire-nocturnus.json', import.meta.url), 'utf8')),
+    file: scenarioFile(
+      'vampire-nocturnus.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/vampire-nocturnus.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
   },
   {
     name: 'vapor-snag.json',

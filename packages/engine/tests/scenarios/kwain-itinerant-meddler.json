@@ -5,21 +5,13 @@
     {
       "id": "kwain-itinerant-meddler-some-draw",
       "title": "Kwain, Itinerant Meddler: some players draw",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Activate Kwain. P1 draws, and P2, P3 and P4 decline."
-      ],
+      "clauses": [1],
+      "instructions": ["Activate Kwain. P1 draws, and P2, P3 and P4 decline."],
       "expectedOutcome": "P1 draws Island and has 41 life. P2 has 40 life.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Kwain, Itinerant Meddler"
-          ],
-          "libraryTop": [
-            "Island"
-          ]
+          "battlefield": ["Kwain, Itinerant Meddler"],
+          "libraryTop": ["Island"]
         }
       },
       "script": [
@@ -49,9 +41,7 @@
           "zone": {
             "player": "P1",
             "zone": "hand",
-            "has": [
-              "Island"
-            ]
+            "has": ["Island"]
           }
         },
         {

@@ -22,24 +22,15 @@
     {
       "id": "vampire-nocturnus-black-card",
       "title": "Vampire Nocturnus: a black card on top",
-      "clauses": [
-        1,
-        2
-      ],
+      "clauses": [1, 2],
       "instructions": [
         "Look at the board with Scenario Fledgling, a black card, on top of the library."
       ],
       "expectedOutcome": "Vampire Nocturnus is 5/4 and Scenario Fledgling is 4/3, both with flying. Scenario Bear, not a Vampire, is 2/2.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Vampire Nocturnus",
-            "Scenario Fledgling",
-            "Scenario Bear"
-          ],
-          "libraryTop": [
-            "Scenario Fledgling"
-          ]
+          "battlefield": ["Vampire Nocturnus", "Scenario Fledgling", "Scenario Bear"],
+          "libraryTop": ["Scenario Fledgling"]
         }
       },
       "script": [],
@@ -69,9 +60,7 @@
           "keywords": {
             "card": "Scenario Fledgling",
             "player": "P1",
-            "has": [
-              "flying"
-            ]
+            "has": ["flying"]
           }
         }
       ]
@@ -79,21 +68,13 @@
     {
       "id": "vampire-nocturnus-land-on-top",
       "title": "Vampire Nocturnus: a land on top",
-      "clauses": [
-        2
-      ],
-      "instructions": [
-        "Look at the board with Swamp, a colorless card, on top of the library."
-      ],
+      "clauses": [2],
+      "instructions": ["Look at the board with Swamp, a colorless card, on top of the library."],
       "expectedOutcome": "Vampire Nocturnus is 3/3 without flying.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Vampire Nocturnus"
-          ],
-          "libraryTop": [
-            "Swamp"
-          ]
+          "battlefield": ["Vampire Nocturnus"],
+          "libraryTop": ["Swamp"]
         }
       },
       "script": [],
@@ -109,9 +90,7 @@
           "keywords": {
             "card": "Vampire Nocturnus",
             "player": "P1",
-            "lacks": [
-              "flying"
-            ]
+            "lacks": ["flying"]
           }
         }
       ]

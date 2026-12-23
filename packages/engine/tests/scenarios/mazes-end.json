@@ -18,24 +18,13 @@
     {
       "id": "mazes-end-fetches-a-gate",
       "title": "Maze's End: find a Gate",
-      "clauses": [
-        3
-      ],
-      "instructions": [
-        "Activate Maze's End with three Plains and find Scenario Gate."
-      ],
+      "clauses": [3],
+      "instructions": ["Activate Maze's End with three Plains and find Scenario Gate."],
       "expectedOutcome": "Scenario Gate is on the battlefield and Maze's End is in P1's hand.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Maze's End",
-            "Plains",
-            "Plains",
-            "Plains"
-          ],
-          "libraryTop": [
-            "Scenario Gate"
-          ]
+          "battlefield": ["Maze's End", "Plains", "Plains", "Plains"],
+          "libraryTop": ["Scenario Gate"]
         }
       },
       "script": [
@@ -53,21 +42,15 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Scenario Gate"
-            ],
-            "lacks": [
-              "Maze's End"
-            ]
+            "has": ["Scenario Gate"],
+            "lacks": ["Maze's End"]
           }
         },
         {
           "zone": {
             "player": "P1",
             "zone": "hand",
-            "has": [
-              "Maze's End"
-            ]
+            "has": ["Maze's End"]
           }
         }
       ]
@@ -75,18 +58,12 @@
     {
       "id": "mazes-end-enters-tapped",
       "title": "Maze's End: enters tapped",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Play Maze's End."
-      ],
+      "clauses": [1],
+      "instructions": ["Play Maze's End."],
       "expectedOutcome": "It is tapped.",
       "seats": {
         "P1": {
-          "hand": [
-            "Maze's End"
-          ]
+          "hand": ["Maze's End"]
         }
       },
       "script": [
@@ -108,21 +85,13 @@
     {
       "id": "mazes-end-mana",
       "title": "Maze's End: mana",
-      "clauses": [
-        2
-      ],
-      "instructions": [
-        "Cast Scenario Gizmo for {1} with Maze's End."
-      ],
+      "clauses": [2],
+      "instructions": ["Cast Scenario Gizmo for {1} with Maze's End."],
       "expectedOutcome": "Scenario Gizmo is on the battlefield.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Maze's End"
-          ],
-          "hand": [
-            "Scenario Gizmo"
-          ]
+          "battlefield": ["Maze's End"],
+          "hand": ["Scenario Gizmo"]
         }
       },
       "script": [
@@ -136,9 +105,7 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Scenario Gizmo"
-            ]
+            "has": ["Scenario Gizmo"]
           }
         }
       ]

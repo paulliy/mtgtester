@@ -3522,7 +3522,11 @@ export type Effect =
    * "Shuffle any number of target cards from your graveyard into your library" (Perpetual
    * Timepiece): each chosen card still there. On top, its owner orders them (CR 401.4).
    */
-  | { op: 'graveyardToLibraryEachChosen'; targetSlot: number; position: 'top' | 'bottom' | 'shuffle' }
+  | {
+      op: 'graveyardToLibraryEachChosen';
+      targetSlot: number;
+      position: 'top' | 'bottom' | 'shuffle';
+    }
   /**
    * "Exile that many cards from the top of your library. Until end of turn, you may cast
    * spells from among those exiled cards" (Dream Pillager) — an impulse-draw of a DYNAMIC

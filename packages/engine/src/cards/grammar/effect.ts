@@ -1932,12 +1932,7 @@ export function parseDoThenBlock(
   )
     return null;
   if ((back !== null || exile !== null) && /\b(?:it|its)\b/.test(sentence)) return null;
-  const parsed = parseEffectSentence(
-    sentence.replace(/^this creature /, '~ '),
-    alloc,
-    card,
-    opts,
-  );
+  const parsed = parseEffectSentence(sentence.replace(/^this creature /, '~ '), alloc, card, opts);
   if (parsed === null) return null;
   const then: Effect[] = [];
   appendSentenceEffects(then, sentence, parsed);

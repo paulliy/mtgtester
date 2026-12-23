@@ -20,36 +20,20 @@
     {
       "id": "stonespeaker-crystal-two-graveyards",
       "title": "Stonespeaker Crystal: two of the graveyards",
-      "clauses": [
-        2
-      ],
-      "instructions": [
-        "Activate it with two Mountains, targeting P1 and P2."
-      ],
+      "clauses": [2],
+      "instructions": ["Activate it with two Mountains, targeting P1 and P2."],
       "expectedOutcome": "Both graveyards are exiled, with the sacrificed Stonespeaker Crystal in P1's. P3 keeps Scenario Bear. P1 draws Island.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Stonespeaker Crystal",
-            "Mountain",
-            "Mountain"
-          ],
-          "graveyard": [
-            "Scenario Trinket"
-          ],
-          "libraryTop": [
-            "Island"
-          ]
+          "battlefield": ["Stonespeaker Crystal", "Mountain", "Mountain"],
+          "graveyard": ["Scenario Trinket"],
+          "libraryTop": ["Island"]
         },
         "P2": {
-          "graveyard": [
-            "Scenario Bear"
-          ]
+          "graveyard": ["Scenario Bear"]
         },
         "P3": {
-          "graveyard": [
-            "Scenario Bear"
-          ]
+          "graveyard": ["Scenario Bear"]
         }
       },
       "script": [
@@ -75,37 +59,28 @@
           "zone": {
             "player": "P2",
             "zone": "exile",
-            "has": [
-              "Scenario Bear"
-            ]
+            "has": ["Scenario Bear"]
           }
         },
         {
           "zone": {
             "player": "P3",
             "zone": "graveyard",
-            "has": [
-              "Scenario Bear"
-            ]
+            "has": ["Scenario Bear"]
           }
         },
         {
           "zone": {
             "player": "P1",
             "zone": "exile",
-            "has": [
-              "Stonespeaker Crystal",
-              "Scenario Trinket"
-            ]
+            "has": ["Stonespeaker Crystal", "Scenario Trinket"]
           }
         },
         {
           "zone": {
             "player": "P1",
             "zone": "hand",
-            "has": [
-              "Island"
-            ]
+            "has": ["Island"]
           }
         }
       ]
@@ -113,21 +88,13 @@
     {
       "id": "stonespeaker-crystal-mana",
       "title": "Stonespeaker Crystal: mana",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Cast Scenario Trinket for {2} with the mana of Stonespeaker Crystal."
-      ],
+      "clauses": [1],
+      "instructions": ["Cast Scenario Trinket for {2} with the mana of Stonespeaker Crystal."],
       "expectedOutcome": "Scenario Trinket is on the battlefield.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Stonespeaker Crystal"
-          ],
-          "hand": [
-            "Scenario Trinket"
-          ]
+          "battlefield": ["Stonespeaker Crystal"],
+          "hand": ["Scenario Trinket"]
         }
       },
       "script": [
@@ -141,9 +108,7 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Scenario Trinket"
-            ]
+            "has": ["Scenario Trinket"]
           }
         },
         {

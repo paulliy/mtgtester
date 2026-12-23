@@ -20,33 +20,22 @@
     {
       "id": "scrabbling-claws-player-chooses",
       "title": "Scrabbling Claws: the player chooses",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Activate the first ability, targeting P2, who exiles Scenario Trinket."
-      ],
+      "clauses": [1],
+      "instructions": ["Activate the first ability, targeting P2, who exiles Scenario Trinket."],
       "expectedOutcome": "Scenario Bear is still in P2's graveyard.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Scrabbling Claws"
-          ]
+          "battlefield": ["Scrabbling Claws"]
         },
         "P2": {
-          "graveyard": [
-            "Scenario Bear",
-            "Scenario Trinket"
-          ]
+          "graveyard": ["Scenario Bear", "Scenario Trinket"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "/Scrabbling Claws.*player/",
-          "targets": [
-            "P2"
-          ]
+          "targets": ["P2"]
         },
         {
           "player": "P2",
@@ -58,18 +47,14 @@
           "zone": {
             "player": "P2",
             "zone": "exile",
-            "has": [
-              "Scenario Trinket"
-            ]
+            "has": ["Scenario Trinket"]
           }
         },
         {
           "zone": {
             "player": "P2",
             "zone": "graveyard",
-            "has": [
-              "Scenario Bear"
-            ]
+            "has": ["Scenario Bear"]
           }
         }
       ]
@@ -77,37 +62,23 @@
     {
       "id": "scrabbling-claws-targets-a-card",
       "title": "Scrabbling Claws: sacrifice it",
-      "clauses": [
-        2
-      ],
-      "instructions": [
-        "Sacrifice Scrabbling Claws, targeting Scenario Bear in P2's graveyard."
-      ],
+      "clauses": [2],
+      "instructions": ["Sacrifice Scrabbling Claws, targeting Scenario Bear in P2's graveyard."],
       "expectedOutcome": "Scenario Bear is exiled and P1 draws Island.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Scrabbling Claws",
-            "Mountain"
-          ],
-          "libraryTop": [
-            "Island"
-          ]
+          "battlefield": ["Scrabbling Claws", "Mountain"],
+          "libraryTop": ["Island"]
         },
         "P2": {
-          "graveyard": [
-            "Scenario Bear",
-            "Scenario Trinket"
-          ]
+          "graveyard": ["Scenario Bear", "Scenario Trinket"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "/Scrabbling Claws.*[Dd]raw/",
-          "targets": [
-            "Scenario Bear"
-          ]
+          "targets": ["Scenario Bear"]
         }
       ],
       "expect": [
@@ -115,27 +86,21 @@
           "zone": {
             "player": "P2",
             "zone": "exile",
-            "has": [
-              "Scenario Bear"
-            ]
+            "has": ["Scenario Bear"]
           }
         },
         {
           "zone": {
             "player": "P1",
             "zone": "hand",
-            "has": [
-              "Island"
-            ]
+            "has": ["Island"]
           }
         },
         {
           "zone": {
             "player": "P1",
             "zone": "graveyard",
-            "has": [
-              "Scrabbling Claws"
-            ]
+            "has": ["Scrabbling Claws"]
           }
         }
       ]

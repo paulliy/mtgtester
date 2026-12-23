@@ -9941,13 +9941,7 @@ function* executeAbilityEffects(
               : effect.scope === 'opponents' && player.id === controller.id
           )
             continue;
-          const eligible = handToBattlefieldCandidates(
-            ctx,
-            source,
-            player,
-            effect.filter,
-            {},
-          );
+          const eligible = handToBattlefieldCandidates(ctx, source, player, effect.filter, {});
           while (eligible.length > 0) {
             const card = yield* chooseCard(ctx, {
               player: player.id,
@@ -11254,12 +11248,7 @@ function* executeAbilityEffects(
           verb: 'Exile',
         });
         if (card === null) break;
-        emit(
-          ctx,
-          'exile',
-          { player: player.id, name: card.name, cardId: card.cardId },
-          player.id,
-        );
+        emit(ctx, 'exile', { player: player.id, name: card.name, cardId: card.cardId }, player.id);
         yield* moveObject(ctx, card, { zone: 'exile' });
         break;
       }

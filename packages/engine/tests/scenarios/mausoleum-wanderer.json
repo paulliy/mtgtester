@@ -28,26 +28,18 @@
     {
       "id": "mausoleum-wanderer-counters",
       "title": "Mausoleum Wanderer: a spell whose controller can't pay",
-      "clauses": [
-        3
-      ],
+      "clauses": [3],
       "instructions": [
         "P2 casts Scenario Tale with their only Mountain. Sacrifice Mausoleum Wanderer, targeting it."
       ],
       "expectedOutcome": "P2 can't pay {1}, so Scenario Tale is countered and P2 has 40 life.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Mausoleum Wanderer"
-          ]
+          "battlefield": ["Mausoleum Wanderer"]
         },
         "P2": {
-          "battlefield": [
-            "Mountain"
-          ],
-          "hand": [
-            "Scenario Tale"
-          ]
+          "battlefield": ["Mountain"],
+          "hand": ["Scenario Tale"]
         }
       },
       "turn": {
@@ -61,9 +53,7 @@
         {
           "player": "P1",
           "choose": "/Mausoleum Wanderer/",
-          "targets": [
-            "Scenario Tale"
-          ]
+          "targets": ["Scenario Tale"]
         }
       ],
       "expect": [
@@ -77,18 +67,14 @@
           "zone": {
             "player": "P2",
             "zone": "graveyard",
-            "has": [
-              "Scenario Tale"
-            ]
+            "has": ["Scenario Tale"]
           }
         },
         {
           "zone": {
             "player": "P1",
             "zone": "graveyard",
-            "has": [
-              "Mausoleum Wanderer"
-            ]
+            "has": ["Mausoleum Wanderer"]
           }
         }
       ]
@@ -96,29 +82,16 @@
     {
       "id": "mausoleum-wanderer-grows",
       "title": "Mausoleum Wanderer: another Spirit enters",
-      "clauses": [
-        1,
-        2
-      ],
-      "instructions": [
-        "Cast Scenario Wisp, a Spirit, then attack P2 with Mausoleum Wanderer."
-      ],
+      "clauses": [1, 2],
+      "instructions": ["Cast Scenario Wisp, a Spirit, then attack P2 with Mausoleum Wanderer."],
       "expectedOutcome": "It is 2/2 and flies over Scenario Bear, so P2 has 38 life.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Mausoleum Wanderer",
-            "Island",
-            "Island"
-          ],
-          "hand": [
-            "Scenario Wisp"
-          ]
+          "battlefield": ["Mausoleum Wanderer", "Island", "Island"],
+          "hand": ["Scenario Wisp"]
         },
         "P2": {
-          "battlefield": [
-            "Scenario Bear"
-          ]
+          "battlefield": ["Scenario Bear"]
         }
       },
       "script": [
@@ -129,9 +102,7 @@
         {
           "player": "P1",
           "choose": "Declare attackers",
-          "targets": [
-            "P2"
-          ]
+          "targets": ["P2"]
         }
       ],
       "continue": {

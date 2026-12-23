@@ -22,33 +22,20 @@
     {
       "id": "ensnaring-bridge-small-attacker",
       "title": "Ensnaring Bridge: power equal to the hand",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "With two cards in hand, attack P2 with Scenario Bear, a 2/2."
-      ],
+      "clauses": [1],
+      "instructions": ["With two cards in hand, attack P2 with Scenario Bear, a 2/2."],
       "expectedOutcome": "P2 has 38 life. Scenario Ogre, a 4/4, couldn't attack and is untapped.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Ensnaring Bridge",
-            "Scenario Bear",
-            "Scenario Ogre"
-          ],
-          "hand": [
-            "Island",
-            "Island"
-          ]
+          "battlefield": ["Ensnaring Bridge", "Scenario Bear", "Scenario Ogre"],
+          "hand": ["Island", "Island"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "Declare attackers",
-          "targets": [
-            "P2"
-          ]
+          "targets": ["P2"]
         }
       ],
       "continue": {

@@ -21,21 +21,13 @@
     {
       "id": "grove-of-the-burnwillows-colored",
       "title": "Grove of the Burnwillows: colored mana",
-      "clauses": [
-        2
-      ],
-      "instructions": [
-        "Cast Scenario Archer for {G} with Grove of the Burnwillows."
-      ],
+      "clauses": [2],
+      "instructions": ["Cast Scenario Archer for {G} with Grove of the Burnwillows."],
       "expectedOutcome": "Each opponent has 41 life, and P1 still has 40.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Grove of the Burnwillows"
-          ],
-          "hand": [
-            "Scenario Archer"
-          ]
+          "battlefield": ["Grove of the Burnwillows"],
+          "hand": ["Scenario Archer"]
         }
       },
       "script": [
@@ -49,9 +41,7 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Scenario Archer"
-            ]
+            "has": ["Scenario Archer"]
           }
         },
         {
@@ -77,21 +67,13 @@
     {
       "id": "grove-of-the-burnwillows-colorless",
       "title": "Grove of the Burnwillows: colorless mana",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Cast Scenario Gizmo for {1} with Grove of the Burnwillows."
-      ],
+      "clauses": [1],
+      "instructions": ["Cast Scenario Gizmo for {1} with Grove of the Burnwillows."],
       "expectedOutcome": "The colorless ability pays, so P2 still has 40 life.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Grove of the Burnwillows"
-          ],
-          "hand": [
-            "Scenario Gizmo"
-          ]
+          "battlefield": ["Grove of the Burnwillows"],
+          "hand": ["Scenario Gizmo"]
         }
       },
       "script": [
@@ -105,9 +87,7 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Scenario Gizmo"
-            ]
+            "has": ["Scenario Gizmo"]
           }
         },
         {

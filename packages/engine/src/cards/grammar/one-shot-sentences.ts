@@ -71,7 +71,9 @@ export function parseOneShotSentence(
     ];
   }
 
-  const onTop = s.match(/^(?:then )?(you may )?put an? (.+? card) from your graveyard on top of your library$/);
+  const onTop = s.match(
+    /^(?:then )?(you may )?put an? (.+? card) from your graveyard on top of your library$/,
+  );
   if (onTop !== null) {
     const filter = cardNoun(onTop[2] as string, card);
     if (filter === null) return null;
@@ -128,8 +130,7 @@ export function parseOneShotSentence(
   if (s === 'target player exiles a card from their graveyard')
     return [{ op: 'targetPlayerExilesFromGraveyard', target: alloc('player') }];
 
-  if (s === 'target player loses the game')
-    return [{ op: 'loseGame', target: alloc('player') }];
+  if (s === 'target player loses the game') return [{ op: 'loseGame', target: alloc('player') }];
 
   if (s === "target creature's owner shuffles it into their library")
     return [{ op: 'shuffleTargetIntoLibrary', target: alloc('creature') }];
@@ -155,9 +156,7 @@ export function parseOneShotSentence(
       },
     ];
 
-  if (
-    s === "~ deals damage to each player equal to half that player's life total, rounded down"
-  )
+  if (s === "~ deals damage to each player equal to half that player's life total, rounded down")
     return [{ op: 'damageEachPlayerHalfLife' }];
 
   if (s === 'you gain life equal to the total life lost by all players this turn')

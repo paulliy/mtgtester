@@ -20,29 +20,18 @@
     {
       "id": "temur-sabertooth-survives",
       "title": "Temur Sabertooth: in response to removal",
-      "clauses": [
-        1
-      ],
+      "clauses": [1],
       "instructions": [
         "P2 casts Scenario Rite on Temur Sabertooth. In response, activate it and return Scenario Bear."
       ],
       "expectedOutcome": "Scenario Bear is in P1's hand, and the indestructible Temur Sabertooth survives.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Temur Sabertooth",
-            "Scenario Bear",
-            "Forest",
-            "Forest"
-          ]
+          "battlefield": ["Temur Sabertooth", "Scenario Bear", "Forest", "Forest"]
         },
         "P2": {
-          "battlefield": [
-            "Swamp"
-          ],
-          "hand": [
-            "Scenario Rite"
-          ]
+          "battlefield": ["Swamp"],
+          "hand": ["Scenario Rite"]
         }
       },
       "turn": {
@@ -52,9 +41,7 @@
         {
           "player": "P2",
           "choose": "/^Cast Scenario Rite/",
-          "targets": [
-            "Temur Sabertooth"
-          ]
+          "targets": ["Temur Sabertooth"]
         },
         {
           "player": "P1",
@@ -70,18 +57,14 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Temur Sabertooth"
-            ]
+            "has": ["Temur Sabertooth"]
           }
         },
         {
           "zone": {
             "player": "P1",
             "zone": "hand",
-            "has": [
-              "Scenario Bear"
-            ]
+            "has": ["Scenario Bear"]
           }
         }
       ]

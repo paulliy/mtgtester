@@ -14,34 +14,22 @@
     {
       "id": "erratic-portal-returns",
       "title": "Erratic Portal: the controller declines",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Activate Erratic Portal, targeting P2's Scenario Bear. P2 doesn't pay."
-      ],
+      "clauses": [1],
+      "instructions": ["Activate Erratic Portal, targeting P2's Scenario Bear. P2 doesn't pay."],
       "expectedOutcome": "Scenario Bear is in P2's hand.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Erratic Portal",
-            "Island"
-          ]
+          "battlefield": ["Erratic Portal", "Island"]
         },
         "P2": {
-          "battlefield": [
-            "Scenario Bear",
-            "Forest"
-          ]
+          "battlefield": ["Scenario Bear", "Forest"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "/Erratic Portal/",
-          "targets": [
-            "Scenario Bear"
-          ]
+          "targets": ["Scenario Bear"]
         },
         {
           "player": "P2",
@@ -53,9 +41,7 @@
           "zone": {
             "player": "P2",
             "zone": "hand",
-            "has": [
-              "Scenario Bear"
-            ]
+            "has": ["Scenario Bear"]
           }
         }
       ]
@@ -63,34 +49,22 @@
     {
       "id": "erratic-portal-paid",
       "title": "Erratic Portal: the controller pays",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Activate Erratic Portal, targeting P2's Scenario Bear. P2 pays {1}."
-      ],
+      "clauses": [1],
+      "instructions": ["Activate Erratic Portal, targeting P2's Scenario Bear. P2 pays {1}."],
       "expectedOutcome": "Scenario Bear stays, and P2's Forest is tapped.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Erratic Portal",
-            "Island"
-          ]
+          "battlefield": ["Erratic Portal", "Island"]
         },
         "P2": {
-          "battlefield": [
-            "Scenario Bear",
-            "Forest"
-          ]
+          "battlefield": ["Scenario Bear", "Forest"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "/Erratic Portal/",
-          "targets": [
-            "Scenario Bear"
-          ]
+          "targets": ["Scenario Bear"]
         },
         {
           "player": "P2",
@@ -102,9 +76,7 @@
           "zone": {
             "player": "P2",
             "zone": "battlefield",
-            "has": [
-              "Scenario Bear"
-            ]
+            "has": ["Scenario Bear"]
           }
         },
         {

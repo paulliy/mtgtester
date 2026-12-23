@@ -15,24 +15,15 @@
     {
       "id": "thranduils-company-two-lands",
       "title": "Thranduil's Company: a second land",
-      "clauses": [
-        1,
-        2
-      ],
+      "clauses": [1, 2],
       "instructions": [
         "With Scenario Archer, an Elf, play Forest and then Island, putting counters on Thranduil's Company each time."
       ],
       "expectedOutcome": "Both lands are on the battlefield and Thranduil's Company is 7/8 with vigilance.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Thranduil's Company",
-            "Scenario Archer"
-          ],
-          "hand": [
-            "Forest",
-            "Island"
-          ]
+          "battlefield": ["Thranduil's Company", "Scenario Archer"],
+          "hand": ["Forest", "Island"]
         }
       },
       "script": [
@@ -43,9 +34,7 @@
         {
           "player": "P1",
           "choose": "/Targets for Thranduil/",
-          "targets": [
-            "Thranduil's Company"
-          ]
+          "targets": ["Thranduil's Company"]
         },
         {
           "player": "P1",
@@ -54,9 +43,7 @@
         {
           "player": "P1",
           "choose": "/Targets for Thranduil/",
-          "targets": [
-            "Thranduil's Company"
-          ]
+          "targets": ["Thranduil's Company"]
         }
       ],
       "expect": [
@@ -64,10 +51,7 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Forest",
-              "Island"
-            ]
+            "has": ["Forest", "Island"]
           }
         },
         {
@@ -81,9 +65,7 @@
           "keywords": {
             "card": "Thranduil's Company",
             "player": "P1",
-            "has": [
-              "vigilance"
-            ]
+            "has": ["vigilance"]
           }
         }
       ]

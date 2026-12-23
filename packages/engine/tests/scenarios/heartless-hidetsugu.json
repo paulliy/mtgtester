@@ -5,18 +5,12 @@
     {
       "id": "heartless-hidetsugu-halves",
       "title": "Heartless Hidetsugu: half of each life total",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Activate Heartless Hidetsugu with P1 at 7 life and P2 at 40."
-      ],
+      "clauses": [1],
+      "instructions": ["Activate Heartless Hidetsugu with P1 at 7 life and P2 at 40."],
       "expectedOutcome": "P1 is dealt 3 and has 4 life. P2 is dealt 20.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Heartless Hidetsugu"
-          ],
+          "battlefield": ["Heartless Hidetsugu"],
           "life": 7
         }
       },

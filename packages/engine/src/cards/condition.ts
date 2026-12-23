@@ -839,19 +839,14 @@ export function evaluateCondition(
       const top = ctx.state.players.find((player) => player.id === source.controllerId)?.library[0];
       return (
         top !== undefined &&
-        selectMatches(
-          cardZoneCandidate(ctx, top, source.controllerId),
-          condition.selector,
-          source,
-        )
+        selectMatches(cardZoneCandidate(ctx, top, source.controllerId), condition.selector, source)
       );
     }
     case 'yourEarlyTurn':
       return (
         ctx.state.currentTurnPlayer === source.controllerId &&
         (ctx.state.turnsBegun?.[source.controllerId] ??
-          Math.ceil(ctx.state.turnNumber / Math.max(1, ctx.state.turnOrder.length))) <=
-          condition.n
+          Math.ceil(ctx.state.turnNumber / Math.max(1, ctx.state.turnOrder.length))) <= condition.n
       );
     case 'giftPromised':
       return source.giftPromised === true;

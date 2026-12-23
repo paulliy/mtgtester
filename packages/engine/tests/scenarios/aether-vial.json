@@ -23,9 +23,7 @@
     {
       "id": "aether-vial-exact-mana-value",
       "title": "Aether Vial: two counters",
-      "clauses": [
-        2
-      ],
+      "clauses": [2],
       "instructions": [
         "With two charge counters, activate Aether Vial and put in Scenario Cub, which costs {1}{G}."
       ],
@@ -40,10 +38,7 @@
               }
             }
           ],
-          "hand": [
-            "Scenario Cub",
-            "Scenario Ogre"
-          ]
+          "hand": ["Scenario Cub", "Scenario Ogre"]
         }
       },
       "script": [
@@ -61,18 +56,14 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Scenario Cub"
-            ]
+            "has": ["Scenario Cub"]
           }
         },
         {
           "zone": {
             "player": "P1",
             "zone": "hand",
-            "has": [
-              "Scenario Ogre"
-            ]
+            "has": ["Scenario Ogre"]
           }
         }
       ]
@@ -80,18 +71,12 @@
     {
       "id": "aether-vial-upkeep",
       "title": "Aether Vial: your upkeep",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Go to P1's next main phase, putting a charge counter on Aether Vial."
-      ],
+      "clauses": [1],
+      "instructions": ["Go to P1's next main phase, putting a charge counter on Aether Vial."],
       "expectedOutcome": "It has one charge counter.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Aether Vial"
-          ]
+          "battlefield": ["Aether Vial"]
         }
       },
       "script": [
