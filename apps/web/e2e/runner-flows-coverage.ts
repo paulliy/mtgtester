@@ -8074,5 +8074,155 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await passUntil(page, life(page, 'P2').filter({ hasText: '38' }));
       await expect(life(page, 'P1')).toHaveText('40');
     },
+    'undying-evil-returns-the-bear': async (page) => {
+      await castTargeting(page, 'Undying Evil', ['P1', 'Scenario Bear']);
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Undying Evil'));
+      await castTargeting(page, 'Scenario Zap', ['P1', 'Scenario Bear']);
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Zap'));
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Bear', '3/3'));
+      await expect(permanent(page, 'P1', 'Scenario Bear').locator('.counters')).toContainText(
+        '+1/+1',
+      );
+    },
+    'undying-evil-with-a-counter': async (page) => {
+      await castTargeting(page, 'Undying Evil', ['P1', 'Scenario Bear']);
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Undying Evil'));
+      await castTargeting(page, 'Scenario Zap', ['P1', 'Scenario Bear']);
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Bear'));
+      await expect(permanent(page, 'P1', 'Scenario Bear')).toHaveCount(0);
+    },
+    'haunted-fengraf-returns-a-creature': async (page) => {
+      await activateNamed(page, 'Haunted Fengraf', /at random/);
+      await passStackUntil(page, hand(page, 'Scenario Bear'));
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Haunted Fengraf'));
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Trinket'));
+    },
+    'haunted-fengraf-makes-mana': async (page) => {
+      await castOnly(page, 'Scenario Trinket');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Trinket'));
+      await expect(tapBadge(page, 'P1', 'Haunted Fengraf')).toHaveCount(1);
+    },
+    'mishras-bauble-looks-then-draws': async (page) => {
+      await activateAtPlayer(page, "Mishra's Bauble", 'P2');
+      await passStackUntil(page, logLine(page, /looks at the top card of .*library/));
+      await expect(libraryTop(page, 'Mountain')).toBeVisible();
+      await expect(hand(page, 'Island')).toHaveCount(0);
+      await passUntil(page, hand(page, 'Island'));
+    },
+    'mishras-bauble-no-draw-yet': async (page) => {
+      await activateAtPlayer(page, "Mishra's Bauble", 'P1');
+      await passStackUntil(page, logLine(page, /looks at the top card of .*library/));
+      await expect(libraryTop(page, 'Island')).toBeVisible();
+      await expect(hand(page, 'Island')).toHaveCount(0);
+    },
+    'weaver-of-harmony-copies-the-fount': async (page) => {
+      await activateOnly(page, 'Scenario Fount');
+      await activateAtStack(page, 'Weaver of Harmony', /Copy target/, /You gain 3 life/);
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '46' }));
+      await expect(tapBadge(page, 'P1', 'Weaver of Harmony')).toHaveCount(1);
+    },
+    'weaver-of-harmony-pumps-enchantment-creatures': async (page) => {
+      await castOnly(page, 'Weaver of Harmony');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Shade', '2/2'));
+      await passStackUntil(page, powerToughness(page, 'P1', 'Weaver of Harmony', '2/2'));
+    },
+    'wand-of-the-worldsoul-convokes': async (page) => {
+      await activateNamed(page, 'Wand of the Worldsoul', /convoke/);
+      await passStackUntil(page, logLine(page, /next spell they cast this turn has convoke/));
+      await castOnly(page, 'Scenario Trinket');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Trinket'));
+      await expect(tapBadge(page, 'P1', 'Scenario Bear')).toHaveCount(1);
+      await expect(tapBadge(page, 'P1', 'Scenario Rat')).toHaveCount(1);
+    },
+    'wand-of-the-worldsoul-enters-tapped': async (page) => {
+      await castOnly(page, 'Wand of the Worldsoul');
+      await passStackUntil(page, permanent(page, 'P1', 'Wand of the Worldsoul'));
+      await expect(tapBadge(page, 'P1', 'Wand of the Worldsoul')).toHaveCount(1);
+    },
+    'pariah-takes-the-damage': async (page) => {
+      await castTargeting(page, 'Pariah', ['P2', 'Scenario Ogre']);
+      await passStackUntil(page, permanent(page, 'P1', 'Pariah'));
+      await castAtSeat(page, 'Scenario Flare', 'P1');
+      await passStackUntil(
+        page,
+        logLine(page, /3 damage from Scenario Flare to .* is dealt to Scenario Ogre instead/),
+      );
+      await expect(life(page, 'P1')).toHaveText('40');
+    },
+    'pariah-the-creature-dies': async (page) => {
+      await passUntil(page, inZone(page, 'P1', 'Graveyard', 'Pariah'));
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Bear'));
+      await expect(life(page, 'P1')).toHaveText('40');
+    },
+    'stonehewer-giant-arms-the-bear': async (page) => {
+      await activateNamed(page, 'Stonehewer Giant', /Search your library/);
+      await passStackUntil(page, searchChoice(page, 'Scenario Blade'));
+      await searchChoice(page, 'Scenario Blade').click();
+      await passStackUntil(page, cardChoice(page, 'Scenario Bear', 'Attach'));
+      await cardChoice(page, 'Scenario Bear', 'Attach').click();
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Bear', '4/2'));
+      await passStackUntil(page, powerToughness(page, 'P1', 'Stonehewer Giant', '4/4'));
+    },
+    'stonehewer-giant-vigilance': async (page) => {
+      await attack(page, [['Stonehewer Giant', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '36' }));
+      await expect(tapBadge(page, 'P1', 'Stonehewer Giant')).toHaveCount(0);
+    },
+    'brazen-borrower-flash-block': async (page) => {
+      await castOnly(page, 'Brazen Borrower // Petty Theft');
+      await passStackUntil(page, permanent(page, 'P1', 'Brazen Borrower // Petty Theft'));
+      await blockWith(page, 'Brazen Borrower // Petty Theft');
+      await passUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Wisp'));
+      await expect(life(page, 'P1')).toHaveText('40');
+    },
+    'brazen-borrower-cant-block-the-bear': async (page) => {
+      await passUntil(page, life(page, 'P1').filter({ hasText: '38' }));
+      await expect(permanent(page, 'P1', 'Brazen Borrower // Petty Theft')).toHaveCount(1);
+    },
+    'cloakwood-hermit-after-a-death': async (page) => {
+      await castTargeting(page, 'Scenario Rite', ['P1', 'Scenario Bear']);
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Bear'));
+      await attack(page, []);
+      await passUntil(page, permanent(page, 'P1', 'Squirrel').first());
+      expect(await copies(page, 'P1', 'Squirrel')).toBe(2);
+      expect(await tappedCopies(page, 'P1', 'Squirrel')).toBe(2);
+    },
+    'cloakwood-hermit-no-death': async (page) => {
+      await attack(page, []);
+      await passUntil(page, logLine(page, /game over/i).or(page.getByText(/End step/i).first()));
+      await expect(permanent(page, 'P1', 'Squirrel')).toHaveCount(0);
+    },
+    'nezahal-primal-tide-blinks-tapped': async (page) => {
+      await activateOnly(page, 'Nezahal, Primal Tide');
+      for (let discarded = 0; discarded < 2; discarded += 1) {
+        const island = page.getByRole('button', { name: /Discard/ }).first();
+        if (await visibleSoon(island)) await island.click();
+      }
+      await passStackUntil(page, inZone(page, 'P1', 'Exile', 'Nezahal, Primal Tide'));
+      await passUntil(page, permanent(page, 'P1', 'Nezahal, Primal Tide'));
+      await expect(tapBadge(page, 'P1', 'Nezahal, Primal Tide')).toHaveCount(1);
+      await expect(hand(page, 'Island')).toHaveCount(0);
+    },
+    'nezahal-primal-tide-draws': async (page) => {
+      await passUntil(page, hand(page, 'Island'));
+      await passUntil(page, life(page, 'P2').filter({ hasText: '43' }));
+    },
+    'nezahal-primal-tide-cant-be-countered': async (page) => {
+      await castOnly(page, 'Nezahal, Primal Tide');
+      await passStackUntil(page, permanent(page, 'P1', 'Nezahal, Primal Tide'));
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Denial'));
+    },
+    'all-fates-scroll-counts-names': async (page) => {
+      await activateNamed(page, 'All-Fates Scroll', /Draw/);
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'All-Fates Scroll'));
+      await passStackUntil(page, hand(page, 'Forest').nth(2));
+      await expect(hand(page, 'Forest')).toHaveCount(3);
+      await expect(hand(page, 'Mountain')).toHaveCount(0);
+    },
+    'all-fates-scroll-makes-mana': async (page) => {
+      await castOnly(page, 'Scenario Knight');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Knight'));
+      await expect(tapBadge(page, 'P1', 'All-Fates Scroll')).toHaveCount(1);
+    },
   };
 }
