@@ -236,6 +236,9 @@ test('two people and two bots play a table game through to the post-game replay'
 
   for (const page of [host, guest]) {
     await expect(page.getByTestId('table-bar')).toBeVisible({ timeout: 60_000 });
+    // In a game the header is the turn row alone; the board gets the brand row's height.
+    await expect(page.locator('.topbar .brand')).toBeHidden();
+    await expect(page.locator('.topbar .status-slot')).toBeVisible();
     await expect(page.getByTestId('bar-seat-P1')).toContainText('Ann');
     await expect(page.getByTestId('bar-seat-P2')).toContainText('Bob');
     await expect(page.getByTestId('bar-seat-P3')).toContainText('bot');
@@ -359,7 +362,14 @@ test('two people and two bots play a table game through to the post-game replay'
   expect(offeredAfter).toEqual([]);
 
   // The host ends the game; both see the post-game view with the key and step the replay back.
+  // Ending it asks first, and backing out leaves the game running for everyone.
+  const confirmEnd = host.getByRole('alertdialog', { name: 'End the game?' });
   await host.getByTestId('table-bar').getByTestId('abandon').click();
+  await confirmEnd.getByRole('button', { name: 'Keep playing' }).click();
+  await expect(confirmEnd).toBeHidden();
+  await expect(host.getByTestId('table-bar')).toBeVisible();
+  await host.getByTestId('table-bar').getByTestId('abandon').click();
+  await confirmEnd.getByRole('button', { name: 'End the game' }).click();
   for (const page of [host, guest]) {
     await expect(page.getByTestId('post-game')).toBeVisible({ timeout: 30_000 });
     await expect(page.getByTestId('ending')).toHaveText('The host ended the game.');

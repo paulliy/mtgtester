@@ -6,6 +6,7 @@
 import { computed, ref, watch } from 'vue';
 import { useTableStore } from '../stores/table';
 import SinglePlayerLink from './SinglePlayerLink.vue';
+import { postGameHeadline } from './postGameHeadline';
 
 const table = useTableStore();
 const results = computed(() => table.results);
@@ -77,20 +78,8 @@ const endingText = computed(() => {
 
 const board = computed(() => table.replayTurn?.state ?? null);
 
-/** The display title over the ending sentence. */
-const headline = computed(() => {
-  const r = results.value;
-  if (r === null) return 'Game over';
-  if (
-    r.ending === 'gameOver' &&
-    r.result !== null &&
-    r.result.winnerSeat !== null &&
-    !r.result.halted
-  )
-    return 'Victory';
-  if (r.ending === 'gameOver' && r.result?.halted !== true) return 'A draw';
-  return 'Game over';
-});
+/** The display title over the ending sentence, from your own seat's side when you played. */
+const headline = computed(() => postGameHeadline(results.value, table.mySeat));
 
 const GROUP_ORDER = ['creatures', 'other', 'lands'] as const;
 const GROUP_LABELS: Record<(typeof GROUP_ORDER)[number], string> = {
