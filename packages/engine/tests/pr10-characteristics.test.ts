@@ -170,7 +170,10 @@ describe('PR10.28 Xenagos, God of Revels', () => {
       ctx,
       spec,
       'P1',
-      { traits: { colors: ['R', 'G'], types: ['Enchantment', 'Creature'] }, kind: 'ability' },
+      {
+        traits: { colors: ['R', 'G'], types: ['Enchantment', 'Creature'], subtypes: [] },
+        kind: 'ability',
+      },
       undefined,
       [],
       god.cardId,

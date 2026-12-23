@@ -47,7 +47,7 @@ import {
   selectorIsEventOnlyInLayer,
   tapReadCount,
 } from '../cards/selector';
-import { CREATURE_TYPES } from '../cards/creature-types';
+import { CREATURE_TYPES, LAND_TYPES } from '../cards/creature-types';
 import { evaluateValue, isCountedAttachment, isDynamicValue } from '../cards/value';
 import type { LayerValueScope } from '../cards/value';
 import type { ManaUnit } from '../mana/cost';
@@ -996,8 +996,13 @@ function applyOpTo(
       if (op.addAllCreatureTypes === true) {
         for (const t of CREATURE_TYPES) if (!chars.subtypes.includes(t)) chars.subtypes.push(t);
       }
-      // CR 305.7: *setting* a land's subtype replaces its land types outright.
-      if (op.setLandSubtype !== undefined) chars.subtypes = [op.setLandSubtype];
+      // CR 305.7: *setting* a land's subtype replaces its land types, and only those: Dryad Arbor
+      // stays a Dryad.
+      if (op.setLandSubtype !== undefined)
+        chars.subtypes = [
+          ...chars.subtypes.filter((subtype) => !LAND_TYPES.includes(subtype.replace("'", '’'))),
+          op.setLandSubtype,
+        ];
       if (op.loseAbilities === true) chars.loseAbilities = true;
       break;
     case 5:

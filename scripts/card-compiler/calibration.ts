@@ -122,7 +122,13 @@ const TRIAL_02_AUDITED = [
  * `docs/reviews/compiled-card-queue.json` is `accepted` with status `compiled-checked`.
  */
 const CAMPAIGN_AUDITED: { slug: string; trial: string }[] = [
-  ...['champion-s-helm', 'curse-of-opulence'].map((slug) => ({
+  ...[
+    'champion-s-helm',
+    'curse-of-opulence',
+    'demolition-field',
+    'forbidden-orchard',
+    'leyline-axe',
+  ].map((slug) => ({
     slug,
     trial: 'docs/reviews/card-compiler-trial-chunk-001',
   })),
@@ -141,6 +147,7 @@ const CAMPAIGN_AUDITED: { slug: string; trial: string }[] = [
     'collective-inferno',
     'reyav-master-smith',
     'samwise-gamgee',
+    'volatile-fault',
   ].map((slug) => ({ slug, trial: 'docs/reviews/card-compiler-trial-chunk-003' })),
 ];
 

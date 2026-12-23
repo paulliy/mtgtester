@@ -17,6 +17,7 @@ import type { Condition } from '../condition';
 import { anyOfConditions, countPermanents } from '../condition';
 import type { Selector } from '../selector';
 import type { Value } from '../value';
+import { constant } from '../value';
 import { OTHER, allOf, anyOf, named, not, ofSubtype, ofSupertype, ofType } from '../selector';
 import { noteSlotFailure } from './diagnostics';
 
@@ -66,7 +67,12 @@ function parseTurnHistoryClause(text: string, card: OracleCard): Condition | nul
   if (/^(?:another|other)\b/.test(noun)) return null;
   let n = 1;
   let selector: Selector | null;
-  if (quantity === 'a' || quantity === 'an') {
+  // "a Bird, Frog, Otter, or Rat entered the battlefield …" (Lilypad Village).
+  const tribes = noun.split(/, or |, /);
+  if ((quantity === 'a' || quantity === 'an') && tribes.length > 2) {
+    const each = tribes.map((tribe) => parseTriggerSubject(tribe, card));
+    selector = each.some((one) => one === null) ? null : anyOf(...(each as Selector[]));
+  } else if (quantity === 'a' || quantity === 'an') {
     selector = parseTriggerSubject(noun, card);
   } else {
     const parsed = parseAmount(quantity.replace(/ or more$/, ''));
@@ -218,6 +224,13 @@ function parseConditionClauseUntraced(clause: string, card: OracleCard): Conditi
   return countPermanents(selector, 'you', '>=', 1);
 }
 
+/** The land types of the Urza's lands (CR 205.3i), in their printed casing. */
+const URZAS_TYPES: Record<string, string> = {
+  mine: 'Mine',
+  'power-plant': 'Power-Plant',
+  tower: 'Tower',
+};
+
 /**
  * The condition of an "Activate only if …" restriction (CR 602.5b), lowercased with no trailing
  * period. Returns null for any phrasing it does not know, so the ability stays unmodeled rather
@@ -235,6 +248,46 @@ function parseActivationConditionUntraced(text: string, card: OracleCard): Condi
     return selector === null ? null : { kind: 'opponentControlsMore', selector };
   }
   if (text === 'you created a token this turn') return { kind: 'createdTokenThisTurn' };
+  // "If you played a land this turn" (River of Tears).
+  if (text === 'you played a land this turn' || text === "you've played a land this turn")
+    return { kind: 'playerStat', who: 'you', stat: 'landsPlayedThisTurn', cmp: '>=', n: 1 };
+  // "Activate only if you have no cards in hand" (Sea Gate Wreckage).
+  if (text === 'you have no cards in hand')
+    return {
+      kind: 'compareValues',
+      left: {
+        kind: 'countCardsInZone',
+        zone: 'hand',
+        selector: { kind: 'allOf', of: [] },
+        owner: 'you',
+      },
+      cmp: '<=',
+      right: constant(0),
+    };
+  // "Activate only if an opponent controls four or more lands" (Tectonic Edge): one opponent.
+  const opponentCounted = text.match(/^an opponent controls (\w+) or more (.+)$/);
+  if (opponentCounted !== null) {
+    const n = parseAmount(opponentCounted[1] as string);
+    const selector = parseSubject(opponentCounted[2] as string, card);
+    return n === null || selector === null
+      ? null
+      : { kind: 'anOpponentControls', selector, cmp: '>=', n };
+  }
+  // "you control an Urza's Mine and an Urza's Tower" (Urza's Power Plant).
+  const both = text.match(/^you control an? (.+) and an? (.+)$/);
+  if (both !== null) {
+    const parts = [both[1] as string, both[2] as string].map((noun) => {
+      const urzas = noun.match(/^urza's (mine|power-plant|tower)$/);
+      return urzas === null
+        ? parseSubject(noun, card)
+        : allOf(ofSubtype("Urza's"), ofSubtype(URZAS_TYPES[urzas[1] as string] as string));
+    });
+    if (parts.some((part) => part === null)) return null;
+    return {
+      kind: 'allOf',
+      of: (parts as Selector[]).map((part) => countPermanents(part, 'you', '>=', 1)),
+    };
+  }
   if (text === 'you attacked this turn') return { kind: 'youAttackedThisTurn' };
   const history = parseTurnHistoryClause(text, card);
   if (history !== null) return history;

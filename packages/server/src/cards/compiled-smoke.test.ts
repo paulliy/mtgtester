@@ -16,9 +16,12 @@ import {
 } from '../../../../scripts/card-compiler/lib';
 
 const root = resolve(import.meta.dirname, '../../../..');
-const patchOf = (slug: string) =>
+const patchOf = (slug: string, trial = '01') =>
   JSON.parse(
-    readFileSync(resolve(root, `docs/reviews/card-compiler-trial-01/patches/${slug}.json`), 'utf8'),
+    readFileSync(
+      resolve(root, `docs/reviews/card-compiler-trial-${trial}/patches/${slug}.json`),
+      'utf8',
+    ),
   ) as { def: Parameters<typeof smokeTest>[1] };
 const targetOf = (name: string) =>
   compileTarget(pinnedPool().find((row) => row.card.name === name)!)!;
@@ -56,9 +59,9 @@ describe('whether smoke exercised a patch', () => {
 
 describe('the baseline card', () => {
   it('is the card without its unparsed line, modeled by the interpreter alone', () => {
-    const target = targetOf('Yavimaya Hollow');
+    const target = targetOf('Novijen, Heart of Progress');
     const baseline = baselineCard(target)!;
-    expect(baseline.oracleText).not.toContain('Regenerate target creature');
+    expect(baseline.oracleText).not.toContain('+1/+1 counter');
     expect(baseline.oracleText).toContain('{T}: Add {C}.');
     expect(baseline.oracleId).toBe(target.card.oracleId);
     expect(interpretCard(baseline).modeled).toBe(true);
@@ -73,8 +76,8 @@ describe('the baseline card', () => {
 
 describe('smoke games for a patch', () => {
   it('pass, show the patch changed the game, and are reproducible', () => {
-    const target = targetOf('Yavimaya Hollow');
-    const { def } = patchOf('yavimaya-hollow');
+    const target = targetOf('Novijen, Heart of Progress');
+    const { def } = patchOf('novijen-heart-of-progress', '02');
     const runs = smokeTest(target, def);
     expect(runs.map((result) => result.scenario)).toEqual([
       'from-hand',
@@ -194,6 +197,6 @@ describe('what the judge is shown', () => {
     const minas = reminderTextFor(targetOf('Minas Morgul, Dark Fortress'));
     expect(minas).toHaveLength(1);
     expect(minas[0]).toContain('shadow');
-    expect(reminderTextFor(targetOf('Yavimaya Hollow'))).toEqual([]);
+    expect(reminderTextFor(targetOf('Novijen, Heart of Progress'))).toEqual([]);
   });
 });

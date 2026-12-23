@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "card": "Kher Keep",
+  "scenarios": [
+    {
+      "id": "kher-keep-makes-a-named-kobold",
+      "title": "Kher Keep: creates Kobolds of Kher Keep",
+      "clauses": [1, 2],
+      "instructions": ["Activate Kher Keep with two Mountains."],
+      "expectedOutcome": "P1 has a 0/1 creature named Kobolds of Kher Keep.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Kher Keep", "Mountain", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Kher Keep: /"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Kobolds of Kher Keep",
+            "power": 0,
+            "toughness": 1
+          }
+        },
+        {
+          "tapped": {
+            "card": "Kher Keep",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}

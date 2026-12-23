@@ -59,30 +59,6 @@ export function registerTOKEN_TRIUMPHOverrides(): void {
   // "Whenever ~ becomes tapped, ..." since City of Brass added `becomes tapped` to the object
   // trigger head, and produces the identical IR. The drift guard flagged the stale
   // `handledLines` claim, which is what this comment replaces.
-  // Leafkin Druid
-  defineCard(
-    '55eb9310-f24b-410b-850b-a7d0d5117946',
-    'Leafkin Druid',
-    ['{T}: Add {G}. If you control four or more creatures, add {G}{G} instead.'],
-    {
-      manaAbilities: [
-        {
-          units: [['G']],
-          costs: [TAP],
-          conditionalUnits: {
-            condition: {
-              kind: 'countPermanents',
-              selector: allOf(ofType('Creature'), YOURS),
-              scope: 'you',
-              cmp: '>=',
-              n: 4,
-            },
-            units: [['G'], ['G']],
-          },
-        },
-      ],
-    },
-  );
   // Nullmage Shepherd: restored in coverage PR02. "Tap four untapped creatures you control" is
   // a tapOthers cost with allowSelf, so Nullmage Shepherd may be one of the four.
   // Fortified Village

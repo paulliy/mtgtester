@@ -18,9 +18,26 @@ import type { Value } from './value';
 
 /**
  * What a permanent can have protection from (CR 702.16a): a color, multicolored (two or more
- * colors, CR 105.4) or a card type ("protection from creatures" — the source is a creature).
+ * colors, CR 105.4), a card type ("protection from creatures" — the source is a creature) or a
+ * subtype ("protection from Demons").
  */
-export type ProtectionQuality = Color | 'multicolored' | 'creatures';
+export type ProtectionQuality = Color | 'multicolored' | ProtectedCardType | `subtype:${string}`;
+
+/** The card types a card gives protection from, as printed, and the type each one names. */
+export const PROTECTED_CARD_TYPES = {
+  creatures: 'Creature',
+  artifacts: 'Artifact',
+  enchantments: 'Enchantment',
+  planeswalkers: 'Planeswalker',
+} as const;
+export type ProtectedCardType = keyof typeof PROTECTED_CARD_TYPES;
+
+/** The type a quality names, or undefined for a color, "multicolored" or a subtype. */
+export function protectedCardType(quality: string): string | undefined {
+  return Object.hasOwn(PROTECTED_CARD_TYPES, quality)
+    ? PROTECTED_CARD_TYPES[quality as ProtectedCardType]
+    : undefined;
+}
 
 /** One layer operation. The `layer`/`sublayer` fix its place in the CR 613 order. */
 export type ContinuousOp =

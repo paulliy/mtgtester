@@ -64,6 +64,17 @@ export type RuleStatic =
    * Dusk's Shadow): a life gain those players would get doesn't happen (CR 119.7).
    */
   | { kind: 'cantGainLife'; who: 'all' | 'opponents' }
+  /**
+   * "If an opponent would lose life during your turn, they lose twice that much life instead"
+   * (Bloodletter of Aclazotz), "If an opponent would mill one or more cards, they mill twice that
+   * many cards instead" (Bruvac): a replacement of the event (CR 614.1a), however it comes about.
+   */
+  | {
+      kind: 'opponentLossMultiplier';
+      event: 'loseLife' | 'mill';
+      factor: number;
+      yourTurnOnly?: true;
+    }
   /** "Combat damage can't be prevented" (Frenzied Baloth, CR 615.12). */
   | { kind: 'combatDamageCantBePrevented' }
   | { kind: 'opponentNonHandSpellCostIncrease'; amount: number }

@@ -83,11 +83,6 @@
     },
     {
       "file": "packages/engine/src/cards/overrides/draconic-destruction.ts",
-      "sha256": "fb73f68a80d0d9622cc2fa446090781b3b842ed99ce10095001bedab84c2d69f",
-      "description": "Chain Reaction"
-    },
-    {
-      "file": "packages/engine/src/cards/overrides/draconic-destruction.ts",
       "sha256": "271c4fa185db23236adf05bc11a28cbf52ab6d5cc13b2e053c3ae194633d562f",
       "description": "Foe-Razer Regent"
     },
@@ -118,7 +113,7 @@
     },
     {
       "file": "packages/engine/src/cards/overrides/draconic-destruction.ts",
-      "sha256": "c834b3bedbbfe9741f07df1d8341a6c36d1805ef8edc1013d48a8340ae507d93",
+      "sha256": "07d203471261243eaf265af73a1c9054727f20b2ac19cb64cb623dee629a8bee",
       "description": "registerDRACONIC_DESTRUCTIONOverrides"
     },
     {
@@ -288,7 +283,7 @@
     },
     {
       "file": "packages/engine/src/cards/overrides/living-energy.ts",
-      "sha256": "860bdaf83c414ad5960e0a4c9ef175bf5d2176d39cd9816d385f171489176aa2",
+      "sha256": "3eeee0e87c2833486a02c1bd69dcf076be995eb2312c933e2bf83c02b5b4126f",
       "description": "registerLIVING_ENERGYOverrides"
     },
     {
@@ -810,11 +805,6 @@
       "file": "packages/engine/src/cards/overrides/w2-remaining.ts",
       "sha256": "728ff0ca7bd08ffa4fa20ffb096aa33e0c24be4b41d1808a99bb5fed0132e92e",
       "description": "Endless Foot Assault"
-    },
-    {
-      "file": "packages/engine/src/cards/overrides/w2-remaining.ts",
-      "sha256": "76c583ca12816bbca59b84589bedeb66d5ada8aa141381e2a0cd56a2c59767c6",
-      "description": "Mondrak, Glory Dominus"
     },
     {
       "file": "packages/engine/src/cards/overrides/w2-remaining.ts",

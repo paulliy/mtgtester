@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "card": "Pendelhaven",
+  "supportCards": [
+    {
+      "name": "Scenario Squire",
+      "typeLine": "Creature — Human",
+      "manaCost": "{W}",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "pendelhaven-pumps-a-one-one",
+      "title": "Pendelhaven: a 1/1 gets +1/+2",
+      "clauses": [1, 2],
+      "instructions": ["Activate Pendelhaven for Scenario Squire, a 1/1."],
+      "expectedOutcome": "Scenario Squire is 2/3.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Pendelhaven", "Scenario Squire"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Pendelhaven: /",
+          "targets": ["Scenario Squire"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Squire",
+            "power": 2,
+            "toughness": 3
+          }
+        }
+      ]
+    }
+  ]
+}
