@@ -13,22 +13,15 @@
     {
       "id": "slickshot-show-off-plotted",
       "title": "Slickshot Show-Off: plot it, then cast it",
-      "clauses": [
-        3
-      ],
+      "clauses": [3],
       "instructions": [
         "Plot Slickshot Show-Off for {1}{R}. On P1's next turn, cast it from exile."
       ],
       "expectedOutcome": "It is on the battlefield, cast without paying its mana cost.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Mountain",
-            "Mountain"
-          ],
-          "hand": [
-            "Slickshot Show-Off"
-          ]
+          "battlefield": ["Mountain", "Mountain"],
+          "hand": ["Slickshot Show-Off"]
         }
       },
       "script": [
@@ -52,18 +45,14 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Slickshot Show-Off"
-            ]
+            "has": ["Slickshot Show-Off"]
           }
         },
         {
           "zone": {
             "player": "P1",
             "zone": "exile",
-            "lacks": [
-              "Slickshot Show-Off"
-            ]
+            "lacks": ["Slickshot Show-Off"]
           }
         }
       ]
@@ -71,25 +60,13 @@
     {
       "id": "slickshot-show-off-grows",
       "title": "Slickshot Show-Off: a noncreature spell",
-      "clauses": [
-        1,
-        2
-      ],
-      "instructions": [
-        "Cast Slickshot Show-Off, cast Scenario Tale, then attack P2."
-      ],
+      "clauses": [1, 2],
+      "instructions": ["Cast Slickshot Show-Off, cast Scenario Tale, then attack P2."],
       "expectedOutcome": "It has haste and is a 3/2, so P2 has 37 life.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Mountain",
-            "Mountain",
-            "Mountain"
-          ],
-          "hand": [
-            "Slickshot Show-Off",
-            "Scenario Tale"
-          ]
+          "battlefield": ["Mountain", "Mountain", "Mountain"],
+          "hand": ["Slickshot Show-Off", "Scenario Tale"]
         }
       },
       "script": [
@@ -104,9 +81,7 @@
         {
           "player": "P1",
           "choose": "Declare attackers",
-          "targets": [
-            "P2"
-          ]
+          "targets": ["P2"]
         }
       ],
       "continue": {

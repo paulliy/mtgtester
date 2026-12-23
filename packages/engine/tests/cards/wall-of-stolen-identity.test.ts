@@ -11,7 +11,9 @@ import {
   type ScenarioRun,
 } from '../scenario/runner';
 
-const file = loadScenarioFile(new URL('../scenarios/wall-of-stolen-identity.json', import.meta.url));
+const file = loadScenarioFile(
+  new URL('../scenarios/wall-of-stolen-identity.json', import.meta.url),
+);
 
 describe('Wall of Stolen Identity', () => {
   it.each(file.scenarios.map((entry) => [entry.id, entry] as const))('%s', (_id, entry) => {

@@ -31,19 +31,12 @@
     {
       "id": "giant-ox-crews-with-toughness",
       "title": "Giant Ox: crew 6 on its own",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Crew Scenario Barge (crew 6) with Giant Ox, a 0/6, and attack P2."
-      ],
+      "clauses": [1],
+      "instructions": ["Crew Scenario Barge (crew 6) with Giant Ox, a 0/6, and attack P2."],
       "expectedOutcome": "P2 has 35 life, and Giant Ox is tapped.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Giant Ox",
-            "Scenario Barge"
-          ]
+          "battlefield": ["Giant Ox", "Scenario Barge"]
         }
       },
       "script": [
@@ -54,9 +47,7 @@
         {
           "player": "P1",
           "choose": "Declare attackers",
-          "targets": [
-            "P2"
-          ]
+          "targets": ["P2"]
         }
       ],
       "continue": {
@@ -82,20 +73,12 @@
     {
       "id": "giant-ox-crews-with-help",
       "title": "Giant Ox: crew 7 with a 1/1",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Crew Scenario Ark (crew 7) with Giant Ox and Scenario Rat, and attack P2."
-      ],
+      "clauses": [1],
+      "instructions": ["Crew Scenario Ark (crew 7) with Giant Ox and Scenario Rat, and attack P2."],
       "expectedOutcome": "Six toughness and one power make seven, so P2 has 35 life and both creatures are tapped.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Giant Ox",
-            "Scenario Rat",
-            "Scenario Ark"
-          ]
+          "battlefield": ["Giant Ox", "Scenario Rat", "Scenario Ark"]
         }
       },
       "script": [
@@ -110,9 +93,7 @@
         {
           "player": "P1",
           "choose": "Declare attackers",
-          "targets": [
-            "P2"
-          ]
+          "targets": ["P2"]
         }
       ],
       "continue": {

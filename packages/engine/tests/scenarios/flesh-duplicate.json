@@ -23,27 +23,16 @@
     {
       "id": "flesh-duplicate-gains-vanishing",
       "title": "Flesh Duplicate: the copy gets vanishing 3",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Cast Flesh Duplicate as a copy of P2's Scenario Ogre."
-      ],
+      "clauses": [1],
+      "instructions": ["Cast Flesh Duplicate as a copy of P2's Scenario Ogre."],
       "expectedOutcome": "P1 has a 4/4 Scenario Ogre with three time counters.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Island",
-            "Island"
-          ],
-          "hand": [
-            "Flesh Duplicate"
-          ]
+          "battlefield": ["Island", "Island"],
+          "hand": ["Flesh Duplicate"]
         },
         "P2": {
-          "battlefield": [
-            "Scenario Ogre"
-          ]
+          "battlefield": ["Scenario Ogre"]
         }
       },
       "script": [
@@ -78,27 +67,18 @@
     {
       "id": "flesh-duplicate-keeps-its-own-vanishing",
       "title": "Flesh Duplicate: a creature that already has vanishing",
-      "clauses": [
-        1
-      ],
+      "clauses": [1],
       "instructions": [
         "Cast Flesh Duplicate as a copy of P2's Scenario Fader, which has vanishing 2."
       ],
       "expectedOutcome": "The copy has only the two time counters of vanishing 2.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Island",
-            "Island"
-          ],
-          "hand": [
-            "Flesh Duplicate"
-          ]
+          "battlefield": ["Island", "Island"],
+          "hand": ["Flesh Duplicate"]
         },
         "P2": {
-          "battlefield": [
-            "Scenario Fader"
-          ]
+          "battlefield": ["Scenario Fader"]
         }
       },
       "script": [

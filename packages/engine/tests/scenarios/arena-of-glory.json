@@ -27,23 +27,15 @@
     {
       "id": "arena-of-glory-gives-haste",
       "title": "Arena of Glory: exert it for a creature",
-      "clauses": [
-        3
-      ],
+      "clauses": [3],
       "instructions": [
         "With Scenario Prism doubling mana, cast Scenario Imp for {3}{R}{R}. Only exerting Arena of Glory makes enough. Then attack P2."
       ],
       "expectedOutcome": "Scenario Imp has haste, so P2 has 37 life.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Arena of Glory",
-            "Mountain",
-            "Scenario Prism"
-          ],
-          "hand": [
-            "Scenario Imp"
-          ]
+          "battlefield": ["Arena of Glory", "Mountain", "Scenario Prism"],
+          "hand": ["Scenario Imp"]
         }
       },
       "script": [
@@ -54,9 +46,7 @@
         {
           "player": "P1",
           "choose": "Declare attackers",
-          "targets": [
-            "P2"
-          ]
+          "targets": ["P2"]
         }
       ],
       "continue": {
@@ -82,21 +72,13 @@
     {
       "id": "arena-of-glory-enters-tapped",
       "title": "Arena of Glory: no Mountain",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Play Arena of Glory without a Mountain."
-      ],
+      "clauses": [1],
+      "instructions": ["Play Arena of Glory without a Mountain."],
       "expectedOutcome": "It enters tapped.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Plains"
-          ],
-          "hand": [
-            "Arena of Glory"
-          ]
+          "battlefield": ["Plains"],
+          "hand": ["Arena of Glory"]
         }
       },
       "script": [
@@ -118,10 +100,7 @@
     {
       "id": "arena-of-glory-taps-for-red",
       "title": "Arena of Glory: red mana with a Mountain",
-      "clauses": [
-        1,
-        2
-      ],
+      "clauses": [1, 2],
       "instructions": [
         "Play Arena of Glory with a tapped Mountain on the battlefield, then cast Scenario Bolt, targeting P2."
       ],
@@ -134,10 +113,7 @@
               "tapped": true
             }
           ],
-          "hand": [
-            "Arena of Glory",
-            "Scenario Bolt"
-          ]
+          "hand": ["Arena of Glory", "Scenario Bolt"]
         }
       },
       "script": [
@@ -148,9 +124,7 @@
         {
           "player": "P1",
           "choose": "/^Cast Scenario Bolt/",
-          "targets": [
-            "P2"
-          ]
+          "targets": ["P2"]
         }
       ],
       "expect": [

@@ -102,7 +102,6 @@ const step = (player: string) => (choose: string, targets?: string[]) => ({
   ...(targets === undefined ? {} : { targets }),
 });
 const p1 = step('P1');
-const p2 = step('P2');
 const n = (name: string, count: number): string[] => Array<string>(count).fill(name);
 const zone = (name: string, rule: { has?: string[]; lacks?: string[] }, player = 'P1') => ({
   zone: { player, zone: name, ...rule },
@@ -132,9 +131,6 @@ const reads = (oracleText: string, typeLine: string, subtypes: string[] = []): b
 
 const stats = (name: string, power: number, toughness: number, player = 'P1') => ({
   stats: { card: name, power, toughness, player },
-});
-const counters = (name: string, counter: string, equals: number) => ({
-  counters: { card: name, counter, equals },
 });
 const tapped = (name: string, equals: boolean, player = 'P1') => ({
   tapped: { card: name, equals, player },

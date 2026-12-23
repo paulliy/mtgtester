@@ -13,27 +13,15 @@
     {
       "id": "overlord-of-the-mistmoors-impending",
       "title": "Overlord of the Mistmoors: cast for its impending cost",
-      "clauses": [
-        1,
-        2
-      ],
+      "clauses": [1, 2],
       "instructions": [
         "Cast Overlord of the Mistmoors for its impending cost, then cast Scenario Sweep."
       ],
       "expectedOutcome": "The two Insects die. The Overlord isn't a creature, so it stays with four time counters.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Plains",
-            "Plains",
-            "Plains",
-            "Plains",
-            "Plains"
-          ],
-          "hand": [
-            "Overlord of the Mistmoors",
-            "Scenario Sweep"
-          ]
+          "battlefield": ["Plains", "Plains", "Plains", "Plains", "Plains"],
+          "hand": ["Overlord of the Mistmoors", "Scenario Sweep"]
         }
       },
       "script": [
@@ -58,12 +46,8 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Overlord of the Mistmoors"
-            ],
-            "lacks": [
-              "Insect"
-            ]
+            "has": ["Overlord of the Mistmoors"],
+            "lacks": ["Insect"]
           }
         }
       ]
@@ -71,25 +55,15 @@
     {
       "id": "overlord-of-the-mistmoors-counts-down",
       "title": "Overlord of the Mistmoors: your end step",
-      "clauses": [
-        1,
-        2
-      ],
+      "clauses": [1, 2],
       "instructions": [
         "Cast Overlord of the Mistmoors for its impending cost, then go to your end step."
       ],
       "expectedOutcome": "It has three time counters, and P1 has two Insects.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Plains",
-            "Plains",
-            "Plains",
-            "Plains"
-          ],
-          "hand": [
-            "Overlord of the Mistmoors"
-          ]
+          "battlefield": ["Plains", "Plains", "Plains", "Plains"],
+          "hand": ["Overlord of the Mistmoors"]
         }
       },
       "script": [
@@ -115,10 +89,7 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Insect",
-              "Insect"
-            ]
+            "has": ["Insect", "Insect"]
           }
         }
       ]
@@ -126,28 +97,13 @@
     {
       "id": "overlord-of-the-mistmoors-full-price",
       "title": "Overlord of the Mistmoors: its mana cost",
-      "clauses": [
-        1,
-        2
-      ],
-      "instructions": [
-        "Cast Overlord of the Mistmoors for {5}{W}{W}."
-      ],
+      "clauses": [1, 2],
+      "instructions": ["Cast Overlord of the Mistmoors for {5}{W}{W}."],
       "expectedOutcome": "It is a 6/6 creature with no time counters, and P1 has two Insects.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Plains",
-            "Plains",
-            "Plains",
-            "Plains",
-            "Plains",
-            "Plains",
-            "Plains"
-          ],
-          "hand": [
-            "Overlord of the Mistmoors"
-          ]
+          "battlefield": ["Plains", "Plains", "Plains", "Plains", "Plains", "Plains", "Plains"],
+          "hand": ["Overlord of the Mistmoors"]
         }
       },
       "script": [
@@ -175,10 +131,7 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Insect",
-              "Insect"
-            ]
+            "has": ["Insect", "Insect"]
           }
         }
       ]

@@ -23,28 +23,14 @@
     {
       "id": "reckoner-bankbuster-draws",
       "title": "Reckoner Bankbuster: the first counter",
-      "clauses": [
-        1,
-        2
-      ],
-      "instructions": [
-        "Cast Reckoner Bankbuster, then activate it."
-      ],
+      "clauses": [1, 2],
+      "instructions": ["Cast Reckoner Bankbuster, then activate it."],
       "expectedOutcome": "P1 draws Island. Two charge counters are left, so there is no Pilot.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Mountain",
-            "Mountain",
-            "Mountain",
-            "Mountain"
-          ],
-          "hand": [
-            "Reckoner Bankbuster"
-          ],
-          "libraryTop": [
-            "Island"
-          ]
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain"],
+          "hand": ["Reckoner Bankbuster"],
+          "libraryTop": ["Island"]
         }
       },
       "script": [
@@ -69,19 +55,14 @@
           "zone": {
             "player": "P1",
             "zone": "hand",
-            "has": [
-              "Island"
-            ]
+            "has": ["Island"]
           }
         },
         {
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "lacks": [
-              "Pilot",
-              "Treasure"
-            ]
+            "lacks": ["Pilot", "Treasure"]
           }
         }
       ]
@@ -89,9 +70,7 @@
     {
       "id": "reckoner-bankbuster-last-counter",
       "title": "Reckoner Bankbuster: the last counter makes a Pilot",
-      "clauses": [
-        2
-      ],
+      "clauses": [2],
       "instructions": [
         "Activate Reckoner Bankbuster with one charge counter left, then crew Scenario Skiff (crew 3) with the 1/1 Pilot alone and attack P2."
       ],
@@ -109,9 +88,7 @@
             "Mountain",
             "Scenario Skiff"
           ],
-          "libraryTop": [
-            "Island"
-          ]
+          "libraryTop": ["Island"]
         }
       },
       "script": [
@@ -126,9 +103,7 @@
         {
           "player": "P1",
           "choose": "Declare attackers",
-          "targets": [
-            "P2"
-          ]
+          "targets": ["P2"]
         }
       ],
       "continue": {
@@ -140,10 +115,7 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Treasure",
-              "Pilot"
-            ]
+            "has": ["Treasure", "Pilot"]
           }
         },
         {
@@ -163,9 +135,7 @@
           "zone": {
             "player": "P1",
             "zone": "hand",
-            "has": [
-              "Island"
-            ]
+            "has": ["Island"]
           }
         }
       ]
@@ -173,19 +143,12 @@
     {
       "id": "reckoner-bankbuster-crewed",
       "title": "Reckoner Bankbuster: crew 3",
-      "clauses": [
-        3
-      ],
-      "instructions": [
-        "Crew Reckoner Bankbuster with Scenario Ogre and attack P2."
-      ],
+      "clauses": [3],
+      "instructions": ["Crew Reckoner Bankbuster with Scenario Ogre and attack P2."],
       "expectedOutcome": "P2 has 36 life.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Reckoner Bankbuster",
-            "Scenario Ogre"
-          ]
+          "battlefield": ["Reckoner Bankbuster", "Scenario Ogre"]
         }
       },
       "script": [
@@ -196,9 +159,7 @@
         {
           "player": "P1",
           "choose": "Declare attackers",
-          "targets": [
-            "P2"
-          ]
+          "targets": ["P2"]
         }
       ],
       "continue": {
