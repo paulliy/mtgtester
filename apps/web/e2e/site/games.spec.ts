@@ -44,6 +44,8 @@ test('a watch game plays to the end in the browser and rewinds', async ({ page }
   const info = page.getByRole('complementary', { name: 'Game info' });
   await expect(info).toBeInViewport({ ratio: 1 });
   expect((await info.boundingBox())!.width).toBeGreaterThan(340);
+  // The log opens at the present, not at the first line of the game.
+  await expect(info.locator('.line').last()).toBeInViewport();
   await page.getByRole('button', { name: 'Close game info' }).click();
   await page.setViewportSize(desktop);
 
