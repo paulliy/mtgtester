@@ -365,6 +365,8 @@ export interface EnginePermanent extends PermanentState, EngineObject, CastRecor
   dealtDamageTurn?: number;
   /** True once a deathtouch source has damaged this creature this turn (CR 704.5h). */
   damagedByDeathtouch: boolean;
+  /** The objects that dealt this permanent damage this turn ("dealt damage by this creature this turn"). */
+  damagedByThisTurn?: ObjectId[];
   /** One-shot "next time this would be destroyed this turn" regeneration shields (CR 701.19a). */
   regenerationShields: number;
   /**
@@ -1113,6 +1115,10 @@ export interface EngineState extends GameState {
    * (CR 120.3). A player with no entry lost none. Reset at the untap step.
    */
   lifeLostThisTurn: Record<PlayerId, number>;
+  /** What `lifeLostThisTurn` held as the previous turn ended ("lost life last turn"). */
+  lifeLostLastTurn?: Record<PlayerId, number>;
+  /** How many combat phases have begun this turn. */
+  combatPhasesThisTurn?: number;
   /** Life each player gained this turn, summed over every gain event (CR 119.10). */
   lifeGainedThisTurn: Record<PlayerId, number>;
   /** Whether each player has created a token THIS TURN (Idol of Oblivion). Reset at untap step. */
@@ -1456,4 +1462,8 @@ export interface TurnHistory {
   cardLeftGraveyard?: Record<PlayerId, true>;
   /** Players an enchantment was put into the graveyard of from the battlefield (by owner). */
   enchantmentToGraveyard?: Record<PlayerId, true>;
+  /** Players a permanent was put into the hand of from the battlefield (by owner). */
+  permanentToHand?: Record<PlayerId, true>;
+  /** Players who committed a crime (CR 700.13). */
+  committedCrime?: Record<PlayerId, true>;
 }

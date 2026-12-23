@@ -1204,6 +1204,7 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
     [
       'countPermanentsControlledByTarget',
       'cardsInTargetHand',
+      'cardsDrawnThisTurnByTarget',
       'tappedCreaturesControlledByTarget',
     ].includes(String(valueKind))
   )

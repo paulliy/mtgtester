@@ -247,6 +247,13 @@
       "reason": "The interpreter now reads +X/+X and -X/-X target pumps (batch 34)."
     },
     {
+      "name": "Assemble the Legion",
+      "oracleId": "6f81bef3-6ca0-4cf4-aa99-7b2813eeef04",
+      "patchSha256": "bad899eccc0ed6b9b757fd69cb2cfed7655798649d508bbe399d770dd8496160",
+      "batch": "chunk-002",
+      "reason": "The grammar reads the whole card since batch 60."
+    },
+    {
       "name": "Assert Authority",
       "oracleId": "085bc7be-bd44-40af-8e8f-a1a8006fe22c",
       "patchSha256": "86a17510e6f8c6f9d240c3a4bc0107539e935cbfab7b8de9e46a4489f340fcaa",
@@ -595,6 +602,13 @@
       "patchSha256": "5607d8e0949d908f144cb6060a15faa4d38f147f92f1d99f3113ad143c99a454",
       "batch": "chunk-012",
       "reason": "The interpreter now parses this damage-doubling line (casting-statics PR #93, damageReplacement); the compiled patch double-claims it."
+    },
+    {
+      "name": "Caldera Pyremaw",
+      "oracleId": "3eb5ae68-7f76-4874-80a4-80058b10fc7a",
+      "patchSha256": "9cc6603c6ca4b7a240619544a0085c17f807ae2721727d6958aa33eb1bd4dda2",
+      "batch": "chunk-005",
+      "reason": "The grammar reads the whole card since batch 60."
     },
     {
       "name": "Campaign of Vengeance",
@@ -959,6 +973,13 @@
       "patchSha256": "3f4b54514a86a8f2e9d01ea9087b8ce34c59a92e9d8ca7b7f6a154f9d6148cf1",
       "batch": "chunk-007",
       "reason": "The shared grammar reads this line now."
+    },
+    {
+      "name": "Descent into Avernus",
+      "oracleId": "1313da2f-92bb-4862-9153-373972cc1520",
+      "patchSha256": "8f7a3624937b4874e24cc4cf30cd05af0999252dd362d671cae148c2d720cc26",
+      "batch": "chunk-001",
+      "reason": "The grammar reads the whole card since batch 60."
     },
     {
       "name": "Destructive Revelry",
@@ -1458,6 +1479,13 @@
       "reason": "Sweep 2026-11-19 (#95): created attacking tokens share one defender choice, limited to players already attacked (same as Leonin Warleader)."
     },
     {
+      "name": "General Leo Cristophe",
+      "oracleId": "088166b8-5b0b-4ba9-9b0d-358ae523f336",
+      "patchSha256": "c762e02aa591b767f6c165e02b4a0eac7df02e607a98ae8370c7eca84731c80e",
+      "batch": "chunk-010",
+      "reason": "The grammar reads the whole card since batch 60."
+    },
+    {
       "name": "Generator Servant",
       "oracleId": "68ac061a-e4a3-46df-9169-62f6a8481584",
       "patchSha256": "483fd8da44bc9dd7d8c5010242893a793334c8ee9a36fa21cdca5460621e294b",
@@ -1722,6 +1750,13 @@
       "patchSha256": "97a5b2a79c3466bc94273467ee573470a04d6a4af1fef018dbf2a04a9e429335",
       "batch": "chunk-005",
       "reason": "Sweep 2026-11-19 (#95): a land's tapped-for-mana rider also augments its non-tap mana abilities (same as Mana Flare)."
+    },
+    {
+      "name": "Hearthborn Battler",
+      "oracleId": "beb02f49-95a6-49bf-b176-4e4b2ab5b651",
+      "patchSha256": "9d10b7b5f58634cf6044bc27aa683019542ac8b23ad47629f88cadcda222f2e4",
+      "batch": "chunk-009",
+      "reason": "The grammar reads the whole card since batch 60."
     },
     {
       "name": "Heliod's Pilgrim",
@@ -2200,6 +2235,13 @@
       "reason": "The interpreter now parses amass sentences (CR 701.47a); the shared op replaces the compiled patch."
     },
     {
+      "name": "Ledger Shredder",
+      "oracleId": "e9117015-1050-44dd-a46b-e7ffe2085fae",
+      "patchSha256": "534fb8e5952ca4a75f1335ec047d7db04786898c1e2e8a1f240b9fb7ea387f6e",
+      "batch": "chunk-001",
+      "reason": "The grammar reads the whole card since batch 60."
+    },
+    {
       "name": "Leeching Sliver",
       "oracleId": "f104b361-8000-4eda-b530-1502528e09f9",
       "patchSha256": "f16a660001d42224a5ea552f92fff0af384cf388c0d8f73231e0fcde03d9bc27",
@@ -2275,6 +2317,13 @@
       "patchSha256": "4a72941413e8a4eca37cccdc36a8a03e03c769b03ce3d2eaf9ed3530b27c297c",
       "batch": "chunk-013",
       "reason": "PR #89's grammar now parses the claimed line; the interpreter's reading was checked equivalent to the patch (filter factoring and redundant scope only)"
+    },
+    {
+      "name": "Lotho, Corrupt Shirriff",
+      "oracleId": "135cc078-1c45-465e-b0b9-7168c89f56f4",
+      "patchSha256": "199a7b2910e140b67b849558adb7e514b352e1e7fb0a8f4ea5988735345ae701",
+      "batch": "chunk-001",
+      "reason": "The grammar reads the whole card since batch 60."
     },
     {
       "name": "Lotus Field",
@@ -3180,6 +3229,13 @@
       "reason": "the grammar now reads variable-count target slots on spells and triggers (\"up to N target …\")"
     },
     {
+      "name": "Scrounge for Eternity",
+      "oracleId": "71982b17-1d9a-4f98-b8b5-d232e3a8cf1d",
+      "patchSha256": "937267cc4add9abe6d2d48b5573f542d94d82b926b246cbe21d5982f17fef2c5",
+      "batch": "chunk-015",
+      "reason": "The grammar reads the whole card since batch 60."
+    },
+    {
       "name": "Scuttletide",
       "oracleId": "2be9c1e6-0226-497a-b548-21bf1cfbc286",
       "patchSha256": "8591891482aca4873529533bec51420d1a99d2e55529c003baab3437b6c7da63",
@@ -3278,6 +3334,13 @@
       "reason": "The grammar reads this line now (batch 54)."
     },
     {
+      "name": "Shrieking Affliction",
+      "oracleId": "9e3f5d0b-103f-40e2-beb5-26b1fcb136f3",
+      "patchSha256": "10ceee0f13407a34e106c65f05dd1bc62538e7ab986faca57d6fe20625076a2a",
+      "batch": "chunk-014",
+      "reason": "The grammar reads the whole card since batch 60."
+    },
+    {
       "name": "Shrine Steward",
       "oracleId": "993a91fa-84ed-4688-9884-e03cbad6c791",
       "patchSha256": "06784e8745b206c704e60a25acdf8f9e3b229ab1827f43ddced8f8df1a6fd77c",
@@ -3369,6 +3432,13 @@
       "reason": "The grammar reads this line (coverage batch 53)."
     },
     {
+      "name": "Smellerbee, Rebel Fighter",
+      "oracleId": "127bc05b-2945-434c-bc6a-283a267cc72a",
+      "patchSha256": "296f83337b09108d0766fd1b1df01fc54898bf261ff27e6abb66352706d8f54c",
+      "batch": "chunk-009",
+      "reason": "The grammar reads the whole card since batch 60."
+    },
+    {
       "name": "Smoke Shroud",
       "oracleId": "a621c5f6-c1c6-4bc9-88b1-f459efa07a39",
       "patchSha256": "006b2757e467adb92f6a1cdd1708b53a03374df07b546b200666282708aef6f6",
@@ -3381,6 +3451,13 @@
       "patchSha256": "20fd3a48c1f714ded661621e402d82e4203dffbc9caf0ccc6f5828d2ccdd6e44",
       "batch": "chunk-006",
       "reason": "interpreter now reads 'with power N or less' trigger subjects"
+    },
+    {
+      "name": "Song of Creation",
+      "oracleId": "75b73eb2-dafd-43db-9e96-7e1995d9849f",
+      "patchSha256": "8710a33f88a9a6394c6372cca575e4dc1c087493567559aa58602e00f70c4fcc",
+      "batch": "chunk-006",
+      "reason": "The grammar reads the whole card since batch 60."
     },
     {
       "name": "Song of the Worldsoul",
@@ -3738,6 +3815,20 @@
       "patchSha256": "3496fb51f3f66b74bb8e9be19472dea6f752920a36b4993a2b92c2993a032bb2",
       "batch": "chunk-002",
       "reason": "PR #89's grammar now parses the claimed line; the interpreter's reading was checked equivalent to the patch (filter factoring and redundant scope only)"
+    },
+    {
+      "name": "The Battle of Bywater",
+      "oracleId": "a94c191d-a938-458e-bc1b-2f44fd8873a3",
+      "patchSha256": "0fa2961a28a1b0a6aefa91c386956d5191c371976be47ffcdc2d9b6d4e43ad11",
+      "batch": "chunk-002",
+      "reason": "The grammar reads the whole card since batch 60."
+    },
+    {
+      "name": "The Crystal's Chosen",
+      "oracleId": "df4ef2f8-2591-4be3-b905-4f9ff9c538ea",
+      "patchSha256": "27941c4fe0d95a1d3815f2627e8c07b7bb0e2456cb68a9a23937d9c6046e068d",
+      "batch": "chunk-014",
+      "reason": "The grammar reads the whole card since batch 60."
     },
     {
       "name": "The Fire Crystal",

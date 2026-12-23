@@ -185,6 +185,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'aerial-surveyor.json',
+    file: scenarioFile(
+      'aerial-surveyor.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/aerial-surveyor.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'aetherflux-reservoir.json',
     file: scenarioFile(
       'aetherflux-reservoir.json',
@@ -1317,6 +1330,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'cerebral-vortex.json',
+    file: scenarioFile(
+      'cerebral-vortex.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/cerebral-vortex.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'ceremonial-knife.json',
     file: scenarioFile(
       'ceremonial-knife.json',
@@ -1325,6 +1351,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/ceremonial-knife.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'cerulean-wisps.json',
+    file: scenarioFile(
+      'cerulean-wisps.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/cerulean-wisps.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -1617,6 +1653,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/commissar-severina-raine.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'compost.json',
+    file: scenarioFile(
+      'compost.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/compost.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -2934,6 +2980,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'feast-on-the-fallen.json',
+    file: scenarioFile(
+      'feast-on-the-fallen.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/feast-on-the-fallen.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'fecundity.json',
     file: scenarioFile(
       'fecundity.json',
@@ -3021,6 +3080,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'fight-on.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/fight-on.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'fight-to-the-death.json',
+    file: scenarioFile(
+      'fight-to-the-death.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/fight-to-the-death.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),
@@ -3312,6 +3384,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'genji-glove.json',
+    file: scenarioFile(
+      'genji-glove.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/genji-glove.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'geyser-drake.json',
     file: scenarioFile(
       'geyser-drake.json',
@@ -3527,6 +3609,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'gran-gran.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/gran-gran.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'grapple-with-the-past.json',
+    file: scenarioFile(
+      'grapple-with-the-past.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/grapple-with-the-past.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),
@@ -4011,6 +4106,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/increasing-savagery.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'infiltration-lens.json',
+    file: scenarioFile(
+      'infiltration-lens.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/infiltration-lens.json',
           import.meta.url,
         ),
         'utf8',
@@ -4976,6 +5084,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'mirri-the-cursed.json',
+    file: scenarioFile(
+      'mirri-the-cursed.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/mirri-the-cursed.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'mirror-entity.json',
     file: scenarioFile(
       'mirror-entity.json',
@@ -5061,6 +5182,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/monastery-swiftspear.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'moonstone-harbinger.json',
+    file: scenarioFile(
+      'moonstone-harbinger.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/moonstone-harbinger.json',
           import.meta.url,
         ),
         'utf8',
@@ -5931,6 +6065,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'predator-ooze.json',
+    file: scenarioFile(
+      'predator-ooze.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/predator-ooze.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'preston-the-vanisher.json',
     file: scenarioFile(
       'preston-the-vanisher.json',
@@ -6239,6 +6383,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'release-to-memory.json',
+    file: scenarioFile(
+      'release-to-memory.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/release-to-memory.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'relentless-assault.json',
     file: scenarioFile(
       'relentless-assault.json',
@@ -6502,6 +6659,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'samut-vizier-of-naktamun.json',
+    file: scenarioFile(
+      'samut-vizier-of-naktamun.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/samut-vizier-of-naktamun.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'samwise-gamgee.json',
     file: scenarioFile(
       'samwise-gamgee.json',
@@ -6731,6 +6901,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/serpent-of-yawning-depths.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'servant-of-the-stinger.json',
+    file: scenarioFile(
+      'servant-of-the-stinger.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/servant-of-the-stinger.json',
           import.meta.url,
         ),
         'utf8',
@@ -7051,6 +7234,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'smallpox.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/smallpox.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'smaug-the-impenetrable.json',
+    file: scenarioFile(
+      'smaug-the-impenetrable.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/smaug-the-impenetrable.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),
@@ -8358,6 +8554,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'valakut-the-molten-pinnacle.json',
+    file: scenarioFile(
+      'valakut-the-molten-pinnacle.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/valakut-the-molten-pinnacle.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'vampire-cutthroat.json',
     file: scenarioFile(
       'vampire-cutthroat.json',
@@ -8826,6 +9035,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/wound-reflection.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'wrap-in-vigor.json',
+    file: scenarioFile(
+      'wrap-in-vigor.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/wrap-in-vigor.json', import.meta.url),
         'utf8',
       ),
     ),

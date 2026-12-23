@@ -395,7 +395,7 @@ describe('self cost reductions', () => {
     expect(
       interpretCard(
         lineCard(
-          "This spell costs {1} less to cast if you've committed a crime this turn.\nDraw a card.",
+          'This spell costs {1} less to cast if a creature is attacking you.\nDraw a card.',
           'Instant',
         ),
       ).modeled,

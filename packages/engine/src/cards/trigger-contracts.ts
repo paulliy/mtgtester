@@ -35,6 +35,9 @@ export function triggerEventFamily(
     case 'attacks':
     case 'blocks':
     case 'becomesBlocked':
+    case 'blockedByCreature':
+    case 'connives':
+    case 'dealsCombatDamageToCreature':
     case 'dealsCombatDamageToPlayer':
     case 'dealsCombatDamageToPlayerOrPlaneswalker':
     case 'dealsDamageToOpponent':
@@ -157,6 +160,9 @@ export function triggerProvidesEventPlayer(when: TriggerHead['when']): boolean {
     case 'dies':
     case 'blocks':
     case 'becomesBlocked':
+    case 'blockedByCreature':
+    case 'connives':
+    case 'dealsCombatDamageToCreature':
     case 'becomesTapped':
     case 'becomesUntapped':
     case 'becomesCrewed':
@@ -198,6 +204,8 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
     // "During your turn" (Kishla Skimmer) is part of a graveyard event, as an attack's are.
     ...(head['when'] === 'attacks' ||
     head['when'] === 'leavesGraveyard' ||
+    head['when'] === 'gainsLife' ||
+    head['when'] === 'losesLife' ||
     head['when'] === 'putIntoGraveyardFromAnywhere'
       ? ['eventCondition']
       : []),
@@ -225,6 +233,9 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
           'chapter',
           'byYou',
           'forMana',
+          'noncombat',
+          'damagedBySourceThisTurn',
+          'cardFrom',
           'oncePerTurn',
         ]
       : family === 'cast'
@@ -460,6 +471,16 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
         path: `${path}.forMana`,
         message: 'tapped for mana requires a becomesTapped event',
       });
+    for (const [field, expected, event] of [
+      ['noncombat', true, 'dealtDamage'],
+      ['damagedBySourceThisTurn', true, 'dies'],
+      ['cardFrom', 'library', 'putIntoGraveyardFromAnywhere'],
+    ] as const)
+      if (head[field] !== undefined && (head[field] !== expected || head['when'] !== event))
+        issues.push({
+          path: `${path}.${field}`,
+          message: `${field} requires a ${event} event`,
+        });
     if (head['oncePerTurn'] !== undefined && head['oncePerTurn'] !== true)
       issues.push({ path: `${path}.oncePerTurn`, message: 'once each turn is a flag' });
   } else if (family === 'cast') {

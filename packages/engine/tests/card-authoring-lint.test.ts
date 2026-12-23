@@ -64,7 +64,7 @@ describe('exact legacy authoring exemptions', () => {
     const { readFileSync } = await import('node:fs');
     const filePath = 'packages/engine/src/cards/overrides/draconic-destruction.ts';
     const source = readFileSync(filePath, 'utf8').replace(
-      "'Primal Might'",
+      "'Provoke the Trolls'",
       "'Changed legacy card'",
     );
     const results = await eslint.lintText(source, { filePath });

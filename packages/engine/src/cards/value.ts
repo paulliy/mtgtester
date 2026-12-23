@@ -413,6 +413,8 @@ export type Value =
   /** "that creature's toughness" in a trigger watching another object, as it last existed. */
   | { kind: 'toughnessOfTriggerObject' }
   | { kind: 'cardsInTargetHand'; target: EffectRef }
+  /** "The number of cards they've drawn this turn" of a targeted player (Cerebral Vortex). */
+  | { kind: 'cardsDrawnThisTurnByTarget'; target: EffectRef }
   | { kind: 'tappedCreaturesControlledByTarget'; target: EffectRef }
   | { kind: 'attackingCreatures' }
   /**
@@ -529,6 +531,7 @@ export function isDynamicValue(value: Value): boolean {
     case 'powerOfTriggerObject':
     case 'toughnessOfTriggerObject':
     case 'cardsInTargetHand':
+    case 'cardsDrawnThisTurnByTarget':
     case 'tappedCreaturesControlledByTarget':
     case 'attackingCreatures':
     case 'spellsCastThisTurn':
@@ -707,6 +710,7 @@ export function needsScope(value: Value): boolean {
     case 'powerOfTriggerObject':
     case 'toughnessOfTriggerObject':
     case 'cardsInTargetHand':
+    case 'cardsDrawnThisTurnByTarget':
     case 'tappedCreaturesControlledByTarget':
     case 'attackingCreatures':
     case 'spellsCastThisTurn':
@@ -979,6 +983,7 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
     case 'powerOfTriggerObject':
     case 'toughnessOfTriggerObject':
     case 'cardsInTargetHand':
+    case 'cardsDrawnThisTurnByTarget':
     case 'tappedCreaturesControlledByTarget':
     case 'attackingCreatures':
     case 'spellsCastThisTurn':

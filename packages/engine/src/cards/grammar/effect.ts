@@ -63,6 +63,7 @@ import {
 import type { CountSlotAllocator, SlotAllocator } from './subject';
 import { parseCountPhrase, parseDamageAmount, parseDynamicCountValue } from './amount';
 import { INTERVENING_IF_RE, parseConditionClause } from './condition';
+import { parseEventCondition } from './event-conditions';
 import { parseTriggerHead } from './trigger-event';
 import type { Condition } from '../condition';
 import type { ProtectedCardType, ProtectionQuality, StaticEffect } from '../continuous-types';
@@ -158,6 +159,7 @@ const TARGET_STAYS_OPS: ReadonlySet<string> = new Set([
   'grantProtectionUntilEot',
   'grantChosenColorProtectionUntilEot',
   'changeCharacteristics',
+  'rewriteUntilEot',
 ]);
 
 /** Whether every effect so far that names `target` left that permanent on the battlefield. */
@@ -212,7 +214,7 @@ const STEALABLE_TARGET_KINDS: ReadonlySet<TargetKind> = new Set<TargetKind>([
  * "trample and haste", "flying, vigilance, and lifelink": plain implemented keywords only. A
  * quoted ability, protection or ward in the list is refused rather than dropped.
  */
-function parseGrantedKeywordList(text: string): KeywordAbility[] | null {
+export function parseGrantedKeywordList(text: string): KeywordAbility[] | null {
   if (/["{]|protection|ward/.test(text)) return null;
   const words = text
     .split(/,\s*(?:and\s+)?|\s+and\s+/)
@@ -2408,7 +2410,7 @@ function parseEffectSentenceUntraced(
     /** The previous sentence's counter group (`lastMassCounterSelector`). */
     lastMassSelector?: Selector;
     /** What the previous sentence destroyed, exiled or moved (`earlierEffects`). */
-    lastRemoval?: { how: 'destroyed' | 'exiled'; chosen: boolean };
+    lastRemoval?: { how: 'destroyed' | 'exiled'; chosen: boolean; cards?: true };
     lastCardTarget?: number;
     triggerObject?: boolean;
     /** Every head's subject is the source itself ("Whenever ~ attacks"): a bare "it" is the source. */
@@ -3016,6 +3018,8 @@ function parseEffectSentenceUntraced(
     const target = opts.lastTarget;
     if (/^untap (?:that creature|that permanent|it)$/.test(s))
       return [{ op: 'untapTarget', target }];
+    // "Target creature becomes white until end of turn. Tap that creature." (Niveous Wisps)
+    if (/^tap (?:that creature|that permanent|it)$/.test(s)) return [{ op: 'tapTarget', target }];
     // "Tap target creature an opponent controls. That creature doesn't untap during its
     // controller's next untap step." (Abominable Treefolk). In a trigger, "that creature" could
     // name the trigger's own object, so only "it" is read there.
@@ -3758,6 +3762,8 @@ function parseEffectSentenceUntraced(
   if (s === "exile target player's graveyard") {
     return [{ op: 'exileTargetPlayerGraveyard', target: alloc('player') }];
   }
+  if (s === "exile target opponent's graveyard")
+    return [{ op: 'exileTargetPlayerGraveyard', target: alloc('player', undefined, 'opponent') }];
   if (s === 'exile target attacking or blocking creature') {
     return [{ op: 'exile', target: alloc('creature', { kind: 'inCombat' }) }];
   }
@@ -6167,7 +6173,7 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
   let triggersOncePerTurn = false;
   let doOnceEachTurn = false;
   const implicitCondition = head.implicitCondition;
-  const eventCondition = head.eventCondition;
+  let eventCondition = head.eventCondition;
 
   if (continuation.length > 0) body += '\n' + continuation;
 
@@ -6296,9 +6302,25 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
       return null;
     condition = { kind: 'sourceMatches', selector: { kind: 'hasAnyCounter' } };
     body = iff[2] as string;
+  } else if (
+    iff !== null &&
+    heads.every((head) => head.when === 'attacks') &&
+    /^you attacked with creatures with total power \d+ or greater this combat$/.test(iff[1]!)
+  ) {
+    // Pack tactics (Battle Cry Goblin): fixed as attackers are declared, so it is part of the
+    // event and what the attackers' power is later doesn't matter (card ruling).
+    eventCondition = {
+      kind: 'compareValues',
+      left: { kind: 'totalPowerOfAttackers' },
+      cmp: '>=',
+      right: { kind: 'const', n: Number(/\d+/.exec(iff[1]!)![0]) },
+    };
+    body = iff[2] as string;
   } else if (iff !== null) {
-    const parsed = parseConditionClause(iff[1] as string, card);
+    const event = parseEventCondition(iff[1] as string, heads, card);
+    const parsed = event?.condition ?? parseConditionClause(iff[1] as string, card);
     if (parsed === null) return null;
+    if (event !== null) heads = event.heads;
     condition = parsed;
     body = iff[2] as string;
   }

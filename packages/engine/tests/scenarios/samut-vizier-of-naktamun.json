@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "card": "Samut, Vizier of Naktamun",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "samut-vizier-of-naktamun-new-attacker",
+      "title": "Samut, Vizier of Naktamun: a creature that entered this turn",
+      "clauses": [2],
+      "instructions": ["Cast Samut and attack P2 with it."],
+      "expectedOutcome": "Samut entered this turn, so its combat damage draws Island.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Samut, Vizier of Naktamun"],
+          "battlefield": ["Mountain", "Forest", "Forest"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Samut, Vizier of Naktamun/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        }
+      ]
+    }
+  ]
+}

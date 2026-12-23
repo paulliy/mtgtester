@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "card": "Mirri the Cursed",
+  "supportCards": [
+    {
+      "name": "Scenario Roc",
+      "typeLine": "Creature — Bird",
+      "manaCost": "{2}",
+      "power": "2",
+      "toughness": "5",
+      "oracleText": "Flying"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "mirri-the-cursed-grows-in-combat",
+      "title": "Mirri the Cursed: combat damage to a creature",
+      "clauses": [2],
+      "instructions": ["Attack P2 with Mirri the Cursed. P2 blocks with Scenario Roc."],
+      "expectedOutcome": "Mirri the Cursed gets a +1/+1 counter before Scenario Roc deals damage, so it survives as a 4/3.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Mirri the Cursed"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Roc"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P2",
+          "choose": "Declare blockers",
+          "targets": ["Mirri the Cursed"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Mirri the Cursed",
+            "power": 4,
+            "toughness": 3,
+            "player": "P1"
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}
