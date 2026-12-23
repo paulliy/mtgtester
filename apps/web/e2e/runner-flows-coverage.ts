@@ -6000,10 +6000,10 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await passStackUntil(page, permanent(page, 'P1', 'Winter Orb'));
     },
     'winter-orb-tapped-does-nothing': async (page) => {
-      await expect(tapBadge(page, 'P2', 'Island')).toHaveCount(1);
+      // Nobody has anything to decide, so the game can reach P2's turn before the page is read:
+      // the evidence is that both lands ended up untapped.
       await passUntil(page, gameOver(page));
-      await expect(tapBadge(page, 'P2', 'Island')).toHaveCount(0);
-      await expect(tapBadge(page, 'P2', 'Forest')).toHaveCount(0);
+      await expect(page.locator('.opponent[data-seat="P2"]')).toContainText(/Lands 2 · 2 open/i);
     },
     'adept-watershaper-tapped-creatures-survive': async (page) => {
       await castOnly(page, 'Adept Watershaper');
@@ -6107,6 +6107,22 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
     'goblin-burrows-pumps-a-goblin': async (page) => {
       await activateAtPermanent(page, 'Goblin Burrows', /gets/, ['P1', 'Scenario Goblin']);
       await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Goblin', '3/1'));
+    },
+    'ruins-of-oran-rief-no-legal-creature': async (page) => {
+      await castOnly(page, 'Scenario Bear');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Bear'));
+      await settled(page);
+      const ruins = permanent(page, 'P1', 'Ruins of Oran-Rief');
+      await expect(ruins).toHaveCount(1);
+      await expect(ruins.and(actionable(page))).toHaveCount(0);
+    },
+    'potioners-trove-creature-spell-is-not-enough': async (page) => {
+      await castOnly(page, 'Scenario Bear');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Bear'));
+      await settled(page);
+      const trove = permanent(page, 'P1', "Potioner's Trove");
+      await expect(trove).toHaveCount(1);
+      await expect(trove.and(actionable(page))).toHaveCount(0);
     },
     'potioners-trove-after-a-sorcery': async (page) => {
       await castOnly(page, "Potioner's Trove");

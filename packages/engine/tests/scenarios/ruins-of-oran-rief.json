@@ -8,6 +8,13 @@
       "manaCost": "{0}",
       "power": "2",
       "toughness": "2"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
     }
   ],
   "scenarios": [
@@ -66,6 +73,50 @@
           "tapped": {
             "card": "Ruins of Oran-Rief",
             "equals": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "ruins-of-oran-rief-no-legal-creature",
+      "title": "Ruins of Oran-Rief: not a colored creature, nor an older colorless one",
+      "clauses": [3],
+      "instructions": [
+        "With Scenario Golem on the battlefield since an earlier turn, cast Scenario Bear, a green creature.",
+        "Look for Ruins of Oran-Rief's counter ability."
+      ],
+      "expectedOutcome": "The ability has no legal target, so it isn't offered and both creatures stay 2/2.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Ruins of Oran-Rief", "Forest", "Scenario Golem"],
+          "hand": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Golem",
+            "power": 2,
+            "toughness": 2
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 2,
+            "toughness": 2
+          }
+        },
+        {
+          "tapped": {
+            "card": "Ruins of Oran-Rief",
+            "equals": false
           }
         }
       ]

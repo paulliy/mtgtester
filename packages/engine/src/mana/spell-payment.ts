@@ -12,7 +12,7 @@ import {
   convokeSourcesFor,
   manaSourcesFor,
   spellHasConvoke,
-  canBeSacrificed,
+  canBeSacrificedAsCost,
   lifeBudget,
   lossFactor,
 } from '../state/queries';
@@ -125,7 +125,7 @@ export function planSpellPayment(
           (permanent) =>
             permanent.controllerId === player.id &&
             (cost.kind !== 'tapOther' || !permanent.tapped) &&
-            (cost.kind !== 'sacrificeOther' || canBeSacrificed(ctx, permanent)) &&
+            (cost.kind !== 'sacrificeOther' || canBeSacrificedAsCost(ctx, permanent)) &&
             matchesSelector(ctx, permanent, cost.selector, source),
         );
         break;
