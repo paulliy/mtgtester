@@ -2027,57 +2027,6 @@ const BATCH_CHUNK_001: readonly CompiledCard[] = [
     behaviorSha256: '605f152a0f6e9c1378d702795a4640c3063693e0108ee6ea4cb5e6fe0dfad2e2',
     acceptedBy: 'main-thread',
   },
-  {
-    oracleId: 'fdba89eb-1cf5-46e6-9d09-1adb9bc40fcd',
-    name: 'Yahenni, Undying Partisan',
-    handledLines: ['Sacrifice another creature: ~ gains indestructible until end of turn.'],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'sacrificeOther',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'other',
-                  },
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                ],
-              },
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'grantKeywordUntilEot',
-                target: 'source',
-                keyword: 'indestructible',
-              },
-            ],
-            description:
-              'Sacrifice another creature: Yahenni gains indestructible until end of turn.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-001',
-    patchSha256: '09fe0e167e07ee6320f15e3e8c56abdcfe66a475b4987c3e3f2e9c7806980831',
-    behaviorSha256: 'b64ad431a3af7c655a9fc8435c3d923bb2edd56a1c4042ee55e4347540d442d1',
-    acceptedBy: 'main-thread',
-  },
 ];
 
 const BATCH_CHUNK_002: readonly CompiledCard[] = [
@@ -3318,51 +3267,6 @@ const BATCH_CHUNK_002: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-002',
     patchSha256: '7905802cecb4c8130d366c8e7703f75889dc6a1fe0670007dd3ccd2565f5cf80',
     behaviorSha256: 'd288b4b99f2eb6e9b33ea805d6f7cbe77bcbc994a8adeddc2b15a09d3edf5b20',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'e88a2b71-c90d-4e16-99a3-93d11fe7a968',
-    name: 'Poison Dart Frog',
-    handledLines: ['{2}: ~ gains deathtouch until end of turn.'],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 2,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 0,
-                  R: 0,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'grantKeywordUntilEot',
-                target: 'source',
-                keyword: 'deathtouch',
-              },
-            ],
-            description: '{2}: This creature gains deathtouch until end of turn.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-002',
-    patchSha256: '60ca5ae3e00286fd869944113e3e01ccab2ad44dc63f770683bb22205375929c',
-    behaviorSha256: 'd523e9020b70eaed3a8ccd1e4879e99c7d34000915577724fef3fb74eb7f6df9',
     acceptedBy: 'main-thread',
   },
   {
@@ -5890,51 +5794,6 @@ const BATCH_CHUNK_003: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-003',
     patchSha256: 'd3c3fdeac3c29ff7840e9508a4821a665a0bef131f1c10ef2ed2ae64b8d4bdf9',
     behaviorSha256: '8b427e5107f20e5c02b4d7ef622da789e72a6537e0869b317ee8be3ce87c53ee',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'eed5e0cc-8f88-4779-bf10-6a823c72df7f',
-    name: 'Spectacular Spider-Man',
-    handledLines: ['{1}: ~ gains flying until end of turn.'],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 1,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 0,
-                  R: 0,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'grantKeywordUntilEot',
-                target: 'source',
-                keyword: 'flying',
-              },
-            ],
-            description: '{1}: ~ gains flying until end of turn.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-003',
-    patchSha256: '00508acbdb4110ec9e697b50bd4be8ea580e5ccfad33b49bb977899756a0813d',
-    behaviorSha256: 'f16a6cc872a2957d8accdcfd879fa7096f90662f359996052de8c91ff1113758',
     acceptedBy: 'main-thread',
   },
   {
@@ -9381,55 +9240,6 @@ const BATCH_CHUNK_005: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-005',
     patchSha256: '4ccf28b03457d88bcebab5f89c8b38ceb65e421838ad1470944f645935f54aa6',
     behaviorSha256: '7baadc65048a768b555ee316770ad7cf499d9641d1864a37c6a64b12e6e2f012',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '52237e6b-19f6-405c-a668-545c4ccb1b6d',
-    name: 'Mothdust Changeling',
-    handledLines: ['Tap an untapped creature you control: ~ gains flying until end of turn.'],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'tapOther',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                ],
-              },
-              allowSelf: true,
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'grantKeywordUntilEot',
-                target: 'source',
-                keyword: 'flying',
-              },
-            ],
-            description:
-              'Tap an untapped creature you control: This creature gains flying until end of turn.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-005',
-    patchSha256: 'b08527005f1c1d34decd29ac8c2d459bf42f86cee66a0172c59b4dbf3454f350',
-    behaviorSha256: 'ff9a572d10c76cd8dfd86dd661949584e375506cc7e07610663f454462269096',
     acceptedBy: 'main-thread',
   },
   {
@@ -13620,51 +13430,6 @@ const BATCH_CHUNK_007: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '5b865275-4114-44d0-9832-ae5d3b4efba4',
-    name: 'Frog Butler',
-    handledLines: ['{2}: ~ gains reach until end of turn.'],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 2,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 0,
-                  R: 0,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'grantKeywordUntilEot',
-                target: 'source',
-                keyword: 'reach',
-              },
-            ],
-            description: '{2}: This creature gains reach until end of turn.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-007',
-    patchSha256: '1301910d4f1c78566e0e324767b931adfe2b907d07eacec3ed626b7e2a5857ca',
-    behaviorSha256: '966af7a691446bdd48a1d45764d933babfbb2926c88140b21880d43fac0303c3',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'b917f39a-3176-47ad-afda-08d09b873c02',
     name: 'Fungal Rebirth',
     handledLines: [
@@ -15674,35 +15439,6 @@ const BATCH_CHUNK_008: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '43a86d36-9653-4498-a533-8b30b919cdbf',
-    name: 'Gift of Paradise',
-    handledLines: ['Enchanted land has "{T}: Add two mana of any one color."'],
-    def: {
-      staticEffects: [
-        {
-          affects: {
-            kind: 'attachedToSource',
-          },
-          op: {
-            layer: 6,
-            addManaAbility: {
-              units: [
-                ['W', 'U', 'B', 'R', 'G'],
-                ['W', 'U', 'B', 'R', 'G'],
-              ],
-              linked: true,
-            },
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-008',
-    patchSha256: '6c78d7906a75fa7549db652f9c1d0652ace70b0b06ca91e639921c34396f7c6b',
-    behaviorSha256: '0a4638f1673073bbcbbeec89f1636fc840796209e90eb6992e32ded9d14f0cd0',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '20aecb7b-7e37-4efe-ac27-f9f9042203f4',
     name: 'Goblin Grenade',
     handledLines: ['As an additional cost to cast this spell, sacrifice a Goblin.'],
@@ -16176,35 +15912,6 @@ const BATCH_CHUNK_008: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-008',
     patchSha256: 'c28845423246637160ca5fbb3e95823d8ef3e39e0834dad306d36c41c13876b4',
     behaviorSha256: 'b3a47659a846ec991d02cb81f33ec28bfd58f72462766e44b4a4754156f9d8c8',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '8834d3c9-cdb5-423b-bc78-94a94add5e74',
-    name: 'New Horizons',
-    handledLines: ['Enchanted land has "{T}: Add two mana of any one color."'],
-    def: {
-      staticEffects: [
-        {
-          affects: {
-            kind: 'attachedToSource',
-          },
-          op: {
-            layer: 6,
-            addManaAbility: {
-              units: [
-                ['W', 'U', 'B', 'R', 'G'],
-                ['W', 'U', 'B', 'R', 'G'],
-              ],
-              linked: true,
-            },
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-008',
-    patchSha256: '03fafc97a253fc36d5585bc3e2854b23618ef730667e023017098899659a05d2',
-    behaviorSha256: '2d8cf46e0c7bcb95b677a8ffa32a446ed01aa397b142e5c0e454de73c4a482e4',
     acceptedBy: 'main-thread',
   },
   {
@@ -17328,51 +17035,6 @@ const BATCH_CHUNK_008: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-008',
     patchSha256: '08a05f9fd427213fe1f1551a8ae4f9ee4f5edfdc0dd1aac02b3fd90db8520035',
     behaviorSha256: '80fec1647905962b6a6bb03455257dc1d179e70cf2421cb5de3cfc588adbd027',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '423bebcc-8fa0-49c4-aa22-728bf51a535b',
-    name: 'Wall of Tanglecord',
-    handledLines: ['{G}: ~ gains reach until end of turn.'],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 0,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 0,
-                  R: 0,
-                  G: 1,
-                },
-                colorless: 0,
-              },
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'grantKeywordUntilEot',
-                target: 'source',
-                keyword: 'reach',
-              },
-            ],
-            description: '{G}: This creature gains reach until end of turn.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-008',
-    patchSha256: 'd86d9cfd5605696f1c4c3d99361982fc2574cd23b448b7f7583872244e208c6e',
-    behaviorSha256: '0602a9f73f9eb86a25e26e13b4f144e8ebe32169f44e8021415bd483e5ec0c88',
     acceptedBy: 'main-thread',
   },
   {
@@ -22597,51 +22259,6 @@ const BATCH_CHUNK_011: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '1396e7f1-ac91-4778-9f71-493c7a44bd51',
-    name: 'Battlefly Swarm',
-    handledLines: ['{B}: ~ gains deathtouch until end of turn.'],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 0,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 1,
-                  R: 0,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'grantKeywordUntilEot',
-                target: 'source',
-                keyword: 'deathtouch',
-              },
-            ],
-            description: '{B}: This creature gains deathtouch until end of turn.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-011',
-    patchSha256: 'eb00e8bcc81c6b6130b9e4afa44fffb3455df32d2175f4f9433c13fc8e8b6dd0',
-    behaviorSha256: 'eb1b033336c1728fe3b30bef5a8f963710981fcca4fc07bdc655fadc37017332',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '8652d88f-edca-4235-b942-6e7467608de8',
     name: 'Boon-Bringer Valkyrie',
     handledLines: ['Backup 1'],
@@ -27373,51 +26990,6 @@ const BATCH_CHUNK_013: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-013',
     patchSha256: '6ea258560ea6ad90534c8e0bc3e5e6ffa9e5b04f38b93cfc8f13f15b82c9db5e',
     behaviorSha256: 'c083696139e17fdde894c2ff6acb1cfb452cd344fdf31b256db5d9cbbc65d79f',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '3c9fcda6-3ebc-4f9d-9f73-2bb4252d9420',
-    name: 'Amaranthine Wall',
-    handledLines: ['{2}: ~ gains indestructible until end of turn.'],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 2,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 0,
-                  R: 0,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'grantKeywordUntilEot',
-                target: 'source',
-                keyword: 'indestructible',
-              },
-            ],
-            description: '{2}: This creature gains indestructible until end of turn.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-013',
-    patchSha256: 'aca19372c8557903a9419d2cc5ea17777741d7b41d559928129e421afe0439f9',
-    behaviorSha256: '682e4e27d03277ae4f5b7a97ab7860dcd7c47a2bdf8423c3d99447ad6c32904d',
     acceptedBy: 'main-thread',
   },
   {

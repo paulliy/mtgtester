@@ -42,7 +42,8 @@ export type RuleStatic =
    * "Creatures without flying can't attack" (Magus of the Moat), "Enchanted creature can't attack or
    * block" (Pacifism, with `cantBlockMatching`): a restriction on attacking anyone (CR 508.1c).
    */
-  | { kind: 'cantAttackMatching'; filter: Selector }
+  /** `powerAbove`: only creatures with power greater than it, read as attackers are declared. */
+  | { kind: 'cantAttackMatching'; filter: Selector; powerAbove?: Value }
   /**
    * "Nonbasic lands don't untap during their controllers' untap steps" (Back to Basics): matching
    * permanents stay tapped through their own controller's untap step (CR 502.3). An effect that

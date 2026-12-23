@@ -4161,49 +4161,6 @@
     }
   },
   {
-    "oracleId": "1396e7f1-ac91-4778-9f71-493c7a44bd51",
-    "name": "Battlefly Swarm",
-    "handledLines": [
-      "{B}: ~ gains deathtouch until end of turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{B}: This creature gains deathtouch until end of turn.",
-            "effects": [
-              {
-                "keyword": "deathtouch",
-                "op": "grantKeywordUntilEot",
-                "target": "source"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 1,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 0
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "139af10d-a3e5-4ade-b876-87324e6c8017",
     "name": "Twisted Abomination",
     "handledLines": [
@@ -13402,49 +13359,6 @@
     }
   },
   {
-    "oracleId": "3c9fcda6-3ebc-4f9d-9f73-2bb4252d9420",
-    "name": "Amaranthine Wall",
-    "handledLines": [
-      "{2}: ~ gains indestructible until end of turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{2}: This creature gains indestructible until end of turn.",
-            "effects": [
-              {
-                "keyword": "indestructible",
-                "op": "grantKeywordUntilEot",
-                "target": "source"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 2
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "3ceb23f5-abb1-4569-a1e4-1eed9a9babcf",
     "name": "Call the Spirit Dragons",
     "handledLines": [
@@ -13903,58 +13817,6 @@
             "addProtectionFromChosenColor": true,
             "layer": 6
           }
-        }
-      ]
-    }
-  },
-  {
-    "oracleId": "3e41648f-c5a9-4b26-b97e-8176fe5e9c85",
-    "name": "Brash Taunter",
-    "handledLines": [
-      "{2}{R}, {T}: ~ fights another target creature."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "This creature fights another target creature",
-            "effects": [
-              {
-                "first": "source",
-                "op": "fight",
-                "second": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "filter": {
-                  "kind": "other"
-                },
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 1,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 2
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            }
-          ],
-          "timing": "any"
         }
       ]
     }
@@ -14548,49 +14410,6 @@
     }
   },
   {
-    "oracleId": "423bebcc-8fa0-49c4-aa22-728bf51a535b",
-    "name": "Wall of Tanglecord",
-    "handledLines": [
-      "{G}: ~ gains reach until end of turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{G}: This creature gains reach until end of turn.",
-            "effects": [
-              {
-                "keyword": "reach",
-                "op": "grantKeywordUntilEot",
-                "target": "source"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 1,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 0
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "4262a726-d1da-4bdc-ab14-73212aa83f9c",
     "name": "Tune the Narrative",
     "handledLines": [
@@ -14825,45 +14644,6 @@
         "kind": "spell",
         "targets": []
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "43a86d36-9653-4498-a533-8b30b919cdbf",
-    "name": "Gift of Paradise",
-    "handledLines": [
-      "Enchanted land has \"{T}: Add two mana of any one color.\""
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "addManaAbility": {
-              "linked": true,
-              "units": [
-                [
-                  "W",
-                  "U",
-                  "B",
-                  "R",
-                  "G"
-                ],
-                [
-                  "W",
-                  "U",
-                  "B",
-                  "R",
-                  "G"
-                ]
-              ]
-            },
-            "layer": 6
-          }
-        }
-      ]
     },
     "compose": "append"
   },
@@ -18169,52 +17949,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "52237e6b-19f6-405c-a668-545c4ccb1b6d",
-    "name": "Mothdust Changeling",
-    "handledLines": [
-      "Tap an untapped creature you control: ~ gains flying until end of turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "Tap an untapped creature you control: This creature gains flying until end of turn.",
-            "effects": [
-              {
-                "keyword": "flying",
-                "op": "grantKeywordUntilEot",
-                "target": "source"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "allowSelf": true,
-              "kind": "tapOther",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  }
-                ]
-              }
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "52241b9c-7a69-4176-9234-8bdab09d8e64",
     "name": "Sai, Master Thopterist",
     "handledLines": [
@@ -19845,49 +19579,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "5b865275-4114-44d0-9832-ae5d3b4efba4",
-    "name": "Frog Butler",
-    "handledLines": [
-      "{2}: ~ gains reach until end of turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{2}: This creature gains reach until end of turn.",
-            "effects": [
-              {
-                "keyword": "reach",
-                "op": "grantKeywordUntilEot",
-                "target": "source"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 2
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "5bb32efd-9e58-4021-bbda-4ffccfa1d601",
@@ -28467,45 +28158,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "8834d3c9-cdb5-423b-bc78-94a94add5e74",
-    "name": "New Horizons",
-    "handledLines": [
-      "Enchanted land has \"{T}: Add two mana of any one color.\""
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "addManaAbility": {
-              "linked": true,
-              "units": [
-                [
-                  "W",
-                  "U",
-                  "B",
-                  "R",
-                  "G"
-                ],
-                [
-                  "W",
-                  "U",
-                  "B",
-                  "R",
-                  "G"
-                ]
-              ]
-            },
-            "layer": 6
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "88600bd4-4dcc-4788-bba4-78b6cf5ad8f8",
     "name": "Peema Trailblazer",
     "handledLines": [
@@ -29211,56 +28863,9 @@
     "name": "Kogla, the Titan Ape",
     "handledLines": [
       "When ~ enters, it fights up to one target creature you don't control.",
-      "Whenever ~ attacks, destroy target artifact or enchantment defending player controls.",
-      "{1}{G}: Return target Human you control to its owner's hand. ~ gains indestructible until end of turn."
+      "Whenever ~ attacks, destroy target artifact or enchantment defending player controls."
     ],
     "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "Return target Human you control to its owner's hand; Kogla gains indestructible until end of turn",
-            "effects": [
-              {
-                "op": "returnToHand",
-                "target": 0
-              },
-              {
-                "keyword": "indestructible",
-                "op": "grantKeywordUntilEot",
-                "target": "source"
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "controller": "you",
-                "filter": {
-                  "kind": "subtype",
-                  "value": "Human"
-                },
-                "kind": "permanent"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 1,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 1
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ],
       "triggers": [
         {
           "description": "It fights up to one target creature you don't control",
@@ -31985,63 +31590,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "986f510c-e2ec-423e-a443-51a169939558",
-    "name": "Tomb Fortress",
-    "handledLines": [
-      "{2}{B}{B}{B}, {T}, Exile this land: Mill four cards, then return a creature card from your graveyard to the battlefield. Activate only as a sorcery."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "Mill four cards, then return a creature card from your graveyard to the battlefield",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 4
-                },
-                "op": "mill"
-              },
-              {
-                "filter": {
-                  "kind": "type",
-                  "value": "Creature"
-                },
-                "op": "returnOneFromYourGraveyardToBattlefield"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 3,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 2
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            },
-            {
-              "kind": "exileSelf"
-            }
-          ],
-          "timing": "sorcery"
-        }
-      ]
-    }
-  },
-  {
     "oracleId": "99140891-face-4015-aacd-1309e87d8f9f",
     "name": "Display of Power",
     "handledLines": [
@@ -33817,69 +33365,6 @@
       ]
     },
     "compose": "append"
-  },
-  {
-    "oracleId": "a07483b4-c04f-42a4-b979-8b77c11fa8f5",
-    "name": "Slate of Ancestry",
-    "handledLines": [
-      "{4}, {T}, Discard your hand: Draw a card for each creature you control."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{4}, {T}, Discard your hand: Draw a card for each creature you control.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "countPermanents",
-                  "scope": "you",
-                  "selector": {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "type",
-                        "value": "Creature"
-                      },
-                      {
-                        "kind": "controller",
-                        "who": "you"
-                      }
-                    ]
-                  }
-                },
-                "op": "draw"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 4
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            },
-            {
-              "kind": "discardHand"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    }
   },
   {
     "oracleId": "a0eb1d5b-2c54-44fa-b7ad-bdd4b1147929",
@@ -37138,64 +36623,9 @@
     "oracleId": "b168e4e6-f572-4d9f-b98f-95b2611354cb",
     "name": "Zopandrel, Hunger Dominus",
     "handledLines": [
-      "At the beginning of each combat, double the power and toughness of each creature you control until end of turn.",
-      "{G/P}{G/P}, Sacrifice two other creatures: Put an indestructible counter on ~."
+      "At the beginning of each combat, double the power and toughness of each creature you control until end of turn."
     ],
     "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "Put an indestructible counter on Zopandrel",
-            "effects": [
-              {
-                "count": 1,
-                "counter": "indestructible",
-                "op": "putCounters",
-                "target": "source"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 0,
-                "phyrexian": [
-                  "G",
-                  "G"
-                ]
-              },
-              "kind": "mana"
-            },
-            {
-              "count": 2,
-              "kind": "sacrificeOther",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "other"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            }
-          ],
-          "timing": "any"
-        }
-      ],
       "triggers": [
         {
           "description": "Each combat — double the power and toughness of your creatures",
@@ -45235,7 +44665,6 @@
     "oracleId": "d55cb52d-b35c-4602-a518-cd51f155a2d1",
     "name": "Human Torch",
     "handledLines": [
-      "At the beginning of combat on your turn, if you've cast a noncreature spell this turn, ~ gains flying, double strike, and haste until end of turn.",
       "Whenever ~ attacks, you may pay {R}{G}{W}{U}. If you do, until end of turn, whenever he deals combat damage to an opponent, he deals that much damage to each other opponent."
     ],
     "def": {
@@ -50331,49 +49760,6 @@
     }
   },
   {
-    "oracleId": "e88a2b71-c90d-4e16-99a3-93d11fe7a968",
-    "name": "Poison Dart Frog",
-    "handledLines": [
-      "{2}: ~ gains deathtouch until end of turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{2}: This creature gains deathtouch until end of turn.",
-            "effects": [
-              {
-                "keyword": "deathtouch",
-                "op": "grantKeywordUntilEot",
-                "target": "source"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 2
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "e91240bc-4a13-4131-9379-5ddac6555f4a",
     "name": "Adaptive Omnitool",
     "handledLines": [],
@@ -51986,49 +51372,6 @@
         "kind": "spell",
         "targets": []
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "eed5e0cc-8f88-4779-bf10-6a823c72df7f",
-    "name": "Spectacular Spider-Man",
-    "handledLines": [
-      "{1}: ~ gains flying until end of turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{1}: ~ gains flying until end of turn.",
-            "effects": [
-              {
-                "keyword": "flying",
-                "op": "grantKeywordUntilEot",
-                "target": "source"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 1
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
     },
     "compose": "append"
   },
@@ -55011,54 +54354,6 @@
     }
   },
   {
-    "oracleId": "fdba89eb-1cf5-46e6-9d09-1adb9bc40fcd",
-    "name": "Yahenni, Undying Partisan",
-    "handledLines": [
-      "Sacrifice another creature: ~ gains indestructible until end of turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "Sacrifice another creature: Yahenni gains indestructible until end of turn.",
-            "effects": [
-              {
-                "keyword": "indestructible",
-                "op": "grantKeywordUntilEot",
-                "target": "source"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "kind": "sacrificeOther",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "other"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "fde7645a-5f02-4d5f-b38c-8390f325899e",
     "name": "Druid's Deliverance",
     "handledLines": [
@@ -57065,49 +56360,6 @@
             "ordinal": 2,
             "when": "castsSpell"
           }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-amaranthine-wall",
-    "name": "Amaranthine Wall",
-    "handledLines": [
-      "{2}: ~ gains indestructible until end of turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{2}: This creature gains indestructible until end of turn.",
-            "effects": [
-              {
-                "keyword": "indestructible",
-                "op": "grantKeywordUntilEot",
-                "target": "source"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 2
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
         }
       ]
     },
@@ -59315,49 +58567,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-battlefly-swarm",
-    "name": "Battlefly Swarm",
-    "handledLines": [
-      "{B}: ~ gains deathtouch until end of turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{B}: This creature gains deathtouch until end of turn.",
-            "effects": [
-              {
-                "keyword": "deathtouch",
-                "op": "grantKeywordUntilEot",
-                "target": "source"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 1,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 0
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-baxter-fly-in-the-ointment",
     "name": "Baxter, Fly in the Ointment",
     "handledLines": [
@@ -60820,58 +60029,6 @@
       }
     },
     "compose": "append"
-  },
-  {
-    "oracleId": "oracle-brash-taunter",
-    "name": "Brash Taunter",
-    "handledLines": [
-      "{2}{R}, {T}: ~ fights another target creature."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "This creature fights another target creature",
-            "effects": [
-              {
-                "first": "source",
-                "op": "fight",
-                "second": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "filter": {
-                  "kind": "other"
-                },
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 1,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 2
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    }
   },
   {
     "oracleId": "oracle-brazen-collector",
@@ -73154,49 +72311,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-frog-butler",
-    "name": "Frog Butler",
-    "handledLines": [
-      "{2}: ~ gains reach until end of turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{2}: This creature gains reach until end of turn.",
-            "effects": [
-              {
-                "keyword": "reach",
-                "op": "grantKeywordUntilEot",
-                "target": "source"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 2
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-frontier-siege",
     "name": "Frontier Siege",
     "handledLines": [
@@ -74598,45 +73712,6 @@
         "kind": "spell",
         "targets": []
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-gift-of-paradise",
-    "name": "Gift of Paradise",
-    "handledLines": [
-      "Enchanted land has \"{T}: Add two mana of any one color.\""
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "addManaAbility": {
-              "linked": true,
-              "units": [
-                [
-                  "W",
-                  "U",
-                  "B",
-                  "R",
-                  "G"
-                ],
-                [
-                  "W",
-                  "U",
-                  "B",
-                  "R",
-                  "G"
-                ]
-              ]
-            },
-            "layer": 6
-          }
-        }
-      ]
     },
     "compose": "append"
   },
@@ -77657,7 +76732,6 @@
     "oracleId": "oracle-human-torch",
     "name": "Human Torch",
     "handledLines": [
-      "At the beginning of combat on your turn, if you've cast a noncreature spell this turn, ~ gains flying, double strike, and haste until end of turn.",
       "Whenever ~ attacks, you may pay {R}{G}{W}{U}. If you do, until end of turn, whenever he deals combat damage to an opponent, he deals that much damage to each other opponent."
     ],
     "def": {
@@ -81398,56 +80472,9 @@
     "name": "Kogla, the Titan Ape",
     "handledLines": [
       "When ~ enters, it fights up to one target creature you don't control.",
-      "Whenever ~ attacks, destroy target artifact or enchantment defending player controls.",
-      "{1}{G}: Return target Human you control to its owner's hand. ~ gains indestructible until end of turn."
+      "Whenever ~ attacks, destroy target artifact or enchantment defending player controls."
     ],
     "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "Return target Human you control to its owner's hand; Kogla gains indestructible until end of turn",
-            "effects": [
-              {
-                "op": "returnToHand",
-                "target": 0
-              },
-              {
-                "keyword": "indestructible",
-                "op": "grantKeywordUntilEot",
-                "target": "source"
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "controller": "you",
-                "filter": {
-                  "kind": "subtype",
-                  "value": "Human"
-                },
-                "kind": "permanent"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 1,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 1
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ],
       "triggers": [
         {
           "description": "It fights up to one target creature you don't control",
@@ -86313,52 +85340,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-mothdust-changeling",
-    "name": "Mothdust Changeling",
-    "handledLines": [
-      "Tap an untapped creature you control: ~ gains flying until end of turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "Tap an untapped creature you control: This creature gains flying until end of turn.",
-            "effects": [
-              {
-                "keyword": "flying",
-                "op": "grantKeywordUntilEot",
-                "target": "source"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "allowSelf": true,
-              "kind": "tapOther",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  }
-                ]
-              }
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-mox-diamond",
     "name": "Mox Diamond",
     "handledLines": [
@@ -87852,45 +86833,6 @@
             }
           ],
           "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-new-horizons",
-    "name": "New Horizons",
-    "handledLines": [
-      "Enchanted land has \"{T}: Add two mana of any one color.\""
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "addManaAbility": {
-              "linked": true,
-              "units": [
-                [
-                  "W",
-                  "U",
-                  "B",
-                  "R",
-                  "G"
-                ],
-                [
-                  "W",
-                  "U",
-                  "B",
-                  "R",
-                  "G"
-                ]
-              ]
-            },
-            "layer": 6
-          }
         }
       ]
     },
@@ -90742,49 +89684,6 @@
         "kind": "spell",
         "targets": []
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-poison-dart-frog",
-    "name": "Poison Dart Frog",
-    "handledLines": [
-      "{2}: ~ gains deathtouch until end of turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{2}: This creature gains deathtouch until end of turn.",
-            "effects": [
-              {
-                "keyword": "deathtouch",
-                "op": "grantKeywordUntilEot",
-                "target": "source"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 2
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
     },
     "compose": "append"
   },
@@ -98201,69 +97100,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-slate-of-ancestry",
-    "name": "Slate of Ancestry",
-    "handledLines": [
-      "{4}, {T}, Discard your hand: Draw a card for each creature you control."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{4}, {T}, Discard your hand: Draw a card for each creature you control.",
-            "effects": [
-              {
-                "count": {
-                  "kind": "countPermanents",
-                  "scope": "you",
-                  "selector": {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "type",
-                        "value": "Creature"
-                      },
-                      {
-                        "kind": "controller",
-                        "who": "you"
-                      }
-                    ]
-                  }
-                },
-                "op": "draw"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 4
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            },
-            {
-              "kind": "discardHand"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    }
-  },
-  {
     "oracleId": "oracle-sleeper-agent",
     "name": "Sleeper Agent",
     "handledLines": [
@@ -99206,49 +98042,6 @@
         "kind": "spell",
         "targets": []
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-spectacular-spider-man",
-    "name": "Spectacular Spider-Man",
-    "handledLines": [
-      "{1}: ~ gains flying until end of turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{1}: ~ gains flying until end of turn.",
-            "effects": [
-              {
-                "keyword": "flying",
-                "op": "grantKeywordUntilEot",
-                "target": "source"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 1
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
     },
     "compose": "append"
   },
@@ -104273,63 +103066,6 @@
     }
   },
   {
-    "oracleId": "oracle-tomb-fortress",
-    "name": "Tomb Fortress",
-    "handledLines": [
-      "{2}{B}{B}{B}, {T}, Exile this land: Mill four cards, then return a creature card from your graveyard to the battlefield. Activate only as a sorcery."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "Mill four cards, then return a creature card from your graveyard to the battlefield",
-            "effects": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 4
-                },
-                "op": "mill"
-              },
-              {
-                "filter": {
-                  "kind": "type",
-                  "value": "Creature"
-                },
-                "op": "returnOneFromYourGraveyardToBattlefield"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 3,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 2
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            },
-            {
-              "kind": "exileSelf"
-            }
-          ],
-          "timing": "sorcery"
-        }
-      ]
-    }
-  },
-  {
     "oracleId": "oracle-tomik-wielder-of-law",
     "name": "Tomik, Wielder of Law",
     "handledLines": [
@@ -108565,49 +107301,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-wall-of-tanglecord",
-    "name": "Wall of Tanglecord",
-    "handledLines": [
-      "{G}: ~ gains reach until end of turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{G}: This creature gains reach until end of turn.",
-            "effects": [
-              {
-                "keyword": "reach",
-                "op": "grantKeywordUntilEot",
-                "target": "source"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 1,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 0
-              },
-              "kind": "mana"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-wall-of-tears",
     "name": "Wall of Tears",
     "handledLines": [
@@ -110562,54 +109255,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-yahenni-undying-partisan",
-    "name": "Yahenni, Undying Partisan",
-    "handledLines": [
-      "Sacrifice another creature: ~ gains indestructible until end of turn."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "Sacrifice another creature: Yahenni gains indestructible until end of turn.",
-            "effects": [
-              {
-                "keyword": "indestructible",
-                "op": "grantKeywordUntilEot",
-                "target": "source"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "kind": "sacrificeOther",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "other"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-yawgmoth-s-vile-offering",
     "name": "Yawgmoth's Vile Offering",
     "handledLines": [
@@ -110916,64 +109561,9 @@
     "oracleId": "oracle-zopandrel-hunger-dominus",
     "name": "Zopandrel, Hunger Dominus",
     "handledLines": [
-      "At the beginning of each combat, double the power and toughness of each creature you control until end of turn.",
-      "{G/P}{G/P}, Sacrifice two other creatures: Put an indestructible counter on ~."
+      "At the beginning of each combat, double the power and toughness of each creature you control until end of turn."
     ],
     "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "Put an indestructible counter on Zopandrel",
-            "effects": [
-              {
-                "count": 1,
-                "counter": "indestructible",
-                "op": "putCounters",
-                "target": "source"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 0,
-                "phyrexian": [
-                  "G",
-                  "G"
-                ]
-              },
-              "kind": "mana"
-            },
-            {
-              "count": 2,
-              "kind": "sacrificeOther",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "other"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            }
-          ],
-          "timing": "any"
-        }
-      ],
       "triggers": [
         {
           "description": "Each combat — double the power and toughness of your creatures",

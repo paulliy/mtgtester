@@ -1315,6 +1315,8 @@ export interface EngineState extends GameState {
   currentCombatId?: string;
   /** The player who is currently the monarch, or null before the mechanic appears. */
   monarchPlayerId: PlayerId | null;
+  /** How many turns each player has begun, for "your first, second, or third turn". */
+  turnsBegun?: Partial<Record<PlayerId, number>>;
   /** Until-end-of-turn activated abilities temporarily granted to cards in graveyards. */
   temporaryGraveyardAbilities: Record<CardId, ActivatedAbility[]>;
   /**

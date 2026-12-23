@@ -578,11 +578,15 @@ export function searchPayment(
   const nothingLeaves = !ownAbilities.some((ability) =>
     ability.costs?.some((cost) => cost.kind === 'sacrificeSelf' || cost.kind === 'sacrificeOther'),
   );
-  /** A rider that only puts counters nothing in this payment reads on its own source. */
+  /**
+   * A rider that only puts counters nothing in this payment reads on its own source, or gives life
+   * to the opponents, whose life no payment of this player's spends or reads.
+   */
   const inertRider = (effect: NonNullable<ManaSource['onActivate']>[number]): boolean =>
-    effect.op === 'putCounters' &&
     premise &&
-    counterIsInert(effect.counter, definitionsInPlay(ctx), ownAbilities);
+    (effect.op === 'eachOpponentGainsLife' ||
+      (effect.op === 'putCounters' &&
+        counterIsInert(effect.counter, definitionsInPlay(ctx), ownAbilities)));
   // A source's own power ("add an amount of {G} equal to its power", Marwyn) is as fixed under the
   // same premise, unless a cost takes counters off a permanent or a rider puts some on.
   const countersStay = !ownAbilities.some(

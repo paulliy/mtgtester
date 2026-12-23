@@ -115,7 +115,7 @@ const combat = (P1: unknown[], P2: unknown[], script: unknown[], expect: unknown
   expect,
 });
 
-const REFUSED = ['Riftstone Portal', 'Ensnaring Bridge'];
+const REFUSED = ['Riftstone Portal'];
 const MODELED = fixture.cards.map(({ card }) => card.name).filter((n) => !REFUSED.includes(n));
 
 describe('extra triggers and locks', () => {

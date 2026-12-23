@@ -38605,6 +38605,326 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "ce6a85b5-e249-4582-a6be-ce200da5fd53": {
+      "name": "Kwain, Itinerant Meddler",
+      "oracleSha256": "6826317109b6a8447a139e43ad61cae49bbc1e89e07060af1bd222bf0a208f48",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Each player may draw a card, then each player who drew a card this way gains 1 life.",
+          "implementation": [
+            "interpreter: each player chooses whether to draw in turn order, then those who drew gain 1 life (CR 101.4)"
+          ],
+          "engineTestIds": [
+            "cards/kwain-itinerant-meddler.test.ts::kwain-itinerant-meddler-some-draw"
+          ],
+          "viewerScenarioIds": ["kwain-itinerant-meddler-some-draw"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a494fcee-6885-434c-aad5-6f83640c4472": {
+      "name": "Stonespeaker Crystal",
+      "oracleSha256": "d5200966dc7a81c8f1d909a71163c055527fccbf4397041d60af7b506a270784",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {C}{C}.",
+          "implementation": ["interpreter: {C}{C} mana ability"],
+          "engineTestIds": ["cards/stonespeaker-crystal.test.ts::stonespeaker-crystal-mana"],
+          "viewerScenarioIds": ["stonespeaker-crystal-mana"]
+        },
+        {
+          "oracleText": "{2}, {T}, Sacrifice this artifact: Exile any number of target players' graveyards. Draw a card.",
+          "implementation": [
+            "interpreter: exile each chosen player's graveyard, then draw (CR 601.2c, a target count from zero up)"
+          ],
+          "engineTestIds": [
+            "cards/stonespeaker-crystal.test.ts::stonespeaker-crystal-two-graveyards"
+          ],
+          "viewerScenarioIds": ["stonespeaker-crystal-two-graveyards"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b68e965a-96f4-447a-99be-35dbd27846e9": {
+      "name": "Heartless Hidetsugu",
+      "oracleSha256": "36ba9adcd4c253d5faf52b3642f7122370b66684594aac281c38f27a608073fd",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Heartless Hidetsugu deals damage to each player equal to half that player's life total, rounded down.",
+          "implementation": [
+            "interpreter: damage to each player equal to half that player's own life, rounded down, dealt at once"
+          ],
+          "engineTestIds": ["cards/heartless-hidetsugu.test.ts::heartless-hidetsugu-halves"],
+          "viewerScenarioIds": ["heartless-hidetsugu-halves"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d33c3fbb-8306-4c2d-b0dd-88f12639da94": {
+      "name": "Grove of the Burnwillows",
+      "oracleSha256": "db6772bbb2a6e5bb7c220607f45994566312371a1ecd96e07f4bd686f1ab786f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {C}.",
+          "implementation": ["interpreter: {C} mana ability"],
+          "engineTestIds": [
+            "cards/grove-of-the-burnwillows.test.ts::grove-of-the-burnwillows-colorless"
+          ],
+          "viewerScenarioIds": ["grove-of-the-burnwillows-colorless"]
+        },
+        {
+          "oracleText": "{T}: Add {R} or {G}. Each opponent gains 1 life.",
+          "implementation": [
+            "interpreter: {R} or {G}, and each opponent gains 1 life as the mana is made (CR 605.1a)"
+          ],
+          "engineTestIds": [
+            "cards/grove-of-the-burnwillows.test.ts::grove-of-the-burnwillows-colored"
+          ],
+          "viewerScenarioIds": ["grove-of-the-burnwillows-colored"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "dade5835-ccaf-45e3-b9a3-46017e0384b3": {
+      "name": "Ensnaring Bridge",
+      "oracleSha256": "ed9753eaed35c993fbdcb6c1a4b684a01827da3b1783d8707f707d922a27dacd",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Creatures with power greater than the number of cards in your hand can't attack.",
+          "implementation": [
+            "interpreter: a creature can't attack while its power is greater than the number of cards in the Bridge controller's hand (CR 508.1c)"
+          ],
+          "engineTestIds": ["cards/ensnaring-bridge.test.ts::ensnaring-bridge-small-attacker"],
+          "viewerScenarioIds": ["ensnaring-bridge-small-attacker"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "fc148e1e-dff0-448e-9f16-625341754356": {
+      "name": "Aether Vial",
+      "oracleSha256": "a1c38e0d25cb6d2648108a5cb0c2b6da4bb2b1fa20c540666ae6c2368c0168b2",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of your upkeep, you may put a charge counter on this artifact.",
+          "implementation": ["interpreter: a charge counter at your upkeep"],
+          "engineTestIds": ["cards/aether-vial.test.ts::aether-vial-upkeep"],
+          "viewerScenarioIds": ["aether-vial-upkeep"]
+        },
+        {
+          "oracleText": "{T}: You may put a creature card with mana value equal to the number of charge counters on this artifact from your hand onto the battlefield.",
+          "implementation": [
+            "interpreter: put a creature card with exactly that mana value from hand onto the battlefield"
+          ],
+          "engineTestIds": ["cards/aether-vial.test.ts::aether-vial-exact-mana-value"],
+          "viewerScenarioIds": ["aether-vial-exact-mana-value"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "1803850e-9499-4bf7-a4d9-6bf655cbe87d": {
+      "name": "Mausoleum Wanderer",
+      "oracleSha256": "510ba8a4c8e9b7a573d9a193c3ca199650730eb141c721b903e056cc91bc2cdf",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: flying"],
+          "engineTestIds": ["cards/mausoleum-wanderer.test.ts::mausoleum-wanderer-grows"],
+          "viewerScenarioIds": ["mausoleum-wanderer-grows"]
+        },
+        {
+          "oracleText": "Whenever another Spirit you control enters, this creature gets +1/+1 until end of turn.",
+          "implementation": ["interpreter: +1/+1 whenever another Spirit you control enters"],
+          "engineTestIds": ["cards/mausoleum-wanderer.test.ts::mausoleum-wanderer-grows"],
+          "viewerScenarioIds": ["mausoleum-wanderer-grows"]
+        },
+        {
+          "oracleText": "Sacrifice this creature: Counter target instant or sorcery spell unless its controller pays {X}, where X is this creature's power.",
+          "implementation": [
+            "interpreter: a counter tax of X, its power as it last existed (CR 608.2h)"
+          ],
+          "engineTestIds": ["cards/mausoleum-wanderer.test.ts::mausoleum-wanderer-counters"],
+          "viewerScenarioIds": ["mausoleum-wanderer-counters"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b919cca5-88c0-4104-b54e-49644fbf78a5": {
+      "name": "Door to Nothingness",
+      "oracleSha256": "2b1e5a9310ed30143c4716c879da4c669b35e8908b56697435c47e78de0cdc89",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This artifact enters tapped.",
+          "implementation": ["interpreter: enters tapped"],
+          "engineTestIds": ["cards/door-to-nothingness.test.ts::door-to-nothingness-enters-tapped"],
+          "viewerScenarioIds": ["door-to-nothingness-enters-tapped"]
+        },
+        {
+          "oracleText": "{W}{W}{U}{U}{B}{B}{R}{R}{G}{G}, {T}, Sacrifice this artifact: Target player loses the game.",
+          "implementation": ["interpreter: target player loses the game (CR 104.3e)"],
+          "engineTestIds": ["cards/door-to-nothingness.test.ts::door-to-nothingness-ends-a-player"],
+          "viewerScenarioIds": ["door-to-nothingness-ends-a-player"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "4a85cd7e-625b-4043-b7f1-999def26eb36": {
+      "name": "Erratic Portal",
+      "oracleSha256": "2b475536a699050a9f7dac8b78ddaf80639270ccb7b147a8f1d688da7cf2bb39",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{1}, {T}: Return target creature to its owner's hand unless its controller pays {1}.",
+          "implementation": [
+            "interpreter: return target creature unless its controller pays {1} (CR 118.12a)"
+          ],
+          "engineTestIds": [
+            "cards/erratic-portal.test.ts::erratic-portal-returns",
+            "cards/erratic-portal.test.ts::erratic-portal-paid"
+          ],
+          "viewerScenarioIds": ["erratic-portal-returns", "erratic-portal-paid"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "2109c49e-dc81-4a10-8265-3cf8c90db523": {
+      "name": "Vampire Nocturnus",
+      "oracleSha256": "b0bf9453966c6a70a7cb3a258f17661c2ee995c83e8292c62ca10b890323028b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Play with the top card of your library revealed.",
+          "implementation": ["interpreter: the top card of your library is revealed"],
+          "engineTestIds": ["cards/vampire-nocturnus.test.ts::vampire-nocturnus-black-card"],
+          "viewerScenarioIds": ["vampire-nocturnus-black-card"]
+        },
+        {
+          "oracleText": "As long as the top card of your library is black, this creature and other Vampire creatures you control get +2/+1 and have flying.",
+          "implementation": ["interpreter: a layer 6 and 7c bonus while that card is black"],
+          "engineTestIds": [
+            "cards/vampire-nocturnus.test.ts::vampire-nocturnus-black-card",
+            "cards/vampire-nocturnus.test.ts::vampire-nocturnus-land-on-top"
+          ],
+          "viewerScenarioIds": ["vampire-nocturnus-black-card", "vampire-nocturnus-land-on-top"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "8bf8e846-9d10-4dbc-a379-df37bb9fb6d4": {
+      "name": "Temur Sabertooth",
+      "oracleSha256": "df6e6f22c624174a77ecb1bf82552322107e706d4fc3b77a0c972a84aa16c077",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{1}{G}: You may return another creature you control to its owner's hand. If you do, this creature gains indestructible until end of turn.",
+          "implementation": [
+            "interpreter: return another creature you control as the ability resolves, and only then gain indestructible (CR 608.2c)"
+          ],
+          "engineTestIds": ["cards/temur-sabertooth.test.ts::temur-sabertooth-survives"],
+          "viewerScenarioIds": ["temur-sabertooth-survives"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d002391f-1dad-4966-ac36-56cc3ec015b2": {
+      "name": "Ominous Cemetery",
+      "oracleSha256": "d42a0908e43cf38e134d8917c097cc2c717d504bf58f4764f456e20187d9a3c4",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {C}.",
+          "implementation": ["interpreter: {C} mana ability"],
+          "engineTestIds": ["cards/ominous-cemetery.test.ts::ominous-cemetery-mana"],
+          "viewerScenarioIds": ["ominous-cemetery-mana"]
+        },
+        {
+          "oracleText": "{5}, {T}, Exile this land: Target creature's owner shuffles it into their library.",
+          "implementation": ["interpreter: target creature's owner shuffles it into their library"],
+          "engineTestIds": ["cards/ominous-cemetery.test.ts::ominous-cemetery-shuffles-away"],
+          "viewerScenarioIds": ["ominous-cemetery-shuffles-away"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "4538ec2c-867e-412b-b6e3-a57f8e29ba84": {
+      "name": "Scrabbling Claws",
+      "oracleSha256": "596f8e8a2af2d9af6c2883e94bc19d6c756407fb2db9baf3fa478f3acaa35802",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Target player exiles a card from their graveyard.",
+          "implementation": [
+            "interpreter: target player chooses and exiles a card from their graveyard"
+          ],
+          "engineTestIds": ["cards/scrabbling-claws.test.ts::scrabbling-claws-player-chooses"],
+          "viewerScenarioIds": ["scrabbling-claws-player-chooses"]
+        },
+        {
+          "oracleText": "{1}, Sacrifice this artifact: Exile target card from a graveyard. Draw a card.",
+          "implementation": ["interpreter: exile target card from a graveyard, then draw"],
+          "engineTestIds": ["cards/scrabbling-claws.test.ts::scrabbling-claws-targets-a-card"],
+          "viewerScenarioIds": ["scrabbling-claws-targets-a-card"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "2c195485-83f9-424f-854a-50c4f5b04182": {
+      "name": "Thranduil's Company",
+      "oracleSha256": "240b794b19abceebf386fbbc3a9827d474b0543bcf92041ad0186dd3f9b88059",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "As long as you control another Elf, you may play an additional land on each of your turns.",
+          "implementation": [
+            "interpreter: an additional land play while you control another Elf (CR 305.2)"
+          ],
+          "engineTestIds": ["cards/thranduils-company.test.ts::thranduils-company-two-lands"],
+          "viewerScenarioIds": ["thranduils-company-two-lands"]
+        },
+        {
+          "oracleText": "Landfall — Whenever a land you control enters, put two +1/+1 counters on target creature you control. It gains vigilance until end of turn.",
+          "implementation": ["interpreter: landfall, two +1/+1 counters and vigilance"],
+          "engineTestIds": ["cards/thranduils-company.test.ts::thranduils-company-two-lands"],
+          "viewerScenarioIds": ["thranduils-company-two-lands"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "49479778-c4c0-43ba-a7b7-45f00d067462": {
+      "name": "Maze's End",
+      "oracleSha256": "6ae099e9519acd1d10cfa989f5ca58c8fee254e0b4608a92be21f55ff5a6081e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This land enters tapped.",
+          "implementation": ["interpreter: enters tapped"],
+          "engineTestIds": ["cards/mazes-end.test.ts::mazes-end-enters-tapped"],
+          "viewerScenarioIds": ["mazes-end-enters-tapped"]
+        },
+        {
+          "oracleText": "{T}: Add {C}.",
+          "implementation": ["interpreter: {C} mana ability"],
+          "engineTestIds": ["cards/mazes-end.test.ts::mazes-end-mana"],
+          "viewerScenarioIds": ["mazes-end-mana"]
+        },
+        {
+          "oracleText": "{3}, {T}, Return this land to its owner's hand: Search your library for a Gate card, put it onto the battlefield, then shuffle. If you control ten or more Gates with different names, you win the game.",
+          "implementation": [
+            "interpreter: return it to hand as a cost, fetch a Gate, and win with ten Gates with different names"
+          ],
+          "engineTestIds": ["cards/mazes-end.test.ts::mazes-end-fetches-a-gate"],
+          "viewerScenarioIds": ["mazes-end-fetches-a-gate"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }
