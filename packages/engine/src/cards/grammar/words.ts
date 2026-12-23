@@ -132,14 +132,19 @@ export function pluralForms(word: string): string[] {
 export function resolveSubtype(word: string, card: OracleCard): string | null {
   const own = card.subtypes.find((s) => pluralForms(s).includes(word));
   if (own !== undefined) return own;
-  const lower = word.toLowerCase();
-  for (const [key, type] of CREATURE_TYPE_BY_LOWER) {
-    if (pluralForms(key).includes(lower)) return type;
+  return subtypeByWrittenForm().get(word.toLowerCase()) ?? null;
+}
+
+let writtenForms: ReadonlyMap<string, string> | undefined;
+
+/** Every written form of a listed subtype. An earlier entry keeps a form two subtypes share. */
+function subtypeByWrittenForm(): ReadonlyMap<string, string> {
+  if (writtenForms !== undefined) return writtenForms;
+  const forms = new Map<string, string>();
+  for (const [key, type] of [...CREATURE_TYPE_BY_LOWER, ...NONCREATURE_SUBTYPE_BY_LOWER]) {
+    for (const form of pluralForms(key)) if (!forms.has(form)) forms.set(form, type);
   }
-  for (const [key, type] of NONCREATURE_SUBTYPE_BY_LOWER) {
-    if (pluralForms(key).includes(lower)) return type;
-  }
-  return null;
+  return (writtenForms = forms);
 }
 
 /**
