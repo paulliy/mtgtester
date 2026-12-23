@@ -361,6 +361,15 @@ export type Value =
    * per object the static applies to, counting declared attacks only.
    */
   | { kind: 'timesAttackedThisTurn' }
+  /**
+   * "For each other creature [on the battlefield / you control] that shares a creature type with
+   * it" (Coat of Arms, Stoneforge Masterwork): counted afresh for each object the static affects.
+   */
+  | { kind: 'othersSharingCreatureType'; scope: 'you' | 'all' }
+  /** "For each of its colors" (Knight of New Alara): the affected object's own colors. */
+  | { kind: 'colorsOfAffected' }
+  /** "The number of cards you've drawn this turn" (Knowledge Is Power). */
+  | { kind: 'cardsDrawnThisTurn' }
   | { kind: 'toughnessOfSource' }
   /** Current power of an announced permanent target at resolution. */
   | { kind: 'powerOfTarget'; target: EffectRef }
@@ -473,6 +482,9 @@ export function isDynamicValue(value: Value): boolean {
     case 'countOpponentsWithFewerCreatures':
     case 'creaturesDiedThisTurn':
     case 'timesAttackedThisTurn':
+    case 'othersSharingCreatureType':
+    case 'colorsOfAffected':
+    case 'cardsDrawnThisTurn':
     case 'powerOfSource':
     case 'toughnessOfSource':
     case 'powerOfTarget':
@@ -517,7 +529,12 @@ export function layerEvaluable(value: Value): boolean {
     case 'greatestNoncreatureManaValueYouControlOrInGraveyard':
     case 'cardTypesInOpponentsGraveyards':
     case 'timesAttackedThisTurn':
+    case 'othersSharingCreatureType':
+    case 'colorsOfAffected':
+    case 'cardsDrawnThisTurn':
     case 'countersOnSelf':
+    case 'allCountersOnSelf':
+    case 'greatestManaValueAmong':
     case 'countPermanents':
     case 'colorsAmongPermanents':
     case 'countCardsInZone':
@@ -636,6 +653,9 @@ export function needsScope(value: Value): boolean {
     case 'countOpponentsWithFewerCreatures':
     case 'creaturesDiedThisTurn':
     case 'timesAttackedThisTurn':
+    case 'othersSharingCreatureType':
+    case 'colorsOfAffected':
+    case 'cardsDrawnThisTurn':
     case 'powerOfSource':
     case 'toughnessOfSource':
     case 'powerOfTarget':
@@ -738,6 +758,11 @@ export type LayerValueScope = Pick<ValueScope, 'controllerId' | 'countPermanents
   sourcePower?: () => number;
   /** For `timesAttackedThisTurn`: the count of the one object the effect is being applied to. */
   affectedTimesAttacked?: number;
+  /** For `othersSharingCreatureType`: other creatures sharing a type with that one object. */
+  affectedSharesCreatureType?: (scope: 'you' | 'all') => number;
+  /** For `colorsOfAffected`: how many colors that one object has. */
+  affectedColors?: number;
+  greatestManaValueAmong?: (selector: Selector, scope: 'you' | 'opponents' | 'all') => number;
   countAurasYouControlAttachedToCreatures?: () => number;
   countCardsInZone?: (
     zone: 'graveyard' | 'hand' | 'library',
@@ -778,6 +803,20 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
       return cardTypesInOpponentsGraveyards(ctx, scope.controllerId);
     case 'timesAttackedThisTurn':
       return scope?.affectedTimesAttacked ?? 0;
+    case 'othersSharingCreatureType':
+      return scope?.affectedSharesCreatureType?.(value.scope) ?? 0;
+    case 'colorsOfAffected':
+      return scope?.affectedColors ?? 0;
+    case 'cardsDrawnThisTurn':
+      return ctx.state.players.find((p) => p.id === scope?.controllerId)?.cardsDrawnThisTurn ?? 0;
+    case 'allCountersOnSelf':
+      if (scope?.sourceCounters === undefined)
+        throw new Error('engine bug: source counters need a layer evaluation scope');
+      return Object.values(scope.sourceCounters).reduce((total, count) => total + count, 0);
+    case 'greatestManaValueAmong':
+      if (scope?.greatestManaValueAmong === undefined)
+        throw new Error('engine bug: greatest mana value needs a layer evaluation scope');
+      return scope.greatestManaValueAmong(value.selector, value.scope);
     case 'countersOnSelf':
       if (scope?.sourceCounters === undefined) {
         throw new Error('engine bug: source counters need a layer evaluation scope');
@@ -859,7 +898,6 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
     case 'countOpponents':
     case 'greatestToughnessAmong':
     case 'greatestPowerAmong':
-    case 'greatestManaValueAmong':
     case 'totalPowerOfAttackers':
     case 'totalPowerAmong':
     case 'xValue':
@@ -883,7 +921,6 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
     case 'manaValuesInYourGraveyard':
     case 'sacrificedManaValue':
     case 'sacrificedLegendary':
-    case 'allCountersOnSelf':
     case 'countersOnTarget':
     case 'manaValueOfTarget':
     case 'countOpponentsWithFewerCreatures':

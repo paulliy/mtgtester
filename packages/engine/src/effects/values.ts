@@ -388,7 +388,11 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
       return count;
     }
     case 'timesAttackedThisTurn':
-      throw new Error('engine bug: "timesAttackedThisTurn" is read per affected object in a layer');
+    case 'othersSharingCreatureType':
+    case 'colorsOfAffected':
+      throw new Error(`engine bug: "${value.kind}" is read per affected object in a layer`);
+    case 'cardsDrawnThisTurn':
+      return ctx.state.players.find((p) => p.id === scope.controllerId)?.cardsDrawnThisTurn ?? 0;
     case 'creaturesDiedThisTurn':
       return ctx.state.creaturesDiedThisTurn;
     case 'powerOfSource':

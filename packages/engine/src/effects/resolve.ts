@@ -164,7 +164,8 @@ import { debug, emit } from '../log/log';
 import { isRingBearer, THE_RING } from '../state/ring';
 import { cardOption, plainOption, playerOption, presentedSource, valueOption } from '../present';
 import { chooseCard, type ChooseCardSpec } from './choose';
-import { applyDamageModifiers, chooseDamageSource } from './damage-modifiers';
+import { chooseDamageSource, runDamageModifiers } from './damage-modifiers';
+import type { DamageEvent, DamageResult, PendingFollowUp } from './damage-modifiers';
 import {
   additionalTypedTriggerCopies,
   queueSpellCopyTriggers,
@@ -343,6 +344,47 @@ function millBatch(ctx: GameContext, player: EnginePlayerState, count: number): 
   const cards = Math.max(0, Math.ceil(count)) * lossFactor(ctx, player.id, 'mill');
   return player.library.slice(0, cards);
 }
+
+function* millCards(ctx: GameContext, player: EnginePlayerState, count: number): GameGen<void> {
+  for (const top of millBatch(ctx, player, count)) {
+    yield* moveObject(ctx, top, { zone: 'graveyard' });
+    emit(ctx, 'mill', { player: player.id, cardId: top.cardId, name: top.name }, player.id);
+  }
+}
+
+/** Every modifier of one damage event (CR 616.1), with what a prevention does besides preventing. */
+function applyDamageModifiers(ctx: GameContext, event: DamageEvent): GameGen<DamageResult> {
+  return runDamageModifiers(ctx, event, (followUp, amount) =>
+    runPreventionFollowUp(ctx, followUp, amount),
+  );
+}
+
+/** "Prevent that damage and mill twice that many cards" (Angel of Suffering): CR 615.5. */
+function* runPreventionFollowUp(
+  ctx: GameContext,
+  { effect, sourceCardId, recipient }: PendingFollowUp,
+  amount: number,
+): GameGen<void> {
+  const permanent = ctx.state.battlefield.find((perm) => perm.cardId === sourceCardId);
+  if (permanent === undefined) return;
+  if (effect.do === 'plusOneCounters') {
+    if (recipient.kind === 'permanent')
+      yield* addCounters(
+        ctx,
+        permanentSource(permanent),
+        recipient.permanent,
+        '+1/+1',
+        effect.count === 'prevented' ? amount : effect.count,
+      );
+    return;
+  }
+  const millers =
+    effect.who === 'you'
+      ? [playerById(ctx, permanent.controllerId)]
+      : playersInApnapOrder(ctx).filter((player) => player.id !== permanent.controllerId);
+  for (const player of millers) yield* millCards(ctx, player, amount * effect.times);
+}
+
 function* destroyPermanent(
   ctx: GameContext,
   source: EffectSource,
@@ -1557,10 +1599,7 @@ function* replaceDrawWithDredge(ctx: GameContext, player: EnginePlayerState): Ga
   if (chosen === null) return false;
   const n = dredgeOf(chosen) ?? 0;
   emit(ctx, 'dredge', { player: player.id, name: chosen.name, count: n }, player.id);
-  for (const top of millBatch(ctx, player, n)) {
-    yield* moveObject(ctx, top, { zone: 'graveyard' });
-    emit(ctx, 'mill', { player: player.id, cardId: top.cardId, name: top.name }, player.id);
-  }
+  yield* millCards(ctx, player, n);
   // The dredge card returns even if the mill moved other cards (it stayed in the graveyard).
   if (player.graveyard.includes(chosen)) yield* moveObject(ctx, chosen, { zone: 'hand' });
   return true;

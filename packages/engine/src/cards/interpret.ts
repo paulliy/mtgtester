@@ -1825,6 +1825,23 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
  * have haste" is one layer-7d effect and one layer-6 effect over the same subject.
  */
 /**
+ * A count that reads each creature the buff reaches, not the board as a whole: "for each other
+ * creature [on the battlefield / you control] that shares a creature type with it" (Coat of Arms,
+ * Stoneforge Masterwork) and "for each of its colors" (Knight of New Alara).
+ */
+function parsePerAffectedCount(text: string): Value | null {
+  const sharing = text.match(
+    /^other creature (on the battlefield|you control) that shares (?:a|at least one) creature type with it$/,
+  );
+  if (sharing !== null)
+    return {
+      kind: 'othersSharingCreatureType',
+      scope: sharing[1] === 'you control' ? 'you' : 'all',
+    };
+  return text === 'of its colors' ? { kind: 'colorsOfAffected' } : null;
+}
+
+/**
  * A permanent-shaped static line. A reading whose affected set depends on what another effect in
  * the same or a later layer decides ("creatures you control with first strike have double strike",
  * Kwende: a layer 6 grant gated on layer 6 keywords) needs dependency ordering (CR 613.8) the layer
@@ -2175,7 +2192,8 @@ function parseStaticLineShapes(lower: string, card: OracleCard): StaticEffect[] 
           ? { kind: 'aurasAttachedToSource' }
           : (m[1] as string) === '~' && (m[4] as string) === 'aura and equipment attached to it'
             ? { kind: 'aurasAttachedToSource', subtype: 'AuraOrEquipment' }
-            : parseDynamicCountValue('the number of ' + (m[4] as string), card);
+            : (parsePerAffectedCount(m[4] as string) ??
+              parseDynamicCountValue('the number of ' + (m[4] as string), card));
       if (affects !== null && count !== null) {
         // "-X/-X" keeps its sign: the count is negated, never applied as a bonus.
         const signed = (part: string): Value =>
@@ -2191,14 +2209,22 @@ function parseStaticLineShapes(lower: string, card: OracleCard): StaticEffect[] 
     }
   }
   {
-    const m = lower.match(/^(.+?) gets? ([+-]?x)\/([+-]?x), where x is (.+)$/);
+    const m = lower.match(
+      /^(.+?) gets? ([+-]?x|\+0)\/([+-]?x|\+0), where x is (.+)$/,
+    );
     if (m !== null) {
       const affects =
         (m[1] as string) === '~' ? { kind: 'self' as const } : parseSubject(m[1] as string, card);
       const count = parseDynamicCountValue(m[4] as string, card);
       // "This creature gets -X/-X, where X is your life total" (Death's Shadow): the sign stays.
       const signed = (part: string): Value | null =>
-        count === null ? null : part.startsWith('-') ? { kind: 'negate', of: count } : count;
+        count === null
+          ? null
+          : part === '+0'
+            ? constant(0)
+            : part.startsWith('-')
+              ? { kind: 'negate', of: count }
+              : count;
       const power = signed(m[2] as string);
       const toughness = signed(m[3] as string);
       if (affects !== null && power !== null && toughness !== null)
@@ -2954,6 +2980,65 @@ function parseSpellCostIncrease(lower: string, card: OracleCard): RuleStatic[] |
  * Tor Wauki, Valley Flamecaller's "a Lizard, Mouse, Otter, or Raccoon you control").
  */
 function parseDamageReplacement(lower: string, card: OracleCard): RuleStatic[] | null {
+  // "If a source would deal damage to enchanted player, …" (Curse of Bloodletting): any source.
+  if (
+    lower ===
+      'if a source would deal damage to enchanted player, it deals double that damage to that player instead' &&
+    card.subtypes.includes('Curse')
+  )
+    return [{ kind: 'damageReplacement', recipient: 'enchantedPlayer', factor: 2 }];
+  // "If a red instant or sorcery spell you control would deal damage, …" (Fire Servant).
+  {
+    const spell = lower.match(
+      /^if an? (.+) spell you control would deal damage, it deals (double|triple) that damage instead$/,
+    );
+    const filter = spell === null ? null : parseSpellFilter(`${spell[1]} spell`, card);
+    if (spell !== null)
+      return filter === null || filter === undefined
+        ? null
+        : [
+            {
+              kind: 'damageReplacement',
+              sourceFilter: allOf(filter, YOURS),
+              spellSource: true,
+              recipient: 'any',
+              factor: spell[2] === 'double' ? 2 : 3,
+            },
+          ];
+  }
+  // "Double all damage that sources you control of the chosen type would deal" (Collective
+  // Inferno): any source of the type, a spell or a card in another zone included.
+  if (lower === 'double all damage that sources you control of the chosen type would deal')
+    return [
+      {
+        kind: 'damageReplacement',
+        sourceFilter: allOf(YOURS, CHOSEN_SUBTYPE),
+        recipient: 'any',
+        factor: 2,
+      },
+    ];
+  // An added amount this permanent's own state gives: "… plus an amount of damage equal to the
+  // number of fire counters on ~ instead" (Fated Firepower), "instead it deals that much damage
+  // plus X, where X is ~'s power" (Hawkeye, Young Avenger).
+  {
+    const added = lower.match(
+      /^(if .+? would deal (?:noncombat )?damage to .+?), (?:it deals that much damage plus an amount of damage equal to (.+) instead|instead it deals that much damage plus x, where x is (.+))$/,
+    );
+    if (added !== null) {
+      const amount = parseDynamicCountValue((added[2] ?? added[3]) as string, card);
+      const fixed = parseDamageReplacement(
+        `${added[1]}, it deals that much damage plus 1 instead`,
+        card,
+      )?.[0];
+      if (
+        fixed?.kind !== 'damageReplacement' ||
+        (amount?.kind !== 'countersOnSelf' && amount?.kind !== 'powerOfSource')
+      )
+        return null;
+      const { plus: _fixedPlus, ...rest } = fixed;
+      return [{ ...rest, plusValue: amount }];
+    }
+  }
   const m = lower.match(
     /^if (?:(another) |an? )(.+?) would deal (noncombat )?damage to (a permanent or player|an opponent or a permanent an opponent controls|an opponent), it deals (double that damage|triple that damage|that much damage plus (\d+))(?: to that (?:permanent or player|player or permanent|player))? instead$/,
   );
@@ -3015,6 +3100,84 @@ function parseDamageReplacement(lower: string, card: OracleCard): RuleStatic[] |
       ...damageReplacementAmount(m[5] as string, m[6]),
     },
   ];
+}
+
+/**
+ * Prevention statics that name the player, prevent only part of the damage, or do something else
+ * besides (CR 615.5): Blessed Sanctuary, Djeru, Temple Altisaur, Angel of Suffering, The
+ * Mindskinner, Panther Habit, Ironscale Hydra.
+ */
+function parseDamagePrevention(lower: string, card: OracleCard): RuleStatic[] | null {
+  const both = lower.match(
+    /^prevent all (combat |noncombat )?damage that would be dealt to you and (creatures|permanents) you control$/,
+  );
+  if (both !== null)
+    return [
+      {
+        kind: 'preventDamage',
+        toYou: true,
+        recipientFilter: both[2] === 'creatures' ? allOf(ofType('Creature'), YOURS) : YOURS,
+        ...(both[1] === 'combat ' ? { combatOnly: true as const } : {}),
+        ...(both[1] === 'noncombat ' ? { noncombatOnly: true as const } : {}),
+      },
+    ];
+  // "If a source would deal damage to a planeswalker you control, prevent 1 of that damage."
+  const partly = lower.match(
+    /^if a source would deal damage to (.+ you control), prevent (all but )?(\d+) of that damage$/,
+  );
+  if (partly !== null) {
+    const recipientFilter = parseTriggerSubject((partly[1] as string).replace(/^an? /, ''), card);
+    const n = Number(partly[3]);
+    if (recipientFilter === null || n < 1) return null;
+    return [
+      {
+        kind: 'preventDamage',
+        recipientFilter,
+        prevents: partly[2] === undefined ? { only: n } : { allBut: n },
+      },
+    ];
+  }
+  if (lower === 'if damage would be dealt to you, prevent that damage and mill twice that many cards')
+    return [
+      { kind: 'preventDamage', toYou: true, andThen: { do: 'mill', who: 'you', times: 2 } },
+    ];
+  if (
+    lower ===
+    'if a source you control would deal damage to an opponent, prevent that damage and each opponent mills that many cards'
+  )
+    return [
+      {
+        kind: 'preventDamage',
+        toOpponentsFromYourSources: true,
+        andThen: { do: 'mill', who: 'eachOpponent', times: 1 },
+      },
+    ];
+  if (
+    lower ===
+    'if equipped creature would be dealt damage, prevent that damage and put that many +1/+1 counters on it'
+  )
+    return [
+      {
+        kind: 'preventDamage',
+        recipientFilter: { kind: 'attachedToSource' },
+        andThen: { do: 'plusOneCounters', count: 'prevented' },
+      },
+    ];
+  // Combat damage is only ever dealt by creatures (CR 510.2).
+  if (
+    /^if a creature would deal combat damage to (?:~|this creature), prevent that damage and put a \+1\/\+1 counter on (?:~|this creature)$/.test(
+      lower,
+    )
+  )
+    return [
+      {
+        kind: 'preventDamage',
+        recipientFilter: SELF,
+        combatOnly: true,
+        andThen: { do: 'plusOneCounters', count: 1 },
+      },
+    ];
+  return null;
 }
 
 function damageReplacementAmount(
@@ -3512,6 +3675,10 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
   }
   if (lower === 'prevent all combat damage that would be dealt to and dealt by this creature') {
     return [{ kind: 'preventDamage', recipientFilter: SELF, sourceFilter: SELF, combatOnly: true }];
+  }
+  {
+    const parsed = parseDamagePrevention(lower, card);
+    if (parsed !== null) return parsed;
   }
   // "Prevent all combat damage that would be dealt to attacking creatures you control" (Dolmen
   // Gate) / "Prevent all damage that would be dealt to creature tokens you control" (Emmara

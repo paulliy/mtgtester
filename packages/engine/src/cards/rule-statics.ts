@@ -17,6 +17,11 @@ import type { Condition } from './condition';
 import type { Selector } from './selector';
 import type { Value } from './value';
 
+/** The additional effect of a prevention static (CR 615.5); see `preventDamage`. */
+export type PreventionFollowUp =
+  | { do: 'mill'; who: 'you' | 'eachOpponent'; times: number }
+  | { do: 'plusOneCounters'; count: 1 | 'prevented' };
+
 /**
  * An event an extra-trigger static can name. `castsOrCopiesSpell` is its controller casting or
  * copying a spell; `drawsCard` is any player drawing a card, so it has no subject.
@@ -433,16 +438,23 @@ export type RuleStatic =
    * - `recipient`: `any` ("a permanent or player"), `opponents` ("an opponent or a permanent an
    *   opponent controls"), or `opponentPlayers` ("an opponent").
    * - `noncombatOnly`: "noncombat damage" (Solphim, Tor Wauki).
+   * - `spellSource`: the source is a spell ("a red instant or sorcery spell you control", Fire
+   *   Servant), so a card dealing damage any other way is not matched.
+   * - `plusValue`: an amount read as the damage would be dealt, from this permanent as it is then:
+   *   its counters (Fated Firepower) or its power (Hawkeye, Young Avenger).
    */
   | {
       kind: 'damageReplacement';
       sourceFilter?: Selector;
       excludesSelf?: true;
       permanentSource?: true;
-      recipient: 'any' | 'opponents' | 'opponentPlayers';
+      /** `enchantedPlayer`: only damage to the player this Aura enchants (Curse of Bloodletting). */
+      recipient: 'any' | 'opponents' | 'opponentPlayers' | 'enchantedPlayer';
       noncombatOnly?: true;
+      spellSource?: true;
       factor?: number;
       plus?: number;
+      plusValue?: Extract<Value, { kind: 'countersOnSelf' | 'powerOfSource' }>;
     }
   /**
    * "If you would gain life, you gain twice that much life instead" (Rhox Faithmender), "...
@@ -464,12 +476,26 @@ export type RuleStatic =
    * to creature tokens you control" (Emmara Tandris): a CR 615 prevention effect of this
    * permanent. Damage to a permanent matching `recipientFilter`, or from a source permanent
    * matching `sourceFilter`, is prevented; `combatOnly` limits it to combat damage.
+   *
+   * - `toYou`: also damage to this permanent's controller (Blessed Sanctuary, Angel of Suffering).
+   * - `toOpponentsFromYourSources`: damage a source you control would deal to an opponent (The
+   *   Mindskinner).
+   * - `prevents`: how much of it, when not all: "prevent 1 of that damage" (Djeru) or "prevent all
+   *   but 1 of that damage" (Temple Altisaur).
+   * - `andThen`: what else happens, by the amount that would have been dealt (CR 615.5). It still
+   *   happens when the damage can't be prevented (CR 615.12): a mill of `times` that many cards by
+   *   you or each opponent, or +1/+1 counters on the permanent, one (`count: 1`) or that many.
    */
   | {
       kind: 'preventDamage';
       recipientFilter?: Selector;
       sourceFilter?: Selector;
       combatOnly?: true;
+      noncombatOnly?: true;
+      toYou?: true;
+      toOpponentsFromYourSources?: true;
+      prevents?: { only: number } | { allBut: number };
+      andThen?: PreventionFollowUp;
     }
   /** "If an effect would create one or more tokens under your control, it creates twice that many instead." */
   | { kind: 'tokenCountMultiplier'; multiplier: number }
