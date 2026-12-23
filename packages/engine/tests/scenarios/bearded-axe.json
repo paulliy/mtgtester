@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "card": "Bearded Axe",
+  "supportCards": [
+    {
+      "name": "Scenario Mason",
+      "typeLine": "Creature — Dwarf",
+      "manaCost": "{1}{R}",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Strap",
+      "typeLine": "Artifact — Equipment",
+      "manaCost": "{1}",
+      "oracleText": "Equipped creature has vigilance.\nEquip {1}"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "bearded-axe-counts-each-kind",
+      "title": "Bearded Axe: Dwarves and Equipment count, others do not",
+      "clauses": [1, 2],
+      "instructions": [
+        "Equip Bearded Axe to Scenario Mason, a Dwarf, with Scenario Strap (an Equipment) and Scenario Bear beside it."
+      ],
+      "expectedOutcome": "P1 controls one Dwarf and two Equipment, so Scenario Mason is 4/4. P2's Dwarf doesn't count.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Bearded Axe",
+            "Mountain",
+            "Mountain",
+            "Scenario Mason",
+            "Scenario Strap",
+            "Scenario Bear"
+          ]
+        },
+        "P2": {
+          "battlefield": ["Scenario Mason"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Bearded Axe: /",
+          "targets": ["Scenario Mason"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Mason",
+            "power": 4,
+            "toughness": 4,
+            "player": "P1"
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Mason",
+            "power": 1,
+            "toughness": 1,
+            "player": "P2"
+          }
+        }
+      ]
+    }
+  ]
+}

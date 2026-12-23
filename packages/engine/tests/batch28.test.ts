@@ -50,9 +50,9 @@ describe('batch 28', () => {
   });
 
   it('batch28-refusals', () => {
-    // "it" names the equipped creature from the condition, which the reading can't bind.
+    // "it" names no creature the condition mentions, so the reading can't bind it.
     expect(
-      probe('As long as equipped creature is legendary, it has hexproof.', 'Artifact — Equipment', [
+      probe('As long as you control an artifact, it has hexproof.', 'Artifact — Equipment', [
         'Artifact',
       ]).modeled,
     ).toBe(false);

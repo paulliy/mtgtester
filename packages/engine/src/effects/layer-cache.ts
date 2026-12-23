@@ -477,6 +477,14 @@ export function digestOf(
   feed(s.effects.length);
   for (const eff of s.effects) feed(eff.timestamp);
 
+  // An emblem's static abilities (Elspeth, Sun's Champion) are in effect from its creation.
+  for (const player of s.players)
+    for (const emblem of player.emblems)
+      if (emblem.staticEffects !== undefined) {
+        feed(emblem.timestamp ?? 0);
+        feedString(emblem.controllerId);
+      }
+
   // Commander's Insignia and similar static P/T ops read this (`commanderCastCount`, a
   // resolving-scope Value the layer engine now answers from the source's controller). It is
   // bounded by commander count per player — one or two, with partners — so unlike graveyards

@@ -27,7 +27,9 @@ import { transformDefinition } from '../testing/definition-transform';
 import { cachedDefinition } from './definition-cache';
 import { SELF_SUBJECT } from './ability';
 import type { Ability, Effect, KeywordAbility, TargetSpec, TokenSpec } from './ability';
+import { linkExileAndReturn } from './grammar/linked-abilities';
 import { parseEntersAsCopy } from './grammar/copy';
+import { knowsX } from './grammar/player-verb';
 import {
   CARD_TYPE_SINGULARS,
   COLOR_WORDS,
@@ -97,7 +99,8 @@ import type { Condition } from './condition';
 import { countPermanents } from './condition';
 import { CREATURE_TYPE_BY_LOWER, CREATURE_TYPES, LAND_TYPES } from './creature-types';
 import { parseCharacteristicPredicates } from './grammar/characteristics';
-import type { ProtectionQuality, StaticEffect } from './continuous-types';
+import { parseStaticSentence } from './grammar/static-sentence';
+import type { ContinuousOp, ProtectionQuality, StaticEffect } from './continuous-types';
 import type { RuleStatic } from './rule-statics';
 import type { Selector } from './selector';
 import {
@@ -255,7 +258,7 @@ function stripGenericAbilityLabel(line: string): string {
  * where it is not a permanent, which `~` (a battlefield self-reference) would misrepresent.
  */
 const SELF_REFERENCE_RE =
-  /\bThis (?:creature|artifact|enchantment|land|permanent|token|Vehicle|Equipment|Saga|planeswalker|Aura)\b/g;
+  /\bThis (?:creature|artifact|enchantment|land|permanent|token|Vehicle|Equipment|Saga|planeswalker|Aura|Siege|Spacecraft)\b/g;
 
 /**
  * Replace the card's own name â€” and the short name its rules text actually uses â€” with `~`.
@@ -303,7 +306,7 @@ function parseSpreeSpellBlock(
     .filter(Boolean);
   if (lines.length < 3 || lines[0]?.toLowerCase() !== 'spree') return null;
   const targets: TargetSpec[] = [];
-  const alloc: SlotAllocator = (kind, filter, controller, graveyardOwnerScope, stackKind) => {
+  const alloc: SlotAllocator = (kind, filter, controller, graveyardOwnerScope, extra) => {
     targets.push(
       kind === 'cardInGraveyard'
         ? graveyardCardTarget(
@@ -314,7 +317,7 @@ function parseSpreeSpellBlock(
             kind,
             ...(filter !== undefined ? { filter } : {}),
             ...(controller !== undefined ? { controller } : {}),
-            ...(stackKind !== undefined ? { stackKind } : {}),
+            ...extra,
           },
     );
     return targets.length - 1;
@@ -696,7 +699,7 @@ function parseTargetThenUntapBlock(
   const match = text.trim().match(/^(.+?)(?:\.\s+| and |, then )untap it\.?$/i);
   if (match === null) return null;
   const targets: TargetSpec[] = [];
-  const alloc: SlotAllocator = (kind, filter, controller, graveyardOwnerScope, stackKind) => {
+  const alloc: SlotAllocator = (kind, filter, controller, graveyardOwnerScope, extra) => {
     targets.push(
       kind === 'cardInGraveyard'
         ? graveyardCardTarget(
@@ -707,7 +710,7 @@ function parseTargetThenUntapBlock(
             kind,
             ...(filter === undefined ? {} : { filter }),
             ...(controller === undefined ? {} : { controller }),
-            ...(stackKind === undefined ? {} : { stackKind }),
+            ...extra,
           },
     );
     return targets.length - 1;
@@ -1522,7 +1525,7 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
   }
 
   const targets: TargetSpec[] = [];
-  const alloc: SlotAllocator = (kind, filter, controller, graveyardOwnerScope, stackKind) => {
+  const alloc: SlotAllocator = (kind, filter, controller, graveyardOwnerScope, extra) => {
     targets.push(
       kind === 'cardInGraveyard'
         ? graveyardCardTarget(
@@ -1533,7 +1536,7 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
             kind,
             ...(filter !== undefined ? { filter } : {}),
             ...(controller !== undefined ? { controller } : {}),
-            ...(stackKind !== undefined ? { stackKind } : {}),
+            ...extra,
           },
     );
     return targets.length - 1;
@@ -1542,15 +1545,9 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
   // activated (CR 115.1d, 602.2b), after every ordinary slot, or the line fails closed.
   let countSlotSeen = false;
   let ordinaryAfterCount = false;
-  const ordinaryAlloc: SlotAllocator = (
-    kind,
-    filter,
-    controller,
-    graveyardOwnerScope,
-    stackKind,
-  ) => {
+  const ordinaryAlloc: SlotAllocator = (kind, filter, controller, graveyardOwnerScope, extra) => {
     if (countSlotSeen) ordinaryAfterCount = true;
-    return alloc(kind, filter, controller, graveyardOwnerScope, stackKind);
+    return alloc(kind, filter, controller, graveyardOwnerScope, extra);
   };
   const allocCount: CountSlotAllocator = (kind, count, controller, filter, extra) => {
     // Per-player slots are expanded only for a triggered ability (CR 603.3d).
@@ -1774,6 +1771,31 @@ function parseSelfStaticBody(body: string, card: OracleCard): StaticEffect[] | n
   return effects.map((effect) => ({ ...effect, affects: SELF }));
 }
 
+/**
+ * A quoted ability a static grants ("Equipped creature has "Whenever this creature attacks, …""),
+ * in its printed casing so it reads as printed on the board. The self name inside the quotes is
+ * the granting card, not the creature that has the ability (CR 201.5a), so such text is refused.
+ */
+function parseQuotedGrant(
+  quoted: string,
+  card: OracleCard,
+  selfName: string,
+): ContinuousOp[] | null {
+  const shortName = selfName.split(',')[0] as string;
+  const names = (card.oracleText.match(/"[^"]*"/g) ?? []).some((text) => text.includes(shortName));
+  if (names && quoted.includes('~')) return null;
+  const at = card.oracleText.toLowerCase().indexOf(quoted);
+  const printed = at < 0 ? quoted : card.oracleText.slice(at, at + quoted.length);
+  const mana = parseManaAbilityLines(printed, card);
+  if (mana !== null && mana.length === 1)
+    return [{ layer: 6, addManaAbility: mana[0] as ManaAbilitySpec }];
+  const activated = parseActivatedLine(printed, card);
+  if (activated !== null) return [{ layer: 6, addActivatedAbility: activated }];
+  const triggers = parseTriggerLine(printed, card);
+  if (triggers === null || triggers.length === 0) return null;
+  return triggers.map((ability) => ({ layer: 6, addTrigger: ability }));
+}
+
 function parseStaticLineShapes(lower: string, card: OracleCard): StaticEffect[] | null {
   // "Creatures your opponents control lose flying and can't have or gain flying" (Archetype of
   // Imagination): a "can't have" denial holds against every grant, whatever its timestamp, so it
@@ -1885,6 +1907,18 @@ function parseStaticLineShapes(lower: string, card: OracleCard): StaticEffect[] 
       ];
     }
   }
+  // "Enchanted land is an Island" (Spreading Seas): it loses its other land types and the
+  // abilities its rules text gives it, and has the new type's mana ability (CR 305.7).
+  {
+    const m = lower.match(/^enchanted land is an? (plains|island|swamp|mountain|forest)$/);
+    if (m !== null)
+      return [
+        {
+          affects: { kind: 'attachedToSource' },
+          op: { layer: 4, setLandSubtype: titleCase(m[1] as string), loseAbilities: true },
+        },
+      ];
+  }
   if (lower === 'nonbasic lands are mountains') {
     return [
       {
@@ -1961,7 +1995,9 @@ function parseStaticLineShapes(lower: string, card: OracleCard): StaticEffect[] 
       const count: Value | null =
         (m[1] as string) === '~' && (m[4] as string) === 'aura attached to it'
           ? { kind: 'aurasAttachedToSource' }
-          : parseDynamicCountValue('the number of ' + (m[4] as string), card);
+          : (m[1] as string) === '~' && (m[4] as string) === 'aura and equipment attached to it'
+            ? { kind: 'aurasAttachedToSource', subtype: 'AuraOrEquipment' }
+            : parseDynamicCountValue('the number of ' + (m[4] as string), card);
       if (affects !== null && count !== null) {
         // "-X/-X" keeps its sign: the count is negated, never applied as a bonus.
         const signed = (part: string): Value =>
@@ -2215,7 +2251,9 @@ function parseStaticLineShapes(lower: string, card: OracleCard): StaticEffect[] 
         // "for each <noun>" counts like the general arm above; a non-X amount multiplies it.
         // "for each Equipment attached to it" (Golem-Skin Gauntlets): "it" is the creature this
         // source is attached to, so the count is that creature's attachments, any controller.
-        const attachedTo = countClause.match(/^(aura|equipment) attached to it$/);
+        const attachedTo = countClause.match(
+          /^(aura|equipment|aura and equipment) attached to it$/,
+        );
         const countVal: Value | null =
           m[4] !== 'for each'
             ? null
@@ -2223,6 +2261,9 @@ function parseStaticLineShapes(lower: string, card: OracleCard): StaticEffect[] 
               ? {
                   kind: 'aurasAttachedToSource',
                   ...(attachedTo[1] === 'equipment' ? { subtype: 'Equipment' as const } : {}),
+                  ...(attachedTo[1] === 'aura and equipment'
+                    ? { subtype: 'AuraOrEquipment' as const }
+                    : {}),
                   host: 'attachedTo' as const,
                 }
               : parseDynamicCountValue('the number of ' + countClause, card);
@@ -4246,6 +4287,8 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
   const spellTargets: TargetSpec[] = [];
   const spellEffects: Effect[] = [];
   const triggers: Ability[] = [];
+  // The station striation ("7+ |") the lines being read belong to.
+  let stationTier: number | undefined;
   const staticEffects: StaticEffect[] = [];
   const additionalCountersOnEntry: { affects: Selector; counter: string; count: Value }[] = [];
   const ruleStatics: RuleStatic[] = [];
@@ -4766,16 +4809,18 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       continue;
     }
     {
-      const tier = line.match(/^(\d+)\+\s*\|\s*(.+)$/);
-      if (tier !== null) {
+      const printedTier = line.match(/^(\d+)\+\s*\|\s*(.+)$/);
+      if (printedTier !== null) stationTier = Number(printedTier[1]);
+      // Every line down to the next striation belongs to this one (CR 721.2a).
+      if (stationTier !== undefined) {
         const threshold: Condition = {
           kind: 'hasCounters',
           selector: SELF,
           counter: 'charge',
           cmp: '>=',
-          n: Number(tier[1]),
+          n: stationTier,
         };
-        const tierText = tier[2] as string;
+        const tierText = printedTier === null ? line : (printedTier[2] as string);
         const tierKeywords = parseKeywordLine(tierText.toLowerCase().replace(/\.$/, ''));
         if (
           tierKeywords !== null &&
@@ -4792,23 +4837,24 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         }
         const tierTriggers = parseTriggerLine(tierText, card);
         if (tierTriggers !== null) {
-          for (const ability of tierTriggers) {
-            if (ability.trigger !== undefined) {
-              ability.trigger = {
-                ...ability.trigger,
-                condition:
-                  ability.trigger.condition === undefined
-                    ? threshold
-                    : { kind: 'allOf', of: [threshold, ability.trigger.condition] },
-              };
-            }
-          }
-          triggers.push(...tierTriggers);
+          // The permanent has the ability while it has the counters (CR 721.2a). The threshold is
+          // no intervening-if: a trigger already on the stack resolves whatever happens to them.
+          staticEffects.push(
+            ...tierTriggers.map((ability): StaticEffect => ({
+              affects: SELF,
+              op: { layer: 6, addTrigger: ability },
+              condition: threshold,
+            })),
+          );
           continue;
         }
         const tierStatics = parseStaticLine(tierText.toLowerCase().replace(/\.$/, ''), card);
         if (tierStatics !== null) {
           staticEffects.push(...tierStatics.map((effect) => ({ ...effect, condition: threshold })));
+          continue;
+        }
+        if (printedTier === null) {
+          reasons.push(`unrecognized rules text: "${printedWording(line, printedFragments)}"`);
           continue;
         }
       }
@@ -6492,7 +6538,8 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       // its later sentences say "them"/"the rest", which mean nothing on their own. The
       // whole-card attempt above only fires when the block IS the entire card; Ponder prints
       // "Draw a card." on a second line, which is what brings it here.
-      const lineLibraryBlock = parseLookAtTopBlock(lower, card);
+      const lineLibraryBlock =
+        parseLookAtTopBlock(lower, card) ?? parseExileTopPlayableBlock(lower, knowsX(card, {}));
       if (lineLibraryBlock !== null) {
         spellEffects.push(...lineLibraryBlock);
         continue;
@@ -6570,13 +6617,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       const lineEffects: Effect[] = [];
       const lineTargets: TargetSpec[] = [];
       const base = spellTargets.length;
-      const lineAlloc: SlotAllocator = (
-        kind,
-        filter,
-        controller,
-        graveyardOwnerScope,
-        stackKind,
-      ) => {
+      const lineAlloc: SlotAllocator = (kind, filter, controller, graveyardOwnerScope, extra) => {
         lineTargets.push(
           kind === 'cardInGraveyard'
             ? graveyardCardTarget(
@@ -6587,7 +6628,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
                 kind,
                 ...(filter !== undefined ? { filter } : {}),
                 ...(controller !== undefined ? { controller } : {}),
-                ...(stackKind !== undefined ? { stackKind } : {}),
+                ...extra,
               },
         );
         return base + lineTargets.length - 1;
@@ -6602,10 +6643,10 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         filter,
         controller,
         graveyardOwnerScope,
-        stackKind,
+        extra,
       ) => {
         if (countSlotSeen) ordinaryAfterCount = true;
-        return lineAlloc(kind, filter, controller, graveyardOwnerScope, stackKind);
+        return lineAlloc(kind, filter, controller, graveyardOwnerScope, extra);
       };
       const lineAllocCount: CountSlotAllocator = (kind, count, controller, filter, extra) => {
         // Per-player slots are expanded only for a triggered ability (CR 603.3d).
@@ -6686,6 +6727,20 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         continue;
       }
     }
+    // Several predicates about one subject, a trailing "as long as", or a condition that names the
+    // object it goes on to describe. Last, so every line another reader knows keeps its reading.
+    {
+      const sentence = parseStaticSentence(lower, card, {
+        statics: (text) => parseStaticLine(text, card),
+        rules: (text) => parseRuleStaticLine(text, card),
+        quoted: (text) => parseQuotedGrant(text, card, selfName),
+      });
+      if (sentence !== null) {
+        staticEffects.push(...sentence.statics);
+        ruleStatics.push(...sentence.rules);
+        continue;
+      }
+    }
     reasons.push(`unrecognized rules text: "${printedWording(reasonLine, printedFragments)}"`);
   }
 
@@ -6760,6 +6815,22 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     manaAbilities.length = 0;
     manaAbilities.push(...pathwayLand.manaAbilities);
   }
+  // The power/toughness box belongs to the last striation: with that many charge counters the
+  // Spacecraft is also a creature (CR 721.2b).
+  if (stationTier !== undefined && card.power !== null)
+    staticEffects.push({
+      affects: SELF,
+      op: { layer: 4, addTypes: ['Creature'] },
+      condition: {
+        kind: 'hasCounters',
+        selector: SELF,
+        counter: 'charge',
+        cmp: '>=',
+        n: stationTier,
+      },
+    });
+  if (!linkExileAndReturn(triggers))
+    reasons.push('unrecognized rules text: "return the exiled card" (no single linked exile)');
   // An authored override may implement lines the grammar cannot read (ADR 0010). It clears
   // only the specific reasons it names, so an errata'd card re-opens loudly rather than
   // silently keeping stale behavior â€” see `overrides/index.ts`.

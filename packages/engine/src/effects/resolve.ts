@@ -94,6 +94,7 @@ import type {
   StackAbilitySnapshot,
   TokenSpec,
   WardCost,
+  MassLimits,
 } from '../cards/ability';
 import type {
   Ability,
@@ -2565,6 +2566,7 @@ function* executeAbilityEffects(
             escaped: source.resolvingStackObject.escaped === true,
             ...(source.resolvingStackObject.evoked === true ? { evoked: true } : {}),
             castDuringOwnMainPhase: source.resolvingStackObject.castDuringOwnMainPhase === true,
+            castFromGraveyard: source.resolvingStackObject.card?.castFromZone === 'graveyard',
           },
         }),
     ...(targets !== undefined ? { targets } : {}),
@@ -2900,6 +2902,32 @@ function* executeAbilityEffects(
         return permanent === undefined ? [] : [permanent as EnginePermanent];
       });
     });
+  };
+
+  /** A mass effect's group: its selector within its printed limits, fixed once (CR 611.2c). */
+  const massAffected = (
+    group: { selector: Selector } & MassLimits,
+    eventPlayerId?: PlayerId,
+  ): EnginePermanent[] => {
+    const bounds: Selector[] = [];
+    if (group.maxManaValue !== undefined)
+      bounds.push(manaValueAtMost(amountOf(group.maxManaValue)));
+    if (group.maxToughness !== undefined)
+      bounds.push({ kind: 'toughnessAtMost', n: amountOf(group.maxToughness) });
+    const player = (field: 'controlledBy' | 'ownedBy'): ObjectId | null | undefined =>
+      group[field] === undefined ? undefined : ref(group[field]);
+    const controllerId = player('controlledBy');
+    const ownerId = player('ownedBy');
+    return affectedBy(
+      ctx,
+      source,
+      bounds.length === 0 ? group.selector : allOf(group.selector, ...bounds),
+      eventPlayerId,
+    ).filter(
+      (permanent) =>
+        (controllerId === undefined || permanent.controllerId === controllerId) &&
+        (ownerId === undefined || permanent.ownerId === ownerId),
+    );
   };
 
   /** Resolve an effect referent to an object id, or null when it is gone / no longer legal. */
@@ -4329,7 +4357,7 @@ function* executeAbilityEffects(
               ]
             : [],
         );
-        const affected = affectedBy(ctx, source, effect.selector, extraScope?.eventPlayerId).filter(
+        const affected = massAffected(effect, extraScope?.eventPlayerId).filter(
           (permanent) => !spared.has(permanent.id),
         );
         const facts = yield* destroySimultaneously(
@@ -5078,14 +5106,14 @@ function* executeAbilityEffects(
         // permanent can change what the selector would match (an anthem leaving, a type-changer
         // going away), and a mass bounce must not re-derive its own targets mid-resolution.
         // They leave in one event, so leave triggers see each other leave (CR 603.10a).
-        yield* movePermanentsTogether(ctx, affectedBy(ctx, source, effect.selector), {
+        yield* movePermanentsTogether(ctx, massAffected(effect), {
           zone: 'hand',
         });
         break;
       }
       case 'exileEach': {
         // Same fixed-set rule as `returnToHandEach`/`destroyEach` above it.
-        const affected = affectedBy(ctx, source, effect.selector);
+        const affected = massAffected(effect);
         noteExiled(affected);
         yield* movePermanentsTogether(ctx, affected, { zone: 'exile' });
         break;
@@ -5100,9 +5128,17 @@ function* executeAbilityEffects(
         // under the source's controller, and a card returned to hand goes to its owner's hand.
         const owners =
           effect.scope === 'all' ? ctx.state.players : [playerById(ctx, source.controllerId)];
+        const bounds: Selector[] = [];
+        if (effect.op === 'graveyardToBattlefieldEach') {
+          if (effect.minManaValue !== undefined)
+            bounds.push(manaValueAtLeast(amountOf(effect.minManaValue)));
+          if (effect.maxManaValue !== undefined)
+            bounds.push(manaValueAtMost(amountOf(effect.maxManaValue)));
+        }
+        const filter = bounds.length === 0 ? effect.filter : allOf(effect.filter, ...bounds);
         const matching = owners.flatMap((owner) =>
           owner.graveyard.filter((card) =>
-            selectMatches(cardZoneCandidate(ctx, card, owner.id), effect.filter, {
+            selectMatches(cardZoneCandidate(ctx, card, owner.id), filter, {
               cardId: source.cardId,
               controllerId: source.controllerId,
             }),
@@ -5302,6 +5338,9 @@ function* executeAbilityEffects(
           name: effect.name,
           controllerId: owner.id,
           abilities: effect.abilities,
+          ...(effect.staticEffects === undefined
+            ? {}
+            : { staticEffects: effect.staticEffects, timestamp: ctx.state.nextTimestamp++ }),
         });
         emit(ctx, 'createEmblem', { player: owner.id, name: effect.name }, owner.id);
         break;
@@ -6606,9 +6645,10 @@ function* executeAbilityEffects(
       case 'sacrificeEachPlayer': {
         // CR 101.4: each player chooses in APNAP order, then everything chosen is sacrificed at
         // once — the same shape as `sacrificeOneEachOpponent`.
+        const count = Math.max(0, amountOf(effect.count));
         const selected: EnginePermanent[] = [];
-        for (const player of playersInApnapOrder(ctx)) {
-          for (let i = 0; i < effect.count; i++) {
+        for (const player of effect.scope === 'you' ? [controller] : playersInApnapOrder(ctx)) {
+          for (let i = 0; i < count; i++) {
             const candidates = ctx.state.battlefield.filter(
               (perm) =>
                 perm.controllerId === player.id &&
@@ -6620,13 +6660,13 @@ function* executeAbilityEffects(
             );
             if (candidates.length === 0) break;
             // Owing at least as many as they have is no choice at all: all of them go.
-            if (candidates.length <= effect.count - i) {
+            if (candidates.length <= count - i) {
               selected.push(...candidates);
               break;
             }
             const chosen = yield* chooseCard(ctx, {
               player: player.id,
-              prompt: `${source.name}: choose a ${effect.filter === 'creature' ? 'creature' : 'permanent'} to sacrifice (${i + 1} of ${effect.count})`,
+              prompt: `${source.name}: choose a ${effect.filter === 'creature' ? 'creature' : 'permanent'} to sacrifice (${i + 1} of ${count})`,
               cards: candidates,
               type: 'sacrifice',
               verb: 'Sacrifice',
@@ -6636,6 +6676,42 @@ function* executeAbilityEffects(
           }
         }
         yield* movePermanentsToGraveyard(ctx, selected, 'sacrifice');
+        break;
+      }
+      case 'shuffleHandIntoLibraryThenDraw': {
+        const players = effect.scope === 'you' ? [controller] : playersInApnapOrder(ctx);
+        const sizes = players.map((player) => player.hand.length);
+        for (const player of players) {
+          yield* moveObjects(ctx, [...player.hand], { zone: 'library' });
+          shuffleLibrary(ctx, player);
+        }
+        for (const [index, player] of players.entries())
+          yield* drawCards(ctx, player, sizes[index] as number);
+        break;
+      }
+      case 'eachPlayerReanimatesOne': {
+        const returning: EngineCardObject[] = [];
+        for (const player of playersInApnapOrder(ctx)) {
+          const cards = player.graveyard.filter((card) =>
+            selectMatches(cardZoneCandidate(ctx, card, player.id), effect.filter, {
+              cardId: source.cardId,
+              controllerId: source.controllerId,
+            }),
+          );
+          const chosen =
+            cards.length <= 1
+              ? (cards[0] ?? null)
+              : yield* chooseCard(ctx, {
+                  player: player.id,
+                  prompt: `${source.name}: choose a card to put onto the battlefield from your graveyard.`,
+                  cards,
+                  type: 'chooseCard',
+                  verb: 'Put onto the battlefield',
+                });
+          if (chosen !== null) returning.push(chosen);
+        }
+        // Without a named controller each card enters under its owner's control.
+        yield* moveObjects(ctx, returning, { zone: 'battlefield' });
         break;
       }
       case 'eventPlayerSacrificesPermanents': {
@@ -9548,6 +9624,11 @@ function* executeAbilityEffects(
           controllerId: effect.under === 'owner' ? cardObj.ownerId : source.controllerId,
           ...(effect.tapped === true ? { entersTapped: true } : {}),
           ...(effect.withCounter !== undefined && { withCounters: { [effect.withCounter]: 1 } }),
+          ...(effect.entersWith !== undefined && {
+            withCounters: Object.fromEntries(
+              effect.entersWith.map(({ counter, count }) => [counter, count]),
+            ),
+          }),
         });
         if (effect.gainsHaste === true && entered !== null && entered.zone === 'battlefield')
           ctx.state.effects.push({
@@ -11484,6 +11565,27 @@ function* executeAbilityEffects(
             candidate.cardId === source.cardId && candidate.leftBattlefieldObjectId === departed,
         );
         if (card === undefined) break;
+        if (effect.delay === 'nextEndStep') {
+          ctx.state.delayedTriggers.push({
+            id: `dt-${ctx.state.nextObjectNum++}`,
+            sourceCardId: source.cardId,
+            sourceOracleId: source.oracleId as never,
+            controllerId: source.controllerId,
+            targetId: card.cardId,
+            targetObjectId: card.id,
+            when: 'endStep',
+            ability: {
+              kind: 'triggered',
+              targets: [],
+              effects: [
+                { op: 'returnRememberedGraveyardCard', returnUnder: 'owner', toHand: true },
+              ],
+              description: `Return ${card.name} to its owner's hand`,
+            },
+            expiry: 'onFire',
+          });
+          break;
+        }
         yield* moveObject(ctx, card, { zone: 'hand' });
         break;
       }
@@ -11639,6 +11741,11 @@ function* executeAbilityEffects(
           .flatMap((player) => player.graveyard)
           .find((candidate) => candidate.id === remembered);
         if (card === undefined) break;
+        if (effect.toHand === true) {
+          emit(ctx, 'returnToHand', { target: card.name, source: source.name });
+          yield* moveObject(ctx, card, { zone: 'hand' });
+          break;
+        }
         const host = effect.attachToObjectId;
         if (host !== undefined && findPermanent(ctx, host) === undefined) break;
         // Logged only once it lands: moveObject refuses a host the Aura can't enchant.
@@ -12340,7 +12447,7 @@ function* executeAbilityEffects(
         break;
       }
       case 'tapEach': {
-        for (const perm of affectedBy(ctx, source, effect.selector, extraScope?.eventPlayerId)) {
+        for (const perm of massAffected(effect, extraScope?.eventPlayerId)) {
           if (perm.tapped) continue;
           perm.tapped = true;
           queueTriggersForObject(ctx, 'becomesTapped', perm);
@@ -12470,6 +12577,15 @@ function* executeAbilityEffects(
             countTargets,
             divisionAmounts,
           );
+        break;
+      }
+      case 'returnExiledWithSource': {
+        // The source as it last was: this resolves after it left the battlefield (CR 607.2a).
+        const self = sourceObjectState(ctx, scope);
+        const linked =
+          self !== undefined && 'exiledWithIds' in self ? (self.exiledWithIds ?? []) : [];
+        const cards = ctx.state.exile.filter((card) => linked.includes(card.id));
+        yield* moveObjects(ctx, cards, { zone: 'battlefield' });
         break;
       }
       case 'returnRandomExiledWithSourceToHand': {
@@ -14686,10 +14802,15 @@ interface SacrificedFacts {
   power: number;
   toughness: number;
   manaValue: number;
+  legendary: boolean;
 }
 
 function sacrificedFactsOf(ctx: GameContext, permanent: EnginePermanent): SacrificedFacts {
-  return { ...effectivePT(ctx, permanent), manaValue: permanentManaValue(ctx, permanent) };
+  return {
+    ...effectivePT(ctx, permanent),
+    manaValue: permanentManaValue(ctx, permanent),
+    legendary: computeCharacteristics(ctx, permanent).supertypes.includes('Legendary'),
+  };
 }
 
 /** Facts a cost payment leaves for the ability's resolution scope. */
@@ -14698,18 +14819,23 @@ export interface CostPaymentFacts {
   sacrificedPower?: number;
   sacrificedToughness?: number;
   sacrificedManaValue?: number;
+  sacrificedLegendary?: number;
 }
 
 /** The scope fields recording the one permanent a sacrifice cost took, if it took one. */
 export function sacrificedFacts(
   sacrificed: SacrificedFacts | undefined,
-): Pick<CostPaymentFacts, 'sacrificedPower' | 'sacrificedToughness' | 'sacrificedManaValue'> {
+): Pick<
+  CostPaymentFacts,
+  'sacrificedPower' | 'sacrificedToughness' | 'sacrificedManaValue' | 'sacrificedLegendary'
+> {
   return sacrificed === undefined
     ? {}
     : {
         sacrificedPower: sacrificed.power,
         sacrificedToughness: sacrificed.toughness,
         sacrificedManaValue: sacrificed.manaValue,
+        sacrificedLegendary: sacrificed.legendary ? 1 : 0,
       };
 }
 

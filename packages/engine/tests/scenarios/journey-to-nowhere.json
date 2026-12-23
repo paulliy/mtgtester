@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "card": "Journey to Nowhere",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Undo",
+      "typeLine": "Instant",
+      "manaCost": "{W}",
+      "oracleText": "Destroy target enchantment."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "journey-to-nowhere-exile-and-return",
+      "title": "Journey to Nowhere: the exiled creature returns when it leaves",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Journey to Nowhere and exile P2's Scenario Bear. Then destroy Journey to Nowhere with Scenario Undo."
+      ],
+      "expectedOutcome": "Scenario Bear is exiled, then returns under P2's control.",
+      "seats": {
+        "P1": {
+          "hand": ["Journey to Nowhere", "Scenario Undo"],
+          "battlefield": ["Plains", "Plains", "Plains"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Journey to Nowhere/"
+        },
+        {
+          "player": "P1",
+          "choose": "Pass priority"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Undo/",
+          "targets": ["Journey to Nowhere"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Journey to Nowhere"]
+          }
+        },
+        {
+          "event": {
+            "type": "exile",
+            "count": 1
+          }
+        }
+      ]
+    }
+  ]
+}

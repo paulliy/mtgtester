@@ -154,6 +154,8 @@ export type Condition =
   | { kind: 'evolves' }
   /** Addendum: "if you cast this spell during your main phase" (Unbreakable Formation). */
   | { kind: 'castDuringYourMainPhase' }
+  /** "If this spell was cast from a graveyard" (Increasing Devotion). A copy was not cast. */
+  | { kind: 'castFromGraveyard' }
   | { kind: 'hasCounters'; selector: Selector; counter: string; cmp: '>=' | '<='; n: number }
   | { kind: 'enteredThisTurn' }
   | { kind: 'createdTokenThisTurn' }
@@ -406,6 +408,7 @@ export function isChoiceCondition(condition: Condition): boolean {
     case 'evoked':
     case 'evolves':
     case 'castDuringYourMainPhase':
+    case 'castFromGraveyard':
     case 'hasCounters':
     case 'enteredThisTurn':
     case 'putCounterOnCreatureThisTurn':
@@ -911,6 +914,13 @@ export function evaluateCondition(
       );
       return (stackObject?.announcedX ?? 0) >= condition.n;
     }
+    case 'castFromGraveyard':
+      if (source.sourceCastState !== undefined)
+        return source.sourceCastState.castFromGraveyard === true;
+      return ctx.state.stack.some(
+        (candidate) =>
+          candidate.id === source.objectId && candidate.card?.castFromZone === 'graveyard',
+      );
     case 'castDuringYourMainPhase':
       if (source.sourceCastState !== undefined)
         return source.sourceCastState.castDuringOwnMainPhase === true;

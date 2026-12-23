@@ -251,11 +251,12 @@ describe('attached-subject clauses', () => {
   });
 
   it('a clause the grammar cannot read leaves the card unmodeled instead of half-modeled', () => {
-    // Tenza's conditional buffs and Thran Power Suit's two-type "attached to it" count with ward
-    // have no parse yet. (One type, "for each Aura attached to it", reads since batch 38.)
+    // Tenza's conditional buffs have no parse yet, and neither does a count of a counter kind on
+    // the attached creature. (Thran Power Suit's "for each Aura and Equipment attached to it and
+    // has ward {2}" reads since the whole-sentence grammar.)
     for (const text of [
       "Equipped creature gets +1/+1. As long as it's legendary, it gets an additional +2/+2. As long as it's red, it has trample.",
-      'Equipped creature gets +1/+1 for each Aura and Equipment attached to it and has ward {2}.',
+      'Equipped creature gets +1/+1 for each Saga and Class attached to it and has ward {2}.',
     ]) {
       const def = interpretCard(
         oracle({ name: 'Lab Attached', typeLine: 'Artifact — Equipment', oracleText: text }),

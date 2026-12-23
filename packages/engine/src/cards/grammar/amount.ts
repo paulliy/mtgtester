@@ -8,7 +8,8 @@
 import type { Color, OracleCard } from '@mtg/shared';
 import { COLOR_WORDS, parseAmount } from './words';
 import { parseCardFilterPhrase, parseSubject } from './subject';
-import { ENTERED_THIS_TURN, YOURS, allOf } from '../selector';
+import { ENTERED_THIS_TURN, YOURS, allOf, anyOf } from '../selector';
+import type { Selector } from '../selector';
 import type { Value } from '../value';
 import { constant } from '../value';
 import { noteSlotFailure } from './diagnostics';
@@ -162,6 +163,25 @@ function parseDynamicCountValueUntraced(
             : 'all',
       };
   }
+  // "for each creature and/or enchantment you control" (Strength of the Harvest), "for each
+  // Dwarf, Equipment, and/or Vehicle you control" (Bearded Axe): one object counts once.
+  const either = text.match(/^the number of ([a-z, ]+?),? and\/or ([a-z]+) you control$/);
+  if (either !== null) {
+    const kinds = [...(either[1] as string).split(', '), either[2] as string].map((word) =>
+      parseSubject(word, card),
+    );
+    if (kinds.some((kind) => kind === null)) return null;
+    return {
+      kind: 'countPermanents',
+      selector: allOf(anyOf(...(kinds as Selector[])), YOURS),
+      scope: 'you',
+    };
+  }
+  // "for each Aura and Equipment attached to it / to ~" (Thran Power Suit, Kellan).
+  const attachments = text.match(
+    /^the number of aura and equipment attached to (?:~|this creature)$/,
+  );
+  if (attachments !== null) return { kind: 'aurasAttachedToSource', subtype: 'AuraOrEquipment' };
   const number = text.match(/^(?:the )?number of (.+)$/);
   if (number !== null) {
     const noun = number[1] as string;
@@ -183,6 +203,8 @@ function parseDynamicCountValueUntraced(
   // ability's cost sacrificed, as it last existed. The validator refuses it on an ability whose
   // cost does not sacrifice exactly one permanent.
   if (text === "the sacrificed creature's power") return { kind: 'sacrificedPower' };
+  if (/^the mana value of the sacrificed (?:creature|artifact|permanent)$/.test(text))
+    return { kind: 'sacrificedManaValue' };
   if (text === "the sacrificed creature's toughness") return { kind: 'sacrificedToughness' };
   {
     const sacrificedMv = text.match(

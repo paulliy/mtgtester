@@ -4096,6 +4096,8 @@ function queueObjectEventTriggers(
         // "deals damage to an opponent" (Curiosity): an opponent of the watching ability's
         // controller, whoever controls the creature that dealt it.
         if (when === 'dealsDamageToOpponent' && s.playerId === source.controllerId) return false;
+        if ('toYou' in spec && spec.toYou === true && s.playerId !== source.controllerId)
+          return false;
         if ('toOpponent' in spec && spec.toOpponent === true && s.playerId === source.controllerId)
           return false;
         if ('forMana' in spec && spec.forMana === true && s.forMana !== true) return false;
@@ -4530,6 +4532,7 @@ function matchesEntryRestrictions(
   watcherControllerId: PlayerId,
 ): boolean {
   if ('entersUntapped' in spec && spec.entersUntapped === true && permanent.tapped) return false;
+  if ('entersTapped' in spec && spec.entersTapped === true && !permanent.tapped) return false;
   if ('entersFrom' in spec && spec.entersFrom !== undefined) {
     if (
       permanent.enteredFromZone !== spec.entersFrom.zone &&

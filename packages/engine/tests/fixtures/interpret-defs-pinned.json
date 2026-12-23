@@ -75295,19 +75295,19 @@
           "kind": "allOf",
           "of": [
             {
-              "kind": "type",
-              "value": "Land"
-            },
-            {
               "kind": "controller",
               "who": "you"
+            },
+            {
+              "kind": "type",
+              "value": "Land"
             }
           ]
         },
         "op": {
           "addActivatedAbility": {
             "ability": {
-              "description": "Tap — create a Treasure token",
+              "description": "{T}: Create a Treasure token",
               "effects": [
                 {
                   "count": {

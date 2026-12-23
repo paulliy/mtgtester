@@ -260,91 +260,6 @@ const BATCH_API_01: readonly CompiledCard[] = [
 
 const BATCH_CHUNK_001: readonly CompiledCard[] = [
   {
-    oracleId: 'a4d751e0-41c1-4e90-853d-512f385acd81',
-    name: 'All That Glitters',
-    handledLines: [
-      'Enchanted creature gets +1/+1 for each artifact and/or enchantment you control.',
-    ],
-    def: {
-      staticEffects: [
-        {
-          affects: {
-            kind: 'attachedToSource',
-          },
-          op: {
-            layer: 7,
-            sublayer: 'd',
-            power: {
-              kind: 'times',
-              of: {
-                kind: 'countPermanents',
-                selector: {
-                  kind: 'allOf',
-                  of: [
-                    {
-                      kind: 'controller',
-                      who: 'you',
-                    },
-                    {
-                      kind: 'anyOf',
-                      of: [
-                        {
-                          kind: 'type',
-                          value: 'Artifact',
-                        },
-                        {
-                          kind: 'type',
-                          value: 'Enchantment',
-                        },
-                      ],
-                    },
-                  ],
-                },
-                scope: 'you',
-              },
-              n: 1,
-            },
-            toughness: {
-              kind: 'times',
-              of: {
-                kind: 'countPermanents',
-                selector: {
-                  kind: 'allOf',
-                  of: [
-                    {
-                      kind: 'controller',
-                      who: 'you',
-                    },
-                    {
-                      kind: 'anyOf',
-                      of: [
-                        {
-                          kind: 'type',
-                          value: 'Artifact',
-                        },
-                        {
-                          kind: 'type',
-                          value: 'Enchantment',
-                        },
-                      ],
-                    },
-                  ],
-                },
-                scope: 'you',
-              },
-              n: 1,
-            },
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-001',
-    patchSha256: '6b2697a13bfedee20ebcc905c993eac9b99e77e9c419a64ccba3c9080a0f73c6',
-    behaviorSha256: '2d211211f4f5431efd0a78d0964998d2e08bb1337fbb173862a75ba1965eea52',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '9396546c-d067-4ce3-9c3d-b62cca970b4f',
     name: 'Asceticism',
     handledLines: ['{1}{G}: Regenerate target creature.'],
@@ -5913,31 +5828,6 @@ const BATCH_CHUNK_002: readonly CompiledCard[] = [
 
 const BATCH_CHUNK_003: readonly CompiledCard[] = [
   {
-    oracleId: '947a2665-2f4d-4193-8768-118f85334549',
-    name: 'Abundant Growth',
-    handledLines: ['Enchanted land has "{T}: Add one mana of any color."'],
-    def: {
-      staticEffects: [
-        {
-          affects: {
-            kind: 'attachedToSource',
-          },
-          op: {
-            layer: 6,
-            addManaAbility: {
-              units: [['W', 'U', 'B', 'R', 'G']],
-            },
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-003',
-    patchSha256: '9ca242688508cf10ec3f7d9d37dc687784651868342e6cff3ce875a0599dfb1c',
-    behaviorSha256: 'e47c442a801e500d914d2d56ac445c186ea16bb12ee69e58309610fd8b1ed52d',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '48edc348-93f6-4dce-9cc4-7244d76b6f4a',
     name: 'Accursed Duneyard',
     handledLines: [
@@ -7732,59 +7622,6 @@ const BATCH_CHUNK_003: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'c15cad77-e70f-42cc-a9f5-50e1fd8c9c96',
-    name: 'Shoreline Looter',
-    handledLines: [
-      'Whenever this creature deals combat damage to a player, draw a card. Then discard a card unless there are seven or more cards in your graveyard.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'dealsCombatDamageToPlayer',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'draw',
-              count: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-            {
-              op: 'conditionalEffect',
-              condition: {
-                kind: 'cardsInYourGraveyard',
-                cmp: '>=',
-                n: 7,
-              },
-              then: [],
-              else: [
-                {
-                  op: 'discard',
-                  count: 1,
-                },
-              ],
-            },
-          ],
-          description:
-            'Threshold — Whenever this creature deals combat damage to a player, draw a card. Then discard a card unless there are seven or more cards in your graveyard.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-003',
-    patchSha256: 'e0988cc9e7bd628f67300c51e0b9474e9328583522efd5e404b92b3858afe18f',
-    behaviorSha256: 'f78a9a2b4714c4a8a1030ad28c4da06639895d7c257eea4be7e72f5f7f8b2365',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '62d7ed6e-c386-477e-b155-982c3790f842',
     name: "Soul's Fire",
     handledLines: ['Target creature you control deals damage equal to its power to any target.'],
@@ -9275,53 +9112,6 @@ const BATCH_CHUNK_004: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '1c06c093-18ab-49e6-a82d-38e826d25016',
-    name: 'Harmonic Sliver',
-    handledLines: [
-      'All Slivers have "When this permanent enters, destroy target artifact or enchantment."',
-    ],
-    def: {
-      staticEffects: [
-        {
-          affects: {
-            kind: 'subtype',
-            value: 'Sliver',
-          },
-          op: {
-            layer: 6,
-            addTrigger: {
-              kind: 'triggered',
-              trigger: {
-                when: 'enters',
-                subject: {
-                  kind: 'self',
-                },
-              },
-              targets: [
-                {
-                  kind: 'artifactOrEnchantment',
-                },
-              ],
-              effects: [
-                {
-                  op: 'destroy',
-                  target: 0,
-                },
-              ],
-              optional: false,
-              description: 'When this permanent enters, destroy target artifact or enchantment.',
-            },
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-004',
-    patchSha256: '730d2e32ce09cf86efa1020b2f866cf4359e9c017b7c84308090a7b1d4680fe4',
-    behaviorSha256: '6943bd9f58b34d8d46fa6b9b71a3a8a0d7a726dce6261588247dcc955c285924',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '4ea488b2-5ba0-4565-b928-570c8e03b926',
     name: 'Heliod, God of the Sun',
     handledLines: ["As long as your devotion to white is less than five, ~ isn't a creature."],
@@ -9354,56 +9144,6 @@ const BATCH_CHUNK_004: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-004',
     patchSha256: 'b239f91c3490fd93ca393d24799c9ac7b162760fc9064764d0a5b788ae03c086',
     behaviorSha256: '93e77600242712baf16215444025fc26234ab0c866ae198cbfbe1b698e8ee46e',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'f707dfb5-dfa9-471b-ac29-5435c30069cc',
-    name: "Hero's Heirloom",
-    handledLines: ['As long as equipped creature is legendary, it has trample and haste.'],
-    def: {
-      staticEffects: [
-        {
-          affects: {
-            kind: 'allOf',
-            of: [
-              {
-                kind: 'attachedToSource',
-              },
-              {
-                kind: 'supertype',
-                value: 'Legendary',
-              },
-            ],
-          },
-          op: {
-            layer: 6,
-            addKeyword: 'trample',
-          },
-        },
-        {
-          affects: {
-            kind: 'allOf',
-            of: [
-              {
-                kind: 'attachedToSource',
-              },
-              {
-                kind: 'supertype',
-                value: 'Legendary',
-              },
-            ],
-          },
-          op: {
-            layer: 6,
-            addKeyword: 'haste',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-004',
-    patchSha256: '7ee304551163a864835d9d95fe4a70d76414ab20138df1c4770baefd66981937',
-    behaviorSha256: 'fc15e7a6be3dd6c104d512d326707cd0a998be7c4268dc356ca0ab08de5bbe13',
     acceptedBy: 'main-thread',
   },
   {
@@ -10283,59 +10023,6 @@ const BATCH_CHUNK_004: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '2d584333-b25e-4291-a2c9-80c6d9f8732a',
-    name: 'Squirrel Nest',
-    handledLines: ['Enchanted land has "{T}: Create a 1/1 green Squirrel creature token."'],
-    def: {
-      staticEffects: [
-        {
-          affects: {
-            kind: 'attachedToSource',
-          },
-          op: {
-            layer: 6,
-            addActivatedAbility: {
-              costs: [
-                {
-                  kind: 'tap',
-                },
-              ],
-              timing: 'any',
-              ability: {
-                kind: 'activated',
-                targets: [],
-                effects: [
-                  {
-                    op: 'createToken',
-                    spec: {
-                      name: 'Squirrel',
-                      typeLine: 'Token Creature — Squirrel',
-                      types: ['Creature'],
-                      subtypes: ['Squirrel'],
-                      colors: ['G'],
-                      power: 1,
-                      toughness: 1,
-                    },
-                    count: {
-                      kind: 'const',
-                      n: 1,
-                    },
-                  },
-                ],
-                description: '{T}: Create a 1/1 green Squirrel creature token.',
-              },
-            },
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-004',
-    patchSha256: 'c4631c00f9c0b6aff8646a99b59bc2b4de960ef2c3d1c803978a48bef77cc59e',
-    behaviorSha256: 'e1fdf8af9218c86fb9e89402a6410e833848a63933ab56d67893c853acc6c9d8',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '48220e6c-5752-46e0-9b7f-f0eef274d929',
     name: 'Star of Extinction',
     handledLines: [
@@ -10541,51 +10228,6 @@ const BATCH_CHUNK_004: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-004',
     patchSha256: 'd685b356c4a0f7a2ae2f9c1f580495ecffda106f2cffc52965006c503dcd1081',
     behaviorSha256: '049af7f2104f81a17c022a0f6a066d96a33d0e2d66c34aea963ddeae80228938',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '872bebff-720d-459b-8f86-fb9129a8d1fb',
-    name: 'Svyelun of Sea and Sky',
-    handledLines: ['~ has indestructible as long as you control at least two other Merfolk.'],
-    def: {
-      staticEffects: [
-        {
-          affects: {
-            kind: 'self',
-          },
-          op: {
-            layer: 6,
-            addKeyword: 'indestructible',
-          },
-          condition: {
-            kind: 'countPermanents',
-            selector: {
-              kind: 'allOf',
-              of: [
-                {
-                  kind: 'other',
-                },
-                {
-                  kind: 'controller',
-                  who: 'you',
-                },
-                {
-                  kind: 'subtype',
-                  value: 'Merfolk',
-                },
-              ],
-            },
-            scope: 'you',
-            cmp: '>=',
-            n: 2,
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-004',
-    patchSha256: '36a4e46ae70a02ac3552720deceb8d9dd8f2c984fe41a7b167ff0facc0a1a1c8',
-    behaviorSha256: '4e46946d909f9bca8ca87a3b73da84f6d344eec6a880fc082ad623ed7435f185',
     acceptedBy: 'main-thread',
   },
   {
@@ -11104,79 +10746,6 @@ const BATCH_CHUNK_005: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-005',
     patchSha256: '1b79c0a814335c6d3d22dc4829cf0249b05f8ea01f4142ce5b035e992e1ceb06',
     behaviorSha256: '479f7a20eb137c819c9f102c489d04e96a5736f486b078ab2a4f17c475b9118e',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '6d56bd32-f47a-4e54-a88e-b69d16283ea4',
-    name: 'Dazzling Denial',
-    handledLines: [
-      'Counter target spell unless its controller pays {2}. If you control a Bird, counter that spell unless its controller pays {4} instead.',
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [
-          {
-            kind: 'spell',
-          },
-        ],
-        effects: [
-          {
-            op: 'conditionalEffect',
-            condition: {
-              kind: 'countPermanents',
-              selector: {
-                kind: 'subtype',
-                value: 'Bird',
-              },
-              scope: 'you',
-              cmp: '>=',
-              n: 1,
-            },
-            then: [
-              {
-                op: 'counterUnlessControllerPays',
-                target: 0,
-                cost: {
-                  generic: 4,
-                  colored: {
-                    W: 0,
-                    U: 0,
-                    B: 0,
-                    R: 0,
-                    G: 0,
-                  },
-                  colorless: 0,
-                },
-              },
-            ],
-            else: [
-              {
-                op: 'counterUnlessControllerPays',
-                target: 0,
-                cost: {
-                  generic: 2,
-                  colored: {
-                    W: 0,
-                    U: 0,
-                    B: 0,
-                    R: 0,
-                    G: 0,
-                  },
-                  colorless: 0,
-                },
-              },
-            ],
-          },
-        ],
-        description:
-          'Counter target spell unless its controller pays {2}. If you control a Bird, counter that spell unless its controller pays {4} instead.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-005',
-    patchSha256: 'd3b965af614961d33716f3147e19e1b14b30bd8f76761bd23dd7a124e1f5df07',
-    behaviorSha256: '9c3fe9a8b0de30dfd8c203532682ee7d52a777573cc17f1f8ac1e434c905de80',
     acceptedBy: 'main-thread',
   },
   {
@@ -12287,78 +11856,6 @@ const BATCH_CHUNK_005: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-005',
     patchSha256: '9a085e30b07c0e32e8130c2a86f366c6671063b8f260c5c3ffa3727d6862538d',
     behaviorSha256: '1e31db2d7ccf6965477e24aa4eabfc5e4344a78ac9f09c0708d98eaa0e36ede1',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '1bf982e9-5868-46bf-81e3-f29ada33d169',
-    name: 'Psychotic Fury',
-    handledLines: ['Target multicolored creature gains double strike until end of turn.'],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [
-          {
-            kind: 'creature',
-            filter: {
-              kind: 'allOf',
-              of: [
-                {
-                  kind: 'not',
-                  of: {
-                    kind: 'isMonocolored',
-                  },
-                },
-                {
-                  kind: 'anyOf',
-                  of: [
-                    {
-                      kind: 'color',
-                      value: 'W',
-                    },
-                    {
-                      kind: 'color',
-                      value: 'U',
-                    },
-                    {
-                      kind: 'color',
-                      value: 'B',
-                    },
-                    {
-                      kind: 'color',
-                      value: 'R',
-                    },
-                    {
-                      kind: 'color',
-                      value: 'G',
-                    },
-                  ],
-                },
-              ],
-            },
-          },
-        ],
-        effects: [
-          {
-            op: 'grantKeywordUntilEot',
-            target: 0,
-            keyword: 'double strike',
-          },
-          {
-            op: 'draw',
-            count: {
-              kind: 'const',
-              n: 1,
-            },
-          },
-        ],
-        description:
-          'Target multicolored creature gains double strike until end of turn. Draw a card.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-005',
-    patchSha256: '81011698e47496848cc630087011b0a3f1d9b08bea2183062633a347c9ed8f02',
-    behaviorSha256: '1bba7f2b7f0466b105534fec7d6fa487d1ce555d0ececa3a2817b9ac9bbc1d4b',
     acceptedBy: 'main-thread',
   },
   {
@@ -14695,49 +14192,6 @@ const BATCH_CHUNK_006: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'edb8a6d6-9e25-4048-a842-e854eece42c2',
-    name: 'Hibernation Sliver',
-    handledLines: ['All Slivers have "Pay 2 life: Return this permanent to its owner\'s hand."'],
-    def: {
-      staticEffects: [
-        {
-          affects: {
-            kind: 'subtype',
-            value: 'Sliver',
-          },
-          op: {
-            layer: 6,
-            addActivatedAbility: {
-              costs: [
-                {
-                  kind: 'payLife',
-                  amount: 2,
-                },
-              ],
-              timing: 'any',
-              ability: {
-                kind: 'activated',
-                targets: [],
-                effects: [
-                  {
-                    op: 'returnToHand',
-                    target: 'source',
-                  },
-                ],
-                description: "Pay 2 life: Return this permanent to its owner's hand.",
-              },
-            },
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-006',
-    patchSha256: '3a6420be3bf5a721acbddafae8ab423174ecc4d9ec6dca239a1973a3a16f44eb',
-    behaviorSha256: '5db55cf30a8f370dc62c3659f8248446d6cc1176b065dbf85b9f4e5e72bb8732',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '927979d7-9b5c-4448-aef0-baf2907a89f1',
     name: 'Hidden Cataract',
     handledLines: ['{4}{U}, {T}, Sacrifice this land: Discover 4. Activate only as a sorcery.'],
@@ -14789,78 +14243,6 @@ const BATCH_CHUNK_006: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-006',
     patchSha256: '62b3bb30a5fe982a9c3faa025b17a4b22b24e3810013bbce7ec8e6847248c258',
     behaviorSha256: '6e257e4ce75e8eb11bef84fa80264c382a18bb7c79d70b45b7ea4c24e020f539',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '334f673e-7cfa-432c-93aa-41adfbb99113',
-    name: 'Lavabelly Sliver',
-    handledLines: [
-      'Sliver creatures you control have "When this creature enters, it deals 1 damage to target player or planeswalker and you gain 1 life."',
-    ],
-    def: {
-      staticEffects: [
-        {
-          affects: {
-            kind: 'allOf',
-            of: [
-              {
-                kind: 'controller',
-                who: 'you',
-              },
-              {
-                kind: 'type',
-                value: 'Creature',
-              },
-              {
-                kind: 'subtype',
-                value: 'Sliver',
-              },
-            ],
-          },
-          op: {
-            layer: 6,
-            addTrigger: {
-              kind: 'triggered',
-              trigger: {
-                when: 'enters',
-                subject: {
-                  kind: 'self',
-                },
-              },
-              optional: false,
-              targets: [
-                {
-                  kind: 'playerOrPlaneswalker',
-                },
-              ],
-              effects: [
-                {
-                  op: 'dealDamage',
-                  target: 0,
-                  amount: {
-                    kind: 'const',
-                    n: 1,
-                  },
-                },
-                {
-                  op: 'gainLife',
-                  amount: {
-                    kind: 'const',
-                    n: 1,
-                  },
-                },
-              ],
-              description:
-                'When this creature enters, it deals 1 damage to target player or planeswalker and you gain 1 life.',
-            },
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-006',
-    patchSha256: 'e8a712d0de8403160eee5d9d4f0d681fa54e2923ac7353da41b7cc82173c1bcf',
-    behaviorSha256: '87374a30f06227e7f98a1064cc9e15f261bf9222231b0a28f6cebb6acee62637',
     acceptedBy: 'main-thread',
   },
   {
@@ -15012,66 +14394,6 @@ const BATCH_CHUNK_006: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-006',
     patchSha256: '2b53cdfb209f1d9434c44c9ccd3a18fcd896a627f91ed49983f9f18f3f013700',
     behaviorSha256: '1bc27a019a6ffabf4af04e0aeb54c863d7402a6921e718093e08d53e5a945369',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '9655569d-bfa5-4665-9371-9f275b8d223e',
-    name: 'Necrotic Sliver',
-    handledLines: ['All Slivers have "{3}, Sacrifice this permanent: Destroy target permanent."'],
-    def: {
-      staticEffects: [
-        {
-          affects: {
-            kind: 'subtype',
-            value: 'Sliver',
-          },
-          op: {
-            layer: 6,
-            addActivatedAbility: {
-              costs: [
-                {
-                  kind: 'mana',
-                  cost: {
-                    generic: 3,
-                    colored: {
-                      W: 0,
-                      U: 0,
-                      B: 0,
-                      R: 0,
-                      G: 0,
-                    },
-                    colorless: 0,
-                  },
-                },
-                {
-                  kind: 'sacrificeSelf',
-                },
-              ],
-              timing: 'any',
-              ability: {
-                kind: 'activated',
-                targets: [
-                  {
-                    kind: 'permanent',
-                  },
-                ],
-                effects: [
-                  {
-                    op: 'destroy',
-                    target: 0,
-                  },
-                ],
-                description: '{3}, Sacrifice this permanent: Destroy target permanent.',
-              },
-            },
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-006',
-    patchSha256: 'b2cae04f310f7b62b3344c5ccf74e3044881c593a92ccb986ca070784e2814d3',
-    behaviorSha256: '8a771b374fd80c2065b44e6de71f360863d84619703abe3e3b55634c261a3695',
     acceptedBy: 'main-thread',
   },
   {
@@ -15841,70 +15163,6 @@ const BATCH_CHUNK_006: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'c4d2c804-1448-4639-b41b-0a86bac083b9',
-    name: 'Spiteful Sliver',
-    handledLines: [
-      'Sliver creatures you control have "Whenever this creature is dealt damage, it deals that much damage to target player or planeswalker."',
-    ],
-    def: {
-      staticEffects: [
-        {
-          affects: {
-            kind: 'allOf',
-            of: [
-              {
-                kind: 'controller',
-                who: 'you',
-              },
-              {
-                kind: 'subtype',
-                value: 'Sliver',
-              },
-              {
-                kind: 'type',
-                value: 'Creature',
-              },
-            ],
-          },
-          op: {
-            layer: 6,
-            addTrigger: {
-              kind: 'triggered',
-              trigger: {
-                when: 'dealtDamage',
-                subject: {
-                  kind: 'self',
-                },
-              },
-              optional: false,
-              targets: [
-                {
-                  kind: 'playerOrPlaneswalker',
-                },
-              ],
-              effects: [
-                {
-                  op: 'dealDamage',
-                  target: 0,
-                  amount: {
-                    kind: 'damageDealt',
-                  },
-                },
-              ],
-              description:
-                'Whenever this creature is dealt damage, it deals that much damage to target player or planeswalker.',
-            },
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-006',
-    patchSha256: 'fefe98640844bfe16d8f094b77f167664ea3af549075eca25917c86d6a606e3e',
-    behaviorSha256: 'd4a4029b80769c219f7c08782766571821829d525aac797ffc17c18acc551696',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '451486df-6160-4ff7-b47c-dd3760417a31',
     name: 'Squirrel Mob',
     handledLines: ['~ gets +1/+1 for each other Squirrel on the battlefield.'],
@@ -16022,75 +15280,6 @@ const BATCH_CHUNK_006: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-006',
     patchSha256: 'e01293326fc2f0a62a2ed96fb42aef8938dedd21eefba388dd5f07e79778d37d',
     behaviorSha256: 'a5fb85dcfbff3570b736fa94936b54df2caa3f5f51594c506f29ace03b34140f',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '1d9d8028-d946-4245-ae0c-7508023f619a',
-    name: 'The Odd Acorn Gang',
-    handledLines: [
-      'Squirrels you control have "{T}: Target Squirrel gets +2/+2 and gains trample until end of turn. Activate only as a sorcery."',
-    ],
-    def: {
-      staticEffects: [
-        {
-          affects: {
-            kind: 'allOf',
-            of: [
-              {
-                kind: 'controller',
-                who: 'you',
-              },
-              {
-                kind: 'subtype',
-                value: 'Squirrel',
-              },
-            ],
-          },
-          op: {
-            layer: 6,
-            addActivatedAbility: {
-              costs: [
-                {
-                  kind: 'tap',
-                },
-              ],
-              timing: 'sorcery',
-              ability: {
-                kind: 'activated',
-                targets: [
-                  {
-                    kind: 'creature',
-                    filter: {
-                      kind: 'subtype',
-                      value: 'Squirrel',
-                    },
-                  },
-                ],
-                effects: [
-                  {
-                    op: 'pumpUntilEot',
-                    target: 0,
-                    power: 2,
-                    toughness: 2,
-                  },
-                  {
-                    op: 'grantKeywordUntilEot',
-                    target: 0,
-                    keyword: 'trample',
-                  },
-                ],
-                description:
-                  '{T}: Target Squirrel gets +2/+2 and gains trample until end of turn. Activate only as a sorcery.',
-              },
-            },
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-006',
-    patchSha256: '99fdda285a4d5fa84565dbb6ff8101cfac7bb9bd1851b6981b3fbb58c1475cb2',
-    behaviorSha256: 'cddaa221a6a6dcb41346b7fa7cc6f6b3d7db7b5ba9ae15964225113eee96c3b8',
     acceptedBy: 'main-thread',
   },
   {
@@ -16302,54 +15491,6 @@ const BATCH_CHUNK_006: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-006',
     patchSha256: 'd98593ec4a3b33b7c8a21fef6ceed585ac02ee3c5f4775d296feb50a91eef775',
     behaviorSha256: 'd56aa92da064687b900d6b87a6833159eade0dda47110024d7a5ad704aa087c5',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '39c10798-9dfc-47a2-9da3-b4038509aebe',
-    name: 'Underworld Connections',
-    handledLines: ['Enchanted land has "{T}, Pay 1 life: Draw a card."'],
-    def: {
-      staticEffects: [
-        {
-          affects: {
-            kind: 'attachedToSource',
-          },
-          op: {
-            layer: 6,
-            addActivatedAbility: {
-              costs: [
-                {
-                  kind: 'tap',
-                },
-                {
-                  kind: 'payLife',
-                  amount: 1,
-                },
-              ],
-              timing: 'any',
-              ability: {
-                kind: 'activated',
-                targets: [],
-                effects: [
-                  {
-                    op: 'draw',
-                    count: {
-                      kind: 'const',
-                      n: 1,
-                    },
-                  },
-                ],
-                description: '{T}, Pay 1 life: Draw a card.',
-              },
-            },
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-006',
-    patchSha256: '43b15a3c7ddc84da4e51a344630f3ae4eb884aedf2b9d82d7de2634bc8519acd',
-    behaviorSha256: '28b8055ccbf83f5b20e52967b0f0847889fe68026d9ab071f20f4694dc0685ea',
     acceptedBy: 'main-thread',
   },
   {
@@ -16737,61 +15878,6 @@ const BATCH_CHUNK_007: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-007',
     patchSha256: '5099dd34792276139a11b18d64039d1aea4564412793d89f686bc484276eb375',
     behaviorSha256: 'b6884e44c0caca712a3ddfefca7bcae4945c21a8f89cf02742a665b04a2580dd',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '00e9957a-5684-4a07-954e-8161925fefe4',
-    name: 'Bond of Discipline',
-    handledLines: [
-      'Tap all creatures your opponents control. Creatures you control gain lifelink until end of turn.',
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [],
-        effects: [
-          {
-            op: 'tapEach',
-            selector: {
-              kind: 'allOf',
-              of: [
-                {
-                  kind: 'type',
-                  value: 'Creature',
-                },
-                {
-                  kind: 'controller',
-                  who: 'opponents',
-                },
-              ],
-            },
-          },
-          {
-            op: 'grantKeywordEachUntilEot',
-            selector: {
-              kind: 'allOf',
-              of: [
-                {
-                  kind: 'controller',
-                  who: 'you',
-                },
-                {
-                  kind: 'type',
-                  value: 'Creature',
-                },
-              ],
-            },
-            keyword: 'lifelink',
-          },
-        ],
-        description:
-          'Tap all creatures your opponents control. Creatures you control gain lifelink until end of turn.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-007',
-    patchSha256: '89109183abd40010ec44c832cb0c92a948be3605cb5fef8af95c47711d55b8ca',
-    behaviorSha256: 'fe30f5e65c916806041de46b6b3fe64c5168f388af0db81ef3686cdead7d6ca7',
     acceptedBy: 'main-thread',
   },
   {
@@ -17499,41 +16585,6 @@ const BATCH_CHUNK_007: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-007',
     patchSha256: 'd1e2e1d3a58d0e8c902cd403ee9ff56db0d79d96a92f74d73871bc0c49af1775',
     behaviorSha256: '251e46d049947d25859939e4d3e8d8491c4dd2005442ad2ea5e3065f375078f1',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '6deba6e8-077b-4602-86af-64db766fbbd9',
-    name: 'Drover of the Mighty',
-    handledLines: ['~ gets +2/+2 as long as you control a Dinosaur.'],
-    def: {
-      staticEffects: [
-        {
-          affects: {
-            kind: 'self',
-          },
-          op: {
-            layer: 7,
-            sublayer: 'd',
-            power: 2,
-            toughness: 2,
-          },
-          condition: {
-            kind: 'countPermanents',
-            selector: {
-              kind: 'subtype',
-              value: 'Dinosaur',
-            },
-            scope: 'you',
-            cmp: '>=',
-            n: 1,
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-007',
-    patchSha256: '815a93d9e9ee31bcdad8935aea717df741f3ee135591d28a6986f5e6337f85c7',
-    behaviorSha256: '0d7070f2817c2a6f75f64d37f5e383e1fb61705efef258ef843c59265adb03a5',
     acceptedBy: 'main-thread',
   },
   {
@@ -19990,64 +19041,6 @@ const BATCH_CHUNK_008: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'fd26f893-6f45-44df-aa4e-c919fc118aff',
-    name: 'Constricting Sliver',
-    handledLines: [
-      'Sliver creatures you control have "When this creature enters, you may exile target creature an opponent controls until this creature leaves the battlefield."',
-    ],
-    def: {
-      staticEffects: [
-        {
-          affects: {
-            kind: 'allOf',
-            of: [
-              {
-                kind: 'controller',
-                who: 'you',
-              },
-              {
-                kind: 'subtype',
-                value: 'Sliver',
-              },
-            ],
-          },
-          op: {
-            layer: 6,
-            addTrigger: {
-              kind: 'triggered',
-              trigger: {
-                when: 'enters',
-                subject: {
-                  kind: 'self',
-                },
-              },
-              optional: true,
-              targets: [
-                {
-                  kind: 'creature',
-                  controller: 'opponent',
-                },
-              ],
-              effects: [
-                {
-                  op: 'exileUntilSourceLeaves',
-                  targetSlot: 0,
-                },
-              ],
-              description:
-                'When this creature enters, you may exile target creature an opponent controls until this creature leaves the battlefield.',
-            },
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-008',
-    patchSha256: '117d55fb4f624057bcaa78698c10ce3d19ad3fa2e38ba8f3d6c1e800409d5cd9',
-    behaviorSha256: 'd7ba14f07ddfd6ed010dc12b5f41785da3888e07fa44eb7ea99252153931eed9',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '2e4030eb-c74f-4f81-8d35-8f1d080b15cf',
     name: 'Crumbling Ashes',
     handledLines: [
@@ -20535,47 +19528,6 @@ const BATCH_CHUNK_008: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-008',
     patchSha256: '6405c5ee332be34cef42a710a452117790f29301b2ee10d6de7581238b498467',
     behaviorSha256: 'e5820d49315003a033af4dbd7ec5d43eca17c236f82b88c207d93c44fc10e025',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '04f2c320-dfcc-440a-9e24-3c2083d74e7c',
-    name: 'Jiang Yanggu, Wildcrafter',
-    handledLines: [
-      'Each creature you control with a +1/+1 counter on it has "{T}: Add one mana of any color."',
-    ],
-    def: {
-      staticEffects: [
-        {
-          affects: {
-            kind: 'allOf',
-            of: [
-              {
-                kind: 'hasCounter',
-                counter: '+1/+1',
-              },
-              {
-                kind: 'controller',
-                who: 'you',
-              },
-              {
-                kind: 'type',
-                value: 'Creature',
-              },
-            ],
-          },
-          op: {
-            layer: 6,
-            addManaAbility: {
-              units: [['W', 'U', 'B', 'R', 'G']],
-            },
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-008',
-    patchSha256: 'f65fc1164c4f519f147dc18cf795d125ddd187a60c98d7c63b753c6f3096d588',
-    behaviorSha256: 'c28899908cfa49d9ed3afd7eaa49ea2814660d5614499033c06e8606a2228492',
     acceptedBy: 'main-thread',
   },
   {
@@ -22272,36 +21224,6 @@ const BATCH_CHUNK_008: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '96cf3320-c730-4618-8768-28a179f4d9c0',
-    name: 'Werebear',
-    handledLines: ['~ gets +3/+3 as long as there are seven or more cards in your graveyard.'],
-    def: {
-      staticEffects: [
-        {
-          affects: {
-            kind: 'self',
-          },
-          op: {
-            layer: 7,
-            sublayer: 'd',
-            power: 3,
-            toughness: 3,
-          },
-          condition: {
-            kind: 'cardsInYourGraveyard',
-            cmp: '>=',
-            n: 7,
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-008',
-    patchSha256: '6eb76a5ea3adab803da65ff2f6e7534d1565514fe10ae73a672799169cc2494d',
-    behaviorSha256: 'c13a552dfcd3e54fcf46eacb67dad10815566e89fe4dc6244d9005def0a548e2',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'd5ee2ced-29f4-430f-962e-2f930b92624c',
     name: 'Werefox Bodyguard',
     handledLines: [
@@ -23608,37 +22530,6 @@ const BATCH_CHUNK_009: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '40601061-1b25-4db8-8b99-33324ce945cf',
-    name: 'Hatred',
-    handledLines: ['Target creature gets +X/+0 until end of turn.'],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [
-          {
-            kind: 'creature',
-          },
-        ],
-        effects: [
-          {
-            op: 'pumpUntilEot',
-            target: 0,
-            power: {
-              kind: 'xValue',
-            },
-            toughness: 0,
-          },
-        ],
-        description: 'Target creature gets +X/+0 until end of turn.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-009',
-    patchSha256: '1363ad09d177b55f98b0d1b9df1dde4946cffa116dd64c03b7ea2754d798322d',
-    behaviorSha256: 'f98e3c8bd3776c6484b18513227fbb28922930d2dc23949b56b952a63049f3c9',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'beb02f49-95a6-49bf-b176-4e4b2ab5b651',
     name: 'Hearthborn Battler',
     handledLines: [
@@ -24472,39 +23363,6 @@ const BATCH_CHUNK_009: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-009',
     patchSha256: '7d2ad2c571e8feea852565f909d3626135d317e86db78620498fdbeeb9dcfd5c',
     behaviorSha256: '04e35fa2232eaf8105fc82ddd2e534441d7959780656c30e2f0dfa77a2d47300',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '4e1bc03c-e131-4422-beba-0a45a26fdf43',
-    name: 'Nut Collector',
-    handledLines: [
-      'All Squirrels get +2/+2 as long as there are seven or more cards in your graveyard.',
-    ],
-    def: {
-      staticEffects: [
-        {
-          affects: {
-            kind: 'subtype',
-            value: 'Squirrel',
-          },
-          op: {
-            layer: 7,
-            sublayer: 'd',
-            power: 2,
-            toughness: 2,
-          },
-          condition: {
-            kind: 'cardsInYourGraveyard',
-            cmp: '>=',
-            n: 7,
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-009',
-    patchSha256: '6b7028d74b4d122d7ce66718e85d2f97998b9e53df4185f2e88a74473976cc59',
-    behaviorSha256: '136343c644b6a93e3a4ba5d8c9be7703359bf5defa7dbaf49b245bf145b1ba63',
     acceptedBy: 'main-thread',
   },
   {
@@ -25369,80 +24227,6 @@ const BATCH_CHUNK_009: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '934e2634-4b1c-4d92-b4d6-9241620f3770',
-    name: 'Splitskin Doll',
-    handledLines: [
-      'When this creature enters, draw a card. Then discard a card unless you control another creature with power 2 or less.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'draw',
-              count: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-            {
-              op: 'conditionalEffect',
-              condition: {
-                kind: 'countPermanents',
-                selector: {
-                  kind: 'allOf',
-                  of: [
-                    {
-                      kind: 'other',
-                    },
-                    {
-                      kind: 'type',
-                      value: 'Creature',
-                    },
-                    {
-                      kind: 'powerAtMost',
-                      n: 2,
-                    },
-                    {
-                      kind: 'controller',
-                      who: 'you',
-                    },
-                  ],
-                },
-                scope: 'you',
-                cmp: '>=',
-                n: 1,
-              },
-              then: [],
-              else: [
-                {
-                  op: 'discard',
-                  count: 1,
-                },
-              ],
-            },
-          ],
-          description:
-            'When this creature enters, draw a card. Then discard a card unless you control another creature with power 2 or less.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-009',
-    patchSha256: 'ac30f58c039e4dd07ed81eb0f27a4c13173d6c4c8588bf9ba7755e729fe29173',
-    behaviorSha256: 'a6fac5d2665faf011894e8dd25ae176f5dd68a39ce5c799f61c21d0fc021fae9',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'd85ba214-fa05-44ca-a7f9-ab2c5dc07962',
     name: 'Teach by Example',
     handledLines: [
@@ -25635,50 +24419,6 @@ const BATCH_CHUNK_009: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-009',
     patchSha256: 'c946aed8274438354108a5f22873da6fad267b72c0f460d8be06bee0c2e6a515',
     behaviorSha256: '3cc0b3a3ed9c5edf59ee00c190b969f23af91870681820dcf89a9baba216fec2',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '5a8e7e35-e9ea-4808-8aa7-7580a23b9d9d',
-    name: 'Ultimecia, Temporal Threat',
-    handledLines: ['When ~ enters, tap all creatures your opponents control.'],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'tapEach',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                  {
-                    kind: 'controller',
-                    who: 'opponents',
-                  },
-                ],
-              },
-            },
-          ],
-          description: 'When Ultimecia enters, tap all creatures your opponents control.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-009',
-    patchSha256: '172cd150546fcd1c38c2e6d91b5e9a377b5d78eb44f572a27f5bf94b4aaa6697',
-    behaviorSha256: 'dbdb6abda087cd7548340347bc4cbf6efd5b421d1d21844fa019cd4b063c880e',
     acceptedBy: 'main-thread',
   },
   {
@@ -26344,59 +25084,6 @@ const BATCH_CHUNK_010: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'ca4fdf89-a74e-4086-8109-b0f9dd91710e',
-    name: 'Footfall Crater',
-    handledLines: [
-      'Enchanted land has "{T}: Target creature gains trample and haste until end of turn."',
-    ],
-    def: {
-      staticEffects: [
-        {
-          affects: {
-            kind: 'attachedToSource',
-          },
-          op: {
-            layer: 6,
-            addActivatedAbility: {
-              costs: [
-                {
-                  kind: 'tap',
-                },
-              ],
-              timing: 'any',
-              ability: {
-                kind: 'activated',
-                targets: [
-                  {
-                    kind: 'creature',
-                  },
-                ],
-                effects: [
-                  {
-                    op: 'grantKeywordUntilEot',
-                    target: 0,
-                    keyword: 'trample',
-                  },
-                  {
-                    op: 'grantKeywordUntilEot',
-                    target: 0,
-                    keyword: 'haste',
-                  },
-                ],
-                description: '{T}: Target creature gains trample and haste until end of turn.',
-              },
-            },
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-010',
-    patchSha256: '377042cc1a39fd8f1f07b16c368ce2d922a5acde9db8b917e5b6a07823679d7a',
-    behaviorSha256: '7284b812caa3b65a249c7f0825f33933b437dfaa46651c1ef2991790c2d8fd41',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '088166b8-5b0b-4ba9-9b0d-358ae523f336',
     name: 'General Leo Cristophe',
     handledLines: [
@@ -26934,51 +25621,6 @@ const BATCH_CHUNK_010: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-010',
     patchSha256: 'cb971f453bd614f56d61f0010786e6f4c0ac3daf602154665adf593083b51aa7',
     behaviorSha256: 'cbf23bbbe79e32f05189087fcf1c1f616203f8b48c9ceb5ba26d1b6ec8863746',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'ad556aee-3dbf-4c8b-9f3a-31947e26c6f5',
-    name: 'Pinnacle Kill-Ship',
-    handledLines: ['When this Spacecraft enters, it deals 10 damage to up to one target creature.'],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [
-            {
-              kind: 'creature',
-              count: {
-                min: 0,
-                max: 1,
-              },
-            },
-          ],
-          effects: [
-            {
-              op: 'dealDamageEachChosen',
-              targetSlot: 0,
-              amount: {
-                kind: 'const',
-                n: 10,
-              },
-            },
-          ],
-          description:
-            'When this Spacecraft enters, it deals 10 damage to up to one target creature.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-010',
-    patchSha256: 'b8623d47c8154a09983e6d996ef2286cc793edc32731bf1b42c5a43b67f66499',
-    behaviorSha256: '2cb89c25d15c38854bf28337cd9480b08da0292c7e80d15b6fe3cb2081a07f7d',
     acceptedBy: 'main-thread',
   },
   {
@@ -28785,82 +27427,6 @@ const BATCH_CHUNK_011: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '12c57ebe-35a7-4cb3-936b-99c148a3cfed',
-    name: 'Chakra Meditation',
-    handledLines: [
-      'Whenever you cast an instant or sorcery spell, draw a card. Then discard a card unless there are three or more Lesson cards in your graveyard.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'castsSpell',
-            caster: 'you',
-            filter: {
-              kind: 'anyOf',
-              of: [
-                {
-                  kind: 'type',
-                  value: 'Instant',
-                },
-                {
-                  kind: 'type',
-                  value: 'Sorcery',
-                },
-              ],
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'draw',
-              count: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-            {
-              op: 'conditionalEffect',
-              condition: {
-                kind: 'compareValues',
-                left: {
-                  kind: 'countCardsInZone',
-                  zone: 'graveyard',
-                  selector: {
-                    kind: 'subtype',
-                    value: 'Lesson',
-                  },
-                  owner: 'you',
-                },
-                cmp: '>=',
-                right: {
-                  kind: 'const',
-                  n: 3,
-                },
-              },
-              then: [],
-              else: [
-                {
-                  op: 'discard',
-                  count: 1,
-                },
-              ],
-            },
-          ],
-          description:
-            'Whenever you cast an instant or sorcery spell, draw a card. Then discard a card unless there are three or more Lesson cards in your graveyard.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-011',
-    patchSha256: '034277838e84aa55369f012a0f3fa79057d54a63eb6816120d19c5997c49db68',
-    behaviorSha256: '8ad4d16a7284842b40f9d8e6b2d54213bedc88b29d847cd8e0a45e3f3af93c65',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '4cdf524a-1a99-4143-823b-d3c5c867c580',
     name: 'Colossal Plow',
     handledLines: [
@@ -29095,44 +27661,6 @@ const BATCH_CHUNK_011: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-011',
     patchSha256: '23429be914188ab8d7eb065b791864c7e9a94d0ad515a7320bc56e5d47db95db',
     behaviorSha256: '738c630ea95154db829064cf51ac94baaaf15bf5efae5bbb46bbe42e7320ac31',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'e823639f-1308-47f6-9b51-8fd9a682489a',
-    name: 'Gnarlwood Dryad',
-    handledLines: [
-      '~ gets +2/+2 as long as there are four or more card types among cards in your graveyard.',
-    ],
-    def: {
-      staticEffects: [
-        {
-          affects: {
-            kind: 'self',
-          },
-          op: {
-            layer: 7,
-            sublayer: 'd',
-            power: 2,
-            toughness: 2,
-          },
-          condition: {
-            kind: 'compareValues',
-            left: {
-              kind: 'cardTypesInYourGraveyard',
-            },
-            cmp: '>=',
-            right: {
-              kind: 'const',
-              n: 4,
-            },
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-011',
-    patchSha256: 'd6362bcb24cc9fdf5d88245171582985814d2bac542d64f1c1511a2d156da76a',
-    behaviorSha256: '409274bff43b9bf8ca046957e7cc0ebb1060985ea4bf266ba912999a07e87608',
     acceptedBy: 'main-thread',
   },
   {
@@ -30459,39 +28987,6 @@ const BATCH_CHUNK_011: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'b55d8cd6-037d-4d7c-90ec-51249d34b02e',
-    name: 'Sire of Insanity',
-    handledLines: ['At the beginning of each end step, each player discards their hand.'],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'endStep',
-            player: 'each',
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'eachPlayerDiscardHandThenDraw',
-              count: {
-                kind: 'const',
-                n: 0,
-              },
-            },
-          ],
-          description: 'At the beginning of each end step, each player discards their hand.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-011',
-    patchSha256: '9f32f93deb6f9b989f9fb9afcdab8dcffab8ad106f2fb215ef0fca4aad7490ab',
-    behaviorSha256: 'a32e82f0e5edb3dbd4b4d0ccb418cd34e886b6170fd6574661b675e953df8014',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'c43b616e-ef87-4c12-810b-a1a3260168fa',
     name: 'Skewer the Critics',
     handledLines: ['Spectacle {R}'],
@@ -30656,50 +29151,6 @@ const BATCH_CHUNK_011: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-011',
     patchSha256: 'f6af62ceebcf367140913e62c31d5a84c052d300d3891b9d176a313062a053a5',
     behaviorSha256: '5ce720de4dc46006378c63450f8f60486d36c9f4ce52dfdd16bf673f70700b4d',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '88b1e06c-5899-4e83-8204-e2c32c0c6aff',
-    name: 'Subjugator Angel',
-    handledLines: ['When this creature enters, tap all creatures your opponents control.'],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'tapEach',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                  {
-                    kind: 'controller',
-                    who: 'opponents',
-                  },
-                ],
-              },
-            },
-          ],
-          description: 'When this creature enters, tap all creatures your opponents control.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-011',
-    patchSha256: '48afb4a1d3aa03d5be8dab6514c691b180be57043b28ac4b764129a111eb3c8d',
-    behaviorSha256: '6f0f78b6c56358b316691e3284198ac355aedd7cf10c7aeecdb266fafbccc471',
     acceptedBy: 'main-thread',
   },
   {
@@ -31673,42 +30124,6 @@ const BATCH_CHUNK_012: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '26e555f1-e0ed-4b84-8783-1c0c968f462d',
-    name: 'Deathcap Cultivator',
-    handledLines: [
-      '~ has deathtouch as long as there are four or more card types among cards in your graveyard.',
-    ],
-    def: {
-      staticEffects: [
-        {
-          affects: {
-            kind: 'self',
-          },
-          op: {
-            layer: 6,
-            addKeyword: 'deathtouch',
-          },
-          condition: {
-            kind: 'compareValues',
-            left: {
-              kind: 'cardTypesInYourGraveyard',
-            },
-            cmp: '>=',
-            right: {
-              kind: 'const',
-              n: 4,
-            },
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-012',
-    patchSha256: '6f117651e4a59bb33c40350548eb3e3ff561af5a9bf2ced82da7094ac438754c',
-    behaviorSha256: 'f9c242032f79c98db9eb14e4c171e4905b6142a55cc822afa5b1e5a76a5722d1',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'd74c3871-018a-4450-a613-f67703bb0d72',
     name: 'Dragonstorm',
     handledLines: [
@@ -32054,38 +30469,6 @@ const BATCH_CHUNK_012: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '773b40b1-72f0-48a0-b210-2afa5df5485e',
-    name: "Gimli's Axe",
-    handledLines: ['As long as equipped creature is legendary, it has menace.'],
-    def: {
-      staticEffects: [
-        {
-          affects: {
-            kind: 'allOf',
-            of: [
-              {
-                kind: 'attachedToSource',
-              },
-              {
-                kind: 'supertype',
-                value: 'Legendary',
-              },
-            ],
-          },
-          op: {
-            layer: 6,
-            addKeyword: 'menace',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-012',
-    patchSha256: '2a09af47cc2a237067bb524c9143a20c364c32a12c2f9b5f7a769f2a7567d91b',
-    behaviorSha256: 'be259289617f3dd93386867017ed6bd4beb0929a3824269b97d866e4819553f0',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'd4d3cba8-562d-4208-ab0a-c82b4dd8e959',
     name: 'Githzerai Monk',
     handledLines: [
@@ -32130,39 +30513,6 @@ const BATCH_CHUNK_012: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-012',
     patchSha256: 'f3166cfe09fc310dc914c9e3cc484d8edaa5465bb9a449b979bd726cb235bd00',
     behaviorSha256: '11b59ee2f8b571808d4e7fe8b88b502c93b72f1aacbf6f1e3292214487d4a858',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'd1255776-b88b-4f05-9b71-ff89a2eba453',
-    name: 'Goblin Assault',
-    handledLines: ['Goblin creatures attack each combat if able.'],
-    def: {
-      staticEffects: [
-        {
-          affects: {
-            kind: 'allOf',
-            of: [
-              {
-                kind: 'subtype',
-                value: 'Goblin',
-              },
-              {
-                kind: 'type',
-                value: 'Creature',
-              },
-            ],
-          },
-          op: {
-            layer: 6,
-            setMustAttackEachCombat: true,
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-012',
-    patchSha256: '3d564192b26ee5536cfca30e4ac6d5eef7d891394636a86771587f072f76d0c0',
-    behaviorSha256: '41e2cd073915a5538159d286b0c9de5f4deebdfffee7c2127c6105487765d74d',
     acceptedBy: 'main-thread',
   },
   {
@@ -33994,54 +32344,6 @@ const BATCH_CHUNK_012: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'c947171b-ed9e-4b83-af45-bd595a8d84ee',
-    name: 'Warmaker Gunship',
-    handledLines: [
-      'When this Spacecraft enters, it deals damage equal to the number of artifacts you control to target creature an opponent controls.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [
-            {
-              kind: 'creature',
-              controller: 'opponent',
-            },
-          ],
-          effects: [
-            {
-              op: 'dealDamage',
-              target: 0,
-              amount: {
-                kind: 'countPermanents',
-                selector: {
-                  kind: 'type',
-                  value: 'Artifact',
-                },
-                scope: 'you',
-              },
-            },
-          ],
-          description:
-            'When this Spacecraft enters, it deals damage equal to the number of artifacts you control to target creature an opponent controls.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-012',
-    patchSha256: '48eeef6e90b67eb8b4cc0e31e07ddeee003b8dffcfd8827bf4c854c893ef1fbb',
-    behaviorSha256: '4a02e88f41b635b5f03015fe446636e5211535a4ba8708527bda239daf9f036d',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'ce2c420b-e569-4715-b65b-4a097700799d',
     name: 'Whip Silk',
     handledLines: ["{G}: Return this Aura to its owner's hand."],
@@ -34623,41 +32925,6 @@ const BATCH_CHUNK_013: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '61dd63b7-11dc-49db-8106-36d455a182be',
-    name: 'Crash of Rhino Beetles',
-    handledLines: ['~ gets +10/+10 as long as you control ten or more lands.'],
-    def: {
-      staticEffects: [
-        {
-          affects: {
-            kind: 'self',
-          },
-          op: {
-            layer: 7,
-            sublayer: 'd',
-            power: 10,
-            toughness: 10,
-          },
-          condition: {
-            kind: 'countPermanents',
-            selector: {
-              kind: 'type',
-              value: 'Land',
-            },
-            scope: 'you',
-            cmp: '>=',
-            n: 10,
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-013',
-    patchSha256: 'fcb977c99028caaf8c5964cde6a4d05c0571810d4483037c5df224fd19c7e5d9',
-    behaviorSha256: '15510e87fed46960bf85ebb2a941b2ef928a623214fb7217b4ff0bce5b37c9bf',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'e6f2e363-e361-4571-af37-6c63da04bdbf',
     name: 'Curious Herd',
     handledLines: [
@@ -34765,43 +33032,6 @@ const BATCH_CHUNK_013: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-013',
     patchSha256: 'bb6a7c6d40af0c2cc2651291c14b026c5ef99d99d7cf3c6be9959baf0db33a83',
     behaviorSha256: '5d8da8d70adc6d7c899962837c82db1f5862a9c9ca4bf5ba510d5942cd6c41c5',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '2c91c236-34d7-4454-a55a-784db7f68bde',
-    name: 'Divinity of Pride',
-    handledLines: ['~ gets +4/+4 as long as you have 25 or more life.'],
-    def: {
-      staticEffects: [
-        {
-          affects: {
-            kind: 'self',
-          },
-          op: {
-            layer: 7,
-            sublayer: 'd',
-            power: 4,
-            toughness: 4,
-          },
-          condition: {
-            kind: 'compareValues',
-            left: {
-              kind: 'lifeTotal',
-              scope: 'you',
-            },
-            cmp: '>=',
-            right: {
-              kind: 'const',
-              n: 25,
-            },
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-013',
-    patchSha256: 'c17f2281024af2c4a931cddafc80c7903c2356e30c59514d7caf94e4644ab7de',
-    behaviorSha256: '3b2e0d0026e099d71d8304ac2bbed434dbdeadc08fb6e35732b4a8732ae930b9',
     acceptedBy: 'main-thread',
   },
   {
@@ -35739,41 +33969,6 @@ const BATCH_CHUNK_013: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-013',
     patchSha256: 'cf191e2002b266aca772239c5305c7e9aa043aa24078d61a5172e0d9a5bf2c0b',
     behaviorSha256: 'a3addad2e2350941bf62bf5b4727372a38e09e8746a6697bcee2ce03717b8062',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'fbbc3acb-c917-44ff-ac6f-9dd6ebe3f4ad',
-    name: 'Kird Ape',
-    handledLines: ['~ gets +1/+2 as long as you control a Forest.'],
-    def: {
-      staticEffects: [
-        {
-          affects: {
-            kind: 'self',
-          },
-          op: {
-            layer: 7,
-            sublayer: 'd',
-            power: 1,
-            toughness: 2,
-          },
-          condition: {
-            kind: 'countPermanents',
-            selector: {
-              kind: 'subtype',
-              value: 'Forest',
-            },
-            scope: 'you',
-            cmp: '>=',
-            n: 1,
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-013',
-    patchSha256: '6c6544711beac82622f178f52a8ceee05d31c44f804ed4577ff749c830aa002f',
-    behaviorSha256: 'bc3163485b2e00a27db5b7ae1bfc1bc846f50ee7f8188ab2bb86262afd42ca15',
     acceptedBy: 'main-thread',
   },
   {
@@ -37599,52 +35794,6 @@ const BATCH_CHUNK_014: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'bbfd0de0-3558-4833-bae4-8efae44b7fff',
-    name: 'Dreadwing Scavenger',
-    handledLines: [
-      '~ gets +1/+1 and has deathtouch as long as there are seven or more cards in your graveyard.',
-    ],
-    def: {
-      staticEffects: [
-        {
-          affects: {
-            kind: 'self',
-          },
-          op: {
-            layer: 7,
-            sublayer: 'd',
-            power: 1,
-            toughness: 1,
-          },
-          condition: {
-            kind: 'cardsInYourGraveyard',
-            cmp: '>=',
-            n: 7,
-          },
-        },
-        {
-          affects: {
-            kind: 'self',
-          },
-          op: {
-            layer: 6,
-            addKeyword: 'deathtouch',
-          },
-          condition: {
-            kind: 'cardsInYourGraveyard',
-            cmp: '>=',
-            n: 7,
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-014',
-    patchSha256: 'c22218f185f01eff715ec11604f12758ffac27fdef4fb870023c43e6916be9f4',
-    behaviorSha256: '2fe859ed5dc91a40872b4dc12bb9dd53b8b0e36ca2c0a09bb39b6f14226b2a41',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '89ec0f03-47d0-4657-8987-95e680404f24',
     name: 'Dual-Sun Technique',
     handledLines: [
@@ -38020,44 +36169,6 @@ const BATCH_CHUNK_014: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-014',
     patchSha256: '79fdd93de659b9399472b54086f2705adfde2c623130a71a33c740a35c845799',
     behaviorSha256: '0e92a58fad7650f439e205b5530df257257a13f04b47860cf5b2ff94fa96e698',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '21254bdb-7b1f-4ac6-8fdd-f0ac2c35f47d',
-    name: 'Grim Flayer',
-    handledLines: [
-      '~ gets +2/+2 as long as there are four or more card types among cards in your graveyard.',
-    ],
-    def: {
-      staticEffects: [
-        {
-          affects: {
-            kind: 'self',
-          },
-          op: {
-            layer: 7,
-            sublayer: 'd',
-            power: 2,
-            toughness: 2,
-          },
-          condition: {
-            kind: 'compareValues',
-            left: {
-              kind: 'cardTypesInYourGraveyard',
-            },
-            cmp: '>=',
-            right: {
-              kind: 'const',
-              n: 4,
-            },
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-014',
-    patchSha256: '27679d757b254a980d2eb66a5d617826b92c2ecf7cf38e96b82e3eed271d29e4',
-    behaviorSha256: '083dd9a00d202255b2848f19ba27a436efd3d36267b757dafec6e4e77de40500',
     acceptedBy: 'main-thread',
   },
   {
@@ -39708,42 +37819,6 @@ const BATCH_CHUNK_014: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-014',
     patchSha256: 'c1dc662a08fdb9c5c3da43c5c42292aae3e676bdcf5593c6a88a258f9c10c376',
     behaviorSha256: '384b0733837a57a547cb7100b0b6e10162f1f6725aab4aab1ac64b52875d4fa1',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'ba08b4cf-9a13-40fd-8522-9504d2ff1a19',
-    name: 'Spider-Suit',
-    handledLines: [
-      'Equipped creature gets +2/+2 and is a Spider Hero in addition to its other types.',
-    ],
-    def: {
-      staticEffects: [
-        {
-          affects: {
-            kind: 'attachedToSource',
-          },
-          op: {
-            layer: 4,
-            addSubtypes: ['Spider', 'Hero'],
-          },
-        },
-        {
-          affects: {
-            kind: 'attachedToSource',
-          },
-          op: {
-            layer: 7,
-            sublayer: 'd',
-            power: 2,
-            toughness: 2,
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-014',
-    patchSha256: '2277b522a32bd30b61256f9ac714b49b66eec9e65ead098a871739ad95467c0c',
-    behaviorSha256: '49d59a1e5318078d4920f8cb93ae69bd0cc7d81bd3e32ddc0a8b7e1f324ef205',
     acceptedBy: 'main-thread',
   },
   {
@@ -41639,67 +39714,6 @@ const BATCH_CHUNK_015: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '739ad367-a4ff-4779-8888-3c27f0f60253',
-    name: 'Hollowhead Sliver',
-    handledLines: ['Sliver creatures you control have "{T}, Discard a card: Draw a card."'],
-    def: {
-      staticEffects: [
-        {
-          affects: {
-            kind: 'allOf',
-            of: [
-              {
-                kind: 'controller',
-                who: 'you',
-              },
-              {
-                kind: 'subtype',
-                value: 'Sliver',
-              },
-              {
-                kind: 'type',
-                value: 'Creature',
-              },
-            ],
-          },
-          op: {
-            layer: 6,
-            addActivatedAbility: {
-              costs: [
-                {
-                  kind: 'tap',
-                },
-                {
-                  kind: 'discardCard',
-                },
-              ],
-              timing: 'any',
-              ability: {
-                kind: 'activated',
-                targets: [],
-                effects: [
-                  {
-                    op: 'draw',
-                    count: {
-                      kind: 'const',
-                      n: 1,
-                    },
-                  },
-                ],
-                description: '{T}, Discard a card: Draw a card.',
-              },
-            },
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-015',
-    patchSha256: '4c4bb95f11e7daf0dfb67eb5e0f9648ba78ffdf120808c0543ddd993c2b17ef2',
-    behaviorSha256: 'b6c159eebf3c237ae706ea2dccc92806061c924270f6b7cc1198c845a60e08d6',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '1888b473-e26a-4882-ae18-5a0a6caee410',
     name: 'Immolating Gyre',
     handledLines: [
@@ -42389,54 +40403,6 @@ const BATCH_CHUNK_015: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-015',
     patchSha256: '937267cc4add9abe6d2d48b5573f542d94d82b926b246cbe21d5982f17fef2c5',
     behaviorSha256: 'cef7c5895fe080576c7be35c1087a5edb9b14384a3fa626e8fd19e0b80407312',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '2be9c1e6-0226-497a-b548-21bf1cfbc286',
-    name: 'Scuttletide',
-    handledLines: [
-      'Crabs you control get +1/+1 as long as there are four or more card types among cards in your graveyard.',
-    ],
-    def: {
-      staticEffects: [
-        {
-          affects: {
-            kind: 'allOf',
-            of: [
-              {
-                kind: 'controller',
-                who: 'you',
-              },
-              {
-                kind: 'subtype',
-                value: 'Crab',
-              },
-            ],
-          },
-          op: {
-            layer: 7,
-            sublayer: 'd',
-            power: 1,
-            toughness: 1,
-          },
-          condition: {
-            kind: 'compareValues',
-            left: {
-              kind: 'cardTypesInYourGraveyard',
-            },
-            cmp: '>=',
-            right: {
-              kind: 'const',
-              n: 4,
-            },
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-015',
-    patchSha256: '8591891482aca4873529533bec51420d1a99d2e55529c003baab3437b6c7da63',
-    behaviorSha256: '835c81325b52dbadf76e2603d38d993016ffac8b97d895957a640b4992be3265',
     acceptedBy: 'main-thread',
   },
   {
@@ -43322,55 +41288,6 @@ const BATCH_CHUNK_016: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '52c6afc6-aff1-46a8-b1ea-b183facec1ae',
-    name: 'Atmospheric Greenhouse',
-    handledLines: [
-      'When this Spacecraft enters, put a +1/+1 counter on each creature you control.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'putCountersEach',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                ],
-              },
-              counter: '+1/+1',
-              count: 1,
-            },
-          ],
-          description:
-            'When this Spacecraft enters, put a +1/+1 counter on each creature you control.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-016',
-    patchSha256: '3c14c52c4d5aa2532e8fe490fe3f7f4eeeabef1a0cee50fac2db00305fda6233',
-    behaviorSha256: '12c5fde0997f474929af405d7dae6f64db79284aa1c21d9410d5179a36d1dcd0',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '32eb5d30-f4e7-48ef-b5f6-051ddddd4175',
     name: 'Barge In',
     handledLines: [
@@ -43753,44 +41670,6 @@ const BATCH_CHUNK_016: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-016',
     patchSha256: '16707105aa477307e4a2a237eb7e8384f328d3ae7befb0200fadf0750cb21b01',
     behaviorSha256: '18c5f14a0ae90628ea12642574376cb4d2b178bd9b82c490f2735aba82e199c0',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'cd271e61-0135-484f-ae02-5aaca57c1124',
-    name: 'Deluge',
-    handledLines: ['Tap all creatures without flying.'],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [],
-        effects: [
-          {
-            op: 'tapEach',
-            selector: {
-              kind: 'allOf',
-              of: [
-                {
-                  kind: 'type',
-                  value: 'Creature',
-                },
-                {
-                  kind: 'not',
-                  of: {
-                    kind: 'hasKeyword',
-                    keyword: 'flying',
-                  },
-                },
-              ],
-            },
-          },
-        ],
-        description: 'Tap all creatures without flying.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-016',
-    patchSha256: '608401cae41c869b59303533f2925d77e40df9e66e359cc87231e565087ba990',
-    behaviorSha256: '8d9d1b3196bc3c7689145ec05855b6f8018049f037309eefe655cdae758c5d07',
     acceptedBy: 'main-thread',
   },
   {

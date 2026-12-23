@@ -5,7 +5,13 @@
  */
 
 import type { OracleCard } from '@mtg/shared';
-import { LAND_SUBTYPES, parseAmount } from './words';
+import {
+  CARD_TYPE_SINGULARS,
+  LAND_SUBTYPES,
+  parseAmount,
+  resolveSubtype,
+  titleCase,
+} from './words';
 import { parseMassSubject, parseSubject, parseTriggerSubject } from './subject';
 import type { Condition } from '../condition';
 import { anyOfConditions, countPermanents } from '../condition';
@@ -91,6 +97,48 @@ function parseConditionClauseUntraced(clause: string, card: OracleCard): Conditi
   // "if you attacked this turn" (Alesha, Searslicer Goblin): the same turn record the
   // activation restriction reads (Bloodsoaked Champion).
   if (clause === 'you attacked this turn') return { kind: 'youAttackedThisTurn' };
+  if (clause === 'you cast this spell during your main phase')
+    return { kind: 'castDuringYourMainPhase' };
+  // "if equipped creature is a Vampire" (Blade of the Bloodchief).
+  {
+    const m = clause.match(/^(?:equipped|enchanted) creature is an? ([a-z]+)$/);
+    const subtype = m === null ? null : resolveSubtype(m[1] as string, card);
+    if (subtype !== null)
+      return countPermanents(
+        allOf({ kind: 'attachedToSource' }, ofSubtype(subtype)),
+        'all',
+        '>=',
+        1,
+      );
+  }
+  if (clause === 'this spell was cast from a graveyard') return { kind: 'castFromGraveyard' };
+  // "if the sacrificed creature was legendary" (Nasty End), "if the sacrificed creature's
+  // toughness was 4 or greater" (Witch's Oven): the permanent the cost took, as it last was.
+  if (/^the sacrificed (?:creature|artifact|permanent) was legendary$/.test(clause))
+    return atLeast({ kind: 'sacrificedLegendary' }, 1);
+  {
+    const m = clause.match(/^the sacrificed creature's (power|toughness) was (\d+) or greater$/);
+    if (m !== null)
+      return atLeast(
+        { kind: m[1] === 'power' ? 'sacrificedPower' : 'sacrificedToughness' },
+        Number(m[2]),
+      );
+  }
+  // "if a graveyard has twenty or more cards in it" (Visions of Beyond): any one player's.
+  {
+    const m = clause.match(/^a graveyard has (\w+) or more cards in it$/);
+    const n = m === null ? null : parseAmount(m[1] as string);
+    if (n !== null)
+      return anyOfConditions(
+        { kind: 'cardsInYourGraveyard', cmp: '>=', n },
+        { kind: 'playerStat', who: 'anOpponent', stat: 'cardsInGraveyard', cmp: '>=', n },
+      );
+  }
+  {
+    const m = clause.match(/^there are (\w+) or more mana values among cards in your graveyard$/);
+    const n = m === null ? null : parseAmount(m[1] as string);
+    if (n !== null) return atLeast({ kind: 'manaValuesInYourGraveyard' }, n);
+  }
   if (clause === 'it escaped' || clause === '~ escaped') {
     return { kind: 'escaped' };
   }
@@ -139,7 +187,7 @@ function parseConditionClauseUntraced(clause: string, card: OracleCard): Conditi
   // ability's own source, not a selector match.
   {
     const counters = clause.match(
-      /^(?:it|~|this (?:artifact|creature|enchantment|land|permanent)) has (no|\w+ or more|\w+ or fewer) ([a-z]+) counters? on it$/,
+      /^(?:it|~|this (?:artifact|creature|enchantment|land|permanent)) has (no|\w+ or more|\w+ or fewer) ([a-z]+|\+1\/\+1|-1\/-1) counters? on it$/,
     );
     if (counters !== null) {
       const quantifier = counters[1] as string;
@@ -420,6 +468,29 @@ function parseMoreConditions(clause: string, card: OracleCard): Condition | null
     const n = m === null ? null : parseAmount(m[1] as string);
     if (n !== null) return { kind: 'cardsInYourGraveyard', cmp: '>=', n };
   }
+  // "there are three or more Lesson cards in your graveyard" / "there's a Lesson card in your
+  // graveyard" (Fire Nation Cadets): cards of one type or subtype.
+  {
+    const m = clause.match(
+      /^there(?: are (\w+) or more|'s an?| is an?) ([a-z]+) cards? in your graveyard$/,
+    );
+    const n = m === null ? null : m[1] === undefined ? 1 : parseAmount(m[1]);
+    if (m !== null && n !== null) {
+      const word = m[2] as string;
+      const type = CARD_TYPE_SINGULARS[word];
+      const subtype = type === undefined ? resolveSubtype(titleCase(word), card) : null;
+      const selector =
+        type !== undefined ? ofType(type) : subtype !== null ? ofSubtype(subtype) : null;
+      if (selector !== null)
+        return atLeast({ kind: 'countCardsInZone', zone: 'graveyard', selector, owner: 'you' }, n);
+    }
+  }
+  if (
+    /^(?:~|this (?:artifact|aura|creature|enchantment|land|permanent)) entered this turn$/.test(
+      clause,
+    )
+  )
+    return { kind: 'enteredThisTurn' };
   {
     const m = clause.match(/^there are (\w+) or more card types among cards in your graveyard$/);
     const n = m === null ? null : parseAmount(m[1] as string);

@@ -18,6 +18,7 @@ import {
   cardTypesInAllGraveyards,
   cardTypesInOpponentsGraveyards,
   devotionTo,
+  isCountedAttachment,
 } from '../cards/value';
 import type { Selector } from '../cards/selector';
 import { selectMatches, tappedState } from '../cards/selector';
@@ -135,11 +136,10 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
       const source = ctx.state.battlefield.find((perm) => perm.cardId === scope.sourceCardId);
       const hostId = value.host === 'attachedTo' ? source?.attachedTo : source?.id;
       if (hostId === undefined || hostId === null) return 0;
-      const subtype = value.subtype ?? 'Aura';
       return ctx.state.battlefield.filter(
         (perm) =>
           perm.attachedTo === hostId &&
-          computeCharacteristics(ctx, perm).subtypes.includes(subtype),
+          isCountedAttachment(value, computeCharacteristics(ctx, perm).subtypes),
       ).length;
     }
     case 'countCardsInZone': {
@@ -160,6 +160,13 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
     }
     case 'cardTypesInYourGraveyard':
       return cardTypesInAllGraveyards(ctx, scope.controllerId);
+    case 'manaValuesInYourGraveyard':
+      // A land's mana value is 0, a value like any other (CR 202.3a).
+      return new Set(
+        (ctx.state.players.find((player) => player.id === scope.controllerId)?.graveyard ?? []).map(
+          (card) => spellManaValue(getDefByOracleId(ctx, card.oracleId, card.name), undefined),
+        ),
+      ).size;
     case 'cardTypesInOpponentsGraveyards':
       return cardTypesInOpponentsGraveyards(ctx, scope.controllerId);
     case 'colorsAmongPermanents':
@@ -299,6 +306,8 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
       return scopeFact(scope, 'sacrificedToughness');
     case 'sacrificedManaValue':
       return scopeFact(scope, 'sacrificedManaValue');
+    case 'sacrificedLegendary':
+      return scopeFact(scope, 'sacrificedLegendary');
     case 'countersOnSelf': {
       const facts = sourceObjectFacts(ctx, scope);
       return facts === undefined ? 0 : counterCount(facts.counters, value.counter);

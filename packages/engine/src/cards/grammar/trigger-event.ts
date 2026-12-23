@@ -18,6 +18,7 @@ import {
 } from './subject';
 import { parseConditionClause } from './condition';
 import type { Condition } from '../condition';
+import type { Selector } from '../selector';
 import {
   IS_COMMANDER,
   IS_TOKEN,
@@ -98,7 +99,7 @@ export const CAST_TRIGGER_HEAD_RE =
  * subject for "this" to refer back to.
  */
 export const SELF_TRIGGER_SUBJECT_RE =
-  /^(?:~|this (?:creature|artifact|enchantment|land|permanent|token|vehicle|equipment|saga|planeswalker|aura))$/;
+  /^(?:~|this (?:creature|artifact|enchantment|land|permanent|token|vehicle|equipment|saga|planeswalker|aura|siege|spacecraft))$/;
 
 /** A trigger head as `parseTriggerHead` reads it: the events, and the line after the head. */
 export interface ParsedTriggerHead {
@@ -838,6 +839,76 @@ function parseMoreTriggerHeads(firstLine: string, card: OracleCard): ParsedTrigg
         },
       ],
       body: attackPlayer[3] as string,
+      ...none,
+    };
+  }
+  // "Whenever a permanent you control enters tapped" (Amulet of Vigor).
+  const entersTapped = firstLine.match(/^whenever (an? .+?|another .+?) enters tapped, (.*)$/);
+  if (entersTapped !== null) {
+    const selector = parseTriggerSubject(entersTapped[1] as string, card);
+    if (selector === null) return null;
+    return {
+      heads: [{ when: 'enters', subject: { kind: 'permanent', selector }, entersTapped: true }],
+      body: entersTapped[2] as string,
+      ...none,
+    };
+  }
+  // "Whenever a creature deals [combat] damage to you" (No Mercy, Teysa).
+  const damagesYou = firstLine.match(/^whenever (an? .+?) deals (combat )?damage to you, (.*)$/);
+  if (damagesYou !== null) {
+    const selector = parseTriggerSubject(damagesYou[1] as string, card);
+    if (selector === null) return null;
+    return {
+      heads: [
+        {
+          when: damagesYou[2] === undefined ? 'dealsDamageToPlayer' : 'dealsCombatDamageToPlayer',
+          subject: { kind: 'permanent', selector },
+          toYou: true,
+        },
+      ],
+      body: damagesYou[3] as string,
+      ...none,
+    };
+  }
+  // "Whenever a creature attacks you" (Hissing Miasma): you, not a planeswalker you control.
+  const attacksYou = firstLine.match(/^whenever (an? .+?) attacks you, (.*)$/);
+  if (attacksYou !== null) {
+    const selector = parseTriggerSubject(attacksYou[1] as string, card);
+    if (selector === null) return null;
+    return {
+      heads: [{ when: 'attacks', subject: { kind: 'permanent', selector }, attacksPlayer: true }],
+      body: attacksYou[2] as string,
+      implicitCondition: undefined,
+      eventCondition: { kind: 'eventObjectDefendingPlayerIsYou' },
+    };
+  }
+  // "Whenever a land card is put into your graveyard from anywhere" (Skola Grovedancer), "… an
+  // opponent's graveyard …" (Profane Memento): a card's owner is whose graveyard it goes to. A
+  // token is not a card (CR 111.1) and never fires this.
+  const intoGraveyard = firstLine.match(
+    /^whenever an? (?:(.+?) )?card is put into (your|an opponent's|a) graveyard from anywhere, (.*)$/,
+  );
+  if (intoGraveyard !== null) {
+    const filter =
+      intoGraveyard[1] === undefined
+        ? undefined
+        : parseCardFilterPhrase(`${intoGraveyard[1]} card`, card);
+    if (filter === null) return null;
+    const whose =
+      intoGraveyard[2] === 'your' ? YOURS : intoGraveyard[2] === 'a' ? undefined : OPPONENTS;
+    const parts = [filter, whose].filter((part) => part !== undefined);
+    return {
+      heads: [
+        {
+          when: 'putIntoGraveyardFromAnywhere',
+          fromAnyOrigin: true,
+          subject: {
+            kind: 'permanent',
+            selector: parts.length === 1 ? (parts[0] as Selector) : allOf(...parts),
+          },
+        },
+      ],
+      body: intoGraveyard[3] as string,
       ...none,
     };
   }

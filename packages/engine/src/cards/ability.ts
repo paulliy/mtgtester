@@ -513,6 +513,9 @@ export type TargetKind =
   | 'spell'
   /** A spell on the stack or a nonland permanent. */
   | 'spellOrNonlandPermanent'
+  /** "Target spell or creature" (Unsubstantiate) / "target spell or permanent" (Venser). */
+  | 'spellOrCreature'
+  | 'spellOrPermanent'
   /** Any object currently on the stack: spells, activated abilities, or triggered abilities. */
   | 'stackObject'
   /**
@@ -555,6 +558,16 @@ export interface TargetSpec {
    * "target activated or triggered ability" (Strionic Resonator's kin): either, never a spell.
    */
   stackKind?: 'spell' | 'activatedAbility' | 'triggeredAbility' | 'ability';
+  /**
+   * Beside an ability `stackKind`: spells matching this are legal too ("target activated ability,
+   * triggered ability, or legendary spell", Tale's End).
+   */
+  orSpell?: Selector;
+  /**
+   * "Target spell that targets a creature" (Confound) / "… that targets you or a permanent you
+   * control" (Hindering Light): read as it is chosen and again on resolution (CR 608.2b).
+   */
+  spellTargets?: 'creature' | 'youOrYourPermanent';
   /**
    * "target creature you control" / "target creature an opponent controls". Omitted for an
    * unrestricted slot. Kept as a field rather than more `TargetKind` literals, which would
@@ -618,6 +631,19 @@ export interface TargetSpec {
    * cannot read tapped-ness (see selector.ts), so it lives on the target spec.
    */
   tapState?: 'untapped' | 'tapped';
+}
+
+/**
+ * Limits on a mass effect's group beside its selector, all read once as it resolves (CR 611.2c):
+ * "all creatures target opponent controls" (Overwhelming Forces), "all artifacts target player
+ * owns" (Hurkyl's Recall), "with mana value X or less" (Meltdown), "with toughness less than or
+ * equal to the number of Islands you control" (Engulf the Shore).
+ */
+export interface MassLimits {
+  controlledBy?: EffectRef;
+  ownedBy?: EffectRef;
+  maxManaValue?: Value;
+  maxToughness?: Value;
 }
 
 /** One requirement an `addAttackRequirement` effect makes, with the players it names as references. */
@@ -1094,7 +1120,12 @@ export type Effect =
   | { op: 'millAndChooseArtifact' }
   | { op: 'dealDamageNonbasicLands'; target: EffectRef }
   | { op: 'sacrificeOneEachOpponent'; filter: 'creature' | 'nonland' | Selector }
-  | { op: 'sacrificeEachPlayer'; count: number; filter: 'creature' | 'any' | Selector }
+  | {
+      op: 'sacrificeEachPlayer';
+      /** `you`: "sacrifice two lands" (Lotus Field). */ scope?: 'you';
+      count: Value | number;
+      filter: 'creature' | 'any' | Selector;
+    }
   /**
    * Annihilator N (CR 702.86a): "defending player sacrifices N permanents" of their choice — the
    * attack trigger's event player, all at once.
@@ -1502,7 +1533,7 @@ export type Effect =
    * Vehicle does not become crewed (CR 702.122e), so "becomes crewed" triggers do not fire.
    */
   | { op: 'becomeArtifactCreature' }
-  | { op: 'exileEach'; selector: Selector }
+  | ({ op: 'exileEach'; selector: Selector } & MassLimits)
   | { op: 'exileEachOpponentGraveyard' }
   | { op: 'exileAllGraveyards' }
   /** Put the currently resolving spell card on the bottom of its owner's library. */
@@ -1526,7 +1557,7 @@ export type Effect =
    */
   | { op: 'resolvingSpellShuffleIntoLibrary' }
   | { op: 'exileTargetPlayerGraveyard'; target: EffectRef }
-  | { op: 'returnToHandEach'; selector: Selector }
+  | ({ op: 'returnToHandEach'; selector: Selector } & MassLimits)
   /**
    * "Return all <filter> cards from your graveyard to the battlefield". `scope: 'all'` reads every
    * player's graveyard and still puts the cards onto the battlefield under the source's controller
@@ -1538,6 +1569,9 @@ export type Effect =
       scope?: 'you' | 'all';
       /** "… to the battlefield tapped" (Splendid Reclamation). */
       tapped?: true;
+      /** "… with mana value X [or less]" (Immortal Servitude, Ascend from Avernus). */
+      minManaValue?: Value;
+      maxManaValue?: Value;
     }
   /**
    * "Return a creature card from your graveyard to the battlefield" with no target (Tomb
@@ -1676,6 +1710,8 @@ export type Effect =
       op: 'createEmblem';
       name: string;
       abilities: Ability[];
+      /** "Creatures you control get +2/+2 and have flying": "you" is the emblem's owner (CR 114.2). */
+      staticEffects?: StaticEffect[];
       /** "Target player gets an emblem" (Rowan Kenrith): that player owns it, not the controller. */
       forPlayer?: EffectRef;
     }
@@ -2119,6 +2155,8 @@ export type Effect =
       tapped?: true;
       /** "… with a finality counter on it" (From the Rubble): it enters with that counter. */
       withCounter?: string;
+      /** "… with a hexproof counter and an indestructible counter on it" (Perennation). */
+      entersWith?: { counter: string; count: number }[];
     }
   /**
    * "Put target creature card from a graveyard onto the battlefield under your control. You
@@ -2260,13 +2298,13 @@ export type Effect =
       mayShuffle?: true;
     }
   /** "Destroy all Dragon creatures" (Crux of Fate) — the untargeted mass form of `destroy`. */
-  | {
+  | ({
       op: 'destroyEach';
       selector: Selector;
       cantRegenerate?: boolean;
       /** "Create X … tokens. … destroy all other creatures" (Martial Coup): spares those tokens. */
       exceptCreatedThisWay?: true;
-    }
+    } & MassLimits)
   /**
    * "3 damage to each of up to two other targets" (Drakuseth, Maw of Flames) — a FIXED amount
    * dealt independently to every object chosen in a variable-count slot (`TargetSpec.count`).
@@ -2736,6 +2774,11 @@ export type Effect =
   /** CR 705: flip a coin; the controller calls it, so the result is a win or a loss. */
   | { op: 'flipCoin'; onWin: Effect[]; onLose: Effect[] }
   /** "return a card exiled with it at random to its owner's hand" (Negative Zone Portal). */
+  /**
+   * "Return the exiled card to the battlefield under its owner's control" (Journey to Nowhere):
+   * every card the source's linked ability exiled that is still in exile (CR 607.2a).
+   */
+  | { op: 'returnExiledWithSource' }
   | { op: 'returnRandomExiledWithSourceToHand' }
   | { op: 'exileAndManifestTarget'; target: EffectRef }
   /**
@@ -2755,7 +2798,7 @@ export type Effect =
   /** "It doesn't untap during its controller's next untap step" (`Permanent.skipsNextUntap`). */
   | { op: 'skipNextUntapTarget'; target: EffectRef }
   | { op: 'tapTarget'; target: EffectRef }
-  | { op: 'tapEach'; selector: Selector }
+  | ({ op: 'tapEach'; selector: Selector } & MassLimits)
   | { op: 'bounceUpTo6MV' }
   | { op: 'millAndReturnSpells' }
   | { op: 'hideawayExileTop4' }
@@ -2818,6 +2861,18 @@ export type Effect =
    * Discard your hand. `thenDraw`: "then draw that many cards" (Tolarian Winds), `plus` one more or
    * fewer (Heartwarming Redemption, Dark Deal), counting the cards actually discarded.
    */
+  /**
+   * "Shuffle the cards from your hand into your library, then draw that many cards" (Whirlpool
+   * Rider), or each player does (Winds of Change): everyone shuffles before anyone draws, and a
+   * library is shuffled even when no card went into it (CR 701.24d).
+   */
+  | { op: 'shuffleHandIntoLibraryThenDraw'; scope: 'you' | 'all' }
+  /**
+   * "Each player puts a creature card from their graveyard onto the battlefield" (Exhume): chosen
+   * in turn order, then all of them enter at once (CR 101.4). Not a target; mandatory for a player
+   * who has one.
+   */
+  | { op: 'eachPlayerReanimatesOne'; filter: Selector }
   | { op: 'discardHand'; thenDraw?: { plus: number } }
   /** "Each player discards their hand, then draws seven cards" (Dragon Mage, Runehorn Hellkite). */
   | {
@@ -2909,7 +2964,12 @@ export type Effect =
    * the source there (Fallen Ideal) or an Aura that follows its creature there as a state-based
    * action (Angelic Destiny, CR 704.5m).
    */
-  | { op: 'returnDepartedSourceToHand'; fromGraveyard?: true }
+  | {
+      op: 'returnDepartedSourceToHand';
+      fromGraveyard?: true;
+      /** "… at the beginning of the next end step" (The Locust God): the card is fixed now. */
+      delay?: 'nextEndStep';
+    }
   /**
    * "When this creature dies, you may exile it. If you do, …" (Myth Realized-era recursion): exile
    * the card this very permanent became in a graveyard (CR 400.7e), and only if that card was
@@ -3028,6 +3088,8 @@ export type Effect =
   /** The delayed half of the next-end-step returns: the remembered graveyard card. */
   | {
       op: 'returnRememberedGraveyardCard';
+      /** Into its owner's hand instead (The Locust God). */
+      toHand?: true;
       returnUnder: 'owner' | 'sourceController';
       /** The permanent it must enter attached to; gone or illegal, it stays put (CR 303.4i). */
       attachToObjectId?: string;
@@ -3256,6 +3318,8 @@ export type TriggerHead =
        * does not remove the ability.
        */
       entersUntapped?: true;
+      /** "Whenever a permanent you control enters **tapped**" (Amulet of Vigor): the same reading. */
+      entersTapped?: true;
       /**
        * "Whenever this creature becomes the target of **a spell**" (Goldspan Dragon): any
        * player's spell, and only a spell — not "a spell or ability an opponent controls", which
@@ -3337,6 +3401,11 @@ export type TriggerHead =
        * Trest): for `dealsCombatDamageToPlayer`, only damage to an opponent of the controller.
        */
       toOpponent?: true;
+      /**
+       * "Whenever a creature deals [combat] damage to you" (Teysa, No Mercy): for
+       * `dealsCombatDamageToPlayer` and `dealsDamageToPlayer`, only damage to the controller.
+       */
+      toYou?: true;
       /** `countersPut`: only a placement that includes this counter kind. */
       counter?: string;
       /**

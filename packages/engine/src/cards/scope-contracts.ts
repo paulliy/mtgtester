@@ -24,13 +24,15 @@ export type ScopeField =
   | 'stationPower'
   | 'sacrificedPower'
   | 'sacrificedToughness'
-  | 'sacrificedManaValue';
+  | 'sacrificedManaValue'
+  | 'sacrificedLegendary';
 
 /** The scope field each `Value` kind reads, or null for a kind that reads only the board. */
 export const VALUE_SCOPE_NEEDS: Record<Value['kind'], ScopeField | null> = {
   const: null,
   cardTypesInAllGraveyards: null,
   cardTypesInYourGraveyard: null,
+  manaValuesInYourGraveyard: null,
   cardTypesInOpponentsGraveyards: null,
   plus: null,
   minus: null,
@@ -73,6 +75,7 @@ export const VALUE_SCOPE_NEEDS: Record<Value['kind'], ScopeField | null> = {
   sacrificedPower: 'sacrificedPower',
   sacrificedToughness: 'sacrificedToughness',
   sacrificedManaValue: 'sacrificedManaValue',
+  sacrificedLegendary: 'sacrificedLegendary',
   countersOnSelf: null,
   allCountersOnSelf: null,
   countersOnTarget: null,
