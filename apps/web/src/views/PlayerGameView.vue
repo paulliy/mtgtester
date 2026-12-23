@@ -225,11 +225,14 @@ const otherZoneLabel = computed(() =>
     ? 'Artifacts and enchantments'
     : 'Other permanents',
 );
-/** The two columns share the width by how much each holds, creatures a little ahead. */
+/**
+ * The two columns share the width by how much each holds, creatures a little ahead. The second one
+ * keeps room for its label, "Artifacts and enchantments 12", which does not wrap.
+ */
 const meColumns = computed(() => {
   const creatures = Math.max(1, humanCreatureGroups.value.length) + 1;
   const other = Math.max(1, humanOtherGroups.value.length) * 0.75 + 1;
-  return `minmax(0, ${creatures}fr) minmax(0, ${other}fr)`;
+  return `minmax(0, ${creatures}fr) minmax(14.5rem, ${other}fr)`;
 });
 
 /**
@@ -1652,6 +1655,23 @@ function cancelCombatPlan(): void {
   if (request.value !== null) combatPlan.onRequest(request.value);
 }
 
+/**
+ * Opening a card's choices, targets or confirm puts them at the top of the decision, above a list
+ * of playable cards that may be scrolled down: bring them into view.
+ */
+const decisionRef = ref<HTMLElement | null>(null);
+const measureDecision = zoneRef('decision');
+function setDecisionRef(el: Element | ComponentPublicInstance | null): void {
+  decisionRef.value = el instanceof HTMLElement ? el : null;
+  measureDecision(el);
+}
+watch([focusedSourceId, selectedActionId], ([source, action]) => {
+  if ((source === null && action === null) || combatPlan.mode === 'composing') return;
+  void nextTick(() => {
+    if (decisionRef.value !== null) decisionRef.value.scrollTop = 0;
+  });
+});
+
 const confirmButtonRef = ref<HTMLButtonElement | null>(null);
 
 watch(selectedAction, (action) => {
@@ -2778,7 +2798,7 @@ function abandon(): void {
 
             <!-- The one decision you owe: a kicker and a title, its buttons, then what it means. -->
             <section
-              :ref="zoneRef('decision')"
+              :ref="setDecisionRef"
               class="decision"
               :data-request-id="request?.requestId"
               aria-live="polite"
@@ -5567,6 +5587,65 @@ button.selected,
   }
   .bar-links {
     gap: 0.75rem;
+  }
+}
+/* A narrow seat (three across a tablet, or beside an open game log): the chips share the name's
+   line only, so the counts below it have the width to be read whole. */
+.opponent {
+  container: seat / inline-size;
+}
+@container seat (max-width: 24rem) {
+  .opponent > header {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) repeat(3, auto) auto;
+    gap: 0 0.35rem;
+  }
+  .opponent > header > .seat-who {
+    display: contents;
+  }
+  .opponent > header > .id-badge,
+  .opponent > header > .life-badge {
+    grid-row: 1 / 3;
+  }
+  .opponent > header > .id-badge {
+    grid-column: 1;
+  }
+  .opponent > header > .life-badge {
+    grid-column: 6;
+  }
+  .opponent > header .seat-name {
+    grid-area: 1 / 2;
+  }
+  .opponent > header > .cmdr-peeks {
+    grid-area: 1 / 3;
+  }
+  .opponent > header > .attacked-chip {
+    grid-area: 1 / 4;
+  }
+  .opponent > header > .monarch-badge {
+    grid-area: 1 / 5;
+  }
+  .opponent > header .seat-sub {
+    grid-area: 2 / 2 / 3 / 6;
+    letter-spacing: 0.04em;
+  }
+}
+/* Narrower still, the name comes before the commander chip, and the colors take a line of their own
+   above the counts. */
+@container seat (max-width: 17rem) {
+  .opponent > header > .cmdr-peeks,
+  .opponent > header .seat-sub > .cmdr-state,
+  .opponent > header .seat-sub > .cmdr-state + .dot,
+  .opponent > header .seat-sub > .deck-colors + .dot {
+    display: none;
+  }
+  .opponent > header .seat-sub {
+    flex-wrap: wrap;
+    letter-spacing: 0;
+    line-height: 1.5;
+  }
+  .opponent > header .seat-sub > .deck-colors {
+    margin-right: 0.4em;
   }
 }
 
