@@ -56,6 +56,9 @@ const support = [
   ),
   card('Scenario Jolt', 'Instant', '{G}', 'You gain 2 life.'),
   card('Scenario Growth', 'Instant', '{G/P}', 'Target creature gets +2/+2 until end of turn.'),
+  card('Scenario Flask', 'Artifact', '{2}', '{T}, Pay 2 life: Add {G}.'),
+  card('Scenario Prism', 'Artifact', '{2}', '{T}, Pay 1 life: Add {G}.'),
+  card('Scenario Spark', 'Instant', '{G}{G}', 'You gain 2 life.'),
   card('Scenario Ripple', 'Instant', '{U}', 'You gain 2 life.'),
   card('Scenario Surge', 'Instant', '{G}{G}{G}', 'You gain 6 life.'),
   card('Scenario Census', 'Sorcery', '{G}', 'You gain 1 life for each Saproling you control.'),
@@ -186,6 +189,25 @@ describe('doubled losses', () => {
       });
     expect(cast(1, ['Scenario Bear'])).toThrow(/unused step/);
     expect(cast(2, ['Scenario Bear'])).not.toThrow(/unused step/);
+  });
+
+  it('Bloodletter of Aclazotz has the largest life payment made last', () => {
+    // At 4 life: 1 life first (losing 2), then 2 life from the 2 left. The other order fails.
+    const cast = (lifeTotal: number) => () =>
+      play('Bloodletter of Aclazotz', {
+        seats: {
+          P1: { battlefield: ['Bloodletter of Aclazotz'] },
+          P2: {
+            life: lifeTotal,
+            battlefield: ['Scenario Flask', 'Scenario Prism'],
+            hand: ['Scenario Spark'],
+          },
+        },
+        script: [{ player: 'P2', choose: '/^Cast Scenario Spark/' }],
+        expect: [life('P1', 40)],
+      });
+    expect(cast(3)).toThrow(/unused step/);
+    expect(cast(4)).not.toThrow(/unused step/);
   });
 
   it('two copies of Bloodletter of Aclazotz multiply', () => {
