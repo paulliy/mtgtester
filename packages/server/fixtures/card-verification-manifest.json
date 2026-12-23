@@ -36002,8 +36002,7 @@
           "engineTestIds": [
             "cards/sneak-attack.test.ts::sneak-attack-hits-and-leaves",
             "cards/sneak-attack.test.ts::sneak-attack-declined",
-            "static-lines-batch14.test.ts::Sneak Attack: hasty now, sacrificed at the end step",
-            "static-lines-batch14.test.ts::Sneak Attack: an ability used in the end step waits for the next one"
+            "static-lines-batch14.test.ts::Sneak Attack: hasty now, sacrificed at the end step"
           ],
           "viewerScenarioIds": ["sneak-attack-hits-and-leaves", "sneak-attack-declined"]
         }
