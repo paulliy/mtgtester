@@ -124,6 +124,7 @@ import { parseDig } from './dig';
 import { triggered } from '../templates';
 import { parseCopyExceptions } from './copy';
 import { parseCrewPower } from './crew';
+import { parseZoneGrant } from './zone-grants';
 import { parseCharacteristicPredicates } from './characteristics';
 import { triggerProvidesEventPlayer } from '../trigger-contracts';
 
@@ -903,6 +904,14 @@ export function parseCreateTokenSentence(
     const n = Number(firebending[2]);
     const triggers = [firebendingAbility(constant(n), `Firebending ${n}`)];
     return [{ ...only, spec: { ...only.spec, triggers } }];
+  }
+  // "… Dragon creature token with flying and devour 2" (Dragon Broodmother).
+  const devouring = s.match(/^(create .+? tokens?(?: with .+?)?) (?:and|with) devour (\d+)$/);
+  if (devouring !== null) {
+    const created = parseCreateTokenSentence(devouring[1] as string, card, opts);
+    const only = created?.length === 1 ? created[0] : undefined;
+    if (only === undefined || only.op !== 'createToken') return null;
+    return [{ ...only, spec: { ...only.spec, devour: Number(devouring[2]) } }];
   }
   const m = s.match(
     /^create (an|a|two|three|four|five|\d+|x|that many|a number of [^,]+ equal to [^,]+)?\s*(tapped )?(?:([a-z\s]+),\s+(?:a|an)\s+)?(.+?)(?: with (?:(?:toxic (\d+) and )?"(.+)"|([a-z]+(?:,\s*[a-z]+)*(?:\s+and\s+[a-z]+)*)))?$/i,
@@ -4177,19 +4186,32 @@ function parseEffectSentenceUntraced(
   // "You get an emblem with \"Whenever you cast a spell, exile target permanent.\"" (Venser, the
   // Sojourner): the quoted ability is parsed as a trigger line, in its printed casing.
   {
-    const emblem = s.match(/^you get an emblem with "(.+)"$/);
+    // "Target opponent gets an emblem …" (Ob Nixilis Reignited): "you" is then that player.
+    const emblem = s.match(/^(you get|target opponent gets) an emblem with "(.+)"$/);
     if (emblem !== null) {
-      const quoted = (emblem[1] as string).replace(/\.$/, '');
+      const quoted = (emblem[2] as string).replace(/\.$/, '');
+      const owner = () =>
+        emblem[1] === 'you get' ? {} : { forPlayer: alloc('player', undefined, 'opponent') };
       const at = card.oracleText.toLowerCase().indexOf(quoted);
       const abilities = parseTriggerLine(
         at < 0 ? quoted : card.oracleText.slice(at, at + quoted.length),
         card,
       );
       if (abilities !== null && abilities.length > 0)
-        return [{ op: 'createEmblem', name: `${card.name} emblem`, abilities }];
-      const staticEffects = parseEmblemStatics(quoted, card);
-      if (staticEffects === null) return null;
-      return [{ op: 'createEmblem', name: `${card.name} emblem`, abilities: [], staticEffects }];
+        return [{ op: 'createEmblem', name: `${card.name} emblem`, abilities, ...owner() }];
+      const ruleStatics = parseZoneGrant(quoted, card);
+      const staticEffects = ruleStatics === null ? parseEmblemStatics(quoted, card) : null;
+      if (ruleStatics === null && staticEffects === null) return null;
+      return [
+        {
+          op: 'createEmblem',
+          name: `${card.name} emblem`,
+          abilities: [],
+          ...(staticEffects === null ? {} : { staticEffects }),
+          ...(ruleStatics === null ? {} : { ruleStatics }),
+          ...owner(),
+        },
+      ];
     }
   }
   if (s === "players can't gain life this turn") {
@@ -5777,6 +5799,24 @@ function parseEffectSentenceUntraced(
     );
     if (freeCast !== null) {
       return [{ op: 'castOneFromHandFreeUpTo', maxManaValue: Number(freeCast[1]) }];
+    }
+    // "You may cast a noncreature spell from your hand …" (Yue, the Moon Spirit).
+    const kind = s.match(
+      /^you may cast an? ([a-z ]*spell) from your hand without paying its mana cost$/,
+    );
+    const filter = kind === null ? null : parseSpellFilter(kind[1] as string, card);
+    if (filter !== null) {
+      return [{ op: 'castOneFromHandFreeUpTo', ...(filter === ANY_SPELL ? {} : { filter }) }];
+    }
+  }
+  // "Discard a card unless you waterbend {2}" (Waterbending Lesson).
+  {
+    const m = s.match(/^(?:then )?(.+?) unless you waterbend ((?:\{[^}]+\})+)$/);
+    if (m !== null) {
+      const { cost } = parseManaCost((m[2] as string).toUpperCase() as never);
+      const then = parseEffectSentence(m[1] as string, alloc, card, opts);
+      if (cost === null || then === null) return null;
+      return [{ op: 'unlessPays', payer: 'controller', cost, aid: 'waterbend', then }];
     }
   }
   // "draw a card" / "draw two cards" / "you draw a card" / "draw that many cards"

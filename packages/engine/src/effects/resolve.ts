@@ -190,6 +190,7 @@ import {
   refreshControlEffects,
   copiableDefinition,
   createTokens,
+  createTokensThatMayDevour,
   paysEntersUnlessDiscard,
   createTokenGroups,
   incubate,
@@ -235,6 +236,7 @@ import {
   castingSpellsBlockedFor,
   drawsLeftThisTurn,
   convokeSourcesFor,
+  paymentAidSources,
   spellHasConvoke,
   sacrificeCandidateAllowed,
   canBeSacrificed,
@@ -5842,6 +5844,7 @@ function* executeAbilityEffects(
           ...(effect.staticEffects === undefined
             ? {}
             : { staticEffects: effect.staticEffects, timestamp: ctx.state.nextTimestamp++ }),
+          ...(effect.ruleStatics === undefined ? {} : { ruleStatics: effect.ruleStatics }),
         });
         emit(ctx, 'createEmblem', { player: owner.id, name: effect.name }, owner.id);
         break;
@@ -9227,7 +9230,7 @@ function* executeAbilityEffects(
         // Its controller orders a doubler and a "those tokens plus" replacement (CR 616.1).
         const order = yield* chooseTokenReplacementOrder(ctx, spec, tokenCount, controller.id);
         const battlefieldBefore = new Set(ctx.state.battlefield.map((permanent) => permanent.id));
-        const made = createTokens(
+        const made = yield* createTokensThatMayDevour(
           ctx,
           spec,
           tokenCount,
@@ -10047,7 +10050,14 @@ function* executeAbilityEffects(
           }
           if (perOpponent.length === 0) break;
           const battlefieldBefore = new Set(ctx.state.battlefield.map((permanent) => permanent.id));
-          const created = createTokens(ctx, spec, perOpponent.length, controller.id, false, true);
+          const created = yield* createTokensThatMayDevour(
+            ctx,
+            spec,
+            perOpponent.length,
+            controller.id,
+            false,
+            true,
+          );
           for (const [index, token] of created.entries()) {
             const choice = yield* chooseEnteringAttackTarget(
               ctx,
@@ -10082,7 +10092,14 @@ function* executeAbilityEffects(
           for (const opponent of opponentsOf(ctx, controller.id)) {
             for (let i = 0; i < amountOf(effect.count); i++) {
               const entering = yield* tokensEntering(opponent.id);
-              for (const token of createTokens(ctx, spec, entering, opponent.id, false, true)) {
+              for (const token of yield* createTokensThatMayDevour(
+                ctx,
+                spec,
+                entering,
+                opponent.id,
+                false,
+                true,
+              )) {
                 if (copyOptions.goadedForRestOfGame === true)
                   addGoadRequirement(ctx, token, controller.id, true);
               }
@@ -10098,7 +10115,7 @@ function* executeAbilityEffects(
         for (let i = 0; i < amountOf(effect.count); i++)
           entering += yield* tokensEntering(controller.id);
         const battlefieldBeforeCopies = new Set(ctx.state.battlefield.map((perm) => perm.id));
-        const madeCopies = createTokens(
+        const madeCopies = yield* createTokensThatMayDevour(
           ctx,
           spec,
           entering,
@@ -12112,7 +12129,10 @@ function* executeAbilityEffects(
           // A payer who left the game cannot pay (CR 800.4): no prompt, just the unpaid branch.
           // Scoped to the event-object payer so the existing payer values behave exactly as before.
           !(effect.payer === 'eventObjectController' && payer.hasLost) &&
-          canPay(owed, payer.manaEntries, manaSourcesFor(ctx, payer.id));
+          canPay(owed, payer.manaEntries, [
+            ...manaSourcesFor(ctx, payer.id),
+            ...paymentAidSources(ctx, payer.id, effect.aid),
+          ]);
         let paid = false;
         let notPaidReason: 'declined' | 'unable' = 'unable';
         if (canAfford) {
@@ -12126,7 +12146,10 @@ function* executeAbilityEffects(
             ],
           };
           if (outcome.index === 0) {
-            yield* payManaCost(ctx, payer, owed);
+            yield* payManaCost(ctx, payer, owed, {
+              kind: 'other',
+              ...(effect.aid === undefined ? {} : { aid: effect.aid }),
+            });
             emit(
               ctx,
               'unlessPaid',
@@ -12825,7 +12848,14 @@ function* executeAbilityEffects(
         }
         if (perOpponent.length === 0) break;
         const battlefieldBefore = new Set(ctx.state.battlefield.map((permanent) => permanent.id));
-        const created = createTokens(ctx, spec, perOpponent.length, controller.id, false, true);
+        const created = yield* createTokensThatMayDevour(
+          ctx,
+          spec,
+          perOpponent.length,
+          controller.id,
+          false,
+          true,
+        );
         const extras = tokensCreatedSince(ctx, battlefieldBefore).filter(
           (token) => !created.includes(token),
         );
@@ -13028,16 +13058,23 @@ function* executeAbilityEffects(
         break;
       }
       case 'castOneFromHandFreeUpTo': {
-        const eligible = controller.hand.filter((card) => {
-          if (!freeCardIsCastable(ctx, card, controller.id)) return false;
-          const def = getDefByOracleId(ctx, card.oracleId, card.name);
-          return spellManaValue(def, undefined) <= effect.maxManaValue;
-        });
+        const { filter, maxManaValue } = effect;
+        const manaValueLimit = maxManaValue === undefined ? Infinity : maxManaValue + 1;
+        const allowed = (card: EngineCardObject) => (definition: CardDefinition) =>
+          filter === undefined ||
+          selectMatches(spellCandidate(ctx, controller.id, definition, card.cardId), filter, {
+            cardId: source.cardId,
+            controllerId: controller.id,
+          });
+        const eligible = controller.hand.filter((card) =>
+          freeCardIsCastable(ctx, card, controller.id, manaValueLimit, 0, allowed(card)),
+        );
+        const limit = maxManaValue === undefined ? '' : ` with mana value ${maxManaValue} or less`;
         if (eligible.length === 0) break;
         const outcome = yield {
           decisionType: 'general',
           player: controller.id,
-          prompt: `${source.name}: cast one spell with mana value ${effect.maxManaValue} or less without paying its mana cost, or decline.`,
+          prompt: `${source.name}: cast one spell${limit} without paying its mana cost, or decline.`,
           options: [
             ...eligible.map((card) =>
               cardOption(ctx, card, {
@@ -13052,7 +13089,8 @@ function* executeAbilityEffects(
         };
         if (outcome.index < eligible.length) {
           const chosen = eligible[outcome.index];
-          if (chosen !== undefined) yield* resolveFreeCard(ctx, chosen, controller.id);
+          if (chosen !== undefined)
+            yield* resolveFreeCard(ctx, chosen, controller.id, manaValueLimit, 0, allowed(chosen));
         }
         break;
       }
@@ -14721,7 +14759,7 @@ function* counterUnlessPays(
   // which the default `ManaAllowance` expresses by refusing every restriction.
   const costDescription =
     cost.kind === 'mana'
-      ? `pay ${describeManaCost(cost.cost)}`
+      ? `${cost.aid === 'waterbend' ? 'waterbend' : 'pay'} ${describeManaCost(cost.cost)}`
       : cost.kind === 'life'
         ? `pay ${cost.amount} life`
         : cost.kind === 'sacrifice'
@@ -14744,7 +14782,10 @@ function* counterUnlessPays(
       ? canPay(
           cost.cost,
           controller.manaEntries,
-          manaSourcesFor(ctx, controller.id),
+          [
+            ...manaSourcesFor(ctx, controller.id),
+            ...paymentAidSources(ctx, controller.id, cost.aid),
+          ],
           undefined,
           lifeBudget(ctx, controller),
         )
@@ -14767,7 +14808,11 @@ function* counterUnlessPays(
       ],
     };
     if (outcome.index === 0) {
-      if (cost.kind === 'mana') yield* payManaCost(ctx, controller, cost.cost);
+      if (cost.kind === 'mana')
+        yield* payManaCost(ctx, controller, cost.cost, {
+          kind: 'other',
+          ...(cost.aid === undefined ? {} : { aid: cost.aid }),
+        });
       else if (cost.kind === 'life') payLife(ctx, controller, cost.amount);
       else if (cost.kind === 'discard')
         yield* payingCosts(ctx, discardCards(ctx, controller, 1, undefined, undefined, 'cost'));
@@ -15861,7 +15906,9 @@ export function* payManaCost(
   const convoke =
     castDef !== undefined && spellHasConvoke(ctx, player.id, castDef)
       ? convokeSourcesFor(ctx, player.id, castDef)
-      : [];
+      : purpose.kind === 'castSpell'
+        ? []
+        : paymentAidSources(ctx, player.id, purpose.aid);
   const sources = withoutReserved(
     ctx,
     [...manaSourcesFor(ctx, player.id), ...convoke].filter(

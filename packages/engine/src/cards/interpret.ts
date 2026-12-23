@@ -43,8 +43,21 @@ import { transformDefinition } from '../testing/definition-transform';
 import { cachedDefinition } from './definition-cache';
 import { SELF_SUBJECT } from './ability';
 import type { Ability, Effect, KeywordAbility, TargetSpec } from './ability';
+import {
+  linkExiledAbilities,
+  parseAffinity,
+  parseHasAllActivatedAbilities,
+} from './grammar/ability-gifts';
 import { linkExileAndReturn } from './grammar/linked-abilities';
 import { parseEntersAsCopy } from './grammar/copy';
+import {
+  cyclingAbility,
+  encoreAbility,
+  parseZoneGrant,
+  retraceCast,
+  scavengeAbility,
+  unearthAbility,
+} from './grammar/zone-grants';
 import { parseCrewPower } from './grammar/crew';
 import { knowsX } from './grammar/player-verb';
 import {
@@ -1427,25 +1440,27 @@ function parseManaProduction(effectText: string, card: OracleCard): ManaAbilityS
 function parseManaPerRemovedCounter(
   split: { costText: string; effectText: string },
   card: OracleCard,
-): ManaAbilitySpec | null {
-  const cost = split.costText.match(/^(.*?)remove (x|any number of) (\w+) counters from (.+)$/);
+): ManaAbilitySpec[] | null {
+  const cost = split.costText.match(/^(.*?)remove (x|any number of) (\S+) counters from (.+)$/);
   if (cost === null) return null;
   const counter = cost[3] as string;
   const spend = split.effectText.match(MANA_SPEND_ONLY_RE);
   const made = (spend === null ? split.effectText : (spend[1] as string)).trim();
-  let unit: ManaUnit;
+  let units: ManaUnit[];
   if (cost[2] === 'x') {
     const pair = made.match(
       /^add x mana in any combination of \{([wubrg])\} and\/or \{([wubrg])\}$/,
     );
     if (pair !== null)
-      unit = [pair[1], pair[2]].map((symbol) => (symbol as string).toUpperCase() as Color);
-    else if (made === 'add x mana in any combination of colors') unit = ALL_COLORS;
+      units = [[pair[1], pair[2]].map((symbol) => (symbol as string).toUpperCase() as Color)];
+    else if (made === 'add x mana in any combination of colors') units = [ALL_COLORS];
+    // "Add X mana of any one color" (Haruspex): one alternative ability for each color.
+    else if (made === 'add x mana of any one color') units = ALL_COLORS.map((symbol) => [symbol]);
     else return null;
   } else {
     const each = made.match(/^add \{([wubrgc])\} for each (\w+) counter removed this way$/);
     if (each === null || each[2] !== counter) return null;
-    unit = [(each[1] as string).toUpperCase() as Color | 'C'];
+    units = [[(each[1] as string).toUpperCase() as Color | 'C']];
   }
   // One counter stands for X here: `amountFromCountersRemoved` sets the count of each alternative.
   const costs = parseActivationCosts(
@@ -1455,19 +1470,19 @@ function parseManaPerRemovedCounter(
   if (costs === null || hasPermanentOnlyCost(costs)) return null;
   const restriction = spend === null ? undefined : parseManaSpendClause(spend[2] as string, card);
   if (restriction === null) return null;
-  return {
+  return units.map((unit) => ({
     units: [unit],
     costs,
-    amountFromCountersRemoved: true,
+    amountFromCountersRemoved: true as const,
     ...(restriction === undefined ? {} : { restriction }),
-  };
+  }));
 }
 
 function parseManaAbilityLines(lower: string, card: OracleCard): ManaAbilitySpec[] | null {
   const split = splitActivation(lower);
   if (split === null) return null;
   const perCounter = parseManaPerRemovedCounter(split, card);
-  if (perCounter !== null) return [perCounter];
+  if (perCounter !== null) return perCounter;
   const costs = parseActivationCosts(split.costText, card);
   if (costs === null) return null;
   // A mana ability activated from a graveyard has no zone here (CR 605.1a): leave it unread.
@@ -1620,6 +1635,14 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
     timing = 'sorcery';
     lower = sorceryOnly[1] as string;
   }
+  // "X can't be 0" (Katara, Water Tribe's Hope).
+  const nonzeroX = lower.match(/^(.+)\. x can't be 0$/);
+  if (nonzeroX !== null) lower = nonzeroX[1] as string;
+  // Heirloom Epic: creatures may be tapped for the cost's mana, which is all generic there.
+  const tapsCreatures = lower.match(
+    /^((?:\{\d+\}).+)\. for each mana in this ability's activation cost, you may tap an untapped creature you control rather than pay that mana$/,
+  );
+  if (tapsCreatures !== null) lower = tapsCreatures[1] as string;
   // "Activate only if this card is in your graveyard" (Glory) names where the ability functions.
   const inGraveyard = lower.match(/^(.+)\. activate only if this card is in your graveyard$/);
   if (inGraveyard !== null) lower = inGraveyard[1] as string;
@@ -1641,8 +1664,22 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
 
   const printedSplit = splitActivation(lower);
   if (printedSplit === null) return null;
-  const costs = parseActivationCosts(printedSplit.costText, card);
-  if (costs === null) return null;
+  const printedCosts = parseActivationCosts(printedSplit.costText, card);
+  if (printedCosts === null) return null;
+  const costs =
+    tapsCreatures === null
+      ? printedCosts
+      : printedCosts.map((cost) =>
+          cost.kind === 'mana' ? { ...cost, aid: 'tapCreatures' as const } : cost,
+        );
+  // Read below only for an ability of a permanent with one unmodal effect.
+  if (nonzeroX !== null || costs.some((c) => c.kind === 'mana' && c.aid !== undefined)) {
+    const announcesX = costs.some((c) => c.kind === 'mana' && (c.cost.x ?? 0) > 0);
+    if (nonzeroX !== null && !announcesX) return null;
+    if (modeLines !== '' || inGraveyard !== null) return null;
+    if (costs.some((c) => c.kind === 'exileSelfFromGraveyard' || c.kind === 'discardSelf'))
+      return null;
+  }
   // "Destroy target noncreature artifact with mana value X" (Gorilla Shaman): the X in the cost.
   // A search has its own reading of it (Fiend Artisan).
   const split =
@@ -1847,6 +1884,7 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
     costs,
     timing,
     ...(oncePerTurn ? { oncePerTurn: true } : {}),
+    ...(nonzeroX === null ? {} : { minX: 1 }),
     ...(condition === undefined ? {} : { condition }),
     ...(fromGraveyard ? { zone: 'graveyard' as const } : {}),
     // "Discard this card" can only be paid from the hand, so the ability functions there
@@ -2014,6 +2052,8 @@ function parseQuotedGrant(
 }
 
 function parseStaticLineShapes(lower: string, card: OracleCard): StaticEffect[] | null {
+  const allActivated = parseHasAllActivatedAbilities(lower, card);
+  if (allActivated !== null) return allActivated;
   // "Creatures enchanted player controls get -1/-1" (Curse of Death's Hold): the line without its
   // "enchanted player controls", over that player's permanents only.
   {
@@ -3732,6 +3772,7 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
       parseMatchingRestriction(lower, card) ??
       parseActivationDiscount(lower, card) ??
       parseGrantedSpellKeyword(lower, card) ??
+      parseZoneGrant(lower, card) ??
       parseHandSizeReduction(lower) ??
       parseDamageByToughness(lower, card) ??
       parseLure(lower, card);
@@ -3775,21 +3816,8 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
         ];
     }
   }
-  // Affinity for [permanent type] (CR 702.41a): costs {1} less for each such permanent you control.
-  const affinity = lower.match(/^affinity for (artifacts|planeswalkers)$/);
-  if (affinity !== null) {
-    return [
-      {
-        kind: 'costReduction',
-        amount: {
-          kind: 'countPermanents',
-          selector: allOf(ofType(affinity[1] === 'artifacts' ? 'Artifact' : 'Planeswalker'), YOURS),
-          scope: 'all',
-        },
-        selfOnly: true,
-      },
-    ];
-  }
+  const affinity = parseAffinity(lower, card);
+  if (affinity !== null) return affinity;
   if (LOOK_AT_TOP_ANY_TIME_RE.test(lower)) return [{ kind: 'lookTopLibrary' }];
   if (DAMAGE_DOUBLED_RE.test(lower)) {
     return [
@@ -5265,6 +5293,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
   let vanishing = 0;
   let faceDownVariant: CardDefinition['faceDownVariant'];
   let toxic = 0;
+  let devour: number | undefined;
   let doesntUntapDuringUntapStep = false;
   let asTurnedFaceUpCounters: Record<string, number> | undefined;
   let shuffleIntoLibraryInsteadOfGraveyard = false;
@@ -5649,13 +5678,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       costResult.unsupportedSymbols.length === 0
     ) {
       if (alternativeCasts === undefined) alternativeCasts = [];
-      alternativeCasts.push({
-        kind: 'nonMana',
-        from: 'graveyard',
-        manaCost: costResult.cost,
-        costs: [{ kind: 'discardCard', selector: ofType('Land') }],
-        description: 'Retrace — cast from your graveyard by discarding a land card',
-      });
+      alternativeCasts.push(retraceCast(costResult.cost));
       continue;
     }
     // "Flashback—Sacrifice three creatures" (Dread Return): a flashback cost with no mana at all.
@@ -6460,6 +6483,14 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         continue;
       }
     }
+    // Devour N (CR 702.82a): an as-enters replacement. Two instances would each apply.
+    {
+      const m = lower.match(/^devour (\d+)$/);
+      if (m !== null && devour === undefined) {
+        devour = Number(m[1]);
+        continue;
+      }
+    }
     // "~ doesn't untap during your untap step" (Grim Monolith, CR 502.3).
     if (
       /^(?:~|this (?:artifact|creature|land|permanent)) doesn't untap during your untap step$/.test(
@@ -6504,6 +6535,13 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     }
     // "Ward—Sacrifice a creature" (Vein Ripper), "Ward—Discard a card" (Scavenger Regent).
     {
+      const waterbend = lower.match(/^ward[\u2014\u2013-]\s*waterbend ((?:\{[^}]+\})+)$/);
+      const cost =
+        waterbend === null ? null : parseManaCost(waterbend[1]!.toUpperCase() as never).cost;
+      if (cost !== null && ward === undefined && wardOther === undefined) {
+        wardOther = { kind: 'mana', cost, aid: 'waterbend' };
+        continue;
+      }
       const m = lower.match(/^ward[\u2014\u2013-]\s*(?:sacrifice (an? (.+))|(discard a card))$/);
       if (m !== null && ward === undefined && wardLife === undefined && wardOther === undefined) {
         const filter = m[2] === undefined ? null : parseCardFilterPhrase(m[2], card);
@@ -7087,17 +7125,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       if (m) {
         const cost = parseManaCost((m[1] as string).toUpperCase() as never);
         if (cost.cost !== null) {
-          activatedAbilities.push({
-            costs: [{ kind: 'mana', cost: cost.cost }, { kind: 'discardSelf' }],
-            timing: 'any',
-            zone: 'hand',
-            ability: {
-              kind: 'activated',
-              targets: [],
-              effects: [{ op: 'draw', count: constant(1) }],
-              description: line,
-            },
-          });
+          activatedAbilities.push(cyclingAbility(cost.cost, line));
           continue;
         }
       }
@@ -7307,17 +7335,18 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       if (m) {
         const cost = parseManaCost((m[1] as string).toUpperCase() as never);
         if (cost.cost !== null && cost.unsupportedSymbols.length === 0) {
-          activatedAbilities.push({
-            costs: [{ kind: 'mana', cost: cost.cost }, { kind: 'exileSelfFromGraveyard' }],
-            timing: 'sorcery',
-            zone: 'graveyard',
-            ability: {
-              kind: 'activated',
-              targets: [],
-              effects: [{ op: 'encore' }],
-              description: line,
-            },
-          });
+          activatedAbilities.push(encoreAbility(cost.cost, line));
+          continue;
+        }
+      }
+    }
+    {
+      const m = lower.match(/^scavenge ((?:\{[^}]+\})+)(?:\s*\(.*\))?\.?$/i);
+      if (m) {
+        const cost = parseManaCost((m[1] as string).toUpperCase() as never);
+        const power = Number(card.power ?? Number.NaN);
+        if (cost.cost !== null && cost.unsupportedSymbols.length === 0 && Number.isInteger(power)) {
+          activatedAbilities.push(scavengeAbility(cost.cost, Math.max(0, power), line));
           continue;
         }
       }
@@ -7327,17 +7356,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       if (m) {
         const cost = parseManaCost((m[1] as string).toUpperCase() as never);
         if (cost.cost !== null) {
-          activatedAbilities.push({
-            costs: [{ kind: 'mana', cost: cost.cost }],
-            timing: 'sorcery',
-            zone: 'graveyard',
-            ability: {
-              kind: 'activated',
-              targets: [],
-              effects: [{ op: 'unearth' }],
-              description: line,
-            },
-          });
+          activatedAbilities.push(unearthAbility(cost.cost, line));
           continue;
         }
       }
@@ -7920,6 +7939,8 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     });
   if (!linkExileAndReturn(triggers))
     reasons.push('unrecognized rules text: "return the exiled card" (no single linked exile)');
+  if (!linkExiledAbilities(staticEffects, activatedAbilities))
+    reasons.push('unrecognized rules text: "cards exiled with it" (nothing it does exiles them)');
   // An authored override may implement lines the grammar cannot read (ADR 0010). It clears
   // only the specific reasons it names, so an errata'd card re-opens loudly rather than
   // silently keeping stale behavior â€” see `overrides/index.ts`.
@@ -8007,6 +8028,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       ...(miracle !== undefined ? { miracle } : {}),
       ...(vanishing > 0 ? { vanishing } : {}),
       ...(toxic > 0 ? { toxic } : {}),
+      ...(devour === undefined ? {} : { devour }),
       ...(doesntUntapDuringUntapStep ? { doesntUntapDuringUntapStep: true } : {}),
       ...(faceDownVariant !== undefined && morphCost !== undefined ? { faceDownVariant } : {}),
       ...(asTurnedFaceUpCounters !== undefined ? { asTurnedFaceUpCounters } : {}),

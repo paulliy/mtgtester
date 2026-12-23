@@ -160,6 +160,11 @@ export interface CardDefinition {
    * "If this land would enter, sacrifice two untapped lands instead." (Lotus Vale, Scorched Ruins).
    */
   entersUnlessDiscard?: { filter: Selector; sacrifice?: number };
+  /**
+   * Devour N (CR 702.82a): as this enters, you may sacrifice any number of creatures, and it enters
+   * with N +1/+1 counters on it for each.
+   */
+  devour?: number;
   /** "Enters with your choice of a trample counter or a menace counter on it": the kinds offered. */
   entersWithCounterOfChoice?: string[];
   /**

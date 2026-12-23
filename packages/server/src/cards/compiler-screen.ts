@@ -452,22 +452,25 @@ export function loadScreenHistory(): Set<string> {
 }
 
 /**
- * True when a retired rule from the screen's history counts this card among its confirming
- * refusals, and (left one out) another card too, so it would screen the card but for the
- * primitive the engine gained.
+ * True when a retired rule from the screen's history would screen this card but for the primitive
+ * the engine gained. It reads the card as `screenLines` does, by the rule's pattern on the card's
+ * lines, so a refusal the rule caught is still counted once the rule retires. As for an active
+ * rule, some refusal (left one out: another card's) must confirm the gap; the card's own reason
+ * may word it differently.
  */
 function settles(
-  card: string,
+  card: TrialCard,
   screen: Screen,
   evidenceOf: ReadonlyMap<string, RuleEvidence>,
   options: ReplayOptions,
 ): boolean {
-  return screen.retired.some(({ rule }) => {
-    if (options.history?.has(rule.id) !== true) return false;
-    const refusers = new Set(evidenceOf.get(rule.id)?.refused.map((line) => line.card));
-    if (!refusers.has(card)) return false;
-    return options.leaveOneOut !== true || refusers.size > 1;
-  });
+  const without = options.leaveOneOut === true ? card.name : undefined;
+  return screen.retired.some(
+    ({ rule }) =>
+      options.history?.has(rule.id) === true &&
+      evidenceOf.get(rule.id)?.refused.some((line) => line.card !== without) === true &&
+      screenLines(card.lines, [rule], card.name) !== null,
+  );
 }
 
 /**
@@ -501,7 +504,7 @@ export function replayScreen(
     const screen = options.leaveOneOut === true ? buildScreen(matches, card.name) : shared;
     const hit = screenLines(card.lines, screen.active, card.name);
     if (hit === null) {
-      if (card.outcome === 'refused' && settles(card.name, screen, evidenceOf, options)) {
+      if (card.outcome === 'refused' && settles(card, screen, evidenceOf, options)) {
         result.settled++;
       }
       continue;

@@ -22,6 +22,7 @@ import {
   forgetLibraryTop,
   makePermanent,
   chooseEnteringCounterTotals,
+  devoursAsItEnters,
   moveObject,
   paysEntersUnlessDiscard,
   queueTriggersForObject,
@@ -471,7 +472,14 @@ function* putPermanentSpellCopyOntoBattlefield(
   // Its own entry replacements apply as it would enter (Mox Diamond's discard, CR 614.1c). Put
   // anywhere else instead, a copy of a spell ceases to exist (CR 707.10a).
   if (!(yield* paysEntersUnlessDiscard(ctx, entering, spell.controllerId))) return;
-  const counterTotals = yield* chooseEnteringCounterTotals(ctx, entering, spell.controllerId);
+  const devoured = yield* devoursAsItEnters(ctx, entering, spell.controllerId);
+  const counterTotals = yield* chooseEnteringCounterTotals(
+    ctx,
+    entering,
+    spell.controllerId,
+    false,
+    devoured,
+  );
   const perm = makePermanent(
     ctx,
     entering,
@@ -479,7 +487,7 @@ function* putPermanentSpellCopyOntoBattlefield(
     // A copy of a spell whose sneak cost was paid enters tapped too (CR 702.190b, 707.10).
     spell.sneakAttack === undefined ? undefined : true,
     false,
-    {},
+    devoured,
     counterTotals === undefined ? undefined : { totals: counterTotals },
   );
   if (def.subtypes.includes('Aura')) perm.attachedTo = spell.targets[0] ?? null;

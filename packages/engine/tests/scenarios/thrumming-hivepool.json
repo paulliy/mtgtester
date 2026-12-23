@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "card": "Thrumming Hivepool",
+  "supportCards": [
+    {
+      "name": "Scenario Sliver",
+      "typeLine": "Creature — Sliver",
+      "manaCost": "{1}{G}",
+      "oracleText": "",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "thrumming-hivepool-affinity",
+      "title": "Thrumming Hivepool: two Slivers make it cost {4}",
+      "clauses": [1, 2],
+      "instructions": [
+        "With four Mountains and two Slivers, cast Thrumming Hivepool, then attack P2 with one Sliver."
+      ],
+      "expectedOutcome": "Scenario Sliver has double strike and haste, so P2 has 34 life.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Scenario Sliver",
+            {
+              "card": "Dregscape Sliver",
+              "tapped": true
+            }
+          ],
+          "hand": ["Thrumming Hivepool"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Thrumming Hivepool/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Thrumming Hivepool"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 34
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Sliver",
+            "player": "P1",
+            "has": ["double strike", "haste"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "thrumming-hivepool-upkeep",
+      "title": "Thrumming Hivepool: your upkeep",
+      "clauses": [3],
+      "instructions": ["Go to P1's next main phase."],
+      "expectedOutcome": "P1 has two Sliver tokens.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Thrumming Hivepool"]
+        }
+      },
+      "script": [],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true,
+        "throughPrecombatMains": 4
+      },
+      "end": {
+        "turn": 8
+      },
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Sliver", "Sliver"]
+          }
+        }
+      ]
+    }
+  ]
+}

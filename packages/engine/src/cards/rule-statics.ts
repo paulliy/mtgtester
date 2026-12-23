@@ -12,7 +12,7 @@
 
 import type { Color } from '@mtg/shared';
 import type { ManaUnit, ParsedManaCost } from '../mana/cost';
-import type { TokenSpec } from './ability';
+import type { ActivatedAbility, TokenSpec } from './ability';
 import type { Condition } from './condition';
 import type { Selector } from './selector';
 import type { Value } from './value';
@@ -422,6 +422,24 @@ export type RuleStatic =
    * for its controller's hand cards, each keeping that cost once foretold.
    */
   | { kind: 'grantForetell'; reduction: number }
+  /**
+   * "Each creature card in your graveyard has scavenge. The scavenge cost is equal to its mana
+   * cost." (Young Deathclaws): cards in the controller's hand or graveyard have an ability that
+   * functions there, while the static applies (CR 113.6, 604.3). See `state/zone-grants.ts`.
+   */
+  | {
+      kind: 'cardsInZoneHave';
+      zone: 'hand' | 'graveyard';
+      filter: Selector;
+      yourTurnOnly?: true;
+      grant:
+        | { kind: 'activated'; activatedAbility: ActivatedAbility }
+        // Priced by the card itself: its mana cost, or its mana value for encore {X}.
+        | { kind: 'scavenge' }
+        | { kind: 'encore' }
+        | { kind: 'flashback' }
+        | { kind: 'retrace' };
+    }
   /** Additional land plays available to the controller each turn. */
   | { kind: 'additionalLandDrops'; count: Value }
   /** Opponents/players cannot activate abilities of matching battlefield sources. */

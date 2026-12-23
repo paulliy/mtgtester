@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "card": "Deeproot Historian",
+  "supportCards": [
+    {
+      "name": "Scenario Diver",
+      "typeLine": "Creature — Merfolk",
+      "manaCost": "{U}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "deeproot-historian-retrace",
+      "title": "Deeproot Historian: cast a Merfolk from the graveyard",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Diver from the graveyard, discarding Forest."],
+      "expectedOutcome": "Scenario Diver is on the battlefield and Forest is in the graveyard.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Deeproot Historian", "Island"],
+          "hand": ["Forest"],
+          "graveyard": ["Scenario Diver"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Diver/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Diver"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Forest"],
+            "lacks": ["Scenario Diver"]
+          }
+        }
+      ]
+    }
+  ]
+}

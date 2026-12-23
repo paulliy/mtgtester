@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "card": "Waterbending Lesson",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{4}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Trinket",
+      "typeLine": "Artifact",
+      "manaCost": "{2}",
+      "oracleText": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "waterbending-lesson-pays",
+      "title": "Waterbending Lesson: waterbend {2}",
+      "clauses": [1],
+      "instructions": [
+        "Cast Waterbending Lesson, then waterbend {2} by tapping Scenario Ogre and Scenario Trinket."
+      ],
+      "expectedOutcome": "P1 keeps all three cards.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Scenario Ogre",
+            "Scenario Trinket"
+          ],
+          "hand": ["Waterbending Lesson"],
+          "libraryTop": ["Forest", "Swamp", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Waterbending Lesson/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Pay/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Forest", "Swamp", "Plains"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Ogre",
+            "equals": true,
+            "player": "P1"
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Trinket",
+            "equals": true,
+            "player": "P1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "waterbending-lesson-discards",
+      "title": "Waterbending Lesson: nothing to tap",
+      "clauses": [1],
+      "instructions": [
+        "Cast Waterbending Lesson with nothing left to waterbend with, and discard Swamp."
+      ],
+      "expectedOutcome": "P1 keeps Forest and Plains.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Island", "Island", "Island", "Island"],
+          "hand": ["Waterbending Lesson"],
+          "libraryTop": ["Forest", "Swamp", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Waterbending Lesson/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Swamp/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Forest", "Plains"],
+            "lacks": ["Swamp"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Swamp", "Waterbending Lesson"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "card": "Necrotic Ooze",
+  "supportCards": [
+    {
+      "name": "Scenario Healer",
+      "typeLine": "Creature — Elf Druid",
+      "manaCost": "{G}",
+      "power": "1",
+      "toughness": "1",
+      "oracleText": "{T}: You gain 3 life."
+    },
+    {
+      "name": "Scenario Gem",
+      "typeLine": "Artifact",
+      "manaCost": "{2}",
+      "oracleText": "{T}: You gain 2 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "necrotic-ooze-uses-a-dead-creature",
+      "title": "Necrotic Ooze: a creature card in P2's graveyard",
+      "clauses": [1],
+      "instructions": [
+        "Activate the \"{T}: You gain 3 life\" ability Necrotic Ooze has from Scenario Healer in P2's graveyard."
+      ],
+      "expectedOutcome": "Necrotic Ooze is tapped and P1 has 43 life. Scenario Gem in the graveyard, not a creature card, gives nothing.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Necrotic Ooze"],
+          "graveyard": ["Scenario Gem"]
+        },
+        "P2": {
+          "graveyard": ["Scenario Healer"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Necrotic Ooze.*3 life/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "tapped": {
+            "card": "Necrotic Ooze",
+            "equals": true,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

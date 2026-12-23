@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "card": "Return the Past",
+  "supportCards": [
+    {
+      "name": "Scenario Tale",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 5 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "return-the-past-flashback",
+      "title": "Return the Past: flash back a sorcery",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Tale from the graveyard for its mana cost, {1}."],
+      "expectedOutcome": "P1 has 45 life, and Scenario Tale is exiled.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Return the Past", "Mountain"],
+          "graveyard": ["Scenario Tale"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Tale/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 45
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Tale"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "lacks": ["Scenario Tale"]
+          }
+        }
+      ]
+    }
+  ]
+}

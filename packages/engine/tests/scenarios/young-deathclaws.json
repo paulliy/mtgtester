@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "card": "Young Deathclaws",
+  "supportCards": [
+    {
+      "name": "Scenario Beast",
+      "typeLine": "Creature — Beast",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "young-deathclaws-scavenge",
+      "title": "Young Deathclaws: scavenge a creature card",
+      "clauses": [2],
+      "instructions": [
+        "Scavenge Scenario Beast, a 3/3 that costs {1}, targeting Young Deathclaws."
+      ],
+      "expectedOutcome": "Young Deathclaws has three +1/+1 counters and is 7/5. Scenario Beast is exiled.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Young Deathclaws", "Forest"],
+          "graveyard": ["Scenario Beast"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Scenario Beast.*[Ss]cavenge/",
+          "targets": ["Young Deathclaws"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Young Deathclaws",
+            "power": 7,
+            "toughness": 5
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Beast"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "young-deathclaws-menace",
+      "title": "Young Deathclaws: one possible blocker",
+      "clauses": [1],
+      "instructions": ["Attack P2, who controls only Scenario Bear, with Young Deathclaws."],
+      "expectedOutcome": "One creature can't block it, so P2 has 36 life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Young Deathclaws"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P2",
+          "choose": "Declare blockers",
+          "targets": ["__no_block__"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        }
+      ]
+    }
+  ]
+}
