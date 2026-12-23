@@ -140,5 +140,6 @@ describe('card test lab cards', () => {
       expect(['current', 'stale', 'unpinned', 'absent']).toContain(card.audit);
       if (card.audit !== 'current') expect(card.ledger).toBeUndefined();
     }
-  });
+    // It hashes every scenario, about four seconds alone and more beside the rest of the suite.
+  }, 30_000);
 });

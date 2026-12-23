@@ -3988,6 +3988,37 @@ export function queueTriggersForEvent(
   // Queueing changes only the pending triggers, which no layer reads (`withReadScope`).
   withReadScope(ctx, () => queueObjectEventTriggers(ctx, when, subjects));
   if (when === 'countersPut') notePutCounters(ctx, subjects);
+  // After the scope above has closed: noting who put the counters changes what a layer can read.
+  if (when === 'enters') {
+    const placed = enteredWithCounters(subjects);
+    if (placed.length > 0) queueTriggersForEvent(ctx, 'countersPut', placed);
+  }
+}
+
+/**
+ * A permanent that enters with counters has had them put on it (CR 122.6), by its controller
+ * unless an effect says otherwise (CR 122.6a): one placement for each entering permanent.
+ */
+function enteredWithCounters(subjects: TriggerEventSubject[]): TriggerEventSubject[] {
+  return subjects.flatMap((subject) => {
+    const counterKinds = Object.entries(subject.permanent.counters)
+      .filter(([, count]) => count > 0)
+      .map(([counter]) => counter);
+    if (counterKinds.length === 0) return [];
+    return [
+      {
+        permanent: subject.permanent,
+        playerId: subject.permanent.controllerId,
+        counterKinds,
+        counterCounts: Object.fromEntries(
+          counterKinds.map((counter) => [
+            counter,
+            { before: 0, after: subject.permanent.counters[counter] ?? 0 },
+          ]),
+        ),
+      },
+    ];
+  });
 }
 
 /** Remember who put a counter on a creature this turn (Lasting Tarfire). */
@@ -4014,7 +4045,6 @@ function queueObjectEventTriggers(
     .map((s) => s.permanent)
     .filter((perm) => !ctx.state.battlefield.some((p) => p.cardId === perm.cardId));
   const sources = [...ctx.state.battlefield, ...missing];
-  const counterSubjects = subjects;
   if (when === 'enters' || when === 'dies') {
     const suppressors = sources.flatMap((source) =>
       functioningRuleStatics(ctx, source)
@@ -4442,34 +4472,6 @@ function queueObjectEventTriggers(
     ctx.state.delayedTriggers = ctx.state.delayedTriggers.filter(
       (delayed) => !firedDelayedIds.has(delayed.id),
     );
-  // A permanent that enters with counters has had them put on it (CR 122.6), by its controller
-  // unless an effect says otherwise (CR 122.6a): one placement for each entering permanent.
-  if (when === 'enters') {
-    queueTriggersForEvent(
-      ctx,
-      'countersPut',
-      counterSubjects.flatMap((subject) => {
-        const counterKinds = Object.entries(subject.permanent.counters)
-          .filter(([, count]) => count > 0)
-          .map(([counter]) => counter);
-        return counterKinds.length === 0
-          ? []
-          : [
-              {
-                permanent: subject.permanent,
-                playerId: subject.permanent.controllerId,
-                counterKinds,
-                counterCounts: Object.fromEntries(
-                  counterKinds.map((counter) => [
-                    counter,
-                    { before: 0, after: subject.permanent.counters[counter] ?? 0 },
-                  ]),
-                ),
-              },
-            ];
-      }),
-    );
-  }
 }
 
 /**

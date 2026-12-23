@@ -52,7 +52,22 @@ test('a seeded player game plays a land, casts a spell, and abandons cleanly', a
   await page.getByRole('button', { name: 'Start game' }).click();
   await expect(page).toHaveURL(/\/game$/);
 
-  await page.getByRole('button', { name: /^Keep \d+$/ }).click({ timeout: 60_000 });
+  // The opening hand's title and both answers fit on a phone, upright and on its side.
+  const keep = page.getByRole('button', { name: /^Keep \d+$/ });
+  await expect(keep).toBeVisible({ timeout: 60_000 });
+  const desktop = page.viewportSize()!;
+  for (const viewport of [
+    { width: 390, height: 844 },
+    { width: 320, height: 568 },
+    { width: 844, height: 390 },
+  ]) {
+    await page.setViewportSize(viewport);
+    const mulligan = page.getByRole('button', { name: 'Mulligan', exact: true });
+    for (const part of [page.getByRole('heading', { name: 'Opening hand' }), mulligan, keep])
+      await expect(part).toBeInViewport({ ratio: 1 });
+  }
+  await page.setViewportSize(desktop);
+  await keep.click();
 
   const playable = page.locator('.playable-now');
   // Whichever basic land the seed's deck has: its colors move with the supported pool.

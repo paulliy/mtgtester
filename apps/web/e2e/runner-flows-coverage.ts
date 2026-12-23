@@ -3863,6 +3863,8 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
     },
     'drafna-copies-artifact-spell': async (page) => {
       await castOnly(page, 'Scenario Relic');
+      // Passing before the spell is drawn on the stack would resolve it.
+      await expect(page.locator('.stack li', { hasText: /Scenario Relic/ })).toBeVisible();
       await activateAtStack(
         page,
         'Drafna, Founder of Lat-Nam',
@@ -4677,6 +4679,19 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       const counters = permanent(page, 'P1', 'Khalni Heart Expedition').locator('.counters');
       await expect(counters).toContainText('quest');
       await expect(permanent(page, 'P1', 'Khalni Heart Expedition')).not.toHaveClass(/actionable/);
+    },
+    // Each creature that dies triggers for its own controller, and the caster orders the triggers.
+    'wurm-opponents-lose-life': async (page) => {
+      await castOnly(page, 'Massacre Wurm');
+      const first = page.getByRole('button', { name: /\(for P2\)/ });
+      await passStackUntil(page, first);
+      await first.click();
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+      await passStackUntil(page, life(page, 'P3').filter({ hasText: '38' }));
+      await expect(life(page, 'P4')).toHaveText('40');
+      await expect(life(page, 'P1')).toHaveText('40');
+      await expect(permanent(page, 'P2', 'Scenario Bear')).toHaveCount(0);
+      await expect(permanent(page, 'P2', 'Scenario Ox')).toHaveCount(1);
     },
     'polymorph-reveals-until-creature': async (page) => {
       await castAt(page, 'Polymorph', ['P2', 'Scenario Bear'], /Polymorph[^]*resolves/);
@@ -5728,17 +5743,6 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await confirmButton(page).click();
       await passUntil(page, permanent(page, 'P1', 'Scenario Bear'));
       await passUntil(page, life(page, 'P2').filter({ hasText: '36' }));
-    },
-    'wurm-opponents-lose-life': async (page) => {
-      await castOnly(page, 'Massacre Wurm');
-      // One death trigger for each opponent, put on the stack in an order you choose.
-      const first = page.getByRole('button', { name: /event player: P2/ }).first();
-      await passStackUntil(page, first);
-      await first.click();
-      await passStackUntil(page, life(page, 'P2').filter({ hasText: '38' }));
-      await passStackUntil(page, life(page, 'P3').filter({ hasText: '38' }));
-      await expect(life(page, 'P4').filter({ hasText: '40' })).toHaveCount(1);
-      await expect(permanent(page, 'P2', 'Scenario Ox')).toHaveCount(1);
     },
     'vesuva-enters-tapped-as-a-copy': async (page) => {
       await playLand(page, 'Vesuva');

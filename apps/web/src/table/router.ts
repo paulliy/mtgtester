@@ -7,5 +7,10 @@ import { TABLES_PATH, tableRoutes } from './routes';
  */
 export const tableRouter = createRouter({
   history: createWebHistory(),
-  routes: [{ path: '/', redirect: TABLES_PATH }, ...tableRoutes],
+  routes: [
+    { path: '/', redirect: TABLES_PATH },
+    ...tableRoutes,
+    // This build has one front page, so an unknown address goes there rather than showing nothing.
+    { path: '/:unknown(.*)*', redirect: TABLES_PATH },
+  ],
 });

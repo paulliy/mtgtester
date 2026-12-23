@@ -15102,6 +15102,18 @@ export function sacrificedFacts(
 }
 
 /**
+ * The permanents `allows` lets a tap cost take. It only reads, so one layer digest serves every
+ * candidate (`withReadScope`): each asks about each other creature that could still pay, and
+ * digesting the board per question made a crew cost cubic in board size.
+ */
+function tapCostOptions(
+  ctx: GameContext,
+  allows: (candidate: EnginePermanent) => boolean,
+): EnginePermanent[] {
+  return withReadScope(ctx, () => ctx.state.battlefield.filter(allows));
+}
+
+/**
  * Pay the NON-mana components of an activation cost (CR 601.2h): tap, remove counters,
  * sacrifice. A generator because sacrificing is a zone change, and `moveObject` can ask the
  * CR 903.9b commander question.
@@ -15134,7 +15146,8 @@ export function* payAbilityCosts(
         emit(ctx, tapEvent, { name: perm.name, cardId: perm.cardId }, player.id);
         break;
       case 'tapOther': {
-        const options = ctx.state.battlefield.filter(
+        const options = tapCostOptions(
+          ctx,
           (candidate) =>
             (selfMayTap(cost, costs) || candidate.id !== perm.id) &&
             candidate.controllerId === player.id &&
@@ -15164,7 +15177,8 @@ export function* payAbilityCosts(
       }
       case 'tapOthers': {
         for (let i = 0; i < cost.count; i++) {
-          const options = ctx.state.battlefield.filter(
+          const options = tapCostOptions(
+            ctx,
             (candidate) =>
               (selfMayTap(cost, costs) || candidate.id !== perm.id) &&
               candidate.controllerId === player.id &&
@@ -15204,7 +15218,8 @@ export function* payAbilityCosts(
       }
       case 'tapXOthers': {
         for (let i = 0; i < announcedX; i++) {
-          const options = ctx.state.battlefield.filter(
+          const options = tapCostOptions(
+            ctx,
             (candidate) =>
               candidate.id !== perm.id &&
               candidate.controllerId === player.id &&
@@ -15551,7 +15566,8 @@ export function* payAbilityCosts(
       case 'tapCreaturesTotalPower': {
         let tappedPower = 0;
         for (;;) {
-          const options = ctx.state.battlefield.filter(
+          const options = tapCostOptions(
+            ctx,
             (candidate) =>
               candidate.id !== perm.id &&
               candidate.controllerId === player.id &&
@@ -15580,11 +15596,13 @@ export function* payAbilityCosts(
               ? `${perm.name}: tap another creature to crew (${tappedPower}/${cost.minPower} power), or stop.`
               : `${perm.name}: choose a creature to tap to crew (need ${cost.minPower - tappedPower} more power).`,
             options: [
-              ...options.map((candidate) => ({
-                type: 'tapCost',
-                description: `Tap ${candidate.name} (${effectivePT(ctx, candidate).power} power)`,
-                payload: candidate.id,
-              })),
+              ...withReadScope(ctx, () =>
+                options.map((candidate) => ({
+                  type: 'tapCost',
+                  description: `Tap ${candidate.name} (${effectivePT(ctx, candidate).power} power)`,
+                  payload: candidate.id,
+                })),
+              ),
               ...(canStop ? [{ type: 'decline', description: 'Stop tapping creatures' }] : []),
             ],
           };

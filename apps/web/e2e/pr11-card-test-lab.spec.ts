@@ -294,6 +294,9 @@ const scenarioFlows: Record<string, (page: Page) => Promise<void>> = {
   },
   'pr11-teferi-s-protection-viewer-phase-in': async (page) => {
     await cast(page, "Teferi's Protection");
+    // The Bear is on the board until the spell resolves, so see it phase out before it phases in.
+    await passUntil(page, inZone(page, 'P1', 'Exile', "Teferi's Protection"));
+    await expect(permanent(page, 'P1', 'PR11 Lab Bear')).toHaveCount(0);
     await passUntil(page, permanent(page, 'P1', 'PR11 Lab Bear'));
     await expect(permanent(page, 'P1', 'Plains')).toBeVisible();
   },
