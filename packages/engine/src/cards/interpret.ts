@@ -1125,7 +1125,7 @@ const MANA_SPEND_UNCOUNTERABLE_RE =
  * ability that made it: it fires when the mana is consumed, which may be much later.
  */
 const MANA_SPEND_TRIGGER_RE =
-  /^(add [^.]+)\. (?:when (?:you spend this mana|that mana is spent) to|if that mana is spent on) (.+?), (.+)$/;
+  /^(add [^.]+)\. when (?:you spend this mana|that mana is spent) to (.+?), (.+)$/;
 
 /**
  * Mana production this parser deliberately refuses, with a distinct reason so the coverage
@@ -1195,15 +1195,19 @@ function parseManaProduction(effectText: string, card: OracleCard): ManaAbilityS
     }
   }
   // "If that mana is spent on an instant or sorcery spell, that spell can't be countered"
-  // (Boseiju, Who Shelters All): the mana itself is unrestricted.
+  // (Boseiju, Who Shelters All), "… on a creature spell, it gains haste" (Hall of the Bandit
+  // Lord): the mana itself is unrestricted, and no ability triggers (CR 106.6).
   {
     const m = effectText.match(
-      /^(add [^.]+)\. if that mana is spent on (an? .+? spell), that spell can't be countered$/,
+      /^(add [^.]+)\. if that mana is spent on (an? .+? spell), (?:that spell can't be countered|it gains haste( until end of turn)?)$/,
     );
     if (m !== null) {
       const base = parseManaProduction(m[1] as string, card);
-      const uncounterableWhen = parseManaSpendClause(m[2] as string, card);
-      return base === null || uncounterableWhen === null ? null : { ...base, uncounterableWhen };
+      const when = parseManaSpendClause(m[2] as string, card);
+      if (base === null || when === null) return null;
+      if (!effectText.includes('it gains haste')) return { ...base, uncounterableWhen: when };
+      const hasteWhen = m[3] === undefined ? { when, permanent: true as const } : { when };
+      return { ...base, hasteWhen };
     }
   }
   // "â€¦ When you spend this mana to cast a Dragon creature spell, you gain 2 life." â€” a reflexive
@@ -1224,7 +1228,7 @@ function parseManaProduction(effectText: string, card: OracleCard): ManaAbilityS
       };
       const effects: Effect[] = [];
       for (const sentence of splitSentences(m[3] as string)) {
-        const parsed = parseEffectSentence(sentence, alloc, card, { spentMana: true });
+        const parsed = parseEffectSentence(sentence, alloc, card);
         if (parsed === null) return null;
         appendSentenceEffects(effects, sentence, parsed);
       }

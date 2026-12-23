@@ -949,6 +949,53 @@ function mustAttackNow(
 }
 
 /**
+ * How the idle `creature`, which must attack, can do so under attacker limits: the declaration
+ * changed so that it attacks, or null when that would leave as many requirements unmet as now
+ * (CR 508.1d). When its targets are full, a creature that doesn't have to attack gives up its place,
+ * or one that does moves to another target that meets its own requirement, freeing one in turn.
+ */
+function joinLimitedAttack(
+  ctx: GameContext,
+  creature: EnginePermanent,
+  assignment: ReadonlyMap<ObjectId, AttackChoice | null>,
+  eligible: readonly EnginePermanent[],
+  opponents: readonly EnginePlayerState[],
+): Map<ObjectId, AttackChoice | null> | null {
+  const queue: { mover: EnginePermanent; plan: Map<ObjectId, AttackChoice | null> }[] = [
+    { mover: creature, plan: new Map(assignment) },
+  ];
+  // Each creature is asked to move once, so the search ends.
+  const asked = new Set([creature.id]);
+  for (let step = queue.shift(); step !== undefined; step = queue.shift()) {
+    const { mover, plan } = step;
+    for (const target of requiredAttackTargets(ctx, mover, opponents)) {
+      const next = new Map(plan).set(mover.id, {
+        defenderId: target.player.id,
+        planeswalkerId: target.planeswalker?.id ?? null,
+      });
+      if (hasAttackRoom(ctx, target, new Map(plan).set(mover.id, null))) return next;
+      const holders = eligible.filter((other) => {
+        const held = plan.get(other.id) ?? null;
+        return (
+          other.id !== mover.id &&
+          held !== null &&
+          held.planeswalkerId === null &&
+          held.defenderId === target.player.id
+        );
+      });
+      const spare = holders.find((other) => !mustAttackNow(ctx, other, eligible, opponents));
+      if (spare !== undefined) return next.set(spare.id, null);
+      for (const holder of holders) {
+        if (asked.has(holder.id)) continue;
+        asked.add(holder.id);
+        queue.push({ mover: holder, plan: next });
+      }
+    }
+  }
+  return null;
+}
+
+/**
  * Build the per-creature legal-defender set for every eligible attacker (CR 508.1c/d) — the
  * data both the presentation layer and the offered menu are built from. `defenders` alone
  * already encodes restrictions and costs (item 15); `mustAttack` encodes the one requirement
@@ -1169,17 +1216,15 @@ function validateAttackDeclarationIn(
         message: `No more than ${limit} creature${limit === 1 ? '' : 's'} can attack ${group.defenderId} each combat`,
       }));
   }
-  // Under such a limit a creature that must attack may stay home only once there is no room left
-  // for it: the declaration still obeys as many requirements as it can (CR 508.1d).
+  // Under such a limit a creature that must attack may stay home only if no other declaration
+  // would let it attack too: this one still obeys as many requirements as it can (CR 508.1d).
   const opponents = playersInApnapOrder(ctx).filter((p) => p.id !== attackingPlayerId);
   if (opponents.some((opponent) => attackerLimitFor(ctx, opponent.id) < Infinity)) {
     const idle = eligible.filter(
       (creature) =>
         (assignment.get(creature.id) ?? null) === null &&
         mustAttackNow(ctx, creature, eligible, opponents) &&
-        requiredAttackTargets(ctx, creature, opponents).some((target) =>
-          hasAttackRoom(ctx, target, assignment),
-        ),
+        joinLimitedAttack(ctx, creature, assignment, eligible, opponents) !== null,
     );
     if (idle.length > 0)
       return idle.map((creature) => ({
@@ -1333,6 +1378,17 @@ function repairAttackDeclarationIn(
               planeswalkerId: elsewhere.planeswalker?.id ?? null,
             },
       );
+      violations = validateAttackDeclaration(ctx, attackingPlayerId, eligible, repaired, costs);
+      continue;
+    }
+    // A creature that must attack takes a place, if need be from one that doesn't have to.
+    const idle = eligible.find((c) =>
+      violations.some((v) => v.subjectId === c.id && v.kind === 'mustAttack'),
+    );
+    const joined =
+      idle === undefined ? null : joinLimitedAttack(ctx, idle, repaired, eligible, opponents);
+    if (joined !== null) {
+      for (const [id, choice] of joined) repaired.set(id, choice);
       violations = validateAttackDeclaration(ctx, attackingPlayerId, eligible, repaired, costs);
       continue;
     }

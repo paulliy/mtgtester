@@ -46,6 +46,14 @@ const support = [
   card('Scenario Peek', 'Sorcery', '{U}', 'Draw a card.'),
   card('Scenario Study', 'Sorcery', '{U}', 'Draw three cards.'),
   card('Scenario Swell', 'Sorcery', '{G}', 'Target creature gets +2/+2 until end of turn.'),
+  card('Scenario Ambusher', 'Creature — Elf', '{1}', 'Flash', ['1', '1']),
+  card(
+    'Scenario Troll',
+    'Creature — Troll',
+    '{G}',
+    'Dredge 3 (If you would draw a card, you may mill three cards instead. If you do, return this card from your graveyard to your hand.)',
+    ['1', '1'],
+  ),
   card('Scenario Flood', 'Sorcery', '{U}', 'Target player mills ten cards.'),
   card('Scenario Pact', 'Sorcery', '{1}', 'You gain 5 life.'),
   card('Scenario Denial', 'Instant', '{U}', 'Counter target spell.'),
@@ -191,6 +199,38 @@ describe('draw replacements', () => {
     ).toEqual([]);
   });
 
+  it('Notion Thief: the player who would draw may dredge first (CR 616.1)', () => {
+    const drawOrDredge = (choice: RegExp, expected: unknown[]) =>
+      play('Notion Thief', {
+        turn: { player: 'P2' },
+        seats: {
+          P1: { battlefield: ['Notion Thief'], libraryTop: deck },
+          P2: {
+            battlefield: ['Island'],
+            hand: ['Scenario Peek'],
+            graveyard: ['Scenario Troll'],
+            libraryTop: deck,
+          },
+        },
+        script: [p2('/^Cast Scenario Peek/'), p2(String(choice))],
+        expect: expected,
+      });
+    expect(
+      drawOrDredge(/^Dredge 3/, [
+        zone('hand', { has: ['Scenario Troll'] }, 'P2'),
+        zone('graveyard', { has: deck.slice(0, 3) }, 'P2'),
+        drawn(0),
+      ]),
+    ).toEqual([]);
+    expect(
+      drawOrDredge(/^Draw a card/, [
+        zone('graveyard', { has: ['Scenario Troll'] }, 'P2'),
+        zone('hand', { lacks: deck }, 'P2'),
+        drawn(1),
+      ]),
+    ).toEqual([]);
+  });
+
   it('Laboratory Maniac does nothing for an opponent with an empty library', () => {
     expect(
       play('Laboratory Maniac', {
@@ -245,6 +285,29 @@ describe('attack limits and taxes', () => {
         [life('P2', 36), life('P3', 38)],
       ),
     ).toEqual([]);
+  });
+
+  it('Crawlspace: a creature that must attack takes the place of one that need not', () => {
+    const six = [...n('Scenario Bear', 6), 'Scenario Zealot'];
+    const full = ['P2', 'P2', 'P3', 'P3', 'P4', 'P4'];
+    const attack = (second: string[]) =>
+      play('Crawlspace', {
+        ...combat,
+        seats: {
+          P1: { battlefield: six },
+          ...Object.fromEntries(
+            ['P2', 'P3', 'P4'].map((p) => [p, { battlefield: ['Crawlspace'] }]),
+          ),
+        },
+        script: [[...full, '__no_attack__'], second].map((c) => p1('Declare attackers', c)),
+        expect: [
+          { tapped: { card: 'Scenario Zealot', equals: true } },
+          ...['P2', 'P3', 'P4'].map((p) => life(p, 36)),
+        ],
+      });
+    expect(attack(['__no_attack__', ...full.slice(1), 'P2'])).toEqual([]);
+    // Declared the same way again, the engine makes the swap itself.
+    expect(attack([...full, '__no_attack__'])).toEqual([]);
   });
 
   it('Sphere of Safety counts enchantments as attackers are declared', () => {
@@ -359,6 +422,25 @@ describe('life totals and toughness', () => {
 });
 
 describe('land abilities', () => {
+  it('Hall of the Bandit Lord hastens the spell it paid for, not an older one on the stack', () => {
+    expect(
+      play('Hall of the Bandit Lord', {
+        seats: {
+          P1: {
+            battlefield: ['Hall of the Bandit Lord', 'Forest'],
+            hand: ['Scenario Bear', 'Scenario Ambusher'],
+          },
+        },
+        script: [p1('/^Cast Scenario Bear/'), p1('/^Cast Scenario Ambusher/')],
+        expect: [
+          life('P1', 37),
+          { keywords: { card: 'Scenario Ambusher', player: 'P1', has: ['haste'] } },
+          { keywords: { card: 'Scenario Bear', player: 'P1', lacks: ['haste'] } },
+        ],
+      }),
+    ).toEqual([]);
+  });
+
   it("Thousand-Year Elixir does nothing for an opponent's creatures", () => {
     const heal = (owner: string) =>
       play('Thousand-Year Elixir', {
