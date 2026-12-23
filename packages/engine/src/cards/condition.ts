@@ -168,6 +168,11 @@ export type Condition =
    * cast record or, once it has left, its last-known facts.
    */
   | { kind: 'triggerObjectWasNotCast' }
+  /**
+   * "Whenever a creature you control enters, if you cast it" (The Sibsig Ceremony): the permanent
+   * that entered, not this ability's source, was a spell this ability's controller cast.
+   */
+  | { kind: 'triggerObjectWasCast'; /** "if you cast it from your hand" */ fromZone?: 'hand' }
   /** "if there are four or more creature cards exiled with this artifact" (Negative Zone Portal). */
   | { kind: 'exiledWithSourceAtLeast'; cardType: string; n: number }
   | { kind: 'hadToAttackThisCombat' }
@@ -468,6 +473,7 @@ export function isChoiceCondition(condition: Condition): boolean {
     case 'enteredThisTurn':
     case 'putCounterOnCreatureThisTurn':
     case 'triggerObjectWasNotCast':
+    case 'triggerObjectWasCast':
     case 'createdTokenThisTurn':
     case 'exiledWithSourceAtLeast':
     case 'hadToAttackThisCombat':
@@ -835,6 +841,17 @@ export function evaluateCondition(
         controllerId: source.controllerId as PlayerId,
       });
       return entered !== undefined && entered.castByPlayerId === undefined;
+    }
+    case 'triggerObjectWasCast': {
+      const entered = eventObjectState(ctx, {
+        ...source,
+        controllerId: source.controllerId as PlayerId,
+      });
+      return (
+        entered?.castByPlayerId !== undefined &&
+        entered.castByPlayerId === source.controllerId &&
+        (condition.fromZone === undefined || entered.castFromZone === condition.fromZone)
+      );
     }
     case 'evolves': {
       // CR 702.100a/c: compares the entered creature (last known information once it has left)

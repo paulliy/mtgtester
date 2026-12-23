@@ -824,6 +824,7 @@ export const SOURCE_FILES = [
   'packages/engine/tests/scenarios/the-gold-saucer.json',
   'packages/engine/tests/scenarios/the-ozolith.json',
   'packages/engine/tests/scenarios/the-reaver-cleaver.json',
+  'packages/engine/tests/scenarios/the-sibsig-ceremony.json',
   'packages/engine/tests/scenarios/the-world-tree.json',
   'packages/engine/tests/scenarios/thespians-stage.json',
   'packages/engine/tests/scenarios/thief-of-sanity.json',

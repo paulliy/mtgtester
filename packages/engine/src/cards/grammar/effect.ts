@@ -5909,6 +5909,21 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     body = iff[2] as string;
   } else if (
     iff !== null &&
+    /^(?:you cast it|you cast it from your hand)$/.test(iff[1] as string) &&
+    heads.every(
+      (head) =>
+        head.when === 'enters' && head.subject.kind === 'permanent' && head.aggregate === undefined,
+    )
+  ) {
+    // "Whenever a creature you control enters, if you cast it" (The Sibsig Ceremony): "it" is the
+    // creature that entered. Its own token was not cast, so it does not trigger this again.
+    condition = {
+      kind: 'triggerObjectWasCast',
+      ...(iff[1] === 'you cast it from your hand' ? { fromZone: 'hand' as const } : {}),
+    };
+    body = iff[2] as string;
+  } else if (
+    iff !== null &&
     /^(?:it's not|it isn't|it wasn't) a token$/.test(iff[1] as string) &&
     heads.every((head) => 'subject' in head && head.subject.kind === 'self')
   ) {
