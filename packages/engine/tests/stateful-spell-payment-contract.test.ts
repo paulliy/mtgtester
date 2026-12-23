@@ -1094,17 +1094,19 @@ describe('the mana planner on the stops main still had (bug 16)', () => {
       expect(state.offered).toThrow('outside the proven scope');
     });
 
-    it('keeps halting where the creature to tap could also be sacrificed for mana', () => {
+    it('taps a creature for the cost, then sacrifices it for its own mana', () => {
       // Sentinel taps Wild Cantor for its cost, then the tapped Cantor is sacrificed for {G}:
-      // payable, but only in that order, which the final payment does not explore. A halt, not
-      // a "not payable".
+      // Cantor's ability has no {T}, so the final payment may tap it first.
       const state = setup('{G}{G}');
       inertOrchard(state);
       sentinel(state);
       withDefinition(state, 'Wild Cantor', 'Creature', {
         manaAbilities: [{ units: ANY, costs: [{ kind: 'sacrificeSelf' }] }],
       });
-      expect(state.offered).toThrow('outside the proven scope');
+      castWith(state);
+      expect(tappedNames(state)).toHaveLength(1);
+      expect(state.ctx.state.battlefield.some((p) => p.name === 'Wild Cantor')).toBe(false);
+      expect(state.player.graveyard.map((card) => card.name)).toEqual(['Wild Cantor']);
     });
 
     const riderBoard = (lifeCost: AbilityCost[]) => {

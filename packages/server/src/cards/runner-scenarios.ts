@@ -3893,6 +3893,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'heritage-druid.json',
+    file: scenarioFile(
+      'heritage-druid.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/heritage-druid.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'hero-of-iroas.json',
     file: scenarioFile(
       'hero-of-iroas.json',

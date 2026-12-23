@@ -1251,6 +1251,44 @@ describe('sacrifice mana sources', () => {
     expect((awake as { error: string }).error).toMatch(/Unmodeled card "mana payment"/);
   });
 
+  it("stateful-planner-sacrifice-opponents-aura — an opponent's Darksteel Mutation does not halt the Altar (league b22-8)", () => {
+    const mutated = (controller: 'P1' | 'P2') => (c: GameContext) => {
+      const host = spawn(
+        c,
+        'P1',
+        oracle({
+          name: 'Llanowar Elves',
+          typeLine: 'Creature — Elf Druid',
+          manaCost: '{G}',
+          power: '1',
+          toughness: '1',
+          oracleText: '{T}: Add {G}.',
+        }),
+      );
+      spawn(
+        c,
+        controller,
+        oracle({
+          name: 'Darksteel Mutation',
+          typeLine: 'Enchantment — Aura',
+          manaCost: '{1}{W}',
+          power: null,
+          toughness: null,
+          oracleText:
+            'Enchant creature\nEnchanted creature is an Insect artifact creature with base power and toughness 0/1 and has indestructible, and it loses all other abilities, card types, and creature types.',
+        }),
+      ).attachedTo = host.id;
+    };
+    // You cannot sacrifice their Aura, so the Elves never make mana again: they are only fodder.
+    expect(agree(altarBoard(0, mutated('P2')), '{B}')).toEqual({ plan: null });
+    expect(agree(altarBoard(0, mutated('P2')), '{W}{4}')).toEqual({ plan: null });
+    const ctx = altarBoard(0, mutated('P2'));
+    expect(names(ctx, agree(ctx, '{W}{2}'))).toEqual(['Exotic Orchard', "Ashnod's Altar"]);
+    // Your own Aura could leave and give the Elves their mana back, so that board still halts.
+    const own = agree(altarBoard(0, mutated('P1')), '{B}');
+    expect((own as { error: string }).error).toMatch(/Unmodeled card "mana payment"/);
+  });
+
   it('stateful-planner-same-name-gate — a same-name land gate beside a tap-another source does not halt (league b21-37)', () => {
     const sentinel = () =>
       oracle({

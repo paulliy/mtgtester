@@ -8083,5 +8083,22 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await passStackUntil(page, life(page, 'P1').filter({ hasText: '45' }));
       await passStackUntil(page, permanent(page, 'P1', 'Ninja'));
     },
+    'heritage-druid-pays-twice': async (page) => {
+      await castOnly(page, 'Scenario Titan');
+      // Three Elves for the first activation and two for the second; its third is the only one left.
+      for (const elf of ['Heritage Druid', ...Array.from({ length: 4 }, () => 'Scenario Elf')]) {
+        await permanent(page, 'P1', elf).and(actionable(page)).first().click();
+        const confirm = confirmButton(page);
+        if (await visibleSoon(confirm)) await confirm.click();
+      }
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Titan'));
+      expect(await tappedCopies(page, 'P1', 'Heritage Druid')).toBe(1);
+      expect(await tappedCopies(page, 'P1', 'Scenario Elf')).toBe(5);
+    },
+    'heritage-druid-five-elves-pay-once': async (page) => {
+      await expect(hand(page, 'Scenario Titan')).toHaveCount(1);
+      await expect(hand(page, 'Scenario Titan')).not.toHaveClass(/actionable/);
+      expect(await tappedCopies(page, 'P1', 'Scenario Elf')).toBe(0);
+    },
   };
 }
