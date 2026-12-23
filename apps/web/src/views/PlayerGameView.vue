@@ -4405,14 +4405,22 @@ button.primary {
   letter-spacing: 0.09em;
   color: var(--muted);
   white-space: nowrap;
+  display: flex;
+  align-items: center;
   overflow: hidden;
-  text-overflow: ellipsis;
 }
+/* In a narrow header the commander's state gives way, never the hand and library counts. */
 .seat-sub > * {
-  vertical-align: middle;
+  flex-shrink: 0;
 }
 .seat-sub .dot {
   margin: 0 0.35em;
+}
+.seat-sub > .cmdr-state {
+  flex-shrink: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .cmdr-state {
   color: var(--ink);
