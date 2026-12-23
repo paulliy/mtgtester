@@ -198,6 +198,30 @@ export function totalPips(cost: ParsedManaCost): number {
  */
 export type ManaUnit = readonly (Color | 'C')[];
 
+/** What an effect does to the mana an ability of a permanent makes, with its choices resolved. */
+export type ProductionStep =
+  | { kind: 'multiply'; factor: number }
+  | { kind: 'fixed'; units: ManaUnit[] }
+  | { kind: 'oneOfProducedTypes' }
+  | { kind: 'chosenColor'; color: Color };
+
+/**
+ * One such effect on one source. Where the ability's own choice splits the result into
+ * alternatives (one {T}, so only one is used), `alternative` says which of the `of` this one is.
+ */
+export interface ProductionRider {
+  /** The permanent the effect comes from: once it has left, the effect no longer applies. */
+  sourceCardId: string;
+  step: ProductionStep;
+  alternative: number;
+  of: number;
+}
+
+/** A mana ability's unresolved production and the effects on it, in the order they apply. */
+export interface ProductionSpec extends ManaAbilitySpec {
+  riders?: ProductionRider[];
+}
+
 /**
  * An activatable mana source — a permanent whose mana ability can be paid for right now.
  * Availability (untapped? not summoning-sick?) is decided by `manaSourcesFor` before the
@@ -211,7 +235,7 @@ export interface ManaSource {
   /** Production needs a state-dependent read; the fixed-production witness cannot certify it. */
   stateDependentProduction?: true;
   /** Unresolved printed/granted production, evaluated after this activation pays its costs. */
-  productionSpec?: ManaAbilitySpec;
+  productionSpec?: ProductionSpec;
   /** One of the alternatives of "Remove X storage counters …: Add X mana", with its X fixed. */
   countersRemovedForMana?: true;
   /** Shared, finite resources consumed by this activation. */
