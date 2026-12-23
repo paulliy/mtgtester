@@ -682,19 +682,17 @@ export function greatestPowerInGraveyard(
   source: SelectorSource,
   cdaPower: (value: Value, card: EngineCardObject) => number,
 ): number {
-  let greatest = 0;
+  const powers: number[] = [];
   const owner = ctx.state.players.find((player) => player.id === source.controllerId);
   for (const card of owner?.graveyard ?? []) {
     const candidate = cardZoneCandidate(ctx, card, source.controllerId);
     if (!selectMatches(candidate, selector, source)) continue;
     const defined =
       candidate.powerUnknown === true ? offBattlefieldCdaValue(ctx, card, 'power') : undefined;
-    greatest = Math.max(
-      greatest,
-      defined === undefined ? candidate.power : cdaPower(defined, card),
-    );
+    powers.push(defined === undefined ? candidate.power : cdaPower(defined, card));
   }
-  return greatest;
+  // A negative power counts as it is when nothing there has more (CR 107.1b).
+  return powers.length === 0 ? 0 : Math.max(...powers);
 }
 
 function offBattlefieldCdaStat(

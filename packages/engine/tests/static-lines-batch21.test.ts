@@ -33,6 +33,7 @@ const support = [
   creature('Scenario Cub', 'Bear', '{G}', ['1', '1']),
   creature('Scenario Guard', 'Soldier', '{W}', ['1', '1']),
   creature('Scenario Ogre', 'Ogre', '{4}', ['4', '4']),
+  creature('Scenario Wisp', 'Spirit', '{W}', ['-1', '3']),
   creature('Scenario Archer', 'Elf Archer', '{G}', ['1', '1']),
   creature('Scenario Squire', 'Human Knight', '{W}', ['1', '1']),
   creature('Scenario Shifter', 'Shapeshifter', '{1}', ['1', '1'], 'Changeling'),
@@ -508,6 +509,9 @@ describe('graveyards and the stack', () => {
     expect(grub([], 0)).toEqual([]);
     expect(grub(['Scenario Coin', 'Scenario Bear', 'Scenario Ogre'], 4)).toEqual([]);
     expect(grub(['Scenario Horde', 'Scenario Bear', 'Scenario Guard'], 3)).toEqual([]);
+    // A lone negative power is the greatest one there.
+    expect(grub(['Scenario Wisp'], -1)).toEqual([]);
+    expect(grub(['Scenario Wisp', 'Scenario Guard'], 1)).toEqual([]);
   });
 
   it('Wand of Vertebrae: five targets at most', () => {
