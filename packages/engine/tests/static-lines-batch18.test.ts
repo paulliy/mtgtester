@@ -111,7 +111,6 @@ const zone = (name: string, rule: { has?: string[]; lacks?: string[] }, player =
   zone: { player, zone: name, ...rule },
 });
 const life = (player: string, equals: number) => ({ life: { player, equals } });
-const toEnd = { throughCombat: true, toPostcombatMain: true, toEndStep: true };
 const combat = { throughCombat: true, toPostcombatMain: true };
 const none = p1('Declare attackers', ['__no_attack__']);
 /** Whether the script can be played out: a step no option matches is an error. */
@@ -136,10 +135,6 @@ const reads = (oracleText: string, typeLine: string, subtypes: string[] = []): b
 const stats = (name: string, power: number, toughness: number, player = 'P1') => ({
   stats: { card: name, power, toughness, player },
 });
-const tapped = (name: string, equals: boolean, player = 'P1') => ({
-  tapped: { card: name, equals, player },
-});
-const theirs = { throughPrecombatMains: 1 };
 const contextOf = (played: ReturnType<typeof run>['played']): GameContext =>
   (played.engine as unknown as { ctx: GameContext }).ctx;
 
