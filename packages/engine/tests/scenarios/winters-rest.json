@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "card": "Winter's Rest",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Frost",
+      "typeLine": "Snow Enchantment",
+      "manaCost": "{1}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "winters-rest-holds-with-another-snow-permanent",
+      "title": "Winter's Rest: another snow permanent keeps the creature tapped",
+      "clauses": [1, 2, 3],
+      "instructions": [
+        "Cast Winter's Rest on P2's Scenario Bear with Scenario Frost, a snow enchantment, beside it.",
+        "Go to P2's precombat main phase."
+      ],
+      "expectedOutcome": "Scenario Bear was tapped and didn't untap during P2's untap step.",
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Island", "Island", "Scenario Frost"],
+          "hand": ["Winter's Rest"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Winter's Rest/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Scenario Bear",
+            "player": "P2",
+            "equals": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "winters-rest-alone-lets-it-untap",
+      "title": "Winter's Rest: it doesn't count itself",
+      "clauses": [2, 3],
+      "instructions": [
+        "Cast Winter's Rest on P2's Scenario Bear with no other snow permanent.",
+        "Go to P2's precombat main phase."
+      ],
+      "expectedOutcome": "Winter's Rest is the only snow permanent, so Scenario Bear untapped.",
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Island", "Island"],
+          "hand": ["Winter's Rest"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Winter's Rest/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Scenario Bear",
+            "player": "P2",
+            "equals": false
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -174,7 +174,7 @@ const valueShapes = {
   countPermanentsControlledByTarget: { target: reference, selector: selector },
   aurasYouControlAttachedToCreatures: {},
   aurasAttachedToSource: {
-    subtype: optional(oneOf('Equipment')),
+    subtype: optional(oneOf('Equipment', 'AuraOrEquipment')),
     host: optional(oneOf('attachedTo')),
   },
   countCardsInZone: {

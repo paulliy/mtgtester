@@ -5572,7 +5572,7 @@
     },
     {
       "sourceFile": "packages/engine/src/cards/overrides/living-energy.ts",
-      "uniqueOracleIds": 47,
+      "uniqueOracleIds": 46,
       "reviewedOracleIds": 54,
       "grandfatheredOracleIds": 0,
       "status": "reviewed"
@@ -5774,6 +5774,13 @@
     }
   ],
   "interpreterRestored": [
+    {
+      "oracleId": "d1deba03-b26a-4a0d-b242-24bb3a3f9ea6",
+      "name": "Bootleggers' Stash",
+      "sourceFile": "packages/engine/src/cards/overrides/living-energy.ts",
+      "restoredIn": "coverage-batch51",
+      "note": "Registration deleted: the interpreter reads the quoted ability granted to lands you control as the same IR the override authored (addActivatedAbility, {T}: create a Treasure token); its test in packages/engine/tests/living-energy-engine-batch4.test.ts still passes."
+    },
     {
       "oracleId": "52714c3c-6821-44dd-88ba-813554df9914",
       "name": "Path of Discovery",

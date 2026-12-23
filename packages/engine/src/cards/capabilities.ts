@@ -201,6 +201,7 @@ const shapes = {
     removeSupertypes: { array: leaf },
     addTriggers: { array: { node: 'Ability' } },
     addStaticEffects: { array: { node: 'StaticEffect' } },
+    staticEffects: { array: { node: 'StaticEffect' } },
     addActivatedAbilities: { array: { node: 'ActivatedAbility' } },
     addManaAbilities: { array: { node: 'ManaAbilitySpec' } },
     cantBeBlocked: leaf,

@@ -63,7 +63,7 @@ import { parseCountPhrase, parseDamageAmount, parseDynamicCountValue } from './a
 import { INTERVENING_IF_RE, parseConditionClause } from './condition';
 import { parseTriggerHead } from './trigger-event';
 import type { Condition } from '../condition';
-import type { ProtectionQuality } from '../continuous-types';
+import type { ProtectionQuality, StaticEffect } from '../continuous-types';
 import type { Selector } from '../selector';
 import {
   IS_TOKEN,
@@ -81,6 +81,7 @@ import {
   manaValueAtLeast,
   manaValueAtMost,
   ofType,
+  selectorIsEventOnlyInLayer,
 } from '../selector';
 import type { Value } from '../value';
 import { constant } from '../value';
@@ -363,6 +364,51 @@ export function parseKeywordLine(text: string): ParsedKeywordLine | null {
  */
 export const ANTHEM_RE =
   /^(.+?) (?:gets? ([+-]\d+)\/([+-]\d+)(?: and (?:have|has) (.+))?|(?:have|has) (.+))$/;
+
+/**
+ * An emblem's anthem: "Creatures you control get +2/+2 and have flying" (Elspeth, Sun's
+ * Champion), "Artifacts, creatures, enchantments, and lands you control have indestructible"
+ * (Elspeth, Knight-Errant).
+ */
+function parseEmblemStatics(text: string, card: OracleCard): StaticEffect[] | null {
+  const m = text.match(ANTHEM_RE);
+  if (m === null) return null;
+  const subject = m[1] as string;
+  const types = subject.match(/^((?:[a-z]+, )+and [a-z]+) you control$/)?.[1];
+  const listed = types?.split(/, (?:and )?/).map((word) => parseSubject(word, card));
+  if (listed?.some((selector) => selector === null) === true) return null;
+  const affects =
+    listed === undefined
+      ? parseSubject(subject, card)
+      : allOf(anyOf(...(listed as Selector[])), YOURS);
+  // An emblem is no permanent, so nothing on the battlefield is "it" or "other" to it.
+  if (affects === null || !/ you control$/.test(subject) || /^(?:other|another)\b/.test(subject))
+    return null;
+  const keywordText = m[4] ?? m[5];
+  const granted = keywordText === undefined ? undefined : parseKeywordLine(keywordText);
+  if (granted === null || granted?.ward !== undefined || granted?.protectionFrom !== undefined)
+    return null;
+  const out: StaticEffect[] = [
+    ...(m[2] === undefined
+      ? []
+      : [
+          {
+            affects,
+            op: {
+              layer: 7 as const,
+              sublayer: 'd' as const,
+              power: Number(m[2]),
+              toughness: Number(m[3]),
+            },
+          },
+        ]),
+    ...(granted?.keywords ?? []).map((keyword): StaticEffect => ({
+      affects,
+      op: { layer: 6, addKeyword: keyword },
+    })),
+  ];
+  return out.some(({ op }) => selectorIsEventOnlyInLayer(affects, op.layer)) ? null : out;
+}
 
 /** The spell form of `ANTHEM_RE` — "Creatures you control get +3/+3 … until end of turn". */
 export const MASS_UNTIL_EOT_RE =
@@ -3782,8 +3828,11 @@ function parseEffectSentenceUntraced(
         at < 0 ? quoted : card.oracleText.slice(at, at + quoted.length),
         card,
       );
-      if (abilities === null || abilities.length === 0) return null;
-      return [{ op: 'createEmblem', name: `${card.name} emblem`, abilities }];
+      if (abilities !== null && abilities.length > 0)
+        return [{ op: 'createEmblem', name: `${card.name} emblem`, abilities }];
+      const staticEffects = parseEmblemStatics(quoted, card);
+      if (staticEffects === null) return null;
+      return [{ op: 'createEmblem', name: `${card.name} emblem`, abilities: [], staticEffects }];
     }
   }
   if (s === "players can't gain life this turn") {
