@@ -33,11 +33,11 @@
 
 import { isRingBearer } from '../state/ring';
 import { offBattlefieldTypes } from '../state/off-battlefield-types';
-import type { Color } from '@mtg/shared';
+import type { Color, PlayerId } from '@mtg/shared';
 import { selectedPermanentDefinition } from '../cards/spell-faces';
 import { counterCount, KEYWORD_COUNTERS } from '../state/counters';
-import { evaluateCondition } from '../cards/condition';
-import type { Condition } from '../cards/condition';
+import { boardConditionOf, compare, evaluateCondition } from '../cards/condition';
+import type { BoardCondition } from '../cards/condition';
 import type { ManaAbilitySpec, WardCost } from '../cards/ability';
 import type { Characteristics, ContinuousOp, StaticEffect } from '../cards/continuous-types';
 import type { Selector, SelectorCandidate, SelectorSource } from '../cards/selector';
@@ -94,11 +94,12 @@ interface LayerEffect {
   op: ContinuousOp;
   timestamp: number;
   /**
-   * "As long as you control four or more creature tokens" (Toby): a count of permanents, judged on
+   * "As long as you control four or more creature tokens" (Toby), "as long as an opponent controls
+   * a black permanent" (Black Scarab): a count of permanents, judged on
    * the characteristics the layers have produced so far (CR 613.8a: it can change whether this
    * effect exists), so it cannot be read before the pass the way other static conditions are.
    */
-  condition?: Extract<Condition, { kind: 'countPermanents' }>;
+  condition?: BoardCondition;
   /**
    * The source is a card in a graveyard (Anger) or an emblem (Elspeth), so it is not among the
    * permanents, and nothing that happens to a permanent takes its ability away.
@@ -224,7 +225,7 @@ function graveyardStaticEffects(ctx: GameContext): LayerEffect[] {
     player.graveyard.flatMap((card) =>
       (ctx.defs.get(card.oracleId)?.graveyardStatics ?? []).flatMap((effect): LayerEffect[] => {
         const source = { cardId: card.cardId, controllerId: card.ownerId };
-        const onBoard = effect.condition?.kind === 'countPermanents' ? effect.condition : undefined;
+        const onBoard = boardConditionOf(effect.condition);
         if (
           effect.condition !== undefined &&
           onBoard === undefined &&
@@ -304,7 +305,7 @@ function gatherEffects(ctx: GameContext): LayerEffect[] {
           `engine bug: ${def.name} has a static effect whose selector reads power or keywords — event-only selectors cannot be a continuous effect's affected set`,
         );
       }
-      const boardCondition = s.condition?.kind === 'countPermanents' ? s.condition : undefined;
+      const boardCondition = boardConditionOf(s.condition);
       if (
         s.condition !== undefined &&
         boardCondition === undefined &&
@@ -492,8 +493,7 @@ function gatherEffects(ctx: GameContext): LayerEffect[] {
         for (const perm of ctx.state.battlefield) {
           if (eff.targetObjectIds?.includes(perm.id) !== true) continue;
           const source = { cardId: perm.cardId, controllerId: perm.controllerId };
-          const onBoard =
-            change.condition?.kind === 'countPermanents' ? change.condition : undefined;
+          const onBoard = boardConditionOf(change.condition);
           if (
             change.condition !== undefined &&
             onBoard === undefined &&
@@ -568,15 +568,24 @@ function effectExists(ctx: GameContext, work: WorkMap, effect: LayerEffect): boo
     const lostAt = work.get(effect.applies.source.cardId)?.allAbilitiesLostAt;
     if (lostAt !== undefined && lostAt > effect.timestamp) return false;
   }
-  if (effect.condition === undefined) return true;
-  const count = scopeOf(ctx, work, effect)?.countPermanents?.(
-    effect.condition.selector,
-    effect.condition.scope,
-  );
-  return (
-    count !== undefined &&
-    (effect.condition.cmp === '>=' ? count >= effect.condition.n : count <= effect.condition.n)
-  );
+  const { condition } = effect;
+  if (condition === undefined) return true;
+  if (condition.kind === 'countPermanents') {
+    const count = scopeOf(ctx, work, effect)?.countPermanents?.(
+      condition.selector,
+      condition.scope,
+    );
+    return count !== undefined && compare(count, condition.cmp, condition.n);
+  }
+  // One opponent alone has to control that many, so the count is kept per player.
+  const { source } = effect.applies;
+  const perOpponent = new Map<PlayerId, number>();
+  countMatching(ctx, work, condition.selector, source, ({ controllerId }) => {
+    if (controllerId === source.controllerId) return false;
+    perOpponent.set(controllerId, (perOpponent.get(controllerId) ?? 0) + 1);
+    return true;
+  });
+  return [...perOpponent.values()].some((count) => compare(count, condition.cmp, condition.n));
 }
 
 /**
@@ -822,6 +831,27 @@ function affects(
   return selectMatches(candidate, effect.applies.selector, effect.applies.source);
 }
 
+/** How many permanents match, as the pass has them now, that `counts` accepts. */
+function countMatching(
+  ctx: GameContext,
+  work: WorkMap,
+  selector: Selector,
+  source: SelectorSource,
+  counts: (perm: EnginePermanent) => boolean,
+): number {
+  let count = 0;
+  const passCandidates = PASS_CANDIDATES.get(work);
+  for (const entry of work.values()) {
+    let candidate = passCandidates?.get(entry.perm.cardId);
+    if (candidate === undefined) {
+      candidate = candidateOf(ctx, entry.perm, entry.chars);
+      passCandidates?.set(entry.perm.cardId, candidate);
+    }
+    if (selectMatches(candidate, selector, source) && counts(entry.perm)) count += 1;
+  }
+  return count;
+}
+
 const SCAN_GREATEST_MV = Symbol('greatestNoncreatureManaValue');
 const SCAN_AURAS_ON_CREATURES = Symbol('aurasYouControlAttachedToCreatures');
 const SCAN_AURAS_ON_SOURCE = Symbol('aurasAttachedToSource');
@@ -873,22 +903,12 @@ function scopeOf(
     controllerId: source.controllerId,
     sourceCounters: work.get(source.cardId)?.perm.counters ?? {},
     countPermanents: (selector, who) =>
-      counted(selector, who, selectorReads(selector), () => {
-        let count = 0;
-        const passCandidates = PASS_CANDIDATES.get(work);
-        for (const entry of work.values()) {
-          let candidate = passCandidates?.get(entry.perm.cardId);
-          if (candidate === undefined) {
-            candidate = candidateOf(ctx, entry.perm, entry.chars);
-            passCandidates?.set(entry.perm.cardId, candidate);
-          }
-          if (!selectMatches(candidate, selector, source)) continue;
-          if (who === 'you' && entry.perm.controllerId !== source.controllerId) continue;
-          if (who === 'opponents' && entry.perm.controllerId === source.controllerId) continue;
-          count += 1;
-        }
-        return count;
-      }),
+      counted(selector, who, selectorReads(selector), () =>
+        countMatching(ctx, work, selector, source, (perm) => {
+          if (who === 'you') return perm.controllerId === source.controllerId;
+          return who === 'all' || perm.controllerId !== source.controllerId;
+        }),
+      ),
     // "for each creature card in your graveyard" (Wight of the Reliquary): cards in a zone
     // read as they are, no layer dependency (CR 613.1 applies to permanents only).
     countCardsInZone: (zone, selector, owner) => {

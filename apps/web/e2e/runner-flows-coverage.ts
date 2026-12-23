@@ -4584,7 +4584,7 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await castOnly(page, "O'aka, Traveling Merchant");
       await passStackUntil(page, permanent(page, 'P1', "O'aka, Traveling Merchant"));
       await activateOnly(page, "O'aka, Traveling Merchant");
-      await expect(page.getByText(/choose a counter to remove/).first()).toBeVisible();
+      await expect(page.getByText(/choose a counter to remove/i).first()).toBeVisible();
       await chooseOnBoard(page, 'Scenario Relic');
       await passStackUntil(page, hand(page, 'Forest'));
       await expect(permanent(page, 'P1', 'Scenario Relic').locator('.counters')).toHaveCount(0);

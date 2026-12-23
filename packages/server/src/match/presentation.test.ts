@@ -57,6 +57,13 @@ const bolt: LegalAction = {
 };
 
 describe('playerFacingPrompt', () => {
+  it('starts a new sentence after an ability’s rules text', () => {
+    expect(
+      playerFacingPrompt('Wall of Runes — When Wall of Runes enters, scry 1.: scry — keep Forest?'),
+    ).toBe('Wall of Runes — When Wall of Runes enters, scry 1. Scry — keep Forest?');
+    expect(playerFacingPrompt('M.O.D.O.K.: choose one.')).toBe('M.O.D.O.K.: choose one.');
+  });
+
   it('rewrites the engine priority prompt parenthetical', () => {
     expect(playerFacingPrompt('You have priority (precombatMain). Choose an action.')).toBe(
       'You have priority (Main phase 1). Choose an action.',

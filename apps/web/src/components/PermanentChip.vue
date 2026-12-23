@@ -303,7 +303,13 @@ function onLeave(): void {
           aria-hidden="true"
         />
         <span v-if="permanent.tapped" class="hatch" aria-hidden="true" />
-        <span v-if="artTag" class="art-tag" aria-hidden="true">{{ artTag }}</span>
+        <span
+          v-if="artTag"
+          class="art-tag"
+          :class="{ 'above-counters': counterPips.length > 0 }"
+          aria-hidden="true"
+          >{{ artTag }}</span
+        >
       </div>
       <span
         v-if="typeParts.types"
@@ -647,6 +653,10 @@ function onLeave(): void {
 @container (max-width: 90px) {
   .type-line {
     display: none;
+  }
+  /* With no type line under the art, the corner's counters reach across to the tag. */
+  .art-tag.above-counters {
+    bottom: calc(max(1.05rem, 13cqw) + 8%);
   }
 }
 @container (max-width: 70px) {

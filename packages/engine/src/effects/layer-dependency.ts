@@ -10,7 +10,7 @@
  * condition, value or op can only cause a probe, never skip one. `MTG_VERIFY_LAYER_DEPENDENCY=1`
  * checks the prefilter against the probe on every pair.
  */
-import type { Condition } from '../cards/condition';
+import { boardConditionOf, type Condition } from '../cards/condition';
 import type { ContinuousOp } from '../cards/continuous-types';
 import type { Selector } from '../cards/selector';
 import type { Value } from '../cards/value';
@@ -97,7 +97,8 @@ export function valueReads(value: number | Value): number {
 
 function conditionReads(condition: Condition | undefined): number {
   if (condition === undefined) return 0;
-  return condition.kind === 'countPermanents' ? selectorReads(condition.selector) : EVERYTHING;
+  const board = boardConditionOf(condition);
+  return board === undefined ? EVERYTHING : selectorReads(board.selector);
 }
 
 /** The kinds an op can change on the objects it applies to. */
