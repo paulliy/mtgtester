@@ -274,6 +274,61 @@ function mergeWhoCant(line: string, fragments: Fragments): string {
   );
 }
 
+/** Two sentences whose second one names what the first chose, tapped, targeted or scheduled. */
+const PAIRS: readonly RegExp[] = [
+  /\b((?:choose up to one|each player chooses an?) [^."\n]+)\. (Destroy the rest)(?=\.|$)/i,
+  /\b(take an extra turn after this one)\. (Skip the untap step of that turn)(?=\.|$)/i,
+  /\b(tap all [^."\n]+ target player controls)\. (Those creatures don't untap during that player's next untap step)(?=\.|$)/i,
+  /\b((?:up to|tap one or two|tap up to) [^."\n]*\btarget creatures [^."\n]+)\. (Goad them|Put a stun counter on each of them)(?=\.|$)/i,
+  /\b(choose target creature you control)\. (Destroy all creatures with power (?:less|greater) than that creature's power)(?=\.|$)/i,
+  /\b(target (?:player|opponent) reveals their hand)\. (You choose an? [^."\n]+ card from it\. That player discards that card)(?=\.|$)/i,
+  /\b(count the number of cards in your library)\. (Your life total becomes that number)(?=\.|$)/i,
+];
+
+function mergePairs(line: string, fragments: Fragments): string {
+  return PAIRS.reduce(
+    (text, pair) =>
+      text.replace(pair, (whole, first: string, second: string) => {
+        const merged = `${first}; ${second.charAt(0).toLowerCase()}${second.slice(1).replace('. That player', '; that player')}`;
+        fragments.push([merged, whole]);
+        return merged;
+      }),
+    line,
+  );
+}
+
+/**
+ * A labelled second paragraph that replaces the first: "~ deals 2 damage to any target.\n
+ * Metalcraft — ~ deals 4 damage instead if you control three or more artifacts." (Galvanic Blast).
+ * Only an instruction can be replaced, never a triggered or activated ability's own line.
+ */
+function mergeInsteadParagraph(text: string, fragments: Fragments): string {
+  return text.replace(
+    /^((?:~ deals|Create|Draw|Destroy|Target|You) [^."\n:]+)\.\n[A-Z][a-z]+(?: [a-z]+)? — (?:If ([^,."\n]+), ([^."\n]+) instead|([^."\n]+) instead if ([^."\n]+))(?=\.(?:\n|$))/m,
+    (
+      whole,
+      first: string,
+      fronted?: string,
+      then?: string,
+      leading?: string,
+      trailing?: string,
+    ) => {
+      let instead = (then ?? leading) as string;
+      // A random discard is not read, so its two printed lines stay apart (Whispers of Emrakul).
+      if (/ at random$/.test(first)) return whole;
+      // "4 damage" alone is dealt to whatever the first sentence targets.
+      const to = first.match(/^~ deals \d+ damage( to [^,]+)$/);
+      if (/^~ deals \d+ damage$/.test(instead)) {
+        if (to === null) return whole;
+        instead += to[1] as string;
+      }
+      const merged = `${first}; If ${(fronted ?? trailing) as string}, instead ${instead}`;
+      fragments.push([merged, whole]);
+      return merged;
+    },
+  );
+}
+
 /** Merge every linked form in `text`; `fragments` records each merged form with its printed one. */
 export function mergeLinkedSentences(text: string, fragments: Fragments): string {
   // In this order: a later merge may read a form an earlier one made.
@@ -283,12 +338,13 @@ export function mergeLinkedSentences(text: string, fragments: Fragments): string
     mergeRevealUntil,
     mergeCoinFlip,
     mergeSharedChoices,
+    mergePairs,
     mergeTopCard,
     mergeOtherwise,
     mergeIfOtherwise,
     mergeInstead,
   ];
-  return text
+  return mergeInsteadParagraph(text, fragments)
     .split('\n')
     .map((line) => merges.reduce((merged, merge) => merge(merged, fragments), line))
     .join('\n');

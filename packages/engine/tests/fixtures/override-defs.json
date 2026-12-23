@@ -47753,58 +47753,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "e0de0121-6185-45c5-9d88-a415b07347e0",
-    "name": "Kari Zev's Expertise",
-    "handledLines": [
-      "Gain control of target creature or Vehicle until end of turn. Untap it. It gains haste until end of turn."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Gain control of target creature or Vehicle until end of turn. Untap it. It gains haste until end of turn. You may cast a spell with mana value 2 or less from your hand without paying its mana cost.",
-        "effects": [
-          {
-            "duration": "untilEndOfTurn",
-            "op": "gainControlTarget",
-            "target": 0
-          },
-          {
-            "op": "untapTarget",
-            "target": 0
-          },
-          {
-            "keyword": "haste",
-            "op": "grantKeywordUntilEot",
-            "target": 0
-          },
-          {
-            "maxManaValue": 2,
-            "op": "castOneFromHandFreeUpTo"
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "filter": {
-              "kind": "anyOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                },
-                {
-                  "kind": "subtype",
-                  "value": "Vehicle"
-                }
-              ]
-            },
-            "kind": "permanent"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "e0df8e2a-96d2-4e4d-b065-aa2e162abbfe",
     "name": "Liliana, Waker of the Dead",
     "handledLines": [
@@ -48002,76 +47950,6 @@
           "timing": "any"
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "e1905321-180b-41d2-b7ef-0974ab90f188",
-    "name": "Felonious Rage",
-    "handledLines": [
-      "Target creature you control gets +2/+0 and gains haste until end of turn. When that creature dies this turn, create a 2/2 white and blue Detective creature token."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Target creature you control gets +2/+0 and gains haste until end of turn. When that creature dies this turn, create a 2/2 white and blue Detective creature token.",
-        "effects": [
-          {
-            "op": "pumpUntilEot",
-            "power": 2,
-            "target": 0,
-            "toughness": 0
-          },
-          {
-            "keyword": "haste",
-            "op": "grantKeywordUntilEot",
-            "target": 0
-          },
-          {
-            "ability": {
-              "description": "When that creature dies this turn, create a 2/2 white and blue Detective creature token.",
-              "effects": [
-                {
-                  "count": {
-                    "kind": "const",
-                    "n": 1
-                  },
-                  "op": "createToken",
-                  "spec": {
-                    "colors": [
-                      "W",
-                      "U"
-                    ],
-                    "name": "Detective",
-                    "power": 2,
-                    "subtypes": [
-                      "Detective"
-                    ],
-                    "toughness": 2,
-                    "typeLine": "Token Creature — Detective",
-                    "types": [
-                      "Creature"
-                    ]
-                  }
-                }
-              ],
-              "kind": "triggered",
-              "targets": []
-            },
-            "expiry": "cleanup",
-            "op": "registerDelayedTrigger",
-            "sameObject": true,
-            "target": 0,
-            "when": "dies"
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "controller": "you",
-            "kind": "creature"
-          }
-        ]
-      }
     },
     "compose": "append"
   },
@@ -52482,37 +52360,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "f0449cbd-855c-4c20-a1f5-f76a395d8d39",
-    "name": "Reprieve",
-    "handledLines": [
-      "unrecognized rules text: \"Return target spell to its owner's hand.\""
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Return target spell to its owner's hand. Draw a card",
-        "effects": [
-          {
-            "op": "returnSpellToOwnerHand",
-            "target": 0
-          },
-          {
-            "count": {
-              "kind": "const",
-              "n": 1
-            },
-            "op": "draw"
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "spell"
-          }
-        ]
-      }
-    }
-  },
-  {
     "oracleId": "f08f7814-4585-41dd-b82e-ed2ef5e24242",
     "name": "Transcendent Envoy",
     "handledLines": [],
@@ -52771,79 +52618,6 @@
           "timing": "any"
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "f3073e4f-ca7e-4fde-88a4-bd7b6ebfbc8c",
-    "name": "Grizzly Fate",
-    "handledLines": [
-      "Create four 2/2 green Bear creature tokens instead if there are seven or more cards in your graveyard."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Threshold — Create four 2/2 green Bear creature tokens instead if there are seven or more cards in your graveyard.",
-        "effects": [
-          {
-            "condition": {
-              "cmp": ">=",
-              "kind": "cardsInYourGraveyard",
-              "n": 7
-            },
-            "else": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 2
-                },
-                "op": "createToken",
-                "spec": {
-                  "colors": [
-                    "G"
-                  ],
-                  "name": "Bear",
-                  "power": 2,
-                  "subtypes": [
-                    "Bear"
-                  ],
-                  "toughness": 2,
-                  "typeLine": "Token Creature — Bear",
-                  "types": [
-                    "Creature"
-                  ]
-                }
-              }
-            ],
-            "op": "conditionalEffect",
-            "then": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 4
-                },
-                "op": "createToken",
-                "spec": {
-                  "colors": [
-                    "G"
-                  ],
-                  "name": "Bear",
-                  "power": 2,
-                  "subtypes": [
-                    "Bear"
-                  ],
-                  "toughness": 2,
-                  "typeLine": "Token Creature — Bear",
-                  "types": [
-                    "Creature"
-                  ]
-                }
-              }
-            ]
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
     },
     "compose": "append"
   },
@@ -54345,57 +54119,6 @@
           "counter": "+1/+1"
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "fa6e2a47-a8cb-4224-ae3e-f61c90477285",
-    "name": "Tragic Slip",
-    "handledLines": [
-      "That creature gets -13/-13 until end of turn instead if a creature died this turn."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Target creature gets -1/-1 until end of turn. Morbid — That creature gets -13/-13 until end of turn instead if a creature died this turn.",
-        "effects": [
-          {
-            "condition": {
-              "cmp": ">=",
-              "kind": "compareValues",
-              "left": {
-                "kind": "creaturesDiedThisTurn"
-              },
-              "right": {
-                "kind": "const",
-                "n": 1
-              }
-            },
-            "else": [
-              {
-                "op": "pumpUntilEot",
-                "power": -1,
-                "target": 0,
-                "toughness": -1
-              }
-            ],
-            "op": "conditionalEffect",
-            "then": [
-              {
-                "op": "pumpUntilEot",
-                "power": -13,
-                "target": 0,
-                "toughness": -13
-              }
-            ]
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "creature"
-          }
-        ]
-      }
     },
     "compose": "append"
   },
@@ -71580,76 +71303,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-felonious-rage",
-    "name": "Felonious Rage",
-    "handledLines": [
-      "Target creature you control gets +2/+0 and gains haste until end of turn. When that creature dies this turn, create a 2/2 white and blue Detective creature token."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Target creature you control gets +2/+0 and gains haste until end of turn. When that creature dies this turn, create a 2/2 white and blue Detective creature token.",
-        "effects": [
-          {
-            "op": "pumpUntilEot",
-            "power": 2,
-            "target": 0,
-            "toughness": 0
-          },
-          {
-            "keyword": "haste",
-            "op": "grantKeywordUntilEot",
-            "target": 0
-          },
-          {
-            "ability": {
-              "description": "When that creature dies this turn, create a 2/2 white and blue Detective creature token.",
-              "effects": [
-                {
-                  "count": {
-                    "kind": "const",
-                    "n": 1
-                  },
-                  "op": "createToken",
-                  "spec": {
-                    "colors": [
-                      "W",
-                      "U"
-                    ],
-                    "name": "Detective",
-                    "power": 2,
-                    "subtypes": [
-                      "Detective"
-                    ],
-                    "toughness": 2,
-                    "typeLine": "Token Creature — Detective",
-                    "types": [
-                      "Creature"
-                    ]
-                  }
-                }
-              ],
-              "kind": "triggered",
-              "targets": []
-            },
-            "expiry": "cleanup",
-            "op": "registerDelayedTrigger",
-            "sameObject": true,
-            "target": 0,
-            "when": "dies"
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "controller": "you",
-            "kind": "creature"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-fertile-thicket",
     "name": "Fertile Thicket",
     "handledLines": [
@@ -75899,79 +75552,6 @@
           "timing": "any"
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-grizzly-fate",
-    "name": "Grizzly Fate",
-    "handledLines": [
-      "Create four 2/2 green Bear creature tokens instead if there are seven or more cards in your graveyard."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Threshold — Create four 2/2 green Bear creature tokens instead if there are seven or more cards in your graveyard.",
-        "effects": [
-          {
-            "condition": {
-              "cmp": ">=",
-              "kind": "cardsInYourGraveyard",
-              "n": 7
-            },
-            "else": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 2
-                },
-                "op": "createToken",
-                "spec": {
-                  "colors": [
-                    "G"
-                  ],
-                  "name": "Bear",
-                  "power": 2,
-                  "subtypes": [
-                    "Bear"
-                  ],
-                  "toughness": 2,
-                  "typeLine": "Token Creature — Bear",
-                  "types": [
-                    "Creature"
-                  ]
-                }
-              }
-            ],
-            "op": "conditionalEffect",
-            "then": [
-              {
-                "count": {
-                  "kind": "const",
-                  "n": 4
-                },
-                "op": "createToken",
-                "spec": {
-                  "colors": [
-                    "G"
-                  ],
-                  "name": "Bear",
-                  "power": 2,
-                  "subtypes": [
-                    "Bear"
-                  ],
-                  "toughness": 2,
-                  "typeLine": "Token Creature — Bear",
-                  "types": [
-                    "Creature"
-                  ]
-                }
-              }
-            ]
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
     },
     "compose": "append"
   },
@@ -80904,58 +80484,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "oracle-kari-zev-s-expertise",
-    "name": "Kari Zev's Expertise",
-    "handledLines": [
-      "Gain control of target creature or Vehicle until end of turn. Untap it. It gains haste until end of turn."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Gain control of target creature or Vehicle until end of turn. Untap it. It gains haste until end of turn. You may cast a spell with mana value 2 or less from your hand without paying its mana cost.",
-        "effects": [
-          {
-            "duration": "untilEndOfTurn",
-            "op": "gainControlTarget",
-            "target": 0
-          },
-          {
-            "op": "untapTarget",
-            "target": 0
-          },
-          {
-            "keyword": "haste",
-            "op": "grantKeywordUntilEot",
-            "target": 0
-          },
-          {
-            "maxManaValue": 2,
-            "op": "castOneFromHandFreeUpTo"
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "filter": {
-              "kind": "anyOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                },
-                {
-                  "kind": "subtype",
-                  "value": "Vehicle"
-                }
-              ]
-            },
-            "kind": "permanent"
-          }
-        ]
-      }
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-kataki-war-s-wage",
@@ -93114,37 +92642,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-reprieve",
-    "name": "Reprieve",
-    "handledLines": [
-      "unrecognized rules text: \"Return target spell to its owner's hand.\""
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Return target spell to its owner's hand. Draw a card",
-        "effects": [
-          {
-            "op": "returnSpellToOwnerHand",
-            "target": 0
-          },
-          {
-            "count": {
-              "kind": "const",
-              "n": 1
-            },
-            "op": "draw"
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "spell"
-          }
-        ]
-      }
-    }
-  },
-  {
     "oracleId": "oracle-rest-in-peace",
     "name": "Rest in Peace",
     "handledLines": [
@@ -104550,57 +104047,6 @@
         "targets": []
       }
     }
-  },
-  {
-    "oracleId": "oracle-tragic-slip",
-    "name": "Tragic Slip",
-    "handledLines": [
-      "That creature gets -13/-13 until end of turn instead if a creature died this turn."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Target creature gets -1/-1 until end of turn. Morbid — That creature gets -13/-13 until end of turn instead if a creature died this turn.",
-        "effects": [
-          {
-            "condition": {
-              "cmp": ">=",
-              "kind": "compareValues",
-              "left": {
-                "kind": "creaturesDiedThisTurn"
-              },
-              "right": {
-                "kind": "const",
-                "n": 1
-              }
-            },
-            "else": [
-              {
-                "op": "pumpUntilEot",
-                "power": -1,
-                "target": 0,
-                "toughness": -1
-              }
-            ],
-            "op": "conditionalEffect",
-            "then": [
-              {
-                "op": "pumpUntilEot",
-                "power": -13,
-                "target": 0,
-                "toughness": -13
-              }
-            ]
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "creature"
-          }
-        ]
-      }
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-training-compound",

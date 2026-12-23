@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "card": "Lunar Insight",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Titan",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{4}{G}",
+      "power": "5",
+      "toughness": "5"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "lunar-insight-different-values",
+      "title": "Lunar Insight: two mana values",
+      "clauses": [1],
+      "instructions": ["Cast Lunar Insight with permanents of mana value 2, 2 and 5."],
+      "expectedOutcome": "P1 draws two cards.",
+      "seats": {
+        "P1": {
+          "hand": ["Lunar Insight"],
+          "battlefield": [
+            "Scenario Bear",
+            "Scenario Bear",
+            "Scenario Titan",
+            "Island",
+            "Island",
+            "Island"
+          ],
+          "libraryTop": ["Swamp", "Plains", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Lunar Insight/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Swamp", "Plains"],
+            "lacks": ["Mountain"]
+          }
+        }
+      ]
+    }
+  ]
+}

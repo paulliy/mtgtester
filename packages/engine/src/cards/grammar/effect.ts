@@ -113,6 +113,7 @@ import {
 } from './follow-ups';
 import { parseCounterListSentence } from './counter-lists';
 import { parseEachPlayerSentence } from './each-player';
+import { parseInstruction } from './instructions';
 import { parseSharedChoice } from './shared-choices';
 import { parseMassEffect } from './mass';
 import { knowsX, parsePlayerVerbSentence } from './player-verb';
@@ -154,6 +155,7 @@ export function carriedTargetAfter(
  * it a new object (CR 400.7), which "it" then no longer names on the battlefield.
  */
 const TARGET_STAYS_OPS: ReadonlySet<string> = new Set([
+  'dealDamage',
   'gainControlTarget',
   'untapTarget',
   'tapTarget',
@@ -7300,7 +7302,8 @@ export function parseEffectSentence(
   if (args[3]?.lastPlayerTarget !== undefined && /^(?:that player|they)\b/.test(lower)) {
     const bound =
       parsePlayerVerbSentence(lower, args[1], args[2], args[3]) ??
-      parseDamageSentence(lower, args[1], args[2], args[3]);
+      parseDamageSentence(lower, args[1], args[2], args[3]) ??
+      parseInstruction(lower.replace(/\.$/, ''), args[1], args[2], args[3], () => null);
     if (bound === null) noteSlotFailure('effect', args[0]);
     return bound;
   }
@@ -7422,6 +7425,9 @@ export function parseEffectSentence(
       parseEffectSentence(text, args[1], args[2], args[3]),
     ) ??
     parseEachPlayerSentence(plainLower, args[2], args[3] ?? {}, (text) =>
+      parseEffectSentence(text, args[1], args[2], args[3]),
+    ) ??
+    parseInstruction(plainLower, args[1], args[2], args[3] ?? {}, (text) =>
       parseEffectSentence(text, args[1], args[2], args[3]),
     ) ??
     parseCharacteristicSentence(...args) ??
