@@ -174,8 +174,6 @@ import {
   applyCopyOfCard,
   restoreCopyBeneath,
   type ApplyCopyOptions,
-  applyTokenCreationReplacements,
-  tokenCreatedInstead,
   chooseTokenReplacementOrder,
   planTokenCreation,
   attachPermanent,
@@ -9215,14 +9213,16 @@ function* executeAbilityEffects(
         const attachedTo = targetId === null ? undefined : findPermanent(ctx, targetId);
         if (attachedTo === undefined) break;
         const created: EnginePermanent[] = [];
-        const multiplier = tokenCreationMultiplierFor(ctx, controller.id);
-        const made = tokenCreatedInstead(ctx, effect.spec, controller.id);
-        for (let i = 0; i < multiplier; i++) {
-          const token = createToken(ctx, made, controller.id, false, false, false);
-          token.attachedTo = attachedTo.id;
-          created.push(token);
-          emit(ctx, 'attach', { equipment: token.name, to: attachedTo.name });
-        }
+        const order = yield* chooseTokenReplacementOrder(ctx, effect.spec, 1, controller.id);
+        for (const group of planTokenCreation(ctx, effect.spec, 1, controller.id, order))
+          for (let i = 0; i < group.count; i++) {
+            const token = createToken(ctx, group.spec, controller.id, false, false, false);
+            created.push(token);
+            // Only the effect's own token is attached; a replacement's addition is a token beside it.
+            if (group.added === true) continue;
+            token.attachedTo = attachedTo.id;
+            emit(ctx, 'attach', { equipment: token.name, to: attachedTo.name });
+          }
         queueTriggersForEvent(
           ctx,
           'tokenCreated',
@@ -9233,7 +9233,6 @@ function* executeAbilityEffects(
           'enters',
           created.map((permanent) => ({ permanent })),
         );
-        applyTokenCreationReplacements(ctx, effect.spec, controller.id);
         break;
       }
       case 'createTokenForPlayer': {
@@ -9463,11 +9462,15 @@ function* executeAbilityEffects(
         break;
       }
       case 'createTokenForEachOpponent': {
-        // "For each opponent, create a token" is one creation event, so the replacements run
-        // once at the end rather than once per opponent.
+        // "For each opponent, create a token" is one creation event, so its controller orders the
+        // replacements to all of it once (CR 616.1), and a replacement keeps each token's opponent.
         const opponents = opponentsOf(ctx, controller.id);
-        const multiplier = tokenCreationMultiplierFor(ctx, controller.id);
-        const made = tokenCreatedInstead(ctx, effect.spec, controller.id);
+        const count = opponents.length;
+        const order = yield* chooseTokenReplacementOrder(ctx, effect.spec, count, controller.id);
+        const groups = planTokenCreation(ctx, effect.spec, count, controller.id, order);
+        const madeForEach = groups.flatMap((group) =>
+          group.added === true ? [] : Array<TokenSpec>(group.count / count).fill(group.spec),
+        );
         const created: EnginePermanent[] = [];
         for (const opponent of opponents) {
           // Adeline: "attacking that player or a planeswalker they control" — one choice per
@@ -9476,7 +9479,7 @@ function* executeAbilityEffects(
             effect.attacking === true && effect.orPlaneswalker === true
               ? yield* chooseEnteringAttackTarget(ctx, controller, source.name, [opponent.id], true)
               : { defenderId: opponent.id, planeswalkerId: null };
-          for (let i = 0; i < multiplier; i++) {
+          for (const made of madeForEach) {
             const token = createToken(ctx, made, controller.id, false, false);
             created.push(token);
             if (effect.attacking === true) {
@@ -9497,14 +9500,28 @@ function* executeAbilityEffects(
             }
           }
         }
-        if (created.length > 0) {
+        // A replacement's additional token joins the same creation event (CR 614.1c).
+        const extras: EnginePermanent[] = [];
+        for (const group of groups) {
+          if (group.added !== true) continue;
+          for (let i = 0; i < group.count; i++)
+            extras.push(createToken(ctx, group.spec, controller.id, false, false));
+        }
+        if (effect.attacking === true)
+          yield* enterExtrasAttacking(
+            ctx,
+            controller,
+            source.name,
+            extras,
+            opponents.map(({ id }) => id),
+            true,
+          );
+        if (created.length > 0)
           queueTriggersForEvent(
             ctx,
             'tokenCreated',
-            created.map((permanent) => ({ permanent })),
+            [...created, ...extras].map((permanent) => ({ permanent })),
           );
-          applyTokenCreationReplacements(ctx, effect.spec, controller.id);
-        }
         break;
       }
       case 'mayReturnEventGroupMemberToHand': {

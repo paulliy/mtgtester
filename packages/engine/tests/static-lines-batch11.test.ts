@@ -44,6 +44,13 @@ const support = [
   card('Scenario Meal', 'Sorcery', '{1}', 'Create a Food token.'),
   card('Scenario Spore', 'Sorcery', '{1}', 'Create a 1/1 green Saproling creature token.'),
   card(
+    'Scenario Captain',
+    'Creature — Human',
+    '{W}',
+    "Whenever you attack, for each opponent, create a 1/1 white Human creature token that's tapped and attacking that player or a planeswalker they control.",
+    ['2', '2'],
+  ),
+  card(
     'Scenario Recall',
     'Sorcery',
     '{1}',
@@ -203,6 +210,33 @@ describe('token-creation replacements', () => {
         zone('battlefield', { has: ['Angel', 'Angel'], lacks: ['Saproling'] }),
       ]),
     ).toEqual([]);
+  });
+
+  it('orders the replacements to tokens made for each opponent once (CR 616.1)', () => {
+    const swarm = (first: string, expected: string[], lacks: string[]) =>
+      play('Divine Visitation', {
+        seats: {
+          P1: {
+            battlefield: ['Divine Visitation', 'Queen Allenal of Ruadach', 'Scenario Captain'],
+          },
+        },
+        script: [
+          p1('Declare attackers', ['__no_attack__', 'P2']),
+          { ...p1(first), prompt: '/applies first to creating 3 Human/' },
+          p1('/P3/'),
+        ],
+        continue: { throughCombat: true },
+        expect: [
+          zone('battlefield', { has: expected, lacks }),
+          // Three Angels, the attacker, and the token that attacks P3 as well.
+          life('P2', 34),
+          life('P3', 40 - 4 - (lacks.includes('Soldier') ? 4 : 1)),
+          life('P4', 36),
+        ],
+      });
+    const angels = n('Angel', 3);
+    expect(swarm('/^Divine Visitation/', [...angels, 'Soldier'], ['Human'])).toEqual([]);
+    expect(swarm('/^Queen Allenal/', [...angels, 'Angel'], ['Soldier'])).toEqual([]);
   });
 
   it("an opponent's replacement does nothing for you", () => {
