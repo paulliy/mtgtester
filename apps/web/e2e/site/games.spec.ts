@@ -49,6 +49,17 @@ test('a watch game plays to the end in the browser and rewinds', async ({ page }
   await page.getByRole('button', { name: 'Close game info' }).click();
   await page.setViewportSize(desktop);
 
+  // Opening a player's zones on a laptop leaves their board readable, playback controls and all.
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.getByRole('button', { name: 'Playback', exact: true }).click();
+  const seat = page.locator('.seat:not(.eliminated)').last();
+  await seat.getByRole('button', { name: /zones/ }).click();
+  await expect(seat.locator('.detail')).toBeInViewport({ ratio: 0.95 });
+  expect((await seat.locator('.battlefield-grid').boundingBox())!.height).toBeGreaterThan(150);
+  await seat.getByRole('button', { name: /zones/ }).click();
+  await page.getByRole('button', { name: 'Hide playback' }).click();
+  await page.setViewportSize(desktop);
+
   const last = await boardTurn(page);
   expect(last).toBeGreaterThan(2);
   await page.getByRole('button', { name: 'Playback' }).click();

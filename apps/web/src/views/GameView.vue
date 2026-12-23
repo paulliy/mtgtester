@@ -515,6 +515,12 @@ const roundLabel = computed(() => {
   min-height: 0;
   height: 100%;
 }
+/* A seat's open graveyard and exile sit under its board. The rows grow to fit both and the seats
+   scroll, rather than the zones squeezing the board to a strip. */
+.seats:has(.detail) {
+  grid-template-rows: repeat(2, minmax(24rem, 1fr));
+  overflow-y: auto;
+}
 /* The stack as one slim row above the seats: its heading, then the objects left to right. */
 .stack-strip {
   grid-row: 1;
@@ -569,6 +575,9 @@ const roundLabel = computed(() => {
   }
   .seats {
     height: 38rem;
+  }
+  .seats:has(.detail) {
+    height: 48.6rem;
   }
   /* The log scrolls inside the panel here too, rather than stretching the page. */
   .info-panel {
