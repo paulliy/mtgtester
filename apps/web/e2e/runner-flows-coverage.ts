@@ -41,7 +41,8 @@ type Helpers = {
  * attackers every able creature must block, spells and abilities with X targets, "twice X" tokens,
  * paying {X} as a trigger resolves, "if you do" / "when you do" riders on an optional action, mana
  * multipliers, storage lands, uncounterable spells, phasing out by an ability, ward costs, draw
- * replacements, attacker limits, and life totals exchanged with toughness.
+ * replacements, attacker limits, life totals exchanged with toughness, alternative costs from
+ * another permanent, token replacements, types in every zone, Junk tokens, and historic cards.
  */
 export function coverageFlows(h: Helpers): Record<string, Flow> {
   const { passUntil, passStackUntil } = h;
@@ -231,6 +232,11 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       .first();
   const keyword = (page: Page, seat: string, name: string, word: string): Locator =>
     permanent(page, seat, name).locator(`.keywords[title*="${word}" i]`);
+  /** One tile of `count` identical P1 tokens. */
+  const stackedTokens = (page: Page, name: string, count: number): Locator =>
+    permanent(page, 'P1', name).filter({
+      has: page.locator('.stack-count-badge').filter({ hasText: String(count) }),
+    });
   const powerToughness = (page: Page, seat: string, name: string, pt: string): Locator =>
     permanent(page, seat, name).locator('.pt').filter({ hasText: pt });
 
@@ -6472,6 +6478,204 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await playLand(page, 'Demolition Field');
       await castOnly(page, 'Scenario Pact');
       await passStackUntil(page, life(page, 'P1').filter({ hasText: '45' }));
+    },
+    'omniscience-casts-for-free': async (page) => {
+      await castOnly(page, 'Omniscience');
+      await passStackUntil(page, permanent(page, 'P1', 'Omniscience'));
+      expect(await tappedCopies(page, 'P1', 'Island')).toBe(10);
+      await castOnly(page, 'Scenario Titan');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Titan'));
+    },
+    'omniscience-can-still-be-paid': async (page) => {
+      await passUntil(page, permanent(page, 'P2', 'Scenario Bear'));
+      await expect(tapBadge(page, 'P2', 'Forest')).toHaveCount(1);
+    },
+    'fist-of-suns-replaces-the-cost': async (page) => {
+      await castOnly(page, 'Scenario Titan');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Titan'));
+      for (const land of ['Plains', 'Island', 'Swamp', 'Mountain', 'Forest'])
+        await expect(tapBadge(page, 'P1', land)).toHaveCount(1);
+    },
+    'fist-of-suns-is-optional': async (page) => {
+      await castOnly(page, 'Fist of Suns');
+      await passStackUntil(page, permanent(page, 'P1', 'Fist of Suns'));
+      await castOnly(page, 'Scenario Bear');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Bear'));
+      await expect(tapBadge(page, 'P1', 'Forest')).toHaveCount(1);
+    },
+    'aluren-serves-every-player': async (page) => {
+      await castOnly(page, 'Aluren');
+      await passUntil(page, permanent(page, 'P2', 'Scenario Bear'));
+      await expect(permanent(page, 'P1', 'Aluren')).toHaveCount(1);
+    },
+    'aluren-stops-at-three': async (page) => {
+      await castOnly(page, 'Scenario Giant');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Giant'));
+      expect(await tappedCopies(page, 'P1', 'Forest')).toBe(4);
+      await expect(tapBadge(page, 'P1', 'Mountain')).toHaveCount(1);
+    },
+    'as-foretold-one-free-spell': async (page) => {
+      await castOnly(page, 'Scenario Cub');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Cub'));
+      await expect(tapBadge(page, 'P1', 'Forest')).toHaveCount(0);
+      await castOnly(page, 'Scenario Bear');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Bear'));
+      await expect(tapBadge(page, 'P1', 'Forest')).toHaveCount(1);
+    },
+    'as-foretold-gains-a-counter': async (page) => {
+      await castOnly(page, 'As Foretold');
+      await passUntil(
+        page,
+        permanent(page, 'P1', 'As Foretold').locator('.counters').filter({ hasText: /time/ }),
+      );
+    },
+    'xorn-adds-a-treasure': async (page) => {
+      await castOnly(page, 'Xorn');
+      await passStackUntil(page, permanent(page, 'P1', 'Xorn'));
+      await castOnly(page, 'Scenario Hoard');
+      await passStackUntil(page, stackedTokens(page, 'Treasure', 2));
+    },
+    'xorn-ignores-food': async (page) => {
+      await castOnly(page, 'Scenario Feast');
+      await passStackUntil(page, stackedTokens(page, 'Food', 2));
+      await expect(permanent(page, 'P1', 'Treasure')).toHaveCount(0);
+    },
+    'divine-visitation-makes-angels': async (page) => {
+      await castOnly(page, 'Divine Visitation');
+      await passStackUntil(page, permanent(page, 'P1', 'Divine Visitation'));
+      await castOnly(page, 'Scenario Spore');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Angel', '4/4'));
+      await expect(keyword(page, 'P1', 'Angel', 'vigilance')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Saproling')).toHaveCount(0);
+    },
+    'divine-visitation-ignores-treasure': async (page) => {
+      await castOnly(page, 'Scenario Hoard');
+      await passStackUntil(page, permanent(page, 'P1', 'Treasure'));
+      await expect(permanent(page, 'P1', 'Angel')).toHaveCount(0);
+    },
+    'bilbo-fellow-conspirator-pairs-food-with-treasure': async (page) => {
+      await castOnly(page, 'Bilbo, Fellow Conspirator');
+      await passStackUntil(page, permanent(page, 'P1', 'Bilbo, Fellow Conspirator'));
+      await castOnly(page, 'Scenario Feast');
+      await passStackUntil(page, stackedTokens(page, 'Food', 2));
+      await expect(stackedTokens(page, 'Treasure', 2)).toHaveCount(1);
+    },
+    'bilbo-fellow-conspirator-ignores-treasure': async (page) => {
+      await castOnly(page, 'Scenario Hoard');
+      await passStackUntil(page, permanent(page, 'P1', 'Treasure'));
+      await expect(permanent(page, 'P1', 'Food')).toHaveCount(0);
+    },
+    'maskwood-nexus-reaches-the-graveyard': async (page) => {
+      await castOnly(page, 'Maskwood Nexus');
+      await passStackUntil(page, permanent(page, 'P1', 'Maskwood Nexus'));
+      await startCast(page, 'Scenario Recall');
+      await inZone(page, 'P1', 'Graveyard', 'Scenario Bear').click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, hand(page, 'Scenario Bear'));
+    },
+    'maskwood-nexus-token-and-opponents': async (page) => {
+      await activateOnly(page, 'Maskwood Nexus');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Shapeshifter', '3/3'));
+      await expect(powerToughness(page, 'P1', 'Scenario Bear', '3/3')).toHaveCount(1);
+      await expect(powerToughness(page, 'P2', 'Scenario Bear', '2/2')).toHaveCount(1);
+    },
+    'encroaching-mycosynth-makes-artifacts': async (page) => {
+      await castOnly(page, 'Encroaching Mycosynth');
+      await passStackUntil(page, permanent(page, 'P1', 'Encroaching Mycosynth'));
+      await castOnly(page, 'Scenario Rust');
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Bear'));
+      await expect(permanent(page, 'P2', 'Scenario Bear')).toHaveCount(1);
+      expect(await tappedCopies(page, 'P1', 'Island')).toBe(5);
+    },
+    'encroaching-mycosynth-absent': async (page) => {
+      await castOnly(page, 'Scenario Rust');
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Rust'));
+      await expect(permanent(page, 'P1', 'Scenario Bear')).toHaveCount(1);
+    },
+    'junktown-makes-junk': async (page) => {
+      await activateOnly(page, 'Junktown');
+      await passStackUntil(page, stackedTokens(page, 'Junk', 3));
+      await activateOnly(page, 'Junk');
+      const swamp = inZone(page, 'P1', 'Exile', 'Swamp');
+      await passStackUntil(page, swamp);
+      await swamp.click();
+      await passStackUntil(page, permanent(page, 'P1', 'Swamp'));
+      await expect(stackedTokens(page, 'Junk', 2)).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Junktown')).toHaveCount(0);
+    },
+    'junktown-taps-for-mana': async (page) => {
+      await playLand(page, 'Junktown');
+      await castOnly(page, 'Scenario Hoard');
+      await passStackUntil(page, permanent(page, 'P1', 'Treasure'));
+      await expect(tapBadge(page, 'P1', 'Junktown')).toHaveCount(1);
+    },
+    'children-of-korlis-restores-life': async (page) => {
+      await castOnly(page, 'Children of Korlis');
+      await passStackUntil(page, permanent(page, 'P1', 'Children of Korlis'));
+      await castAtSeat(page, 'Scenario Jolt', 'P1');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '33' }));
+      await playLand(page, 'Forest');
+      await activateOnly(page, 'Children of Korlis');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '40' }));
+    },
+    'children-of-korlis-counts-only-your-loss': async (page) => {
+      await castAtSeat(page, 'Scenario Jolt', 'P2');
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '33' }));
+      await playLand(page, 'Forest');
+      await activateOnly(page, 'Children of Korlis');
+      await passStackUntil(page, logLine(page, /Children of Korlis[^]*resolves/));
+      await expect(life(page, 'P1')).toHaveText('40');
+    },
+    'samwise-gamgee-returns-a-historic-card': async (page) => {
+      await castOnly(page, 'Scenario Feast');
+      await passStackUntil(page, stackedTokens(page, 'Food', 2));
+      await castOnly(page, 'Scenario Bear');
+      await passStackUntil(page, stackedTokens(page, 'Food', 3));
+      const sam = permanent(page, 'P1', 'Samwise Gamgee').first();
+      await passUntil(page, sam.and(actionable(page)));
+      await sam.click();
+      await inZone(page, 'P1', 'Graveyard', 'Fist of Suns').click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, hand(page, 'Fist of Suns'));
+      await expect(permanent(page, 'P1', 'Food')).toHaveCount(0);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Spores')).toHaveCount(1);
+    },
+    'samwise-gamgee-ignores-tokens': async (page) => {
+      await castOnly(page, 'Samwise Gamgee');
+      await passStackUntil(page, permanent(page, 'P1', 'Samwise Gamgee'));
+      await castOnly(page, 'Scenario Spores');
+      await passStackUntil(page, stackedTokens(page, 'Saproling', 2));
+      await expect(permanent(page, 'P1', 'Food')).toHaveCount(0);
+    },
+    'elixir-of-immortality-shuffles-everything': async (page) => {
+      await castOnly(page, 'Elixir of Immortality');
+      await passStackUntil(page, permanent(page, 'P1', 'Elixir of Immortality'));
+      await activateOnly(page, 'Elixir of Immortality');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '45' }));
+      await expect(permanent(page, 'P1', 'Elixir of Immortality')).toHaveCount(0);
+      await expect(inZone(page, 'P1', 'Graveyard', /./)).toHaveCount(0);
+    },
+    'elixir-of-immortality-spares-opponents': async (page) => {
+      await activateOnly(page, 'Elixir of Immortality');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '45' }));
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
+    },
+    'cori-mountain-monastery-plays-from-exile': async (page) => {
+      await playLand(page, 'Cori Mountain Monastery');
+      await expect(tapBadge(page, 'P1', 'Cori Mountain Monastery')).toHaveCount(0);
+      await activateOnly(page, 'Cori Mountain Monastery');
+      await passStackUntil(page, inZone(page, 'P1', 'Exile', 'Scenario Chief'));
+      await castExiled(page, 'Scenario Chief');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Chief'));
+    },
+    'cori-mountain-monastery-enters-tapped': async (page) => {
+      await playLand(page, 'Cori Mountain Monastery');
+      await expect(tapBadge(page, 'P1', 'Cori Mountain Monastery')).toHaveCount(1);
+    },
+    'cori-mountain-monastery-taps-for-red': async (page) => {
+      await castOnly(page, 'Scenario Chief');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Chief'));
+      await expect(tapBadge(page, 'P1', 'Cori Mountain Monastery')).toHaveCount(1);
     },
   };
 }
