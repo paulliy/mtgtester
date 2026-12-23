@@ -4,11 +4,11 @@
  * bound to the spell that was cast (CR 707.10).
  */
 import { describe, expect, it } from 'vitest';
-import type { PendingDecision } from '../src/decisions';
 import { addMana } from '../src/mana/pool';
 import { resolveTopOfStack } from '../src/stack/stack';
 import { oracle, pump, spawn } from './fixtures';
 import { castFromHand, checkpoint, game, player, resolve } from './pr11-helpers';
+import { script } from './script';
 
 const mirari = () =>
   oracle({
@@ -46,14 +46,6 @@ function castBeside(permanent: ReturnType<typeof oracle>, seed: string) {
   return ctx;
 }
 
-const answer = (pays: boolean) => (decision: PendingDecision) => ({
-  index: Math.max(
-    0,
-    decision.options.findIndex((option) => (option.type === 'decline') !== pays),
-  ),
-  targets: new Map(),
-});
-
 describe('"you may pay. If you do, copy that spell"', () => {
   for (const [name, card, mana] of [
     ['Mirari', mirari, ['C', 'C', 'C']],
@@ -66,7 +58,13 @@ describe('"you may pay. If you do, copy that spell"', () => {
         mana.map((symbol) => ({ symbol })),
       );
       const life = player(ctx, 'P2').life;
-      pump(resolveTopOfStack(ctx), answer(true));
+      pump(
+        resolveTopOfStack(ctx),
+        script([
+          { prompt: 'Pay it?', choose: /^Pay/ },
+          { prompt: /target/i, choose: /Keep/ },
+        ]),
+      );
       expect(ctx.state.stack).toHaveLength(2);
       const copy = ctx.state.stack.at(-1)!;
       expect(copy.description).toContain('Test Shock');
@@ -83,8 +81,7 @@ describe('"you may pay. If you do, copy that spell"', () => {
         player(ctx, 'P1'),
         mana.map((symbol) => ({ symbol })),
       );
-      const { decisions } = pump(resolveTopOfStack(ctx), answer(false));
-      expect(decisions.length).toBeGreaterThan(0);
+      pump(resolveTopOfStack(ctx), script([{ prompt: 'Pay it?', choose: "Don't pay" }]));
       expect(ctx.state.stack.map((entry) => entry.card?.name)).toEqual(['Test Shock']);
     });
   }
