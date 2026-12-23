@@ -23,6 +23,7 @@ import { resolveProduction, lifeBudget } from '../state/queries';
 import {
   characteristicsFixedDuringPayment,
   countFixedWhileNothingLeaves,
+  definitionsDeparturesCanMove,
   definitionsInPlay,
   departuresCannotAddCapacity,
   gateCannotOpenDuringPayment,
@@ -525,10 +526,13 @@ export function searchPayment(
   // fixed-capacity cost too, once nothing in play can give production back when a permanent leaves.
   // Its victim is the player's choice, so the search never makes it (see `outsideScope` below);
   // the bound only has to know that no sacrifice can make another source produce more.
+  const departing = definitionsDeparturesCanMove(ctx, (permanent) =>
+    charsOf(permanent).types.includes('Creature'),
+  );
   const leavingBound =
     characteristicsFixed &&
     leavingPermanentsKeepProduction(
-      definitionsInPlay(ctx),
+      departing,
       ownAbilities.some((ability) => ability.condition !== undefined),
     );
   const sacrificeBound =
@@ -544,7 +548,7 @@ export function searchPayment(
   const selfSacrificeBounded =
     leavingBound &&
     departuresCannotAddCapacity(
-      definitionsInPlay(ctx),
+      departing,
       ownAbilities.some((ability) => ability.condition !== undefined),
     );
   // A count of permanents ("X is the number of other creatures you control", Brigid, Doun's Mind)
@@ -597,8 +601,8 @@ export function searchPayment(
           change.duration.kind === 'whileAttachedSource',
       ),
     ) &&
-    leavingPermanentsKeepProduction(definitionsInPlay(ctx), true) &&
-    departuresCannotAddCapacity(definitionsInPlay(ctx), true);
+    leavingPermanentsKeepProduction(departing, true) &&
+    departuresCannotAddCapacity(departing, true);
   const conditionCannotStart = (condition: Condition): boolean =>
     departuresLowerCounts &&
     gateCannotOpenDuringPayment(condition) &&

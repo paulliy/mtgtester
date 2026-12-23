@@ -835,10 +835,17 @@ describe('the mana planner on the stops main still had (bug 16)', () => {
       expect(
         leavingPermanentsKeepProduction(rule({ kind: 'targetLifeTax', amount: 3 }), false),
       ).toBe(true);
+      // A ban on opponents' abilities never held back its own controller's sources (league-46).
+      expect(
+        leavingPermanentsKeepProduction(
+          rule({ kind: 'cantActivateAbilities', who: 'opponents' }),
+          false,
+        ),
+      ).toBe(true);
       // A rule that can matter to production still keeps the bound off.
-      expect(leavingPermanentsKeepProduction(rule({ kind: 'cantActivateAbilities' }), false)).toBe(
-        false,
-      );
+      expect(
+        leavingPermanentsKeepProduction(rule({ kind: 'cantActivateAbilities', who: 'all' }), false),
+      ).toBe(false);
     });
   });
 
