@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "card": "Emissary Escort",
+  "supportCards": [
+    {
+      "name": "Scenario Golem",
+      "typeLine": "Artifact Creature — Golem",
+      "manaCost": "{5}",
+      "oracleText": "",
+      "power": "3",
+      "toughness": "5"
+    },
+    {
+      "name": "Scenario Trinket",
+      "typeLine": "Artifact",
+      "manaCost": "{2}",
+      "oracleText": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "emissary-escort-greatest-artifact",
+      "title": "Emissary Escort: the biggest other artifact counts",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "Cast Emissary Escort beside Scenario Trinket (mana value 2) and Scenario Golem (mana value 5)."
+      ],
+      "expectedOutcome": "Emissary Escort is 5/4.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Island",
+            "Island",
+            "Scenario Trinket",
+            "Scenario Golem"
+          ],
+          "hand": [
+            "Emissary Escort"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Emissary Escort/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Emissary Escort",
+            "power": 5,
+            "toughness": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "emissary-escort-alone",
+      "title": "Emissary Escort: it never counts itself",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "Cast Emissary Escort with no other artifact."
+      ],
+      "expectedOutcome": "Emissary Escort is 0/4.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Island",
+            "Island"
+          ],
+          "hand": [
+            "Emissary Escort"
+          ]
+        },
+        "P2": {
+          "battlefield": [
+            "Scenario Golem"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Emissary Escort/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Emissary Escort",
+            "power": 0,
+            "toughness": 4
+          }
+        }
+      ]
+    }
+  ]
+}

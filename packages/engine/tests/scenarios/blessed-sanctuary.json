@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "card": "Blessed Sanctuary",
+  "supportCards": [
+    {
+      "name": "Scenario Bolt",
+      "typeLine": "Instant",
+      "manaCost": "{R}",
+      "oracleText": "Scenario Bolt deals 3 damage to any target."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "blessed-sanctuary-stops-a-bolt",
+      "title": "Blessed Sanctuary: a burn spell does nothing to you",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "P2 casts Scenario Bolt at you."
+      ],
+      "expectedOutcome": "P1 still has 40 life.",
+      "turn": {
+        "player": "P2"
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Blessed Sanctuary"
+          ]
+        },
+        "P2": {
+          "battlefield": [
+            "Mountain"
+          ],
+          "hand": [
+            "Scenario Bolt"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "/^Cast Scenario Bolt/",
+          "targets": [
+            "P1"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        }
+      ]
+    },
+    {
+      "id": "blessed-sanctuary-combat-still-hurts",
+      "title": "Blessed Sanctuary: combat damage is dealt",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "P2 attacks you with Scenario Bear."
+      ],
+      "expectedOutcome": "P1 has 38 life.",
+      "turn": {
+        "player": "P2"
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Blessed Sanctuary"
+          ]
+        },
+        "P2": {
+          "battlefield": [
+            "Scenario Bear"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "Declare attackers",
+          "targets": [
+            "P1"
+          ]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 38
+          }
+        }
+      ]
+    },
+    {
+      "id": "blessed-sanctuary-makes-a-unicorn",
+      "title": "Blessed Sanctuary: a creature brings a Unicorn",
+      "clauses": [
+        2
+      ],
+      "instructions": [
+        "Cast Blessed Sanctuary, then play a Forest and cast Scenario Bear."
+      ],
+      "expectedOutcome": "P1 controls Scenario Bear and a Unicorn.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains"
+          ],
+          "hand": [
+            "Blessed Sanctuary",
+            "Forest",
+            "Scenario Bear"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Blessed Sanctuary/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Play Forest/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": [
+              "Scenario Bear",
+              "Unicorn"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

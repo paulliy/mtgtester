@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "card": "Panther Habit",
+  "supportCards": [
+    {
+      "name": "Scenario Bolt",
+      "typeLine": "Instant",
+      "manaCost": "{R}",
+      "oracleText": "Scenario Bolt deals 3 damage to any target."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Golem",
+      "typeLine": "Artifact Creature — Golem",
+      "manaCost": "{5}",
+      "oracleText": "",
+      "power": "3",
+      "toughness": "5"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "panther-habit-turns-damage-into-counters",
+      "title": "Panther Habit: 3 damage becomes three counters",
+      "clauses": [
+        1,
+        2
+      ],
+      "instructions": [
+        "Equip Panther Habit to Scenario Bear.",
+        "P2 casts Scenario Bolt at Scenario Bear."
+      ],
+      "expectedOutcome": "Scenario Bear has three +1/+1 counters and is 5/5.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Forest",
+            "Forest",
+            "Panther Habit",
+            "Scenario Bear"
+          ],
+          "hand": [
+            "Island"
+          ]
+        },
+        "P2": {
+          "battlefield": [
+            "Mountain"
+          ],
+          "hand": [
+            "Scenario Bolt"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Equip/",
+          "targets": [
+            "Scenario Bear"
+          ]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Play Island/"
+        },
+        {
+          "player": "P2",
+          "choose": "/^Cast Scenario Bolt/",
+          "targets": [
+            "Scenario Bear"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Scenario Bear",
+            "counter": "+1/+1",
+            "equals": 3
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 5,
+            "toughness": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "panther-habit-only-the-equipped",
+      "title": "Panther Habit: another creature is not protected",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "Scenario Golem wears Panther Habit. P2 casts Scenario Bolt at Scenario Bear."
+      ],
+      "expectedOutcome": "Scenario Bear dies.",
+      "turn": {
+        "player": "P2"
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Scenario Bear",
+            "Scenario Golem",
+            {
+              "card": "Panther Habit",
+              "attachedTo": {
+                "player": "P1",
+                "card": "Scenario Golem"
+              }
+            }
+          ]
+        },
+        "P2": {
+          "battlefield": [
+            "Mountain"
+          ],
+          "hand": [
+            "Scenario Bolt"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "/^Cast Scenario Bolt/",
+          "targets": [
+            "Scenario Bear"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": [
+              "Scenario Bear"
+            ]
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Golem",
+            "power": 3,
+            "toughness": 5
+          }
+        }
+      ]
+    }
+  ]
+}

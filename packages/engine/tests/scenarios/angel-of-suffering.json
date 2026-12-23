@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "card": "Angel of Suffering",
+  "supportCards": [
+    {
+      "name": "Scenario Bolt",
+      "typeLine": "Instant",
+      "manaCost": "{R}",
+      "oracleText": "Scenario Bolt deals 3 damage to any target."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "angel-of-suffering-mills-instead",
+      "title": "Angel of Suffering: 3 damage becomes six milled cards",
+      "clauses": [
+        2
+      ],
+      "instructions": [
+        "P2 casts Scenario Bolt at you."
+      ],
+      "expectedOutcome": "P1 still has 40 life and has six cards in the graveyard.",
+      "turn": {
+        "player": "P2"
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Angel of Suffering"
+          ],
+          "libraryTop": [
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island"
+          ]
+        },
+        "P2": {
+          "battlefield": [
+            "Mountain"
+          ],
+          "hand": [
+            "Scenario Bolt"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "/^Cast Scenario Bolt/",
+          "targets": [
+            "P1"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": [
+              "Island",
+              "Island",
+              "Island",
+              "Island",
+              "Island",
+              "Island"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "angel-of-suffering-only-you",
+      "title": "Angel of Suffering: your creatures are dealt damage as usual",
+      "clauses": [
+        1,
+        2
+      ],
+      "instructions": [
+        "Cast Angel of Suffering. P2 then casts Scenario Bolt at Scenario Bear."
+      ],
+      "expectedOutcome": "Scenario Bear dies, nothing is milled, and Angel of Suffering has flying.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Scenario Bear"
+          ],
+          "hand": [
+            "Angel of Suffering",
+            "Island"
+          ],
+          "libraryTop": [
+            "Swamp"
+          ]
+        },
+        "P2": {
+          "battlefield": [
+            "Mountain"
+          ],
+          "hand": [
+            "Scenario Bolt"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Angel of Suffering/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Play Island/"
+        },
+        {
+          "player": "P2",
+          "choose": "/^Cast Scenario Bolt/",
+          "targets": [
+            "Scenario Bear"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": [
+              "Scenario Bear"
+            ],
+            "lacks": [
+              "Swamp"
+            ]
+          }
+        },
+        {
+          "keywords": {
+            "card": "Angel of Suffering",
+            "player": "P1",
+            "has": [
+              "flying"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

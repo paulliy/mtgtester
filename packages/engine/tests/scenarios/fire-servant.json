@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "card": "Fire Servant",
+  "supportCards": [
+    {
+      "name": "Scenario Bolt",
+      "typeLine": "Instant",
+      "manaCost": "{R}",
+      "oracleText": "Scenario Bolt deals 3 damage to any target."
+    },
+    {
+      "name": "Scenario Ray",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Scenario Ray deals 3 damage to any target."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "fire-servant-doubles-a-red-spell",
+      "title": "Fire Servant: a red instant deals double",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "Cast Scenario Bolt at P2."
+      ],
+      "expectedOutcome": "P2 has 34 life.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Mountain",
+            "Fire Servant"
+          ],
+          "hand": [
+            "Scenario Bolt"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bolt/",
+          "targets": [
+            "P2"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 34
+          }
+        }
+      ]
+    },
+    {
+      "id": "fire-servant-red-only",
+      "title": "Fire Servant: a colorless instant does not",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "Cast Scenario Ray, which is colorless, at P2."
+      ],
+      "expectedOutcome": "P2 has 37 life.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Mountain",
+            "Fire Servant"
+          ],
+          "hand": [
+            "Scenario Ray"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Ray/",
+          "targets": [
+            "P2"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "card": "Collective Inferno",
+  "supportCards": [
+    {
+      "name": "Scenario Pinger",
+      "typeLine": "Creature — Goblin",
+      "manaCost": "{R}",
+      "oracleText": "{T}: Scenario Pinger deals 1 damage to any target.",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "collective-inferno-chosen-type",
+      "title": "Collective Inferno: a Goblin deals double",
+      "clauses": [
+        2,
+        3
+      ],
+      "instructions": [
+        "Cast Collective Inferno and choose Goblin.",
+        "Play a Swamp, then have Scenario Pinger, a Goblin, deal 1 damage to P2."
+      ],
+      "expectedOutcome": "P2 has 38 life.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Scenario Pinger",
+            "Scenario Bear"
+          ],
+          "hand": [
+            "Collective Inferno",
+            "Swamp"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Collective Inferno/"
+        },
+        {
+          "player": "P1",
+          "choose": "Goblin",
+          "prompt": "/choose a creature type/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Play Swamp/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Scenario Pinger/",
+          "targets": [
+            "P2"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        }
+      ]
+    },
+    {
+      "id": "collective-inferno-convoke",
+      "title": "Collective Inferno: a creature helps cast it",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "Cast Collective Inferno with four Mountains, tapping Scenario Bear for the rest. Choose Bear."
+      ],
+      "expectedOutcome": "Collective Inferno is on the battlefield and Scenario Bear is tapped.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Scenario Bear"
+          ],
+          "hand": [
+            "Collective Inferno"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Collective Inferno/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": [
+              "Collective Inferno"
+            ]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Bear",
+            "equals": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "collective-inferno-another-type",
+      "title": "Collective Inferno: a Goblin is not a Bear",
+      "clauses": [
+        2,
+        3
+      ],
+      "instructions": [
+        "Cast Collective Inferno and choose Bear.",
+        "Play a Swamp, then have Scenario Pinger, a Goblin, deal 1 damage to P2."
+      ],
+      "expectedOutcome": "P2 has 39 life.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Scenario Pinger",
+            "Scenario Bear"
+          ],
+          "hand": [
+            "Collective Inferno",
+            "Swamp"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Collective Inferno/"
+        },
+        {
+          "player": "P1",
+          "choose": "Bear",
+          "prompt": "/choose a creature type/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Play Swamp/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Scenario Pinger/",
+          "targets": [
+            "P2"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 39
+          }
+        }
+      ]
+    }
+  ]
+}

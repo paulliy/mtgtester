@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "card": "Coat of Arms",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Cub",
+      "typeLine": "Creature — Bear Warrior",
+      "manaCost": "{G}",
+      "oracleText": "",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Knight",
+      "typeLine": "Creature — Human Warrior",
+      "manaCost": "{W}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Golem",
+      "typeLine": "Artifact Creature — Golem",
+      "manaCost": "{5}",
+      "oracleText": "",
+      "power": "3",
+      "toughness": "5"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "coat-of-arms-counts-each-creature",
+      "title": "Coat of Arms: one for each creature that shares a type",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "Cast Coat of Arms."
+      ],
+      "expectedOutcome": "Scenario Cub is a Bear Warrior, so it is 3/3. Scenario Bear and Scenario Knight each share one type with it and are 3/3.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Scenario Bear",
+            "Scenario Cub",
+            "Scenario Knight"
+          ],
+          "hand": [
+            "Coat of Arms"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Coat of Arms/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Cub",
+            "power": 3,
+            "toughness": 3
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 3,
+            "toughness": 3
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Knight",
+            "power": 3,
+            "toughness": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "coat-of-arms-nothing-shared",
+      "title": "Coat of Arms: no type in common, no bonus",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "Cast Coat of Arms."
+      ],
+      "expectedOutcome": "Scenario Bear is still 2/2 and Scenario Golem is still 3/5.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Scenario Bear",
+            "Scenario Golem"
+          ],
+          "hand": [
+            "Coat of Arms"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Coat of Arms/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 2,
+            "toughness": 2
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Golem",
+            "power": 3,
+            "toughness": 5
+          }
+        }
+      ]
+    }
+  ]
+}
