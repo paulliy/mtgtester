@@ -3,7 +3,7 @@ import type { Ability, Effect, StackAbilitySnapshot } from '../cards/ability';
 import type { CardDefinition } from '../cards/definition';
 import { isPermanentCard } from '../cards/definition';
 import type { DamageKeyword, EngineStackObject, GameContext } from '../state/types';
-import { getDefByOracleId, spellDefinitionOf } from '../state/queries';
+import { getDefByOracleId, keptCastChoices, spellDefinitionOf } from '../state/queries';
 
 /** CR 707.10: a spell copy is a separate stack object, never a cast or a physical card. */
 export function queueSpellCopy(
@@ -128,11 +128,7 @@ export function queueReplicateCopy(
     ...((original?.announcedX ?? spell.announcedX) !== undefined
       ? { announcedX: original?.announcedX ?? spell.announcedX }
       : {}),
-    // An evoked spell's copy is evoked too: the alternative cost is a choice made while casting,
-    // which a copy keeps (CR 707.10), so its permanent is sacrificed as it enters (CR 702.74a).
-    ...((original ?? spell).evoked === true ? { evoked: true } : {}),
-    // So is a warped spell's, and its permanent is exiled at the next end step (CR 702.185a).
-    ...((original ?? spell).warped === true ? { warped: true } : {}),
+    ...keptCastChoices(original ?? spell),
     // The gift promise is a choice made while casting, which a copy keeps (CR 707.10).
     ...((original?.giftRecipientId ?? spell.giftRecipientId) !== undefined
       ? { giftRecipientId: original?.giftRecipientId ?? spell.giftRecipientId }

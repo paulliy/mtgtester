@@ -411,6 +411,37 @@ export function controlledPermanents(ctx: GameContext, playerId: PlayerId): Engi
 }
 
 /**
+ * The alternative cost a spell was cast for, which its copies keep (CR 707.10): an evoked copy is
+ * sacrificed (CR 702.74a), a warped one exiled (702.185a), a dashed one returned (702.109a), an
+ * escaped one gets its counters (702.138c), a bestowed one is an Aura (702.103c), and one cast for
+ * sneak enters tapped and attacking (702.190b).
+ */
+export function keptCastChoices(spell: {
+  evoked?: boolean;
+  warped?: true;
+  escaped?: boolean;
+  dashed?: boolean;
+  alternativeCastKind?: EngineStackObject['alternativeCastKind'];
+  sneakAttack?: EngineStackObject['sneakAttack'];
+}): {
+  evoked?: true;
+  warped?: true;
+  escaped?: true;
+  dashed?: true;
+  alternativeCastKind?: 'bestow';
+  sneakAttack?: NonNullable<EngineStackObject['sneakAttack']>;
+} {
+  return {
+    ...(spell.evoked === true ? { evoked: true } : {}),
+    ...(spell.warped === true ? { warped: true } : {}),
+    ...(spell.escaped === true ? { escaped: true } : {}),
+    ...(spell.dashed === true ? { dashed: true } : {}),
+    ...(spell.alternativeCastKind === 'bestow' ? { alternativeCastKind: 'bestow' } : {}),
+    ...(spell.sneakAttack === undefined ? {} : { sneakAttack: { ...spell.sneakAttack } }),
+  };
+}
+
+/**
  * The candidate a selector is matched against for a card that is NOT on the battlefield — a
  * library, graveyard, or hand card. Reads the PRINTED definition: nothing continuous applies
  * outside the battlefield, so there is nothing to layer. `self`/`other` are meaningless here.
