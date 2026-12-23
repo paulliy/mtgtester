@@ -152,7 +152,8 @@ describe('loadProvisionalCatalog', () => {
       PINNED.map((r) => r.card),
       { root: REPO },
     );
-    expect(catalog.definitions.size).toBeGreaterThan(100);
+    // The queue shrinks as the grammar learns to read its cards, so this only asks for plenty.
+    expect(catalog.definitions.size).toBeGreaterThan(50);
     for (const def of catalog.definitions.values()) {
       expect(def.trust).toBe('provisional');
       expect(def.modeled).toBe(true);

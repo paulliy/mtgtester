@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "card": "Goblin Burrows",
+  "supportCards": [
+    {
+      "name": "Scenario Goblin",
+      "typeLine": "Creature — Goblin",
+      "manaCost": "{R}",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "goblin-burrows-pumps-a-goblin",
+      "title": "Goblin Burrows: a Goblin gets +2/+0",
+      "clauses": [1, 2],
+      "instructions": ["Activate Goblin Burrows for Scenario Goblin, a 1/1."],
+      "expectedOutcome": "Scenario Goblin is 3/1.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Goblin Burrows", "Mountain", "Mountain", "Scenario Goblin"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Goblin Burrows: /",
+          "targets": ["Scenario Goblin"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Goblin",
+            "power": 3,
+            "toughness": 1
+          }
+        }
+      ]
+    }
+  ]
+}

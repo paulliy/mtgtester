@@ -20,20 +20,22 @@ import {
 import type { QueueEntry } from '../../../../scripts/card-compiler/run';
 
 const root = resolve(import.meta.dirname, '../../../..');
-const PATCH = 'docs/reviews/card-compiler-trial-02/patches/novijen-heart-of-progress.json';
+const PATCH = 'docs/reviews/card-compiler-trial-02/patches/perception-bobblehead.json';
 const patchBytes = readFileSync(resolve(root, PATCH));
 const pinned = new Map(pinnedPool().map((row) => [row.card.name, row]));
-const novijen = pinned.get('Novijen, Heart of Progress')!;
+const bobblehead = pinned.get('Perception Bobblehead')!;
 
-/** Novijen, Heart of Progress's real queue entry, accepted. It passed trial 02's checks. */
+/** Perception Bobblehead's real queue entry, accepted. It passed trial 02's checks. */
 const accepted = (over: Partial<QueueEntry> = {}): QueueEntry => ({
-  name: 'Novijen, Heart of Progress',
-  oracleId: novijen.card.oracleId,
+  name: 'Perception Bobblehead',
+  oracleId: bobblehead.card.oracleId,
   source: 'compiler@haiku-worker',
   status: 'compiled-checked',
-  handledLines: ['{G}{U}, {T}: Put a +1/+1 counter on each creature that entered this turn.'],
+  handledLines: [
+    '{3}, {T}: Look at the top X cards of your library, where X is the number of Bobbleheads you control. You may cast a spell with mana value 3 or less from among them without paying its mana cost. Put the rest on the bottom of your library in a random order.',
+  ],
   patch: PATCH,
-  patchSha256: 'c02b29ac2db6bd2046e6152e6873cf0ceabcb869b2f896dec6f3de099f435ab8',
+  patchSha256: '0baec15e543f456154998716358da722a9164dd61f14efd381728b951c10b485',
   trial: 'docs/reviews/card-compiler-trial-02',
   smokeExercised: true,
   review: { verdict: 'accepted', by: 'test' },
@@ -63,12 +65,14 @@ describe('promoting compiled cards', () => {
     expect(cards).toHaveLength(1);
     const card = cards[0]!;
     expect(card).toMatchObject({
-      name: 'Novijen, Heart of Progress',
-      oracleId: novijen.card.oracleId,
-      handledLines: ['{G}{U}, {T}: Put a +1/+1 counter on each creature that entered this turn.'],
+      name: 'Perception Bobblehead',
+      oracleId: bobblehead.card.oracleId,
+      handledLines: [
+        '{3}, {T}: Look at the top X cards of your library, where X is the number of Bobbleheads you control. You may cast a spell with mana value 3 or less from among them without paying its mana cost. Put the rest on the bottom of your library in a random order.',
+      ],
       source: 'compiler@haiku-worker',
       trial: 'docs/reviews/card-compiler-trial-02',
-      patchSha256: 'c02b29ac2db6bd2046e6152e6873cf0ceabcb869b2f896dec6f3de099f435ab8',
+      patchSha256: '0baec15e543f456154998716358da722a9164dd61f14efd381728b951c10b485',
       acceptedBy: 'test',
     });
     expect(card.def.activatedAbilities).toHaveLength(1);
@@ -86,7 +90,7 @@ describe('promoting compiled cards', () => {
   it('skips a card that is already promoted, and keeps to the trial asked for', () => {
     const already = selectForPromotion(
       [accepted()],
-      context({ promoted: new Set([novijen.card.oracleId]) }),
+      context({ promoted: new Set([bobblehead.card.oracleId]) }),
     );
     expect(already).toEqual({ cards: [], refused: [] });
     const otherTrial = selectForPromotion([accepted()], context(), { trial: 'some/other-trial' });
@@ -162,9 +166,9 @@ describe('promoting compiled cards', () => {
   });
 
   it('refuses a patch written for lines the card no longer leaves unparsed', () => {
-    // The patch is Novijen, Heart of Progress's; any other unmodeled card's unparsed line is a different one.
+    // The patch is Perception Bobblehead's; any other unmodeled card's unparsed line is a different one.
     const other = [...pinned.values()].find(
-      (row) => row.card.name !== 'Novijen, Heart of Progress' && !interpretCard(row.card).modeled,
+      (row) => row.card.name !== 'Perception Bobblehead' && !interpretCard(row.card).modeled,
     )!;
     const moved = Buffer.from(
       JSON.stringify({ ...JSON.parse(patchBytes.toString()), oracleId: other.card.oracleId }),
@@ -186,11 +190,11 @@ describe('promoting compiled cards', () => {
 
 describe('a stranded compiled card', () => {
   const card = selectForPromotion([accepted()], context()).cards[0]!;
-  const alone = interpretCard(novijen.card);
+  const alone = interpretCard(bobblehead.card);
 
   it('is unmodeled while the interpreter still cannot read the line', () => {
     expect(alone.modeled).toBe(false);
-    expect(strandedReading(novijen, card, () => alone)).toBe('unmodeled');
+    expect(strandedReading(bobblehead, card, () => alone)).toBe('unmodeled');
   });
 
   it('agrees when the interpreter reads the same behavior, in any ability order', () => {
@@ -202,10 +206,10 @@ describe('a stranded compiled card', () => {
       activatedAbilities: [ability, ...alone.activatedAbilities] as typeof alone.activatedAbilities,
     });
     const ability = card.def.activatedAbilities![0]!;
-    expect(strandedReading(novijen, card, reading(ability))).toBe('agrees');
+    expect(strandedReading(bobblehead, card, reading(ability))).toBe('agrees');
     // The same ability only at sorcery speed is a different card.
     const narrowed = { ...ability, timing: 'sorcery' as const };
-    expect(strandedReading(novijen, card, reading(narrowed))).toBe('differs');
+    expect(strandedReading(bobblehead, card, reading(narrowed))).toBe('differs');
   });
 });
 
@@ -225,7 +229,7 @@ describe('the generated module', () => {
     // A batch left empty by `retire` is dropped, so retiring a whole batch restores the file.
     expect(module).not.toContain('CHUNK_00');
     const second = module.slice(module.indexOf('BATCH_CHUNK_02:'));
-    expect(second.indexOf('Novijen, Heart of Progress')).toBeLessThan(second.indexOf('Zebra'));
+    expect(second.indexOf('Perception Bobblehead')).toBeLessThan(second.indexOf('Zebra'));
     expect(() => renderCompiledModule([{ id: 'Chunk 01', cards: [card] }])).toThrow(/batch id/);
   });
 });

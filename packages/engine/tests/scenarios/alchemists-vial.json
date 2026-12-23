@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "card": "Alchemist's Vial",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Giant",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{4}{G}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "alchemists-vial-stops-a-blocker",
+      "title": "Alchemist's Vial: the only blocker can't block",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Alchemist's Vial and draw a card.",
+        "Sacrifice it for P2's Scenario Giant.",
+        "Attack P2 with Scenario Bear."
+      ],
+      "expectedOutcome": "Scenario Giant can't block, so P2 loses 2 life, to 38.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Scenario Bear", "Plains", "Plains", "Plains"],
+          "hand": ["Alchemist's Vial"],
+          "libraryTop": ["Island"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Giant"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Alchemist's Vial/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Alchemist's Vial: /",
+          "targets": ["Scenario Giant"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Alchemist's Vial"]
+          }
+        }
+      ]
+    }
+  ]
+}

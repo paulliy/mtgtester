@@ -5986,5 +5986,139 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       );
       await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Bear'));
     },
+    'winter-orb-one-land-untaps': async (page) => {
+      const island = cardChoice(page, 'Island', 'Untap');
+      await passUntil(page, island);
+      await island.click();
+      await passUntil(page, gameOver(page));
+      await expect(tapBadge(page, 'P1', 'Island')).toHaveCount(0);
+      await expect(tapBadge(page, 'P1', 'Forest')).toHaveCount(1);
+      await expect(tapBadge(page, 'P1', 'Swamp')).toHaveCount(1);
+    },
+    'winter-orb-cast': async (page) => {
+      await castOnly(page, 'Winter Orb');
+      await passStackUntil(page, permanent(page, 'P1', 'Winter Orb'));
+    },
+    'winter-orb-tapped-does-nothing': async (page) => {
+      await expect(tapBadge(page, 'P2', 'Island')).toHaveCount(1);
+      await passUntil(page, gameOver(page));
+      await expect(tapBadge(page, 'P2', 'Island')).toHaveCount(0);
+      await expect(tapBadge(page, 'P2', 'Forest')).toHaveCount(0);
+    },
+    'adept-watershaper-tapped-creatures-survive': async (page) => {
+      await castOnly(page, 'Adept Watershaper');
+      await passStackUntil(page, keyword(page, 'P1', 'Scenario Bear', 'indestructible'));
+      await expect(keyword(page, 'P1', 'Scenario Elf', 'indestructible')).toHaveCount(0);
+      await castOnly(page, 'Scenario Blast');
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Adept Watershaper'));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Elf')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Scenario Bear')).toHaveCount(1);
+    },
+    'shao-jun-flies-on-your-turn': async (page) => {
+      await castOnly(page, 'Shao Jun');
+      await passStackUntil(page, keyword(page, 'P1', 'Shao Jun', 'flying'));
+      await expect(keyword(page, 'P1', 'Shao Jun', 'first strike')).toHaveCount(1);
+    },
+    'shao-jun-grounded-on-other-turns': async (page) => {
+      await expect(permanent(page, 'P2', 'Shao Jun')).toHaveCount(1);
+      await expect(keyword(page, 'P2', 'Shao Jun', 'flying')).toHaveCount(0);
+    },
+    'shao-jun-rope-dart': async (page) => {
+      await activateOnly(page, 'Shao Jun');
+      const relic = permanent(page, 'P1', 'Scenario Relic')
+        .filter({ hasNot: page.locator('.tap-badge') })
+        .first();
+      await expect(page.getByText(/to tap as an activation cost/).first()).toBeVisible();
+      await relic.click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '39' }));
+      await expect(life(page, 'P3')).toHaveText('39');
+      await expect(life(page, 'P1')).toHaveText('40');
+    },
+    'tainted-remedy-opponents-lose-life': async (page) => {
+      await castOnly(page, 'Tainted Remedy');
+      await passStackUntil(page, permanent(page, 'P1', 'Tainted Remedy'));
+      await castOnly(page, 'Scenario Feast');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '43' }));
+      await expect(life(page, 'P2')).toHaveText('37');
+      await expect(life(page, 'P4')).toHaveText('37');
+    },
+    'alchemists-vial-stops-a-blocker': async (page) => {
+      await castOnly(page, "Alchemist's Vial");
+      await passStackUntil(page, hand(page, 'Island'));
+      await activateAtPermanent(page, "Alchemist's Vial", /can't attack or block/, [
+        'P2',
+        'Scenario Giant',
+      ]);
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', "Alchemist's Vial"));
+      await attack(page, [['Scenario Bear', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+    },
+    'reconnaissance-calls-off-an-attack': async (page) => {
+      await castOnly(page, 'Reconnaissance');
+      await passStackUntil(page, permanent(page, 'P1', 'Reconnaissance'));
+      await attack(page, [['Scenario Bear', 'P2']]);
+      await activateAtPermanent(page, 'Reconnaissance', /combat/, ['P1', 'Scenario Bear']);
+      await passStackUntil(page, logLine(page, /Reconnaissance[^]*resolves/));
+      await passUntil(page, gameOver(page));
+      await expect(life(page, 'P2')).toHaveText('40');
+      await expect(tapBadge(page, 'P1', 'Scenario Bear')).toHaveCount(0);
+    },
+    'vampire-hexmage-strips-counters': async (page) => {
+      await expect(powerToughness(page, 'P2', 'Scenario Bear', '5/5')).toHaveCount(1);
+      await castOnly(page, 'Vampire Hexmage');
+      await passStackUntil(page, permanent(page, 'P1', 'Vampire Hexmage'));
+      await activateAtPermanent(page, 'Vampire Hexmage', /counters/, ['P2', 'Scenario Bear']);
+      await passStackUntil(page, powerToughness(page, 'P2', 'Scenario Bear', '2/2'));
+      await expect(permanent(page, 'P2', 'Scenario Bear').locator('.counters')).toHaveCount(0);
+    },
+    'soul-conduit-swaps-life-totals': async (page) => {
+      await castOnly(page, 'Scenario Bond');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '38' }));
+      await activateOnly(page, 'Soul Conduit');
+      await chooseUpTo(page, ['P1', 'P2'], false);
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '40' }));
+      await expect(life(page, 'P2')).toHaveText('38');
+    },
+    'sigarda-ignores-an-edict': async (page) => {
+      await castOnly(page, 'Scenario Edict');
+      await passStackUntil(page, inZone(page, 'P3', 'Graveyard', 'Scenario Elf'));
+      await expect(permanent(page, 'P2', 'Sigarda, Host of Herons')).toHaveCount(1);
+      await expect(permanent(page, 'P2', 'Scenario Bear')).toHaveCount(1);
+    },
+    'sigarda-your-own-costs-still-work': async (page) => {
+      await castOnly(page, 'Sigarda, Host of Herons');
+      await passStackUntil(page, permanent(page, 'P1', 'Sigarda, Host of Herons'));
+      await castOnly(page, 'Scenario Offering');
+      await panelPick(page, 'Scenario Bear').click();
+      await passStackUntil(page, hand(page, 'Mountain'));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
+    },
+    'ruins-of-oran-rief-grows-a-new-creature': async (page) => {
+      await castOnly(page, 'Scenario Golem');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Golem'));
+      await activateAtPermanent(page, 'Ruins of Oran-Rief', /counter/, ['P1', 'Scenario Golem']);
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Golem', '3/3'));
+    },
+    'ruins-of-oran-rief-enters-tapped': async (page) => {
+      await playLand(page, 'Ruins of Oran-Rief');
+      await expect(tapBadge(page, 'P1', 'Ruins of Oran-Rief')).toHaveCount(1);
+    },
+    'goblin-burrows-pumps-a-goblin': async (page) => {
+      await activateAtPermanent(page, 'Goblin Burrows', /gets/, ['P1', 'Scenario Goblin']);
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Goblin', '3/1'));
+    },
+    'potioners-trove-after-a-sorcery': async (page) => {
+      await castOnly(page, "Potioner's Trove");
+      await passStackUntil(page, permanent(page, 'P1', "Potioner's Trove"));
+      await castOnly(page, 'Scenario Pact');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '41' }));
+      // Its five mana buttons cover the middle of the tile, so click the name for the ability.
+      const trove = permanent(page, 'P1', "Potioner's Trove").first();
+      await passUntil(page, trove.and(actionable(page)));
+      await trove.click({ position: { x: 10, y: 8 } });
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '43' }));
+    },
   };
 }
