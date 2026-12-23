@@ -26,6 +26,8 @@ export const POLICY_FIXES = [
   'costChoices',
   /** A commander, ours or theirs, is worth more than its body: never fed to a cost, first to answer. */
   'commanderValue',
+  /** Crewing stops once the crew's power is met, instead of tapping every creature it could. */
+  'crewStop',
 ] as const;
 export type PolicyFix = (typeof POLICY_FIXES)[number];
 

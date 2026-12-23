@@ -64,6 +64,24 @@ export const ARMS: Record<string, LeagueArm> = {
       'attackReserve',
     ],
   },
+  // The production bot before `crewStop`: its gate.
+  'fixed-before-crew-stop': {
+    name: 'fixed-before-crew-stop',
+    knowledge: true,
+    fixes: [
+      'ownStack',
+      'neverYield',
+      'lethalTargets',
+      'lethalValue',
+      'castOrder',
+      'landColors',
+      'attackReserve',
+      'scarceAnswer',
+      'faceDamage',
+      'costChoices',
+      'commanderValue',
+    ],
+  },
   ...FIX_ARMS,
   aggro: { name: 'aggro', knowledge: true, steering: { aggression: 0.85 } },
   control: {
