@@ -1231,8 +1231,10 @@ function* proposeCast(
   }
   // On the spell, not its ability: a copy was not cast with that mana (Cavern of Souls).
   if (manaPayment.spellCantBeCountered) spellEntry.cantBeCountered = true;
-  if (manaPayment.spellHaste !== undefined)
+  if (manaPayment.spellHaste !== undefined) {
     spellEntry.grantHasteOnResolution = manaPayment.spellHaste;
+    spellEntry.hasteTimestamp = s.nextTimestamp++;
+  }
   const costFacts = yield* paySpellAdditionalCosts(
     ctx,
     player,

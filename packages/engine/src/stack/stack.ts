@@ -317,7 +317,7 @@ export function* finishSpellCard(ctx: GameContext, spell: EngineStackObject): Ga
           : {}),
         kind: 'grantKeyword',
         keyword: 'haste',
-        timestamp: ctx.state.nextTimestamp++,
+        timestamp: spell.hasteTimestamp ?? ctx.state.nextTimestamp++,
       });
     }
   } else if (spell.exileOnResolution) {
