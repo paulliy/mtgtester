@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "card": "Feast on the Fallen",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Shock",
+      "typeLine": "Instant",
+      "manaCost": "{R}",
+      "oracleText": "Scenario Shock deals 2 damage to any target."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "feast-on-the-fallen-after-damage",
+      "title": "Feast on the Fallen: an opponent lost life last turn",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Shock on P2, then let P2 and P3 reach their main phases."],
+      "expectedOutcome": "P2 lost life last turn, so Scenario Bear gets a +1/+1 counter. Nobody loses life on P2's turn, so there is only one.",
+      "continue": {
+        "throughPrecombatMains": 2
+      },
+      "end": {
+        "turn": 6
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Shock"],
+          "battlefield": ["Feast on the Fallen", "Scenario Bear", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Shock/",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 3,
+            "toughness": 3,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

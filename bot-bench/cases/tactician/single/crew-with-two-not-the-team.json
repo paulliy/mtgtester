@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "id": "crew-with-two-not-the-team",
+  "role": "tactician",
+  "scope": "single",
+  "title": "Stop tapping creatures once the Vehicle is crewed",
+  "skills": ["costs", "combat"],
+  "briefing": "Held out for `crewStop`. P1 is crewing Night Scythe (crew 2) and has tapped Grizzly Bears, which pays for it. The engine lets a player go on tapping, since crew taps any number of creatures, and offers to stop. The bot used to tap its whole team, found in a random game where it tapped over a hundred creatures one at a time.",
+  "actor": "P1",
+  "position": {
+    "turn": {
+      "player": "P1",
+      "phase": "precombatMain",
+      "step": null,
+      "number": 7
+    },
+    "seats": {
+      "P1": {
+        "life": 30,
+        "battlefield": [
+          "Forest",
+          "Plains",
+          "Night Scythe",
+          "Grizzly Bears",
+          "Kalonian Tusker",
+          "Serra Angel"
+        ]
+      },
+      "P2": {
+        "life": 30,
+        "battlefield": ["Forest", "Forest"]
+      },
+      "P3": {
+        "life": 30,
+        "battlefield": ["Plains", "Plains"]
+      },
+      "P4": {
+        "life": 30,
+        "battlefield": ["Swamp", "Swamp"]
+      }
+    }
+  },
+  "setup": [
+    {
+      "player": "P1",
+      "choose": "Crew 2"
+    },
+    {
+      "player": "P1",
+      "choose": "Tap Grizzly Bears (2 power)"
+    }
+  ],
+  "reference": {
+    "analysis": "Grizzly Bears has 2 power, so Night Scythe is crewed. Tapping Kalonian Tusker or Serra Angel as well adds nothing and takes that creature out of the attack.",
+    "options": [
+      {
+        "label": "Stop tapping",
+        "when": {
+          "choose": "Stop tapping creatures"
+        },
+        "grade": "best",
+        "why": "The crew cost is paid."
+      }
+    ],
+    "otherwise": {
+      "grade": "blunder",
+      "why": "Taps an attacker for nothing."
+    }
+  }
+}

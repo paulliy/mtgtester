@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "card": "Moonstone Harbinger",
+  "supportCards": [
+    {
+      "name": "Scenario Feast",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    },
+    {
+      "name": "Scenario Bat",
+      "typeLine": "Creature — Bat",
+      "manaCost": "{B}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "moonstone-harbinger-gains-life",
+      "title": "Moonstone Harbinger: you gain life on your turn",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Feast."],
+      "expectedOutcome": "Your Bats get +1/+0 and Scenario Bat gains deathtouch.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Feast"],
+          "battlefield": ["Moonstone Harbinger", "Scenario Bat", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Feast/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Moonstone Harbinger",
+            "power": 2,
+            "toughness": 3,
+            "player": "P1"
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bat",
+            "power": 3,
+            "toughness": 2,
+            "player": "P1"
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Bat",
+            "player": "P1",
+            "has": ["deathtouch"]
+          }
+        }
+      ]
+    }
+  ]
+}

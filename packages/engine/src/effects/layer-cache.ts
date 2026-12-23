@@ -546,6 +546,9 @@ function foldGameState(ctx: GameContext, includeGameState: boolean): void {
     feed(Object.keys(s.turnHistory?.enchantmentToGraveyard ?? {}).length);
     feed(Object.keys(s.turnHistory?.creatureCardToGraveyard ?? {}).length);
     feed(Object.keys(s.turnHistory?.assassinOrCommanderDamagedPlayer ?? {}).length);
+    feed(Object.keys(s.turnHistory?.permanentToHand ?? {}).length);
+    feed(Object.keys(s.turnHistory?.committedCrime ?? {}).length);
+    feed(s.combatPhasesThisTurn ?? 0);
     feed(s.excessDamageControllerIds.length);
     for (const player of s.players) {
       // A player who has lost is no opponent (Nighthawk Scavenger's count), from the loss until
@@ -566,6 +569,7 @@ function foldGameState(ctx: GameContext, includeGameState: boolean): void {
       feed(player.discardedCardsThisTurn ?? 0);
       feed(s.lifeGainedThisTurn[player.id] ?? 0);
       feed(s.lifeLostThisTurn[player.id] ?? 0);
+      feed(s.lifeLostLastTurn?.[player.id] ?? 0);
       feed(s.attackedThisTurnPlayers?.[player.id] === true ? 1 : 0);
       feed((s.damageDealtToPlayersThisTurn[player.id] ?? 0) + 0x10000);
       feed(s.createdTokenThisTurn?.[player.id] === true ? 1 : 0);

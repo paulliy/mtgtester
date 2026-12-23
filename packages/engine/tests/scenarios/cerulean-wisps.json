@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "card": "Cerulean Wisps",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ward",
+      "typeLine": "Instant",
+      "manaCost": "{R}",
+      "oracleText": "Destroy target blue creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "cerulean-wisps-turns-blue",
+      "title": "Cerulean Wisps: the creature becomes blue",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Cerulean Wisps on P2's green Scenario Bear, then Scenario Ward, which destroys a blue creature."
+      ],
+      "expectedOutcome": "Scenario Bear is blue, so Scenario Ward can destroy it.",
+      "seats": {
+        "P1": {
+          "hand": ["Cerulean Wisps", "Scenario Ward"],
+          "battlefield": ["Mountain", "Island"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Cerulean Wisps/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Ward/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

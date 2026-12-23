@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "card": "Servant of the Stinger",
+  "supportCards": [
+    {
+      "name": "Scenario Shock",
+      "typeLine": "Instant",
+      "manaCost": "{R}",
+      "oracleText": "Scenario Shock deals 2 damage to any target."
+    },
+    {
+      "name": "Scenario Charm",
+      "typeLine": "Artifact",
+      "manaCost": "{2}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "servant-of-the-stinger-after-a-crime",
+      "title": "Servant of the Stinger: after committing a crime",
+      "clauses": [2],
+      "instructions": [
+        "Cast Scenario Shock on P2, then attack P2 with Servant of the Stinger. Sacrifice it and find Scenario Charm."
+      ],
+      "expectedOutcome": "P1 puts Scenario Charm into hand.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Shock"],
+          "battlefield": ["Servant of the Stinger", "Mountain"],
+          "libraryTop": ["Scenario Charm"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Shock/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Accept)/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Charm/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Charm"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Servant of the Stinger"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        }
+      ]
+    }
+  ]
+}

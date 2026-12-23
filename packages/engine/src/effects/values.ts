@@ -468,6 +468,10 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
       return eventObjectFacts(ctx, scope)?.power ?? 0;
     case 'toughnessOfTriggerObject':
       return eventObjectFacts(ctx, scope)?.toughness ?? 0;
+    case 'cardsDrawnThisTurnByTarget': {
+      const targetId = typeof value.target === 'number' ? scope.targets?.[value.target] : undefined;
+      return ctx.state.players.find((player) => player.id === targetId)?.cardsDrawnThisTurn ?? 0;
+    }
     case 'cardsInTargetHand': {
       const targetId = typeof value.target === 'number' ? scope.targets?.[value.target] : undefined;
       return ctx.state.players.find((player) => player.id === targetId)?.hand.length ?? 0;

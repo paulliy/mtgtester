@@ -2012,6 +2012,9 @@ export function* moveObject(
   });
   debug(ctx, 'zoneChange', `${obj.name}: ${from} → ${target.zone}`, { cardId: obj.cardId });
   recordGraveyardHistory(ctx, next, from, target.zone);
+  // A token put into a hand was put there too, before it ceased to exist (CR 111.7).
+  if (from === 'battlefield' && target.zone === 'hand')
+    ((ctx.state.turnHistory ??= {}).permanentToHand ??= {})[obj.ownerId] = true;
 
   // Syr Konrad's card-zone events are distinct from dies: the graveyard-entry event here
   // intentionally covers only non-battlefield origins so one battlefield death cannot fire twice.
@@ -2029,6 +2032,7 @@ export function* moveObject(
       from === 'battlefield'
         ? new Map([[obj.cardId, (obj as EnginePermanent).lastKnownFacts!]])
         : new Map(),
+      from,
     );
   }
   if (
@@ -3636,6 +3640,8 @@ export interface TriggerEventSubject {
   counterCounts?: Readonly<Record<string, { before: number; after: number }>>;
   /** `becomesTapped`: it was tapped to activate a mana ability. */
   forMana?: true;
+  /** `dealtDamage`: the damage was noncombat damage. */
+  noncombat?: true;
   /** A "deals damage" event: this object dealt combat damage to a player in it. */
   combatDamageToPlayer?: true;
   /**
@@ -4005,6 +4011,8 @@ function queueCardZoneTriggers(
   enteredIds: readonly string[] = [],
   fromBattlefield = false,
   departureFacts: ReadonlyMap<string, ObjectFacts> = new Map(),
+  /** The zone the cards came from, when they all came from one. */
+  origin?: Zone,
 ): void {
   // A read scope: the scan only queues triggers, so it digests the board once, not per source.
   withReadScope(ctx, () => {
@@ -4018,6 +4026,7 @@ function queueCardZoneTriggers(
         const spec = ability.trigger;
         if (spec === undefined || spec.when !== when || !('subject' in spec)) continue;
         if (fromBattlefield && spec.fromAnyOrigin !== true) continue;
+        if ('cardFrom' in spec && spec.cardFrom !== undefined && spec.cardFrom !== origin) continue;
         const from: SelectorSource = {
           cardId: source.cardId,
           objectId: source.id,
@@ -4287,6 +4296,13 @@ function queueObjectEventTriggers(
         if ('toOpponent' in spec && spec.toOpponent === true && s.playerId === source.controllerId)
           return false;
         if ('forMana' in spec && spec.forMana === true && s.forMana !== true) return false;
+        if ('noncombat' in spec && spec.noncombat === true && s.noncombat !== true) return false;
+        if (
+          'damagedBySourceThisTurn' in spec &&
+          spec.damagedBySourceThisTurn === true &&
+          s.permanent.damagedByThisTurn?.includes(source.id) !== true
+        )
+          return false;
         // "attacks alone" (CR 506.5): the declared set is this one creature.
         if ('alone' in spec && spec.alone === true && subjects.length !== 1) return false;
         // "Attacks for the first time each turn" (Aurelia): its declaration as an attacker has
@@ -5944,6 +5960,7 @@ export function noteCrime(
       ),
   );
   if (!crime) return;
+  ((ctx.state.turnHistory ??= {}).committedCrime ??= {})[playerId] = true;
   emit(ctx, 'crime', { player: playerId }, playerId);
   queuePlayerTriggersForEvent(ctx, 'commitsCrime', playerId);
 }
@@ -6097,7 +6114,11 @@ export function queuePlayerTriggersForEvent(
       controllerId: watcher.controllerId,
       eventPlayerId,
     };
-    if (spec.condition !== undefined && !evaluateCondition(ctx, spec.condition, source))
+    if (
+      [spec.eventCondition, spec.condition].some(
+        (condition) => condition !== undefined && !evaluateCondition(ctx, condition, source),
+      )
+    )
       return null;
     return {
       eventPlayerId,

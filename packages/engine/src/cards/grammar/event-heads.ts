@@ -45,6 +45,8 @@ export function parseEventHead(
     parseCompound(line, parseHead) ??
     parseLeavesAlive(line, parseHead) ??
     parseCardsIntoGraveyard(line, parseHead) ??
+    parseCardMilled(line, parseHead) ??
+    parseCreatureEvent(line, card) ??
     parseDamageHead(line, card) ??
     parseTappedForMana(line, card) ??
     parseGraveyardOf(line, card) ??
@@ -84,6 +86,79 @@ function parseActivates(line: string): EventHead | null {
     ],
     body: m[3] as string,
   };
+}
+
+/**
+ * "Whenever a creature dies or a creature card is put into a graveyard from a library" (Dreadhound).
+ * A token is not a card, but one can't come from a library either.
+ */
+function parseCardMilled(line: string, parseHead: ParseHead): EventHead | null {
+  const m = line.match(
+    /^whenever a creature dies or a creature card is put into a graveyard from a library, (.*)$/,
+  );
+  if (m === null) return null;
+  const dies = parseHead(`whenever a creature dies, ${m[1] as string}`);
+  if (dies === null || !isPlain(dies)) return null;
+  return {
+    heads: [
+      ...dies.heads,
+      {
+        when: 'putIntoGraveyardFromAnywhere',
+        subject: permanent(ofType('Creature')),
+        cardFrom: 'library',
+      },
+    ],
+    body: dies.body,
+  };
+}
+
+/** Events about one creature that share a shape: "whenever <creature> <event>, …". */
+const CREATURE_EVENTS: ReadonlyArray<[RegExp, (subject: TriggerSubject) => TriggerHead]> = [
+  // "Whenever equipped creature becomes blocked by a creature" (Infiltration Lens).
+  [
+    /^whenever (.+?) becomes blocked by a creature, (.*)$/,
+    (subject) => ({ when: 'blockedByCreature', subject }),
+  ],
+  // "Whenever a creature you control connives" (Iron Monger, Sadistic Tycoon).
+  [/^whenever (.+?) connives, (.*)$/, (subject) => ({ when: 'connives', subject })],
+  // "Whenever ~ deals combat damage to a creature" (Mirri the Cursed).
+  [
+    /^whenever (.+?) deals combat damage to a creature, (.*)$/,
+    (subject) => ({ when: 'dealsCombatDamageToCreature', subject }),
+  ],
+  // "Whenever ~ is dealt noncombat damage" (Smaug the Impenetrable).
+  [
+    /^whenever (.+?) is dealt noncombat damage, (.*)$/,
+    (subject) => ({ when: 'dealtDamage', subject, noncombat: true }),
+  ],
+  // "Whenever a creature dealt damage by this creature this turn dies" (Predator Ooze).
+  [
+    /^whenever (a creature) dealt damage by (?:~|this creature) this turn dies, (.*)$/,
+    (subject) => ({ when: 'dies', subject, damagedBySourceThisTurn: true }),
+  ],
+];
+
+function parseCreatureEvent(line: string, card: OracleCard): EventHead | null {
+  for (const [re, head] of CREATURE_EVENTS) {
+    const m = line.match(re);
+    if (m === null) continue;
+    const phrase = m[1] as string;
+    // Damage names "that creature" or "it" as the creature damaged, which this event doesn't carry.
+    if (
+      / deals combat damage to a creature,/.test(line) &&
+      /\bthat creature\b/.test(m[2] as string)
+    )
+      return null;
+    if (/ becomes blocked by a creature,/.test(line) && /\bthat creature\b/.test(m[2] as string))
+      return null;
+    const selector = SELF_PHRASE.test(phrase) ? null : parseTriggerSubject(phrase, card);
+    if (selector === null && !SELF_PHRASE.test(phrase)) return null;
+    return {
+      heads: [head(selector === null ? SELF_SUBJECT : permanent(selector))],
+      body: m[2] as string,
+    };
+  }
+  return null;
 }
 
 function parseDamageHead(line: string, card: OracleCard): EventHead | null {
@@ -234,6 +309,17 @@ function parsePlayerEvent(line: string): EventHead | null {
   }
   // "Whenever you discard one or more cards, … This ability triggers only once each turn." (Dying
   // to Serve): with that limit, one trigger per batch and one per card are the same.
+  // "Whenever you gain or lose life during your turn" (Moonstone Harbinger): either event.
+  const change = line.match(/^whenever you gain or lose life( during your turn)?, (.*)$/);
+  if (change !== null)
+    return {
+      heads: [
+        { when: 'gainsLife', player: 'you' },
+        { when: 'losesLife', player: 'you' },
+      ],
+      body: change[2] as string,
+      ...(change[1] === undefined ? {} : { eventCondition: { kind: 'yourTurn' } }),
+    };
   const discard = line.match(/^whenever you discard one or more cards, (.*)$/);
   if (discard !== null && ONCE_EACH_TURN.test(discard[1] as string))
     return { heads: [{ when: 'discardsCard', player: 'you' }], body: discard[1] as string };

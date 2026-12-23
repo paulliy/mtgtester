@@ -74,6 +74,8 @@ export type Condition =
       scope: 'you' | 'opponents' | 'all';
       cmp: '>=' | '<=';
       n: number;
+      /** Leave out the permanent the trigger is about: "five other Mountains" (Valakut). */
+      exceptTriggerObject?: true;
     }
   /**
    * "if an opponent controls more lands than you" (Land Tax, Ghirapur Orrery) — a per-opponent
@@ -229,6 +231,12 @@ export type Condition =
   | { kind: 'yourTurn' }
   /** "if it's not that player's turn" (Price of Glory), negated: the event player's own turn. */
   | { kind: 'eventPlayersTurn' }
+  /** "If it's the first combat phase of the turn" (Genji Glove). */
+  | { kind: 'firstCombatPhaseThisTurn' }
+  /** "If an opponent lost life last turn" (Feast on the Fallen): the turn before this one. */
+  | { kind: 'opponentLostLifeLastTurn' }
+  /** "If that creature entered this turn" (Samut, Vizier of Naktamun). */
+  | { kind: 'triggerObjectEnteredThisTurn' }
   /** "Cast this spell only during the declare blockers step": the game is in that step now. */
   | { kind: 'duringStep'; step: Step }
   /**
@@ -347,7 +355,9 @@ export type Condition =
         | 'cardLeftGraveyard'
         | 'enchantmentToGraveyard'
         | 'creatureCardToGraveyard'
-        | 'assassinOrCommanderDamagedPlayer';
+        | 'assassinOrCommanderDamagedPlayer'
+        | 'permanentToHand'
+        | 'committedCrime';
     }
   /**
    * "If this card is in your graveyard" (Genesis, Master of Death): the very object the ability
@@ -369,7 +379,7 @@ export type Condition =
    */
   | {
       kind: 'playerStat';
-      who: 'you' | 'anOpponent';
+      who: 'you' | 'anOpponent' | 'eventPlayer';
       stat:
         | 'cardsInGraveyard'
         | 'poisonCounters'
@@ -499,6 +509,9 @@ export function isChoiceCondition(condition: Condition): boolean {
     case 'notYourTurn':
     case 'yourTurn':
     case 'eventPlayersTurn':
+    case 'firstCombatPhaseThisTurn':
+    case 'opponentLostLifeLastTurn':
+    case 'triggerObjectEnteredThisTurn':
     case 'duringStep':
     case 'beforeAttackersDeclared':
     case 'duringYourMainPhase':
@@ -642,6 +655,11 @@ export function evaluateCondition(
       const matched = selectPermanents(ctx, condition.selector, source);
       const opponentIds = new Set(opponentsOf(ctx, source.controllerId).map((p) => p.id));
       const inScope = matched.filter((perm) => {
+        if (
+          condition.exceptTriggerObject === true &&
+          perm.id === (scope.triggerObjectId ?? scope.eventObjectId)
+        )
+          return false;
         if (condition.scope === 'you') return perm.controllerId === source.controllerId;
         if (condition.scope === 'opponents') return opponentIds.has(perm.controllerId);
         return true;
@@ -765,7 +783,9 @@ export function evaluateCondition(
       const players =
         condition.who === 'you'
           ? ctx.state.players.filter((player) => player.id === source.controllerId)
-          : opponentsOf(ctx, source.controllerId);
+          : condition.who === 'eventPlayer'
+            ? ctx.state.players.filter((player) => player.id === source.eventPlayerId)
+            : opponentsOf(ctx, source.controllerId);
       return players.some((player) => compare(stat(player), condition.cmp, condition.n));
     }
     case 'excessDamageDealtTo': {
@@ -877,6 +897,16 @@ export function evaluateCondition(
         entered.castByPlayerId === source.controllerId &&
         (condition.fromZone === undefined || entered.castFromZone === condition.fromZone)
       );
+    }
+    case 'firstCombatPhaseThisTurn':
+      return ctx.state.combatPhasesThisTurn === 1;
+    case 'opponentLostLifeLastTurn':
+      return opponentsOf(ctx, source.controllerId).some(
+        (opponent) => (ctx.state.lifeLostLastTurn?.[opponent.id] ?? 0) > 0,
+      );
+    case 'triggerObjectEnteredThisTurn': {
+      const entered = eventObjectState(ctx, scope);
+      return entered !== undefined && entered.enteredTurnNumber === ctx.state.turnNumber;
     }
     case 'evolves': {
       // CR 702.100a/c: compares the entered creature (last known information once it has left)

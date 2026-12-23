@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "card": "Infiltration Lens",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "infiltration-lens-blocked-draws",
+      "title": "Infiltration Lens: blocked by a creature",
+      "clauses": [1],
+      "instructions": ["Attack P2 with the equipped Scenario Ogre. P2 blocks with Scenario Bear."],
+      "expectedOutcome": "P1 draws two cards.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Scenario Ogre",
+            {
+              "card": "Infiltration Lens",
+              "attachedTo": {
+                "player": "P1",
+                "card": "Scenario Ogre"
+              }
+            }
+          ],
+          "libraryTop": ["Island", "Swamp"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P2",
+          "choose": "Declare blockers",
+          "targets": ["Scenario Ogre"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Accept)/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island", "Swamp"]
+          }
+        }
+      ]
+    }
+  ]
+}
