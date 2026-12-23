@@ -90,8 +90,8 @@ function* untapStep(ctx: GameContext): GameGen<void> {
   const ap = playerById(ctx, ctx.state.currentTurnPlayer);
   setPhase(ctx, 'beginning', 'untap');
   phaseInAtUntap(ctx, ap.id);
-  ap.landsPlayedThisTurn = 0;
   for (const player of ctx.state.players) {
+    player.landsPlayedThisTurn = 0;
     player.cardsDrawnThisTurn = 0;
     player.cardsDrawnThisDrawStep = 0;
     player.spellsCastThisTurn = 0;

@@ -56,6 +56,7 @@ const support = [
   ),
   card('Scenario Jolt', 'Instant', '{G}', 'You gain 2 life.'),
   card('Scenario Growth', 'Instant', '{G/P}', 'Target creature gets +2/+2 until end of turn.'),
+  card('Scenario Ripple', 'Instant', '{U}', 'You gain 2 life.'),
   card('Scenario Surge', 'Instant', '{G}{G}{G}', 'You gain 6 life.'),
   card('Scenario Census', 'Sorcery', '{G}', 'You gain 1 life for each Saproling you control.'),
 ];
@@ -229,6 +230,21 @@ describe('doubled losses', () => {
 });
 
 describe('mana that counts', () => {
+  it('River of Tears makes blue again on the turn after its controller played a land', () => {
+    expect(
+      play('River of Tears', {
+        seats: {
+          P1: { battlefield: ['River of Tears'], hand: ['Forest', 'Scenario Ripple'] },
+        },
+        // On P1's own turn River of Tears makes only {B} after the land, so the first chance to
+        // cast is on P2's turn.
+        script: [p1('/^Play Forest/'), p1('/^Cast Scenario Ripple/')],
+        continue: { throughPrecombatMains: 1 },
+        expect: [life('P1', 42)],
+      }),
+    ).toEqual([]);
+  });
+
   it('Marwyn, the Nurturer grows and taps for its power', () => {
     expect(
       play('Kher Keep', {
