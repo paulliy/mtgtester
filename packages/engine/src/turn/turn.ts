@@ -150,6 +150,8 @@ function* untapStep(ctx: GameContext, skipped: boolean): GameGen<void> {
     if (perm.exertedThisTurn !== undefined) delete perm.exertedThisTurn;
     if (perm.damagedByThisTurn !== undefined) delete perm.damagedByThisTurn;
     if (perm.targetedByControllerThisTurn !== undefined) delete perm.targetedByControllerThisTurn;
+    if (perm.targetedThisTurn !== undefined) delete perm.targetedThisTurn;
+    if (perm.timesTappedThisTurn !== undefined) delete perm.timesTappedThisTurn;
     perm.mustBlockThisTurn = false;
     // CR 701.15a: a goad requirement lasts until the next turn of the player who caused it.
     // Requirements created during that player's current turn remain active until that turn ends.

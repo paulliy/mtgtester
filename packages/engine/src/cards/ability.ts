@@ -48,6 +48,8 @@ export type AbilityCost =
   | { kind: 'returnUnblockedAttacker' }
   /** `{T}` — requires untapped, and (for creatures) not summoning-sick without haste. */
   | { kind: 'tap' }
+  /** `{Q}` — requires tapped, and the same freedom from summoning sickness (CR 107.6, 302.6). */
+  | { kind: 'untapSelf' }
   /**
    * Tap an untapped controlled permanent, selected while paying the cost. `allowSelf`: the
    * source itself may be the one tapped ("Tap an untapped creature you control" on a creature);
@@ -419,6 +421,12 @@ export interface ManaAbilitySpec {
   /** "Until end of turn, you don't lose this mana as steps and phases end" (Klauth). */
   persistent?: boolean;
   /**
+   * "Activate only as an instant" (Lion's Eye Diamond): only while its controller has priority, so
+   * never in the middle of paying for a spell or ability. The payment planner leaves it out, and
+   * the manual mana list, which is only offered with priority, still has it.
+   */
+  onlyAsInstant?: true;
+  /**
    * "…add two mana of any ONE color" — several units of `units` that must all resolve to the
    * SAME symbol, unlike an ordinary multi-unit production where each unit is an independent
    * choice. A separate flag rather than a new `ManaUnit` shape: it changes how the payment
@@ -693,6 +701,12 @@ export interface TargetSpec {
   /** "Two target creatures you control that share a creature type" (Secret Tunnel), a `count` slot. */
   shareCreatureType?: true;
   /**
+   * "Two target creatures controlled by different players" (Run Away Together), "for each opponent,
+   * up to one target creature that player controls" (Mass Mutiny): no two of this `count` slot's
+   * permanents share a controller.
+   */
+  differentControllers?: true;
+  /**
    * "Target cards from THEIR graveyard" (Loaming Shaman) — for a `cardInGraveyard` slot, the
    * index of an EARLIER ordinary slot holding the player whose graveyard this searches, instead
    * of the ability's own controller. By the same "count slots are allocated after ordinary
@@ -882,7 +896,14 @@ export interface TemporaryStay {
 
 /** One way out of a `playersMayAvoid` penalty. */
 export type AvoidWay =
-  { how: 'sacrifice'; filter: Selector } | { how: 'discard' } | { how: 'payLife'; amount: number };
+  | {
+      how: 'sacrifice';
+      filter: Selector;
+      /** "Sacrifice two … permanents" (Rakdos, Patron of Chaos): all of them, or none. */
+      count?: number;
+    }
+  | { how: 'discard' }
+  | { how: 'payLife'; amount: number };
 
 /**
  * One atomic mechanical primitive. Targeted primitives carry `target`: an `EffectRef` naming
@@ -1054,7 +1075,12 @@ export type Effect =
   /** 'The "legend rule" doesn't apply to permanents you control this turn' (Hall of Echoes). */
   | { op: 'legendRuleOffThisTurn' }
   /** A resolution-time choice between effects (for example Pemmin's Aura's two stat modes). */
-  | { op: 'chooseOne'; options: { effects: Effect[]; description: string }[] }
+  | {
+      op: 'chooseOne';
+      options: { effects: Effect[]; description: string }[];
+      /** "That creature's controller may …" (Requiem Monolith): who chooses; your choice if absent. */
+      chooser?: { controllerOf: number };
+    }
   /** Two creatures deal damage equal to their power to each other simultaneously (CR 701.12). */
   | { op: 'fight'; first: EffectRef; second: EffectRef }
   /**
@@ -1163,6 +1189,17 @@ export type Effect =
   | { op: 'chooseNewTargets'; target: EffectRef }
   /** Exile the exact graveyard incarnation that fired this card-zone trigger. */
   | { op: 'exileGraveyardEventCard' }
+  /**
+   * "Whenever one or more creature cards are put into your graveyard from your library, put one of
+   * them onto the battlefield" (Colossal Grave-Reaver) / "… put them onto the battlefield tapped"
+   * (Hedge Shredder): the event's cards still in the graveyard, under the controller's control.
+   */
+  | { op: 'graveyardEventCardsToBattlefield'; pick: 'one' | 'all'; tapped?: true }
+  /**
+   * "That player puts the cards in their hand on the bottom of their library in any order, then
+   * draws that many cards" (Teferi's Puzzle Box).
+   */
+  | { op: 'handToLibraryBottomThenDraw'; target: EffectRef }
   /**
    * "Target player sacrifices a creature of their choice"; `filter` replaces "creature" ("that
    * player sacrifices an artifact, creature, or land of their choice", Braids, Cabal Minion).
@@ -1394,9 +1431,16 @@ export type Effect =
    */
   | {
       op: 'playersSearchLibrary';
-      players: 'each' | EffectRef;
+      /** `'removedControllers'`: those of the permanents an earlier effect targeted to remove. */
+      players: 'each' | 'removedControllers' | EffectRef;
       filter: Selector;
       destination: SearchDestination;
+      /** "May search": a player who declines neither searches nor shuffles. */
+      optional?: true;
+      /** "Up to two basic land cards" (Veteran Explorer); one when absent. */
+      count?: number;
+      /** "… onto the battlefield tapped with a stun counter on it" (Magmatic Hellkite). */
+      withCounter?: string;
     }
   /**
    * "Each player chooses an artifact, a creature, an enchantment, and a planeswalker from among
@@ -2048,6 +2092,8 @@ export type Effect =
       count: Value;
       /** "Each player who controls a multicolored creature draws a card" (Depopulate). */
       controlling?: Selector;
+      /** "Each other player draws a card" (Zenith Chronicler): all but the event player. */
+      exceptEventPlayer?: true;
     }
   | { op: 'eachPlayerLosesLifeAndDraws'; amount: Value; count: Value }
   | { op: 'discardChosenPlayers'; targetSlot: number; count: Value }
@@ -2074,6 +2120,8 @@ export type Effect =
       filter: Selector;
       count: number;
       to: 'hand' | 'battlefield';
+      /** "If it's a creature card, put it onto the battlefield. Otherwise, …" (Deadbridge Chant). */
+      battlefieldIf?: Selector;
     }
   /** "The next spell you cast this turn has convoke" (Wand of the Worldsoul). */
   | { op: 'nextSpellHasPaymentAid'; aid: 'convoke' | 'improvise' }
@@ -2383,6 +2431,12 @@ export type Effect =
    * stack, which ward's own trigger recorded.
    */
   | { op: 'counterUnlessPays'; cost: WardCost; stackObjectId: string }
+  /**
+   * "Counter that spell [or ability]" (Kira, Jace, Unraveler of Secrets): the object whose cast or
+   * targeting caused the trigger. Bound to `counterStackObject` as the trigger is queued.
+   */
+  | { op: 'counterTriggeringObject' }
+  | { op: 'counterStackObject'; stackObjectId: string }
   /** Equip (CR 702.6): attach the ability's source to the target permanent. */
   | { op: 'attachSelfTo'; target: EffectRef }
   /** "Unattach this permanent" (reconfigure, CR 702.151a). */
@@ -2519,6 +2573,8 @@ export type Effect =
       /** "For each of those creatures" (Hate Mirage): the chosen ones that also match. */
       targetSlot?: number;
       creator: 'you' | 'controller';
+      /** "For each creature target player controls" (Clone Legion). */
+      controlledBy?: EffectRef;
       exceptNonLegendary?: true;
       addTypes?: string[];
       addKeywords?: KeywordAbility[];
@@ -2919,7 +2975,14 @@ export type Effect =
   /** "Untap X target lands" (Candelabra of Tawnos). */
   | { op: 'untapEachChosen'; targetSlot: number }
   /** "Gain control of X target creatures and/or planeswalkers" (Mass Manipulation), for good. */
-  | { op: 'gainControlEachChosen'; targetSlot: number }
+  | {
+      op: 'gainControlEachChosen';
+      targetSlot: number;
+      /** "… until end of turn. Untap those creatures. They gain haste …" (Mass Mutiny). */
+      duration?: 'untilEndOfTurn';
+      untap?: true;
+      grantHaste?: true;
+    }
   | {
       op: 'blinkEachChosen';
       targetSlot: number;
@@ -3193,7 +3256,12 @@ export type Effect =
    * "Each player may draw a card, then each player who drew a card this way gains 1 life" (Kwain):
    * every player chooses in APNAP order, then those cards are drawn, then the life is gained.
    */
-  | { op: 'eachPlayerMayDraw'; drewGainLife?: Value }
+  | {
+      op: 'eachPlayerMayDraw';
+      drewGainLife?: Value;
+      /** "Each of that player's opponents may draw a card" (Heartwood Storyteller). */
+      exceptEventPlayer?: true;
+    }
   /** "Exile any number of target players' graveyards" (Stonespeaker Crystal). */
   | { op: 'exileChosenPlayersGraveyards'; targetSlot: number }
   /** "Target player exiles a card from their graveyard" (Scrabbling Claws): that player chooses. */
@@ -4069,6 +4137,7 @@ export type TriggerHead =
        * is what a `becomesTargeted` head without this field means (CR 115.10, 603.2).
        * `yoursFirstTimeEachTurn` (Valiant: "becomes the target of a spell or ability you control
        * for the first time each turn"): only the first such targeting of this object each turn.
+       * `anyFirstTimeEachTurn` (Kira): the same for any player's spell or ability.
        * `anySpellOrAbility` (Horobi: "a spell or ability"), `yourSpellOrAbility` ("a spell or
        * ability you control"), `yourSpell` (Stormchaser Drake: "a spell you control") and
        * `opponentSpell` (Reality Smasher: "a spell an opponent controls") name the targeting
@@ -4079,6 +4148,7 @@ export type TriggerHead =
         | 'anySpell'
         | 'instantOrSorcerySpell'
         | 'yoursFirstTimeEachTurn'
+        | 'anyFirstTimeEachTurn'
         | 'anySpellOrAbility'
         | 'yourSpellOrAbility'
         | 'yourSpell'
@@ -4139,6 +4209,11 @@ export type TriggerHead =
        * subject's first declaration as an attacker this turn, read as part of the event.
        */
       firstAttackThisTurn?: true;
+      /**
+       * `becomesTapped` only: "for the first time during each of your turns" (Tale of Katara and
+       * Toph), "your" being the ability's controller. Taps from before it had the ability count.
+       */
+      firstTapOnYourTurn?: true;
       /** "Whenever ~ attacks a player" (Guild Artisan): not a planeswalker or battle. */
       attacksPlayer?: true;
       /**
@@ -4197,6 +4272,8 @@ export type TriggerHead =
       castFrom?: 'graveyard' | 'notHand' | 'hand' | 'exile' | 'yourGraveyard' | 'yourLibrary';
       /** Magecraft's "cast or copy": also fires once for each copy put on the stack (CR 707.10). */
       orCopies?: true;
+      /** "a spell that shares a creature type with this creature" (Folk Hero): both as they are now. */
+      sharesCreatureType?: true;
     }
   /**
    * "At the beginning of your/each upkeep|end step" — `player` says whose step counts.
@@ -4285,7 +4362,8 @@ export type TriggerHead =
    */
   | {
       when: 'activatesAbility';
-      player: 'you' | 'opponent';
+      /** `'each'`: "an ability of equipped creature is activated", by any player. */
+      player: 'you' | 'opponent' | 'each';
       lifePaid?: true;
       /** "an ability of a creature or land": the permanent whose ability it is (Runic Armasaur). */
       sourceFilter?: Selector;

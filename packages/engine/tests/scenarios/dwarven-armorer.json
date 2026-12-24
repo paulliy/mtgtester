@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "card": "Dwarven Armorer",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "dwarven-armorer-sharpen",
+      "title": "Dwarven Armorer: a +1/+0 counter",
+      "clauses": [1],
+      "instructions": [
+        "Activate Dwarven Armorer with one Mountain, discarding Forest and targeting Scenario Bear. Choose a +1/+0 counter."
+      ],
+      "expectedOutcome": "Scenario Bear is 3/2.",
+      "seats": {
+        "P1": {
+          "hand": ["Forest"],
+          "battlefield": ["Dwarven Armorer", "Scenario Bear", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Dwarven Armorer.*Put/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Put a .1..0 counter/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 3,
+            "toughness": 2
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Forest"]
+          }
+        }
+      ]
+    }
+  ]
+}

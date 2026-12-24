@@ -298,7 +298,8 @@ const valueShapes = {
   toughnessOfTriggerObject: {},
   manaValueOfTriggerObject: {},
   cardsInTargetHand: { target: reference },
-  cardsInTargetGraveyard: { target: reference },
+  cardsInTargetGraveyard: { target: reference, filter: optional(selector) },
+  attackersSharingTypeWithTriggerObject: {},
   totalLifeLostThisTurn: {},
   cardsDrawnThisTurnByTarget: { target: reference },
   opponentsControllingMore: { selector: selector, orAsMany: optional(flag) },
@@ -396,6 +397,7 @@ const conditionShapes = {
   controlsYourCommander: {},
   controlsACommander: {},
   opponentIsMonarch: {},
+  youAreMonarch: {},
   notYourTurn: {},
   duringStep: {
     step: oneOf(
@@ -573,6 +575,8 @@ const effectExpressions = {
   changeSingleTarget: {},
   chooseNewTargets: {},
   exileGraveyardEventCard: {},
+  graveyardEventCardsToBattlefield: {},
+  handToLibraryBottomThenDraw: {},
   sacrificeTargetPlayerCreature: { filter: optional(selector) },
   eachPlayerKeepsCreatureWithVow: {},
   separatePermanentsIntoPilesThenSacrifice: {},
@@ -799,6 +803,7 @@ const effectExpressions = {
   lookAtTopCardOf: {},
   returnRandomFromGraveyard: {
     filter: selector,
+    battlefieldIf: optional(selector),
   },
   nextSpellHasPaymentAid: { aid: oneOf('convoke', 'improvise') },
   attachFoundTo: { selector },
@@ -836,6 +841,8 @@ const effectExpressions = {
   surveil: {},
   proliferate: { times: optional(numberValue) },
   counterUnlessPays: {},
+  counterTriggeringObject: {},
+  counterStackObject: {},
   attachSelfTo: {},
   unattachSource: {},
   createToken: {
@@ -1131,6 +1138,19 @@ const effectExtraFields: Partial<Record<Effect['op'], Record<string, Check>>> = 
   graveyardToBattlefieldEach: { scope: optional(oneOf('you', 'all')), tapped: optional(flag) },
   graveyardToHandEach: { scope: optional(oneOf('you', 'all')) },
   gainControlTarget: { duration: optional(controlDuration) },
+  gainControlEachChosen: {
+    duration: optional(oneOf('untilEndOfTurn')),
+    untap: optional(flag),
+    grantHaste: optional(flag),
+  },
+  playersSearchLibrary: {
+    optional: optional(flag),
+    count: optional(positiveInteger),
+    withCounter: optional(text),
+  },
+  eachPlayerDraws: { exceptEventPlayer: optional(flag) },
+  eachPlayerMayDraw: { exceptEventPlayer: optional(flag) },
+  graveyardEventCardsToBattlefield: { pick: oneOf('one', 'all'), tapped: optional(flag) },
   gainControl: {
     duration: optional(controlDuration),
     untap: optional(flag),

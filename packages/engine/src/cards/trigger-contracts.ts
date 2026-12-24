@@ -17,6 +17,7 @@ const TARGETED_BY_VALUES: ReadonlySet<string> = new Set([
   'anySpell',
   'instantOrSorcerySpell',
   'yoursFirstTimeEachTurn',
+  'anyFirstTimeEachTurn',
   'anySpellOrAbility',
   'yourSpellOrAbility',
   'yourSpell',
@@ -229,6 +230,7 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
           'withOtherAttackers',
           'alone',
           'firstAttackThisTurn',
+          'firstTapOnYourTurn',
           'attacksPlayer',
           'toOpponent',
           'counter',
@@ -241,7 +243,15 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
           'oncePerTurn',
         ]
       : family === 'cast'
-        ? ['caster', 'filter', 'targetFilter', 'ordinal', 'castFrom', 'orCopies']
+        ? [
+            'caster',
+            'filter',
+            'targetFilter',
+            'ordinal',
+            'castFrom',
+            'orCopies',
+            'sharesCreatureType',
+          ]
         : family === 'attackDeclaration'
           ? ['attacker', 'attacking', 'perDefender', 'minAttackers', 'attackerFilter']
           : family === 'card'
@@ -354,6 +364,14 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
       issues.push({
         path: `${path}.firstAttackThisTurn`,
         message: 'a first-attack restriction requires an attacks event',
+      });
+    if (
+      head['firstTapOnYourTurn'] !== undefined &&
+      (head['firstTapOnYourTurn'] !== true || head['when'] !== 'becomesTapped')
+    )
+      issues.push({
+        path: `${path}.firstTapOnYourTurn`,
+        message: 'a first-tap restriction requires a becomes-tapped event',
       });
     if (
       head['withOtherAttackers'] !== undefined &&
@@ -507,6 +525,11 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
     )
       issues.push({ path: `${path}.castFrom`, message: 'unknown spell origin restriction' });
     // A copy is never cast, so it has no origin and no number among the spells cast this turn.
+    if (head['sharesCreatureType'] !== undefined && head['sharesCreatureType'] !== true)
+      issues.push({
+        path: `${path}.sharesCreatureType`,
+        message: 'a shared-creature-type restriction can only be true',
+      });
     if (
       head['orCopies'] !== undefined &&
       (head['orCopies'] !== true || head['castFrom'] !== undefined || head['ordinal'] !== undefined)
@@ -581,22 +604,25 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
             head['when'] === 'rollsDice' ||
             head['when'] === 'fullyUnlocksRoom'
           ? ['you']
-          : head['when'] === 'commitsCrime' || head['when'] === 'activatesAbility'
+          : head['when'] === 'commitsCrime'
             ? ['you', 'opponent']
-            : family === 'step' && !['mainPhase', 'precombatMain'].includes(head['when'] as string)
-              ? [
-                  'you',
-                  'each',
-                  'enchanted',
-                  // "At the beginning of each opponent's upkeep / end step / combat".
-                  ...(head['when'] === 'upkeep' ? ['enchantedController'] : []),
-                  ...(head['when'] === 'upkeep' ||
-                  head['when'] === 'endStep' ||
-                  head['when'] === 'beginningOfCombat'
-                    ? ['opponent']
-                    : []),
-                ]
-              : ['you', 'each']
+            : head['when'] === 'activatesAbility'
+              ? ['you', 'opponent', 'each']
+              : family === 'step' &&
+                  !['mainPhase', 'precombatMain'].includes(head['when'] as string)
+                ? [
+                    'you',
+                    'each',
+                    'enchanted',
+                    // "At the beginning of each opponent's upkeep / end step / combat".
+                    ...(head['when'] === 'upkeep' ? ['enchantedController'] : []),
+                    ...(head['when'] === 'upkeep' ||
+                    head['when'] === 'endStep' ||
+                    head['when'] === 'beginningOfCombat'
+                      ? ['opponent']
+                      : []),
+                  ]
+                : ['you', 'each']
     ).includes(head['player'] as string)
   )
     issues.push({ path: `${path}.player`, message: 'trigger requires a supported player scope' });

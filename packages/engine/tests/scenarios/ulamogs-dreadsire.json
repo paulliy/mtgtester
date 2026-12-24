@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "card": "Ulamog's Dreadsire",
+  "supportCards": [
+    {
+      "name": "Scenario Bolt",
+      "typeLine": "Instant",
+      "manaCost": "{R}",
+      "oracleText": "Scenario Bolt deals 3 damage to any target."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "ulamogs-dreadsire-token",
+      "title": "Ulamog's Dreadsire: create",
+      "clauses": [1, 3],
+      "instructions": ["Tap Ulamog's Dreadsire."],
+      "expectedOutcome": "A 10/10 Eldrazi token is created.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Ulamog's Dreadsire"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Ulamog's Dreadsire.*Create/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Eldrazi",
+            "power": 10,
+            "toughness": 10
+          }
+        },
+        {
+          "keywords": {
+            "card": "Ulamog's Dreadsire",
+            "player": "P1",
+            "has": ["vigilance"]
+          }
+        }
+      ]
+    }
+  ]
+}

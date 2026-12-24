@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "card": "Mass Mutiny",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Spirit",
+      "typeLine": "Creature — Spirit",
+      "manaCost": "{1}",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "mass-mutiny-one-each",
+      "title": "Mass Mutiny: one creature from each opponent",
+      "clauses": [1],
+      "instructions": ["Cast Mass Mutiny on P2's tapped Scenario Bear and P3's Scenario Spirit."],
+      "expectedOutcome": "P1 controls both. Scenario Bear is untapped and has haste, and P2 keeps Scenario Ogre.",
+      "seats": {
+        "P1": {
+          "hand": ["Mass Mutiny"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain", "Mountain"]
+        },
+        "P2": {
+          "battlefield": [
+            {
+              "card": "Scenario Bear",
+              "tapped": true
+            },
+            "Scenario Ogre"
+          ]
+        },
+        "P3": {
+          "battlefield": ["Scenario Spirit"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Mass Mutiny/"
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Bear"
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Spirit"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear", "Scenario Spirit"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Bear",
+            "player": "P1",
+            "has": ["haste"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Bear",
+            "player": "P1",
+            "equals": false
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -185,6 +185,7 @@ const PAYMENT_FIXED_CONDITION_KINDS: ReadonlySet<string> = new Set([
   'giftPromised',
   'chosenOptionIs',
   'opponentIsMonarch',
+  'youAreMonarch',
   'opponentCount',
   // Also fixed by a payment's own activations (a tap, a mana, life or energy payment, a life or
   // damage rider: none adds, removes or changes a permanent): whether its controller controls

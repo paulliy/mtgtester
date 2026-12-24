@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "card": "Tale of Katara and Toph",
+  "supportCards": [
+    {
+      "name": "Scenario Tapper",
+      "typeLine": "Creature — Human",
+      "manaCost": "{W}",
+      "oracleText": "{T}: You gain 3 life.",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "tale-of-katara-and-toph-tap",
+      "title": "Tale of Katara and Toph: tap",
+      "clauses": [1],
+      "instructions": ["Tap Scenario Tapper for its ability."],
+      "expectedOutcome": "Scenario Tapper gets a +1/+1 counter and P1 has 43 life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Tale of Katara and Toph", "Scenario Tapper"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Scenario Tapper.*You gain 3 life/"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Scenario Tapper",
+            "counter": "+1/+1",
+            "equals": 1
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        }
+      ]
+    }
+  ]
+}

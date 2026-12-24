@@ -1233,8 +1233,9 @@ export function canPayNonManaCosts(
   for (const cost of costs) {
     switch (cost.kind) {
       case 'tap':
-        if (perm.tapped) return false;
-        // CR 302.6 — summoning sickness blocks {T} costs on creatures, nothing else.
+      case 'untapSelf':
+        if (perm.tapped === (cost.kind === 'tap')) return false;
+        // CR 302.6 — summoning sickness blocks {T} and {Q} costs on creatures, nothing else.
         if (
           computeCharacteristics(ctx, perm).types.includes('Creature') &&
           perm.summoningSick &&
@@ -1550,6 +1551,8 @@ function manaSources(
           ? { ...a, costs: discountedManaCosts(ctx, playerId, perm, a.costs ?? [], statics) }
           : a,
       )
+      // "Activate only as an instant" (Lion's Eye Diamond): never while paying for something.
+      .filter((a) => order === 'board' || a.onlyAsInstant !== true)
       // "Activate only if you control a Dragon" — an unavailable source is not a source.
       .filter(
         (a) =>

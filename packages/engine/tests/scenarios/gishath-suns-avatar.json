@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "card": "Gishath, Sun's Avatar",
+  "supportCards": [
+    {
+      "name": "Scenario Dinosaur",
+      "typeLine": "Creature — Dinosaur",
+      "manaCost": "{3}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "gishath-suns-avatar-reveals-that-many",
+      "title": "Gishath, Sun's Avatar: combat damage to a player",
+      "clauses": [2],
+      "instructions": [
+        "Attack P2 with Gishath and put both Scenario Dinosaurs onto the battlefield."
+      ],
+      "expectedOutcome": "Gishath reveals seven cards. Both Dinosaurs enter and Scenario Bear doesn't.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Gishath, Sun's Avatar"],
+          "libraryTop": ["Scenario Dinosaur", "Island", "Scenario Bear", "Scenario Dinosaur"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Dinosaur/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Dinosaur/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 33
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Dinosaur", "Scenario Dinosaur"],
+            "lacks": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -2506,54 +2506,6 @@ const BATCH_CHUNK_002: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'd22ff377-d282-4a28-9dce-96f25913dc96',
-    name: 'Grazilaxx, Illithid Scholar',
-    handledLines: [
-      "Whenever a creature you control becomes blocked, you may return it to its owner's hand.",
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'becomesBlocked',
-            subject: {
-              kind: 'permanent',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                ],
-              },
-            },
-          },
-          optional: true,
-          targets: [],
-          effects: [
-            {
-              op: 'returnToHand',
-              target: 'triggerObject',
-            },
-          ],
-          description:
-            "Whenever a creature you control becomes blocked, you may return it to its owner's hand.",
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-002',
-    patchSha256: '5f2d6c414806b25fb5032c87195731d4c9b2a2bba3952aa9f3b991d764511197',
-    behaviorSha256: '08742a12a5dda76b092a2440651ae89c7dc15cb02ce0769b830a5cd78218cfd9',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'a6899b94-427d-4851-a474-4087e0a0918a',
     name: "In Garruk's Wake",
     handledLines: [
@@ -8275,40 +8227,6 @@ const BATCH_CHUNK_005: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '8462a2fa-944b-4fff-a161-10345690b56f',
-    name: 'Ichorclaw Myr',
-    handledLines: ['Whenever this creature becomes blocked, it gets +2/+2 until end of turn.'],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'becomesBlocked',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'pumpUntilEot',
-              target: 'source',
-              power: 2,
-              toughness: 2,
-            },
-          ],
-          description: 'Whenever this creature becomes blocked, it gets +2/+2 until end of turn.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-005',
-    patchSha256: '392dcda16abf2d71bd210fd86da4e910b86f4a40d94be858e1aea7ac77c0aa2e',
-    behaviorSha256: '2bd48f6730cfd17b15ac3cf8797a3e484a5637825d5ca3a13e5445563a63b9d9',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'c2e68ac5-cfff-4b76-8062-25a82fdf9a5c',
     name: "Liliana's Triumph",
     handledLines: [
@@ -8929,55 +8847,6 @@ const BATCH_CHUNK_005: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-005',
     patchSha256: '8a958514d089901802fc87789d601c7ee6be45fd02ff4380612dc94652181e2a',
     behaviorSha256: '89b0ae0d22d899dcabb92ecc7b16a40243a84e2219bb01fdef7a38d5976abf96',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '9684447a-5955-4bc7-8ad0-8bb8b316873b',
-    name: 'Throne of the High City',
-    handledLines: ['{4}, {T}, Sacrifice this land: You become the monarch.'],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 4,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 0,
-                  R: 0,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-            {
-              kind: 'tap',
-            },
-            {
-              kind: 'sacrificeSelf',
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'becomeMonarch',
-              },
-            ],
-            description: '{4}, {T}, Sacrifice this land: You become the monarch.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-005',
-    patchSha256: 'a45126c7256146804065035b97bb6da1e89b9b8e3b99262663986a5fa966bda0',
-    behaviorSha256: '3cbb898910841ab6fa37c310f3abc96e6ee08d98d7d92742dceac0be31048f7c',
     acceptedBy: 'main-thread',
   },
   {
@@ -16595,54 +16464,6 @@ const BATCH_CHUNK_009: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-009',
     patchSha256: '118ef21aafaeeaa73cd02f4b3e015802d6f761fd50757f2db0356df59b7f8174',
     behaviorSha256: 'd33dfb836dc747fab6221dcdfdb8ed2078ea29081983ab5fefd57ca5f68950ac',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '3e56606d-562e-4c77-9769-213997fea28e',
-    name: 'Cunning Evasion',
-    handledLines: [
-      "Whenever a creature you control becomes blocked, you may return it to its owner's hand.",
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'becomesBlocked',
-            subject: {
-              kind: 'permanent',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                ],
-              },
-            },
-          },
-          optional: true,
-          targets: [],
-          effects: [
-            {
-              op: 'returnToHand',
-              target: 'triggerObject',
-            },
-          ],
-          description:
-            "Whenever a creature you control becomes blocked, you may return it to its owner's hand.",
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-009',
-    patchSha256: 'c2ef897df05b415e5804d2f24d641eefdde65bf2e24a3d1a8267ca09c94de6d3',
-    behaviorSha256: '9dc32ed3ecc49c4be6b6538839ef76741086f663c3cebc12552c33438bd34740',
     acceptedBy: 'main-thread',
   },
   {
@@ -24953,37 +24774,6 @@ const BATCH_CHUNK_012: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-012',
     patchSha256: 'a800f07d3a68423ea54c88a720e973f515dd5fac1d25583e40ef1c4ed7701576',
     behaviorSha256: '147fdc503598bea181650268ebc096be61541cc30aea9e086f089605086357b9',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'a7894a81-8c0a-4015-8bc1-2698cf5306d1',
-    name: 'Thorn of the Black Rose',
-    handledLines: ['When this creature enters, you become the monarch.'],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'becomeMonarch',
-            },
-          ],
-          description: 'When this creature enters, you become the monarch.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-012',
-    patchSha256: '2419bdbdff44213a56bcddcbf36593933671fbe3aa0e4f7d718ac2b81c257682',
-    behaviorSha256: '32519f789d8fcfdd70e92f9a4aa1bd783afa21d31f1bf575712459ca56c4f9cc',
     acceptedBy: 'main-thread',
   },
   {

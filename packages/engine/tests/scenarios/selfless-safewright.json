@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "card": "Selfless Safewright",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "selfless-safewright-chosen-type",
+      "title": "Selfless Safewright: other permanents of the chosen type",
+      "clauses": [3],
+      "instructions": ["Cast Selfless Safewright and choose Bear."],
+      "expectedOutcome": "Scenario Bear has hexproof and indestructible. Scenario Ogre doesn't.",
+      "seats": {
+        "P1": {
+          "hand": ["Selfless Safewright"],
+          "battlefield": [
+            "Scenario Bear",
+            "Scenario Ogre",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Selfless Safewright/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "keywords": {
+            "card": "Scenario Bear",
+            "player": "P1",
+            "has": ["hexproof", "indestructible"]
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Ogre",
+            "player": "P1",
+            "lacks": ["hexproof", "indestructible"]
+          }
+        }
+      ]
+    }
+  ]
+}

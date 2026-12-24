@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "card": "Regal Sliver",
+  "supportCards": [
+    {
+      "name": "Scenario Sliver",
+      "typeLine": "Creature — Sliver",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "regal-sliver-crown",
+      "title": "Regal Sliver: two Slivers",
+      "clauses": [1],
+      "instructions": [
+        "Cast Regal Sliver with four Plains, then cast Scenario Sliver with the fifth."
+      ],
+      "expectedOutcome": "P1 becomes the monarch from Regal Sliver. Scenario Sliver then gives Slivers +1/+1.",
+      "seats": {
+        "P1": {
+          "hand": ["Regal Sliver", "Scenario Sliver"],
+          "battlefield": ["Plains", "Plains", "Plains", "Plains", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Regal Sliver/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Sliver/"
+        }
+      ],
+      "expect": [
+        {
+          "event": {
+            "type": "monarch",
+            "payload": "P1"
+          }
+        },
+        {
+          "stats": {
+            "card": "Regal Sliver",
+            "power": 4,
+            "toughness": 4
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Sliver",
+            "power": 3,
+            "toughness": 3
+          }
+        }
+      ]
+    }
+  ]
+}

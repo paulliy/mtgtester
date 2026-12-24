@@ -115,6 +115,7 @@ const PERMANENT_ONLY_COSTS: ReadonlySet<AbilityCost['kind']> = new Set([
   'putCounterOnSelf',
   'returnPermanentToHand',
   'exileCardsFromGraveyard',
+  'untapSelf',
 ]);
 
 export function hasPermanentOnlyCost(costs: readonly AbilityCost[]): boolean {
@@ -317,6 +318,10 @@ function parseActivationCostsUntraced(costText: string, card?: OracleCard): Abil
     }
     if (part === '{t}') {
       costs.push({ kind: 'tap' });
+      continue;
+    }
+    if (part === '{q}') {
+      costs.push({ kind: 'untapSelf' });
       continue;
     }
     if (part === 'unattach this equipment') {
