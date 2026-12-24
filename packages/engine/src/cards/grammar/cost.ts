@@ -113,6 +113,8 @@ const announcesXItself = (cost: AbilityCost): boolean =>
 const PERMANENT_ONLY_COSTS: ReadonlySet<AbilityCost['kind']> = new Set([
   'removeAnyCounterFromAmong',
   'putCounterOnSelf',
+  'blight',
+  'handCardToLibraryTop',
   'returnPermanentToHand',
   'exileCardsFromGraveyard',
   'untapSelf',
@@ -244,6 +246,32 @@ function parseActivationCostsUntraced(costText: string, card?: OracleCard): Abil
         count,
         ...(type === undefined ? {} : { selector: ofType(CARD_TYPE_SINGULARS[type] as string) }),
       });
+      continue;
+    }
+    // "Exile two creature cards from a single graveyard" (Night Soil).
+    const single = part.match(
+      /^exile (two|three|four|five) (?:([a-z]+) )?cards from a single graveyard$/,
+    );
+    if (single !== null) {
+      const type = single[2];
+      if (type !== undefined && CARD_TYPE_SINGULARS[type] === undefined) return null;
+      costs.push({
+        kind: 'exileCardsFromGraveyard',
+        count: parseAmount(single[1] as string) as number,
+        single: true,
+        ...(type === undefined ? {} : { selector: ofType(CARD_TYPE_SINGULARS[type] as string) }),
+      });
+      continue;
+    }
+    // "Blight 1" (Gristle Glutton).
+    const blight = part.match(/^blight (\d+)$/);
+    if (blight !== null) {
+      costs.push({ kind: 'blight', count: Number(blight[1]) });
+      continue;
+    }
+    // Penance.
+    if (part === 'put a card from your hand on top of your library') {
+      costs.push({ kind: 'handCardToLibraryTop' });
       continue;
     }
     // "Mill a card" (Millikin).

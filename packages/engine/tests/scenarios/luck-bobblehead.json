@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "card": "Luck Bobblehead",
+  "scenarios": [
+    {
+      "id": "luck-bobblehead-roll",
+      "title": "Luck Bobblehead: roll the dice",
+      "clauses": [2],
+      "instructions": [
+        "With all four Bobbleheads on the battlefield, activate Luck Bobblehead with one Wastes."
+      ],
+      "expectedOutcome": "Four dice are rolled, with a tapped Treasure for each even result.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Luck Bobblehead",
+            "Agility Bobblehead",
+            "Endurance Bobblehead",
+            "Perception Bobblehead",
+            "Wastes"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Luck Bobblehead/"
+        }
+      ],
+      "expect": [
+        {
+          "event": {
+            "type": "dieRolled",
+            "count": 4
+          }
+        }
+      ]
+    }
+  ]
+}

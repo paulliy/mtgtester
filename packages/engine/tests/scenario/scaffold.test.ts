@@ -139,6 +139,15 @@ describe('scaffoldCard', () => {
     });
   });
 
+  it('activates a graveyard ability and expects the card itself back on the battlefield', () => {
+    const { file, units } = scaffoldPool('Reassembling Skeleton');
+    expect(units[0]).toMatchObject({ part: 'activatedAbilities[0]', status: 'scaffolded' });
+    expect(file.scenarios[0]!.seats.P1!.graveyard).toEqual(['Reassembling Skeleton']);
+    expect(file.scenarios[0]!.expect).toContainEqual({
+      tapped: { card: 'Reassembling Skeleton', equals: true, player: 'P1' },
+    });
+  });
+
   it('reaches an upkeep trigger through the turn structure, from the seat before P1', () => {
     const { file, units } = scaffoldPool('Phyrexian Arena');
     expect(units[0]).toMatchObject({ part: 'triggers[0]', status: 'scaffolded' });

@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "card": "O-Naginata",
+  "supportCards": [
+    {
+      "name": "Scenario Captain",
+      "typeLine": "Creature — Human Soldier",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "3",
+      "toughness": "5"
+    },
+    {
+      "name": "Scenario Shrink",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Target creature gets -4/-0 until end of turn."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "o-naginata-falls-off",
+      "title": "O-Naginata: too weak to hold it",
+      "clauses": [1, 2, 3],
+      "instructions": [
+        "Equip O-Naginata to Scenario Captain, a 3/5, which becomes 6/5 with trample. Then cast Scenario Shrink on it, for -4/-0."
+      ],
+      "expectedOutcome": "At 2 power it loses O-Naginata, so it is -1/5 without trample.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Shrink"],
+          "battlefield": ["O-Naginata", "Scenario Captain", "Wastes", "Wastes", "Wastes"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Equip/",
+          "targets": ["Scenario Captain"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Shrink/",
+          "targets": ["Scenario Captain"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Captain",
+            "power": -1,
+            "toughness": 5
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Captain",
+            "player": "P1",
+            "lacks": ["trample"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["O-Naginata"]
+          }
+        }
+      ]
+    }
+  ]
+}

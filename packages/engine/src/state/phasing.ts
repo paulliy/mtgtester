@@ -6,6 +6,7 @@ import {
   expireSourceControlEffects,
   retainAttackDefender,
 } from './objects';
+import { gatherRuleStatics } from './queries';
 import type { GameContext } from './types';
 
 /** Player shields expire as that player's next turn begins, before its untap step. */
@@ -21,8 +22,18 @@ function untilNextTurnActive(
 }
 
 /** Teferi's Protection: the life total can't change until the player's next turn. */
-export function playerLifeLocked(ctx: GameContext, playerId: PlayerId): boolean {
+function playerFullyProtected(ctx: GameContext, playerId: PlayerId): boolean {
   return untilNextTurnActive(ctx, playerId, ctx.state.playerProtectionUntilNextTurn?.[playerId]);
+}
+
+/** "Your life total can't change": Teferi's Protection, or a static they control (Platinum Emperion). */
+export function playerLifeLocked(ctx: GameContext, playerId: PlayerId): boolean {
+  return (
+    playerFullyProtected(ctx, playerId) ||
+    gatherRuleStatics(ctx).some(
+      (entry) => entry.static.kind === 'lifeTotalCantChange' && entry.controllerId === playerId,
+    )
+  );
 }
 
 /**
@@ -31,7 +42,7 @@ export function playerLifeLocked(ctx: GameContext, playerId: PlayerId): boolean 
  */
 export function playerProtectedFromEverything(ctx: GameContext, playerId: PlayerId): boolean {
   return (
-    playerLifeLocked(ctx, playerId) ||
+    playerFullyProtected(ctx, playerId) ||
     untilNextTurnActive(
       ctx,
       playerId,

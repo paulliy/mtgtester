@@ -115,3 +115,23 @@ export function xFamily(action: LegalAction): { key: string; x: number } | null 
   if (typeof choice === 'string') key += `|cost:${choice}`;
   return { key, x };
 }
+
+/** The facts about an option that its targets decide when they change its price. */
+const TARGET_PRICE_KEYS: ReadonlySet<string> = new Set([
+  'targetingIncrease',
+  'manaCost',
+  'paymentSourceIds',
+  'paymentSourceNames',
+]);
+
+/**
+ * The key shared by options that differ only in their targets and the price those set, or null
+ * when no target of this option can change its price.
+ */
+export function priceFamily(action: LegalAction): string | null {
+  if (action.type !== 'castSpell' || actionData(action, 'targetingIncrease') === undefined)
+    return null;
+  return JSON.stringify(
+    Object.entries(action.data ?? {}).filter(([key]) => !TARGET_PRICE_KEYS.has(key)),
+  );
+}

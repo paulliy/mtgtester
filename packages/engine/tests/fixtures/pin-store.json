@@ -36,6 +36,7 @@
     "Agatha of the Vile Cauldron": "7579586efb9e5803a854632d9c1c3471e799cfe0c5558ab379e734724f1cbb3f",
     "Agent of Erebos": "0d86b7f9e4f8279939f2ddef6000e6998e5b4668d738e6d1778eac6510295e64",
     "Aggressive Mining": "97685b9e71adbdc76e1c018779314f7c360d5cfc47d4a31bb19835ecb83472c2",
+    "Agility Bobblehead": "fe7d197b62c9662c1cfce99df8f2c8b7fc701dfa37e2f5a3a7fc34ce40d830b3",
     "Agitator Ant": "02655069d32bb3566e265f4d4ee06a65e89067c753c393dcb57eca89f7cbb53a",
     "Aid from the Cowl": "7e1bb51174f4a8f7e4dc454b6fe637806164c8e7d7c0372d90a6c195b06320ad",
     "Ainok Wayfarer": "d5f25b5b2ed081c24b1c2263b4cfec7ec02e463e912500e122aa508c5d8c3997",
@@ -88,7 +89,6 @@
     "Ankh of Mishra": "0040a63d5389cc55b4c52f7dc7797420c011f82b899841fe151f373a0a123f95",
     "Annie Joins Up": "00f134c33bd4b141e8fa9b4bbbca4985f91d4b1e41f52cf47192d2db63075d26",
     "Anointer Priest": "edcb32be1141c100f1794da50b0b1ae82a28ce332cd15e199fc8964c01cbdd5e",
-    "Another Chance": "ff2e9705c2f93973854871dae63f96cdf5fa2ed798dabec63f8b26aea42e7535",
     "Anrakyr the Traveller": "1f11aa229db25bcdc8cb4b657fc98252b59975ad92a97811bae330033a79dcf9",
     "Ant-Man, Elusive Avenger": "37798e8aae0207bee8fdf6e9ecd0409f8df29eed9fc0456af506374c13b8aef3",
     "Anticognition": "0dc5dd3ebad106206fa1aa943bbf96e2f05bf800831c4de655b4287083c7483c",
@@ -110,7 +110,6 @@
     "Archfiend of Ifnir": "6c5032145f59037b03b32b5eb8f73eab0da3e75df607c7485f5531b4f3e7d6aa",
     "Archivist of Oghma": "68d998be53358e8f71ba8ba0b365c92a36ea9ac329ae98494179c7d7370bd603",
     "Archon of Absolution": "9bd606953d9c7d2b28966ca403927c18bb825ffbfbac485fc051b9528b23014e",
-    "Archon of Cruelty": "86e9108305baaf95bbb7046d1011883356c37691fcf3a6b4d1ccec2d1d8a3ced",
     "Archon of Emeria": "621a6663ea180829baaabb0673010fe7177bbd7976d0d5f7099cb9beb4ad9a7f",
     "Archon of the Wild Rose": "2de9a7c6e9f09ef453d04fbf14660cd5e0485816132727aa505eae21530fdd8e",
     "Archway of Innovation": "914f165e8306b0f36ac0476ff3bb661128d3a2d61e4fe9a926e91567820477de",
@@ -164,12 +163,12 @@
     "Barrin, Tolarian Archmage": "fb27a43324a85d19be64e02c5810c2ceeae8d508e26007a824c8ad7468341d2c",
     "Basilica Shepherd": "06ce3e737e514f189fb5b6a80ce26809e737067073b2f1e7b10cc01d049cf15b",
     "Basri's Lieutenant": "11ada25f5aa01a06f88e6c5d6c3e2eb043773ee92fcc34a2439cc3f9ef2965a3",
-    "Battlemage's Bracers": "62233cbab624d0018133ea1a9ea22ada9534f817d79b75cb4d5285a78438d218",
     "Beacon of Immortality": "153f104e6866d6f1bd11a93d2c31e5653a7dc8a8d51dc3ca4ba21986b2c1f956",
     "Beacon of Unrest": "e8e9347132f2e3a9e1529d4ac633e47efaa45a78780e6efb21226d155a7c58d4",
     "Beanstalk Wurm // Plant Beans": "02f950e975bf811cef8ede88a5696b037d694e2bf32db8f67bafc9c9060c6648",
     "Bearded Axe": "b2105f04a93987bc8ab4a9e513e969be20e72774b4d80d07845be60e346fb69f",
     "Bearscape": "6e18fa9577cf852e51d97fcde12db705e9fde49b5076b3b9da21554164766ffd",
+    "Beguiler of Wills": "f1b677681d81a2fc23fbb5dd372b948266706d868d9ac749addf6d4a90375e65",
     "Behind the Scenes": "ad721a5ae15aa71170e41a498ce9786e7e52b631bf79b17bca22cf44c2ed44ab",
     "Belladonna Took": "65b2c91a9085899dbe7b631298e7cc2893a867f894c885688c34f3a4d2c5525d",
     "Bellowing Bruiser // Beat a Path": "b23d048f04885d184c1634cb78310f62474c642fee6fd87be43a96c9990a7d77",
@@ -213,7 +212,6 @@
     "Bloodsoaked Champion": "9b720f574ba6b7753945f01e9fe8e62c874f663fe930c5433edc34b0747039b7",
     "Bloomvine Regent // Claim Territory": "923a1d4e57487e65b17e92d1cfa6fdbf5afbd6b3d0f858826bd94ced7b8b6372",
     "Blowfly Infestation": "6235bb38b7966d296625fff21022e5e160d77b8d70858febb7cdf744447f9c59",
-    "Blue Sun's Twilight": "74f25bfdcd0f69f447122b20035361f2ecd6dc534d29b74f9c356541c44c23d1",
     "Blur of Blades": "ea522ddfaffffbcb02069421f8a25bba4867265aa0281ac0b9b4bfcb76e80dc7",
     "Body Double": "90cf3e5fc115e6b71682926e0a4b5a9f364dad27c7b0522a09fcdcf31d0a8f38",
     "Body Launderer": "f44de0fbad37339ec628a08e13433d825b21fd8bf9721e5cccd3725082d7a92e",
@@ -227,7 +225,6 @@
     "Bone Shards": "32236651e7211052e7c9d68763cb0fff7e69601627a9530f62d28c03d0f7a1b8",
     "Bonecrusher Giant // Stomp": "c451596f87858811be13f73223f7182c03c4dc4577eb90799e75c672ac826675",
     "Boneyard Scourge": "0eef14d16679bae77fed2b222abd070696aaefd262a44713a1603d10a325f051",
-    "Bontu's Last Reckoning": "d5c2317be2b605bb2a393262c5e3ca98edb04d64c4fba8ed0f4c4cba4d1f1119",
     "Bontu's Monument": "338a719e0624e3dac50ec993e572d2265d8ea7983422626593b78107b9c7f963",
     "Boomerang Basics": "6fa1745354ef56982318403152c37fb34ccaa8960340cb224a48e9a37477f58b",
     "Boseiju, Who Endures": "e13a9c4ab62181dc08a0dc0efb251f9bfb97aa8fce2c5545561f0b78e868970f",
@@ -249,14 +246,12 @@
     "Brawn": "10583819430a86ebc429e4854768eeaae6f25a98d788fd3289b10431d8519a71",
     "Brazen Borrower // Petty Theft": "62efb96494fc527e2143cfaebe8bed08f63c55126dd6e23fc1f92ad7206a7f08",
     "Brazen Dwarf": "eb1e1821bedb88e3ff492af79a4b5d6a85e5baec5bce5c30baa11494c8ef134f",
-    "Breaching Leviathan": "8a4ce22b0009a00848316d3592fd4517f02d7384f71a24142f182b7f4846891b",
     "Break Through the Line": "9cb71d0c87f59c79daa8d867379dca114379f98ae35b2fdc7a0552622ed9fb5b",
     "Breakthrough": "6b8b55e24bcf5c9cf2a0b313ca80cac45adcc96f78ec42923ccd89a55e095f82",
     "Breathe Your Last": "b9ff784b7c377a57d7186dbf466d637e72fa70729e3c4efeced2ce56330923c3",
     "Breena, the Demagogue": "1a3ea33cc0a417228dcd76cf55f55186215b4f741905684aaeeae17e74d16996",
     "Brightcap Badger // Fungus Frolic": "cd044e60e81ff9b0e085493c54f6e99336f463f4dcc0a11efbb16b2507620ec1",
     "Brine Elemental": "79b1edf777ef1fa6b61fd3fbd1839ab1cce0c3375b26d6d14df0474f925a3ff0",
-    "Broken Ambitions": "d132f608e6b1fcb3b1dea335f65d06eb2e11934f5bf29dc0b96f55209ec3f4cc",
     "Brokers Ascendancy": "72e8b7b608f059f8a980ec897f1ff93007a34258697c9a3b0a5a711ebd87e4f9",
     "Brokers Hideout": "9bb13d41853e16160f5e38c4c1470a7b91403284e0e1306f001227d86a7435d5",
     "Brood Sliver": "3f38fecc0c609356f9f250eb19d38b04f16d4d1ef4230c96e609fba9fe6d7c16",
@@ -268,7 +263,6 @@
     "Burgeoning": "17b4ed7022baae45025180257eb917451e5107b43824e436a254f0a76f7c7d96",
     "Burglar Rat": "d10871deff9167d8039379d8d7592288c0e22b5f63222c5734372e2de9669e47",
     "Burning Earth": "c9d3fc796dc7bcd8dfafa4436da71f273a4fe6118e619a527d0c818d0334c58e",
-    "Burnt Offering": "12bb1c59e3f8ffd6991141880c477bcd0d7a27b59cede0cdfb690f1ffb75d5ff",
     "Burst of Strength": "206527eb5bdd82c2847b01cfffead941f32c30165781efbf6dd79878e3ccb832",
     "By Force": "63066b587cd12413796d6c5aeabff60fdcff4cc4e88265290e0490e50ee21c4f",
     "Bygone Colossus": "705e22feef426f516e05a89428ed66fd1498c11383ebafaa5883f22d73696615",
@@ -277,7 +271,6 @@
     "Calamity of Cinders": "0b9bd3074f36fd9290094e262f04fe16b2dd2bdbd56384ca85787f5109b22acd",
     "Calamity's Wake": "814fc8b949adfcc48abe0db9de182891b79acec476321d1fc994878d30ec013f",
     "Calciform Pools": "2a8c6f3a520f2a4f61ca047ff2abb48dbc24d0bf28c7db6b6943176165b335d2",
-    "Call a Surprise Witness": "e6ba9d2c58751cf7ce0cd2be0cb72b2fdd634eb047152353d9a8f8fe7ae4675e",
     "Call Forth the Tempest": "c48b93c22b22cbd4fc9fdac7bb9504e1651e7a9025e5e3bf58d675be756241f6",
     "Call the Spirit Dragons": "762adb698ed8afe8f0b0a1d2f2d91d61c68f7f8bdcb79ea73873a07ec3d8236e",
     "Caller of the Claw": "a862ded34d7c32ca93f665ad17ee4ee0841cb92a9962a7af00876475d131cc7b",
@@ -343,13 +336,11 @@
     "Cling to Dust": "4bb4afa387a6b86e0f7e48c51d46b46197fb70be3c82332cc77f9e0419f15b0e",
     "Cloak of Confusion": "ad25a794244abd775a070eff00cdd3a8b80efa826b43b47d1f8d46d6f95849bc",
     "Cloakwood Hermit": "0e99ba0d2f894875d2fffc50d2b3d283d57474657a248922799159ab439e89f5",
-    "Clone Legion": "3b76f1f47a8e5a6883b37b189c06e9966d5324c7d8a25813a256dfeca9599322",
     "Cloudfin Raptor": "6059a642929cb3b6fe15c12369161e9532d34032ad41b5a2aa9c945d3abdcf9a",
     "Cloudshift": "f395c17bce6ec6a28a8660e3e654a9000472994865f503c606bf0994b6ce4977",
     "Cloudspire Coordinator": "d9ef75953986823ea624d303d636a855970cd1eb03b4d44f7311c202defbc579",
     "Coat of Arms": "fdc45ad96cfdeb87d8e0bf48152b29b7639bd5297c6a788ed6fd6cd9394d2f83",
     "Coercive Portal": "0e8d3f5950c9e0188d416adc24a8abb6b713021ab09b216c2f614f6a2aa25cc8",
-    "Coercive Recruiter": "f11d6994ebb80ad1ed98ae5652cb236cd0d6f62fd8a23740ff3fe739f40ddb42",
     "Coiling Oracle": "6a7ede4a200e490515953dda07bc468faa20aff040aa93de0c88ad1eaa5af3ca",
     "Cold-Eyed Selkie": "ab119a762e40d00c0539b10f8f46c8eca81592b4bff5e4c80eae4c48f9c50aa2",
     "Colfenor, the Last Yew": "0303d70134d386af4d068799f80faa3823df7b662546bfab303d3cc16e18cc49",
@@ -358,13 +349,11 @@
     "Collective Restraint": "374c45dba58993d52b86b632377957213e594313156b74d1be0a7e01f5457161",
     "Collector Ouphe": "85cbd6dd67d5c09b876ec1c932fd418e9c78414ed3f263612a7499c2817adbf2",
     "Colossal Badger // Dig Deep": "e2de0bea44b3ebe4fcbc504727825bd38da4c3ee45e6262a40957a50cf32a070",
-    "Colossal Grave-Reaver": "45e562b97fa792e99e7ec03f289b4e6bdb89687ceb0bfa3f598441e0ebcc8c2d",
     "Combat Calligrapher": "14ed62e99aefd29f2bdb7438445b5787d32bdb14c528e3a05d8e02154c55bc25",
     "Combat Celebrant": "ff30d7e754e92bf41cddb67b4bebe20346a4b7309ab56b66dfdad4ae79e8d348",
     "Combat Research": "449093e28a67d3cda71010a8ec6e9c3c5588fab87f4d48d2dd1e6b768acbd572",
     "Combustion Technique": "0892d39f68321511331a8b7373373de0cfe0308208963ef504e08a80cd152635",
     "Comeuppance": "c51d55e7df204a7b74f5ccfe5f5a58b4349adecad02f0c0fe15b2b1940059d75",
-    "Command Tower": "27fb07e7236986f99d419e84fafb1316d127558adbf661d8d6ed2e595603d59d",
     "Commander's Plate": "aa9aadc58d05c19bf71b1514891b8e3dd141f8d07987351f77ab856677e64723",
     "Commissar Severina Raine": "9200ae6af242ab73ae0e623ff9b94302f168dd1b4719c05f7d6ba950f7777933",
     "Commune with Lava": "0fab3458ed3ca7d1efd8d517eef5a0a2e6e8e359de17f35ac165c671d0501c46",
@@ -375,7 +364,6 @@
     "Conclave Tribunal": "bead25eae71e919428001104ee03ad6fe6261144a909897511225298eb235fb9",
     "Confiscation Coup": "1fadc07ec77f7f2fe95bfb6763d9fe34ee120d2fa8aa0fda9074291b8c68ccd8",
     "Confound": "f5f38e4ca2d50d44ba951259e3f24fbf796b0233c14d911a13294c34a83e0d7b",
-    "Congregation at Dawn": "ed1d96aedd03c9d1474cc6e8a6a488d92f6ae56bc55c66643bda93158aafb7bb",
     "Conjurer's Bauble": "4cb1aa9db79e844b2c8d9afec5bff6dc5f2501586b3b47b2ef4a37c7460b0da8",
     "Conjurer's Closet": "d80cdb0f2c13939c9ac36f2137931ba2cd340fb6e524f8906c038be6c7818b2c",
     "Conqueror's Flail": "b10f2b106e34190e3c87c5d887349c63bc46cd8662ff718bbfc26df19755570e",
@@ -383,7 +371,7 @@
     "Consign to the Pit": "432ac6b2fdf0e5ca024d50ffc83ff7c4678a76afc4d1f3126d4c9a3d5fef3f06",
     "Conspicuous Snoop": "457ec00dd35bd3ed5cfa82a7bc3d389b8bb9069a021abd30d9ee77b6a93f8889",
     "Consuming Tide": "431b23d5699c2a85901b15f1b611fe306d94e207a5a0401574d9f3998d070eb5",
-    "Consuming Vapors": "2a6f5d6e2e159f93dff54d92e035c616b8401270befb97d6f4e90937abc87d6e",
+    "Containment Priest": "a1330c9afcccb97795642188da6a1ee6044f9c64a1e458b99b3efd50725492fc",
     "Continue?": "173d09e49ae335e1224ad4330e4b492c981e827aa07a0b6b5f761de501582116",
     "Control Magic": "f0e7711fb61915d2e652e71b5504177acc5667652bb4b54a236ecb5f82998994",
     "Convergence of Dominion": "d6f51e80f201a57dad225bd9f055c7d41727a5a5e286652550d2825dd828acdc",
@@ -391,7 +379,6 @@
     "Cornered by Black Mages": "542f04d2c899fc88f3f65708929b21e648ecb2536c0a57afb7725a2bbec5d258",
     "Coronation of Chaos": "d03af19aa8c7e964e3bb843d80dc62f9f051591bbac991c9af8cb00fbf762ce9",
     "Corporeal Projection": "aec95c4865c4bbd4a2677e0d83f58115ba6b88a9297b5b5e8d92a072f5d040a0",
-    "Corpse Augur": "28ddaf117bd60fc125094e8cb012844ca681ef3851a018c05de1e30feef9652c",
     "Corpse Churn": "20c9cf9ec344744385a8b97e77c1d466da09c94fb6a232f90bd97b3dda135a76",
     "Corrosive Mentor": "0faed496072e8f0d88b1268acb7070b2e2fc5ef0984b6a2433d7dc2155032f3c",
     "Corrupt": "fd18d71e6e09447a4ad5d331f9b9445513bbe0f0d1339d6596c4cb12a621f498",
@@ -430,7 +417,6 @@
     "Culling Ritual": "aea038429fb734f8e8ca6be219be2f055e1a26980d3995a08f335aa8f576c2b7",
     "Cultist of the Absolute": "301da23f0fc71f551d69150135525ed776d3c104351b0f0c78ef461c39464e21",
     "Cunning Nightbonder": "3d37565f618c2fdebeaea2acc7d781c4921b707c192a77738e54693893261c0e",
-    "Curator of Destinies": "b1e54c321d5e64ca32892350de95246903135fee99f4a1a10d66664bb3151663",
     "Curator of Mysteries": "c94719b592fd11da441c6ff8911ddeea1804700914262e9c6e28a6ea7caeda17",
     "Curiosity": "5cf8bdcd0be7d937d7c0549106fdb44c07c996628702dba774a2c0d5c2ad07a0",
     "Curious Pair // Treats to Share": "853803a1a7608887f1d3d1a7a8ba4c532231c0f6b6520088455083135ddc6351",
@@ -447,11 +433,9 @@
     "Cursed Totem": "7012f43d1e701d6d846e5069d26b041e8093c09d5cdbc9097b781b0ef32d9b4d",
     "Cut a Deal": "ebb114b6bfc41cef8114727a540ffd8b6f277c16b451d9652f5e2e1025a29b2d",
     "Cut Down": "e65d75a505e68e0b3aa978243c342ccd55d76080a4cd3e8ce5c55c69a6c920cd",
-    "Cutthroat Negotiator": "54fe81b85a5c79a3461ccf763091946ccb9afd48f55624f773d2b00030dde8b6",
     "Cyan, Vengeful Samurai": "39282e1eac35522b707c53a36967acea69b0bc24e09ec3781d4a2deef7cdb19a",
     "Cyberdrive Awakener": "d2edb095445544634d22bc1dcfd247aa2112d31f3ff22db6745d2aa530e7b1a3",
     "Cyberman Patrol": "c66595784807c16fa36f32d98c5bc371560a9ec40be46ab6cac671823016acef",
-    "Cyclone Summoner": "4996f25510733a24b724d69aac1bdbef56717a29732cac555bda87a0bd013814",
     "Cyclonic Rift": "e7bcda93b9a5eb7da57ef672cc3d98c8ef99ae5f56ffd1c15eeeb84d5cdace66",
     "Cytoplast Manipulator": "faac653c0a227cf33a3c44758770b9fed072d8d1fab969d7def6eb9d8c19f642",
     "Dalek Drone": "e448d902c5bd0808b67f4f27a54f0110057465c308cfa75548eec4977e9dda9d",
@@ -464,13 +448,13 @@
     "Dark Confidant": "5c863d76ea0fab57e7161cd133318e755931aeab32971b0985d9149b35b2346e",
     "Dark Deal": "60aae2e7c035845345061415d981038fde4e53b25d440d8ba338e0cbc15c1ee7",
     "Dark Impostor": "41c59bc064df61ca73f5050fae328918f18db71172f1ffc15ee9f49fcefea10b",
+    "Dark Sphere": "5dbfe717217a35601eb19f31ed08212edadf44e670ed81879e6993febb8c72ed",
     "Darksteel Colossus": "2f77fc8d5cf38b9fbc31d322725389e4e4c0f8490d8b62335175062c08c90111",
     "Dauthi Embrace": "6bcd1990759fcb30c0eebf66fca9b88852e9687b5f974bee414ba706b93e173f",
     "Davros, Dalek Creator": "79df2a06aa00984374a893369cfd567c1f8f90f5b7a100a65e6bca57af73dd65",
     "Dawn's Truce": "9b94a7f24557052e39ba56e4a491a924a83f664f8eea7d2f37ff14dcd488877b",
     "Daybreak Coronet": "23f4e7a521f8f76688b7e082b0892d111771c2ef0e30e9d2bea0f1c56d95c372",
     "Daydream": "13ab2730dc1004a883285aacfbe095997374263e17d0fea8c5cf0bd56b5e0827",
-    "Deadbridge Chant": "b23ae8f99f3ea5bb277f2b60f9634542bc132914b391118b07132b1511ea10a4",
     "Deadly Alliance": "b2b2f064879268b60f05df41c6786b4a8ceca395b24039d44592afbb306b2a86",
     "Deadly Tempest": "efe63cf6c48757131bed7143022e265c7f9702bdc93f23643675f123d0466c7c",
     "Deafening Silence": "6a34ae14eb2e264035ad80521b0eca32dbe9b933dbc30b35a6cfd219e0f47bea",
@@ -488,7 +472,6 @@
     "Defiling Daemogoth": "56224c3eee30826e556aaeb9460b34744364028fc31f33642a2e638182b084c2",
     "Deflecting Palm": "3993eb90435f19d48756dd73a5c98c1f311389efee795e82a5f8aa58277b936a",
     "Deflecting Swat": "86d8f5d8bf34253fc713b8bf935e1c6e32f8ea805d57df0a112f54344f26f9fe",
-    "Defy Death": "2f53c21a5c8ac5ca99a5ba14c866808b13c9bdf73c141584f0a041d5d580d0bd",
     "Delirium": "7f67096386be6374ad6079171689a2ceec128353a3e0e2abe544784ad5181573",
     "Demolition Field": "2503247b24bfeed4e14979a45f01e42b3f211897394ee4d34a580b71a15a4a3e",
     "Demonic Ruckus": "489d0201dbae0bd37d25fa2dcf1a9acabd58303298dfec9f77cf4165625f7bf2",
@@ -505,6 +488,7 @@
     "Desolation Twin": "c1b607a4a9464c1dbf506d604ea2811a5ef4182349ed468ebda6aa0f6fe0883d",
     "Destined Confrontation": "08b15a05c12322c4b223940adb65db080b70d4d983d983e765fcfe3d11991e67",
     "Destiny Spinner": "c9148023c8d81e4cb4c5e2a2e88a6885a2b8ca9ff28439166028a0dc78438e6a",
+    "Detection Tower": "3d212ffd3e612c7f7cd504879830f79c25f3e5fdf7ddb79af3cb966f541a13ad",
     "Determined Iteration": "f87126a488d459b97b66e50df2b82cd2b72e71f6758b509a19ca1256adc7f70d",
     "Devastating Onslaught": "2b25f907c9edf4364d1e19779a7301851dd34af0c6bf6fadbeefd1ddfcd3e842",
     "Devastation Tide": "99b1cff7f58f3501cff71eb6dafb28317aefe4ca0c9c2dddfc2d9ea03d88194a",
@@ -538,7 +522,6 @@
     "Dogged Detective": "a1908709ad271b80da7b762363dfaa1367240fd47704c4c3f0ad46518e9ef79a",
     "Dollmaker's Shop // Porcelain Gallery": "1c35524e7fddd802fb1b0914bd1b6b10a1548ca20a8eaae70c839e1401173412",
     "Dolmen Gate": "10d1094263d59de99d21f85d166e15997bfcb1478c8a2717ed7f734834a70605",
-    "Dominating Vampire": "9b7f6d70da0e282a961cfac949931d4af5ffcbdaf025847b545941ba7336e159",
     "Dominus of Fealty": "f5ce5fba7856740fce0b58288e624a9011e6f91583651652174652bf67552e1f",
     "Domri, Anarch of Bolas": "ae8856d7f137f29f5add778ae6cacf3a47ae37e4f8d0a52d47ff0f9e3d99ae57",
     "Don't Make a Sound": "44c77db15c9f10e80ea3654b1b15e812dd67c0eb76efbb3bcf3316c4ec8db758",
@@ -583,7 +566,6 @@
     "Drownyard Temple": "04f29f1380d0adff0063a31415d8de7f9d7d267acd4a1a0edfbf4c503684712a",
     "Druid of Purification": "ad0aec5a820bd47f7731dc2f6350d35f77a1277ebb5a26936dd47d863df62633",
     "Druid's Call": "59ebe19cc0a9ffb22bb8eac5f9310f75b336ac776fd74005dd92dc835faf46fe",
-    "Druidic Ritual": "947eddcae0dd902dcfa42e0cce62e9a47494729a4aa997498213afed30cb89e6",
     "Druidic Satchel": "c03e1d54e8036656b427d77e73945eb1d9c5d5ff34b3a4a4cb8b8815d398abb1",
     "Dryad Arbor": "989a109bec91371f25030cd86ec47294c92f20a9590facf02e5f7076dbbc4983",
     "Duelist's Heritage": "908b2f6e15d136d51dd920e704ec04d5f396d1af17eada7bb6afe7f346439f6d",
@@ -612,25 +594,24 @@
     "Eerie Interlude": "074daf3d2b46e8b6924727c163dda02b2be78d7e8de7a41c8ece0ac363d0a319",
     "Eidolon of Countless Battles": "9521b9cb47cf5c1b8466cdae9cf1cc77d457c42d819d64e88186423acd12a756",
     "Eidolon of Rhetoric": "04b3df73736dcb9a4a762fe66a170612fa78a1de5e93707948c29f82679ac2b6",
+    "Eiganjo Castle": "717f142e552fa0a0ca3ce8b0ecd1c2e4ead9e1914aa2ddac66561ac03c2dd47d",
     "Eiganjo Dynastorian // Replenish": "6c4b262016dc94d02325fc2f0ae096b8169a558d8ce1bce59c14ba11d5447b2a",
     "Eladamri, Lord of Leaves": "8c7e05e1d2fb58de86954621641efae6526f42b7e7c3144ea22148fc03d50afe",
     "Eladamri's Vineyard": "f7084e023b7f7911ab1837a2fc4c4de80ba41589685fb61a456bfff6a10beeea",
     "Eldrazi Conscription": "89260b61c79de7bbe5a6665d51c5798add420bea6cf7b8eb3510220bb8baeebe",
-    "Eldritch Evolution": "b2d3bc3a6ebc6090aa8d490140d0f9fdbb1451fbf92ea605b0785a01b0f66666",
     "Eldritch Pact": "6eec56e9ed8a3a9192415ff308ede3420be067442e021f24ea3456953e00cd42",
     "Electrickery": "ea68376ab3f57c56cfc902f12a38c8a3c0cf553648d70a22cf98d679391c41df",
     "Electro's Bolt": "130f1b31b900398341221353cc06cf8a62b3f5fc336e6b42d27aacd3affe4c85",
     "Electroduplicate": "5b32e4add9490ab56c32ba0eb1c771b815ce068680700467e05105afc480d5a8",
     "Electrosiphon": "245eebfa3a24496cecef626eba227de367c2f16a927ffad96d25eb0dbd0af1db",
-    "Elemental Teachings": "590904ddda9daafe0b64d0f4cec488e70f082f010b1c879d1d5e0ee5ab233259",
     "Elite Scaleguard": "f6c49e6ad315acd29a654a4090c9a9344d977650d14a6b943eebf671015e5b96",
     "Elixir": "c8edddef05254789e7a472dcb361778eb21cfcbb7249d8117754c5dd16345413",
     "Elixir of Immortality": "9047c5b0e0bfd5bf313ad0145944c390af384eabf1cd7f0b756f64cebce5d9ee",
-    "Elminster's Simulacrum": "e5f3809351bff9e3bf1cb8398f42a01f11210ea0bb47f903811c0fc2ffe09193",
     "Elsewhere Flask": "bf45d4d070c522ede8885d2d567c2cf8ecd7a357a24b649b1200fd763769993d",
     "Elspeth, Knight-Errant": "13bbe53ebb0247b6f2612a426259b4e89ad3ef0e3b40effa79a1f922e09e097d",
     "Elspeth, Sun's Champion": "f5b723de7d51cdfef71c94c2dced237a0e5bc85d829562ed7df541619dd1689d",
     "Elven Farsight": "a63f011bcf3173571130e6dc2be9486a4cfa684085d44ff3102b41144fe9691e",
+    "Elven Passage": "0c0def537dd00ffd9312eff542cd0ab883b2c34016817beffb54966c543c1df3",
     "Elvish Champion": "c54405eb5239c1f1e0a2d244840aa7e3556a77fd337fc66c43625478c53a6dff",
     "Elvish Pioneer": "8648fe2a34f3c095f7a8a8697b2d9aa7992a8fbcba2e70c9a491d0829276ef7e",
     "Elvish Reclaimer": "79cb19f007b4bdeb2656b500bd976fadaaa2c0e09919c00975bf00dfe042326a",
@@ -647,20 +628,18 @@
     "Endbringer": "434533c93cb0450dd55f24792414937dfa6314439acf669dfb407f6513b76296",
     "Endless Atlas": "e1d31dc2c8118f97fe833d58fce9caf77240ad6f11bae0a80cb066638303a610",
     "Endless Ranks of the Dead": "e0419bd50591f3fc70c25e43cfba94969e4d4af2caa1882bad24d3d817d1ea11",
+    "Endurance Bobblehead": "efefc0e6ac1e1e47dcbaefadc71b66e0508bd380bd1149e8342c2f339f7615f4",
     "Enduring Scalelord": "beb280e9a872e6a8ae6e5b92a4327bb47807aa1cb89d7de0a5eda913c3932d20",
     "Engulf the Shore": "83c6cb9ec7ab8c8117d598b3713712505390b5d40c5b71e64e9de3350e3da577",
     "Ensnaring Bridge": "ed9753eaed35c993fbdcb6c1a4b684a01827da3b1783d8707f707d922a27dacd",
     "Enter the Infinite": "3a93eeb3e0620d3ca7e9a714d7dc4177fdffcfd2c20eb25b0378c36ee15985b1",
     "Enterprising Scallywag": "5f957879fb554ab1b2e8d0754d66ef477be318b6a5999440f4b22e8dee4b1fa8",
-    "Entrancing Melody": "1518a2373ba278be8ca05f4ffa8b5ec6d72a06dffcbdcb0f270ebbe5d55320e9",
     "Éomer, Marshal of Rohan": "005af46af027000d7bed4e07bc8b3e41dcb3bfcc0299cd92c702c3914fbf8589",
-    "Epiphany at the Drownyard": "de5a017571dbce2178eb1424ecb0bccb2ddf1632df57c165db19d163c06cb089",
     "Eriette of the Charmed Apple": "427382fa2460cff57a7df369156701a3a2c58178f0cec4ef5d1bf7909f937023",
     "Errant and Giada": "7aa15e2810e4434d02438b30ccc12bbaffd747ec4bc9f42849eaa28b7f9b52a4",
     "Erratic Portal": "2b475536a699050a9f7dac8b78ddaf80639270ccb7b147a8f1d688da7cf2bb39",
     "Escape from Orthanc": "82bad50387182e151dbc5d48f8ed6425f58ad0068f66c6dd2790c931900048dd",
     "Esika's Chariot": "e95587af8b88b8daa747e07608e8deb321742ff6acc3dbae7cdc4f666c50cf13",
-    "Essence Flux": "4628d8059cdebbd932d04207481937898a72dfef72c4edf3cd64f6fe47b108b0",
     "Essence Sliver": "a3ecdc6e25a9958a415f6b1b38baf89fa0a1c473b1035f13ed28d9618655b4b1",
     "Estrid's Invocation": "790500bd3ff03103fb82f1f4e1ab0de7be12274490680a3cc76d5dd4f2ae8a57",
     "Etali, Primal Conqueror // Etali, Primal Sickness": "e3b73f76b96885e3818faa7986a9265e04bbd1552cdf623b944dca2ae51976fa",
@@ -686,6 +665,7 @@
     "Explore the Underdark": "a65a1f12593c91ed307a32c4363899cd5bb8b1a18aac14cee9a23a7821b65ca0",
     "Exponential Growth": "87ffd4e25846ed3de69950fe9be47fec2f67b2aeb030d0b49ba9d32e91351ae2",
     "Expressive Iteration": "d5590037b1223c19eec19f928c0f1efdf6cb50bc5d802cd17cfd3c9666b60980",
+    "Exquisite Archangel": "46721f6cfe5fc1ceb44f9527e6eb7d36596a73fc37c1f5ddbfdaf5ecaf33b846",
     "Exsanguinator Cavalry": "cd004e9f2d0b6f29a3ec1b2fb63baf679fa5ec9e562933a9346184de0f213418",
     "Extinction Event": "b6c949d69de77a996778d8428554ce06aa33e42d7c18cc6b89e21dd163d0b925",
     "Extruder": "89a343bad9f632804c5ebd946b29f67fb3d5019283a87c4debd53e96369a3753",
@@ -693,14 +673,12 @@
     "Ezzaroot Channeler": "658155528083672e71a4f8e2a206a40fa8dc246d5efed532158321bdf039b77c",
     "Fabled Passage": "fd064f3f1c8289f7cd3a05433a31b03a8676ba4ce9035cd6706bd37087c9a7ef",
     "Face of Divinity": "0136b53b3753146ea0cb43099eb177852138964e918fb8f9181f44f72ce6bdd1",
-    "Fact or Fiction": "02460d9a9865fc73f710a805c6bbca2f5b592b13e4cc5512d0d5d0cc5b705ffe",
     "Fae of Wishes // Granted": "2d36f7f1294bfa2620150fc4c5cf95701879be7dfb3d719380a56fdc7b9c1e23",
     "Fae Offering": "9f33e591c8dc0edcb5ee412593937f9c23dcf58b79ddc2c6cc63861db9ddec5d",
     "Faeburrow Elder": "1cffbb91cbe9335f998928b39dda36244f0a494df65a88cacd28ecd404a27e54",
     "Faerie Guidemother // Gift of the Fae": "188852577f595a0fb00608e655d0f57d4d1054ebe6daed2513fae011a534d2b6",
     "Faerie Mastermind": "c0630be4eec3d7b471c761910e452d409e166fe42d5e49ee682c312df2ccd1dd",
     "Faith's Fetters": "c67cafd6f4f6d036ae3726cfb736dd1ef769500638eb5d7933868623226c115a",
-    "Faith's Reward": "f2530c7cfe1034d60e5c9905b184dfa303e461ab009bbe1e6bdb2d2fd680268b",
     "Falco Spara, Pactweaver": "8a65fd7bf15ce65a71683ef020abc5dcb1967047d9e587218cda7d71bcf53004",
     "Fallen Ideal": "3ba13764d452400831541e37c2b7a16dca91265614e3b979c6d5f27f229e0950",
     "Fanatic of Rhonas": "a11c77a61f7af87b3ca96a6e3eb496f73212242dd43d8e05490ad5687d262213",
@@ -718,6 +696,7 @@
     "Felix Five-Boots": "74c8c3bfe1b7760936fc07a7f349a0d43168dbb75da9b3d5a8c8da6f6f0e34b0",
     "Fell the Mighty": "ec5230da81b0e17b25dcec356980406710d098005703295d811b0cd38e252733",
     "Feral Appetite": "ac9792e00450790b28db1589671847418af62c754584a8cc907c1aefa8035a02",
+    "Feral Hydra": "d0f9e5aaa9babdaa9e0f6e2fb91fa7e9b2a122d120f173ada839c317c72dba84",
     "Ferocious Tigorilla": "510dae8d1b092b3981adcf41aace2b2c822bef7ac8aef9f349e4d14846dbbfcf",
     "Ferocious Werefox // Guard Change": "8ae13a55d7a76704207c7cb4f9b4e671599232e33e7124604003d2d6e32a5a96",
     "Fervent Charge": "2b795360d43fd14f1955f9c4e046f78b2279c708f399f2c920f8071189cc9ff1",
@@ -756,7 +735,6 @@
     "Flopsie, Bumi's Buddy": "9311cca5852592d504fa83b65cee27438a1e39d18243c83376effefe7aa1f101",
     "Fluctuator": "a0391177490056c5792f263321ba6bd0096288ef9f9027d3878af00f8e64b84e",
     "Flusterstorm": "545deccdecdfa8ffa11609ba6900608e7cadb1283cce9892ae1ca9b0e6c27870",
-    "Flux": "73df7512814f9c983309ab01fad75ff6af63ea29cd188b914ab64a8780654533",
     "Fly": "0569dbdd097275b24f632169259562c489ba3d3768ca04a4d65e7dbcfb0b96eb",
     "Foe-Razer Regent": "538901867581226afa96f2206428146725bae81b91a1120ce5a42696a415e4ea",
     "Fog": "0608fd185825dafe5282c1195d57c6f2ba4ab73b724a60bc8e91edbe266302cf",
@@ -781,6 +759,7 @@
     "Franklin Richards, Ascendant": "8185139048a7134b9e67a9e4740af3c37acafac1d1994a388e1cad0d464f6d0c",
     "Freeze in Place": "3c22348c673916bbf7bef56888c0967e825a2eca5b659940ea895f741b998575",
     "Frenzied Baloth": "57d7e4d480c5d36e0b9c8b1a9bd41978ce73cd9ab87e8f2bed1e5b65668e5ab8",
+    "Frenzied Saddlebrute": "eeec9add3174b7d3cd0abdbab8c158ffab795402b9e4bd24299a7bde554330ee",
     "Fresh Meat": "6f1101af78df9175ed8508dc3b54001968a50b25fd6b4be98b38a2cb374d6d5f",
     "Friendly Neighborhood": "d98c28eb05a5661c74237e3de6d52c4573c835b635b7fadfc2e7bb0cdbd6084c",
     "Frolicking Familiar // Blow Off Steam": "b33cc724d4863acca78a3f5112bdfebfd738cfec3da786cc05eaa7dec0113cbc",
@@ -800,7 +779,6 @@
     "Gamble": "934d0933d263bf738552d55cfe4dce7a576f04de4afc4177c49721db32f0bee7",
     "Garenbrig Carver // Shield's Might": "dff2740deec27a0c8c11296690a612761fecd2de81f776acbd6fb51fcb012e35",
     "Gargos, Vicious Watcher": "50998df2b5902888661bd1c20974df701ae6fc7d69d35afc1422bdcf69b6a3ad",
-    "Garna, the Bloodflame": "94c57d37fb1006fa719a5dc49f16ad8c4ca815790058cb71e68b8b42bfd2b7c2",
     "Gate to the Aether": "43d1b21e0731e835b7ae1aba0555a65a91e5fa1beb6e0ae69094f71ab0ca706c",
     "Gatebreaker Ram": "a3df11d1a22493ce8036d2881d61ff93f35ca70608960cd21e1237febb8b0d20",
     "Gather the Townsfolk": "d37bb796dbf129750d44fb0fbb5fea40cb151e5a6c087d9960800bb455d3fa06",
@@ -814,7 +792,6 @@
     "Generator Servant": "56190b159642efd4b8693c139bb119b68388506ffddd52e8045c5cd8b83d491e",
     "Genesis": "fb5b328230e46239f34364f9d35cb13b00f7310f191e07a061bcb01d90b76540",
     "Genesis Chamber": "1cdf53828282284913426afd2f840233485861e928d22217d99116550bff1c8c",
-    "Genesis Hydra": "f2f950abb8f6d6afb6d2bb6f18545b72b074fcb2ef9a2ba2a2f4b514b2703ed2",
     "Genesis Ultimatum": "4e63fe81fc6953ad87c5b9a63b600f8854de58debbd9701cf4e53ddc11250573",
     "Genesis Wave": "b3e86bcf0d26672596b880c53fc9f94caf956d5f33bb20c4f74735fd97ecd360",
     "Genji Glove": "5e799ccfd684af5e39d8f4cdee79ac9835517e42fb4d5f6fecc725c95127993f",
@@ -835,12 +812,10 @@
     "Giant Ox": "5fde9f9b10d2e78ed2374ed59bbec644f1504ec998df43ca648831f5902bca92",
     "Gift of Immortality": "668461ed4abe26b27771a49c7c5347b67dc7fddf9aa4e4ff49d3373b1936c781",
     "Gift of the Viper": "5e5f8eaf99d43b3ce661d0b017f59fb495b3e8f9050358ccfabd269cd6d9707b",
-    "Gifts Ungiven": "6397ded3bb2d3fc42b6d02ed82b8afc9d15326170e85e8bf0e1473200b7c0fd4",
     "Gigantoplasm": "ab46f8e517477c22bcfc993b8ffdb80acbbb6d12f890e5663b46ec7a03a3954b",
     "Gilt-Leaf Archdruid": "0a0395b01bc7a681fccaffbcc585fb54857558771dd2ee1b8a4a5dfbce484722",
     "Gingerbread Hunter // Puny Snack": "84dae8d5dda46754cf0940c8ab0ae82c8f482127d11f9a9388faa97907bae26b",
     "Gisa and Geralf": "7875525690f046172f61b91132ffe6dd85d1392ed4b7dcdc75b9933f51c6dbef",
-    "Gishath, Sun's Avatar": "5cfe4542acaad067db23cf5ee1d7d324d97e96fbff96d37bd37ef037623fdfeb",
     "Gitaxian Probe": "9ce669bc5d6856ad604519c11b1119d762f1b3ff12d5564c4410fcdc0c02bf0e",
     "Giver of Runes": "81b350de5df22b008a93dc5fe6ef76d10815429ec0b2dbd698f9458613fb5831",
     "Gixian Puppeteer": "b9d0e2f1dca41d03d328c442ac4f640378a0fb496fa2fda7dbcb368ee7544fb1",
@@ -860,14 +835,12 @@
     "Glorybringer": "92b2cf8436e54d0b392aeac9f6f25c8d50ad54ef2f6383362c33aa7e2426eb35",
     "Glowspore Shaman": "9b0b5bde7f771ccf03d0498cc03fcb663138d862839d347d79a792dcb28f847a",
     "Gnat Miser": "9b2993104c9a38182eefcde5a87773a19ace2e8e75bac131ff1a115e29b1a9dd",
-    "Go-Shintai of Hidden Cruelty": "4c472f96f1217f18aea7718220824f9532fd06eec3ee8203d73ae2d3396eea5f",
     "Goblin Arsonist": "22a6e24ae793619e810ce6aaa1e43dc55edc51f4a0a24115921b823e4ca6214b",
     "Goblin Burrows": "25adee7d621df03162d3d943a6ca5853f94721b8d73f700c5a8c86c93f75d5de",
     "Goblin Chainwhirler": "37cca8607cb3c0e3858c66472b0b27ff80e5e2a614424a0da74f7db9a3ca36f3",
     "Goblin Charbelcher": "b3d98d59144d4a86908eb5a08c2802fb19452d539ea14dde29d9b343e543dae8",
     "Goblin Dark-Dwellers": "5bc6b00057d58eae2221700705329792eb119f3bf0bd83dd6b6cd97c24d6dd47",
     "Goblin King": "cec4c99c4de3f949c2c446fac10628a851b5be21ff580f54f93654ebcf83a206",
-    "Goblin Recruiter": "7bcad82fb020a02620aa646fbde717d96c5a6e9c9de232c079acd4979a71a76e",
     "Goblin Ringleader": "577872775137ad5fbe8490d6fdd88c484566124ce460d7c9649e70b382db6030",
     "Goblin Spymaster": "dc6ec963c76cddaf6add831da4fd2f1eaf97c23fc0b035f66702f1ecefc40736",
     "Goblin Wardriver": "a5f8d79474593af80166fbd66eff85f0876c044e012a9b2601bc28c178a22b25",
@@ -908,7 +881,7 @@
     "Grimoire of the Dead": "1ee5f2c1dd0eea65c46586b588a9e0f9153466a6ad58128bbd220a50c3156e55",
     "Grindstone": "58ff03df8450897a156532c07e1675cd53a9bc142d57172b80d7f24042df42dd",
     "Grisly Spectacle": "2eadec9e0d09aed703ac289c5c7b91c748f824975211f2c712db9c0916476b56",
-    "Grizzly Bears": "cc6626bf84654cfe393fbf2cde7c3ce5d030c93da7a9d16260a3976426dc448a",
+    "Gristle Glutton": "a38c2042351b23251c232cdefa6df90bb09ccbb389ea0c5389f28d3f08c230df",
     "Grove of the Burnwillows": "db6772bbb2a6e5bb7c220607f45994566312371a1ecd96e07f4bd686f1ab786f",
     "Grove of the Guardian": "505842e99251ea66ff1ed4966233d56188162558a3effba22b5d756ea0fe49e1",
     "Growth Curve": "b3f5650b3e43a7ca89d7066dc7cef3bd43d699e320a819c4204885923bf3af1a",
@@ -946,13 +919,12 @@
     "Hawkeye, Young Avenger": "aa41d4f50152218ed31a6e0c7c6b92ce3fbad7786f6247f1974b3d2b9edcaac6",
     "Hawkeye's Bow": "8e1d6f236f93a0af458324104d4d932e8d2bd1b2b5da55792de2a288c58ea723",
     "Hazardous Blast": "78b171aad920bbdc46c3258c8ce2ec928723e8c087b8a279f400402c9147c595",
+    "Head of the Hunt": "cf0a703d8a43995dc4a38fd0a89725a0973e966e80a8cc877bd4d4e1d04d1535",
     "Heap Gate": "1cc90c0bf9a4a8ecb13fdbde86bc749c44bd92f55cb7cc7e82dd24024cdca6bf",
     "Heartless Hidetsugu": "36ba9adcd4c253d5faf52b3642f7122370b66684594aac281c38f27a608073fd",
     "Heartstone": "e747e5a88e81aa08d325697f46aca2a392d137a9ab1463d75cc618ddf876a652",
     "Heartwarming Redemption": "e6e182f95c1d675345981c002144a80a6feed38f4c36aae1ece383e58fbc2d6d",
-    "Heartwood Storyteller": "d841030a346bb7c77af8448e0c50e4a3c80e2d5cb14f9e2496ed5ca835eda4be",
     "Heat Shimmer": "30a4ebe2f2c355eba41dd4c06b69662562094d8434e69068a264434e6e8e7cd8",
-    "Hedge Shredder": "2608ae1888b7d193a0c10c0d98dff4522067a83d63a2c57805ce2e4bc060de01",
     "Heirloom Epic": "299ac9afa88b4ac0d2ba6f12ff163acfd6ac8af1384c97868cc6b9ec63c6019c",
     "Hell to Pay": "30b9b81081580ba423957d72d894d9005e93adf6f451a1fcd668d3695c1b92ea",
     "Hellrider": "58c53ade59cb44999e00a9abe0014f0d641ad2aab326c59661113abd37545386",
@@ -965,6 +937,7 @@
     "Hero of Iroas": "7beac24990a010c2e8297f8516b2f4f105d2707a04a0f239fd998a43fb784dbe",
     "Hero of Precinct One": "146dddcfde135bb17c1fcb4264937c85e50f762fc5ce8b70b9441af4e62a9e0d",
     "Heroes' Podium": "3777e2c602f063ef838d8a50b34ed479dbdcd1aca81014a8910b564710d6dd18",
+    "Hex Parasite": "83974868902971771a60f39ae2533d2663d01f301db19b870a5ab23bfaf94dfe",
     "Hexmark Destroyer": "f588c035d61896dcd748e00c9f6ce673da4d8356f8230ec0a7e42394223a4470",
     "Hidden Stockpile": "3ae8b02f6b26908a751cbb2ecf1ef425a2ca88909ecb9ea2d4f82e4fa86d197b",
     "Hide on the Ceiling": "6c7a07e09fa052551f763c6a7e9b2400e0c0fbe467238f814e0c7d5f4e79486c",
@@ -973,9 +946,9 @@
     "High-Society Hunter": "c6b9c8bafd18155710951607bebf2ef0292c63df778c5420311d0d33c78a298a",
     "Hindering Light": "3ff42dbf9314c1367f4048269b46b14c6fc974da0c0897c29c91b93aa797624d",
     "Hissing Miasma": "402fc90818927007a0e0d406bf5e379681cdcc6b0e0545d531ed09842ba058f4",
-    "Hoarder's Greed": "fb4cbbba811862800d123de2d10d8ad2529ece7a497adf7b0cb1885f8ef02039",
     "Honden of Night's Reach": "59239c07df95a38aec34578aee2d4bcff36348743d641299224f899c55164f44",
     "Hooded Hydra": "576562e4f5b294c5c4c48aa1437b3774af944aae580b5b30548a7511712585f3",
+    "Horde of Notions": "f749e274b6336c9206403433ad5a8e1e7b0ca886c50cbbb2af6db7d99a689f39",
     "Horn of Greed": "3c8ea17f820712604bb05bf4852be5b0eaac2311f334de79dce9c0d6e4173807",
     "Horn of the Mark": "cdd465d1caf4c616c674dc094302bc79da0a76b9ca6e44d1e4da904fe2eb3620",
     "Horn of Valhalla // Ysgard's Call": "83286b713c5253e0aea484b73a6f065021a0e7f1918c63194f6369a7824f147f",
@@ -1003,9 +976,7 @@
     "Idol of Oblivion": "3baa23cd967df7e2c0549ab91ce4f57a51d53fd1282487e1236073936643962b",
     "Ignis Scientia": "45837ce773be8ecd65e48f94ecec86ca6e0992cfd46e0efb9db5bf9bb786e11f",
     "Ilharg, the Raze-Boar": "bbae215c124579b489ad119b5f8c5f349a703152dc2d319ed6b72250ef441828",
-    "Illuminate History": "6409dbe82ce4439179498984b0d72b768d624426a57b31f5bc863c9938c161d4",
     "Illuminor Szeras": "7b83ca63d63f5b6abb39060bab1bc0dd086714872059ed3c0db58a8edb205486",
-    "Illusionist's Bracers": "a61ed1e0b59740cdab73f12baca8ba71660d95e875aba52bcee6366413ef0bbb",
     "Illusionist's Gambit": "11fe7642c0a68a5c2ad0e32127d111997ddff524b1bf634e725c78264698d4b6",
     "Immolation Shaman": "2c11f2f4dcb6a2009971201f52f0cac92f876ef8960682368dfea08b3fe5743f",
     "Immortal Servitude": "b5831ffefb66081a111512665438502ccd295c1fc3c64e0e221c71b39ebfa821",
@@ -1025,6 +996,7 @@
     "Increasing Savagery": "d6b81c24f2e4f44ab9bc96f22377a0e0d793c989e8f19b957ec6c878359b48fc",
     "Increasing Vengeance": "26e39813885800c1215a5148526d1c935d73e66f5f0e4255d931c13f20e79c09",
     "Indomitable Archangel": "5ff24e0743aad955e90138b76e4dc9df571180c00585abbd12842a9903364876",
+    "Indomitable Might": "d1bdf335a809a2c9c371bea078f377a1f0be6716875e6454373f1a06ec699c5f",
     "Indulgent Tormentor": "fdf45c4724fb4c9ff01e7e55676346efa0f6cdcb29def014496e3359f537cc83",
     "Infantry Shield": "16ca18e61eba34c2e364c44a20f90ee05a7e2696fa7b0bde3634668ddefd903b",
     "Infiltration Lens": "0eacee1fb9da4a70af438bbc8e8c93d370e122afc460519c3a46a6b54641a736",
@@ -1032,6 +1004,7 @@
     "Inkwell Leviathan": "792b86d26e4d318d7e33d3b939958d1623c525a6f1210fc96820e50306572e8e",
     "Inner Fire": "1776c6a945577b9e91485b87e6c45149c9de93a0d11add0927b9f68492c432ac",
     "Innocuous Rat": "d6c8f84df61474d5541ec36019e5585c86db107dfc028f362257d206886a496b",
+    "Inquisitive Glimmer": "89090024d9c557ccf168645fa54a29880d166c69d69c8b0b47f51a39af811301",
     "Insolence": "27763625e27b1e341fb84b8ec0ad0699da88842e1fb68d3cdcfedc28cfa1565e",
     "Inspiring Call": "c650024b4da3fb908aa01ec00751a29d8d6c13255ca027e98bc9a8e0c25cf1d1",
     "Inspiring Statuary": "803dddca2cbea186e3a9d474a8c327867ce9c52c6ab0472f971a30ba41a477f6",
@@ -1041,7 +1014,6 @@
     "Into the Pit": "82ddc0da8e4bf15da1a9ac8469ea114e25c501c80544068c1ccc73ff22182c99",
     "Into the Story": "c8195053914a4e72a63ab83205baa6f549ce509c07c75030e5d69f00c373f075",
     "Into the Time Vortex": "95e845342b47e8d0f475cb460c5bf62f12ce888cbb54353c514661f5f36d31b1",
-    "Intuition": "40847c775fd876537c291c280ac8d11583f4379213ef8ac71480fd25c98e560f",
     "Invasion of Shandalar // Leyline Surge": "98f23b6bedb9eac27c294204aaca696f76f43136c8071a156882ea6c95cf81d3",
     "Inversion Behemoth": "fd147f1cec9f3ba049b82c564671770241a808a391a2152b27b980de93200409",
     "Investigator's Journal": "290841a688c795dc7c00a432c7e8555cd91208f00d32cb25f24c0e5c707baecd",
@@ -1069,9 +1041,9 @@
     "Jirina, Dauntless General": "ba3d63061bb61b74964fd9889ed90a487da60ad880d48f0e972305a1d8b1fdb0",
     "Jor Kadeen, the Prevailer": "743a9f8cfa2722eec5f49b99344aef386c49259ece8d6a5796e895594ef64dd5",
     "Journey to Nowhere": "3f996a6a275ef1db4f1915c9251a5fcd72516a27ab65c4796c86534029b87366",
+    "Jubilant Skybonder": "093f80461afc2685262613f2defc6940855384e856eb8a051ad42827bac9250e",
     "Junk Diver": "b1895ad405cdbac57f4d0391e422381e54d4d3e9f3ea624021fc458d4c014697",
     "Junktown": "2bda2c4837fa20109dae723e67076fe5c0d47a7f4afc37ec92b2779c3ec951ad",
-    "Justiciar's Portal": "873d8e70213153ccfb84d954a6a98ab3ea15f5bf9ea0ac83921ed3adc96d3060",
     "Kairi, the Swirling Sky": "c157c1c01986c4c86651ae7c3cb70dfd09daf80ea13f016e3b0b1a351a020bcf",
     "Kaito, Cunning Infiltrator": "c51c135ebe5361b7ab6300479e6b83e0d24cf31ee4b0dc991af08161c808662d",
     "Kalonian Hydra": "8b1dc8237acd9ac946fabfaf6945d56a91ef1a0c21dbc41be05f4b77fca2759f",
@@ -1085,6 +1057,7 @@
     "Karn, Argent Defender": "ec2e361baa13f02b293184d4bf02f337a0c17c88cff306fbad163b3909acd63b",
     "Karoo": "22593429632dba59967868fcc8db5c32be9d09e320a111a44e91037e3641730f",
     "Karvanista, Loyal Lupari // Lupari Shield": "99ac8436b415aba82ddb34f89b2f6f3422cca4c1db4005d6726481dc91af5eb2",
+    "Kasmina, Enigmatic Mentor": "67cc92b09debdcd52123111960cd4eb7267a892e6c770173fd47c7572be4cb7e",
     "Katara, Water Tribe's Hope": "e9387bd58685092ac7dd1a5d992007337234e1a5e0f40d1be8f3caa3f1a4fb35",
     "Kaza, Roil Chaser": "4b63b5de151fa2343acaadd630a9a572ec4fdcb68ece4cf5fed9ac15bdb52a41",
     "Kazuul, Tyrant of the Cliffs": "5abee12570a0c0eb3f59f49417651ea5416ef70a985d592cf714d5457c008c0c",
@@ -1120,7 +1093,6 @@
     "Kogla and Yidaro": "2282eee96e7fab34d482770704f913a3f2e579f20336e7ce52bf0c79d1df9fce",
     "Kogla, the Titan Ape": "b4db59d3f23bce59cddf085d47b283059f82bea48ef05cd4a0c110961f4f303d",
     "Kolaghan, the Storm's Fury": "bb67484b1c635c08119bad3d72b27e36e22d05f70054a26f5adfcb28911a533a",
-    "Koma, World-Eater": "870840ed8fc5e6ce1dd60cbe94e8800f48f57d683f1c6bc36f6aeca57051cbb7",
     "Kona, Rescue Beastie": "d79a31d93c5a7eaebe0a62b498b218903dd8f16515601761ef99c3c211b916b1",
     "Kor Spiritdancer": "fe2d712f87caa1e7143e351b698500710b9180a57c03e37f5ae721b2e19aeb35",
     "Krenko, Baron of Tin Street": "a474398eb19d149f81d00ab23e40b8bf200c33202a4a49d39708da4cb2b01e82",
@@ -1135,7 +1107,6 @@
     "Land Tax": "4b365fab95d5ae332e404759f054d57169911d769d44ef0cbf6890e83ac0d4a7",
     "Languish": "088fcbb735a2d2634e91ad90a0a0eb5bf3f5f38abe54e000e27eec8eee21c902",
     "Last One Standing": "68c92599e4e72a48390c82e5ba2ddc95d800d2090b146c209a57ceef633e7ce9",
-    "Last-Ditch Effort": "e2c3028309f303bd41227c4a3671417ce97a6fb45712e00c59a609b7c2ae8d0f",
     "Lasting Tarfire": "367034f6a8255fcf81981731c3184f09cfc6911dc3c6b0cdf498b945f4e5c6bf",
     "Lavaclaw Reaches": "da3a078093863c9570a016169a65e991151273caf86111c0c44669dde1102cb6",
     "Lazav, the Multifarious": "ad8c989006e46adbf6dbb225346e3f364d4f0e956b45e3d1d62c4ac1576958bc",
@@ -1147,7 +1118,9 @@
     "Legolas's Quick Reflexes": "b9ebdcb5cf44746f02c4f4024f724d2633717f93654120b6af4db16833bb78d6",
     "Leinore, Autumn Sovereign": "facb44a4686952531be6f5992a3adc8ffe02ca1134b42cb63963c50ab2dc1cc7",
     "Lembas": "4aa7a9e578fdb2c302cc61ba1fc15d04da594e288c2cc12d298ce9ba921484d8",
+    "Lena, Selfless Champion": "9e9a837c88c6b3efb771fb6a28911f36527faaf054467b2999a2b9060d46b30c",
     "Leonin Relic-Warder": "aa30cee8c167ec4f500c7c874fb8cf4488574b8ce5b41c302e76ae77ce44b763",
+    "Leonin Shikari": "fa0f7dccfba5a70ed12e4f5e0920a2ba07c81f1d838b9f38801fbd3eca3fc2a0",
     "Leonin Warleader": "6f1b2966d8707ed7c7ffd330e6f2e1fe40d775a45de02a9b81be92d242cdfca7",
     "Lessons from Life": "6396f98ed9bf70131f93e95d2855e79b9b6d3d4f9a0ecc648fa22b274c1f897e",
     "Leveler": "56cb5adb94477660f7e0afd7a6cf37e78036132a50aa2615cc7954a16572c917",
@@ -1177,7 +1150,6 @@
     "Loki, Lord of Misrule": "45026316d86b6ed94130808f55e091ebea0633d0d65ba3d704d965e266220e65",
     "Loki, the Deceiver": "a60153ccdf4087f27c3c11fdcbb9ad1b8743132dd461350ab7dd01517a21f3e2",
     "Lonesome Unicorn // Rider in Need": "294c6a6c10bd00986e54805eac0ca985651580e023bd6de062521979da53002f",
-    "Long-Term Plans": "bbece0dd6e5cc5db8ea4d1306965a96eb44760380a95547094447542e4caaa7d",
     "Lookout's Dispersal": "d4a62408c6a33d6b644c859e598a7161df5545f7412fb368999f30d0633dba47",
     "Loot, Exuberant Explorer": "afc27763677d9a1b4b766f04ffd8b5e2e88d889147d88059c55375e8b0e2e89d",
     "Loran of the Third Path": "1113e09d5ae37057a26a4ed71a643206eb4ca8bb572b7116b0107ff2ebdd3454",
@@ -1187,6 +1159,7 @@
     "Lotus Vale": "dc558d0b42e7d99d5aa5d554e8fce05508a58cfafb77dceb1a26541e7705359e",
     "Loxodon Gatekeeper": "e0ae0e1d7892e87d897d5f4dd4dfe4b2182ed96ac6b17952526943bc61a762c4",
     "Loyal Warhound": "8d6055fdef2828ca5ead075b8095b4414a2dd8d89de130ff4e3aac51507b80ad",
+    "Luck Bobblehead": "13036d542bdb9b83e634858956c8689986df461e915528346a2244df31e26feb",
     "Lumbering Megasloth": "9140d64a6a6db72abad3abba657e72b3867e82a16fb748fcc374ad85eacddf2c",
     "Luminous Broodmoth": "07a9d9b2474d268dfec480ba2cb772990a92e7a7057bf4fae177882ca9ffc48c",
     "Luminous Rebuke": "c5f5c1d4766a1f7e01bbe05ab261e9a437a819a617e5d272b99fdc6316f72980",
@@ -1204,7 +1177,6 @@
     "Magewright's Stone": "5a7a527adce91cde441693269cfbf3bf5a15c74dc72bc811dd44a6814a52b0ec",
     "Magister of Worth": "451bf4625ff0897b90c9916de15185ef9e81de89f0bc1be1fcfb170f7d77c653",
     "Magister Sphinx": "b6b3b7953042c5a5e5bd0e1b09d6a94052c752bcb6eda36180a1c1927f49a7dd",
-    "Magmatic Hellkite": "47b55ce958cc52ce20e69852237bfaf3e417a89d3ae44c5d0e4b64b31b561705",
     "Magnetic Theft": "c7eaddf90a13b35ad99ecac39180d681828c51f88836127b075376b96f5dcf4f",
     "Magus of the Candelabra": "47a836a26a08e0e131aa4edc0503966a3cd15ffdfe897a152a3f87b750e935a4",
     "Magus of the Mirror": "cb9332567c66243d550a1ebd8f3be35ee75215bf2cb5d4f5f385709156bc82f0",
@@ -1234,8 +1206,9 @@
     "Marisi, Breaker of the Coil": "5e0036b4239a98a5863ee1026d94b6832a71e4c30c9616fd947faf1485e21e87",
     "Martial Coup": "5e26fa238608add370912c01864f75a19155c262551e92eddde213b9cbf26f01",
     "Martial Impetus": "f5f5804b77e8b1cb8029448db2255e3c2f8173bc1f1d8e31df8262b14c8036c6",
+    "Martyr's Cause": "4273604e7d73e98fe5a4ec16c2235c708f3c9ac45b2049ba5b7045326c077885",
     "Marvin, Murderous Mimic": "9222b69857b435eace7eb68d29510d578f4163c72015eda17702f72ce1eb99c8",
-    "Mary Read and Anne Bonny": "92e21c9d1f64ebff1bc8acdaa8a9dc2c7e92fa04fea67c290a47d44834b37cc8",
+    "Masako the Humorless": "6469cf524a3bec95afc82b62223d8c34452dd6fc9231a11b357067f9408b6306",
     "Mask of Griselbrand": "b0c5853740ab7eec40badc0951a772da3f49b1fd33dcc252fd404ba2ad0c5bb6",
     "Mask of Memory": "cb2782319793f55a873e6e3173ae3b04e5bf04806f7b0eb4b96a490a338f0310",
     "Mask of Riddles": "a7a5c650e7c46aadd19ee9f1a5d7b423bdb9f6702233f4c7fc8a987317e59a7f",
@@ -1243,7 +1216,6 @@
     "Maskwood Nexus": "d39d964ee7d32d97309a5f60c203a4ba51675d8db2cf7b3fec587013f24c1dbf",
     "Mass Diminish": "c0660823885f307fca783d05839b8cb4efe97955403ea72d71863bb3c15d0c7e",
     "Mass Manipulation": "f8e0e99e25d1b74803e56a5969089ccaa093acfa6a2953988fcb0d12bced1c68",
-    "Mass Mutiny": "004869033b47cb75e4ab0e2eb686899ac1a9de0e913d09241c633133ade24655",
     "Massacre Girl": "990de366ad8cd8d6c72c2eb00224523a7ad259b1791c186b24dd1338d17bbaac",
     "Massacre Wurm": "3ae67792481ff3f9011f6e3671306011baa5ee2845d1a8b33ceab424c28f5025",
     "Master Biomancer": "6bd385fe34cf0330283033ee83ff0fd7eb77a4b644199f641db68cd593696430",
@@ -1305,9 +1277,7 @@
     "Mockingbird": "9cf07ada76f13cf7e38946267d315bc961039b2b4e74037e79b17ec1e99862cf",
     "Mole Module": "c822042dc1ea6ca9e8291951fdb03be3bc3a785be1be1ed485911c0d90c5778c",
     "Molten Duplication": "5aba1466b85ee8ee3fdc220eeed44f067a2ec5a06f3b25faea9eb094a801164a",
-    "Molten Primordial": "0d83f42cecfa50d65e23df94828e92fd1ed9b9d28ed034225132d1a21054bf93",
     "Molten Slagheap": "0d882588dc5f57b8c482c1731df25154da71836c316ecb7388b890e354a6771a",
-    "Moment of Truth": "0783bfed3795505b8ef6321b6844c73e91a78c5be05a91181754940f94b32085",
     "Momentous Fall": "380bb33fb4d622da179aa10b59782d875950bfb1bc63d8a3321e4b05aaef09bd",
     "Monastery Swiftspear": "2c242984851a6280b0eb0555d780ced3a184e3ccbc298e819f74bacee8a9d12b",
     "Monk Gyatso": "6800576eeb669f5242d5a9e99e62445593a16e40962dcef6ef03e09ea0d0ffe6",
@@ -1366,7 +1336,8 @@
     "Necrotic Ooze": "0b785d14ede7b34a4a5a271e9fb08f74ffc0f9a4e8549859044cc237f95330c4",
     "Negate": "95d0b259f772498940d17e63d82acb30a3774388579245c6b672d6c38572fc6e",
     "Negative Zone Portal": "d015ea8e449d67e43f8df5cb1aed6c4f87a53890174921279ea2c2aed8d0f5d3",
-    "Neoform": "e948392f34f90a4ba88ff694f84b5f0bebaa0bd7dabf62f98b1fac6f7dcc68ab",
+    "Nemata, Primeval Warden": "45a07ca58a8169621d359b1a42eeb0ac74e8336d309e679f02c75b215ddc3411",
+    "Nephalia Academy": "71e096b8ca0277c387fdf2d64e82703d582bb6c71f356a421cacaa93cc502942",
     "Nest Invader": "4bed7e598dced77abb6ccc7b5b1df926284f2af64d740c55d6ef971e1f42592d",
     "Nest of Scarabs": "d37e1186bac93255218c59aa1acc6b1116c479a42be392cd5a1afc47d7de5a59",
     "Nesting Grounds": "a1e1df95244a30d73cead547c05391f15cd83f0fb5839325fd88c5c72fcd0782",
@@ -1377,6 +1348,7 @@
     "Nezahal, Primal Tide": "9a666627bdc5f6a220928ab7777a9f027b80270e7759d4e1ad9eeea83f88a627",
     "Nico Minoru, Runaway": "8e8b5fbc219266bcaf61f58fb032c41f2ec58bea75c2b1dee105b882aab0983d",
     "Nicol Bolas, the Deceiver": "f94fbdaabd28e48c9634b829a8cfa4d7798962ebb9db6f575eeb215e3d7db85a",
+    "Night Soil": "8b5250522c55ca03663266f0a502ae33e8bedf22644baf7783fe715d7b051e3d",
     "Nighthawk Scavenger": "af4df6fbccce06bf9da975bca1e3521d9e6ddf3ebdd8fe8dbd2d1d9698d90704",
     "Nightscape Familiar": "202bcffac838bc123f746413b6a484065753264e624d49a53aba2f51b3b80639",
     "Nightshade Harvester": "2c5c8bd3cfc428b479e524eda36bb0908451ebcd185741c69991d49041102859",
@@ -1392,15 +1364,18 @@
     "Not Dead After All": "190fc9ebb92b1f55f60e789ca79c0ca162e9369cac80cdecc32fce801b21a189",
     "Notion Thief": "054eb922ced07e4a334375650aa894146b2d8a791634c4b37ae2f324a7c286a2",
     "Novijen, Heart of Progress": "6b4a49a1970e60e4fabcced9ec274bc6fa060df435848ad539334792f9ba0b37",
+    "Nowhere to Run": "a871a993741ce9b5e5eb0b6eb6764b34dfd52eefd8a841b216f87625febee65a",
     "Noxious Assault": "0a740c3b9d17bea0ae118e51c98fdb4c61c50c9c9a70eb8a57945f3c8f0e1249",
     "Null Rod": "cfbe5ee8708e8a4ba90e5a826f5b49fbcadbdc4e2acffd2adb8f266ba28d5f1b",
     "Nullmage Shepherd": "9778d0c0a47ec527656f5c9551f1708cfbf65ce71b0636143efe86c288b3ba1a",
     "Nylea's Colossus": "960872495be83a76b896867d9718b5c3831381a3bd0fc81e75b7db417f06d8a7",
     "Nyx Lotus": "d7765fda4c58e3b368450152ae7791d8a3195c81b140994bba66eb97f9234127",
     "Nyxbloom Ancient": "fa3431d5d1466ab595794e13a6eb407edbbe4467793631b0bf37b254927ba21d",
+    "O-Naginata": "d8af1315a904212d14ea5223bb92ad1c14b60aa3d7e4b43fccd2f2f1e3b7c3ad",
     "O'aka, Traveling Merchant": "b27e49ded1c89daa9bfdd11380dfef3458e2c7135923b4363d3e815bc124910e",
     "Oakhame Ranger // Bring Back": "597f192ed6467b83f7eb6fb634fd1d9bd3581329a3916cd83876a495f05b207b",
     "Oath of Gideon": "14011bf48c65f589e79cc776b2244300901711f456874d7fda4f1b3a55ab8c9c",
+    "Oath of Teferi": "4aa9e9f031db199fcc67d82cc81062743f0aa64ce5fde1450ebadcf1a1baed32",
     "Oathsworn Vampire": "83180288afbd8cf0c2a41e690ca0e20ccb0447462e9c31ec3392063e30e64e04",
     "Ob Nixilis Reignited": "6fe296f6652bd3fc3a028d5fefe6f57843ada6b541df97619c5203224c4a18d0",
     "Ob Nixilis, Unshackled": "67cf20cbea2de52c6234553cf34b614fb535cc233c7deed7182cc87ee31f749c",
@@ -1408,7 +1383,6 @@
     "Obyra's Attendants // Desperate Parry": "f3a83ae1eb6eeda1fd96104de73e60b67b686db86e4eab26355ab38d8374b1e0",
     "Odric, Lunarch Marshal": "c6918ac6e94ebf578147e5f684c0502a0c18ffed609f04ce2c8e7188bed3bf75",
     "Offer Immortality": "f59af0b2459b681508dcd99377609959ea2776f6d29ce82341c3cf5fa0310b71",
-    "Ojutai, Soul of Winter": "bf7239aaf50fdfa2d1d9588a44f61c3e96907a3450b5be503b275e9aab6484da",
     "Oketra the True": "17c56b2ae8bc006d0daf18181c3925a465c1c944686544459528bc6105083ecd",
     "Okina, Temple to the Grandfathers": "73cdf8ff1513d6256f0a62d56e30ebd8ce2d6dcd3ff53fbc7dbcc0efa644564a",
     "Old One Eye": "5218784d93ecd214981b26e3a0edfbae00edcff49ce48faeb37c3ad487254be2",
@@ -1418,6 +1392,7 @@
     "Omniscience": "90477216568cc507869137c170ca0ac5f97c9b51c891abcdc5f1298d10f7983c",
     "On Thin Ice": "400a6fbcbad4820101ba0f1260c68c0a94054d60cf65eed267929b81e152aa99",
     "Ondu Spiritdancer": "8535fd48a827cfa5aee4817dee253828e643b38b51755536a449bf9136d355d4",
+    "Oona, Queen of the Fae": "95b61c029f40b15a8fe93d99c27054ea3ca865f39e8b16707a9f82d520af7ee8",
     "Open the Vaults": "f407bb77d37dcb1120137e0625ba8bc9409ed9864183f07d97441ac437e14334",
     "Ophiomancer": "e917a95119e377d732e553e35c825961242422954d58747b95b6d551413670fa",
     "Oppression": "94486b101e3ab95e200fe5b1839ee3513fe9a59cb0e0184d17e77992ddf5465d",
@@ -1455,7 +1430,6 @@
     "Path to Exile": "d921af5ed86c1f56a28c317d632e2b1131b926715a387eda965ec3cecda40fda",
     "Patriarch's Bidding": "42f367d7a3b91709752c7b7d911aedf48660c821aa4e20055cf341d5e1c60944",
     "Patrolling Peacemaker": "80b0143c8a0b7f4bac3291da62e840109c10d25fa9471c72c8bd09efa8aea0c9",
-    "Pattern of Rebirth": "6f4c438bdfb227d1d049699cc394d97aeb1183c71e4acf29f4a379b35aea1fbe",
     "Pawn of Ulamog": "af8acd17fe57bdd54672595ecfec07557ed5fec55cc3c9d15a2a1ff578d67358",
     "Peacewalker Colossus": "d8f62c2c896241bc5d5bd5f56f0372e0bdbacf78886513ef24ae1074ce36ad5b",
     "Pearl of Wisdom": "dfaf2fcee17e8a4861575e4f755f488648e2422889da4dab20f4db3361c895d8",
@@ -1463,8 +1437,10 @@
     "Peema Trailblazer": "ac39b4f00910602a5d4f2038f9ed5a9c13f09de367d4c89bc66eaa8efc823f51",
     "Peer Past the Veil": "525db0c328c87f442ba7225c3061f5d03b87961afa4d41a8fa9f8415c9623888",
     "Peer Pressure": "437d5545da2f304b3e31cca6d1493c76d24da7a2d5a5ca7299c7f10340a3ab18",
+    "Penance": "837e1eb8de2f652773c4014c80c3c738cb6bce4526d5c2a4afea455ef39139b0",
     "Pendelhaven": "b4c67c29721d3199f7a29602a72e31e7f5466b41be08d2221ad06edaf27792f1",
     "Pensive Professor": "d1bbff061cf9949664fef0a0f27c26aae1413e512e17fc6b85db90ca429500e8",
+    "Perception Bobblehead": "b9687a9a570f3736cf506d46fc0c10ca531121975824ea15520e02b1ebcaa9ad",
     "Perch Protection": "e9adf2313e4738116e684727c9ebc9efc4d3a1e85ee65f91f9040d618252c80d",
     "Perennation": "14c3720e5b473a2c4ee61d22bc60608480ddac0a8813d4514a828963e8353883",
     "Perforating Artist": "76449b81031cf1f9920b161b6e4257c598774a5d699d9084809f9f7ea72a7c7d",
@@ -1477,7 +1453,6 @@
     "Persistent Specimen": "15b86a2ebc05f3da0938006160d54345e16f50bc1ec0a0b2e8ccfbd0d773146f",
     "Pest Infestation": "bc827ada2271da038d5e0f536e64ee6c8813847e062b9d60cd0cb9fe6e4cbe55",
     "Pestilence": "33e295867ac94797ca8c941c1e6eb3f761330e0417f9675b5eeaac15f6cc0c76",
-    "Phabine, Boss's Confidant": "b1fcfa8e88147598b4509aec426ec54803ac484621089225cf4e28c12f27d029",
     "Phantasmal Image": "0e3611e932844042516fe37345ace32589f82db613c802dc9ce636092466a389",
     "Phantom Train": "b8fffde750a4ed0b090779132244a6b4b847f01c5b586369a11043ce66393d81",
     "Phoenix Chick": "20189db137c1f9efdab70fa748a6f82b1e706f394d423a3e12d04052951b3996",
@@ -1487,6 +1462,7 @@
     "Phyrexian Negator": "6b4e4d057e93867f6191253cad5588c49129c15879e3cacc5b3f432e25c3b78a",
     "Phyrexian Soulgorger": "b252674fb4032260dd5b12e4b12a09a5672e293374b1b1102d30cfa71df42b32",
     "Phyrexian Tower": "a7c3b5164f1d8387cf0508abed41b57dedd73a2e831e98327d32155adb566321",
+    "Phyrexian Vindicator": "ca405ab7db6fc459cad0b3492aa8c15b527c3b3287851dda9b86f2b693ac6530",
     "Pia Nalaar, Consul of Revival": "ec2f09ca37173024731425708cbc3c7bcf0633ce42637184a4255cbe5fa7fcc6",
     "Pia, Aether Ascetic": "74211c40359579b222ea331d6fcfca5a48bb247a2be9bac810fa503614f1f8f4",
     "Picklock Prankster // Free the Fae": "8978c741c951dc259bb2025586aa8bff8167e754b21d92f04a5ef62dbd001951",
@@ -1497,11 +1473,10 @@
     "Plague Drone": "1800bbd2c95aa67e029103eced9040750d5f80e52c3e0e8b3975c78ee4d5ddbe",
     "Plague Wind": "44596a027f2c1aff8ab4989606ba03e3d6bdd56c3bca4b62ce6e6f2e4e8ff203",
     "Plaguecrafter": "f2b211532f1fe8a1ba18e6fe82b73f8e47bde56199716e37d1ddf07c9c192222",
-    "Planar Engineering": "c16f3eca527bdf957e128e68b3c6150fd8ce8c69522468eaa052abec5a8d7e62",
-    "Planar Genesis": "94255beace801d927749466e73772a71c78e46107fad14fd21251b86961346e8",
     "Planar Void": "146d72b8e678921fad84434578e02fd647a18c6cf2733a55c2df2d45080cf066",
     "Plasmancer": "0aedfcf7611280dfaf130e91c553dbc2a0bce3d94f087201255ccd6db34ea22e",
     "Plateau": "bd695c8f2c1fffefa85c8007572ed0c02fd67ead39836d6d38ff0ebad5927762",
+    "Platinum Emperion": "556d1450ed8b41c134dd00769ec4a1f9bf0fd28620c4fe4f14a3ce84756865e8",
     "Plaxcaster Frogling": "2229ee4985a737b7ca1ca849b6e17cc02a18dc17523318f639ecc2d97bdd21be",
     "Plea for Power": "90bc766289228956478db3d2320cfc9e240f315526cc885d2f6c04685a5eec71",
     "Plunge into Winter": "c8a698b6292c9cddf3957c1b88ba24d1d88dc8197279e4efaa71b3bb8c3098af",
@@ -1566,7 +1541,6 @@
     "Rain of Filth": "54fb7273cebba5036d435713f56cff2fbaac37e60af8272f17d3671437b3a46d",
     "Raised by Giants": "67b0d91fb699de9773e7b3232a0ec94457693a07c243917df2e1c70e495f624e",
     "Rakdos Charm": "9a0e59d80b1bbc7de43858d5ed720217e11ecd7c85afc8c65ac96fae7e1f24e2",
-    "Rakdos, Patron of Chaos": "4c860e081c053101906f89a99dfc65e7bf9c617f9051b15a2f53fe4ef681bbdf",
     "Ramos, Dragon Engine": "0e847b704a5282c5944fac852454b44ab4d66d7db581262e697f8d1bca52c176",
     "Rampage of the Clans": "15f5e2bc576eeb63ec16dabfd8ad36098be50288226c59a837e9ce18a14e45a0",
     "Rampage of the Valkyries": "56f4b165b62f82757eebd320ba93a86dc9af2a1daca975b0191c307a654f43c6",
@@ -1592,7 +1566,6 @@
     "Reckless Impulse": "138889d629b8beaad0055e395741896d1f4a611a7c3774246f6eed8b8fc4b2d3",
     "Reckless Rage": "9a1432ab3c569c1bf1881b5a4e86793d6ce07b5c91575dd751dfa241c856140f",
     "Reckoner Bankbuster": "2163df7122848742d8dc4fbe11e6ff6df469bc60c103e309628437110a90b606",
-    "Recommission": "47d58d9bd2224a045db86880cd5506a82c834c1674ee833ee60a53611ea3b550",
     "Reconnaissance": "25d8ff74e9d08163352b3b30119a64f37f8efa949c5972df50aba63b3e39fc68",
     "Red Sun's Zenith": "06bd84d7b7b4ce8fe2a740a7ad45efc45fbc8014c155c77d536fe6f1c1d438fa",
     "Redemption Arc": "c7576127ac9961bc64db1cf2b1cb4072c6d6e9944b6fa4c88f77c01e96d67638",
@@ -1610,14 +1583,11 @@
     "Remorseful Cleric": "a5ea55e406ebd298eb27d07e0419b24ccc5d0b57964d456e08eb427c8baaa7ea",
     "Render Silent": "43fc8bf02e8cb5a061d800406cf45622659c147a2477220591063032aff70c5e",
     "Repay in Kind": "c7f94750bac61f4c6c78ee391bc9d2c52f240a2dd9bd528ffd2bdf66fd316c7f",
-    "Repeal": "a4e6fe26e8bfaec41f5eb6eaf9a2897e41fd19a3434366756ee90c5c4c4656b5",
     "Repel Calamity": "9ce9479f38e95fb6b14a3bcc7de03886c189b0e5349d19598a2d9ed8e6e5d97f",
     "Repercussion": "ed32c171c2b4989b257d3318e80a81d3191bfc94964b06f36d7cf698ee22bf9e",
     "Reprieve": "619a7ea2fb69f1f2c07d5a2e0e1bffc1f5ef08ac77361f57e6483eccf439c443",
-    "Reprocess": "c5bf8462092ae76c4e72dd9d8ff12e34fc1b3aaafc3a4afcd8e74da408d17fee",
     "Requiem Monolith": "57bcef85e75c108cf2fd8110de9f70abb75b9c23d6a418528f2fb0e44a473af8",
     "Resculpt": "463abedb8d8689f72907fe62bbbdd9b845b3f1734edb12888918ba9302135a97",
-    "Research the Deep": "7b794f92edf5c5b099d7d2b92552b75fca557e37dd1e55ee80c860dbfffd0552",
     "Resolute Archangel": "fe93b602a067d3d4519e148a505b9fadcbe100a8a537a4aa5c41ce20bb434620",
     "Rest in Peace": "9519ed723522e91ca26f35969166d20f2c1e764dc274282a377c52851a63d2a4",
     "Restart Sequence": "a4cfef5306363480f8bbb1d4f1fc8a79c6ba6decc31897ea2dcea7c0fb79648a",
@@ -1632,15 +1602,12 @@
     "Return to the Ranks": "b0bd826d3c8da73887a42b9e050955339900403369985fc2464afcefc3ed4847",
     "Reverberate": "b903fa4ae25834153fa2ff7cdaba58d24f34ac7a64a8df85ef05972e0742fdba",
     "Revive": "e841d681e5b163274d6172a23b25cf683ade1cd6b6971ce15889fda2b558db54",
-    "Revive the Fallen": "e799553b5eb4e720f27824092d3eab0c1362ce3c4f0437bd8afb388d408ef5df",
     "Reyav, Master Smith": "c1358bad328f3c2bd7c0756b92de9db9bb89f9510c6c6460cdd34683a6243617",
     "Rhet-Tomb Mystic": "e0427bf4762b934c9053077c0413e923b052318f22ed9f1d704eec56eb83715c",
     "Rhonas the Indomitable": "28d095b9f0c19da3fb5dbac97afbefffbc823f8514385388d008f9a84360e699",
     "Rhys the Redeemed": "c0c275f748194c1963f87d2925852cc0d604780524bc8d270ce4fa4b194c6c3f",
-    "Riddles in the Dark": "6693d8dafb995d2597d5514f34c801ae38d9707644e662f29f60dae410ce4e23",
     "Riders of Rohan": "489e62a52cba90982b8c94c997028ab4330ac7711a03eb90d01ac55dd84362af",
     "Rile": "6830e17893a41c69429117e0cc2bd63b1e78603b2a7ef799d25095e6bf761a9d",
-    "Rings of Brighthearth": "e7892919ffe373585ed133320d846ad480adf47bf3969ff937bb36b6fd98598e",
     "Rionya, Fire Dancer": "7dea6ae6e5e3ba87d6c7b4109dbd60f9f7c3240ae55b919aa17442a3af8c6597",
     "Ripjaw Raptor": "d6bc599ce95bfd7ab7e48e89c6e4a89d7722b23ee59295f08cdeec73da3ea3e2",
     "Rise from the Grave": "e6d9f44f26ac7ebf3bcb0e09b5f436b4d2e69747d7c3d62a998a1190b7e71aea",
@@ -1663,17 +1630,14 @@
     "Rooftop Assassin": "4de9fb716aa158dded6eadfb363b90fb5ccc6d0b2c4c7935a7cd645faee85890",
     "Root Sliver": "52337ffe5d65829a0c64d1bc2826994469b48544a4c95052b4381ec9b8c750b4",
     "Rosethorn Acolyte // Seasonal Ritual": "cdc42fa27547837c3d909e26b860727ac825f98c1ef4535874aa1e5680f01896",
-    "Rosie Cotton of South Lane": "dc3ddf895cad79f2419bd919c23b4b5e36aaafecc1213d8d3eb8373e2d7d27ef",
     "Rowan Kenrith": "3a74578b3722e817e7cc110ea95ba5daa61fe9b1c49f448855f1177c8f2f240a",
     "Royal Treatment": "e8c7624ff5ba612aab7129f52a7c1608511341de09f2f9ce23421b1972a5b048",
     "Ruby Medallion": "9de2af87febd426c1c1dff25c63ed3a46ec3f34df43de5c2d76148a320e9e0d2",
     "Rug of Smothering": "fb5cd832bde289567ea8843748282dab04a99d4d4ac402f457843e94c9cf7372",
-    "Ruin Grinder": "ec44c9720b98c8051bff1b433fa826a975c5ef88fba84c5645a16741e78ad1b4",
     "Ruins of Oran-Rief": "687b6e0a943449444e301cfd627bd68945b643541b50d37efb8120a2f1ba4011",
     "Rule of Law": "91cc78622dd7a33386e448320654ea40d3c61eeac6a26d7183e521fb1898dbe3",
     "Rumbleweed": "d4a704a36a7d4faa83b7e6277bd333d3a3b2c1431fad9cb92e152a12cb54ca73",
     "Rumor Gatherer": "d5b18ba7956be7118501bc486db3177a7bc8ebca881b24c031834ada00e7a19c",
-    "Run Away Together": "806822f76ac42e0ff4ebf6b7fddaf807994ed9226ad100b7d4d46e1a87036b3c",
     "Runescale Stormbrood // Chilling Screech": "ab6b4c9ad7418bc4620f81290f83384865dafacc80ff57766701be9c3adae974",
     "Runic Armasaur": "e32fbba19b4f8f3ce82e640ed96429a110454ea2ee6550f452c19bf8cd37f9f3",
     "Sacred Cat": "c408a9d01850fad41df272877408ca66bf463e95485053e33948493937cdd2c1",
@@ -1698,14 +1662,12 @@
     "Sarkhan, the Dragonspeaker": "150f68361dcf9407b348c0f71a49eff08d630c6cfe6b36dc335196bf58d6af81",
     "Satoru, the Infiltrator": "61506504750f785352e9318aa606928d134418fd60f7036ea0a1c5c971b5b564",
     "Satyr Wayfinder": "2948d494c9ba353ced6e59a3e6293be25a9c1af55d0a3125b072a62805a9622b",
-    "Sauron's Ransom": "41a354443bc0aef4daf8d8cacb8f5f26f7f0de645f527c4dad92dcab9c876c27",
     "Sautekh Immortal": "26aff26dc163a5d13ad98195d74dcfd5d2260ab0cfad68928b3ac90c457ec21a",
     "Saved by the Shell": "c29dcec4da3ac8531cc217f56cea1a882557f49ede9dcc2dddcc9dfcae0b56ef",
     "Savor the Moment": "bd6e65f4f07ec07e2f09718314d1774dd99ac2b6b116205bc3be420cd8690e58",
     "Scale the Heights": "8b4b50d73f972176b8cabd90b13b733ffe651b3035535b4cd139d8764f7856af",
     "Scale Up": "62f78922b6d2395295108ce5f494e5d9b40789fe79d3b5e7870889cff1e9adef",
     "Scalelord Reckoner": "a6a82e4dd70176ed433a4e46d925a47cf78b67c1d75217f031d10d1a75fb54dc",
-    "Scapeshift": "9551212490e78098f3cba61626150ef52c673f20afe8fd490cf56f3f0d36e941",
     "Scarblade's Malice": "e513d9e4fbb034b7ad205a9ae4dde96c652a45a099c5826be7dc681e30ffca23",
     "Scavenged Brawler": "bfd066e2ac5210f4f0476f7ecedd0a485d7531849b538d8dcb5d6c3d34799aae",
     "Scavenger Regent // Exude Toxin": "e6d7fb5e549c8a6f27583f802c5c4513953970993015ca043e79af95e50f06eb",
@@ -1745,7 +1707,6 @@
     "Seize the Secrets": "20668e6a0567b522e17d9b7cbb277651afed892b6ba62e0f2888b327c15a1c61",
     "Sejiri Shelter // Sejiri Glacier": "2c459001fbd313a67f4cd39b878d4d1b1a854a24d191dba61fc8011d163cc218",
     "Sejiri Steppe": "a34080be07f428f3319185d78cebd4f53a4033baefaad5a0c17516b6029b25a3",
-    "Selfless Safewright": "0f68cde134e8cca6f4f6f535838e4abc1f3d9c99703bb792271c069e7d056f2b",
     "Selfless Savior": "2a45b36d697c2012356864348373ef96d1174be38e74338f440142e87554d83c",
     "Selfless Squire": "debd579414a52e7e7cc408bd06d4bf3f3862f42f108196365a37c3f6d72dc6a6",
     "Septic Rats": "7cd95fa86fe8b25dce61e264d8fbd79d84b893985b39df60428db8d187b61fc4",
@@ -1770,7 +1731,6 @@
     "Shard of the Nightbringer": "4c7f7779f494bcf3ef533a08cb6e5c2569a29f7845c354e2d31bb827a925ae3a",
     "Shard of the Void Dragon": "fd95a3c55790914954c24c7f1db5acb38bf6d3721993864206f3541446b7f389",
     "Shardmage's Rescue": "ab4cb801d158e51da19e5ca79982b2b5c78aed0b31edbc92bde2778272a62f64",
-    "Shared Animosity": "211fc058d72ab41a03bd2c6589cab2bbfe245e35fad2eeb416bd2c3d9cec873a",
     "Shatter the Sky": "6d6bd4ef3b8418012661b97c787176b5aaeb525e3ad1218c58bc2016d91a451a",
     "Shelter": "f9f590659a10934fae819ca6689ad156e70165316b65a66a87b2bd1822f1a72d",
     "Sheltered by Ghosts": "0f47521a0404408a94ad60265ffa991a08488638a84a911663414fa1e2796d31",
@@ -1787,6 +1747,7 @@
     "Shuri, Wakandan Inventor": "a245970d50597f05578458f2052bdeb9c281e5a39b84ab628f04319fb23564c0",
     "Sidisi, Brood Tyrant": "f53eb63544e658df5e1d84fa200709228a91cc2f33e90dda5089dffaa841d3b9",
     "Sidisi, Regent of the Mire": "364c4fccfe6589e9059435fdb5f05afe978dfff88e659acf856834daf5f4edb6",
+    "Siege Behemoth": "bd7d9a5c0e6d16df32a3a47d2335724557cd5f076a43e8080ad25a11d89aa3cc",
     "Sigarda, Host of Herons": "db45f8bca2c6583bcbccad9b40cdfe7c8662c721997343b413f0ca7f0e1a8d13",
     "Sigil of Sleep": "fdf7ee135536f014bd2c30926e5f9d74ec1331cce85feb8573ececbdfcb57db1",
     "Sigiled Sword of Valeron": "e88f5f5a7df9756dba74278fa293a91397bca7641b416ad12ac2b25d84d6220b",
@@ -1803,7 +1764,6 @@
     "Sire of Seven Deaths": "c655b2affa3d8043cf0cee3d1e4083a852daeaba0522d15e092cfd97e0fe3700",
     "Siren Stormtamer": "9dc28d7eaa27c68a9f2ffde7ccae5f28f74f2b27baff511fe5b11e2d822cfc2d",
     "Siren's Call": "71bf9bf7017f371060a98c8ac43be0cf459f3029cb115c1a86bce0f4a09a467f",
-    "Siren's Ruse": "61b1a979e7bdc974e01ec3d77decab9cc3edc91bc87ef519bbe85277491856e5",
     "Sivitri, Dragon Master": "f3e1cc6f16f788685d23f89ea4ee1c95a0122e8053265fb69cc371ac01490b64",
     "Skeleton Key": "690c78eec43f05f428b0bdba584fe0516d6f087ef9326586ab009342a59c1c27",
     "Skola Grovedancer": "e1309de547cb38fd4f05f51e55febbf9a250ecbd22f35d55017e78c7f1e2da6a",
@@ -1831,14 +1791,12 @@
     "Smaug the Magnificent": "f2b5588ed7d10343a4e0f1206cdadb1e047f959a6b9dfd20aec4fe3df9c755c7",
     "Smaug, the Great Calamity // Spew Flame": "e6130c94687539e1de2ca04aea4494e16c57f6d3efa612838be03a3b6f3e6484",
     "Smell Fear": "47f778b2737c5e7f3637b53a99245b4021d91ca1c6fdaa1e407548064f77888a",
-    "Smile at Death": "a724b5ecadfad679a026fa1e6a8ed46f0b7aa631f28749d3f1eedf172e7721f8",
     "Smitten Swordmaster // Curry Favor": "95c85cc00ff930a70266794bc2730818ca201c8039a2a2ffbc84459b519f2160",
     "Smoke": "df03009c7110e5f674826e10f640e125e932b0d27ebf0658276b725014527c8b",
     "Smokestack": "91aabae6b80a8744b6cd0ed2cb400bb224b003ed6907b5c9bebfcdbad5394cb8",
     "Smothering Tithe": "38346bcc71227873ac4c358bd89d277f9d1f94a65e7778392c5e0aefeb7ab2c4",
     "Snapcaster Mage": "26fc659a5c5c401cbaff7dcc543246050cae03dfb14dabca915c25fc205e9767",
     "Sneak Attack": "c3c8440f0000f201da0f9517c5e3add8d273c74b17359c6bc27de9a0384a3732",
-    "Snort": "4ea2851d79600e3eff53cba09afa22039f3a3e8b5dbd877667646e95e79778ec",
     "Snow-Covered Forest": "b989c88a5b79c7ceea749bb679669a06b0022885fb2246d1a0586ab01b2a4d9d",
     "Snow-Covered Island": "0083dd761e6b63fb3f006e581604a0c71348707d7d78e94aa2192b88341d99d4",
     "Sokka's Charge": "5308ab9cb60ee43b9eac859e8ee7c93b3a3de5c16642bbb1c76dde38212f93d9",
@@ -1863,7 +1821,6 @@
     "Spellscorn Coven // Take It Back": "0ad12d90a7e9acb52e3dda7991879bf9e754361d85f629c9a8d2130bd21311b9",
     "Spellstutter Sprite": "1106886a042983fad82a186cf902a21864fd417b6a568f99ca80ae33105823ac",
     "Sphere of Safety": "e39ae4d845c091f1baa88b167107dc3105a6abea2de654be433d48dd53b89bc6",
-    "Sphinx of Uthuun": "f51dfe6a072179c716c78a13469ab9c827531e0aeb5ea9f4d587dada38efac39",
     "Spider-Man No More": "c41f4489fab0b3b6f2486546ffc71e76e9d20b9e87dc73c842e0769f81d4877b",
     "Spider-Man, Brooklyn Visionary": "ff3b7bbeb5b9cbb7b6533ae815da3bfc86b7dec9905055d23b508b0a3a66e75b",
     "Spider-Man, Web-Slinger": "b3b5de3f243ce95cbc7d351d04a0daf0309546da20b4fca42b8ae9f2a025dbee",
@@ -1873,7 +1830,6 @@
     "Spirit Mantle": "79c2fc57e55befcba9e2dd8eb331e2c5345be9dfbfdd5d40915c0a3b23f1d543",
     "Spirit of the Labyrinth": "7ab61bf040456f6925dcccec7a0de478a95f6145008a0781e3efec6313f25725",
     "Spiteful Visions": "c90199a4a27151f7835b40871f615d2d9073ab5315abdc1def1a3fac5b81ff60",
-    "Splash Portal": "b9d1b32f324d9c7997ce2e6fbb99868b8aafaf39b143a0f1933a10dcc5d1d64f",
     "Splendid Reclamation": "e5d919a00aa92e4fc3bb911fb3a7d7cf2f73ad284db8c6a623f7ecac943ab972",
     "Splinter Twin": "00f07d59d200e47b68c5b8317899cc548810afa3c40faab98550c8ca1a09b85a",
     "Splinter, Hamato Yoshi": "fdad04bf357450cb02c13cd1f40a0caffff2c3b8a108db956b1436f6ed5abbc6",
@@ -1975,9 +1931,7 @@
     "Technomancer": "19cbe3b23619d09af13644931417b1c3ab40deb1d3663febc590fcae248dd0f7",
     "Tectonic Reformation": "7f99c723c61962384dcdac1ae454f5133a19341dab1e3bb1ccb88164ca4c93ef",
     "Teferi's Protection": "05b8e0aa5425764cf5d2555212a9334a2a84bc250e19882b18b5d210afbe338a",
-    "Teferi's Puzzle Box": "911a09eff2cc7a5213c582710eefcfd23a288772a561e19f620cc61f63182c03",
     "Tel-Jilad Stylus": "9d503137d358f2c08ffb1c64d4aa3c8a72cdb75fdd024087c605945c3d744a4b",
-    "Telling Time": "443aaa7d6cdd7027f35a53153efed9cd1a91d790779f9f5db147bee3137f689e",
     "Tempest Caller": "89b16ad6292fc20d9893cc0546b99a105dd689f85a1376e8c01e6565ed741112",
     "Tempest Hart // Scan the Clouds": "cfd60af08656def49aaf5e3cb2c6587d40c591abb89e8e7c086b8406c39aae8a",
     "Temple Altisaur": "1a2756b9de278a30f919bf9a4cb2e1e6359343476b0bdfb1f06154d4c6cf8d28",
@@ -2012,12 +1966,12 @@
     "The First Sliver": "5dea090d9a02edc265eb2a63178971ffb04a0f964e0f15ba32e01cae3a928b42",
     "The Gaffer": "4f7b7be47be6300621eee0434481a6ae79db43492e07a6210ce865ab07ed02f4",
     "The Gold Saucer": "b4f6e8e8015494bd390831cd145099e0304fedf68c38cb2d126d92bd082c1b63",
+    "The Golden Throne": "22c842f94ff4745e8b99dd07e62500ebe6343ba872d3fd26e959296b04e9c088",
     "The Great Henge": "e4169f26d10da93f3a60339b4ce3032f8f434e6b7566a921e298f2ae5f3f93b7",
     "The Haunt of Hightower": "85b6c7f3a24a701a82b107aa6b27a0a07cc0796d83f3dcc13d7bedfbd6870e31",
     "The Jolly Balloon Man": "d4e25145e4b1339b27d839a395efcef8e0a62a7e95a5704e1bcaca50292a1529",
     "The Locust God": "1ebdd4e7675c5fb6bcf91221af19c37e51062aeb7bea227128e385440e8b9e28",
     "The Mindskinner": "e66aa26334ee0dbaacc214eefc061082936754bca47c221a552d885501308968",
-    "The Mouth of Sauron": "99f839a26cd90368a1aaa90fdd850f840ea92434983b6b2b460e1f2b6aba2c1d",
     "The Mycosynth Gardens": "f7ba5d50ead828e45f295342f819f0d418053d28aafa1bbf0e7738b7dccc703f",
     "The One Ring": "76bff693c91a40628a95ba5fffe76c9a2a69394a1c0d7ac9fbf8d99cffd3a9ad",
     "The Ooze": "b62bfacc5e4d0b4478a1a3f5f84b9e78cdc6f381d6ad8ce42fa9b7da74521387",
@@ -2051,10 +2005,7 @@
     "Thranduil, Sindarin Liege // Silvan Rally": "06196599de9628e77fa563e390ba68a34de2d6a4fdde7d513ddf13a6d7d5b54e",
     "Thranduil's Company": "240b794b19abceebf386fbbc3a9827d474b0543bcf92041ad0186dd3f9b88059",
     "Threadbind Clique // Rip the Seams": "2fdefa93c2d2af46398c3ef33c0c9f231818b156a6bd5d285bfb4bdc52395043",
-    "Threats Undetected": "0a5368430ceadeed6cda9aff2a0f7c3724a965bd1b0187a053e892c2549d9639",
     "Three Tree Scribe": "089050d59f86e4f21004651d4dd5efc11d22ff9919dba53f2e56d8f20748001d",
-    "Thrilling Discovery": "06f03ea643dfceaa2c55cc372e67edc9dd976839e465d7a53c580daa6815742e",
-    "Thrilling Encore": "8a522c24b989c8d26c57d837a21713ff412580cb7c087700d070ca974ce6e294",
     "Throatseeker": "1a6bfdda7a0f761b9ddb68e4c10013c0101d748d4280a5e0cebd95b8744f7b4b",
     "Thrumming Hivepool": "c2229525229cb5d60b0edcb3a627d9581b9c85929378ecfbc1b546b4160a4b55",
     "Thunderbreak Regent": "474f43d9d886bf106e263b10dd214cd579f62aa9dcd1e0e47df42c69b5a14657",
@@ -2127,6 +2078,7 @@
     "Two-Headed Hunter // Twice the Rage": "70dec740af0e3e6c4f015d8d470f00534cff0f462eee0ec033eb51718854f54d",
     "Tyrant's Choice": "a56919c3dcd1a8f5f626f7b08f37346decc85d51bdf35e350a1e4c09bd8e7272",
     "Tyrant's Familiar": "c5d073e500e8090f478e0095df9dde5215600f5bcb347d0fbdbbe526b8c020c4",
+    "Ugin's Conjurant": "1ade42ac3f0d0d6a3281a21ae9c5e91c7d891134227afb3051522203bf4298ce",
     "Ulamog's Dreadsire": "2cd77017e03ba72ad7cbb0811533a28da1019e534006cd12133628db0c4bf61c",
     "Ultimate Green Goblin": "74c75e29fe396df0fc4c35bf319537c584f1ffed76ad21e2d99e28d098019345",
     "Ulvenwald Observer": "3510d38b12bf33a8a7bae9b5fec8f84f8d8e14d3846c20f8876b9b9ec799cd3c",
@@ -2134,6 +2086,7 @@
     "Umbral Mantle": "28f2ed1eca429695770c352ab105c631f328eb618727bc3b7d63a693d53805df",
     "Unbreakable Formation": "c0032b5882eac2dab751071f0e153e44f6a893f674fca87ab09b69e8ff7ecc22",
     "Undercover Operative": "247fdb0979e37f9ae9df2511f8297d99eba46f5c122577fdc092a0d9effd327f",
+    "Undergrowth Champion": "ba0ab0844e133c2f28973c64e046afa10319e75a3a77df7f489d4bf05cfa4be4",
     "Undying Evil": "e85d22daba594e2bf861ff3a8ca6639051e0b13b640feff67a743e46284d1762",
     "Unlicensed Disintegration": "3d5c48085a0bbf07a7c345b4f75b7695e7cd568f6d93dc51354b0e9026a1d0a3",
     "Unquestioned Authority": "5d0e89744f57d1bf4d94be83fcbcb618da89c0cd6c207d13a9fda6543b080e57",
@@ -2182,7 +2135,6 @@
     "Verge Rangers": "eec693f82499da526a3f7e8d84d0e9ec392ed45ff5e3e738b204d568ad7a2fc2",
     "Verrak, Warped Sengir": "df84f96797f0c251da35c103e53e92ec7f0d95c61ab6e3d27ee61a8867db5f71",
     "Vesuva": "0ce5fb53ffb4af209eec9cb99d37f8611d5e4a96544b54513e63518292a64052",
-    "Veteran Explorer": "78fdfdd0d7f4af8b0fcf011b46d6ec97bdce52dd043b2154d2f847be0257e2e8",
     "Vexing Shusher": "e85367cb14e97a82748375bd3599aa492818c4c21ec476e546aab6405397267e",
     "Veyran, Voice of Duality": "90caa79863d1fa6391b4c52f37a323ddfe6f72461017829b8d8878223d3c42d9",
     "Vicious Rivalry": "6678f589dd07627a1b3af38990c049ee4df8e3383e7b2f120b41635f4a292ad7",
@@ -2206,7 +2158,6 @@
     "Vizkopa Guildmage": "887bc4d642977c1a3607a3b8f1bec9157a4e377aa7dd9b25f97cb5eec43b2f57",
     "Voice of Many": "63a689cdc880b92b9c729e38b25e18cdb455d1c284bbd306e20cdb6e8fa787c7",
     "Volatile Fault": "fb086ac85ccddc33d7cb4d5f9adc1d8805be2a2e9a94ee6a66ab6c1417c6b439",
-    "Volcanic Spite": "676b7eb3005fac26aad277dae6356f5b26ca8ce0af156b0932d85c3573a4ac6b",
     "Voracious Fell Beast": "f32e395269c4061c1ca4491b4ee4929a92ef31f66ed397e941703d4103d0a1c6",
     "Vorpal Sword": "122baa109b2c565b72e24159e2b7130ca6806aefc5921d95fd2013cba4ab9bd6",
     "Vorrac Battlehorns": "aa7bfbeb25e859b3bdfe71567a7955537625af015e43dabd938419fcaed8d7ff",
@@ -2245,7 +2196,6 @@
     "Wellwisher": "24c50625b359b2b0d58dc515f1f0bcc2ee1fba8550dda3d9c4c250b6ee4da09e",
     "Whip of Erebos": "ec4157e921b5a02a34ebbb8c2b5662f44b8e2b8fc86b7d6bf93f8b31b1ebdc5d",
     "Whispers of Emrakul": "e6f95077a5da3657729c65b8c329cc5e93faffd0a530aee542abc934d02e7be7",
-    "White Orchid Phantom": "809478981e916d7c68405bf20fa1af7d2cbca9791f39fdbe419926389e6b56d5",
     "White Sun's Twilight": "42a5010a7c3366c5bb5a0b55e97d0ebdcbf98aa778206dedb4be637ffde6db0f",
     "Widespread Brutality": "58c8414ac4cf12570f15d5079218d56820565dfa94bb47e45865e927cfb1b9ef",
     "Wild Defiance": "ab78b18e1e75b7623a37041e9d6a10a02351b8cba4bce635ed911150815e4e00",
@@ -2258,8 +2208,8 @@
     "Willbreaker": "bddbafb73c3c4d6cd6e58397e529b99cde1f6573ab75eb5b79fc0d0981b46a28",
     "Willie Lumpkin, Postman": "33c6149e7443a3b97484dc3ce01515a81e91e83af46a878ca95da0c306685429",
     "Willowdusk, Essence Seer": "ac550fdbf3f5089732198f340217ed3cf0c12b6d8c45aace877c28f878efb822",
+    "Wilt-Leaf Liege": "ed0fc43efa8736b7abca28e780da869a28786045bf3216a0896e028ae032b10d",
     "Windbrisk Heights": "01614de7fa3558432245c78b603ca605348d489186ee31b717366a78ce944a96",
-    "Windgrace's Judgment": "427cba136a21f513af387c2d578e11604844f19037eec7dee4a5e07f874ea071",
     "Winding Canyons": "4aaa56518fb2110cf1139614c2cba287d4ca35f87d6149e04c892a61b8c7523a",
     "Winding Way": "67ac0c8dce647daf6abff343bb247cf9733b09733bd8262df82ba67c508a61f9",
     "Winds of Abandon": "62f5a964ae8ac62e5f3f9ee30f5c4ca887a1b438d1af4bcf43ae256998350143",
@@ -2288,6 +2238,7 @@
     "Worldslayer": "3b8dfa12b34c390226e6a82ecede0a5b806cd313c6f5db2fec98adbc059c104d",
     "Worldspine Wurm": "9ed149b2dc119a2e87e94311a6c1d5e4c550fbcc154357fdce20c269f54e6d2f",
     "Worm Harvest": "c50ed4f2289b0e64b3ea47e0425d2013134a87a05ad834aba76ced5210229a6d",
+    "Worship": "47a6faae862597ab6e25573e97dfb3e2de7012579d8f74e51512c9b2a35c8ba2",
     "Wound Reflection": "9c5dcd31ff2355036a548ccf567ca99e0571ffce1d845d218356d0ea9cc159a5",
     "Wrap in Vigor": "a7f42c9e1f86772bb48b41e30d11986fc44532ac91d5f78d5b0d586b27a792f8",
     "Wrathful Raptors": "a15222360692cf0c5d8aaa0c5378dada9dab1ec17da09ebf8c701982c633f76b",
@@ -2307,7 +2258,6 @@
     "Yue, the Moon Spirit": "e7802cea20d1ba9ec4da25ec9711838ad8aecc671179ccb8b75fa99a58f69e3a",
     "Zameck Guildmage": "9ba269ef03e8a44b3f716dd707c7bf082ef82fc247268706fc0807fab1676756",
     "Zanarkand, Ancient Metropolis // Lasting Fayth": "7df6a6321a1f34d6c704cba92922a1920876521d88dd4961582a566511308503",
-    "Zenith Chronicler": "1084e642d1eb27973f33aa9e7f1f5981ec7d565214892183804ad330e4577880",
     "Zhulodok, Void Gorger": "95093a3a284add1b4272bba01a25a1ed9f97fbdb8163576df6deef9c10ab0498",
     "Zhur-Taa Druid": "eea2a2492be0042bc6ef19b669b27a25202e7389f4aff3a5ae5cc1e1deb8c5a7",
     "Zo-Zu the Punisher": "b37f8e7fbb67bae4e4a8d22841e4652cb67f4648c7de53e0d1ba37e325406cab",
@@ -2315,7 +2265,98 @@
     "Zopandrel, Hunger Dominus": "3fb2373850b97ba8e69853c7ea2f6fdbdc3cd32ea4c88e968bf47bde8436347f",
     "Zuko's Exile": "00beb89f7451f9831d99bcdf884761bcd86ab6b8f8ec3dba3cb68d18a239d52d",
     "Zur, Eternal Schemer": "7ed859cb961aeaf79ecefb2a8af97e5a4c2abc8aeb05ee223b030090097e2c34",
-    "Zurgo and Ojutai": "45392f93794edf49d1b74a1d73be74a4c4ce7f0815f3f49262a78b6a94618493"
+    "Zurgo and Ojutai": "45392f93794edf49d1b74a1d73be74a4c4ce7f0815f3f49262a78b6a94618493",
+    "Another Chance": "ff2e9705c2f93973854871dae63f96cdf5fa2ed798dabec63f8b26aea42e7535",
+    "Archon of Cruelty": "86e9108305baaf95bbb7046d1011883356c37691fcf3a6b4d1ccec2d1d8a3ced",
+    "Battlemage's Bracers": "62233cbab624d0018133ea1a9ea22ada9534f817d79b75cb4d5285a78438d218",
+    "Blue Sun's Twilight": "74f25bfdcd0f69f447122b20035361f2ecd6dc534d29b74f9c356541c44c23d1",
+    "Bontu's Last Reckoning": "d5c2317be2b605bb2a393262c5e3ca98edb04d64c4fba8ed0f4c4cba4d1f1119",
+    "Breaching Leviathan": "8a4ce22b0009a00848316d3592fd4517f02d7384f71a24142f182b7f4846891b",
+    "Broken Ambitions": "d132f608e6b1fcb3b1dea335f65d06eb2e11934f5bf29dc0b96f55209ec3f4cc",
+    "Burnt Offering": "12bb1c59e3f8ffd6991141880c477bcd0d7a27b59cede0cdfb690f1ffb75d5ff",
+    "Call a Surprise Witness": "e6ba9d2c58751cf7ce0cd2be0cb72b2fdd634eb047152353d9a8f8fe7ae4675e",
+    "Clone Legion": "3b76f1f47a8e5a6883b37b189c06e9966d5324c7d8a25813a256dfeca9599322",
+    "Coercive Recruiter": "f11d6994ebb80ad1ed98ae5652cb236cd0d6f62fd8a23740ff3fe739f40ddb42",
+    "Colossal Grave-Reaver": "45e562b97fa792e99e7ec03f289b4e6bdb89687ceb0bfa3f598441e0ebcc8c2d",
+    "Command Tower": "27fb07e7236986f99d419e84fafb1316d127558adbf661d8d6ed2e595603d59d",
+    "Congregation at Dawn": "ed1d96aedd03c9d1474cc6e8a6a488d92f6ae56bc55c66643bda93158aafb7bb",
+    "Consuming Vapors": "2a6f5d6e2e159f93dff54d92e035c616b8401270befb97d6f4e90937abc87d6e",
+    "Corpse Augur": "28ddaf117bd60fc125094e8cb012844ca681ef3851a018c05de1e30feef9652c",
+    "Curator of Destinies": "b1e54c321d5e64ca32892350de95246903135fee99f4a1a10d66664bb3151663",
+    "Cutthroat Negotiator": "54fe81b85a5c79a3461ccf763091946ccb9afd48f55624f773d2b00030dde8b6",
+    "Cyclone Summoner": "4996f25510733a24b724d69aac1bdbef56717a29732cac555bda87a0bd013814",
+    "Deadbridge Chant": "b23ae8f99f3ea5bb277f2b60f9634542bc132914b391118b07132b1511ea10a4",
+    "Defy Death": "2f53c21a5c8ac5ca99a5ba14c866808b13c9bdf73c141584f0a041d5d580d0bd",
+    "Dominating Vampire": "9b7f6d70da0e282a961cfac949931d4af5ffcbdaf025847b545941ba7336e159",
+    "Druidic Ritual": "947eddcae0dd902dcfa42e0cce62e9a47494729a4aa997498213afed30cb89e6",
+    "Eldritch Evolution": "b2d3bc3a6ebc6090aa8d490140d0f9fdbb1451fbf92ea605b0785a01b0f66666",
+    "Elemental Teachings": "590904ddda9daafe0b64d0f4cec488e70f082f010b1c879d1d5e0ee5ab233259",
+    "Elminster's Simulacrum": "e5f3809351bff9e3bf1cb8398f42a01f11210ea0bb47f903811c0fc2ffe09193",
+    "Entrancing Melody": "1518a2373ba278be8ca05f4ffa8b5ec6d72a06dffcbdcb0f270ebbe5d55320e9",
+    "Epiphany at the Drownyard": "de5a017571dbce2178eb1424ecb0bccb2ddf1632df57c165db19d163c06cb089",
+    "Essence Flux": "4628d8059cdebbd932d04207481937898a72dfef72c4edf3cd64f6fe47b108b0",
+    "Fact or Fiction": "02460d9a9865fc73f710a805c6bbca2f5b592b13e4cc5512d0d5d0cc5b705ffe",
+    "Faith's Reward": "f2530c7cfe1034d60e5c9905b184dfa303e461ab009bbe1e6bdb2d2fd680268b",
+    "Flux": "73df7512814f9c983309ab01fad75ff6af63ea29cd188b914ab64a8780654533",
+    "Garna, the Bloodflame": "94c57d37fb1006fa719a5dc49f16ad8c4ca815790058cb71e68b8b42bfd2b7c2",
+    "Genesis Hydra": "f2f950abb8f6d6afb6d2bb6f18545b72b074fcb2ef9a2ba2a2f4b514b2703ed2",
+    "Gifts Ungiven": "6397ded3bb2d3fc42b6d02ed82b8afc9d15326170e85e8bf0e1473200b7c0fd4",
+    "Gishath, Sun's Avatar": "5cfe4542acaad067db23cf5ee1d7d324d97e96fbff96d37bd37ef037623fdfeb",
+    "Go-Shintai of Hidden Cruelty": "4c472f96f1217f18aea7718220824f9532fd06eec3ee8203d73ae2d3396eea5f",
+    "Goblin Recruiter": "7bcad82fb020a02620aa646fbde717d96c5a6e9c9de232c079acd4979a71a76e",
+    "Grizzly Bears": "cc6626bf84654cfe393fbf2cde7c3ce5d030c93da7a9d16260a3976426dc448a",
+    "Heartwood Storyteller": "d841030a346bb7c77af8448e0c50e4a3c80e2d5cb14f9e2496ed5ca835eda4be",
+    "Hedge Shredder": "2608ae1888b7d193a0c10c0d98dff4522067a83d63a2c57805ce2e4bc060de01",
+    "Hoarder's Greed": "fb4cbbba811862800d123de2d10d8ad2529ece7a497adf7b0cb1885f8ef02039",
+    "Illuminate History": "6409dbe82ce4439179498984b0d72b768d624426a57b31f5bc863c9938c161d4",
+    "Illusionist's Bracers": "a61ed1e0b59740cdab73f12baca8ba71660d95e875aba52bcee6366413ef0bbb",
+    "Intuition": "40847c775fd876537c291c280ac8d11583f4379213ef8ac71480fd25c98e560f",
+    "Justiciar's Portal": "873d8e70213153ccfb84d954a6a98ab3ea15f5bf9ea0ac83921ed3adc96d3060",
+    "Koma, World-Eater": "870840ed8fc5e6ce1dd60cbe94e8800f48f57d683f1c6bc36f6aeca57051cbb7",
+    "Last-Ditch Effort": "e2c3028309f303bd41227c4a3671417ce97a6fb45712e00c59a609b7c2ae8d0f",
+    "Long-Term Plans": "bbece0dd6e5cc5db8ea4d1306965a96eb44760380a95547094447542e4caaa7d",
+    "Magmatic Hellkite": "47b55ce958cc52ce20e69852237bfaf3e417a89d3ae44c5d0e4b64b31b561705",
+    "Mary Read and Anne Bonny": "92e21c9d1f64ebff1bc8acdaa8a9dc2c7e92fa04fea67c290a47d44834b37cc8",
+    "Mass Mutiny": "004869033b47cb75e4ab0e2eb686899ac1a9de0e913d09241c633133ade24655",
+    "Molten Primordial": "0d83f42cecfa50d65e23df94828e92fd1ed9b9d28ed034225132d1a21054bf93",
+    "Moment of Truth": "0783bfed3795505b8ef6321b6844c73e91a78c5be05a91181754940f94b32085",
+    "Neoform": "e948392f34f90a4ba88ff694f84b5f0bebaa0bd7dabf62f98b1fac6f7dcc68ab",
+    "Ojutai, Soul of Winter": "bf7239aaf50fdfa2d1d9588a44f61c3e96907a3450b5be503b275e9aab6484da",
+    "Pattern of Rebirth": "6f4c438bdfb227d1d049699cc394d97aeb1183c71e4acf29f4a379b35aea1fbe",
+    "Phabine, Boss's Confidant": "b1fcfa8e88147598b4509aec426ec54803ac484621089225cf4e28c12f27d029",
+    "Planar Engineering": "c16f3eca527bdf957e128e68b3c6150fd8ce8c69522468eaa052abec5a8d7e62",
+    "Planar Genesis": "94255beace801d927749466e73772a71c78e46107fad14fd21251b86961346e8",
+    "Rakdos, Patron of Chaos": "4c860e081c053101906f89a99dfc65e7bf9c617f9051b15a2f53fe4ef681bbdf",
+    "Recommission": "47d58d9bd2224a045db86880cd5506a82c834c1674ee833ee60a53611ea3b550",
+    "Repeal": "a4e6fe26e8bfaec41f5eb6eaf9a2897e41fd19a3434366756ee90c5c4c4656b5",
+    "Reprocess": "c5bf8462092ae76c4e72dd9d8ff12e34fc1b3aaafc3a4afcd8e74da408d17fee",
+    "Research the Deep": "7b794f92edf5c5b099d7d2b92552b75fca557e37dd1e55ee80c860dbfffd0552",
+    "Revive the Fallen": "e799553b5eb4e720f27824092d3eab0c1362ce3c4f0437bd8afb388d408ef5df",
+    "Riddles in the Dark": "6693d8dafb995d2597d5514f34c801ae38d9707644e662f29f60dae410ce4e23",
+    "Rings of Brighthearth": "e7892919ffe373585ed133320d846ad480adf47bf3969ff937bb36b6fd98598e",
+    "Rosie Cotton of South Lane": "dc3ddf895cad79f2419bd919c23b4b5e36aaafecc1213d8d3eb8373e2d7d27ef",
+    "Ruin Grinder": "ec44c9720b98c8051bff1b433fa826a975c5ef88fba84c5645a16741e78ad1b4",
+    "Run Away Together": "806822f76ac42e0ff4ebf6b7fddaf807994ed9226ad100b7d4d46e1a87036b3c",
+    "Sauron's Ransom": "41a354443bc0aef4daf8d8cacb8f5f26f7f0de645f527c4dad92dcab9c876c27",
+    "Scapeshift": "9551212490e78098f3cba61626150ef52c673f20afe8fd490cf56f3f0d36e941",
+    "Selfless Safewright": "0f68cde134e8cca6f4f6f535838e4abc1f3d9c99703bb792271c069e7d056f2b",
+    "Shared Animosity": "211fc058d72ab41a03bd2c6589cab2bbfe245e35fad2eeb416bd2c3d9cec873a",
+    "Siren's Ruse": "61b1a979e7bdc974e01ec3d77decab9cc3edc91bc87ef519bbe85277491856e5",
+    "Smile at Death": "a724b5ecadfad679a026fa1e6a8ed46f0b7aa631f28749d3f1eedf172e7721f8",
+    "Snort": "4ea2851d79600e3eff53cba09afa22039f3a3e8b5dbd877667646e95e79778ec",
+    "Sphinx of Uthuun": "f51dfe6a072179c716c78a13469ab9c827531e0aeb5ea9f4d587dada38efac39",
+    "Splash Portal": "b9d1b32f324d9c7997ce2e6fbb99868b8aafaf39b143a0f1933a10dcc5d1d64f",
+    "Teferi's Puzzle Box": "911a09eff2cc7a5213c582710eefcfd23a288772a561e19f620cc61f63182c03",
+    "Telling Time": "443aaa7d6cdd7027f35a53153efed9cd1a91d790779f9f5db147bee3137f689e",
+    "The Mouth of Sauron": "99f839a26cd90368a1aaa90fdd850f840ea92434983b6b2b460e1f2b6aba2c1d",
+    "Threats Undetected": "0a5368430ceadeed6cda9aff2a0f7c3724a965bd1b0187a053e892c2549d9639",
+    "Thrilling Discovery": "06f03ea643dfceaa2c55cc372e67edc9dd976839e465d7a53c580daa6815742e",
+    "Thrilling Encore": "8a522c24b989c8d26c57d837a21713ff412580cb7c087700d070ca974ce6e294",
+    "Veteran Explorer": "78fdfdd0d7f4af8b0fcf011b46d6ec97bdce52dd043b2154d2f847be0257e2e8",
+    "Volcanic Spite": "676b7eb3005fac26aad277dae6356f5b26ca8ce0af156b0932d85c3573a4ac6b",
+    "White Orchid Phantom": "809478981e916d7c68405bf20fa1af7d2cbca9791f39fdbe419926389e6b56d5",
+    "Windgrace's Judgment": "427cba136a21f513af387c2d578e11604844f19037eec7dee4a5e07f874ea071",
+    "Zenith Chronicler": "1084e642d1eb27973f33aa9e7f1f5981ec7d565214892183804ad330e4577880"
   },
   "cards": {
     "001a28bbd5192b79959f985b2195afbb590344de48122f54237674d1424e92cf": {
@@ -5411,6 +5452,41 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "093f80461afc2685262613f2defc6940855384e856eb8a051ad42827bac9250e": {
+      "oracleId": "aab55af7-8084-47b6-910f-75a75a6313a4",
+      "scryfallId": "7f8f2d69-fba9-40e5-8ef7-75e14ef4070a",
+      "name": "Jubilant Skybonder",
+      "manaCost": "{1}{W/U}{W/U}",
+      "cmc": 3,
+      "colors": [
+        "U",
+        "W"
+      ],
+      "colorIdentity": [
+        "U",
+        "W"
+      ],
+      "typeLine": "Creature — Human Wizard",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Wizard"
+      ],
+      "oracleText": "Flying\nCreatures you control with flying have \"Spells your opponents cast that target this creature cost {2} more to cast.\"",
+      "power": "2",
+      "toughness": "2",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flying"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "09750ebbceae23ccaa7d2252aa59b27bd09cf56f3b443ee93be8406c6092ed96": {
       "oracleId": "53d6113d-acdb-4754-9641-f7991a96c7b9",
       "scryfallId": "d9fdbc02-7ab7-4f77-8a89-5a9e01eb32f5",
@@ -6126,6 +6202,32 @@
       "keywords": [
         "Prismatic Gallery",
         "Deathtouch"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "0c0def537dd00ffd9312eff542cd0ab883b2c34016817beffb54966c543c1df3": {
+      "oracleId": "97a2cd39-6b54-496b-b3ac-dab9dfed7edc",
+      "scryfallId": "dd1fd2ab-2565-4798-a832-fc849df82f74",
+      "name": "Elven Passage",
+      "manaCost": null,
+      "cmc": 0,
+      "colors": [],
+      "colorIdentity": [],
+      "typeLine": "Land",
+      "supertypes": [],
+      "types": [
+        "Land"
+      ],
+      "subtypes": [],
+      "oracleText": "{T}, Pay 1 life, Sacrifice this land: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle. You may behold an Elf. If you do, untap that land. (To behold an Elf, choose an Elf you control or reveal an Elf card from your hand.)",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Behold"
       ],
       "layout": "normal",
       "commanderLegality": "legal",
@@ -8057,6 +8159,34 @@
       "loyalty": null,
       "defense": null,
       "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "13036d542bdb9b83e634858956c8689986df461e915528346a2244df31e26feb": {
+      "oracleId": "d870a93a-8399-4004-9b45-2b49b001f165",
+      "scryfallId": "13281945-47ff-464d-96ef-9b26ef6783fa",
+      "name": "Luck Bobblehead",
+      "manaCost": "{3}",
+      "cmc": 3,
+      "colors": [],
+      "colorIdentity": [],
+      "typeLine": "Artifact — Bobblehead",
+      "supertypes": [],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Bobblehead"
+      ],
+      "oracleText": "{T}: Add one mana of any color.\n{1}, {T}: Roll X six-sided dice, where X is the number of Bobbleheads you control. Create a tapped Treasure token for each even result. If you rolled 6 exactly seven times, you win the game.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Treasure"
+      ],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -10431,6 +10561,33 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "1ade42ac3f0d0d6a3281a21ae9c5e91c7d891134227afb3051522203bf4298ce": {
+      "oracleId": "787055e6-5d65-458e-a56e-66ef0574d2ca",
+      "scryfallId": "9957ecca-5ea0-446f-bfd3-46c2aaa42f08",
+      "name": "Ugin's Conjurant",
+      "manaCost": "{X}",
+      "cmc": 0,
+      "colors": [],
+      "colorIdentity": [],
+      "typeLine": "Creature — Spirit Monk",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Spirit",
+        "Monk"
+      ],
+      "oracleText": "This creature enters with X +1/+1 counters on it.\nIf damage would be dealt to this creature while it has a +1/+1 counter on it, prevent that damage and remove that many +1/+1 counters from this creature.",
+      "power": "0",
+      "toughness": "0",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "1b195bc9d7e3f03e803eb4ad56d689fbd073b725d5ce8076b9998e0740982641": {
       "oracleId": "4cfaa5cf-cc3d-49a7-9544-38a8bb7e9ec1",
       "scryfallId": "f419710e-3a73-4db0-bf2e-e76730f22c4d",
@@ -12244,6 +12401,35 @@
       "keywords": [
         "Double strike",
         "Reconfigure"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "22c842f94ff4745e8b99dd07e62500ebe6343ba872d3fd26e959296b04e9c088": {
+      "oracleId": "a68f41a2-37ee-46e1-bf3c-164c78b003ca",
+      "scryfallId": "fa515b78-f54d-4c65-a197-c860eaf2c780",
+      "name": "The Golden Throne",
+      "manaCost": "{4}",
+      "cmc": 4,
+      "colors": [],
+      "colorIdentity": [],
+      "typeLine": "Legendary Artifact",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [],
+      "oracleText": "Arcane Life-support — If you would lose the game, instead exile The Golden Throne and your life total becomes 1.\nA Thousand Souls Die Every Day — {T}, Sacrifice a creature: Add three mana in any combination of colors.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Arcane Life-support",
+        "A Thousand Souls Die Every Day"
       ],
       "layout": "normal",
       "commanderLegality": "legal",
@@ -19324,6 +19510,30 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "3d212ffd3e612c7f7cd504879830f79c25f3e5fdf7ddb79af3cb966f541a13ad": {
+      "oracleId": "93695c16-c441-492d-af12-b57df9739846",
+      "scryfallId": "02f99756-d334-4dba-a375-ba3d91ecae62",
+      "name": "Detection Tower",
+      "manaCost": null,
+      "cmc": 0,
+      "colors": [],
+      "colorIdentity": [],
+      "typeLine": "Land",
+      "supertypes": [],
+      "types": [
+        "Land"
+      ],
+      "subtypes": [],
+      "oracleText": "{T}: Add {C}.\n{1}, {T}: Until end of turn, your opponents and creatures your opponents control with hexproof can be the targets of spells and abilities you control as though they didn't have hexproof.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "3d37565f618c2fdebeaea2acc7d781c4921b707c192a77738e54693893261c0e": {
       "oracleId": "7351317d-62a1-4894-9811-aa950c49eece",
       "scryfallId": "adb202e7-f9a4-4785-840d-18aa6aa663b4",
@@ -21126,6 +21336,34 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "4273604e7d73e98fe5a4ec16c2235c708f3c9ac45b2049ba5b7045326c077885": {
+      "oracleId": "72d1c789-e79f-4f15-80d0-981d4120b085",
+      "scryfallId": "4c1f026b-8c7f-4051-9922-5684a6b2c06b",
+      "name": "Martyr's Cause",
+      "manaCost": "{2}{W}",
+      "cmc": 3,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Enchantment",
+      "supertypes": [],
+      "types": [
+        "Enchantment"
+      ],
+      "subtypes": [],
+      "oracleText": "Sacrifice a creature: The next time a source of your choice would deal damage to any target this turn, prevent that damage.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "427382fa2460cff57a7df369156701a3a2c58178f0cec4ef5d1bf7909f937023": {
       "oracleId": "f43f5855-f297-4433-984b-18263b734cfc",
       "scryfallId": "baf256c5-1b4c-4fbe-94e4-1538d2577f8f",
@@ -22204,6 +22442,42 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "45a07ca58a8169621d359b1a42eeb0ac74e8336d309e679f02c75b215ddc3411": {
+      "oracleId": "f72558f5-ac5c-4efa-b01b-439bc0bbf18d",
+      "scryfallId": "adcd556d-351f-4faf-9456-0e47def69a69",
+      "name": "Nemata, Primeval Warden",
+      "manaCost": "{2}{B}{G}",
+      "cmc": 4,
+      "colors": [
+        "B",
+        "G"
+      ],
+      "colorIdentity": [
+        "B",
+        "G"
+      ],
+      "typeLine": "Legendary Creature — Treefolk",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Treefolk"
+      ],
+      "oracleText": "Reach\nIf a creature an opponent controls would die, exile it instead. When you do, create a 1/1 green Saproling creature token.\n{G}, Sacrifice a Saproling: Nemata gets +2/+2 until end of turn.\n{1}{B}, Sacrifice two Saprolings: Draw a card.",
+      "power": "3",
+      "toughness": "4",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Reach"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "45aa4c537d62ec06a1aa9d2d68a554c6e8a11c1e2833833979f691e23777770a": {
       "oracleId": "2e163679-7303-4e05-9d20-86b76dfa1407",
       "scryfallId": "954d53f3-ebbe-48e0-9e1a-7019d2b0740c",
@@ -22436,6 +22710,38 @@
       "loyalty": null,
       "defense": null,
       "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "46721f6cfe5fc1ceb44f9527e6eb7d36596a73fc37c1f5ddbfdaf5ecaf33b846": {
+      "oracleId": "472efb69-47c8-4c93-b60a-f6dba4364b8c",
+      "scryfallId": "d04018c9-510c-4610-9daa-677434628805",
+      "name": "Exquisite Archangel",
+      "manaCost": "{5}{W}{W}",
+      "cmc": 7,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Creature — Angel",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Angel"
+      ],
+      "oracleText": "Flying\nIf you would lose the game, instead exile this creature and your life total becomes equal to your starting life total.",
+      "power": "5",
+      "toughness": "5",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flying"
+      ],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -22756,6 +23062,34 @@
       ],
       "subtypes": [],
       "oracleText": "For each token you control, create a token that's a copy of that permanent.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "47a6faae862597ab6e25573e97dfb3e2de7012579d8f74e51512c9b2a35c8ba2": {
+      "oracleId": "99f9a4c8-b59f-4a41-8577-6c1e4684b240",
+      "scryfallId": "4ad20044-8ed8-49ae-9a07-d4cb18527cc7",
+      "name": "Worship",
+      "manaCost": "{3}{W}",
+      "cmc": 4,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Enchantment",
+      "supertypes": [],
+      "types": [
+        "Enchantment"
+      ],
+      "subtypes": [],
+      "oracleText": "If you control a creature, damage that would reduce your life total to less than 1 reduces it to 1 instead.",
       "power": null,
       "toughness": null,
       "loyalty": null,
@@ -23470,6 +23804,38 @@
       "keywords": [
         "Scry"
       ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "4aa9e9f031db199fcc67d82cc81062743f0aa64ce5fde1450ebadcf1a1baed32": {
+      "oracleId": "ee00a42d-6ee4-4e46-92d6-62e8e5910880",
+      "scryfallId": "f7474f9e-a994-4ed7-83df-22edd8219e24",
+      "name": "Oath of Teferi",
+      "manaCost": "{3}{W}{U}",
+      "cmc": 5,
+      "colors": [
+        "U",
+        "W"
+      ],
+      "colorIdentity": [
+        "U",
+        "W"
+      ],
+      "typeLine": "Legendary Enchantment",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Enchantment"
+      ],
+      "subtypes": [],
+      "oracleText": "When Oath of Teferi enters, exile another target permanent you control. Return it to the battlefield under its owner's control at the beginning of the next end step.\nYou may activate the loyalty abilities of planeswalkers you control twice each turn rather than only once.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -26199,6 +26565,33 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "556d1450ed8b41c134dd00769ec4a1f9bf0fd28620c4fe4f14a3ce84756865e8": {
+      "oracleId": "bcd2f70c-36c2-44b2-9d4b-1000e9bb62b6",
+      "scryfallId": "71b03143-9e85-4061-88e6-ad621f75ec3b",
+      "name": "Platinum Emperion",
+      "manaCost": "{8}",
+      "cmc": 8,
+      "colors": [],
+      "colorIdentity": [],
+      "typeLine": "Artifact Creature — Golem",
+      "supertypes": [],
+      "types": [
+        "Artifact",
+        "Creature"
+      ],
+      "subtypes": [
+        "Golem"
+      ],
+      "oracleText": "Your life total can't change. (You can't gain or lose life. You can't pay any amount of life except 0.)",
+      "power": "8",
+      "toughness": "8",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "55746d7550543058962aca55449ec7cfc847179fc2192ac2be63ee3ffe053321": {
       "oracleId": "240e85d3-e495-4877-8609-4b4056c402f7",
       "scryfallId": "ee008d81-df28-49a8-917d-44f66527e469",
@@ -28587,6 +28980,30 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "5dbfe717217a35601eb19f31ed08212edadf44e670ed81879e6993febb8c72ed": {
+      "oracleId": "397f53f7-f801-4442-a778-2f26ac246b62",
+      "scryfallId": "72cfe9b9-677d-4ecb-83ab-67fb6481371d",
+      "name": "Dark Sphere",
+      "manaCost": "{0}",
+      "cmc": 0,
+      "colors": [],
+      "colorIdentity": [],
+      "typeLine": "Artifact",
+      "supertypes": [],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [],
+      "oracleText": "{T}, Sacrifice this artifact: The next time a source of your choice would deal damage to you this turn, prevent half that damage, rounded down.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "5dea090d9a02edc265eb2a63178971ffb04a0f964e0f15ba32e01cae3a928b42": {
       "oracleId": "55e4d4b2-1bd8-4c29-a21a-c014a974b715",
       "scryfallId": "06d4fbe1-8a2f-4958-bb85-1a1e5f1e8d87",
@@ -30504,6 +30921,41 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "6469cf524a3bec95afc82b62223d8c34452dd6fc9231a11b357067f9408b6306": {
+      "oracleId": "bb9e77c0-eb94-4bba-9b71-1935be280b75",
+      "scryfallId": "d6b2507f-4035-47d5-8295-0a3773f187fb",
+      "name": "Masako the Humorless",
+      "manaCost": "{2}{W}",
+      "cmc": 3,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Legendary Creature — Human Advisor",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Advisor"
+      ],
+      "oracleText": "Flash\nTapped creatures you control can block as though they were untapped.",
+      "power": "2",
+      "toughness": "1",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flash"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "649e425f09bdde554f398753cff36f765511cf867e253e71b16aa0664781dc4c": {
       "oracleId": "da69fbf7-c894-41dd-85ec-217de23a362f",
       "scryfallId": "8d4113be-6dd9-4c15-9f57-a146bc520df8",
@@ -31168,6 +31620,38 @@
         "Flying",
         "Flash"
       ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "67cc92b09debdcd52123111960cd4eb7267a892e6c770173fd47c7572be4cb7e": {
+      "oracleId": "df561b38-fe2a-4db9-a9d4-ec25b1c7572a",
+      "scryfallId": "c77d9454-a78c-4063-ad66-46b2f5a030aa",
+      "name": "Kasmina, Enigmatic Mentor",
+      "manaCost": "{3}{U}",
+      "cmc": 4,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Legendary Planeswalker — Kasmina",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Planeswalker"
+      ],
+      "subtypes": [
+        "Kasmina"
+      ],
+      "oracleText": "Spells your opponents cast that target a creature or planeswalker you control cost {2} more to cast.\n−2: Create a 2/2 blue Wizard creature token. Draw a card, then discard a card.",
+      "power": null,
+      "toughness": null,
+      "loyalty": "5",
+      "defense": null,
+      "keywords": [],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -33653,6 +34137,34 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "717f142e552fa0a0ca3ce8b0ecd1c2e4ead9e1914aa2ddac66561ac03c2dd47d": {
+      "oracleId": "895a0e00-20a9-44f8-9215-66edcdf016b7",
+      "scryfallId": "219c1d76-40cf-4edf-8145-e6cec8ca39ad",
+      "name": "Eiganjo Castle",
+      "manaCost": null,
+      "cmc": 0,
+      "colors": [],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Legendary Land",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Land"
+      ],
+      "subtypes": [],
+      "oracleText": "{T}: Add {W}.\n{W}, {T}: Prevent the next 2 damage that would be dealt to target legendary creature this turn.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "71bf9bf7017f371060a98c8ac43be0cf459f3029cb115c1a86bce0f4a09a467f": {
       "oracleId": "269fc857-a052-4f0a-9759-467ccf42bebb",
       "scryfallId": "51832cfb-0a2e-4674-bb36-38027a71ac6d",
@@ -33672,6 +34184,30 @@
       ],
       "subtypes": [],
       "oracleText": "Cast this spell only during an opponent's turn, before attackers are declared.\nCreatures the active player controls attack this turn if able.\nAt the beginning of the next end step, destroy all non-Wall creatures that player controls that didn't attack this turn. Ignore this effect for each creature the player didn't control continuously since the beginning of the turn.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "71e096b8ca0277c387fdf2d64e82703d582bb6c71f356a421cacaa93cc502942": {
+      "oracleId": "3b7e7a11-bf59-413d-8796-640d17c2c1c6",
+      "scryfallId": "9243eb5b-905e-446f-9ee0-7557e3b31db3",
+      "name": "Nephalia Academy",
+      "manaCost": null,
+      "cmc": 0,
+      "colors": [],
+      "colorIdentity": [],
+      "typeLine": "Land",
+      "supertypes": [],
+      "types": [
+        "Land"
+      ],
+      "subtypes": [],
+      "oracleText": "If a spell or ability an opponent controls causes you to discard a card, you may reveal that card and put it on top of your library instead of putting it anywhere else.\n{T}: Add {C}.",
       "power": null,
       "toughness": null,
       "loyalty": null,
@@ -38839,6 +39375,34 @@
         "defense": null
       }
     },
+    "837e1eb8de2f652773c4014c80c3c738cb6bce4526d5c2a4afea455ef39139b0": {
+      "oracleId": "7818d6e0-74d8-46ae-94f6-d2a349c9507b",
+      "scryfallId": "1f3db848-8394-43bd-a236-264641033a6d",
+      "name": "Penance",
+      "manaCost": "{2}{W}",
+      "cmc": 3,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Enchantment",
+      "supertypes": [],
+      "types": [
+        "Enchantment"
+      ],
+      "subtypes": [],
+      "oracleText": "Put a card from your hand on top of your library: The next time a black or red source of your choice would deal damage this turn, prevent that damage.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "83856a582698aa922406210fd10a2c03f44265ab6967267d8fc32dab12e73d1e": {
       "oracleId": "06e0459f-d691-4470-884a-27c09b6612d2",
       "scryfallId": "f36faada-4f9c-43f9-b3e4-55714737a5c9",
@@ -38860,6 +39424,36 @@
         "Sliver"
       ],
       "oracleText": "All Sliver creatures get +1/+1.",
+      "power": "1",
+      "toughness": "1",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "83974868902971771a60f39ae2533d2663d01f301db19b870a5ab23bfaf94dfe": {
+      "oracleId": "c180f21b-f553-4839-80c7-a3ce2fae9b5a",
+      "scryfallId": "43502078-5349-4e29-8e7d-277654a9a71e",
+      "name": "Hex Parasite",
+      "manaCost": "{1}",
+      "cmc": 1,
+      "colors": [],
+      "colorIdentity": [
+        "B"
+      ],
+      "typeLine": "Artifact Creature — Phyrexian Insect",
+      "supertypes": [],
+      "types": [
+        "Artifact",
+        "Creature"
+      ],
+      "subtypes": [
+        "Phyrexian",
+        "Insect"
+      ],
+      "oracleText": "{X}{B/P}: Remove up to X counters from target permanent. For each counter removed this way, this creature gets +1/+0 until end of turn. ({B/P} can be paid with either {B} or 2 life.)",
       "power": "1",
       "toughness": "1",
       "loyalty": null,
@@ -40232,6 +40826,40 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "89090024d9c557ccf168645fa54a29880d166c69d69c8b0b47f51a39af811301": {
+      "oracleId": "4abb227a-534e-4300-9009-065a10f10e8a",
+      "scryfallId": "f1f66e3e-9f1f-4601-aa30-30b66805a5a8",
+      "name": "Inquisitive Glimmer",
+      "manaCost": "{W}{U}",
+      "cmc": 2,
+      "colors": [
+        "U",
+        "W"
+      ],
+      "colorIdentity": [
+        "U",
+        "W"
+      ],
+      "typeLine": "Enchantment Creature — Fox Glimmer",
+      "supertypes": [],
+      "types": [
+        "Enchantment",
+        "Creature"
+      ],
+      "subtypes": [
+        "Fox",
+        "Glimmer"
+      ],
+      "oracleText": "Enchantment spells you cast cost {1} less to cast.\nUnlock costs you pay cost {1} less.",
+      "power": "2",
+      "toughness": "3",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "890ed1505dda34bd2b3dd0f6dbbcdd0a7462cbb6365a93b49ab4530e7d24409e": {
       "oracleId": "6dd5782d-2d1a-4d6b-8381-e15d0d5be24f",
       "scryfallId": "e9f8146e-ca33-4fa2-8f39-5a44b0db4bd6",
@@ -40936,6 +41564,34 @@
       ],
       "subtypes": [],
       "oracleText": "Put a +1/+1 counter on up to one target creature. You gain 2 life. You may play an additional land this turn.\nDraw a card.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "8b5250522c55ca03663266f0a502ae33e8bedf22644baf7783fe715d7b051e3d": {
+      "oracleId": "3165fe8f-52d7-40f7-bb14-8f4300a564e6",
+      "scryfallId": "52a0eca1-f936-4f5a-820b-fa12542c593d",
+      "name": "Night Soil",
+      "manaCost": "{G}{G}",
+      "cmc": 2,
+      "colors": [
+        "G"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "typeLine": "Enchantment",
+      "supertypes": [],
+      "types": [
+        "Enchantment"
+      ],
+      "subtypes": [],
+      "oracleText": "{1}, Exile two creature cards from a single graveyard: Create a 1/1 green Saproling creature token.",
       "power": null,
       "toughness": null,
       "loyalty": null,
@@ -44023,6 +44679,43 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "95b61c029f40b15a8fe93d99c27054ea3ca865f39e8b16707a9f82d520af7ee8": {
+      "oracleId": "6052822d-47a2-4d69-a32d-40cdd600d7a9",
+      "scryfallId": "fbea42c8-6e9f-499d-9d26-401536afd5c2",
+      "name": "Oona, Queen of the Fae",
+      "manaCost": "{3}{U/B}{U/B}{U/B}",
+      "cmc": 6,
+      "colors": [
+        "B",
+        "U"
+      ],
+      "colorIdentity": [
+        "B",
+        "U"
+      ],
+      "typeLine": "Legendary Creature — Faerie Wizard",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Faerie",
+        "Wizard"
+      ],
+      "oracleText": "Flying\n{X}{U/B}: Choose a color. Target opponent exiles the top X cards of their library. For each card of the chosen color exiled this way, create a 1/1 blue and black Faerie Rogue creature token with flying.",
+      "power": "5",
+      "toughness": "5",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flying"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "95c85cc00ff930a70266794bc2730818ca201c8039a2a2ffbc84459b519f2160": {
       "oracleId": "11ad6e75-9bbd-40ea-b04a-e6a61db3bcda",
       "scryfallId": "1cd477f5-53e9-446a-b717-5796d87672ba",
@@ -46217,6 +46910,39 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "9e9a837c88c6b3efb771fb6a28911f36527faaf054467b2999a2b9060d46b30c": {
+      "oracleId": "a8a8407c-d0e3-4311-82ed-1ab1f75159d9",
+      "scryfallId": "da1fb1a6-7f64-45a6-9fc0-a325b7600afa",
+      "name": "Lena, Selfless Champion",
+      "manaCost": "{4}{W}{W}",
+      "cmc": 6,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Legendary Creature — Human Knight",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Knight"
+      ],
+      "oracleText": "When Lena enters, create a 1/1 white Soldier creature token for each nontoken creature you control.\nSacrifice Lena: Creatures you control with power less than Lena's power gain indestructible until end of turn.",
+      "power": "3",
+      "toughness": "3",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "9ea0d5feb506abd7f1b877e3898f5a1aa655060699a83b69ca1753ef2eb20ae6": {
       "oracleId": "45866598-4ee4-46b6-ade2-ffcdbe98e58f",
       "scryfallId": "4129cb0d-eefe-4971-9db8-1196201ef353",
@@ -46829,6 +47555,39 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "a1330c9afcccb97795642188da6a1ee6044f9c64a1e458b99b3efd50725492fc": {
+      "oracleId": "8a76a9b9-3127-45fe-b20f-a8f643276281",
+      "scryfallId": "a24e8dba-5c86-4e32-8a52-61402f7fe9f0",
+      "name": "Containment Priest",
+      "manaCost": "{1}{W}",
+      "cmc": 2,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Creature — Human Cleric",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Cleric"
+      ],
+      "oracleText": "Flash\nIf a nontoken creature would enter and it wasn't cast, exile it instead.",
+      "power": "2",
+      "toughness": "2",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flash"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "a15222360692cf0c5d8aaa0c5378dada9dab1ec17da09ebf8c701982c633f76b": {
       "oracleId": "1ba92b64-d821-4c24-aed6-fc90d0c63c10",
       "scryfallId": "49243e92-93e3-4090-b4f7-86fa4ca2fef5",
@@ -47285,6 +48044,39 @@
       "loyalty": null,
       "defense": null,
       "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "a38c2042351b23251c232cdefa6df90bb09ccbb389ea0c5389f28d3f08c230df": {
+      "oracleId": "b7163800-41fc-410a-9650-50ae90842170",
+      "scryfallId": "a4164af6-356e-4de2-8377-dbe70434a996",
+      "name": "Gristle Glutton",
+      "manaCost": "{1}{R}",
+      "cmc": 2,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Creature — Goblin Scout",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Goblin",
+        "Scout"
+      ],
+      "oracleText": "{T}, Blight 1: Discard a card. If you do, draw a card. (To blight 1, put a -1/-1 counter on a creature you control.)",
+      "power": "1",
+      "toughness": "3",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Blight"
+      ],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -48728,6 +49520,36 @@
         "loyalty": null,
         "defense": null
       }
+    },
+    "a871a993741ce9b5e5eb0b6eb6764b34dfd52eefd8a841b216f87625febee65a": {
+      "oracleId": "da82ca96-a613-4d00-9e6b-1fece4fc23d0",
+      "scryfallId": "fee60e9d-9ee7-444a-88f3-c1929e1888fb",
+      "name": "Nowhere to Run",
+      "manaCost": "{1}{B}",
+      "cmc": 2,
+      "colors": [
+        "B"
+      ],
+      "colorIdentity": [
+        "B"
+      ],
+      "typeLine": "Enchantment",
+      "supertypes": [],
+      "types": [
+        "Enchantment"
+      ],
+      "subtypes": [],
+      "oracleText": "Flash\nWhen this enchantment enters, target creature an opponent controls gets -3/-3 until end of turn.\nCreatures your opponents control can be the targets of spells and abilities as though they didn't have hexproof. Ward abilities of those creatures don't trigger.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flash"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
     },
     "a88d17445c5b3fd89a962f39b17d9370ae0a9f0173ebeeab4d3fcac59f610bb1": {
       "oracleId": "0a79237e-0811-4a8a-bd4d-db3ca91bff22",
@@ -53944,6 +54766,32 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "b9687a9a570f3736cf506d46fc0c10ca531121975824ea15520e02b1ebcaa9ad": {
+      "oracleId": "f0bcdc43-c43d-4ce7-a283-b8dcab4fc497",
+      "scryfallId": "e2a8c89c-2cd1-4f68-9758-449177be2880",
+      "name": "Perception Bobblehead",
+      "manaCost": "{3}",
+      "cmc": 3,
+      "colors": [],
+      "colorIdentity": [],
+      "typeLine": "Artifact — Bobblehead",
+      "supertypes": [],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Bobblehead"
+      ],
+      "oracleText": "{T}: Add one mana of any color.\n{3}, {T}: Look at the top X cards of your library, where X is the number of Bobbleheads you control. You may cast a spell with mana value 3 or less from among them without paying its mana cost. Put the rest on the bottom of your library in a random order.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "b989c88a5b79c7ceea749bb679669a06b0022885fb2246d1a0586ab01b2a4d9d": {
       "oracleId": "5f0d3be8-e63e-4ade-ae58-6b0c14f2ce6d",
       "scryfallId": "ca17acea-f079-4e53-8176-a2f5c5c408a1",
@@ -54185,6 +55033,38 @@
       "loyalty": null,
       "defense": null,
       "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "ba0ab0844e133c2f28973c64e046afa10319e75a3a77df7f489d4bf05cfa4be4": {
+      "oracleId": "cb0eb84d-b41b-4147-aa7c-089b7fabd835",
+      "scryfallId": "d53104d8-5b9a-45b6-a2f9-b2c5d231a03d",
+      "name": "Undergrowth Champion",
+      "manaCost": "{1}{G}{G}",
+      "cmc": 3,
+      "colors": [
+        "G"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "typeLine": "Creature — Elemental",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Elemental"
+      ],
+      "oracleText": "If damage would be dealt to this creature while it has a +1/+1 counter on it, prevent that damage and remove a +1/+1 counter from this creature.\nLandfall — Whenever a land you control enters, put a +1/+1 counter on this creature.",
+      "power": "2",
+      "toughness": "2",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Landfall"
+      ],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -55096,6 +55976,38 @@
       "loyalty": null,
       "defense": null,
       "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "bd7d9a5c0e6d16df32a3a47d2335724557cd5f076a43e8080ad25a11d89aa3cc": {
+      "oracleId": "cadf7be1-4a74-4163-bb2f-6bfbbb557973",
+      "scryfallId": "46440515-7923-45ba-ad80-052999eaeaac",
+      "name": "Siege Behemoth",
+      "manaCost": "{5}{G}{G}",
+      "cmc": 7,
+      "colors": [
+        "G"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "typeLine": "Creature — Beast",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Beast"
+      ],
+      "oracleText": "Hexproof\nAs long as this creature is attacking, for each creature you control, you may have that creature assign its combat damage as though it weren't blocked.",
+      "power": "7",
+      "toughness": "4",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Hexproof"
+      ],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -59075,6 +59987,39 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "ca405ab7db6fc459cad0b3492aa8c15b527c3b3287851dda9b86f2b693ac6530": {
+      "oracleId": "9b5cfbb7-21ed-491d-b77d-547e4d30a7da",
+      "scryfallId": "e18780ce-add4-4346-8028-4bc3b4099d71",
+      "name": "Phyrexian Vindicator",
+      "manaCost": "{W}{W}{W}{W}",
+      "cmc": 4,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Creature — Phyrexian Horror",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Phyrexian",
+        "Horror"
+      ],
+      "oracleText": "Flying\nIf damage would be dealt to this creature, prevent that damage. When damage is prevented this way, this creature deals that much damage to any other target.",
+      "power": "5",
+      "toughness": "5",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flying"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "ca748bcc76d7ae6eda18f581d7ef2b77e022911c4aa3393698b1a5bcbb7eedfe": {
       "oracleId": "44e02e70-07ab-4795-8037-55185bd11d54",
       "scryfallId": "03b69c39-52d8-4ee6-a3f5-60899c1fe6e6",
@@ -60339,6 +61284,38 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "cf0a703d8a43995dc4a38fd0a89725a0973e966e80a8cc877bd4d4e1d04d1535": {
+      "oracleId": "0523e271-5e0b-4e4b-9eac-86f915d18952",
+      "scryfallId": "3ffe34d4-72f4-4562-a948-8909b9321e59",
+      "name": "Head of the Hunt",
+      "manaCost": "{2}{B}{B}",
+      "cmc": 4,
+      "colors": [
+        "B"
+      ],
+      "colorIdentity": [
+        "B"
+      ],
+      "typeLine": "Creature — Wolf",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Wolf"
+      ],
+      "oracleText": "Flash\nIf a creature an opponent controls would die, exile it instead. When you do, create a 2/2 green Wolf creature token.",
+      "power": "4",
+      "toughness": "3",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flash"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "cf1a0a0615375bcdecbe1df4a37a66e4b9b5469c014f0352a34854edf230884a": {
       "oracleId": "d12d4b54-a13a-46ba-b176-3aaa453ce3e2",
       "scryfallId": "c8d03346-0802-4058-b89e-1b6076963c8e",
@@ -60888,6 +61865,37 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "d0f9e5aaa9babdaa9e0f6e2fb91fa7e9b2a122d120f173ada839c317c72dba84": {
+      "oracleId": "b5d5dd1f-2d31-4849-8cb9-08354dd48d31",
+      "scryfallId": "45bc8745-9aaf-4b3c-922f-5a577324bb1f",
+      "name": "Feral Hydra",
+      "manaCost": "{X}{G}",
+      "cmc": 1,
+      "colors": [
+        "G"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "typeLine": "Creature — Hydra Beast",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Hydra",
+        "Beast"
+      ],
+      "oracleText": "This creature enters with X +1/+1 counters on it.\n{3}: Put a +1/+1 counter on this creature. Any player may activate this ability.",
+      "power": "0",
+      "toughness": "0",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "d0fd40f7b9dcf44f2adaebe94c3a4ee11c241d9eac66eab27ce0b0b3c5e119cc": {
       "oracleId": "c0a4f47c-c7f9-4b95-aa1b-30580e4cf030",
       "scryfallId": "a55705d3-8640-478e-ace4-f4f900d617c5",
@@ -61064,6 +62072,39 @@
       "defense": null,
       "keywords": [
         "Increment"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "d1bdf335a809a2c9c371bea078f377a1f0be6716875e6454373f1a06ec699c5f": {
+      "oracleId": "069c3c87-81a8-4d2a-ad2f-8d3243d0e3db",
+      "scryfallId": "063b156b-7e05-4b49-a40a-54d713004ebf",
+      "name": "Indomitable Might",
+      "manaCost": "{3}{G}",
+      "cmc": 4,
+      "colors": [
+        "G"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "typeLine": "Enchantment — Aura",
+      "supertypes": [],
+      "types": [
+        "Enchantment"
+      ],
+      "subtypes": [
+        "Aura"
+      ],
+      "oracleText": "Flash\nEnchant creature\nEnchanted creature gets +3/+3.\nEnchanted creature's controller may have it assign its combat damage as though it weren't blocked.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Enchant",
+        "Flash"
       ],
       "layout": "normal",
       "commanderLegality": "legal",
@@ -63119,6 +64160,34 @@
       "loyalty": null,
       "defense": null,
       "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "d8af1315a904212d14ea5223bb92ad1c14b60aa3d7e4b43fccd2f2f1e3b7c3ad": {
+      "oracleId": "5641c831-5254-4ef2-ba48-328d86007479",
+      "scryfallId": "08db5b31-6b5a-4b99-b103-d628afaea2ba",
+      "name": "O-Naginata",
+      "manaCost": "{1}",
+      "cmc": 1,
+      "colors": [],
+      "colorIdentity": [],
+      "typeLine": "Artifact — Equipment",
+      "supertypes": [],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Equipment"
+      ],
+      "oracleText": "This Equipment can be attached only to a creature with power 3 or greater.\nEquipped creature gets +3/+0 and has trample.\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Equip"
+      ],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -69034,6 +70103,39 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "ed0fc43efa8736b7abca28e780da869a28786045bf3216a0896e028ae032b10d": {
+      "oracleId": "2441696b-a9ba-4813-ba2e-e71f85281d05",
+      "scryfallId": "4d383bbf-6bb1-4c2c-899b-65d8df9d0889",
+      "name": "Wilt-Leaf Liege",
+      "manaCost": "{1}{G/W}{G/W}{G/W}",
+      "cmc": 4,
+      "colors": [
+        "G",
+        "W"
+      ],
+      "colorIdentity": [
+        "G",
+        "W"
+      ],
+      "typeLine": "Creature — Elf Knight",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Elf",
+        "Knight"
+      ],
+      "oracleText": "({G/W} can be paid with either {G} or {W}.)\nOther green creatures you control get +1/+1.\nOther white creatures you control get +1/+1.\nIf a spell or ability an opponent controls causes you to discard this card, put it onto the battlefield instead of putting it into your graveyard.",
+      "power": "4",
+      "toughness": "4",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "ed1d96aedd03c9d1474cc6e8a6a488d92f6ae56bc55c66643bda93158aafb7bb": {
       "oracleId": "b63dad39-4dd5-4340-953e-b05df1a3c776",
       "scryfallId": "2f1b950a-b2fe-4afc-bb79-c9f4c272ea36",
@@ -69555,6 +70657,39 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "eeec9add3174b7d3cd0abdbab8c158ffab795402b9e4bd24299a7bde554330ee": {
+      "oracleId": "f9d72bd4-8b4c-47bb-9361-a8cb5e5f64cb",
+      "scryfallId": "d518fffb-542f-4752-be05-d0dbcf4dd6c2",
+      "name": "Frenzied Saddlebrute",
+      "manaCost": "{4}{R}",
+      "cmc": 5,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Creature — Orc Warrior",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Orc",
+        "Warrior"
+      ],
+      "oracleText": "Haste\nAll creatures can attack your opponents and planeswalkers your opponents control as though those creatures had haste.",
+      "power": "5",
+      "toughness": "4",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Haste"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "eefd87f19dd0b16b9654cb1184a2f5fed5f79b98d17b41c9b9e76ec92f5432ee": {
       "oracleId": "f500a8a4-6135-448c-9116-bd2695a72229",
       "scryfallId": "c1377ca1-aa54-4fed-b289-45309eb2f6b6",
@@ -69824,6 +70959,32 @@
       ],
       "subtypes": [],
       "oracleText": "Destroy all creatures. Each player loses life equal to the number of creatures they controlled that were destroyed this way.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "efefc0e6ac1e1e47dcbaefadc71b66e0508bd380bd1149e8342c2f339f7615f4": {
+      "oracleId": "6a69116b-3d2e-4eac-9d02-902373de3cb7",
+      "scryfallId": "8768789b-c414-4e35-bff3-d06a69dccff6",
+      "name": "Endurance Bobblehead",
+      "manaCost": "{3}",
+      "cmc": 3,
+      "colors": [],
+      "colorIdentity": [],
+      "typeLine": "Artifact — Bobblehead",
+      "supertypes": [],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Bobblehead"
+      ],
+      "oracleText": "{T}: Add one mana of any color.\n{3}, {T}: Up to X target creatures you control get +1/+0 and gain indestructible until end of turn, where X is the number of Bobbleheads you control as you activate this ability. Activate only as a sorcery.",
       "power": null,
       "toughness": null,
       "loyalty": null,
@@ -70300,6 +71461,37 @@
         "loyalty": null,
         "defense": null
       }
+    },
+    "f1b677681d81a2fc23fbb5dd372b948266706d868d9ac749addf6d4a90375e65": {
+      "oracleId": "20c20c86-4435-49e0-bbf3-b51c49c2eadd",
+      "scryfallId": "e21ae024-d565-48a1-8004-5aa320a5d24d",
+      "name": "Beguiler of Wills",
+      "manaCost": "{3}{U}{U}",
+      "cmc": 5,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Creature — Human Wizard",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Wizard"
+      ],
+      "oracleText": "{T}: Gain control of target creature with power less than or equal to the number of creatures you control.",
+      "power": "1",
+      "toughness": "1",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
     },
     "f1d3740c636f98a7430face3e71672f8b32c436d4a763dfaa49aed4787d66eeb": {
       "oracleId": "65114758-9a75-43a7-96e8-0aa68faa6b24",
@@ -72125,6 +73317,50 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "f749e274b6336c9206403433ad5a8e1e7b0ca886c50cbbb2af6db7d99a689f39": {
+      "oracleId": "a7656948-4d7d-47f7-b8a1-fc9716155e37",
+      "scryfallId": "e7d3e472-5589-4655-b246-6f2d7ccf029e",
+      "name": "Horde of Notions",
+      "manaCost": "{W}{U}{B}{R}{G}",
+      "cmc": 5,
+      "colors": [
+        "B",
+        "G",
+        "R",
+        "U",
+        "W"
+      ],
+      "colorIdentity": [
+        "B",
+        "G",
+        "R",
+        "U",
+        "W"
+      ],
+      "typeLine": "Legendary Creature — Elemental",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Elemental"
+      ],
+      "oracleText": "Vigilance, trample, haste\n{W}{U}{B}{R}{G}: You may play target Elemental card from your graveyard without paying its mana cost.",
+      "power": "5",
+      "toughness": "5",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Vigilance",
+        "Haste",
+        "Trample"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "f76f9f3f62a8c3e3a6d49ccc584201542b69b970bf3fde382a78e79408a569da": {
       "oracleId": "dc0a51d4-5b7e-4987-b1fe-349fd118a625",
       "scryfallId": "4a771010-b397-4849-ac9b-08e4dd5d6a72",
@@ -73003,6 +74239,37 @@
       "oracleText": "Exile target creature. If you don't control a Human, you lose life equal to that creature's toughness.",
       "power": null,
       "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "fa0f7dccfba5a70ed12e4f5e0920a2ba07c81f1d838b9f38801fbd3eca3fc2a0": {
+      "oracleId": "857d94f7-113c-45a4-a88a-5d087347d57f",
+      "scryfallId": "47db94ce-e9f3-4bc3-b05f-17fde1d91329",
+      "name": "Leonin Shikari",
+      "manaCost": "{1}{W}",
+      "cmc": 2,
+      "colors": [
+        "W"
+      ],
+      "colorIdentity": [
+        "W"
+      ],
+      "typeLine": "Creature — Cat Soldier",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Cat",
+        "Soldier"
+      ],
+      "oracleText": "You may activate equip abilities any time you could cast an instant.",
+      "power": "2",
+      "toughness": "2",
       "loyalty": null,
       "defense": null,
       "keywords": [],
@@ -74568,6 +75835,32 @@
       "oracleText": "Creatures you control have horsemanship. (They can't be blocked except by creatures with horsemanship.)",
       "power": "4",
       "toughness": "4",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "fe7d197b62c9662c1cfce99df8f2c8b7fc701dfa37e2f5a3a7fc34ce40d830b3": {
+      "oracleId": "83a3897c-c245-4fad-b253-3f8bbe6445fb",
+      "scryfallId": "cff8b0c5-5457-432a-8c27-f193c9922aec",
+      "name": "Agility Bobblehead",
+      "manaCost": "{3}",
+      "cmc": 3,
+      "colors": [],
+      "colorIdentity": [],
+      "typeLine": "Artifact — Bobblehead",
+      "supertypes": [],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [
+        "Bobblehead"
+      ],
+      "oracleText": "{T}: Add one mana of any color.\n{3}, {T}: Up to X target creatures you control each gain haste until end of turn and can't be blocked this turn except by creatures with haste, where X is the number of Bobbleheads you control as you activate this ability.",
+      "power": null,
+      "toughness": null,
       "loyalty": null,
       "defense": null,
       "keywords": [],

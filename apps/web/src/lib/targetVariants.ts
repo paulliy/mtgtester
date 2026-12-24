@@ -21,25 +21,40 @@ export function slotsOf(action: LegalAction): readonly TargetSlot[] {
         []);
 }
 
-/** Everything about an action except its id and which targets it admits. */
-function variantKey(action: LegalAction): string {
-  const { id: _id, targets: _targets, interaction, ...rest } = action;
+/** An action's `priceFamily` in the decision's presentation, when its targets set its price. */
+export type PriceFamilyOf = (action: LegalAction) => string | undefined;
+
+/**
+ * Everything about an action except its id and which targets it admits. "Spells your opponents
+ * cast that target a creature you control cost {2} more" (Kasmina) makes one action for each
+ * price, whose descriptions differ in it, so their family stands in for the description.
+ */
+function variantKey(action: LegalAction, familyOf: PriceFamilyOf): string {
+  const { id: _id, targets: _targets, interaction, description, ...others } = action;
+  const rest = { ...others, description: familyOf(action) ?? description };
   const { targetSlots: _slots, ...where } = { targetSlots: undefined, ...interaction };
   return JSON.stringify([rest, where, slotsOf(action).map(({ slot }) => slot)]);
 }
 
-function variantsOf(action: LegalAction, all: readonly LegalAction[]): readonly LegalAction[] {
+function variantsOf(
+  action: LegalAction,
+  all: readonly LegalAction[],
+  familyOf: PriceFamilyOf,
+): readonly LegalAction[] {
   if (slotsOf(action).length === 0) return [action];
-  const key = variantKey(action);
-  return all.filter((candidate) => variantKey(candidate) === key);
+  const key = variantKey(action, familyOf);
+  return all.filter((candidate) => variantKey(candidate, familyOf) === key);
 }
 
 /** `actions` with each family of target variants reduced to its first member. */
-export function collapseTargetVariants(actions: readonly LegalAction[]): LegalAction[] {
+export function collapseTargetVariants(
+  actions: readonly LegalAction[],
+  familyOf: PriceFamilyOf,
+): LegalAction[] {
   const seen = new Set<string>();
   return actions.filter((action) => {
     if (slotsOf(action).length === 0) return true;
-    const key = variantKey(action);
+    const key = variantKey(action, familyOf);
     if (seen.has(key)) return false;
     seen.add(key);
     return true;
@@ -59,8 +74,9 @@ export function openTargetSlots(
   action: LegalAction,
   all: readonly LegalAction[],
   chosen: Chosen,
+  familyOf: PriceFamilyOf,
 ): readonly TargetSlot[] {
-  const variants = variantsOf(action, all);
+  const variants = variantsOf(action, all, familyOf);
   if (variants.length < 2) return slotsOf(action);
   return slotsOf(action).map((own) => ({
     ...own,
@@ -79,6 +95,7 @@ export function variantFor(
   action: LegalAction,
   all: readonly LegalAction[],
   chosen: Chosen,
+  familyOf: PriceFamilyOf,
 ): LegalAction {
-  return variantsOf(action, all).find((variant) => admits(variant, chosen)) ?? action;
+  return variantsOf(action, all, familyOf).find((variant) => admits(variant, chosen)) ?? action;
 }

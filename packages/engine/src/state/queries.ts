@@ -905,6 +905,49 @@ export function hostCantBeTargetedBy(
   );
 }
 
+/**
+ * Does hexproof of `target` not stop a spell or ability `controllerId` controls (Nowhere to Run,
+ * Detection Tower)? `target` is a creature an opponent of the static's controller controls, or,
+ * given only a player, that player themselves.
+ */
+export function hexproofIgnored(
+  ctx: GameContext,
+  controllerId: PlayerId,
+  target: { player: PlayerId; permanent?: EnginePermanent },
+): boolean {
+  return gatherRuleStatics(ctx).some(
+    ({ static: rule, controllerId: holder }) =>
+      rule.kind === 'ignoresHexproof' &&
+      holder !== target.player &&
+      (rule.by === 'anyone' || holder === controllerId) &&
+      (target.permanent === undefined
+        ? rule.of === 'opponentsAndCreatures'
+        : computeCharacteristics(ctx, target.permanent).types.includes('Creature')),
+  );
+}
+
+/** "Ward abilities of [creatures your opponents control] don't trigger" (Nowhere to Run). */
+export function wardIsSilenced(ctx: GameContext, permanent: EnginePermanent): boolean {
+  return (
+    gatherRuleStatics(ctx).some(
+      (entry) =>
+        entry.static.kind === 'opponentsWardDoesntTrigger' &&
+        entry.controllerId !== permanent.controllerId,
+    ) && computeCharacteristics(ctx, permanent).types.includes('Creature')
+  );
+}
+
+/** Does a rule static of this kind apply to `playerId`, its controller? */
+export function hasOwnRuleStatic(
+  ctx: GameContext,
+  playerId: PlayerId,
+  kind: 'loyaltyTwiceEachTurn' | 'equipAtInstantSpeed',
+): boolean {
+  return gatherRuleStatics(ctx).some(
+    (entry) => entry.static.kind === kind && entry.controllerId === playerId,
+  );
+}
+
 /** "You have hexproof" (Aegis of the Gods): a rule static of a permanent this player controls. */
 export function playerHasHexproofStatic(ctx: GameContext, playerId: PlayerId): boolean {
   // Cheap printed pre-check: targeting legality runs often, and almost no card has this static.
@@ -1204,16 +1247,37 @@ export function removableCounters(
 export function graveyardCostCards(
   ctx: GameContext,
   source: EnginePermanent,
-  selector: Selector | undefined,
+  cost: Extract<AbilityCost, { kind: 'exileCardsFromGraveyard' }>,
+  /** The first card exiled for a "single graveyard" cost: the rest come from its owner's. */
+  from?: PlayerId,
 ): EngineCardObject[] {
-  const controller = ctx.state.players.find((p) => p.id === source.controllerId);
-  if (controller === undefined) return [];
-  if (selector === undefined) return [...controller.graveyard];
-  return controller.graveyard.filter((card) =>
-    selectMatches(cardZoneCandidate(ctx, card, controller.id), selector, {
-      cardId: source.cardId,
-      controllerId: controller.id,
-    }),
+  const { selector } = cost;
+  const matching = (player: EnginePlayerState): EngineCardObject[] =>
+    player.graveyard.filter(
+      (card) =>
+        selector === undefined ||
+        selectMatches(cardZoneCandidate(ctx, card, player.id), selector, {
+          cardId: source.cardId,
+          controllerId: source.controllerId,
+        }),
+    );
+  return ctx.state.players
+    .filter((player) =>
+      cost.single === true
+        ? from === undefined
+          ? !player.hasLost && matching(player).length >= cost.count
+          : player.id === from
+        : player.id === source.controllerId,
+    )
+    .flatMap(matching);
+}
+
+/** The creatures a player could put the -1/-1 counters of a blight cost on. */
+export function blightable(ctx: GameContext, playerId: PlayerId): EnginePermanent[] {
+  return ctx.state.battlefield.filter(
+    (perm) =>
+      perm.controllerId === playerId &&
+      computeCharacteristics(ctx, perm).types.includes('Creature'),
   );
 }
 
@@ -1331,7 +1395,14 @@ export function canPayNonManaCosts(
         break;
       }
       case 'exileCardsFromGraveyard':
-        if (graveyardCostCards(ctx, perm, cost.selector).length < cost.count) return false;
+        if (graveyardCostCards(ctx, perm, cost).length < cost.count) return false;
+        break;
+      case 'blight':
+        if (cost.count > 0 && blightable(ctx, perm.controllerId).length === 0) return false;
+        break;
+      case 'handCardToLibraryTop':
+        if (ctx.state.players.find((p) => p.id === perm.controllerId)?.hand.length === 0)
+          return false;
         break;
       case 'mill': {
         const controller = ctx.state.players.find((p) => p.id === perm.controllerId);

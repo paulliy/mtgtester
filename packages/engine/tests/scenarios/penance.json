@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "card": "Penance",
+  "supportCards": [
+    {
+      "name": "Scenario Burn",
+      "typeLine": "Sorcery",
+      "manaCost": "{R}",
+      "oracleText": "Scenario Burn deals 5 damage to any target."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "penance-red-spell",
+      "title": "Penance: stop a red spell",
+      "clauses": [1],
+      "instructions": [
+        "Cast Scenario Burn, a red spell, at yourself. With it on the stack, put Island on top of your library and choose Scenario Burn."
+      ],
+      "expectedOutcome": "The damage is prevented and P1 has 40 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Burn", "Island"],
+          "battlefield": ["Penance", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Burn/",
+          "targets": ["P1"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Penance/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "library",
+            "has": ["Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -692,6 +692,7 @@ const sourceActions = computed(() =>
       (action) =>
         !isImmediate(action) && sourceId(action) !== null && action.type !== 'activateManaAbility',
     ),
+    priceFamilyOf,
   ),
 );
 const selectedSourceActions = computed(() =>
@@ -860,12 +861,21 @@ const selectedSourceName = computed(() =>
 function entryOf(action: LegalAction) {
   return entryFor(request.value, action);
 }
+function priceFamilyOf(action: LegalAction): string | undefined {
+  return entryOf(action)?.priceFamily;
+}
+/** The option the engine offered for the targets chosen so far. */
+function offeredFor(action: LegalAction): LegalAction {
+  const all = request.value?.legalActions ?? [];
+  return variantFor(action, all, chosenTargets.value, priceFamilyOf);
+}
 /** The text on an action's button in the source panel. */
 function labelOf(action: LegalAction): string {
   return buttonLabel(action, entryOf(action));
 }
+/** The open action as the targets chosen so far make it: they can change what it costs. */
 const selectedEntry = computed(() =>
-  selectedAction.value === null ? undefined : entryOf(selectedAction.value),
+  selectedAction.value === null ? undefined : entryOf(offeredFor(selectedAction.value)),
 );
 /** The card or permanent an action comes from, by name. */
 function sourceNameOf(action: LegalAction): string | null {
@@ -880,7 +890,7 @@ function targetSlots(action: LegalAction | null) {
   if (action === null) return [];
   // Only the open action's targets have been chosen.
   const chosen = action.id === selectedActionId.value ? chosenTargets.value : {};
-  return openTargetSlots(action, request.value?.legalActions ?? [], chosen);
+  return openTargetSlots(action, request.value?.legalActions ?? [], chosen, priceFamilyOf);
 }
 
 const canConfirm = computed(() =>
@@ -1626,8 +1636,7 @@ function confirm(): void {
     slot: Number(slot),
     choice,
   }));
-  const offered = variantFor(action, request.value?.legalActions ?? [], chosenTargets.value);
-  store.submitPlayerAction(offered.id, targets);
+  store.submitPlayerAction(offeredFor(action).id, targets);
 }
 
 function cancel(): void {

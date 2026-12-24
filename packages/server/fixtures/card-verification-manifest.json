@@ -43688,6 +43688,1000 @@
       ],
       "gameplayAiScenarioIds": []
     },
+    "cb0eb84d-b41b-4147-aa7c-089b7fabd835": {
+      "name": "Undergrowth Champion",
+      "oracleSha256": "ba0ab0844e133c2f28973c64e046afa10319e75a3a77df7f489d4bf05cfa4be4",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "If damage would be dealt to this creature while it has a +1/+1 counter on it, prevent that damage and remove a +1/+1 counter from this creature.",
+          "implementation": [
+            "interpreter: damage prevented while it has a +1/+1 counter, removing one"
+          ],
+          "engineTestIds": [
+            "cards/undergrowth-champion.test.ts::undergrowth-champion-shield",
+            "damage-and-loss-statics.test.ts::Undergrowth Champion: one counter for damage dealt at the same time",
+            "damage-and-loss-statics.test.ts::Undergrowth Champion: no counter, no prevention"
+          ],
+          "viewerScenarioIds": ["undergrowth-champion-shield"]
+        },
+        {
+          "oracleText": "Landfall — Whenever a land you control enters, put a +1/+1 counter on this creature.",
+          "implementation": ["interpreter: landfall puts a +1/+1 counter on it"],
+          "engineTestIds": ["cards/undergrowth-champion.test.ts::undergrowth-champion-shield"],
+          "viewerScenarioIds": ["undergrowth-champion-shield"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "787055e6-5d65-458e-a56e-66ef0574d2ca": {
+      "name": "Ugin's Conjurant",
+      "oracleSha256": "1ade42ac3f0d0d6a3281a21ae9c5e91c7d891134227afb3051522203bf4298ce",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This creature enters with X +1/+1 counters on it.",
+          "implementation": ["interpreter: enters with X +1/+1 counters"],
+          "engineTestIds": ["cards/ugins-conjurant.test.ts::ugins-conjurant-shed"],
+          "viewerScenarioIds": ["ugins-conjurant-shed"]
+        },
+        {
+          "oracleText": "If damage would be dealt to this creature while it has a +1/+1 counter on it, prevent that damage and remove that many +1/+1 counters from this creature.",
+          "implementation": [
+            "interpreter: damage prevented while it has a +1/+1 counter, removing that many"
+          ],
+          "engineTestIds": [
+            "cards/ugins-conjurant.test.ts::ugins-conjurant-shed",
+            "damage-and-loss-statics.test.ts::Ugin's Conjurant: more damage than counters is still all prevented"
+          ],
+          "viewerScenarioIds": ["ugins-conjurant-shed"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "9b5cfbb7-21ed-491d-b77d-547e4d30a7da": {
+      "name": "Phyrexian Vindicator",
+      "oracleSha256": "ca405ab7db6fc459cad0b3492aa8c15b527c3b3287851dda9b86f2b693ac6530",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: flying"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "If damage would be dealt to this creature, prevent that damage. When damage is prevented this way, this creature deals that much damage to any other target.",
+          "implementation": [
+            "interpreter: damage prevented, and a triggered ability deals that much to any other target"
+          ],
+          "engineTestIds": [
+            "cards/phyrexian-vindicator.test.ts::phyrexian-vindicator-reflect",
+            "damage-and-loss-statics.test.ts::Phyrexian Vindicator: one trigger for damage dealt at the same time"
+          ],
+          "viewerScenarioIds": ["phyrexian-vindicator-reflect"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "99f9a4c8-b59f-4a41-8577-6c1e4684b240": {
+      "name": "Worship",
+      "oracleSha256": "47a6faae862597ab6e25573e97dfb3e2de7012579d8f74e51512c9b2a35c8ba2",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "If you control a creature, damage that would reduce your life total to less than 1 reduces it to 1 instead.",
+          "implementation": ["interpreter: damage stops at 1 life while you control a creature"],
+          "engineTestIds": [
+            "cards/worship.test.ts::worship-one-life",
+            "damage-and-loss-statics.test.ts::Worship: without a creature the damage is lethal",
+            "damage-and-loss-statics.test.ts::Worship: it stops damage, not life loss"
+          ],
+          "viewerScenarioIds": ["worship-one-life"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "bcd2f70c-36c2-44b2-9d4b-1000e9bb62b6": {
+      "name": "Platinum Emperion",
+      "oracleSha256": "556d1450ed8b41c134dd00769ec4a1f9bf0fd28620c4fe4f14a3ce84756865e8",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Your life total can't change. (You can't gain or lose life. You can't pay any amount of life except 0.)",
+          "implementation": ["interpreter: the life total can’t change"],
+          "engineTestIds": [
+            "cards/platinum-emperion.test.ts::platinum-emperion-fixed",
+            "damage-and-loss-statics.test.ts::Platinum Emperion: life can’t be paid"
+          ],
+          "viewerScenarioIds": ["platinum-emperion-fixed"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "472efb69-47c8-4c93-b60a-f6dba4364b8c": {
+      "name": "Exquisite Archangel",
+      "oracleSha256": "46721f6cfe5fc1ceb44f9527e6eb7d36596a73fc37c1f5ddbfdaf5ecaf33b846",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: flying"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "If you would lose the game, instead exile this creature and your life total becomes equal to your starting life total.",
+          "implementation": [
+            "interpreter: losing the game is replaced by exiling it and returning to the starting life total"
+          ],
+          "engineTestIds": [
+            "cards/exquisite-archangel.test.ts::exquisite-archangel-save",
+            "damage-and-loss-statics.test.ts::Exquisite Archangel: an empty library is replaced too",
+            "damage-and-loss-statics.test.ts::Exquisite Archangel: it replaces the loss of its controller only"
+          ],
+          "viewerScenarioIds": ["exquisite-archangel-save"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a68f41a2-37ee-46e1-bf3c-164c78b003ca": {
+      "name": "The Golden Throne",
+      "oracleSha256": "22c842f94ff4745e8b99dd07e62500ebe6343ba872d3fd26e959296b04e9c088",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Arcane Life-support — If you would lose the game, instead exile The Golden Throne and your life total becomes 1.",
+          "implementation": [
+            "interpreter: losing the game is replaced by exiling it and going to 1 life"
+          ],
+          "engineTestIds": [
+            "cards/the-golden-throne.test.ts::the-golden-throne-life-support",
+            "damage-and-loss-statics.test.ts::The Golden Throne: its controller picks one replacement"
+          ],
+          "viewerScenarioIds": ["the-golden-throne-life-support"]
+        },
+        {
+          "oracleText": "A Thousand Souls Die Every Day — {T}, Sacrifice a creature: Add three mana in any combination of colors.",
+          "implementation": [
+            "interpreter: three mana in any combination of colors for a sacrificed creature"
+          ],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "72d1c789-e79f-4f15-80d0-981d4120b085": {
+      "name": "Martyr's Cause",
+      "oracleSha256": "4273604e7d73e98fe5a4ec16c2235c708f3c9ac45b2049ba5b7045326c077885",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Sacrifice a creature: The next time a source of your choice would deal damage to any target this turn, prevent that damage.",
+          "implementation": [
+            "interpreter: sacrifice a creature; the chosen source’s next damage to a target is prevented"
+          ],
+          "engineTestIds": [
+            "cards/martyrs-cause.test.ts::martyrs-cause-shield",
+            "damage-and-loss-statics.test.ts::Martyr's Cause: only the next time, and only that source"
+          ],
+          "viewerScenarioIds": ["martyrs-cause-shield"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "7818d6e0-74d8-46ae-94f6-d2a349c9507b": {
+      "name": "Penance",
+      "oracleSha256": "837e1eb8de2f652773c4014c80c3c738cb6bce4526d5c2a4afea455ef39139b0",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Put a card from your hand on top of your library: The next time a black or red source of your choice would deal damage this turn, prevent that damage.",
+          "implementation": [
+            "interpreter: a hand card on top of the library; the chosen black or red source’s next damage is prevented"
+          ],
+          "engineTestIds": [
+            "cards/penance.test.ts::penance-red-spell",
+            "damage-and-loss-statics.test.ts::Penance: only a black or red source can be chosen"
+          ],
+          "viewerScenarioIds": ["penance-red-spell"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "397f53f7-f801-4442-a778-2f26ac246b62": {
+      "name": "Dark Sphere",
+      "oracleSha256": "5dbfe717217a35601eb19f31ed08212edadf44e670ed81879e6993febb8c72ed",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}, Sacrifice this artifact: The next time a source of your choice would deal damage to you this turn, prevent half that damage, rounded down.",
+          "implementation": [
+            "interpreter: half of the chosen source’s next damage to you, rounded down, is prevented"
+          ],
+          "engineTestIds": [
+            "cards/dark-sphere.test.ts::dark-sphere-half",
+            "damage-and-loss-statics.test.ts::Dark Sphere: half of 1 damage is nothing, and the shield is used"
+          ],
+          "viewerScenarioIds": ["dark-sphere-half"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "895a0e00-20a9-44f8-9215-66edcdf016b7": {
+      "name": "Eiganjo Castle",
+      "oracleSha256": "717f142e552fa0a0ca3ce8b0ecd1c2e4ead9e1914aa2ddac66561ac03c2dd47d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {W}.",
+          "implementation": ["interpreter: tap for white"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{W}, {T}: Prevent the next 2 damage that would be dealt to target legendary creature this turn.",
+          "implementation": [
+            "interpreter: the next 2 damage to target legendary creature is prevented"
+          ],
+          "engineTestIds": [
+            "cards/eiganjo-castle.test.ts::eiganjo-castle-guard",
+            "damage-and-loss-statics.test.ts::Eiganjo Castle: the shield runs out"
+          ],
+          "viewerScenarioIds": ["eiganjo-castle-guard"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d870a93a-8399-4004-9b45-2b49b001f165": {
+      "name": "Luck Bobblehead",
+      "oracleSha256": "13036d542bdb9b83e634858956c8689986df461e915528346a2244df31e26feb",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add one mana of any color.",
+          "implementation": ["interpreter: tap for any color"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{1}, {T}: Roll X six-sided dice, where X is the number of Bobbleheads you control. Create a tapped Treasure token for each even result. If you rolled 6 exactly seven times, you win the game.",
+          "implementation": [
+            "interpreter: roll a die for each Bobblehead; a tapped Treasure for each even result; seven 6s win"
+          ],
+          "engineTestIds": [
+            "cards/luck-bobblehead.test.ts::luck-bobblehead-roll",
+            "damage-and-loss-statics.test.ts::Luck Bobblehead: seven dice, and seven 6s win the game"
+          ],
+          "viewerScenarioIds": ["luck-bobblehead-roll"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "83a3897c-c245-4fad-b253-3f8bbe6445fb": {
+      "name": "Agility Bobblehead",
+      "oracleSha256": "fe7d197b62c9662c1cfce99df8f2c8b7fc701dfa37e2f5a3a7fc34ce40d830b3",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add one mana of any color.",
+          "implementation": ["interpreter: tap for any color"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{3}, {T}: Up to X target creatures you control each gain haste until end of turn and can't be blocked this turn except by creatures with haste, where X is the number of Bobbleheads you control as you activate this ability.",
+          "implementation": [
+            "interpreter: up to X targets gain haste and are blocked only by creatures with haste"
+          ],
+          "engineTestIds": [
+            "cards/agility-bobblehead.test.ts::agility-bobblehead-rush",
+            "damage-and-loss-statics.test.ts::Agility Bobblehead: X is fixed on activation",
+            "damage-and-loss-statics.test.ts::Agility Bobblehead: a creature with haste can block"
+          ],
+          "viewerScenarioIds": ["agility-bobblehead-rush"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "6a69116b-3d2e-4eac-9d02-902373de3cb7": {
+      "name": "Endurance Bobblehead",
+      "oracleSha256": "efefc0e6ac1e1e47dcbaefadc71b66e0508bd380bd1149e8342c2f339f7615f4",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add one mana of any color.",
+          "implementation": ["interpreter: tap for any color"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{3}, {T}: Up to X target creatures you control get +1/+0 and gain indestructible until end of turn, where X is the number of Bobbleheads you control as you activate this ability. Activate only as a sorcery.",
+          "implementation": [
+            "interpreter: up to X targets get +1/+0 and gain indestructible, at sorcery speed"
+          ],
+          "engineTestIds": ["cards/endurance-bobblehead.test.ts::endurance-bobblehead-endure"],
+          "viewerScenarioIds": ["endurance-bobblehead-endure"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f0bcdc43-c43d-4ce7-a283-b8dcab4fc497": {
+      "name": "Perception Bobblehead",
+      "oracleSha256": "b9687a9a570f3736cf506d46fc0c10ca531121975824ea15520e02b1ebcaa9ad",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add one mana of any color.",
+          "implementation": ["interpreter: tap for any color"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{3}, {T}: Look at the top X cards of your library, where X is the number of Bobbleheads you control. You may cast a spell with mana value 3 or less from among them without paying its mana cost. Put the rest on the bottom of your library in a random order.",
+          "implementation": [
+            "interpreter: look at the top X cards and cast one spell of mana value 3 or less free"
+          ],
+          "engineTestIds": [
+            "cards/perception-bobblehead.test.ts::perception-bobblehead-cast",
+            "damage-and-loss-statics.test.ts::Perception Bobblehead: nothing over mana value 3"
+          ],
+          "viewerScenarioIds": ["perception-bobblehead-cast"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "6052822d-47a2-4d69-a32d-40cdd600d7a9": {
+      "name": "Oona, Queen of the Fae",
+      "oracleSha256": "95b61c029f40b15a8fe93d99c27054ea3ca865f39e8b16707a9f82d520af7ee8",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: flying"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{X}{U/B}: Choose a color. Target opponent exiles the top X cards of their library. For each card of the chosen color exiled this way, create a 1/1 blue and black Faerie Rogue creature token with flying.",
+          "implementation": [
+            "interpreter: a Faerie Rogue for each exiled card of the chosen color"
+          ],
+          "engineTestIds": ["cards/oona-queen-of-the-fae.test.ts::oona-queen-of-the-fae-rogues"],
+          "viewerScenarioIds": ["oona-queen-of-the-fae-rogues"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c180f21b-f553-4839-80c7-a3ce2fae9b5a": {
+      "name": "Hex Parasite",
+      "oracleSha256": "83974868902971771a60f39ae2533d2663d01f301db19b870a5ab23bfaf94dfe",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{X}{B/P}: Remove up to X counters from target permanent. For each counter removed this way, this creature gets +1/+0 until end of turn. ({B/P} can be paid with either {B} or 2 life.)",
+          "implementation": ["interpreter: remove up to X counters of any kinds; +1/+0 for each"],
+          "engineTestIds": [
+            "cards/hex-parasite.test.ts::hex-parasite-feed",
+            "damage-and-loss-statics.test.ts::Hex Parasite: fewer than X, and counters of different kinds"
+          ],
+          "viewerScenarioIds": ["hex-parasite-feed"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a7656948-4d7d-47f7-b8a1-fc9716155e37": {
+      "name": "Horde of Notions",
+      "oracleSha256": "f749e274b6336c9206403433ad5a8e1e7b0ca886c50cbbb2af6db7d99a689f39",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Vigilance, trample, haste",
+          "implementation": ["interpreter: vigilance, trample, haste"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{W}{U}{B}{R}{G}: You may play target Elemental card from your graveyard without paying its mana cost.",
+          "implementation": ["interpreter: an Elemental card is cast free from your graveyard"],
+          "engineTestIds": ["cards/horde-of-notions.test.ts::horde-of-notions-play"],
+          "viewerScenarioIds": ["horde-of-notions-play"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "97a2cd39-6b54-496b-b3ac-dab9dfed7edc": {
+      "name": "Elven Passage",
+      "oracleSha256": "0c0def537dd00ffd9312eff542cd0ab883b2c34016817beffb54966c543c1df3",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}, Pay 1 life, Sacrifice this land: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle. You may behold an Elf. If you do, untap that land. (To behold an Elf, choose an Elf you control or reveal an Elf card from your hand.)",
+          "implementation": [
+            "interpreter: a basic land enters tapped, and beholding an Elf untaps it"
+          ],
+          "engineTestIds": [
+            "cards/elven-passage.test.ts::elven-passage-behold",
+            "damage-and-loss-statics.test.ts::Elven Passage: an Elf card can be revealed, or not",
+            "damage-and-loss-statics.test.ts::Elven Passage: no Elf, no untap"
+          ],
+          "viewerScenarioIds": ["elven-passage-behold"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a8a8407c-d0e3-4311-82ed-1ab1f75159d9": {
+      "name": "Lena, Selfless Champion",
+      "oracleSha256": "9e9a837c88c6b3efb771fb6a28911f36527faaf054467b2999a2b9060d46b30c",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When Lena enters, create a 1/1 white Soldier creature token for each nontoken creature you control.",
+          "implementation": ["interpreter: a Soldier for each nontoken creature you control"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Sacrifice Lena: Creatures you control with power less than Lena's power gain indestructible until end of turn.",
+          "implementation": [
+            "interpreter: creatures with less power than Lena had gain indestructible"
+          ],
+          "engineTestIds": [
+            "cards/lena-selfless-champion.test.ts::lena-selfless-champion-save",
+            "damage-and-loss-statics.test.ts::Lena, Selfless Champion: power equal to hers is not less"
+          ],
+          "viewerScenarioIds": ["lena-selfless-champion-save"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "3165fe8f-52d7-40f7-bb14-8f4300a564e6": {
+      "name": "Night Soil",
+      "oracleSha256": "8b5250522c55ca03663266f0a502ae33e8bedf22644baf7783fe715d7b051e3d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{1}, Exile two creature cards from a single graveyard: Create a 1/1 green Saproling creature token.",
+          "implementation": [
+            "interpreter: exile two creature cards from one graveyard for a Saproling"
+          ],
+          "engineTestIds": [
+            "cards/night-soil.test.ts::night-soil-grow",
+            "damage-and-loss-statics.test.ts::Night Soil: both cards come from the same graveyard"
+          ],
+          "viewerScenarioIds": ["night-soil-grow"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b7163800-41fc-410a-9650-50ae90842170": {
+      "name": "Gristle Glutton",
+      "oracleSha256": "a38c2042351b23251c232cdefa6df90bb09ccbb389ea0c5389f28d3f08c230df",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}, Blight 1: Discard a card. If you do, draw a card. (To blight 1, put a -1/-1 counter on a creature you control.)",
+          "implementation": ["interpreter: blight 1; discard, then draw"],
+          "engineTestIds": [
+            "cards/gristle-glutton.test.ts::gristle-glutton-blight",
+            "damage-and-loss-statics.test.ts::Gristle Glutton: an empty hand draws nothing"
+          ],
+          "viewerScenarioIds": ["gristle-glutton-blight"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "20c20c86-4435-49e0-bbf3-b51c49c2eadd": {
+      "name": "Beguiler of Wills",
+      "oracleSha256": "f1b677681d81a2fc23fbb5dd372b948266706d868d9ac749addf6d4a90375e65",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Gain control of target creature with power less than or equal to the number of creatures you control.",
+          "implementation": [
+            "interpreter: control of a creature whose power is at most the number of creatures you control"
+          ],
+          "engineTestIds": [
+            "cards/beguiler-of-wills.test.ts::beguiler-of-wills-beguile",
+            "damage-and-loss-statics.test.ts::Beguiler of Wills: the bound is checked again on resolution"
+          ],
+          "viewerScenarioIds": ["beguiler-of-wills-beguile"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ee00a42d-6ee4-4e46-92d6-62e8e5910880": {
+      "name": "Oath of Teferi",
+      "oracleSha256": "4aa9e9f031db199fcc67d82cc81062743f0aa64ce5fde1450ebadcf1a1baed32",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When Oath of Teferi enters, exile another target permanent you control. Return it to the battlefield under its owner's control at the beginning of the next end step.",
+          "implementation": [
+            "interpreter: exile another target permanent you control until the next end step"
+          ],
+          "engineTestIds": ["cards/oath-of-teferi.test.ts::oath-of-teferi-twice"],
+          "viewerScenarioIds": ["oath-of-teferi-twice"]
+        },
+        {
+          "oracleText": "You may activate the loyalty abilities of planeswalkers you control twice each turn rather than only once.",
+          "implementation": ["interpreter: loyalty abilities twice each turn"],
+          "engineTestIds": [
+            "cards/oath-of-teferi.test.ts::oath-of-teferi-twice",
+            "permission-statics.test.ts::Oath of Teferi: any two loyalty abilities, and no third",
+            "permission-statics.test.ts::Oath of Teferi: another player's Oath doesn't help"
+          ],
+          "viewerScenarioIds": ["oath-of-teferi-twice"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "4abb227a-534e-4300-9009-065a10f10e8a": {
+      "name": "Inquisitive Glimmer",
+      "oracleSha256": "89090024d9c557ccf168645fa54a29880d166c69d69c8b0b47f51a39af811301",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Enchantment spells you cast cost {1} less to cast.",
+          "implementation": ["interpreter: enchantment spells you cast cost {1} less"],
+          "engineTestIds": ["cards/inquisitive-glimmer.test.ts::inquisitive-glimmer-room"],
+          "viewerScenarioIds": ["inquisitive-glimmer-room"]
+        },
+        {
+          "oracleText": "Unlock costs you pay cost {1} less.",
+          "implementation": ["interpreter: unlock costs you pay cost {1} less"],
+          "engineTestIds": [
+            "cards/inquisitive-glimmer.test.ts::inquisitive-glimmer-room",
+            "permission-statics.test.ts::Inquisitive Glimmer: unlocking a door costs {1} less, for its controller only"
+          ],
+          "viewerScenarioIds": ["inquisitive-glimmer-room"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "da82ca96-a613-4d00-9e6b-1fece4fc23d0": {
+      "name": "Nowhere to Run",
+      "oracleSha256": "a871a993741ce9b5e5eb0b6eb6764b34dfd52eefd8a841b216f87625febee65a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flash",
+          "implementation": ["interpreter: flash"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When this enchantment enters, target creature an opponent controls gets -3/-3 until end of turn.",
+          "implementation": ["interpreter: target creature an opponent controls gets -3/-3"],
+          "engineTestIds": ["cards/nowhere-to-run.test.ts::nowhere-to-run-warden"],
+          "viewerScenarioIds": ["nowhere-to-run-warden"]
+        },
+        {
+          "oracleText": "Creatures your opponents control can be the targets of spells and abilities as though they didn't have hexproof. Ward abilities of those creatures don't trigger.",
+          "implementation": [
+            "interpreter: hexproof is ignored and ward doesn’t trigger for opponents’ creatures"
+          ],
+          "engineTestIds": [
+            "cards/nowhere-to-run.test.ts::nowhere-to-run-warden",
+            "permission-statics.test.ts::Nowhere to Run: hexproof is ignored and ward doesn't trigger"
+          ],
+          "viewerScenarioIds": ["nowhere-to-run-warden"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "93695c16-c441-492d-af12-b57df9739846": {
+      "name": "Detection Tower",
+      "oracleSha256": "3d212ffd3e612c7f7cd504879830f79c25f3e5fdf7ddb79af3cb966f541a13ad",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {C}.",
+          "implementation": ["interpreter: tap for colorless"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{1}, {T}: Until end of turn, your opponents and creatures your opponents control with hexproof can be the targets of spells and abilities you control as though they didn't have hexproof.",
+          "implementation": [
+            "interpreter: opponents and their creatures can be targeted despite hexproof this turn"
+          ],
+          "engineTestIds": [
+            "cards/detection-tower.test.ts::detection-tower-reveal",
+            "permission-statics.test.ts::Detection Tower: players and creatures lose the shield for your spells only"
+          ],
+          "viewerScenarioIds": ["detection-tower-reveal"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "069c3c87-81a8-4d2a-ad2f-8d3243d0e3db": {
+      "name": "Indomitable Might",
+      "oracleSha256": "d1bdf335a809a2c9c371bea078f377a1f0be6716875e6454373f1a06ec699c5f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flash",
+          "implementation": ["interpreter: flash"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Enchant creature",
+          "implementation": ["interpreter: enchant creature"],
+          "engineTestIds": ["cards/indomitable-might.test.ts::indomitable-might-through"],
+          "viewerScenarioIds": ["indomitable-might-through"]
+        },
+        {
+          "oracleText": "Enchanted creature gets +3/+3.",
+          "implementation": ["interpreter: +3/+3"],
+          "engineTestIds": ["cards/indomitable-might.test.ts::indomitable-might-through"],
+          "viewerScenarioIds": ["indomitable-might-through"]
+        },
+        {
+          "oracleText": "Enchanted creature's controller may have it assign its combat damage as though it weren't blocked.",
+          "implementation": [
+            "interpreter: its controller may assign its combat damage as though it weren’t blocked"
+          ],
+          "engineTestIds": [
+            "cards/indomitable-might.test.ts::indomitable-might-through",
+            "permission-statics.test.ts::Indomitable Might: the creature's controller chooses, blocked or not"
+          ],
+          "viewerScenarioIds": ["indomitable-might-through"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "8a76a9b9-3127-45fe-b20f-a8f643276281": {
+      "name": "Containment Priest",
+      "oracleSha256": "a1330c9afcccb97795642188da6a1ee6044f9c64a1e458b99b3efd50725492fc",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flash",
+          "implementation": ["interpreter: flash"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "If a nontoken creature would enter and it wasn't cast, exile it instead.",
+          "implementation": [
+            "interpreter: a nontoken creature that wasn’t cast is exiled instead of entering"
+          ],
+          "engineTestIds": [
+            "cards/containment-priest.test.ts::containment-priest-reanimate",
+            "permission-statics.test.ts::Containment Priest: reanimated, blinked and searched creatures are exiled",
+            "permission-statics.test.ts::Containment Priest: tokens and cast creatures enter"
+          ],
+          "viewerScenarioIds": ["containment-priest-reanimate"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f72558f5-ac5c-4efa-b01b-439bc0bbf18d": {
+      "name": "Nemata, Primeval Warden",
+      "oracleSha256": "45a07ca58a8169621d359b1a42eeb0ac74e8336d309e679f02c75b215ddc3411",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Reach",
+          "implementation": ["interpreter: reach"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "If a creature an opponent controls would die, exile it instead. When you do, create a 1/1 green Saproling creature token.",
+          "implementation": [
+            "interpreter: opponents’ dying creatures are exiled; a reflexive trigger creates a Saproling"
+          ],
+          "engineTestIds": [
+            "cards/nemata-primeval-warden.test.ts::nemata-primeval-warden-grow",
+            "cards/nemata-primeval-warden.test.ts::nemata-primeval-warden-draw",
+            "permission-statics.test.ts::Nemata, Primeval Warden: a token for each creature an opponent loses",
+            "permission-statics.test.ts::Nemata, Primeval Warden: an opponent's token counts too",
+            "permission-statics.test.ts::Nemata, Primeval Warden: the dying creature's controller picks one of several effects"
+          ],
+          "viewerScenarioIds": ["nemata-primeval-warden-grow", "nemata-primeval-warden-draw"]
+        },
+        {
+          "oracleText": "{G}, Sacrifice a Saproling: Nemata gets +2/+2 until end of turn.",
+          "implementation": ["interpreter: sacrifice a Saproling for +2/+2"],
+          "engineTestIds": ["cards/nemata-primeval-warden.test.ts::nemata-primeval-warden-grow"],
+          "viewerScenarioIds": ["nemata-primeval-warden-grow"]
+        },
+        {
+          "oracleText": "{1}{B}, Sacrifice two Saprolings: Draw a card.",
+          "implementation": ["interpreter: sacrifice two Saprolings to draw a card"],
+          "engineTestIds": ["cards/nemata-primeval-warden.test.ts::nemata-primeval-warden-draw"],
+          "viewerScenarioIds": ["nemata-primeval-warden-draw"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "aab55af7-8084-47b6-910f-75a75a6313a4": {
+      "name": "Jubilant Skybonder",
+      "oracleSha256": "093f80461afc2685262613f2defc6940855384e856eb8a051ad42827bac9250e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: flying"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Creatures you control with flying have \"Spells your opponents cast that target this creature cost {2} more to cast.\"",
+          "implementation": [
+            "interpreter: opponents’ spells cost {2} more for each creature with flying they target"
+          ],
+          "engineTestIds": [
+            "cards/jubilant-skybonder.test.ts::jubilant-skybonder-tax",
+            "permission-statics.test.ts::Jubilant Skybonder: {2} more for each creature with flying"
+          ],
+          "viewerScenarioIds": ["jubilant-skybonder-tax"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "df561b38-fe2a-4db9-a9d4-ec25b1c7572a": {
+      "name": "Kasmina, Enigmatic Mentor",
+      "oracleSha256": "67cc92b09debdcd52123111960cd4eb7267a892e6c770173fd47c7572be4cb7e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Spells your opponents cast that target a creature or planeswalker you control cost {2} more to cast.",
+          "implementation": [
+            "interpreter: opponents’ spells that target a creature or planeswalker cost {2} more"
+          ],
+          "engineTestIds": [
+            "cards/kasmina-enigmatic-mentor.test.ts::kasmina-enigmatic-mentor-tax",
+            "permission-statics.test.ts::Kasmina, Enigmatic Mentor: {2} more once, however many it targets",
+            "permission-statics.test.ts::Kasmina, Enigmatic Mentor: planeswalkers count, players and your own spells do not"
+          ],
+          "viewerScenarioIds": ["kasmina-enigmatic-mentor-tax"]
+        },
+        {
+          "oracleText": "−2: Create a 2/2 blue Wizard creature token. Draw a card, then discard a card.",
+          "implementation": ["interpreter: a 2/2 Wizard token, then draw and discard"],
+          "engineTestIds": [
+            "cards/kasmina-enigmatic-mentor.test.ts::kasmina-enigmatic-mentor-wizard"
+          ],
+          "viewerScenarioIds": ["kasmina-enigmatic-mentor-wizard"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "857d94f7-113c-45a4-a88a-5d087347d57f": {
+      "name": "Leonin Shikari",
+      "oracleSha256": "fa0f7dccfba5a70ed12e4f5e0920a2ba07c81f1d838b9f38801fbd3eca3fc2a0",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "You may activate equip abilities any time you could cast an instant.",
+          "implementation": ["interpreter: equip abilities at instant speed"],
+          "engineTestIds": [
+            "cards/leonin-shikari.test.ts::leonin-shikari-ambush",
+            "permission-statics.test.ts::Leonin Shikari: equip on an opponent's turn, and nobody else's equipment"
+          ],
+          "viewerScenarioIds": ["leonin-shikari-ambush"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "5641c831-5254-4ef2-ba48-328d86007479": {
+      "name": "O-Naginata",
+      "oracleSha256": "d8af1315a904212d14ea5223bb92ad1c14b60aa3d7e4b43fccd2f2f1e3b7c3ad",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This Equipment can be attached only to a creature with power 3 or greater.",
+          "implementation": ["interpreter: attached only to a creature with power 3 or greater"],
+          "engineTestIds": [
+            "cards/o-naginata.test.ts::o-naginata-falls-off",
+            "permission-statics.test.ts::O-Naginata: it needs 3 power to stay on, its own bonus included"
+          ],
+          "viewerScenarioIds": ["o-naginata-falls-off"]
+        },
+        {
+          "oracleText": "Equipped creature gets +3/+0 and has trample.",
+          "implementation": ["interpreter: +3/+0 and trample"],
+          "engineTestIds": ["cards/o-naginata.test.ts::o-naginata-falls-off"],
+          "viewerScenarioIds": ["o-naginata-falls-off"]
+        },
+        {
+          "oracleText": "Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+          "implementation": ["interpreter: equip {2}"],
+          "engineTestIds": ["cards/o-naginata.test.ts::o-naginata-falls-off"],
+          "viewerScenarioIds": ["o-naginata-falls-off"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f9d72bd4-8b4c-47bb-9361-a8cb5e5f64cb": {
+      "name": "Frenzied Saddlebrute",
+      "oracleSha256": "eeec9add3174b7d3cd0abdbab8c158ffab795402b9e4bd24299a7bde554330ee",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Haste",
+          "implementation": ["interpreter: haste"],
+          "engineTestIds": ["cards/frenzied-saddlebrute.test.ts::frenzied-saddlebrute-rush"],
+          "viewerScenarioIds": ["frenzied-saddlebrute-rush"]
+        },
+        {
+          "oracleText": "All creatures can attack your opponents and planeswalkers your opponents control as though those creatures had haste.",
+          "implementation": [
+            "interpreter: all creatures can attack its controller’s opponents as though they had haste"
+          ],
+          "engineTestIds": [
+            "cards/frenzied-saddlebrute.test.ts::frenzied-saddlebrute-rush",
+            "permission-statics.test.ts::Frenzied Saddlebrute: new creatures may attack its controller's opponents, not its controller"
+          ],
+          "viewerScenarioIds": ["frenzied-saddlebrute-rush"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "cadf7be1-4a74-4163-bb2f-6bfbbb557973": {
+      "name": "Siege Behemoth",
+      "oracleSha256": "bd7d9a5c0e6d16df32a3a47d2335724557cd5f076a43e8080ad25a11d89aa3cc",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Hexproof",
+          "implementation": ["interpreter: hexproof"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "As long as this creature is attacking, for each creature you control, you may have that creature assign its combat damage as though it weren't blocked.",
+          "implementation": [
+            "interpreter: while it attacks, your creatures may assign combat damage as though they weren’t blocked"
+          ],
+          "engineTestIds": [
+            "cards/siege-behemoth.test.ts::siege-behemoth-stampede",
+            "permission-statics.test.ts::Siege Behemoth: every creature you control, only while it attacks"
+          ],
+          "viewerScenarioIds": ["siege-behemoth-stampede"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b5d5dd1f-2d31-4849-8cb9-08354dd48d31": {
+      "name": "Feral Hydra",
+      "oracleSha256": "d0f9e5aaa9babdaa9e0f6e2fb91fa7e9b2a122d120f173ada839c317c72dba84",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This creature enters with X +1/+1 counters on it.",
+          "implementation": ["interpreter: enters with X +1/+1 counters"],
+          "engineTestIds": ["cards/feral-hydra.test.ts::feral-hydra-feed"],
+          "viewerScenarioIds": ["feral-hydra-feed"]
+        },
+        {
+          "oracleText": "{3}: Put a +1/+1 counter on this creature. Any player may activate this ability.",
+          "implementation": ["interpreter: any player may pay {3} for a +1/+1 counter"],
+          "engineTestIds": [
+            "cards/feral-hydra.test.ts::feral-hydra-feed",
+            "permission-statics.test.ts::Feral Hydra: an opponent may pay for the counter"
+          ],
+          "viewerScenarioIds": ["feral-hydra-feed"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "3b7e7a11-bf59-413d-8796-640d17c2c1c6": {
+      "name": "Nephalia Academy",
+      "oracleSha256": "71e096b8ca0277c387fdf2d64e82703d582bb6c71f356a421cacaa93cc502942",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "If a spell or ability an opponent controls causes you to discard a card, you may reveal that card and put it on top of your library instead of putting it anywhere else.",
+          "implementation": [
+            "interpreter: a card an opponent makes you discard may go on top of your library"
+          ],
+          "engineTestIds": [
+            "cards/nephalia-academy.test.ts::nephalia-academy-keep",
+            "permission-statics.test.ts::Nephalia Academy: reveal it and keep it on top, or not",
+            "permission-statics.test.ts::Nephalia Academy: your own discard goes to the graveyard"
+          ],
+          "viewerScenarioIds": ["nephalia-academy-keep"]
+        },
+        {
+          "oracleText": "{T}: Add {C}.",
+          "implementation": ["interpreter: tap for colorless"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "2441696b-a9ba-4813-ba2e-e71f85281d05": {
+      "name": "Wilt-Leaf Liege",
+      "oracleSha256": "ed0fc43efa8736b7abca28e780da869a28786045bf3216a0896e028ae032b10d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "({G/W} can be paid with either {G} or {W}.)",
+          "implementation": ["interpreter: reminder text"],
+          "engineTestIds": ["cards/wilt-leaf-liege.test.ts::wilt-leaf-liege-discard"],
+          "viewerScenarioIds": ["wilt-leaf-liege-discard"]
+        },
+        {
+          "oracleText": "Other green creatures you control get +1/+1.",
+          "implementation": ["interpreter: other green creatures you control get +1/+1"],
+          "engineTestIds": ["cards/wilt-leaf-liege.test.ts::wilt-leaf-liege-discard"],
+          "viewerScenarioIds": ["wilt-leaf-liege-discard"]
+        },
+        {
+          "oracleText": "Other white creatures you control get +1/+1.",
+          "implementation": ["interpreter: other white creatures you control get +1/+1"],
+          "engineTestIds": ["cards/wilt-leaf-liege.test.ts::wilt-leaf-liege-discard"],
+          "viewerScenarioIds": ["wilt-leaf-liege-discard"]
+        },
+        {
+          "oracleText": "If a spell or ability an opponent controls causes you to discard this card, put it onto the battlefield instead of putting it into your graveyard.",
+          "implementation": [
+            "interpreter: enters instead of going to the graveyard when an opponent makes you discard it"
+          ],
+          "engineTestIds": [
+            "cards/wilt-leaf-liege.test.ts::wilt-leaf-liege-discard",
+            "permission-statics.test.ts::Wilt-Leaf Liege: onto the battlefield for an opponent's discard only"
+          ],
+          "viewerScenarioIds": ["wilt-leaf-liege-discard"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "bb9e77c0-eb94-4bba-9b71-1935be280b75": {
+      "name": "Masako the Humorless",
+      "oracleSha256": "6469cf524a3bec95afc82b62223d8c34452dd6fc9231a11b357067f9408b6306",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flash",
+          "implementation": ["interpreter: flash"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Tapped creatures you control can block as though they were untapped.",
+          "implementation": ["interpreter: tapped creatures you control can block"],
+          "engineTestIds": [
+            "cards/masako-the-humorless.test.ts::masako-the-humorless-block",
+            "permission-statics.test.ts::Masako the Humorless: tapped creatures you control block"
+          ],
+          "viewerScenarioIds": ["masako-the-humorless-block"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "0523e271-5e0b-4e4b-9eac-86f915d18952": {
+      "name": "Head of the Hunt",
+      "oracleSha256": "cf0a703d8a43995dc4a38fd0a89725a0973e966e80a8cc877bd4d4e1d04d1535",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flash",
+          "implementation": ["interpreter: flash"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "If a creature an opponent controls would die, exile it instead. When you do, create a 2/2 green Wolf creature token.",
+          "implementation": [
+            "interpreter: opponents’ dying creatures are exiled; a reflexive trigger creates a Wolf"
+          ],
+          "engineTestIds": [
+            "cards/head-of-the-hunt.test.ts::head-of-the-hunt-wolf",
+            "permission-statics.test.ts::Head of the Hunt: a token for each creature an opponent loses"
+          ],
+          "viewerScenarioIds": ["head-of-the-hunt-wolf"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
     "d96763a0-6a6e-4520-899a-468b4bb307c8": {
       "name": "Mass Mutiny",
       "oracleSha256": "004869033b47cb75e4ab0e2eb686899ac1a9de0e913d09241c633133ade24655",
