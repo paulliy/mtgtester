@@ -6,12 +6,12 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| line | 2907 | 15.40% |
+| line | 2918 | 15.42% |
 | subject | 1290 | 5.91% |
-| effect | 1121 | 4.73% |
+| effect | 1111 | 4.71% |
 | target | 141 | 0.56% |
 | cost | 139 | 0.50% |
-| trigger event | 124 | 0.47% |
+| trigger event | 123 | 0.47% |
 | condition | 89 | 0.36% |
 | amount | 85 | 0.30% |
 | card filter | 16 | 0.04% |
@@ -19,7 +19,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## line (2907)
+## line (2918)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -55,7 +55,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 6 × `enchanted creature gets +n/+n,` (Vow of Duty, Vow of Lightning, Vow of Malice)
 - 5 × `creatures with different powers` (Augur of Autumn, Redemption Choir, Leinore, Autumn Sovereign)
 
-## effect (1121)
+## effect (1111)
 
 - 24 × `look at the top n cards of your library` (Experimental Augury, Lim-Dûl's Vault, Flow State)
 - 9 × `reveal the top n cards of your library` (Fact or Fiction, Genesis Wave, Genesis Hydra)
@@ -63,7 +63,6 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 8 × `attach it to target creature you control` (Celestial Armor, Maul of the Skyclaves, Cliffhaven Kitesail)
 - 7 × `ninjutsu {m}{m}` (Ingenious Infiltrator, Ninja of the Deep Hours, Moonsnare Specialist)
 - 6 × `exile the top card of your library` (Tavern Brawler, Rundvelt Hordemaster, Primal Surge)
-- 6 × `venture into the dungeon` (Dungeon Map, Dungeon Descent, Fly)
 - 5 × `target player draws n cards` (Blue Sun's Zenith, Damnable Pact, Stroke of Genius)
 - 5 × `each player shuffles their hand` (Echo of Eons, Timetwister, Day's Undoing)
 - 5 × `living weapon` (Bitterthorn, Nissa's Animus, Batterbone, Lashwrithe)
@@ -72,6 +71,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 4 × `adapt n` (Evolution Witness, Benthic Biomancer, Zegana, Utopian Speaker)
 - 4 × `that player adds n mana of any type that land produced` (Mana Flare, Heartbeat of Spring, Dictate of Karametra)
 - 4 × `sacrifice it unless you pay {m}` (Gateway Plaza, Rupture Spire, Transguild Promenade)
+- 4 × `look at the top card of your library` (Planetarium of Wan Shi Tong, Sidequest: Catch a Fish, Sorin the Mirthless)
 
 ## target (141)
 
@@ -109,7 +109,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `whenever n or more lands enter under an opponent's control without being played, you may search your library for a plains card, put it onto the battlefield tapped, then shuffle. do this only once each turn` (Deep Gnome Terramancer)
 - 1 × `whenever an enchantment you control enters and whenever you fully unlock a room, draw a card` (Entity Tracker)
 
-## trigger event (124)
+## trigger event (123)
 
 - 4 × `whenever enchanted land is tapped for mana, its controller adds an additional n mana of any color` (Fertile Ground, Trace of Abundance, Buried in the Garden)
 - 2 × `whenever a creature you control becomes blocked, you may return it to its owner's hand` (Grazilaxx, Illithid Scholar, Cunning Evasion)

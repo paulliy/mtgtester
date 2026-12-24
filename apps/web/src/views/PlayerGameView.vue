@@ -2213,6 +2213,18 @@ function abandon(): void {
                 >MONARCH</span
               >
               <span
+                v-if="state.initiativeSeat === opponent.seat"
+                class="monarch-badge"
+                title="This player has the initiative"
+                >INITIATIVE</span
+              >
+              <span
+                v-if="opponent.dungeon"
+                class="monarch-badge dungeon-badge"
+                :title="`${opponent.dungeon.name}: ${opponent.dungeon.text}`"
+                >{{ opponent.dungeon.room }}</span
+              >
+              <span
                 class="life-badge"
                 :aria-label="`${opponent.life} life`"
                 :class="{
@@ -2433,6 +2445,18 @@ function abandon(): void {
               class="monarch-badge"
               title="You are the monarch"
               >MONARCH</span
+            >
+            <span
+              v-if="state.initiativeSeat === human.seat"
+              class="monarch-badge"
+              title="You have the initiative"
+              >INITIATIVE</span
+            >
+            <span
+              v-if="human.dungeon"
+              class="monarch-badge dungeon-badge"
+              :title="`${human.dungeon.name}: ${human.dungeon.text}`"
+              >{{ human.dungeon.room }}</span
             >
           </header>
 
@@ -3558,6 +3582,14 @@ button.selected,
   font-size: 0.5rem;
   font-weight: 800;
   letter-spacing: 0.05em;
+}
+/* A room name, not a designation: printed as written, and cut short on a narrow header. */
+.dungeon-badge {
+  max-width: 9rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  letter-spacing: 0;
 }
 .life-badge {
   font-weight: 800;

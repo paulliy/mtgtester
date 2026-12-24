@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "card": "Displacer Beast",
+  "scenarios": [
+    {
+      "id": "displacer-beast-enters",
+      "title": "Displacer Beast: enters",
+      "clauses": [1],
+      "instructions": ["Cast Displacer Beast and enter Tomb of Annihilation."],
+      "expectedOutcome": "Each player loses 1 life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Island", "Island", "Island"],
+          "hand": ["Displacer Beast"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Displacer Beast/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Tomb of Annihilation/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 39
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 39
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 39
+          }
+        },
+        {
+          "life": {
+            "player": "P4",
+            "equals": 39
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Displacer Beast"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "displacer-beast-displacement",
+      "title": "Displacer Beast: Displacement",
+      "clauses": [2],
+      "instructions": ["Activate Displacement with four Islands."],
+      "expectedOutcome": "Displacer Beast is in hand.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Displacer Beast", "Island", "Island", "Island", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Displacer Beast.*Return/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Displacer Beast"]
+          }
+        }
+      ]
+    }
+  ]
+}

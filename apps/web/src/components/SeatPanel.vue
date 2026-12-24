@@ -30,6 +30,7 @@ const props = defineProps<{
   isActive: boolean;
   hasPriority: boolean;
   isMonarch: boolean;
+  hasInitiative: boolean;
   eliminated: boolean;
   commanderDamage?: CommanderDamageEntry[];
   exile?: SpectatorCard[];
@@ -184,6 +185,19 @@ onBeforeUnmount(() => unregisterAnchor(props.seat.seat));
         title="This player is the monarch"
         aria-label="Monarch"
         >MONARCH</span
+      >
+      <span
+        v-if="hasInitiative"
+        class="monarch-badge"
+        title="This player has the initiative"
+        aria-label="Has the initiative"
+        >INITIATIVE</span
+      >
+      <span
+        v-if="seat.dungeon"
+        class="monarch-badge dungeon-badge"
+        :title="`${seat.dungeon.name}: ${seat.dungeon.text}`"
+        >{{ seat.dungeon.room }}</span
       >
       <span v-if="hasPriority" class="priority-dot" title="Has priority">
         <span class="dot" />
@@ -353,6 +367,14 @@ header {
   font-size: 0.52rem;
   font-weight: 800;
   letter-spacing: 0.05em;
+}
+/* A room name, not a designation: printed as written, and cut short on a narrow header. */
+.dungeon-badge {
+  max-width: 9rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  letter-spacing: 0;
 }
 .priority-dot {
   position: relative;

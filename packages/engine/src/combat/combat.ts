@@ -23,6 +23,7 @@ import {
   queueRingBlockedTriggers,
   queueRingCombatDamageTriggers,
 } from '../state/ring';
+import { queueInitiativeDamageTriggers } from '../state/dungeons';
 import type {
   AttackDeclarationSubject,
   BlockDeclarationSubject,
@@ -2858,6 +2859,9 @@ function* dealCombatDamage(
   // A trampling attacker that hits a blocker and the player deals ONE player-damage amount, not
   // two, and a double-striker fires in each step it deals damage in (CR 702.4b).
   const damageToPlayers = new Map<EnginePermanent, number>();
+  // Who had the initiative as this damage was dealt, and who takes it from them (CR 726.2).
+  const initiativeHolder = ctx.state.initiativePlayerId;
+  const initiativeTakers = new Set<PlayerId>();
   // "… to a player or planeswalker" (Grateful Apparition) is a separate event over both kinds
   // of recipient, so a trampler that hits a planeswalker and its controller fires it once.
   const damageToPlayersOrPlaneswalkers = new Map<EnginePermanent, number>();
@@ -2940,6 +2944,7 @@ function* dealCombatDamage(
         ctx.state.monarchPlayerId = a.source.controllerId;
         emit(ctx, 'monarch', { player: a.source.controllerId }, a.source.controllerId);
       }
+      if (initiativeHolder === a.targetPlayer) initiativeTakers.add(a.source.controllerId);
     }
   }
 
@@ -2988,6 +2993,8 @@ function* dealCombatDamage(
     queueTriggersForEvent(ctx, 'dealsCombatDamageToCreature', damageToOneCreature);
   });
   queueRingCombatDamageTriggers(ctx, damageToPlayers.keys());
+  if (initiativeHolder !== undefined)
+    queueInitiativeDamageTriggers(ctx, initiativeHolder, initiativeTakers);
 }
 
 /** Any combatant with first or double strike ⇒ the extra damage step exists (CR 510.5). */

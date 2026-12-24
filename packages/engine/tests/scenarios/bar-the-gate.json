@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "card": "Bar the Gate",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "bar-the-gate-creature",
+      "title": "Bar the Gate: a creature spell",
+      "clauses": [1],
+      "instructions": [
+        "Cast Scenario Bear. P2 counters it with Bar the Gate and enters Tomb of Annihilation."
+      ],
+      "expectedOutcome": "Scenario Bear is in the graveyard and each player loses 1 life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Wastes"],
+          "hand": ["Scenario Bear"]
+        },
+        "P2": {
+          "battlefield": ["Island", "Island", "Island"],
+          "hand": ["Bar the Gate"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bear/"
+        },
+        {
+          "player": "P2",
+          "choose": "/^Cast Bar the Gate/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P2",
+          "choose": "/Tomb of Annihilation/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 39
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 39
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 39
+          }
+        },
+        {
+          "life": {
+            "player": "P4",
+            "equals": 39
+          }
+        }
+      ]
+    }
+  ]
+}

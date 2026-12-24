@@ -1101,7 +1101,7 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
     };
     if (
       !Array.isArray(requirements) ||
-      (requirements.length === 0 && record['cantAttack'] !== 'you') ||
+      (requirements.length === 0 && record['cantAttack'] === undefined) ||
       !requirements.every(valid)
     )
       issues.push({

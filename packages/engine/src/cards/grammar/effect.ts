@@ -2386,7 +2386,12 @@ export function parseTemporaryStayBlock(
     part.trim().replace(/\.$/, ''),
   );
   if (first === undefined || rest.length === 0) return null;
-  if (!/^(?:return|(?:you may )?put) .+ (?:to|onto) the battlefield$/.test(first)) return null;
+  if (
+    !/^(?:return|(?:you may )?put) .+ (?:to|onto) the battlefield(?: under your control with an? \S+ counter on it)?$/.test(
+      first,
+    )
+  )
+    return null;
   const it = '(?:it|(?:the|that) creature)';
   const patterns: [RegExp, (m: RegExpMatchArray) => TemporaryStay][] = [
     [
@@ -2409,7 +2414,13 @@ export function parseTemporaryStayBlock(
     ],
   ];
   const stay: TemporaryStay = {};
+  // "You take the initiative" (From the Catacombs) stands alone between the sentences about it.
+  const between: Effect[] = [];
   for (const sentence of rest) {
+    if (sentence === 'you take the initiative') {
+      between.push({ op: 'takeInitiative' });
+      continue;
+    }
     const read = patterns.flatMap(([pattern, value]) => {
       const m = sentence.match(pattern);
       return m === null ? [] : [value(m)];
@@ -2419,8 +2430,10 @@ export function parseTemporaryStayBlock(
   }
   const effects = parseEffectSentence(first, alloc, card, {});
   const only = effects?.length === 1 ? effects[0] : undefined;
-  if (only?.op === 'graveyardToBattlefield') return [{ ...only, stay }];
-  if (only?.op === 'handToBattlefield' && only.count === 'one') return [{ ...only, stay }];
+  if (Object.keys(stay).length === 0) return null;
+  if (only?.op === 'graveyardToBattlefield') return [{ ...only, stay }, ...between];
+  if (only?.op === 'handToBattlefield' && only.count === 'one')
+    return [{ ...only, stay }, ...between];
   return null;
 }
 
@@ -2622,7 +2635,7 @@ function parseEffectSentenceUntraced(
     // of Persistence) is the older "return … from a graveyard to the battlefield", which already
     // puts it under the ability's controller.
     .replace(
-      /^put target (.+? card) from a graveyard onto the battlefield under your control$/,
+      /^put target (.+? card) from a graveyard onto the battlefield under your control(?=$| with an? \S+ counter on it$)/,
       'return target $1 from a graveyard to the battlefield',
     );
   // "You may cast spells this turn as though they had flash" (Borne Upon a Wind, Emergence Zone):
@@ -3211,6 +3224,25 @@ function parseEffectSentenceUntraced(
       ).test(s)
     )
       return [{ op: 'skipNextUntapTarget', target }];
+    // "That creature gains haste until end of turn and can't be blocked by Walls this turn" (Kick
+    // in the Door). In a trigger, only "it", as above.
+    {
+      const both = s.match(
+        opts.triggerObject === true
+          ? /^it gains ([a-z ]+?) until end of turn and can't be blocked(?: by (.+?))? this turn$/
+          : /^(?:it|that creature) gains ([a-z ]+?) until end of turn and can't be blocked(?: by (.+?))? this turn$/,
+      );
+      const by = both?.[2] === undefined ? null : parseSubject(both[2], card);
+      if (both !== null && KEYWORD_SET.has(both[1] as string)) {
+        if (both[2] !== undefined && by === null) return null;
+        return [
+          { op: 'grantKeywordUntilEot', target, keyword: both[1] as KeywordAbility },
+          by === null
+            ? { op: 'cantBeBlockedUntilEot', target }
+            : { op: 'cantBeBlockedExceptByThisTurn', target, onlyBy: not(by) },
+        ];
+      }
+    }
     // "Tap target creature. Put twice X stun counters on it." style follow-ups: the counters go on
     // that same object, never on a fresh target.
     {
@@ -6394,6 +6426,29 @@ function parseEffectSentenceUntraced(
   }
   // "the Ring tempts you" (CR 701.54) — the resolver asks which creature becomes the Ring-bearer.
   if (/^the ring tempts you$/i.test(s)) return [{ op: 'ringTemptsYou' }];
+  if (/^(?:you )?venture into the dungeon$/i.test(s)) return [{ op: 'ventureIntoDungeon' }];
+  if (/^(?:you )?take the initiative$/i.test(s)) return [{ op: 'takeInitiative' }];
+  // "You take the initiative, gain 3 life, draw a card, and create a Treasure token" (Dungeoneer's
+  // Pack): the same player does each, in order. Each part must be a whole instruction by itself,
+  // so a list inside one of them never splits, and a part that targets or points back is refused.
+  {
+    const parts = /^(?:you )?((?:take|gain|draw|create|scry|venture) .+)$/
+      .exec(s)?.[1]
+      ?.split(/, (?:and )?/);
+    if (
+      parts !== undefined &&
+      parts.length > 2 &&
+      s.includes(', and ') &&
+      parts.every((part) =>
+        /^(?:take|gain|draw|create|scry|venture) (?!.*\b(?:target|it|its|that|those|them|x|where)\b)/.test(
+          part,
+        ),
+      )
+    ) {
+      const read = parts.map((part) => parseEffectSentence(part, alloc, card, {}));
+      if (read.every((effects) => effects !== null)) return read.flat();
+    }
+  }
   // "surveil 1" — choose each looked-at card to keep on top or put into the graveyard.
   {
     const m = s.match(/^surveil (\w+)$/);

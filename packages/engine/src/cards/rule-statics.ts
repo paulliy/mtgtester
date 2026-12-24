@@ -768,6 +768,8 @@ export type RuleStatic =
    * be any permanent's its controller controls. Each such permanent adds one more firing.
    */
   | { kind: 'triggerAdditionalOnEvent'; event: DoubledTriggerEvent; filter?: Selector }
+  /** "Room abilities of dungeons you own trigger an additional time" (Hama Pashar). */
+  | { kind: 'roomAbilitiesTriggerAdditionalTime' }
   /**
    * "The 'legend rule' doesn't apply to [filter] you control" (Council of Reeds): CR 704.5j
    * ignores its controller's permanents that match `filter` from this permanent's view.

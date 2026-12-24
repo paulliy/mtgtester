@@ -132,6 +132,8 @@ export interface SpectatorSeat {
   commanders: SpectatorCommander[];
   manaPool: ManaPool;
   energy: number;
+  /** The dungeon this player is in and the room their venture marker is on (CR 309). */
+  dungeon?: { name: string; room: string; text: string };
   poisonCounters: number;
   counters?: Record<string, number>;
   landsPlayedThisTurn: number;
@@ -180,6 +182,8 @@ export interface SpectatorState {
   activePlayer: PlayerId;
   /** The current monarch, or null when no monarch has been established. */
   monarchSeat: PlayerId | null;
+  /** The player who has the initiative; absent until someone takes it (CR 726.1). */
+  initiativeSeat?: PlayerId;
   /** Null when no one holds priority (untap, and cleanup with nothing to do). */
   priorityPlayer: PlayerId | null;
   phase: Phase;

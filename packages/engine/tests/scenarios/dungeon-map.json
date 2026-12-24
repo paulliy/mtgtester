@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "card": "Dungeon Map",
+  "scenarios": [
+    {
+      "id": "dungeon-map-enter",
+      "title": "Dungeon Map: enter a dungeon",
+      "clauses": [2],
+      "instructions": ["Activate Dungeon Map with three Wastes and enter Tomb of Annihilation."],
+      "expectedOutcome": "Trapped Entry makes each player lose 1 life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Dungeon Map", "Wastes", "Wastes", "Wastes"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Dungeon Map.*Venture/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Tomb of Annihilation/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 39
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 39
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 39
+          }
+        },
+        {
+          "life": {
+            "player": "P4",
+            "equals": 39
+          }
+        },
+        {
+          "tapped": {
+            "card": "Dungeon Map",
+            "equals": true,
+            "player": "P1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dungeon-map-second-room",
+      "title": "Dungeon Map: the next room",
+      "clauses": [2],
+      "instructions": [
+        "Activate two copies of Dungeon Map. Enter Lost Mine of Phandelver, keep the card on top, then move on to Mine Tunnels."
+      ],
+      "expectedOutcome": "P1 has a Treasure.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Dungeon Map",
+            "Dungeon Map",
+            "Wastes",
+            "Wastes",
+            "Wastes",
+            "Wastes",
+            "Wastes",
+            "Wastes"
+          ],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Dungeon Map.*Venture/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Lost Mine of Phandelver/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Island.*top/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Dungeon Map.*Venture/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Mine Tunnels/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Treasure"]
+          }
+        }
+      ]
+    }
+  ]
+}
