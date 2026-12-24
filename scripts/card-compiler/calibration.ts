@@ -145,7 +145,6 @@ const CAMPAIGN_AUDITED: { slug: string; trial: string }[] = [
     'alandra-sky-dreamer',
     'blowfly-infestation',
     'collective-inferno',
-    'crawling-sensation',
     'reyav-master-smith',
     'samwise-gamgee',
     'volatile-fault',
@@ -154,11 +153,11 @@ const CAMPAIGN_AUDITED: { slug: string; trial: string }[] = [
     slug,
     trial: 'docs/reviews/card-compiler-trial-chunk-005',
   })),
-  ...['march-of-the-canonized', 'szarel-genesis-shepherd', 'thopter-assembly'].map((slug) => ({
+  ...['march-of-the-canonized', 'thopter-assembly'].map((slug) => ({
     slug,
     trial: 'docs/reviews/card-compiler-trial-chunk-006',
   })),
-  ...['burning-earth', 'curator-s-ward', 'mary-read-and-anne-bonny'].map((slug) => ({
+  ...['burning-earth', 'mary-read-and-anne-bonny'].map((slug) => ({
     slug,
     trial: 'docs/reviews/card-compiler-trial-chunk-007',
   })),
@@ -178,19 +177,13 @@ const CAMPAIGN_AUDITED: { slug: string; trial: string }[] = [
     slug,
     trial: 'docs/reviews/card-compiler-trial-chunk-011',
   })),
-  ...['prompto-argentum', 'scouting-hawk', 'su-chi-cave-guard', 'termination-facilitator'].map(
-    (slug) => ({
-      slug,
-      trial: 'docs/reviews/card-compiler-trial-chunk-012',
-    }),
-  ),
-  ...['enigma-sphinx', 'goblin-kaboomist', 'oathkeeper-takeno-s-daisho'].map((slug) => ({
+  ...['prompto-argentum', 'scouting-hawk', 'termination-facilitator'].map((slug) => ({
+    slug,
+    trial: 'docs/reviews/card-compiler-trial-chunk-012',
+  })),
+  ...['goblin-kaboomist'].map((slug) => ({
     slug,
     trial: 'docs/reviews/card-compiler-trial-chunk-013',
-  })),
-  ...['mark-of-sakiko'].map((slug) => ({
-    slug,
-    trial: 'docs/reviews/card-compiler-trial-chunk-015',
   })),
   ...['ebony-owl-netsuke'].map((slug) => ({
     slug,
@@ -217,6 +210,9 @@ const CAMPAIGN_AUDITED: { slug: string; trial: string }[] = [
     { slug: 'oathkeeper-takeno-s-daisho', chunk: '013' },
     { slug: 'rekindling-phoenix', chunk: '015' },
     { slug: 'sword-of-hearth-and-home', chunk: '001' },
+    { slug: 'crawling-sensation', chunk: '003' },
+    { slug: 'szarel-genesis-shepherd', chunk: '006' },
+    { slug: 'su-chi-cave-guard', chunk: '012' },
   ].map(({ slug, chunk }) => ({
     slug,
     trial: `docs/reviews/card-compiler-trial-chunk-${chunk}`,

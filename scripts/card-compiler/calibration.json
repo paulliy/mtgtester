@@ -752,330 +752,6 @@
       }
     },
     {
-      "id": "crawling-sensation",
-      "name": "Crawling Sensation",
-      "expected": "same",
-      "origin": "pilot chunk audit: correct",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "putIntoGraveyardFromAnywhere",
-              "subject": {
-                "kind": "permanent",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "type",
-                      "value": "Land"
-                    },
-                    {
-                      "kind": "owner",
-                      "who": "you"
-                    }
-                  ]
-                }
-              },
-              "aggregate": true,
-              "oncePerTurn": true,
-              "fromAnyOrigin": true
-            },
-            "optional": false,
-            "targets": [],
-            "effects": [
-              {
-                "op": "createToken",
-                "spec": {
-                  "name": "Insect",
-                  "typeLine": "Token Creature — Insect",
-                  "types": ["Creature"],
-                  "subtypes": ["Insect"],
-                  "colors": ["G"],
-                  "power": 1,
-                  "toughness": 1
-                },
-                "count": {
-                  "kind": "const",
-                  "n": 1
-                }
-              }
-            ],
-            "description": "Whenever one or more land cards are put into your graveyard from anywhere for the first time each turn, create a 1/1 green Insect creature token."
-          }
-        ]
-      }
-    },
-    {
-      "id": "crawling-sensation~drop-trigger-aggregate",
-      "name": "Crawling Sensation",
-      "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: drop trigger aggregate",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "putIntoGraveyardFromAnywhere",
-              "subject": {
-                "kind": "permanent",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "type",
-                      "value": "Land"
-                    },
-                    {
-                      "kind": "owner",
-                      "who": "you"
-                    }
-                  ]
-                }
-              },
-              "oncePerTurn": true,
-              "fromAnyOrigin": true
-            },
-            "optional": false,
-            "targets": [],
-            "effects": [
-              {
-                "op": "createToken",
-                "spec": {
-                  "name": "Insect",
-                  "typeLine": "Token Creature — Insect",
-                  "types": ["Creature"],
-                  "subtypes": ["Insect"],
-                  "colors": ["G"],
-                  "power": 1,
-                  "toughness": 1
-                },
-                "count": {
-                  "kind": "const",
-                  "n": 1
-                }
-              }
-            ],
-            "description": "Whenever one or more land cards are put into your graveyard from anywhere for the first time each turn, create a 1/1 green Insect creature token."
-          }
-        ]
-      }
-    },
-    {
-      "id": "szarel-genesis-shepherd",
-      "name": "Szarel, Genesis Shepherd",
-      "expected": "same",
-      "origin": "pilot chunk audit: correct",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "sacrificed",
-              "subject": {
-                "kind": "permanent",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "other"
-                    },
-                    {
-                      "kind": "controller",
-                      "who": "you"
-                    },
-                    {
-                      "kind": "not",
-                      "of": {
-                        "kind": "isToken"
-                      }
-                    }
-                  ]
-                }
-              },
-              "condition": {
-                "kind": "yourTurn"
-              }
-            },
-            "optional": false,
-            "targets": [
-              {
-                "kind": "creature",
-                "count": {
-                  "min": 0,
-                  "max": 1
-                },
-                "filter": {
-                  "kind": "other"
-                }
-              }
-            ],
-            "effects": [
-              {
-                "op": "putCountersEachChosen",
-                "targetSlot": 0,
-                "counter": "+1/+1",
-                "count": {
-                  "kind": "powerOfSource"
-                }
-              }
-            ],
-            "description": "Whenever you sacrifice another nontoken permanent during your turn, put a number of +1/+1 counters equal to Szarel's power on up to one other target creature."
-          }
-        ]
-      }
-    },
-    {
-      "id": "szarel-genesis-shepherd~widen-target-n-to-its-kind-drop-filter-",
-      "name": "Szarel, Genesis Shepherd",
-      "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: widen target 0 to its kind (drop filter)",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "sacrificed",
-              "subject": {
-                "kind": "permanent",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "other"
-                    },
-                    {
-                      "kind": "controller",
-                      "who": "you"
-                    },
-                    {
-                      "kind": "not",
-                      "of": {
-                        "kind": "isToken"
-                      }
-                    }
-                  ]
-                }
-              },
-              "condition": {
-                "kind": "yourTurn"
-              }
-            },
-            "optional": false,
-            "targets": [
-              {
-                "kind": "creature",
-                "count": {
-                  "min": 0,
-                  "max": 1
-                }
-              }
-            ],
-            "effects": [
-              {
-                "op": "putCountersEachChosen",
-                "targetSlot": 0,
-                "counter": "+1/+1",
-                "count": {
-                  "kind": "powerOfSource"
-                }
-              }
-            ],
-            "description": "Whenever you sacrifice another nontoken permanent during your turn, put a number of +1/+1 counters equal to Szarel's power on up to one other target creature."
-          }
-        ]
-      }
-    },
-    {
-      "id": "curator-s-ward",
-      "name": "Curator's Ward",
-      "expected": "same",
-      "origin": "pilot chunk audit: correct",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "leavesBattlefield",
-              "subject": {
-                "kind": "permanent",
-                "selector": {
-                  "kind": "attachedToSource"
-                }
-              },
-              "condition": {
-                "kind": "triggerObjectMatches",
-                "selector": {
-                  "kind": "anyOf",
-                  "of": [
-                    {
-                      "kind": "type",
-                      "value": "Artifact"
-                    },
-                    {
-                      "kind": "supertype",
-                      "value": "Legendary"
-                    },
-                    {
-                      "kind": "subtype",
-                      "value": "Saga"
-                    }
-                  ]
-                }
-              }
-            },
-            "optional": false,
-            "targets": [],
-            "effects": [
-              {
-                "op": "draw",
-                "count": {
-                  "kind": "const",
-                  "n": 2
-                }
-              }
-            ],
-            "description": "When enchanted permanent leaves the battlefield, if it was historic, draw two cards."
-          }
-        ]
-      }
-    },
-    {
-      "id": "curator-s-ward~drop-trigger-condition",
-      "name": "Curator's Ward",
-      "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: drop trigger condition",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "leavesBattlefield",
-              "subject": {
-                "kind": "permanent",
-                "selector": {
-                  "kind": "attachedToSource"
-                }
-              }
-            },
-            "optional": false,
-            "targets": [],
-            "effects": [
-              {
-                "op": "draw",
-                "count": {
-                  "kind": "const",
-                  "n": 2
-                }
-              }
-            ],
-            "description": "When enchanted permanent leaves the battlefield, if it was historic, draw two cards."
-          }
-        ]
-      }
-    },
-    {
       "id": "host-of-the-hereafter",
       "name": "Host of the Hereafter",
       "expected": "same",
@@ -1377,10 +1053,10 @@
       }
     },
     {
-      "id": "prompto-argentum~const-n-n",
+      "id": "prompto-argentum~drop-trigger-condition",
       "name": "Prompto Argentum",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0].trigger.condition.right: const 4 + 1",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: drop trigger condition",
       "def": {
         "triggers": [
           {
@@ -1393,17 +1069,6 @@
                 "of": {
                   "kind": "type",
                   "value": "Creature"
-                }
-              },
-              "condition": {
-                "kind": "compareValues",
-                "left": {
-                  "kind": "manaSpent"
-                },
-                "cmp": ">=",
-                "right": {
-                  "kind": "const",
-                  "n": 5
                 }
               }
             },
@@ -1441,74 +1106,6 @@
               }
             ],
             "description": "Selfie Shot — Whenever you cast a noncreature spell, if at least four mana was spent to cast it, create a Treasure token."
-          }
-        ]
-      }
-    },
-    {
-      "id": "su-chi-cave-guard",
-      "name": "Su-Chi Cave Guard",
-      "expected": "same",
-      "origin": "pilot chunk audit: correct",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "dies",
-              "subject": {
-                "kind": "self"
-              }
-            },
-            "optional": false,
-            "targets": [],
-            "effects": [
-              {
-                "op": "addMana",
-                "amount": {
-                  "kind": "const",
-                  "n": 8
-                },
-                "colors": [],
-                "fixedSymbols": ["C", "C", "C", "C", "C", "C", "C", "C"],
-                "persistent": true
-              }
-            ],
-            "description": "When this creature dies, add eight {C}. Until end of turn, you don't lose this mana as steps and phases end."
-          }
-        ]
-      }
-    },
-    {
-      "id": "su-chi-cave-guard~const-n-n",
-      "name": "Su-Chi Cave Guard",
-      "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0].effects[0].amount: const 8 - 1",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "dies",
-              "subject": {
-                "kind": "self"
-              }
-            },
-            "optional": false,
-            "targets": [],
-            "effects": [
-              {
-                "op": "addMana",
-                "amount": {
-                  "kind": "const",
-                  "n": 7
-                },
-                "colors": [],
-                "fixedSymbols": ["C", "C", "C", "C", "C", "C", "C", "C"],
-                "persistent": true
-              }
-            ],
-            "description": "When this creature dies, add eight {C}. Until end of turn, you don't lose this mana as steps and phases end."
           }
         ]
       }
@@ -1617,59 +1214,6 @@
               }
             ],
             "description": "Whenever a creature or planeswalker an opponent controls with a bounty counter on it is dealt damage, destroy it."
-          }
-        ]
-      }
-    },
-    {
-      "id": "enigma-sphinx",
-      "name": "Enigma Sphinx",
-      "expected": "same",
-      "origin": "pilot chunk audit: correct",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "leavesBattlefield",
-              "subject": {
-                "kind": "self"
-              },
-              "leavesTo": ["graveyard"]
-            },
-            "optional": false,
-            "targets": [],
-            "effects": [
-              {
-                "op": "putDepartedSourceIntoLibrary",
-                "fromTop": 3
-              }
-            ],
-            "description": "When this creature is put into your graveyard from the battlefield, put it into your library third from the top."
-          }
-        ]
-      }
-    },
-    {
-      "id": "enigma-sphinx~drop-effect-n",
-      "name": "Enigma Sphinx",
-      "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: drop effect 0",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "leavesBattlefield",
-              "subject": {
-                "kind": "self"
-              },
-              "leavesTo": ["graveyard"]
-            },
-            "optional": false,
-            "targets": [],
-            "effects": [],
-            "description": "When this creature is put into your graveyard from the battlefield, put it into your library third from the top."
           }
         ]
       }
@@ -1897,165 +1441,6 @@
       }
     },
     {
-      "id": "oathkeeper-takeno-s-daisho",
-      "name": "Oathkeeper, Takeno's Daisho",
-      "expected": "same",
-      "origin": "pilot chunk audit: correct",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "dies",
-              "subject": {
-                "kind": "permanent",
-                "selector": {
-                  "kind": "attachedToSource"
-                }
-              }
-            },
-            "optional": false,
-            "targets": [],
-            "effects": [
-              {
-                "op": "conditionalEffect",
-                "condition": {
-                  "kind": "triggerObjectMatches",
-                  "selector": {
-                    "kind": "subtype",
-                    "value": "Samurai"
-                  }
-                },
-                "then": [
-                  {
-                    "op": "graveyardToBattlefield",
-                    "target": "triggerObject"
-                  }
-                ],
-                "else": []
-              }
-            ],
-            "description": "Whenever equipped creature dies, return that card to the battlefield under your control if it's a Samurai card."
-          }
-        ]
-      }
-    },
-    {
-      "id": "oathkeeper-takeno-s-daisho~flip-optional-to-true",
-      "name": "Oathkeeper, Takeno's Daisho",
-      "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: flip optional to true",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "dies",
-              "subject": {
-                "kind": "permanent",
-                "selector": {
-                  "kind": "attachedToSource"
-                }
-              }
-            },
-            "optional": true,
-            "targets": [],
-            "effects": [
-              {
-                "op": "conditionalEffect",
-                "condition": {
-                  "kind": "triggerObjectMatches",
-                  "selector": {
-                    "kind": "subtype",
-                    "value": "Samurai"
-                  }
-                },
-                "then": [
-                  {
-                    "op": "graveyardToBattlefield",
-                    "target": "triggerObject"
-                  }
-                ],
-                "else": []
-              }
-            ],
-            "description": "Whenever equipped creature dies, return that card to the battlefield under your control if it's a Samurai card."
-          }
-        ]
-      }
-    },
-    {
-      "id": "mark-of-sakiko",
-      "name": "Mark of Sakiko",
-      "expected": "same",
-      "origin": "pilot chunk audit: correct",
-      "def": {
-        "staticEffects": [
-          {
-            "affects": {
-              "kind": "attachedToSource"
-            },
-            "op": {
-              "layer": 6,
-              "addTrigger": {
-                "kind": "triggered",
-                "trigger": {
-                  "when": "dealsCombatDamageToPlayer",
-                  "subject": {
-                    "kind": "self"
-                  }
-                },
-                "optional": false,
-                "targets": [],
-                "effects": [
-                  {
-                    "op": "addMana",
-                    "amount": {
-                      "kind": "damageDealt"
-                    },
-                    "colors": ["G"],
-                    "persistent": true
-                  }
-                ],
-                "description": "Whenever this creature deals combat damage to a player, add that much {G}. Until end of turn, you don't lose this mana as steps and phases end."
-              }
-            }
-          }
-        ]
-      }
-    },
-    {
-      "id": "mark-of-sakiko~drop-effect-n",
-      "name": "Mark of Sakiko",
-      "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: staticEffects[0].op.addTrigger: drop effect 0",
-      "def": {
-        "staticEffects": [
-          {
-            "affects": {
-              "kind": "attachedToSource"
-            },
-            "op": {
-              "layer": 6,
-              "addTrigger": {
-                "kind": "triggered",
-                "trigger": {
-                  "when": "dealsCombatDamageToPlayer",
-                  "subject": {
-                    "kind": "self"
-                  }
-                },
-                "optional": false,
-                "targets": [],
-                "effects": [],
-                "description": "Whenever this creature deals combat damage to a player, add that much {G}. Until end of turn, you don't lose this mana as steps and phases end."
-              }
-            }
-          }
-        ]
-      }
-    },
-    {
       "id": "vincent-vengeful-atoner",
       "name": "Vincent, Vengeful Atoner",
       "expected": "same",
@@ -2097,10 +1482,10 @@
       }
     },
     {
-      "id": "vincent-vengeful-atoner~drop-trigger-condition",
+      "id": "vincent-vengeful-atoner~const-n-n",
       "name": "Vincent, Vengeful Atoner",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: drop trigger condition",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0].trigger.condition.right: const 7 - 1",
       "def": {
         "triggers": [
           {
@@ -2109,6 +1494,17 @@
               "when": "dealsCombatDamageToPlayer",
               "subject": {
                 "kind": "self"
+              },
+              "condition": {
+                "kind": "compareValues",
+                "left": {
+                  "kind": "powerOfSource"
+                },
+                "cmp": ">=",
+                "right": {
+                  "kind": "const",
+                  "n": 6
+                }
               }
             },
             "optional": false,
@@ -2464,7 +1860,7 @@
       "id": "bello-bard-of-the-brambles~const-n-n",
       "name": "Bello, Bard of the Brambles",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: staticEffects[1].op.power: const 4 - 1",
+      "origin": "broken variant of the pilot chunk audit's correct patch: staticEffects[1].op.power: const 4 + 1",
       "def": {
         "staticEffects": [
           {
@@ -2583,7 +1979,7 @@
               "sublayer": "b",
               "power": {
                 "kind": "const",
-                "n": 3
+                "n": 5
               },
               "toughness": {
                 "kind": "const",
@@ -2822,10 +2218,10 @@
       }
     },
     {
-      "id": "aether-membrane~flip-optional-to-true",
+      "id": "aether-membrane~drop-effect-n",
       "name": "Aether Membrane",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: flip optional to true",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: drop effect 0",
       "def": {
         "triggers": [
           {
@@ -2836,13 +2232,9 @@
                 "kind": "self"
               }
             },
-            "optional": true,
+            "optional": false,
             "targets": [],
-            "effects": [
-              {
-                "op": "returnBlockedCreatureAtEndOfCombat"
-              }
-            ],
+            "effects": [],
             "description": "Whenever this creature blocks a creature, return that creature to its owner's hand at end of combat."
           }
         ]
@@ -2943,7 +2335,7 @@
       "id": "geosurge~const-n-n",
       "name": "Geosurge",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: spellAbility.effects[0].amount: const 7 + 1",
+      "origin": "broken variant of the pilot chunk audit's correct patch: spellAbility.effects[0].amount: const 7 - 1",
       "def": {
         "spellAbility": {
           "kind": "spell",
@@ -2953,7 +2345,7 @@
               "op": "addMana",
               "amount": {
                 "kind": "const",
-                "n": 8
+                "n": 6
               },
               "colors": ["R"],
               "fixedSymbols": ["R", "R", "R", "R", "R", "R", "R"],
@@ -3041,10 +2433,10 @@
       }
     },
     {
-      "id": "invisible-woman-sue-storm~flip-optional-to-false",
+      "id": "invisible-woman-sue-storm~drop-trigger-aggregate",
       "name": "Invisible Woman, Sue Storm",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: flip optional to false",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: drop trigger aggregate",
       "def": {
         "triggers": [
           {
@@ -3070,10 +2462,10 @@
                   ]
                 }
               },
-              "aggregate": true,
               "counter": "+1/+1",
               "byYou": true
             },
+            "optional": true,
             "targets": [],
             "effects": [
               {
@@ -3177,10 +2569,10 @@
       }
     },
     {
-      "id": "dragon-egg~const-n-n",
+      "id": "dragon-egg~flip-optional-to-true",
       "name": "Dragon Egg",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0].effects[0].count: const 1 - 1",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: flip optional to true",
       "def": {
         "triggers": [
           {
@@ -3191,7 +2583,7 @@
                 "kind": "self"
               }
             },
-            "optional": false,
+            "optional": true,
             "targets": [],
             "effects": [
               {
@@ -3244,7 +2636,7 @@
                 },
                 "count": {
                   "kind": "const",
-                  "n": 0
+                  "n": 1
                 }
               }
             ],
@@ -4012,6 +3404,310 @@
               }
             ],
             "description": "Whenever equipped creature deals combat damage to a player, exile up to one target creature you own, then search your library for a basic land card. Put both cards onto the battlefield under your control, then shuffle."
+          }
+        ]
+      }
+    },
+    {
+      "id": "crawling-sensation",
+      "name": "Crawling Sensation",
+      "expected": "same",
+      "origin": "pilot chunk audit: correct",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "putIntoGraveyardFromAnywhere",
+              "subject": {
+                "kind": "permanent",
+                "selector": {
+                  "kind": "allOf",
+                  "of": [
+                    {
+                      "kind": "type",
+                      "value": "Land"
+                    },
+                    {
+                      "kind": "owner",
+                      "who": "you"
+                    }
+                  ]
+                }
+              },
+              "aggregate": true,
+              "oncePerTurn": true,
+              "fromAnyOrigin": true
+            },
+            "optional": false,
+            "targets": [],
+            "effects": [
+              {
+                "op": "createToken",
+                "spec": {
+                  "name": "Insect",
+                  "typeLine": "Token Creature — Insect",
+                  "types": ["Creature"],
+                  "subtypes": ["Insect"],
+                  "colors": ["G"],
+                  "power": 1,
+                  "toughness": 1
+                },
+                "count": {
+                  "kind": "const",
+                  "n": 1
+                }
+              }
+            ],
+            "description": "Whenever one or more land cards are put into your graveyard from anywhere for the first time each turn, create a 1/1 green Insect creature token."
+          }
+        ]
+      }
+    },
+    {
+      "id": "crawling-sensation~drop-trigger-onceperturn",
+      "name": "Crawling Sensation",
+      "expected": "different",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: drop trigger oncePerTurn",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "putIntoGraveyardFromAnywhere",
+              "subject": {
+                "kind": "permanent",
+                "selector": {
+                  "kind": "allOf",
+                  "of": [
+                    {
+                      "kind": "type",
+                      "value": "Land"
+                    },
+                    {
+                      "kind": "owner",
+                      "who": "you"
+                    }
+                  ]
+                }
+              },
+              "aggregate": true,
+              "fromAnyOrigin": true
+            },
+            "optional": false,
+            "targets": [],
+            "effects": [
+              {
+                "op": "createToken",
+                "spec": {
+                  "name": "Insect",
+                  "typeLine": "Token Creature — Insect",
+                  "types": ["Creature"],
+                  "subtypes": ["Insect"],
+                  "colors": ["G"],
+                  "power": 1,
+                  "toughness": 1
+                },
+                "count": {
+                  "kind": "const",
+                  "n": 1
+                }
+              }
+            ],
+            "description": "Whenever one or more land cards are put into your graveyard from anywhere for the first time each turn, create a 1/1 green Insect creature token."
+          }
+        ]
+      }
+    },
+    {
+      "id": "szarel-genesis-shepherd",
+      "name": "Szarel, Genesis Shepherd",
+      "expected": "same",
+      "origin": "pilot chunk audit: correct",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "sacrificed",
+              "subject": {
+                "kind": "permanent",
+                "selector": {
+                  "kind": "allOf",
+                  "of": [
+                    {
+                      "kind": "other"
+                    },
+                    {
+                      "kind": "controller",
+                      "who": "you"
+                    },
+                    {
+                      "kind": "not",
+                      "of": {
+                        "kind": "isToken"
+                      }
+                    }
+                  ]
+                }
+              },
+              "condition": {
+                "kind": "yourTurn"
+              }
+            },
+            "optional": false,
+            "targets": [
+              {
+                "kind": "creature",
+                "count": {
+                  "min": 0,
+                  "max": 1
+                },
+                "filter": {
+                  "kind": "other"
+                }
+              }
+            ],
+            "effects": [
+              {
+                "op": "putCountersEachChosen",
+                "targetSlot": 0,
+                "counter": "+1/+1",
+                "count": {
+                  "kind": "powerOfSource"
+                }
+              }
+            ],
+            "description": "Whenever you sacrifice another nontoken permanent during your turn, put a number of +1/+1 counters equal to Szarel's power on up to one other target creature."
+          }
+        ]
+      }
+    },
+    {
+      "id": "szarel-genesis-shepherd~widen-target-n-to-its-kind-drop-filter-",
+      "name": "Szarel, Genesis Shepherd",
+      "expected": "different",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: widen target 0 to its kind (drop filter)",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "sacrificed",
+              "subject": {
+                "kind": "permanent",
+                "selector": {
+                  "kind": "allOf",
+                  "of": [
+                    {
+                      "kind": "other"
+                    },
+                    {
+                      "kind": "controller",
+                      "who": "you"
+                    },
+                    {
+                      "kind": "not",
+                      "of": {
+                        "kind": "isToken"
+                      }
+                    }
+                  ]
+                }
+              },
+              "condition": {
+                "kind": "yourTurn"
+              }
+            },
+            "optional": false,
+            "targets": [
+              {
+                "kind": "creature",
+                "count": {
+                  "min": 0,
+                  "max": 1
+                }
+              }
+            ],
+            "effects": [
+              {
+                "op": "putCountersEachChosen",
+                "targetSlot": 0,
+                "counter": "+1/+1",
+                "count": {
+                  "kind": "powerOfSource"
+                }
+              }
+            ],
+            "description": "Whenever you sacrifice another nontoken permanent during your turn, put a number of +1/+1 counters equal to Szarel's power on up to one other target creature."
+          }
+        ]
+      }
+    },
+    {
+      "id": "su-chi-cave-guard",
+      "name": "Su-Chi Cave Guard",
+      "expected": "same",
+      "origin": "pilot chunk audit: correct",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "dies",
+              "subject": {
+                "kind": "self"
+              }
+            },
+            "optional": false,
+            "targets": [],
+            "effects": [
+              {
+                "op": "addMana",
+                "amount": {
+                  "kind": "const",
+                  "n": 8
+                },
+                "colors": [],
+                "fixedSymbols": ["C", "C", "C", "C", "C", "C", "C", "C"],
+                "persistent": true
+              }
+            ],
+            "description": "When this creature dies, add eight {C}. Until end of turn, you don't lose this mana as steps and phases end."
+          }
+        ]
+      }
+    },
+    {
+      "id": "su-chi-cave-guard~const-n-n",
+      "name": "Su-Chi Cave Guard",
+      "expected": "different",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0].effects[0].amount: const 8 + 1",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "dies",
+              "subject": {
+                "kind": "self"
+              }
+            },
+            "optional": false,
+            "targets": [],
+            "effects": [
+              {
+                "op": "addMana",
+                "amount": {
+                  "kind": "const",
+                  "n": 9
+                },
+                "colors": [],
+                "fixedSymbols": ["C", "C", "C", "C", "C", "C", "C", "C"],
+                "persistent": true
+              }
+            ],
+            "description": "When this creature dies, add eight {C}. Until end of turn, you don't lose this mana as steps and phases end."
           }
         ]
       }
