@@ -175,7 +175,6 @@
     "Battlemage's Bracers": "62233cbab624d0018133ea1a9ea22ada9534f817d79b75cb4d5285a78438d218",
     "Beacon of Immortality": "153f104e6866d6f1bd11a93d2c31e5653a7dc8a8d51dc3ca4ba21986b2c1f956",
     "Beacon of Unrest": "e8e9347132f2e3a9e1529d4ac633e47efaa45a78780e6efb21226d155a7c58d4",
-    "Beamtown Beatstick": "7942b356e1466d2ef8d380928fd227daaab6d98d8c826108d9019626d23dcc16",
     "Beanstalk Wurm // Plant Beans": "02f950e975bf811cef8ede88a5696b037d694e2bf32db8f67bafc9c9060c6648",
     "Bearded Axe": "b2105f04a93987bc8ab4a9e513e969be20e72774b4d80d07845be60e346fb69f",
     "Bearscape": "6e18fa9577cf852e51d97fcde12db705e9fde49b5076b3b9da21554164766ffd",
@@ -839,7 +838,6 @@
     "Full Moon's Rise": "19864578945aa5e478c318d61f4a3ce0be4e0a9373f309187fff02bd08b5ce09",
     "Fumigate": "b3bee43aa7dc2281f59aa027c20a9102fe85b99e9f4fdfc45fb2f938ff0e9216",
     "Fungal Sprouting": "26200c4a65d30424df9804b69f8cf3a90c022877f6673268ffbe1be82d917615",
-    "Furnace Reins": "80ebb829dca6ae99bf1a7a2891e5606eea953e7e24127712493894e25dcdee53",
     "Fynn, the Fangbearer": "e9b2e917f2b8067ce90bee5c9971eb71a59afd8dfac0f6045c0853588abaa382",
     "Gaea's Herald": "80449e1872d461cbcbbfd80a3e5795a6d63eb3ff221cce4e30ac234a2f038c7d",
     "Galactus, Devourer of Worlds": "d71a8ad0835e3e153d9026cce25fb4ed98e23778c66a132719b06efd69b53b42",
@@ -2180,7 +2178,6 @@
     "Thief of Sanity": "44352787996dea003a98385b5d1be63c2be3915a0495ff7de8a606115a9e5bf0",
     "Thirst for Knowledge": "e5b0481f98793fa6a04d92bea1c0fc2c88687b77a4342c8ded5393fe9b6fd222",
     "Thopter Assembly": "11623799d8e2a82c6eac7deb0c634b98b2fca8840d5b279dbbbb1169d8fc2300",
-    "Thorin, Company's Leader": "43ea041433a21a5c82bb9e552f9a531935654841044d7c854335de120518786a",
     "Thought Reflection": "fc5f3cc1bfcb2b6f7481360fcc98e18c1618a69ff3bea34c7b3fe1942e171e87",
     "Thoughtseize": "d2e0f7e4f16b67aaa4e218a844393a9d167c546a9aab748d908b19661eeda516",
     "Thousand-Year Elixir": "267732c577728e1ce8754c362c92a546d2496ae04b15ee8d0e42433c250e6717",
@@ -22956,41 +22953,6 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
-    "43ea041433a21a5c82bb9e552f9a531935654841044d7c854335de120518786a": {
-      "oracleId": "7926b4c1-9a93-4193-ae6f-e75bbcd762ec",
-      "scryfallId": "5b402a0c-4861-4b58-83b6-c754624cb6ea",
-      "name": "Thorin, Company's Leader",
-      "manaCost": "{4}{R}",
-      "cmc": 5,
-      "colors": [
-        "R"
-      ],
-      "colorIdentity": [
-        "R"
-      ],
-      "typeLine": "Legendary Creature — Dwarf Warrior",
-      "supertypes": [
-        "Legendary"
-      ],
-      "types": [
-        "Creature"
-      ],
-      "subtypes": [
-        "Dwarf",
-        "Warrior"
-      ],
-      "oracleText": "Whenever a Dwarf you control deals combat damage to a player or battle, create two Treasure tokens. (They're artifacts with \"{T}, Sacrifice this token: Add one mana of any color.\")\n{10}: Creatures you control gain double strike until end of turn.",
-      "power": "4",
-      "toughness": "5",
-      "loyalty": null,
-      "defense": null,
-      "keywords": [
-        "Treasure"
-      ],
-      "layout": "normal",
-      "commanderLegality": "legal",
-      "isBasicLand": false
-    },
     "43fc8bf02e8cb5a061d800406cf45622659c147a2477220591063032aff70c5e": {
       "oracleId": "3966bd03-a98e-43b6-a0c0-10d4d81c173c",
       "scryfallId": "e3f3d6e4-0abe-4042-a7f6-0395683e8582",
@@ -38368,39 +38330,6 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
-    "7942b356e1466d2ef8d380928fd227daaab6d98d8c826108d9019626d23dcc16": {
-      "oracleId": "035e33ab-adfe-4831-bdbc-52f4ddc7ffe8",
-      "scryfallId": "2443cb94-b27e-4a96-93cb-ac7880149bcc",
-      "name": "Beamtown Beatstick",
-      "manaCost": "{R}",
-      "cmc": 1,
-      "colors": [
-        "R"
-      ],
-      "colorIdentity": [
-        "R"
-      ],
-      "typeLine": "Artifact — Equipment",
-      "supertypes": [],
-      "types": [
-        "Artifact"
-      ],
-      "subtypes": [
-        "Equipment"
-      ],
-      "oracleText": "Equipped creature gets +1/+0 and has menace. (It can't be blocked except by two or more creatures.)\nWhenever equipped creature deals combat damage to a player or battle, create a Treasure token.\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
-      "power": null,
-      "toughness": null,
-      "loyalty": null,
-      "defense": null,
-      "keywords": [
-        "Treasure",
-        "Equip"
-      ],
-      "layout": "normal",
-      "commanderLegality": "legal",
-      "isBasicLand": false
-    },
     "7961d3211be7fde2d8e4fa59fd6b52ea2573c8af9912d7d691b956b1ffd66d6f": {
       "oracleId": "79770e65-740a-44c7-bea2-a24e6a722c22",
       "scryfallId": "36ab760e-93e0-4dbc-aaa1-02316f62ed3f",
@@ -40924,36 +40853,6 @@
       "loyalty": null,
       "defense": null,
       "keywords": [],
-      "layout": "normal",
-      "commanderLegality": "legal",
-      "isBasicLand": false
-    },
-    "80ebb829dca6ae99bf1a7a2891e5606eea953e7e24127712493894e25dcdee53": {
-      "oracleId": "b623e61a-cdb9-46b0-a443-547be05db877",
-      "scryfallId": "e91bfea6-0e80-4239-bede-7cb971e64c1a",
-      "name": "Furnace Reins",
-      "manaCost": "{2}{R}",
-      "cmc": 3,
-      "colors": [
-        "R"
-      ],
-      "colorIdentity": [
-        "R"
-      ],
-      "typeLine": "Sorcery",
-      "supertypes": [],
-      "types": [
-        "Sorcery"
-      ],
-      "subtypes": [],
-      "oracleText": "Gain control of target creature until end of turn. Untap that creature. Until end of turn, it gains haste and \"Whenever this creature deals combat damage to a player or battle, create a Treasure token.\" (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
-      "power": null,
-      "toughness": null,
-      "loyalty": null,
-      "defense": null,
-      "keywords": [
-        "Treasure"
-      ],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false

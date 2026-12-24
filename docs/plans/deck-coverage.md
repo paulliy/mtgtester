@@ -317,7 +317,7 @@ Source: EDHREC average decks of the top 500 commanders, fetched 2026-12-01; Orac
 | Indominus Rex, Alpha | blocked | 78/87 |  | Glissa Sunslayer, Indominus Rex, Alpha, Kefnet the Mindful, Luxior, Giada's Gift, Questing Beast, Sab-Sunen, Luxa Embodied, +3 more |
 | Reaper King | blocked | 79/92 |  | Double Major, Dread Tiller, Leyline of the Guildpact, Osseous Sticktwister, Pili-Pala, Reaper King, +7 more |
 | Mirko, Obsessive Theorist | blocked | 67/84 |  | Case of the Shifting Visage, Charnel Serenade, Connive // Concoct, Discovery // Dispersal, Enhanced Surveillance, Eye of Duskmantle, +11 more |
-| Thorin, King of Durin's Folk | blocked | 54/82 |  | Balin, Loremaster, Bifur, Melodic Rider, Bofur, Reliable Guardian // Concerted Care, Bombur, Gentle Dreamer, Bruenor Battlehammer, Dwalin, Weaponmaster, +22 more |
+| Thorin, King of Durin's Folk | blocked | 53/82 |  | Balin, Loremaster, Bifur, Melodic Rider, Bofur, Reliable Guardian // Concerted Care, Bombur, Gentle Dreamer, Bruenor Battlehammer, Dwalin, Weaponmaster, +23 more |
 | Phenax, God of Deception | blocked | 56/82 |  | Archive Trap, Ashiok, Dream Render, Bonehoard, Charix, the Raging Isle, Consuming Aberration, Court of Cunning, +20 more |
 | Toxrill, the Corrosive | blocked | 74/81 |  | Gisa, Glorious Resurrector, Maha, Its Feathers Night, Massacre Girl, Known Killer, Sludge Monster, Tekuthal, Inquiry Dominus, Toxrill, the Corrosive, +1 more |
 | Hazezon, Shaper of Sand | blocked | 77/94 |  | Arid Archway, Baylen, the Haymaker, Cactus Preserve, Cataclysmic Prospecting, Dance of the Tumbleweeds, Desert Warfare, +11 more |
@@ -347,7 +347,7 @@ Source: EDHREC average decks of the top 500 commanders, fetched 2026-12-01; Orac
 | Neriv, Heart of the Storm | blocked | 72/85 |  | All-Out Assault, Aurelia, the Law Above, Battle Angels of Tyr, Elturel Survivors, Enduring Courage, Goldspan Dragon, +7 more |
 | Xenagos, God of Revels | blocked | 73/82 |  | Anzrag, the Quake-Mole, Bloodthirster, Karlach, Fury of Avernus, Malignus, Ojer Kaslem, Deepest Growth // Temple of Cultivation, Quartzwood Crasher, +3 more |
 | Elas il-Kor, Sadistic Pilgrim | blocked | 79/82 |  | Bitterblossom, Lunar Convocation, Lurrus of the Dream-Den |
-| Alexios, Deimos of Kosmos | blocked | 58/72 | Curse of Opulence | Blacksmith's Talent, Bladegraft Aspirant, Brotherhood Regalia, Death Kiss, Hammer of Nazahn, Jeska, Thrice Reborn, +7 more |
+| Alexios, Deimos of Kosmos | blocked | 57/72 | Curse of Opulence | Beamtown Beatstick, Blacksmith's Talent, Bladegraft Aspirant, Brotherhood Regalia, Death Kiss, Hammer of Nazahn, +8 more |
 | Adrix and Nev, Twincasters | blocked | 71/83 |  | Doppelgang, Double Major, Esix, Fractal Bloom, Ezuri's Predation, Koma, Cosmos Serpent, Mirror Box, +6 more |
 | Slimefoot and Squee | blocked | 84/89 |  | Chainer, Nightmare Adept, Rise of the Witch-king, Saproling Cluster, Slimefoot and Squee, Tendershoot Dryad |
 | Kalamax, the Stormsire | blocked | 79/86 |  | Comet Storm, Expansion // Explosion, Kalamax, the Stormsire, Ral, Storm Conduit, Rashmi, Eternities Crafter, Thousand-Year Storm, +1 more |
@@ -583,4 +583,4 @@ Ranked by decks where the card is the only unmodeled card, then by decks where i
 | Frostcliff Siege | 0 | 0 | 11 |
 | Hammer of Nazahn | 0 | 0 | 11 |
 
-3155 more cards in the JSON report.
+3157 more cards in the JSON report.
