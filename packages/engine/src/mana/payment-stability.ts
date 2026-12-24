@@ -199,7 +199,30 @@ const PAYMENT_FIXED_CONDITION_KINDS: ReadonlySet<string> = new Set([
   'compareValues',
   'devotionTo',
   'const',
+  // Counters ("as long as it has eight or more charge counters on it", Station) and what an
+  // opponent controls (Black Scarab). A mana ability that adds or removes counters is not one of
+  // the payments this set is about: every bound checks its costs and riders on its own.
+  'hasCounters',
+  'sourceHasCounters',
+  'anOpponentControls',
+  // What is in a graveyard: delirium (Foul Watcher, random deck 1254) and its relatives. Only a
+  // permanent that leaves adds a card there, and `readsBoardMembership` knows these by name.
+  'cardTypesInYourGraveyard',
+  'cardTypesInOpponentsGraveyards',
+  'cardTypesInAllGraveyards',
+  'manaValuesInYourGraveyard',
 ]);
+
+/**
+ * The same for kinds that read several things: a count of the cards in a graveyard is fixed, one of
+ * the cards in a hand or in exile is not (exiling Simian Spirit Guide from the hand makes mana).
+ */
+function countsGraveyardCards(record: Record<string, unknown>): boolean {
+  return (
+    (record['kind'] === 'countCardsInZone' && record['zone'] === 'graveyard') ||
+    (record['kind'] === 'playerStat' && record['stat'] === 'cardsInGraveyard')
+  );
+}
 
 /**
  * Whether anything in `value` could read state that a fixed-capacity payment changes: a kind in
@@ -222,7 +245,8 @@ function readsPaymentState(value: unknown, lifeFixed: boolean, underCondition = 
     underCondition &&
     !fixedLifeRead &&
     record['kind'] !== undefined &&
-    !PAYMENT_FIXED_CONDITION_KINDS.has(String(record['kind']))
+    !PAYMENT_FIXED_CONDITION_KINDS.has(String(record['kind'])) &&
+    !countsGraveyardCards(record)
   )
     return true;
   return Object.entries(record).some(([key, child]) =>
@@ -676,6 +700,13 @@ function endingCanRaisePower(op: Record<string, unknown>): boolean {
   return !(op['sublayer'] === 'd' && nonNegative(op['power']) && nonNegative(op['toughness']));
 }
 
+/** Layer-7 keys: a static that only changes power and toughness. */
+const PT_ONLY_KEYS: ReadonlySet<string> = new Set(['layer', 'sublayer', 'power', 'toughness']);
+
+function changesOnlyPower(op: Record<string, unknown>): boolean {
+  return Object.keys(op).every((key) => PT_ONLY_KEYS.has(key));
+}
+
 interface LeavingAnswer {
   /** Nothing but a power or toughness effect can give anything back. */
   general: boolean;
@@ -683,12 +714,15 @@ interface LeavingAnswer {
   power: boolean;
 }
 
-/** Condition kinds a permanent leaving can change: a board count, devotion, a commander's presence. */
+/** Condition kinds a permanent leaving can change: a board or graveyard count, devotion, a commander. */
 const BOARD_CONDITION_KINDS: ReadonlySet<string> = new Set([
   'countPermanents',
   'compareValues',
   'enteredThisTurn',
   'controlsYourCommander',
+  'hasCounters',
+  'anOpponentControls',
+  'playerStat',
 ]);
 
 /**
@@ -709,8 +743,12 @@ function conditionOnlyEnds(condition: Condition | undefined): boolean {
     case 'not':
       return conditionNeverMoves(condition.of);
     case 'countPermanents':
+    case 'hasCounters':
       return condition.cmp === '>=';
+    // A graveyard fills as permanents leave, and one held from an opponent can go back to them.
     case 'compareValues':
+    case 'anOpponentControls':
+    case 'playerStat':
       return false;
     default:
       return true;
@@ -739,19 +777,22 @@ function leavingKeepsProduction(
   staticEffects: readonly unknown[],
   ruleStatics: readonly unknown[],
 ): LeavingAnswer {
-  const ops = staticEffects.map((effect) => (effect as { op?: Record<string, unknown> }).op ?? {});
+  const opOf = (effect: unknown) => (effect as { op?: Record<string, unknown> }).op ?? {};
+  const ops = staticEffects.map(opOf);
+  const onlyEnds = (effects: readonly unknown[]): boolean =>
+    effects.every((effect) => conditionOnlyEnds((effect as { condition?: Condition }).condition));
   return {
     general:
       ops.every((op) => !endingCanRaise(op)) &&
-      staticEffects.every((effect) =>
-        conditionOnlyEnds((effect as { condition?: Condition }).condition),
-      ) &&
+      // A pump that starts ("+1/+0 as long as there are four or more card types among cards in your
+      // graveyard") moves only power and toughness, so it counts below.
+      onlyEnds(staticEffects.filter((effect) => !changesOnlyPower(opOf(effect)))) &&
       ruleStatics.every(
         (rule) =>
           RULES_IRRELEVANT_TO_PRODUCTION.has(String((rule as { kind?: unknown }).kind)) ||
           bansOnlyOpponents(rule),
       ),
-    power: ops.every((op) => !endingCanRaisePower(op)),
+    power: ops.every((op) => !endingCanRaisePower(op)) && onlyEnds(staticEffects),
   };
 }
 
@@ -809,13 +850,14 @@ function readsBoardMembership(value: unknown): boolean {
   // Devotion (the mana costs of the permanents you control) and whether you control your
   // commander are board membership too: a departure moves them (`PAYMENT_FIXED_CONDITION_KINDS`
   // admits them only because a tap or a mana payment does not).
-  if (typeof kind === 'string' && /count|zone|graveyard|devotion|commander/i.test(kind))
+  // So are what an opponent controls and a player's tally (cards in a graveyard).
+  if (
+    typeof kind === 'string' &&
+    /count|zone|graveyard|devotion|commander|opponentControls|playerStat/i.test(kind)
+  )
     return true;
   return Object.values(record).some(readsBoardMembership);
 }
-
-/** Layer-7 keys: a static that only changes power and toughness. */
-const PT_ONLY_KEYS: ReadonlySet<string> = new Set(['layer', 'sublayer', 'power', 'toughness']);
 
 function membershipStatics(
   staticEffects: readonly unknown[],
@@ -827,7 +869,7 @@ function membershipStatics(
     if (OPS_OUTSIDE_PAYMENT.some((key) => key in op)) return false;
     // Power and toughness reach a payment only through a gate's selector ("activate only if you
     // control a creature with power 4 or greater"); with no gate, a P/T static cannot add capacity.
-    return gated || !Object.keys(op).every((key) => PT_ONLY_KEYS.has(key));
+    return gated || !changesOnlyPower(op);
   });
   // A rule no source's production reads (an attack tax, a cost increase) cannot add capacity
   // whatever it counts: Nils, Discipline Enforcer's tax counts counters, and kept every Treasure
