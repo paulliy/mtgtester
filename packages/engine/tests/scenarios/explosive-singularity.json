@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "card": "Explosive Singularity",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "explosive-singularity-tap-creatures",
+      "title": "Explosive Singularity: tap four creatures for {4} less",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Explosive Singularity at P2 with six Mountains and your four Scenario Bears."
+      ],
+      "expectedOutcome": "P2 is at 30 life, and your creatures are tapped.",
+      "seats": {
+        "P1": {
+          "hand": ["Explosive Singularity"],
+          "battlefield": [
+            "Scenario Bear",
+            "Scenario Bear",
+            "Scenario Bear",
+            "Scenario Bear",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Explosive Singularity/",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 30
+          }
+        }
+      ]
+    }
+  ]
+}

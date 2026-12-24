@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "card": "Majestic Genesis",
+  "supportCards": [
+    {
+      "name": "Scenario Warden",
+      "typeLine": "Legendary Creature — Human",
+      "manaCost": "{2}{G}",
+      "oracleText": "",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Jolt",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "majestic-genesis-commander",
+      "title": "Majestic Genesis: three cards for a three-mana commander",
+      "clauses": [1],
+      "instructions": [
+        "Scenario Warden, your commander, has mana value 3. Cast Majestic Genesis and put both creatures onto the battlefield."
+      ],
+      "expectedOutcome": "Scenario Bear and Scenario Ogre are on the battlefield, and Scenario Jolt isn’t.",
+      "commanders": {
+        "P1": ["Scenario Warden"]
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Majestic Genesis"],
+          "battlefield": [
+            "Scenario Warden",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest"
+          ],
+          "libraryTop": ["Scenario Bear", "Scenario Jolt", "Scenario Ogre", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Majestic Genesis/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Ogre/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear", "Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "library",
+            "has": ["Scenario Jolt", "Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

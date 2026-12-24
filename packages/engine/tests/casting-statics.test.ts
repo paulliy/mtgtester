@@ -49,8 +49,8 @@ const pinnedCards = (
   ) as PinnedFixture
 ).cards;
 
-/** Pinned cards that must stay unmodeled: the near misses the plan names. */
-const NEGATIVES = ['Timely Ward', 'Lightning, Army of One'];
+/** Pinned cards that must stay unmodeled: a near miss the plan names. */
+const NEGATIVES = ['Lightning, Army of One'];
 
 /** Already-modeled pinned cards a regression test plays alongside. */
 const SUPPORT = ['Pristine Talisman', 'Mutagenic Growth'];
@@ -173,8 +173,8 @@ function castBolt(
 }
 
 describe('cards these statics unblock', () => {
-  it('casting-statics-pinned — the fixture matches its pins, and only the near misses refuse', () => {
-    expect(pinnedCards.length).toBe(42 + NEGATIVES.length + SUPPORT.length);
+  it('casting-statics-pinned — the fixture matches its pins, and only the near miss refuses', () => {
+    expect(pinnedCards.length).toBe(43 + NEGATIVES.length + SUPPORT.length);
     for (const { sha256, card } of pinnedCards) {
       expect(createHash('sha256').update(canonical(card)).digest('hex'), card.name).toBe(sha256);
       const negative = NEGATIVES.includes(card.name);

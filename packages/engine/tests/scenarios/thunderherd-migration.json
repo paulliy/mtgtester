@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "card": "Thunderherd Migration",
+  "supportCards": [
+    {
+      "name": "Scenario Dino",
+      "typeLine": "Creature — Dinosaur",
+      "manaCost": "{4}{G}",
+      "oracleText": "",
+      "power": "5",
+      "toughness": "5"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "thunderherd-migration-reveal",
+      "title": "Thunderherd Migration: reveal a Dinosaur",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Thunderherd Migration with two lands by revealing Scenario Dino, then find a Mountain."
+      ],
+      "expectedOutcome": "The Mountain is on the battlefield tapped, and Scenario Dino is still in your hand.",
+      "seats": {
+        "P1": {
+          "hand": ["Thunderherd Migration", "Scenario Dino"],
+          "battlefield": ["Forest", "Forest"],
+          "libraryTop": ["Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Thunderherd Migration/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Mountain/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Dino"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Mountain",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}
