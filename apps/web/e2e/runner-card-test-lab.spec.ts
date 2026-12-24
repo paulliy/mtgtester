@@ -426,12 +426,12 @@ async function turnFaceUp(page: Page, name: string): Promise<void> {
 }
 
 /** Cast Gonti targeting P2 and exile Scenario Elk face down from the revealed cards. */
-async function castGonti(page: Page): Promise<void> {
+async function castGonti(page: Page, exiling = 'Scenario Elk'): Promise<void> {
   await castWith(page, hand(page, 'Gonti, Lord of Luxury'), {
     resolves: /Gonti, Lord of Luxury resolves/,
   });
   await targetPlayer(page, 'P2');
-  const exile = cardChoice(page, 'Scenario Elk', 'Exile face down');
+  const exile = cardChoice(page, exiling, 'Exile face down');
   await passStackUntil(page, exile);
   await exile.click();
 }
@@ -1713,6 +1713,16 @@ const scenarioFlows: Record<string, (page: Page) => Promise<void>> = {
     await confirmButton(page).click();
     await passStackUntil(page, permanent(page, 'P1', 'Scenario Elk'));
     await expect(permanent(page, 'P1', 'Gonti, Lord of Luxury')).toHaveCount(1);
+  },
+  'gonti-any-type-pays-replicate': async (page) => {
+    await castGonti(page, 'Scenario Balm');
+    await passStackUntil(page, inZone(page, 'P2', 'Exile', 'Scenario Balm'));
+    await exileThumb(page, 'P2', 'Scenario Balm').click();
+    await page.getByRole('button', { name: /replicate 1/i }).click();
+    await confirmButton(page).click();
+    await passStackUntil(page, logLine(page, /Scenario Balm resolves/));
+    // The spell and its one copy, all paid with Swamps.
+    await expect(life(page, 'P1')).toHaveText('44');
   },
   'gonti-later-turn': async (page) => {
     await castGonti(page);
