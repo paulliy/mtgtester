@@ -151,9 +151,7 @@ export function parseEventFormHead(
       ? null
       : { heads: [...enters.heads, ...upkeep.heads], body: both[3] as string };
   }
-  // No battle can be attacked here (no battle card is modeled), so only the player is left.
-  const battle = line.match(/^(whenever .+? deals combat damage to a player) or battle, (.*)$/);
-  return battle === null ? null : plain(`${battle[1] as string}, ${battle[2] as string}`);
+  return null;
 }
 
 export interface EventFormOptions extends PairedOptions {

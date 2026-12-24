@@ -453,6 +453,8 @@ export interface EnginePermanent extends PermanentState, EngineObject, CastRecor
    * activation, and a permanent that leaves and returns is a new object with a clean slate.
    */
   activationsThisTurn: number[];
+  /** Its "activate only once each turn" mana ability was activated this turn (Wall of Roots). */
+  onceManaUsedThisTurn?: true;
   /**
    * Indexes (into its triggered abilities) of "This ability triggers only once each turn"
    * abilities that have triggered this turn. Cleared every turn; a new object starts empty.
@@ -1202,6 +1204,8 @@ export interface EngineState extends GameState {
   currentTurnPlayer: PlayerId;
   /** Triggers waiting to be put on the stack at the next priority checkpoint (CR 603.3b). */
   pendingTriggers: PendingTrigger[];
+  /** An effect is ending the turn (CR 724.1): set as it resolves, cleared before the cleanup step. */
+  turnEnding?: true;
   delayedTriggers: DelayedTrigger[];
   /**
    * Controllers of a permanent dealt excess damage THIS TURN (Rith, Liberated Primeval) — the

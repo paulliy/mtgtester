@@ -250,9 +250,16 @@ export function hasProtectionFrom(
   ctx: GameContext,
   perm: EnginePermanent,
   source: ProtectionSource,
+  /** The source is an Aura already attached: "this effect doesn't remove Auras" spares it. */
+  attachedAura = false,
 ): boolean {
-  const from = computeCharacteristics(ctx, perm).protectionFrom;
+  const { protectionFrom: from, protectionSparingAuras: sparing } = computeCharacteristics(
+    ctx,
+    perm,
+  );
   return from.some((quality) => {
+    if (attachedAura && sparing?.includes(quality) === true) return false;
+    if (quality === 'everything') return true;
     if (quality === 'multicolored') return new Set(source.colors).size >= 2;
     if (quality === 'colorless') return source.colors.length === 0;
     const type = protectedCardType(quality);
@@ -539,6 +546,7 @@ export function manaRestrictionAllows(
       ? (purpose.spellDefinition ?? ctx.defs.get(oracleId))
       : ctx.defs.get(oracleId);
   if (def === undefined) return false;
+  if (restriction.withoutXInCost === true && (def.manaCost?.x ?? 0) > 0) return false;
 
   // Matched on PRINTED characteristics: a spell is on the stack and an ability's source is
   // named by oracle id, so in neither case is there a layered permanent to read.
@@ -1626,7 +1634,15 @@ function manaSources(
           : a,
       )
       // "Activate only as an instant" (Lion's Eye Diamond): never while paying for something.
-      .filter((a) => order === 'board' || a.onlyAsInstant !== true)
+      .filter((a) => order === 'board' || (a.onlyAsInstant !== true && a.manualOnly !== true))
+      .filter((a) => a.oncePerTurn !== true || perm.onceManaUsedThisTurn !== true)
+      .filter(
+        (a) =>
+          a.sorceryOnly !== true ||
+          (ctx.state.currentTurnPlayer === playerId &&
+            ctx.state.stack.length === 0 &&
+            (ctx.state.phase === 'precombatMain' || ctx.state.phase === 'postcombatMain')),
+      )
       // "Activate only if you control a Dragon" — an unavailable source is not a source.
       .filter(
         (a) =>
@@ -1787,6 +1803,10 @@ function manaSources(
           : { uncounterableWhen: first.uncounterableWhen }),
         ...(first.hasteWhen === undefined ? {} : { hasteWhen: first.hasteWhen }),
         ...(first.persistent === true ? { persistent: true } : {}),
+        ...(first.oncePerTurn === true ? { oncePerTurn: true as const } : {}),
+        ...(first.manualOnly === true || first.onlyAsInstant === true
+          ? { handOnly: true as const }
+          : {}),
         ...(first.linked === true ? { linked: true as const } : {}),
         ...(first.amountFromCountersRemoved === true
           ? { countersRemovedForMana: true as const }

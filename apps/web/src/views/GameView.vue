@@ -67,6 +67,13 @@ onUnmounted(() => {
 
 const state = computed(() => store.state);
 
+/** Who has priority: nobody once a single player is left, though the last board still names one. */
+const priorityPlayer = computed(() => {
+  const board = state.value;
+  if (board === null) return null;
+  return board.seats.filter((seat) => !seat.hasLost).length > 1 ? board.priorityPlayer : null;
+});
+
 /** Combat as the lane draws it, read-only for watchers (`combatLane.ts`). */
 const laneHidden = ref(false);
 // Hiding the lane lasts for that turn's combat; the next turn shows it again.
@@ -234,9 +241,9 @@ const roundLabel = computed(() => {
       <span v-else-if="store.halt" class="halt-badge" :title="store.halt.reason">
         ⚠️ Halted: {{ store.halt.kind }} — {{ store.halt.reason }}
       </span>
-      <span v-if="state?.priorityPlayer" class="priority-badge">
+      <span v-if="priorityPlayer" class="priority-badge">
         <span class="priority-dot"><span class="dot" /><span class="ping" /></span>
-        Priority: {{ state.priorityPlayer }}
+        Priority: {{ priorityPlayer }}
       </span>
       <span v-if="store.apiCost" class="cost">
         {{ store.apiCost.calls }} calls · {{ store.apiCost.promptTokens.toLocaleString() }}+{{
@@ -307,7 +314,7 @@ const roundLabel = computed(() => {
           :seat="seat"
           :permanents="permanentsFor(seat.seat)"
           :is-active="seat.seat === state.activePlayer"
-          :has-priority="seat.seat === state.priorityPlayer"
+          :has-priority="seat.seat === priorityPlayer"
           :is-monarch="seat.seat === state.monarchSeat"
           :has-initiative="seat.seat === state.initiativeSeat"
           :eliminated="state.eliminatedPlayers.includes(seat.seat)"

@@ -606,6 +606,7 @@ const RULES_IRRELEVANT_TO_PRODUCTION: ReadonlySet<string> = new Set([
   'cantBeSacrificed',
   'opponentsCantCauseSacrifice',
   'cantBeTargetedByOpponentAbilities',
+  'graveyardCardsCantBeTargeted',
   'attachedCantBeTargetedByOpponents',
   'cantBlockAlone',
   'crewPower',

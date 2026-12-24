@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "card": "Day's Undoing",
+  "supportCards": [
+    {
+      "name": "Scenario Shrine",
+      "typeLine": "Enchantment",
+      "manaCost": "{1}",
+      "oracleText": "At the beginning of your end step, you gain 5 life."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "days-undoing-own-turn",
+      "title": "Day's Undoing: a new hand and no end step",
+      "clauses": [1],
+      "instructions": ["Cast Day's Undoing in your main phase."],
+      "expectedOutcome": "Everyone has a new hand of seven, Day's Undoing is in exile, and Scenario Shrine never triggered.",
+      "seats": {
+        "P1": {
+          "hand": ["Day's Undoing", "Scenario Bear"],
+          "graveyard": ["Scenario Ogre"],
+          "battlefield": ["Scenario Shrine", "Island", "Island", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Day's Undoing/"
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Day's Undoing"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "lacks": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

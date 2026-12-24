@@ -3395,7 +3395,7 @@ function enchantAllowsIn(
   host: EnginePermanent,
 ): boolean | undefined {
   const chars = computeCharacteristics(ctx, aura);
-  if (hasProtectionFrom(ctx, host, chars)) return false;
+  if (hasProtectionFrom(ctx, host, chars, aura.attachedTo === host.id)) return false;
   // A bestowed Aura has "enchant creature" (CR 702.103b).
   const enchant =
     aura.bestowed === true

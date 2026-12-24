@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "card": "Grinning Ignus",
+  "supportCards": [
+    {
+      "name": "Scenario Spark",
+      "typeLine": "Sorcery",
+      "manaCost": "{2}{R}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "grinning-ignus-mana",
+      "title": "Grinning Ignus: one mana into three",
+      "clauses": [1],
+      "instructions": [
+        "Tap Mountain for {R}. Spend it on Grinning Ignus for {C}{C}{R}, and cast Scenario Spark."
+      ],
+      "expectedOutcome": "You have 43 life, and Grinning Ignus is in your hand.",
+      "manualMana": ["P1"],
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Spark"],
+          "battlefield": ["Grinning Ignus", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Mountain/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Grinning Ignus/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Spark/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Grinning Ignus"]
+          }
+        }
+      ]
+    }
+  ]
+}

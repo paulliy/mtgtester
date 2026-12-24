@@ -120,6 +120,18 @@ const PERMANENT_ONLY_COSTS: ReadonlySet<AbilityCost['kind']> = new Set([
   'untapSelf',
 ]);
 
+/** Costs a mana ability can have while only its controller, never the payment planner, pays them. */
+const MANUAL_MANA_COSTS: ReadonlySet<AbilityCost['kind']> = new Set([
+  'putCounterOnSelf',
+  'returnPermanentToHand',
+  'exileCardsFromGraveyard',
+  'untapSelf',
+]);
+
+export function isManualManaCost(cost: AbilityCost): boolean {
+  return MANUAL_MANA_COSTS.has(cost.kind);
+}
+
 export function hasPermanentOnlyCost(costs: readonly AbilityCost[]): boolean {
   return costs.some((cost) => PERMANENT_ONLY_COSTS.has(cost.kind) || announcesXItself(cost));
 }

@@ -19,11 +19,11 @@ import type { Value } from './value';
 
 /**
  * What a permanent can have protection from (CR 702.16a): a color, multicolored (two or more
- * colors, CR 105.4), colorless (no color), a card type ("protection from creatures" — the source is a creature) or a
+ * colors, CR 105.4), colorless (no color), everything (CR 702.16j), a card type ("protection from creatures" — the source is a creature) or a
  * subtype ("protection from Demons").
  */
 export type ProtectionQuality =
-  Color | 'multicolored' | 'colorless' | ProtectedCardType | `subtype:${string}`;
+  Color | 'multicolored' | 'colorless' | 'everything' | ProtectedCardType | `subtype:${string}`;
 
 /** The card types a card gives protection from, as printed, and the type each one names. */
 export const PROTECTED_CARD_TYPES = {
@@ -129,7 +129,12 @@ export type ContinuousOp =
    */
   | { layer: 6; addStaticEffect: GrantedStaticEffect }
   /** "Protection from white and from black" (CR 702.16). */
-  | { layer: 6; addProtection: ProtectionQuality[] }
+  | {
+      layer: 6;
+      addProtection: ProtectionQuality[];
+      /** "This effect doesn't remove Auras" (Spectra Ward), CR 702.16n: ones already attached stay. */
+      sparesAuras?: true;
+    }
   /**
    * "Protection from the chosen color" (Flickering Ward) — the color is per-permanent state
    * (`EnginePermanent.chosenOption`), not fixed, so `gatherEffects` resolves this into a
@@ -225,6 +230,8 @@ export interface Characteristics {
   grantedStaticEffects?: GrantedStaticEffect[];
   /** Qualities this permanent has protection from (CR 702.16). */
   protectionFrom: ProtectionQuality[];
+  /** The qualities in `protectionFrom` that only effects sparing Auras gave (CR 702.16n). */
+  protectionSparingAuras?: ProtectionQuality[];
   /** Computed evasion from a layer-6 effect, separate from printed characteristics. */
   cantBeBlocked: boolean;
   /** `cantBeBlocked` came from a continuous effect, so losing its own abilities keeps it. */

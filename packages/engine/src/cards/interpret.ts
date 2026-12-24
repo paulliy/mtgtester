@@ -37,6 +37,7 @@ import {
   parseManaCost,
   totalPips,
 } from '../mana/cost';
+import { activationInvariantProduction } from './mana-production';
 import type { ManaUnit, ParsedManaCost } from '../mana/cost';
 import type {
   AbilityCost,
@@ -100,6 +101,7 @@ import {
 } from './grammar/condition';
 import {
   hasPermanentOnlyCost,
+  isManualManaCost,
   parseActivationCosts,
   parseGraveyardAlternativeCosts,
   parseNonManaAlternativeCost,
@@ -1514,6 +1516,33 @@ function parseManaPerRemovedCounter(
   }));
 }
 
+/**
+ * "{T}, Exile a card from your graveyard: Add one mana of any color." (Molt Tender), "Put a -0/-1
+ * counter on this creature: Add {G}. Activate only once each turn." (Wall of Roots), "{R}, Return
+ * this creature to its owner's hand: Add {C}{C}{R}. Activate only as a sorcery." (Grinning Ignus).
+ */
+function parseManualManaAbility(
+  effectText: string,
+  costs: AbilityCost[],
+  card: OracleCard,
+): ManaAbilitySpec[] | null {
+  if (hasPermanentOnlyCost(costs.filter((cost) => !isManualManaCost(cost)))) return null;
+  const limit = effectText.match(/^(.+)\. activate only (once each turn|as a sorcery)$/);
+  const production = parseManaProduction(limit === null ? effectText : (limit[1] as string), card);
+  if (production === null) return null;
+  // An amount or symbols read off the board are settled only by the planner's replay.
+  if (!activationInvariantProduction(production)) return null;
+  return [
+    {
+      ...production,
+      costs,
+      manualOnly: true,
+      ...(limit?.[2] === 'once each turn' ? { oncePerTurn: true as const } : {}),
+      ...(limit?.[2] === 'as a sorcery' ? { sorceryOnly: true as const } : {}),
+    },
+  ];
+}
+
 function parseManaAbilityLines(lower: string, card: OracleCard): ManaAbilitySpec[] | null {
   const split = splitActivation(lower);
   if (split === null) return null;
@@ -1523,7 +1552,9 @@ function parseManaAbilityLines(lower: string, card: OracleCard): ManaAbilitySpec
   if (costs === null) return null;
   // A mana ability activated from a graveyard has no zone here (CR 605.1a): leave it unread.
   if (costs.some((c) => c.kind === 'exileSelfFromGraveyard')) return null;
-  // The mana planner doesn't track these costs, so a mana ability with one stays unread.
+  // The mana planner doesn't track these costs. The simple ones are paid when the ability is
+  // activated by hand (`manualOnly`); a mana ability with another stays unread.
+  if (costs.some(isManualManaCost)) return parseManualManaAbility(split.effectText, costs, card);
   if (hasPermanentOnlyCost(costs)) return null;
   // Omit the default so every land and mana rock's spec stays byte-identical to before.
   const tapOnly = costs.length === 1 && costs[0]?.kind === 'tap';
@@ -2012,6 +2043,17 @@ function parseOthersOfAffectedGroup(
  * engine does not do, so it stays unrecognized.
  */
 function parseStaticLine(lower: string, card: OracleCard): StaticEffect[] | null {
+  // "… has protection from each color. This effect doesn't remove Auras." (Spectra Ward).
+  const sparing = lower.match(/^(.+)\. this effect doesn't remove auras$/);
+  if (sparing !== null) {
+    const granted = parseStaticLine(sparing[1] as string, card);
+    if (granted?.some(({ op }) => 'addProtection' in op) !== true) return null;
+    return granted.map((effect) =>
+      'addProtection' in effect.op
+        ? { ...effect, op: { ...effect.op, sparesAuras: true } }
+        : effect,
+    );
+  }
   const effects = parseStaticLineShapes(lower, card) ?? parseCharacteristicStatic(lower, card);
   if (effects?.some((effect) => selectorIsEventOnlyInLayer(effect.affects, effect.op.layer)))
     return null;
@@ -4705,6 +4747,8 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
     return [{ kind: 'cantGainLife', who: 'all' }];
   if (lower === 'if an opponent would gain life, that player loses that much life instead')
     return [{ kind: 'opponentLifeGainBecomesLoss' }];
+  if (lower === "cards in graveyards can't be the targets of spells or abilities")
+    return [{ kind: 'graveyardCardsCantBeTargeted' }];
   if (
     lower === "spells and abilities your opponents control can't cause you to sacrifice permanents"
   )
@@ -8004,6 +8048,22 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         if (amount !== null) {
           activationDiscount = amount;
           activatedText = discountX[1] as string;
+        }
+      }
+      // "This ability costs {4} less to activate if an opponent controls four or more nonbasic
+      // lands." (Razorlash Transmogrant).
+      const discountIf = activatedText.match(
+        /^([\s\S]+?)\. this ability costs \{(\d+)\} less to activate if ([^.]+?)\.?$/i,
+      );
+      if (discountIf !== null) {
+        const condition = parseConditionClause((discountIf[3] as string).toLowerCase(), card);
+        if (condition !== null) {
+          activationDiscount = {
+            kind: 'ifCondition',
+            condition,
+            of: constant(Number(discountIf[2])),
+          };
+          activatedText = discountIf[1] as string;
         }
       }
       if (discount !== null) {

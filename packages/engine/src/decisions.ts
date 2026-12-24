@@ -41,6 +41,11 @@ export interface EngineActionOption {
    * `description` when it's missing.
    */
   presentation?: ActionPresentation;
+  /**
+   * Set on a mana ability activated by hand while mana only a player can make by hand (Wall of
+   * Roots) would pay for something not on offer yet: the priority window is worth stopping for.
+   */
+  unlocksPlay?: true;
 }
 
 export interface PendingDecision {
@@ -100,9 +105,10 @@ function isPassOption(opt: EngineActionOption): boolean {
  * A priority option that alone never makes a window worth stopping for: a pass, or activating
  * a mana ability by hand (ADR 0030). Mana with nothing to spend it on empties at the end of the
  * step, so a menu of only these is a quiet window, as it was before mana could be made by hand.
+ * One marked `unlocksPlay` has something to spend it on.
  */
-function isQuietPriorityOption(opt: EngineActionOption): boolean {
-  return isPassOption(opt) || opt.type === 'activateManaAbility';
+export function isQuietPriorityOption(opt: EngineActionOption): boolean {
+  return isPassOption(opt) || (opt.type === 'activateManaAbility' && opt.unlocksPlay !== true);
 }
 
 /**

@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "card": "Razorlash Transmogrant",
+  "supportCards": [
+    {
+      "name": "Scenario Mill",
+      "typeLine": "Land",
+      "oracleText": "{T}: Add {C}."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "razorlash-transmogrant-return",
+      "title": "Razorlash Transmogrant: back for two mana",
+      "clauses": [2],
+      "instructions": [
+        "P2 controls four nonbasic lands. Return Razorlash Transmogrant from your graveyard with your two Swamps."
+      ],
+      "expectedOutcome": "Razorlash Transmogrant is on the battlefield as a 4/2.",
+      "seats": {
+        "P1": {
+          "graveyard": ["Razorlash Transmogrant"],
+          "battlefield": ["Swamp", "Swamp"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Mill", "Scenario Mill", "Scenario Mill", "Scenario Mill"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Razorlash Transmogrant/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Razorlash Transmogrant",
+            "power": 4,
+            "toughness": 2
+          }
+        }
+      ]
+    }
+  ]
+}

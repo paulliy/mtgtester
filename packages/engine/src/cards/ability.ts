@@ -363,6 +363,8 @@ export interface ManaRestriction {
    * about spells alone, and any other payment (an ability, a ward tax) may use the mana.
    */
   limitsSpellsOnly?: true;
+  /** "… without {X} in its mana cost" (Titans' Nest). */
+  withoutXInCost?: true;
   /** Printed text, for prompts and the event log. */
   description: string;
 }
@@ -438,6 +440,16 @@ export interface ManaAbilitySpec {
    * the manual mana list, which is only offered with priority, still has it.
    */
   onlyAsInstant?: true;
+  /**
+   * The payment planner doesn't reckon with this ability's cost (a graveyard card, {Q}, a counter on
+   * the source, returning the source), so it never activates it while paying. The manual mana list
+   * does (`mana/manual.ts`), and the mana then waits in the pool for the next payment.
+   */
+  manualOnly?: true;
+  /** "Activate only once each turn" (Wall of Roots). Read for a `manualOnly` ability. */
+  oncePerTurn?: true;
+  /** "Activate only as a sorcery" (Grinning Ignus). Read for a `manualOnly` ability. */
+  sorceryOnly?: true;
   /**
    * "…add two mana of any ONE color" — several units of `units` that must all resolve to the
    * SAME symbol, unlike an ordinary multi-unit production where each unit is an independent
@@ -3833,6 +3845,11 @@ export type Effect =
   | { op: 'extraCombatPhase'; additionalMain?: true; untapYourCreatures?: true }
   /** Make the ability's controller the monarch (CR  monarch). */
   | { op: 'becomeMonarch' }
+  /**
+   * "End the turn" (CR 724.1): Sundial of the Infinite, Time Stop. `activePlayerMay` lets the player
+   * whose turn it is decide ("the player whose turn it is may end the turn", Obeka).
+   */
+  | { op: 'endTheTurn'; activePlayerMay?: true }
   /**
    * "The Ring tempts you" (CR 701.54): the controller gets The Ring emblem if they have none, the
    * Ring's temptation count goes up, and they choose a creature they control as their Ring-bearer.

@@ -571,6 +571,7 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   setMustBlockThisTurn: { target: permanent },
   extraCombatPhase: {},
   becomeMonarch: {},
+  endTheTurn: {},
   ringTemptsYou: {},
   ventureIntoDungeon: {},
   takeInitiative: { player: optionalRef(player) },
