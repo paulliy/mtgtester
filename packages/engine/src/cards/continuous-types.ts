@@ -143,9 +143,11 @@ export type ContinuousOp =
   /** Set toughness alone (Tree of Redemption's exchange with a life total); power is untouched. */
   | { layer: 7; sublayer: 'b'; setToughness: number }
   /** Set power alone (Evra, Halcyon Witness's exchange with a life total); toughness is untouched. */
-  | { layer: 7; sublayer: 'b'; setPower: number }
+  | { layer: 7; sublayer: 'b'; setPower: number | Value }
   // Layer 7d — modify (but not set) P/T (Giant Growth pump). 7c is counters, applied inline.
-  | { layer: 7; sublayer: 'd'; power: number | Value; toughness: number | Value };
+  | { layer: 7; sublayer: 'd'; power: number | Value; toughness: number | Value }
+  /** Layer 7e in this numbering (CR 613.4d): switch power and toughness, after everything else. */
+  | { layer: 7; sublayer: 'e'; switchPowerToughness: true };
 
 /** Whose activated abilities `addActivatedAbilitiesOf` gives. */
 export interface ActivatedAbilitySource {

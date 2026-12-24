@@ -306,3 +306,21 @@ export function parseCumulativeUpkeep(line: string): Ability | null {
     description: line,
   };
 }
+
+/** Afflict N (CR 702.130a): "Whenever this creature becomes blocked, defending player loses N life." */
+export function parseAfflict(text: string): Ability | null {
+  const m = text.toLowerCase().match(/^afflict (\d+)$/);
+  if (m === null) return null;
+  return {
+    kind: 'triggered',
+    trigger: {
+      when: 'becomesBlocked',
+      subject: { kind: 'self' },
+      defendingPlayerIsEventPlayer: true,
+    },
+    optional: false,
+    targets: [],
+    effects: [{ op: 'loseLifeTarget', target: 'eventPlayer', amount: constant(Number(m[1])) }],
+    description: `Afflict ${m[1] as string}`,
+  };
+}

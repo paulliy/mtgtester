@@ -174,6 +174,8 @@ export interface CardDefinition {
    * needs the permanent to still have the ability (not face down, not losing abilities).
    */
   shuffleIntoLibraryInsteadOfGraveyard?: true;
+  /** "If this creature would die, exile it instead." (Gloomshrieker): its own replacement. */
+  exileInsteadOfDying?: true;
   /**
    * "Exile this card from your hand: Add {R}." (Simian Spirit Guide): a mana ability that works
    * only from its owner's hand (CR 605.1a), its cost exiling the card. The payment solver offers
@@ -209,6 +211,16 @@ export interface CardDefinition {
     count: import('./value').Value;
   }[];
   /**
+   * What other permanents enter as: "each other creature you control enters … as a Mutant in
+   * addition to its other types" (Master Biomancer), "as a historic permanent you control enters,
+   * it becomes a 7/7 Dinosaur creature in addition to its other types" (Displaced Dinosaurs). It
+   * stays that way after this permanent has left.
+   */
+  othersEnterAs?: {
+    affects: import('./selector').Selector;
+    becomes: import('./ability').CharacteristicChange[];
+  }[];
+  /**
    * Duplicant: "As long as a card exiled with this creature is a creature card, this creature
    * has the power, toughness, and creature types of the last creature card exiled with it. It's
    * still a Shapeshifter." A layer 4 and layer 7b effect over `exiledWithIds` (CR 607.2a).
@@ -235,6 +247,8 @@ export interface CardDefinition {
    * consumed when it is used.
    */
   castFromGraveyard?: true;
+  /** "You may cast this card from exile" (Misthollow Griffin): while it is face up there. */
+  castFromExile?: true;
   /** Mayhem without a cost (CR 702.187c): playable from the graveyard the turn it's discarded. */
   mayhemPlay?: true;
   /**

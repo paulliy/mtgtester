@@ -6,20 +6,20 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| line | 2915 | 15.43% |
-| subject | 1289 | 5.90% |
-| effect | 1119 | 4.72% |
-| cost | 142 | 0.52% |
+| line | 2965 | 15.61% |
+| subject | 1265 | 5.80% |
+| effect | 1094 | 4.64% |
+| cost | 146 | 0.53% |
 | target | 135 | 0.54% |
-| trigger event | 121 | 0.46% |
+| trigger event | 120 | 0.46% |
 | condition | 89 | 0.36% |
-| amount | 86 | 0.31% |
+| amount | 82 | 0.29% |
 | card filter | 16 | 0.04% |
 | spell filter | 5 | 0.02% |
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## line (2915)
+## line (2965)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -37,11 +37,11 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `suspend n—{m}` (Search for Tomorrow, Sol Talisman, Ancestral Vision)
 - 5 × `prowess` (Stormcatch Mentor, Queen Brahne, Monastery Swiftspear)
 
-## subject (1289)
+## subject (1265)
 
 - 28 × `target creature you control` (Bridgeworks Battle, Tyvar's Stand, Sylvan Safekeeper)
 - 24 × `~` (Yahenni, Undying Partisan, Paradise Druid, Poison Dart Frog)
-- 21 × `target creature` (Basilisk Gate, Renegade Tactics, Monstrous Rage)
+- 20 × `target creature` (Basilisk Gate, Renegade Tactics, Haste Magic)
 - 11 × `opponent` (Fanatic of Mogis, Zhur-Taa Druid, Goblin Chainwhirler)
 - 10 × `cards in your hand` (Sea Gate Restoration, Castle Locthwain, Alandra, Sky Dreamer)
 - 10 × `this creature enters or` (Stitcher's Supplier, Patron of the Arts, Vinereap Mentor)
@@ -50,17 +50,17 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 7 × `whenever you` (Echoing Assault, Soaring Lightbringer, Shriekwood Devourer)
 - 6 × `this artifact enters or` (Ichor Wellspring, Prized Statue, Mycosynth Wellspring)
 - 6 × `as long as there` (Dragon's Rage Channeler, Quest for Renewal, The Swarmweaver)
-- 6 × `whenever this creature` (Screaming Nemesis, Pugnacious Hammerskull, Owlbear Cub)
 - 6 × `another target creature you control` (Selfless Savior, Duke Ulder Ravengard, Starry-Eyed Skyrider)
 - 6 × `enchanted creature gets +n/+n,` (Vow of Duty, Vow of Lightning, Vow of Malice)
 - 5 × `that creature` (Tragic Slip, Reyav, Master Smith, Ogre Battledriver)
+- 5 × `creatures with different powers` (Augur of Autumn, Redemption Choir, Leinore, Autumn Sovereign)
 
-## effect (1119)
+## effect (1094)
 
-- 25 × `look at the top n cards of your library` (Experimental Augury, Lim-Dûl's Vault, Heroes' Podium)
+- 24 × `look at the top n cards of your library` (Experimental Augury, Lim-Dûl's Vault, Flow State)
 - 9 × `reveal the top n cards of your library` (Fact or Fiction, Genesis Wave, Genesis Hydra)
+- 9 × `exile the top n cards of your library` (Bonehoard Dracosaur, Sword of Forge and Frontier, Ignite the Future)
 - 9 × `attacking` (Ilharg, the Raze-Boar, Doors of Durin, Olivia, Crimson Bride)
-- 8 × `exile the top n cards of your library` (Bonehoard Dracosaur, Sword of Forge and Frontier, Ignite the Future)
 - 8 × `attach it to target creature you control` (Celestial Armor, Maul of the Skyclaves, Cliffhaven Kitesail)
 - 7 × `ninjutsu {m}{m}` (Ingenious Infiltrator, Ninja of the Deep Hours, Moonsnare Specialist)
 - 6 × `exile the top card of your library` (Tavern Brawler, Rundvelt Hordemaster, Primal Surge)
@@ -73,7 +73,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 4 × `adapt n` (Evolution Witness, Benthic Biomancer, Zegana, Utopian Speaker)
 - 4 × `that player adds n mana of any type that land produced` (Mana Flare, Heartbeat of Spring, Dictate of Karametra)
 
-## cost (142)
+## cost (146)
 
 - 5 × `enchanted land has "{m}` (Abundant Growth, Squirrel Nest, Gift of Paradise)
 - 4 × `{m}, {m}` (Umbral Mantle, Pili-Pala, Icebind Pillar)
@@ -109,7 +109,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `card that's an instant or sorcery from your graveyard` (Mizzix's Mastery)
 - 1 × `artifact, target creature, target enchantment,` (Decimate)
 
-## trigger event (121)
+## trigger event (120)
 
 - 4 × `whenever enchanted land is tapped for mana, its controller adds an additional n mana of any color` (Fertile Ground, Trace of Abundance, Buried in the Garden)
 - 2 × `whenever a creature you control becomes blocked, you may return it to its owner's hand` (Grazilaxx, Illithid Scholar, Cunning Evasion)
@@ -145,15 +145,14 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `it's the first end step of the turn` (Y'shtola Rhul)
 - 1 × `it remains exiled, and you may spend mana as though it were mana of any color to cast it` (Cunning Rhetoric)
 
-## amount (86)
+## amount (82)
 
-- 15 × `its power` (Threefold Thunderhulk, Murderous Redcap, Itzquinth, Firstborn of Gishath)
-- 5 × `that many` (Elder Brain, Hex Magic, Illuminate History)
+- 14 × `its power` (Threefold Thunderhulk, Itzquinth, Firstborn of Gishath, Sapling of Colfenor)
+- 6 × `that many` (Elder Brain, Hex Magic, Illuminate History)
 - 4 × `that creature's power` (Ziatora, the Incinerator, Azog, Moria's Ruin, Brightmare)
 - 3 × `the result` (Ancient Brass Dragon, Ancient Bronze Dragon, Bucknard's Everfull Purse)
 - 3 × `the difference` (Hit the Mother Lode, Sovereign Okinec Ahau, Conformer Shuriken)
 - 3 × `n` (Arabella, Abandoned Doll, Crypt Rats, Silklash Spider)
-- 3 × `the amount of mana spent to cast that spell` (Manaform Hellkite, Smoldering Egg, Uncover the Moon-Letters)
 - 3 × `that creature's mana value` (Industrial Advancement, Radagast the Brown, Monkey Cage)
 - 2 × `the power of target creature you control` (Soul's Majesty, Wall of Reverence)
 - 2 × `that card's mana value` (Phyrexian Delver, Volcanic Vision)
@@ -162,6 +161,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `half their` (Fraying Omnipotence, Pox Plague)
 - 2 × `that much` (Foul-Tongue Shriek, Amazing Alliance)
 - 1 × `half the number of cards in their library` (Peer into the Abyss)
+- 1 × `half n` (Hydroid Krasis)
 
 ## card filter (16)
 

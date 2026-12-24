@@ -800,6 +800,10 @@ describe('independent selected spell face contracts', () => {
     // block this turn"; tests/batch62.test.ts casts both faces.
     'Velvetwing Butterflies // Gaze in Wonder',
     'Bellowing Bruiser // Beat a Path',
+    // Batch 65 reads "Create a … Role token attached to target creature you control";
+    // tests/batch65.test.ts casts both faces.
+    'Conceited Witch // Price of Beauty',
+    'Ferocious Werefox // Guard Change',
   ];
 
   it.each(

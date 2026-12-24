@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "card": "Manaform Hellkite",
+  "supportCards": [
+    {
+      "name": "Scenario Treatise",
+      "typeLine": "Sorcery",
+      "manaCost": "{3}",
+      "oracleText": "Draw a card."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "manaform-hellkite-mana-spent",
+      "title": "Manaform Hellkite: X is the mana spent",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Treatise for three mana."],
+      "expectedOutcome": "P1 creates a 3/3 Dragon Illusion with flying and haste.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Treatise"],
+          "battlefield": ["Manaform Hellkite", "Mountain", "Mountain", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Treatise/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Dragon Illusion",
+            "power": 3,
+            "toughness": 3,
+            "player": "P1"
+          }
+        },
+        {
+          "keywords": {
+            "card": "Dragon Illusion",
+            "player": "P1",
+            "has": ["flying", "haste"]
+          }
+        }
+      ]
+    }
+  ]
+}

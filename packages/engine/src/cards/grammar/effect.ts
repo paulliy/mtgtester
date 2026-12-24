@@ -11,7 +11,12 @@
  * Every parser returns null for text it does not know, and null leaves the card unmodeled.
  */
 
-import { parseFlashThisTurn, parseThisTurnTrigger, startsThisTurnTrigger } from './this-turn';
+import {
+  parseFlashThisTurn,
+  parseRuleThisTurn,
+  parseThisTurnTrigger,
+  startsThisTurnTrigger,
+} from './this-turn';
 import {
   parseCoinFlipSentence,
   parseInsteadSentence,
@@ -124,6 +129,10 @@ import {
   parseTriggerBodySentence,
 } from './trigger-bodies';
 import { parseInstruction } from './instructions';
+import { parseGainedAbilitySentence } from './gained-abilities';
+import { parseTemporarySentence } from './temporary';
+import { parseVillainousChoice } from './villainous-choices';
+import { parseVoteSentence } from './votes';
 import { parseSharedChoice } from './shared-choices';
 import { parseMassEffect } from './mass';
 import { knowsX, parsePlayerVerbSentence } from './player-verb';
@@ -700,6 +709,14 @@ function parseTokenCopyExceptions(text: string, card: OracleCard): TokenCopyExce
       else out.addSubtypes = subtypes;
     }
     except = except.replace(sized[0], '').replace(/^(?:,? and |, )/, '');
+  }
+  // "It enters with an additional +1/+1 counter on it" (Littjara Mirrorlake): not a copiable value.
+  const counter = except.match(
+    /(?:^|,? and )it enters with an additional ([+-]\d+\/[+-]\d+) counter on it$/,
+  );
+  if (counter !== null) {
+    out.withCounters = { [counter[1] as string]: 1 };
+    except = except.slice(0, counter.index);
   }
   if (except === '') return out;
   const more = parseCopyExceptions(except.replace(/\bit's not\b/g, "it isn't"), card);
@@ -1410,8 +1427,35 @@ const bindCount = (effects: Effect[]): Effect[] =>
     effect.op === 'exileTopNPlayableUntilEot' ? { ...effect, count: { kind: 'xValue' } } : effect,
   );
 
-/** Thrown when a vote outcome would allocate a target slot, which the vote cannot announce. */
-class VoteTargetRefused extends Error {}
+/** "Create a … token if an opponent lost 3 or more life this turn" (Davros). */
+function parseTrailingCondition(
+  s: string,
+  [, alloc, card, opts]: Parameters<typeof parseEffectSentence>,
+): Effect[] | null {
+  const m = s.match(
+    /^(create an? [^."]+ token(?: with [a-z ]+)?) if ((?:an opponent|you) [^,."]+)$/,
+  );
+  const condition = m === null ? null : parseConditionClause(m[2] as string, card);
+  const then = m === null ? null : parseEffectSentence(m[1] as string, alloc, card, opts);
+  return condition === null || then === null
+    ? null
+    : [{ op: 'conditionalEffect', condition, then, else: [] }];
+}
+
+/** Thrown when an outcome that is only known later would allocate a target slot. */
+class TargetRefused extends Error {}
+
+/** Read a sentence that can't announce targets: one that would is refused. */
+function withoutTargets(read: (refuse: SlotAllocator) => Effect[] | null): Effect[] | null {
+  try {
+    return read(() => {
+      throw new TargetRefused();
+    });
+  } catch (error) {
+    if (error instanceof TargetRefused) return null;
+    throw error;
+  }
+}
 
 /**
  * "Look at the top eight cards of your library. You may put a Dragon creature card from among
@@ -1454,7 +1498,7 @@ function parseLookAtTopCore(lower: string, card: OracleCard): Effect[] | null {
     const pickText = elseSelf === null ? normalized : (elseSelf[1] as string);
     const millPick =
       pickText.match(
-        /^mill (\w+) cards\. (you may )?put (?:a|an) (.+?) from among (?:them|the cards milled this way) into your hand$/,
+        /^mill (\w+) cards\. (you may )?put (?:a|an) (.+?) from among (?:them|the cards milled this way) (into your hand|onto the battlefield)$/,
       ) ??
       pickText.match(
         /^mill (\w+) cards, then (you may )?return (?:a|an) (.+?) milled this way to your hand$/,
@@ -1463,6 +1507,8 @@ function parseLookAtTopCore(lower: string, card: OracleCard): Effect[] | null {
       const count = parseAmount(millPick[1] as string);
       const filter = parseSearchFilter(millPick[3] as string, card);
       if (count === null || filter === null) return null;
+      const toBattlefield = millPick[4] === 'onto the battlefield';
+      if (elseSelf !== null && toBattlefield) return null;
       if (elseSelf !== null && (otherwiseCount === null || !card.types.includes('Creature')))
         return null;
       return [
@@ -1470,6 +1516,7 @@ function parseLookAtTopCore(lower: string, card: OracleCard): Effect[] | null {
           op: 'millThenReturnMilledCard',
           count,
           filter,
+          ...(toBattlefield ? { to: 'battlefield' as const } : {}),
           ...(millPick[2] !== undefined ? { optional: true as const } : {}),
           ...(otherwiseCount !== null
             ? {
@@ -1478,46 +1525,6 @@ function parseLookAtTopCore(lower: string, card: OracleCard): Effect[] | null {
                 ],
               }
             : {}),
-        },
-      ];
-    }
-  }
-  // Will of the council (CR 701.38): "Starting with you, each player votes for time or
-  // knowledge. If time gets more votes, …. If knowledge gets more votes or the vote is tied, …."
-  // (Plea for Power). Each outcome is ordinary effect grammar; a target inside one is not read
-  // here, since the vote's outcome is unknown when targets would be chosen.
-  {
-    const vote = normalized.match(
-      /^starting with you, each player votes for ([a-z]+) or ([a-z]+)\. if ([a-z]+) gets more votes, (.+?)\. if ([a-z]+) gets more votes or the vote is tied, (.+)$/,
-    );
-    if (vote !== null && vote[3] === vote[1] && vote[5] === vote[2]) {
-      const refuse: SlotAllocator = () => {
-        throw new VoteTargetRefused();
-      };
-      const outcome = (text: string): Effect[] | null => {
-        const effects: Effect[] = [];
-        for (const sentence of text.split(/\. /)) {
-          let parsed: Effect[] | null;
-          try {
-            parsed = parseEffectSentence(sentence, refuse, card);
-          } catch (error) {
-            if (error instanceof VoteTargetRefused) return null;
-            throw error;
-          }
-          if (parsed === null) return null;
-          effects.push(...parsed);
-        }
-        return effects;
-      };
-      const more = outcome(vote[4] as string);
-      const otherwise = outcome(vote[6] as string);
-      if (more === null || otherwise === null) return null;
-      return [
-        {
-          op: 'councilVote',
-          choices: [vote[1] as string, vote[2] as string],
-          more,
-          otherwise,
         },
       ];
     }
@@ -1674,7 +1681,7 @@ function parseLookAtTopCore(lower: string, card: OracleCard): Effect[] | null {
     /^look at the top (\w+) cards of your library\. you may reveal (?:a|an) (.+?) from among them and put (?:it|that card) into your hand\. put the rest on the bottom of your library in (a random|any) order$/,
   );
   if (reveal !== null) {
-    const count = parseAmount(reveal[1] as string);
+    const count = reveal[1] === 'x' ? X_VALUE : parseAmount(reveal[1] as string);
     const filter = parseSearchFilter(reveal[2] as string, card);
     if (count === null || filter === null) return null;
     return [
@@ -2371,7 +2378,12 @@ export function parseTemporaryStayBlock(
     part.trim().replace(/\.$/, ''),
   );
   if (first === undefined || rest.length === 0) return null;
-  if (!/^(?:return|(?:you may )?put) .+ (?:to|onto) the battlefield$/.test(first)) return null;
+  if (
+    !/^(?:return|(?:you may )?put) .+ (?:to|onto) the battlefield(?: tapped and attacking)?$/.test(
+      first,
+    )
+  )
+    return null;
   const it = '(?:it|(?:the|that) creature)';
   const patterns: [RegExp, (m: RegExpMatchArray) => TemporaryStay][] = [
     [
@@ -2381,6 +2393,12 @@ export function parseTemporaryStayBlock(
     [
       new RegExp(`^(exile|sacrifice) ${it} at the beginning of the next end step$`),
       (m) => ({ atNextEndStep: m[1] as 'exile' | 'sacrifice' }),
+    ],
+    [
+      new RegExp(
+        `^return ${it} to (?:your|its owner's) hand at the beginning of the next end step$`,
+      ),
+      () => ({ atNextEndStep: 'returnToHand' }),
     ],
     [
       new RegExp(`^at the beginning of the next end step, (exile|sacrifice) ${it}$`),
@@ -2629,6 +2647,8 @@ function parseEffectSentenceUntraced(
     return [{ op: 'castAsThoughFlashThisTurn' }];
   const flash = parseFlashThisTurn(s, card);
   if (flash !== null) return flash;
+  const rules = parseRuleThisTurn(s, card);
+  if (rules !== null) return rules;
   // "transform this creature" is the modern templating; "transform ~" the older printing that
   // `substituteSelfName` produces. Both name the ability's own source (CR 701.28a).
   if (
@@ -3280,7 +3300,7 @@ function parseEffectSentenceUntraced(
         : [{ op: 'putCountersOnCreatedTokens', counter: put[2] as string, count }];
     }
     const m = s.match(
-      /^(?:it gains|they gain|that token gains|those tokens gain) ([a-z]+)( until end of turn)?$/,
+      /^(?:it gains|they gain|(?:that token|the token created this way) gains|those tokens gain) ([a-z]+)( until end of turn)?$/,
     );
     if (m !== null && KEYWORD_SET.has(m[1] as string))
       return [
@@ -3407,6 +3427,41 @@ function parseEffectSentenceUntraced(
       const amount = parseDynamicCountValue(`the number of ${m[2] as string}`, card);
       if (symbol === undefined || amount === null) return null;
       return [{ op: 'addMana', amount, colors: [symbol] }];
+    }
+  }
+  // "Target creature loses all landwalk abilities until end of turn" (Hammerheim), "… loses first
+  // strike or swampwalk …" (Urborg): one of the two, chosen as the ability resolves.
+  {
+    const m = s.match(
+      /^target (creature) loses (?:(all landwalk abilities)|(.+)) until end of turn$/,
+    );
+    const lost =
+      m === null
+        ? []
+        : m[2] !== undefined
+          ? [IMPLEMENTED_KEYWORDS.filter((keyword) => keyword.endsWith('walk'))]
+          : (m[3] as string).split(' or ').map((word) => [word as KeywordAbility]);
+    if (
+      lost.length > 0 &&
+      lost.flat().every((word) => (IMPLEMENTED_KEYWORDS as readonly string[]).includes(word))
+    ) {
+      const target = alloc('creature');
+      const lose = (keywords: KeywordAbility[]): Effect => ({
+        op: 'loseKeywordsEachUntilEot',
+        target,
+        keywords,
+      });
+      return lost.length === 1
+        ? [lose(lost[0]!)]
+        : [
+            {
+              op: 'chooseOne',
+              options: lost.map((keywords) => ({
+                effects: [lose(keywords)],
+                description: `It loses ${keywords.join(' and ')}`,
+              })),
+            },
+          ];
     }
   }
   // "Permanents your opponents control lose hexproof and indestructible until end of turn"
@@ -3606,6 +3661,22 @@ function parseEffectSentenceUntraced(
     return [{ op: 'shuffleGraveyardIntoLibrary', player: alloc('player') }];
   if (s === 'shuffle your graveyard into your library')
     return [{ op: 'shuffleGraveyardIntoLibrary' }];
+  // "Shuffle all nonland cards from your graveyard into your library" (Elixir), with the sentence
+  // that counts them merged in.
+  {
+    const m = s.match(
+      /^shuffle all (.+ )?cards from your graveyard into your library( and gain that much life)?$/,
+    );
+    const filter = m?.[1] === undefined ? undefined : parseCardFilterPhrase(m[1].trim(), card);
+    if (m !== null && filter !== null)
+      return [
+        {
+          op: 'shuffleGraveyardIntoLibrary',
+          ...(filter === undefined ? {} : { filter }),
+          ...(m[2] === undefined ? {} : { gainLifePerCard: true as const }),
+        },
+      ];
+  }
   // "Shuffle this artifact and your graveyard into their owner's library" (Elixir of Immortality).
   if (
     /^shuffle (?:~|this (?:artifact|creature|enchantment)) and your graveyard into their owner's library$/.test(
@@ -5852,10 +5923,10 @@ function parseEffectSentenceUntraced(
   // "put a charge counter on target artifact" / "put two oil counters on target permanent".
   // This comes after the +1/+1-specific form so its counter spelling remains canonical.
   {
-    const m = s.match(/^put (that many|\w+) ([a-z0-9+-/]+) counters? on target (.+)$/);
+    const m = s.match(/^put (that many|\w+) ([a-z0-9+-/]+) counters? on (another )?target (.+)$/);
     if (m) {
       const count = counterCount(m[1] as string, opts, card);
-      const parsed = parseTargetClause(m[3] as string);
+      const parsed = parseTargetClause(`${m[3] ?? ''}${m[4] as string}`);
       if (count === null || parsed === null) return null;
       return [
         {
@@ -5868,7 +5939,7 @@ function parseEffectSentenceUntraced(
     }
   }
   {
-    const m = s.match(/^put (that many|\w+) (\w+) counters? on (.+)$/);
+    const m = s.match(/^put (that many|\w+) ([+-]\d+\/[+-]\d+|\w+) counters? on (.+)$/);
     if (m !== null && SELF_OBJECT_RE.test(m[3] as string)) {
       const count = counterCount(m[1] as string, opts, card);
       if (count === null) return null;
@@ -7643,6 +7714,35 @@ export function parseEffectSentence(
       (text) => parseEffectSentence(text, args[1], args[2], args[3]),
       (clause) => parseConditionClause(clause, args[2]),
     ) ??
+    parseGainedAbilitySentence(plainLower, args[1], args[2], args[3] ?? {}, (text, target) =>
+      parseEffectSentence(text, args[1], args[2], {
+        ...args[3],
+        ...(target === undefined ? {} : { lastTarget: target, lastTargetHere: true }),
+      }),
+    ) ??
+    parseTrailingCondition(plainLower, args) ??
+    parseVillainousChoice(plainLower, args[1], args[3] ?? {}, (text, theirs) =>
+      withoutTargets((refuse) =>
+        parseEffectSentence(text, refuse, args[2], theirs ? {} : { eventPlayer: true }),
+      ),
+    ) ??
+    parseVoteSentence(plainLower, args[0], (text, votes) =>
+      withoutTargets((refuse) =>
+        parseEffectSentence(text, refuse, args[2], { ...args[3], xBound: votes }),
+      ),
+    ) ??
+    parseTemporarySentence(
+      plainLower,
+      args[1],
+      args[2],
+      args[3] ?? {},
+      (text, lastTarget) =>
+        parseEffectSentence(text, args[1], args[2], {
+          ...args[3],
+          ...(lastTarget === undefined ? {} : { lastTarget, lastTargetHere: true }),
+        }),
+      parseGrantedKeywordList,
+    ) ??
     parseTriggerBodySentence(plainLower, args[1], args[2], args[3] ?? {}, (text) =>
       parseEffectSentence(text, args[1], args[2], args[3]),
     ) ??
@@ -8094,6 +8194,90 @@ function parseCharacteristicSentence(
       s = s.slice(0, at) + s.slice(at + ' until end of turn'.length);
     }
   }
+  // "Then you may have it become a 0/0 Elemental creature until end of turn" (Crawling Barrens):
+  // the choice is made as the ability resolves.
+  const may = s.match(/^(?:then )?you may have it become (.+)$/);
+  if (may !== null) {
+    if (
+      duration !== undefined ||
+      opts.lastTarget !== undefined ||
+      opts.triggerObject === true ||
+      card.types.includes('Instant') ||
+      card.types.includes('Sorcery')
+    )
+      return null;
+    const become = parseCharacteristicSentence(
+      `~ becomes ${may[1] as string} until end of turn`,
+      alloc,
+      card,
+      opts,
+    );
+    return become === null
+      ? null
+      : [
+          {
+            op: 'chooseOne',
+            options: [
+              { effects: become, description: `Have it become ${may[1] as string}` },
+              { effects: [], description: 'Leave it as it is' },
+            ],
+          },
+        ];
+  }
+  const lastingFor = duration === undefined ? {} : { duration };
+  const isSpell = card.types.includes('Instant') || card.types.includes('Sorcery');
+  // "Switch target creature's power and toughness until end of turn" (Twisted Image): layer 7e,
+  // after every other change to them (CR 613.4d).
+  const switched = s.match(
+    /^switch (?:(.+)'s power and toughness|the power and toughness of (each of any number of target creatures))$/,
+  );
+  if (switched !== null) {
+    if (duration !== undefined) return null;
+    const changes: CharacteristicChange[] = [
+      { op: { layer: 7, sublayer: 'e', switchPowerToughness: true } },
+    ];
+    if (switched[2] !== undefined)
+      return opts.allocCount === undefined
+        ? null
+        : [
+            {
+              op: 'changeCharacteristics',
+              targetSlot: opts.allocCount('creature', { min: 0, max: Infinity }),
+              changes,
+            },
+          ];
+    const whose = switched[1] as string;
+    if (/^(?:~|this creature)$/.test(whose))
+      return isSpell ? null : [{ op: 'changeCharacteristics', target: 'source', changes }];
+    const clause = whose.startsWith('target ')
+      ? parseTargetClause(whose.slice('target '.length))
+      : null;
+    return clause?.kind !== 'creature'
+      ? null
+      : [
+          {
+            op: 'changeCharacteristics',
+            target: alloc(clause.kind, clause.filter, clause.controller),
+            changes,
+          },
+        ];
+  }
+  // "This creature's base power becomes equal to the number of Towns you control" (PuPu UFO): the
+  // count is taken once, as the ability resolves (CR 608.2h).
+  const basePower = s.match(/^(?:~|this creature)'s base power becomes equal to (.+)$/);
+  if (basePower !== null) {
+    const power = isSpell ? null : parseDynamicCountValue(basePower[1] as string, card);
+    return power === null
+      ? null
+      : [
+          {
+            op: 'changeCharacteristics',
+            target: 'source',
+            changes: [{ op: { layer: 7, sublayer: 'b', setPower: power } }],
+            ...lastingFor,
+          },
+        ];
+  }
   const m = s.match(
     /^(.+?) ((?:becomes?|loses? all abilities|(?:has|have) base power|gains? all creature types)\b.*)$/,
   );
@@ -8103,13 +8287,13 @@ function parseCharacteristicSentence(
     quoted: (text) => parseGainedAbility(text, card, opts),
   });
   if (changes === null) return null;
-  const lasting = duration === undefined ? {} : { duration };
+  const lasting = lastingFor;
   const subject = m[1] as string;
   const on = (target: EffectRef): Effect[] => [
     { op: 'changeCharacteristics', target, changes, ...lasting },
   ];
   if (/^(?:~|this (?:land|artifact|creature|enchantment|vehicle|permanent))$/.test(subject))
-    return card.types.includes('Instant') || card.types.includes('Sorcery') ? null : on('source');
+    return isSpell ? null : on('source');
   if (subject === 'it' || subject === 'that creature') {
     if (opts.lastTarget === undefined || opts.lastTargetHere !== true) return null;
     return on(opts.lastTarget);

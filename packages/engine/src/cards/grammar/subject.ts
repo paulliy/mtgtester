@@ -7,7 +7,7 @@
 
 import { CREATURE_TYPE_BY_LOWER } from '../creature-types';
 import type { Color, OracleCard } from '@mtg/shared';
-import type { TargetKind, TargetSpec } from '../ability';
+import type { KeywordAbility, TargetKind, TargetSpec } from '../ability';
 import {
   CARD_TYPE_PLURALS,
   CARD_TYPE_SINGULARS,
@@ -1391,6 +1391,23 @@ function parseTargetClauseUntraced(
       relative[2] === undefined ? CHOSEN_SUBTYPE : { kind: 'sameNameAsSource' };
     return { ...rest, filter: rest.filter === undefined ? same : allOf(rest.filter, same) };
   }
+  // "creature you control without flying" (Salvation Swan).
+  const lacking = cleaned.match(/^(.+ you control) without ([a-z ]+)$/);
+  if (lacking !== null) {
+    const rest = parseTargetClauseUntraced(lacking[1] as string);
+    const keyword = lacking[2] as KeywordAbility;
+    if (rest === null || rest.kind !== 'creature' || !KEYWORD_SET.has(keyword)) return null;
+    const without = not({ kind: 'hasKeyword', keyword });
+    return { ...rest, filter: rest.filter === undefined ? without : allOf(rest.filter, without) };
+  }
+  // "creature that has an activated ability with {T} in its cost" (Magewright's Stone).
+  const tapper = cleaned.match(/^(.+?) that has an activated ability with \{t\} in its cost$/);
+  if (tapper !== null) {
+    const rest = parseTargetClauseUntraced(tapper[1] as string);
+    if (rest === null || rest.kind !== 'creature') return null;
+    const taps: Selector = { kind: 'hasTapAbility' };
+    return { ...rest, filter: rest.filter === undefined ? taps : allOf(rest.filter, taps) };
+  }
   // "creature an opponent controls that was dealt damage this turn" (Rooftop Assassin).
   cleaned = cleaned.replace(
     /^(.+?)( you control| you don't control| an opponent controls)( that was dealt damage this turn)$/,
@@ -1751,6 +1768,13 @@ function parseOtherSubject(phrase: string, card: OracleCard): Selector | null {
     const color = COLOR_WORDS[without[1] as string];
     return rest === null || color === undefined ? null : allOf(not(ofColor(color)), rest);
   }
+  // "Historic permanents you control" (Displaced Dinosaurs, CR 700.6), "modified creature you
+  // control" (Towashi Guide-Bot, CR 700.9).
+  const qualified = phrase.match(/^(historic|modified) (.+)$/);
+  if (qualified !== null) {
+    const rest = parseSubjectUntraced(qualified[2] as string, card);
+    return rest === null ? null : allOf(QUALIFIERS[qualified[1] as string] as Selector, rest);
+  }
   // "Each other creature you control that's a Fungus or Saproling" (Sporecrown Thallid).
   const tribes = phrase.match(
     /^((?:each )?(?:other )?creatures? you control) that(?:'s| are) (?:an? )?([a-z]+) or (?:an? )?([a-z]+)$/,
@@ -1766,7 +1790,13 @@ function parseOtherSubject(phrase: string, card: OracleCard): Selector | null {
   }
   const m = phrase.match(/^(?:each )?other (.+)$/);
   if (m === null) return null;
-  const rest = parseSubjectUntraced(m[1] as string, card);
+  // "Each other non-Aura enchantment you control" (Starfield of Nyx) in its plural form.
+  const rest =
+    parseSubjectUntraced(m[1] as string, card) ??
+    parseSubjectUntraced(
+      (m[1] as string).replace(/\b(artifact|creature|enchantment|land|permanent)\b/, '$1s'),
+      card,
+    );
   return rest === null ? null : allOf(OTHER, rest);
 }
 

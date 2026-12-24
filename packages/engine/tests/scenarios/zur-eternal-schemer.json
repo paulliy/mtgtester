@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "card": "Zur, Eternal Schemer",
+  "supportCards": [
+    {
+      "name": "Scenario Shrine",
+      "typeLine": "Enchantment",
+      "manaCost": "{3}",
+      "oracleText": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "zur-eternal-schemer-animates",
+      "title": "Zur, Eternal Schemer: Scenario Shrine",
+      "clauses": [1, 2, 3],
+      "instructions": ["Activate Zur targeting Scenario Shrine, an enchantment that costs {3}."],
+      "expectedOutcome": "Scenario Shrine is a 3/3 creature with deathtouch, lifelink and hexproof.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Zur, Eternal Schemer", "Scenario Shrine", "Plains", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Zur, Eternal Schemer/",
+          "targets": ["Scenario Shrine"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Shrine",
+            "power": 3,
+            "toughness": 3
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Shrine",
+            "player": "P1",
+            "has": ["deathtouch", "lifelink", "hexproof"]
+          }
+        },
+        {
+          "keywords": {
+            "card": "Zur, Eternal Schemer",
+            "player": "P1",
+            "has": ["flying"]
+          }
+        }
+      ]
+    }
+  ]
+}

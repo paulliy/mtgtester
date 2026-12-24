@@ -821,6 +821,11 @@ export function candidateOf(
     ...(defendingPlayer === undefined ? {} : { attackingDefendingPlayerId: defendingPlayer }),
     hasAnyCounter: Object.values(perm.counters).some((c) => c > 0),
     counters: perm.counters,
+    // A mana ability with no costs written out costs {T}.
+    hasTapAbility: () =>
+      [...(chars.activatedAbilities ?? []), ...chars.manaAbilities].some(
+        ({ costs }) => costs === undefined || costs.some((cost) => cost.kind === 'tap'),
+      ),
   };
 }
 
@@ -1185,7 +1190,12 @@ function applyOpTo(
         break;
       }
       if ('setPower' in op) {
-        chars.power = op.setPower;
+        chars.power =
+          typeof op.setPower === 'number' ? op.setPower : evaluateValue(ctx, op.setPower, scope);
+        break;
+      }
+      if (op.sublayer === 'e') {
+        [chars.power, chars.toughness] = [chars.toughness, chars.power];
         break;
       }
       if (op.sublayer === 'd') {
@@ -1205,7 +1215,7 @@ function applyOpTo(
 }
 
 /** Does this value read the one object the effect is being applied to? */
-function readsAffectedObject(value: number | Value): boolean {
+export function readsAffectedObject(value: number | Value): boolean {
   if (typeof value === 'number') return false;
   switch (value.kind) {
     case 'plus':
@@ -1217,6 +1227,7 @@ function readsAffectedObject(value: number | Value): boolean {
     case 'timesAttackedThisTurn':
     case 'othersSharingCreatureType':
     case 'colorsOfAffected':
+    case 'manaValueOfAffected':
       return true;
     default:
       return false;
@@ -1263,10 +1274,10 @@ function applyOne(
   // type with it" and "for each of its colors" read the affected object, not the source.
   const op = effect.op;
   const perObject =
-    scope !== undefined &&
     op.layer === 7 &&
     !('setToughness' in op) &&
     !('setPower' in op) &&
+    op.sublayer !== 'e' &&
     (readsAffectedObject(op.power) || readsAffectedObject(op.toughness));
   const passCandidates = PASS_CANDIDATES.get(work);
   if ('addActivatedAbilitiesOf' in op) {
@@ -1290,11 +1301,13 @@ function applyOne(
       effect.op,
       perObject
         ? {
-            ...scope,
+            // A resolved effect has no selector scope of its own (Zur, Eternal Schemer).
+            ...(scope ?? { controllerId: entry.perm.controllerId }),
             affectedTimesAttacked: entry.perm.timesAttackedThisTurn ?? 0,
             affectedColors: entry.chars.colors.length,
+            affectedManaValue: printedManaValue(ctx, entry.perm) ?? 0,
             affectedSharesCreatureType: (who) =>
-              othersSharingCreatureType(work, entry, who === 'you' ? scope.controllerId : null),
+              othersSharingCreatureType(work, entry, who === 'you' ? scope?.controllerId : null),
           }
         : scope,
     );
@@ -1325,7 +1338,11 @@ function fingerprint(
   const op = effect.op;
   // Resolve any `Value`s, so an effect whose *magnitude* changes counts as changed too.
   const action =
-    op.layer === 7 && op.sublayer !== 'd' && !('setToughness' in op) && !('setPower' in op)
+    op.layer === 7 &&
+    op.sublayer !== 'd' &&
+    op.sublayer !== 'e' &&
+    !('setToughness' in op) &&
+    !('setPower' in op)
       ? `7${op.sublayer}:${evaluateValue(ctx, op.power, scopeOf(ctx, work, effect))}/${evaluateValue(ctx, op.toughness, scopeOf(ctx, work, effect))}`
       : 'addActivatedAbilitiesOf' in op
         ? JSON.stringify(abilitiesOf(ctx, work, effect, op.addActivatedAbilitiesOf))
@@ -1566,6 +1583,7 @@ function readsGameState(effects: LayerEffect[]): boolean {
       ('addActivatedAbilitiesOf' in e.op && e.op.addActivatedAbilitiesOf.from !== 'battlefield') ||
       (e.op.layer === 7 &&
         e.op.sublayer !== 'd' &&
+        e.op.sublayer !== 'e' &&
         !('setToughness' in e.op) &&
         !('setPower' in e.op) &&
         (isDynamicValue(e.op.power) || isDynamicValue(e.op.toughness))),
@@ -1737,6 +1755,7 @@ function runLayerPass(
   applyCounters(work); // 7c
   passCandidates.clear();
   applyGroup(ctx, work, group('7d'), false);
+  applyGroup(ctx, work, group('7e'), false);
 
   const out = new Map<string, Characteristics>();
   for (const [cardId, entry] of work) out.set(cardId, entry.chars);

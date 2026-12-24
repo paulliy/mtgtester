@@ -416,9 +416,8 @@ export function registerDRACONIC_DESTRUCTIONOverrides(): void {
   defineCard(
     'e1a776d2-fb3a-4215-a14e-4b6e9bda95df',
     "Hunter's Prowess",
-    [
-      'Until end of turn, target creature gets +3/+3 and gains trample and "Whenever this creature deals combat damage to a player, draw that many cards."',
-    ],
+    // The interpreter reads the whole card since batch 65; the reviewed definition stays.
+    [],
     HUNTERS_PROWESS_DEF,
   );
 

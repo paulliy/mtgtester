@@ -44,7 +44,7 @@ export const OBJECT_TRIGGER_HEAD_RE =
   /^when(?:ever)? (.+?) (enters from (?:a|your) graveyard|enters or leaves the battlefield|enters(?: the battlefield)?(?: or attacks| or transforms into ~)?|transforms into ~|leaves the battlefield|is put into a graveyard from the battlefield or is put into exile from the battlefield|is put into a graveyard from the battlefield|dies or is put into exile from the battlefield|dies|attacks alone|attacks for the first time each turn|attacks a player|attacks|blocks|becomes tapped|becomes untapped|becomes crewed|is turned face up|deals combat damage to a player|deals combat damage to a player or planeswalker|deals combat damage|deals damage to an opponent|deals damage to a player|deals damage|is dealt damage), (.*)$/;
 
 export const STEP_TRIGGER_HEAD_RE =
-  /^at the beginning of (your|each(?: player's)?) (upkeep|end step|combat|first main phase|precombat main phase), (.*)$/;
+  /^at the beginning of (your|each(?: player's)?) (upkeep|end step|combat|first main phase|precombat main phase|second main phase), (.*)$/;
 
 /**
  * "Whenever **one or more** Dragons you control attack" — the aggregate form (CR 603.2c). The
@@ -258,9 +258,30 @@ function parseTriggerHeadUntraced(firstLine: string, card: OracleCard): ParsedTr
   const heroic = firstLine.match(
     /^whenever you cast a spell that targets (?:~|this creature), (.*)$/,
   );
+  // Repartee (Stirring Hopesinger): any one of the spell's targets matches.
+  const targetsAnother = firstLine.match(
+    /^whenever you cast an? ([a-z ]*?spell) that targets (an? (?!single\b).+?), (.*)$/,
+  );
   if (heroic !== null) {
     heads = [{ when: 'castsSpell', caster: 'you', targetFilter: { kind: 'self' } }];
     body = heroic[1] as string;
+  } else if (
+    targetsAnother !== null &&
+    // "That creature" would be the one targeted, which the trigger doesn't carry.
+    !/\b(?:that (?:creature|permanent|card|spell)|it|its)\b/.test(targetsAnother[3] as string)
+  ) {
+    const filter = parseSpellFilter(targetsAnother[1] as string, card);
+    const targetFilter = parseTriggerSubject(targetsAnother[2] as string, card);
+    if (filter === null || targetFilter === null) return null;
+    heads = [
+      {
+        when: 'castsSpell',
+        caster: 'you',
+        ...(filter === ANY_SPELL ? {} : { filter }),
+        targetFilter,
+      },
+    ];
+    body = targetsAnother[3] as string;
   } else if (valiant !== null) {
     heads = [
       { when: 'becomesTargeted', subject: SELF_SUBJECT, targetedBy: 'yoursFirstTimeEachTurn' },
@@ -451,7 +472,9 @@ function parseTriggerHeadUntraced(firstLine: string, card: OracleCard): ParsedTr
               ? 'endStep'
               : step[2] === 'combat'
                 ? 'beginningOfCombat'
-                : 'precombatMain',
+                : step[2] === 'second main phase'
+                  ? 'secondMainPhase'
+                  : 'precombatMain',
         player: step[1] === 'your' ? 'you' : 'each',
       },
     ];

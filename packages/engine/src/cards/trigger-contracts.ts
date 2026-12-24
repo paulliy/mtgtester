@@ -409,7 +409,7 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
     if (
       head['defendingPlayerIsEventPlayer'] !== undefined &&
       (head['defendingPlayerIsEventPlayer'] !== true ||
-        !['attacks', 'attacksUnblocked'].includes(String(head['when'])))
+        !['attacks', 'attacksUnblocked', 'becomesBlocked'].includes(String(head['when'])))
     )
       issues.push({
         path: `${path}.defendingPlayerIsEventPlayer`,

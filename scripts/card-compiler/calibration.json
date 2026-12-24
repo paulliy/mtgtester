@@ -36,144 +36,6 @@
       }
     },
     {
-      "id": "thundering-raiju",
-      "name": "Thundering Raiju",
-      "expected": "same",
-      "origin": "trial 01 audit: correct",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "attacks",
-              "subject": {
-                "kind": "self"
-              }
-            },
-            "optional": false,
-            "targets": [
-              {
-                "kind": "creature",
-                "controller": "you"
-              }
-            ],
-            "effects": [
-              {
-                "op": "putCounters",
-                "target": 0,
-                "counter": "+1/+1",
-                "count": 1
-              },
-              {
-                "op": "eachOpponentDamage",
-                "amount": {
-                  "kind": "countPermanents",
-                  "selector": {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "other"
-                      },
-                      {
-                        "kind": "controller",
-                        "who": "you"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Creature"
-                      },
-                      {
-                        "kind": "anyOf",
-                        "of": [
-                          {
-                            "kind": "hasAnyCounter"
-                          },
-                          {
-                            "kind": "enchantedByAuraYouControl"
-                          },
-                          {
-                            "kind": "isEquipped"
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  "scope": "you"
-                }
-              }
-            ],
-            "description": "Whenever this creature attacks, put a +1/+1 counter on target creature you control. Then this creature deals X damage to each opponent, where X is the number of modified creatures you control other than this creature."
-          }
-        ]
-      }
-    },
-    {
-      "id": "thundering-raiju~drop-effect-n",
-      "name": "Thundering Raiju",
-      "expected": "different",
-      "origin": "broken variant of the trial 01 audit's correct patch: triggers[0]: drop effect 0",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "attacks",
-              "subject": {
-                "kind": "self"
-              }
-            },
-            "optional": false,
-            "targets": [
-              {
-                "kind": "creature",
-                "controller": "you"
-              }
-            ],
-            "effects": [
-              {
-                "op": "eachOpponentDamage",
-                "amount": {
-                  "kind": "countPermanents",
-                  "selector": {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "other"
-                      },
-                      {
-                        "kind": "controller",
-                        "who": "you"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Creature"
-                      },
-                      {
-                        "kind": "anyOf",
-                        "of": [
-                          {
-                            "kind": "hasAnyCounter"
-                          },
-                          {
-                            "kind": "enchantedByAuraYouControl"
-                          },
-                          {
-                            "kind": "isEquipped"
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  "scope": "you"
-                }
-              }
-            ],
-            "description": "Whenever this creature attacks, put a +1/+1 counter on target creature you control. Then this creature deals X damage to each opponent, where X is the number of modified creatures you control other than this creature."
-          }
-        ]
-      }
-    },
-    {
       "id": "the-fifth-doctor",
       "name": "The Fifth Doctor",
       "expected": "same",
@@ -254,10 +116,10 @@
       }
     },
     {
-      "id": "the-fifth-doctor~flip-optional-to-true",
+      "id": "the-fifth-doctor~drop-effect-n",
       "name": "The Fifth Doctor",
       "expected": "different",
-      "origin": "broken variant of the trial 02 audit's correct patch: triggers[0]: flip optional to true",
+      "origin": "broken variant of the trial 02 audit's correct patch: triggers[0]: drop effect 0",
       "def": {
         "triggers": [
           {
@@ -266,39 +128,9 @@
               "when": "endStep",
               "player": "you"
             },
-            "optional": true,
+            "optional": false,
             "targets": [],
             "effects": [
-              {
-                "op": "putCountersEach",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "controller",
-                      "who": "you"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Creature"
-                    },
-                    {
-                      "kind": "not",
-                      "of": {
-                        "kind": "attackedThisTurn"
-                      }
-                    },
-                    {
-                      "kind": "not",
-                      "of": {
-                        "kind": "enteredThisTurn"
-                      }
-                    }
-                  ]
-                },
-                "counter": "+1/+1",
-                "count": 1
-              },
               {
                 "op": "untapEach",
                 "selector": {
@@ -560,10 +392,10 @@
       }
     },
     {
-      "id": "curse-of-opulence~const-n-n",
+      "id": "curse-of-opulence~flip-optional-to-true",
       "name": "Curse of Opulence",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0].effects[0].count: const 1 + 1",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: flip optional to true",
       "def": {
         "triggers": [
           {
@@ -574,7 +406,7 @@
                 "kind": "self"
               }
             },
-            "optional": false,
+            "optional": true,
             "targets": [],
             "effects": [
               {
@@ -600,7 +432,7 @@
                 },
                 "count": {
                   "kind": "const",
-                  "n": 2
+                  "n": 1
                 }
               },
               {
@@ -1069,7 +901,7 @@
       "id": "mary-read-and-anne-bonny~const-n-n",
       "name": "Mary Read and Anne Bonny",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0].effects[0].count: const 1 - 1",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0].effects[0].count: const 1 + 1",
       "def": {
         "triggers": [
           {
@@ -1123,7 +955,7 @@
                 },
                 "count": {
                   "kind": "const",
-                  "n": 0
+                  "n": 2
                 },
                 "tapped": true
               }
@@ -1712,10 +1544,10 @@
       }
     },
     {
-      "id": "goblin-kaboomist~widen-target-n-to-its-kind-drop-filter-",
+      "id": "goblin-kaboomist~const-n-n",
       "name": "Goblin Kaboomist",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0].effects[0].spec.activatedAbilities[0].ability: widen target 0 to its kind (drop filter)",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0].effects[0].count: const 1 - 1",
       "def": {
         "triggers": [
           {
@@ -1731,7 +1563,7 @@
                 "op": "createToken",
                 "count": {
                   "kind": "const",
-                  "n": 1
+                  "n": 0
                 },
                 "spec": {
                   "name": "Land Mine",
@@ -1767,7 +1599,23 @@
                         "kind": "activated",
                         "targets": [
                           {
-                            "kind": "creature"
+                            "kind": "creature",
+                            "filter": {
+                              "kind": "allOf",
+                              "of": [
+                                {
+                                  "kind": "combatRole",
+                                  "role": "attacking"
+                                },
+                                {
+                                  "kind": "not",
+                                  "of": {
+                                    "kind": "hasKeyword",
+                                    "keyword": "flying"
+                                  }
+                                }
+                              ]
+                            }
                           }
                         ],
                         "effects": [

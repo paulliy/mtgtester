@@ -680,6 +680,10 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
             // "Taps a land for mana": the player who activated the mana ability.
             (trigger.when === 'becomesTapped' &&
               (trigger as { forMana?: unknown }).forMana === true) ||
+            // Afflict: the player the blocked creature is attacking.
+            (trigger.when === 'becomesBlocked' &&
+              (trigger as { defendingPlayerIsEventPlayer?: unknown })
+                .defendingPlayerIsEventPlayer === true) ||
             // "That creature's controller" / "that player": the dying or entering permanent's
             // controller.
             ((trigger.when === 'dies' ||
@@ -911,6 +915,10 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
       max === undefined
     )
       issues.push({ path, message: 'block restriction restricts nothing' });
+  }
+  if (valueKind === 'additionalCountersOnEntry') {
+    validateExpression('selector', record['affects'], `${path}.affects`, issues);
+    validateExpression('value', record['count'], `${path}.count`, issues);
   }
   if (valueKind === 'castAsThoughFlash') {
     if (record['filter'] !== undefined)
@@ -1302,8 +1310,9 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
     }
   if (record['entersTappedUnless'] !== undefined && readsChosenOption(record['entersTappedUnless']))
     issues.push({ path: `${path}.entersTappedUnless`, message: CHOSEN_BEFORE_CHOICE });
-  if (record['layer'] === 7) {
-    for (const field of ['power', 'toughness']) {
+  if (record['layer'] === 7 && record['sublayer'] !== 'e') {
+    const alone = ['setPower', 'setToughness'].filter((field) => record[field] !== undefined);
+    for (const field of alone.length > 0 ? alone : ['power', 'toughness']) {
       const operand = record[field];
       if (typeof operand !== 'number')
         validateExpression('value', operand, `${path}.${field}`, issues);
@@ -1716,6 +1725,7 @@ const LAYER_ONLY_VALUES = new Set([
   'timesAttackedThisTurn',
   'othersSharingCreatureType',
   'colorsOfAffected',
+  'manaValueOfAffected',
 ]);
 
 function checkTokenCharacteristics(
@@ -1800,6 +1810,9 @@ function nestedScope(
     )
   )
     return { ...(owningScope ?? { targets: [] }), providedScopeFields: ['stationPower'] };
+  // "That player" in a villainous choice is whoever faces it.
+  if (key === 'options' && record['op'] === 'villainousChoice' && owningScope !== undefined)
+    return { ...owningScope, eventPlayer: true };
   if (key === 'then' && ENERGY_PAYMENT_OPS.has(String(record['op'])) && owningScope !== undefined)
     return {
       ...owningScope,

@@ -657,7 +657,7 @@ export interface EngineCardObject extends EngineObject, CastRecord {
 }
 
 /** The keywords that change how a source's damage is dealt (CR 702.2, 702.15, 702.90). */
-export type DamageKeyword = 'deathtouch' | 'lifelink' | 'infect';
+export type DamageKeyword = 'deathtouch' | 'lifelink' | 'infect' | 'wither';
 
 /** What a ninjutsu cost recorded for its ability to put the card onto the battlefield attacking. */
 export interface NinjutsuEntry extends AttackedDefender {

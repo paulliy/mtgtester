@@ -7,7 +7,13 @@
 
 import type { Color, OracleCard } from '@mtg/shared';
 import { COLOR_WORDS, parseAmount } from './words';
-import { parseCardFilterPhrase, parseMassSubject, parseSpellFilter, parseSubject } from './subject';
+import {
+  ANY_SPELL,
+  parseCardFilterPhrase,
+  parseMassSubject,
+  parseSpellFilter,
+  parseSubject,
+} from './subject';
 import { ENTERED_THIS_TURN, YOURS, allOf, anyOf } from '../selector';
 import type { Selector } from '../selector';
 import type { Value } from '../value';
@@ -190,6 +196,14 @@ function parseDynamicCountValueUntraced(
       };
     }
   }
+  // "The number of nontoken creatures you control that entered this turn" (Tromell).
+  const enteredYours = text.match(/^the number of (.+ you control) that entered this turn$/);
+  if (enteredYours !== null) {
+    const selector = parseSubject(enteredYours[1] as string, card);
+    return selector === null
+      ? null
+      : { kind: 'countPermanents', selector: allOf(selector, ENTERED_THIS_TURN), scope: 'all' };
+  }
   const entered = text.match(
     /^(?:the )?number of (.+) that entered the battlefield under your control this turn$/,
   );
@@ -333,6 +347,17 @@ function parseDynamicCountValueUntraced(
       : { kind: 'differentAmong', by: 'name', selector, scope: 'you' };
   }
   if (text === 'the number of opponents you have') return { kind: 'countOpponents' };
+  if (text === 'the amount of mana spent to cast that spell' && opts.castSpellTrigger === true)
+    return { kind: 'manaSpent' };
+  const yourSpells = text.match(/^the number of (.+) spells you've cast this turn$/);
+  if (yourSpells !== null) {
+    // "Instant and sorcery spells" are the spells of either type.
+    const filter = parseSpellFilter(
+      `${(yourSpells[1] as string).replace(' and ', ' or ')} spells`,
+      card,
+    );
+    return filter === null || filter === ANY_SPELL ? null : { kind: 'spellsCastThisTurn', filter };
+  }
   if (text === 'your life total') return { kind: 'lifeTotal', scope: 'you' };
   if (text === 'the number of card types among cards in your graveyard')
     return { kind: 'cardTypesInYourGraveyard' };
@@ -448,7 +473,10 @@ function parseMoreCounts(text: string, card: OracleCard): Value | null {
     const selector = parseSubject(more[1] as string, card);
     return selector === null ? null : { kind: 'opponentsControllingMore', selector };
   }
-  const plus = text.match(/^(the number of .+) plus (one|two|three)$/);
+  const onePlus = text.match(/^(one|two|three|\d) plus (the number of .+)$/);
+  if (onePlus !== null)
+    return parseMoreCounts(`${onePlus[2] as string} plus ${onePlus[1] as string}`, card);
+  const plus = text.match(/^(the number of .+) plus (one|two|three|\d)$/);
   if (plus !== null) {
     const of = parseDynamicCountValue(plus[1] as string, card);
     const n = parseAmount(plus[2] as string);

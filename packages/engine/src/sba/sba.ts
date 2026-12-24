@@ -592,6 +592,19 @@ function findBattlefieldSba(ctx: GameContext): BattlefieldSba | undefined {
         hostIllegal
       )
         return { kind: 'auraDies', perm };
+      // Of several Roles one player controls on a permanent, only the newest stays (CR 704.5y).
+      if (
+        host !== undefined &&
+        chars.subtypes.includes('Role') &&
+        s.battlefield.some(
+          (other) =>
+            other.attachedTo === host.id &&
+            other.controllerId === perm.controllerId &&
+            other.timestamp > perm.timestamp &&
+            charsOf(other).subtypes.includes('Role'),
+        )
+      )
+        return { kind: 'auraDies', perm };
     }
 
     // Equipment illegally attached becomes unattached (CR 704.5n).
