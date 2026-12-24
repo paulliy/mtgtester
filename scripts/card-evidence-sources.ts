@@ -666,6 +666,7 @@ export const SOURCE_FILES = [
   'packages/engine/tests/scenarios/glasspool-mimic.json',
   'packages/engine/tests/scenarios/gleeful-demolition.json',
   'packages/engine/tests/scenarios/glimpse-the-unthinkable.json',
+  'packages/engine/tests/scenarios/gloomlake-verge.json',
   'packages/engine/tests/scenarios/glory.json',
   'packages/engine/tests/scenarios/glorybringer.json',
   'packages/engine/tests/scenarios/gnat-miser.json',
