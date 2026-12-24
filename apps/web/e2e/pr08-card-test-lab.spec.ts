@@ -1570,30 +1570,18 @@ test('Agitator Ant: accepting counters goads the chosen creatures', async ({ pag
   await expect(page.locator('.decision-panel .group-player')).toHaveCount(0);
 
   // The choices are public: yours and P2's, each with its own chooser, P3's decline published as
-  // a decline. The asking source is the whole stack entry, so the lines are matched on their tail.
+  // a decline. The line names the asking card, not its whole ability.
   const lines = await logLines(page);
   expect(
-    lines.filter((line) =>
-      /^Agitator Ant — At the beginning of your end step.*: chooses Agitator Ant$/.test(
-        line.trim(),
-      ),
-    ),
+    lines.filter((line) => /^Agitator Ant: chooses Agitator Ant$/.test(line.trim())),
     'your own choice is public',
   ).toHaveLength(1);
   expect(
-    lines.filter((line) =>
-      new RegExp(
-        `^Agitator Ant — At the beginning of your end step.*: chooses ${ANT_P2_BEAR}$`,
-      ).test(line.trim()),
-    ),
+    lines.filter((line) => new RegExp(`^Agitator Ant: chooses ${ANT_P2_BEAR}$`).test(line.trim())),
     "P2's choice is public",
   ).toHaveLength(1);
   expect(
-    lines.filter((line) =>
-      /^Agitator Ant — At the beginning of your end step.*: chooses no permanent$/.test(
-        line.trim(),
-      ),
-    ),
+    lines.filter((line) => /^Agitator Ant: chooses no permanent$/.test(line.trim())),
     "P3's decline is public too",
   ).toHaveLength(1);
 
@@ -1687,11 +1675,7 @@ test('Agitator Ant: declining counters leaves its creature ungoaded', async ({ p
   }
   const lines = await logLines(page);
   expect(
-    lines.filter((line) =>
-      /^Agitator Ant — At the beginning of your end step.*: chooses no permanent$/.test(
-        line.trim(),
-      ),
-    ),
+    lines.filter((line) => /^Agitator Ant: chooses no permanent$/.test(line.trim())),
     'all three declines are public',
   ).toHaveLength(3);
 

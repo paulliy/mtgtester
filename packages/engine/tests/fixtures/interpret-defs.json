@@ -264,7 +264,7 @@
       {
         "spendTrigger": {
           "ability": {
-            "description": "you gain 2 life",
+            "description": "You gain 2 life",
             "effects": [
               {
                 "amount": {
@@ -4329,7 +4329,7 @@
               "toughness": 1,
               "triggers": [
                 {
-                  "description": "when this token dies, you gain 1 life.",
+                  "description": "When this token dies, you gain 1 life.",
                   "effects": [
                     {
                       "amount": {
@@ -5393,7 +5393,7 @@
         "dynamic": "commanderIdentity",
         "spendTrigger": {
           "ability": {
-            "description": "scry 1",
+            "description": "Scry 1",
             "effects": [
               {
                 "count": 1,
