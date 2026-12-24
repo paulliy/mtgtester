@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "card": "Willowdusk, Essence Seer",
+  "supportCards": [
+    {
+      "name": "Scenario Mend",
+      "typeLine": "Sorcery",
+      "manaCost": "{W}",
+      "oracleText": "You gain 3 life."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Bruise",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You lose 2 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "willowdusk-essence-seer-grow",
+      "title": "Willowdusk, Essence Seer: grow",
+      "clauses": [1],
+      "instructions": [
+        "Cast Scenario Mend to gain 3 life, then activate Willowdusk with one Plains, targeting Scenario Bear."
+      ],
+      "expectedOutcome": "Scenario Bear gets three +1/+1 counters and is 5/5.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Mend"],
+          "battlefield": ["Willowdusk, Essence Seer", "Scenario Bear", "Plains", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Mend/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Willowdusk/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 5,
+            "toughness": 5
+          }
+        }
+      ]
+    }
+  ]
+}

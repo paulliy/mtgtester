@@ -42244,6 +42244,702 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "cae166de-e681-40a0-83a8-3c17cf40e2fc": {
+      "name": "Commander's Plate",
+      "oracleSha256": "aa9aadc58d05c19bf71b1514891b8e3dd141f8d07987351f77ab856677e64723",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Equipped creature gets +3/+3 and has protection from each color that's not in your commander's color identity.",
+          "implementation": [
+            "interpreter: +3/+3 and protection from each color outside your commander’s color identity"
+          ],
+          "engineTestIds": [
+            "cards/commanders-plate.test.ts::commanders-plate-protection",
+            "activated-instructions.test.ts::Commander's Plate: only colors outside the identity, and none without a commander"
+          ],
+          "viewerScenarioIds": ["commanders-plate-protection"]
+        },
+        {
+          "oracleText": "Equip commander {3}",
+          "implementation": ["interpreter: equip commander"],
+          "engineTestIds": ["cards/commanders-plate.test.ts::commanders-plate-protection"],
+          "viewerScenarioIds": ["commanders-plate-protection"]
+        },
+        {
+          "oracleText": "Equip {5}",
+          "implementation": ["interpreter: equip"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d27bb97d-286b-4947-8d7b-443e4df93319": {
+      "name": "Nesting Grounds",
+      "oracleSha256": "a1e1df95244a30d73cead547c05391f15cd83f0fb5839325fd88c5c72fcd0782",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {C}.",
+          "implementation": ["interpreter: {C}"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{1}, {T}: Move a counter from target permanent you control onto a second target permanent. Activate only as a sorcery.",
+          "implementation": [
+            "interpreter: one counter of a kind you choose moves to a second target"
+          ],
+          "engineTestIds": [
+            "cards/nesting-grounds.test.ts::nesting-grounds-move",
+            "activated-instructions.test.ts::Nesting Grounds: the controller picks the kind of counter"
+          ],
+          "viewerScenarioIds": ["nesting-grounds-move"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "da3e7d3d-2ca0-40c3-9602-fca37c92f507": {
+      "name": "Emry, Lurker of the Loch",
+      "oracleSha256": "318680dd3806f930a0d4f04a8eb23833fe10e25c48070e7995dc0f22249b5196",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)",
+          "implementation": ["interpreter: affinity for artifacts"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When Emry enters, mill four cards.",
+          "implementation": ["interpreter: mill four"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{T}: Choose target artifact card in your graveyard. You may cast that card this turn. (You still pay its costs. Timing rules still apply.)",
+          "implementation": [
+            "interpreter: an artifact card in your graveyard may be cast this turn"
+          ],
+          "engineTestIds": [
+            "cards/emry-lurker-of-the-loch.test.ts::emry-lurker-of-the-loch-cast",
+            "activated-instructions.test.ts::Emry: the card is cast for its cost, only this turn"
+          ],
+          "viewerScenarioIds": ["emry-lurker-of-the-loch-cast"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "3589bcfc-42b0-414a-adce-bc690dc631c8": {
+      "name": "Windbrisk Heights",
+      "oracleSha256": "01614de7fa3558432245c78b603ca605348d489186ee31b717366a78ce944a96",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Hideaway 4 (When this land enters, look at the top four cards of your library, exile one face down, then put the rest on the bottom in a random order.)",
+          "implementation": ["interpreter: hideaway 4"],
+          "engineTestIds": ["cards/windbrisk-heights.test.ts::windbrisk-heights-enters"],
+          "viewerScenarioIds": ["windbrisk-heights-enters"]
+        },
+        {
+          "oracleText": "This land enters tapped.",
+          "implementation": ["interpreter: enters tapped"],
+          "engineTestIds": ["cards/windbrisk-heights.test.ts::windbrisk-heights-enters"],
+          "viewerScenarioIds": ["windbrisk-heights-enters"]
+        },
+        {
+          "oracleText": "{T}: Add {W}.",
+          "implementation": ["interpreter: {W}"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{W}, {T}: You may play the exiled card without paying its mana cost if you attacked with three or more creatures this turn.",
+          "implementation": [
+            "interpreter: play the exiled card if you attacked with three or more creatures this turn"
+          ],
+          "engineTestIds": [
+            "activated-instructions.test.ts::Windbrisk Heights: three different attackers this turn"
+          ],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f6476884-f73f-465f-8e7f-ea312a5b306d": {
+      "name": "Loot, Exuberant Explorer",
+      "oracleSha256": "afc27763677d9a1b4b766f04ffd8b5e2e88d889147d88059c55375e8b0e2e89d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "You may play an additional land on each of your turns.",
+          "implementation": ["interpreter: an additional land each turn"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{4}{G}{G}, {T}: Look at the top six cards of your library. You may reveal a creature card with mana value less than or equal to the number of lands you control from among them and put it onto the battlefield. Put the rest on the bottom in a random order.",
+          "implementation": [
+            "interpreter: look at six, and a creature card with mana value up to your lands may enter"
+          ],
+          "engineTestIds": [
+            "cards/loot-exuberant-explorer.test.ts::loot-exuberant-explorer-dig",
+            "activated-instructions.test.ts::Loot counts your lands as the ability resolves"
+          ],
+          "viewerScenarioIds": ["loot-exuberant-explorer-dig"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "2ad8ff62-d090-4835-9274-3b755ba0f8e6": {
+      "name": "Priest of Forgotten Gods",
+      "oracleSha256": "e8ad1d6288ad17711f9415929ef63500788a11216907cb08e8ad22c041892dd8",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}, Sacrifice two other creatures: Any number of target players each lose 2 life and sacrifice a creature of their choice. You add {B}{B} and draw a card. (Activate only as an instant.)",
+          "implementation": [
+            "interpreter: chosen players each lose 2 life and sacrifice a creature; you add {B}{B} and draw"
+          ],
+          "engineTestIds": [
+            "cards/priest-of-forgotten-gods.test.ts::priest-of-forgotten-gods-toll",
+            "activated-instructions.test.ts::Priest of Forgotten Gods: several players, and none at all"
+          ],
+          "viewerScenarioIds": ["priest-of-forgotten-gods-toll"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "9fc28e1f-f4ea-4bf8-9442-a36dba3b3b29": {
+      "name": "Goblin Welder",
+      "oracleSha256": "7266efb2481a175db87441067b008b0324fbbf1bb5422f2617d43b8ac30ba0b3",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Choose target artifact a player controls and target artifact card in that player's graveyard. If both targets are still legal as this ability resolves, that player simultaneously sacrifices the artifact and returns the artifact card to the battlefield.",
+          "implementation": [
+            "interpreter: the artifact is sacrificed and the artifact card returns together, if both are legal"
+          ],
+          "engineTestIds": [
+            "cards/goblin-welder.test.ts::goblin-welder-swap",
+            "activated-instructions.test.ts::Goblin Welder: the card must be in that player’s graveyard"
+          ],
+          "viewerScenarioIds": ["goblin-welder-swap"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "88e29d50-1680-495d-be84-b92b4c9e636f": {
+      "name": "Diamond City",
+      "oracleSha256": "f3b6949c1b55d0aa3910fe2402f2e9d4bbf605d107b96d28bc437a1aa96505bd",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This land enters with a shield counter on it. (If it would be dealt damage or destroyed, remove a shield counter from it instead.)",
+          "implementation": ["interpreter: enters with a shield counter"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{T}: Add {C}.",
+          "implementation": ["interpreter: {C}"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{T}: Move a shield counter from this land onto target creature. Activate only if two or more creatures entered the battlefield under your control this turn.",
+          "implementation": [
+            "interpreter: move the shield counter if two creatures entered this turn"
+          ],
+          "engineTestIds": [
+            "cards/diamond-city.test.ts::diamond-city-shield",
+            "activated-instructions.test.ts::Diamond City: one creature is not enough"
+          ],
+          "viewerScenarioIds": ["diamond-city-shield"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "bce30fd0-ed1e-495d-9149-6a4c81c45c7b": {
+      "name": "Axgard Armory",
+      "oracleSha256": "539323262a403163097bfa6637277793dd2653f2256d1a163a7ce17d69ba1e04",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This land enters tapped.",
+          "implementation": ["interpreter: enters tapped"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{T}: Add {W}.",
+          "implementation": ["interpreter: {W}"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{1}{R}{R}{W}, {T}, Sacrifice this land: Search your library for an Aura card and/or an Equipment card, reveal them, put them into your hand, then shuffle.",
+          "implementation": ["interpreter: search for an Aura card and/or an Equipment card"],
+          "engineTestIds": [
+            "cards/axgard-armory.test.ts::axgard-armory-search",
+            "activated-instructions.test.ts::Axgard Armory: either kind alone"
+          ],
+          "viewerScenarioIds": ["axgard-armory-search"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d895863e-a3c5-4e1f-bd28-e47a8717bbd0": {
+      "name": "Scavenged Brawler",
+      "oracleSha256": "bfd066e2ac5210f4f0476f7ecedd0a485d7531849b538d8dcb5d6c3d34799aae",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying, vigilance, trample, lifelink",
+          "implementation": ["interpreter: flying, vigilance, trample, and lifelink"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{5}, Exile this card from your graveyard: Choose target creature. Put four +1/+1 counters, a flying counter, a vigilance counter, a trample counter, and a lifelink counter on that creature. Activate only as a sorcery.",
+          "implementation": [
+            "interpreter: exile it from your graveyard to give a creature eight counters"
+          ],
+          "engineTestIds": ["cards/scavenged-brawler.test.ts::scavenged-brawler-counters"],
+          "viewerScenarioIds": ["scavenged-brawler-counters"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "0b95c115-6745-4ce1-896b-9021e93c161e": {
+      "name": "Chaos Wand",
+      "oracleSha256": "08a8de0da3708efcd21e06448643186f33b9edbe37656cb0acfc516b93f7e121",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{4}, {T}: Target opponent exiles cards from the top of their library until they exile an instant or sorcery card. You may cast that card without paying its mana cost. Then put the exiled cards that weren't cast this way on the bottom of that library in a random order.",
+          "implementation": [
+            "interpreter: an opponent exiles until an instant or sorcery card, which you may cast free; the rest goes to the bottom"
+          ],
+          "engineTestIds": [
+            "cards/chaos-wand.test.ts::chaos-wand-cast",
+            "activated-instructions.test.ts::Chaos Wand: a card not cast goes to the bottom of its library"
+          ],
+          "viewerScenarioIds": ["chaos-wand-cast"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "9fa66e03-7b20-43f6-8c53-1ce18169c382": {
+      "name": "Cleaver Skaab",
+      "oracleSha256": "ac9f91b3a9ee293ae137dfd400c4e3e65bf57fbe9cb2cb1fafdaf2f44c9d8542",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{3}, {T}, Sacrifice another Zombie: Create two tokens that are copies of the sacrificed creature.",
+          "implementation": [
+            "interpreter: two token copies of the sacrificed creature as it last existed"
+          ],
+          "engineTestIds": [
+            "cards/cleaver-skaab.test.ts::cleaver-skaab-copies",
+            "activated-instructions.test.ts::Cleaver Skaab copies printed values, not counters"
+          ],
+          "viewerScenarioIds": ["cleaver-skaab-copies"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "691ba449-40e1-4976-8dab-9b1741ea37b8": {
+      "name": "Pyre of Heroes",
+      "oracleSha256": "8ec5256c69ebd0b5c5600915ad8fae8097a94875e8cf24ea0292f7b63d88a305",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{2}, {T}, Sacrifice a creature: Search your library for a creature card that shares a creature type with the sacrificed creature and has mana value equal to 1 plus that creature's mana value. Put that card onto the battlefield, then shuffle. Activate only as a sorcery.",
+          "implementation": [
+            "interpreter: search for a creature sharing a type with the sacrificed one, with mana value one greater"
+          ],
+          "engineTestIds": [
+            "cards/pyre-of-heroes.test.ts::pyre-of-heroes-upgrade",
+            "activated-instructions.test.ts::Pyre of Heroes offers only a matching type and mana value"
+          ],
+          "viewerScenarioIds": ["pyre-of-heroes-upgrade"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "7d1dbe80-9ad0-41ad-8ba6-e1094f596eaf": {
+      "name": "Oriq Loremage",
+      "oracleSha256": "9782c46f1a5f8d132e03795b624faa0e7334802754784e8a1fc8ce49dd6d25e6",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Search your library for a card, put it into your graveyard, then shuffle. If it's an instant or sorcery card, put a +1/+1 counter on this creature.",
+          "implementation": [
+            "interpreter: search for any card into your graveyard; an instant or sorcery card adds a counter"
+          ],
+          "engineTestIds": [
+            "cards/oriq-loremage.test.ts::oriq-loremage-bury",
+            "activated-instructions.test.ts::Oriq Loremage: no counter for another card"
+          ],
+          "viewerScenarioIds": ["oriq-loremage-bury"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a598e824-ad8e-4947-896b-70c5275b615a": {
+      "name": "Moria Scavenger",
+      "oracleSha256": "b77864d44219ba92693f00e89bcda9f45cf8bffae743ca731290ac53df29d150",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Deathtouch, haste",
+          "implementation": ["interpreter: deathtouch, haste"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{T}, Discard a card: Draw a card. If the discarded card was a creature card, amass Orcs 1. (Put a +1/+1 counter on an Army you control. It's also an Orc. If you don't control an Army, create a 0/0 black Orc Army creature token first.)",
+          "implementation": ["interpreter: draw, and amass Orcs 1 for a discarded creature card"],
+          "engineTestIds": [
+            "cards/moria-scavenger.test.ts::moria-scavenger-amass",
+            "activated-instructions.test.ts::Moria Scavenger: a land card gives no Army"
+          ],
+          "viewerScenarioIds": ["moria-scavenger-amass"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "97560adc-814e-450c-9ca7-f9364e910a0b": {
+      "name": "Grindstone",
+      "oracleSha256": "58ff03df8450897a156532c07e1675cd53a9bc142d57172b80d7f24042df42dd",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{3}, {T}: Target player mills two cards. If two cards that share a color were milled this way, repeat this process.",
+          "implementation": [
+            "interpreter: mill two, repeating while the two milled cards share a color"
+          ],
+          "engineTestIds": [
+            "cards/grindstone.test.ts::grindstone-repeat",
+            "activated-instructions.test.ts::Grindstone stops at colorless cards"
+          ],
+          "viewerScenarioIds": ["grindstone-repeat"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "4ecb8653-db8c-468a-853d-420ff62a7a8a": {
+      "name": "Will, Scion of Peace",
+      "oracleSha256": "326992cb35d3f9c2c81ae165412e424584bf986d094306354ed8ba180643e5b5",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Vigilance",
+          "implementation": ["interpreter: vigilance"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{T}: Spells you cast this turn that are white and/or blue cost {X} less to cast, where X is the amount of life you gained this turn. Activate only as a sorcery.",
+          "implementation": [
+            "interpreter: white and blue spells cost less by the life you gained, fixed as it resolves"
+          ],
+          "engineTestIds": [
+            "cards/will-scion-of-peace.test.ts::will-scion-of-peace-discount",
+            "activated-instructions.test.ts::Will, Scion of Peace: X is fixed as the ability resolves"
+          ],
+          "viewerScenarioIds": ["will-scion-of-peace-discount"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "958c2a27-9fb1-42b4-a0ef-296584763a98": {
+      "name": "Stiltzkin, Moogle Merchant",
+      "oracleSha256": "0d79a2791bbb9273a0233f324677c632043361a3ad7beac1019501a9487a7232",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Lifelink",
+          "implementation": ["interpreter: lifelink"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{2}, {T}: Target opponent gains control of another target permanent you control. If they do, you draw a card.",
+          "implementation": [
+            "interpreter: an opponent gains control of your permanent, and you draw if they do"
+          ],
+          "engineTestIds": [
+            "cards/stiltzkin-moogle-merchant.test.ts::stiltzkin-moogle-merchant-trade"
+          ],
+          "viewerScenarioIds": ["stiltzkin-moogle-merchant-trade"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "525c0e33-f073-4bed-be8a-14e436a0bcf1": {
+      "name": "Audacious Reshapers",
+      "oracleSha256": "64e74c7e09d0831f1f367d4b1f0d89af157e7d0489324751b4ba9f025a5d1654",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}, Sacrifice an artifact: Reveal cards from the top of your library until you reveal an artifact card. Put that card onto the battlefield and the rest on the bottom of your library in a random order. This creature deals damage to you equal to the number of cards revealed this way.",
+          "implementation": [
+            "interpreter: reveal until an artifact card, which enters; damage to you for each card revealed"
+          ],
+          "engineTestIds": ["cards/audacious-reshapers.test.ts::audacious-reshapers-reshape"],
+          "viewerScenarioIds": ["audacious-reshapers-reshape"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c9b1557b-70b1-44f2-9fc2-7aa0b035b187": {
+      "name": "Goblin Charbelcher",
+      "oracleSha256": "b3d98d59144d4a86908eb5a08c2802fb19452d539ea14dde29d9b343e543dae8",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{3}, {T}: Reveal cards from the top of your library until you reveal a land card. This artifact deals damage equal to the number of nonland cards revealed this way to any target. If the revealed land card was a Mountain, this artifact deals double that damage instead. Put the revealed cards on the bottom of your library in any order.",
+          "implementation": [
+            "interpreter: damage for each nonland card revealed before a land card, doubled for a Mountain"
+          ],
+          "engineTestIds": [
+            "cards/goblin-charbelcher.test.ts::goblin-charbelcher-mountain",
+            "activated-instructions.test.ts::Goblin Charbelcher: any other land is not doubled"
+          ],
+          "viewerScenarioIds": ["goblin-charbelcher-mountain"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "0b8517c0-0441-4fd9-99ec-2274e57c3cb6": {
+      "name": "Kaza, Roil Chaser",
+      "oracleSha256": "4b63b5de151fa2343acaadd630a9a572ec4fdcb68ece4cf5fed9ac15bdb52a41",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying, haste",
+          "implementation": ["interpreter: flying, haste"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{T}: The next instant or sorcery spell you cast this turn costs {X} less to cast, where X is the number of Wizards you control as this ability resolves.",
+          "implementation": [
+            "interpreter: the next instant or sorcery spell costs less by the Wizards you control"
+          ],
+          "engineTestIds": [
+            "cards/kaza-roil-chaser.test.ts::kaza-roil-chaser-discount",
+            "activated-instructions.test.ts::Kaza, Roil Chaser: only the next spell"
+          ],
+          "viewerScenarioIds": ["kaza-roil-chaser-discount"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "1091c83a-a4b9-457f-a69a-9a44a7e10759": {
+      "name": "Echo, Perceptive Prodigy",
+      "oracleSha256": "2f48b5f68fb3f7f2ea2635faafdee06d30fd7ac1b86b0b3ff98eb00a9ed1b07d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Vigilance",
+          "implementation": ["interpreter: vigilance"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{1}, {T}: Copy target activated or triggered ability you control from a creature source. You may choose new targets for the copy. (Mana abilities can't be targeted.)",
+          "implementation": [
+            "interpreter: copy an activated or triggered ability from a creature source"
+          ],
+          "engineTestIds": ["cards/echo-perceptive-prodigy.test.ts::echo-perceptive-prodigy-copy"],
+          "viewerScenarioIds": ["echo-perceptive-prodigy-copy"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "99994c36-21ec-4a28-b850-d3f2ba8b7f19": {
+      "name": "Wonderscape Sage",
+      "oracleSha256": "fdaf4271ea7815dce21d38f852caea422fac935703d830428f8f35b3ee44d3f8",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: flying"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{T}, Return a land you control to its owner's hand: Draw a card. Then discard a card unless that land had a nonbasic land type.",
+          "implementation": [
+            "interpreter: draw, then discard unless the returned land had a nonbasic land type"
+          ],
+          "engineTestIds": [
+            "cards/wonderscape-sage.test.ts::wonderscape-sage-town",
+            "activated-instructions.test.ts::Wonderscape Sage: a basic land means a discard"
+          ],
+          "viewerScenarioIds": ["wonderscape-sage-town"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "8c2dd8dc-8623-4518-b3fd-dcb9f647fa98": {
+      "name": "Sly Instigator",
+      "oracleSha256": "e59048d1eb035f577b73c6cc53697f359b3471dc6392b269feac0bfd0e103bdb",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{U}, {T}: Until your next turn, target creature an opponent controls can't be blocked. Goad that creature. (Until your next turn, that creature attacks each combat if able and attacks a player other than you if able.)",
+          "implementation": [
+            "interpreter: until your next turn, an opponent’s creature can’t be blocked and is goaded"
+          ],
+          "engineTestIds": [
+            "cards/sly-instigator.test.ts::sly-instigator-goad",
+            "activated-instructions.test.ts::Sly Instigator: unblockable on that player’s own turn"
+          ],
+          "viewerScenarioIds": ["sly-instigator-goad"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "9c00b503-ae5e-4ce3-ad6a-92b541b2e3cd": {
+      "name": "Tariel, Reckoner of Souls",
+      "oracleSha256": "d6ce3afd2ab0a71278a62e5a1962f8661c0cd54a55fff23c4e8a514ba9d27fe9",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying, vigilance",
+          "implementation": ["interpreter: flying, vigilance"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{T}: Choose a creature card at random from target opponent's graveyard. Put that card onto the battlefield under your control.",
+          "implementation": [
+            "interpreter: a random creature card from an opponent’s graveyard enters under your control"
+          ],
+          "engineTestIds": [
+            "cards/tariel-reckoner-of-souls.test.ts::tariel-reckoner-of-souls-reckon"
+          ],
+          "viewerScenarioIds": ["tariel-reckoner-of-souls-reckon"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "5303b3f6-970c-47d8-977e-2d6679206ba5": {
+      "name": "Nico Minoru, Runaway",
+      "oracleSha256": "8e8b5fbc219266bcaf61f58fb032c41f2ec58bea75c2b1dee105b882aab0983d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever you cast a spell from anywhere other than your hand, Nico Minoru deals 2 damage to each opponent.",
+          "implementation": [
+            "interpreter: 2 damage to each opponent for a spell cast from anywhere but your hand"
+          ],
+          "engineTestIds": ["cards/nico-minoru-runaway.test.ts::nico-minoru-runaway-witchbreaker"],
+          "viewerScenarioIds": ["nico-minoru-runaway-witchbreaker"]
+        },
+        {
+          "oracleText": "{2}{R}, {T}, Discard a card: Exile cards from the top of your library until you exile a nonland card. You may cast that card without paying its mana cost.",
+          "implementation": ["interpreter: exile until a nonland card and cast it free"],
+          "engineTestIds": ["cards/nico-minoru-runaway.test.ts::nico-minoru-runaway-witchbreaker"],
+          "viewerScenarioIds": ["nico-minoru-runaway-witchbreaker"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "94723d61-3e29-4180-91bc-df37c4086a66": {
+      "name": "Willowdusk, Essence Seer",
+      "oracleSha256": "ac550fdbf3f5089732198f340217ed3cf0c12b6d8c45aace877c28f878efb822",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{1}, {T}: Choose another target creature. Put a number of +1/+1 counters on it equal to the amount of life you gained this turn or the amount of life you lost this turn, whichever is greater. Activate only as a sorcery.",
+          "implementation": [
+            "interpreter: +1/+1 counters equal to the greater of life gained and life lost this turn"
+          ],
+          "engineTestIds": [
+            "cards/willowdusk-essence-seer.test.ts::willowdusk-essence-seer-grow",
+            "activated-instructions.test.ts::Willowdusk, Essence Seer: life lost can be the greater"
+          ],
+          "viewerScenarioIds": ["willowdusk-essence-seer-grow"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "610618f9-8186-44b6-8041-0a5b70f11cc1": {
+      "name": "Elsewhere Flask",
+      "oracleSha256": "bf45d4d070c522ede8885d2d567c2cf8ecd7a357a24b649b1200fd763769993d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When this artifact enters, draw a card.",
+          "implementation": ["interpreter: draw a card"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Sacrifice this artifact: Choose a basic land type. Each land you control becomes that type until end of turn.",
+          "implementation": ["interpreter: your lands become a basic land type until end of turn"],
+          "engineTestIds": [
+            "cards/elsewhere-flask.test.ts::elsewhere-flask-islands",
+            "activated-instructions.test.ts::Elsewhere Flask: the lands lose their other mana"
+          ],
+          "viewerScenarioIds": ["elsewhere-flask-islands"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "0bd5cce9-364f-4d0d-85cb-1a0e09b4f015": {
+      "name": "Gilt-Leaf Archdruid",
+      "oracleSha256": "0a0395b01bc7a681fccaffbcc585fb54857558771dd2ee1b8a4a5dfbce484722",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever you cast a Druid spell, you may draw a card.",
+          "implementation": ["interpreter: draw for a Druid spell"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Tap seven untapped Druids you control: Gain control of all lands target player controls.",
+          "implementation": [
+            "interpreter: tap seven Druids to gain control of all lands target player controls"
+          ],
+          "engineTestIds": ["cards/gilt-leaf-archdruid.test.ts::gilt-leaf-archdruid-lands"],
+          "viewerScenarioIds": ["gilt-leaf-archdruid-lands"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d79755c4-3c61-4fc8-8eb7-fbdc23951748": {
+      "name": "Instrument of the Bards",
+      "oracleSha256": "05c92864fff0498b2dbd4f197bb58850195770aef10c5614733a60b4732f5bbc",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of your upkeep, you may put a harmony counter on Instrument of the Bards.",
+          "implementation": ["interpreter: a harmony counter each upkeep"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{3}{G}, {T}: Search your library for a creature card with mana value equal to the number of harmony counters on Instrument of the Bards, reveal it, and put it into your hand. If that card is legendary, create a Treasure token. Then shuffle.",
+          "implementation": [
+            "interpreter: find a creature card by its harmony counters; a legendary one gives a Treasure"
+          ],
+          "engineTestIds": [
+            "cards/instrument-of-the-bards.test.ts::instrument-of-the-bards-legend",
+            "activated-instructions.test.ts::Instrument of the Bards: no Treasure for a nonlegendary card"
+          ],
+          "viewerScenarioIds": ["instrument-of-the-bards-legend"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

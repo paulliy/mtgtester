@@ -1,0 +1,1026 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-24",
+  "cards": [
+    {
+      "sha256": "64e74c7e09d0831f1f367d4b1f0d89af157e7d0489324751b4ba9f025a5d1654",
+      "card": {
+        "oracleId": "525c0e33-f073-4bed-be8a-14e436a0bcf1",
+        "scryfallId": "ec593c8a-b5ef-45a1-ac19-45937a876038",
+        "name": "Audacious Reshapers",
+        "manaCost": "{2}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Human Artificer",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Artificer"
+        ],
+        "oracleText": "{T}, Sacrifice an artifact: Reveal cards from the top of your library until you reveal an artifact card. Put that card onto the battlefield and the rest on the bottom of your library in a random order. This creature deals damage to you equal to the number of cards revealed this way.",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "539323262a403163097bfa6637277793dd2653f2256d1a163a7ce17d69ba1e04",
+      "card": {
+        "oracleId": "bce30fd0-ed1e-495d-9149-6a4c81c45c7b",
+        "scryfallId": "f9c77d35-8418-48fb-b7d7-7cfa763545c5",
+        "name": "Axgard Armory",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [
+          "R",
+          "W"
+        ],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "This land enters tapped.\n{T}: Add {W}.\n{1}{R}{R}{W}, {T}, Sacrifice this land: Search your library for an Aura card and/or an Equipment card, reveal them, put them into your hand, then shuffle.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "08a8de0da3708efcd21e06448643186f33b9edbe37656cb0acfc516b93f7e121",
+      "card": {
+        "oracleId": "0b95c115-6745-4ce1-896b-9021e93c161e",
+        "scryfallId": "67eb6ab9-d264-4ec6-9dac-3b16ee8c9ec0",
+        "name": "Chaos Wand",
+        "manaCost": "{3}",
+        "cmc": 3,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "{4}, {T}: Target opponent exiles cards from the top of their library until they exile an instant or sorcery card. You may cast that card without paying its mana cost. Then put the exiled cards that weren't cast this way on the bottom of that library in a random order.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ac9f91b3a9ee293ae137dfd400c4e3e65bf57fbe9cb2cb1fafdaf2f44c9d8542",
+      "card": {
+        "oracleId": "9fa66e03-7b20-43f6-8c53-1ce18169c382",
+        "scryfallId": "30498d6c-29e2-4d05-a5bc-e2e623c5704d",
+        "name": "Cleaver Skaab",
+        "manaCost": "{3}{U}",
+        "cmc": 4,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Zombie Horror",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Zombie",
+          "Horror"
+        ],
+        "oracleText": "{3}, {T}, Sacrifice another Zombie: Create two tokens that are copies of the sacrificed creature.",
+        "power": "2",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "aa9aadc58d05c19bf71b1514891b8e3dd141f8d07987351f77ab856677e64723",
+      "card": {
+        "oracleId": "cae166de-e681-40a0-83a8-3c17cf40e2fc",
+        "scryfallId": "19992dbd-7a6a-43d3-b1db-01716b2eed27",
+        "name": "Commander's Plate",
+        "manaCost": "{1}",
+        "cmc": 1,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact — Equipment",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Equipment"
+        ],
+        "oracleText": "Equipped creature gets +3/+3 and has protection from each color that's not in your commander's color identity.\nEquip commander {3}\nEquip {5}",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Equip"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f3b6949c1b55d0aa3910fe2402f2e9d4bbf605d107b96d28bc437a1aa96505bd",
+      "card": {
+        "oracleId": "88e29d50-1680-495d-be84-b92b4c9e636f",
+        "scryfallId": "3e9bd49a-e9f1-4543-b04a-777a9e5a55ec",
+        "name": "Diamond City",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "This land enters with a shield counter on it. (If it would be dealt damage or destroyed, remove a shield counter from it instead.)\n{T}: Add {C}.\n{T}: Move a shield counter from this land onto target creature. Activate only if two or more creatures entered the battlefield under your control this turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "2f48b5f68fb3f7f2ea2635faafdee06d30fd7ac1b86b0b3ff98eb00a9ed1b07d",
+      "card": {
+        "oracleId": "1091c83a-a4b9-457f-a69a-9a44a7e10759",
+        "scryfallId": "cd9b9be6-0143-467c-8a2a-937ecafe0473",
+        "name": "Echo, Perceptive Prodigy",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Legendary Creature — Human Hero",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Hero"
+        ],
+        "oracleText": "Vigilance\n{1}, {T}: Copy target activated or triggered ability you control from a creature source. You may choose new targets for the copy. (Mana abilities can't be targeted.)",
+        "power": "1",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Vigilance"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "bf45d4d070c522ede8885d2d567c2cf8ecd7a357a24b649b1200fd763769993d",
+      "card": {
+        "oracleId": "610618f9-8186-44b6-8041-0a5b70f11cc1",
+        "scryfallId": "9273a17d-114b-4d54-a2a5-1047df8caa9d",
+        "name": "Elsewhere Flask",
+        "manaCost": "{2}",
+        "cmc": 2,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "When this artifact enters, draw a card.\nSacrifice this artifact: Choose a basic land type. Each land you control becomes that type until end of turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "318680dd3806f930a0d4f04a8eb23833fe10e25c48070e7995dc0f22249b5196",
+      "card": {
+        "oracleId": "da3e7d3d-2ca0-40c3-9602-fca37c92f507",
+        "scryfallId": "c977d89a-bfd1-4e98-9d95-3e41c53dd188",
+        "name": "Emry, Lurker of the Loch",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Legendary Creature — Merfolk Wizard",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Merfolk",
+          "Wizard"
+        ],
+        "oracleText": "Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)\nWhen Emry enters, mill four cards.\n{T}: Choose target artifact card in your graveyard. You may cast that card this turn. (You still pay its costs. Timing rules still apply.)",
+        "power": "1",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Affinity",
+          "Mill"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "0a0395b01bc7a681fccaffbcc585fb54857558771dd2ee1b8a4a5dfbce484722",
+      "card": {
+        "oracleId": "0bd5cce9-364f-4d0d-85cb-1a0e09b4f015",
+        "scryfallId": "a913f9b3-abbd-424b-8dea-061e15364fb0",
+        "name": "Gilt-Leaf Archdruid",
+        "manaCost": "{3}{G}{G}",
+        "cmc": 5,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Elf Druid",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elf",
+          "Druid"
+        ],
+        "oracleText": "Whenever you cast a Druid spell, you may draw a card.\nTap seven untapped Druids you control: Gain control of all lands target player controls.",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b3d98d59144d4a86908eb5a08c2802fb19452d539ea14dde29d9b343e543dae8",
+      "card": {
+        "oracleId": "c9b1557b-70b1-44f2-9fc2-7aa0b035b187",
+        "scryfallId": "240344ff-404d-4894-a6e9-4401cd68cf50",
+        "name": "Goblin Charbelcher",
+        "manaCost": "{4}",
+        "cmc": 4,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "{3}, {T}: Reveal cards from the top of your library until you reveal a land card. This artifact deals damage equal to the number of nonland cards revealed this way to any target. If the revealed land card was a Mountain, this artifact deals double that damage instead. Put the revealed cards on the bottom of your library in any order.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Double"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "7266efb2481a175db87441067b008b0324fbbf1bb5422f2617d43b8ac30ba0b3",
+      "card": {
+        "oracleId": "9fc28e1f-f4ea-4bf8-9442-a36dba3b3b29",
+        "scryfallId": "17cd920a-de09-454a-a9da-c84512e3aff1",
+        "name": "Goblin Welder",
+        "manaCost": "{R}",
+        "cmc": 1,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Goblin Artificer",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Goblin",
+          "Artificer"
+        ],
+        "oracleText": "{T}: Choose target artifact a player controls and target artifact card in that player's graveyard. If both targets are still legal as this ability resolves, that player simultaneously sacrifices the artifact and returns the artifact card to the battlefield.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "58ff03df8450897a156532c07e1675cd53a9bc142d57172b80d7f24042df42dd",
+      "card": {
+        "oracleId": "97560adc-814e-450c-9ca7-f9364e910a0b",
+        "scryfallId": "0f15505d-b32f-4b71-8b99-f27bc964c5a8",
+        "name": "Grindstone",
+        "manaCost": "{1}",
+        "cmc": 1,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "{3}, {T}: Target player mills two cards. If two cards that share a color were milled this way, repeat this process.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Mill"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "05c92864fff0498b2dbd4f197bb58850195770aef10c5614733a60b4732f5bbc",
+      "card": {
+        "oracleId": "d79755c4-3c61-4fc8-8eb7-fbdc23951748",
+        "scryfallId": "d58486dc-3e78-4649-89c7-46f6210ff80f",
+        "name": "Instrument of the Bards",
+        "manaCost": "{G}",
+        "cmc": 1,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Legendary Artifact",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "At the beginning of your upkeep, you may put a harmony counter on Instrument of the Bards.\n{3}{G}, {T}: Search your library for a creature card with mana value equal to the number of harmony counters on Instrument of the Bards, reveal it, and put it into your hand. If that card is legendary, create a Treasure token. Then shuffle.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Treasure"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "4b63b5de151fa2343acaadd630a9a572ec4fdcb68ece4cf5fed9ac15bdb52a41",
+      "card": {
+        "oracleId": "0b8517c0-0441-4fd9-99ec-2274e57c3cb6",
+        "scryfallId": "080585c6-d946-4435-954a-0ada936dc3f1",
+        "name": "Kaza, Roil Chaser",
+        "manaCost": "{U}{R}",
+        "cmc": 2,
+        "colors": [
+          "R",
+          "U"
+        ],
+        "colorIdentity": [
+          "R",
+          "U"
+        ],
+        "typeLine": "Legendary Creature — Human Wizard",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Wizard"
+        ],
+        "oracleText": "Flying, haste\n{T}: The next instant or sorcery spell you cast this turn costs {X} less to cast, where X is the number of Wizards you control as this ability resolves.",
+        "power": "1",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Haste"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "afc27763677d9a1b4b766f04ffd8b5e2e88d889147d88059c55375e8b0e2e89d",
+      "card": {
+        "oracleId": "f6476884-f73f-465f-8e7f-ea312a5b306d",
+        "scryfallId": "09980ce6-425b-4e03-94d0-0f02043cb361",
+        "name": "Loot, Exuberant Explorer",
+        "manaCost": "{2}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Legendary Creature — Beast Noble",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Beast",
+          "Noble"
+        ],
+        "oracleText": "You may play an additional land on each of your turns.\n{4}{G}{G}, {T}: Look at the top six cards of your library. You may reveal a creature card with mana value less than or equal to the number of lands you control from among them and put it onto the battlefield. Put the rest on the bottom in a random order.",
+        "power": "1",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b77864d44219ba92693f00e89bcda9f45cf8bffae743ca731290ac53df29d150",
+      "card": {
+        "oracleId": "a598e824-ad8e-4947-896b-70c5275b615a",
+        "scryfallId": "ea926187-ac8e-4197-8fd4-ac6b8d818d83",
+        "name": "Moria Scavenger",
+        "manaCost": "{1}{B}{R}",
+        "cmc": 3,
+        "colors": [
+          "B",
+          "R"
+        ],
+        "colorIdentity": [
+          "B",
+          "R"
+        ],
+        "typeLine": "Creature — Orc Rogue",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Orc",
+          "Rogue"
+        ],
+        "oracleText": "Deathtouch, haste\n{T}, Discard a card: Draw a card. If the discarded card was a creature card, amass Orcs 1. (Put a +1/+1 counter on an Army you control. It's also an Orc. If you don't control an Army, create a 0/0 black Orc Army creature token first.)",
+        "power": "1",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Amass",
+          "Haste",
+          "Deathtouch"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "a1e1df95244a30d73cead547c05391f15cd83f0fb5839325fd88c5c72fcd0782",
+      "card": {
+        "oracleId": "d27bb97d-286b-4947-8d7b-443e4df93319",
+        "scryfallId": "c25ad164-4076-496d-833c-d607391b1ac8",
+        "name": "Nesting Grounds",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: Add {C}.\n{1}, {T}: Move a counter from target permanent you control onto a second target permanent. Activate only as a sorcery.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "8e8b5fbc219266bcaf61f58fb032c41f2ec58bea75c2b1dee105b882aab0983d",
+      "card": {
+        "oracleId": "5303b3f6-970c-47d8-977e-2d6679206ba5",
+        "scryfallId": "89c21b09-8869-4d94-bf29-29c8d1c69d4f",
+        "name": "Nico Minoru, Runaway",
+        "manaCost": "{3}{R}",
+        "cmc": 4,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Legendary Creature — Human Warlock Hero",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Warlock",
+          "Hero"
+        ],
+        "oracleText": "Whenever you cast a spell from anywhere other than your hand, Nico Minoru deals 2 damage to each opponent.\n{2}{R}, {T}, Discard a card: Exile cards from the top of your library until you exile a nonland card. You may cast that card without paying its mana cost.",
+        "power": "2",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "9782c46f1a5f8d132e03795b624faa0e7334802754784e8a1fc8ce49dd6d25e6",
+      "card": {
+        "oracleId": "7d1dbe80-9ad0-41ad-8ba6-e1094f596eaf",
+        "scryfallId": "25214a91-2f64-46ee-9834-7fbf684800f7",
+        "name": "Oriq Loremage",
+        "manaCost": "{2}{B}{B}",
+        "cmc": 4,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Human Warlock",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Warlock"
+        ],
+        "oracleText": "{T}: Search your library for a card, put it into your graveyard, then shuffle. If it's an instant or sorcery card, put a +1/+1 counter on this creature.",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e8ad1d6288ad17711f9415929ef63500788a11216907cb08e8ad22c041892dd8",
+      "card": {
+        "oracleId": "2ad8ff62-d090-4835-9274-3b755ba0f8e6",
+        "scryfallId": "363f8761-91a7-47e8-9e15-3b73d59bc020",
+        "name": "Priest of Forgotten Gods",
+        "manaCost": "{1}{B}",
+        "cmc": 2,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Human Cleric",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Cleric"
+        ],
+        "oracleText": "{T}, Sacrifice two other creatures: Any number of target players each lose 2 life and sacrifice a creature of their choice. You add {B}{B} and draw a card. (Activate only as an instant.)",
+        "power": "1",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "8ec5256c69ebd0b5c5600915ad8fae8097a94875e8cf24ea0292f7b63d88a305",
+      "card": {
+        "oracleId": "691ba449-40e1-4976-8dab-9b1741ea37b8",
+        "scryfallId": "ae9a8e44-f5de-497d-be48-adf1bcbaec97",
+        "name": "Pyre of Heroes",
+        "manaCost": "{2}",
+        "cmc": 2,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "{2}, {T}, Sacrifice a creature: Search your library for a creature card that shares a creature type with the sacrificed creature and has mana value equal to 1 plus that creature's mana value. Put that card onto the battlefield, then shuffle. Activate only as a sorcery.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "bfd066e2ac5210f4f0476f7ecedd0a485d7531849b538d8dcb5d6c3d34799aae",
+      "card": {
+        "oracleId": "d895863e-a3c5-4e1f-bd28-e47a8717bbd0",
+        "scryfallId": "afd0ba67-cbb7-49fe-83a0-02e85a37d9d6",
+        "name": "Scavenged Brawler",
+        "manaCost": "{6}",
+        "cmc": 6,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact Creature — Construct",
+        "supertypes": [],
+        "types": [
+          "Artifact",
+          "Creature"
+        ],
+        "subtypes": [
+          "Construct"
+        ],
+        "oracleText": "Flying, vigilance, trample, lifelink\n{5}, Exile this card from your graveyard: Choose target creature. Put four +1/+1 counters, a flying counter, a vigilance counter, a trample counter, and a lifelink counter on that creature. Activate only as a sorcery.",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Lifelink",
+          "Vigilance",
+          "Trample"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e59048d1eb035f577b73c6cc53697f359b3471dc6392b269feac0bfd0e103bdb",
+      "card": {
+        "oracleId": "8c2dd8dc-8623-4518-b3fd-dcb9f647fa98",
+        "scryfallId": "c9ed183a-a78a-4934-9317-9f16b29e69a2",
+        "name": "Sly Instigator",
+        "manaCost": "{3}{U}",
+        "cmc": 4,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Human Wizard",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Wizard"
+        ],
+        "oracleText": "{U}, {T}: Until your next turn, target creature an opponent controls can't be blocked. Goad that creature. (Until your next turn, that creature attacks each combat if able and attacks a player other than you if able.)",
+        "power": "2",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Goad"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "0d79a2791bbb9273a0233f324677c632043361a3ad7beac1019501a9487a7232",
+      "card": {
+        "oracleId": "958c2a27-9fb1-42b4-a0ef-296584763a98",
+        "scryfallId": "06a972a4-0c1b-4f12-a5a5-fdea47c4cd35",
+        "name": "Stiltzkin, Moogle Merchant",
+        "manaCost": "{W}",
+        "cmc": 1,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Moogle",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Moogle"
+        ],
+        "oracleText": "Lifelink\n{2}, {T}: Target opponent gains control of another target permanent you control. If they do, you draw a card.",
+        "power": "1",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Lifelink"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "d6ce3afd2ab0a71278a62e5a1962f8661c0cd54a55fff23c4e8a514ba9d27fe9",
+      "card": {
+        "oracleId": "9c00b503-ae5e-4ce3-ad6a-92b541b2e3cd",
+        "scryfallId": "b588dc15-68e6-4cbb-9345-a921c10f862d",
+        "name": "Tariel, Reckoner of Souls",
+        "manaCost": "{4}{R}{W}{B}",
+        "cmc": 7,
+        "colors": [
+          "B",
+          "R",
+          "W"
+        ],
+        "colorIdentity": [
+          "B",
+          "R",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Angel",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Angel"
+        ],
+        "oracleText": "Flying, vigilance\n{T}: Choose a creature card at random from target opponent's graveyard. Put that card onto the battlefield under your control.",
+        "power": "4",
+        "toughness": "7",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Vigilance"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "326992cb35d3f9c2c81ae165412e424584bf986d094306354ed8ba180643e5b5",
+      "card": {
+        "oracleId": "4ecb8653-db8c-468a-853d-420ff62a7a8a",
+        "scryfallId": "162088ea-5f99-4244-9427-2fdfb2168fc3",
+        "name": "Will, Scion of Peace",
+        "manaCost": "{1}{W}{U}",
+        "cmc": 3,
+        "colors": [
+          "U",
+          "W"
+        ],
+        "colorIdentity": [
+          "U",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Human Wizard",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Wizard"
+        ],
+        "oracleText": "Vigilance\n{T}: Spells you cast this turn that are white and/or blue cost {X} less to cast, where X is the amount of life you gained this turn. Activate only as a sorcery.",
+        "power": "2",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Vigilance"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ac550fdbf3f5089732198f340217ed3cf0c12b6d8c45aace877c28f878efb822",
+      "card": {
+        "oracleId": "94723d61-3e29-4180-91bc-df37c4086a66",
+        "scryfallId": "42a97ec1-f613-49a5-9236-7fded1a81f3b",
+        "name": "Willowdusk, Essence Seer",
+        "manaCost": "{1}{B}{G}",
+        "cmc": 3,
+        "colors": [
+          "B",
+          "G"
+        ],
+        "colorIdentity": [
+          "B",
+          "G"
+        ],
+        "typeLine": "Legendary Creature — Dryad Druid",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Dryad",
+          "Druid"
+        ],
+        "oracleText": "{1}, {T}: Choose another target creature. Put a number of +1/+1 counters on it equal to the amount of life you gained this turn or the amount of life you lost this turn, whichever is greater. Activate only as a sorcery.",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "01614de7fa3558432245c78b603ca605348d489186ee31b717366a78ce944a96",
+      "card": {
+        "oracleId": "3589bcfc-42b0-414a-adce-bc690dc631c8",
+        "scryfallId": "df441bae-3b9c-46a9-8287-870c00d58a64",
+        "name": "Windbrisk Heights",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "Hideaway 4 (When this land enters, look at the top four cards of your library, exile one face down, then put the rest on the bottom in a random order.)\nThis land enters tapped.\n{T}: Add {W}.\n{W}, {T}: You may play the exiled card without paying its mana cost if you attacked with three or more creatures this turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Hideaway"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "fdaf4271ea7815dce21d38f852caea422fac935703d830428f8f35b3ee44d3f8",
+      "card": {
+        "oracleId": "99994c36-21ec-4a28-b850-d3f2ba8b7f19",
+        "scryfallId": "c949c600-cfb5-43e1-a410-e718cf36164a",
+        "name": "Wonderscape Sage",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Moonfolk Wizard",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Moonfolk",
+          "Wizard"
+        ],
+        "oracleText": "Flying\n{T}, Return a land you control to its owner's hand: Draw a card. Then discard a card unless that land had a nonbasic land type.",
+        "power": "1",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

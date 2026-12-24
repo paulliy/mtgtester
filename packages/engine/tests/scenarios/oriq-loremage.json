@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "card": "Oriq Loremage",
+  "supportCards": [
+    {
+      "name": "Scenario Tale",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 5 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "oriq-loremage-bury",
+      "title": "Oriq Loremage: bury a sorcery",
+      "clauses": [1],
+      "instructions": ["Tap Oriq Loremage and find Scenario Tale."],
+      "expectedOutcome": "Scenario Tale is in the graveyard and Oriq Loremage is 4/4.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Oriq Loremage"],
+          "libraryTop": ["Island", "Scenario Tale"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Oriq Loremage/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Tale/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Tale"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Oriq Loremage",
+            "power": 4,
+            "toughness": 4
+          }
+        }
+      ]
+    }
+  ]
+}

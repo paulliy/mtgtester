@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "card": "Nesting Grounds",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "nesting-grounds-move",
+      "title": "Nesting Grounds: move a counter",
+      "clauses": [2],
+      "instructions": [
+        "Activate Nesting Grounds with one Wastes, moving a counter from Scenario Bear to P2’s Forest."
+      ],
+      "expectedOutcome": "Scenario Bear has no counters and P2’s Forest has a stun counter.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Nesting Grounds",
+            {
+              "card": "Scenario Bear",
+              "counters": {
+                "stun": 1
+              }
+            },
+            "Wastes"
+          ]
+        },
+        "P2": {
+          "battlefield": ["Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Nesting Grounds.*Move/",
+          "targets": ["Scenario Bear", "Forest"]
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Scenario Bear",
+            "counter": "stun",
+            "equals": 0
+          }
+        },
+        {
+          "counters": {
+            "card": "Forest",
+            "player": "P2",
+            "counter": "stun",
+            "equals": 1
+          }
+        }
+      ]
+    }
+  ]
+}

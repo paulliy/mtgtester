@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "card": "Diamond City",
+  "supportCards": [
+    {
+      "name": "Scenario Rat",
+      "typeLine": "Creature — Rat",
+      "manaCost": "{B}",
+      "oracleText": "",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Archer",
+      "typeLine": "Creature — Elf Archer",
+      "manaCost": "{G}",
+      "oracleText": "",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "diamond-city-shield",
+      "title": "Diamond City: shield a creature",
+      "clauses": [3],
+      "instructions": [
+        "Cast Scenario Archer and Scenario Rat, then move the shield counter onto Scenario Archer."
+      ],
+      "expectedOutcome": "Scenario Archer has a shield counter and Diamond City has none.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Archer", "Scenario Rat"],
+          "battlefield": [
+            {
+              "card": "Diamond City",
+              "counters": {
+                "shield": 1
+              }
+            },
+            "Forest",
+            "Swamp"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Archer/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Rat/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Diamond City.*Move/",
+          "targets": ["Scenario Archer"]
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Scenario Archer",
+            "counter": "shield",
+            "equals": 1
+          }
+        },
+        {
+          "counters": {
+            "card": "Diamond City",
+            "counter": "shield",
+            "equals": 0
+          }
+        }
+      ]
+    }
+  ]
+}
