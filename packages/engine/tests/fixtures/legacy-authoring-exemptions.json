@@ -563,7 +563,7 @@
     },
     {
       "file": "packages/engine/src/cards/overrides/queen-marchesa-queens-gambit.ts",
-      "sha256": "8e4282080ac30f9421d5c222c0ffa365616d9faf64fce9e12225ecd865f896a6",
+      "sha256": "04f05920ac122a1497036376fa38775be76f8f7ce516dbf12ea8d7b598352dcd",
       "description": "Queen Marchesa"
     },
     {
@@ -788,7 +788,7 @@
     },
     {
       "file": "packages/engine/src/cards/overrides/queen-marchesa-queens-gambit.ts",
-      "sha256": "eaea2bdcb743307fcee628bfe27eb138db228f071342aa4a303ff43c09e32a5b",
+      "sha256": "6f84b0432988d35f535d460f77bb37f60a3489f44f282b59c5edbf7870d0c85f",
       "description": "registerQUEEN_MARCHESA_QUEENS_GAMBITOverrides"
     },
     {
