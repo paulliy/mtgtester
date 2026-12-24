@@ -6,12 +6,13 @@
  */
 
 import type { Color, OracleCard } from '@mtg/shared';
-import type { Effect, EffectRef } from '../ability';
+import type { CharacteristicChange, Effect, EffectRef } from '../ability';
 import { allOf, anyOf, IS_TOKEN, named, NONLAND, ofType, OPPONENTS, OTHER } from '../selector';
 import { constant, type Value } from '../value';
 
 import { parseDynamicCountValue } from './amount';
-import { parseEffectSentence } from './effect';
+import { parseCharacteristicPredicates } from './characteristics';
+import { parseEffectSentence, parseGrantedKeywordList } from './effect';
 import { knowsX, parseScope, type PlayerVerbOptions } from './player-verb';
 import {
   parseMassSubject,
@@ -42,6 +43,7 @@ export function parseInstruction(
     parseDiesThisTurn(s, alloc, card, opts) ??
     parseDestroyTheRest(s, card) ??
     parseChosenFollowUp(s, sentence) ??
+    parseEntersAs(s, sentence) ??
     parsePowerCompared(s, alloc, card) ??
     parseTurnParts(s, alloc) ??
     parsePlayers(s, alloc, card, opts) ??
@@ -131,6 +133,43 @@ function parseDestroyTheRest(s: string, card: OracleCard): Effect[] | null {
       chooser: random ? 'random' : m[1] === 'choose' ? 'you' : 'eachPlayer',
     },
   ];
+}
+
+/** "It gains indestructible" (Fated Return), with no duration: for as long as it stays there. */
+function parseLastingKeywords(text: string): CharacteristicChange[] | null {
+  const m = text.match(/^gains? ([a-z, ]+)$/);
+  const keywords = m === null ? null : parseGrantedKeywordList(m[1] as string);
+  return keywords === null
+    ? null
+    : keywords.map((addKeyword) => ({ op: { layer: 6, addKeyword } }));
+}
+
+/**
+ * "Return target creature card from your graveyard to the battlefield; it's a black Zombie in
+ * addition to its other colors and types": in place as it enters (CR 611.2e), so an enters trigger
+ * sees a Zombie. One that takes its abilities away also changes how it enters, which isn't read.
+ */
+function parseEntersAs(s: string, sentence: Sentence): Effect[] | null {
+  const m = s.match(
+    /^(.+?); (?:it|they|(?:that|the) (?:creature|permanent)|each of (?:them|those creatures)|those (?:creatures|permanents))(?: |')(.+ in addition to (?:its|their) other .+|gains? [a-z, ]+)$/,
+  );
+  if (m === null) return null;
+  const effects = sentence(m[1] as string);
+  const last = effects?.[effects.length - 1];
+  const predicates = (m[2] as string)
+    .replace(/^(?:s|re) /, 'is ')
+    .replace(/ in addition to their other /, ' in addition to its other ');
+  const becomes = parseLastingKeywords(m[2] as string) ?? parseCharacteristicPredicates(predicates);
+  if (effects === null || last === undefined || becomes === null) return null;
+  if (becomes.some(({ op }) => 'loseAllAbilities' in op)) return null;
+  if (
+    last.op !== 'graveyardToBattlefield' &&
+    last.op !== 'graveyardToBattlefieldEach' &&
+    last.op !== 'reanimateEachChosen' &&
+    last.op !== 'returnDiedTriggerObject'
+  )
+    return null;
+  return [...effects.slice(0, -1), { ...last, becomes }];
 }
 
 /** "Up to three target creatures can't block this turn; goad them" and stun counters on "each". */

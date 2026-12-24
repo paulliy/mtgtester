@@ -11,6 +11,7 @@
  * Every parser returns null for text it does not know, and null leaves the card unmodeled.
  */
 
+import { parseFlashThisTurn, parseThisTurnTrigger, startsThisTurnTrigger } from './this-turn';
 import {
   parseCoinFlipSentence,
   parseInsteadSentence,
@@ -273,10 +274,28 @@ export function splitMyriadGrant(
 
 /** Split a line into sentences, dropping the terminal period of each. */
 export function splitSentences(line: string): string[] {
+  const sentences = plainSentences(line);
+  const lasting = sentences.findIndex(startsThisTurnTrigger);
+  // "Whenever you attack this turn, create two … tokens. Sacrifice them …": the trigger's own text.
+  return lasting < 0
+    ? sentences
+    : [...sentences.slice(0, lasting), sentences.slice(lasting).join('. ')];
+}
+
+/**
+ * "Return … to the battlefield. That creature is a black Zombie in addition to its other colors and
+ * types." (Rise from the Grave), "It gains indestructible." (Fated Return): the second sentence is
+ * what it enters as, so the two are one.
+ */
+const ENTERS_AS_RE =
+  /(\bbattlefield\b[^."]*)\. (?=(?:it's|it is|(?:that|the) (?:creature|permanent) is|they're|they are|each of (?:them|those creatures) is|those (?:creatures|permanents) are|it has flying and is) [^."]+ in addition to (?:its|their) other |(?:it|that creature|they) gains? (?!haste\b)[a-z, ]+(?:\.|$))/gi;
+
+function plainSentences(line: string): string[] {
   return (
     line
       // A sentence that ends inside its quotation: `… with "~ can't block." Creatures you control …`.
       .replace(/("(?:~|this token) can't block)\."(?=\s|$)/gi, '$1".')
+      .replace(ENTERS_AS_RE, '$1; ')
       // "Choose any number of target creatures. Each of those creatures gains persist …" (Cauldron
       // of Souls) is one instruction to the creatures chosen.
       .replace(
@@ -2584,6 +2603,8 @@ function parseEffectSentenceUntraced(
   // a timing permission for the controller until the turn ends (CR 601.3b, 514.2).
   if (s === 'you may cast spells this turn as though they had flash')
     return [{ op: 'castAsThoughFlashThisTurn' }];
+  const flash = parseFlashThisTurn(s, card);
+  if (flash !== null) return flash;
   // "transform this creature" is the modern templating; "transform ~" the older printing that
   // `substituteSelfName` produces. Both name the ability's own source (CR 701.28a).
   if (
@@ -3711,9 +3732,17 @@ function parseEffectSentenceUntraced(
     }
   }
   {
-    const m = s.match(/^(each opponent|each player|that player) gets (a|\w+) poison counters?$/);
+    const m = s.match(
+      /^(each opponent|each player|that player|its controller) gets (a|\w+) poison counters?$/,
+    );
     const count = m === null ? null : parseAmount(m[2] as string);
     if (m !== null && m[1] === 'that player' && opts.eventPlayer !== true) return null;
+    if (m !== null && m[1] === 'its controller') {
+      // "Whenever a creature blocks, its controller gets a poison counter" (Noxious Assault).
+      if (opts.triggerObject !== true || opts.lastTarget !== undefined || count === null)
+        return null;
+      return [{ op: 'giveTargetPoisonCounters', target: { controllerOf: 'triggerObject' }, count }];
+    }
     if (m !== null && count !== null)
       return [
         {
@@ -5485,6 +5514,13 @@ function parseEffectSentenceUntraced(
         },
       ];
     }
+    // "Put all creature cards from all graveyards onto the battlefield under your control" (Rise of
+    // the Dark Realms, Grimoire of the Dead).
+    const rise = s.match(
+      /^put all (.+?) cards from all graveyards onto the battlefield under your control$/,
+    );
+    const risen = rise === null ? null : parseCardFilterPhrase(rise[1] as string, card);
+    if (risen !== null) return [{ op: 'graveyardToBattlefieldEach', filter: risen, scope: 'all' }];
     const vaults = s.match(
       /^return all (.+?) cards from all graveyards to the battlefield( tapped)? under their owners' control$/,
     );
@@ -6370,7 +6406,8 @@ function graveyardHeadSupported(head: TriggerHead): boolean {
 }
 
 export function parseTriggerLine(line: string, card: OracleCard): Ability[] | null {
-  let lower = line.toLowerCase();
+  // "Whenever a nontoken, non-Angel creature you control dies" (Valkyrie's Call): two adjectives.
+  let lower = line.toLowerCase().replace(/^(whenever an? nontoken), (?=non)/, '$1 ');
   // An ability that names its own graveyard functions there (CR 113.6k). When its own departure or
   // its host's is the event ("When enchanted creature dies, return this card from your graveyard
   // …", Screams from Within) it triggers from the battlefield instead (CR 603.10a).
@@ -7222,6 +7259,7 @@ function parseXTargetsSentence(
 export function parseEffectSentence(
   ...args: Parameters<typeof parseEffectSentenceUntraced>
 ): ReturnType<typeof parseEffectSentenceUntraced> {
+  if (startsThisTurnTrigger(args[0])) return parseThisTurnTrigger(args[0], args[2]);
   // A merged "A. If C, B instead." is read as that choice or not at all.
   if (/; if [^,]+, instead /i.test(args[0]))
     return parseInsteadSentence(

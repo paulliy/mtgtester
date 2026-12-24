@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "card": "Noxious Assault",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Guard",
+      "typeLine": "Creature — Soldier",
+      "manaCost": "{W}",
+      "oracleText": "",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "noxious-assault-blocked",
+      "title": "Noxious Assault: a block",
+      "clauses": [1],
+      "instructions": [
+        "Cast Noxious Assault, then attack P2 with Scenario Bear, a 2/2. P2 blocks with Scenario Guard."
+      ],
+      "expectedOutcome": "P2 has one poison counter and Scenario Bear is 4/4.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Forest", "Forest", "Forest", "Forest", "Forest", "Scenario Bear"],
+          "hand": ["Noxious Assault"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Guard"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Noxious Assault/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P2",
+          "choose": "Declare blockers",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "poison": {
+            "player": "P2",
+            "equals": 1
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 4,
+            "toughness": 4
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}

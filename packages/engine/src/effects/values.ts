@@ -84,6 +84,7 @@ function scopedPermanents(
     ...(chosenOption === undefined ? {} : { chosenOption }),
   };
   return selectPermanents(ctx, selector, source).filter((perm) => {
+    if (scope.notYetEntered?.has(perm.cardId) === true) return false;
     if (who === 'you') return perm.controllerId === scope.controllerId;
     if (who === 'opponents') return perm.controllerId !== scope.controllerId;
     return true;

@@ -3271,6 +3271,13 @@
       "reason": "Its condition selects attachedToSource, which never matches in a condition (chunk 011)."
     },
     {
+      "name": "Rise of the Dark Realms",
+      "oracleId": "e5223a09-f732-4747-8914-e6546ab0ef4c",
+      "patchSha256": "c91c7a6fea8925186a4e55e1c6c49704c361418058e2397d568c8af7128c6408",
+      "batch": "api-01",
+      "reason": "the grammar now reads its line"
+    },
+    {
       "name": "Roadside Reliquary",
       "oracleId": "2fb13687-0518-4ba0-a5ae-dd609464b026",
       "patchSha256": "498bdd3dba7dbe0f5d46ef54a985c49d00352d2d92fb2ba1be62fe5e420620cc",

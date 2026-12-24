@@ -2864,6 +2864,22 @@ function parseCharacteristicPhrase(text: string, card: OracleCard): Selector | u
  * Sliver, Whirlwing Stormbrood's "sorcery spells and Dragon spells"), CR 601.3b.
  */
 function parseCastAsThoughFlash(lower: string, card: OracleCard): RuleStatic[] | null {
+  // "During each opponent's end step, you may cast spells as though they had flash" (Final-Word
+  // Phantom).
+  const endStep = lower.match(/^during each opponent's end step, (you may cast .+)$/);
+  if (endStep !== null)
+    return (
+      parseCastAsThoughFlash(endStep[1] as string, card)?.map((rule) => ({
+        ...(rule as Extract<RuleStatic, { kind: 'castAsThoughFlash' }>),
+        condition: {
+          kind: 'allOf' as const,
+          of: [
+            { kind: 'not' as const, of: { kind: 'yourTurn' as const } },
+            { kind: 'duringStep' as const, step: 'end' as const },
+          ],
+        },
+      })) ?? null
+    );
   const m = lower.match(/^(you|any player) may cast (?:(.+?) )?spells as though they had flash$/);
   if (m === null) return null;
   const allPlayers = m[1] === 'any player';
@@ -4100,6 +4116,32 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
       },
     ];
   }
+  {
+    // Vizier of Remedies; Mowu, Loyal Companion.
+    const m = lower.match(
+      /^if one or more ([+-]1\/[+-]1) counters would be put on (~|a creature you control), that many (plus one )?\1 counters (minus one )?are put on it instead$/,
+    );
+    if (m !== null && (m[3] === undefined) !== (m[4] === undefined))
+      return [
+        {
+          kind: 'counterPlacementReplacement',
+          filter: m[2] === '~' ? SELF : allOf(ofType('Creature'), YOURS),
+          counter: m[1] as string,
+          multiplier: 1,
+          addition: m[3] === undefined ? -1 : 1,
+        },
+      ];
+  }
+  if (lower === "creatures your opponents control can't have +1/+1 counters put on them")
+    return [
+      {
+        kind: 'counterPlacementReplacement',
+        filter: allOf(ofType('Creature'), OPPONENTS),
+        counter: '+1/+1',
+        multiplier: 0,
+        addition: 0,
+      },
+    ];
   if (PLUS_COUNTER_ADDITION_RE.test(lower)) {
     return [
       {
@@ -6727,6 +6769,19 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         const count = parseDynamicCountValue(arwen[3] as string, card);
         if (affects !== null && count !== null) {
           additionalCountersOnEntry.push({ affects, counter: arwen[2] as string, count });
+          continue;
+        }
+      }
+      // "… enter with an additional +1/+1 counter on them for each creature that died under your
+      // control this turn" (Gorma, the Gullet).
+      const gorma = lower.match(
+        /^((?:nontoken |other )?creatures you control) enter with an additional ([+-][0-9]+[/][+-][0-9]+) counter on them(?: for each (.+))?$/,
+      );
+      if (gorma !== null) {
+        const affects = parseSubject(gorma[1] as string, card);
+        const count = gorma[3] === undefined ? constant(1) : parseForEachCount(gorma[3], card);
+        if (affects !== null && count !== null) {
+          additionalCountersOnEntry.push({ affects, counter: gorma[2] as string, count });
           continue;
         }
       }

@@ -798,6 +798,7 @@ const effectExpressions = {
   mill: { count: numberValue },
   gainEnergy: { amount: numberValue },
   createEmblem: {},
+  thisTurnAbility: {},
   targetPlayerMaySearchNamed: {},
   gainLife: { amount: numberValue },
   loseLife: { amount: numberValue },

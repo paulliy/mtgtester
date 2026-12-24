@@ -802,6 +802,13 @@ export interface EngineEmblem {
   ruleStatics?: RuleStatic[];
   /** When the emblem was created (CR 613.7), set with `staticEffects`. */
   timestamp?: number;
+  /**
+   * "Whenever you gain life this turn, …" (Vizkopa Guildmage): not a real emblem but a delayed
+   * triggered ability that can trigger any number of times until the cleanup step (CR 603.7b).
+   * Its source is the source of the ability that made it (CR 603.7d-e), kept here. A rule for
+   * the turn ("you may cast creature spells this turn as though they had flash") is held the same way.
+   */
+  thisTurn?: { sourceCardId: CardId; sourceObjectId?: string; sourceOracleId: OracleId };
 }
 /** What "skips their next …" can name. */
 export type SkippedPart = 'untapStep' | 'combatPhase' | 'turn';
