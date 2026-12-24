@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "card": "Elven Passage",
+  "supportCards": [
+    {
+      "name": "Scenario Archer",
+      "typeLine": "Creature — Elf Archer",
+      "manaCost": "{G}",
+      "oracleText": "",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "elven-passage-behold",
+      "title": "Elven Passage: behold an Elf",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "Tap and sacrifice Elven Passage, paying 1 life, and find Forest. You control Scenario Archer, an Elf."
+      ],
+      "expectedOutcome": "Forest is untapped and P1 has 39 life.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Elven Passage",
+            "Scenario Archer"
+          ],
+          "libraryTop": [
+            "Forest"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Elven Passage/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Forest/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 39
+          }
+        },
+        {
+          "tapped": {
+            "card": "Forest",
+            "equals": false,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

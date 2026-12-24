@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "card": "Beguiler of Wills",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{4}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Guard",
+      "typeLine": "Creature — Soldier",
+      "manaCost": "{W}",
+      "oracleText": "",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "beguiler-of-wills-beguile",
+      "title": "Beguiler of Wills: beguile",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "With two creatures, tap Beguiler of Wills, targeting P2’s Scenario Bear, which has power 2."
+      ],
+      "expectedOutcome": "P1 controls Scenario Bear.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Beguiler of Wills",
+            "Scenario Guard"
+          ]
+        },
+        "P2": {
+          "battlefield": [
+            "Scenario Bear",
+            "Scenario Ogre"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Beguiler of Wills/",
+          "targets": [
+            "Scenario Bear"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": [
+              "Scenario Bear"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "card": "The Golden Throne",
+  "supportCards": [
+    {
+      "name": "Scenario Blast",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Scenario Blast deals 7 damage to any target."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "the-golden-throne-life-support",
+      "title": "The Golden Throne: life support",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "At 4 life, cast Scenario Blast, 7 damage, at yourself."
+      ],
+      "expectedOutcome": "The Golden Throne is exiled and P1 has 1 life.",
+      "seats": {
+        "P1": {
+          "life": 4,
+          "hand": [
+            "Scenario Blast"
+          ],
+          "battlefield": [
+            "The Golden Throne",
+            "Mountain"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Blast/",
+          "targets": [
+            "P1"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 1
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": [
+              "The Golden Throne"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

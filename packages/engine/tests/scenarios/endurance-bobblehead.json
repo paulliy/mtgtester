@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "card": "Endurance Bobblehead",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Strike",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "endurance-bobblehead-endure",
+      "title": "Endurance Bobblehead: endure",
+      "clauses": [
+        2
+      ],
+      "instructions": [
+        "Activate Endurance Bobblehead with three Wastes, targeting Scenario Bear, then cast Scenario Strike to destroy it."
+      ],
+      "expectedOutcome": "Scenario Bear is indestructible, 3/2 and still there.",
+      "seats": {
+        "P1": {
+          "hand": [
+            "Scenario Strike"
+          ],
+          "battlefield": [
+            "Endurance Bobblehead",
+            "Scenario Bear",
+            "Wastes",
+            "Wastes",
+            "Wastes",
+            "Wastes"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Endurance Bobblehead/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Strike/",
+          "targets": [
+            "Scenario Bear"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 3,
+            "toughness": 2
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Bear",
+            "player": "P1",
+            "has": [
+              "indestructible"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "card": "Phyrexian Vindicator",
+  "supportCards": [
+    {
+      "name": "Scenario Ray",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Scenario Ray deals 3 damage to any target."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "phyrexian-vindicator-reflect",
+      "title": "Phyrexian Vindicator: send it back",
+      "clauses": [
+        2
+      ],
+      "instructions": [
+        "Cast Scenario Ray, 3 damage, at Phyrexian Vindicator and send the damage to P2."
+      ],
+      "expectedOutcome": "The Vindicator takes no damage and P2 has 37 life.",
+      "seats": {
+        "P1": {
+          "hand": [
+            "Scenario Ray"
+          ],
+          "battlefield": [
+            "Phyrexian Vindicator",
+            "Mountain"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Ray/",
+          "targets": [
+            "Phyrexian Vindicator"
+          ]
+        },
+        {
+          "player": "P1",
+          "choose": "Targets for Phyrexian Vindicator",
+          "targets": [
+            "P2"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": [
+              "Phyrexian Vindicator"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

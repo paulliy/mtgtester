@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "card": "Lena, Selfless Champion",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Strike",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "lena-selfless-champion-save",
+      "title": "Lena, Selfless Champion: a selfless save",
+      "clauses": [
+        2
+      ],
+      "instructions": [
+        "Sacrifice Lena, a 3/3, then cast Scenario Strike to destroy Scenario Bear."
+      ],
+      "expectedOutcome": "Scenario Bear, with power 2, is indestructible and stays.",
+      "seats": {
+        "P1": {
+          "hand": [
+            "Scenario Strike"
+          ],
+          "battlefield": [
+            "Lena, Selfless Champion",
+            "Scenario Bear",
+            "Wastes"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Lena/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Strike/",
+          "targets": [
+            "Scenario Bear"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": [
+              "Scenario Bear"
+            ]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": [
+              "Lena, Selfless Champion"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
