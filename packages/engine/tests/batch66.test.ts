@@ -118,7 +118,6 @@ const cast = (name: string, ...targets: string[]) =>
   P1(`/^Cast ${name}/`, targets.length === 0 ? undefined : targets);
 const PASS = P1('Pass priority');
 
-const YES = P1('/^Yes/');
 const attack = (...defenders: string[]) => P1('Declare attackers', defenders);
 const COMBAT = { continue: { throughCombat: true } };
 const END_STEP = { continue: { toEndStep: true } };

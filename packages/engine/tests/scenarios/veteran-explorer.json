@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "card": "Veteran Explorer",
+  "supportCards": [
+    {
+      "name": "Scenario Doom",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "veteran-explorer-each-may-search",
+      "title": "Veteran Explorer: each player may search",
+      "clauses": [1],
+      "instructions": [
+        "Destroy Veteran Explorer with Scenario Doom. P1 and P2 search, P3 and P4 don't."
+      ],
+      "expectedOutcome": "P1 finds Forest and Plains, and P2 finds Island and Mountain.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Doom"],
+          "battlefield": ["Veteran Explorer", "Swamp"],
+          "libraryTop": ["Forest", "Plains"]
+        },
+        "P2": {
+          "libraryTop": ["Island", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Doom/",
+          "targets": ["Veteran Explorer"]
+        },
+        {
+          "player": "P1",
+          "choose": "Search your library"
+        },
+        {
+          "player": "P2",
+          "choose": "Search your library"
+        },
+        {
+          "player": "P3",
+          "choose": "Do not search"
+        },
+        {
+          "player": "P4",
+          "choose": "Do not search"
+        },
+        {
+          "player": "P1",
+          "choose": "/Forest/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Plains/"
+        },
+        {
+          "player": "P2",
+          "choose": "/Island/"
+        },
+        {
+          "player": "P2",
+          "choose": "/Mountain/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Swamp", "Forest", "Plains"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Island", "Mountain"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "card": "Go-Shintai of Hidden Cruelty",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Shrine",
+      "typeLine": "Creature — Shrine",
+      "manaCost": "{1}",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "go-shintai-of-hidden-cruelty-toughness-bound",
+      "title": "Go-Shintai of Hidden Cruelty: X is the number of Shrines",
+      "clauses": [2],
+      "instructions": [
+        "Move to your end step with two Shrines, pay {1} and destroy P2's Scenario Bear."
+      ],
+      "expectedOutcome": "Scenario Bear is destroyed. Scenario Ogre, with toughness 3, can't be chosen.",
+      "continue": {
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Go-Shintai of Hidden Cruelty", "Scenario Shrine", "Swamp"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Pay /"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Targets for/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}
