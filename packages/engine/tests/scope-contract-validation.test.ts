@@ -120,6 +120,8 @@ describe('scope contracts (ADR 0034 decision 2)', () => {
       'sacrificedToughness',
       'sacrificedManaValue',
       'sacrificedLegendary',
+      // Written as a cost that takes exactly one object is paid (`payAbilityCosts`).
+      'costObject',
       // Written by the `rollDie` effect for the later effects of the same resolution.
       'dieRolled',
       // Written by `destroyEach` for the later effects of the same resolution.

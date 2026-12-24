@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "card": "Instrument of the Bards",
+  "supportCards": [
+    {
+      "name": "Scenario Captain",
+      "typeLine": "Legendary Creature — Human Soldier",
+      "manaCost": "{W}",
+      "oracleText": "",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Archer",
+      "typeLine": "Creature — Elf Archer",
+      "manaCost": "{G}",
+      "oracleText": "",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "instrument-of-the-bards-legend",
+      "title": "Instrument of the Bards: find a legend",
+      "clauses": [2],
+      "instructions": [
+        "With one harmony counter, activate Instrument of the Bards with four Forests and find Scenario Captain, a legendary card."
+      ],
+      "expectedOutcome": "Scenario Captain is in P1’s hand and P1 has a Treasure.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "Instrument of the Bards",
+              "counters": {
+                "harmony": 1
+              }
+            },
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest"
+          ],
+          "libraryTop": ["Island", "Scenario Captain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Instrument of the Bards/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Captain/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Captain"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Treasure"]
+          }
+        }
+      ]
+    }
+  ]
+}

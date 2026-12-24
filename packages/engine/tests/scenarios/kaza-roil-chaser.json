@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "card": "Kaza, Roil Chaser",
+  "supportCards": [
+    {
+      "name": "Scenario Adept",
+      "typeLine": "Creature — Human Wizard",
+      "manaCost": "{U}",
+      "oracleText": "",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Spark",
+      "typeLine": "Sorcery",
+      "manaCost": "{4}{R}",
+      "oracleText": "You gain 7 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "kaza-roil-chaser-discount",
+      "title": "Kaza, Roil Chaser: a cheaper spell",
+      "clauses": [2],
+      "instructions": [
+        "With two Wizards, tap Kaza, then cast Scenario Spark, which costs {4}{R}, with three Mountains."
+      ],
+      "expectedOutcome": "P1 has 47 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Spark"],
+          "battlefield": ["Kaza, Roil Chaser", "Scenario Adept", "Mountain", "Mountain", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Kaza, Roil Chaser/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Spark/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 47
+          }
+        }
+      ]
+    }
+  ]
+}

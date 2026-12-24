@@ -125,6 +125,8 @@ export type ContinuousOp =
    * concrete `addProtection` per application rather than `applyOpTo` reading it directly.
    */
   | { layer: 6; addProtectionFromChosenColor: true }
+  /** "Protection from each color that's not in your commander's color identity" (Commander's Plate). */
+  | { layer: 6; addProtectionOutsideCommanderIdentity: true }
   /** Grant a triggered ability — "Equipped creature has 'Whenever …'". */
   | { layer: 6; addTrigger: Ability }
   /** Grant an activated ability — "Equipped creature has '{T}: Deal 1 damage...'". */

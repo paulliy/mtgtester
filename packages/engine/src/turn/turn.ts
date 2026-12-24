@@ -130,6 +130,7 @@ function* untapStep(ctx: GameContext, skipped: boolean): GameGen<void> {
   ctx.state.creaturesDiedThisTurn = 0;
   delete ctx.state.modifiedCreatureDiedThisTurn;
   delete ctx.state.attackedThisTurnPlayers;
+  delete ctx.state.attackersThisTurn;
   delete ctx.state.turnHistory;
   delete ctx.state.abilityResolutionsThisTurn;
   delete ctx.state.onceEachTurnActionsTaken;

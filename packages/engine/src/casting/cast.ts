@@ -903,6 +903,8 @@ function* proposeCast(
     // does when `moveObject` takes a card out of the graveyard. The casting checkpoint restores
     // it if this proposal is rolled back.
     if (ctx.state.temporaryFlashback !== undefined) delete ctx.state.temporaryFlashback[obj.cardId];
+    if (ctx.state.graveyardCastThisTurn !== undefined)
+      delete ctx.state.graveyardCastThisTurn[obj.cardId];
   }
   const spellCard: EngineCardObject = {
     ...obj,
