@@ -10324,6 +10324,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'pyromancers-goggles.json',
+    file: scenarioFile(
+      'pyromancers-goggles.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/pyromancers-goggles.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'quest-for-renewal.json',
     file: scenarioFile(
       'quest-for-renewal.json',
