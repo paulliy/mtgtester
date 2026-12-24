@@ -13,7 +13,7 @@ defineProps<{ cards: SpectatorCard[] }>();
 const cardPreview = useCardPreviewStore();
 
 function onEnter(card: SpectatorCard, event: MouseEvent): void {
-  cardPreview.show({ scryfallId: card.scryfallId, name: card.name });
+  cardPreview.show({ scryfallId: card.scryfallId, name: card.name }, event.currentTarget);
   cardPreview.updateCursor(event.clientX, event.clientY);
 }
 function onMove(event: MouseEvent): void {

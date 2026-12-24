@@ -1762,7 +1762,7 @@ function showCardPreview(
   card: { scryfallId: string | null; name: string },
   event: MouseEvent,
 ): void {
-  cardPreview.show({ scryfallId: card.scryfallId, name: card.name });
+  cardPreview.show({ scryfallId: card.scryfallId, name: card.name }, event.currentTarget);
   cardPreview.updateCursor(event.clientX, event.clientY);
 }
 
@@ -1780,7 +1780,7 @@ function focusCardPreview(
   event: FocusEvent,
 ): void {
   const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
-  cardPreview.show({ scryfallId: card.scryfallId, name: card.name });
+  cardPreview.show({ scryfallId: card.scryfallId, name: card.name }, event.currentTarget);
   cardPreview.updateCursor(rect.right, rect.bottom);
 }
 
