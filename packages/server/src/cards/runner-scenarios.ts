@@ -1914,6 +1914,14 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'cactus-preserve.json',
+    file: scenarioFile('cactus-preserve.json', readFileSync(new URL('../../../../packages/engine/tests/scenarios/cactus-preserve.json', import.meta.url), 'utf8')),
+  },
+  {
+    name: 'caduceus-staff-of-hermes.json',
+    file: scenarioFile('caduceus-staff-of-hermes.json', readFileSync(new URL('../../../../packages/engine/tests/scenarios/caduceus-staff-of-hermes.json', import.meta.url), 'utf8')),
+  },
+  {
     name: 'call-the-spirit-dragons.json',
     file: scenarioFile(
       'call-the-spirit-dragons.json',
@@ -6739,6 +6747,10 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'heartflame-duelist-heartflame-slash.json',
+    file: scenarioFile('heartflame-duelist-heartflame-slash.json', readFileSync(new URL('../../../../packages/engine/tests/scenarios/heartflame-duelist-heartflame-slash.json', import.meta.url), 'utf8')),
+  },
+  {
     name: 'heartless-hidetsugu.json',
     file: scenarioFile(
       'heartless-hidetsugu.json',
@@ -7825,6 +7837,10 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
         'utf8',
       ),
     ),
+  },
+  {
+    name: 'krrik-son-of-yawgmoth.json',
+    file: scenarioFile('krrik-son-of-yawgmoth.json', readFileSync(new URL('../../../../packages/engine/tests/scenarios/krrik-son-of-yawgmoth.json', import.meta.url), 'utf8')),
   },
   {
     name: 'kwain-itinerant-meddler.json',
@@ -9347,6 +9363,10 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'myr-superion.json',
+    file: scenarioFile('myr-superion.json', readFileSync(new URL('../../../../packages/engine/tests/scenarios/myr-superion.json', import.meta.url), 'utf8')),
+  },
+  {
     name: 'mystical-teachings.json',
     file: scenarioFile(
       'mystical-teachings.json',
@@ -10196,6 +10216,10 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'painful-truths.json',
+    file: scenarioFile('painful-truths.json', readFileSync(new URL('../../../../packages/engine/tests/scenarios/painful-truths.json', import.meta.url), 'utf8')),
+  },
+  {
     name: 'panther-habit.json',
     file: scenarioFile(
       'panther-habit.json',
@@ -10306,6 +10330,10 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
         'utf8',
       ),
     ),
+  },
+  {
+    name: 'pentad-prism.json',
+    file: scenarioFile('pentad-prism.json', readFileSync(new URL('../../../../packages/engine/tests/scenarios/pentad-prism.json', import.meta.url), 'utf8')),
   },
   {
     name: 'perception-bobblehead.json',
@@ -11522,6 +11550,10 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'riders-of-gavony.json',
+    file: scenarioFile('riders-of-gavony.json', readFileSync(new URL('../../../../packages/engine/tests/scenarios/riders-of-gavony.json', import.meta.url), 'utf8')),
+  },
+  {
     name: 'riders-of-rohan.json',
     file: scenarioFile(
       'riders-of-rohan.json',
@@ -12620,6 +12652,10 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'silvergill-adept.json',
+    file: scenarioFile('silvergill-adept.json', readFileSync(new URL('../../../../packages/engine/tests/scenarios/silvergill-adept.json', import.meta.url), 'utf8')),
+  },
+  {
     name: 'simian-spirit-guide.json',
     file: scenarioFile(
       'simian-spirit-guide.json',
@@ -13025,6 +13061,10 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
         'utf8',
       ),
     ),
+  },
+  {
+    name: 'spellskite.json',
+    file: scenarioFile('spellskite.json', readFileSync(new URL('../../../../packages/engine/tests/scenarios/spellskite.json', import.meta.url), 'utf8')),
   },
   {
     name: 'spellstutter-sprite.json',
@@ -13868,6 +13908,10 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'telepathy.json',
+    file: scenarioFile('telepathy.json', readFileSync(new URL('../../../../packages/engine/tests/scenarios/telepathy.json', import.meta.url), 'utf8')),
+  },
+  {
     name: 'temple-altisaur.json',
     file: scenarioFile(
       'temple-altisaur.json',
@@ -14404,6 +14448,10 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'tinder-wall.json',
+    file: scenarioFile('tinder-wall.json', readFileSync(new URL('../../../../packages/engine/tests/scenarios/tinder-wall.json', import.meta.url), 'utf8')),
+  },
+  {
     name: 'titanoth-rex.json',
     file: scenarioFile(
       'titanoth-rex.json',
@@ -14599,6 +14647,10 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
         'utf8',
       ),
     ),
+  },
+  {
+    name: 'tributary-instructor.json',
+    file: scenarioFile('tributary-instructor.json', readFileSync(new URL('../../../../packages/engine/tests/scenarios/tributary-instructor.json', import.meta.url), 'utf8')),
   },
   {
     name: 'triskelion.json',

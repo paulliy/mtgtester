@@ -1065,8 +1065,7 @@ export function searchPayment(
       const capacity =
         [...alternatives.values()].reduce((sum, count) => sum + count, 0) +
         [...repeats.values()].reduce((sum, count) => sum + count, 0);
-      if (payer.manaEntries.length + capacity < totalPips(cost) - lifePips)
-        return null;
+      if (payer.manaEntries.length + capacity < totalPips(cost) - lifePips) return null;
       // The same bound with colors: each source at its ceiling, a dynamic one making any type.
       // Nothing an activation does can beat that, so if the static solver cannot pay from it,
       // no order of activations can, and the search would only exhaust its budget proving so.

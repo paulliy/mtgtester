@@ -13986,5 +13986,142 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Trinket'));
       await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Plains'));
     },
+    'spellskite-take-the-spell': async (page) => {
+      await passUntil(page, page.locator('.stack li').filter({ hasText: /Scenario Ruin/ }));
+      await activateAtStack(page, 'Spellskite', /Change a target/, /Scenario Ruin/);
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Spellskite'));
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Ogre'));
+    },
+    'krrik-cast-for-life': async (page) => {
+      await castOnly(page, "K'rrik, Son of Yawgmoth");
+      await passStackUntil(page, permanent(page, 'P1', "K'rrik, Son of Yawgmoth"));
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '34' }));
+    },
+    'krrik-pay-life': async (page) => {
+      await castOnly(page, 'Scenario Shade');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Shade'));
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '36' }));
+      await passStackUntil(page, powerToughness(page, 'P1', "K'rrik, Son of Yawgmoth", '3/3'));
+      await attack(page, [["K'rrik, Son of Yawgmoth", 'P2']]);
+      await passUntil(page, life(page, 'P1').filter({ hasText: '39' }));
+      await passUntil(page, life(page, 'P2').filter({ hasText: '37' }));
+    },
+    'caduceus-high-life': async (page) => {
+      await equipTo(page, 'Caduceus, Staff of Hermes', 'Scenario Bear');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Bear', '7/7'));
+      await expect(keyword(page, 'P1', 'Scenario Bear', 'indestructible')).toHaveCount(1);
+      await attack(page, [['Scenario Bear', 'P2']]);
+      await passUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Ogre'));
+      await passUntil(page, life(page, 'P1').filter({ hasText: '47' }));
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Bear'));
+    },
+    'painful-truths-three-colors': async (page) => {
+      await castOnly(page, 'Painful Truths');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '37' }));
+      await passStackUntil(page, hand(page, 'Forest'));
+      await passStackUntil(page, hand(page, 'Mountain'));
+      await passStackUntil(page, hand(page, 'Plains'));
+      await expect(hand(page, 'Swamp')).toHaveCount(0);
+    },
+    'tinder-wall-mana': async (page) => {
+      await attack(page, [['Scenario Bear', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+      await castAtSeat(page, 'Scenario Blaze', 'P2');
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '35' }));
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Tinder Wall'));
+    },
+    'tinder-wall-block': async (page) => {
+      const blockers = page.getByRole('button', { name: /Declare blockers/ });
+      await passUntil(page, blockers);
+      await blockers.click();
+      await page
+        .locator('.combat-assignment-row')
+        .filter({ hasText: 'Tinder Wall' })
+        .getByRole('button', { name: /Scenario Scout/ })
+        .click();
+      await page.getByRole('button', { name: /Confirm blocks/ }).click();
+      await activateAtPermanent(page, 'Tinder Wall', /damage/, ['P2', 'Scenario Scout']);
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Scout'));
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Tinder Wall'));
+    },
+    'cactus-preserve-enters': async (page) => {
+      await playLand(page, 'Cactus Preserve');
+      await passStackUntil(page, permanent(page, 'P1', 'Cactus Preserve'));
+      await expect(tapBadge(page, 'P1', 'Cactus Preserve')).toHaveCount(1);
+    },
+    'cactus-preserve-mana': async (page) => {
+      await castOnly(page, 'Scenario Vine');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '43' }));
+      await expect(tapBadge(page, 'P1', 'Cactus Preserve')).toHaveCount(1);
+    },
+    'cactus-preserve-creature': async (page) => {
+      // The tile's middle holds its mana buttons, so the click goes to its name.
+      const source = permanent(page, 'P1', 'Cactus Preserve').first();
+      await passUntil(page, source.and(actionable(page)));
+      await source.click({ position: { x: 12, y: 6 } });
+      const row = page
+        .locator('.source-actions')
+        .getByRole('button', { name: /creature/ })
+        .first();
+      if (await visibleSoon(row)) await row.click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, powerToughness(page, 'P1', 'Cactus Preserve', '5/5'));
+      await expect(keyword(page, 'P1', 'Cactus Preserve', 'reach')).toHaveCount(1);
+    },
+    'pentad-prism-sunburst': async (page) => {
+      await castOnly(page, 'Pentad Prism');
+      await passStackUntil(page, permanent(page, 'P1', 'Pentad Prism'));
+      await passStackUntil(
+        page,
+        permanent(page, 'P1', 'Pentad Prism').locator('.counters').filter({ hasText: '2' }),
+      );
+      await castOnly(page, 'Scenario Sprout');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '43' }));
+      await passStackUntil(
+        page,
+        permanent(page, 'P1', 'Pentad Prism').locator('.counters').filter({ hasText: '1' }),
+      );
+    },
+    'telepathy-reveal-hands': async (page) => {
+      await castOnly(page, 'Telepathy');
+      await passStackUntil(page, permanent(page, 'P1', 'Telepathy'));
+      const revealed = page.locator('.opponent[data-seat="P2"]');
+      for (const name of ['Scenario Bear', 'Scenario Ogre'])
+        await expect(revealed.getByRole('img', { name }).first()).toBeVisible();
+    },
+    'tributary-instructor-mentor': async (page) => {
+      await attack(page, [
+        ['Tributary Instructor', 'P2'],
+        ['Scenario Bear', 'P2'],
+      ]);
+      await passUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Bear'));
+      await passStackUntil(page, hand(page, 'Forest'));
+      await passUntil(page, life(page, 'P2').filter({ hasText: '36' }));
+    },
+    'myr-superion-creature-mana': async (page) => {
+      await castOnly(page, 'Myr Superion');
+      await passStackUntil(page, permanent(page, 'P1', 'Myr Superion'));
+      await expect(tapBadge(page, 'P1', 'Scenario Druid')).toHaveCount(1);
+      await expect(tapBadge(page, 'P1', 'Island')).toHaveCount(0);
+    },
+    'heartflame-duelist-lifelink': async (page) => {
+      await castAtSeat(page, 'Scenario Spark', 'P2');
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '37' }));
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '43' }));
+    },
+    'silvergill-adept-reveal': async (page) => {
+      await castOnly(page, 'Silvergill Adept');
+      await passStackUntil(page, permanent(page, 'P1', 'Silvergill Adept'));
+      await passStackUntil(page, hand(page, 'Forest'));
+      await expect(hand(page, 'Scenario Merfolk')).toHaveCount(1);
+    },
+    'riders-of-gavony-ogres': async (page) => {
+      await castOnly(page, 'Riders of Gavony');
+      await passStackUntil(page, page.getByRole('button', { name: /Ogre/ }).first());
+      await page.getByRole('button', { name: /Ogre/ }).first().click();
+      await passStackUntil(page, permanent(page, 'P1', 'Riders of Gavony'));
+      await attack(page, [['Scenario Squire', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+    },
   };
 }

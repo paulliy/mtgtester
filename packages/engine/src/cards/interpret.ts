@@ -7387,7 +7387,10 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     if (guarded !== null) {
       const affects = parseSubject(guarded[1] as string, card);
       if (affects !== null) {
-        staticEffects.push({ affects, op: { layer: 6, addProtectionFromChosenCreatureType: true } });
+        staticEffects.push({
+          affects,
+          op: { layer: 6, addProtectionFromChosenCreatureType: true },
+        });
         continue;
       }
     }

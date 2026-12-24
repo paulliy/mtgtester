@@ -1436,7 +1436,9 @@ function parseTargetClauseUntraced(
     return { ...rest, filter: rest.filter === undefined ? same : allOf(rest.filter, same) };
   }
   // "attacking creature with lesser power" (mentor), "creature it's blocking" (Tinder Wall).
-  const toSource = cleaned.match(/^(.+?) (?:(with lesser power)|(?:it's|~ is|this creature is) blocking)$/);
+  const toSource = cleaned.match(
+    /^(.+?) (?:(with lesser power)|(?:it's|~ is|this creature is) blocking)$/,
+  );
   if (toSource !== null) {
     const rest = parseTargetClauseUntraced(toSource[1] as string);
     if (rest === null || rest.kind !== 'creature') return null;

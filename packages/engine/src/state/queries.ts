@@ -2985,11 +2985,7 @@ export function opponentsWhoCanGainLife(ctx: GameContext, playerId: PlayerId): E
 }
 
 /** "You can spend mana of any type to cast creature spells" (Vizier of the Menagerie). */
-function spendsAnyTypeToCast(
-  ctx: GameContext,
-  playerId: PlayerId,
-  spell: SpellBeingCast,
-): boolean {
+function spendsAnyTypeToCast(ctx: GameContext, playerId: PlayerId, spell: SpellBeingCast): boolean {
   return gatherRuleStatics(ctx).some(
     ({ static: rule, controllerId, sourceCardId }) =>
       rule.kind === 'spendAnyTypeToCast' &&
