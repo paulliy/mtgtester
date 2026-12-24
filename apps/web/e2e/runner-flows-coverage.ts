@@ -2287,6 +2287,14 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
       const black = page.getByRole('button', { name: /^Distribute 2 mana \(allowed: \{B\}/ });
       await passStackUntil(page, black);
+      // The two mana can be one of each color, and not three.
+      const more = (color: string) => page.getByRole('button', { name: `One more to ${color}` });
+      const confirmSplit = page.getByRole('button', { name: 'Confirm split' });
+      await more('Black').click();
+      await expect(confirmSplit).toBeDisabled();
+      await more('Green').click();
+      await expect(confirmSplit).toBeEnabled();
+      await expect(more('Green')).toBeDisabled();
       await black.click();
       await passUntil(page, inZone(page, 'P1', 'Graveyard', 'Culling Ritual'));
       await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
@@ -2352,6 +2360,39 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await passUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Wall'));
       await expect(life(page, 'P2')).toHaveText('40');
       await expect(permanent(page, 'P1', 'Treasure')).toHaveCount(0);
+    },
+    // The trample damage is divided by hand: lethal to the blocker, the rest to P2.
+    'reaver-cleaver-tramples-past-a-blocker': async (page) => {
+      const cleaver = permanent(page, 'P1', 'The Reaver Cleaver').first();
+      await passUntil(page, cleaver.and(actionable(page)));
+      await cleaver.click();
+      const bear = permanent(page, 'P1', 'Scenario Bear').first();
+      await expect(bear).toHaveClass(/targetable|actionable/);
+      await bear.click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, bear.locator('.pt').filter({ hasText: '3/3' }));
+      await attack(page, [['Scenario Bear', 'P2']]);
+      const split = page.locator('.split-panel');
+      await passUntil(page, split);
+      const wall = split.getByLabel('Assigned to Scenario Wall');
+      const button = (name: string | RegExp) => split.getByRole('button', { name });
+      // It opens on the usual play: 1 is lethal to the Wall, so 2 go past it.
+      await expect(wall).toHaveText('1');
+      await expect(split.getByLabel(/^Assigned to .*P2/)).toHaveText('2');
+      // The Wall has to have lethal damage before any goes past it.
+      await button('One less to Scenario Wall').click();
+      await button(/^One more to .*P2/).click();
+      await expect(split.locator('.split-confirm')).toContainText('lethal damage');
+      await expect(button('Confirm split')).toBeDisabled();
+      await button(/^One less to .*P2/).click();
+      await expect(split.locator('.split-confirm')).toContainText('1 left to assign.');
+      await button('One more to Scenario Wall').click();
+      await button('Confirm split').click();
+      await passUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Wall')).toHaveCount(1);
+      const treasure = permanent(page, 'P1', 'Treasure').first();
+      await passStackUntil(page, treasure);
+      await expect(treasure.locator('.stack-count-badge')).toHaveText(/2/);
     },
     'fumigate-gains-per-creature': async (page) => {
       await cast(page, 'Fumigate', /Fumigate[^]*resolves/);
