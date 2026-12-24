@@ -264,6 +264,24 @@ test('a seeded player game plays a land, casts a spell, and abandons cleanly', a
   expect(report).toContain('### P1 decklist (engine order)');
   expect(report).not.toMatch(/### P[234] decklist/);
 
+  // The menu lies over an opponent's board: Escape or a press anywhere else puts it away.
+  const menu = page.locator('#player-settings');
+  await settings.click();
+  await expect(menu).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(menu).toBeHidden();
+  // On a phone the log comes after the boards, so opening it brings it on screen.
+  await page.setViewportSize({ width: 390, height: 844 });
+  const log = page.getByRole('button', { name: 'Game log', exact: true });
+  if ((await log.getAttribute('aria-expanded')) === 'true') await log.click();
+  await settings.click();
+  await expect(menu).toBeVisible();
+  await log.click();
+  await expect(menu).toBeHidden();
+  await expect(page.locator('#player-game-info h2')).toBeInViewport({ ratio: 1 });
+  await page.screenshot({ path: test.info().outputPath('phone-log.png') });
+  await page.setViewportSize(desktop);
+
   // A new turn brings a new land drop, so with a land in hand passing asks again; "Pass anyway"
   // passes. Without one there is nothing to remind, which the opening check above covered.
   const landInHand = await playableLand.isVisible();
