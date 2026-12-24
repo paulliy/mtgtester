@@ -69,7 +69,7 @@ export function parseChoiceSentence(
 }
 
 /** Ops whose `count` may be multiplied by how many accepted the offer. */
-const MULTIPLIED: ReadonlySet<Effect['op']> = new Set(['draw', 'createToken', 'createTokenCopyOf']);
+const MULTIPLIED: ReadonlySet<Effect['op']> = new Set(['draw', 'createToken']);
 
 export function parseTemptingOffer(s: string, sentence: Sentence): Effect[] | null {
   const m = s.match(/^(?:then )?each opponent may (.+); for each opponent who does, (.+)$/);
@@ -80,6 +80,18 @@ export function parseTemptingOffer(s: string, sentence: Sentence): Effect[] | nu
   if (offer === null || reward === null) return null;
   // The offer is followed with another player as "you", so only what any player can do alone.
   if (![...offer, ...reward].every((effect) => MULTIPLIED.has(effect.op))) return null;
+  // Everyone's offered tokens are created at once, which takes plain ones only.
+  if (
+    offer.some(
+      (effect) =>
+        effect.op === 'createToken' &&
+        (effect.tapped === true ||
+          effect.powerOverride !== undefined ||
+          effect.toughnessOverride !== undefined ||
+          effect.together !== undefined),
+    )
+  )
+    return null;
   return [
     {
       op: 'opponentsMay',

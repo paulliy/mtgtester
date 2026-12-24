@@ -54,6 +54,11 @@ const SUPPORT = [
   { ...creature('Scenario Mammoth', 'Elephant', '4'), manaCost: '{3}{G}' },
   creature('Scenario Dredger', 'Zombie', '1', 'Dredge 5'),
   spell('Scenario Idol', 'Artifact', ''),
+  spell(
+    'Scenario Greeter',
+    'Enchantment',
+    'Whenever one or more creatures enter, you gain 1 life.',
+  ),
   spell('Scenario Study', 'Instant', 'Draw a card.'),
   spell('Scenario Doom', 'Instant', 'Destroy target creature.'),
   spell('Scenario Rally', 'Sorcery', 'Create two 1/1 white Soldier creature tokens.'),
@@ -177,6 +182,29 @@ describe('batch 63', () => {
         }),
       ).toEqual([]);
       expect(count('Rabbit')).toBe(1);
+    });
+
+    it('tempt-offer-one-event — the opponents who accept create their tokens at the same time', () => {
+      expect(
+        play('Tempt with Bunnies', {
+          seats: {
+            P1: {
+              hand: ['Tempt with Bunnies'],
+              battlefield: [...lands('Plains', 3), 'Scenario Greeter'],
+            },
+          },
+          script: [
+            cast('Tempt with Bunnies'),
+            P2('Accept'),
+            P3('Accept'),
+            P4('Accept'),
+            P1('/^Scenario Greeter/'),
+            P1('/^Scenario Greeter/'),
+          ],
+          // The first Rabbit, the three offered ones, then the reward: three events, not five.
+          expect: [life('P1', 43)],
+        }),
+      ).toEqual([]);
     });
 
     it('tempting-contract — Tempting Contract makes a Treasure for each opponent who takes one', () => {

@@ -14159,17 +14159,35 @@ function* executeAbilityEffects(
           ...ability,
           targets: ability.targets.map(({ controller: _controller, ...spec }) => spec),
         };
-        for (const opponent of accepted)
-          yield* executeAbility(
-            ctx,
-            { ...source, controllerId: opponent.id },
-            { ...offered, effects: effect.offer },
-            targets,
-            triggerObjectCardId,
-            extraScope,
-            countTargets,
-            divisionAmounts,
-          );
+        for (const step of effect.offer) {
+          // The opponents who accepted create their tokens at the same time (CR 101.4).
+          if (step.op === 'createToken') {
+            yield* createTokenGroups(
+              ctx,
+              accepted.map(({ id }) => ({
+                id,
+                tokens: [
+                  {
+                    spec: step.spec,
+                    count: evaluateValueIn(ctx, step.count, { ...scope, controllerId: id }),
+                  },
+                ],
+              })),
+            );
+            continue;
+          }
+          for (const opponent of accepted)
+            yield* executeAbility(
+              ctx,
+              { ...source, controllerId: opponent.id },
+              { ...offered, effects: [step] },
+              targets,
+              triggerObjectCardId,
+              extraScope,
+              countTargets,
+              divisionAmounts,
+            );
+        }
         if (accepted.length > 0)
           yield* executeAbility(
             ctx,
