@@ -1,6 +1,11 @@
 import { playerProtectedFromEverything } from '../state/phasing';
 import { offBattlefieldSubtypes, offBattlefieldTypes } from '../state/off-battlefield-types';
-import { getDefByOracleId, playerHasHexproofStatic, spellDefinitionOf } from '../state/queries';
+import {
+  gatherRuleStatics,
+  getDefByOracleId,
+  playerHasHexproofStatic,
+  spellDefinitionOf,
+} from '../state/queries';
 import type { ObjectId, PlayerId } from '@mtg/shared';
 import type { TargetKind, TargetSpec } from '../cards/ability';
 import { playerFilterAlwaysTrue } from '../cards/effect-reference-contracts';
@@ -210,6 +215,11 @@ export function targetIsLegal(
     }
   };
   if (kind === 'cardInGraveyard') {
+    // "Cards in graveyards can't be the targets of spells or abilities" (Ground Seal).
+    if (
+      gatherRuleStatics(ctx).some((entry) => entry.static.kind === 'graveyardCardsCantBeTargeted')
+    )
+      return false;
     const ownerSlot = spec.graveyardOwnerSlot;
     const chosenOwner = ownerSlot === undefined ? undefined : context.chosenTargets?.[ownerSlot];
     // The earlier slot may hold a permanent: its controller is the player (Goblin Welder).

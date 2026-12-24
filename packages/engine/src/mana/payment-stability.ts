@@ -332,6 +332,8 @@ const OPS_OUTSIDE_PAYMENT = [
   'addWard',
   'addToxic',
   'addRoomAbilityTrigger',
+  // Only the kinds in `GRANTABLE_RULE_STATICS` are granted, and no payment reads one of those.
+  'addRuleStatic',
   'addProtection',
   'addProtectionFromChosenColor',
   'addProtectionOutsideCommanderIdentity',
@@ -604,6 +606,7 @@ const RULES_IRRELEVANT_TO_PRODUCTION: ReadonlySet<string> = new Set([
   'cantBeSacrificed',
   'opponentsCantCauseSacrifice',
   'cantBeTargetedByOpponentAbilities',
+  'graveyardCardsCantBeTargeted',
   'attachedCantBeTargetedByOpponents',
   'cantBlockAlone',
   'crewPower',

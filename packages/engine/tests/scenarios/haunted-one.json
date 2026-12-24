@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "card": "Haunted One",
+  "supportCards": [
+    {
+      "name": "Scenario Drummer",
+      "typeLine": "Legendary Creature — Human Cleric",
+      "manaCost": "{2}",
+      "oracleText": "{T}: You gain 1 life.",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Knight",
+      "typeLine": "Creature — Human Knight",
+      "manaCost": "{W}",
+      "oracleText": "",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Doom",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "haunted-one-undying",
+      "title": "Haunted One: a Human comes back",
+      "clauses": [1],
+      "instructions": [
+        "Tap Scenario Drummer for 1 life. Then cast Scenario Doom on Scenario Knight, which is a Human too."
+      ],
+      "expectedOutcome": "Scenario Drummer is 4/2. Scenario Knight comes back with a +1/+1 counter, so it is 2/2. Scenario Bear is still 2/2.",
+      "commanders": {
+        "P1": ["Scenario Drummer"]
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Doom"],
+          "battlefield": [
+            "Haunted One",
+            "Scenario Drummer",
+            "Scenario Knight",
+            "Scenario Bear",
+            "Wastes"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Scenario Drummer/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Doom/",
+          "targets": ["Scenario Knight"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Drummer",
+            "power": 4,
+            "toughness": 2
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Knight",
+            "power": 2,
+            "toughness": 2
+          }
+        },
+        {
+          "counters": {
+            "card": "Scenario Knight",
+            "counter": "+1/+1",
+            "equals": 1
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 2,
+            "toughness": 2
+          }
+        }
+      ]
+    }
+  ]
+}

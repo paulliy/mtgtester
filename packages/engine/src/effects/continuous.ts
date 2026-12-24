@@ -1176,7 +1176,10 @@ function applyOpTo(
         chars.ward = null;
         delete chars.toxic;
         delete chars.additionalRoomTriggers;
+        delete chars.grantedRuleStatics;
+        delete chars.grantedStaticEffects;
         chars.protectionFrom = [];
+        delete chars.protectionSparingAuras;
         // Its own printed evasion goes; a restriction something else imposes stays (Aqueous Form).
         chars.cantBeBlocked = chars.imposedCantBeBlocked === true;
         chars.loseAbilities = true;
@@ -1188,10 +1191,17 @@ function applyOpTo(
       } else if ('addWard' in op) {
         chars.ward = op.addWard;
       } else if ('addProtection' in op) {
-        for (const c of op.addProtection)
-          if (!chars.protectionFrom.includes(c)) {
-            chars.protectionFrom.push(c);
-          }
+        for (const c of op.addProtection) {
+          const had = chars.protectionFrom.includes(c);
+          if (!had) chars.protectionFrom.push(c);
+          // Any other effect giving the same protection removes Auras as usual.
+          if (op.sparesAuras !== true)
+            chars.protectionSparingAuras = (chars.protectionSparingAuras ?? []).filter(
+              (quality) => quality !== c,
+            );
+          else if (!had)
+            chars.protectionSparingAuras = [...(chars.protectionSparingAuras ?? []), c];
+        }
       } else if ('addTrigger' in op) {
         chars.triggers.push(op.addTrigger);
       } else if ('denyKeywords' in op) {
@@ -1208,6 +1218,10 @@ function applyOpTo(
         chars.toxic = (chars.toxic ?? 0) + op.addToxic;
       } else if ('addRoomAbilityTrigger' in op) {
         chars.additionalRoomTriggers = (chars.additionalRoomTriggers ?? 0) + 1;
+      } else if ('addRuleStatic' in op) {
+        chars.grantedRuleStatics = [...(chars.grantedRuleStatics ?? []), op.addRuleStatic];
+      } else if ('addStaticEffect' in op) {
+        chars.grantedStaticEffects = [...(chars.grantedStaticEffects ?? []), op.addStaticEffect];
       } else if ('setCantBeBlocked' in op) {
         chars.cantBeBlocked = true;
         chars.imposedCantBeBlocked = true;
@@ -1402,7 +1416,16 @@ function cloneWork(work: WorkMap): WorkMap {
         ...(entry.chars.additionalRoomTriggers !== undefined
           ? { additionalRoomTriggers: entry.chars.additionalRoomTriggers }
           : {}),
+        ...(entry.chars.grantedRuleStatics === undefined
+          ? {}
+          : { grantedRuleStatics: [...entry.chars.grantedRuleStatics] }),
+        ...(entry.chars.grantedStaticEffects === undefined
+          ? {}
+          : { grantedStaticEffects: [...entry.chars.grantedStaticEffects] }),
         protectionFrom: [...entry.chars.protectionFrom],
+        ...(entry.chars.protectionSparingAuras === undefined
+          ? {}
+          : { protectionSparingAuras: [...entry.chars.protectionSparingAuras] }),
         cantBeBlocked: entry.chars.cantBeBlocked,
         ...(entry.chars.imposedCantBeBlocked === undefined
           ? {}
@@ -1574,6 +1597,7 @@ function finishLayer4(ctx: GameContext, work: WorkMap): void {
       delete chars.toxic;
       delete chars.additionalRoomTriggers;
       chars.protectionFrom = [];
+      delete chars.protectionSparingAuras;
     }
 
     // Most permanents have no basic land type, printed or current: nothing changed.
@@ -1670,6 +1694,24 @@ function runLayers(ctx: GameContext, perms: EnginePermanent[]): LayerPassResult 
   } finally {
     layerPassDepth--;
   }
+}
+
+/** The layer 7d effects of static abilities that layer 6 gave a permanent (Inspiring Leader). */
+function grantedStatics(work: WorkMap): LayerEffect[] {
+  const out: LayerEffect[] = [];
+  for (const { perm, chars } of work.values())
+    for (const { affects: selector, op } of chars.grantedStaticEffects ?? [])
+      out.push({
+        applies: {
+          kind: 'selector',
+          selector,
+          source: { cardId: perm.cardId, controllerId: perm.controllerId },
+        },
+        op,
+        timestamp: perm.timestamp,
+        granted: true,
+      });
+  return out;
 }
 
 function runLayerPass(
@@ -1802,7 +1844,7 @@ function runLayerPass(
   }
   applyCounters(work); // 7c
   passCandidates.clear();
-  applyGroup(ctx, work, group('7d'), false);
+  applyGroup(ctx, work, [...group('7d'), ...grantedStatics(work)], false);
   applyGroup(ctx, work, group('7e'), false);
 
   const out = new Map<string, Characteristics>();

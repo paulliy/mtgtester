@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "card": "Obeka, Brute Chronologist",
+  "supportCards": [
+    {
+      "name": "Scenario Tithe",
+      "typeLine": "Enchantment",
+      "manaCost": "{1}",
+      "oracleText": "At the beginning of your end step, you lose 5 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "obeka-brute-chronologist-end",
+      "title": "Obeka, Brute Chronologist: end your turn",
+      "clauses": [1],
+      "instructions": ["Activate Obeka, Brute Chronologist and choose to end the turn."],
+      "expectedOutcome": "Scenario Tithe never triggered, so you still have 40 life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Obeka, Brute Chronologist", "Scenario Tithe"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Obeka, Brute Chronologist/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^End the turn/"
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}

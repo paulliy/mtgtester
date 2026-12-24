@@ -26,6 +26,7 @@ import {
   runBeginningAndPrecombatMain,
   runTurn,
   runEndingPhase,
+  untilTurnEnds,
   takeSkip,
 } from '../turn/turn';
 
@@ -216,31 +217,8 @@ export function* playPreparedScenario(
   }
 }
 
-function* playPreparedScenarioBody(
-  ctx: GameContext,
-  spec: PreparedScenarioSpec,
-): GameGen<GameResult> {
-  const state = ctx.state;
-  if (
-    spec.continueThroughNextTurn === true &&
-    (spec.continueThroughCombat !== true ||
-      spec.continueToPostcombatMain !== true ||
-      spec.continueToEndStep !== true)
-  )
-    throw new Error(
-      'continueThroughNextTurn requires combat, postcombat main, and end-step continuations',
-    );
-  emit(ctx, 'gameStart', { seed: state.seed, players: state.seating });
-  emit(ctx, 'startingPlayer', { player: state.currentTurnPlayer });
-  if (
-    spec.continueThroughNextTurn === true &&
-    (spec.continueToNextUpkeep === true ||
-      (spec.continueThroughUpkeeps ?? 0) > 0 ||
-      (spec.continueThroughPrecombatMains ?? 0) > 0 ||
-      spec.continueThroughNextPrecombatMain === true ||
-      spec.continueThroughNextCombat === true)
-  )
-    throw new Error('prepared scenario must choose one next-turn continuation');
+/** What a prepared scenario plays of the arranged turn: its priority window and the parts asked for. */
+function* preparedTurn(ctx: GameContext, spec: PreparedScenarioSpec): GameGen<void> {
   yield* runPrioritySequence(ctx);
   if (spec.continueThroughCombat === true) {
     emptyManaPools(ctx);
@@ -266,6 +244,34 @@ function* playPreparedScenarioBody(
     yield* priorityCheckpoint(ctx);
     yield* runPrioritySequence(ctx);
   }
+}
+
+function* playPreparedScenarioBody(
+  ctx: GameContext,
+  spec: PreparedScenarioSpec,
+): GameGen<GameResult> {
+  const state = ctx.state;
+  if (
+    spec.continueThroughNextTurn === true &&
+    (spec.continueThroughCombat !== true ||
+      spec.continueToPostcombatMain !== true ||
+      spec.continueToEndStep !== true)
+  )
+    throw new Error(
+      'continueThroughNextTurn requires combat, postcombat main, and end-step continuations',
+    );
+  emit(ctx, 'gameStart', { seed: state.seed, players: state.seating });
+  emit(ctx, 'startingPlayer', { player: state.currentTurnPlayer });
+  if (
+    spec.continueThroughNextTurn === true &&
+    (spec.continueToNextUpkeep === true ||
+      (spec.continueThroughUpkeeps ?? 0) > 0 ||
+      (spec.continueThroughPrecombatMains ?? 0) > 0 ||
+      spec.continueThroughNextPrecombatMain === true ||
+      spec.continueThroughNextCombat === true)
+  )
+    throw new Error('prepared scenario must choose one next-turn continuation');
+  const turnEnded = yield* untilTurnEnds(ctx, preparedTurn(ctx, spec));
   const upkeepCount = spec.continueThroughUpkeeps ?? (spec.continueToNextUpkeep === true ? 1 : 0);
   const mainCount = spec.continueThroughPrecombatMains ?? 0;
   if (!Number.isSafeInteger(mainCount) || mainCount < 0 || mainCount > 8)
@@ -277,12 +283,13 @@ function* playPreparedScenarioBody(
       spec.continueThroughNextCombat === true
     )
       throw new Error('prepared scenario must choose one next-turn continuation');
+    let ended = turnEnded;
     for (let index = 0; index < mainCount; index++) {
-      yield* runEndingPhase(ctx);
+      if (!ended) yield* untilTurnEnds(ctx, runEndingPhase(ctx));
       emptyManaPools(ctx);
       advanceToNextTurnPlayer(ctx);
       state.turnNumber += 1;
-      yield* runBeginningAndPrecombatMain(ctx);
+      ended = yield* untilTurnEnds(ctx, runBeginningAndPrecombatMain(ctx));
     }
   }
   if (spec.continueThroughNextPrecombatMain === true || spec.continueThroughNextCombat === true) {
@@ -291,11 +298,15 @@ function* playPreparedScenarioBody(
     emptyManaPools(ctx);
     advanceToNextTurnPlayer(ctx);
     state.turnNumber += 1;
-    yield* runBeginningAndPrecombatMain(ctx);
-    if (spec.continueThroughNextCombat === true) {
-      emptyManaPools(ctx);
-      yield* runCombatAndExtraCombats(ctx);
-    }
+    yield* untilTurnEnds(
+      ctx,
+      (function* (): GameGen<void> {
+        yield* runBeginningAndPrecombatMain(ctx);
+        if (spec.continueThroughNextCombat !== true) return;
+        emptyManaPools(ctx);
+        yield* runCombatAndExtraCombats(ctx);
+      })(),
+    );
   }
   if (!Number.isSafeInteger(upkeepCount) || upkeepCount < 0 || upkeepCount > state.players.length)
     throw new Error('prepared continuation requires zero to one rotation of upkeeps');
@@ -310,19 +321,20 @@ function* playPreparedScenarioBody(
     // time counter at their owner's upkeep.
     queueSuspendUpkeepTriggers(ctx);
     yield* priorityCheckpoint(ctx);
-    yield* runPrioritySequence(ctx);
+    yield* untilTurnEnds(ctx, runPrioritySequence(ctx));
   }
   if (spec.continueThroughNextTurn === true) {
     // Complete the active turn through the ordinary cleanup routine before advancing. This
     // preserves delayed cleanup effects, turn-based actions and production turn transitions.
+    // A turn an effect ended has had its cleanup step.
     emptyManaPools(ctx);
-    yield* cleanupStep(ctx);
-    emit(
-      ctx,
-      'turnEnd',
-      { turn: state.turnNumber, player: state.currentTurnPlayer },
-      state.currentTurnPlayer,
-    );
+    if (!turnEnded && !(yield* untilTurnEnds(ctx, cleanupStep(ctx))))
+      emit(
+        ctx,
+        'turnEnd',
+        { turn: state.turnNumber, player: state.currentTurnPlayer },
+        state.currentTurnPlayer,
+      );
     advanceToNextTurnPlayer(ctx);
     state.turnNumber += 1;
     yield* runTurn(ctx);

@@ -11,12 +11,13 @@ import type { Phase, PlayerId, Step } from '@mtg/shared';
 import { evaluateCondition } from '../cards/condition';
 import { chooseCard } from '../effects/choose';
 import { computeCharacteristics, matchesSelector } from '../effects/continuous';
-import { runCombatPhase } from '../combat/combat';
+import { endCombatCleanup, runCombatPhase } from '../combat/combat';
 import type { EnginePermanent } from '../state/types';
 import type { GameGen } from '../decisions';
 import { addSagaLoreCounters, drawCards, endUntilEotEffects } from '../effects/resolve';
 import { emit, debug } from '../log/log';
-import { priorityCheckpoint } from '../sba/sba';
+import { priorityCheckpoint, stateBasedActionsOnly } from '../sba/sba';
+import { TurnEndedSignal } from '../signals';
 import {
   additionalTypedTriggerCopies,
   discardCard,
@@ -112,6 +113,7 @@ function* untapStep(ctx: GameContext, skipped: boolean): GameGen<void> {
   for (const player of ctx.state.players) {
     player.landsPlayedThisTurn = 0;
     player.cardsDrawnThisTurn = 0;
+    delete player.drawEventsThisTurn;
     delete player.manaSpentThisTurn;
     player.cardsDrawnThisDrawStep = 0;
     player.spellsCastThisTurn = 0;
@@ -145,6 +147,7 @@ function* untapStep(ctx: GameContext, skipped: boolean): GameGen<void> {
   // this clears for every permanent on the battlefield — not just the active player's.
   for (const perm of ctx.state.battlefield) {
     perm.activationsThisTurn = [];
+    delete perm.onceManaUsedThisTurn;
     if (perm.triggeredOnceThisTurn !== undefined) delete perm.triggeredOnceThisTurn;
     if (perm.attackedThisTurn === true) perm.attackedThisTurn = false;
     if (perm.timesAttackedThisTurn !== undefined) delete perm.timesAttackedThisTurn;
@@ -806,6 +809,44 @@ export function* runBeginningAndPrecombatMain(ctx: GameContext): GameGen<void> {
 }
 
 export function* runTurn(ctx: GameContext): GameGen<void> {
+  yield* untilTurnEnds(ctx, wholeTurn(ctx));
+}
+
+/**
+ * Run part of a turn. If an effect ends the turn during it (CR 724.1), skip straight to the cleanup
+ * step, finish the turn there, and return true: nothing after `part` in the turn happens.
+ */
+export function* untilTurnEnds(ctx: GameContext, part: GameGen<void>): GameGen<boolean> {
+  try {
+    yield* part;
+    return false;
+  } catch (signal) {
+    if (!(signal instanceof TurnEndedSignal)) throw signal;
+  }
+  const player = ctx.state.currentTurnPlayer;
+  for (;;) {
+    delete ctx.state.turnEnding;
+    // CR 724.1c: state-based actions, but no priority and no ability put on the stack yet.
+    yield* stateBasedActionsOnly(ctx);
+    // CR 724.1d: everything is removed from combat, and no step before the cleanup step begins, so
+    // "at the beginning of the end step" abilities don't trigger (CR 724.1e).
+    endCombatCleanup(ctx);
+    delete ctx.state.currentCombatId;
+    emptyManaPools(ctx);
+    setPhase(ctx, 'ending', null);
+    try {
+      yield* cleanupStep(ctx);
+      break;
+    } catch (signal) {
+      // The turn was ended during its cleanup step: a new cleanup step begins.
+      if (!(signal instanceof TurnEndedSignal)) throw signal;
+    }
+  }
+  emit(ctx, 'turnEnd', { turn: ctx.state.turnNumber, player }, player);
+  return true;
+}
+
+function* wholeTurn(ctx: GameContext): GameGen<void> {
   yield* runBeginningAndPrecombatMain(ctx);
 
   yield* runCombatAndExtraCombats(ctx);

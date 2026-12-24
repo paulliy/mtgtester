@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "card": "Wall of Roots",
+  "supportCards": [
+    {
+      "name": "Scenario Growth",
+      "typeLine": "Sorcery",
+      "manaCost": "{G}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "wall-of-roots-mana",
+      "title": "Wall of Roots: mana for a counter",
+      "clauses": [2],
+      "instructions": ["Make {G} with Wall of Roots and cast Scenario Growth."],
+      "expectedOutcome": "You have 43 life, and Wall of Roots is 0/4.",
+      "manualMana": ["P1"],
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Growth"],
+          "battlefield": ["Wall of Roots"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Wall of Roots/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Growth/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "stats": {
+            "card": "Wall of Roots",
+            "power": 0,
+            "toughness": 4
+          }
+        }
+      ]
+    }
+  ]
+}

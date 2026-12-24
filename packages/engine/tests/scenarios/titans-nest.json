@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "card": "Titans' Nest",
+  "supportCards": [
+    {
+      "name": "Scenario Bloom",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}{G}",
+      "oracleText": "You gain 3 life."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "titans-nest-mana",
+      "title": "Titans' Nest: a graveyard card for mana",
+      "clauses": [2],
+      "instructions": [
+        "Make {C} with Titans' Nest by exiling Scenario Bear, then cast Scenario Bloom, which costs {1}{G}, with your one Forest."
+      ],
+      "expectedOutcome": "You have 43 life. Scenario Bear is in exile, and Scenario Ogre is still in your graveyard.",
+      "manualMana": ["P1"],
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Bloom"],
+          "graveyard": ["Scenario Bear", "Scenario Ogre"],
+          "battlefield": ["Titans' Nest", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Titans' Nest/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bloom/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

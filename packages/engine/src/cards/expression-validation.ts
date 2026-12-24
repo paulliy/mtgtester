@@ -363,6 +363,7 @@ const conditionShapes = {
   },
   excessDamageDealtTo: { scope: oneOf('opponents') },
   opponentDealtDamageThisTurn: { minDamage: finite },
+  sourceYouControlledDealtDamageThisTurn: { minDamage: finite },
   opponentDiscardedThisTurn: {},
   opponentCombatDamagedByLegendaryThisTurn: {},
   extraTurn: {},
@@ -758,6 +759,7 @@ const effectExpressions = {
   counterAndCreateTokenForController: { count: numberValue },
   sacrifice: {},
   sacrificeOneThen: { selector: selector },
+  pumpSharingCreatureTypeUntilEot: { power: finite, toughness: finite },
   discardOneThen: { count: optional(positiveInteger) },
   chooseCreatureTypeThen: {},
   doThen: {
@@ -1096,6 +1098,7 @@ const effectExpressions = {
   setMustBlockThisTurn: {},
   extraCombatPhase: {},
   becomeMonarch: {},
+  endTheTurn: {},
   ringTemptsYou: {},
   ventureIntoDungeon: {},
   takeInitiative: {},

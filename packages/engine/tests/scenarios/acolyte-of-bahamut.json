@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "card": "Acolyte of Bahamut",
+  "supportCards": [
+    {
+      "name": "Scenario Captain",
+      "typeLine": "Legendary Creature — Human Knight",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Wyrm",
+      "typeLine": "Creature — Dragon",
+      "manaCost": "{3}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "acolyte-of-bahamut-dragon",
+      "title": "Acolyte of Bahamut: a Dragon for one mana",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Wyrm, which costs {3}, with your one Wastes."],
+      "expectedOutcome": "Scenario Wyrm is on the battlefield.",
+      "commanders": {
+        "P1": ["Scenario Captain"]
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Wyrm"],
+          "battlefield": ["Acolyte of Bahamut", "Scenario Captain", "Wastes"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Wyrm/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Wyrm"]
+          }
+        }
+      ]
+    }
+  ]
+}
