@@ -2744,6 +2744,7 @@ function sourcePowerNow(ctx: GameContext, source: EffectSource): { sourcePower?:
     controllerId: source.controllerId,
     sourceCardId: source.cardId,
     ...(source.id === undefined ? {} : { sourceObjectId: source.id }),
+    ...(source.lastKnownFacts === undefined ? {} : { sourceFacts: source.lastKnownFacts }),
   })?.power;
   return power === undefined ? {} : { sourcePower: power };
 }

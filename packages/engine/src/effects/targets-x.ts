@@ -24,7 +24,11 @@ export function bindActivationTargets(
   x: number,
   scope: ValueScope,
 ): Ability {
-  const bound = bindTargetsX(ctx, bindAnnouncedX(ability, x), scope);
+  // An ability's targets read one X: its own, or the one announced.
+  const bound =
+    ability.targetsX === undefined
+      ? bindAnnouncedX(ability, x)
+      : bindTargetsX(ctx, ability, scope);
   if (!bound.targets.some((target) => target.atMost !== undefined)) return bound;
   return {
     ...bound,
