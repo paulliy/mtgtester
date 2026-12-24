@@ -357,8 +357,8 @@ function parseSubjectUntraced(phrase: string, card: OracleCard): Selector | null
   }
 
   // "Other creatures you control with flying get +1/+1" (Empyrean Eagle, Alela): a keyword the
-  // creature has. Only a layer 7 effect may use it as its affected set (`selectorIsEventOnlyInLayer`);
-  // a keyword grant reading it is refused by authoring validation.
+  // creature has. Only an effect in layer 6 or 7 may use it as its affected set
+  // (`selectorIsEventOnlyInLayer`).
   const keywordClause = noun.match(/^(.+) with(out)? ([a-z ]+)$/);
   if (keywordClause !== null && KEYWORD_SET.has(keywordClause[3] as string)) {
     const leaf = withKeyword(keywordClause[3] as string);

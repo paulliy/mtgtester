@@ -24,13 +24,13 @@ import { assertNever } from '../utils/assert-never';
  * Two leaves break that and are therefore **event-only**: legal in a trigger's subject, a
  * `Condition`, or a resolving spell's "each", and illegal inside a continuous effect.
  * `selectorIsEventOnly` marks them and `gatherEffects` enforces the ban. `hasKeyword` is the one
- * exception: an effect applied only in layer 7 may read keywords, which layer 6 has finished
+ * exception: an effect applied in layer 7 may read keywords, which layer 6 has finished, and one
+ * in layer 6 may too, because dependency (CR 613.8) orders that layer
  * (`selectorIsEventOnlyInLayer`).
  *
  * - `powerAtLeast` reads sublayer 7d's own output. Allowing it in a layer would mean one pump
  *   effect could change another's affected set, reinstating the dependency analysis 7d skips.
- * - `hasKeyword` reads layer 6's output. Allowing it in a layer-6 effect would let one keyword
- *   grant change another's affected set.
+ * - `hasKeyword` reads layer 6's output, so an effect in an earlier layer can't use it.
  *
  * The distinction is real, not bookkeeping: "5 damage to each creature without flying" asks its
  * question once, at a moment when keywords are already fully computed; a static ability would
@@ -525,12 +525,13 @@ export const ENTERED_THIS_TURN: Selector = { kind: 'enteredThisTurn' };
  */
 /**
  * Whether `selector` may not be the affected set of a continuous effect applied in `layer`.
+ * Within layer 6, effects that depend on one another's keywords are ordered by CR 613.8, so
+ * "creatures you control with first strike have double strike" (Kwende) may read them.
  * Keywords are final once layer 6 is done (CR 613.1f), and an effect that applies only in layer 7
  * determines its affected set there (CR 613.6), so "other creatures you control with flying get
  * +1/+1" (Empyrean Eagle) may read them. Every other event-only leaf stays banned.
  */
 export function selectorIsEventOnlyInLayer(selector: Selector, layer: number): boolean {
-  // Within layer 6 a keyword is read as the dependency order (CR 613.8) leaves it (Kwende).
   if (layer === 6 && selector.kind === 'hasKeyword') return false;
   if (layer < 6) return selectorIsEventOnly(selector);
   switch (selector.kind) {

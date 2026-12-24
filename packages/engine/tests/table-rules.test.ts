@@ -76,6 +76,8 @@ const support = [
   spell('Lab Edge', 'Enchantment', '{1}', 'Creatures you control have first strike.'),
   spell('Lab Lift', 'Sorcery', '{1}', 'Target creature gains flying until end of turn.'),
   spell('Lab Hush', 'Sorcery', '{1}', 'Target creature loses all abilities until end of turn.'),
+  { ...creature('Lab Fencer', '{1}', '2'), oracleText: 'First strike' },
+  spell('Lab Parry', 'Sorcery', '{1}', 'Target creature gains first strike until end of turn.'),
   spell('Lab Sprout', 'Sorcery', '{G}', 'You gain 3 life.'),
 ];
 
@@ -258,6 +260,27 @@ describe('creatures', () => {
         seats: { P1: { battlefield: [...order, 'Lab Bear'] } },
         script: [],
         expect: [{ keywords: { card: 'Lab Bear', has: ['first strike', 'double strike'] } }],
+      });
+    // A creature that only has first strike for the turn counts, and one that loses it doesn't.
+    for (const [card, has] of [
+      ['Lab Parry', true],
+      ['Lab Hush', false],
+    ] as const)
+      play('Kwende, Pride of Femeref', {
+        seats: {
+          P1: {
+            hand: [card],
+            battlefield: ['Kwende, Pride of Femeref', 'Lab Fencer', 'Lab Bear', 'Island'],
+          },
+        },
+        script: [p1(`/^Cast ${card}/`, [has ? 'Lab Bear' : 'Lab Fencer'])],
+        expect: [
+          {
+            keywords: has
+              ? { card: 'Lab Bear', has: ['double strike'] }
+              : { card: 'Lab Fencer', lacks: ['first strike', 'double strike'] },
+          },
+        ],
       });
   });
 
