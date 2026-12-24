@@ -10,9 +10,20 @@ import { computePriorityOptions, type PriorityActionPayload } from '../src/actio
 import { needsStatefulManaPayment } from '../src/mana/stateful-payment';
 import { parseManaCost } from '../src/mana/cost';
 import { createGame } from '../src/state/game';
-import { playerById } from '../src/state/objects';
+import { FOOD } from '../src/cards/tokens';
+import { createToken, moveObject, playerById } from '../src/state/objects';
 import type { GameContext } from '../src/state/types';
-import { conjure, copies, forest, gameConfig, oracle, plains, spawn } from './fixtures';
+import {
+  bear,
+  conjure,
+  copies,
+  forest,
+  gameConfig,
+  oracle,
+  plains,
+  pumpStrict,
+  spawn,
+} from './fixtures';
 
 /** Anything `copyData` meets that is not plain data makes it throw. */
 class NotData {}
@@ -77,6 +88,34 @@ describe('stateful mana payment copies', () => {
     expect(ctx.state.eventLog).toHaveLength(log);
     expect([...ctx.defs.keys()]).toEqual(defs);
     expect(JSON.stringify(ctx.state.battlefield)).toBe(board);
+  });
+
+  it('stateful-payment-copy-turn-history — what entered and died this turn is recorded as plain data', () => {
+    // Found by random decks 1641 and 1677: a record held a function, so the first payment that
+    // needed a copy of the game crashed it.
+    const { ctx, spell } = game();
+    // One card that counts the turn's records is enough for a game to keep them.
+    spawn(
+      ctx,
+      'P1',
+      oracle({
+        name: 'History Reader',
+        typeLine: 'Creature — Dryad',
+        power: '3',
+        toughness: '2',
+        oracleText:
+          'At the beginning of your end step, if a creature died under your control this turn, draw a card.',
+      }),
+    );
+    const food = createToken(ctx, FOOD, 'P1');
+    pumpStrict(moveObject(ctx, spawn(ctx, 'P1', bear()), { zone: 'graveyard' }));
+    expect(ctx.state.turnHistory?.entered?.at(0)).toMatchObject({
+      name: food.name,
+      hasTapAbility: true,
+    });
+    expect(ctx.state.turnHistory?.died?.at(0)).toMatchObject({ hasTapAbility: false });
+
+    expect(castable(ctx, spell)).toBe(true);
   });
 });
 
