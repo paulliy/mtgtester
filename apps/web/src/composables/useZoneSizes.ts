@@ -2,13 +2,14 @@ import type { ComponentPublicInstance } from 'vue';
 import { onBeforeUnmount, reactive } from 'vue';
 
 /**
- * Live content-box sizes of named zones, for sizing card tiles to fill them (`fitTileWidth`).
+ * Live content-box sizes of named zones, and the space they leave between tiles, for sizing card
+ * tiles to fill them (`fitTileWidth`).
  * `zoneRef(key)` is a template ref callback; it accepts an element or a component (a
  * TransitionGroup's root element is used). A zone with a minimum height grows with its tiles, so
  * that minimum is its height here: sizing tiles to the grown zone would resize it again.
  */
 export function useZoneSizes() {
-  const sizes = reactive(new Map<string, { width: number; height: number }>());
+  const sizes = reactive(new Map<string, { width: number; height: number; gap: number }>());
   const elements = new Map<string, Element>();
   const callbacks = new Map<string, (el: Element | ComponentPublicInstance | null) => void>();
   const observer =
@@ -24,7 +25,8 @@ export function useZoneSizes() {
             if (prev && Math.abs(prev.width - width) < 1 && Math.abs(prev.height - height) < 1) {
               continue;
             }
-            sizes.set(key, { width, height });
+            const gap = parseFloat(getComputedStyle(entry.target).columnGap) || 0;
+            sizes.set(key, { width, height, gap });
           }
         });
 

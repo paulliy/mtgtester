@@ -664,22 +664,32 @@ export function urdragonFlows(h: Helpers): Record<string, Flow> {
       );
       await expectKeywords(page, 'P1', 'Scenario Golem', [], all);
       await expectKeywords(page, 'P1', 'Scion of Draco', ['flying'], all);
+      // Tiles shrink until all eight fit, so none wraps to a row below the edge of your board.
+      const desktop = page.viewportSize()!;
+      const creatures = page.locator('.human-zone .me-zone').first().locator('.permanents');
+      for (const width of [1100, 1280, 1366, 1440, 1600, 1920]) {
+        await page.setViewportSize({ width, height: 900 });
+        await expect
+          .poll(() => creatures.evaluate((zone) => zone.scrollHeight - zone.clientHeight), {
+            message: `rows out of sight at ${width}px`,
+          })
+          .toBeLessThanOrEqual(1);
+      }
       // On a phone your board grows with its rows, so no tile is cut off. Copies of the eight tiles
       // stand in for a board with more rows than its usual height holds.
-      const desktop = page.viewportSize()!;
       await page.setViewportSize({ width: 390, height: 844 });
-      const creatures = page.locator('.human-zone .me-zone').first().locator('.permanents');
-      const cutTiles = await creatures.evaluate((zone) => {
-        const copies = [...zone.querySelectorAll('.object')].map((tile) => tile.cloneNode(true));
-        zone.append(...copies);
-        const bottom = zone.getBoundingClientRect().bottom;
-        const cut = [...zone.querySelectorAll('.object')].filter(
-          (tile) => tile.getBoundingClientRect().bottom > bottom,
-        ).length;
-        for (const copy of copies) zone.removeChild(copy);
-        return cut;
-      });
-      expect(cutTiles).toBe(0);
+      const cutTiles = () =>
+        creatures.evaluate((zone) => {
+          const copies = [...zone.querySelectorAll('.object')].map((tile) => tile.cloneNode(true));
+          zone.append(...copies);
+          const bottom = zone.getBoundingClientRect().bottom;
+          const cut = [...zone.querySelectorAll('.object')].filter(
+            (tile) => tile.getBoundingClientRect().bottom > bottom,
+          ).length;
+          for (const copy of copies) zone.removeChild(copy);
+          return cut;
+        });
+      await expect.poll(cutTiles).toBe(0);
       await page.setViewportSize(desktop);
     },
     'draco-opponent-creatures': async (page) => {
