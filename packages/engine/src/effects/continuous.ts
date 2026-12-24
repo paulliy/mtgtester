@@ -821,11 +821,15 @@ export function candidateOf(
     ...(defendingPlayer === undefined ? {} : { attackingDefendingPlayerId: defendingPlayer }),
     hasAnyCounter: Object.values(perm.counters).some((c) => c > 0),
     counters: perm.counters,
-    // A mana ability with no costs written out costs {T}.
-    hasTapAbility: () =>
-      [...(chars.activatedAbilities ?? []), ...chars.manaAbilities].some(
+    // Worked out only when read. A getter, not a function: records of this candidate are kept in the
+    // game state (last-known facts, the turn's entered and died records), which must stay plain
+    // data, and copying or spreading reads a getter as its value.
+    get hasTapAbility() {
+      // A mana ability with no costs written out costs {T}.
+      return [...(chars.activatedAbilities ?? []), ...chars.manaAbilities].some(
         ({ costs }) => costs === undefined || costs.some((cost) => cost.kind === 'tap'),
-      ),
+      );
+    },
   };
 }
 
