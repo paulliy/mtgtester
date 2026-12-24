@@ -98,8 +98,6 @@ const p1 = (choose: string, ...targets: string[]) => ({
   ...(targets.length === 0 ? {} : { targets }),
 });
 const wastes = (count: number): string[] => Array<string>(count).fill('Wastes');
-const forests = (count: number): string[] => Array<string>(count).fill('Forest');
-const mountains = (count: number): string[] => Array<string>(count).fill('Mountain');
 const stats = (card: string, power: number, toughness: number) => ({
   stats: { card, power, toughness },
 });
