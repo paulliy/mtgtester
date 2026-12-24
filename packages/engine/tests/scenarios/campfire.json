@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "card": "Campfire",
+  "supportCards": [
+    {
+      "name": "Scenario Noble",
+      "typeLine": "Legendary Creature — Human Noble",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "campfire-gather",
+      "title": "Campfire: call the commander",
+      "clauses": [2],
+      "instructions": [
+        "Use the last ability of Campfire with Scenario Noble, your commander, in the command zone and Scenario Bear in your graveyard."
+      ],
+      "expectedOutcome": "Scenario Noble is in your hand and your graveyard is empty.",
+      "commanders": {
+        "P1": ["Scenario Noble"]
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Campfire", "Wastes", "Wastes"],
+          "graveyard": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Campfire.*Put all commanders/i"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Let Scenario Noble/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Noble"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "lacks": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Campfire"]
+          }
+        }
+      ]
+    }
+  ]
+}

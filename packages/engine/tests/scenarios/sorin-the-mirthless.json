@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "card": "Sorin the Mirthless",
+  "supportCards": [
+    {
+      "name": "Scenario Ghoul",
+      "typeLine": "Creature — Zombie",
+      "manaCost": "{3}",
+      "oracleText": "",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "sorin-the-mirthless-dig",
+      "title": "Sorin the Mirthless: a card for life",
+      "clauses": [1],
+      "instructions": [
+        "Use Sorin’s +1 with Scenario Ghoul, mana value 3, on top of your library. Put it into your hand."
+      ],
+      "expectedOutcome": "Scenario Ghoul is in your hand and you have 37 life.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "Sorin the Mirthless",
+              "counters": {
+                "loyalty": 4
+              }
+            }
+          ],
+          "libraryTop": ["Scenario Ghoul"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Sorin.*Look at the top/i"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Put it into your hand/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Ghoul"]
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 37
+          }
+        },
+        {
+          "counters": {
+            "card": "Sorin the Mirthless",
+            "counter": "loyalty",
+            "equals": 5
+          }
+        }
+      ]
+    }
+  ]
+}

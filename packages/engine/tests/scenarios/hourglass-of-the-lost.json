@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "card": "Hourglass of the Lost",
+  "supportCards": [
+    {
+      "name": "Scenario Ghoul",
+      "typeLine": "Creature — Zombie",
+      "manaCost": "{3}",
+      "oracleText": "",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Orb",
+      "typeLine": "Artifact",
+      "manaCost": "{2}",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "hourglass-of-the-lost-turn",
+      "title": "Hourglass of the Lost: turn it over",
+      "clauses": [2],
+      "instructions": [
+        "Remove three of the four time counters on Hourglass of the Lost, with Scenario Ghoul (mana value 3) and Scenario Orb (mana value 2) in your graveyard."
+      ],
+      "expectedOutcome": "Scenario Ghoul returns, Scenario Orb stays, and Hourglass of the Lost is in exile.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "Hourglass of the Lost",
+              "counters": {
+                "time": 4
+              }
+            }
+          ],
+          "graveyard": ["Scenario Ghoul", "Scenario Orb"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Hourglass.*X ?= ?3/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Ghoul"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Orb"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Hourglass of the Lost"]
+          }
+        }
+      ]
+    }
+  ]
+}

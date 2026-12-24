@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "card": "Saffi Eriksdotter",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Zap",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "saffi-eriksdotter-save",
+      "title": "Saffi Eriksdotter: she steps in",
+      "clauses": [1],
+      "instructions": [
+        "Sacrifice Saffi Eriksdotter, targeting Scenario Ogre. Then destroy Scenario Ogre with Scenario Zap."
+      ],
+      "expectedOutcome": "Scenario Ogre is back on the battlefield.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Zap"],
+          "battlefield": ["Saffi Eriksdotter", "Scenario Ogre", "Wastes"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Saffi/",
+          "targets": ["Scenario Ogre"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Zap/",
+          "targets": ["Scenario Ogre"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"],
+            "lacks": ["Saffi Eriksdotter"]
+          }
+        }
+      ]
+    }
+  ]
+}
