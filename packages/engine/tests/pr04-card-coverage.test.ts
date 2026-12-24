@@ -1451,8 +1451,8 @@ describe('Aetheric Amplifier', () => {
     const { ctx, amplifier } = board('amplifier-modes');
     const offered = activations(ctx, amplifier.id);
     expect(offered.map((option) => option.data?.['modeLabel'])).toEqual([
-      'double the number of each kind of counter on target permanent',
-      'double the number of each kind of counter you have',
+      'Double the number of each kind of counter on target permanent',
+      'Double the number of each kind of counter you have',
     ]);
     expect(offered.map((option) => option.targets?.length ?? 0)).toEqual([1, 0]);
   });

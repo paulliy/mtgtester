@@ -48,6 +48,7 @@
  *    started canonicalizing; removed rather than kept as a no-op.)
  */
 
+import { withSentenceCase } from '../grammar/sentence-case';
 import { STILL_A_LAND_RE } from '../grammar/words';
 import type { OracleId } from '@mtg/shared';
 import type { CardDefinition } from '../definition';
@@ -548,7 +549,8 @@ function isEmptyPatch(patch: Partial<CardDefinition>): boolean {
   });
 }
 
-export function applyOverride(def: CardDefinition): CardDefinition {
+export function applyOverride(interpreted: CardDefinition): CardDefinition {
+  const def = withSentenceCase(interpreted);
   const override = getOverride(def.oracleId);
   if (override === undefined) return def;
 

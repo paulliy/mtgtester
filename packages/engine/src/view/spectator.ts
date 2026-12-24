@@ -549,6 +549,18 @@ function str(payload: Record<string, unknown>, key: string): string | null {
   return typeof value === 'string' ? value : null;
 }
 
+/**
+ * What did something, by name. An ability on the stack is called "Blood Rites — {1}{R}, Sacrifice
+ * a creature: …", and the line that says it was put there already quotes the text.
+ */
+function sourceName(payload: Record<string, unknown>, key: string): string | null {
+  const label = str(payload, key);
+  // "Llanowar Elves — ward—{2}" is short, and is the reason a spell was countered.
+  if (label === null || label.includes(' — ward')) return label;
+  const name = label.split(' — ')[0]!;
+  return name === 'Delayed Trigger' ? 'a delayed trigger' : name;
+}
+
 function num(payload: Record<string, unknown>, key: string): number | null {
   const value = payload[key];
   return typeof value === 'number' ? value : null;
@@ -593,20 +605,20 @@ export function formatSpectatorLine(event: GameEvent): SpectatorLogLine | null {
     case 'permanentChoice':
       return {
         ...base,
-        text: `${str(p, 'source') ?? 'An ability'}: chooses ${str(p, 'name') ?? 'no permanent'}`,
+        text: `${sourceName(p, 'source') ?? 'An ability'}: chooses ${str(p, 'name') ?? 'no permanent'}`,
       };
 
     // A die roll's result is public (CR 706.2).
     case 'dieRolled':
       return {
         ...base,
-        text: `${str(p, 'source') ?? 'An ability'}: rolls a d${num(p, 'sides') ?? '?'} and gets ${num(p, 'result') ?? '?'}`,
+        text: `${sourceName(p, 'source') ?? 'An ability'}: rolls a d${num(p, 'sides') ?? '?'} and gets ${num(p, 'result') ?? '?'}`,
       };
 
     case 'noMaximumHandSize':
       return {
         ...base,
-        text: `${str(p, 'source') ?? 'An ability'}: has no maximum hand size for the rest of the game`,
+        text: `${sourceName(p, 'source') ?? 'An ability'}: has no maximum hand size for the rest of the game`,
       };
 
     // A council vote names a battlefield permanent, so it is public like every other board fact —
@@ -614,7 +626,7 @@ export function formatSpectatorLine(event: GameEvent): SpectatorLogLine | null {
     case 'vote':
       return {
         ...base,
-        text: `${str(p, 'source') ?? 'An ability'}: ${str(p, 'voter') ?? 'a player'} votes for ${str(p, 'name') ?? 'a permanent'}`,
+        text: `${sourceName(p, 'source') ?? 'An ability'}: ${str(p, 'voter') ?? 'a player'} votes for ${str(p, 'name') ?? 'a permanent'}`,
       };
 
     case 'castSpell':
@@ -664,13 +676,13 @@ export function formatSpectatorLine(event: GameEvent): SpectatorLogLine | null {
       return { ...base, text: 'commits a crime' };
 
     case 'turnEndedEarly':
-      return { ...base, text: `ends the turn (${str(p, 'source') ?? 'an effect'})` };
+      return { ...base, text: `ends the turn (${sourceName(p, 'source') ?? 'an effect'})` };
 
     // Time Warp: the log names who gets the turn, which may not be the caster.
     case 'extraTurn':
       return {
         ...base,
-        text: `will take an extra turn after this one (${str(p, 'source') ?? 'an effect'})`,
+        text: `will take an extra turn after this one (${sourceName(p, 'source') ?? 'an effect'})`,
       };
 
     // "Skips their next untap step" (Yosei), as the effect resolves and as it applies.
@@ -683,13 +695,13 @@ export function formatSpectatorLine(event: GameEvent): SpectatorLogLine | null {
       if (event.type === 'skipped') return { ...base, text: `skips their ${part}` };
       return {
         ...base,
-        text: `will skip their next ${count === 1 ? part : `${count} ${part}s`} (${str(p, 'source') ?? 'an effect'})`,
+        text: `will skip their next ${count === 1 ? part : `${count} ${part}s`} (${sourceName(p, 'source') ?? 'an effect'})`,
       };
     }
 
     // "You lose the game" from an effect (Final Fortune's end step, an unpaid Pact).
     case 'loseGame':
-      return { ...base, text: `loses the game (${str(p, 'source') ?? 'an effect'})` };
+      return { ...base, text: `loses the game (${sourceName(p, 'source') ?? 'an effect'})` };
 
     case 'manaAbilityActivated':
       return {
@@ -706,7 +718,7 @@ export function formatSpectatorLine(event: GameEvent): SpectatorLogLine | null {
     case 'counterSpell':
       return {
         ...base,
-        text: `${str(p, 'countered') ?? 'spell'} is countered by ${str(p, 'by') ?? 'an effect'}`,
+        text: `${str(p, 'countered') ?? 'spell'} is countered by ${sourceName(p, 'by') ?? 'an effect'}`,
       };
 
     case 'fizzle':
@@ -730,7 +742,7 @@ export function formatSpectatorLine(event: GameEvent): SpectatorLogLine | null {
     case 'damage': {
       const amount = num(p, 'amount');
       if (amount === null) return null;
-      const source = str(p, 'source') ?? 'a source';
+      const source = sourceName(p, 'source') ?? 'a source';
       const target = str(p, 'target') ?? 'a permanent';
       const commander = p['commanderDamage'] === true ? ' (commander damage)' : '';
       return { ...base, text: `${source} deals ${amount} to ${target}${commander}` };
@@ -742,19 +754,19 @@ export function formatSpectatorLine(event: GameEvent): SpectatorLogLine | null {
     case 'unlessPaid':
       return {
         ...base,
-        text: `pays ${str(p, 'cost') ?? 'the cost'} for ${str(p, 'source') ?? 'an effect'}`,
+        text: `pays ${str(p, 'cost') ?? 'the cost'} for ${sourceName(p, 'source') ?? 'an effect'}`,
       };
 
     case 'unlessNotPaid':
       return {
         ...base,
-        text: `${p['reason'] === 'unable' ? "can't pay" : "doesn't pay"} ${str(p, 'cost') ?? 'the cost'} for ${str(p, 'source') ?? 'an effect'}`,
+        text: `${p['reason'] === 'unable' ? "can't pay" : "doesn't pay"} ${str(p, 'cost') ?? 'the cost'} for ${sourceName(p, 'source') ?? 'an effect'}`,
       };
 
     case 'draw':
       return {
         ...base,
-        text: `draws ${str(p, 'name') ?? 'a card'}${str(p, 'source') == null ? '' : ` (${str(p, 'source')})`}`,
+        text: `draws ${str(p, 'name') ?? 'a card'}${sourceName(p, 'source') == null ? '' : ` (${sourceName(p, 'source')})`}`,
       };
 
     case 'discard':
@@ -770,7 +782,7 @@ export function formatSpectatorLine(event: GameEvent): SpectatorLogLine | null {
       const bearer = str(p, 'ringBearer');
       return {
         ...base,
-        text: `is tempted by the Ring (${num(p, 'times') ?? 1} time${num(p, 'times') === 1 ? '' : 's'})${bearer === undefined ? '' : `; ${bearer} is the Ring-bearer`}`,
+        text: `is tempted by the Ring (${num(p, 'times') ?? 1} time${num(p, 'times') === 1 ? '' : 's'})${bearer === null ? '' : `; ${bearer} is the Ring-bearer`}`,
       };
     }
 
@@ -815,7 +827,7 @@ export function formatSpectatorLine(event: GameEvent): SpectatorLogLine | null {
     case 'damageRedirected':
       return {
         ...base,
-        text: `${num(p, 'amount') ?? 0} damage from ${str(p, 'source') ?? 'a source'} to ${str(p, 'from') ?? 'a player'} is dealt to ${str(p, 'target') ?? 'a creature'} instead`,
+        text: `${num(p, 'amount') ?? 0} damage from ${sourceName(p, 'source') ?? 'a source'} to ${str(p, 'from') ?? 'a player'} is dealt to ${str(p, 'target') ?? 'a creature'} instead`,
       };
     case 'revealHandNoEligible':
       return {
@@ -833,7 +845,7 @@ export function formatSpectatorLine(event: GameEvent): SpectatorLogLine | null {
     case 'destroy':
       return {
         ...base,
-        text: `${str(p, 'target') ?? 'a permanent'} is destroyed by ${str(p, 'source') ?? 'an effect'}`,
+        text: `${str(p, 'target') ?? 'a permanent'} is destroyed by ${sourceName(p, 'source') ?? 'an effect'}`,
       };
 
     case 'regenerated':
@@ -848,7 +860,7 @@ export function formatSpectatorLine(event: GameEvent): SpectatorLogLine | null {
     case 'exile':
       return {
         ...base,
-        text: `${str(p, 'target') ?? 'a card'} is exiled by ${str(p, 'source') ?? 'an effect'}`,
+        text: `${str(p, 'target') ?? 'a card'} is exiled by ${sourceName(p, 'source') ?? 'an effect'}`,
       };
 
     case 'sbaLegendRule':
