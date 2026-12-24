@@ -6,20 +6,20 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| line | 3236 | 16.86% |
-| subject | 1202 | 5.45% |
-| effect | 919 | 3.99% |
+| line | 3245 | 16.89% |
+| subject | 1199 | 5.44% |
+| effect | 916 | 3.97% |
 | cost | 173 | 0.59% |
-| target | 129 | 0.51% |
+| target | 128 | 0.51% |
 | trigger event | 88 | 0.31% |
-| condition | 82 | 0.27% |
-| amount | 71 | 0.25% |
+| condition | 81 | 0.27% |
+| amount | 70 | 0.25% |
 | card filter | 12 | 0.03% |
 | spell filter | 5 | 0.02% |
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## line (3236)
+## line (3245)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -37,7 +37,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `suspend n—{m}` (Search for Tomorrow, Sol Talisman, Ancestral Vision)
 - 5 × `prowess` (Stormcatch Mentor, Queen Brahne, Monastery Swiftspear)
 
-## subject (1202)
+## subject (1199)
 
 - 28 × `target creature you control` (Bridgeworks Battle, Tyvar's Stand, Sylvan Safekeeper)
 - 25 × `~` (Yahenni, Undying Partisan, Paradise Druid, Poison Dart Frog)
@@ -55,7 +55,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 6 × `enchanted creature gets +n/+n,` (Vow of Duty, Vow of Lightning, Vow of Malice)
 - 5 × `that creature` (Tragic Slip, Reyav, Master Smith, Ogre Battledriver)
 
-## effect (919)
+## effect (916)
 
 - 18 × `look at the top n cards of your library` (Experimental Augury, Lim-Dûl's Vault, Flow State)
 - 9 × `attacking` (Ilharg, the Raze-Boar, Doors of Durin, Olivia, Crimson Bride)
@@ -91,7 +91,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `whenever an enchantment you control enters and whenever you fully unlock a room, draw a card` (Entity Tracker)
 - 1 × `equipped creature has "{m}, {m}` (Umbral Mantle)
 
-## target (129)
+## target (128)
 
 - 13 × `creatures` (Protection Magic, Cauldron of Souls, Elrond, Master of Healing)
 - 5 × `creatures you control` (Eerie Interlude, Guardian of Faith, Verdurous Gearhulk)
@@ -127,7 +127,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `when this creature enters and at the beginning of your upkeep, each player may put n +n/+n counters on a creature they control. for each opponent who does, you gain protection from that player until your next turn` (Noble Heritage)
 - 1 × `whenever a spell or ability an opponent controls destroys a noncreature permanent you control, you may destroy target permanent that opponent controls` (Karmic Justice)
 
-## condition (82)
+## condition (81)
 
 - 5 × `this land entered this turn or if you control a basic land` (Dark Fortress, Gleaming Bastion, Hidden Lair)
 - 3 × `n or more mana was spent to cast that spell` (Exhibition Tidecaller, Thunderdrum Soloist, Muse Seeker)
@@ -145,14 +145,14 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `your devotion to green is less than n` (Nylea, God of the Hunt)
 - 1 × `it's your main phase` (All-Out Assault)
 
-## amount (71)
+## amount (70)
 
 - 15 × `its power` (Threefold Thunderhulk, Itzquinth, Firstborn of Gishath, Sapling of Colfenor)
 - 6 × `that many` (Elder Brain, Hex Magic, Illuminate History)
-- 3 × `the result` (Ancient Brass Dragon, Ancient Bronze Dragon, Bucknard's Everfull Purse)
 - 3 × `the difference` (Hit the Mother Lode, Sovereign Okinec Ahau, Conformer Shuriken)
 - 3 × `n` (Arabella, Abandoned Doll, Crypt Rats, Silklash Spider)
 - 3 × `that creature's mana value` (Industrial Advancement, Radagast the Brown, Monkey Cage)
+- 2 × `the result` (Ancient Brass Dragon, Ancient Bronze Dragon)
 - 2 × `the power of target creature you control` (Soul's Majesty, Wall of Reverence)
 - 2 × `all` (Coalition Relic, Bounty of the Luxa)
 - 2 × `its mana value` (Sister Hospitaller, Enchanter's Bane)

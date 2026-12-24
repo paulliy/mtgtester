@@ -1,3 +1,4 @@
+import { searchesLibrary } from '../effects/library-search';
 import { zoneActivatedAbilities } from '../state/zone-grants';
 import { countBounds, isCountSlot } from '../targets/count-bounds';
 import { targetingSourceFields } from '../targets/context';
@@ -3048,14 +3049,19 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
     if (perm === undefined || perm.searchTaxPaidByThisTurn?.includes(player.id) === true) continue;
     if (!canPay(rule.ignoreCost, player.manaEntries, sources, undefined, lifeBudget(ctx, player)))
       continue;
+    const searches = ctx.state.stack.filter(
+      (entry) => entry.ability !== null && searchesLibrary(entry.ability),
+    );
     options.push({
       type: 'paySearchTax',
       description: `Pay ${describeManaCost(rule.ignoreCost)}: ignore ${perm.name} until end of turn`,
       payload: { kind: 'paySearchTax', objectId: perm.id },
       interaction: { kind: 'source', sourceId: perm.id, sourceCardId: perm.cardId },
-      ...(ctx.state.stack.some((entry) => /\bsearch/i.test(entry.ability?.description ?? ''))
-        ? { unlocksPlay: true as const }
-        : {}),
+      data: {
+        sourceName: perm.name,
+        ownSearchPending: searches.some((entry) => entry.controllerId === player.id),
+      },
+      ...(searches.length > 0 ? { unlocksPlay: true as const } : {}),
     });
   }
 

@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "card": "Zilortha, Strength Incarnate",
+  "supportCards": [
+    {
+      "name": "Scenario Bolt",
+      "typeLine": "Instant",
+      "manaCost": "{R}",
+      "oracleText": "Scenario Bolt deals 4 damage to target creature."
+    },
+    {
+      "name": "Scenario Guard",
+      "typeLine": "Creature — Soldier",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "1",
+      "toughness": "6"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "zilortha-strength-incarnate-survives",
+      "title": "Zilortha: 4 damage isn’t lethal",
+      "clauses": [1, 2],
+      "instructions": ["Cast Scenario Bolt on your own Zilortha."],
+      "expectedOutcome": "Zilortha, a 7/3 with trample, is still on the battlefield.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Bolt"],
+          "battlefield": ["Zilortha, Strength Incarnate", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bolt/",
+          "targets": ["Zilortha, Strength Incarnate"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Zilortha, Strength Incarnate"]
+          }
+        },
+        {
+          "keywords": {
+            "card": "Zilortha, Strength Incarnate",
+            "has": ["trample"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "zilortha-strength-incarnate-kills",
+      "title": "Zilortha: 4 damage kills a 1/6",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Bolt on your own Scenario Guard, a 1/6."],
+      "expectedOutcome": "Scenario Guard is in your graveyard.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Bolt"],
+          "battlefield": ["Zilortha, Strength Incarnate", "Scenario Guard", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bolt/",
+          "targets": ["Scenario Guard"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Guard"]
+          }
+        }
+      ]
+    }
+  ]
+}

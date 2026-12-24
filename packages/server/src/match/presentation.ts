@@ -64,6 +64,7 @@ const PRIORITY_VERBS: Readonly<Record<string, string>> = {
   playLand: 'Play',
   activateAbility: 'Activate',
   activateManaAbility: 'Tap for mana',
+  paySearchTax: 'Pay to search',
   pass: 'Pass',
   passAndYieldTurn: 'Pass and yield',
   yieldToAbility: 'Yield to ability',

@@ -3,6 +3,7 @@
  * libraries" (Leonin Arbiter) and "that player searches the top four cards of that library
  * instead" (Aven Mindcensor).
  */
+import type { Ability } from '../cards/ability';
 import { queuePlayerTriggersForEvent } from '../state/objects';
 import { gatherRuleStatics } from '../state/queries';
 import type { EngineCardObject, EnginePlayerState, GameContext } from '../state/types';
@@ -38,4 +39,16 @@ export function searchedLibrary(
   if (cards === null) return [];
   if (searcher === owner) queuePlayerTriggersForEvent(ctx, 'searchesLibrary', searcher.id);
   return cards;
+}
+
+const SEARCHES = new WeakMap<Ability, boolean>();
+
+/** Whether resolving `ability` may search a library: every op that does says so in its name or fields. */
+export function searchesLibrary(ability: Ability): boolean {
+  let searches = SEARCHES.get(ability);
+  if (searches === undefined) {
+    searches = /search|schemingSymmetry|huntingWilds/i.test(JSON.stringify(ability));
+    SEARCHES.set(ability, searches);
+  }
+  return searches;
 }

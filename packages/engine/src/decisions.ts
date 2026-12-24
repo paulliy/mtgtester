@@ -44,7 +44,7 @@ export interface EngineActionOption {
   /**
    * Set on a mana ability activated by hand while mana only a player can make by hand (Wall of
    * Roots) would pay for something not on offer yet: the priority window is worth stopping for.
-   * Also on paying to search despite Leonin Arbiter while something on the stack says "search".
+   * Also on paying to search despite Leonin Arbiter while something on the stack searches a library.
    */
   unlocksPlay?: true;
 }

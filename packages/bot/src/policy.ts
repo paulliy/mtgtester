@@ -1213,6 +1213,10 @@ export function actionValue(action: LegalAction, ctx: PolicyContext): number | n
     return P.floatManaPenalty;
   }
 
+  // Paying to search despite Leonin Arbiter is only worth it with a search of its own waiting.
+  if (action.type === 'paySearchTax')
+    return action.data?.['ownSearchPending'] === true ? P.castBase : P.floatManaPenalty;
+
   if (action.type !== 'castSpell' && action.type !== 'activateAbility') return null;
 
   const name = sourceNameOf(action, view);

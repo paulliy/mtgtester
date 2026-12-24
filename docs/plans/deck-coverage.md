@@ -7,7 +7,7 @@ A deck halts on its first unmodeled card, so this counts whole decks rather than
 | Population | Decks | Playable exactly | With provisional | Exact within 1 / 2 / 5 | Provisional within 1 / 2 / 5 |
 | ---------- | ----: | ---------------: | ---------------: | ---------------------: | ---------------------------: |
 | fixture decks | 13 | 13 | 13 | 13 / 13 / 13 | 13 / 13 / 13 |
-| EDHREC average decks | 500 | 0 | 0 | 2 / 5 / 38 | 2 / 5 / 38 |
+| EDHREC average decks | 500 | 0 | 0 | 2 / 5 / 39 | 2 / 5 / 39 |
 
 ## fixture decks
 
@@ -42,7 +42,7 @@ Source: EDHREC average decks of the top 500 commanders, fetched 2026-12-01; Orac
 | Krenko, Mob Boss | blocked | 62/71 |  | Boggart Shenanigans, Den of the Bugbear, Hexing Squelcher, Howlsquad Heavy, Legion Warboss, Muxus, Goblin Grandee, +3 more |
 | Vivi Ornitier | blocked | 79/86 |  | Birgi, God of Storytelling // Harnfel, Horn of Bounty, Hexing Squelcher, Quicksilver Elemental, Tandem Lookout, Underworld Breach, Vivi Ornitier, +1 more |
 | Teval, the Balanced Scale | blocked | 73/91 |  | Afterlife from the Loam, Conduit of Worlds, Crawling Sensation, Jarad, Golgari Lich Lord, Kotis, Sibsig Champion, Lethal Scheme, +12 more |
-| Sauron, the Dark Lord | blocked | 58/82 |  | Barad-dûr, Call of the Ring, Dreadhorde Invasion, Grishnákh, Brash Instigator, In the Darkness Bind Them, Lazotep Plating, +18 more |
+| Sauron, the Dark Lord | blocked | 59/82 |  | Barad-dûr, Call of the Ring, Dreadhorde Invasion, Grishnákh, Brash Instigator, In the Darkness Bind Them, Lazotep Plating, +17 more |
 | Kaalia of the Vast | blocked | 74/87 | Demonic Counsel | Angel of Serenity, Angelic Arbiter, Archfiend of Despair, Drana and Linvala, Hellkite Tyrant, Kaalia of the Vast, +6 more |
 | Fire Lord Azula | blocked | 74/87 |  | Ashling, Flame Dancer, Azula, Cunning Usurper, Electro, Assaulting Battery, Electrodominance, Fire Lord Azula, Fire Nation Palace, +7 more |
 | Giada, Font of Hope | blocked | 58/75 |  | Angel of Destiny, Angel of Jubilation, Archaeomancer's Map, Archangel of Tithes, Battle Angels of Tyr, Bruna, the Fading Light, +11 more |
@@ -80,7 +80,7 @@ Source: EDHREC average decks of the top 500 commanders, fetched 2026-12-01; Orac
 | Ureni of the Unwritten | blocked | 81/90 | Dragonlord Atarka | Goldspan Dragon, Parapet Thrasher, Scourge of the Throne, Selvala's Stampede, Smuggler's Surprise, Temple of the Dragon Queen, +2 more |
 | Aragorn, the Uniter | blocked | 71/91 |  | Aragorn, Hornburg Hero, Aragorn, King of Gondor, Brokers Charm, Fallaji Wayfarer, Faramir, Prince of Ithilien, Faramir, Steward of Gondor, +14 more |
 | Tidus, Yuna's Guardian | blocked | 64/92 |  | Arwen, Mortal Queen, Auron, Venerated Guardian, Blitzball Stadium, Elspeth Resplendent, Fathom Mage, Fight Rigging, +22 more |
-| Mr. House, President and CEO | blocked | 49/87 |  | Ancient Brass Dragon, Attempted Murder, Barbarian Class, Berserker's Frenzy, Celebr-8000, Chaos Channeler, +32 more |
+| Mr. House, President and CEO | blocked | 50/87 |  | Ancient Brass Dragon, Attempted Murder, Barbarian Class, Berserker's Frenzy, Celebr-8000, Chaos Channeler, +31 more |
 | Caesar, Legion's Emperor | blocked | 77/89 |  | Battle of Hoover Dam, Caesar, Legion's Emperor, Colonel Autumn, Craig Boone, Novac Guard, Elder Arthur Maxson, Elspeth, Storm Slayer, +6 more |
 | Arcades, the Strategist | blocked | 75/87 |  | Arcades, the Strategist, Axebane Guardian, Corrupted Shapeshifter, Crystal Barricade, Dusk // Dawn, Ghalta the Immovable, +6 more |
 | Ygra, Eater of All | blocked | 73/83 |  | Camellia, the Seedmiser, Chatterfang, Squirrel General, Collective Resistance, Elanor Gardner, Gyome, Master Chef, Hazel's Brewmaster, +4 more |
@@ -105,7 +105,7 @@ Source: EDHREC average decks of the top 500 commanders, fetched 2026-12-01; Orac
 | Queen Marchesa | blocked | 77/88 | Curse of Opulence | Archon of Coronation, Champions of Minas Tirith, Court of Ambition, Court of Ire, Emberwilde Captain, Karazikar, the Eye Tyrant, +4 more |
 | Gishath, Sun's Avatar | blocked | 76/86 |  | Apex Altisaur, Bonehoard Dracosaur, Descendants' Path, Hunting Velociraptor, Quartzwood Crasher, Regal Behemoth, +4 more |
 | Auntie Ool, Cursewretch | blocked | 68/88 |  | Auntie Ool, Cursewretch, Burning Curiosity, Cathartic Pyre, Contagion Engine, Dawnhand Dissident, Dread Tiller, +14 more |
-| Choco, Seeker of Paradise | blocked | 71/86 |  | Aven Mindcensor, Bartz and Boko, Choco, Seeker of Paradise, Chocobo Camp, Chocobo Kick, Derevi, Empyrial Tactician, +9 more |
+| Choco, Seeker of Paradise | blocked | 72/86 |  | Bartz and Boko, Choco, Seeker of Paradise, Chocobo Camp, Chocobo Kick, Derevi, Empyrial Tactician, Esior, Wardwing Familiar, +8 more |
 | Shorikai, Genesis Engine | blocked | 77/85 |  | Cosima, God of the Voyage // The Omenkeel, Dance of the Manse, Katsumasa, the Animator, Kotori, Pilot Prodigy, Mechtitan Core, Mobilizer Mech, +2 more |
 | Urza, Lord High Artificer | blocked | 75/81 |  | Isochron Scepter, Narset, Parter of Veils, Spellskite, Tezzeret the Seeker, The Reality Chip, Urza, Lord High Artificer |
 | Helga, Skittish Seer | blocked | 77/88 |  | Chakram Retriever, Defiler of Vigor, Helga, Skittish Seer, Hydroid Krasis, Inga and Esika, Innkeeper's Talent, +5 more |
@@ -116,7 +116,7 @@ Source: EDHREC average decks of the top 500 commanders, fetched 2026-12-01; Orac
 | Sisay, Weatherlight Captain | blocked | 77/98 |  | Agatha's Soul Cauldron, Deadpool, Trading Card, Deathrite Shaman, Derevi, Empyrial Tactician, Dihada, Binder of Wills, Emiel the Blessed, +15 more |
 | Arabella, Abandoned Doll | blocked | 76/81 |  | Call the Coppercoats, Delney, Streetwise Lookout, Dusk // Dawn, Ocelot Pride, Windcrag Siege |
 | K'rrik, Son of Yawgmoth | blocked | 62/76 |  | Asmodeus the Archfiend, Beseech the Mirror, Beseech the Queen, Chainer, Dementia Master, Dauthi Voidwalker, Dimir House Guard, +8 more |
-| Zaxara, the Exemplary | blocked | 66/86 |  | Animist's Awakening, Benevolent Hydra, Brass Infiniscope, Elementalist's Palette, Erebos's Intervention, Finale of Revelation, +14 more |
+| Zaxara, the Exemplary | blocked | 67/86 |  | Animist's Awakening, Benevolent Hydra, Brass Infiniscope, Elementalist's Palette, Erebos's Intervention, Finale of Revelation, +13 more |
 | The First Sliver | blocked | 91/94 |  | Descendants' Path, Hatchery Sliver, Sliver Gravemother |
 | Norman Osborn | blocked | 72/90 |  | Baron Strucker, HYDRA Overlord, Behold the Sinister Six!, Captain Howler, Sea Scourge, Carnage, Crimson Chaos, Chainer, Nightmare Adept, Cool but Rude, +12 more |
 | Ragost, Deft Gastronaut | blocked | 72/83 |  | Apothecary White, Caduceus, Staff of Hermes, Haliya, Guided by Light, Illustrious Wanderglyph, Ragost, Deft Gastronaut, Ratchet, Field Medic // Ratchet, Rescue Racer, +5 more |
@@ -132,7 +132,7 @@ Source: EDHREC average decks of the top 500 commanders, fetched 2026-12-01; Orac
 | Omnath, Locus of Creation | blocked | 83/89 |  | Conduit of Worlds, Elesh Norn, Mother of Machines, Kodama of the East Tree, Spelunking, Valakut Exploration, Wrenn and Seven |
 | Voja, Jaws of the Conclave | blocked | 79/87 |  | All Will Be One, Cemetery Prowler, Incubation Druid, Selvala, Heart of the Wilds, Tolsimir, Friend to Wolves, Tolsimir, Midnight's Light, +2 more |
 | Jin Sakai, Ghost of Tsushima | blocked | 67/89 |  | Archpriest of Shadows, Buster Sword, Cloud, Midgar Mercenary, Delney, Streetwise Lookout, Excalibur, Sword of Eden, Fallen Shinobi, +16 more |
-| Magda, Brazen Outlaw | blocked | 62/79 |  | Clown Car, Dwarven Mauler, Dwarven Mine, Dwarven Scorcher, Firdoch Core, Flywheel Racer, +11 more |
+| Magda, Brazen Outlaw | blocked | 63/79 |  | Clown Car, Dwarven Mauler, Dwarven Mine, Firdoch Core, Flywheel Racer, Glóin, Dwarf Emissary, +10 more |
 | Obeka, Splitter of Seconds | blocked | 64/87 |  | Bonehoard Dracosaur, Brotherhood Regalia, Court of Ambition, Court of Cunning, Court of Ire, Court of Locthwain, +17 more |
 | Alela, Cunning Conqueror | blocked | 74/83 |  | Alela, Cunning Conqueror, Bitterblossom, Blightwing Bandit, Faerie Fencing, Misleading Signpost, Notorious Throng, +3 more |
 | Deadpool, Trading Card | blocked | 69/83 |  | Deadpool, Trading Card, Delina, Wild Mage, Echoing Assault, Elturel Survivors, Jaxis, the Troublemaker, Mirage Phalanx, +8 more |
@@ -169,7 +169,7 @@ Source: EDHREC average decks of the top 500 commanders, fetched 2026-12-01; Orac
 | Inspirit, Flagship Vessel | blocked | 76/93 |  | All Will Be One, Coretapper, Crystalline Crawler, Darksteel Reactor, Depthshaker Titan, Gavel of the Righteous, +11 more |
 | Captain America, First Avenger | blocked | 65/89 |  | Akiri, Fearless Voyager, Ardenn, Intrepid Archaeologist, Bruenor Battlehammer, Bureau Headmaster, Buster Sword, Caduceus, Staff of Hermes, +18 more |
 | Inalla, Archmage Ritualist | blocked | 81/89 |  | Dour Port-Mage, Ertai Resurrected, Flame of Anor, Inalla, Archmage Ritualist, Kefka, Court Mage // Kefka, Ruler of Ruin, Kuja, Genome Sorcerer // Trance Kuja, Fate Defied, +2 more |
-| Winota, Joiner of Forces | blocked | 73/85 |  | Aven Mindcensor, Breath of Fury, Flare of Fortitude, Goblin Rabblemaster, Greymond, Avacyn's Stalwart, Hope of Ghirapur, +6 more |
+| Winota, Joiner of Forces | blocked | 74/85 |  | Breath of Fury, Flare of Fortitude, Goblin Rabblemaster, Greymond, Avacyn's Stalwart, Hope of Ghirapur, Legion Warboss, +5 more |
 | Blech, Loafing Pest | blocked | 68/82 |  | Arachnogenesis, Blech, Loafing Pest, Blex, Vexing Pest // Search for Blex, Dina's Guidance, Eccentric Pestfinder // Turn Stones, Immoral Bargain, +8 more |
 | Doran, Besieged by Time | blocked | 69/85 |  | Ancient Adamantoise, Arbor Adherent, Baldin, Century Herdmaster, Bark of Doran, Betor, Kin to All, Colfenor's Urn, +10 more |
 | Aminatou, Veil Piercer | blocked | 72/89 |  | Aminatou, Veil Piercer, Aminatou, the Fateshifter, Ancient Cellarspawn, Athreos, Shroud-Veiled, Cramped Vents // Access Maze, Demon of Fate's Design, +11 more |
@@ -177,7 +177,7 @@ Source: EDHREC average decks of the top 500 commanders, fetched 2026-12-01; Orac
 | Satya, Aetherflux Genius | blocked | 52/87 |  | Aether Refinery, Aether Revolt, Aether Spike, Aethergeode Miner, Aetherstorm Roc, Amped Raptor, +29 more |
 | Temmet, Naktamun's Will | blocked | 76/90 |  | Dreadhorde Invasion, Dusk // Dawn, Eternal Skylord, Forgotten Creation, Gleaming Overseer, Hashaton, Scarab's Fist, +8 more |
 | Eluge, the Shoreless Sea | blocked | 63/72 |  | Aquitect's Will, Eluge, the Shoreless Sea, Finale of Revelation, Haughty Djinn, High Tide, Hydroelectric Specimen // Hydroelectric Laboratory, +3 more |
-| Grand Arbiter Augustin IV | blocked | 73/82 |  | Approach of the Second Sun, Aven Mindcensor, Azor's Elocutors, Dovin, Hand of Control, Fatespinner, Lavinia, Azorius Renegade, +3 more |
+| Grand Arbiter Augustin IV | blocked | 74/82 |  | Approach of the Second Sun, Azor's Elocutors, Dovin, Hand of Control, Fatespinner, Lavinia, Azorius Renegade, Narset, Parter of Veils, +2 more |
 | Marrow-Gnawer | blocked | 50/58 |  | Ashcoat of the Shadow Swarm, Crypt Rats, Ink-Eyes, Servant of Oni, Lord Skitter, Sewer King, Rat King, Verminister, Tangled Colony, +2 more |
 | Satoru Umezawa | blocked | 72/83 |  | Fallen Shinobi, Ink-Eyes, Servant of Oni, Kaito Shizuki, Mindleech Mass, Prosperous Thief, Satoru Umezawa, +5 more |
 | Fire Lord Zuko | blocked | 56/88 |  | Appa, Steadfast Guardian, Ashling, Flame Dancer, Avatar's Wrath, Bonehoard Dracosaur, Cait Sith, Fortune Teller, Charred Foyer // Warped Space, +26 more |
@@ -214,8 +214,8 @@ Source: EDHREC average decks of the top 500 commanders, fetched 2026-12-01; Orac
 | Varina, Lich Queen | blocked | 77/89 |  | Empty the Laboratory, Hashaton, Scarab's Fist, Hordewing Skaab, Lost Monarch of Ifnir, Monument to Endurance, On Wings of Gold, +6 more |
 | Vren, the Relentless | blocked | 73/81 |  | Ashcoat of the Shadow Swarm, Azure Beastbinder, Lord Skitter's Butcher, Lord Skitter, Sewer King, Season of Loss, Tangled Colony, +2 more |
 | Edward Kenway | blocked | 62/86 |  | Admiral Beckett Brass, Admiral Brass, Unsinkable, Adrestia, Adéwalé, Breaker of Chains, Breeches, Brazen Plunderer, Breeches, Eager Pillager, +18 more |
-| Tivit, Seller of Secrets | blocked | 80/92 |  | Ballot Broker, Brago's Representative, Expropriate, Grudge Keeper, Illusion of Choice, Opposition Agent, +6 more |
-| Zedruu the Greathearted | blocked | 63/86 |  | Approach of the Second Sun, Bucknard's Everfull Purse, Coveted Falcon, Donate, Fractured Identity, Hithlain Rope, +17 more |
+| Tivit, Seller of Secrets | blocked | 82/92 |  | Expropriate, Grudge Keeper, Illusion of Choice, Opposition Agent, Sevinne's Reclamation, Soulherder, +4 more |
+| Zedruu the Greathearted | blocked | 64/86 |  | Approach of the Second Sun, Coveted Falcon, Donate, Fractured Identity, Hithlain Rope, Iroh, Tea Master, +16 more |
 | Shroofus Sproutsire | blocked | 64/71 |  | Collective Resistance, Invigorate, Ruxa, Patient Professor, Saproling Symbiosis, Tendershoot Dryad, Utopia Sprawl, +1 more |
 | Dina, Essence Brewer | blocked | 71/86 |  | Bloodghast, Dina's Guidance, Eccentric Pestfinder // Turn Stones, Final Act, Immoral Bargain, Jenova, Ancient Calamity, +9 more |
 | Hylda of the Icy Crown | blocked | 65/82 |  | Citadel Siege, Cone of Cold, Hylda of the Icy Crown, Hylda's Crown of Winter, Icewrought Sentry, Icy Blast, +11 more |
@@ -235,12 +235,12 @@ Source: EDHREC average decks of the top 500 commanders, fetched 2026-12-01; Orac
 | Indoraptor, the Perfect Hybrid | blocked | 80/88 |  | Atarka's Command, Grab the Prize, Indoraptor, the Perfect Hybrid, Klothys, God of Destiny, Last Laugh, Pain for All, +2 more |
 | Hazel of the Rootbloom | blocked | 72/84 |  | Binding the Old Gods, Camellia, the Seedmiser, Chatterfang, Squirrel General, For the Common Good, Garruk, Cursed Huntsman, Hazel of the Rootbloom, +6 more |
 | Rendmaw, Creaking Nest | blocked | 71/84 |  | Bitterblossom, Bow of Nylea, Eyeblight's Ending, Ezuri's Predation, Nameless Inversion, Overlord of the Hauntwoods, +7 more |
-| Saruman, the White Hand | blocked | 67/87 |  | Barad-dûr, Book of Mazarbul, Dreadhorde Invasion, Fall of Cair Andros, Flame of Anor, Grishnákh, Brash Instigator, +14 more |
+| Saruman, the White Hand | blocked | 68/87 |  | Barad-dûr, Book of Mazarbul, Dreadhorde Invasion, Fall of Cair Andros, Flame of Anor, Grishnákh, Brash Instigator, +13 more |
 | Umbris, Fear Manifest | blocked | 59/83 |  | Aboleth Spawn, Ancient Cellarspawn, Ashiok, Dream Render, Ashiok, Nightmare Muse, Baleful Mastery, Captain N'ghathrod, +18 more |
 | Ovika, Enigma Goliath | blocked | 71/79 |  | Artistic Refusal, Explosive Singularity, Heraldic Banner, Magnus the Red, Mizzix's Mastery, Ovika, Enigma Goliath, +2 more |
 | Silverquill, the Disputant | blocked | 73/82 |  | Afterlife Insurance, Bitterblossom, Call the Coppercoats, Elspeth, Storm Slayer, Kambal, Profiteering Mayor, Silverquill, the Disputant, +3 more |
 | Thalia and The Gitrog Monster | blocked | 79/89 |  | Conduit of Worlds, Drana and Linvala, Eerie Ultimatum, Nissa of Shadowed Boughs, Six, Spelunking, +4 more |
-| Derevi, Empyrial Tactician | blocked | 79/91 |  | Aven Mindcensor, Chromatic Orrery, Delney, Streetwise Lookout, Derevi, Empyrial Tactician, Emiel the Blessed, Kastral, the Windcrested, +6 more |
+| Derevi, Empyrial Tactician | blocked | 80/91 |  | Chromatic Orrery, Delney, Streetwise Lookout, Derevi, Empyrial Tactician, Emiel the Blessed, Kastral, the Windcrested, Kinnan, Bonder Prodigy, +5 more |
 | Arahbo, Roar of the World | blocked | 73/83 |  | Arahbo, Roar of the World, Brimaz, King of Oreskos, Bronzehide Lion, Fleecemane Lion, Hammer of Nazahn, Kaheera, the Orphanguard, +4 more |
 | Orvar, the All-Form | blocked | 59/75 |  | Agent of Treachery, Aquitect's Will, Clockspinning, Coveted Jewel, Dream's Grip, Hidden Strings, +10 more |
 | Stella Lee, Wild Card | blocked | 76/82 |  | Forger's Foundry, Haughty Djinn, Lock and Load, Mizzix's Mastery, Stella Lee, Wild Card, Thunderclap Drake |
@@ -276,7 +276,7 @@ Source: EDHREC average decks of the top 500 commanders, fetched 2026-12-01; Orac
 | Volo, Guide to Monsters | blocked | 73/81 |  | Double Major, Dutiful Replicator, Octomancer, Radagast the Brown, Terastodon, Twinning Staff, +2 more |
 | Raffine, Scheming Seer | blocked | 81/90 |  | Containment Construct, Dauthi Voidwalker, Ghostly Pilferer, Hashaton, Scarab's Fist, Malcolm, Alluring Scoundrel, Monument to Endurance, +3 more |
 | Yidris, Maelstrom Wielder | blocked | 81/90 |  | Abaddon the Despoiler, Averna, the Chaos Bloom, Bigger on the Inside, Brotherhood Regalia, Faldorn, Dread Wolf Herald, Nalfeshnee, +3 more |
-| Kastral, the Windcrested | blocked | 73/81 |  | Aerial Extortionist, Aven Mindcensor, Cartographer's Hawk, Esior, Wardwing Familiar, Kastral, the Windcrested, Senu, Keen-Eyed Protector, +2 more |
+| Kastral, the Windcrested | blocked | 74/81 |  | Aerial Extortionist, Cartographer's Hawk, Esior, Wardwing Familiar, Kastral, the Windcrested, Senu, Keen-Eyed Protector, Sephara, Sky's Blade, +1 more |
 | Vihaan, Goldwaker | blocked | 75/89 |  | Alchemist's Talent, Generous Plunderer, Goldspan Dragon, Great Train Heist, Hit the Mother Lode, Jan Jansen, Chaos Crafter, +8 more |
 | Narset, Enlightened Exile | blocked | 81/90 |  | Bria, Riptide Rogue, Elsha of the Infinite, Frostcliff Siege, Lyse Hext, Narset, Enlightened Exile, Ral, Crackling Wit, +3 more |
 | Shiko and Narset, Unified | blocked | 75/89 | Curse of Opulence | Adaptive Training Post, Baral and Kari Zev, Electrodominance, Expansion // Explosion, Haughty Djinn, Hinata, Dawn-Crowned, +7 more |
@@ -326,7 +326,7 @@ Source: EDHREC average decks of the top 500 commanders, fetched 2026-12-01; Orac
 | Vnwxt, Verbose Host | blocked | 59/73 | Alandra, Sky Dreamer | Aether Syphon, Amonkhet Raceway, Avishkar Raceway, Body of Knowledge, Fblthp, Impossibly Lost, High Tide, +7 more |
 | Cloud, Midgar Mercenary | blocked | 53/74 |  | Ardenn, Intrepid Archaeologist, Beatrix, Loyal General, Brotherhood Regalia, Buster Sword, Caduceus, Staff of Hermes, Cloud, Midgar Mercenary, +15 more |
 | Lumra, Bellow of the Woods | blocked | 68/84 |  | Archdruid's Charm, Arid Archway, Blossoming Tortoise, Castle Garenbrig, Endurance, Famished Worldsire, +10 more |
-| Gargos, Vicious Watcher | blocked | 61/73 |  | Benevolent Hydra, Castle Garenbrig, Hydra Broodmaster, Hydra's Growth, Lair of the Hydra, Neverwinter Hydra, +6 more |
+| Gargos, Vicious Watcher | blocked | 62/73 |  | Benevolent Hydra, Castle Garenbrig, Hydra Broodmaster, Hydra's Growth, Lair of the Hydra, Nissa, Who Shakes the World, +5 more |
 | Syr Gwyn, Hero of Ashvale | blocked | 71/88 |  | Akiri, Fearless Voyager, Balan, Wandering Knight, Danitha, Benalia's Hope, Dion, Bahamut's Dominant // Bahamut, Warden of Light, Fervent Champion, Fighter Class, +11 more |
 | Myrel, Shield of Argive | blocked | 62/72 |  | Call the Coppercoats, Elspeth, Storm Slayer, Flare of Fortitude, Haliya, Guided by Light, Halo Fountain, Keeper of the Accord, +4 more |
 | Athreos, God of Passage | blocked | 51/57 |  | Athreos, God of Passage, Remembrance, Secret Salvage, Shadowborn Apostle, Taborax, Hope's Demise, Thrumming Stone |
@@ -418,7 +418,7 @@ Source: EDHREC average decks of the top 500 commanders, fetched 2026-12-01; Orac
 | Pramikon, Sky Rampart | blocked | 73/85 | Aether Membrane | Approach of the Second Sun, Azor's Elocutors, Crystal Barricade, High Alert, Mystic Barrier, Silent Arbiter, +5 more |
 | Ghoulcaller Gisa | blocked | 65/72 |  | God-Eternal Bontu, Kalitas, Traitor of Ghet, Soulless One, Unbreathing Horde, Witch's Cottage, Zombie Master, +1 more |
 | Ellivere of the Wild Court | blocked | 68/82 |  | Aura Gnarlid, Calix, Guided by Fate, Ellivere of the Wild Court, Grafdigger's Cage, Gylwain, Casting Director, Knickknack Ouphe, +8 more |
-| Jasmine Boreal of the Seven | blocked | 74/80 |  | Cheeky House-Mouse // Squeak By, Ezuri's Predation, Fang-Druid Summoner, Jasmine Boreal of the Seven, Muraganda Petroglyphs, Ruxa, Patient Professor |
+| Jasmine Boreal of the Seven | blocked | 75/80 |  | Cheeky House-Mouse // Squeak By, Ezuri's Predation, Fang-Druid Summoner, Jasmine Boreal of the Seven, Ruxa, Patient Professor |
 | Azusa, Lost but Seeking | blocked | 65/73 |  | Archdruid's Charm, Case of the Locked Hothouse, Castle Garenbrig, Conduit of Worlds, Cultivator Colossus, Nissa, Who Shakes the World, +2 more |
 | Jenova, Ancient Calamity | blocked | 62/83 | Host of the Hereafter | Agent Frank Horrigan, Alpha Deathclaw, Feral Ghoul, Hollowmurk Siege, Incubation Druid, Innkeeper's Talent, +14 more |
 | The Gitrog, Ravenous Ride | blocked | 68/79 |  | Daemogoth Woe-Eater, Jarad, Golgari Lich Lord, Multani, Yavimaya's Avatar, Psychosis Crawler, Selvala, Heart of the Wilds, Shakedown Heavy, +5 more |
@@ -515,14 +515,14 @@ Source: EDHREC average decks of the top 500 commanders, fetched 2026-12-01; Orac
 | Ratadrabik of Urborg | blocked | 71/85 |  | Ao, the Dawn Sky, Athreos, God of Passage, Call of the Ring, Come Back Wrong, Elspeth, Storm Slayer, Gandalf the White, +8 more |
 | Kelsien, the Plague | blocked | 65/87 | Termination Facilitator | All-Out Assault, Daxos the Returned, Dazzling Theater // Prop Room, Fighter Class, Gift of Doom, Kalemne, Disciple of Iroas, +15 more |
 | Bre of Clan Stoutarm | blocked | 69/82 |  | Aurelia, the Law Above, Bre of Clan Stoutarm, Caduceus, Staff of Hermes, Cleric Class, Exemplar of Light, Guide of Souls, +7 more |
-| Blim, Comedic Genius | blocked | 59/81 | Curse of Opulence | Archfiend of the Dross, Blim, Comedic Genius, Blood Funnel, Bucknard's Everfull Purse, Captive Audience, Chef's Kiss, +15 more |
+| Blim, Comedic Genius | blocked | 60/81 | Curse of Opulence | Archfiend of the Dross, Blim, Comedic Genius, Blood Funnel, Captive Audience, Chef's Kiss, Colfenor's Plans, +14 more |
 | Splinter, Radical Rat | blocked | 65/88 |  | Dark Leo & Shredder, Fallen Shinobi, Ink-Eyes, Servant of Oni, Kaito, Bane of Nightmares, Karai, Future of the Foot, Krang & Shredder, +17 more |
 | Anhelo, the Painter | blocked | 74/89 |  | Anhelo, the Painter, Baral and Kari Zev, Bloodghast, Cormela, Glamour Thief, Cryptic Pursuit, Deekah, Fractal Theorist, +9 more |
 | Aeve, Progenitor Ooze | blocked | 41/53 |  | Aeve, Progenitor Ooze, Castle Garenbrig, Consuming Blob, Experiment One, Green Slime, Kinetic Ooze, +6 more |
 | Narset, Enlightened Master | blocked | 79/89 |  | Aminatou's Augury, Expropriate, Narset of the Ancient Way, Narset, Enlightened Master, Narset, Parter of Veils, One with the Multiverse, +4 more |
 | Rivaz of the Claw | blocked | 74/82 |  | Ancient Brass Dragon, Decadent Dragon // Expensive Taste, Goldspan Dragon, Hellkite Tyrant, Immersturm Predator, Scourge of the Throne, +2 more |
 | Elminster | blocked | 68/82 |  | Aminatou's Augury, Approach of the Second Sun, Deification, Elminster, Interpret the Signs, Jace, Mirror Mage, +8 more |
-| Nine-Fingers Keene | blocked | 70/93 |  | Archelos, Lagoon Mystic, Black Dragon Gate, Bonny Pall, Clearcutter, Conduit of Worlds, Gate Colossus, Gond Gate, +17 more |
+| Nine-Fingers Keene | blocked | 71/93 |  | Archelos, Lagoon Mystic, Black Dragon Gate, Bonny Pall, Clearcutter, Conduit of Worlds, Gate Colossus, Gond Gate, +16 more |
 | Arixmethes, Slumbering Isle | blocked | 69/81 |  | Arixmethes, Slumbering Isle, Dark Depths, Kiora Bests the Sea God, Koma, Cosmos Serpent, Lorthos, the Tidemaker, Prime Speaker Zegana, +6 more |
 | Amalia Benavides Aguirre | blocked | 68/84 |  | Ajani Resolute, Amalia Benavides Aguirre, Case of the Uneaten Feast, Cleric Class, Daxos, Blessed by the Sun, Essence Channeler, +10 more |
 | Anzrag, the Quake-Mole | blocked | 69/80 |  | Anzrag, the Quake-Mole, Compelled Duel, General Marhault Elsdragon, Invasion Plans, Irresistible Prey, Kediss, Emberclaw Familiar, +5 more |
@@ -583,4 +583,4 @@ Ranked by decks where the card is the only unmodeled card, then by decks where i
 | Frostcliff Siege | 0 | 0 | 11 |
 | Hammer of Nazahn | 0 | 0 | 11 |
 
-3088 more cards in the JSON report.
+3079 more cards in the JSON report.

@@ -376,6 +376,14 @@ function parseSubjectUntraced(phrase: string, card: OracleCard): Selector | null
     }
   }
 
+  // "Creatures with no abilities get +2/+2" (Muraganda Petroglyphs). Like a keyword, only a layer 7
+  // effect may use it as its affected set.
+  const abilityless = noun.match(/^(creatures) with no abilities$/);
+  if (abilityless !== null) {
+    parts.push({ kind: 'hasNoAbilities' });
+    noun = abilityless[1] as string;
+  }
+
   // "creature tokens" is an intersection too: the token status is not a subtype. Keep it in
   // the shared subject grammar so activated effects such as "Creature tokens you control gain
   // indestructible" compose with the same selector used by anthems and triggers.

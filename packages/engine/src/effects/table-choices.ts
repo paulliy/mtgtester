@@ -1,7 +1,7 @@
 /** Effects about the players around the table: the seat to your right, the top of each library. */
 import type { GameGen } from '../decisions';
 import { emit } from '../log/log';
-import { plainOption } from '../present';
+import { plainOption, playerOption } from '../present';
 import { changeController, moveObjects } from '../state/objects';
 import { playersInApnapOrder } from '../state/queries';
 import type { EnginePermanent, EnginePlayerState, GameContext } from '../state/types';
@@ -77,7 +77,11 @@ export function* choosePlayerWithMostLife(
     player: controller.id,
     prompt: `${source.name}: choose a player with the most life.`,
     options: tied.map((player) =>
-      plainOption({ type: 'choosePlayer', description: player.id, verb: 'Choose' }),
+      playerOption(player.id, player.id, {
+        type: 'choosePlayer',
+        description: player.id,
+        verb: 'Choose',
+      }),
     ),
   };
   return tied[outcome.index] ?? tied[0]!;
