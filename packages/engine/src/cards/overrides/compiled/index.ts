@@ -7569,101 +7569,6 @@ const BATCH_CHUNK_004: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '2fb13687-0518-4ba0-a5ae-dd609464b026',
-    name: 'Roadside Reliquary',
-    handledLines: [
-      '{2}, {T}, Sacrifice this land: Draw a card if you control an artifact. Draw a card if you control an enchantment.',
-    ],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 2,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 0,
-                  R: 0,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-            {
-              kind: 'tap',
-            },
-            {
-              kind: 'sacrificeSelf',
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'conditionalEffect',
-                condition: {
-                  kind: 'countPermanents',
-                  selector: {
-                    kind: 'type',
-                    value: 'Artifact',
-                  },
-                  scope: 'you',
-                  cmp: '>=',
-                  n: 1,
-                },
-                then: [
-                  {
-                    op: 'draw',
-                    count: {
-                      kind: 'const',
-                      n: 1,
-                    },
-                  },
-                ],
-                else: [],
-              },
-              {
-                op: 'conditionalEffect',
-                condition: {
-                  kind: 'countPermanents',
-                  selector: {
-                    kind: 'type',
-                    value: 'Enchantment',
-                  },
-                  scope: 'you',
-                  cmp: '>=',
-                  n: 1,
-                },
-                then: [
-                  {
-                    op: 'draw',
-                    count: {
-                      kind: 'const',
-                      n: 1,
-                    },
-                  },
-                ],
-                else: [],
-              },
-            ],
-            description:
-              '{2}, {T}, Sacrifice this land: Draw a card if you control an artifact. Draw a card if you control an enchantment.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-004',
-    patchSha256: '498bdd3dba7dbe0f5d46ef54a985c49d00352d2d92fb2ba1be62fe5e420620cc',
-    behaviorSha256: '83efb445e81e631388fc22684fa5502246537ea2e00ae5d16bc41b417905ae1a',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '50fd4cf3-c347-4eb9-ab15-a9b0c5ea8b0f',
     name: "Soul's Majesty",
     handledLines: ['Draw cards equal to the power of target creature you control.'],
@@ -9711,33 +9616,6 @@ const BATCH_CHUNK_005: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-005',
     patchSha256: 'c5af5dd86f0407f4f9eaa13d1ab01dcd87e9960a76e5f9ffa588266baf9ce76c',
     behaviorSha256: 'bb48ec9272d33aef0920b843b2b48a90b0798f1052e97062f51522bea23757d5',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'c4851768-e210-4aaf-935e-715942e198f9',
-    name: 'Voidslime',
-    handledLines: ['Counter target spell, activated ability, or triggered ability.'],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [
-          {
-            kind: 'stackObject',
-          },
-        ],
-        effects: [
-          {
-            op: 'counter',
-            target: 0,
-          },
-        ],
-        description: 'Counter target spell, activated ability, or triggered ability.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-005',
-    patchSha256: '332f9f2ae99d9ccc3e6a84ed74eb71e7d10e7efaa53e514cb636b1ec7bf55453',
-    behaviorSha256: '2ed5be7ea128bf12863fd824cb9a2cd4cd185e1f948c655a76459ebd40bf5393',
     acceptedBy: 'main-thread',
   },
   {
@@ -15628,50 +15506,6 @@ const BATCH_CHUNK_008: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-008',
     patchSha256: '4bc79be14bdd87e921f426b15679143b13e34eff8085c870dfedee7571572a8d',
     behaviorSha256: '3ac909c9da1c192aa5b6627a1524edf9c625e3298d23c3db87ddbba227545d92',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'a6e720a2-9819-40ec-a811-7812898b531a',
-    name: 'Necrotic Hex',
-    handledLines: [
-      'Each player sacrifices six creatures of their choice. You create six tapped 2/2 black Zombie creature tokens.',
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [],
-        effects: [
-          {
-            op: 'sacrificeEachPlayer',
-            count: 6,
-            filter: 'creature',
-          },
-          {
-            op: 'createToken',
-            spec: {
-              name: 'Zombie',
-              typeLine: 'Creature — Zombie',
-              types: ['Creature'],
-              subtypes: ['Zombie'],
-              colors: ['B'],
-              power: 2,
-              toughness: 2,
-            },
-            count: {
-              kind: 'const',
-              n: 6,
-            },
-            tapped: true,
-          },
-        ],
-        description:
-          'Each player sacrifices six creatures of their choice. You create six tapped 2/2 black Zombie creature tokens.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-008',
-    patchSha256: 'c28845423246637160ca5fbb3e95823d8ef3e39e0834dad306d36c41c13876b4',
-    behaviorSha256: 'b3a47659a846ec991d02cb81f33ec28bfd58f72462766e44b4a4754156f9d8c8',
     acceptedBy: 'main-thread',
   },
   {
@@ -32416,56 +32250,6 @@ const BATCH_CHUNK_015: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '83b9a734-ee92-44c8-bf47-ca69b6d6405e',
-    name: 'Jhoira, Ageless Innovator',
-    handledLines: [
-      '{T}: Put two ingenuity counters on ~, then you may put an artifact card with mana value X or less from your hand onto the battlefield, where X is the number of ingenuity counters on ~.',
-    ],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'tap',
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'putCounters',
-                target: 'source',
-                counter: 'ingenuity',
-                count: 2,
-              },
-              {
-                op: 'handToBattlefield',
-                filter: {
-                  kind: 'type',
-                  value: 'Artifact',
-                },
-                maxManaValue: {
-                  kind: 'countersOnSelf',
-                  counter: 'ingenuity',
-                },
-                count: 'one',
-              },
-            ],
-            description:
-              '{T}: Put two ingenuity counters on ~, then you may put an artifact card with mana value X or less from your hand onto the battlefield, where X is the number of ingenuity counters on ~.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-015',
-    patchSha256: 'fa55daeffca68809d04cc35ca9b7a3c4ae45901facf4fe977833b739f5ff86cc',
-    behaviorSha256: '443d66bfa04fbb1d279df51186ebe9e35ce4a89e2743fb161be89db2f47d2342',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '6ef46fd7-82db-45d3-b02e-7312384577f3',
     name: 'Junktroller',
     handledLines: ["{T}: Put target card from a graveyard on the bottom of its owner's library."],
@@ -33072,76 +32856,6 @@ const BATCH_CHUNK_015: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-015',
     patchSha256: '5f9d452736eda968eba5c928a51901ac9bba238b74e06db1bf3dbdeb1d748186',
     behaviorSha256: '8ca0c5ca6d1558645843555a62cb6c2255aa4c77b1b036be71394cc48a77d798',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'f4b3ee43-fc01-425f-8322-29bf6d16cb3f',
-    name: 'Stormbeacon Blade',
-    handledLines: [
-      'Whenever equipped creature attacks, draw a card if you control three or more attacking creatures.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'attacks',
-            subject: {
-              kind: 'permanent',
-              selector: {
-                kind: 'attachedToSource',
-              },
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'conditionalEffect',
-              condition: {
-                kind: 'countPermanents',
-                selector: {
-                  kind: 'allOf',
-                  of: [
-                    {
-                      kind: 'controller',
-                      who: 'you',
-                    },
-                    {
-                      kind: 'type',
-                      value: 'Creature',
-                    },
-                    {
-                      kind: 'combatRole',
-                      role: 'attacking',
-                    },
-                  ],
-                },
-                scope: 'you',
-                cmp: '>=',
-                n: 3,
-              },
-              then: [
-                {
-                  op: 'draw',
-                  count: {
-                    kind: 'const',
-                    n: 1,
-                  },
-                },
-              ],
-              else: [],
-            },
-          ],
-          description:
-            'Whenever equipped creature attacks, draw a card if you control three or more attacking creatures.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-015',
-    patchSha256: '9714961d4a656fd14de2822369c4aab3262d4694539271f2fbaa315b41fba2d8',
-    behaviorSha256: '7c1a9134e34998707c8469abafbf07816fbf16c62bcd580aa92e350a49ffdfaa',
     acceptedBy: 'main-thread',
   },
   {

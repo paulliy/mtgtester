@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "card": "Otterball Antics",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "otterball-antics-from-the-graveyard",
+      "title": "Otterball Antics: cast with flashback",
+      "clauses": [1, 2],
+      "instructions": ["Cast Otterball Antics from your graveyard."],
+      "expectedOutcome": "The Otter enters with a +1/+1 counter.",
+      "seats": {
+        "P1": {
+          "graveyard": ["Otterball Antics"],
+          "battlefield": ["Island", "Island", "Island", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Otterball Antics/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Otter",
+            "power": 2,
+            "toughness": 2,
+            "player": "P1"
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Otterball Antics"]
+          }
+        }
+      ]
+    }
+  ]
+}

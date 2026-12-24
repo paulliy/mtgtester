@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "card": "Perforating Artist",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "perforating-artist-three-ways",
+      "title": "Perforating Artist: each opponent sacrifices, discards or loses life",
+      "clauses": [1, 2],
+      "instructions": [
+        "Attack P4 with Perforating Artist. At the end step, P2 sacrifices Scenario Bear and P3 discards."
+      ],
+      "expectedOutcome": "P2 and P3 keep their life. P4 has nothing to give up and loses 3 life on top of the 3 combat damage.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Perforating Artist"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        },
+        "P3": {
+          "hand": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P4"]
+        },
+        {
+          "player": "P2",
+          "choose": "Sacrifice a permanent"
+        },
+        {
+          "player": "P3",
+          "choose": "Discard a card"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 40
+          }
+        },
+        {
+          "life": {
+            "player": "P4",
+            "equals": 34
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P3",
+            "zone": "graveyard",
+            "has": ["Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

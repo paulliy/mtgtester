@@ -130,6 +130,8 @@ describe('scope contracts (ADR 0034 decision 2)', () => {
       // source has dealt so far.
       'damageDealtThisWay',
       'excessDamageDealtThisWay',
+      // Written by the revealed-card effects for the instruction that uses its mana value.
+      'revealedManaValue',
     ]);
     const needed = Object.values(VALUE_SCOPE_NEEDS).filter((field) => field !== null);
 

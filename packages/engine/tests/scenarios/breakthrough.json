@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "card": "Breakthrough",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "breakthrough-keeps-x",
+      "title": "Breakthrough: keep X cards",
+      "clauses": [1],
+      "instructions": ["Cast Breakthrough with X = 1 and keep Scenario Bear."],
+      "expectedOutcome": "P1 draws four cards, keeps Scenario Bear and discards the other four.",
+      "seats": {
+        "P1": {
+          "hand": ["Breakthrough", "Scenario Bear"],
+          "battlefield": ["Island", "Island"],
+          "libraryTop": ["Swamp", "Plains", "Forest", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Breakthrough.*X ?= ?1/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Keep Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Bear"],
+            "lacks": ["Swamp", "Plains", "Forest", "Mountain"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Swamp", "Plains", "Forest", "Mountain"]
+          }
+        }
+      ]
+    }
+  ]
+}

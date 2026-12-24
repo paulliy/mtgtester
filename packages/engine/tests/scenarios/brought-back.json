@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "card": "Brought Back",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Doom",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "brought-back-died-this-turn",
+      "title": "Brought Back: only what died this turn",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Doom on your Scenario Bear, then Brought Back."],
+      "expectedOutcome": "Scenario Bear returns tapped. Scenario Ogre was already in the graveyard and can't be chosen.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Doom", "Brought Back"],
+          "battlefield": ["Scenario Bear", "Plains", "Plains", "Plains"],
+          "graveyard": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Doom/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "Pass priority"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Brought Back/"
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Bear"
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Scenario Bear",
+            "player": "P1",
+            "equals": true
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre"],
+            "lacks": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

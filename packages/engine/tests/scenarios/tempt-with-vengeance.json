@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "card": "Tempt with Vengeance",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "tempt-with-vengeance-one-accepts",
+      "title": "Tempt with Vengeance: one opponent takes the offer",
+      "clauses": [1],
+      "instructions": ["Cast Tempt with Vengeance with X = 2. P2 accepts, and P3 and P4 decline."],
+      "expectedOutcome": "P2 gets two Elementals. P1 gets two, and two more for P2.",
+      "seats": {
+        "P1": {
+          "hand": ["Tempt with Vengeance"],
+          "battlefield": ["Mountain", "Mountain", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Tempt with Vengeance.*X ?= ?2/"
+        },
+        {
+          "player": "P2",
+          "choose": "Accept"
+        },
+        {
+          "player": "P3",
+          "choose": "Decline"
+        },
+        {
+          "player": "P4",
+          "choose": "Decline"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Elemental", "Elemental", "Elemental", "Elemental"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Elemental", "Elemental"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P3",
+            "zone": "battlefield",
+            "lacks": ["Elemental"]
+          }
+        }
+      ]
+    }
+  ]
+}

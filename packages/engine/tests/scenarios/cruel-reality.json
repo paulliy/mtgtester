@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "card": "Cruel Reality",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "cruel-reality-cannot-sacrifice",
+      "title": "Cruel Reality: nothing to sacrifice",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Cruel Reality on P2, who controls no creature or planeswalker, and let P2's upkeep begin."
+      ],
+      "expectedOutcome": "P2 can't sacrifice anything and loses 5 life.",
+      "continue": {
+        "throughUpkeeps": 1
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Cruel Reality"],
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Swamp", "Swamp", "Swamp", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Cruel Reality/",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 35
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}

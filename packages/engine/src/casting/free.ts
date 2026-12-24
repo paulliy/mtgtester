@@ -29,6 +29,7 @@ import { castSpell } from './cast';
 import { evaluateCondition } from '../cards/condition';
 import { selectedSpellDefinition } from '../cards/spell-faces';
 import type { CardDefinition } from '../cards/definition';
+import { bindSpellX } from '../cards/selector';
 import { requireModeled } from '../state/queries';
 import { spellManaValue } from '../state/objects';
 
@@ -105,7 +106,9 @@ function legalFreeCastSelections(
         altIndex,
       });
   }
-  for (const { definition, ...variant } of variants) {
+  for (const { definition: printed, ...variant } of variants) {
+    // Cast without paying its mana cost, a spell's X is 0 (CR 107.3b).
+    const definition = bindSpellX(printed, 0);
     if (!spellAllowed(definition)) continue;
     if (castingSpellsBlockedFor(ctx, controllerId, definition, card)) continue;
     // "Cast this spell only during an opponent's turn" holds however it is cast (CR 601.3), so a

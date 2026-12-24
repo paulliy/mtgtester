@@ -36,6 +36,10 @@ export function parseStackTargetSentence(
       },
     ];
 
+  // Every spell and ability on the stack (Disallow, Deny the Witch).
+  if (s === 'counter target spell, activated ability, or triggered ability')
+    return [{ op: 'counter', target: alloc('stackObject') }];
+
   const aimed = s.match(/^counter target spell that targets (.+)$/);
   const spellTargets = aimed === null ? undefined : SPELL_TARGETS[aimed[1] as string];
   if (spellTargets !== undefined)

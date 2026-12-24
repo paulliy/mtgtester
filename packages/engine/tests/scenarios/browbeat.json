@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "card": "Browbeat",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "browbeat-nobody-pays",
+      "title": "Browbeat: no player takes the damage",
+      "clauses": [1],
+      "instructions": ["Cast Browbeat on yourself. Every player declines the damage."],
+      "expectedOutcome": "P1 draws three cards.",
+      "seats": {
+        "P1": {
+          "hand": ["Browbeat"],
+          "battlefield": ["Mountain", "Mountain", "Mountain"],
+          "libraryTop": ["Island", "Swamp", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Browbeat/",
+          "targets": ["P1"]
+        },
+        {
+          "player": "P1",
+          "choose": "Decline"
+        },
+        {
+          "player": "P2",
+          "choose": "Decline"
+        },
+        {
+          "player": "P3",
+          "choose": "Decline"
+        },
+        {
+          "player": "P4",
+          "choose": "Decline"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island", "Swamp", "Plains"]
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}
