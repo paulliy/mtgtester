@@ -79,6 +79,8 @@ export type RuleStatic =
   | { kind: 'opponentsCantCauseSacrifice' }
   /** "~ can't be the target of abilities your opponents control" (Shanna, CR 115.1). */
   | { kind: 'cantBeTargetedByOpponentAbilities' }
+  /** "Cards in graveyards can't be the targets of spells or abilities" (Ground Seal). */
+  | { kind: 'graveyardCardsCantBeTargeted' }
   /**
    * "Enchanted creature can't be the target of spells or abilities your opponents control"
    * (Shielding Plax): the Aura's controller's opponents, whoever controls the creature.

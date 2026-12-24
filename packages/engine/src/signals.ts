@@ -40,3 +40,10 @@ export class GameConcededSignal {
  * skipped (Phase 2 simplification of CR 800.4j; see ADR 0003).
  */
 export class TurnAbortedSignal {}
+
+/**
+ * An effect ended the turn (CR 724.1). Thrown by the priority sequence once the resolving object is
+ * gone, so it unwinds the current phase; whoever runs the turn then goes straight to the cleanup
+ * step (`untilTurnEnds`).
+ */
+export class TurnEndedSignal {}

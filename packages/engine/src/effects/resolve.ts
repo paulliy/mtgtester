@@ -13111,6 +13111,24 @@ function* executeAbilityEffects(
           ...(effect.additionalMain === true ? { additionalMain: true as const } : {}),
         });
         break;
+      case 'endTheTurn': {
+        if (effect.activePlayerMay === true) {
+          const active = playerById(ctx, ctx.state.currentTurnPlayer);
+          if (active.hasLost) break;
+          const answer = yield {
+            decisionType: 'general',
+            player: active.id,
+            prompt: `${source.name}: end the turn?`,
+            options: [
+              { type: 'accept', description: 'End the turn' },
+              { type: 'decline', description: "Don't end the turn" },
+            ],
+          };
+          if (answer.index !== 0) break;
+        }
+        yield* beginEndingTheTurn(ctx, source);
+        break;
+      }
       case 'becomeMonarch':
         ctx.state.monarchPlayerId = controller.id;
         emit(ctx, 'monarch', { player: controller.id }, controller.id);
@@ -16996,6 +17014,25 @@ function* counterUnlessPays(
   return false;
 }
 
+/**
+ * The part of ending the turn that happens as the effect resolves (CR 724.1a-b): abilities waiting
+ * to go on the stack cease to exist, and every object on the stack is exiled, the resolving one
+ * included. The priority sequence sees `turnEnding` once that object is done and ends the phase.
+ */
+function* beginEndingTheTurn(ctx: GameContext, source: EffectSource): GameGen<void> {
+  ctx.state.turnEnding = true;
+  ctx.state.pendingTriggers = [];
+  if (source.resolvingStackObject !== undefined)
+    source.resolvingStackObject.exileOnResolution = true;
+  emit(ctx, 'turnEndedEarly', { source: source.name }, source.controllerId);
+  for (const entry of [...ctx.state.stack].reverse()) {
+    const index = ctx.state.stack.indexOf(entry);
+    if (index < 0) continue;
+    ctx.state.stack.splice(index, 1);
+    if (entry.card !== null) yield* moveObject(ctx, entry.card, { zone: 'exile' });
+  }
+}
+
 /** Counter a spell or ability on the stack, named by its id. One that already left it is ignored. */
 function* counterStackObject(
   ctx: GameContext,
@@ -18173,6 +18210,7 @@ export function* payManaCost(
       }
       removeMana(player, spentOnSource);
     }
+    if (source.oncePerTurn === true) perm.onceManaUsedThisTurn = true;
     const future = plan.tapSources.slice(sourceIndex + 1);
     // Life paid here is paid to activate the mana ability, not the ability or spell this mana
     // pays for (CR 605.3b), so it stays out of an enclosing activation's tally (Verrak).

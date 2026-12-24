@@ -867,10 +867,20 @@ export function graveyardOtherCosts(costs: readonly AbilityCost[]): AbilityCost[
  */
 export function graveyardActivationCost(
   ctx: GameContext,
-  controllerId: PlayerId,
-  cost: ParsedManaCost,
+  card: EngineCardObject,
+  activated: Pick<ActivatedAbility, 'costs' | 'costReduction'>,
 ): ParsedManaCost {
-  let reduced = cost;
+  const controllerId = card.ownerId;
+  let reduced = manaPortionOf(activated.costs);
+  // "This ability costs {4} less to activate if …" (Razorlash Transmogrant).
+  if (activated.costReduction !== undefined)
+    reduced = subtractGeneric(
+      reduced,
+      Math.max(
+        0,
+        evaluateValueIn(ctx, activated.costReduction, { controllerId, sourceCardId: card.cardId }),
+      ),
+    );
   for (const entry of gatherRuleStatics(ctx)) {
     const rule = entry.static;
     if (rule.kind !== 'costReduction' || rule.graveyardAbilities !== true) continue;
@@ -2761,7 +2771,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
         kind: 'activateAbility',
         sourceOracleId: card.oracleId,
       });
-      const manaCost = graveyardActivationCost(ctx, player.id, manaPortionOf(activated.costs));
+      const manaCost = graveyardActivationCost(ctx, card, activated);
       // Costs besides mana and exiling the card itself (Cauldron Familiar's "Sacrifice a Food")
       // are planned jointly with the mana, as a spell's are: a cost that planner can't pay is
       // not offered rather than offered for free (fail closed, like the hand path above).

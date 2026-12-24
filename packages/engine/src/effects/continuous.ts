@@ -1179,6 +1179,7 @@ function applyOpTo(
         delete chars.grantedRuleStatics;
         delete chars.grantedStaticEffects;
         chars.protectionFrom = [];
+        delete chars.protectionSparingAuras;
         // Its own printed evasion goes; a restriction something else imposes stays (Aqueous Form).
         chars.cantBeBlocked = chars.imposedCantBeBlocked === true;
         chars.loseAbilities = true;
@@ -1190,10 +1191,17 @@ function applyOpTo(
       } else if ('addWard' in op) {
         chars.ward = op.addWard;
       } else if ('addProtection' in op) {
-        for (const c of op.addProtection)
-          if (!chars.protectionFrom.includes(c)) {
-            chars.protectionFrom.push(c);
-          }
+        for (const c of op.addProtection) {
+          const had = chars.protectionFrom.includes(c);
+          if (!had) chars.protectionFrom.push(c);
+          // Any other effect giving the same protection removes Auras as usual.
+          if (op.sparesAuras !== true)
+            chars.protectionSparingAuras = (chars.protectionSparingAuras ?? []).filter(
+              (quality) => quality !== c,
+            );
+          else if (!had)
+            chars.protectionSparingAuras = [...(chars.protectionSparingAuras ?? []), c];
+        }
       } else if ('addTrigger' in op) {
         chars.triggers.push(op.addTrigger);
       } else if ('denyKeywords' in op) {
@@ -1415,6 +1423,9 @@ function cloneWork(work: WorkMap): WorkMap {
           ? {}
           : { grantedStaticEffects: [...entry.chars.grantedStaticEffects] }),
         protectionFrom: [...entry.chars.protectionFrom],
+        ...(entry.chars.protectionSparingAuras === undefined
+          ? {}
+          : { protectionSparingAuras: [...entry.chars.protectionSparingAuras] }),
         cantBeBlocked: entry.chars.cantBeBlocked,
         ...(entry.chars.imposedCantBeBlocked === undefined
           ? {}
@@ -1586,6 +1597,7 @@ function finishLayer4(ctx: GameContext, work: WorkMap): void {
       delete chars.toxic;
       delete chars.additionalRoomTriggers;
       chars.protectionFrom = [];
+      delete chars.protectionSparingAuras;
     }
 
     // Most permanents have no basic land type, printed or current: nothing changed.

@@ -600,7 +600,7 @@ function findBattlefieldSba(ctx: GameContext): BattlefieldSba | undefined {
         (host === undefined ||
           host.id !== perm.reanimatedHostId ||
           !isCreaturePermanent(ctx, host) ||
-          hasProtectionFrom(ctx, host, chars));
+          hasProtectionFrom(ctx, host, chars, true));
       // Any other permanent host must satisfy the enchant restriction.
       const hostIllegal =
         host !== undefined &&
@@ -1219,6 +1219,11 @@ const CHECKPOINT_BOARDS = new WeakMap<GameContext, object>();
  */
 export function checkpointBoard(ctx: GameContext): object | undefined {
   return CHECKPOINT_BOARDS.get(ctx);
+}
+
+/** State-based actions alone, with no ability put on the stack (CR 724.1c). */
+export function* stateBasedActionsOnly(ctx: GameContext): GameGen<void> {
+  while (yield* sbaPass(ctx));
 }
 
 /**

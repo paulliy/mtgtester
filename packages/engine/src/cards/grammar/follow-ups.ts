@@ -338,7 +338,7 @@ function parseIfNow(
     /^if (it's (?:not )?your turn|you (?:don't )?control(?:led)? [^,]+|this spell was cast from (?:a graveyard|anywhere other than your hand)|that (?:permanent|creature|artifact|enchantment) had mana value \d+ or (?:less|greater)), (.+)$/,
   );
   // "Instead" replaces an earlier instruction, which this only adds to.
-  if (m === null || /\b(?:instead|end the turn)\b/.test(m[2] as string)) return null;
+  if (m === null || /\binstead\b/.test(m[2] as string)) return null;
   const clause = m[1] as string;
   let condition: Condition | null;
   // "If that permanent had mana value 3 or less, …" (Serum Snare): the same earlier facts.

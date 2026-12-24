@@ -514,7 +514,7 @@ function* applyPriorityActionBody(
 
         // Every mana component, for the same purpose `computePriorityOptions` priced it with —
         // otherwise mana that may only pay for activations would make an offered action unpayable.
-        const manaCost = graveyardActivationCost(ctx, player.id, manaPortionOf(activated.costs));
+        const manaCost = graveyardActivationCost(ctx, card, activated);
         const [, lifePaid] = yield* withLifePaidTally(
           ctx,
           (function* (): GameGen<void> {

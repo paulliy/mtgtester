@@ -1064,6 +1064,7 @@ const effectExpressions = {
   setMustBlockThisTurn: {},
   extraCombatPhase: {},
   becomeMonarch: {},
+  endTheTurn: {},
   ringTemptsYou: {},
   ventureIntoDungeon: {},
   takeInitiative: {},
