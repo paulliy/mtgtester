@@ -3090,7 +3090,7 @@ function firstStrikeStepNeeded(ctx: GameContext): boolean {
   );
 }
 
-function endCombatCleanup(ctx: GameContext): void {
+export function endCombatCleanup(ctx: GameContext): void {
   for (const perm of ctx.state.battlefield) {
     retainAttackDefender(perm);
     perm.attacking = null;

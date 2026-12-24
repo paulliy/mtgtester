@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "card": "Time Stop",
+  "supportCards": [
+    {
+      "name": "Scenario Surge",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Target creature gets +3/+3 until end of turn."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "time-stop-own-spell",
+      "title": "Time Stop: exile the stack",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Surge on Scenario Bear. Before it resolves, cast Time Stop."],
+      "expectedOutcome": "Both spells are in exile, and Scenario Bear is still 2/2.",
+      "seats": {
+        "P1": {
+          "hand": ["Time Stop", "Scenario Surge"],
+          "battlefield": [
+            "Scenario Bear",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Surge/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Time Stop/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Time Stop", "Scenario Surge"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 2,
+            "toughness": 2
+          }
+        }
+      ]
+    }
+  ]
+}

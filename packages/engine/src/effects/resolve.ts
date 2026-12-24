@@ -826,6 +826,15 @@ function sourceHasWither(ctx: GameContext, source: EffectSource): boolean {
     : hasKeyword(ctx, permanent, 'wither');
 }
 
+/** Add to what this source has dealt this turn, for the player who controls it (Dragon Cultist). */
+function noteDamageBySource(ctx: GameContext, source: EffectSource, amount: number): void {
+  const byPlayer = ((ctx.state.turnHistory ??= {}).damageBySource ??= {});
+  const own = (byPlayer[source.controllerId] ??= {});
+  // A spell and a permanent of the same card are different objects, so different sources.
+  const key = source.id ?? source.resolvingStackObject?.id ?? source.cardId;
+  own[key] = (own[key] ?? 0) + amount;
+}
+
 /** Deal non-combat or combat damage from `source` to a creature. */
 export function* dealDamageToCreature(
   ctx: GameContext,
@@ -877,6 +886,7 @@ export function* dealDamageToCreature(
     if (!opts.combat) noteExcessDamageDealt(ctx, amount - neededToKill);
   }
   target.dealtDamageTurn = ctx.state.turnNumber;
+  noteDamageBySource(ctx, source, amount);
   if (!opts.combat) ctx.damagedThisWay?.add(target.id);
   if (source.id !== undefined && target.damagedByThisTurn?.includes(source.id) !== true)
     (target.damagedByThisTurn ??= []).push(source.id);
@@ -1002,6 +1012,7 @@ export function* dealDamageToPlayer(
       source.controllerId,
     );
   }
+  noteDamageBySource(ctx, source, amount);
   ctx.state.damageDealtToPlayersThisTurn[target.id] =
     (ctx.state.damageDealtToPlayersThisTurn[target.id] ?? 0) + amount;
   // "…whose controller was dealt combat damage by this creature this turn" (Steel Hellkite) —
@@ -1203,6 +1214,7 @@ function* dealDamageToLoyaltyOrDefense(
   const have = counterCount(perm.counters, counterKind);
   if (counterKind === 'loyalty' && amount > have)
     ctx.state.excessDamageControllerIds.push(perm.controllerId);
+  noteDamageBySource(ctx, source, amount);
   // Beyond its loyalty or defense before the damage (CR 120.10).
   if (amount > have && !opts.combat) noteExcessDamageDealt(ctx, amount - have);
   if (!opts.combat) ctx.damagedThisWay?.add(perm.id);
@@ -1548,7 +1560,7 @@ export function* drawCards(
   player: EnginePlayerState,
   count: number,
   /** Draw replacements that already modified this event; none applies to it twice (CR 614.5). */
-  applied: ReadonlySet<string> = new Set(),
+  applied: ReadonlySet<string> = ctx.drawReplacementsApplied ?? new Set(),
 ): GameGen<number> {
   let drawnCount = 0;
   // A draw that can't happen can't be replaced either (CR 614.17b): no dredge, no Notion Thief.
@@ -1563,12 +1575,20 @@ export function* drawCards(
     // not a draw, so nothing below (the draw event, the counts, "whenever you draw") happens.
     // The drawing player picks among everything that would replace the draw (CR 616.1), so dredge is
     // offered before an effect that would double the draw or take it away (Notion Thief).
-    if (yield* replaceDrawWithDredge(ctx, player)) continue;
-    const replacement = yield* chooseDrawReplacement(ctx, player, 1, applied);
-    if (replacement !== null) {
-      drawnCount += yield* applyDrawReplacement(ctx, player, replacement, applied);
+    const stepFirst = isFirstDrawOfDrawStep(ctx, player);
+    if (yield* replaceDrawWithDredge(ctx, player)) {
+      noteDrawEvent(player, stepFirst);
       continue;
     }
+    const replacement = yield* chooseDrawReplacement(ctx, player, 1, applied);
+    if (replacement !== null) {
+      const before = player.drawEventsThisTurn?.all ?? 0;
+      drawnCount += yield* applyDrawReplacement(ctx, player, replacement, applied);
+      // The draw that replaced it, if any, already counted as this event.
+      if ((player.drawEventsThisTurn?.all ?? 0) === before) noteDrawEvent(player, stepFirst);
+      continue;
+    }
+    noteDrawEvent(player, stepFirst);
     const top = player.library[0];
     if (top === undefined) {
       player.attemptedDrawFromEmptyLibrary = true;
@@ -1606,6 +1626,24 @@ export function* drawCards(
   return drawnCount;
 }
 
+/** Is the next card `player` draws the first one of their own draw step? */
+function isFirstDrawOfDrawStep(ctx: GameContext, player: EnginePlayerState): boolean {
+  return (
+    ctx.state.step === 'draw' &&
+    ctx.state.currentTurnPlayer === player.id &&
+    player.cardsDrawnThisDrawStep === 0
+  );
+}
+
+/** Count one draw that happened or was replaced (`drawEventsThisTurn`). */
+function noteDrawEvent(player: EnginePlayerState, stepFirst: boolean): void {
+  const seen = player.drawEventsThisTurn ?? { all: 0, afterDrawStepFirst: 0 };
+  player.drawEventsThisTurn = {
+    all: seen.all + 1,
+    afterDrawStepFirst: seen.afterDrawStepFirst + (stepFirst ? 0 : 1),
+  };
+}
+
 interface DrawReplacement {
   /** The static's own permanent and kind, stable while one draw event is being replaced. */
   id: string;
@@ -1623,19 +1661,23 @@ function drawReplacementsFor(
   applied: ReadonlySet<string>,
 ): DrawReplacement[] {
   // "The first one they draw in each of their draw steps" is not replaced.
-  const firstInDrawStep =
-    ctx.state.step === 'draw' &&
-    ctx.state.currentTurnPlayer === player.id &&
-    player.cardsDrawnThisDrawStep === 0;
+  const firstInDrawStep = isFirstDrawOfDrawStep(ctx, player);
   const replacements = gatherRuleStatics(ctx).flatMap((entry): DrawReplacement[] => {
     const rule = entry.static;
     if (rule.kind !== 'drawReplacement') return [];
-    if ((rule.who === 'you') !== (entry.controllerId === player.id)) return [];
+    if (rule.who !== 'any' && (rule.who === 'you') !== (entry.controllerId === player.id))
+      return [];
     if (
       count >= 2 ? rule.minimum === undefined || count < rule.minimum : rule.minimum !== undefined
     )
       return [];
     if (rule.exceptFirstInDrawStep === true && firstInDrawStep) return [];
+    if (rule.firstEachTurn === true) {
+      const seen = player.drawEventsThisTurn;
+      const earlier =
+        (rule.exceptFirstInDrawStep === true ? seen?.afterDrawStepFirst : seen?.all) ?? 0;
+      if (earlier > 0) return [];
+    }
     if (rule.emptyLibraryWins === true && player.library.length > 0) return [];
     const permanent = ctx.state.battlefield.find((perm) => perm.cardId === entry.sourceCardId);
     if (permanent === undefined) return [];
@@ -1665,18 +1707,41 @@ function* chooseDrawReplacement(
   applied: ReadonlySet<string>,
 ): GameGen<DrawReplacement | null> {
   const options = drawReplacementsFor(ctx, player, count, applied);
-  if (options.length <= 1) return options[0] ?? null;
+  // "You may instead" (Abundance): with nothing else to apply, the draw can stay as it is.
+  const mayDecline = options.every(({ rule }) => rule?.optional === true);
+  if (options.length === 0 || (options.length === 1 && !mayDecline)) return options[0] ?? null;
+  const only = options.length === 1 ? options[0] : undefined;
   const outcome = yield {
     decisionType: 'general' as const,
     player: player.id,
-    prompt: 'You would draw a card: choose the replacement to apply first',
-    options: options.map(({ permanent }) => ({
-      type: 'drawReplacement',
-      description: `Apply ${permanent.name}`,
-      payload: permanent.id,
-      verb: 'Apply',
-    })),
+    prompt:
+      only === undefined
+        ? 'You would draw a card: choose the replacement to apply first'
+        : `You would draw a card: apply ${only.permanent.name} instead?`,
+    options: [
+      ...options.map(({ permanent }) =>
+        plainOption({
+          type: 'drawReplacement',
+          description: `Apply ${permanent.name}`,
+          // Several are picked on the board; a single one is a plain yes beside "Draw the card".
+          ...(only === undefined
+            ? { payload: permanent.id, verb: 'Apply' }
+            : { verb: `Apply ${permanent.name}`, role: 'affirm' as const }),
+        }),
+      ),
+      ...(mayDecline
+        ? [
+            plainOption({
+              type: 'decline',
+              description: 'Draw the card',
+              verb: 'Draw the card',
+              role: 'decline',
+            }),
+          ]
+        : []),
+    ],
   };
+  if (outcome.index === options.length && mayDecline) return null;
   return optionAt(options, outcome, 'resolve.chooseDrawReplacement');
 }
 
@@ -1786,6 +1851,22 @@ function* applyDrawReplacement(
   // Read off the player's own tally: a draw can be sent back to them by another replacement (two
   // opponents who each have Notion Thief).
   const before = player.cardsDrawnThisTurn;
+  if (rule.instead !== undefined) {
+    // "Look at the top two cards … Then draw a card": the drawing player follows the instructions.
+    yield* executeAbility(
+      { ...ctx, drawReplacementsApplied: next },
+      {
+        id: permanent.id,
+        cardId: permanent.cardId,
+        name: permanent.name,
+        oracleId: permanent.oracleId,
+        controllerId: player.id,
+      },
+      { kind: 'activated', targets: [], effects: rule.instead },
+      [],
+    );
+    return player.cardsDrawnThisTurn - before;
+  }
   // Players who draw together do so in turn order from the active player (CR 121.2b).
   for (const drawer of playersInApnapOrder(ctx)) {
     if (drawer.hasLost) continue;
@@ -4168,6 +4249,51 @@ function* executeAbilityEffects(
           power,
           toughness,
         });
+        break;
+      }
+      case 'pumpSharingCreatureTypeUntilEot': {
+        const own = sourcePermanent();
+        const subtypes =
+          own === undefined
+            ? source.lastKnownFacts?.candidate.subtypes
+            : computeCharacteristics(ctx, own).subtypes;
+        const types = (subtypes ?? []).filter((type) => CREATURE_TYPES.includes(type));
+        const affected = ctx.state.battlefield.filter((perm) => {
+          if (perm === own) return true;
+          if (perm.controllerId !== controller.id) return false;
+          const chars = computeCharacteristics(ctx, perm);
+          return (
+            chars.types.includes('Creature') && chars.subtypes.some((type) => types.includes(type))
+          );
+        });
+        if (affected.length === 0) break;
+        const fixed = {
+          sourceId: source.cardId,
+          targetCardIds: affected.map((perm) => perm.cardId),
+          targetObjectIds: affected.map((perm) => perm.id),
+        };
+        ctx.state.effects.push(
+          {
+            ...fixed,
+            id: `eff-${ctx.state.nextObjectNum++}`,
+            description: describeMassEffect(
+              affected,
+              `get ${signed(effect.power)}/${signed(effect.toughness)}`,
+            ),
+            kind: 'ptDelta',
+            power: effect.power,
+            toughness: effect.toughness,
+            timestamp: ctx.state.nextTimestamp++,
+          },
+          {
+            ...fixed,
+            id: `eff-${ctx.state.nextObjectNum++}`,
+            description: describeMassEffect(affected, 'gain an ability'),
+            kind: 'grantAbility',
+            ability: effect.ability,
+            timestamp: ctx.state.nextTimestamp++,
+          },
+        );
         break;
       }
       case 'grantKeywordEachUntilEot': {
@@ -8406,7 +8532,10 @@ function* executeAbilityEffects(
       case 'discardOneThen': {
         const count = effect.count ?? 1;
         // "Discard two cards. If you do, …" with one card in hand can't be done as written.
-        if (controller.hand.length < count) break;
+        if (controller.hand.length < count) {
+          if (effect.otherwise !== undefined) yield* runWith(effect.otherwise);
+          break;
+        }
         const chosenIds: ObjectId[] = [];
         for (let index = 0; index < count; index++) {
           const chosen = yield* chooseCard(ctx, {
@@ -8426,7 +8555,10 @@ function* executeAbilityEffects(
           if (chosen === null) break;
           chosenIds.push(chosen.id);
         }
-        if (chosenIds.length < count) break;
+        if (chosenIds.length < count) {
+          if (effect.otherwise !== undefined) yield* runWith(effect.otherwise);
+          break;
+        }
         for (const id of chosenIds) {
           const card = controller.hand.find((entry) => entry.id === id);
           if (card !== undefined) yield* discardCard(ctx, card, controller.id, 'effect');
@@ -8454,8 +8586,20 @@ function* executeAbilityEffects(
           cards: candidates,
           type: 'sacrifice',
           verb: 'Sacrifice',
+          ...(effect.optional === true
+            ? {
+                decline: {
+                  type: 'decline',
+                  description: "Don't sacrifice anything",
+                  verb: 'Decline',
+                },
+              }
+            : {}),
         });
-        if (chosen === null) break;
+        if (chosen === null) {
+          if (effect.otherwise !== undefined) yield* runWith(effect.otherwise);
+          break;
+        }
         // "The sacrificed creature's toughness" (Feed the Pack) is what it last had.
         const sacrificed = sacrificedFacts(sacrificedFactsOf(ctx, chosen));
         yield* moveObject(ctx, chosen, { zone: 'graveyard', reason: 'sacrifice' });
@@ -13109,6 +13253,24 @@ function* executeAbilityEffects(
           ...(effect.additionalMain === true ? { additionalMain: true as const } : {}),
         });
         break;
+      case 'endTheTurn': {
+        if (effect.activePlayerMay === true) {
+          const active = playerById(ctx, ctx.state.currentTurnPlayer);
+          if (active.hasLost) break;
+          const answer = yield {
+            decisionType: 'general',
+            player: active.id,
+            prompt: `${source.name}: end the turn?`,
+            options: [
+              { type: 'accept', description: 'End the turn' },
+              { type: 'decline', description: "Don't end the turn" },
+            ],
+          };
+          if (answer.index !== 0) break;
+        }
+        yield* beginEndingTheTurn(ctx, source);
+        break;
+      }
       case 'becomeMonarch':
         ctx.state.monarchPlayerId = controller.id;
         emit(ctx, 'monarch', { player: controller.id }, controller.id);
@@ -14737,11 +14899,16 @@ function* executeAbilityEffects(
         const library = (
           effect.library === 'eventPlayer' ? drawRecipient('eventPlayer') : controller
         ).library;
+        let exiledManaValue = 0;
         for (let i = 0; i < count; i++) {
           const top = library[0];
           if (top === undefined) break;
           const moved = (yield* moveObject(ctx, top, { zone: 'exile' })) as EngineCardObject | null;
           if (moved !== null) {
+            exiledManaValue += spellManaValue(
+              getDefByOracleId(ctx, moved.oracleId, moved.name),
+              undefined,
+            );
             moved.playableUntilEotBy = controller.id;
             if (effect.castOnly === true) moved.castOnlyUntilEot = true;
             if (effect.whileExiled === true) moved.playableWhileExiled = true;
@@ -14753,6 +14920,19 @@ function* executeAbilityEffects(
               };
           }
         }
+        const pumped = effect.pumpSourceByManaValue === true ? sourcePermanent() : undefined;
+        if (pumped !== undefined)
+          ctx.state.effects.push({
+            id: `eff-${ctx.state.nextObjectNum++}`,
+            sourceId: source.cardId,
+            description: `${pumped.name} gets ${signed(exiledManaValue)}/+0 until end of turn`,
+            targetCardIds: [pumped.cardId],
+            targetObjectIds: [pumped.id],
+            kind: 'ptDelta',
+            power: exiledManaValue,
+            toughness: 0,
+            timestamp: ctx.state.nextTimestamp++,
+          });
         break;
       }
       case 'lookAtTopNCastOneFree': {
@@ -17051,6 +17231,25 @@ function* counterUnlessPays(
   return false;
 }
 
+/**
+ * The part of ending the turn that happens as the effect resolves (CR 724.1a-b): abilities waiting
+ * to go on the stack cease to exist, and every object on the stack is exiled, the resolving one
+ * included. The priority sequence sees `turnEnding` once that object is done and ends the phase.
+ */
+function* beginEndingTheTurn(ctx: GameContext, source: EffectSource): GameGen<void> {
+  ctx.state.turnEnding = true;
+  ctx.state.pendingTriggers = [];
+  if (source.resolvingStackObject !== undefined)
+    source.resolvingStackObject.exileOnResolution = true;
+  emit(ctx, 'turnEndedEarly', { source: source.name }, source.controllerId);
+  for (const entry of [...ctx.state.stack].reverse()) {
+    const index = ctx.state.stack.indexOf(entry);
+    if (index < 0) continue;
+    ctx.state.stack.splice(index, 1);
+    if (entry.card !== null) yield* moveObject(ctx, entry.card, { zone: 'exile' });
+  }
+}
+
 /** Counter a spell or ability on the stack, named by its id. One that already left it is ignored. */
 function* counterStackObject(
   ctx: GameContext,
@@ -18228,6 +18427,7 @@ export function* payManaCost(
       }
       removeMana(player, spentOnSource);
     }
+    if (source.oncePerTurn === true) perm.onceManaUsedThisTurn = true;
     const future = plan.tapSources.slice(sourceIndex + 1);
     // Life paid here is paid to activate the mana ability, not the ability or spell this mana
     // pays for (CR 605.3b), so it stays out of an enclosing activation's tally (Verrak).

@@ -363,6 +363,8 @@ export interface ManaRestriction {
    * about spells alone, and any other payment (an ability, a ward tax) may use the mana.
    */
   limitsSpellsOnly?: true;
+  /** "… without {X} in its mana cost" (Titans' Nest). */
+  withoutXInCost?: true;
   /** Printed text, for prompts and the event log. */
   description: string;
 }
@@ -438,6 +440,16 @@ export interface ManaAbilitySpec {
    * the manual mana list, which is only offered with priority, still has it.
    */
   onlyAsInstant?: true;
+  /**
+   * The payment planner doesn't reckon with this ability's cost (a graveyard card, {Q}, a counter on
+   * the source, returning the source), so it never activates it while paying. The manual mana list
+   * does (`mana/manual.ts`), and the mana then waits in the pool for the next payment.
+   */
+  manualOnly?: true;
+  /** "Activate only once each turn" (Wall of Roots). Read for a `manualOnly` ability. */
+  oncePerTurn?: true;
+  /** "Activate only as a sorcery" (Grinning Ignus). Read for a `manualOnly` ability. */
+  sorceryOnly?: true;
   /**
    * "…add two mana of any ONE color" — several units of `units` that must all resolve to the
    * SAME symbol, unlike an ordinary multi-unit production where each unit is an independent
@@ -1866,7 +1878,26 @@ export type Effect =
   | { op: 'counterAndCreateTokenForController'; target: number; spec: TokenSpec; count: Value } // target spell — always a real target
   | { op: 'sacrifice'; target: EffectRef }
   /** Sacrifice one matching controlled permanent, then perform linked effects only if it happened. */
-  | { op: 'sacrificeOneThen'; selector: Selector; then: Effect[] }
+  | {
+      op: 'sacrificeOneThen';
+      selector: Selector;
+      then: Effect[];
+      /** "… unless you sacrifice a land" (Custody Battle): the controller may decline. */
+      optional?: true;
+      /** What happens when nothing was sacrificed. */
+      otherwise?: Effect[];
+    }
+  /**
+   * "It and other creatures you control that share a creature type with it each get +2/+0 and gain
+   * undying until end of turn" (Haunted One). The source's types are its last known ones if it
+   * has left, and the creatures are fixed as this resolves (CR 611.2c).
+   */
+  | {
+      op: 'pumpSharingCreatureTypeUntilEot';
+      power: number;
+      toughness: number;
+      ability: Ability;
+    }
   /**
    * "[You may] discard a card. If you do, …" (Pia, Aether Ascetic): the controller discards one
    * card of their choice, and `then` happens only if a card was discarded (CR 608.2c).
@@ -1876,7 +1907,14 @@ export type Effect =
    * `count` (default one): "discard two cards. If you do, …" needs that many cards to discard;
    * with fewer the instruction can't be followed, so nothing is discarded and `then` is skipped.
    */
-  | { op: 'discardOneThen'; then: Effect[]; optional?: true; count?: number }
+  | {
+      op: 'discardOneThen';
+      then: Effect[];
+      /** "If the player doesn't discard a card this way, …" (Chains of Mephistopheles). */
+      otherwise?: Effect[];
+      optional?: true;
+      count?: number;
+    }
   /**
    * "[You may] <do one thing>. If you do, …", where `then` runs only if it was actually done:
    * return one permanent you control matching `selector` to its owner's hand (Temur Sabertooth),
@@ -3808,6 +3846,11 @@ export type Effect =
   /** Make the ability's controller the monarch (CR  monarch). */
   | { op: 'becomeMonarch' }
   /**
+   * "End the turn" (CR 724.1): Sundial of the Infinite, Time Stop. `activePlayerMay` lets the player
+   * whose turn it is decide ("the player whose turn it is may end the turn", Obeka).
+   */
+  | { op: 'endTheTurn'; activePlayerMay?: true }
+  /**
    * "The Ring tempts you" (CR 701.54): the controller gets The Ring emblem if they have none, the
    * Ring's temptation count goes up, and they choose a creature they control as their Ring-bearer.
    */
@@ -4287,6 +4330,8 @@ export type Effect =
        * survives cleanup until the controller's next turn ends.
        */
       throughNextTurn?: true;
+      /** "This creature gets +X/+0 …, where X is that card's mana value" (Tavern Brawler). */
+      pumpSourceByManaValue?: true;
       /** "You may play them", with no end: for as long as they remain exiled (Runestone Caverns). */
       whileExiled?: true;
       /** "You may spend mana as though it were mana of any color to cast it" (Cunning Rhetoric). */

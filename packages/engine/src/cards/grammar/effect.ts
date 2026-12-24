@@ -78,6 +78,7 @@ import { protectedCardType } from '../continuous-types';
 import { CREATURE_TYPE_BY_LOWER } from '../creature-types';
 import type { Selector } from '../selector';
 import {
+  IS_COLORLESS,
   IS_TOKEN,
   OPPONENTS,
   OTHER,
@@ -149,6 +150,7 @@ import { parseMassEffect } from './mass';
 import { knowsX, parsePlayerVerbSentence } from './player-verb';
 import { firebendingAbility, prowessAbility, parseSetMechanicSentence } from './set-mechanics';
 import { parseActivatedSentence } from './activated-sentences';
+import { parseCreatureGiftBody } from './creature-gifts';
 import { parseCombatRuleSentence } from './combat-rules';
 import { parseOneShotSentence } from './one-shot-sentences';
 import { parseStackTargetSentence } from './stack-targets';
@@ -413,7 +415,12 @@ export function parseKeywordLine(text: string): ParsedKeywordLine | null {
       }
       // "protection from multicolored" (CR 105.4) and "protection from creatures" (a card
       // type, CR 702.16a) are qualities of their own, never joined with a color.
-      if (argument === 'multicolored' || argument === 'colorless' || argument === 'creatures') {
+      if (
+        argument === 'multicolored' ||
+        argument === 'colorless' ||
+        argument === 'everything' ||
+        argument === 'creatures'
+      ) {
         out.protectionFrom = [...(out.protectionFrom ?? []), argument];
         continue;
       }
@@ -1265,6 +1272,15 @@ export function parseManaSpendClause(clause: string, card: OracleCard): ManaRest
 
   // "activate abilities" (Cryptic Trilobite): of any source.
   if (clause === 'activate abilities') return { purposes: ['activateAbility'], description };
+
+  // "cast a spell that's one or more colors without {X} in its mana cost" (Titans' Nest).
+  if (clause === "cast a spell that's one or more colors without {x} in its mana cost")
+    return {
+      purposes: ['castSpell'],
+      filter: not(IS_COLORLESS),
+      withoutXInCost: true,
+      description,
+    };
 
   // "…that shares a creature type with your commander" (Path of Ancestry) is the outermost
   // clause, so it comes off before the noun phrase it qualifies.
@@ -3660,6 +3676,9 @@ function parseEffectSentenceUntraced(
     }
   }
   if (s === 'you become the monarch') return [{ op: 'becomeMonarch' }];
+  if (s === 'end the turn') return [{ op: 'endTheTurn' }];
+  if (s === 'the player whose turn it is may end the turn')
+    return [{ op: 'endTheTurn', activePlayerMay: true }];
   // "Slivers you control get +1/+1 until end of turn if you're the monarch. Otherwise, you become
   // the monarch" (Regal Sliver): one check, made as the ability resolves.
   {
@@ -7389,6 +7408,7 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
         parseLookAtTopBlock(body, card, opts) ??
         parseExileTopPlayableBlock(body, opts.xBound === true, card) ??
         parseAddManaTriggerBlock(body, card) ??
+        parseCreatureGiftBody(body, alloc, card, firstHead.when === 'dealsCombatDamageToPlayer') ??
         parseHellkiteCourserBlock(body, alloc, card) ??
         parseDoublePowerThoseGainBlock(body) ??
         parseDepartedSourceToLibraryBlock(body, heads) ??

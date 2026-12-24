@@ -3460,6 +3460,13 @@
       "reason": "Codex review on PR #72, 2026-11-17: 'That token gains haste' is modelled as createTokenCopyOf addKeywords, which puts haste in the token's copiable values; a copy of the token wrongly gets haste. No op grants a keyword to the token just created."
     },
     {
+      "name": "Sakiko, Mother of Summer",
+      "oracleId": "e4021e30-16bf-4178-9a3b-565bfdce4384",
+      "patchSha256": "4a849bcf95fc1757d4c88789b5ff36029bcd3c3d37ec944a7886629af48c6333",
+      "batch": "chunk-013",
+      "reason": "The grammar reads the whole card, including mana that lasts until end of turn."
+    },
+    {
       "name": "Sami's Curiosity",
       "oracleId": "5f532b7f-cb76-4be7-b361-0106c561dcb2",
       "patchSha256": "2399159d01cee229096ffb9ca01ca272193833287a6f7600608a32f5707f751f",

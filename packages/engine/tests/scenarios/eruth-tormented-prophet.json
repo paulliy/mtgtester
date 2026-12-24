@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "card": "Eruth, Tormented Prophet",
+  "supportCards": [
+    {
+      "name": "Scenario Insight",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Draw a card."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "eruth-tormented-prophet-draw",
+      "title": "Eruth, Tormented Prophet: play one of the two",
+      "clauses": [1],
+      "instructions": [
+        "Cast Scenario Insight. Two cards are exiled instead. Play Island from exile."
+      ],
+      "expectedOutcome": "Island is on the battlefield, and Scenario Bear is in exile.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Insight"],
+          "battlefield": ["Eruth, Tormented Prophet", "Wastes"],
+          "libraryTop": ["Island", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Insight/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Play Island/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Island"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "lacks": ["Island", "Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

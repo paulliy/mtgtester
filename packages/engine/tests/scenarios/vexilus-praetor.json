@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "card": "Vexilus Praetor",
+  "supportCards": [
+    {
+      "name": "Scenario Captain",
+      "typeLine": "Legendary Creature — Human",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Quake",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Scenario Quake deals 3 damage to each creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "vexilus-praetor-quake",
+      "title": "Vexilus Praetor: your commander takes no damage",
+      "clauses": [3],
+      "instructions": ["Cast Scenario Quake, which deals 3 damage to each creature."],
+      "expectedOutcome": "Scenario Captain, your 2/2 commander, is still there. Scenario Bear is in your graveyard.",
+      "commanders": {
+        "P1": ["Scenario Captain"]
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Quake"],
+          "battlefield": ["Vexilus Praetor", "Scenario Captain", "Scenario Bear", "Wastes"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Quake/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Captain", "Vexilus Praetor"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

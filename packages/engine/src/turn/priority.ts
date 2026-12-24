@@ -14,7 +14,7 @@
 import type { PlayerId } from '@mtg/shared';
 import type { EngineActionOption, GameGen } from '../decisions';
 import { debug } from '../log/log';
-import { TurnAbortedSignal } from '../signals';
+import { TurnAbortedSignal, TurnEndedSignal } from '../signals';
 import { applyPriorityAction } from '../actions/apply';
 import { computePriorityOptions } from '../actions/legal';
 import type { PriorityActionPayload } from '../actions/legal';
@@ -127,6 +127,13 @@ function activePlayerHasLeft(ctx: GameContext): boolean {
   return ap === undefined || ap.hasLost;
 }
 
+/** Once an effect has ended the turn, no player gets priority in this phase again (CR 724.1). */
+function stopIfTurnEnded(ctx: GameContext): void {
+  if (ctx.state.turnEnding !== true) return;
+  ctx.state.priorityPlayerIndex = null;
+  throw new TurnEndedSignal();
+}
+
 /**
  * Run one full priority sequence for the current step/phase: give priority around the
  * table until all players pass in succession on an empty stack. Resolves the stack as
@@ -175,6 +182,7 @@ export function* runPrioritySequence(ctx: GameContext): GameGen<void> {
         }
         board = undefined;
         yield* resolveTopOfStack(ctx);
+        stopIfTurnEnded(ctx);
         passesInARow = 0;
         holder = null;
       } else {
@@ -251,6 +259,7 @@ export function* runPrioritySequence(ctx: GameContext): GameGen<void> {
           return; // step/phase ends (CR 117.4)
         }
         yield* resolveTopOfStack(ctx);
+        stopIfTurnEnded(ctx);
         passesInARow = 0;
         holder = null; // active player receives priority after a resolution (CR 117.3b)
       } else {

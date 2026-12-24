@@ -46374,55 +46374,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "e4021e30-16bf-4178-9a3b-565bfdce4384",
-    "name": "Sakiko, Mother of Summer",
-    "handledLines": [
-      "Whenever a creature you control deals combat damage to a player, add that much {G}. Until end of turn, you don't lose this mana as steps and phases end."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever a creature you control deals combat damage to a player, add that much {G}. Until end of turn, you don't lose this mana as steps and phases end.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "damageDealt"
-              },
-              "colors": [
-                "G"
-              ],
-              "op": "addMana",
-              "persistent": true
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            },
-            "when": "dealsCombatDamageToPlayer"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "e42b6bd7-8fdf-4452-85cc-9aed790ff682",
     "name": "Coastal Breach",
     "handledLines": [
@@ -89453,55 +89404,6 @@
           "kind": "enteredThisTurn"
         }
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-sakiko-mother-of-summer",
-    "name": "Sakiko, Mother of Summer",
-    "handledLines": [
-      "Whenever a creature you control deals combat damage to a player, add that much {G}. Until end of turn, you don't lose this mana as steps and phases end."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever a creature you control deals combat damage to a player, add that much {G}. Until end of turn, you don't lose this mana as steps and phases end.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "damageDealt"
-              },
-              "colors": [
-                "G"
-              ],
-              "op": "addMana",
-              "persistent": true
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            },
-            "when": "dealsCombatDamageToPlayer"
-          }
-        }
-      ]
     },
     "compose": "append"
   },

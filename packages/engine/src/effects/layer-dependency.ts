@@ -123,6 +123,8 @@ export function writesOf(op: ContinuousOp): number {
         'addProtection' in op ||
         'addToxic' in op ||
         'addRoomAbilityTrigger' in op ||
+        'addRuleStatic' in op ||
+        'addStaticEffect' in op ||
         'addTrigger' in op ||
         'addActivatedAbility' in op ||
         'addManaAbility' in op ||
