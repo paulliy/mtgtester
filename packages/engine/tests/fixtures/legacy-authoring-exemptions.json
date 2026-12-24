@@ -458,7 +458,7 @@
     },
     {
       "file": "packages/engine/src/cards/overrides/necron-dynasties.ts",
-      "sha256": "095fb254e5b95da7278d667bd8869a92c66414ebd0c6d139e11de3e23a8bd3af",
+      "sha256": "b99aa9c10f29fbd387277828c4874edb7f4866ef69d4e3df561e4072e1ed14dc",
       "description": "registerNECRON_DYNASTIESOverrides"
     },
     {
