@@ -71,6 +71,8 @@ export interface PairedOptions {
   diedTriggerObject?: boolean;
   subjectController?: boolean;
   castSpellTrigger?: boolean;
+  /** X is a number the surrounding reading supplies. */
+  xBound?: boolean;
 }
 
 type Sentence = (text: string, opts?: PairedOptions) => Effect[] | null;

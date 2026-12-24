@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "card": "Phabine, Boss's Confidant",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "phabine-bosss-confidant-parley",
+      "title": "Phabine, Boss's Confidant: two lands and two other cards revealed",
+      "clauses": [1, 2],
+      "instructions": [
+        "Move to combat with Phabine. The players reveal Plains, Scenario Bear, Scenario Ogre and Island. Attack P2 with Phabine and both Citizens."
+      ],
+      "expectedOutcome": "P1 creates two Citizens with haste, and P1's creatures get +2/+2. P2 is dealt 11 damage.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Phabine, Boss's Confidant"],
+          "libraryTop": ["Plains"]
+        },
+        "P2": {
+          "libraryTop": ["Scenario Bear"]
+        },
+        "P3": {
+          "libraryTop": ["Scenario Ogre"]
+        },
+        "P4": {
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "P2", "P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 29
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Plains"]
+          }
+        }
+      ]
+    }
+  ]
+}

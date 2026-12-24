@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "card": "Congregation at Dawn",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Imp",
+      "typeLine": "Creature — Imp",
+      "manaCost": "{3}",
+      "power": "2",
+      "toughness": "2",
+      "oracleText": "Flying"
+    },
+    {
+      "name": "Scenario Study",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Draw a card."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "congregation-at-dawn-three-on-top",
+      "title": "Congregation at Dawn: creatures on top in the order chosen",
+      "clauses": [1],
+      "instructions": [
+        "Cast Congregation at Dawn and choose Scenario Ogre, Scenario Imp and Scenario Bear. Then cast Scenario Study."
+      ],
+      "expectedOutcome": "P1 draws Scenario Ogre, the first card chosen.",
+      "seats": {
+        "P1": {
+          "hand": ["Congregation at Dawn", "Scenario Study"],
+          "battlefield": ["Forest", "Forest", "Forest", "Plains", "Island"],
+          "libraryTop": ["Scenario Bear", "Swamp", "Scenario Ogre", "Scenario Imp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Congregation at Dawn/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Ogre/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Imp/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Study/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

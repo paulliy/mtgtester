@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "card": "Scapeshift",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "scapeshift-two-for-two",
+      "title": "Scapeshift: as many lands as were sacrificed",
+      "clauses": [1],
+      "instructions": ["Cast Scapeshift and sacrifice two Forests. Find Island and Plains."],
+      "expectedOutcome": "Island and Plains enter tapped. Swamp stays in the library.",
+      "seats": {
+        "P1": {
+          "hand": ["Scapeshift"],
+          "battlefield": ["Forest", "Forest", "Forest", "Forest"],
+          "libraryTop": ["Island", "Plains", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scapeshift/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Sacrifice Forest/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Sacrifice Forest/"
+        },
+        {
+          "player": "P1",
+          "choose": "Sacrifice no more"
+        },
+        {
+          "player": "P1",
+          "choose": "/Island/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Plains/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Forest", "Forest", "Island", "Plains"],
+            "lacks": ["Swamp"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Island",
+            "player": "P1",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}

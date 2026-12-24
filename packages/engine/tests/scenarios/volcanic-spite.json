@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "card": "Volcanic Spite",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "volcanic-spite-swap-a-card",
+      "title": "Volcanic Spite: a card put on the bottom",
+      "clauses": [1],
+      "instructions": ["Cast Volcanic Spite on P2's Scenario Bear, then put Island on the bottom."],
+      "expectedOutcome": "Scenario Bear dies and P1 draws Plains.",
+      "seats": {
+        "P1": {
+          "hand": ["Volcanic Spite", "Island"],
+          "battlefield": ["Mountain", "Mountain"],
+          "libraryTop": ["Plains"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Volcanic Spite/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Island/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Plains"],
+            "lacks": ["Island"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

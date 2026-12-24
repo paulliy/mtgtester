@@ -44053,6 +44053,368 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "437b2dab-15e0-4b9a-a204-58622d37a3b3": {
+      "name": "Fact or Fiction",
+      "oracleSha256": "02460d9a9865fc73f710a805c6bbca2f5b592b13e4cc5512d0d5d0cc5b705ffe",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Reveal the top five cards of your library. An opponent separates those cards into two piles. Put one pile into your hand and the other into your graveyard.",
+          "implementation": ["interpreter: pilesFromTop, separated by an opponent"],
+          "engineTestIds": [
+            "cards/fact-or-fiction.test.ts::fact-or-fiction-two-piles",
+            "batch67.test.ts::fact-or-fiction-piles",
+            "batch67.test.ts::fact-or-fiction-empty"
+          ],
+          "viewerScenarioIds": ["fact-or-fiction-two-piles"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "78bed291-0ec7-466f-bc7a-9dae7d0b56ae": {
+      "name": "Riddles in the Dark",
+      "oracleSha256": "6693d8dafb995d2597d5514f34c801ae38d9707644e662f29f60dae410ce4e23",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Look at the top four cards of your library and separate them into a face-down pile and a face-up pile. An opponent chooses one of the piles. Put that pile into your hand and the other into your graveyard.",
+          "implementation": [
+            "interpreter: pilesFromTop with a face-down pile, chosen by an opponent"
+          ],
+          "engineTestIds": [
+            "cards/riddles-in-the-dark.test.ts::riddles-in-the-dark-face-down-pile"
+          ],
+          "viewerScenarioIds": ["riddles-in-the-dark-face-down-pile"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "58aec411-167d-4709-8560-793eaaed62c5": {
+      "name": "Gifts Ungiven",
+      "oracleSha256": "6397ded3bb2d3fc42b6d02ed82b8afc9d15326170e85e8bf0e1473200b7c0fd4",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Search your library for up to four cards with different names and reveal them. Target opponent chooses two of those cards. Put the chosen cards into your graveyard and the rest into your hand. Then shuffle.",
+          "implementation": ["interpreter: opponentSplitsSearch, different names; shuffle"],
+          "engineTestIds": [
+            "cards/gifts-ungiven.test.ts::gifts-ungiven-opponent-buries-two",
+            "batch67.test.ts::gifts-ungiven-four",
+            "batch67.test.ts::gifts-ungiven-two"
+          ],
+          "viewerScenarioIds": ["gifts-ungiven-opponent-buries-two"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "02f35851-c1be-4162-a6f8-7897325555a7": {
+      "name": "Research the Deep",
+      "oracleSha256": "7b794f92edf5c5b099d7d2b92552b75fca557e37dd1e55ee80c860dbfffd0552",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Draw a card. Clash with an opponent. If you win, return Research the Deep to its owner's hand. (Each clashing player reveals the top card of their library, then puts that card on their choice of the top or bottom. A player wins if their card had a greater mana value.)",
+          "implementation": ["interpreter: draw; clash; a win returns the resolving spell"],
+          "engineTestIds": [
+            "cards/research-the-deep.test.ts::research-the-deep-clash-won",
+            "batch67.test.ts::research-the-deep-win",
+            "batch67.test.ts::research-the-deep-tie"
+          ],
+          "viewerScenarioIds": ["research-the-deep-clash-won"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "70697ad7-d4bb-4b63-b895-bbb69e9d04e1": {
+      "name": "Phabine, Boss's Confidant",
+      "oracleSha256": "b1fcfa8e88147598b4509aec426ec54803ac484621089225cf4e28c12f27d029",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Creature tokens you control have haste.",
+          "implementation": ["interpreter: haste for creature tokens"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Parley — At the beginning of combat on your turn, each player reveals the top card of their library. For each land card revealed this way, you create a 1/1 green and white Citizen creature token. Then creatures you control get +1/+1 until end of turn for each nonland card revealed this way. Then each player draws a card.",
+          "implementation": [
+            "interpreter: parley: Citizens for lands, a pump for the rest; each player draws"
+          ],
+          "engineTestIds": [
+            "cards/phabine-bosss-confidant.test.ts::phabine-bosss-confidant-parley",
+            "batch67.test.ts::phabine-parley"
+          ],
+          "viewerScenarioIds": ["phabine-bosss-confidant-parley"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c235015e-a7a9-4f8d-bf4a-cf68b3847f83": {
+      "name": "Scapeshift",
+      "oracleSha256": "9551212490e78098f3cba61626150ef52c673f20afe8fd490cf56f3f0d36e941",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Sacrifice any number of lands. Search your library for up to that many land cards, put them onto the battlefield tapped, then shuffle.",
+          "implementation": [
+            "interpreter: sacrificeAnyNumberThen; search for up to that many lands"
+          ],
+          "engineTestIds": [
+            "cards/scapeshift.test.ts::scapeshift-two-for-two",
+            "batch67.test.ts::scapeshift-lands"
+          ],
+          "viewerScenarioIds": ["scapeshift-two-for-two"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ab94985c-5a3e-42c7-be10-29c5b638346b": {
+      "name": "Snort",
+      "oracleSha256": "4ea2851d79600e3eff53cba09afa22039f3a3e8b5dbd877667646e95e79778ec",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each player may discard their hand and draw five cards. Then Snort deals 5 damage to each opponent who discarded their hand this way.",
+          "implementation": [
+            "interpreter: eachPlayerMayDiscardHandThenDraw; damage to the opponents who did"
+          ],
+          "engineTestIds": [
+            "cards/snort.test.ts::snort-who-discarded",
+            "batch67.test.ts::snort-damage"
+          ],
+          "viewerScenarioIds": ["snort-who-discarded"]
+        },
+        {
+          "oracleText": "Flashback {5}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+          "implementation": ["interpreter: flashback"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b8cff5f1-6871-49d2-89a7-24870308aadb": {
+      "name": "Flux",
+      "oracleSha256": "73df7512814f9c983309ab01fad75ff6af63ea29cd188b914ab64a8780654533",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each player discards any number of cards, then draws that many cards.",
+          "implementation": ["interpreter: discardAnyNumberThenDraw for each player"],
+          "engineTestIds": ["cards/flux.test.ts::flux-each-player", "batch67.test.ts::flux-each"],
+          "viewerScenarioIds": ["flux-each-player"]
+        },
+        {
+          "oracleText": "Draw a card.",
+          "implementation": ["interpreter: draw a card"],
+          "engineTestIds": ["cards/flux.test.ts::flux-each-player", "batch67.test.ts::flux-each"],
+          "viewerScenarioIds": ["flux-each-player"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b1f2b26c-91b2-4f3c-9f48-6429ec3fde48": {
+      "name": "Repeal",
+      "oracleSha256": "a4e6fe26e8bfaec41f5eb6eaf9a2897e41fd19a3434366756ee90c5c4c4656b5",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Return target nonland permanent with mana value X to its owner's hand.",
+          "implementation": ["interpreter: target with mana value equal to the announced X"],
+          "engineTestIds": ["cards/repeal.test.ts::repeal-exactly-x", "batch67.test.ts::repeal-x"],
+          "viewerScenarioIds": ["repeal-exactly-x"]
+        },
+        {
+          "oracleText": "Draw a card.",
+          "implementation": ["interpreter: draw a card"],
+          "engineTestIds": ["cards/repeal.test.ts::repeal-exactly-x", "batch67.test.ts::repeal-x"],
+          "viewerScenarioIds": ["repeal-exactly-x"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "145ef633-a2e0-4bd9-a866-5767821eb44f": {
+      "name": "Dominating Vampire",
+      "oracleSha256": "9b7f6d70da0e282a961cfac949931d4af5ffcbdaf025847b545941ba7336e159",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When this creature enters, gain control of target creature with mana value less than or equal to the number of Vampires you control until end of turn. Untap that creature. It gains haste until end of turn.",
+          "implementation": [
+            "interpreter: enters trigger; the target bound counts Vampires; untap and haste"
+          ],
+          "engineTestIds": [
+            "cards/dominating-vampire.test.ts::dominating-vampire-counts-vampires",
+            "batch67.test.ts::dominating-vampire-count"
+          ],
+          "viewerScenarioIds": ["dominating-vampire-counts-vampires"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "dbf9c3e8-35dd-4b80-bd23-f43e21cfd991": {
+      "name": "Defy Death",
+      "oracleSha256": "2f53c21a5c8ac5ca99a5ba14c866808b13c9bdf73c141584f0a041d5d580d0bd",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Return target creature card from your graveyard to the battlefield. If it's an Angel, put two +1/+1 counters on it.",
+          "implementation": ["interpreter: graveyardToBattlefield; two counters if it is an Angel"],
+          "engineTestIds": [
+            "cards/defy-death.test.ts::defy-death-angel-counters",
+            "batch67.test.ts::defy-death-angel",
+            "batch67.test.ts::defy-death-bear"
+          ],
+          "viewerScenarioIds": ["defy-death-angel-counters"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b63dad39-4dd5-4340-953e-b05df1a3c776": {
+      "name": "Congregation at Dawn",
+      "oracleSha256": "ed1d96aedd03c9d1474cc6e8a6a488d92f6ae56bc55c66643bda93158aafb7bb",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Search your library for up to three creature cards, reveal them, then shuffle and put those cards on top in any order.",
+          "implementation": [
+            "interpreter: searchLibraryAnyNumber, up to three, on top in the order chosen"
+          ],
+          "engineTestIds": [
+            "cards/congregation-at-dawn.test.ts::congregation-at-dawn-three-on-top",
+            "batch67.test.ts::congregation-at-dawn-three"
+          ],
+          "viewerScenarioIds": ["congregation-at-dawn-three-on-top"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b368121b-9984-4a01-8d35-d1e4a8a87539": {
+      "name": "Planar Genesis",
+      "oracleSha256": "94255beace801d927749466e73772a71c78e46107fad14fd21251b86961346e8",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Look at the top four cards of your library. You may put a land card from among them onto the battlefield tapped. If you don't, put a card from among them into your hand. Put the rest on the bottom of your library in a random order.",
+          "implementation": [
+            "interpreter: lookAtTopN: a land onto the battlefield, else a card to hand"
+          ],
+          "engineTestIds": [
+            "cards/planar-genesis.test.ts::planar-genesis-card-to-hand",
+            "batch67.test.ts::planar-genesis-land",
+            "batch67.test.ts::planar-genesis-hand"
+          ],
+          "viewerScenarioIds": ["planar-genesis-card-to-hand"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "10426070-2e6f-47a5-bc8d-16dcfb058b26": {
+      "name": "Volcanic Spite",
+      "oracleSha256": "676b7eb3005fac26aad277dae6356f5b26ca8ce0af156b0932d85c3573a4ac6b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Volcanic Spite deals 3 damage to target creature, planeswalker, or battle. You may put a card from your hand on the bottom of your library. If you do, draw a card.",
+          "implementation": [
+            "interpreter: damage; at most one hand card on the bottom, then a draw"
+          ],
+          "engineTestIds": [
+            "cards/volcanic-spite.test.ts::volcanic-spite-swap-a-card",
+            "batch67.test.ts::volcanic-spite-swap",
+            "batch67.test.ts::volcanic-spite-keep"
+          ],
+          "viewerScenarioIds": ["volcanic-spite-swap-a-card"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "df9cdc11-cb92-46ce-a83d-eb26e3cd004a": {
+      "name": "Another Chance",
+      "oracleSha256": "ff2e9705c2f93973854871dae63f96cdf5fa2ed798dabec63f8b26aea42e7535",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "You may mill two cards. Then return up to two creature cards from your graveyard to your hand. (To mill two cards, put the top two cards of your library into your graveyard.)",
+          "implementation": ["interpreter: mayMill; return up to two creature cards"],
+          "engineTestIds": [
+            "cards/another-chance.test.ts::another-chance-mills-first",
+            "batch67.test.ts::another-chance-mill"
+          ],
+          "viewerScenarioIds": ["another-chance-mills-first"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a10ce333-48d7-499b-9355-f381f2395497": {
+      "name": "Consuming Vapors",
+      "oracleSha256": "2a6f5d6e2e159f93dff54d92e035c616b8401270befb97d6f4e90937abc87d6e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Target player sacrifices a creature of their choice. You gain life equal to that creature's toughness.",
+          "implementation": [
+            "interpreter: sacrifice by the target player; life for the toughness it last had"
+          ],
+          "engineTestIds": [
+            "cards/consuming-vapors.test.ts::consuming-vapors-gains-toughness",
+            "batch67.test.ts::consuming-vapors-toughness",
+            "batch67.test.ts::consuming-vapors-nothing"
+          ],
+          "viewerScenarioIds": ["consuming-vapors-gains-toughness"]
+        },
+        {
+          "oracleText": "Rebound (If you cast this spell from your hand, exile it as it resolves. At the beginning of your next upkeep, you may cast this card from exile without paying its mana cost.)",
+          "implementation": ["interpreter: rebound"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "420c6dcf-966d-4a4c-a0ef-23037ab8b325": {
+      "name": "Neoform",
+      "oracleSha256": "e948392f34f90a4ba88ff694f84b5f0bebaa0bd7dabf62f98b1fac6f7dcc68ab",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "As an additional cost to cast this spell, sacrifice a creature.",
+          "implementation": ["interpreter: sacrifice as an additional cost"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Search your library for a creature card with mana value equal to 1 plus the sacrificed creature's mana value, put that card onto the battlefield with an additional +1/+1 counter on it, then shuffle.",
+          "implementation": [
+            "interpreter: search for exactly one more mana value; enters with a counter"
+          ],
+          "engineTestIds": [
+            "cards/neoform.test.ts::neoform-one-more",
+            "batch67.test.ts::neoform-exact"
+          ],
+          "viewerScenarioIds": ["neoform-one-more"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c010d833-1873-4132-b4ff-8d78b3d7c2d7": {
+      "name": "Bontu's Last Reckoning",
+      "oracleSha256": "d5c2317be2b605bb2a393262c5e3ca98edb04d64c4fba8ed0f4c4cba4d1f1119",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Destroy all creatures. Lands you control don't untap during your next untap step.",
+          "implementation": ["interpreter: destroyEach; skipNextUntapEach on your lands"],
+          "engineTestIds": [
+            "cards/bontus-last-reckoning.test.ts::bontus-last-reckoning-lands-stay-tapped",
+            "batch67.test.ts::bontus-last-reckoning-lands"
+          ],
+          "viewerScenarioIds": ["bontus-last-reckoning-lands-stay-tapped"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }
