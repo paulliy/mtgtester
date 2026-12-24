@@ -5558,6 +5558,10 @@ button.selected,
     padding-block: 0.4rem 0.75rem;
     background: var(--paper);
   }
+  /* As tall as the other answers, so a finger can hit a row that has no yield link beside it. */
+  .playable-list button {
+    min-height: 44px;
+  }
   .combat-strip :deep(.lane-confirm) {
     display: none;
   }

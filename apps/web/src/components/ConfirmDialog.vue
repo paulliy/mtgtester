@@ -107,4 +107,9 @@ onMounted(() => cancelButton.value?.focus());
   background: var(--danger);
   border-color: var(--danger);
 }
+@media (max-width: 900px) {
+  .modal-actions button {
+    min-height: 44px;
+  }
+}
 </style>
