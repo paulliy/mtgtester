@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "card": "Snort",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "snort-who-discarded",
+      "title": "Snort: two of four players discard",
+      "clauses": [1],
+      "instructions": ["Cast Snort. P1 and P2 discard their hands, P3 and P4 don't."],
+      "expectedOutcome": "P2 is dealt 5 damage. P3 and P4 are not.",
+      "seats": {
+        "P1": {
+          "hand": ["Snort", "Island"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain"]
+        },
+        "P2": {
+          "hand": ["Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Snort/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Discard your hand/"
+        },
+        {
+          "player": "P2",
+          "choose": "/^Discard your hand/"
+        },
+        {
+          "player": "P3",
+          "choose": "Keep your hand"
+        },
+        {
+          "player": "P4",
+          "choose": "Keep your hand"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 35
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 40
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Island"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Plains"]
+          }
+        }
+      ]
+    }
+  ]
+}

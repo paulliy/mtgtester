@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "card": "Research the Deep",
+  "supportCards": [
+    {
+      "name": "Scenario Hulk",
+      "typeLine": "Creature — Beast",
+      "manaCost": "{2}{G}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "research-the-deep-clash-won",
+      "title": "Research the Deep: a clash you win",
+      "clauses": [1],
+      "instructions": [
+        "Cast Research the Deep and clash with P2. Reveal Scenario Hulk against Scenario Bear and put it on the bottom."
+      ],
+      "expectedOutcome": "P1 wins the clash, so Research the Deep returns to P1's hand.",
+      "seats": {
+        "P1": {
+          "hand": ["Research the Deep"],
+          "battlefield": ["Island", "Island"],
+          "libraryTop": ["Plains", "Scenario Hulk"]
+        },
+        "P2": {
+          "libraryTop": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Research the Deep/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^P2/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Put Scenario Hulk/"
+        },
+        {
+          "player": "P2",
+          "choose": "/^Keep Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Plains", "Research the Deep"]
+          }
+        }
+      ]
+    }
+  ]
+}

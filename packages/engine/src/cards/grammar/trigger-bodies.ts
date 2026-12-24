@@ -78,6 +78,19 @@ export function boundedTargetBody(body: string, card: OracleCard, cast: boolean)
       body: body.replace(spell, ` with mana value ${BOUND} or less`),
       targetsX: { kind: 'spellManaValue' },
     };
+  // "Gain control of target creature with mana value less than or equal to the number of Vampires you
+  // control until end of turn" (Dominating Vampire).
+  const counted = body.match(
+    /^([^.]* target [^.]*? with mana value )less than or equal to (the number of [a-z ]+? you control)( until end of turn)?(\. .+)?$/,
+  );
+  if (counted !== null) {
+    const targetsX = parseDynamicCountValue(counted[2] as string, card);
+    if (targetsX !== null)
+      return {
+        body: `${counted[1] as string}${BOUND} or less${counted[3] ?? ''}${counted[4] ?? ''}`,
+        targetsX,
+      };
+  }
   const x = body.match(
     /^([^.]* target [^.]*? with (?:mana value|toughness) )x( or less[^.]*?), where x is ([^.]+)$/,
   );

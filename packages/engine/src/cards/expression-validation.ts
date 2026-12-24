@@ -524,7 +524,10 @@ type ExpressionFields<T> = {
 const effectExpressions = {
   putCounterOnChosenPerColor: { selector },
   becomeCopyOfBoundCard: {},
-  searchLibraryAnyNumber: { filter: selector },
+  searchLibraryAnyNumber: {
+    filter: selector,
+    max: optional(numberValue),
+  },
   noMaximumHandSizeForRestOfGame: {},
   winGame: {},
   rollDie: { sides: positiveInteger },
@@ -719,6 +722,19 @@ const effectExpressions = {
   },
   mayPayXThen: { max: optional(numberValue) },
   lockXThen: { x: numberValue },
+  pilesFromTop: { count: numberValue },
+  opponentSplitsSearch: { filter: selector },
+  clash: {},
+  parley: {},
+  discardAnyNumberThenDraw: {},
+  sacrificeAnyNumberThen: { selector: selector },
+  eachPlayerMayDiscardHandThenDraw: {
+    count: positiveInteger,
+    damageToOpponents: optional(positiveInteger),
+  },
+  splitTopCards: {},
+  skipNextUntapEach: { selector: selector },
+  mayMill: { count: positiveInteger },
   opponentsMay: { description: text },
   playersMayAvoid: {
     loses: optional(numberValue),
@@ -756,6 +772,7 @@ const effectExpressions = {
   exileAllGraveyards: {},
   resolvingSpellToLibraryBottom: {},
   resolvingSpellExile: {},
+  resolvingSpellToHand: {},
   shuffleSourceFromGraveyardIntoLibrary: {},
   resolvingSpellShuffleIntoLibrary: {},
   exileTargetPlayerGraveyard: { filter: optional(selector) },
@@ -1064,7 +1081,10 @@ const effectExpressions = {
   eachPlayerDiscardHandThenDraw: {
     count: optional(numberValue),
   },
-  putAnyFromHandOnBottomThenDraw: { extra: nonnegativeInteger },
+  putAnyFromHandOnBottomThenDraw: {
+    extra: nonnegativeInteger,
+    max: optional(positiveInteger),
+  },
   shuffleChosenGraveyardCardsIntoLibrary: {},
   destroyEachNonlandMVFromDamagedControllers: { mv: numberValue },
   returnSelfFromGraveyardToHand: {},

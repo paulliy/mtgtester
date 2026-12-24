@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "card": "Repeal",
+  "supportCards": [
+    {
+      "name": "Scenario Hulk",
+      "typeLine": "Creature — Beast",
+      "manaCost": "{2}{G}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "repeal-exactly-x",
+      "title": "Repeal: X must equal the mana value",
+      "clauses": [1, 2],
+      "instructions": ["Cast Repeal with X equal to 3 on P2's Scenario Hulk."],
+      "expectedOutcome": "Scenario Hulk returns to P2's hand. Scenario Bear can't be chosen with that X.",
+      "seats": {
+        "P1": {
+          "hand": ["Repeal"],
+          "battlefield": ["Island", "Island", "Island", "Island"],
+          "libraryTop": ["Plains"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Hulk", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Repeal.*X ?= ?3/",
+          "targets": ["Scenario Hulk"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "hand",
+            "has": ["Scenario Hulk"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Plains"]
+          }
+        }
+      ]
+    }
+  ]
+}

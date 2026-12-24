@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "card": "Flux",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Imp",
+      "typeLine": "Creature — Imp",
+      "manaCost": "{3}",
+      "power": "2",
+      "toughness": "2",
+      "oracleText": "Flying"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "flux-each-player",
+      "title": "Flux: each player discards and draws",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Flux and discard Scenario Bear. P2 discards Swamp and keeps Mountain."
+      ],
+      "expectedOutcome": "P1 draws two cards in all. P2 draws Scenario Ogre.",
+      "seats": {
+        "P1": {
+          "hand": ["Flux", "Scenario Bear"],
+          "battlefield": ["Island", "Island", "Island"],
+          "libraryTop": ["Plains", "Forest"]
+        },
+        "P2": {
+          "hand": ["Swamp", "Mountain"],
+          "libraryTop": ["Scenario Ogre", "Scenario Imp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Flux/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear/"
+        },
+        {
+          "player": "P2",
+          "choose": "/Swamp/"
+        },
+        {
+          "player": "P2",
+          "choose": "Discard no more cards"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Plains", "Forest"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "hand",
+            "has": ["Mountain", "Scenario Ogre"],
+            "lacks": ["Scenario Imp"]
+          }
+        }
+      ]
+    }
+  ]
+}
