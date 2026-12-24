@@ -193,7 +193,6 @@ const CAMPAIGN_AUDITED: { slug: string; trial: string }[] = [
   ...[
     { slug: 'eumidian-hatchery', chunk: '004' },
     { slug: 'vincent-vengeful-atoner', chunk: '005' },
-    { slug: 'stormsurge-kraken', chunk: '007' },
     { slug: 'haldir-l-rien-lieutenant', chunk: '008' },
     { slug: 'bello-bard-of-the-brambles', chunk: '009' },
     { slug: 'popular-entertainer', chunk: '011' },
@@ -202,6 +201,15 @@ const CAMPAIGN_AUDITED: { slug: string; trial: string }[] = [
     { slug: 'darien-king-of-kjeldor', chunk: '006' },
     { slug: 'geosurge', chunk: '007' },
     { slug: 'invisible-woman-sue-storm', chunk: '015' },
+    { slug: 'dragon-egg', chunk: '015' },
+    { slug: 'koth-the-geomancer', chunk: '015' },
+    { slug: 'sergeant-john-benton', chunk: '014' },
+    { slug: 'curator-s-ward', chunk: '007' },
+    { slug: 'enigma-sphinx', chunk: '013' },
+    { slug: 'mark-of-sakiko', chunk: '015' },
+    { slug: 'oathkeeper-takeno-s-daisho', chunk: '013' },
+    { slug: 'rekindling-phoenix', chunk: '015' },
+    { slug: 'sword-of-hearth-and-home', chunk: '001' },
   ].map(({ slug, chunk }) => ({
     slug,
     trial: `docs/reviews/card-compiler-trial-chunk-${chunk}`,

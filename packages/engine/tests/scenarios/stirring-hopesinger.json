@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "card": "Stirring Hopesinger",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Growth",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Target creature gets +1/+1 until end of turn."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "stirring-hopesinger-repartee",
+      "title": "Stirring Hopesinger: a sorcery that targets a creature",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Growth on Scenario Bear."],
+      "expectedOutcome": "Stirring Hopesinger and Scenario Bear each get a +1/+1 counter.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Growth"],
+          "battlefield": ["Stirring Hopesinger", "Scenario Bear", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Growth/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Stirring Hopesinger",
+            "power": 2,
+            "toughness": 4,
+            "player": "P1"
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 4,
+            "toughness": 4,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

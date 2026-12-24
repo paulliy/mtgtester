@@ -35266,7 +35266,7 @@
         },
         "op": {
           "addTrigger": {
-            "description": "Whenever this creature attacks, it deals 7 damage to target creature defending player controls",
+            "description": "whenever this creature attacks, it deals 7 damage to target creature defending player controls",
             "effects": [
               {
                 "amount": {
@@ -35278,6 +35278,7 @@
               }
             ],
             "kind": "triggered",
+            "optional": false,
             "targets": [
               {
                 "controller": "eventPlayer",

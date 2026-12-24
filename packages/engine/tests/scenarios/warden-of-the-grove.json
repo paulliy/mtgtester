@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "card": "Warden of the Grove",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "warden-of-the-grove-endures",
+      "title": "Warden of the Grove: another creature endures X",
+      "clauses": [2],
+      "instructions": [
+        "Cast Scenario Bear with two counters on Warden of the Grove. Make the Spirit."
+      ],
+      "expectedOutcome": "Scenario Bear endures 2: P1 creates a 2/2 Spirit instead of putting counters on it.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Bear"],
+          "battlefield": [
+            {
+              "card": "Warden of the Grove",
+              "counters": {
+                "+1/+1": 2
+              }
+            },
+            "Forest",
+            "Plains"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Spirit/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Spirit",
+            "power": 2,
+            "toughness": 2,
+            "player": "P1"
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 2,
+            "toughness": 2,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

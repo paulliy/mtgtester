@@ -98,7 +98,7 @@
     },
     {
       "file": "packages/engine/src/cards/overrides/draconic-destruction.ts",
-      "sha256": "193334aa880d33c9c2f1ea9795f349ffcb359baedf402a3822069451b4ffb6bc",
+      "sha256": "8543f29ed0da3b5c27a97a9a4e3007855e9b43cc553b0b53404a2e94f455be85",
       "description": "registerDRACONIC_DESTRUCTIONOverrides"
     },
     {
@@ -113,7 +113,7 @@
     },
     {
       "file": "packages/engine/src/cards/overrides/draconic-destruction.ts",
-      "sha256": "e3d4f48a7d68474837293d1de0472e6fd1bdd04380cd39b8340c1a4be328b115",
+      "sha256": "4ae92030b9a60506d1d69718e19ce22bec65d926cbdb74a888efcbd9f63b3d87",
       "description": "Hunter's Prowess"
     },
     {
@@ -258,7 +258,7 @@
     },
     {
       "file": "packages/engine/src/cards/overrides/living-energy.ts",
-      "sha256": "c65af5ac50f8ab59c0e7b29843c0c1cbb2a10131fe419b608cc4742335e50e89",
+      "sha256": "a121bd3b1d72b223d0c38750d9500e6f7ed88257ad971f84a196b8c60a13b1f1",
       "description": "registerLIVING_ENERGYOverrides"
     },
     {
@@ -298,7 +298,7 @@
     },
     {
       "file": "packages/engine/src/cards/overrides/living-energy.ts",
-      "sha256": "18aa563cb07cfca7577ad698e27f871367242f16c9581881987ca1a19e63f458",
+      "sha256": "eb7fab5e878258be493a8fdbe3853a5058f579def72c9e0b29d761055a3a0118",
       "description": "Aetherflux Conduit"
     },
     {
@@ -618,7 +618,7 @@
     },
     {
       "file": "packages/engine/src/cards/overrides/silverquill-influence.ts",
-      "sha256": "616ce8d582a682498390d76ee1ccca78e37dcd93e7061c0e073e9b393a8787fd",
+      "sha256": "0d83907a103b4430ac236e8be8ddfa37b8499dc74bc449a0f25285bb87b30a3b",
       "description": "registerSILVERQUILL_INFLUENCEOverrides"
     },
     {
@@ -753,7 +753,7 @@
     },
     {
       "file": "packages/engine/src/cards/overrides/w2-remaining.ts",
-      "sha256": "ac7cb0438265cc370f167e98099f6b30a4307d67208a51b5aa7401449e19f3b2",
+      "sha256": "0846098a38815460d5e46715cb8dea0075df0c3de334aa6edfe98a9fbbbc5812",
       "description": "Pearl-Ear, Imperial Advisor"
     },
     {

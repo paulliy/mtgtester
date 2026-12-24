@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "card": "Sidisi, Brood Tyrant",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "sidisi-brood-tyrant-one-zombie",
+      "title": "Sidisi, Brood Tyrant: two creature cards milled at once",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Sidisi, Brood Tyrant and mill Scenario Bear, Scenario Ogre and Island."
+      ],
+      "expectedOutcome": "P1 creates one Zombie for the whole mill.",
+      "seats": {
+        "P1": {
+          "hand": ["Sidisi, Brood Tyrant"],
+          "battlefield": ["Swamp", "Forest", "Island", "Island"],
+          "libraryTop": ["Scenario Bear", "Scenario Ogre", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Sidisi, Brood Tyrant/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear", "Scenario Ogre", "Island"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Zombie",
+            "power": 2,
+            "toughness": 2,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -155,6 +155,15 @@ test('with a spell on the stack, the answer and whole hand cards stay on screen 
     await page.setViewportSize(size);
     await expect(confirm).toBeInViewport({ ratio: 0.99 });
   }
+
+  // The stack empties from under a pointer that stays put, and the preview goes with it.
+  const preview = page.locator('.preview');
+  const stacked = page.locator('.stack li');
+  await stacked.first().hover();
+  await expect(preview).toBeVisible();
+  await confirm.press('Enter');
+  await expect(stacked).toHaveCount(0);
+  await expect(preview).toHaveCount(0);
 });
 
 test('Hushbringer casts normally, retains flying and lifelink, and suppresses creature entry triggers', async ({

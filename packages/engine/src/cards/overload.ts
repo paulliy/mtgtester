@@ -16,6 +16,7 @@ const abilityFields = {
   functionsInGraveyard: 'unsupported',
   triggersOncePerTurn: 'unsupported',
   doOnceEachTurn: 'unsupported',
+  targetsX: 'unsupported',
 } satisfies Record<keyof Ability, FieldRole>;
 const targetFields = {
   random: 'unsupported',

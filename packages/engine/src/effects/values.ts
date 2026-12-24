@@ -132,7 +132,7 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
     case 'times':
       return evaluateValueIn(ctx, value.of, scope) * value.n;
     case 'half':
-      return halfOf(evaluateValueIn(ctx, value.of, scope), value.round);
+      return halfOf(evaluateValueIn(ctx, value.of, scope), value.round, value.by);
     case 'cardTypesInAllGraveyards':
       return cardTypesInAllGraveyards(ctx);
     case 'countPermanents':
@@ -555,6 +555,8 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
       return eventObjectFacts(ctx, scope)?.power ?? 0;
     case 'toughnessOfTriggerObject':
       return eventObjectFacts(ctx, scope)?.toughness ?? 0;
+    case 'manaValueOfTriggerObject':
+      return eventObjectFacts(ctx, scope)?.candidate.manaValue ?? 0;
     case 'revealedManaValue':
       return scopeFact(scope, 'revealedManaValue');
     case 'opponentsControllingMore': {

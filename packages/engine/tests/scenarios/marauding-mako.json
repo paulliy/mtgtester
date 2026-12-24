@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "card": "Marauding Mako",
+  "supportCards": [
+    {
+      "name": "Scenario Purge",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Discard two cards."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "marauding-mako-two-cards",
+      "title": "Marauding Mako: two cards discarded at once",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Purge and discard two cards."],
+      "expectedOutcome": "Marauding Mako gets two +1/+1 counters from one trigger.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Purge", "Island", "Swamp"],
+          "battlefield": ["Marauding Mako", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Purge/"
+        },
+        {
+          "player": "P1",
+          "choose": "Discard Island"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Marauding Mako",
+            "power": 3,
+            "toughness": 3,
+            "player": "P1"
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Island", "Swamp"]
+          }
+        }
+      ]
+    }
+  ]
+}

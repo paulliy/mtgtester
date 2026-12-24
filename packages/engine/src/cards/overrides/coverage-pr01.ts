@@ -126,10 +126,7 @@ export function registerCoveragePr01Overrides(): void {
   defineCard(
     '8b21062e-97b0-4967-96df-30e8309f4fba',
     'Kogla, the Titan Ape',
-    [
-      "When ~ enters, it fights up to one target creature you don't control.",
-      'Whenever ~ attacks, destroy target artifact or enchantment defending player controls.',
-    ],
+    ["When ~ enters, it fights up to one target creature you don't control."],
     {
       triggers: [
         triggered(

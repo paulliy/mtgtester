@@ -149,7 +149,6 @@ export function registerSILVERQUILL_INFLUENCEOverrides(): void {
 
   unimplemented('9bdc1e63-1cf9-4ddb-a7d5-f2a2eb91bdfd', 'Pearl-Ear, Imperial Advisor', [
     'Enchantment spells you cast have affinity for Auras.',
-    'Whenever you cast an Aura spell that targets a modified permanent you control, draw a card.',
   ]);
 
   // Ajani's Chosen: restored in coverage PR05 (see silverquill-influence-remaining.ts).

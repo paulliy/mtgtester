@@ -61,7 +61,7 @@ const sourceLabel = computed(() => props.request.presentation?.source?.name ?? n
 const sourceScryfallId = computed(() => props.request.presentation?.source?.scryfallId ?? null);
 
 function showPreview(name: string, scryfallId: string | null, event: MouseEvent): void {
-  cardPreview.show({ scryfallId, name });
+  cardPreview.show({ scryfallId, name }, event.currentTarget);
   cardPreview.updateCursor(event.clientX, event.clientY);
 }
 function movePreview(event: MouseEvent): void {
