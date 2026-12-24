@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "card": "Within Range",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Imp",
+      "typeLine": "Creature — Imp",
+      "manaCost": "{3}",
+      "power": "2",
+      "toughness": "2",
+      "oracleText": "Flying"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "within-range-per-opponent",
+      "title": "Within Range: each opponent’s own attackers",
+      "clauses": [2],
+      "instructions": ["Attack P2 with Scenario Bear and Scenario Ogre, and P3 with Scenario Imp."],
+      "expectedOutcome": "P2 loses 2 life and then 5 to damage. P3 loses 1 and then 2.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Within Range", "Scenario Bear", "Scenario Ogre", "Scenario Imp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "P2", "P3"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 33
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 37
+          }
+        },
+        {
+          "life": {
+            "player": "P4",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}

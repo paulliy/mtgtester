@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { ComponentPublicInstance } from 'vue';
 import type { ManaPool } from '@mtg/shared';
-import { ATTACKS_TARGET, turnPositionLabel } from '@mtg/shared';
+import { ATTACKS_TARGET, splitKindOf, turnPositionLabel } from '@mtg/shared';
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import type { ObjectId, TargetChoice } from '@mtg/shared';
@@ -14,6 +14,7 @@ import ConfirmDialog from '../components/ConfirmDialog.vue';
 import CopyGameReportButton from '../components/CopyGameReportButton.vue';
 import DealPanel from '../components/DealPanel.vue';
 import DecisionPanel from '../components/DecisionPanel.vue';
+import SplitPanel from '../components/SplitPanel.vue';
 import DeckColors from '../components/DeckColors.vue';
 import ManaTaps from '../components/ManaTaps.vue';
 import OpeningHand from '../components/OpeningHand.vue';
@@ -3106,8 +3107,16 @@ function abandon(): void {
                   request && !openingHand && selectedAction === null && combatPlan.mode === 'idle'
                 "
               >
+                <SplitPanel
+                  v-if="splitKindOf(request) !== null"
+                  :request="request"
+                  :name-of="attackTargetLabel"
+                  @split="
+                    (actionId, split) => store.submitPlayerAction(actionId, undefined, { split })
+                  "
+                />
                 <DecisionPanel
-                  v-if="fallbackRequest && immediateActions.length === 0"
+                  v-else-if="fallbackRequest && immediateActions.length === 0"
                   :request="fallbackRequest"
                   @choose="chooseFallbackAction"
                 />

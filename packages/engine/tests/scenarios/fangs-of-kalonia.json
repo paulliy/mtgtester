@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "card": "Fangs of Kalonia",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "fangs-of-kalonia-overload-each",
+      "title": "Fangs of Kalonia: overloaded, on each creature",
+      "clauses": [1, 2],
+      "instructions": ["Cast Fangs of Kalonia for its overload cost."],
+      "expectedOutcome": "Scenario Bear and Scenario Ogre each get two +1/+1 counters.",
+      "seats": {
+        "P1": {
+          "hand": ["Fangs of Kalonia"],
+          "battlefield": [
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Scenario Bear",
+            "Scenario Ogre"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Fangs of Kalonia.*[Oo]verload/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 4,
+            "toughness": 4,
+            "player": "P1"
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Ogre",
+            "power": 5,
+            "toughness": 5,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

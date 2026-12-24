@@ -36,7 +36,10 @@ describe('invalid submitPlayerAction frames', () => {
     });
   });
 
-  it('rejects an unsupported field without dispatch and echoes only validated IDs', async () => {
+  it.each([
+    ['an unsupported field', { xValue: 3 }],
+    ['a malformed split', { manaSplit: { G: -1 } }],
+  ])('rejects %s without dispatch and echoes only validated IDs', async (_name, extra) => {
     const { server, socket, session } = serverSeam();
     await server.handleMessage(
       socket,
@@ -46,7 +49,7 @@ describe('invalid submitPlayerAction frames', () => {
           requestId: 'request-1',
           revision: 3,
           actionId: 2,
-          manaSplit: { G: 1 },
+          ...extra,
         },
       }),
     );

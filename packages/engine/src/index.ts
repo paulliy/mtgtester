@@ -23,6 +23,7 @@ export {
   parseCardScenarioFile,
   scenarioAction,
   scenarioPattern,
+  scenarioSplit,
   scenarioTargets,
   supportCard as scenarioSupportCard,
 } from './testing/card-scenario';

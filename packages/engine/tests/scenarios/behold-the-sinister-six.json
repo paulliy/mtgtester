@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "card": "Behold the Sinister Six!",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "behold-the-sinister-six-different-names",
+      "title": "Behold the Sinister Six!: no name twice",
+      "clauses": [1],
+      "instructions": [
+        "Cast Behold the Sinister Six! with two Scenario Bears and Scenario Ogre in your graveyard."
+      ],
+      "expectedOutcome": "One Scenario Bear and Scenario Ogre return. The second Scenario Bear can't be chosen.",
+      "seats": {
+        "P1": {
+          "hand": ["Behold the Sinister Six!"],
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Swamp", "Swamp", "Swamp", "Swamp"],
+          "graveyard": ["Scenario Bear", "Scenario Bear", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Behold the Sinister Six!/"
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Bear"
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Ogre"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear", "Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

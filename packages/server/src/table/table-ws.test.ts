@@ -560,6 +560,30 @@ describe('socket binding', () => {
     expect(game.aliceGame.errors().at(-1)).toBe('Unrecognised message.');
   });
 
+  it("forwards a player's division of combat damage or mana", async () => {
+    const game = await startedGame();
+    game.port.seat('P1', actionRequired('req-78', 10));
+    const frame = game.aliceGame.last('playerActionRequired');
+    const requestId = String((frame['request'] as { requestId: string }).requestId);
+    const answer = {
+      actionId: 1,
+      combatDamageSplit: { 'obj-1': 1, P2: 2 },
+      manaSplit: { G: 1, R: 2 },
+    };
+    game.rig.send(game.aliceGame, 'submitPlayerAction', {
+      requestId,
+      revision: Number(frame['revision']),
+      ...answer,
+    });
+    expect(game.port.inputs('submitPlayerAction')).toEqual([
+      {
+        type: 'submitPlayerAction',
+        seat: 'P1',
+        payload: { requestId: 'req-78', revision: 10, ...answer },
+      },
+    ]);
+  });
+
   it('forwards cancelYield and resumePlayerAbility for the bound seat only', async () => {
     const game = await startedGame();
     game.rig.send(game.bobGame, 'cancelYield');

@@ -371,10 +371,12 @@ export function* exileEachUntilNonlandAndCast(
   ctx: GameContext,
   source: EffectSource,
   controllerId: PlayerId,
+  opponentsOnly = false,
 ): GameGen<void> {
   const hits: EngineCardObject[] = [];
 
   for (const player of playersInApnapOrder(ctx)) {
+    if (opponentsOnly && player.id === controllerId) continue;
     while (player.library.length > 0) {
       const top = player.library[0];
       if (top === undefined) break;

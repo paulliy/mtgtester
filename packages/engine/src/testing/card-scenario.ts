@@ -64,13 +64,15 @@ export interface SeatSpec {
 /**
  * One scripted decision. `choose` names one legal action by its description, as a substring or a
  * `/pattern/flags` string; `targets` names each target slot's choice, a seat or a card name
- * ("P2:Scenario Bear" for the one P2 controls when several permanents share the name).
+ * ("P2:Scenario Bear" for the one P2 controls when several permanents share the name). `split`
+ * divides the decision's combat damage, by seat or card name.
  */
 export interface ScenarioStep {
   player: Seat;
   choose: string;
   prompt?: string;
   targets?: string[];
+  split?: Record<string, number>;
 }
 
 export type ScenarioExpectation =
@@ -299,7 +301,10 @@ const scenarioShape = shaped(
     }),
     seats: shaped(Object.fromEntries(CARD_SCENARIO_SEATS.map((id) => [id, seatSpec]))),
     script: list(
-      shaped({ player: seat, choose: str, prompt: str, targets: list(str) }, ['player', 'choose']),
+      shaped({ player: seat, choose: str, prompt: str, targets: list(str), split: record(int) }, [
+        'player',
+        'choose',
+      ]),
     ),
     expect: list(expectation),
     end: (value, path) => {
@@ -664,6 +669,30 @@ export function scenarioTargets(
       );
     return { slot: slot.slot, choice: matching[0]! };
   });
+}
+
+/** The step's division of combat damage by recipient id. Throws unless each name is one recipient. */
+export function scenarioSplit(
+  state: GameState,
+  request: DecisionRequest,
+  step: ScenarioStep,
+): Pick<DecisionResponse, 'combatDamageSplit'> {
+  if (step.split === undefined) return {};
+  const recipients = request.combatDamageSplit?.targets ?? [];
+  const names = namesById(state);
+  const combatDamageSplit = Object.fromEntries(
+    Object.entries(step.split).map(([want, amount]) => {
+      const matching = recipients.filter((id) => id === want || names.get(id) === want);
+      if (matching.length !== 1)
+        throw new Error(
+          `the split of "${step.choose}" names "${want}", which matches ${matching.length} of: ${recipients
+            .map((id) => names.get(id) ?? id)
+            .join(', ')}`,
+        );
+      return [matching[0]!, amount];
+    }),
+  );
+  return { combatDamageSplit };
 }
 
 /** Whether the action's menus offer every target the step names. */
