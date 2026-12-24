@@ -826,6 +826,9 @@ export function candidateOf(
     // The player attacked itself: null when it attacks a planeswalker, so "attacking you / an
     // opponent / that player" selectors don't match an attack on their planeswalker.
     attackedThisTurn: perm.attackedThisTurn === true,
+    ...(perm.plusCountersPutByThisTurn === undefined
+      ? {}
+      : { plusCountersPutBy: perm.plusCountersPutByThisTurn }),
     dealtDamageThisTurn: perm.dealtDamageTurn === ctx.state.turnNumber,
     ...(ctx.state.turnHistory?.damagedPlayers?.[perm.id] === undefined
       ? {}

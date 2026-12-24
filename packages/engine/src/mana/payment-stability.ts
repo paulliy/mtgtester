@@ -641,6 +641,8 @@ const RULES_IRRELEVANT_TO_PRODUCTION: ReadonlySet<string> = new Set([
   'maximumHandSizeReduced',
   'assignsDamageByToughness',
   'spellsHaveCascade',
+  'spellsHaveSplitSecond',
+  'flipsTwoCoins',
   // Convoke or improvise for a matching spell: ending one only takes payment away.
   'spellsHavePaymentAid',
   'gameOutcomeRestriction',

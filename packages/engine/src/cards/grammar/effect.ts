@@ -1274,6 +1274,9 @@ export function parseManaSpendClause(clause: string, card: OracleCard): ManaRest
   // "activate abilities" (Cryptic Trilobite): of any source.
   if (clause === 'activate abilities') return { purposes: ['activateAbility'], description };
 
+  if (clause === 'cast a spell from anywhere other than your hand')
+    return { purposes: ['castSpell'], notFromHand: true, description };
+
   // "cast a spell that's one or more colors without {X} in its mana cost" (Titans' Nest).
   if (clause === "cast a spell that's one or more colors without {x} in its mana cost")
     return {
@@ -3771,6 +3774,7 @@ function parseEffectSentenceUntraced(
     }
   }
   // "Manifest dread" (CR 701.62a, Innocuous Rat).
+  if (s === 'manifest a card from your hand') return [{ op: 'manifestFromHand' }];
   if (s === 'manifest dread') return [{ op: 'manifestDread', player: 'you' }];
   // "Take an extra turn after this one" (Plea for Power's time outcome, CR 500.7).
   if (s === 'take an extra turn after this one') return [{ op: 'takeExtraTurn' }];

@@ -29,6 +29,8 @@ export interface SpellPaymentRequest {
   sourceCardId: string;
   sourceOracleId: string;
   sourceIsCommander: boolean;
+  /** The zone the spell is cast from; absent reads as the hand. */
+  sourceZone?: string;
   spellDefinition?: import('../cards/definition').CardDefinition;
   /** The costs are an activated ability's (a graveyard card's), not a spell's. */
   activation?: true;
@@ -248,6 +250,7 @@ export function planSpellPayment(
           kind: 'castSpell',
           oracleId: request.sourceOracleId,
           isCommander: request.sourceIsCommander,
+          ...(request.sourceZone === undefined ? {} : { zone: request.sourceZone }),
           ...(request.spellDefinition === undefined
             ? {}
             : { spellDefinition: request.spellDefinition }),

@@ -1829,11 +1829,21 @@ function parseOtherSubject(phrase: string, card: OracleCard): Selector | null {
   return rest === null ? null : allOf(OTHER, rest);
 }
 
+/** "Each creature you control that you've put one or more +1/+1 counters on this turn" (Kid Loki). */
+function parseGrownSubject(text: string, card: OracleCard): Selector | null {
+  const m = text.match(
+    /^each (.+ you control) that you've put one or more \+1\/\+1 counters on this turn$/,
+  );
+  const subject = m === null ? null : parseSubjectUntraced(m[1] as string, card);
+  return subject === null ? null : allOf(subject, { kind: 'youPutPlusCounterThisTurn' });
+}
+
 /** `parseSubjectUntraced`, recording a failure for slot diagnostics (ADR 0038 decision 2). */
 export function parseSubject(
   ...args: Parameters<typeof parseSubjectUntraced>
 ): ReturnType<typeof parseSubjectUntraced> {
-  const result = parseSubjectUntraced(...args) ?? parseOtherSubject(...args);
+  const result =
+    parseSubjectUntraced(...args) ?? parseOtherSubject(...args) ?? parseGrownSubject(...args);
   if (result === null) noteSlotFailure('subject', args[0]);
   return result;
 }

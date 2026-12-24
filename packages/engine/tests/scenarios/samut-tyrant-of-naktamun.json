@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "card": "Samut, Tyrant of Naktamun",
+  "supportCards": [
+    {
+      "name": "Scenario Growth",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}{G}",
+      "oracleText": "You gain 3 life."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "samut-tyrant-of-naktamun-spell",
+      "title": "Samut: a spell nobody can answer",
+      "clauses": [1],
+      "instructions": [
+        "Cast Scenario Growth. P2 holds Counterspell with the mana for it, and gets no chance to cast it."
+      ],
+      "expectedOutcome": "You have 43 life, and P2 still holds Counterspell.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Growth"],
+          "battlefield": ["Samut, Tyrant of Naktamun", "Forest", "Forest"]
+        },
+        "P2": {
+          "hand": ["Counterspell"],
+          "battlefield": ["Island", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Growth/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "hand",
+            "has": ["Counterspell"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -473,6 +473,7 @@ function validateCost(cost: AbilityCost, path: string, issues: AuthoringIssue[])
     case 'handCardToLibraryTop':
     case 'exertSelf':
     case 'returnPermanentToHand':
+    case 'exilePermanent':
       break;
     case 'mana':
       validateManaCost(cost.cost, `${path}.cost`, issues);
@@ -1795,7 +1796,7 @@ function checkTokenCharacteristics(
 }
 
 /**
- * A cost list that sacrifices exactly one permanent, other than the source, whose last known
+ * A cost list that sacrifices (or exiles, Food Chain) exactly one permanent, other than the source, whose last known
  * power and toughness `payAbilityCosts` / `paySpellAdditionalCosts` record for "the sacrificed
  * creature's power". Two sacrifices, or several in one, leave no single "sacrificed creature".
  */
@@ -1803,11 +1804,11 @@ function paysOneSacrifice(costs: unknown): boolean {
   if (!Array.isArray(costs)) return false;
   const sacrifices = costs.filter((cost) => {
     const kind = (cost as { kind?: unknown } | null)?.kind;
-    return kind === 'sacrificeOther' || kind === 'sacrificeSelf';
+    return kind === 'sacrificeOther' || kind === 'sacrificeSelf' || kind === 'exilePermanent';
   });
   return (
     sacrifices.length === 1 &&
-    (sacrifices[0] as { kind: string; count?: unknown }).kind === 'sacrificeOther' &&
+    (sacrifices[0] as { kind: string; count?: unknown }).kind !== 'sacrificeSelf' &&
     ((sacrifices[0] as { count?: unknown }).count ?? 1) === 1
   );
 }

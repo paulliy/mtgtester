@@ -352,9 +352,13 @@ export function takesOneObject(costs: unknown): boolean {
   const taking = (
     costs as ({ kind?: unknown; count?: unknown; countIsX?: unknown } | null)[]
   ).filter((cost) =>
-    ['sacrificeOther', 'returnPermanentToHand', 'exileCardsFromGraveyard', 'discardCard'].includes(
-      String(cost?.kind),
-    ),
+    [
+      'sacrificeOther',
+      'returnPermanentToHand',
+      'exilePermanent',
+      'exileCardsFromGraveyard',
+      'discardCard',
+    ].includes(String(cost?.kind)),
   );
   return taking.length === 1 && (taking[0]?.count ?? 1) === 1 && taking[0]?.countIsX !== true;
 }
