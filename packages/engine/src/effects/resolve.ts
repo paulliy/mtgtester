@@ -2705,6 +2705,11 @@ export function* placeCountersOn(
   );
 }
 
+/** "1 +1/+1 counter", "3 charge counters". */
+function countersLabel(count: number, kind: string): string {
+  return `${count} ${kind} counter${count === 1 ? '' : 's'}`;
+}
+
 /**
  * Put counters on a permanent. `+1/+1` and `-1/-1` feed layer 7c through `perm.counters`, so
  * effective P/T follows immediately; pairs of them annihilate at the next SBA check (CR 704.5r).
@@ -2780,11 +2785,11 @@ function* eachPlayerMayPutCountersAndGoad(
     if (creatures.length === 0) continue;
     const picked = yield* chooseCard(ctx, {
       player: player.id,
-      prompt: `${source.name}: put ${count} ${effect.counter} counters on a creature you control, or put none.`,
+      prompt: `${source.name}: put ${countersLabel(count, effect.counter)} on a creature you control, or put none.`,
       cards: creatures,
       type: 'putCounters',
       verb: 'Choose',
-      describe: (perm) => `Put ${count} ${effect.counter} counters on ${perm.name}`,
+      describe: (perm) => `Put ${countersLabel(count, effect.counter)} on ${perm.name}`,
       decline: { type: 'decline', description: 'Put no counters', verb: 'Decline' },
     });
     // The choice is public the moment it is made (druidPurification's precedent), with the
@@ -4496,7 +4501,7 @@ function* executeAbilityEffects(
         );
         const chosen = yield* chooseCard(ctx, {
           player: controller.id,
-          prompt: `${source.name}: choose a creature you control to put ${effect.count} ${effect.counter} counters on`,
+          prompt: `${source.name}: choose a creature you control to put ${countersLabel(effect.count, effect.counter)} on`,
           cards: candidates,
           type: 'putCounters',
           verb: 'Choose',
@@ -15779,7 +15784,14 @@ function* executeAbilityEffects(
       case 'opponentsMay': {
         const accepted: EnginePlayerState[] = [];
         for (const opponent of opponentsOf(ctx, controller.id))
-          if (yield* playerAccepts(opponent.id, `${effect.description}?`, 'Accept', 'Decline'))
+          if (
+            yield* playerAccepts(
+              opponent.id,
+              `${effect.description}?`,
+              `Accept: ${effect.description}`,
+              'Decline',
+            )
+          )
             accepted.push(opponent);
         // Every target was checked for the controller as this began, and an opponent copying "that
         // creature" is not choosing it, so whose creature it is isn't asked again.
