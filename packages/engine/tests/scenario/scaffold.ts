@@ -912,6 +912,23 @@ function addEffect(
       draft.outcome.push(`each creature P1 controls gains ${keywordText(keyword)}`);
       return null;
     }
+    case 'pumpEachUntilEot': {
+      if (Object.keys(e).some((key) => !['op', 'selector', 'power', 'toughness'].includes(key)))
+        return 'a team pump with a rider';
+      const amount = (side: unknown): number | null =>
+        typeof side === 'number' ? side : amountOf(side as Value);
+      const power = amount(e['power']);
+      const toughness = amount(e['toughness']);
+      if (power === null || toughness === null || toughness < 0)
+        return 'a team pump the draft cannot arrange';
+      if (!placeTeamAlly(draft, e['selector'] as Selector | undefined, ability))
+        return 'a pump for a selection';
+      draft.expect.push({
+        stats: { card: ALLY, player: 'P1', power: 1 + power, toughness: 1 + toughness },
+      });
+      draft.outcome.push(`${ALLY} is ${1 + power}/${1 + toughness} until end of turn`);
+      return null;
+    }
     case 'putCountersEach': {
       // "Put a quest counter on Sierra" (Sierra, Nuka's Biggest Fan): the source alone, the same
       // check `putCounters` on the source makes.
@@ -1078,6 +1095,55 @@ function addEffect(
         { zone: { player: 'P1', zone: 'graveyard', lacks: [spec.name] } },
       );
       draft.outcome.push(`${spec.name} returns from P1's graveyard to the ${zone}`);
+      return null;
+    }
+    case 'returnCardFromGraveyardToHand': {
+      // The one card of the asked-for kind in P1's graveyard is the only choice, random or not.
+      if (Object.keys(e).some((key) => !['op', 'filter', 'random'].includes(key)))
+        return `a ${effect.op} effect with a rider`;
+      const spec = graveyardCard(e['filter']);
+      if (spec === null) return 'a graveyard card the generator does not make';
+      if (draft.support.has(spec.name)) return 'two returned graveyard cards';
+      draft.support.set(spec.name, spec);
+      (draft.seats.P1.graveyard ??= []).push(spec.name);
+      draft.expect.push(
+        { zone: { player: 'P1', zone: 'hand', has: [spec.name] } },
+        { zone: { player: 'P1', zone: 'graveyard', lacks: [spec.name] } },
+      );
+      draft.outcome.push(`${spec.name} returns from P1's graveyard to their hand`);
+      return null;
+    }
+    case 'damageEach': {
+      // One P2 creature whose toughness is the damage dealt, so it dies; the card itself must be
+      // a spell or out of the damage's reach.
+      const n = amountOf(e['amount'] as Value);
+      const allowed = ['op', 'selector', 'amount', 'andEachOpponent'];
+      if (n === null || n === 0) return 'mass damage of a non-constant amount';
+      if (Object.keys(e).some((key) => !allowed.includes(key))) return 'mass damage with a rider';
+      const reach = JSON.stringify(e['selector']);
+      const creatures = '{"kind":"type","value":"Creature"}';
+      const opposing = [
+        `{"kind":"allOf","of":[{"kind":"controller","who":"opponents"},${creatures}]}`,
+        `{"kind":"allOf","of":[${creatures},{"kind":"not","of":{"kind":"controller","who":"you"}}]}`,
+      ];
+      const isSpell = draft.sourceTypes.some((t) => t === 'Instant' || t === 'Sorcery');
+      if (!opposing.some((shape) => reach.includes(shape)) && !(reach === creatures && isSpell))
+        return 'mass damage the draft cannot arrange';
+      const spec = creatureSpec(`${FOE} ${n}`, n);
+      if (draft.support.has(spec.name)) return 'two creatures of one name';
+      draft.support.set(spec.name, spec);
+      (draft.seats.P2.battlefield ??= []).push(spec.name);
+      draft.expect.push(
+        { zone: { player: 'P2', zone: 'battlefield', lacks: [spec.name] } },
+        {
+          event: {
+            type: 'damage',
+            payload: `"amount":${n}`,
+            count: e['andEachOpponent'] === true ? 4 : 1,
+          },
+        },
+      );
+      draft.outcome.push(`${sourceName} deals ${n} damage to ${spec.name}, which dies`);
       return null;
     }
     case 'doublePowerTarget': {

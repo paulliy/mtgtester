@@ -95,6 +95,9 @@ export function parseForEachCount(noun: string, card: OracleCard): Value | null 
   if (text === 'poison counter your opponents have') return { kind: 'poisonCountersOfOpponents' };
   if (/^opponent who has more cards in (?:their )?hand than you$/.test(text))
     return { kind: 'opponentsWithCardsInHand' };
+  // "For each token you control" (For the Common Good).
+  if (/^(?:creature )?token you control$/.test(text))
+    return parseDynamicCountValue(`the number of ${text.replace('token', 'tokens')}`, card);
   // "for each card in your hand / graveyard" (Countervailing Winds): the plural count.
   if (/^card in your (?:hand|graveyard)$/.test(text))
     return parseDynamicCountValue(`the number of cards ${text.slice('card '.length)}`, card);

@@ -82,7 +82,14 @@ export type CountSlotAllocator = (
   /** "For each opponent, … up to one target … that player controls": a `perPlayer` slot. */
   extra?: Pick<
     TargetSpec,
-    'perPlayer' | 'xTargets' | 'shareCreatureType' | 'differentControllers' | 'differentFromSlots'
+    | 'perPlayer'
+    | 'xTargets'
+    | 'shareCreatureType'
+    | 'differentControllers'
+    | 'differentFromSlots'
+    | 'totalPowerAtMost'
+    | 'differentNames'
+    | 'equalToughness'
   >,
 ) => number;
 

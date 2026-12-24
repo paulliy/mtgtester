@@ -128,6 +128,7 @@ export const VALUE_SCOPE_NEEDS: Record<Value['kind'], ScopeField | null> = {
   totalLifeLostThisTurn: null,
   cardsDrawnThisTurnByTarget: null,
   opponentsControllingMore: null,
+  opponentsThisTurn: null,
   colorsOfTarget: null,
   cursesOnEventPlayer: null,
   revealedManaValue: 'revealedManaValue',

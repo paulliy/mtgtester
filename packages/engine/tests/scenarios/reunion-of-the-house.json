@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "card": "Reunion of the House",
+  "supportCards": [
+    {
+      "name": "Scenario Colossus",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{5}{G}",
+      "power": "6",
+      "toughness": "6"
+    },
+    {
+      "name": "Scenario Hulk",
+      "typeLine": "Creature — Beast",
+      "manaCost": "{2}{G}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "reunion-of-the-house-total-power",
+      "title": "Reunion of the House: ten power in all",
+      "clauses": [1],
+      "instructions": [
+        "Cast Reunion of the House on Scenario Colossus (power 6) and Scenario Hulk (power 4)."
+      ],
+      "expectedOutcome": "Both return. Scenario Bear can't be added, and Reunion of the House is exiled.",
+      "seats": {
+        "P1": {
+          "hand": ["Reunion of the House"],
+          "battlefield": ["Plains", "Plains", "Plains", "Plains", "Plains", "Plains", "Plains"],
+          "graveyard": ["Scenario Colossus", "Scenario Hulk", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Reunion of the House/"
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Colossus"
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Hulk"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Colossus", "Scenario Hulk"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Reunion of the House"]
+          }
+        }
+      ]
+    }
+  ]
+}

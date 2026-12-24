@@ -25722,57 +25722,6 @@ const BATCH_CHUNK_013: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '7ea71a36-8fa8-4ba3-9cb1-7fc6917c3ddd',
-    name: 'Firemane Avenger',
-    handledLines: [
-      'Whenever this creature and at least two other creatures attack, this creature deals 3 damage to any target and you gain 3 life.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'attacks',
-            subject: {
-              kind: 'self',
-            },
-            withOtherAttackers: 2,
-          },
-          optional: false,
-          targets: [
-            {
-              kind: 'anyTarget',
-            },
-          ],
-          effects: [
-            {
-              op: 'dealDamage',
-              target: 0,
-              amount: {
-                kind: 'const',
-                n: 3,
-              },
-            },
-            {
-              op: 'gainLife',
-              amount: {
-                kind: 'const',
-                n: 3,
-              },
-            },
-          ],
-          description:
-            'Battalion — Whenever this creature and at least two other creatures attack, this creature deals 3 damage to any target and you gain 3 life.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-013',
-    patchSha256: '9467dd5d608829377138c3442e35214ae537c3b73e5ef4e07b6a5dfc0843a4c6',
-    behaviorSha256: 'fd2679f3731c12185fe0e26170c208c09bf206e354a94969d38229d2c45e35a5',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '771210f7-0f00-4438-a886-a1f716e3d80e',
     name: 'Funeral Rites',
     handledLines: ['You draw two cards, lose 2 life, then mill two cards.'],
@@ -27831,55 +27780,6 @@ const BATCH_CHUNK_014: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-014',
     patchSha256: '464667db1c79fc5638306627438a6afbb8cb185b367962064ae2cef6c0c087ce',
     behaviorSha256: '79190d2c4efdc7f389ac4896a903b3a27bdda4ecd0405b433031300582ba0f10',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '3a1efa7e-21d5-47a1-bcd8-7d4616be0d58',
-    name: 'Haazda Marshal',
-    handledLines: [
-      'Whenever this creature and at least two other creatures attack, create a 1/1 white Soldier creature token with lifelink.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'attacks',
-            subject: {
-              kind: 'self',
-            },
-            withOtherAttackers: 2,
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'createToken',
-              spec: {
-                name: 'Soldier',
-                typeLine: 'Token Creature — Soldier',
-                types: ['Creature'],
-                subtypes: ['Soldier'],
-                colors: ['W'],
-                power: 1,
-                toughness: 1,
-                keywords: ['lifelink'],
-              },
-              count: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-          ],
-          description:
-            'Whenever this creature and at least two other creatures attack, create a 1/1 white Soldier creature token with lifelink.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-014',
-    patchSha256: '94cf93aa8d75312dced0a8ea9e910ac3b22dd638d2b1733821c93870db4f0f7b',
-    behaviorSha256: 'd655a9ab841d7f32f157e15087730e06294f8caebacf1326d31b23e438a07567',
     acceptedBy: 'main-thread',
   },
   {

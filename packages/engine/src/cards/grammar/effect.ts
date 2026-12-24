@@ -122,6 +122,8 @@ import {
   parsePairedSentence,
 } from './paired-forms';
 import { parseEventFormSentence, parseMillBlock } from './event-forms';
+import { parseCopyForm } from './copy-forms';
+import { parseGroupTargets, parseMomentSentence, parseTurnabout } from './moment-forms';
 import { parseForageBlock, parseSacrificeForPowerBlock, parseShareSentence } from './share-forms';
 import { parseGroupSentence } from './group-forms';
 import { markSpellX, parsePileSentence } from './pile-forms';
@@ -6789,7 +6791,9 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     ];
   // Battalion: "Whenever ~ and at least two other creatures attack" is ~'s own attack trigger
   // with an attacker count on the event; the count is put back on the head below.
-  const battalion = lower.match(/^whenever ~ and at least (\w+) other creatures? attacks?, /);
+  const battalion = lower.match(
+    /^whenever (?:~|this creature) and at least (\w+) other creatures? attacks?, /,
+  );
   const otherAttackers = battalion === null ? null : parseAmount(battalion[1] as string);
   if (battalion !== null) {
     if (otherAttackers === null || otherAttackers < 1) return null;
@@ -7243,6 +7247,8 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     paidLife === null &&
     body.startsWith('you may ') &&
     !RUMMAGE_RE.test(body) &&
+    // Its "if you don't" also answers for a declined cast (Kellan, the Kid).
+    !/^you may cast [^;]+; if you don't, /.test(body) &&
     !body.startsWith('you may move any number of ');
   if (body.startsWith('you may have ')) {
     optional = true;
@@ -7388,6 +7394,7 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
         head.subject.selector.kind === 'attachedToSource',
     ),
     allocCount,
+    eventGroup: heads.every((head) => 'aggregate' in head && head.aggregate === true),
     ...(reflexiveThen === undefined ? {} : { reflexiveThen }),
     ...(paidX === null ? {} : { xBound: true }),
     // Its X counts targets, not an announced number, and nothing else in the body reads it.
@@ -7721,6 +7728,11 @@ export function parseEffectSentence(
     return args[3]?.reflexiveThen === undefined
       ? null
       : [{ op: 'reflexiveTrigger', then: args[3].reflexiveThen }];
+  const grouping = parseGroupTargets(
+    args[0].toLowerCase().replace(/’/g, "'").replace(/\.$/, ''),
+    args[3] ?? {},
+  );
+  if (grouping !== null) return grouping;
   const xTargets = parseXTargetsSentence(...args);
   if (xTargets !== undefined) return xTargets;
   // Read whole and first: a general reading would take part of one of these and leave a slot behind.
@@ -7753,6 +7765,15 @@ export function parseEffectSentence(
     (text, more) => parseEffectSentence(text, args[1], args[2], { ...args[3], ...more }),
   );
   if (shared !== null) return shared;
+  const plain = args[0].toLowerCase().replace(/’/g, "'").replace(/\.$/, '');
+  const copied = parseCopyForm(plain, args[1], args[2], args[3] ?? {});
+  if (copied !== null) return copied;
+  const moment =
+    parseTurnabout(plain, args[1]) ??
+    parseMomentSentence(plain, args[1], args[2], args[3] ?? {}, (text, more) =>
+      parseEffectSentence(text, args[1], args[2], { ...args[3], ...more }),
+    );
+  if (moment !== null) return moment;
   const lower = args[0].toLowerCase().replace(/’/g, "'");
   // "Its controller investigates" (Fateful Absence): that player creates a Clue (CR 701.16a).
   if (/^its controller investigates\.?$/.test(lower))

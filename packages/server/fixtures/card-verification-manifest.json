@@ -48222,6 +48222,540 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "dd4cf149-2fae-40e5-b50b-639f6bcec65e": {
+      "name": "Thousand-Year Storm",
+      "oracleSha256": "01fa2733ad96353d367b564f04d088f4b2c8aba991b09bd0e995b4529b2637ad",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever you cast an instant or sorcery spell, copy it for each other instant and sorcery spell you've cast before it this turn. You may choose new targets for the copies.",
+          "implementation": [
+            "interpreter: cast trigger: copy the spell for each earlier instant or sorcery"
+          ],
+          "engineTestIds": [
+            "cards/thousand-year-storm.test.ts::thousand-year-storm-earlier-spells",
+            "batch71.test.ts::thousand-year-storm-earlier"
+          ],
+          "viewerScenarioIds": ["thousand-year-storm-earlier-spells"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f97e405d-4c24-4d4d-9e19-e349c073113c": {
+      "name": "Hive Mind",
+      "oracleSha256": "30621b76030d63fe2ff23e539897465740473e040e7a16b296dfdbc334c2f862",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever a player casts an instant or sorcery spell, each other player copies that spell. Each of those players may choose new targets for their copy.",
+          "implementation": ["interpreter: cast trigger: each other player copies the spell"],
+          "engineTestIds": [
+            "cards/hive-mind.test.ts::hive-mind-others-copy",
+            "batch71.test.ts::hive-mind-others"
+          ],
+          "viewerScenarioIds": ["hive-mind-others-copy"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f5c5f462-10fa-422a-90da-07f46257f22f": {
+      "name": "Storm King's Thunder",
+      "oracleSha256": "bb36ec965e2f92ccb3d07ee5d05f6c90688d41f2fe2b9f55a7f0eaa594142e59",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When you next cast an instant or sorcery spell this turn, copy that spell X times. You may choose new targets for the copies.",
+          "implementation": ["interpreter: next instant or sorcery this turn is copied X times"],
+          "engineTestIds": [
+            "cards/storm-kings-thunder.test.ts::storm-kings-thunder-x-copies",
+            "batch71.test.ts::storm-kings-thunder-x"
+          ],
+          "viewerScenarioIds": ["storm-kings-thunder-x-copies"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ece44a82-dcf0-4439-bdd9-a09c99a6f159": {
+      "name": "Double Major",
+      "oracleSha256": "61d092cc56c939567bc10cd8d16b2ef5f0cc8c055d9f22c480d6b6f3d0826d3f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Copy target creature spell you control, except it isn't legendary if the spell is legendary. (A copy of a creature spell becomes a token.)",
+          "implementation": ["interpreter: copy a creature spell, not legendary"],
+          "engineTestIds": [
+            "cards/double-major.test.ts::double-major-not-legendary",
+            "batch71.test.ts::double-major-copy"
+          ],
+          "viewerScenarioIds": ["double-major-not-legendary"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "50c53ae0-51ba-4046-ac74-87c65e688032": {
+      "name": "Fork",
+      "oracleSha256": "950c08d110afe760df4f4e4fead91baaa78d368635c9bc718fbb30bba1e814df",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Copy target instant or sorcery spell, except that the copy is red. You may choose new targets for the copy.",
+          "implementation": ["interpreter: copy an instant or sorcery spell in red"],
+          "engineTestIds": ["cards/fork.test.ts::fork-red-copy", "batch71.test.ts::fork-red"],
+          "viewerScenarioIds": ["fork-red-copy"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "619e0686-e88c-4238-8364-75395e733533": {
+      "name": "Kambal, Profiteering Mayor",
+      "oracleSha256": "47979db747123115be2128bc75d87140055b23785d21c2a4c7d2b007a84c42f6",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever one or more tokens your opponents control enter, for each of them, create a tapped token that's a copy of it. This ability triggers only once each turn.",
+          "implementation": ["interpreter: token triggers: a tapped copy of each; drain 1"],
+          "engineTestIds": [
+            "cards/kambal-profiteering-mayor.test.ts::kambal-profiteering-mayor-each-of-them",
+            "batch71.test.ts::kambal-each"
+          ],
+          "viewerScenarioIds": ["kambal-profiteering-mayor-each-of-them"]
+        },
+        {
+          "oracleText": "Whenever one or more tokens you control enter, each opponent loses 1 life and you gain 1 life.",
+          "implementation": ["interpreter: token triggers: a tapped copy of each; drain 1"],
+          "engineTestIds": [
+            "cards/kambal-profiteering-mayor.test.ts::kambal-profiteering-mayor-each-of-them",
+            "batch71.test.ts::kambal-each"
+          ],
+          "viewerScenarioIds": ["kambal-profiteering-mayor-each-of-them"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "1515b0c2-1b55-4cd4-ad81-fb6b1f3e8188": {
+      "name": "Fractured Identity",
+      "oracleSha256": "0e2a0c1aebf054fb6063844843a3c209f8c06d7bbb11d5486512d7d96a582857",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Exile target nonland permanent. Each player other than its controller creates a token that's a copy of it.",
+          "implementation": ["interpreter: exile; each other player creates a copy"],
+          "engineTestIds": [
+            "cards/fractured-identity.test.ts::fractured-identity-everyone-else",
+            "batch71.test.ts::fractured-identity-others"
+          ],
+          "viewerScenarioIds": ["fractured-identity-everyone-else"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "792c4d38-41e6-49eb-bd4e-de0a5ac8330f": {
+      "name": "Redoubled Stormsinger",
+      "oracleSha256": "4982124a2492d62bf285018a25ae0b481c0263e0f4b7bb03697089ec302cc518",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "First strike",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever this creature attacks, for each creature token you control that entered this turn, create a tapped and attacking token that's a copy of that token. At the beginning of the next end step, sacrifice those tokens.",
+          "implementation": [
+            "interpreter: attack trigger: attacking copies of tokens that entered this turn"
+          ],
+          "engineTestIds": [
+            "cards/redoubled-stormsinger.test.ts::redoubled-stormsinger-attacking-copies",
+            "batch71.test.ts::redoubled-stormsinger-attack"
+          ],
+          "viewerScenarioIds": ["redoubled-stormsinger-attacking-copies"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "5e26a688-67d7-48a5-8862-653851bf3784": {
+      "name": "Bramble Sovereign",
+      "oracleSha256": "8f6d2341ae255b310045184a4833f285f1200877b36bb652de28eb0e2fae4d7d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever another nontoken creature enters, you may pay {1}{G}. If you do, that creature's controller creates a token that's a copy of that creature.",
+          "implementation": ["interpreter: enters trigger: pay; its controller creates a copy"],
+          "engineTestIds": [
+            "cards/bramble-sovereign.test.ts::bramble-sovereign-their-copy",
+            "batch71.test.ts::bramble-sovereign-controller"
+          ],
+          "viewerScenarioIds": ["bramble-sovereign-their-copy"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ad5ff61f-79d6-4dd9-b4fe-17f7a0055c44": {
+      "name": "Reunion of the House",
+      "oracleSha256": "193696b169d1bd28719162d3786353325638082a23e3bc5fbe7886a4846c5c85",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Return any number of target creature cards with total power 10 or less from your graveyard to the battlefield. Exile Reunion of the House.",
+          "implementation": [
+            "interpreter: any number of targets with total power 10 or less; exiled"
+          ],
+          "engineTestIds": [
+            "cards/reunion-of-the-house.test.ts::reunion-of-the-house-total-power",
+            "batch71.test.ts::reunion-of-the-house-power"
+          ],
+          "viewerScenarioIds": ["reunion-of-the-house-total-power"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "6fa27f8a-bade-460f-853a-abc1c05c946a": {
+      "name": "Behold the Sinister Six!",
+      "oracleSha256": "9193f651defa39794c91dddaf78bd43dc98f98dae6f4d1e60eb1fa00073659a2",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Return up to six target creature cards with different names from your graveyard to the battlefield.",
+          "implementation": ["interpreter: up to six targets with different names"],
+          "engineTestIds": [
+            "cards/behold-the-sinister-six.test.ts::behold-the-sinister-six-different-names",
+            "batch71.test.ts::sinister-six-names"
+          ],
+          "viewerScenarioIds": ["behold-the-sinister-six-different-names"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d077d54c-6f1b-4795-a241-6073b0dc1dc8": {
+      "name": "V.A.T.S.",
+      "oracleSha256": "44d4b3930965214fbf976eda13348f68fedc0f2ab9d1a5fc612752595454fe6a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Split second (As long as this spell is on the stack, players can't cast spells or activate abilities that aren't mana abilities.)",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Choose any number of target creatures with equal toughness. Destroy the chosen creatures.",
+          "implementation": ["interpreter: any number of targets with equal toughness"],
+          "engineTestIds": [
+            "cards/vats.test.ts::vats-equal-toughness",
+            "batch71.test.ts::vats-toughness"
+          ],
+          "viewerScenarioIds": ["vats-equal-toughness"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "5e7586dd-d42e-4ac6-adb8-d46b6cdef923": {
+      "name": "Disorder in the Court",
+      "oracleSha256": "87e57a977602705ea30747bdcf2124516fd48cd424f758c4b95dd8e7e6f9b095",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Exile X target creatures, then investigate X times. Return the exiled cards to the battlefield tapped under their owners' control at the beginning of the next end step. (To investigate, create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
+          "implementation": [
+            "interpreter: exile X targets, investigate X times, return them at the next end step"
+          ],
+          "engineTestIds": [
+            "cards/disorder-in-the-court.test.ts::disorder-in-the-court-exile-and-clues",
+            "batch71.test.ts::disorder-in-the-court"
+          ],
+          "viewerScenarioIds": ["disorder-in-the-court-exile-and-clues"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "2c306e87-e3c8-4066-9be5-570e2f2d6bad": {
+      "name": "Moonmist",
+      "oracleSha256": "99a9b104fffa91e99c140102b3e095460495bf73faa8b8bc4cacc326e5ede3d3",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Transform all Humans. Prevent all combat damage that would be dealt this turn by creatures other than Werewolves and Wolves. (Only double-faced cards can be transformed.)",
+          "implementation": [
+            "interpreter: transform Humans; prevent combat damage by other creatures"
+          ],
+          "engineTestIds": [
+            "cards/moonmist.test.ts::moonmist-wolves-only",
+            "batch71.test.ts::moonmist-wolves"
+          ],
+          "viewerScenarioIds": ["moonmist-wolves-only"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "3701ed34-a97c-4d7b-a15a-4faec02ef24b": {
+      "name": "Pack Leader",
+      "oracleSha256": "31ead8261560f2e274817115e5eed40d4e72e21524becc82b93891d07c7ff19c",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Other Dogs you control get +1/+1.",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever this creature attacks, prevent all combat damage that would be dealt this turn to Dogs you control.",
+          "implementation": [
+            "interpreter: attack trigger: prevent combat damage to Dogs you control"
+          ],
+          "engineTestIds": [
+            "cards/pack-leader.test.ts::pack-leader-dogs-protected",
+            "batch71.test.ts::pack-leader-dogs"
+          ],
+          "viewerScenarioIds": ["pack-leader-dogs-protected"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "4a59d86e-405d-4c70-b2a5-c64f5cecfd9e": {
+      "name": "Electrodominance",
+      "oracleSha256": "340aec84606e3cf1675bf8adbf4e97429600afbe104f0bb416c1b016bb988198",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Electrodominance deals X damage to any target. You may cast a spell with mana value X or less from your hand without paying its mana cost.",
+          "implementation": [
+            "interpreter: X damage; cast a spell of mana value X or less for free"
+          ],
+          "engineTestIds": [
+            "cards/electrodominance.test.ts::electrodominance-x-or-less",
+            "batch71.test.ts::electrodominance-x"
+          ],
+          "viewerScenarioIds": ["electrodominance-x-or-less"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "aaed2f39-6d5d-4880-a7c4-5a045399dab3": {
+      "name": "Geode Golem",
+      "oracleSha256": "b1b787c4d88e8ec60058fef4cb670331207b7c05d2c6ad2f2f144131738f6517",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Trample",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever this creature deals combat damage to a player, you may cast your commander from the command zone without paying its mana cost. (You still pay any additional costs.)",
+          "implementation": ["interpreter: combat damage trigger: cast your commander for free"],
+          "engineTestIds": [
+            "cards/geode-golem.test.ts::geode-golem-free-commander",
+            "batch71.test.ts::geode-golem-commander"
+          ],
+          "viewerScenarioIds": ["geode-golem-free-commander"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "afacc200-16ff-40f3-9d43-268438131d24": {
+      "name": "Kellan, the Kid",
+      "oracleSha256": "ac472e42d0266ae703a0e8a8c49f9862f997f238888113fc2556429fdf7bef29",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying, lifelink",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever you cast a spell from anywhere other than your hand, you may cast a permanent spell with equal or lesser mana value from your hand without paying its mana cost. If you don't, you may put a land card from your hand onto the battlefield.",
+          "implementation": ["interpreter: cast trigger: a free permanent spell, otherwise a land"],
+          "engineTestIds": [
+            "cards/kellan-the-kid.test.ts::kellan-the-kid-land-instead",
+            "batch71.test.ts::kellan-land-instead"
+          ],
+          "viewerScenarioIds": ["kellan-the-kid-land-instead"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "51545f6e-d0e3-4b4c-bc73-c731f85e26b0": {
+      "name": "Fevered Suspicion",
+      "oracleSha256": "7d6ed6aa2e20337253d9616db76a2c291ad4894d1181b7c650ce0aed3d44eca6",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each opponent exiles cards from the top of their library until they exile a nonland card. You may cast any number of spells from among those nonland cards without paying their mana costs.",
+          "implementation": [
+            "interpreter: each opponent exiles until a nonland card; cast them for free"
+          ],
+          "engineTestIds": [
+            "cards/fevered-suspicion.test.ts::fevered-suspicion-opponents-only",
+            "batch71.test.ts::fevered-suspicion-opponents"
+          ],
+          "viewerScenarioIds": ["fevered-suspicion-opponents-only"]
+        },
+        {
+          "oracleText": "Rebound (If you cast this spell from your hand, exile it as it resolves. At the beginning of your next upkeep, you may cast this card from exile without paying its mana cost.)",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "8d9bd4cc-564b-4fdf-9462-b4bb30583642": {
+      "name": "Fangs of Kalonia",
+      "oracleSha256": "a8bbe9b4f4ed4f800ee3d679349df8bc3811927dfc363a01a7e0b04f6fef04b8",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Put a +1/+1 counter on target creature you control, then double the number of +1/+1 counters on each creature that had a +1/+1 counter put on it this way.",
+          "implementation": ["interpreter: a counter, then double; overload for each creature"],
+          "engineTestIds": [
+            "cards/fangs-of-kalonia.test.ts::fangs-of-kalonia-overload-each",
+            "batch71.test.ts::fangs-of-kalonia-overload"
+          ],
+          "viewerScenarioIds": ["fangs-of-kalonia-overload-each"]
+        },
+        {
+          "oracleText": "Overload {4}{G}{G} (You may cast this spell for its overload cost. If you do, change \"target\" in its text to \"each.\")",
+          "implementation": ["interpreter: a counter, then double; overload for each creature"],
+          "engineTestIds": [
+            "cards/fangs-of-kalonia.test.ts::fangs-of-kalonia-overload-each",
+            "batch71.test.ts::fangs-of-kalonia-overload"
+          ],
+          "viewerScenarioIds": ["fangs-of-kalonia-overload-each"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "715d0777-4d36-463b-9102-6bb6bb00b7e9": {
+      "name": "Turnabout",
+      "oracleSha256": "5ce9f6121a648a2630526341f076ece87d34e33a33015c62b515cf14b1dbe1fc",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Choose artifact, creature, or land. Tap all untapped permanents of the chosen type target player controls, or untap all tapped permanents of that type that player controls.",
+          "implementation": [
+            "interpreter: choose a type, then tap or untap that player's permanents"
+          ],
+          "engineTestIds": [
+            "cards/turnabout.test.ts::turnabout-tap-one-type",
+            "batch71.test.ts::turnabout-tap"
+          ],
+          "viewerScenarioIds": ["turnabout-tap-one-type"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "cc8c1e21-4540-4e74-a513-eb6c17372de1": {
+      "name": "Within Range",
+      "oracleSha256": "bd77469117a12fbc99312bc5995f79ef536c2d1e4ab0afec4176af4023c38ee8",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When this enchantment enters, create two 1/1 red Warrior creature tokens.",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever you attack, each opponent loses life equal to the number of creatures attacking them.",
+          "implementation": ["interpreter: attack trigger: each opponent loses life per attacker"],
+          "engineTestIds": [
+            "cards/within-range.test.ts::within-range-per-opponent",
+            "batch71.test.ts::within-range-each"
+          ],
+          "viewerScenarioIds": ["within-range-per-opponent"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "9fd521d5-baa3-4054-a990-d23265863c71": {
+      "name": "Wand of Orcus",
+      "oracleSha256": "90300027aa335ac3ec8bd459c04a0710dd98d91127c4afefa9cbec98502a2c60",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever equipped creature attacks or blocks, it and Zombies you control gain deathtouch until end of turn.",
+          "implementation": ["interpreter: attack or block trigger: deathtouch for it and Zombies"],
+          "engineTestIds": ["cards/wand-of-orcus.test.ts::wand-of-orcus-it-and-zombies"],
+          "viewerScenarioIds": ["wand-of-orcus-it-and-zombies"]
+        },
+        {
+          "oracleText": "Whenever equipped creature deals combat damage to a player, create that many 2/2 black Zombie creature tokens.",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Equip {3}",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "44906d21-83cc-49ec-8505-4f7b020ac05f": {
+      "name": "Motivated Pony",
+      "oracleSha256": "f25eea180ace4e45c44e64ab3d9ca5f0d99849da44cb13727f871d134624a8d9",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Trample, haste",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever this creature attacks, attacking creatures get +1/+1 until end of turn. If a Food entered the battlefield under your control this turn, untap those creatures and they get an additional +2/+2 until end of turn.",
+          "implementation": ["interpreter: attack trigger: +1/+1, and +2/+2 more after a Food"],
+          "engineTestIds": [
+            "cards/motivated-pony.test.ts::motivated-pony-food-bonus",
+            "batch71.test.ts::motivated-pony-food"
+          ],
+          "viewerScenarioIds": ["motivated-pony-food-bonus"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "34841228-31ac-48ac-b6d6-486b5e1e07dd": {
+      "name": "Abundant Harvest",
+      "oracleSha256": "c13a3a9f3ce3cc76253d70cb5ed84c9ec631f4b90dfee843d1d2b8016bb4e0ee",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Choose land or nonland. Reveal cards from the top of your library until you reveal a card of the chosen kind. Put that card into your hand and the rest on the bottom of your library in a random order.",
+          "implementation": ["interpreter: choose land or nonland; reveal until one"],
+          "engineTestIds": [
+            "cards/abundant-harvest.test.ts::abundant-harvest-land-or-nonland",
+            "batch71.test.ts::abundant-harvest-kind"
+          ],
+          "viewerScenarioIds": ["abundant-harvest-land-or-nonland"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "70763549-4b4e-4cb8-8c02-0639ba18bb1a": {
+      "name": "Fevered Visions",
+      "oracleSha256": "06d089c3a8a810677eee7ceabd2272c4f1f09ee976481ea0c4d3808e0fbd75ce",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of each player's end step, that player draws a card. If the player is your opponent and has four or more cards in hand, this enchantment deals 2 damage to that player.",
+          "implementation": [
+            "interpreter: end step trigger: draw; 2 damage to an opponent with four cards"
+          ],
+          "engineTestIds": [
+            "cards/fevered-visions.test.ts::fevered-visions-opponent-with-four",
+            "batch71.test.ts::fevered-visions-hand"
+          ],
+          "viewerScenarioIds": ["fevered-visions-opponent-with-four"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

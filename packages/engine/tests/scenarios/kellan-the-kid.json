@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "card": "Kellan, the Kid",
+  "supportCards": [
+    {
+      "name": "Scenario Hero",
+      "typeLine": "Legendary Creature — Human",
+      "manaCost": "{1}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "kellan-the-kid-land-instead",
+      "title": "Kellan, the Kid: a land when you cast nothing",
+      "clauses": [2],
+      "instructions": [
+        "Cast Scenario Hero from the command zone, decline the free spell and put Island onto the battlefield."
+      ],
+      "expectedOutcome": "Island enters, and Scenario Bear stays in hand.",
+      "commanders": {
+        "P1": ["Scenario Hero"]
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Bear", "Island"],
+          "battlefield": ["Kellan, the Kid", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Hero/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Cast no spell/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Island/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Island", "Scenario Hero"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

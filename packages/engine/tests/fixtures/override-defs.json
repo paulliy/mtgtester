@@ -12831,58 +12831,6 @@
     }
   },
   {
-    "oracleId": "3a1efa7e-21d5-47a1-bcd8-7d4616be0d58",
-    "name": "Haazda Marshal",
-    "handledLines": [
-      "Whenever this creature and at least two other creatures attack, create a 1/1 white Soldier creature token with lifelink."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature and at least two other creatures attack, create a 1/1 white Soldier creature token with lifelink.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "createToken",
-              "spec": {
-                "colors": [
-                  "W"
-                ],
-                "keywords": [
-                  "lifelink"
-                ],
-                "name": "Soldier",
-                "power": 1,
-                "subtypes": [
-                  "Soldier"
-                ],
-                "toughness": 1,
-                "typeLine": "Token Creature — Soldier",
-                "types": [
-                  "Creature"
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "attacks",
-            "withOtherAttackers": 2
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "3a92b235-196b-4f46-9d20-06f4d3653d36",
     "name": "Aberrant Return",
     "handledLines": [
@@ -25405,52 +25353,6 @@
           }
         ]
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "7ea71a36-8fa8-4ba3-9cb1-7fc6917c3ddd",
-    "name": "Firemane Avenger",
-    "handledLines": [
-      "Whenever this creature and at least two other creatures attack, this creature deals 3 damage to any target and you gain 3 life."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Battalion — Whenever this creature and at least two other creatures attack, this creature deals 3 damage to any target and you gain 3 life.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "const",
-                "n": 3
-              },
-              "op": "dealDamage",
-              "target": 0
-            },
-            {
-              "amount": {
-                "kind": "const",
-                "n": 3
-              },
-              "op": "gainLife"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "kind": "anyTarget"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "attacks",
-            "withOtherAttackers": 2
-          }
-        }
-      ]
     },
     "compose": "append"
   },
@@ -67890,52 +67792,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-firemane-avenger",
-    "name": "Firemane Avenger",
-    "handledLines": [
-      "Whenever this creature and at least two other creatures attack, this creature deals 3 damage to any target and you gain 3 life."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Battalion — Whenever this creature and at least two other creatures attack, this creature deals 3 damage to any target and you gain 3 life.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "const",
-                "n": 3
-              },
-              "op": "dealDamage",
-              "target": 0
-            },
-            {
-              "amount": {
-                "kind": "const",
-                "n": 3
-              },
-              "op": "gainLife"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "kind": "anyTarget"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "attacks",
-            "withOtherAttackers": 2
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-firemane-commando",
     "name": "Firemane Commando",
     "handledLines": [
@@ -71824,58 +71680,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "oracle-haazda-marshal",
-    "name": "Haazda Marshal",
-    "handledLines": [
-      "Whenever this creature and at least two other creatures attack, create a 1/1 white Soldier creature token with lifelink."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature and at least two other creatures attack, create a 1/1 white Soldier creature token with lifelink.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "createToken",
-              "spec": {
-                "colors": [
-                  "W"
-                ],
-                "keywords": [
-                  "lifelink"
-                ],
-                "name": "Soldier",
-                "power": 1,
-                "subtypes": [
-                  "Soldier"
-                ],
-                "toughness": 1,
-                "typeLine": "Token Creature — Soldier",
-                "types": [
-                  "Creature"
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "attacks",
-            "withOtherAttackers": 2
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-hall-of-heliod-s-generosity",

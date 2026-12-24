@@ -30,7 +30,12 @@ import {
 import { CREATURE_TYPES } from '../cards/creature-types';
 import type { Selector, SelectorSource } from '../cards/selector';
 import { selectMatches, tappedState } from '../cards/selector';
-import type { EngineCardObject, EnginePermanent, GameContext } from '../state/types';
+import type {
+  EngineCardObject,
+  EnginePermanent,
+  EnginePlayerState,
+  GameContext,
+} from '../state/types';
 import {
   computeCharacteristics,
   greatestNoncreatureManaValue,
@@ -82,6 +87,7 @@ function scopedPermanents(
     cardId,
     controllerId: scope.controllerId,
     ...(chosenOption === undefined ? {} : { chosenOption }),
+    ...(scope.eventPlayerId === undefined ? {} : { eventPlayerId: scope.eventPlayerId }),
   };
   return selectPermanents(ctx, selector, source).filter((perm) => {
     if (scope.notYetEntered?.has(perm.cardId) === true) return false;
@@ -584,6 +590,17 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
       const yours = held(scope.controllerId);
       const least = value.orAsMany === true ? yours : yours + (value.atLeast ?? 1);
       return opponentsOf(ctx, scope.controllerId).filter((player) => held(player.id) >= least)
+        .length;
+    }
+    case 'opponentsThisTurn': {
+      const lands = (ctx.state.turnHistory?.entered ?? []).filter((record) =>
+        record.types.includes('Land'),
+      );
+      const did = (player: EnginePlayerState): number =>
+        value.event === 'cardsDrawn'
+          ? player.cardsDrawnThisTurn
+          : lands.filter((record) => record.controllerId === player.id).length;
+      return opponentsOf(ctx, scope.controllerId).filter((player) => did(player) >= value.atLeast)
         .length;
     }
     case 'colorsOfTarget': {

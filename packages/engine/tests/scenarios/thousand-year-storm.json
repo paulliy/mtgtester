@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "card": "Thousand-Year Storm",
+  "supportCards": [
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    },
+    {
+      "name": "Scenario Mend",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "You gain 1 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "thousand-year-storm-earlier-spells",
+      "title": "Thousand-Year Storm: one copy for each earlier spell",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Salve, then Scenario Mend."],
+      "expectedOutcome": "Scenario Salve isn't copied. Scenario Mend is copied once, so P1 gains 5 life in all.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Salve", "Scenario Mend"],
+          "battlefield": ["Thousand-Year Storm", "Island", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Salve/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Mend/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 45
+          }
+        }
+      ]
+    }
+  ]
+}

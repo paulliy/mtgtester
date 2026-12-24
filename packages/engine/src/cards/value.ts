@@ -455,6 +455,11 @@ export type Value =
   /** "The number of opponents who control more lands than you" (Priest of the Blessed Graf). */
   /** `atLeast`: "at least two more lands than you" (Surveyor's Scope). */
   | { kind: 'opponentsControllingMore'; selector: Selector; orAsMany?: true; atLeast?: number }
+  /**
+   * "Each opponent who drew two or more cards this turn", "… who had two or more lands enter the
+   * battlefield under their control this turn" (Smuggler's Share): how many of them did.
+   */
+  | { kind: 'opponentsThisTurn'; event: 'cardsDrawn' | 'landsEntered'; atLeast: number }
   /** "For each of its colors" about a target, as it last was (Breathe Your Last, CR 608.2h). */
   | { kind: 'colorsOfTarget'; target: EffectRef }
   /** "The number of Curses attached to them" (Curse of Thirst): the trigger's player. */
@@ -676,6 +681,7 @@ export function isDynamicValue(value: Value): boolean {
     case 'totalLifeLostThisTurn':
     case 'cardsDrawnThisTurnByTarget':
     case 'opponentsControllingMore':
+    case 'opponentsThisTurn':
     case 'colorsOfTarget':
     case 'cursesOnEventPlayer':
     case 'revealedManaValue':
@@ -888,6 +894,7 @@ export function needsScope(value: Value): boolean {
     case 'totalLifeLostThisTurn':
     case 'cardsDrawnThisTurnByTarget':
     case 'opponentsControllingMore':
+    case 'opponentsThisTurn':
     case 'colorsOfTarget':
     case 'cursesOnEventPlayer':
     case 'revealedManaValue':
@@ -1199,6 +1206,7 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
     case 'totalLifeLostThisTurn':
     case 'cardsDrawnThisTurnByTarget':
     case 'opponentsControllingMore':
+    case 'opponentsThisTurn':
     case 'colorsOfTarget':
     case 'cursesOnEventPlayer':
     case 'revealedManaValue':

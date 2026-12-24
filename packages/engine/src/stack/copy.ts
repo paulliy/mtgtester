@@ -1,9 +1,35 @@
-import type { ObjectId, OracleId, PlayerId } from '@mtg/shared';
+import type { Color, ObjectId, OracleId, PlayerId } from '@mtg/shared';
 import type { Ability, Effect, StackAbilitySnapshot } from '../cards/ability';
 import type { CardDefinition } from '../cards/definition';
 import { isPermanentCard } from '../cards/definition';
 import type { DamageKeyword, EngineStackObject, GameContext } from '../state/types';
 import { getDefByOracleId, keptCastChoices, spellDefinitionOf } from '../state/queries';
+
+/**
+ * What an effect changes about the copy it makes: "except the copy isn't legendary" (The Sixth
+ * Doctor), "except that the copy is red" (Fork). It is part of the copy's copiable values
+ * (CR 707.9b), so a permanent spell's token is not legendary either.
+ */
+export function applyCopyException(
+  copy: EngineStackObject,
+  exception: { exceptNonLegendary?: true; setColors?: Color[] },
+): void {
+  const { spellDefinition: definition } = copy;
+  if (definition === undefined) return;
+  if (exception.exceptNonLegendary === true)
+    copy.spellDefinition = {
+      ...definition,
+      supertypes: definition.supertypes.filter((supertype) => supertype !== 'Legendary'),
+      typeLine: definition.typeLine.replace(/\bLegendary /, ''),
+    };
+  if (exception.setColors !== undefined) {
+    copy.spellDefinition = {
+      ...(copy.spellDefinition ?? definition),
+      colors: [...exception.setColors],
+    };
+    copy.sourceColors = [...exception.setColors];
+  }
+}
 
 /** CR 707.10: a spell copy is a separate stack object, never a cast or a physical card. */
 export function queueSpellCopy(

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "card": "Fractured Identity",
+  "supportCards": [
+    {
+      "name": "Scenario Greeter",
+      "typeLine": "Creature — Elf",
+      "manaCost": "{1}",
+      "power": "1",
+      "toughness": "1",
+      "oracleText": "When this creature enters, you gain 1 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "fractured-identity-everyone-else",
+      "title": "Fractured Identity: everyone but its controller",
+      "clauses": [1],
+      "instructions": ["Cast Fractured Identity on P2's Scenario Greeter."],
+      "expectedOutcome": "It is exiled, and P1, P3 and P4 each create a copy and gain 1 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Fractured Identity"],
+          "battlefield": ["Plains", "Plains", "Plains", "Island", "Island"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Greeter"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Fractured Identity/",
+          "targets": ["Scenario Greeter"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "exile",
+            "has": ["Scenario Greeter"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "lacks": ["Scenario Greeter"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Greeter"]
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 41
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 41
+          }
+        }
+      ]
+    }
+  ]
+}

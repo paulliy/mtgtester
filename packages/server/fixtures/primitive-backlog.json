@@ -217,51 +217,6 @@
     },
     {
       "rank": 7,
-      "feature": "Reveal/exile/mill-until loops with leftovers handling",
-      "description": "Add a repeat-until-predicate reveal/exile/mill op (until creature/land/instant card or N cards) with rest to bottom/graveyard and optional cast or hand.",
-      "cards": 4,
-      "weightedCards": 3.5,
-      "weightedDecks": 60487,
-      "slotShare": 0.00007195,
-      "xmageKnown": 0,
-      "members": [
-        {
-          "name": "Dazzling Sphinx",
-          "rank": 5390,
-          "decks": 29105,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema's exile primitives take a fixed count, so they cannot exile cards until an instant or sorcery is exiled and then bottom the rest in random order."
-        },
-        {
-          "name": "The Infamous Cruelclaw",
-          "rank": 7095,
-          "decks": 20597,
-          "weight": 0.5,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No effect exiles cards from the controller's library until a nonland is exiled and then offers casting that card by discarding a card as its alternative cost."
-        },
-        {
-          "name": "Mind Funeral",
-          "rank": 9693,
-          "decks": 12880,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No effect reveals cards from a library until a stated number of land cards is revealed and then puts all revealed cards into the graveyard."
-        },
-        {
-          "name": "Helm of Obedience",
-          "rank": 12421,
-          "decks": 8203,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema has no repeat-until loop that mills cards until a creature card or X cards are put into the graveyard, followed by a conditional sacrifice and put onto the battlefield."
-        }
-      ]
-    },
-    {
-      "rank": 8,
       "feature": "Damage prevention variants",
       "description": "Add permanent prevent combat damage dealt by self and colored-source damage shields.",
       "cards": 1,
@@ -281,7 +236,7 @@
       ]
     },
     {
-      "rank": 9,
+      "rank": 8,
       "feature": "Shares-a-creature-type selector",
       "description": "Add a selector for cards sharing a creature type with the source or dying creature.",
       "cards": 2,
@@ -309,7 +264,7 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 9,
       "feature": "Turn-history conditions",
       "description": "Add conditions for this-turn history: attacked, descended, any player (incl. you) lost N life, nonland permanent left battlefield / spell warped, Pirates dealt combat damage, creatures died under your control.",
       "cards": 3,
@@ -345,7 +300,7 @@
       ]
     },
     {
-      "rank": 11,
+      "rank": 10,
       "feature": "Random selection of permanent, player or card",
       "description": "Add random-choice ops: random one of chosen permanents, random player per permanent with control change, random card from hand to reveal/cast.",
       "cards": 3,
@@ -381,7 +336,7 @@
       ]
     },
     {
-      "rank": 12,
+      "rank": 11,
       "feature": "Mana spend restrictions by spell/cost predicate",
       "description": "Extend ManaRestriction with predicates: costs containing X, colored spells without X, nonartifact spells only (abilities/artifact spells allowed).",
       "cards": 3,
@@ -417,7 +372,7 @@
       ]
     },
     {
-      "rank": 13,
+      "rank": 12,
       "feature": "Per-player scope and chooser on effects",
       "description": "Add player-scope/chooser fields so each player (or the event player/chosen opponent) performs hand-shuffle, sacrifice choice, return-to-hand, draw, mana and graveyard returns.",
       "cards": 3,
@@ -453,7 +408,7 @@
       ]
     },
     {
-      "rank": 14,
+      "rank": 13,
       "feature": "Temporary or permanent characteristic-setting effects",
       "description": "Add set-base-P/T, add/lose types and abilities, set color, and become-copy effects with durations (EOT, until next turn, permanent) and X-valued P/T.",
       "cards": 3,
@@ -489,7 +444,7 @@
       ]
     },
     {
-      "rank": 15,
+      "rank": 14,
       "feature": "Dynamic mana-value comparand in selectors",
       "description": "Let manaValueAtMost/AtLeast/equals take a Value (announced X, count of Shrines, graveyard permanent count, dead target's mana value) instead of a fixed number.",
       "cards": 2,
@@ -517,7 +472,7 @@
       ]
     },
     {
-      "rank": 16,
+      "rank": 15,
       "feature": "Announced X where a fixed number is required",
       "description": "Allow announced X (or a Value) for look-at-top counts, target counts and repeat counts (populate X times).",
       "cards": 1,
@@ -537,7 +492,7 @@
       ]
     },
     {
-      "rank": 17,
+      "rank": 16,
       "feature": "Cross-player hand and graveyard comparison values",
       "description": "Add Values for hand-size difference vs a chosen opponent, opponents with more cards in hand, and a single opponent's graveyard count.",
       "cards": 1,
@@ -557,7 +512,7 @@
       ]
     },
     {
-      "rank": 18,
+      "rank": 17,
       "feature": "Protection from creature types and players",
       "description": "Let protection name a creature type (Dogs) or a player set (each of your opponents), not only a color, multicolored or creatures.",
       "cards": 1,
@@ -577,7 +532,7 @@
       ]
     },
     {
-      "rank": 19,
+      "rank": 18,
       "feature": "Division/halving Value",
       "description": "Add Value division with round-down (half the Zombies, half the non-God creatures).",
       "cards": 1,
@@ -597,7 +552,7 @@
       ]
     },
     {
-      "rank": 20,
+      "rank": 19,
       "feature": "Token creation replacement generalization",
       "description": "Generalize tokenCreationReplacement to any token type (Food, Treasure, Clue), add-extra-token and choose-between-token-specs variants.",
       "cards": 1,
@@ -613,6 +568,43 @@
           "xmageBucket": "xmage-custom-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
           "reason": "tokenCreationReplacement only adds a fixed 1/1 token, and the schema cannot offer a choice between 2/2 green Cats with haste and 3/1 green Dogs with vigilance."
+        }
+      ]
+    },
+    {
+      "rank": 20,
+      "feature": "Reveal/exile/mill-until loops with leftovers handling",
+      "description": "Add a repeat-until-predicate reveal/exile/mill op (until creature/land/instant card or N cards) with rest to bottom/graveyard and optional cast or hand.",
+      "cards": 3,
+      "weightedCards": 2.5,
+      "weightedDecks": 31382,
+      "slotShare": 0.00003733,
+      "xmageKnown": 0,
+      "members": [
+        {
+          "name": "The Infamous Cruelclaw",
+          "rank": 7095,
+          "decks": 20597,
+          "weight": 0.5,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "No effect exiles cards from the controller's library until a nonland is exiled and then offers casting that card by discarding a card as its alternative cost."
+        },
+        {
+          "name": "Mind Funeral",
+          "rank": 9693,
+          "decks": 12880,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "No effect reveals cards from a library until a stated number of land cards is revealed and then puts all revealed cards into the graveyard."
+        },
+        {
+          "name": "Helm of Obedience",
+          "rank": 12421,
+          "decks": 8203,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The schema has no repeat-until loop that mills cards until a creature card or X cards are put into the graveyard, followed by a conditional sacrifice and put onto the battlefield."
         }
       ]
     },
@@ -831,14 +823,6 @@
     }
   ],
   "oneOff": [
-    {
-      "name": "Spectacular Showdown",
-      "rank": 2671,
-      "decks": 62014,
-      "xmageBucket": "xmage-custom-classes",
-      "trial": "docs/reviews/card-compiler-trial-02",
-      "reason": "A double strike counter has no defined effect in the schema (counters are plain names with no keyword grant), and the overload \"each\" mode cannot be attached without replacing the parsed overload alternative cast."
-    },
     {
       "name": "Bucknard's Everfull Purse",
       "rank": 3733,
@@ -1060,6 +1044,10 @@
     },
     {
       "name": "Darksteel Monolith",
+      "by": "modeled"
+    },
+    {
+      "name": "Dazzling Sphinx",
       "by": "modeled"
     },
     {
@@ -1388,6 +1376,10 @@
     },
     {
       "name": "Spawnbed Protector",
+      "by": "modeled"
+    },
+    {
+      "name": "Spectacular Showdown",
       "by": "modeled"
     },
     {

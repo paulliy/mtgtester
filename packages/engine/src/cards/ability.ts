@@ -730,6 +730,12 @@ export interface TargetSpec {
    * budget on a `count` slot: each further choice must fit what the earlier ones left.
    */
   totalManaValueAtMost?: number;
+  /** "Any number of target creature cards with total power 10 or less" (Reunion of the House). */
+  totalPowerAtMost?: number;
+  /** "Up to six target creature cards with different names" (Behold the Sinister Six!). */
+  differentNames?: true;
+  /** "Any number of target creatures with equal toughness" (V.A.T.S.), a `count` slot. */
+  equalToughness?: true;
   /** "Two target creatures you control that share a creature type" (Secret Tunnel), a `count` slot. */
   shareCreatureType?: true;
   /**
@@ -1635,7 +1641,8 @@ export type Effect =
   /** CR 701.57: exile to a bounded hit, cast it or put it into hand, randomly bottom the rest. */
   | { op: 'discover'; count: Value }
   | { op: 'revealUntilAura' }
-  | { op: 'exileEachUntilNonlandCast' }
+  /** `opponentsOnly`: "each opponent exiles cards …" (Fevered Suspicion). */
+  | { op: 'exileEachUntilNonlandCast'; opponentsOnly?: true }
   | { op: 'revealCreatureOrBottom' }
   /** CR 701.44: the permanent's current (or last) controller performs the exploration. */
   /** `times`: "it explores X times" (Jadelight Spelunker), one after another. */
@@ -1736,7 +1743,15 @@ export type Effect =
       sourceFilter?: Selector;
     }
   /** "Copy target … spell" (CR 707.10); `newTargets`: "you may choose new targets for the copy". */
-  | { op: 'copyTargetSpell'; target: number; newTargets?: true }
+  | {
+      op: 'copyTargetSpell';
+      target: number;
+      newTargets?: true;
+      /** "Except it isn't legendary if the spell is legendary" (Double Major). */
+      exceptNonLegendary?: true;
+      /** "Except that the copy is red" (Fork). */
+      setColors?: Color[];
+    }
   /**
    * Replicate's cast trigger (CR 702.56a): copy the spell `count` times, each copy's controller
    * choosing to keep or change its targets (CR 707.10c). `spell` is the cast spell as it was put
@@ -1749,7 +1764,23 @@ export type Effect =
    * copies the spell's last known information if it has left the stack (CR 707.10).
    */
   /** `keepTargets`: "copy that spell" with no "you may choose new targets" (CR 707.10c). */
-  | { op: 'copyCastSpell'; optional?: true; oncePerTurn?: true; keepTargets?: true }
+  | {
+      op: 'copyCastSpell';
+      optional?: true;
+      oncePerTurn?: true;
+      keepTargets?: true;
+      /** "Copy that spell X times" (Storm King's Thunder): fixed as `nextCastThisTurn` resolves. */
+      times?: Value;
+      /**
+       * "Copy it for each other instant and sorcery spell you've cast before it this turn"
+       * (Thousand-Year Storm): counted as the ability triggers.
+       */
+      perEarlierInstantOrSorcery?: true;
+      /** Who copies it: its caster (Bonus Round), or each other player (Hive Mind). */
+      by?: 'caster' | 'otherPlayers';
+      /** "Except the copy isn't legendary" (The Sixth Doctor). */
+      exceptNonLegendary?: true;
+    }
   /**
    * "When you next cast a [filter] spell this turn, [ability]" (Galvanic Iteration): a delayed
    * cast trigger that fires once, for its controller's next matching cast, and lapses at cleanup.
@@ -1793,6 +1824,10 @@ export type Effect =
   | {
       op: 'replicateCopies';
       count: number;
+      /** Who makes the copies, when it isn't the ability's controller (Hive Mind, Bonus Round). */
+      copiers?: PlayerId[];
+      /** "Except the copy isn't legendary" (The Sixth Doctor). */
+      exceptNonLegendary?: true;
       /** "You may copy it": the controller decides on resolution. */
       optional?: true;
       /** "Do this only once each turn": at most one resolution per source object per turn. */
@@ -2548,6 +2583,8 @@ export type Effect =
       op: 'eachOpponentLosesLife';
       amount: Value | number;
       emptyHandOnly?: true;
+      /** The amount is worked out for each opponent as `eventPlayer` (Within Range). */
+      perOpponent?: true;
       /** "each opponent who has three or more poison counters" (Phyrexian Atlas). */
       minPoison?: number;
     }
@@ -2924,6 +2961,11 @@ export type Effect =
    * "for each creature token on the battlefield, its controller creates …" (Parallel Evolution).
    * The matching permanents are fixed as this resolves, and every copy enters at once.
    */
+  /**
+   * "Exile target nonland permanent. Each player other than its controller creates a token that's a
+   * copy of it" (Fractured Identity): the copies are of the permanent as it last existed.
+   */
+  | { op: 'exileAndOthersCopy'; target: EffectRef }
   | {
       op: 'createTokenCopiesOfEach';
       selector: Selector;
@@ -2933,6 +2975,12 @@ export type Effect =
       /** "For each creature target player controls" (Clone Legion). */
       controlledBy?: EffectRef;
       exceptNonLegendary?: true;
+      /** Only the permanents of the event that fired this trigger (Kambal, Profiteering Mayor). */
+      eventGroup?: true;
+      tapped?: true;
+      /** "Tapped and attacking" (Redoubled Stormsinger). */
+      attacking?: true;
+      sacrificeAt?: 'endStep';
       addTypes?: string[];
       addKeywords?: KeywordAbility[];
     }
@@ -2990,6 +3038,8 @@ export type Effect =
       op: 'createTokenCopyOf';
       ref: EffectRef;
       count: Value;
+      /** Who creates it, when not you: "that creature's controller creates …" (Bramble Sovereign). */
+      forPlayer?: EffectRef;
       exceptNonLegendary?: boolean;
       addTypes?: string[];
       /** "it's a Spirit in addition to its other types". */
@@ -3328,6 +3378,8 @@ export type Effect =
     }
   /** Toggle this transforming permanent between its front and back faces. */
   | { op: 'transformSelf' }
+  /** "Transform all Humans" (Moonmist): the ones that can, at the same time. */
+  | { op: 'transformEach'; selector: Selector }
   /** "This creature becomes prepared" (CR 722.3a, 722.3c). */
   /** `target`: "target creature becomes prepared" (Skycoach Waypoint). */
   | { op: 'becomePrepared'; target?: EffectRef }
@@ -3712,7 +3764,13 @@ export type Effect =
    */
   | { op: 'removeTargetFromCombat'; target: EffectRef; untap?: true }
   /** "Target creature can't be blocked this turn except by creatures with haste" (Gingerbrute). */
-  | { op: 'cantBeBlockedExceptByThisTurn'; target: EffectRef; onlyBy: Selector }
+  /** `selector`: each permanent it names as this resolves (Legion Loyalist, CR 611.2c). */
+  | {
+      op: 'cantBeBlockedExceptByThisTurn';
+      target?: EffectRef;
+      selector?: Selector;
+      onlyBy: Selector;
+    }
   /** "Target spell can't be countered" (Vexing Shusher). */
   | { op: 'spellCantBeCountered'; target: EffectRef }
   /** "The next spell you cast this turn can't be countered" (Mistrise Village). */
@@ -3845,6 +3903,8 @@ export type Effect =
       visibility?: 'look' | 'reveal' | 'exile';
     }
   | { op: 'castAnyFromHandFree' }
+  /** "You may cast your commander from the command zone without paying its mana cost" (Geode Golem). */
+  | { op: 'castCommanderFree' }
   /**
    * "You may cast an artifact spell from your hand or graveyard by paying life equal to its mana
    * value rather than paying its mana cost" (Anrakyr the Traveller). Cast during resolution, so
@@ -3854,7 +3914,9 @@ export type Effect =
   | { op: 'castForLifeFromZones'; selector: Selector; zones: ('hand' | 'graveyard')[] }
   | {
       op: 'castOneFromHandFreeUpTo';
-      maxManaValue?: number;
+      maxManaValue?: number | Value;
+      /** "If you don't, …" (Kellan, the Kid): what happens when no spell is cast. */
+      otherwise?: Effect[];
       /** "A noncreature spell" (Yue, the Moon Spirit): judged for the face being cast. */
       filter?: Selector;
     }

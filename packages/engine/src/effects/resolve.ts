@@ -77,7 +77,12 @@ import {
   targetObjectFacts,
 } from '../cards/source-identity';
 import { assertDelayedTriggerEvent } from '../cards/trigger-contracts';
-import { queueAbilityCopy, queueReplicateCopy, queueSpellCopy } from '../stack/copy';
+import {
+  applyCopyException,
+  queueAbilityCopy,
+  queueReplicateCopy,
+  queueSpellCopy,
+} from '../stack/copy';
 import { chooseReplicateTargets } from '../stack/replicate-targets';
 import { allStackTargets, changeSingleStackTarget, chooseNewStackTargets } from '../stack/retarget';
 import {
@@ -170,6 +175,7 @@ import {
   readsAffectedObject,
   selectPermanents,
 } from './continuous';
+import { mayCastCommanderFromCommand } from '../casting/permissions';
 import { evaluateValueIn } from './values';
 import type { Value, ValueScope } from '../cards/value';
 import { evaluateValue } from '../cards/value';
@@ -2835,7 +2841,12 @@ function affectedBy(
   selector: Selector,
   eventPlayerId?: PlayerId,
 ): EnginePermanent[] {
+  // "Of the chosen type": what the source chose, also after it has left (CR 608.2h).
+  const chosenOption =
+    ctx.state.battlefield.find((perm) => perm.id === source.id)?.chosenOption ??
+    source.lastKnownFacts?.chosenOption;
   return selectPermanents(ctx, selector, {
+    ...(chosenOption === undefined ? {} : { chosenOption }),
     cardId:
       source.id !== undefined && !ctx.state.battlefield.some((p) => p.id === source.id)
         ? ''
@@ -3953,6 +3964,11 @@ function* executeAbilityEffects(
             (current.transformations ?? 0) === source.transformationsAtStack)
         )
           transformPermanent(ctx, current);
+        break;
+      }
+      case 'transformEach': {
+        // Those whose other face can't be on the battlefield stay as they are (CR 701.27c-d).
+        for (const perm of affectedBy(ctx, source, effect.selector)) transformPermanent(ctx, perm);
         break;
       }
       case 'becomePrepared': {
@@ -7364,8 +7380,18 @@ function* executeAbilityEffects(
         // The amount is evaluated ONCE (CR 608.2h) and applied to each opponent. What each
         // one ACTUALLY lost is banked for a later "life lost this way" clause, since a
         // life-loss floor can make the real loss smaller than the amount asked for.
-        const requested = amountOf(effect.amount);
-        for (const opp of opponentsOf(ctx, controller.id)) {
+        // "… equal to the number of creatures attacking them" is each opponent's own amount, all
+        // of them known before anyone loses life.
+        const opponents = opponentsOf(ctx, controller.id);
+        const { amount } = effect;
+        const amounts = opponents.map((opp) =>
+          effect.perOpponent === true && typeof amount !== 'number'
+            ? evaluateValueIn(ctx, amount, { ...scope, eventPlayerId: opp.id })
+            : undefined,
+        );
+        const requestedOfAll = effect.perOpponent === true ? 0 : amountOf(amount);
+        for (const [index, opp] of opponents.entries()) {
+          const requested = amounts[index] ?? requestedOfAll;
           if (effect.emptyHandOnly === true && opp.hand.length !== 0) continue;
           if (opp.poisonCounters < (effect.minPoison ?? 0)) continue;
           const before = opp.life;
@@ -9878,7 +9904,12 @@ function* executeAbilityEffects(
         yield* revealUntilAura(ctx, source, controller.id);
         break;
       case 'exileEachUntilNonlandCast':
-        yield* exileEachUntilNonlandAndCast(ctx, source, controller.id);
+        yield* exileEachUntilNonlandAndCast(
+          ctx,
+          source,
+          controller.id,
+          effect.opponentsOnly === true,
+        );
         break;
       case 'revealCreatureOrBottom':
         yield* revealCreatureOrBottom(ctx, source, controller.id);
@@ -10250,7 +10281,9 @@ function* executeAbilityEffects(
         break;
       }
       case 'replicateCopies': {
-        yield* replicateCopies(ctx, controller.id, effect, source);
+        for (const copierId of effect.copiers ?? [controller.id])
+          if (!playerById(ctx, copierId).hasLost)
+            yield* replicateCopies(ctx, copierId, effect, source);
         break;
       }
       case 'copyCastSpell':
@@ -10306,7 +10339,15 @@ function* executeAbilityEffects(
           controllerId: controller.id,
           when: 'castsSpell',
           castFilter: effect.filter,
-          ability: effect.ability,
+          // "Copy that spell X times" (Storm King's Thunder): this spell's X (CR 107.3m).
+          ability: {
+            ...effect.ability,
+            effects: effect.ability.effects.map((inner) =>
+              inner.op === 'copyCastSpell' && inner.times !== undefined
+                ? { ...inner, times: { kind: 'const' as const, n: amountOf(inner.times) } }
+                : inner,
+            ),
+          },
           expiry: 'cleanup',
           once: true,
         });
@@ -10324,6 +10365,7 @@ function* executeAbilityEffects(
           controller.id,
           source.name,
           effect.newTargets === true,
+          effect,
         );
         break;
       }
@@ -11364,11 +11406,14 @@ function* executeAbilityEffects(
             : new Set(legalChosenPermanents(effect.targetSlot).map((perm) => perm.id));
         const controlledBy =
           effect.controlledBy === undefined ? undefined : ref(effect.controlledBy);
-        const originals = affectedBy(ctx, source, effect.selector).filter(
-          (perm) =>
-            (chosen === undefined || chosen.has(perm.id)) &&
-            (controlledBy === undefined || perm.controllerId === controlledBy),
-        );
+        const originals =
+          effect.eventGroup === true
+            ? eventGroupMembers(ctx, scope)
+            : affectedBy(ctx, source, effect.selector).filter(
+                (perm) =>
+                  (chosen === undefined || chosen.has(perm.id)) &&
+                  (controlledBy === undefined || perm.controllerId === controlledBy),
+              );
         const creators =
           effect.creator === 'you'
             ? [controller.id]
@@ -11397,6 +11442,54 @@ function* executeAbilityEffects(
             tokens.push({ spec, count: entering, multiplied: true });
           }
           plans.push({ id, tokens });
+        }
+        const before = new Set(ctx.state.battlefield.map((perm) => perm.id));
+        const made = yield* createTokenGroups(ctx, plans, effect.tapped === true);
+        // "Those tokens" include a replacement's additions (CR 614.1c).
+        const eventTokens = [
+          ...made,
+          ...tokensCreatedSince(ctx, before).filter((token) => !made.includes(token)),
+        ];
+        // They attack only during combat, under the attacking player's control (CR 506.3b).
+        if (effect.attacking === true && controller.id === ctx.state.currentTurnPlayer)
+          yield* enterExtrasAttacking(
+            ctx,
+            controller,
+            source.name,
+            eventTokens,
+            opponentsOf(ctx, controller.id)
+              .filter((player) => !player.hasLost)
+              .map((player) => player.id),
+            true,
+          );
+        createdThisResolutionEvent.push(...eventTokens);
+        if (effect.sacrificeAt === 'endStep' && eventTokens.length > 0)
+          pushGroupRemoval(ctx, source, controller.id, eventTokens, 'sacrifice', 'endStep');
+        break;
+      }
+      case 'exileAndOthersCopy': {
+        const target = ref(effect.target);
+        const permanent = target === null ? undefined : findPermanent(ctx, target);
+        if (permanent === undefined) break;
+        // The copies are of the permanent as it last existed (CR 608.2h), and are made even if a
+        // replacement sent it elsewhere.
+        const spec = copySpecOf(permanent, {});
+        const { controllerId } = permanent;
+        const cost = copiableDefinition(ctx, permanent).entersUnlessDiscard;
+        emit(ctx, 'exile', { target: permanent.name, source: source.name });
+        noteExiledCards(yield* movePermanentsTogether(ctx, [permanent], { zone: 'exile' }));
+        const plans = [];
+        for (const { id } of playersInApnapOrder(ctx)) {
+          if (id === controllerId) continue;
+          if (cost === undefined) {
+            plans.push({ id, tokens: [{ spec, count: 1 }] });
+            continue;
+          }
+          let entering = 0;
+          const wouldCreate = tokenCreationMultiplierFor(ctx, id);
+          for (let n = 0; n < wouldCreate; n++)
+            if (yield* paysEntersUnlessDiscard(ctx, permanent, id, cost)) entering++;
+          plans.push({ id, tokens: [{ spec, count: entering, multiplied: true as const }] });
         }
         createdThisResolutionEvent.push(...(yield* createTokenGroups(ctx, plans)));
         break;
@@ -11779,6 +11872,11 @@ function* executeAbilityEffects(
               : undefined);
         }
         if (original === undefined) break;
+        // "That creature's controller creates a token …" (Bramble Sovereign).
+        const creatorId =
+          copyOptions.forPlayer === undefined ? controller.id : ref(copyOptions.forPlayer);
+        const creator = ctx.state.players.find((player) => player.id === creatorId);
+        if (creator === undefined || creator.hasLost) break;
         const spec = copySpecOf(original, copyOptions);
         // The copied characteristics bring their own entry replacement (CR 707.5, 614.12): each
         // token copy of Mox Diamond the event would create, a doubler's extras included, enters
@@ -11900,13 +11998,13 @@ function* executeAbilityEffects(
         // and "whenever one or more tokens enter" triggers once.
         let entering = 0;
         for (let i = 0; i < amountOf(effect.count); i++)
-          entering += yield* tokensEntering(controller.id);
+          entering += yield* tokensEntering(creator.id);
         const battlefieldBeforeCopies = new Set(ctx.state.battlefield.map((perm) => perm.id));
         const madeCopies = yield* createTokensThatMayDevour(
           ctx,
           spec,
           entering,
-          controller.id,
+          creator.id,
           copyOptions.tapped === true,
           true,
         );
@@ -12655,19 +12753,26 @@ function* executeAbilityEffects(
         break;
       }
       case 'cantBeBlockedExceptByThisTurn': {
-        const target = ref(effect.target);
+        const target = effect.target === undefined ? null : ref(effect.target);
         const permanent = target === null ? undefined : findPermanent(ctx, target);
-        if (permanent === undefined) break;
+        const attackers =
+          effect.selector === undefined
+            ? permanent === undefined
+              ? []
+              : [permanent]
+            : affectedBy(ctx, source, effect.selector);
+        if (attackers.length === 0) break;
         (ctx.state.blockRestrictions ??= []).push({
           id: `br-${ctx.state.nextObjectNum++}`,
           controllerId: controller.id,
           objectIds: [],
-          attackerIds: [permanent.id],
+          attackerIds: attackers.map((perm) => perm.id),
           onlyBy: effect.onlyBy,
           sourceCardId: source.cardId,
           expires: { kind: 'thisTurn', turn: ctx.state.turnNumber },
         });
-        emit(ctx, 'cantBeBlockedExceptBy', { source: source.name, target: permanent.name });
+        for (const perm of attackers)
+          emit(ctx, 'cantBeBlockedExceptBy', { source: source.name, target: perm.name });
         break;
       }
       case 'spellCantBeCountered': {
@@ -15120,7 +15225,11 @@ function* executeAbilityEffects(
         break;
       }
       case 'castOneFromHandFreeUpTo': {
-        const { filter, maxManaValue } = effect;
+        const { filter } = effect;
+        const maxManaValue =
+          typeof effect.maxManaValue === 'object'
+            ? amountOf(effect.maxManaValue)
+            : effect.maxManaValue;
         const manaValueLimit = maxManaValue === undefined ? Infinity : maxManaValue + 1;
         const allowed = (card: EngineCardObject) => (definition: CardDefinition) =>
           filter === undefined ||
@@ -15132,7 +15241,23 @@ function* executeAbilityEffects(
           freeCardIsCastable(ctx, card, controller.id, manaValueLimit, 0, allowed(card)),
         );
         const limit = maxManaValue === undefined ? '' : ` with mana value ${maxManaValue} or less`;
-        if (eligible.length === 0) break;
+        const instead = function* (): GameGen<void> {
+          if (effect.otherwise !== undefined)
+            yield* executeAbility(
+              ctx,
+              source,
+              { ...ability, effects: effect.otherwise },
+              targets,
+              triggerObjectCardId,
+              extraScope,
+              countTargets,
+              divisionAmounts,
+            );
+        };
+        if (eligible.length === 0) {
+          yield* instead();
+          break;
+        }
         const outcome = yield {
           decisionType: 'general',
           player: controller.id,
@@ -15153,7 +15278,26 @@ function* executeAbilityEffects(
           const chosen = eligible[outcome.index];
           if (chosen !== undefined)
             yield* resolveFreeCard(ctx, chosen, controller.id, manaValueLimit, 0, allowed(chosen));
-        }
+        } else yield* instead();
+        break;
+      }
+      case 'castCommanderFree': {
+        const eligible = controller.commandZone.filter(
+          (card) =>
+            mayCastCommanderFromCommand(controller, card) &&
+            freeCardIsCastable(ctx, card, controller.id),
+        );
+        if (eligible.length === 0) break;
+        const chosen = yield* chooseCard(ctx, {
+          player: controller.id,
+          cards: eligible,
+          type: 'castFree',
+          verb: 'Cast for free',
+          describe: (card) => `Cast ${card.name} without paying its mana cost`,
+          prompt: `${source.name}: cast your commander without paying its mana cost, or decline.`,
+          decline: { type: 'decline', description: "Don't cast your commander", verb: 'Done' },
+        });
+        if (chosen !== null) yield* resolveFreeCard(ctx, chosen, controller.id);
         break;
       }
       case 'castForLifeFromZones': {
@@ -17779,11 +17923,13 @@ function* copySpellOnStack(
   controllerId: PlayerId,
   sourceName: string,
   newTargets: boolean,
+  exception: { exceptNonLegendary?: true; setColors?: Color[] } = {},
 ): GameGen<EngineStackObject | undefined> {
   if (original.kind !== 'spell' || original.ability === null || original.castInProgress)
     return undefined;
   if (spellDefinitionOf(ctx, original).cantBeCopied === true) return undefined;
   const copy = queueSpellCopy(ctx, original, controllerId);
+  applyCopyException(copy, exception);
   if (newTargets) yield* chooseNewStackTargets(ctx, copy, controllerId, sourceName, true);
   else {
     queueWardTriggers(ctx, controllerId, copy.id, allStackTargets(copy));
@@ -17875,17 +18021,9 @@ function* ringTemptsPlayer(
   );
 }
 
-/**
- * "One of them" (Twilight Diviner): the controller picks one permanent of the group that fired
- * the trigger. One that has left the battlefield is copied as it last existed (CR 608.2h).
- */
-function* chooseEventGroupMember(
-  ctx: GameContext,
-  controllerId: PlayerId,
-  sourceName: string,
-  scope: ValueScope,
-): GameGen<EnginePermanent | undefined> {
-  const members = (scope.eventGroupIds ?? []).flatMap((id): EnginePermanent[] => {
+/** The permanents of the event, one that has left as it last existed (CR 608.2h). */
+function eventGroupMembers(ctx: GameContext, scope: ValueScope): EnginePermanent[] {
+  return (scope.eventGroupIds ?? []).flatMap((id): EnginePermanent[] => {
     const live = ctx.state.battlefield.find((permanent) => permanent.id === id);
     if (live !== undefined) return [live];
     const facts = scope.eventGroupFacts?.[id];
@@ -17904,6 +18042,19 @@ function* chooseEventGroupMember(
       } as unknown as EnginePermanent,
     ];
   });
+}
+
+/**
+ * "One of them" (Twilight Diviner): the controller picks one permanent of the group that fired
+ * the trigger. One that has left the battlefield is copied as it last existed (CR 608.2h).
+ */
+function* chooseEventGroupMember(
+  ctx: GameContext,
+  controllerId: PlayerId,
+  sourceName: string,
+  scope: ValueScope,
+): GameGen<EnginePermanent | undefined> {
+  const members = eventGroupMembers(ctx, scope);
   if (members.length <= 1) return members[0];
   const choice = yield {
     decisionType: 'general',
@@ -18013,6 +18164,7 @@ function* replicateCopies(
       ability,
       targets,
     );
+    applyCopyException(copy, effect);
     if (Object.keys(selected.countTargets).length > 0) copy.countTargets = selected.countTargets;
     if (Object.keys(selected.divisionAmounts).length > 0)
       copy.divisionAmounts = selected.divisionAmounts;

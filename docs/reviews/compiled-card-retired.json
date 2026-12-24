@@ -1479,6 +1479,13 @@
       "reason": "The interpreter now reads this card's mass-removal subject (negated qualifiers and comma type lists in mass subjects)."
     },
     {
+      "name": "Firemane Avenger",
+      "oracleId": "7ea71a36-8fa8-4ba3-9cb1-7fc6917c3ddd",
+      "patchSha256": "9467dd5d608829377138c3442e35214ae537c3b73e5ef4e07b6a5dfc0843a4c6",
+      "batch": "chunk-013",
+      "reason": "the interpreter now reads battalion heads that say 'this creature'"
+    },
+    {
       "name": "Flamehold Grappler",
       "oracleId": "e2d21635-182f-4ebf-a6f5-d4c1fd7f9705",
       "patchSha256": "1b747d244e4b6f4f4d14f386150a653501284db1b863c0e3ad3c2cacb76417df",
@@ -1869,6 +1876,13 @@
       "patchSha256": "67cef0a153031b7acadba7ee51c70c1d796ca88cd8a8ca8f5d2eeecf562aabe0",
       "batch": "chunk-013",
       "reason": "Owner review on PR #72, 2026-11-17: the graveyard activation's condition (your turn, an opponent lost life) is never evaluated by the graveyard loop in legal.ts."
+    },
+    {
+      "name": "Haazda Marshal",
+      "oracleId": "3a1efa7e-21d5-47a1-bcd8-7d4616be0d58",
+      "patchSha256": "94cf93aa8d75312dced0a8ea9e910ac3b22dd638d2b1733821c93870db4f0f7b",
+      "batch": "chunk-014",
+      "reason": "the interpreter now reads battalion heads that say 'this creature'"
     },
     {
       "name": "Halana and Alena, Partners",

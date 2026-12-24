@@ -377,6 +377,18 @@ function validateTargets(
         message: 'collective mana value requires a counted battlefield or graveyard target',
       });
     if (
+      (spec.totalPowerAtMost !== undefined ||
+        spec.differentNames !== undefined ||
+        spec.equalToughness !== undefined) &&
+      (spec.count === undefined ||
+        (spec.kind !== 'creature' && spec.kind !== 'cardInGraveyard') ||
+        (spec.totalPowerAtMost !== undefined && !integer(spec.totalPowerAtMost)))
+    )
+      issues.push({
+        path: at,
+        message: 'a limit on the whole group requires a counted creature or graveyard target',
+      });
+    if (
       spec.shareCreatureType !== undefined &&
       ((spec.shareCreatureType as unknown) !== true ||
         spec.count === undefined ||

@@ -498,6 +498,9 @@ function parseMoreCounts(text: string, card: OracleCard): Value | null {
   // "… where X is the amount of damage this creature dealt to that player" (Venerable Warsinger).
   if (/^the amount of damage (?:~|this creature) dealt to that player$/.test(text))
     return { kind: 'damageDealt' };
+  // Arachnogenesis: attacking the player, not a planeswalker they control (CR 508.1b).
+  if (text === 'the number of creatures attacking you')
+    return { kind: 'countPermanents', selector: { kind: 'attackingYou' }, scope: 'all' };
   if (text === 'the number of cards looked at while scrying this way')
     return { kind: 'damageDealt' };
   // "The number of creatures you control plus the number of Foods you control": a permanent that is

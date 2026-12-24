@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "card": "Storm King's Thunder",
+  "supportCards": [
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "storm-kings-thunder-x-copies",
+      "title": "Storm King's Thunder: the next spell is copied X times",
+      "clauses": [1],
+      "instructions": ["Cast Storm King's Thunder for X = 2, then cast Scenario Salve."],
+      "expectedOutcome": "Scenario Salve is copied twice, so P1 gains 9 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Storm King's Thunder", "Scenario Salve"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain", "Mountain", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Storm King's Thunder.*X ?= ?2/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Salve/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 49
+          }
+        }
+      ]
+    }
+  ]
+}
