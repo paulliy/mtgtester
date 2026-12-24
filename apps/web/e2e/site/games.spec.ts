@@ -38,6 +38,24 @@ test('a watch game plays to the end in the browser and rewinds', async ({ page }
       );
   await expect(page.locator('.battlefield-col > .row-header').first()).toBeAttached();
   await expect.poll(cutLabels).toEqual([]);
+  // Each board shows at least its first card whole, not a strip of it, and two fit side by side.
+  // Polled, because a tile's width animates to its new size.
+  const squeezedBoards = () =>
+    page.locator('.battlefield-col:has(.tile)').evaluateAll((columns) =>
+      columns
+        .filter((column) => {
+          const tile = column.querySelector('.tile')!.getBoundingClientRect();
+          return (
+            column.getBoundingClientRect().bottom < tile.bottom ||
+            (column.classList.contains('nonlands-col') && tile.width * 2 > column.clientWidth)
+          );
+        })
+        .map((column) => column.textContent),
+    );
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    await expect.poll(squeezedBoards).toEqual([]);
+  }
   // The small buttons around the seats are tall enough for a finger.
   for (const name of [/zones/, 'Results'])
     expect(
