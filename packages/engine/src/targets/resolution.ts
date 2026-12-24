@@ -2,7 +2,12 @@ import type { ObjectId, PlayerId } from '@mtg/shared';
 import type { TargetSpec } from '../cards/ability';
 import type { GameContext } from '../state/types';
 import type { TargetContext } from './context';
-import { shareACreatureType, targetIsLegal, targetManaValue } from './legality';
+import {
+  haveDifferentControllers,
+  shareACreatureType,
+  targetIsLegal,
+  targetManaValue,
+} from './legality';
 
 /** Ephemeral resolution context, never serialized into a player view. */
 export interface ResolutionTargets {
@@ -59,6 +64,14 @@ export function captureResolutionTargets(
     if (spec.shareCreatureType === true) {
       const legal = chosen.filter((id) => results.get(id) === true);
       if (legal.length > 1 && !shareACreatureType(ctx, legal))
+        for (const id of chosen) results.set(id, false);
+    }
+    // "Controlled by different players" (Run Away Together): one that changed hands since leaves
+    // the pair no longer what the spell asked for (CR 608.2b), though it be illegal itself. "That
+    // player controls" (Mass Mutiny) asks each creature about its own player instead.
+    if (spec.differentControllers === true && spec.controller === undefined) {
+      const here = chosen.filter((id) => ctx.state.battlefield.some((perm) => perm.id === id));
+      if (here.length > 1 && !haveDifferentControllers(ctx, here))
         for (const id of chosen) results.set(id, false);
     }
     slotLegality.set(slot, results);

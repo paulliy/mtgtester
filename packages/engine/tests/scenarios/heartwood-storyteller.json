@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "card": "Heartwood Storyteller",
+  "supportCards": [
+    {
+      "name": "Scenario Study",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Draw a card."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "heartwood-storyteller-opponents-may-draw",
+      "title": "Heartwood Storyteller: the caster is left out",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Study. P2 draws a card, P3 and P4 don't."],
+      "expectedOutcome": "P2 draws Island. P1 draws only the card from Scenario Study.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Study"],
+          "battlefield": ["Heartwood Storyteller", "Island"],
+          "libraryTop": ["Plains", "Forest"]
+        },
+        "P2": {
+          "libraryTop": ["Island"]
+        },
+        "P3": {
+          "libraryTop": ["Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Study/"
+        },
+        {
+          "player": "P2",
+          "choose": "Draw a card"
+        },
+        {
+          "player": "P3",
+          "choose": "Do not draw"
+        },
+        {
+          "player": "P4",
+          "choose": "Do not draw"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P3",
+            "zone": "library",
+            "has": ["Swamp"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Plains"],
+            "lacks": ["Forest"]
+          }
+        }
+      ]
+    }
+  ]
+}

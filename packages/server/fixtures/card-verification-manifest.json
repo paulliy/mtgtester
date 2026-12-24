@@ -40665,12 +40665,14 @@
           "engineTestIds": [
             "cards/nyx-lotus.test.ts::nyx-lotus-pays-beside-a-sacrifice",
             "cards/nyx-lotus.test.ts::nyx-lotus-cannot-pay-four",
-            "cards/nyx-lotus.test.ts::nyx-lotus-pays-after-a-permanent-entered"
+            "cards/nyx-lotus.test.ts::nyx-lotus-pays-after-a-permanent-entered",
+            "cards/nyx-lotus.test.ts::nyx-lotus-beside-your-own-animated-lands"
           ],
           "viewerScenarioIds": [
             "nyx-lotus-pays-beside-a-sacrifice",
             "nyx-lotus-cannot-pay-four",
-            "nyx-lotus-pays-after-a-permanent-entered"
+            "nyx-lotus-pays-after-a-permanent-entered",
+            "nyx-lotus-beside-your-own-animated-lands"
           ]
         }
       ],
@@ -43682,6 +43684,372 @@
             "batch65.test.ts::kona-untapped"
           ],
           "viewerScenarioIds": ["kona-rescue-beastie-survival"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d96763a0-6a6e-4520-899a-468b4bb307c8": {
+      "name": "Mass Mutiny",
+      "oracleSha256": "004869033b47cb75e4ab0e2eb686899ac1a9de0e913d09241c633133ade24655",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "For each opponent, gain control of up to one target creature that player controls until end of turn. Untap those creatures. They gain haste until end of turn.",
+          "implementation": [
+            "interpreter: one optional target per opponent; gainControlEachChosen with untap and haste"
+          ],
+          "engineTestIds": [
+            "cards/mass-mutiny.test.ts::mass-mutiny-one-each",
+            "batch66.test.ts::mass-mutiny-each",
+            "batch66.test.ts::mass-mutiny-returns"
+          ],
+          "viewerScenarioIds": ["mass-mutiny-one-each"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "290faa28-450e-4797-9a8f-642d8af3f82a": {
+      "name": "Run Away Together",
+      "oracleSha256": "806822f76ac42e0ff4ebf6b7fddaf807994ed9226ad100b7d4d46e1a87036b3c",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Choose two target creatures controlled by different players. Return those creatures to their owners' hands.",
+          "implementation": ["interpreter: two targets with different controllers; returnToHand"],
+          "engineTestIds": [
+            "cards/run-away-together.test.ts::run-away-together-two-players",
+            "batch66.test.ts::run-away-together-pair",
+            "batch66.test.ts::run-away-together-stolen"
+          ],
+          "viewerScenarioIds": ["run-away-together-two-players"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "64824ae5-efab-4b55-9d3c-b9c690bad857": {
+      "name": "Essence Flux",
+      "oracleSha256": "4628d8059cdebbd932d04207481937898a72dfef72c4edf3cd64f6fe47b108b0",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Exile target creature you control, then return that card to the battlefield under its owner's control. If it's a Spirit, put a +1/+1 counter on it.",
+          "implementation": [
+            "interpreter: blinkTarget; a counter if the returned permanent matches"
+          ],
+          "engineTestIds": [
+            "cards/essence-flux.test.ts::essence-flux-spirit-counter",
+            "batch66.test.ts::essence-flux-spirit",
+            "batch66.test.ts::essence-flux-other"
+          ],
+          "viewerScenarioIds": ["essence-flux-spirit-counter"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "bbf9494c-c4bb-4d36-98fe-8387846b342e": {
+      "name": "Rings of Brighthearth",
+      "oracleSha256": "e7892919ffe373585ed133320d846ad480adf47bf3969ff937bb36b6fd98598e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever you activate an ability, if it isn't a mana ability, you may pay {2}. If you do, copy that ability. You may choose new targets for the copy.",
+          "implementation": ["interpreter: activatesAbility trigger; pay {2} to copy the ability"],
+          "engineTestIds": [
+            "cards/rings-of-brighthearth.test.ts::rings-of-brighthearth-copies-ability",
+            "batch66.test.ts::rings-of-brighthearth-copy",
+            "batch66.test.ts::rings-of-brighthearth-decline"
+          ],
+          "viewerScenarioIds": ["rings-of-brighthearth-copies-ability"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "fa9677d2-1535-4c57-baa8-c0408e15da47": {
+      "name": "Veteran Explorer",
+      "oracleSha256": "78fdfdd0d7f4af8b0fcf011b46d6ec97bdce52dd043b2154d2f847be0257e2e8",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When this creature dies, each player may search their library for up to two basic land cards, put them onto the battlefield, then shuffle.",
+          "implementation": [
+            "interpreter: dies trigger; playersSearchLibrary, optional, up to two"
+          ],
+          "engineTestIds": [
+            "cards/veteran-explorer.test.ts::veteran-explorer-each-may-search",
+            "batch66.test.ts::veteran-explorer-two"
+          ],
+          "viewerScenarioIds": ["veteran-explorer-each-may-search"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "82e6da87-f8a4-4897-bf0f-c0f2cd06b8b1": {
+      "name": "Heartwood Storyteller",
+      "oracleSha256": "d841030a346bb7c77af8448e0c50e4a3c80e2d5cb14f9e2496ed5ca835eda4be",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever a player casts a noncreature spell, each of that player's opponents may draw a card.",
+          "implementation": ["interpreter: eachPlayerMayDraw except the caster"],
+          "engineTestIds": [
+            "cards/heartwood-storyteller.test.ts::heartwood-storyteller-opponents-may-draw",
+            "batch66.test.ts::heartwood-storyteller-opponents"
+          ],
+          "viewerScenarioIds": ["heartwood-storyteller-opponents-may-draw"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f22665cd-4710-48df-83c1-3c9081097cb5": {
+      "name": "Hedge Shredder",
+      "oracleSha256": "2608ae1888b7d193a0c10c0d98dff4522067a83d63a2c57805ce2e4bc060de01",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever this Vehicle attacks, you may mill two cards.",
+          "implementation": ["interpreter: attack trigger; may mill two"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever one or more land cards are put into your graveyard from your library, put them onto the battlefield tapped.",
+          "implementation": ["interpreter: graveyardEventCardsToBattlefield, tapped"],
+          "engineTestIds": [
+            "cards/hedge-shredder.test.ts::hedge-shredder-milled-lands",
+            "batch66.test.ts::hedge-shredder-lands"
+          ],
+          "viewerScenarioIds": ["hedge-shredder-milled-lands"]
+        },
+        {
+          "oracleText": "Crew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)",
+          "implementation": ["crew"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "2fbb6703-3517-4117-9ca4-45e90a6216ce": {
+      "name": "Faith's Reward",
+      "oracleSha256": "f2530c7cfe1034d60e5c9905b184dfa303e461ab009bbe1e6bdb2d2fd680268b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Return to the battlefield all permanent cards in your graveyard that were put there from the battlefield this turn.",
+          "implementation": [
+            "interpreter: return every permanent card put into the graveyard from the battlefield this turn"
+          ],
+          "engineTestIds": [
+            "cards/faiths-reward.test.ts::faiths-reward-this-turn-only",
+            "batch66.test.ts::faiths-reward-returns"
+          ],
+          "viewerScenarioIds": ["faiths-reward-this-turn-only"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "37abcc92-9466-47ea-9e0b-5eda2eb62c8e": {
+      "name": "Teferi's Puzzle Box",
+      "oracleSha256": "911a09eff2cc7a5213c582710eefcfd23a288772a561e19f620cc61f63182c03",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of each player's draw step, that player puts the cards in their hand on the bottom of their library in any order, then draws that many cards.",
+          "implementation": ["interpreter: draw step trigger; handToLibraryBottomThenDraw"],
+          "engineTestIds": [
+            "cards/teferis-puzzle-box.test.ts::teferis-puzzle-box-replaces-hand",
+            "batch66.test.ts::teferis-puzzle-box-cycle"
+          ],
+          "viewerScenarioIds": ["teferis-puzzle-box-replaces-hand"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "690bd111-5b32-4156-b650-9afad3d6ef3d": {
+      "name": "Clone Legion",
+      "oracleSha256": "3b76f1f47a8e5a6883b37b189c06e9966d5324c7d8a25813a256dfeca9599322",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "For each creature target player controls, create a token that's a copy of that creature.",
+          "implementation": [
+            "interpreter: createTokenCopiesOfEach controlled by the target player"
+          ],
+          "engineTestIds": [
+            "cards/clone-legion.test.ts::clone-legion-copies-each",
+            "batch66.test.ts::clone-legion-copies"
+          ],
+          "viewerScenarioIds": ["clone-legion-copies-each"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a27445db-33f2-4571-98b5-83206b797484": {
+      "name": "Shared Animosity",
+      "oracleSha256": "211fc058d72ab41a03bd2c6589cab2bbfe245e35fad2eeb416bd2c3d9cec873a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever a creature you control attacks, it gets +1/+0 until end of turn for each other attacking creature that shares a creature type with it.",
+          "implementation": [
+            "interpreter: attack trigger; +1/+0 for each other attacker that shares a type"
+          ],
+          "engineTestIds": [
+            "cards/shared-animosity.test.ts::shared-animosity-shares-type",
+            "batch66.test.ts::shared-animosity-count"
+          ],
+          "viewerScenarioIds": ["shared-animosity-shares-type"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d08ce18a-0fd9-47ac-ad2f-6934b60070f1": {
+      "name": "Rakdos, Patron of Chaos",
+      "oracleSha256": "4c860e081c053101906f89a99dfc65e7bf9c617f9051b15a2f53fe4ef681bbdf",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying, trample",
+          "implementation": ["static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "At the beginning of your end step, target opponent may sacrifice two nonland, nontoken permanents of their choice. If they don't, you draw two cards.",
+          "implementation": [
+            "interpreter: the target opponent may sacrifice two; otherwise draw two"
+          ],
+          "engineTestIds": [
+            "cards/rakdos-patron-of-chaos.test.ts::rakdos-patron-of-chaos-they-sacrifice",
+            "batch66.test.ts::rakdos-patron-of-chaos-sacrifice",
+            "batch66.test.ts::rakdos-patron-of-chaos-draw"
+          ],
+          "viewerScenarioIds": ["rakdos-patron-of-chaos-they-sacrifice"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ff8cf669-a38a-44ae-baff-420f59492371": {
+      "name": "Go-Shintai of Hidden Cruelty",
+      "oracleSha256": "4c472f96f1217f18aea7718220824f9532fd06eec3ee8203d73ae2d3396eea5f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Deathtouch",
+          "implementation": ["static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "At the beginning of your end step, you may pay {1}. When you do, destroy target creature with toughness X or less, where X is the number of Shrines you control.",
+          "implementation": [
+            "interpreter: pay {1}; a reflexive destroy with toughness at most the number of Shrines"
+          ],
+          "engineTestIds": [
+            "cards/go-shintai-of-hidden-cruelty.test.ts::go-shintai-of-hidden-cruelty-toughness-bound",
+            "batch66.test.ts::go-shintai-bound"
+          ],
+          "viewerScenarioIds": ["go-shintai-of-hidden-cruelty-toughness-bound"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a311daab-40dc-4433-9ed8-feab7c558bbf": {
+      "name": "Gishath, Sun's Avatar",
+      "oracleSha256": "5cfe4542acaad067db23cf5ee1d7d324d97e96fbff96d37bd37ef037623fdfeb",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Vigilance, trample, haste",
+          "implementation": ["static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever Gishath deals combat damage to a player, reveal that many cards from the top of your library. Put any number of Dinosaur creature cards from among them onto the battlefield and the rest on the bottom of your library in a random order.",
+          "implementation": [
+            "interpreter: combat damage trigger; reveal that many; any number of Dinosaurs enter"
+          ],
+          "engineTestIds": [
+            "cards/gishath-suns-avatar.test.ts::gishath-suns-avatar-reveals-that-many",
+            "batch66.test.ts::gishath-dinosaurs"
+          ],
+          "viewerScenarioIds": ["gishath-suns-avatar-reveals-that-many"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ce19b337-9266-471d-bec3-49eb7f0e62ac": {
+      "name": "Selfless Safewright",
+      "oracleSha256": "0f68cde134e8cca6f4f6f535838e4abc1f3d9c99703bb792271c069e7d056f2b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flash",
+          "implementation": ["static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)",
+          "implementation": ["static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When this creature enters, choose a creature type. Other permanents you control of that type gain hexproof and indestructible until end of turn.",
+          "implementation": [
+            "interpreter: choose a creature type; others of it gain hexproof and indestructible"
+          ],
+          "engineTestIds": [
+            "cards/selfless-safewright.test.ts::selfless-safewright-chosen-type",
+            "batch66.test.ts::selfless-safewright-type"
+          ],
+          "viewerScenarioIds": ["selfless-safewright-chosen-type"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "2088e791-9ce5-4e97-a4ce-f51adaa3f42b": {
+      "name": "Cyclone Summoner",
+      "oracleSha256": "4996f25510733a24b724d69aac1bdbef56717a29732cac555bda87a0bd013814",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When this creature enters, if you cast it from your hand, return all permanents to their owners' hands except for Giants, Wizards, and lands.",
+          "implementation": [
+            "interpreter: enters trigger if cast from hand; mass return with exceptions"
+          ],
+          "engineTestIds": [
+            "cards/cyclone-summoner.test.ts::cyclone-summoner-spares-wizards",
+            "batch66.test.ts::cyclone-summoner-spares"
+          ],
+          "viewerScenarioIds": ["cyclone-summoner-spares-wizards"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "4345c359-b9d6-43c8-997f-e00746e6e318": {
+      "name": "Genesis Hydra",
+      "oracleSha256": "f2f950abb8f6d6afb6d2bb6f18545b72b074fcb2ef9a2ba2a2f4b514b2703ed2",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When you cast this spell, reveal the top X cards of your library. You may put a nonland permanent card with mana value X or less from among them onto the battlefield. Then shuffle the rest into your library.",
+          "implementation": [
+            "interpreter: self cast trigger that keeps the announced X; reveal X, put one onto the battlefield, shuffle"
+          ],
+          "engineTestIds": [
+            "cards/genesis-hydra.test.ts::genesis-hydra-cast-trigger-x",
+            "batch66.test.ts::genesis-hydra-x"
+          ],
+          "viewerScenarioIds": ["genesis-hydra-cast-trigger-x"]
+        },
+        {
+          "oracleText": "This creature enters with X +1/+1 counters on it.",
+          "implementation": ["interpreter: enters with X +1/+1 counters"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
         }
       ],
       "gameplayAiScenarioIds": []

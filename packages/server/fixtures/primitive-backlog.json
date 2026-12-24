@@ -27,50 +27,6 @@
   "features": [
     {
       "rank": 1,
-      "feature": "Another player's optional choice on resolution",
-      "description": "Add an effect where another player decides on resolution (opponent may sacrifice, each player may discard, defending player may let you draw) with a fallback branch.",
-      "cards": 4,
-      "weightedCards": 4,
-      "weightedDecks": 164469,
-      "slotShare": 0.00019563,
-      "xmageKnown": 1,
-      "members": [
-        {
-          "name": "Rakdos, Patron of Chaos",
-          "rank": 2787,
-          "decks": 59644,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No effect lets a target opponent choose to sacrifice two nonland nontoken permanents with 'if they don't, you draw two cards' as the alternative; the sacrifice ops act on the controller or on every player, not on a chosen opponent."
-        },
-        {
-          "name": "Orzhov Advokist",
-          "rank": 3271,
-          "decks": 50438,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema cannot say that only the players who put counters are then barred from attacking you until your next turn; eachPlayerMayPutCountersAndGoad would add an unwanted goad, and no restriction op is conditioned on that choice."
-        },
-        {
-          "name": "Ruin Grinder",
-          "rank": 4954,
-          "decks": 31948,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "eachPlayerDiscardHandThenDraw is mandatory for every player, and no schema form lets each player choose whether to discard their hand and draw seven."
-        },
-        {
-          "name": "Shakedown Heavy",
-          "rank": 6677,
-          "decks": 22439,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The defending player's choice to let the controller draw (and the untap and removal from combat that follow) has no schema form; eventPlayerMayDraw lets the player draw for themselves, not choose whether the controller draws."
-        }
-      ]
-    },
-    {
-      "rank": 2,
       "feature": "Cast a card from other zones with a rider",
       "description": "Add cast-from-opponent-graveyard and reveal-top-then-cast-if-equal-mana-value ops.",
       "cards": 4,
@@ -115,51 +71,7 @@
       ]
     },
     {
-      "rank": 3,
-      "feature": "Dynamic mana-value comparand in selectors",
-      "description": "Let manaValueAtMost/AtLeast/equals take a Value (announced X, count of Shrines, graveyard permanent count, dead target's mana value) instead of a fixed number.",
-      "cards": 4,
-      "weightedCards": 4,
-      "weightedDecks": 110249,
-      "slotShare": 0.00013113,
-      "xmageKnown": 3,
-      "members": [
-        {
-          "name": "Blue Sun's Twilight",
-          "rank": 4254,
-          "decks": 37975,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The target filter manaValueAtMost takes a fixed number, so 'mana value X or less' cannot use the announced X."
-        },
-        {
-          "name": "Go-Shintai of Hidden Cruelty",
-          "rank": 5467,
-          "decks": 28667,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "Target selection needs toughness at most a dynamic count of Shrines, but the selector only has toughnessAtLeast with a fixed n, so 'toughness X or less' cannot be said."
-        },
-        {
-          "name": "Squirming Emergence",
-          "rank": 5548,
-          "decks": 28141,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The target's mana value bound is the dynamic count of permanent cards in your graveyard, but manaValueAtMost takes only a fixed number and no graveyard return effect accepts a dynamic bound."
-        },
-        {
-          "name": "Rushed Rebirth",
-          "rank": 8620,
-          "decks": 15466,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The search filter 'creature card with lesser mana value' compares against the dead target's mana value, and manaValueAtMost takes only a fixed number, not a value taken from another object."
-        }
-      ]
-    },
-    {
-      "rank": 4,
+      "rank": 2,
       "feature": "Alternative-cost keyword mechanics",
       "description": "Model evoke (sacrifice on entry), ninjutsu-style return, mayhem, buyback, encore and paradigm as alternative casts with their rider ops.",
       "cards": 2,
@@ -187,7 +99,43 @@
       ]
     },
     {
-      "rank": 5,
+      "rank": 3,
+      "feature": "Another player's optional choice on resolution",
+      "description": "Add an effect where another player decides on resolution (opponent may sacrifice, each player may discard, defending player may let you draw) with a fallback branch.",
+      "cards": 3,
+      "weightedCards": 3,
+      "weightedDecks": 104825,
+      "slotShare": 0.00012468,
+      "xmageKnown": 0,
+      "members": [
+        {
+          "name": "Orzhov Advokist",
+          "rank": 3271,
+          "decks": 50438,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The schema cannot say that only the players who put counters are then barred from attacking you until your next turn; eachPlayerMayPutCountersAndGoad would add an unwanted goad, and no restriction op is conditioned on that choice."
+        },
+        {
+          "name": "Ruin Grinder",
+          "rank": 4954,
+          "decks": 31948,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "eachPlayerDiscardHandThenDraw is mandatory for every player, and no schema form lets each player choose whether to discard their hand and draw seven."
+        },
+        {
+          "name": "Shakedown Heavy",
+          "rank": 6677,
+          "decks": 22439,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The defending player's choice to let the controller draw (and the untap and removal from combat that follow) has no schema form; eventPlayerMayDraw lets the player draw for themselves, not choose whether the controller draws."
+        }
+      ]
+    },
+    {
+      "rank": 4,
       "feature": "Per-player scope and chooser on effects",
       "description": "Add player-scope/chooser fields so each player (or the event player/chosen opponent) performs hand-shuffle, sacrifice choice, return-to-hand, draw, mana and graveyard returns.",
       "cards": 4,
@@ -227,6 +175,42 @@
           "xmageBucket": "xmage-custom-classes",
           "trial": "docs/reviews/card-compiler-trial-01",
           "reason": "The schema cannot say that the damaged creature's controller (not this enchantment's controller) exiles and may play the cards until the end of that player's next turn: the only top-of-library exile playable effect is for the ability's controller and lasts until end of turn."
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "feature": "Dynamic mana-value comparand in selectors",
+      "description": "Let manaValueAtMost/AtLeast/equals take a Value (announced X, count of Shrines, graveyard permanent count, dead target's mana value) instead of a fixed number.",
+      "cards": 3,
+      "weightedCards": 3,
+      "weightedDecks": 81582,
+      "slotShare": 0.00009704,
+      "xmageKnown": 2,
+      "members": [
+        {
+          "name": "Blue Sun's Twilight",
+          "rank": 4254,
+          "decks": 37975,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The target filter manaValueAtMost takes a fixed number, so 'mana value X or less' cannot use the announced X."
+        },
+        {
+          "name": "Squirming Emergence",
+          "rank": 5548,
+          "decks": 28141,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The target's mana value bound is the dynamic count of permanent cards in your graveyard, but manaValueAtMost takes only a fixed number and no graveyard return effect accepts a dynamic bound."
+        },
+        {
+          "name": "Rushed Rebirth",
+          "rank": 8620,
+          "decks": 15466,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The search filter 'creature card with lesser mana value' compares against the dead target's mana value, and manaValueAtMost takes only a fixed number, not a value taken from another object."
         }
       ]
     },
@@ -1385,6 +1369,10 @@
       "by": "modeled"
     },
     {
+      "name": "Go-Shintai of Hidden Cruelty",
+      "by": "modeled"
+    },
+    {
       "name": "Gorilla Shaman",
       "by": "modeled"
     },
@@ -1534,6 +1522,10 @@
     },
     {
       "name": "Quina, Qu Gourmet",
+      "by": "modeled"
+    },
+    {
+      "name": "Rakdos, Patron of Chaos",
       "by": "modeled"
     },
     {

@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "card": "Cyclone Summoner",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Wizard",
+      "typeLine": "Creature — Wizard",
+      "manaCost": "{2}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "cyclone-summoner-spares-wizards",
+      "title": "Cyclone Summoner: cast from your hand",
+      "clauses": [1],
+      "instructions": ["Cast Cyclone Summoner from your hand."],
+      "expectedOutcome": "Scenario Bear and Scenario Ogre return to hand. Giants, Wizards and lands stay.",
+      "seats": {
+        "P1": {
+          "hand": ["Cyclone Summoner"],
+          "battlefield": [
+            "Scenario Bear",
+            "Scenario Wizard",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island"
+          ]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Cyclone Summoner/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Cyclone Summoner", "Scenario Wizard", "Island"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "hand",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

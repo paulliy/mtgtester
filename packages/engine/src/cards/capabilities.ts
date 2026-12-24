@@ -208,6 +208,7 @@ const shapes = {
     xTargets: leaf,
     totalManaValueAtMost: leaf,
     shareCreatureType: leaf,
+    differentControllers: leaf,
     graveyardOwnerSlot: leaf,
     graveyardOwnerScope: leaf,
     tapState: leaf,
@@ -245,7 +246,9 @@ const shapes = {
     reward: { array: { node: 'Effect' } },
     thenX: { array: { node: 'Effect' } },
     ways: {
-      array: { object: { how: leaf, filter: { node: 'Selector' }, amount: leaf } },
+      array: {
+        object: { how: leaf, filter: { node: 'Selector' }, amount: leaf, count: leaf },
+      },
     },
     loses: { node: 'Value' },
     timesOwn: leaf,
@@ -365,7 +368,7 @@ const shapes = {
     metric: leaf,
     action: leaf,
     maxManaValue: { union: [leaf, { node: 'Value' }] },
-    players: leaf,
+    players: { union: [leaf, { object: { controllerOf: leaf } }] },
     pool: { node: 'Selector' },
     keep: { union: [{ node: 'Value' }, { array: { node: 'Selector' } }] },
     upTo: leaf,
@@ -648,6 +651,8 @@ const shapes = {
     withSource: leaf,
     random: leaf,
     aid: leaf,
+    pick: leaf,
+    battlefieldIf: { node: 'Selector' },
   } satisfies Fields<Objects<Effect>>,
   // eslint-disable-next-line no-restricted-syntax -- field-schema table describing TokenSpec's own properties, not a token
   TokenSpec: {
@@ -1388,6 +1393,8 @@ const families = {
       changeSingleTarget: true,
       chooseNewTargets: true,
       exileGraveyardEventCard: true,
+      graveyardEventCardsToBattlefield: true,
+      handToLibraryBottomThenDraw: true,
       sacrificeTargetPlayerCreature: true,
       eachPlayerKeepsCreatureWithVow: true,
       separatePermanentsIntoPilesThenSacrifice: true,
@@ -2090,6 +2097,7 @@ const families = {
       manaValueOfTriggerObject: true,
       cardsInTargetHand: true,
       cardsInTargetGraveyard: true,
+      attackersSharingTypeWithTriggerObject: true,
       totalLifeLostThisTurn: true,
       cardsDrawnThisTurnByTarget: true,
       opponentsControllingMore: true,

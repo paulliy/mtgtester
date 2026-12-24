@@ -79,7 +79,7 @@ export function boundedTargetBody(body: string, card: OracleCard, cast: boolean)
       targetsX: { kind: 'spellManaValue' },
     };
   const x = body.match(
-    /^([^.]* target [^.]*? with mana value )x( or less[^.]*?), where x is ([^.]+)$/,
+    /^([^.]* target [^.]*? with (?:mana value|toughness) )x( or less[^.]*?), where x is ([^.]+)$/,
   );
   if (x !== null && !/\bx\b/.test(`${x[1] as string}${x[2] as string}`)) {
     const targetsX = parseDynamicCountValue(x[3] as string, card);

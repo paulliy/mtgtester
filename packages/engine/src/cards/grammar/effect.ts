@@ -112,6 +112,14 @@ import {
   TREASURE,
 } from '../tokens';
 import { noteSlotFailure } from './diagnostics';
+import {
+  EVERY_OPPONENT,
+  otherThanSelf,
+  parseBlinkFollowUp,
+  parseOnePerPlayer,
+  parseEventCardsToBattlefield,
+  parsePairedSentence,
+} from './paired-forms';
 import { bindX, parseForEachCount, rewriteEqualTo, scaleByCount } from './amount-forms';
 import {
   createsTokens,
@@ -926,10 +934,15 @@ export function parseCreateTokenSentence(
       const only = made?.length === 1 ? made[0] : undefined;
       if (only?.op !== 'createToken') return null;
       const lowered = (named[2] as string).toLowerCase().replaceAll('~', card.name.toLowerCase());
-      const at = card.oracleText.toLowerCase().indexOf(`named ${lowered}`);
-      if (at < 0) return null;
-      const start = at + 'named '.length;
-      const name = card.oracleText.slice(start, start + lowered.length);
+      // "Koma's Coil" on Koma, World-Eater: the card goes by its short name in its own text.
+      const short = (named[2] as string)
+        .toLowerCase()
+        .replaceAll('~', (card.name.split(',')[0] as string).toLowerCase());
+      const text = card.oracleText.toLowerCase();
+      const printed = [lowered, short].find((words) => text.includes(`named ${words}`));
+      if (printed === undefined) return null;
+      const start = text.indexOf(`named ${printed}`) + 'named '.length;
+      const name = card.oracleText.slice(start, start + printed.length);
       return [{ ...only, spec: { ...only.spec, name } }];
     }
   }
@@ -2041,7 +2054,11 @@ export function parseReflexiveAbility(
   const sentences = splitSentences(text);
   if (sentences.length !== 1) return null;
   const sentence = sentences[0] as string;
-  const parsed = parseEffectSentence(sentence, alloc, card, {
+  // "Target creature with toughness X or less, where X is …" (Go-Shintai of Hidden Cruelty).
+  const bounded = xBound
+    ? { body: sentence }
+    : boundedTargetBody(sentence.replace(/\.$/, ''), card, false);
+  const parsed = parseEffectSentence(bounded.body, alloc, card, {
     allocCount,
     ...(xBound ? { xBound } : {}),
   });
@@ -2049,10 +2066,16 @@ export function parseReflexiveAbility(
   const effects: Effect[] = [];
   appendSentenceEffects(effects, sentence, parsed);
   if (effects.length === 0 || ordinaryAfterCount) return null;
+  const targetsX = 'targetsX' in bounded ? bounded.targetsX : undefined;
+  // "Lesser mana value" compares with the event's object, which a reflexive ability has not.
+  if (targetsX?.kind === 'plus') return null;
+  const boundTargets = targetsX === undefined ? targets : bindBoundToX(targets, effects);
+  if (boundTargets === null) return null;
   return {
     kind: 'triggered',
     ...(optional ? { optional: true as const } : {}),
-    targets,
+    ...(targetsX === undefined ? {} : { targetsX }),
+    targets: boundTargets,
     effects,
     description: `When you do, ${body}`,
   };
@@ -6930,7 +6953,7 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
   // (Dingus Staff): the event player is the dying creature's controller as it last existed on
   // the battlefield (CR 603.10a). One dying creature per firing, so not for aggregate heads.
   if (
-    / that (?:creature|land|artifact|enchantment|permanent)'s controller\b/.test(body) &&
+    /(?:^| )that (?:creature|land|artifact|enchantment|permanent)'s controller\b/.test(body) &&
     heads.every(
       (head) =>
         (head.when === 'dies' || head.when === 'enters' || head.when === 'dealtDamage') &&
@@ -7129,7 +7152,7 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     const exileThen = body.match(/^(exile target [^.]+)\. if you do, (create [^.]+)\.?$/);
     if (exileThen !== null) body = `${exileThen[1]}. ${exileThen[2]}`;
   }
-  body = joinedTriggerBody(body);
+  body = otherThanSelf(joinedTriggerBody(body));
   const bounded = boundedTargetBody(
     body.replace(/\.$/, ''),
     card,
@@ -7292,7 +7315,12 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
         parseReanimateHasteExileAtEndStepBlock(body, alloc) ??
         parseTemporaryStayBlock(body, alloc, card) ??
         parseExileWithTimeCountersBlock(body, alloc) ??
-        parseRummageBlock(body))
+        parseRummageBlock(body) ??
+        (heads.every(
+          (head) => head.when === 'putIntoGraveyardFromAnywhere' && head.aggregate === true,
+        )
+          ? parseEventCardsToBattlefield(body)
+          : null))
       : []);
   if (effects === null) {
     effects = [];
@@ -7724,6 +7752,11 @@ export function parseEffectSentence(
   // triggered ability, the only place it is expanded.
   const perOpponent = lower.match(/^for each opponent, (.+)$/);
   // "For each opponent, create … attacking that opponent" is a token creation, read below.
+  const oneEach =
+    perOpponent === null
+      ? null
+      : parseOnePerPlayer(lower.replace(/\.$/, ''), args[2], args[3] ?? {});
+  if (oneEach !== null) return oneEach;
   if (perOpponent !== null && !/^create /.test(perOpponent[1] as string)) {
     const opts = args[3];
     const body = perOpponent[1] as string;
@@ -7754,7 +7787,13 @@ export function parseEffectSentence(
         allocCount: (kind, count, controller, filter) => {
           slots++;
           if (count.min !== 0 || count.max !== 1 || controller !== 'opponent') ok = false;
-          const slot = allocCount(kind, count, controller, filter, { perPlayer: true });
+          // A spell's targets are announced together, no two of them one player's (Mass Mutiny).
+          const slot =
+            args[2].types.includes('Instant') || args[2].types.includes('Sorcery')
+              ? allocCount(kind, { min: 0, max: EVERY_OPPONENT }, controller, filter, {
+                  differentControllers: true,
+                })
+              : allocCount(kind, count, controller, filter, { perPlayer: true });
           if (slot < 0) ok = false;
           return slot;
         },
@@ -7814,6 +7853,15 @@ export function parseEffectSentence(
     return parseTemptingOffer(lower.replace(/\.$/, ''), (text) =>
       parseEffectSentence(text, args[1], args[2], args[3]),
     );
+  // "Exile target creature you control, then return that card …; it gains …" is one target too.
+  const blinked = parseBlinkFollowUp(lower.replace(/\.$/, ''), args[2], (text, more) =>
+    parseEffectSentence(text, args[1], args[2], {
+      ...args[3],
+      ...more,
+      ...(more?.lastTarget === undefined ? {} : { lastTargetHere: true }),
+    }),
+  );
+  if (blinked !== null) return blinked;
   // "Target player draws three cards, then discards three cards" (Cephalid Coliseum) has one
   // target. Splitting it at ", then" first would allocate a slot for a half that can't stand alone.
   const oneTarget = /^target (?:player|opponent) .+, then /.test(lower)
@@ -7887,6 +7935,13 @@ export function parseEffectSentence(
     ) ??
     parseTriggerBodySentence(plainLower, args[1], args[2], args[3] ?? {}, (text) =>
       parseEffectSentence(text, args[1], args[2], args[3]),
+    ) ??
+    parsePairedSentence(plainLower, args[1], args[2], args[3] ?? {}, (text, more) =>
+      parseEffectSentence(text, args[1], args[2], {
+        ...args[3],
+        ...more,
+        ...(more?.lastTarget === undefined ? {} : { lastTargetHere: true }),
+      }),
     ) ??
     parseCharacteristicSentence(...args) ??
     parseBecomesCopySentence(...args) ??

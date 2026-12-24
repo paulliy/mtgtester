@@ -1284,8 +1284,16 @@ describe('sacrifice mana sources', () => {
     expect(agree(altarBoard(0, mutated('P2')), '{W}{4}')).toEqual({ plan: null });
     const ctx = altarBoard(0, mutated('P2'));
     expect(names(ctx, agree(ctx, '{W}{2}'))).toEqual(['Exotic Orchard', "Ashnod's Altar"]);
-    // Your own Aura could leave and give the Elves their mana back, so that board still halts.
-    const own = agree(altarBoard(0, mutated('P1')), '{B}');
+    // Nor can Ashnod's Altar take your own Aura: it sacrifices only creatures.
+    expect(agree(altarBoard(0, mutated('P1')), '{B}')).toEqual({ plan: null });
+    // A source that can would give the Elves their mana back, so that board still halts.
+    const own = agree(
+      altarBoard(0, (c) => {
+        mutated('P1')(c);
+        spawn(c, 'P1', artifact('Aura Furnace', 'Sacrifice an enchantment: Add {C}.'));
+      }),
+      '{B}',
+    );
     expect((own as { error: string }).error).toMatch(/Unmodeled card "mana payment"/);
   });
 
