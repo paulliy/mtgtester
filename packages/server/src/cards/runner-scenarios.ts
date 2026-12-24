@@ -2241,12 +2241,12 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
-    name: 'containment-priest.json',
+    name: 'consuming-vapors.json',
     file: scenarioFile(
-      'containment-priest.json',
+      'consuming-vapors.json',
       readFileSync(
         new URL(
-          '../../../../packages/engine/tests/scenarios/containment-priest.json',
+          '../../../../packages/engine/tests/scenarios/consuming-vapors.json',
           import.meta.url,
         ),
         'utf8',
@@ -2254,12 +2254,12 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
-    name: 'consuming-vapors.json',
+    name: 'containment-priest.json',
     file: scenarioFile(
-      'consuming-vapors.json',
+      'containment-priest.json',
       readFileSync(
         new URL(
-          '../../../../packages/engine/tests/scenarios/consuming-vapors.json',
+          '../../../../packages/engine/tests/scenarios/containment-priest.json',
           import.meta.url,
         ),
         'utf8',
@@ -8118,6 +8118,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'neoform.json',
+    file: scenarioFile(
+      'neoform.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/neoform.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'nephalia-academy.json',
     file: scenarioFile(
       'nephalia-academy.json',
@@ -8126,16 +8136,6 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/nephalia-academy.json',
           import.meta.url,
         ),
-        'utf8',
-      ),
-    ),
-  },
-  {
-    name: 'neoform.json',
-    file: scenarioFile(
-      'neoform.json',
-      readFileSync(
-        new URL('../../../../packages/engine/tests/scenarios/neoform.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -9117,6 +9117,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'planar-genesis.json',
+    file: scenarioFile(
+      'planar-genesis.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/planar-genesis.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'platinum-emperion.json',
     file: scenarioFile(
       'platinum-emperion.json',
@@ -9125,16 +9135,6 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/platinum-emperion.json',
           import.meta.url,
         ),
-        'utf8',
-      ),
-    ),
-  },
-  {
-    name: 'planar-genesis.json',
-    file: scenarioFile(
-      'planar-genesis.json',
-      readFileSync(
-        new URL('../../../../packages/engine/tests/scenarios/planar-genesis.json', import.meta.url),
         'utf8',
       ),
     ),
