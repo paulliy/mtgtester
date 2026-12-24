@@ -1200,6 +1200,7 @@ export const SOURCE_FILES = [
   'packages/engine/tests/scenarios/pugnacious-hammerskull.json',
   'packages/engine/tests/scenarios/pupu-ufo.json',
   'packages/engine/tests/scenarios/pyre-of-heroes.json',
+  'packages/engine/tests/scenarios/pyromancers-goggles.json',
   'packages/engine/tests/scenarios/quest-for-renewal.json',
   'packages/engine/tests/scenarios/quickling.json',
   'packages/engine/tests/scenarios/rabid-bite.json',
