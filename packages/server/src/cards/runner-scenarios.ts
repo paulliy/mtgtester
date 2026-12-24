@@ -4455,6 +4455,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'gloomlake-verge.json',
+    file: scenarioFile(
+      'gloomlake-verge.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/gloomlake-verge.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'gloomshrieker.json',
     file: scenarioFile(
       'gloomshrieker.json',

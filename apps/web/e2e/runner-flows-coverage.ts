@@ -2821,6 +2821,30 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await expect(permanent(page, 'P2', "Dollmaker's Shop // Porcelain Gallery")).toHaveCount(1);
       await expect(permanent(page, 'P1', 'Gremlin')).toHaveCount(0);
     },
+    'gloomlake-verge-makes-blue': async (page) => {
+      await startCast(page, 'Scenario Blue Gem');
+      await confirmButton(page).click();
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Blue Gem'));
+      expect(await tappedCopies(page, 'P1', 'Gloomlake Verge')).toBe(1);
+    },
+    'gloomlake-verge-black-with-island': async (page) => {
+      await startCast(page, 'Scenario Dimir Gem');
+      await confirmButton(page).click();
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Dimir Gem'));
+      expect(await tappedCopies(page, 'P1', 'Gloomlake Verge')).toBe(1);
+    },
+    'gloomlake-verge-black-with-swamp': async (page) => {
+      await startCast(page, 'Scenario Black Gem');
+      await confirmButton(page).click();
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Black Gem'));
+      expect(await tappedCopies(page, 'P1', 'Gloomlake Verge')).toBe(1);
+    },
+    'gloomlake-verge-no-black-with-forest': async (page) => {
+      await settled(page);
+      await expect(hand(page, 'Scenario Black Gem')).toBeVisible();
+      await expect(hand(page, 'Scenario Black Gem')).not.toHaveClass(/actionable/);
+      expect(await tappedCopies(page, 'P1', 'Gloomlake Verge')).toBe(0);
+    },
     'grove-of-the-guardian-makes-colorless': async (page) => {
       await startCast(page, 'Scenario Gem');
       await confirmButton(page).click();
