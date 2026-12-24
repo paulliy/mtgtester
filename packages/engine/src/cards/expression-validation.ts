@@ -386,6 +386,7 @@ const conditionShapes = {
   hadToAttackThisCombat: {},
   triggerObjectHadToAttackThisCombat: {},
   triggerObjectMatches: { selector: selector },
+  costObjectMatches: { selector: selector },
   sourceMatches: { selector: selector },
   targetWas: { target: reference, selector: selector },
   compareValues: {
@@ -398,6 +399,7 @@ const conditionShapes = {
   controlsACommander: {},
   opponentIsMonarch: {},
   youAreMonarch: {},
+  youAttackedWithThisTurn: { n: finite },
   notYourTurn: {},
   duringStep: {
     step: oneOf(
@@ -598,6 +600,11 @@ const effectExpressions = {
   sacrificeNonlandOrDiscardOrLoseLife: { amount: numberValue },
   transferCountersFromSource: { counter: optional(text) },
   moveCounters: { counter: text, count: finite },
+  moveCounterOfAnyKind: {},
+  sacrificeAndReturnTogether: {},
+  exileUntilThenCastFree: { until: selector },
+  grantCastFromGraveyardThisTurn: {},
+  chosenPlayersLoseLifeAndSacrifice: { life: numberValue, filter: selector },
   moveAllCounters: {},
   bolster: { count: finite },
   distributeCountersFromSource: { selector: selector },
@@ -622,7 +629,7 @@ const effectExpressions = {
       else numberValue(value, path, issues);
     },
   },
-  revealUntil: { filter: selector, count: numberValue },
+  revealUntil: { filter: selector, count: numberValue, damageDoubledIfHit: optional(selector) },
   tombBladeHit: {},
   emptyLibraryCreatureOrLose: {},
   exileResolvingSpell: {},
@@ -679,6 +686,7 @@ const effectExpressions = {
   copyActivatedAbility: { mayPayLifeAgain: optional(flag) },
   copyStackAbility: { lifeCost: optional(nonnegativeInteger) },
   createTokenCopyOfEventGroupMember: { count: numberValue },
+  createTokenCopyOfCostObject: { count: numberValue },
   mayReturnEventGroupMemberToHand: {},
   copyTargetAbility: { count: positiveInteger, newTargets: optional(flag) },
   copyEachTargetedSpell: { newTargets: optional(flag) },

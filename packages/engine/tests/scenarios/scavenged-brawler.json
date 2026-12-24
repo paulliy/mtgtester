@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "card": "Scavenged Brawler",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "scavenged-brawler-counters",
+      "title": "Scavenged Brawler: scavenge",
+      "clauses": [2],
+      "instructions": [
+        "Exile Scavenged Brawler from your graveyard with five Wastes, targeting Scenario Bear."
+      ],
+      "expectedOutcome": "Scenario Bear is 6/6 with flying, vigilance, trample, and lifelink.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Scenario Bear", "Wastes", "Wastes", "Wastes", "Wastes", "Wastes"],
+          "graveyard": ["Scavenged Brawler"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Scavenged Brawler/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 6,
+            "toughness": 6
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Bear",
+            "player": "P1",
+            "has": ["flying", "vigilance", "trample", "lifelink"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scavenged Brawler"]
+          }
+        }
+      ]
+    }
+  ]
+}

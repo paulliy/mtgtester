@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "card": "Commander's Plate",
+  "supportCards": [
+    {
+      "name": "Scenario Bolt",
+      "typeLine": "Instant",
+      "manaCost": "{R}",
+      "oracleText": "Scenario Bolt deals 3 damage to any target."
+    },
+    {
+      "name": "Scenario Captain",
+      "typeLine": "Legendary Creature — Human Soldier",
+      "manaCost": "{W}",
+      "oracleText": "",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "commanders-plate-protection",
+      "title": "Commander's Plate: equip your commander",
+      "clauses": [1, 2],
+      "instructions": [
+        "With Scenario Captain, a white commander, on the battlefield, equip it for {3}."
+      ],
+      "expectedOutcome": "Scenario Captain is 6/6 and has protection from blue, black, red, and green.",
+      "commanders": {
+        "P1": ["Scenario Captain"]
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Commander's Plate", "Scenario Captain", "Wastes", "Wastes", "Wastes"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Commander's Plate.*Equip commander/",
+          "targets": ["Scenario Captain"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Captain",
+            "power": 6,
+            "toughness": 6
+          }
+        }
+      ]
+    }
+  ]
+}

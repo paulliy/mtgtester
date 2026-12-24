@@ -1897,6 +1897,8 @@ export function* moveObject(
   if (from === 'graveyard') {
     delete ctx.state.temporaryGraveyardAbilities[obj.cardId];
     if (ctx.state.temporaryFlashback !== undefined) delete ctx.state.temporaryFlashback[obj.cardId];
+    if (ctx.state.graveyardCastThisTurn !== undefined)
+      delete ctx.state.graveyardCastThisTurn[obj.cardId];
   }
 
   if (from === 'battlefield' && target.zone === 'graveyard') {

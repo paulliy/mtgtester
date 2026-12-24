@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "card": "Echo, Perceptive Prodigy",
+  "supportCards": [
+    {
+      "name": "Scenario Tapper",
+      "typeLine": "Creature — Human",
+      "manaCost": "{W}",
+      "oracleText": "{T}: You gain 3 life.",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "echo-perceptive-prodigy-copy",
+      "title": "Echo, Perceptive Prodigy: copy an ability",
+      "clauses": [2],
+      "instructions": [
+        "Tap Scenario Tapper for its ability, then copy it with Echo and one Wastes."
+      ],
+      "expectedOutcome": "P1 gains 3 life twice, for 46 life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Echo, Perceptive Prodigy", "Scenario Tapper", "Wastes"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Scenario Tapper/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Echo, Perceptive Prodigy/",
+          "targets": ["Scenario Tapper — {T}: You gain 3 life."]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 46
+          }
+        }
+      ]
+    }
+  ]
+}

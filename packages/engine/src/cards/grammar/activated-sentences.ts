@@ -47,6 +47,7 @@ export function persistAbility(keyword: 'persist' | 'undying'): Ability {
 const ABILITY_SOURCES: Record<string, Selector> = {
   'an enchantment source': ofType('Enchantment'),
   'a colorless source': IS_COLORLESS,
+  'a creature source': ofType('Creature'),
   "another legendary source that's not a commander": allOf(
     OTHER,
     ofSupertype('Legendary'),

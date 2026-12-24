@@ -24,7 +24,7 @@ import type { EngineCardObject, EnginePlayerState, GameContext } from '../state/
 import { STARTING_LIFE, type Condition } from './condition';
 import type { Selector, SelectorCandidate } from './selector';
 import { gameStateRead } from './selector';
-import type { ObjectFacts, SourceCastState } from './source-identity';
+import type { ObjectFacts, SourceCastState, CostObject } from './source-identity';
 import type { EffectRef } from './ability';
 import { selectedPermanentDefinition } from './spell-faces';
 import { offBattlefieldTypes } from '../state/off-battlefield-types';
@@ -110,6 +110,8 @@ export interface ValueScope {
   sacrificedToughness?: number;
   sacrificedManaValue?: number;
   sacrificedLegendary?: number;
+  /** The one object a cost of this ability took, as it last was: see `CostObject`. */
+  costObject?: CostObject;
   /** Player involved in the firing event (for that-player-controlled targets). */
   eventPlayerId?: PlayerId;
   /**
@@ -206,6 +208,7 @@ export type TriggerScope = Pick<
   | 'sacrificedToughness'
   | 'sacrificedManaValue'
   | 'sacrificedLegendary'
+  | 'costObject'
   | 'sourceCountersTotal'
   | 'triggerObjectId'
   | 'eventObjectId'
