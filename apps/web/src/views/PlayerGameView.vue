@@ -5558,9 +5558,22 @@ button.selected,
     padding-block: 0.4rem 0.75rem;
     background: var(--paper);
   }
+  /* One line of "Yield to this ability (…)": a long ability would cover the stack above it. */
+  .decision .pinned button.secondary:last-child {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
   /* As tall as the other answers, so a finger can hit a row that has no yield link beside it. */
   .playable-list button {
     min-height: 44px;
+  }
+  /* As tall as the zone buttons they sit beside, for a finger. */
+  .cmdr-peek,
+  .foot-label,
+  .pile-close {
+    min-height: 28px;
   }
   .combat-strip :deep(.lane-confirm) {
     display: none;

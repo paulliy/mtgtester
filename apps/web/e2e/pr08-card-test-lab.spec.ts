@@ -1658,6 +1658,27 @@ async function expectOwnAntMenuIsGone(page: Page): Promise<void> {
   await expect(page.locator('.decision-panel')).toHaveCount(0);
 }
 
+test('on a phone, a long ability name leaves the stack above it readable', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await runScenario(page, 'Agitator Ant: accepting counters goads the chosen creatures');
+  await castPr08Card(page, ANT);
+  const yieldTo = page.getByRole('button', { name: /^Yield to this ability/ });
+  await passUntil(page, yieldTo);
+  // The button names the whole ability; one line of it is enough beside the stack.
+  await expect(yieldTo).toBeInViewport({ ratio: 1 });
+  expect((await yieldTo.boundingBox())!.height).toBeLessThan(50);
+  const label = page.locator('.decision .stack li .who');
+  await expect(label).toHaveCount(1);
+  const uncovered = await label.evaluate((element) => {
+    const box = element.getBoundingClientRect();
+    return element.contains(
+      document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2),
+    );
+  });
+  expect(uncovered).toBe(true);
+  await page.screenshot({ path: test.info().outputPath('phone-stack.png') });
+});
+
 test('Agitator Ant: declining counters leaves its creature ungoaded', async ({ page }) => {
   const boards = recordPlayerBoards(page);
   await runScenario(page, 'Agitator Ant: declining counters leaves its creature ungoaded');
