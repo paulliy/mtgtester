@@ -798,6 +798,18 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
     ).toBeVisible();
   }
 
+  /** Casts Scenario Bolt at P2 and aims the copy a trigger makes of it at P3. */
+  const copyBoltAtP3 = async (page: Page): Promise<void> => {
+    await castAtSeat(page, 'Scenario Bolt', 'P2');
+    const p3 = page.locator('.opponent[data-seat="P3"]');
+    const p3Button = page.getByRole('button', { name: /P3/ }).first();
+    await passStackUntil(page, p3.and(page.locator('.targetable')).or(p3Button));
+    if (await p3.and(page.locator('.targetable')).isVisible()) await p3.locator('> header').click();
+    else await p3Button.click();
+    if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+    await passStackUntil(page, life(page, 'P2').filter({ hasText: '37' }));
+    await expect(life(page, 'P3')).toHaveText('37');
+  };
   return {
     'titanoth-rex-cycle-trample-counter': async (page) => {
       await cycleCard(page, 'Titanoth Rex');
@@ -3998,16 +4010,18 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await expect(permanent(page, 'P1', 'Hero of Iroas').locator('.pt')).toHaveText('2/2');
     },
     'double-vision-copies-first-spell': async (page) => {
-      await castAtSeat(page, 'Scenario Bolt', 'P2');
-      const p3 = page.locator('.opponent[data-seat="P3"]');
-      const p3Button = page.getByRole('button', { name: /P3/ }).first();
-      await passStackUntil(page, p3.and(page.locator('.targetable')).or(p3Button));
-      if (await p3.and(page.locator('.targetable')).isVisible())
-        await p3.locator('> header').click();
-      else await p3Button.click();
-      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
-      await passStackUntil(page, life(page, 'P2').filter({ hasText: '37' }));
-      await expect(life(page, 'P3')).toHaveText('37');
+      await copyBoltAtP3(page);
+    },
+    'pyromancers-goggles-copies-red-spell': async (page) => {
+      await copyBoltAtP3(page);
+      await expect(tapBadge(page, 'P1', "Pyromancer's Goggles")).toHaveCount(1);
+    },
+    'pyromancers-goggles-other-spell-not-copied': async (page) => {
+      await castOnly(page, 'Scenario Relic');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '43' }));
+      await settled(page);
+      await expect(life(page, 'P1')).toHaveText('43');
+      await expect(permanent(page, 'P1', 'Scenario Relic')).toHaveCount(1);
     },
     'double-vision-second-spell-not-copied': async (page) => {
       for (const total of ['46', '49']) {
