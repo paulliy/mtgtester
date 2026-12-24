@@ -403,9 +403,12 @@ const myFallback = computed(() => {
     max-width: none;
   }
 }
-/* A phone, either way up: the seats share one row and long names shorten, so the bar leaves the
-   screen to the boards. Only a seat whose player is away still says who is playing it. */
-@media (max-width: 640px), (max-width: 900px) and (max-height: 480px) {
+/* A phone, either way up, or a small tablet on its side: the seats share one row and long names
+   shorten, so the bar leaves the screen to the boards. Only a seat whose player is away still says
+   who is playing it. */
+@media (max-width: 640px),
+  (max-width: 900px) and (max-height: 480px),
+  (max-width: 1180px) and (max-height: 820px) {
   .table-bar {
     row-gap: 0.35rem;
     padding-block: 0.35rem;
