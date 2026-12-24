@@ -6,6 +6,7 @@
 import { computed } from 'vue';
 import type { PlayerBoardState, SpectatorState } from '@mtg/shared';
 import CardImage from './CardImage.vue';
+import { boardKeys } from '../lib/boardKeys';
 import { useCardPreviewStore } from '../stores/cardPreview';
 
 const props = defineProps<{
@@ -62,7 +63,16 @@ const nameOf = computed(() => {
         />
         <span class="pos">{{ index === 0 ? 'top' : index + 1 }}</span>
         <span class="who">{{ obj.controller }}</span>
-        <span class="desc">{{ obj.description }}</span>
+        <!-- The keyboard's way in sits on the text, so the entry stays a list item. -->
+        <span
+          class="desc"
+          v-bind="
+            boardKeys(isLegalTarget?.(obj.id) === true, obj.description, () =>
+              emit('select', obj.id),
+            )
+          "
+          >{{ obj.description }}</span
+        >
         <span v-if="obj.targets.length > 0" class="targets">
           → {{ obj.targets.map((t) => nameOf.get(t) ?? t).join(', ') }}
         </span>

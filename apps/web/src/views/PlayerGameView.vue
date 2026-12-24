@@ -19,6 +19,7 @@ import DeckColors from '../components/DeckColors.vue';
 import ManaTaps from '../components/ManaTaps.vue';
 import OpeningHand from '../components/OpeningHand.vue';
 import GlobalCounters from '../components/GlobalCounters.vue';
+import { boardKeys, focusedByKeyboard, type BoardKeyAttrs } from '../lib/boardKeys';
 import PermanentChip from '../components/PermanentChip.vue';
 import ProvisionalBadge from '../components/ProvisionalBadge.vue';
 import StackPanel from '../components/StackPanel.vue';
@@ -1183,6 +1184,32 @@ function permanentClasses(id: ObjectId): Record<string, boolean> {
   };
 }
 
+/** The permanent the keyboard's focus is on: its card is shown large. */
+const keyboardFocusedId = ref<ObjectId | null>(null);
+
+const permanentUsable = (id: ObjectId): boolean =>
+  isLegalTarget(id) || actionableSourceIds.value.has(id);
+
+/** A tile that stops being usable loses the focus without a blur, so both are asked. */
+const hasKeyboardFocus = (id: ObjectId): boolean =>
+  keyboardFocusedId.value === id && permanentUsable(id);
+
+/** Tab and Enter on a permanent, while clicking it would do something. */
+function permanentKeys(
+  group: { permanent: { id: ObjectId; name: string } },
+  act: () => void,
+): BoardKeyAttrs {
+  const { id, name } = group.permanent;
+  return boardKeys(permanentUsable(id), name, act, (focused) => {
+    keyboardFocusedId.value = focused ? id : null;
+  });
+}
+
+/** Tab and Enter on a seat's badge, while that player can be chosen. */
+function seatKeys(seat: string): BoardKeyAttrs {
+  return boardKeys(isLegalTarget(seat), `Choose ${seat}`, () => chooseOpponent(seat));
+}
+
 /**
  * The tag a tile wears while you compose a declaration: "→ P2" for an attacker you have sent,
  * "2 → P2" when two of a stack go, "Blocks Klauth" for a blocker.
@@ -1782,11 +1809,12 @@ function hideCardPreview(): void {
   cardPreview.hide();
 }
 
-/** Keyboard focus on a commander peek shows its card beside the control, as hovering does. */
+/** Keyboard focus on a card shows it beside the control, as hovering does; a click's focus doesn't. */
 function focusCardPreview(
   card: { scryfallId: string | null; name: string },
   event: FocusEvent,
 ): void {
+  if (!focusedByKeyboard(event)) return;
   const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
   cardPreview.show({ scryfallId: card.scryfallId, name: card.name }, event.currentTarget);
   cardPreview.updateCursor(rect.right, rect.bottom);
@@ -1911,6 +1939,7 @@ function abandon(): void {
 
 <template>
   <div class="player-game">
+    <h1 class="dt-sr">Your game</h1>
     <YourTurnFlash
       :active="isYourTurn && (state?.turnNumber ?? 0) > 0"
       :turn="state?.turnNumber ?? null"
@@ -2120,7 +2149,7 @@ function abandon(): void {
       <button type="button" @click="store.cancelYield()">Take priority back</button>
     </div>
 
-    <main
+    <div
       v-if="state"
       class="player-layout"
       :class="{ 'info-open': infoOpen }"
@@ -2159,7 +2188,12 @@ function abandon(): void {
           >
             <!-- Who: seat, commander and a line of counts; then any combat chip and the life. -->
             <header>
-              <span :ref="nameAnchorRef(opponent.seat)" class="id-badge">{{ opponent.seat }}</span>
+              <span
+                :ref="nameAnchorRef(opponent.seat)"
+                class="id-badge"
+                v-bind="seatKeys(opponent.seat)"
+                >{{ opponent.seat }}</span
+              >
               <span class="seat-who">
                 <strong
                   class="seat-name"
@@ -2169,6 +2203,10 @@ function abandon(): void {
                   "
                   @mousemove="moveCardPreview"
                   @mouseleave="hideCardPreview"
+                  @focus="
+                    opponent.commanders[0] && focusCardPreview(opponent.commanders[0], $event)
+                  "
+                  @blur="hideCardPreview"
                   >{{ opponent.label }}</strong
                 >
                 <span class="seat-sub">
@@ -2281,10 +2319,12 @@ function abandon(): void {
                 @dragend="dragEnd"
                 @dragover.prevent
                 @drop.stop="dropOn(group.permanent.id, opponent.seat)"
+                v-bind="permanentKeys(group, () => selectSource(group.permanent.id, opponent.seat))"
                 @click.stop="selectSource(group.permanent.id, opponent.seat)"
               >
                 <PermanentChip
                   :permanent="group.permanent"
+                  :keyboard-focused="hasKeyboardFocus(group.permanent.id)"
                   :count="group.count"
                   :name-by-id="nameById"
                   :is-commander="commanderIds.has(group.permanent.id)"
@@ -2324,10 +2364,14 @@ function abandon(): void {
                   }"
                   @dragover.prevent
                   @drop.stop="dropOn(group.permanent.id, opponent.seat)"
+                  v-bind="
+                    permanentKeys(group, () => selectSource(group.permanent.id, opponent.seat))
+                  "
                   @click.stop="selectSource(group.permanent.id, opponent.seat)"
                   ><span v-if="i > 0" class="dot" aria-hidden="true">·</span
                   ><PermanentChip
                     :permanent="group.permanent"
+                    :keyboard-focused="hasKeyboardFocus(group.permanent.id)"
                     :count="group.count"
                     :name-by-id="nameById"
                     variant="line"
@@ -2428,7 +2472,7 @@ function abandon(): void {
             }"
             @click="chooseOpponent(human.seat)"
           >
-            <span class="id-badge you">{{ human.seat }}</span>
+            <span class="id-badge you" v-bind="seatKeys(human.seat)">{{ human.seat }}</span>
             <span class="seat-name"
               >You ·
               <strong
@@ -2436,6 +2480,8 @@ function abandon(): void {
                 @mouseenter="human.commanders[0] && showCardPreview(human.commanders[0], $event)"
                 @mousemove="moveCardPreview"
                 @mouseleave="hideCardPreview"
+                @focus="human.commanders[0] && focusCardPreview(human.commanders[0], $event)"
+                @blur="hideCardPreview"
                 >{{ human.label }}</strong
               ></span
             >
@@ -2495,10 +2541,12 @@ function abandon(): void {
                   @dragend="dragEnd"
                   @dragover.prevent
                   @drop.stop="dropOn(group.permanent.id)"
+                  v-bind="permanentKeys(group, () => selectSource(group.permanent.id))"
                   @click="selectSource(group.permanent.id)"
                 >
                   <PermanentChip
                     :permanent="group.permanent"
+                    :keyboard-focused="hasKeyboardFocus(group.permanent.id)"
                     :count="group.count"
                     :name-by-id="nameById"
                     :is-commander="commanderIds.has(group.permanent.id)"
@@ -2537,10 +2585,12 @@ function abandon(): void {
                   @dragend="dragEnd"
                   @dragover.prevent
                   @drop.stop="dropOn(group.permanent.id)"
+                  v-bind="permanentKeys(group, () => selectSource(group.permanent.id))"
                   @click="selectSource(group.permanent.id)"
                 >
                   <PermanentChip
                     :permanent="group.permanent"
+                    :keyboard-focused="hasKeyboardFocus(group.permanent.id)"
                     :count="group.count"
                     :name-by-id="nameById"
                     :is-commander="commanderIds.has(group.permanent.id)"
@@ -2589,10 +2639,12 @@ function abandon(): void {
                   @dragend="dragEnd"
                   @dragover.prevent
                   @drop.stop="dropOn(group.permanent.id)"
+                  v-bind="permanentKeys(group, () => clickLand(group.permanent.id))"
                   @click="clickLand(group.permanent.id)"
                 >
                   <PermanentChip
                     :permanent="group.permanent"
+                    :keyboard-focused="hasKeyboardFocus(group.permanent.id)"
                     :count="group.count"
                     :name-by-id="nameById"
                     :is-commander="commanderIds.has(group.permanent.id)"
@@ -2755,6 +2807,8 @@ function abandon(): void {
                       @mouseenter="showCardPreview(commander, $event)"
                       @mousemove="moveCardPreview"
                       @mouseleave="hideCardPreview"
+                      @focus="focusCardPreview(commander, $event)"
+                      @blur="hideCardPreview"
                     >
                       <span class="tile-bar cmdr" aria-hidden="true">Commander</span>
                       <span class="tile-name">{{ commander.name }}</span>
@@ -2801,6 +2855,8 @@ function abandon(): void {
                     @mouseenter="showCardPreview(card, $event)"
                     @mousemove="moveCardPreview"
                     @mouseleave="hideCardPreview"
+                    @focus="focusCardPreview(card, $event)"
+                    @blur="hideCardPreview"
                   >
                     <span v-if="playableVerbById.get(card.id)" class="play-tag tile-bar">{{
                       playableVerbById.get(card.id)
@@ -3266,7 +3322,7 @@ function abandon(): void {
         >
         </ActionLog>
       </aside>
-    </main>
+    </div>
     <p v-else class="waiting">Waiting for the player-safe board…</p>
     <ConfirmDialog
       v-if="pendingPass"
@@ -3680,6 +3736,11 @@ button.selected,
   flex-direction: column;
   gap: 0.3rem;
   flex-shrink: 0;
+}
+.object:focus-visible {
+  /* Thicker than a target's frame, and inside the tile: the zones clip what sticks out. */
+  outline: 4px double var(--ink);
+  outline-offset: -5px;
 }
 .object {
   border: 1px solid transparent;

@@ -1116,7 +1116,7 @@ const pickingRow = computed(() =>
               <button
                 type="button"
                 class="dt-btn change"
-                :aria-label="`Change the deck for ${row.id}`"
+                :aria-label="`Change deck for ${row.id}`"
                 :aria-expanded="pickingSeat === row.index"
                 @click="openChooser(row.index)"
               >
