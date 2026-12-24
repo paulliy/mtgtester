@@ -11379,10 +11379,9 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
     },
     'volcanic-spite-swap-a-card': async (page) => {
       await castTargeting(page, 'Volcanic Spite', ['P2', 'Scenario Bear']);
-      const none = page.getByRole('button', { name: 'Put no cards on the bottom' }).first();
-      await passStackUntil(page, none);
-      await hand(page, 'Island').click();
-      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      const island = cardChoice(page, 'Island', 'Put on bottom');
+      await passStackUntil(page, island);
+      await island.click();
       await passStackUntil(page, hand(page, 'Plains'));
       await expect(hand(page, 'Island')).toHaveCount(0);
       await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
