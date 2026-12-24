@@ -7604,6 +7604,15 @@ test('Redemption Arc: P2’s goaded creature cannot attack you, their other crea
   await expect(page.locator('.opponent[data-seat="P4"]')).toContainText('40');
 });
 
+/** Press Tab until the focus is on `target`. */
+async function tabTo(page: Page, target: Locator): Promise<void> {
+  for (let presses = 0; presses < 80; presses++) {
+    await page.keyboard.press('Tab');
+    if (await target.evaluate((el) => el === document.activeElement)) return;
+  }
+  throw new Error('Tab never reached the target');
+}
+
 test('Fallen Ideal: sacrifice for a pump, then sacrifice the creature to get the Aura back', async ({
   page,
 }) => {
@@ -7628,7 +7637,10 @@ test('Fallen Ideal: sacrifice for a pump, then sacrifice the creature to get the
   const idealBefore = await page.getByText('Fallen Ideal resolves').count();
   await ideal.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
-  await permanent(page, 'Lab Green Bear').click();
+  // The keyboard reaches a target, shows its card, and Enter picks it.
+  await tabTo(page, permanent(page, 'Lab Green Bear'));
+  await expect(page.locator('.preview')).toBeVisible();
+  await page.keyboard.press('Enter');
   await expect(page.getByText(/All 1 target selected/)).toBeVisible();
   await confirm(page);
   await awaitResolution(page, 'Fallen Ideal', idealBefore);
@@ -7652,9 +7664,11 @@ test('Fallen Ideal: sacrifice for a pump, then sacrifice the creature to get the
   await expect(page.getByText('Graveyard (1)')).toBeVisible();
   await passStackUntil(page, permanent(page, 'Lab Green Bear').filter({ hasText: '4/3' }));
 
-  // Sacrifice the enchanted creature itself: the Aura goes to the graveyard and back to hand.
+  // Sacrifice the enchanted creature itself, by keyboard: the Aura goes to the graveyard and back
+  // to hand.
   await expect(bear).toHaveClass(/actionable/, { timeout: 15_000 });
-  await bear.click();
+  await tabTo(page, bear);
+  await page.keyboard.press('Enter');
   await confirm(page);
   await passUntil(page, page.getByText(/game over/i).first());
   await expect(permanent(page, 'Lab Green Bear')).toHaveCount(0);

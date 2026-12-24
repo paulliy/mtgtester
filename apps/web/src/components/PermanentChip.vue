@@ -30,8 +30,10 @@ const props = withDefaults(
      * opponent's lands under their cards; it keeps the tile's state marks for screen readers.
      */
     variant?: 'tile' | 'line';
+    /** The keyboard's focus is on this permanent, so its full card is shown. */
+    keyboardFocused?: boolean;
   }>(),
-  { count: 1, planTag: null, variant: 'tile' },
+  { count: 1, planTag: null, variant: 'tile', keyboardFocused: false },
 );
 
 const cardPreview = useCardPreviewStore();
@@ -220,7 +222,7 @@ const ptText = computed(() =>
 );
 const hurt = computed(() => props.permanent.damageMarked > 0);
 
-function onEnter(event: MouseEvent): void {
+function showPreview(owner: EventTarget | null): void {
   const p = props.permanent;
   // A borrowed token printing shows whole only when it matched on P/T too; otherwise the preview
   // falls back to the token's own text rather than a card with the wrong numbers.
@@ -240,10 +242,28 @@ function onEnter(event: MouseEvent): void {
       damageMarked: p.damageMarked,
       status: statusLines.value,
     },
-    event.currentTarget,
+    owner,
   );
+}
+function onEnter(event: MouseEvent): void {
+  showPreview(event.currentTarget);
   cardPreview.updateCursor(event.clientX, event.clientY);
 }
+/** The keyboard's focus on this tile shows the card beside it, as hovering does. */
+watch(
+  () => props.keyboardFocused,
+  (focused) => {
+    if (tileEl.value === null) return;
+    if (!focused) {
+      // The focus may already be on another tile, whose card this must not close.
+      if (cardPreview.owner === tileEl.value) cardPreview.hide();
+      return;
+    }
+    const rect = tileEl.value.getBoundingClientRect();
+    showPreview(tileEl.value);
+    cardPreview.updateCursor(rect.right, rect.bottom);
+  },
+);
 function onMove(event: MouseEvent): void {
   cardPreview.updateCursor(event.clientX, event.clientY);
 }

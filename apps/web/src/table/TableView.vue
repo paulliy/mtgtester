@@ -38,6 +38,8 @@ const inTable = computed(() => joined.value || table.isHost);
 const playing = computed(
   () => (table.phase === 'playing' || table.phase === 'starting') && table.mySeat !== null,
 );
+/** The table has answered before, so a dropped connection is being restored. */
+const hasConnected = computed(() => table.state !== null);
 const gameRunning = computed(() => table.phase === 'playing' || table.phase === 'starting');
 const stoppedText = computed(() => {
   switch (table.stopped) {
@@ -50,6 +52,8 @@ const stoppedText = computed(() => {
     case 'reaped':
     case 'abandoned':
       return 'This table has closed.';
+    case 'noSuchTable':
+      return 'There is no table at this link. It may have closed, or the link may be cut short. Ask the host for a new one.';
     default:
       return null;
   }
@@ -67,7 +71,11 @@ function join(): void {
     </p>
     <p v-else-if="table.connection !== 'open'" class="connecting" aria-live="polite">
       <span class="pulse" aria-hidden="true" />
-      {{ table.connection === 'closed' ? 'Reconnecting…' : 'Connecting…' }}
+      <template v-if="table.unreachable"
+        >Can’t reach this table. Still trying. If this goes on, ask the host for a new
+        link.</template
+      >
+      <template v-else>{{ hasConnected ? 'Reconnecting…' : 'Connecting…' }}</template>
     </p>
 
     <template v-if="table.phase === 'finished'">

@@ -263,7 +263,7 @@ test('a seeded player game plays a land, casts a spell, and abandons cleanly', a
   await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
   const settings = page.getByRole('button', { name: 'Settings', exact: true });
   await settings.click();
-  await page.getByRole('button', { name: 'Copy game report' }).click();
+  await page.getByRole('button', { name: 'Copy report' }).click();
   await expect(page.getByText('Game report copied.')).toBeAttached();
   await settings.click();
   const report = await page.evaluate(() => navigator.clipboard.readText());

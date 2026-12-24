@@ -441,6 +441,13 @@ test('a forced engine halt opens the post-game view', async ({ browser }) => {
   await expect(host.getByTestId('rng-key')).toHaveText(TABLE_TEST_KEY);
 });
 
+test('a link to a table that does not exist says so', async ({ browser }) => {
+  const page = await openPage(browser, `http://127.0.0.1:${TABLE_PORTS.main}`);
+  await page.goto('/multiplayer/closed-long-ago#invite');
+  await expect(page.getByTestId('stopped')).toContainText('There is no table at this link.');
+  await expect(page.getByText(/Reconnecting|Connecting/)).toHaveCount(0);
+});
+
 test('a guest takes a seat with a premade deck instead of pasting one', async ({ browser }) => {
   const host = await openPage(browser, `http://127.0.0.1:${TABLE_PORTS.main}`);
   const guest = await openPage(browser, `http://127.0.0.1:${TABLE_PORTS.main}`);

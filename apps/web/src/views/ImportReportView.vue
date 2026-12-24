@@ -461,7 +461,7 @@ function ledgerSilent(row: ReportRow): boolean {
         </nav>
 
         <!-- The chosen card -->
-        <main ref="detailEl" class="detail" aria-live="polite">
+        <div ref="detailEl" class="detail" aria-live="polite">
           <template v-if="selected">
             <div class="card-top">
               <div class="frame">
@@ -534,7 +534,7 @@ function ledgerSilent(row: ReportRow): boolean {
             </section>
           </template>
           <p v-else class="state">Pick a card to see its Oracle text and evidence.</p>
-        </main>
+        </div>
 
         <!-- Evidence -->
         <aside class="evidence" aria-labelledby="evidence-title">
