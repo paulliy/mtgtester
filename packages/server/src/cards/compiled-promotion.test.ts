@@ -20,23 +20,23 @@ import {
 import type { QueueEntry } from '../../../../scripts/card-compiler/run';
 
 const root = resolve(import.meta.dirname, '../../../..');
-const PATCH = 'docs/reviews/card-compiler-trial-02/patches/perception-bobblehead.json';
+const PATCH = 'docs/reviews/card-compiler-trial-chunk-005/patches/trenzalore-clocktower.json';
 const patchBytes = readFileSync(resolve(root, PATCH));
 const pinned = new Map(pinnedPool().map((row) => [row.card.name, row]));
-const bobblehead = pinned.get('Perception Bobblehead')!;
+const clocktower = pinned.get('Trenzalore Clocktower')!;
 
-/** Perception Bobblehead's real queue entry, accepted. It passed trial 02's checks. */
+/** Trenzalore Clocktower's queue entry, as if a reviewer had accepted it. It passed that trial's checks. */
 const accepted = (over: Partial<QueueEntry> = {}): QueueEntry => ({
-  name: 'Perception Bobblehead',
-  oracleId: bobblehead.card.oracleId,
-  source: 'compiler@haiku-worker',
+  name: 'Trenzalore Clocktower',
+  oracleId: clocktower.card.oracleId,
+  source: 'compiler@claude-haiku-5-5',
   status: 'compiled-checked',
   handledLines: [
-    '{3}, {T}: Look at the top X cards of your library, where X is the number of Bobbleheads you control. You may cast a spell with mana value 3 or less from among them without paying its mana cost. Put the rest on the bottom of your library in a random order.',
+    '{1}{U}, {T}, Remove twelve time counters from ~ and exile it: Shuffle your graveyard and hand into your library, then draw seven cards. Activate only if you control a Time Lord.',
   ],
   patch: PATCH,
-  patchSha256: '0baec15e543f456154998716358da722a9164dd61f14efd381728b951c10b485',
-  trial: 'docs/reviews/card-compiler-trial-02',
+  patchSha256: '21de14f5be9f12ef999677ea1e263afc2262d7a9721c75cd143af005572decd9',
+  trial: 'docs/reviews/card-compiler-trial-chunk-005',
   smokeExercised: true,
   review: { verdict: 'accepted', by: 'test' },
   ...over,
@@ -65,14 +65,14 @@ describe('promoting compiled cards', () => {
     expect(cards).toHaveLength(1);
     const card = cards[0]!;
     expect(card).toMatchObject({
-      name: 'Perception Bobblehead',
-      oracleId: bobblehead.card.oracleId,
+      name: 'Trenzalore Clocktower',
+      oracleId: clocktower.card.oracleId,
       handledLines: [
-        '{3}, {T}: Look at the top X cards of your library, where X is the number of Bobbleheads you control. You may cast a spell with mana value 3 or less from among them without paying its mana cost. Put the rest on the bottom of your library in a random order.',
+        '{1}{U}, {T}, Remove twelve time counters from ~ and exile it: Shuffle your graveyard and hand into your library, then draw seven cards. Activate only if you control a Time Lord.',
       ],
-      source: 'compiler@haiku-worker',
-      trial: 'docs/reviews/card-compiler-trial-02',
-      patchSha256: '0baec15e543f456154998716358da722a9164dd61f14efd381728b951c10b485',
+      source: 'compiler@claude-haiku-5-5',
+      trial: 'docs/reviews/card-compiler-trial-chunk-005',
+      patchSha256: '21de14f5be9f12ef999677ea1e263afc2262d7a9721c75cd143af005572decd9',
       acceptedBy: 'test',
     });
     expect(card.def.activatedAbilities).toHaveLength(1);
@@ -90,7 +90,7 @@ describe('promoting compiled cards', () => {
   it('skips a card that is already promoted, and keeps to the trial asked for', () => {
     const already = selectForPromotion(
       [accepted()],
-      context({ promoted: new Set([bobblehead.card.oracleId]) }),
+      context({ promoted: new Set([clocktower.card.oracleId]) }),
     );
     expect(already).toEqual({ cards: [], refused: [] });
     const otherTrial = selectForPromotion([accepted()], context(), { trial: 'some/other-trial' });
@@ -166,9 +166,9 @@ describe('promoting compiled cards', () => {
   });
 
   it('refuses a patch written for lines the card no longer leaves unparsed', () => {
-    // The patch is Perception Bobblehead's; any other unmodeled card's unparsed line is a different one.
+    // The patch is Trenzalore Clocktower's; any other unmodeled card's unparsed line is a different one.
     const other = [...pinned.values()].find(
-      (row) => row.card.name !== 'Perception Bobblehead' && !interpretCard(row.card).modeled,
+      (row) => row.card.name !== 'Trenzalore Clocktower' && !interpretCard(row.card).modeled,
     )!;
     const moved = Buffer.from(
       JSON.stringify({ ...JSON.parse(patchBytes.toString()), oracleId: other.card.oracleId }),
@@ -190,11 +190,11 @@ describe('promoting compiled cards', () => {
 
 describe('a stranded compiled card', () => {
   const card = selectForPromotion([accepted()], context()).cards[0]!;
-  const alone = interpretCard(bobblehead.card);
+  const alone = interpretCard(clocktower.card);
 
   it('is unmodeled while the interpreter still cannot read the line', () => {
     expect(alone.modeled).toBe(false);
-    expect(strandedReading(bobblehead, card, () => alone)).toBe('unmodeled');
+    expect(strandedReading(clocktower, card, () => alone)).toBe('unmodeled');
   });
 
   it('agrees when the interpreter reads the same behavior, in any ability order', () => {
@@ -206,10 +206,10 @@ describe('a stranded compiled card', () => {
       activatedAbilities: [ability, ...alone.activatedAbilities] as typeof alone.activatedAbilities,
     });
     const ability = card.def.activatedAbilities![0]!;
-    expect(strandedReading(bobblehead, card, reading(ability))).toBe('agrees');
+    expect(strandedReading(clocktower, card, reading(ability))).toBe('agrees');
     // The same ability only at sorcery speed is a different card.
     const narrowed = { ...ability, timing: 'sorcery' as const };
-    expect(strandedReading(bobblehead, card, reading(narrowed))).toBe('differs');
+    expect(strandedReading(clocktower, card, reading(narrowed))).toBe('differs');
   });
 });
 
@@ -229,7 +229,7 @@ describe('the generated module', () => {
     // A batch left empty by `retire` is dropped, so retiring a whole batch restores the file.
     expect(module).not.toContain('CHUNK_00');
     const second = module.slice(module.indexOf('BATCH_CHUNK_02:'));
-    expect(second.indexOf('Perception Bobblehead')).toBeLessThan(second.indexOf('Zebra'));
+    expect(second.indexOf('Trenzalore Clocktower')).toBeLessThan(second.indexOf('Zebra'));
     expect(() => renderCompiledModule([{ id: 'Chunk 01', cards: [card] }])).toThrow(/batch id/);
   });
 });
