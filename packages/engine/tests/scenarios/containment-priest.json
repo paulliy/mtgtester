@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "card": "Containment Priest",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Rise",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Put target creature card from a graveyard onto the battlefield under your control."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "containment-priest-reanimate",
+      "title": "Containment Priest: no return from the graveyard",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Rise, targeting Scenario Ogre in your graveyard."],
+      "expectedOutcome": "Scenario Ogre is exiled instead of entering.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Rise"],
+          "battlefield": ["Containment Priest", "Wastes"],
+          "graveyard": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Rise/",
+          "targets": ["Scenario Ogre"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "lacks": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

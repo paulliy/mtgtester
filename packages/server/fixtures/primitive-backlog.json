@@ -607,43 +607,6 @@
     },
     {
       "rank": 17,
-      "feature": "Conditional spell cost modification",
-      "description": "Extend costReduction/tax with conditions: spell cast from graveyard, target is tapped, spells targeting this creature, spells the drawing player casts.",
-      "cards": 3,
-      "weightedCards": 2.5,
-      "weightedDecks": 42839,
-      "slotShare": 0.00005095,
-      "xmageKnown": 1,
-      "members": [
-        {
-          "name": "Jubilant Skybonder",
-          "rank": 6019,
-          "decks": 25472,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema cannot grant a cast-tax rule static (spells that target this creature cost {2} more) to flying creatures through a layer-6 effect, and targetLifeTax charges life rather than mana."
-        },
-        {
-          "name": "Commander Liara Portyr",
-          "rank": 7968,
-          "decks": 17375,
-          "weight": 0.5,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-01",
-          "reason": "The reduction is X = the number of players being attacked, which no Value expresses, and the reduction applies only to spells cast from exile this turn, which costReduction cannot restrict by zone."
-        },
-        {
-          "name": "Academy Loremaster",
-          "rank": 12055,
-          "decks": 8679,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No schema rule makes spells the drawing player casts this turn cost {2} more: costReduction only lowers costs, and opponentNonHandSpellCostIncrease covers only opponents' non-hand spells."
-        }
-      ]
-    },
-    {
-      "rank": 18,
       "feature": "Announced X where a fixed number is required",
       "description": "Allow announced X (or a Value) for look-at-top counts, target counts and repeat counts (populate X times).",
       "cards": 1,
@@ -663,7 +626,7 @@
       ]
     },
     {
-      "rank": 19,
+      "rank": 18,
       "feature": "Cross-player hand and graveyard comparison values",
       "description": "Add Values for hand-size difference vs a chosen opponent, opponents with more cards in hand, and a single opponent's graveyard count.",
       "cards": 1,
@@ -683,7 +646,7 @@
       ]
     },
     {
-      "rank": 20,
+      "rank": 19,
       "feature": "Protection from creature types and players",
       "description": "Let protection name a creature type (Dogs) or a player set (each of your opponents), not only a color, multicolored or creatures.",
       "cards": 1,
@@ -703,7 +666,7 @@
       ]
     },
     {
-      "rank": 21,
+      "rank": 20,
       "feature": "Trigger events and filters that do not exist yet",
       "description": "Add trigger events/filters for combat damage to a planeswalker or creature, playing a land, a permanent entering tapped, cycling a card, and a land-entering filter on trigger doubling.",
       "cards": 2,
@@ -731,7 +694,7 @@
       ]
     },
     {
-      "rank": 22,
+      "rank": 21,
       "feature": "Division/halving Value",
       "description": "Add Value division with round-down (half the Zombies, half the non-God creatures).",
       "cards": 1,
@@ -751,7 +714,7 @@
       ]
     },
     {
-      "rank": 23,
+      "rank": 22,
       "feature": "Face-down pile split with opponent choice",
       "description": "Add two-pile split where an opponent chooses which pile goes to hand.",
       "cards": 2,
@@ -779,7 +742,7 @@
       ]
     },
     {
-      "rank": 24,
+      "rank": 23,
       "feature": "Token creation replacement generalization",
       "description": "Generalize tokenCreationReplacement to any token type (Food, Treasure, Clue), add-extra-token and choose-between-token-specs variants.",
       "cards": 1,
@@ -799,7 +762,7 @@
       ]
     },
     {
-      "rank": 25,
+      "rank": 24,
       "feature": "Mana production variants",
       "description": "Add single-shared-color X mana and optional addMana.",
       "cards": 1,
@@ -819,7 +782,7 @@
       ]
     },
     {
-      "rank": 26,
+      "rank": 25,
       "feature": "Put onto battlefield tapped and attacking or attached",
       "description": "Add ops to put a card onto the battlefield tapped and attacking, or attached to a chosen creature.",
       "cards": 1,
@@ -839,7 +802,7 @@
       ]
     },
     {
-      "rank": 27,
+      "rank": 26,
       "feature": "Enter-with-counters rider on blink, reanimation and copy",
       "description": "Let blink/graveyardToBattlefield/copy-as-enters ops place (variable) +1/+1 counters on the returned object.",
       "cards": 1,
@@ -859,7 +822,7 @@
       ]
     },
     {
-      "rank": 28,
+      "rank": 27,
       "feature": "Modern keyword actions (venture, ring tempts, suspect, crime)",
       "description": "Add venture, the Ring tempts you, suspect state and commit-a-crime trigger.",
       "cards": 2,
@@ -883,6 +846,35 @@
           "xmageBucket": "xmage-custom-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
           "reason": "The schema has no suspected or suspect state, so 'If it's suspected, exile it. Otherwise, suspect it' cannot be said."
+        }
+      ]
+    },
+    {
+      "rank": 28,
+      "feature": "Conditional spell cost modification",
+      "description": "Extend costReduction/tax with conditions: spell cast from graveyard, target is tapped, spells targeting this creature, spells the drawing player casts.",
+      "cards": 2,
+      "weightedCards": 1.5,
+      "weightedDecks": 17367,
+      "slotShare": 0.00002066,
+      "xmageKnown": 0,
+      "members": [
+        {
+          "name": "Commander Liara Portyr",
+          "rank": 7968,
+          "decks": 17375,
+          "weight": 0.5,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-01",
+          "reason": "The reduction is X = the number of players being attacked, which no Value expresses, and the reduction applies only to spells cast from exile this turn, which costReduction cannot restrict by zone."
+        },
+        {
+          "name": "Academy Loremaster",
+          "rank": 12055,
+          "decks": 8679,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "No schema rule makes spells the drawing player casts this turn cost {2} more: costReduction only lowers costs, and opponentNonHandSpellCostIncrease covers only opponents' non-hand spells."
         }
       ]
     },
@@ -1040,14 +1032,6 @@
       "xmageBucket": "xmage-custom-classes",
       "trial": "docs/reviews/card-compiler-trial-02",
       "reason": "The 'put there this turn' restriction on a graveyard card has no schema form, and createTokenCopyOf can add types but not the Nightmare subtype."
-    },
-    {
-      "name": "Detection Tower",
-      "rank": 3525,
-      "decks": 46618,
-      "xmageBucket": "xmage-custom-classes",
-      "trial": "docs/reviews/card-compiler-trial-02",
-      "reason": "The schema has no primitive that lets you target opponents and their hexproof creatures as though they lacked hexproof until end of turn."
     },
     {
       "name": "Bucknard's Everfull Purse",
@@ -1297,6 +1281,10 @@
       "by": "modeled"
     },
     {
+      "name": "Detection Tower",
+      "by": "modeled"
+    },
+    {
       "name": "Dina, Essence Brewer",
       "by": "modeled"
     },
@@ -1430,6 +1418,10 @@
     },
     {
       "name": "Jin-Gitaxias, Core Augur",
+      "by": "modeled"
+    },
+    {
+      "name": "Jubilant Skybonder",
       "by": "modeled"
     },
     {

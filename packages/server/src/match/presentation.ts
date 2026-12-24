@@ -29,6 +29,7 @@ import {
   paymentSourceIds,
   paymentSourceSummary,
   pendingSummary,
+  priceFamily,
   xFamily,
 } from '@mtg/shared/presentation';
 import { lossReasonLabel } from './loss-reasons';
@@ -89,6 +90,7 @@ function labelFields(
   const parts = actionLabelParts(action);
   const costLabels = actionCost(action);
   const family = xFamily(action);
+  const prices = priceFamily(action);
   const symbols = action.type === 'activateManaAbility' ? manaSymbols(action) : [];
   // The seat's own permanents only: an id outside its projection would name something it
   // cannot see.
@@ -100,6 +102,7 @@ function labelFields(
     ...(costLabels.length > 0 ? { costLabels } : {}),
     ...(parts.entryNote !== null ? { entryNote: parts.entryNote } : {}),
     ...(family !== null ? { xFamily: family } : {}),
+    ...(prices !== null ? { priceFamily: prices } : {}),
     ...(sourceIds.length > 0 || paymentSummary !== ''
       ? { payment: { sourceIds, summary: paymentSummary } }
       : {}),

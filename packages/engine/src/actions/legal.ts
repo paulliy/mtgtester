@@ -1827,6 +1827,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
                     ...(reductionSlot !== undefined && reductionSlot >= 0
                       ? { targetReductionSlot: reductionSlot }
                       : {}),
+                    ...(increases.length > 1 ? { targetingIncrease: increase } : {}),
                     ...(variant.alternativeCast === undefined
                       ? {}
                       : {

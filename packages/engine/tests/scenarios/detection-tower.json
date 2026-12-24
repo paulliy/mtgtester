@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "card": "Detection Tower",
+  "supportCards": [
+    {
+      "name": "Scenario Veto",
+      "typeLine": "Enchantment",
+      "manaCost": "{1}",
+      "oracleText": "You have hexproof."
+    },
+    {
+      "name": "Scenario Flare",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Scenario Flare deals 3 damage to any target."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "detection-tower-reveal",
+      "title": "Detection Tower: target a player with hexproof",
+      "clauses": [2],
+      "instructions": [
+        "Activate Detection Tower. Then cast Scenario Flare, 3 damage, at P2, who has hexproof."
+      ],
+      "expectedOutcome": "P2 has 37 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Flare"],
+          "battlefield": ["Detection Tower", "Wastes", "Mountain"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Veto"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Detection Tower/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Flare/",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        }
+      ]
+    }
+  ]
+}
