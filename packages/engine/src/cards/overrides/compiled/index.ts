@@ -26800,58 +26800,6 @@ const BATCH_CHUNK_013: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'e4021e30-16bf-4178-9a3b-565bfdce4384',
-    name: 'Sakiko, Mother of Summer',
-    handledLines: [
-      "Whenever a creature you control deals combat damage to a player, add that much {G}. Until end of turn, you don't lose this mana as steps and phases end.",
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'dealsCombatDamageToPlayer',
-            subject: {
-              kind: 'permanent',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                ],
-              },
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'addMana',
-              amount: {
-                kind: 'damageDealt',
-              },
-              colors: ['G'],
-              persistent: true,
-            },
-          ],
-          description:
-            "Whenever a creature you control deals combat damage to a player, add that much {G}. Until end of turn, you don't lose this mana as steps and phases end.",
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-013',
-    patchSha256: '4a849bcf95fc1757d4c88789b5ff36029bcd3c3d37ec944a7886629af48c6333',
-    behaviorSha256: '8a2fa023de4a02f3634e821e7edbc673a664b2c7612485d39f107745975bc23c',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '78541a40-c27a-49c0-aa3e-5a48b97065f0',
     name: 'Scourglass',
     handledLines: [

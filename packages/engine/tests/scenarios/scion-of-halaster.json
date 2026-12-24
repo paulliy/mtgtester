@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "card": "Scion of Halaster",
+  "supportCards": [
+    {
+      "name": "Scenario Captain",
+      "typeLine": "Legendary Creature — Human Knight",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Tome",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Draw two cards."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "scion-of-halaster-first-draw",
+      "title": "Scion of Halaster: the first of two draws",
+      "clauses": [1],
+      "instructions": [
+        "Cast Scenario Tome to draw two cards. For the first draw, put Scenario Bear into your graveyard."
+      ],
+      "expectedOutcome": "You drew Scenario Ogre and then Island, with no second choice.",
+      "commanders": {
+        "P1": ["Scenario Captain"]
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Tome"],
+          "battlefield": ["Scion of Halaster", "Scenario Captain", "Wastes"],
+          "libraryTop": ["Scenario Bear", "Scenario Ogre", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Tome/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Ogre", "Island"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

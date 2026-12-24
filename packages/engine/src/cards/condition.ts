@@ -136,6 +136,8 @@ export type Condition =
   | { kind: 'excessDamageDealtTo'; scope: 'opponents' }
   /** "an opponent was dealt 7 or more damage this turn" (Spinerock Knoll). */
   | { kind: 'opponentDealtDamageThisTurn'; minDamage: number }
+  /** "a source you controlled dealt 5 or more damage this turn" (Dragon Cultist): one source. */
+  | { kind: 'sourceYouControlledDealtDamageThisTurn'; minDamage: number }
   | { kind: 'opponentDiscardedThisTurn' }
   /** "an opponent was dealt combat damage by a legendary creature this turn" (Blitzball) */
   | { kind: 'opponentCombatDamagedByLegendaryThisTurn' }
@@ -515,6 +517,7 @@ export function isChoiceCondition(condition: Condition): boolean {
     case 'anyPlayerLifeAtMostHalfStarting':
     case 'excessDamageDealtTo':
     case 'opponentDealtDamageThisTurn':
+    case 'sourceYouControlledDealtDamageThisTurn':
     case 'opponentDiscardedThisTurn':
     case 'opponentCombatDamagedByLegendaryThisTurn':
     case 'extraTurn':
@@ -859,6 +862,10 @@ export function evaluateCondition(
     case 'opponentDiscardedThisTurn':
       return opponentsOf(ctx, source.controllerId).some(
         (player) => (player.discardedCardsThisTurn ?? 0) > 0,
+      );
+    case 'sourceYouControlledDealtDamageThisTurn':
+      return Object.values(ctx.state.turnHistory?.damageBySource?.[source.controllerId] ?? {}).some(
+        (amount) => amount >= condition.minDamage,
       );
     case 'opponentDealtDamageThisTurn': {
       const opponentIds = new Set(opponentsOf(ctx, source.controllerId).map((p) => p.id));

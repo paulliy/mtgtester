@@ -149,6 +149,7 @@ import { parseMassEffect } from './mass';
 import { knowsX, parsePlayerVerbSentence } from './player-verb';
 import { firebendingAbility, prowessAbility, parseSetMechanicSentence } from './set-mechanics';
 import { parseActivatedSentence } from './activated-sentences';
+import { parseCreatureGiftBody } from './creature-gifts';
 import { parseCombatRuleSentence } from './combat-rules';
 import { parseOneShotSentence } from './one-shot-sentences';
 import { parseStackTargetSentence } from './stack-targets';
@@ -7389,6 +7390,7 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
         parseLookAtTopBlock(body, card, opts) ??
         parseExileTopPlayableBlock(body, opts.xBound === true, card) ??
         parseAddManaTriggerBlock(body, card) ??
+        parseCreatureGiftBody(body, alloc, card, firstHead.when === 'dealsCombatDamageToPlayer') ??
         parseHellkiteCourserBlock(body, alloc, card) ??
         parseDoublePowerThoseGainBlock(body) ??
         parseDepartedSourceToLibraryBlock(body, heads) ??

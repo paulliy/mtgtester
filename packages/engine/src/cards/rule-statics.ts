@@ -12,7 +12,7 @@
 
 import type { Color } from '@mtg/shared';
 import type { ManaUnit, ParsedManaCost } from '../mana/cost';
-import type { AbilityCost, ActivatedAbility, TokenSpec } from './ability';
+import type { AbilityCost, ActivatedAbility, Effect, TokenSpec } from './ability';
 import type { Condition } from './condition';
 import type { Selector } from './selector';
 import type { Value } from './value';
@@ -128,11 +128,18 @@ export type RuleStatic =
    *   an opponent would draw two or more cards"), replaced as a whole before any card is drawn.
    * - `emptyLibraryWins`: "while your library has no cards in it, you win the game instead"
    *   (Laboratory Maniac).
+   * - `firstEachTurn`: "the first time you would draw a card each turn" (Scion of Halaster).
+   * - `optional`: "you may instead" (Abundance).
+   * - `instead`: what the drawing player does in place of the draw, as if it were theirs. A draw
+   *   among those instructions is part of the replaced event, so this can't replace it again.
    */
   | {
       kind: 'drawReplacement';
-      who: 'you' | 'opponent';
+      who: 'you' | 'opponent' | 'any';
       exceptFirstInDrawStep?: true;
+      firstEachTurn?: true;
+      optional?: true;
+      instead?: Effect[];
       minimum?: number;
       emptyLibraryWins?: true;
       drawerDraws: number;

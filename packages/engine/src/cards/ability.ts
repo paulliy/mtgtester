@@ -1866,7 +1866,26 @@ export type Effect =
   | { op: 'counterAndCreateTokenForController'; target: number; spec: TokenSpec; count: Value } // target spell — always a real target
   | { op: 'sacrifice'; target: EffectRef }
   /** Sacrifice one matching controlled permanent, then perform linked effects only if it happened. */
-  | { op: 'sacrificeOneThen'; selector: Selector; then: Effect[] }
+  | {
+      op: 'sacrificeOneThen';
+      selector: Selector;
+      then: Effect[];
+      /** "… unless you sacrifice a land" (Custody Battle): the controller may decline. */
+      optional?: true;
+      /** What happens when nothing was sacrificed. */
+      otherwise?: Effect[];
+    }
+  /**
+   * "It and other creatures you control that share a creature type with it each get +2/+0 and gain
+   * undying until end of turn" (Haunted One). The source's types are its last known ones if it
+   * has left, and the creatures are fixed as this resolves (CR 611.2c).
+   */
+  | {
+      op: 'pumpSharingCreatureTypeUntilEot';
+      power: number;
+      toughness: number;
+      ability: Ability;
+    }
   /**
    * "[You may] discard a card. If you do, …" (Pia, Aether Ascetic): the controller discards one
    * card of their choice, and `then` happens only if a card was discarded (CR 608.2c).
@@ -1876,7 +1895,14 @@ export type Effect =
    * `count` (default one): "discard two cards. If you do, …" needs that many cards to discard;
    * with fewer the instruction can't be followed, so nothing is discarded and `then` is skipped.
    */
-  | { op: 'discardOneThen'; then: Effect[]; optional?: true; count?: number }
+  | {
+      op: 'discardOneThen';
+      then: Effect[];
+      /** "If the player doesn't discard a card this way, …" (Chains of Mephistopheles). */
+      otherwise?: Effect[];
+      optional?: true;
+      count?: number;
+    }
   /**
    * "[You may] <do one thing>. If you do, …", where `then` runs only if it was actually done:
    * return one permanent you control matching `selector` to its owner's hand (Temur Sabertooth),
@@ -4287,6 +4313,8 @@ export type Effect =
        * survives cleanup until the controller's next turn ends.
        */
       throughNextTurn?: true;
+      /** "This creature gets +X/+0 …, where X is that card's mana value" (Tavern Brawler). */
+      pumpSourceByManaValue?: true;
       /** "You may play them", with no end: for as long as they remain exiled (Runestone Caverns). */
       whileExiled?: true;
       /** "You may spend mana as though it were mana of any color to cast it" (Cunning Rhetoric). */

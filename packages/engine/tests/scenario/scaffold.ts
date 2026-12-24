@@ -512,19 +512,6 @@ function addEffect(
       );
       return null;
     }
-    case 'eachPlayerDraws': {
-      // Everyone draws; P1's arranged library shows the count.
-      const { op: _op, scope, count, ...rider } = e;
-      if (scope !== 'all' || Object.keys(rider).length > 0) return 'a draw for some players';
-      const n = amountOf(count as Value);
-      if (n === null || n === 0) return `${effect.op} a non-constant count`;
-      if (draft.libraryUsed) return 'two library effects in one ability';
-      const pages = takePages(draft, n);
-      draft.lastLibrary = 'hand';
-      draft.expect.push({ zone: { player: 'P1', zone: 'hand', has: pages } });
-      draft.outcome.push(`each player draws ${n} card${n === 1 ? '' : 's'}`);
-      return null;
-    }
     case 'discard': {
       // P1 holds one more card and chooses it, whatever else is in the hand.
       if (e['count'] !== 1) return 'a discard of several cards';
@@ -701,6 +688,35 @@ function addEffect(
       draft.outcome.push(`P1 gets ${n} energy`);
       return null;
     }
+    case 'eachPlayerDraws': {
+      if (e['controlling'] !== undefined || e['exceptEventPlayer'] !== undefined)
+        return 'a draw for only some players';
+      const n = amountOf(e['count'] as Value);
+      if (n === null || n === 0) return 'draw a non-constant count';
+      if (draft.libraryUsed) return 'two library effects in one ability';
+      if (e['scope'] === 'all') {
+        const reason = addEffect(
+          draft,
+          { op: 'draw', count: e['count'] } as Effect,
+          ability,
+          sourceName,
+        );
+        if (reason !== null) return reason;
+      }
+      // Each opponent has the cards it draws on top of its own library, and one more that stays.
+      const pages = Array.from({ length: n + 1 }, (_, index) => PAGE(index + 1));
+      for (const page of pages) draft.support.set(page, creatureSpec(page, 1));
+      for (const seat of OPPONENTS) {
+        if (draft.seats[seat].libraryTop !== undefined) return 'two library effects in one ability';
+        draft.seats[seat].libraryTop = pages;
+        draft.expect.push({
+          zone: { player: seat, zone: 'hand', has: pages.slice(0, n), lacks: [pages[n]!] },
+        });
+      }
+      draft.outcome.push(`each opponent draws exactly ${n} card${n === 1 ? '' : 's'}`);
+      return null;
+    }
+    case 'gainLifeTarget':
     case 'drawTarget':
     case 'loseLifeTarget': {
       // "That player" of the trigger's event: the draft has P1 cause it.
@@ -713,6 +729,20 @@ function addEffect(
           ability,
           sourceName,
         );
+      // "Its controller loses 1 life" (Vapor Snag): the player whose permanent an earlier effect
+      // of the draft placed for that slot.
+      const controlled = (e['target'] as { controllerOf?: unknown } | undefined)?.controllerOf;
+      const placed = typeof controlled === 'number' ? draft.slotChoice.get(controlled) : undefined;
+      if (effect.op !== 'drawTarget' && placed !== undefined && draft.support.has(placed)) {
+        const life = amountOf(e['amount'] as Value);
+        if (life === null || life === 0) return `${effect.op} a non-constant amount`;
+        const gains = effect.op === 'gainLifeTarget';
+        const seat = ownerOf(placed);
+        draft.lifeDelta[seat] += gains ? life : -life;
+        draft.outcome.push(`its controller (${seat}) ${gains ? 'gains' : 'loses'} ${life} life`);
+        return null;
+      }
+      if (effect.op === 'gainLifeTarget') return 'gainLifeTarget without a placed permanent';
       const target = targetSlot(e['target']);
       if (target === null || target.spec.kind !== 'player')
         return `${effect.op} without a player slot`;
@@ -3195,8 +3225,20 @@ export function scaffoldCard(card: OracleCard, resolve: CardResolver): ScaffoldR
   definition.triggers.forEach((ability, index) => {
     const part = `triggers[${index}]`;
     const trigger = ability.trigger as
-      { when?: string; subject?: { kind: string }; entersFrom?: { zone?: string } } | undefined;
-    if (trigger?.when === 'dies' && trigger.subject?.kind === 'self') {
+      | {
+          when?: string;
+          subject?: { kind: string; selector?: Selector };
+          entersFrom?: { zone?: string };
+        }
+      | undefined;
+    // "Whenever a creature dies" (Vein Ripper) on a creature: its own death is one of the events.
+    const ownDeath =
+      trigger?.when === 'dies' &&
+      (trigger.subject?.kind === 'self' ||
+        (trigger.subject?.kind === 'permanent' &&
+          Object.keys(trigger).length === 2 &&
+          selectorMatchesOwnCreature(trigger.subject.selector, card)));
+    if (ownDeath) {
       const dies = triggerLines.filter((line) => /\bdies\b/i.test(lines[line - 1]!));
       parts.push({
         part,

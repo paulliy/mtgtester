@@ -2062,24 +2062,40 @@ function sameCommandZones(ctx: GameContext, zones: [readonly unknown[], number][
   return true;
 }
 
+/** Does a static of `def` give permanents a rule (`addRuleStatic`)? One answer per definition. */
+const GRANTS_RULE_STATIC = new WeakMap<CardDefinition, boolean>();
+function grantsRuleStatic(def: CardDefinition): boolean {
+  let answer = GRANTS_RULE_STATIC.get(def);
+  if (answer === undefined) {
+    answer = def.staticEffects.some(({ op }) => op.layer === 6 && 'addRuleStatic' in op);
+    GRANTS_RULE_STATIC.set(def, answer);
+  }
+  return answer;
+}
+
 function gatherRuleStaticsNow(ctx: GameContext): RuleStaticEntry[] {
   const out: RuleStaticEntry[] = [];
   let all: Map<string, Characteristics> | undefined;
+  const granting = ctx.state.battlefield.some((perm) => {
+    const def = ctx.defs.get(perm.oracleId);
+    return def !== undefined && grantsRuleStatic(def);
+  });
   for (const perm of ctx.state.battlefield) {
-    if (perm.faceDown) continue;
+    if (perm.faceDown && !granting) continue;
     const printed = ctx.defs.get(perm.oracleId);
     if (printed === undefined) continue;
     const def = selectedPermanentDefinition(printed, perm.face, perm.unlockedDoors);
     const printedRuleStatics =
       perm.transformed && def.backFace !== undefined ? def.backFace.ruleStatics : def.ruleStatics;
-    if (printedRuleStatics.length === 0) continue;
+    if (printedRuleStatics.length === 0 && !granting) continue;
     // One lookup for the whole board: `computeCharacteristics` per permanent digests the whole
     // board each time, which made this quadratic and `manaSourcesFor` cubic on a big board.
     all ??= computeAllCharacteristics(ctx);
     const chars = all.get(perm.cardId);
     if (chars === undefined) throw new Error(`engine bug: no characteristics for ${perm.name}`);
-    if (chars.loseAbilities) continue;
-    for (const rs of printedRuleStatics) {
+    // A rule another effect gave it outlasts the loss of its own (CR 613.7): layer 6 settled that.
+    const printedNow = chars.loseAbilities || perm.faceDown ? [] : printedRuleStatics;
+    for (const rs of [...printedNow, ...(chars.grantedRuleStatics ?? [])]) {
       if (rs.kind === 'costReduction' && rs.selfOnly === true) continue;
       out.push({
         static: rs,

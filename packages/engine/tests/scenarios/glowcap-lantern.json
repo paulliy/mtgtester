@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "card": "Glowcap Lantern",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "glowcap-lantern-explore",
+      "title": "Glowcap Lantern: explore a land",
+      "clauses": [1, 2],
+      "instructions": [
+        "Equip Scenario Bear and attack P2 with it. The top card of your library is Island."
+      ],
+      "expectedOutcome": "Island is in your hand, and P2 took 2.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Glowcap Lantern", "Scenario Bear", "Wastes", "Wastes"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Glowcap Lantern/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 2,
+            "toughness": 2
+          }
+        }
+      ]
+    }
+  ]
+}

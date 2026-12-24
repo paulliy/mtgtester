@@ -45920,6 +45920,326 @@
       ],
       "gameplayAiScenarioIds": []
     },
+    "eccc9a54-2b56-4a02-9926-258d5b2e25fb": {
+      "name": "Abundance",
+      "oracleSha256": "bf1dbc1b66833ae69263c00257ba11c8eb44fe182e87547ec0d4cb2bc37aa09d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "If you would draw a card, you may instead choose land or nonland and reveal cards from the top of your library until you reveal a card of the chosen kind. Put that card into your hand and put all other cards revealed this way on the bottom of your library in any order.",
+          "implementation": [
+            "interpreter: you may replace a draw: choose land or nonland, reveal until one, put it into your hand and the rest on the bottom"
+          ],
+          "engineTestIds": [
+            "cards/abundance.test.ts::abundance-nonland",
+            "granted-rules-and-draws.test.ts::Abundance: the draw can be kept",
+            "granted-rules-and-draws.test.ts::Abundance: each draw is asked about, and taking a card this way is not a draw"
+          ],
+          "viewerScenarioIds": ["abundance-nonland"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d46dcc75-55ff-4226-a392-a49755d269d2": {
+      "name": "Inspiring Leader",
+      "oracleSha256": "90a0623c4dc55d1ff6022d672c5e1c0a8271b2f35d42057c6f7411191483f269",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Commander creatures you own have \"Creature tokens you control get +2/+2.\"",
+          "implementation": [
+            "interpreter: commander creatures you own have a static that gives your creature tokens +2/+2"
+          ],
+          "engineTestIds": [
+            "cards/inspiring-leader.test.ts::inspiring-leader-token",
+            "granted-rules-and-draws.test.ts::Inspiring Leader: only tokens, only yours, and only with the commander out",
+            "granted-rules-and-draws.test.ts::Inspiring Leader: a commander that loses its abilities"
+          ],
+          "viewerScenarioIds": ["inspiring-leader-token"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "7c5cd912-eddb-47c8-a31b-8ad2af46abd3": {
+      "name": "Tavern Brawler",
+      "oracleSha256": "2feb47ba9faced64aef983b26f24c266da587f3322c630d94d3539a85ddb319d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Commander creatures you own have \"At the beginning of your upkeep, exile the top card of your library. This creature gets +X/+0 until end of turn, where X is that card's mana value. You may play that card this turn.\"",
+          "implementation": [
+            "interpreter: commander creatures you own have an upkeep trigger that exiles the top card, gives +X/+0 for its mana value, and lets you play it this turn"
+          ],
+          "engineTestIds": [
+            "cards/tavern-brawler.test.ts::tavern-brawler-upkeep",
+            "granted-rules-and-draws.test.ts::Tavern Brawler: a land adds nothing and can be played",
+            "granted-rules-and-draws.test.ts::Tavern Brawler: only your own upkeep"
+          ],
+          "viewerScenarioIds": ["tavern-brawler-upkeep"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "4601e4c7-74bc-44ce-9274-68ba79f8aae1": {
+      "name": "Nerd Rage",
+      "oracleSha256": "fa0ae677254802f466c947154d1e9606ae35407d7fe94b3f117b1566dee10204",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Enchant creature",
+          "implementation": ["interpreter: enchant creature"],
+          "engineTestIds": ["cards/nerd-rage.test.ts::nerd-rage-attack"],
+          "viewerScenarioIds": ["nerd-rage-attack"]
+        },
+        {
+          "oracleText": "When this Aura enters, draw two cards.",
+          "implementation": ["interpreter: draw two cards as it enters"],
+          "engineTestIds": ["cards/nerd-rage.test.ts::nerd-rage-attack"],
+          "viewerScenarioIds": ["nerd-rage-attack"]
+        },
+        {
+          "oracleText": "Enchanted creature has \"You have no maximum hand size\" and \"Whenever this creature attacks, if you have ten or more cards in hand, it gets +10/+10 until end of turn.\"",
+          "implementation": [
+            "interpreter: the creature gives you no maximum hand size and gets +10/+10 when it attacks with ten or more cards in hand"
+          ],
+          "engineTestIds": [
+            "cards/nerd-rage.test.ts::nerd-rage-attack",
+            "granted-rules-and-draws.test.ts::Nerd Rage: nine cards are not enough",
+            "granted-rules-and-draws.test.ts::Nerd Rage: the creature’s controller has no maximum hand size"
+          ],
+          "viewerScenarioIds": ["nerd-rage-attack"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "689cd6a8-8be0-49a6-9758-a81cc9f55cc8": {
+      "name": "Haunted One",
+      "oracleSha256": "d6a70529597802ea3a0c27117326c70434e2ea8e296b66e5861f905498e6875d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Commander creatures you own have \"Whenever this creature becomes tapped, it and other creatures you control that share a creature type with it each get +2/+0 and gain undying until end of turn.\" (When a creature with undying dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)",
+          "implementation": [
+            "interpreter: commander creatures you own have a becomes-tapped trigger: it and your creatures that share a type with it get +2/+0 and gain undying until end of turn"
+          ],
+          "engineTestIds": [
+            "cards/haunted-one.test.ts::haunted-one-undying",
+            "granted-rules-and-draws.test.ts::Haunted One: a creature that shares no type",
+            "granted-rules-and-draws.test.ts::Haunted One: opponents’ creatures of the type get nothing",
+            "granted-rules-and-draws.test.ts::Haunted One: a creature with a +1/+1 counter stays dead"
+          ],
+          "viewerScenarioIds": ["haunted-one-undying"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a0380b63-58ef-4545-beec-6ad307bbc21b": {
+      "name": "Eruth, Tormented Prophet",
+      "oracleSha256": "908c72f65b442c885086d5667aa41966100c39e8792898663706b4f902c1f4cb",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "If you would draw a card, exile the top two cards of your library instead. You may play those cards this turn.",
+          "implementation": [
+            "interpreter: your draws exile the top two cards instead, and you may play them this turn"
+          ],
+          "engineTestIds": [
+            "cards/eruth-tormented-prophet.test.ts::eruth-tormented-prophet-draw",
+            "granted-rules-and-draws.test.ts::Eruth, Tormented Prophet: two draws exile four cards, and nothing was drawn"
+          ],
+          "viewerScenarioIds": ["eruth-tormented-prophet-draw"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "227ddf6c-d21a-48da-84fb-395c7e096914": {
+      "name": "Scion of Halaster",
+      "oracleSha256": "124118c82966b51d06452b8b635343f514e97871583148312d484f401e3b91f9",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Commander creatures you own have \"The first time you would draw a card each turn, instead look at the top two cards of your library. Put one of them into your graveyard and the other back on top of your library. Then draw a card.\"",
+          "implementation": [
+            "interpreter: commander creatures you own have a draw replacement: the first draw each turn looks at two cards, puts one into your graveyard, then draws"
+          ],
+          "engineTestIds": [
+            "cards/scion-of-halaster.test.ts::scion-of-halaster-first-draw",
+            "granted-rules-and-draws.test.ts::Scion of Halaster: only the first draw each turn",
+            "granted-rules-and-draws.test.ts::Scion of Halaster: a second commander’s copy has nothing left to replace"
+          ],
+          "viewerScenarioIds": ["scion-of-halaster-first-draw"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "38477748-bc57-449c-afe1-c5f34caf8eff": {
+      "name": "Acolyte of Bahamut",
+      "oracleSha256": "35a64c5ee026cd60cc76015b3820ce510b1e0aaace07f593ba6677087e01d550",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Commander creatures you own have \"The first Dragon spell you cast each turn costs {2} less to cast.\"",
+          "implementation": [
+            "interpreter: commander creatures you own have a cost reduction: your first Dragon spell each turn costs {2} less"
+          ],
+          "engineTestIds": [
+            "cards/acolyte-of-bahamut.test.ts::acolyte-of-bahamut-dragon",
+            "granted-rules-and-draws.test.ts::Acolyte of Bahamut: the second Dragon costs full price",
+            "granted-rules-and-draws.test.ts::Acolyte of Bahamut: no commander, no discount"
+          ],
+          "viewerScenarioIds": ["acolyte-of-bahamut-dragon"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d1d7c5fa-a92a-4815-a558-6d3daf37f4c4": {
+      "name": "Dragon Cultist",
+      "oracleSha256": "15cd72355126aacf1e360725ccb977991cf92e9ae1e985ccaca7789c6a9dd6a2",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Commander creatures you own have \"At the beginning of your end step, if a source you controlled dealt 5 or more damage this turn, create a 4/4 red Dragon creature token with flying.\"",
+          "implementation": [
+            "interpreter: commander creatures you own have an end step trigger that creates a 4/4 flying Dragon if one source you controlled dealt 5 or more damage this turn"
+          ],
+          "engineTestIds": [
+            "cards/dragon-cultist.test.ts::dragon-cultist-blast",
+            "granted-rules-and-draws.test.ts::Dragon Cultist: two sources that dealt less don’t add up",
+            "granted-rules-and-draws.test.ts::Dragon Cultist: one source’s hits add up"
+          ],
+          "viewerScenarioIds": ["dragon-cultist-blast"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "eae87919-6322-4bd2-ae9c-b1ce25d686da": {
+      "name": "Chains of Mephistopheles",
+      "oracleSha256": "12da7b599b5f768c020aad7a5647641e9c1a6b5924edac89c84dce90a901ab74",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "If a player would draw a card except the first one they draw in each of their draw steps, that player discards a card instead. If the player discards a card this way, they draw a card. If the player doesn't discard a card this way, they mill a card.",
+          "implementation": [
+            "interpreter: every draw but the first in each player’s own draw step becomes a discard and then a draw, or a mill with no card to discard"
+          ],
+          "engineTestIds": [
+            "cards/chains-of-mephistopheles.test.ts::chains-of-mephistopheles-discard",
+            "granted-rules-and-draws.test.ts::Chains of Mephistopheles: an empty hand mills",
+            "granted-rules-and-draws.test.ts::Chains of Mephistopheles: the draw step’s own draw is left alone",
+            "granted-rules-and-draws.test.ts::Chains of Mephistopheles: an opponent’s draws too"
+          ],
+          "viewerScenarioIds": ["chains-of-mephistopheles-discard"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "2034d41b-5e77-49a6-884e-d3a6017f84d0": {
+      "name": "Glowcap Lantern",
+      "oracleSha256": "0259689c98c14aef2e00b848ef199e5ea2ef915a8e7dbd4a273e7ce80401d666",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Equipped creature has \"You may look at the top card of your library any time\" and \"Whenever this creature attacks, it explores.\" (Reveal the top card of your library. Put that card into your hand if it's a land. Otherwise, put a +1/+1 counter on that creature, then put the card back or put it into your graveyard.)",
+          "implementation": [
+            "interpreter: the creature lets you look at the top card of your library any time, and explores when it attacks"
+          ],
+          "engineTestIds": [
+            "cards/glowcap-lantern.test.ts::glowcap-lantern-explore",
+            "granted-rules-and-draws.test.ts::Glowcap Lantern: the equipped creature’s controller sees the top card"
+          ],
+          "viewerScenarioIds": ["glowcap-lantern-explore"]
+        },
+        {
+          "oracleText": "Equip {2}",
+          "implementation": ["interpreter: equip {2}"],
+          "engineTestIds": ["cards/glowcap-lantern.test.ts::glowcap-lantern-explore"],
+          "viewerScenarioIds": ["glowcap-lantern-explore"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "18a98d44-54ee-4d6d-ab32-27e294ac8995": {
+      "name": "Mark of Sakiko",
+      "oracleSha256": "400e972c3658e4f4900a5a67eaba1e54f09addfc923ed1d3a6a217cdd5d16325",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Enchant creature",
+          "implementation": ["interpreter: enchant creature"],
+          "engineTestIds": ["cards/mark-of-sakiko.test.ts::mark-of-sakiko-mana"],
+          "viewerScenarioIds": ["mark-of-sakiko-mana"]
+        },
+        {
+          "oracleText": "Enchanted creature has \"Whenever this creature deals combat damage to a player, add that much {G}. Until end of turn, you don't lose this mana as steps and phases end.\"",
+          "implementation": [
+            "interpreter: combat damage to a player adds that much {G}, which lasts until end of turn"
+          ],
+          "engineTestIds": [
+            "cards/mark-of-sakiko.test.ts::mark-of-sakiko-mana",
+            "granted-rules-and-draws.test.ts::Mark of Sakiko: the mana is gone next turn"
+          ],
+          "viewerScenarioIds": ["mark-of-sakiko-mana"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "9a9664d7-2299-43dc-89b6-d74fe69e0e4a": {
+      "name": "Custody Battle",
+      "oracleSha256": "848889110853096b33d39e45da12d5b4356fd6031a6fc2dc1320335efd696274",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Enchant creature",
+          "implementation": ["interpreter: enchant creature"],
+          "engineTestIds": ["cards/custody-battle.test.ts::custody-battle-handover"],
+          "viewerScenarioIds": ["custody-battle-handover"]
+        },
+        {
+          "oracleText": "Enchanted creature has \"At the beginning of your upkeep, target opponent gains control of this creature unless you sacrifice a land.\"",
+          "implementation": [
+            "interpreter: at its controller’s upkeep, target opponent gains control of the creature unless its controller sacrifices a land"
+          ],
+          "engineTestIds": [
+            "cards/custody-battle.test.ts::custody-battle-handover",
+            "granted-rules-and-draws.test.ts::Custody Battle: a land keeps it",
+            "granted-rules-and-draws.test.ts::Custody Battle: no land to sacrifice"
+          ],
+          "viewerScenarioIds": ["custody-battle-handover"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "51f55021-04e0-49bf-8f1f-de2a578c95fc": {
+      "name": "Reed Richards, Smartest Man",
+      "oracleSha256": "a5594567536c152ce2084f4c97d83cf2efb87c2e6f80721af55b535423bf2b25",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Reach",
+          "implementation": ["native: reach"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "You have no maximum hand size.",
+          "implementation": ["interpreter: no maximum hand size"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "The first time you would draw a card each turn except the first card you draw during each of your draw steps, you draw four cards instead.",
+          "implementation": [
+            "interpreter: the first draw each turn outside the first of your draw step draws four cards instead"
+          ],
+          "engineTestIds": [
+            "cards/reed-richards-smartest-man.test.ts::reed-richards-smartest-man-draw",
+            "granted-rules-and-draws.test.ts::Reed Richards, Smartest Man: the draw step’s first card doesn’t count"
+          ],
+          "viewerScenarioIds": ["reed-richards-smartest-man-draw"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
     "a8631e87-bfc3-463b-bdd1-974ea1d79ae4": {
       "name": "Band Together",
       "oracleSha256": "2a69b4aaada63df83eafcabe722ccdd23347fda123f161bba850aec9c35e5615",

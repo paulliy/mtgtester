@@ -35266,7 +35266,7 @@
         },
         "op": {
           "addTrigger": {
-            "description": "whenever this creature attacks, it deals 7 damage to target creature defending player controls",
+            "description": "Whenever this creature attacks, it deals 7 damage to target creature defending player controls",
             "effects": [
               {
                 "amount": {
@@ -60578,7 +60578,7 @@
         "op": {
           "addActivatedAbility": {
             "ability": {
-              "description": "{t}: create a 1/1 green elf warrior creature token",
+              "description": "{T}: Create a 1/1 green Elf Warrior creature token",
               "effects": [
                 {
                   "count": {

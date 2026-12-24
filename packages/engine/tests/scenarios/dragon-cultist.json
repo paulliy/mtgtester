@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "card": "Dragon Cultist",
+  "supportCards": [
+    {
+      "name": "Scenario Captain",
+      "typeLine": "Legendary Creature — Human Knight",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Blast",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Scenario Blast deals 5 damage to target player."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "dragon-cultist-blast",
+      "title": "Dragon Cultist: five damage at once",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Blast at P2 for 5 damage. Then play to your end step."],
+      "expectedOutcome": "You have a 4/4 Dragon with flying.",
+      "commanders": {
+        "P1": ["Scenario Captain"]
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Blast"],
+          "battlefield": [
+            "Dragon Cultist",
+            {
+              "card": "Scenario Captain",
+              "tapped": true
+            },
+            "Wastes"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Blast/",
+          "targets": ["P2"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 35
+          }
+        },
+        {
+          "stats": {
+            "card": "Dragon",
+            "power": 4,
+            "toughness": 4
+          }
+        },
+        {
+          "keywords": {
+            "card": "Dragon",
+            "player": "P1",
+            "has": ["flying"]
+          }
+        }
+      ]
+    }
+  ]
+}

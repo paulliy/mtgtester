@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "card": "Nerd Rage",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Relic",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": "{1}, Exile this card from your graveyard: You gain 2 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "nerd-rage-attack",
+      "title": "Nerd Rage: ten cards in hand",
+      "clauses": [1, 2, 3],
+      "instructions": [
+        "Cast Nerd Rage on Scenario Bear and draw two cards, which makes ten. Then attack P2 with Scenario Bear."
+      ],
+      "expectedOutcome": "P2 takes 12.",
+      "seats": {
+        "P1": {
+          "hand": [
+            "Nerd Rage",
+            "Scenario Relic",
+            "Scenario Relic",
+            "Scenario Relic",
+            "Scenario Relic",
+            "Scenario Relic",
+            "Scenario Relic",
+            "Scenario Relic",
+            "Scenario Relic"
+          ],
+          "battlefield": ["Scenario Bear", "Island", "Island", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Nerd Rage/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 28
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 12,
+            "toughness": 12
+          }
+        }
+      ]
+    }
+  ]
+}

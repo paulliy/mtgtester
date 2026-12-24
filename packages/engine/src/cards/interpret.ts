@@ -2128,16 +2128,61 @@ export function parseQuotedGrant(
   const shortName = selfName.split(',')[0] as string;
   const names = (card.oracleText.match(/"[^"]*"/g) ?? []).some((text) => text.includes(shortName));
   if (names && quoted.includes('~')) return null;
+  return parseQuotedAbility(quoted, card);
+}
+
+const NO_MAXIMUM_HAND_SIZE = 'you have no maximum hand size';
+
+/** The layer-6 operations that give a permanent the ability quoted in lower case (CR 613.1f). */
+function parseQuotedAbility(quoted: string, card: OracleCard): ContinuousOp[] | null {
+  // The printed casing, so the granted ability reads as printed on the board.
   const at = card.oracleText.toLowerCase().indexOf(quoted);
   const printed = at < 0 ? quoted : card.oracleText.slice(at, at + quoted.length);
+  // A granted mana ability (Karametra's Favor's "{T}: Add one mana of any color"): the creature
+  // that has it taps for it, so summoning sickness applies to it (CR 302.6).
   const mana = parseManaAbilityLines(printed.toLowerCase(), card);
   if (mana !== null && mana.length === 1)
     return [{ layer: 6, addManaAbility: mana[0] as ManaAbilitySpec }];
   const activated = parseActivatedLine(printed, card);
   if (activated !== null) return [{ layer: 6, addActivatedAbility: activated }];
   const triggers = parseTriggerLine(printed, card);
-  if (triggers === null || triggers.length === 0) return null;
-  return triggers.map((ability) => ({ layer: 6, addTrigger: ability }));
+  if (triggers !== null && triggers.length > 0)
+    return triggers.map((ability) => ({ layer: 6, addTrigger: ability }));
+  return parseQuotedStatic(quoted, card);
+}
+
+/**
+ * The rules one permanent can give another. Each is read through `gatherRuleStatics` alone; other
+ * kinds are also looked up on the printed card, where a granted one would be missed.
+ */
+const GRANTABLE_RULE_STATICS: ReadonlySet<RuleStatic['kind']> = new Set([
+  'costReduction',
+  'drawReplacement',
+  'lookTopLibrary',
+  'noMaximumHandSize',
+]);
+
+/** A quoted static ability: "Creature tokens you control get +2/+2" (Inspiring Leader). */
+function parseQuotedStatic(quoted: string, card: OracleCard): ContinuousOp[] | null {
+  const rules: RuleStatic[] | null =
+    quoted === NO_MAXIMUM_HAND_SIZE
+      ? [{ kind: 'noMaximumHandSize' }]
+      : parseRuleStaticLine(quoted, card);
+  if (rules !== null)
+    return rules.every(
+      (rule) =>
+        GRANTABLE_RULE_STATICS.has(rule.kind) &&
+        !(rule.kind === 'costReduction' && rule.selfOnly === true),
+    )
+      ? rules.map((rule) => ({ layer: 6, addRuleStatic: rule }))
+      : null;
+  const ops: ContinuousOp[] = [];
+  for (const { affects, op, condition } of parseStaticLine(quoted, card) ?? []) {
+    if (condition !== undefined || op.layer !== 7 || op.sublayer !== 'd') return null;
+    if (typeof op.power !== 'number' || typeof op.toughness !== 'number') return null;
+    ops.push({ layer: 6, addStaticEffect: { affects, op } });
+  }
+  return ops.length === 0 ? null : ops;
 }
 
 function parseStaticLineShapes(lower: string, card: OracleCard): StaticEffect[] | null {
@@ -2730,26 +2775,12 @@ function parseStaticLineShapes(lower: string, card: OracleCard): StaticEffect[] 
         for (const keyword of parsed.keywords)
           keywordGrants.push({ affects, op: { layer: 6, addKeyword: keyword } });
       }
-      const text = (m[3] as string).replace(/\.$/, '');
-      // A granted mana ability (Karametra's Favor's "{T}: Add one mana of any color"): the
-      // enchanted creature taps for it, so summoning sickness applies to it (CR 302.6).
-      const mana = parseManaAbilityLines(text.toLowerCase(), card);
-      if (mana !== null && mana.length === 1)
-        return [
-          ...keywordGrants,
-          { affects, op: { layer: 6, addManaAbility: mana[0] as ManaAbilitySpec } },
-        ];
-      const act = parseActivatedLine(text, card);
-      if (act !== null) {
-        return [...keywordGrants, { affects, op: { layer: 6, addActivatedAbility: act } }];
-      }
-      const tr = parseTriggerLine(text, card);
-      if (tr !== null && tr.length > 0) {
-        return [
-          ...keywordGrants,
-          ...tr.map((ability) => ({ affects, op: { layer: 6 as const, addTrigger: ability } })),
-        ];
-      }
+      // "Enchanted creature has \"You have no maximum hand size\" and \"Whenever …\"" (Nerd Rage).
+      const grants = (m[3] as string)
+        .split(/\.?" and "/)
+        .map((quoted) => parseQuotedAbility(quoted.replace(/\.$/, ''), card));
+      if (grants.every((ops): ops is ContinuousOp[] => ops !== null))
+        return [...keywordGrants, ...grants.flat().map((op) => ({ affects, op }))];
     }
   }
   // "Commander creatures you own have \"When this creature enters or leaves the battlefield, draw
@@ -2759,22 +2790,12 @@ function parseStaticLineShapes(lower: string, card: OracleCard): StaticEffect[] 
     const m = lower.match(/^commander creatures you own have "(.+)"$/);
     if (m) {
       const affects = allOf(IS_COMMANDER, ofType('Creature'), { kind: 'owner', who: 'you' });
-      // The printed casing, so the granted ability reads as printed on the board.
       const quoted = (m[1] as string).replace(/\.$/, '');
       if (quoted === ROOM_ABILITIES_TRIGGER_AGAIN)
         return [{ affects, op: { layer: 6, addRoomAbilityTrigger: true } }];
-      const at = card.oracleText.toLowerCase().indexOf(quoted);
-      const printed = at < 0 ? quoted : card.oracleText.slice(at, at + quoted.length);
       // "{2}, Sacrifice an artifact: Put a +1/+1 counter on this creature and draw a card"
       // (Clan Crafter): an activated ability the commander has, "this creature" being it.
-      const mana = parseManaAbilityLines(printed.toLowerCase(), card);
-      if (mana !== null && mana.length === 1)
-        return [{ affects, op: { layer: 6, addManaAbility: mana[0] as ManaAbilitySpec } }];
-      const act = parseActivatedLine(printed, card);
-      if (act !== null) return [{ affects, op: { layer: 6, addActivatedAbility: act } }];
-      const tr = parseTriggerLine(printed, card);
-      if (tr === null || tr.length === 0) return null;
-      return tr.map((ability) => ({ affects, op: { layer: 6, addTrigger: ability } }));
+      return parseQuotedAbility(quoted, card)?.map((op) => ({ affects, op })) ?? null;
     }
   }
   // Anthems and lords â€” "Creatures you control get +1/+1", "Other Elves you control have haste".
@@ -3963,6 +3984,91 @@ function parseGraveyardStaticLine(lower: string, card: OracleCard): StaticEffect
   }));
 }
 
+/** A draw replaced by something other than a number of draws, and "the first time" draws. */
+function parseDrawInstead(lower: string): RuleStatic | null {
+  const rule = (
+    who: 'you' | 'any',
+    more: Partial<Extract<RuleStatic, { kind: 'drawReplacement' }>>,
+  ): RuleStatic => ({ kind: 'drawReplacement', who, drawerDraws: 0, controllerDraws: 0, ...more });
+  // Reed Richards, Smartest Man.
+  const first = lower.match(
+    /^the first time you would draw a card each turn( except the first card you draw during each of your draw steps)?, you draw (\w+) cards instead$/,
+  );
+  if (first !== null) {
+    const drawerDraws = parseAmount(first[2] as string);
+    if (drawerDraws === null) return null;
+    return rule('you', {
+      firstEachTurn: true,
+      ...(first[1] === undefined ? {} : { exceptFirstInDrawStep: true }),
+      drawerDraws,
+    });
+  }
+  // Eruth, Tormented Prophet: the draw becomes an impulse draw.
+  const impulse = lower.match(
+    /^if you would draw a card, (exile the top \w+ cards of your library) instead\. (you may play those cards this turn)$/,
+  );
+  if (impulse !== null) {
+    const effects = parseExileTopPlayableBlock(`${impulse[1] as string}. ${impulse[2] as string}`);
+    return effects === null ? null : rule('you', { instead: effects });
+  }
+  switch (lower) {
+    // Scion of Halaster. "Look at the top two cards" with one card left still puts it away.
+    case 'the first time you would draw a card each turn, instead look at the top two cards of your library. put one of them into your graveyard and the other back on top of your library. then draw a card':
+      return rule('you', {
+        firstEachTurn: true,
+        instead: [
+          {
+            op: 'lookAtTopN',
+            count: 2,
+            mayPut: { filter: allOf(), destination: { zone: 'graveyard' }, required: true },
+            rest: 'topAnyOrder',
+          },
+          { op: 'draw', count: constant(1) },
+        ],
+      });
+    // Abundance, its last sentence as `parseLines` joins a reveal-until: the kind is chosen as the
+    // draw is replaced, before anything is revealed.
+    case 'if you would draw a card, you may instead choose land or nonland and reveal cards from the top of your library until you reveal a card of the chosen kind; hit hand; rest bottom any order': {
+      const revealing = (filter: Selector): Effect[] => [
+        {
+          op: 'revealUntil',
+          who: 'you',
+          filter,
+          count: constant(1),
+          hit: 'hand',
+          rest: 'bottomAnyOrder',
+        },
+      ];
+      return rule('you', {
+        optional: true,
+        instead: [
+          {
+            op: 'chooseOne',
+            options: [
+              { description: 'Land', effects: revealing(ofType('Land')) },
+              { description: 'Nonland', effects: revealing(not(ofType('Land'))) },
+            ],
+          },
+        ],
+      });
+    }
+    // Chains of Mephistopheles: the draw after the discard is part of the replaced event.
+    case "if a player would draw a card except the first one they draw in each of their draw steps, that player discards a card instead. if the player discards a card this way, they draw a card. if the player doesn't discard a card this way, they mill a card":
+      return rule('any', {
+        exceptFirstInDrawStep: true,
+        instead: [
+          {
+            op: 'discardOneThen',
+            then: [{ op: 'draw', count: constant(1) }],
+            otherwise: [{ op: 'mill', count: constant(1) }],
+          },
+        ],
+      });
+    default:
+      return null;
+  }
+}
+
 function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | null {
   // "You control enchanted creature." (Control Magic) / "enchanted permanent" (Confiscate).
   const crewPower = parseCrewPower(lower);
@@ -4171,6 +4277,8 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
           controllerDraws: 0,
         },
       ];
+    const instead = parseDrawInstead(lower);
+    if (instead !== null) return [instead];
     const thief = lower.match(
       /^if an opponent would draw a card( except the first one they draw in each of their draw steps)?, instead that player skips that draw and you draw a card$/,
     );
@@ -7194,7 +7302,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         }
       }
     }
-    if (lower === 'you have no maximum hand size') {
+    if (lower === NO_MAXIMUM_HAND_SIZE) {
       ruleStatics.push({ kind: 'noMaximumHandSize' });
       continue;
     }
