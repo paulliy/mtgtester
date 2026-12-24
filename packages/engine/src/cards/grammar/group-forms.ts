@@ -9,7 +9,7 @@
 
 import type { OracleCard } from '@mtg/shared';
 import type { Effect } from '../ability';
-import { allOf, anyOf, NONLAND, not, type Selector } from '../selector';
+import { allOf, anyOf, NONLAND, type Selector } from '../selector';
 import { constant, type Value } from '../value';
 
 import type { PairedOptions } from './paired-forms';
@@ -445,23 +445,6 @@ function parseCreatures(
     }));
     if (options.some(({ effects }) => effects === null)) return null;
     return [{ op: 'chooseOne', options: options as { effects: Effect[]; description: string }[] }];
-  }
-  const discarded = s.match(/^if the discarded card was(n't)? an? ([a-z]+) card, (.+)$/);
-  if (discarded !== null) {
-    const was = parseCardFilterPhrase(`${discarded[2] as string} card`, card);
-    const then = sentence(discarded[3] as string);
-    if (was === null || then === null) return null;
-    return [
-      {
-        op: 'conditionalEffect',
-        condition: {
-          kind: 'costObjectMatches',
-          selector: discarded[1] === undefined ? was : not(was),
-        },
-        then,
-        else: [],
-      },
-    ];
   }
   // "~ deals 2 damage to any target; if a player is dealt damage this way, scry 1" (Play with Fire).
   const dealt = s.match(

@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "card": "Second Sunrise",
+  "supportCards": [
+    {
+      "name": "Scenario Wipe",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Destroy all creatures."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Imp",
+      "typeLine": "Creature — Imp",
+      "manaCost": "{3}",
+      "power": "2",
+      "toughness": "2",
+      "oracleText": "Flying"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "second-sunrise-died-this-turn",
+      "title": "Second Sunrise: only cards put there this turn",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Wipe, then Second Sunrise."],
+      "expectedOutcome": "Scenario Bear and Scenario Ogre return for their owners. Scenario Imp was already in the graveyard and stays.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Wipe", "Second Sunrise"],
+          "battlefield": ["Plains", "Plains", "Plains", "Plains", "Scenario Bear"],
+          "graveyard": ["Scenario Imp"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Wipe/"
+        },
+        {
+          "player": "P1",
+          "choose": "Pass priority"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Second Sunrise/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"],
+            "lacks": ["Scenario Imp"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

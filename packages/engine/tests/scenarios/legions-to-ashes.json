@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "card": "Legions to Ashes",
+  "supportCards": [
+    {
+      "name": "Scenario Twins",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Each opponent creates two 1/1 white Soldier creature tokens."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "legions-to-ashes-exiles-tokens",
+      "title": "Legions to Ashes: the tokens with the same name",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Twins, then Legions to Ashes on one of P2's Soldiers."],
+      "expectedOutcome": "Both of P2's Soldiers are exiled. P3's Soldiers and Scenario Bear stay.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Twins", "Legions to Ashes"],
+          "battlefield": ["Island", "Plains", "Swamp", "Swamp"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Twins/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Legions to Ashes/",
+          "targets": ["P2:Soldier#1"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"],
+            "lacks": ["Soldier"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P3",
+            "zone": "battlefield",
+            "has": ["Soldier", "Soldier"]
+          }
+        }
+      ]
+    }
+  ]
+}

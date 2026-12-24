@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "card": "Hobbit's Sting",
+  "supportCards": [
+    {
+      "name": "Scenario Snack",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Create a Food token."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Imp",
+      "typeLine": "Creature — Imp",
+      "manaCost": "{3}",
+      "power": "2",
+      "toughness": "2",
+      "oracleText": "Flying"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "hobbits-sting-two-counts-added",
+      "title": "Hobbit's Sting: creatures plus Foods",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Snack for a Food, then Hobbit's Sting on Scenario Imp."],
+      "expectedOutcome": "One creature and one Food make 2 damage, so Scenario Imp dies.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Snack", "Hobbit's Sting"],
+          "battlefield": ["Plains", "Plains", "Plains", "Scenario Bear"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Imp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Snack/"
+        },
+        {
+          "player": "P1",
+          "choose": "Pass priority"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Hobbit's Sting/",
+          "targets": ["Scenario Imp"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Imp"]
+          }
+        }
+      ]
+    }
+  ]
+}

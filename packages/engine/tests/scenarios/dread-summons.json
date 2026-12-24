@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "card": "Dread Summons",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Imp",
+      "typeLine": "Creature — Imp",
+      "manaCost": "{3}",
+      "power": "2",
+      "toughness": "2",
+      "oracleText": "Flying"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "dread-summons-zombies-for-creatures",
+      "title": "Dread Summons: creature cards milled by each player",
+      "clauses": [1],
+      "instructions": [
+        "Cast Dread Summons with X = 2. P1 mills one creature card and P2 mills two."
+      ],
+      "expectedOutcome": "P1 creates three tapped 2/2 Zombies.",
+      "seats": {
+        "P1": {
+          "hand": ["Dread Summons"],
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Swamp"],
+          "libraryTop": ["Scenario Bear", "Island"]
+        },
+        "P2": {
+          "libraryTop": ["Scenario Ogre", "Scenario Imp"]
+        },
+        "P3": {
+          "libraryTop": ["Island", "Island"]
+        },
+        "P4": {
+          "libraryTop": ["Island", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Dread Summons.*X ?= ?2/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Zombie", "Zombie", "Zombie"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre", "Scenario Imp"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1014,14 +1014,6 @@
       "reason": "The second half needs the returned card's power after it has left the graveyard, and no value reads a targeted graveyard card's last-known power after it moves to hand."
     },
     {
-      "name": "Waltz of Rage",
-      "rank": 6547,
-      "decks": 22992,
-      "xmageBucket": "xmage-custom-classes",
-      "trial": "docs/reviews/card-compiler-trial-02",
-      "reason": "The schema cannot exclude the targeted creature from 'each other creature' damage, and has no delayed exile-and-play effect for your creatures that die this turn."
-    },
-    {
       "name": "Town Greeter",
       "rank": 7397,
       "decks": 19356,
@@ -1642,6 +1634,10 @@
     },
     {
       "name": "Wall of Shards",
+      "by": "modeled"
+    },
+    {
+      "name": "Waltz of Rage",
       "by": "modeled"
     },
     {

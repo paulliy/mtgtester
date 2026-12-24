@@ -44415,6 +44415,442 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "a8631e87-bfc3-463b-bdd1-974ea1d79ae4": {
+      "name": "Band Together",
+      "oracleSha256": "2a69b4aaada63df83eafcabe722ccdd23347fda123f161bba850aec9c35e5615",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Up to two target creatures you control each deal damage equal to their power to another target creature.",
+          "implementation": ["interpreter: creaturesDealPowerDamage from up to two targets"],
+          "engineTestIds": [
+            "cards/band-together.test.ts::band-together-two-hit-one",
+            "batch68.test.ts::band-together-two"
+          ],
+          "viewerScenarioIds": ["band-together-two-hit-one"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "35a0e085-df04-454d-b4d3-42db387bbad0": {
+      "name": "Fear, Fire, Foes!",
+      "oracleSha256": "0b0f6eeed1df01e4bf6147720ce44038b03d8dcfed3fe9319ab33a074813e317",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Damage can't be prevented this turn. Fear, Fire, Foes! deals X damage to target creature and 1 damage to each other creature with the same controller.",
+          "implementation": [
+            "interpreter: prevention off; damage X; damageEach with the same controller, except the target"
+          ],
+          "engineTestIds": [
+            "cards/fear-fire-foes.test.ts::fear-fire-foes-burns-neighbours",
+            "batch68.test.ts::fear-fire-foes-neighbours",
+            "batch68.test.ts::fear-fire-foes-target-once"
+          ],
+          "viewerScenarioIds": ["fear-fire-foes-burns-neighbours"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "5ffc1e77-152b-4a82-8ea8-2c79cc31d5ef": {
+      "name": "Play with Fire",
+      "oracleSha256": "87b843090b5608bfea9e39210db462b70df501205d89649babf9fb9dd12c0fb9",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Play with Fire deals 2 damage to any target. If a player is dealt damage this way, scry 1. (Look at the top card of your library. You may put that card on the bottom.)",
+          "implementation": [
+            "interpreter: damage; scry 1 if the target is a player and damage was dealt"
+          ],
+          "engineTestIds": [
+            "cards/play-with-fire.test.ts::play-with-fire-player-scry",
+            "batch68.test.ts::play-with-fire-player",
+            "batch68.test.ts::play-with-fire-creature"
+          ],
+          "viewerScenarioIds": ["play-with-fire-player-scry"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a92edf30-6c7f-481c-855e-2a7dc4963ea7": {
+      "name": "Lost to Legend",
+      "oracleSha256": "edfb976e60a4525ea715e7ae30fcc1b236619d3110970d4fe31d3987b3b7232b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Put target nonland historic permanent into its owner's library fourth from the top. (Artifacts, legendaries, and Sagas are historic.)",
+          "implementation": ["interpreter: targetIntoOwnersLibrary, fourth from the top"],
+          "engineTestIds": [
+            "cards/lost-to-legend.test.ts::lost-to-legend-fourth-from-top",
+            "batch68.test.ts::lost-to-legend-fourth"
+          ],
+          "viewerScenarioIds": ["lost-to-legend-fourth-from-top"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "860e744d-899c-43c7-84bb-d52c69d2f45a": {
+      "name": "Oblation",
+      "oracleSha256": "7b2e9f4993e8be7261dae95ab48f9c6daaae2f1985f2503f758e2dd6d67d8a0e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "The owner of target nonland permanent shuffles it into their library, then draws two cards.",
+          "implementation": ["interpreter: shuffleTargetIntoLibrary; its owner draws two"],
+          "engineTestIds": [
+            "cards/oblation.test.ts::oblation-owner-draws-two",
+            "batch68.test.ts::oblation-owner-draws"
+          ],
+          "viewerScenarioIds": ["oblation-owner-draws-two"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "591fe685-767e-4e6e-905e-cc8b423caa19": {
+      "name": "Echoing Return",
+      "oracleSha256": "0f9c705c837ea747a37441734ecc21ccd15a04ec88b3bda9b8ca8b4ee2a4f84b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Return target creature card and all other cards with the same name as that card from your graveyard to your hand.",
+          "implementation": ["interpreter: graveyardToHand with every card of that name"],
+          "engineTestIds": [
+            "cards/echoing-return.test.ts::echoing-return-all-copies",
+            "batch68.test.ts::echoing-return-names"
+          ],
+          "viewerScenarioIds": ["echoing-return-all-copies"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "dc29cb25-57f5-4cac-9764-efa644b41296": {
+      "name": "Legions to Ashes",
+      "oracleSha256": "f78273b674f59e14bf1c67fccb305c09851973defd303f2964fba68cf131b101",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Exile target nonland permanent an opponent controls and all tokens that player controls with the same name as that permanent.",
+          "implementation": ["interpreter: exile with that player's tokens of the same name"],
+          "engineTestIds": [
+            "cards/legions-to-ashes.test.ts::legions-to-ashes-exiles-tokens",
+            "batch68.test.ts::legions-to-ashes-tokens"
+          ],
+          "viewerScenarioIds": ["legions-to-ashes-exiles-tokens"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "65259ba4-956d-46a3-abd9-791d02015b41": {
+      "name": "Mists of Lórien",
+      "oracleSha256": "541ce21eb296e97ed8f327aacfb2c106f75eb61321e0be79f3fc203527a1a71c",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Replicate {U} (When you cast this spell, copy it for each time you paid its replicate cost. You may choose new targets for the copies.)",
+          "implementation": ["interpreter: replicate"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Return target nonland permanent and each other nonland permanent with the same mana value as that permanent to their owners' hands.",
+          "implementation": ["interpreter: returnToHandEach with the target's mana value"],
+          "engineTestIds": [
+            "cards/mists-of-lorien.test.ts::mists-of-lorien-same-mana-value",
+            "batch68.test.ts::mists-of-lorien-value"
+          ],
+          "viewerScenarioIds": ["mists-of-lorien-same-mana-value"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "642fa01d-025e-44dd-8360-5325e5a28282": {
+      "name": "Dread Summons",
+      "oracleSha256": "da03f2656be7d92ff47e050b2caa8e0ae681e7828f943a57753b3ae5a8b46775",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each player mills X cards. For each creature card put into a graveyard this way, you create a tapped 2/2 black Zombie creature token. (To mill a card, a player puts the top card of their library into their graveyard.)",
+          "implementation": ["interpreter: millEachPlayer; a tapped Zombie for each creature card"],
+          "engineTestIds": [
+            "cards/dread-summons.test.ts::dread-summons-zombies-for-creatures",
+            "batch68.test.ts::dread-summons-zombies"
+          ],
+          "viewerScenarioIds": ["dread-summons-zombies-for-creatures"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "6804e329-800b-4aa4-9a00-b9a1f4b9537b": {
+      "name": "Malboro",
+      "oracleSha256": "5453bc8df839bbe6060765f54642600a656d4b0275f89c36610fd2e9a4bf3542",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Bad Breath — When this creature enters, each opponent discards a card, loses 2 life, and exiles the top three cards of their library.",
+          "implementation": [
+            "interpreter: enters trigger: discard, lose 2 life, exile the top three"
+          ],
+          "engineTestIds": [
+            "cards/malboro.test.ts::malboro-bad-breath",
+            "batch68.test.ts::malboro-each"
+          ],
+          "viewerScenarioIds": ["malboro-bad-breath"]
+        },
+        {
+          "oracleText": "Swampcycling {2} ({2}, Discard this card: Search your library for a Swamp card, reveal it, put it into your hand, then shuffle.)",
+          "implementation": ["interpreter: landcycling"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "845bbad1-02f9-432b-aca4-13a5ec71fd06": {
+      "name": "Hobbit's Sting",
+      "oracleSha256": "83000936a8d135bc4bf979ce0ac3353027024ad0e4b5ef31ccd077ee9a82a3c6",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Hobbit's Sting deals X damage to target creature, where X is the number of creatures you control plus the number of Foods you control.",
+          "implementation": ["interpreter: damage equal to the sum of two counts"],
+          "engineTestIds": [
+            "cards/hobbits-sting.test.ts::hobbits-sting-two-counts-added",
+            "batch68.test.ts::hobbits-sting-sum"
+          ],
+          "viewerScenarioIds": ["hobbits-sting-two-counts-added"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "36117e99-a2bc-46f9-8e17-bd2e2a9c31f4": {
+      "name": "Rot Hulk",
+      "oracleSha256": "347ce13389a32363b8a613b89820bcda0036bc454288317a7807bf9f6112a513",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Menace",
+          "implementation": ["interpreter: static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When this creature enters, return up to X target Zombie cards from your graveyard to the battlefield, where X is the number of opponents you have.",
+          "implementation": [
+            "interpreter: up to X targets, X the number of opponents; reanimateEachChosen"
+          ],
+          "engineTestIds": [
+            "cards/rot-hulk.test.ts::rot-hulk-up-to-opponents",
+            "batch68.test.ts::rot-hulk-opponents"
+          ],
+          "viewerScenarioIds": ["rot-hulk-up-to-opponents"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "159cd205-6afc-4d8c-a4b9-501911a9c345": {
+      "name": "Incremental Blight",
+      "oracleSha256": "a140adfefa76d782db0e14dc443afc17c9ae3b5b5893268ce95495a7bd201990",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Put a -1/-1 counter on target creature, two -1/-1 counters on another target creature, and three -1/-1 counters on a third target creature.",
+          "implementation": ["interpreter: one, two and three -1/-1 counters on different targets"],
+          "engineTestIds": [
+            "cards/incremental-blight.test.ts::incremental-blight-one-two-three",
+            "batch68.test.ts::incremental-blight-three"
+          ],
+          "viewerScenarioIds": ["incremental-blight-one-two-three"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "4f945baa-40a9-4494-b2f9-f1926f3fec84": {
+      "name": "Ruinous Intrusion",
+      "oracleSha256": "4603cc977a6e5b489fabdf9861925aeaef4b0c5cf77222f1938df883f47ca5ca",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Exile target artifact or enchantment. Put X +1/+1 counters on target creature you control, where X is the mana value of the permanent exiled this way.",
+          "implementation": ["interpreter: exile; counters equal to its mana value"],
+          "engineTestIds": [
+            "cards/ruinous-intrusion.test.ts::ruinous-intrusion-counters-from-value",
+            "batch68.test.ts::ruinous-intrusion-counters"
+          ],
+          "viewerScenarioIds": ["ruinous-intrusion-counters-from-value"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "925feb7e-7876-430b-b95a-92b236a2e409": {
+      "name": "Change of Fortune",
+      "oracleSha256": "f6d6a42d4d95de342abc13f481275be102486ccfae09e2ed8eed64e6dea3bf87",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Discard your hand, then draw a card for each card you've discarded this turn.",
+          "implementation": ["interpreter: discardHand; draw for each card discarded this turn"],
+          "engineTestIds": [
+            "cards/change-of-fortune.test.ts::change-of-fortune-counts-discards",
+            "batch68.test.ts::change-of-fortune-draw"
+          ],
+          "viewerScenarioIds": ["change-of-fortune-counts-discards"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "860b5e4c-45bd-4ba1-930a-36a1450ebd37": {
+      "name": "Infested Thrinax",
+      "oracleSha256": "c50bba2c24e22963657213193a54d4f3717cc25ad69490cf5c06833e6f315c81",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flash",
+          "implementation": ["interpreter: static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When this creature enters, until end of turn, whenever a nontoken creature you control dies, create a number of 1/1 green Saproling creature tokens equal to that creature's power.",
+          "implementation": [
+            "interpreter: enters trigger: thisTurnAbility; Saprolings equal to the power it had"
+          ],
+          "engineTestIds": [
+            "cards/infested-thrinax.test.ts::infested-thrinax-watches-this-turn",
+            "batch68.test.ts::infested-thrinax-saprolings"
+          ],
+          "viewerScenarioIds": ["infested-thrinax-watches-this-turn"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "15cef63b-903e-4f1b-a128-e59157e07c36": {
+      "name": "Second Sunrise",
+      "oracleSha256": "fa6c0845e590e70a6fef8b99b0a3ff1cfa5cb5b04d9fc185c8fd1bc736676438",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each player returns to the battlefield all artifact, creature, enchantment, and land cards in their graveyard that were put there from the battlefield this turn.",
+          "implementation": [
+            "interpreter: graveyardToBattlefieldEach, put there from the battlefield this turn"
+          ],
+          "engineTestIds": [
+            "cards/second-sunrise.test.ts::second-sunrise-died-this-turn",
+            "batch68.test.ts::second-sunrise-returns"
+          ],
+          "viewerScenarioIds": ["second-sunrise-died-this-turn"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "10180e2f-90c5-4d41-ba44-16b14948f923": {
+      "name": "Protean Hulk",
+      "oracleSha256": "7655bf94ab97ecc333393f1690fecce6e2ab7dcee4179812719231e62db56480",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When this creature dies, search your library for any number of creature cards with total mana value 6 or less, put them onto the battlefield, then shuffle.",
+          "implementation": [
+            "interpreter: dies trigger: searchLibraryAnyNumber with a total mana value limit"
+          ],
+          "engineTestIds": [
+            "cards/protean-hulk.test.ts::protean-hulk-total-of-six",
+            "batch68.test.ts::protean-hulk-total"
+          ],
+          "viewerScenarioIds": ["protean-hulk-total-of-six"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "533767ca-7208-4c88-b160-375479b68285": {
+      "name": "Fade from History",
+      "oracleSha256": "18eb5bf696237c3488b5ed3decc99f14a8ccfcee5ab2c9701ff03838ed38f466",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each player who controls an artifact or enchantment creates a 2/2 green Bear creature token. Then destroy all artifacts and enchantments.",
+          "implementation": ["interpreter: a Bear for each player who controls one; destroyEach"],
+          "engineTestIds": [
+            "cards/fade-from-history.test.ts::fade-from-history-bears-first",
+            "batch68.test.ts::fade-from-history-bears"
+          ],
+          "viewerScenarioIds": ["fade-from-history-bears-first"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c1bc819a-f291-4b55-94f7-269f160ce76b": {
+      "name": "Luminate Primordial",
+      "oracleSha256": "8d2d34348acf63fa79270d6d9c1c206af96f959a67995cfadc2617e3339b2d62",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Vigilance",
+          "implementation": ["interpreter: static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When this creature enters, for each opponent, exile up to one target creature that player controls and that player gains life equal to its power.",
+          "implementation": [
+            "interpreter: a target for each opponent; exileEachChosen, controllers gain life"
+          ],
+          "engineTestIds": [
+            "cards/luminate-primordial.test.ts::luminate-primordial-one-for-each",
+            "batch68.test.ts::luminate-primordial-each"
+          ],
+          "viewerScenarioIds": ["luminate-primordial-one-for-each"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "5538d4cf-98eb-4e20-a9c1-42c7cdcad194": {
+      "name": "Rattleback Apothecary",
+      "oracleSha256": "7147f339bb1b2fb47e67eddf0098f92130aa394b29dbbf40be6d7a163eba9f04",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Deathtouch",
+          "implementation": ["interpreter: static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever you commit a crime, target creature you control gains your choice of menace or lifelink until end of turn. (Targeting opponents, anything they control, and/or cards in their graveyards is a crime.)",
+          "implementation": ["interpreter: crime trigger: menace or lifelink until end of turn"],
+          "engineTestIds": [
+            "cards/rattleback-apothecary.test.ts::rattleback-apothecary-menace-or-lifelink",
+            "batch68.test.ts::rattleback-apothecary-choice"
+          ],
+          "viewerScenarioIds": ["rattleback-apothecary-menace-or-lifelink"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "fcc38b0b-d54a-4ecf-96f7-e09709227735": {
+      "name": "Sister of Silence",
+      "oracleSha256": "e4001123e5c633a840a0df9905f43119e4f06538cb973bf7a069b012efd9d4eb",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flash",
+          "implementation": ["interpreter: static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Psychic Abomination — When this creature enters, counter target instant spell, sorcery spell, activated ability, or triggered ability.",
+          "implementation": [
+            "interpreter: enters trigger: counter an instant, a sorcery or an ability"
+          ],
+          "engineTestIds": [
+            "cards/sister-of-silence.test.ts::sister-of-silence-counters-instant",
+            "batch68.test.ts::sister-of-silence-counters"
+          ],
+          "viewerScenarioIds": ["sister-of-silence-counters-instant"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

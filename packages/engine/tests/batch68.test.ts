@@ -124,8 +124,6 @@ const stats = (card: string, power: number, toughness: number, player = 'P1') =>
 });
 
 const P2 = (choose: string, targets?: string[]) => ({ ...P1(choose, targets), player: 'P2' });
-const P3 = (choose: string) => ({ ...P1(choose), player: 'P3' });
-const P4 = (choose: string) => ({ ...P1(choose), player: 'P4' });
 const count = (name: string, player = 'P1'): number =>
   lastRun!.engine
     .getState()

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "card": "Play with Fire",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "play-with-fire-player-scry",
+      "title": "Play with Fire: a damaged player",
+      "clauses": [1],
+      "instructions": ["Cast Play with Fire on P2 and put Island on the bottom."],
+      "expectedOutcome": "P2 is dealt 2 damage, and P1 scries 1.",
+      "seats": {
+        "P1": {
+          "hand": ["Play with Fire"],
+          "battlefield": ["Mountain"],
+          "libraryTop": ["Island", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Play with Fire/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/bottom/i"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        }
+      ]
+    }
+  ]
+}

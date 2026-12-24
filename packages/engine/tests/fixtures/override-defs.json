@@ -7350,63 +7350,6 @@
     }
   },
   {
-    "oracleId": "217e76ca-ea94-417c-b5b0-82e2302eeee8",
-    "name": "Return to the Light Realms",
-    "handledLines": [
-      "Return all nonland permanent cards from your graveyard to the battlefield."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Return all nonland permanent cards from your graveyard to the battlefield.",
-        "effects": [
-          {
-            "filter": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "not",
-                  "of": {
-                    "kind": "type",
-                    "value": "Land"
-                  }
-                },
-                {
-                  "kind": "anyOf",
-                  "of": [
-                    {
-                      "kind": "type",
-                      "value": "Creature"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Artifact"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Enchantment"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Planeswalker"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Battle"
-                    }
-                  ]
-                }
-              ]
-            },
-            "op": "graveyardToBattlefieldEach"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "21ad7067-3210-42d6-9009-0784b2834227",
     "name": "Bazaar Trader",
     "handledLines": [
@@ -88275,63 +88218,6 @@
         ]
       }
     }
-  },
-  {
-    "oracleId": "oracle-return-to-the-light-realms",
-    "name": "Return to the Light Realms",
-    "handledLines": [
-      "Return all nonland permanent cards from your graveyard to the battlefield."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Return all nonland permanent cards from your graveyard to the battlefield.",
-        "effects": [
-          {
-            "filter": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "not",
-                  "of": {
-                    "kind": "type",
-                    "value": "Land"
-                  }
-                },
-                {
-                  "kind": "anyOf",
-                  "of": [
-                    {
-                      "kind": "type",
-                      "value": "Creature"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Artifact"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Enchantment"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Planeswalker"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Battle"
-                    }
-                  ]
-                }
-              ]
-            },
-            "op": "graveyardToBattlefieldEach"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-revenge-of-ravens",
