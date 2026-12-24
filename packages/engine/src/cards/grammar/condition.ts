@@ -361,8 +361,13 @@ function parseActivationConditionUntraced(text: string, card: OracleCard): Condi
   // "you control a legendary creature" (Haunt of the Dead Marshes): at least one such permanent.
   const controlsOne = text.match(/^you control an? (.+)$/);
   if (controlsOne !== null) {
-    const selector = parseSubject(controlsOne[1] as string, card);
-    return selector === null ? null : countPermanents(selector, 'you', '>=', 1);
+    // "an Island or a Swamp" (Gloomlake Verge): one permanent that is either.
+    const either = (controlsOne[1] as string)
+      .split(/ or an? /)
+      .map((noun) => parseSubject(noun, card));
+    if (either.some((selector) => selector === null)) return null;
+    const selector = either.length === 1 ? either[0]! : anyOf(...(either as Selector[]));
+    return countPermanents(selector, 'you', '>=', 1);
   }
   const counted = text.match(/^you control (\w+) or more (.+)$/);
   if (counted !== null) {
