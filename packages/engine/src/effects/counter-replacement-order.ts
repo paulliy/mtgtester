@@ -22,12 +22,9 @@ function counterReplacementLabel(ctx: GameContext, replacement: CounterReplaceme
         ? 'twice that many'
         : `${replacement.multiplier} times that many`,
     );
-  if (replacement.addition !== 0)
-    parts.push(
-      parts.length === 0
-        ? `that many plus ${replacement.addition}`
-        : `plus ${replacement.addition}`,
-    );
+  const { addition } = replacement;
+  const signed = addition < 0 ? `minus ${-addition}` : `plus ${addition}`;
+  if (addition !== 0) parts.push(parts.length === 0 ? `that many ${signed}` : signed);
   return `${name}: ${parts.join(' ')}`;
 }
 
@@ -45,8 +42,9 @@ export function* chooseCounterReplacementOrder(
   replacements: readonly CounterReplacement[],
 ): GameGen<number> {
   if (amount <= 0) return amount;
+  if (replacements.some((replacement) => replacement.multiplier === 0)) return 0;
   let pending = [...replacements];
-  while (pending.length > 0) {
+  while (pending.length > 0 && amount > 0) {
     let next = pending[0]!;
     if (pending.length > 1) {
       const finals = new Set(

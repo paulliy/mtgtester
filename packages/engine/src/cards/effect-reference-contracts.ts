@@ -341,6 +341,7 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   mill: {},
   gainEnergy: {},
   createEmblem: { forPlayer: optionalRef(player) },
+  thisTurnAbility: {},
   gainLife: {},
   loseLife: {},
   loseLifeTarget: { target: player },

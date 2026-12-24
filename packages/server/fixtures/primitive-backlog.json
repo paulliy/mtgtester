@@ -19,6 +19,7 @@
     "Incubate",
     "Sacrificed cost object's power/mana value",
     "Selector predicates in targets and statics",
+    "Static permission to cast spells with flash",
     "Win/lose-game effects and static"
   ],
   "features": [
@@ -366,50 +367,6 @@
     },
     {
       "rank": 10,
-      "feature": "Turn-history conditions",
-      "description": "Add conditions for this-turn history: attacked, descended, any player (incl. you) lost N life, nonland permanent left battlefield / spell warped, Pirates dealt combat damage, creatures died under your control.",
-      "cards": 4,
-      "weightedCards": 4,
-      "weightedDecks": 69454,
-      "slotShare": 0.00008261,
-      "xmageKnown": 2,
-      "members": [
-        {
-          "name": "Needle Drop",
-          "rank": 6572,
-          "decks": 22845,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-01",
-          "reason": "The schema has no target restriction or selector for a permanent or player that was dealt damage this turn, so 'any target that was dealt damage this turn' cannot be stated exactly."
-        },
-        {
-          "name": "Admiral Beckett Brass",
-          "rank": 7181,
-          "decks": 20226,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The target's controller is restricted to a player dealt combat damage by three or more Pirates this turn, and no damage-history condition counts Pirates."
-        },
-        {
-          "name": "Gorma, the Gullet",
-          "rank": 7598,
-          "decks": 18660,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The creatures-died count (creaturesDiedThisTurn) is not limited to creatures that died under your control, so the 'died under your control this turn' count cannot be said exactly."
-        },
-        {
-          "name": "Tragic Trajectory",
-          "rank": 12808,
-          "decks": 7723,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No condition checks whether a nonland permanent left the battlefield this turn or whether a spell was warped this turn."
-        }
-      ]
-    },
-    {
-      "rank": 11,
       "feature": "Reveal/exile/mill-until loops with leftovers handling",
       "description": "Add a repeat-until-predicate reveal/exile/mill op (until creature/land/instant card or N cards) with rest to bottom/graveyard and optional cast or hand.",
       "cards": 4,
@@ -454,7 +411,7 @@
       ]
     },
     {
-      "rank": 12,
+      "rank": 11,
       "feature": "Grant landwalk, horsemanship and afflict keywords",
       "description": "Add landwalk (forestwalk, mountainwalk), horsemanship and afflict to IMPLEMENTED_KEYWORDS so addKeyword/static grants work.",
       "cards": 1,
@@ -474,7 +431,7 @@
       ]
     },
     {
-      "rank": 13,
+      "rank": 12,
       "feature": "Mana spend restrictions by spell/cost predicate",
       "description": "Extend ManaRestriction with predicates: costs containing X, colored spells without X, nonartifact spells only (abilities/artifact spells allowed).",
       "cards": 4,
@@ -519,7 +476,7 @@
       ]
     },
     {
-      "rank": 14,
+      "rank": 13,
       "feature": "Damage prevention variants",
       "description": "Add permanent prevent combat damage dealt by self and colored-source damage shields.",
       "cards": 1,
@@ -539,7 +496,7 @@
       ]
     },
     {
-      "rank": 15,
+      "rank": 14,
       "feature": "Shares-a-creature-type selector",
       "description": "Add a selector for cards sharing a creature type with the source or dying creature.",
       "cards": 2,
@@ -567,35 +524,43 @@
       ]
     },
     {
-      "rank": 16,
-      "feature": "Enter-with-counters rider on blink, reanimation and copy",
-      "description": "Let blink/graveyardToBattlefield/copy-as-enters ops place (variable) +1/+1 counters on the returned object.",
-      "cards": 2,
-      "weightedCards": 2,
-      "weightedDecks": 50574,
-      "slotShare": 0.00006015,
-      "xmageKnown": 0,
+      "rank": 15,
+      "feature": "Turn-history conditions",
+      "description": "Add conditions for this-turn history: attacked, descended, any player (incl. you) lost N life, nonland permanent left battlefield / spell warped, Pirates dealt combat damage, creatures died under your control.",
+      "cards": 3,
+      "weightedCards": 3,
+      "weightedDecks": 50794,
+      "slotShare": 0.00006042,
+      "xmageKnown": 2,
       "members": [
         {
-          "name": "Valkyrie's Call",
-          "rank": 4937,
-          "decks": 32046,
-          "xmageBucket": "xmage-custom-classes",
+          "name": "Needle Drop",
+          "rank": 6572,
+          "decks": 22845,
+          "xmageBucket": "xmage-known-classes",
           "trial": "docs/reviews/card-compiler-trial-01",
-          "reason": "There is no effect that returns the triggering creature with a +1/+1 counter on it and gives it flying and the Angel type indefinitely; the return ops cannot place a counter on a trigger object, and no static effect can bind to that one returned object."
+          "reason": "The schema has no target restriction or selector for a permanent or player that was dealt damage this turn, so 'any target that was dealt damage this turn' cannot be stated exactly."
         },
         {
-          "name": "Recommission",
-          "rank": 7633,
-          "decks": 18528,
+          "name": "Admiral Beckett Brass",
+          "rank": 7181,
+          "decks": 20226,
           "xmageBucket": "xmage-custom-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The extra +1/+1 counter on a creature that enters this way has no form: graveyardToBattlefield cannot place counters, and no later effect can refer to the returned object."
+          "reason": "The target's controller is restricted to a player dealt combat damage by three or more Pirates this turn, and no damage-history condition counts Pirates."
+        },
+        {
+          "name": "Tragic Trajectory",
+          "rank": 12808,
+          "decks": 7723,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "No condition checks whether a nonland permanent left the battlefield this turn or whether a spell was warped this turn."
         }
       ]
     },
     {
-      "rank": 17,
+      "rank": 16,
       "feature": "Random selection of permanent, player or card",
       "description": "Add random-choice ops: random one of chosen permanents, random player per permanent with control change, random card from hand to reveal/cast.",
       "cards": 3,
@@ -631,7 +596,7 @@
       ]
     },
     {
-      "rank": 18,
+      "rank": 17,
       "feature": "Variable-count target slots and chosen-count value",
       "description": "Support 'any number of target' slots, distributing counters among them, and a Value counting the cards/targets chosen.",
       "cards": 3,
@@ -667,7 +632,7 @@
       ]
     },
     {
-      "rank": 19,
+      "rank": 18,
       "feature": "Conditional spell cost modification",
       "description": "Extend costReduction/tax with conditions: spell cast from graveyard, target is tapped, spells targeting this creature, spells the drawing player casts.",
       "cards": 3,
@@ -704,7 +669,7 @@
       ]
     },
     {
-      "rank": 20,
+      "rank": 19,
       "feature": "Announced X where a fixed number is required",
       "description": "Allow announced X (or a Value) for look-at-top counts, target counts and repeat counts (populate X times).",
       "cards": 1,
@@ -724,7 +689,7 @@
       ]
     },
     {
-      "rank": 21,
+      "rank": 20,
       "feature": "Cross-player hand and graveyard comparison values",
       "description": "Add Values for hand-size difference vs a chosen opponent, opponents with more cards in hand, and a single opponent's graveyard count.",
       "cards": 1,
@@ -744,7 +709,7 @@
       ]
     },
     {
-      "rank": 22,
+      "rank": 21,
       "feature": "Protection from creature types and players",
       "description": "Let protection name a creature type (Dogs) or a player set (each of your opponents), not only a color, multicolored or creatures.",
       "cards": 1,
@@ -764,7 +729,7 @@
       ]
     },
     {
-      "rank": 23,
+      "rank": 22,
       "feature": "Trigger events and filters that do not exist yet",
       "description": "Add trigger events/filters for combat damage to a planeswalker or creature, playing a land, a permanent entering tapped, cycling a card, and a land-entering filter on trigger doubling.",
       "cards": 2,
@@ -792,7 +757,7 @@
       ]
     },
     {
-      "rank": 24,
+      "rank": 23,
       "feature": "Division/halving Value",
       "description": "Add Value division with round-down (half the Zombies, half the non-God creatures).",
       "cards": 1,
@@ -812,7 +777,7 @@
       ]
     },
     {
-      "rank": 25,
+      "rank": 24,
       "feature": "Face-down pile split with opponent choice",
       "description": "Add two-pile split where an opponent chooses which pile goes to hand.",
       "cards": 2,
@@ -840,7 +805,7 @@
       ]
     },
     {
-      "rank": 26,
+      "rank": 25,
       "feature": "Token creation replacement generalization",
       "description": "Generalize tokenCreationReplacement to any token type (Food, Treasure, Clue), add-extra-token and choose-between-token-specs variants.",
       "cards": 1,
@@ -860,7 +825,7 @@
       ]
     },
     {
-      "rank": 27,
+      "rank": 26,
       "feature": "Modern keyword actions (venture, ring tempts, suspect, crime)",
       "description": "Add venture, the Ring tempts you, suspect state and commit-a-crime trigger.",
       "cards": 3,
@@ -896,7 +861,7 @@
       ]
     },
     {
-      "rank": 28,
+      "rank": 27,
       "feature": "Count of objects affected by the previous effect",
       "description": "Add a Value for 'for each creature destroyed/sacrificed this way' counting results of the preceding effect.",
       "cards": 1,
@@ -916,7 +881,7 @@
       ]
     },
     {
-      "rank": 29,
+      "rank": 28,
       "feature": "Mana production variants",
       "description": "Add single-shared-color X mana and optional addMana.",
       "cards": 1,
@@ -936,7 +901,7 @@
       ]
     },
     {
-      "rank": 30,
+      "rank": 29,
       "feature": "Put onto battlefield tapped and attacking or attached",
       "description": "Add ops to put a card onto the battlefield tapped and attacking, or attached to a chosen creature.",
       "cards": 1,
@@ -956,27 +921,27 @@
       ]
     },
     {
-      "rank": 31,
-      "feature": "Static permission to cast spells with flash",
-      "description": "Add static rule letting players cast (matching) spells as though they had flash, optionally only during a given step.",
+      "rank": 30,
+      "feature": "Enter-with-counters rider on blink, reanimation and copy",
+      "description": "Let blink/graveyardToBattlefield/copy-as-enters ops place (variable) +1/+1 counters on the returned object.",
       "cards": 1,
       "weightedCards": 1,
-      "weightedDecks": 17321,
-      "slotShare": 0.0000206,
-      "xmageKnown": 1,
+      "weightedDecks": 18528,
+      "slotShare": 0.00002204,
+      "xmageKnown": 0,
       "members": [
         {
-          "name": "Final-Word Phantom",
-          "rank": 7986,
-          "decks": 17321,
-          "xmageBucket": "xmage-known-classes",
+          "name": "Recommission",
+          "rank": 7633,
+          "decks": 18528,
+          "xmageBucket": "xmage-custom-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema has no static permission to cast spells as though they had flash during each opponent's end step."
+          "reason": "The extra +1/+1 counter on a creature that enters this way has no form: graveyardToBattlefield cannot place counters, and no later effect can refer to the returned object."
         }
       ]
     },
     {
-      "rank": 32,
+      "rank": 31,
       "feature": "Select-by-target-player scope",
       "description": "Let selectors/ops scope to a targeted player's permanents (tap all, destroy all, return each commander).",
       "cards": 1,
@@ -996,7 +961,7 @@
       ]
     },
     {
-      "rank": 33,
+      "rank": 32,
       "feature": "Counters read from events and other permanents",
       "description": "Add Values for number/kind of counters placed in the triggering event and counters on another permanent (token P/T).",
       "cards": 2,
@@ -1024,7 +989,7 @@
       ]
     },
     {
-      "rank": 34,
+      "rank": 33,
       "feature": "Counterspell riders",
       "description": "Add counter variants: counter then put on battlefield under your control, counter unless pay X with tap-lands penalty, lose life per creature for countered object's controller.",
       "cards": 1,
@@ -1044,7 +1009,7 @@
       ]
     },
     {
-      "rank": 35,
+      "rank": 34,
       "feature": "Unless-you-do non-mana payments",
       "description": "Support 'unless you return a land / tap two creatures' as a choice with sacrifice-or-draw fallback.",
       "cards": 1,
@@ -1064,7 +1029,7 @@
       ]
     },
     {
-      "rank": 36,
+      "rank": 35,
       "feature": "Damage-would-kill replacement: exile instead",
       "description": "Add a this-turn replacement exiling creatures damaged by the effect that would die.",
       "cards": 1,
@@ -1084,7 +1049,7 @@
       ]
     },
     {
-      "rank": 37,
+      "rank": 36,
       "feature": "Ability cost forms",
       "description": "Add AbilityCost forms: exert this permanent, return a land you control to hand, exile a creature card from graveyard.",
       "cards": 1,
@@ -1129,14 +1094,6 @@
       "xmageBucket": "xmage-custom-classes",
       "trial": "docs/reviews/card-compiler-trial-02",
       "reason": "The 'put there this turn' restriction on a graveyard card has no schema form, and createTokenCopyOf can add types but not the Nightmare subtype."
-    },
-    {
-      "name": "Dalkovan Encampment",
-      "rank": 3303,
-      "decks": 49968,
-      "xmageBucket": "xmage-custom-classes",
-      "trial": "docs/reviews/card-compiler-trial-02",
-      "reason": "The schema cannot bind the two tokens created by the 'whenever you attack this turn' delayed trigger so that exactly those tokens are sacrificed at the next end step."
     },
     {
       "name": "Detection Tower",
@@ -1382,6 +1339,10 @@
       "by": "modeled"
     },
     {
+      "name": "Dalkovan Encampment",
+      "by": "modeled"
+    },
+    {
       "name": "Darksteel Monolith",
       "by": "modeled"
     },
@@ -1454,6 +1415,10 @@
       "by": "modeled"
     },
     {
+      "name": "Final-Word Phantom",
+      "by": "modeled"
+    },
+    {
       "name": "Fist of Suns",
       "by": "modeled"
     },
@@ -1479,6 +1444,10 @@
     },
     {
       "name": "Gorilla Shaman",
+      "by": "modeled"
+    },
+    {
+      "name": "Gorma, the Gullet",
       "by": "modeled"
     },
     {
@@ -1751,6 +1720,10 @@
     },
     {
       "name": "Umbra Mystic",
+      "by": "modeled"
+    },
+    {
+      "name": "Valkyrie's Call",
       "by": "modeled"
     },
     {

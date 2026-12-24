@@ -658,6 +658,9 @@ export function* cleanupStep(ctx: GameContext): GameGen<void> {
           entry.expires.setTurn >= ctx.state.turnNumber,
       );
     ctx.state.delayedTriggers = ctx.state.delayedTriggers.filter((dt) => dt.expiry !== 'cleanup');
+    for (const player of ctx.state.players)
+      if (player.emblems.some((emblem) => emblem.thisTurn !== undefined))
+        player.emblems = player.emblems.filter((emblem) => emblem.thisTurn === undefined);
     // End of TURN: "you don't lose this mana as steps and phases end" runs out here too, so
     // cleanup drains persistent mana as well (Klauth's is explicitly "until end of turn").
     emptyManaPools(ctx, true);

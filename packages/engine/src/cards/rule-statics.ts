@@ -171,6 +171,12 @@ export type RuleStatic =
       allPlayers?: true;
       /** "The first creature spell you cast each turn" (Radagast): only until one was cast. */
       firstMatchingSpellOfTurn?: true;
+      /** "The next sorcery spell you cast this turn" (Quicken): only until one is cast. */
+      nextMatchingSpell?: true;
+      /** How many spells the player had cast as a `nextMatchingSpell` permission was made. */
+      afterSpells?: number;
+      /** "During each opponent's end step" (Final-Word Phantom). */
+      condition?: Condition;
     }
   /**
    * "You may cast Dragon spells without paying their mana costs" (Dracogenesis), "you may pay
@@ -567,7 +573,9 @@ export type RuleStatic =
       kind: 'counterPlacementReplacement';
       filter: Selector;
       counter?: string;
+      /** 0: "can't have +1/+1 counters put on them" (Blightbeetle). */
       multiplier: number;
+      /** -1: "that many -1/-1 counters minus one" (Vizier of Remedies). */
       addition: number;
       /**
        * "If an EFFECT would put one or more counters" (Doubling Season): counters put as a cost,

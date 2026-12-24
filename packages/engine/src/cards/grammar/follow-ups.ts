@@ -64,6 +64,7 @@ export function earlierEffects(effects: readonly Effect[]): EarlierEffects {
 export function createsTokens(effect: Effect): boolean {
   return (
     effect.op === 'createToken' ||
+    effect.op === 'createTokenAttacking' ||
     effect.op === 'createTokenCopyOf' ||
     effect.op === 'createTokenCopiesOfEach'
   );

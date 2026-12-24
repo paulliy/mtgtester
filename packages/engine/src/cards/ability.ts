@@ -1892,6 +1892,8 @@ export type Effect =
       under?: 'owner';
       /** "… to the battlefield tapped" (Splendid Reclamation). */
       tapped?: true;
+      /** What each becomes as it enters: "It's a black Zombie in addition to its other … types". */
+      becomes?: CharacteristicChange[];
       /** "… with mana value X [or less]" (Immortal Servitude, Ascend from Avernus). */
       minManaValue?: Value;
       maxManaValue?: Value;
@@ -2080,6 +2082,13 @@ export type Effect =
       /** "Target player gets an emblem" (Rowan Kenrith): that player owns it, not the controller. */
       forPlayer?: EffectRef;
     }
+  /**
+   * "Whenever you gain life this turn, each opponent loses that much life" (Vizkopa Guildmage): a
+   * delayed triggered ability that triggers on every such event until the turn ends (CR 603.7b).
+   * `ruleStatics` is the same for a rule: "You may cast creature spells this turn as though they
+   * had flash" (Winding Canyons).
+   */
+  | { op: 'thisTurnAbility'; abilities: Ability[]; ruleStatics?: RuleStatic[] }
   | { op: 'gainLife'; amount: Value } // controller gains
   /** "Each player gains N life", in APNAP order (CR 101.4). */
   | { op: 'eachPlayerGainsLife'; amount: Value }
@@ -2611,6 +2620,8 @@ export type Effect =
       withCounter?: string;
       /** "… with a hexproof counter and an indestructible counter on it" (Perennation). */
       entersWith?: { counter: string; count: number }[];
+      /** What each becomes as it enters: "It's a black Zombie in addition to its other … types". */
+      becomes?: CharacteristicChange[];
     }
   /**
    * "Put target creature card from a graveyard onto the battlefield under your control. You
@@ -3612,6 +3623,8 @@ export type Effect =
       returnUnder: 'owner' | 'sourceController';
       tapped?: true;
       counter?: string;
+      /** "It has flying and is an Angel in addition to its other types" (Valkyrie's Call). */
+      becomes?: CharacteristicChange[];
     }
   /**
    * "Exile it at the beginning of the next end step" right after "create a … token" (Daring
@@ -3679,6 +3692,8 @@ export type Effect =
   | {
       op: 'reanimateEachChosen';
       targetSlot: number;
+      /** What each becomes as it enters: "It's a black Zombie in addition to its other … types". */
+      becomes?: CharacteristicChange[];
       counter?: string;
       addTypes?: string[];
       /** "… to the battlefield tapped". */

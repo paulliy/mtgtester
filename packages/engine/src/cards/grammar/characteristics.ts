@@ -99,7 +99,7 @@ function parseDescription(text: string, out: Parsed, opts: CharacteristicOpts): 
   let additive = false;
   // Retained types (CR 205.1b): "in addition to its other types", "that's still a land".
   const tail = rest.match(
-    /^(.*?),?(?: in addition to (?:its|his|her|their) other (creature )?types| that(?:'s| are) still (?:a land|lands))$/,
+    /^(.*?),?(?: in addition to (?:its|his|her|their) other (colors and )?(?:creature )?types| that(?:'s| are) still (?:a land|lands))$/,
   );
   if (tail !== null) {
     additive = true;
@@ -137,6 +137,7 @@ function parseDescription(text: string, out: Parsed, opts: CharacteristicOpts): 
     out.colors.push({
       layer: 5,
       setColors: words[0] === 'colorless' ? [] : words.map((word) => COLOR_WORDS[word] as Color),
+      ...(tail?.[2] === undefined ? {} : { add: true as const }),
     });
     noun = noun.slice((colors[0] as string).trimEnd().length).trim();
   }

@@ -40279,6 +40279,380 @@
       ],
       "gameplayAiScenarioIds": []
     },
+    "f19e7c5c-67fa-4ae4-89b8-afa0e08a6c48": {
+      "name": "Vizkopa Guildmage",
+      "oracleSha256": "887bc4d642977c1a3607a3b8f1bec9157a4e377aa7dd9b25f97cb5eec43b2f57",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{1}{W}{B}: Target creature gains lifelink until end of turn.",
+          "implementation": ["interpreter: lifelink until end of turn"],
+          "engineTestIds": ["cards/vizkopa-guildmage.test.ts::vizkopa-guildmage-lifelink"],
+          "viewerScenarioIds": ["vizkopa-guildmage-lifelink"]
+        },
+        {
+          "oracleText": "{1}{W}{B}: Whenever you gain life this turn, each opponent loses that much life.",
+          "implementation": [
+            "interpreter: a delayed trigger that triggers each time you gain life this turn (CR 603.7b)"
+          ],
+          "engineTestIds": ["cards/vizkopa-guildmage.test.ts::vizkopa-guildmage-drains"],
+          "viewerScenarioIds": ["vizkopa-guildmage-drains"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "33a90122-7280-4481-9b97-5879194cae40": {
+      "name": "Dalkovan Encampment",
+      "oracleSha256": "1e710ed32da842148720f0bc258a4d713d6e0e1cb6b478511a5ecc677e985587",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This land enters tapped unless you control a Swamp or a Mountain.",
+          "implementation": ["interpreter: enters tapped unless you control a Swamp or a Mountain"],
+          "engineTestIds": ["cards/dalkovan-encampment.test.ts::dalkovan-encampment-enters"],
+          "viewerScenarioIds": ["dalkovan-encampment-enters"]
+        },
+        {
+          "oracleText": "{T}: Add {W}.",
+          "implementation": ["interpreter: one white mana"],
+          "engineTestIds": ["cards/dalkovan-encampment.test.ts::dalkovan-encampment-enters"],
+          "viewerScenarioIds": ["dalkovan-encampment-enters"]
+        },
+        {
+          "oracleText": "{2}{W}, {T}: Whenever you attack this turn, create two 1/1 red Warrior creature tokens that are tapped and attacking. Sacrifice them at the beginning of the next end step.",
+          "implementation": [
+            "interpreter: whenever you attack this turn, two attacking Warriors, sacrificed at the next end step (CR 508.4, 603.7b)"
+          ],
+          "engineTestIds": ["cards/dalkovan-encampment.test.ts::dalkovan-encampment-warriors"],
+          "viewerScenarioIds": ["dalkovan-encampment-warriors"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "9148f2cb-5594-463c-a21b-a67706ec46d1": {
+      "name": "Flitterwing Nuisance",
+      "oracleSha256": "edd80690368f1bb27618869c2f70ecacd191c72eb5d9b79f3d87788367fede5b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: flying"],
+          "engineTestIds": ["cards/flitterwing-nuisance.test.ts::flitterwing-nuisance-enters"],
+          "viewerScenarioIds": ["flitterwing-nuisance-enters"]
+        },
+        {
+          "oracleText": "This creature enters with a -1/-1 counter on it.",
+          "implementation": ["interpreter: enters with a -1/-1 counter"],
+          "engineTestIds": [
+            "cards/flitterwing-nuisance.test.ts::flitterwing-nuisance-draws",
+            "cards/flitterwing-nuisance.test.ts::flitterwing-nuisance-enters"
+          ],
+          "viewerScenarioIds": ["flitterwing-nuisance-draws", "flitterwing-nuisance-enters"]
+        },
+        {
+          "oracleText": "{2}{U}, Remove a counter from this creature: Whenever a creature you control deals combat damage to a player or planeswalker this turn, draw a card.",
+          "implementation": [
+            "interpreter: a counter as a cost, and a card for each creature that connects this turn"
+          ],
+          "engineTestIds": ["cards/flitterwing-nuisance.test.ts::flitterwing-nuisance-draws"],
+          "viewerScenarioIds": ["flitterwing-nuisance-draws"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "5fae52ed-1b84-406e-951d-b0d329dc48a7": {
+      "name": "Glimpse of Nature",
+      "oracleSha256": "2c39270b43b600096769c0404781183ad442e966e09fb9cd10b63855aa979ee6",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever you cast a creature spell this turn, draw a card.",
+          "implementation": [
+            "interpreter: a card for each creature spell you cast this turn (CR 603.7b)"
+          ],
+          "engineTestIds": ["cards/glimpse-of-nature.test.ts::glimpse-of-nature-creature-spell"],
+          "viewerScenarioIds": ["glimpse-of-nature-creature-spell"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "63e6cb7d-cc27-4200-85fc-ff6472318c1a": {
+      "name": "Massacre Girl",
+      "oracleSha256": "990de366ad8cd8d6c72c2eb00224523a7ad259b1791c186b24dd1338d17bbaac",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Menace",
+          "implementation": ["interpreter: menace"],
+          "engineTestIds": ["cards/massacre-girl.test.ts::massacre-girl-chain"],
+          "viewerScenarioIds": ["massacre-girl-chain"]
+        },
+        {
+          "oracleText": "When Massacre Girl enters, each other creature gets -1/-1 until end of turn. Whenever a creature dies this turn, each creature other than Massacre Girl gets -1/-1 until end of turn.",
+          "implementation": [
+            "interpreter: -1/-1 for each other creature, and again each time a creature dies this turn"
+          ],
+          "engineTestIds": ["cards/massacre-girl.test.ts::massacre-girl-chain"],
+          "viewerScenarioIds": ["massacre-girl-chain"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "95c0611a-b6f1-4cb8-8b47-73aa9c2a7d2c": {
+      "name": "Noxious Assault",
+      "oracleSha256": "0a740c3b9d17bea0ae118e51c98fdb4c61c50c9c9a70eb8a57945f3c8f0e1249",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Creatures you control get +2/+2 until end of turn. Whenever a creature blocks this turn, its controller gets a poison counter.",
+          "implementation": [
+            "interpreter: +2/+2 for your creatures, and a poison counter for the controller of each creature that blocks this turn (CR 122.1)"
+          ],
+          "engineTestIds": ["cards/noxious-assault.test.ts::noxious-assault-blocked"],
+          "viewerScenarioIds": ["noxious-assault-blocked"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "622e2561-48b1-4aca-9abb-9a3c284dcceb": {
+      "name": "Winding Canyons",
+      "oracleSha256": "4aaa56518fb2110cf1139614c2cba287d4ca35f87d6149e04c892a61b8c7523a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {C}.",
+          "implementation": ["interpreter: one colorless mana"],
+          "engineTestIds": ["cards/winding-canyons.test.ts::winding-canyons-mana"],
+          "viewerScenarioIds": ["winding-canyons-mana"]
+        },
+        {
+          "oracleText": "{2}, {T}: You may cast creature spells this turn as though they had flash.",
+          "implementation": [
+            "interpreter: creature spells as though they had flash this turn (CR 601.3b)"
+          ],
+          "engineTestIds": ["cards/winding-canyons.test.ts::winding-canyons-opponents-turn"],
+          "viewerScenarioIds": ["winding-canyons-opponents-turn"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "747f6d0f-3c10-4fef-b7ae-f578c8964ab5": {
+      "name": "Progenitor's Icon",
+      "oracleSha256": "12073391d1a52fcff13256b43604cbce5a184e92b87c46481bdf252aa8a645a0",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "As this artifact enters, choose a creature type.",
+          "implementation": ["interpreter: a creature type chosen as it enters"],
+          "engineTestIds": ["cards/progenitors-icon.test.ts::progenitors-icon-next-beast"],
+          "viewerScenarioIds": ["progenitors-icon-next-beast"]
+        },
+        {
+          "oracleText": "{T}: Add one mana of any color.",
+          "implementation": ["interpreter: one mana of any color"],
+          "engineTestIds": ["cards/progenitors-icon.test.ts::progenitors-icon-mana"],
+          "viewerScenarioIds": ["progenitors-icon-mana"]
+        },
+        {
+          "oracleText": "{T}: The next spell of the chosen type you cast this turn can be cast as though it had flash.",
+          "implementation": [
+            "interpreter: the next spell of the chosen type can be cast as though it had flash"
+          ],
+          "engineTestIds": ["cards/progenitors-icon.test.ts::progenitors-icon-next-beast"],
+          "viewerScenarioIds": ["progenitors-icon-next-beast"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f07db0f7-7d25-4395-9af3-6b0ca9197b61": {
+      "name": "Final-Word Phantom",
+      "oracleSha256": "96a04d8d95a5efc12eab57c3275a800fe2ba216d84ed3a73173cce1a93df7bdc",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flash",
+          "implementation": ["interpreter: flash"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: flying"],
+          "engineTestIds": ["cards/final-word-phantom.test.ts::final-word-phantom-end-step"],
+          "viewerScenarioIds": ["final-word-phantom-end-step"]
+        },
+        {
+          "oracleText": "During each opponent's end step, you may cast spells as though they had flash.",
+          "implementation": [
+            "interpreter: spells as though they had flash during each opponent's end step (CR 601.3b)"
+          ],
+          "engineTestIds": ["cards/final-word-phantom.test.ts::final-word-phantom-end-step"],
+          "viewerScenarioIds": ["final-word-phantom-end-step"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "79770e65-740a-44c7-bea2-a24e6a722c22": {
+      "name": "Vizier of Remedies",
+      "oracleSha256": "7961d3211be7fde2d8e4fa59fd6b52ea2573c8af9912d7d691b956b1ffd66d6f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "If one or more -1/-1 counters would be put on a creature you control, that many -1/-1 counters minus one are put on it instead.",
+          "implementation": [
+            "interpreter: one fewer -1/-1 counter for creatures you control (CR 614.1a)"
+          ],
+          "engineTestIds": ["cards/vizier-of-remedies.test.ts::vizier-of-remedies-minus-one"],
+          "viewerScenarioIds": ["vizier-of-remedies-minus-one"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "34ceb733-0329-4c1b-8d75-25c34fd4400f": {
+      "name": "Mowu, Loyal Companion",
+      "oracleSha256": "0606565450f607750be46cd45f8667db9a1c853b42a413207ffb8e45a98a8dcd",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Vigilance, trample",
+          "implementation": ["interpreter: vigilance and trample"],
+          "engineTestIds": ["cards/mowu-loyal-companion.test.ts::mowu-loyal-companion-three"],
+          "viewerScenarioIds": ["mowu-loyal-companion-three"]
+        },
+        {
+          "oracleText": "If one or more +1/+1 counters would be put on Mowu, that many plus one +1/+1 counters are put on it instead.",
+          "implementation": ["interpreter: one more +1/+1 counter for itself (CR 614.1a)"],
+          "engineTestIds": ["cards/mowu-loyal-companion.test.ts::mowu-loyal-companion-three"],
+          "viewerScenarioIds": ["mowu-loyal-companion-three"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b4cd7e4e-4b63-41a1-bfad-2840a96f84bb": {
+      "name": "Blightbeetle",
+      "oracleSha256": "1a7e87c20af3d63a59a0e52748f6830184df90952c2d90c57db6d86fbc67af0d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Protection from green (This creature can't be blocked, targeted, dealt damage, enchanted, or equipped by anything green.)",
+          "implementation": ["interpreter: protection from green"],
+          "engineTestIds": ["cards/blightbeetle.test.ts::blightbeetle-no-counters"],
+          "viewerScenarioIds": ["blightbeetle-no-counters"]
+        },
+        {
+          "oracleText": "Creatures your opponents control can't have +1/+1 counters put on them.",
+          "implementation": [
+            "interpreter: opponents' creatures can't have +1/+1 counters put on them (CR 101.2)"
+          ],
+          "engineTestIds": ["cards/blightbeetle.test.ts::blightbeetle-no-counters"],
+          "viewerScenarioIds": ["blightbeetle-no-counters"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ae5f30cc-a22e-4fbb-9510-e9429de3623c": {
+      "name": "Gorma, the Gullet",
+      "oracleSha256": "c071aecb36da081513cf071c83b2e9a0b38e14c9927eef45b799f91b4b01b4f5",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Lifelink",
+          "implementation": ["interpreter: lifelink"],
+          "engineTestIds": ["cards/gorma-the-gullet.test.ts::gorma-the-gullet-one-died"],
+          "viewerScenarioIds": ["gorma-the-gullet-one-died"]
+        },
+        {
+          "oracleText": "Whenever another creature you control dies, put a +1/+1 counter on Gorma.",
+          "implementation": [
+            "interpreter: a +1/+1 counter whenever another of your creatures dies"
+          ],
+          "engineTestIds": ["cards/gorma-the-gullet.test.ts::gorma-the-gullet-one-died"],
+          "viewerScenarioIds": ["gorma-the-gullet-one-died"]
+        },
+        {
+          "oracleText": "Nontoken creatures you control enter with an additional +1/+1 counter on them for each creature that died under your control this turn.",
+          "implementation": [
+            "interpreter: your nontoken creatures enter with a counter for each that died under your control this turn (CR 614.1c)"
+          ],
+          "engineTestIds": ["cards/gorma-the-gullet.test.ts::gorma-the-gullet-one-died"],
+          "viewerScenarioIds": ["gorma-the-gullet-one-died"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "4e769107-0f32-4181-9e57-ffebc2228d3a": {
+      "name": "Rise from the Grave",
+      "oracleSha256": "e6d9f44f26ac7ebf3bcb0e09b5f436b4d2e69747d7c3d62a998a1190b7e71aea",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Put target creature card from a graveyard onto the battlefield under your control. That creature is a black Zombie in addition to its other colors and types.",
+          "implementation": [
+            "interpreter: a creature card from any graveyard that is also a black Zombie as it enters (CR 611.2e)"
+          ],
+          "engineTestIds": ["cards/rise-from-the-grave.test.ts::rise-from-the-grave-zombie"],
+          "viewerScenarioIds": ["rise-from-the-grave-zombie"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "922c6e1b-abcf-40e0-847e-9ebb7d0b6fd4": {
+      "name": "Grimoire of the Dead",
+      "oracleSha256": "1ee5f2c1dd0eea65c46586b588a9e0f9153466a6ad58128bbd220a50c3156e55",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{1}, {T}, Discard a card: Put a study counter on Grimoire of the Dead.",
+          "implementation": ["interpreter: discard a card, and put a study counter on it"],
+          "engineTestIds": ["cards/grimoire-of-the-dead.test.ts::grimoire-of-the-dead-studies"],
+          "viewerScenarioIds": ["grimoire-of-the-dead-studies"]
+        },
+        {
+          "oracleText": "{T}, Remove three study counters from Grimoire of the Dead and sacrifice it: Put all creature cards from all graveyards onto the battlefield under your control. They're black Zombies in addition to their other colors and types.",
+          "implementation": [
+            "interpreter: every creature card from every graveyard, under your control, also a black Zombie"
+          ],
+          "engineTestIds": ["cards/grimoire-of-the-dead.test.ts::grimoire-of-the-dead-all"],
+          "viewerScenarioIds": ["grimoire-of-the-dead-all"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "27400927-9aba-4fb3-90c4-490d01969e60": {
+      "name": "Valkyrie's Call",
+      "oracleSha256": "27b5f323e5dbdef72addbde60bc34b06123278839deca14d95b9be25c828b359",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever a nontoken, non-Angel creature you control dies, return that card to the battlefield under its owner's control with a +1/+1 counter on it. It has flying and is an Angel in addition to its other types.",
+          "implementation": [
+            "interpreter: a nontoken, non-Angel creature returns with a +1/+1 counter, with flying and as an Angel too"
+          ],
+          "engineTestIds": [
+            "cards/valkyries-call.test.ts::valkyries-call-returns",
+            "cards/valkyries-call.test.ts::valkyries-call-angel"
+          ],
+          "viewerScenarioIds": ["valkyries-call-returns", "valkyries-call-angel"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "0eeab568-9186-4813-87e7-9c1e6a7c76e7": {
+      "name": "Fated Return",
+      "oracleSha256": "af302474763007db8047d6b80c762c5758f4e5b84615dbe95b76c15962a27e31",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Put target creature card from a graveyard onto the battlefield under your control. It gains indestructible. If it's your turn, scry 2.",
+          "implementation": [
+            "interpreter: a creature card from any graveyard, indestructible for as long as it stays, and scry 2 on your turn"
+          ],
+          "engineTestIds": ["cards/fated-return.test.ts::fated-return-opponents-turn"],
+          "viewerScenarioIds": ["fated-return-opponents-turn"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
     "cfb8cdde-11f6-441a-942b-32d8c191fc90": {
       "name": "Nyx Lotus",
       "oracleSha256": "d7765fda4c58e3b368450152ae7791d8a3195c81b140994bba66eb97f9234127",

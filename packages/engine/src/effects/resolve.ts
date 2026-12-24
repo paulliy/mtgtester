@@ -5917,6 +5917,7 @@ function* executeAbilityEffects(
                 zone: 'battlefield',
                 ...(effect.under === 'owner' ? {} : { controllerId: source.controllerId }),
                 ...(effect.tapped === true ? { entersTapped: true } : {}),
+                ...(effect.becomes === undefined ? {} : { becomes: effect.becomes }),
               }
             : { zone: 'hand' },
         );
@@ -6120,6 +6121,38 @@ function* executeAbilityEffects(
           ...(effect.ruleStatics === undefined ? {} : { ruleStatics: effect.ruleStatics }),
         });
         emit(ctx, 'createEmblem', { player: owner.id, name: effect.name }, owner.id);
+        break;
+      }
+      case 'thisTurnAbility': {
+        // Kept with the player's emblems, which every event already reads, until cleanup. "The
+        // chosen type" (Progenitor's Icon) is fixed now, while the source is known to have it.
+        const chosen = ctx.state.battlefield.find((perm) => perm.id === source.id)?.chosenOption;
+        controller.emblems.push({
+          id: `emblem-${ctx.state.nextObjectNum++}`,
+          name: ctx.defs.get(source.oracleId)?.name ?? source.name,
+          controllerId: controller.id,
+          abilities: effect.abilities,
+          ...(effect.ruleStatics === undefined
+            ? {}
+            : {
+                ruleStatics: bindChosenSubtype(
+                  effect.ruleStatics,
+                  chosen === undefined ? [] : [chosen],
+                ).map((rule) =>
+                  rule.kind === 'castAsThoughFlash' && rule.nextMatchingSpell === true
+                    ? {
+                        ...rule,
+                        afterSpells: controller.spellsCastThisTurnRecords?.length ?? 0,
+                      }
+                    : rule,
+                ),
+              }),
+          thisTurn: {
+            sourceCardId: source.cardId,
+            ...(source.id === undefined ? {} : { sourceObjectId: source.id }),
+            sourceOracleId: source.oracleId as never,
+          },
+        });
         break;
       }
       case 'gainEnergy': {
@@ -9916,6 +9949,7 @@ function* executeAbilityEffects(
             'enters',
             [...created, ...extras].map((permanent) => ({ permanent })),
           );
+          createdThisResolutionEvent.push(...created, ...extras);
           // "Sacrifice them": every token this creation event made, a replacement's addition
           // (Queen Allenal's Soldier) included.
           if (effect.sacrificeAt === 'endStep')
@@ -10815,6 +10849,7 @@ function* executeAbilityEffects(
               effect.entersWith.map(({ counter, count }) => [counter, count]),
             ),
           }),
+          ...(effect.becomes === undefined ? {} : { becomes: effect.becomes }),
         });
         if (effect.gainsHaste === true && entered !== null && entered.zone === 'battlefield')
           ctx.state.effects.push({
@@ -13165,6 +13200,7 @@ function* executeAbilityEffects(
           controllerId: effect.returnUnder === 'owner' ? card.ownerId : source.controllerId,
           ...(effect.tapped === true ? { entersTapped: true } : {}),
           ...(effect.counter === undefined ? {} : { withCounters: { [effect.counter]: 1 } }),
+          ...(effect.becomes === undefined ? {} : { becomes: effect.becomes }),
         });
         if (returned !== null && returned.zone === 'battlefield')
           emit(ctx, 'graveyardToBattlefield', { target: card.name, source: source.name });
@@ -13264,6 +13300,7 @@ function* executeAbilityEffects(
           controllerId: source.controllerId,
           ...(effect.counter === undefined ? {} : { withCounters: { [effect.counter]: 1 } }),
           ...(effect.addTypes === undefined ? {} : { addTypes: effect.addTypes }),
+          ...(effect.becomes === undefined ? {} : { becomes: effect.becomes }),
           ...(effect.tapped === true ? { entersTapped: true } : {}),
         });
         break;
@@ -17928,7 +17965,7 @@ function timesCount(effect: Effect, n: number): Effect {
  * a different choice. Unbound (`chosen` absent), the effects are returned as they are and the
  * selector still matches nothing.
  */
-function bindChosenSubtype(effects: Effect[], types: readonly string[]): Effect[] {
+function bindChosenSubtype<T>(effects: T[], types: readonly string[]): T[] {
   const [chosen] = types;
   if (chosen === undefined) return effects;
   const bind = (node: unknown): unknown => {
@@ -17941,7 +17978,7 @@ function bindChosenSubtype(effects: Effect[], types: readonly string[]): Effect[
         : { kind: 'anyOf', of: types.map((value) => ({ kind: 'subtype', value })) };
     return Object.fromEntries(Object.entries(record).map(([key, value]) => [key, bind(value)]));
   };
-  return bind(effects) as Effect[];
+  return bind(effects) as T[];
 }
 
 /** "Legendary Creature — Dragon" with Artifact added: "Legendary Artifact Creature — Dragon". */
