@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "card": "Fates' Reversal",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "fates-reversal-return",
+      "title": "Fates' Reversal: a creature card",
+      "clauses": [1],
+      "instructions": [
+        "Cast Fates' Reversal on Scenario Bear in the graveyard and enter Tomb of Annihilation."
+      ],
+      "expectedOutcome": "Scenario Bear is in hand and each player loses 1 life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Swamp", "Swamp"],
+          "graveyard": ["Scenario Bear"],
+          "hand": ["Fates' Reversal"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Fates' Reversal/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Tomb of Annihilation/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 39
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 39
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 39
+          }
+        },
+        {
+          "life": {
+            "player": "P4",
+            "equals": 39
+          }
+        }
+      ]
+    }
+  ]
+}

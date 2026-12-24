@@ -153,7 +153,7 @@ Source: EDHREC average decks of the top 500 commanders, fetched 2026-12-01; Orac
 | Tifa Lockhart | blocked | 68/77 |  | Conduit of Worlds, Invigorate, Loot, Exuberant Explorer, Mightform Harmonizer, Planar Engineering, Ram Through, +3 more |
 | Morophon, the Boundless | blocked | 86/92 |  | Amoeboid Changeling, Leyline of the Guildpact, Mutable Explorer, Reaper King, Shapesharer, Unsettled Mariner |
 | Fynn, the Fangbearer | blocked | 65/72 |  | Bow of Nylea, Contaminant Grafter, Guardian Project, Planewide Celebration, Questing Beast, Ram Through, +1 more |
-| Zada, Hedron Grinder | blocked | 59/72 |  | Dwarven Mine, Frontline Heroism, Haste Magic, Hexing Squelcher, Howlsquad Heavy, Kick in the Door, +7 more |
+| Zada, Hedron Grinder | blocked | 60/72 |  | Dwarven Mine, Frontline Heroism, Haste Magic, Hexing Squelcher, Howlsquad Heavy, Legion Warboss, +6 more |
 | Tovolar, Dire Overlord | blocked | 43/81 |  | Arlinn Kord // Arlinn, Embraced by the Moon, Arlinn, the Pack's Hope // Arlinn, the Moon's Fury, Avabruck Caretaker // Hollowhenge Huntmaster, Breakneck Rider // Neck Breaker, Cemetery Prowler, Child of the Pack // Savage Packmate, +32 more |
 | Iroh, Grand Lotus | blocked | 64/86 |  | Aang's Journey, Doc Aurlock, Grizzled Genius, Electro, Assaulting Battery, Elemental Teachings, Energybending, Firebending Lesson, +16 more |
 | Lightning, Army of One | blocked | 66/82 |  | Akiri, Fearless Voyager, Brotherhood Regalia, Buster Sword, Cloud, Midgar Mercenary, Fighter Class, Firion, Wild Rose Warrior, +10 more |
@@ -207,7 +207,7 @@ Source: EDHREC average decks of the top 500 commanders, fetched 2026-12-01; Orac
 | Jon Irenicus, Shattered One | blocked | 62/81 |  | Archfiend of the Dross, Curse of Verbosity, Drinker of Sorrow, Ebonblade Reaper, Evil Eye of Orms-by-Gore, Evil Eye of Urborg, +13 more |
 | Yurlok of Scorch Thrash | blocked | 65/84 |  | Barbflare Gremlin, Belbe, Corrupted Observer, Comet Storm, Horizon Stone, Lavalanche, Lavaleaper, +13 more |
 | Tergrid, God of Fright | blocked | 67/74 |  | Aclazotz, Deepest Betrayal // Temple of the Dead, Phyrexian Obliterator, Pox, The Eldest Reborn, The Raven Man, Torment of Hailfire, +1 more |
-| Sefris of the Hidden Ways | blocked | 65/90 |  | Acererak the Archlich, Archon of Cruelty, Bar the Gate, Barrowin of Clan Undurr, Dungeon Delver, Dungeon Map, +19 more |
+| Sefris of the Hidden Ways | blocked | 75/90 |  | Acererak the Archlich, Archon of Cruelty, Barrowin of Clan Undurr, Ghostly Pilferer, Nadaar, Selfless Paladin, Ravenloft Adventurer, +9 more |
 | Omo, Queen of Vesuva | blocked | 71/94 |  | Aggressive Biomancy, Aven Courier, Dark Depths, Desert Warfare, Doppelgang, Finale of Revelation, +17 more |
 | Doctor Doom, King of Latveria | blocked | 66/89 |  | Archnemesis, Baron Strucker, HYDRA Overlord, Construct a Cosmic Cube, Containment Construct, Cool but Rude, Currency Converter, +17 more |
 | Sonic the Hedgehog | blocked | 72/87 |  | Amy Rose, Arthur, Marigold Knight, Aurelia, the Law Above, Enduring Curiosity, Fire Magic, Frostcliff Siege, +9 more |
@@ -522,7 +522,7 @@ Source: EDHREC average decks of the top 500 commanders, fetched 2026-12-01; Orac
 | Narset, Enlightened Master | blocked | 78/89 |  | Aminatou's Augury, Expropriate, Long-Term Plans, Narset of the Ancient Way, Narset, Enlightened Master, Narset, Parter of Veils, +5 more |
 | Rivaz of the Claw | blocked | 74/82 |  | Ancient Brass Dragon, Decadent Dragon // Expensive Taste, Goldspan Dragon, Hellkite Tyrant, Immersturm Predator, Scourge of the Throne, +2 more |
 | Elminster | blocked | 63/82 |  | Aminatou's Augury, Approach of the Second Sun, Clone Legion, Deification, Elminster, Elminster's Simulacrum, +13 more |
-| Nine-Fingers Keene | blocked | 66/93 |  | Archelos, Lagoon Mystic, Black Dragon Gate, Bonny Pall, Clearcutter, Conduit of Worlds, Explore the Underdark, Gate Colossus, +21 more |
+| Nine-Fingers Keene | blocked | 67/93 |  | Archelos, Lagoon Mystic, Black Dragon Gate, Bonny Pall, Clearcutter, Conduit of Worlds, Gate Colossus, Gond Gate, +20 more |
 | Arixmethes, Slumbering Isle | blocked | 66/81 | Koma, World-Eater, Stormsurge Kraken | Arixmethes, Slumbering Isle, Dark Depths, Kiora Bests the Sea God, Koma, Cosmos Serpent, Lorthos, the Tidemaker, Planar Genesis, +7 more |
 | Amalia Benavides Aguirre | blocked | 67/84 |  | Ajani Resolute, Amalia Benavides Aguirre, Case of the Uneaten Feast, Cleric Class, Daxos, Blessed by the Sun, Enduring Tenacity, +11 more |
 | Anzrag, the Quake-Mole | blocked | 68/80 |  | Anara, Wolvid Familiar, Anzrag, the Quake-Mole, Compelled Duel, General Marhault Elsdragon, Invasion Plans, Irresistible Prey, +6 more |
@@ -583,4 +583,4 @@ Ranked by decks where the card is the only unmodeled card, then by decks where i
 | Torment of Hailfire | 0 | 0 | 12 |
 | Bloodghast | 0 | 0 | 11 |
 
-3369 more cards in the JSON report.
+3357 more cards in the JSON report.

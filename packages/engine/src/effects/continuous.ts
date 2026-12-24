@@ -1142,6 +1142,7 @@ function applyOpTo(
         if (chars.activatedAbilities) chars.activatedAbilities = [];
         chars.ward = null;
         delete chars.toxic;
+        delete chars.additionalRoomTriggers;
         chars.protectionFrom = [];
         // Its own printed evasion goes; a restriction something else imposes stays (Aqueous Form).
         chars.cantBeBlocked = chars.imposedCantBeBlocked === true;
@@ -1172,6 +1173,8 @@ function applyOpTo(
       } else if ('addToxic' in op) {
         // Instances of toxic add up (CR 702.164b).
         chars.toxic = (chars.toxic ?? 0) + op.addToxic;
+      } else if ('addRoomAbilityTrigger' in op) {
+        chars.additionalRoomTriggers = (chars.additionalRoomTriggers ?? 0) + 1;
       } else if ('setCantBeBlocked' in op) {
         chars.cantBeBlocked = true;
         chars.imposedCantBeBlocked = true;
@@ -1363,6 +1366,9 @@ function cloneWork(work: WorkMap): WorkMap {
         keywords: [...entry.chars.keywords],
         ward: entry.chars.ward,
         ...(entry.chars.toxic !== undefined ? { toxic: entry.chars.toxic } : {}),
+        ...(entry.chars.additionalRoomTriggers !== undefined
+          ? { additionalRoomTriggers: entry.chars.additionalRoomTriggers }
+          : {}),
         protectionFrom: [...entry.chars.protectionFrom],
         cantBeBlocked: entry.chars.cantBeBlocked,
         ...(entry.chars.imposedCantBeBlocked === undefined
@@ -1533,6 +1539,7 @@ function finishLayer4(ctx: GameContext, work: WorkMap): void {
       chars.triggers = [];
       chars.ward = null;
       delete chars.toxic;
+      delete chars.additionalRoomTriggers;
       chars.protectionFrom = [];
     }
 

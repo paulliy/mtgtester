@@ -50,6 +50,7 @@ import {
   returnExiledUntilLeaves,
   applyAttachedControl,
 } from '../state/objects';
+import { removeFinishedDungeons, takeInitiative } from '../state/dungeons';
 import {
   gatherRuleStatics,
   getDefByOracleId,
@@ -198,6 +199,7 @@ function* processEliminations(ctx: GameContext): GameGen<void> {
     player.library = [];
     player.graveyard = [];
     player.commandZone = [];
+    delete player.dungeon;
 
     // Combat cleanup: their creatures are gone; attackers pointed at them stand down
     // (CR 800.4e — no combat damage is assigned to a player who has left).
@@ -237,6 +239,14 @@ function* processEliminations(ctx: GameContext): GameGen<void> {
           : (s.turnOrder[s.activePlayerIndex] ?? null);
       s.monarchPlayerId = successor;
       if (successor !== null) emit(ctx, 'monarch', { player: successor }, successor);
+    }
+    // CR 726.4: the initiative passes on the same way, and taking it triggers (CR 726.2).
+    if (s.initiativePlayerId === player.id) {
+      delete s.initiativePlayerId;
+      const active = s.players.find((p) => p.id === s.currentTurnPlayer);
+      const successor =
+        active !== undefined && !active.hasLost ? active.id : s.turnOrder[s.activePlayerIndex];
+      if (successor !== undefined) takeInitiative(ctx, successor);
     }
   }
 
@@ -320,6 +330,9 @@ function* sbaPass(ctx: GameContext, resume?: object): GameGen<boolean> {
     yield* processEliminations(ctx);
     return true;
   }
+
+  // CR 309.6: a completed dungeon leaves the game.
+  if (removeFinishedDungeons(ctx)) return true;
 
   // Determine all lethal/zero-characteristic deaths from one board state. Moving
   // the first creature early loses dying watchers and can remove an anthem before

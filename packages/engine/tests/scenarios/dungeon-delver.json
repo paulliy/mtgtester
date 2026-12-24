@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "card": "Dungeon Delver",
+  "supportCards": [
+    {
+      "name": "Scenario Captain",
+      "typeLine": "Legendary Creature — Human Soldier",
+      "manaCost": "{W}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "dungeon-delver-commander",
+      "title": "Dungeon Delver: your commander",
+      "clauses": [1],
+      "instructions": [
+        "With your commander, Scenario Captain, on the battlefield, activate Dungeon Map and enter Tomb of Annihilation."
+      ],
+      "expectedOutcome": "Trapped Entry triggers twice, so each player loses 2 life.",
+      "commanders": {
+        "P1": ["Scenario Captain"]
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Dungeon Delver",
+            "Scenario Captain",
+            "Dungeon Map",
+            "Wastes",
+            "Wastes",
+            "Wastes"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Dungeon Map.*Venture/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Tomb of Annihilation/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Trapped Entry/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 38
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 38
+          }
+        },
+        {
+          "life": {
+            "player": "P4",
+            "equals": 38
+          }
+        }
+      ]
+    }
+  ]
+}

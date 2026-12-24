@@ -1,6 +1,7 @@
 {
   "schemaVersion": 1,
   "names": {
+    "Aarakocra Sneak": "d37a0ce8f1c6a3e756a088b7ef23dd5b924762dbbeb5ff34c04d03b20c90cec7",
     "Abandoned Air Temple": "f8b0936ad7feb464189360e83f147f03dc81abf42b3b6435fb92b54832e53e5b",
     "Aberrant": "9585bd9575e0f3f9929ec5775c6734b3038ba3d334e1a290d3b4a86cac55d18a",
     "Abominable Treefolk": "ca12f2b822d935f2a7c4ae0713b54946a3c248a3a4be9b11d0512b74467f138b",
@@ -154,6 +155,7 @@
     "Baneslayer Angel": "fb044ec075a75db1f0e311e7c3f089ce8774b710ab0b46c2ecedd0c8cbae14ed",
     "Banisher Priest": "0c591945280462b1361b55c1393a63c12a780eb54773f50a399a584c46b4428e",
     "Banner of Kinship": "32c8a4edbf92fe3a9bd5cf3f9704b21495577211eb1ef0a28538388bed232c29",
+    "Bar the Gate": "12318b5cb24e03da01394a33f49834473c65f95e376f23f8e8eaee99f4fa5dad",
     "Baral, Chief of Compliance": "73cb58663a836954c93e8fc3e1987d2bd0d12cb37bff47c49746650774cd9732",
     "Barrin, Tolarian Archmage": "fb27a43324a85d19be64e02c5810c2ceeae8d508e26007a824c8ad7468341d2c",
     "Basilica Shepherd": "06ce3e737e514f189fb5b6a80ce26809e737067073b2f1e7b10cc01d049cf15b",
@@ -491,6 +493,7 @@
     "Disciple of Bolas": "92ab227dd89d69ae9d3d94f70245c3c2db6cee90216cb6a39c10fdda47324338",
     "Displace": "e14c7df36be12e6b3d9302ea5eb9cd9902a04cb3f73d71e1f6f101286606ac1f",
     "Displaced Dinosaurs": "6f9de4ed98fef7e27b65e18ba1f76f12fa89f0ae2a22953526e38a395b6b1c60",
+    "Displacer Beast": "274d08421840238fe22958bdc3a1e6feff96fe882516bed5ab879e0bcdc27d14",
     "Display of Power": "04e7139139882df20b82d5db6199236f5ea8cbae1917249f20ad24269127625c",
     "Dissipate": "6de4311fd6dcb40d08caf75daef32a90264a59d68db612c0237c869b5fa49812",
     "Dissipation Field": "1d29ca81e328fcf15c356eef0de6c9516bec61bb9afd041e85b474cd59f9d68c",
@@ -554,6 +557,10 @@
     "Duelist's Heritage": "908b2f6e15d136d51dd920e704ec04d5f396d1af17eada7bb6afe7f346439f6d",
     "Duke Ulder Ravengard": "2588cb15bed0066e8a0c6c76418f86fa642959555e17623dc506eca7ba1d07e5",
     "Duneblast": "359aa1935e9fda98fdfcababd589d2b46b631fc007270995d0f18866ec8e429e",
+    "Dungeon Delver": "48e0f4b25ef27c0d3d7cce51252dfa85792897b92c14b764170e94f04a7ea6fd",
+    "Dungeon Descent": "b3861f12ae30cc16b90a47aec8adac80432d3f96e5d59c19176c84b45dec30c2",
+    "Dungeon Map": "601bf017e11ea66f847513a8f4e5ac044d5e0a33f88e6ed29d84b576ce14cdd7",
+    "Dungeoneer's Pack": "2e85e2535af82797341960d70e3a28fedcecc998ccf16130ac45455ae32ee973",
     "Duplicant": "474d15b714b420fdb9b04aaaf5e89557a8dfeb1f4f0e8b7f930a8ed4d0d1f034",
     "Duress": "151b555caa2c21bf8b37d816d985fa9935506b3a58cf3c275074d5c26b438668",
     "Dusk Legion Sergeant": "918db5790b7646316ccfe3d4a0206672fc880824469211e4922fd66840a2e604",
@@ -634,6 +641,7 @@
     "Expansion Algorithm": "533a5cee530c3444c8b08a49b96b8ef3732d50b3a260230f7da729549b457460",
     "Experiment Kraj": "c6aa391e9e66d77712cc0bd8c853a9acf9b7d72462372daa8f268abc30487327",
     "Explore": "a0dd60a0a8645d5608fe54d10928eff5a3c3758a7180fbb2854067117417c621",
+    "Explore the Underdark": "a65a1f12593c91ed307a32c4363899cd5bb8b1a18aac14cee9a23a7821b65ca0",
     "Exponential Growth": "87ffd4e25846ed3de69950fe9be47fec2f67b2aeb030d0b49ba9d32e91351ae2",
     "Expressive Iteration": "d5590037b1223c19eec19f928c0f1efdf6cb50bc5d802cd17cfd3c9666b60980",
     "Exsanguinator Cavalry": "cd004e9f2d0b6f29a3ec1b2fb63baf679fa5ec9e562933a9346184de0f213418",
@@ -656,6 +664,7 @@
     "Fated Firepower": "c27364695224bc139a0a64da9997bf9e567746e9a659a8602373f4f3e7ad65c1",
     "Fated Return": "af302474763007db8047d6b80c762c5758f4e5b84615dbe95b76c15962a27e31",
     "Fateful Absence": "513bcd3223f6fd54df4001f6a613bc90e3ae981a6a41a081f75d5af477f51e63",
+    "Fates' Reversal": "cc9a15fa549a3af8372ab97f95d8f9c9ace7493da6209d9c675b3d7dcb5736df",
     "Fear of the Dark": "a61aceae064f4331e0468ff683bd29fb6af9a7fa8d6ec35df68d892182fc6b4f",
     "Feast on the Fallen": "d71c94592056994b55cfbe58c7b09bf9926daa53ad168c546cb7e2cbdc2fa158",
     "Fecundity": "33bd590e1dba5a9ffe5e7cdaeab9936b764e096fba85fe3884239214b202e128",
@@ -703,6 +712,7 @@
     "Flopsie, Bumi's Buddy": "9311cca5852592d504fa83b65cee27438a1e39d18243c83376effefe7aa1f101",
     "Fluctuator": "a0391177490056c5792f263321ba6bd0096288ef9f9027d3878af00f8e64b84e",
     "Flusterstorm": "545deccdecdfa8ffa11609ba6900608e7cadb1283cce9892ae1ca9b0e6c27870",
+    "Fly": "0569dbdd097275b24f632169259562c489ba3d3768ca04a4d65e7dbcfb0b96eb",
     "Foe-Razer Regent": "538901867581226afa96f2206428146725bae81b91a1120ce5a42696a415e4ea",
     "Fog": "0608fd185825dafe5282c1195d57c6f2ba4ab73b724a60bc8e91edbe266302cf",
     "Fog Bank": "741da73aa4ed37c754a845f5029326152782ac68e25ecfe76fb413660f7b562f",
@@ -728,6 +738,7 @@
     "Fresh Meat": "6f1101af78df9175ed8508dc3b54001968a50b25fd6b4be98b38a2cb374d6d5f",
     "Friendly Neighborhood": "d98c28eb05a5661c74237e3de6d52c4573c835b635b7fadfc2e7bb0cdbd6084c",
     "Frolicking Familiar // Blow Off Steam": "b33cc724d4863acca78a3f5112bdfebfd738cfec3da786cc05eaa7dec0113cbc",
+    "From the Catacombs": "cef8cd7aaea20f1716336510c67e83648e483bad4a9c2b997fd2febdfa5a9449",
     "Frontier Siege": "1b195bc9d7e3f03e803eb4ad56d689fbd073b725d5ce8076b9998e0740982641",
     "Frontier Warmonger": "044d015a5eddb088abf9886152e757d272a25c2beea3f16771376e4fe2c229de",
     "Frozen Aether": "45dd91a6315355c2da39cbdd5bed360cb74687b38f2b5cee898278ad02c8e739",
@@ -857,6 +868,7 @@
     "Hall of Echoes": "f76f9f3f62a8c3e3a6d49ccc584201542b69b970bf3fde382a78e79408a569da",
     "Hall of Oracles": "33799882399f588b02fc48c85b6565965db458cd339e89cb633e1a369e9e52f1",
     "Hall of the Bandit Lord": "578eaaefe3f86773874a48d0dbc37ad6de786f45dacd04dba414897caf57b8a5",
+    "Hama Pashar, Ruin Seeker": "864c25f1dcafc56202c06e7389643b987d337240ec0e799a8df86ca5995717bd",
     "Hammerhead Tyrant": "34402c28d422b6192b717c6ae176c2947dee2db4e82958b43e8998ae066abea8",
     "Hammerheim": "4a38adbb017f4bf08d72c0239b8c0af35de21e6fda1e867eed69eb00a45b63fd",
     "Hancock, Ghoulish Mayor": "4d7fda07d544c07000802fb0a5b06e4bc17c38664cbe4e64333c6f52ee5dd292",
@@ -1019,6 +1031,7 @@
     "Kessig Cagebreakers": "d3b8cfa1013c9282fef9babbd96554d044441190841cadc4afe7027fc472049a",
     "Khalni Heart Expedition": "7609cd84cf2430d251927a43acd760d128f6f590fb0bd8930e4e37d008eec1d9",
     "Kher Keep": "7bd0e41e4e893543a5217bec794dabb58fe3a85b65e396d84f2f16d9e0ae51bd",
+    "Kick in the Door": "685e6e2242f2b91b323c344ec4eac62bb37ade804b62e08a44fb6e9770dac095",
     "Killian, Decisive Mentor": "9fb904773a37d5dfc96613bda4ee5769f97846fda7dc3370f6e501fdf12d4b0f",
     "Killian, Ink Duelist": "dc5a598c8b1bda5db8590ef9abe9f717f4d02dd5b97c0900aeec62a96e21e1e2",
     "Kindred Charge": "4bf6b5c4b17f59a27ea7005a9da74d76ffb88c7f4f9bc8d320b6b9bd4ce9b82c",
@@ -4004,6 +4017,39 @@
       "defense": null,
       "keywords": [
         "Flash"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "0569dbdd097275b24f632169259562c489ba3d3768ca04a4d65e7dbcfb0b96eb": {
+      "oracleId": "da1b633f-82b5-4f3e-884c-58c2fe4fcb0f",
+      "scryfallId": "f1a91cc6-67e1-4f1b-86e2-eb388a75d6ad",
+      "name": "Fly",
+      "manaCost": "{U}",
+      "cmc": 1,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Enchantment — Aura",
+      "supertypes": [],
+      "types": [
+        "Enchantment"
+      ],
+      "subtypes": [
+        "Aura"
+      ],
+      "oracleText": "Enchant creature\nEnchanted creature has flying and \"Whenever this creature deals combat damage to a player, venture into the dungeon.\" (Enter the first room or advance to the next room.)",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Enchant",
+        "Venture into the dungeon"
       ],
       "layout": "normal",
       "commanderLegality": "legal",
@@ -7244,6 +7290,36 @@
       "defense": null,
       "keywords": [
         "Equip"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "12318b5cb24e03da01394a33f49834473c65f95e376f23f8e8eaee99f4fa5dad": {
+      "oracleId": "11f55ec5-b9a3-4670-8afb-31d29478fb59",
+      "scryfallId": "b9b1e53f-1384-4860-9944-e68922afc65c",
+      "name": "Bar the Gate",
+      "manaCost": "{2}{U}",
+      "cmc": 3,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Instant",
+      "supertypes": [],
+      "types": [
+        "Instant"
+      ],
+      "subtypes": [],
+      "oracleText": "Counter target creature or planeswalker spell. Venture into the dungeon. (Enter the first room or advance to the next room.)",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Venture into the dungeon"
       ],
       "layout": "normal",
       "commanderLegality": "legal",
@@ -12812,6 +12888,39 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "274d08421840238fe22958bdc3a1e6feff96fe882516bed5ab879e0bcdc27d14": {
+      "oracleId": "7f24c0b7-1d39-48b6-969f-ee97fdf99305",
+      "scryfallId": "95d5c36c-bcc8-459c-9f4b-b265ccdb1f06",
+      "name": "Displacer Beast",
+      "manaCost": "{2}{U}",
+      "cmc": 3,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Creature — Cat Beast",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Cat",
+        "Beast"
+      ],
+      "oracleText": "When this creature enters, venture into the dungeon. (Enter the first room or advance to the next room.)\nDisplacement — {3}{U}: Return this creature to its owner's hand.",
+      "power": "3",
+      "toughness": "2",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Venture into the dungeon"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "2765f9eb80bac40ad5389d9426dd9b510d1796010e7d178ff99960bdcfb4ba3c": {
       "oracleId": "05ac6e5c-b773-45ed-9c74-3cd4b05bc287",
       "scryfallId": "ea48de8d-edcd-414e-b630-473af2d95abe",
@@ -14935,6 +15044,32 @@
         "loyalty": null,
         "defense": null
       }
+    },
+    "2e85e2535af82797341960d70e3a28fedcecc998ccf16130ac45455ae32ee973": {
+      "oracleId": "c66976d3-57f1-4c48-ada0-d74081f1699a",
+      "scryfallId": "aa74e656-480a-4c1b-963d-1b207075c27f",
+      "name": "Dungeoneer's Pack",
+      "manaCost": "{3}",
+      "cmc": 3,
+      "colors": [],
+      "colorIdentity": [],
+      "typeLine": "Artifact",
+      "supertypes": [],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [],
+      "oracleText": "This artifact enters tapped.\n{2}, {T}, Sacrifice this artifact: You take the initiative, gain 3 life, draw a card, and create a Treasure token. Activate only as a sorcery. (A Treasure token is an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Treasure"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
     },
     "2eadec9e0d09aed703ac289c5c7b91c748f824975211f2c712db9c0916476b56": {
       "oracleId": "8c83d21a-6138-409f-8e00-75dcd14388e2",
@@ -21636,6 +21771,38 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "48e0f4b25ef27c0d3d7cce51252dfa85792897b92c14b764170e94f04a7ea6fd": {
+      "oracleId": "0073d731-e60d-433a-ac35-a22af855da20",
+      "scryfallId": "cba131bb-b8b3-4577-9f41-4700d9985134",
+      "name": "Dungeon Delver",
+      "manaCost": "{1}{U}",
+      "cmc": 2,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Legendary Enchantment — Background",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Enchantment"
+      ],
+      "subtypes": [
+        "Background"
+      ],
+      "oracleText": "Commander creatures you own have \"Room abilities of dungeons you own trigger an additional time.\"",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "48e39a3b5c85a249fc974ba8bedd145027bb8ca02ba210295d0a6311d2b55f41": {
       "oracleId": "e29bfd62-286f-4982-813f-7086573c333b",
       "scryfallId": "0da03224-c1af-438f-96c2-b0e41e1070b7",
@@ -27379,6 +27546,32 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "601bf017e11ea66f847513a8f4e5ac044d5e0a33f88e6ed29d84b576ce14cdd7": {
+      "oracleId": "20f1bba5-d398-4d6e-a76a-75e29df42aec",
+      "scryfallId": "028506ad-ad36-44e5-b488-d038e2d2445f",
+      "name": "Dungeon Map",
+      "manaCost": "{3}",
+      "cmc": 3,
+      "colors": [],
+      "colorIdentity": [],
+      "typeLine": "Artifact",
+      "supertypes": [],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [],
+      "oracleText": "{T}: Add {C}.\n{3}, {T}: Venture into the dungeon. Activate only as a sorcery. (Enter the first room or advance to the next room.)",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Venture into the dungeon"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "603a5285b42120672628369f049af0996b854d4928aab8bbaed3f809d63324a3": {
       "oracleId": "a3b3b9ae-1e48-481d-80a5-7e2a26cf2f50",
       "scryfallId": "27e2a759-971d-455b-845c-2e9b471950bb",
@@ -29270,6 +29463,36 @@
       "loyalty": null,
       "defense": null,
       "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "685e6e2242f2b91b323c344ec4eac62bb37ade804b62e08a44fb6e9770dac095": {
+      "oracleId": "d3278ddb-c198-450d-946e-8547e5c96dd1",
+      "scryfallId": "222102d0-fed3-41fd-87b0-f6d22766d7fd",
+      "name": "Kick in the Door",
+      "manaCost": "{R}",
+      "cmc": 1,
+      "colors": [
+        "R"
+      ],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Put a +1/+1 counter on target creature. That creature gains haste until end of turn and can't be blocked by Walls this turn. Venture into the dungeon. (Enter the first room or advance to the next room.)",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Venture into the dungeon"
+      ],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -37060,6 +37283,41 @@
       "oracleText": "When this creature enters, you may put a basic land card from your hand onto the battlefield tapped.",
       "power": "1",
       "toughness": "1",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "864c25f1dcafc56202c06e7389643b987d337240ec0e799a8df86ca5995717bd": {
+      "oracleId": "c7371040-160c-4502-b7f9-77b7f54cc020",
+      "scryfallId": "47b8eb2e-73ac-4ad6-9ab6-4f8da7b41020",
+      "name": "Hama Pashar, Ruin Seeker",
+      "manaCost": "{1}{W}{U}",
+      "cmc": 3,
+      "colors": [
+        "U",
+        "W"
+      ],
+      "colorIdentity": [
+        "U",
+        "W"
+      ],
+      "typeLine": "Legendary Creature — Human Wizard",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Human",
+        "Wizard"
+      ],
+      "oracleText": "Room abilities of dungeons you own trigger an additional time.",
+      "power": "2",
+      "toughness": "3",
       "loyalty": null,
       "defense": null,
       "keywords": [],
@@ -45003,6 +45261,34 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "a65a1f12593c91ed307a32c4363899cd5bb8b1a18aac14cee9a23a7821b65ca0": {
+      "oracleId": "13bad22a-6ba3-4197-8658-e47049a1cf1f",
+      "scryfallId": "0cbf06f5-d1c7-474c-8f09-72f5ad0c8120",
+      "name": "Explore the Underdark",
+      "manaCost": "{4}{G}",
+      "cmc": 5,
+      "colors": [
+        "G"
+      ],
+      "colorIdentity": [
+        "G"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Search your library for up to two basic land cards and/or Gate cards, put them onto the battlefield tapped, then shuffle.\nYou take the initiative.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "a663d20c21dcc69b0bca1bb7a90b09636b7e93f0555db0675f323abada0597f0": {
       "oracleId": "dfa459a1-b065-4488-88d3-4da388261b52",
       "scryfallId": "9fc65c3f-ad29-4368-bf45-8345a7ec6f31",
@@ -48740,6 +49026,32 @@
       "loyalty": null,
       "defense": null,
       "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "b3861f12ae30cc16b90a47aec8adac80432d3f96e5d59c19176c84b45dec30c2": {
+      "oracleId": "f086a63c-0c62-4674-bd27-82e7aed12b1a",
+      "scryfallId": "f4cccdbc-f4f4-42b6-9747-6ef703ff949a",
+      "name": "Dungeon Descent",
+      "manaCost": null,
+      "cmc": 0,
+      "colors": [],
+      "colorIdentity": [],
+      "typeLine": "Land",
+      "supertypes": [],
+      "types": [
+        "Land"
+      ],
+      "subtypes": [],
+      "oracleText": "This land enters tapped.\n{T}: Add {C}.\n{4}, {T}, Tap an untapped legendary creature you control: Venture into the dungeon. Activate only as a sorcery. (Enter the first room or advance to the next room.)",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Venture into the dungeon"
+      ],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -55835,6 +56147,36 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
+    "cc9a15fa549a3af8372ab97f95d8f9c9ace7493da6209d9c675b3d7dcb5736df": {
+      "oracleId": "8cd88e87-6585-437a-bcad-b494fffc0544",
+      "scryfallId": "19ff3d76-e985-4d8d-837e-89360cc23824",
+      "name": "Fates' Reversal",
+      "manaCost": "{1}{B}",
+      "cmc": 2,
+      "colors": [
+        "B"
+      ],
+      "colorIdentity": [
+        "B"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Return up to one target creature card from your graveyard to your hand. Venture into the dungeon. (Enter the first room or advance to the next room.)",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Venture into the dungeon"
+      ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
     "ccabe1ad9f1dc3e285f3f3bb5afbf8570b0ba8edce5c3d955d2231813374bf48": {
       "oracleId": "f3e213a4-ba5a-468a-93b3-c0a34e1bd725",
       "scryfallId": "1ed4c0bb-b710-44a1-b8bc-6bd11c27b8b8",
@@ -56324,6 +56666,36 @@
       "loyalty": null,
       "defense": null,
       "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "cef8cd7aaea20f1716336510c67e83648e483bad4a9c2b997fd2febdfa5a9449": {
+      "oracleId": "cc21b29f-2d1a-4769-9b65-f92bd2ca1cc8",
+      "scryfallId": "08737950-4662-4d36-a1ea-6fd87e38c02b",
+      "name": "From the Catacombs",
+      "manaCost": "{3}{B}{B}",
+      "cmc": 5,
+      "colors": [
+        "B"
+      ],
+      "colorIdentity": [
+        "B"
+      ],
+      "typeLine": "Sorcery",
+      "supertypes": [],
+      "types": [
+        "Sorcery"
+      ],
+      "subtypes": [],
+      "oracleText": "Put target creature card from a graveyard onto the battlefield under your control with a corpse counter on it. You take the initiative. If that creature would leave the battlefield, exile it instead of putting it anywhere else.\nEscape—{3}{B}{B}, Exile five other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Escape"
+      ],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
@@ -57414,6 +57786,39 @@
       "loyalty": null,
       "defense": null,
       "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "d37a0ce8f1c6a3e756a088b7ef23dd5b924762dbbeb5ff34c04d03b20c90cec7": {
+      "oracleId": "c1882cb4-f69e-441e-8871-743ed636cad0",
+      "scryfallId": "2a83882c-3e03-4e85-aaac-97fa1d08a772",
+      "name": "Aarakocra Sneak",
+      "manaCost": "{3}{U}",
+      "cmc": 4,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Creature — Bird Rogue",
+      "supertypes": [],
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Bird",
+        "Rogue"
+      ],
+      "oracleText": "Flying\nWhen this creature enters, you take the initiative.",
+      "power": "1",
+      "toughness": "4",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [
+        "Flying"
+      ],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false
