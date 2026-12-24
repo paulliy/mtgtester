@@ -61,7 +61,6 @@ async function copyReport(): Promise<void> {
     <button
       type="button"
       :disabled="state === 'working'"
-      aria-label="Copy game report"
       title="Copy build, seed, decks, position, pending choice and recent log for a bug report"
       @click="copyReport"
     >
