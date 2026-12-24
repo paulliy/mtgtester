@@ -10673,5 +10673,140 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await passStackUntil(page, life(page, 'P3').filter({ hasText: '38' }));
       await passStackUntil(page, life(page, 'P4').filter({ hasText: '38' }));
     },
+    'lions-eye-diamond-flashback': async (page) => {
+      const diamond = permanent(page, 'P1', "Lion's Eye Diamond").first();
+      await passUntil(page, diamond);
+      await diamond.locator('button').filter({ hasText: /R/ }).first().click();
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', "Lion's Eye Diamond"));
+      await castFromGraveyard(page, 'Scenario Echoes');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '45' }));
+    },
+    'umbral-mantle-untap': async (page) => {
+      await activateNamed(page, 'Scenario Tapper', /gain 3/);
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '43' }));
+      await activateNamed(page, 'Scenario Tapper', /gets/);
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Tapper', '3/3'));
+      await expect(tapBadge(page, 'P1', 'Scenario Tapper')).toHaveCount(0);
+    },
+    'vorpal-sword-strike': async (page) => {
+      await activateNamed(page, 'Vorpal Sword', /Until end of turn/);
+      await attack(page, [['Scenario Ogre', 'P2']]);
+      await passUntil(page, logLine(page, /P2.*(eliminated|lost|loses)/i));
+    },
+    'infantry-shield-mobilize': async (page) => {
+      await attack(page, [['Scenario Knight', 'P2']]);
+      for (let i = 0; i < 2; i++) {
+        const pick = page.getByRole('button', { name: /^Attack$/ }).first();
+        await passUntil(page, pick);
+        await pick.click();
+      }
+      await passUntil(page, life(page, 'P2').filter({ hasText: '36' }));
+    },
+    'folk-hero-draw': async (page) => {
+      await castOnly(page, 'Scenario Recruit');
+      await passStackUntil(page, hand(page, 'Island'));
+    },
+    'kira-great-glass-spinner-counter': async (page) => {
+      await castOnly(page, 'Scenario Salve');
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Bolt'));
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Bear'));
+    },
+    'tale-of-katara-and-toph-tap': async (page) => {
+      await activateNamed(page, 'Scenario Tapper', /gain 3/);
+      await passStackUntil(
+        page,
+        permanent(page, 'P1', 'Scenario Tapper').locator('.counters').filter({ hasText: '+1/+1' }),
+      );
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '43' }));
+    },
+    'jace-unraveler-of-secrets-emblem': async (page) => {
+      await activateNamed(page, 'Jace, Unraveler of Secrets', /emblem/);
+      await castOnly(page, 'Scenario Tale');
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Denial'));
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '45' }));
+    },
+    'stormsurge-kraken-blocked': async (page) => {
+      await attack(page, [['Stormsurge Kraken', 'P2']]);
+      await passUntil(page, page.getByRole('button', { name: /Draw|Use|Yes/ }).first());
+      await page
+        .getByRole('button', { name: /Draw|Use|Yes/ })
+        .first()
+        .click();
+      await passUntil(page, hand(page, 'Island'));
+      await passStackUntil(page, hand(page, 'Forest'));
+    },
+    'crystal-shard-blue': async (page) => {
+      await activateAtPermanent(page, 'Crystal Shard', /Return/, ['P2', 'Scenario Bear']);
+      await passStackUntil(page, logLine(page, /can't pay/));
+      await expect(permanent(page, 'P2', 'Scenario Bear')).toHaveCount(0);
+    },
+    'ulamogs-dreadsire-token': async (page) => {
+      await activateNamed(page, "Ulamog's Dreadsire", /Create/);
+      await passStackUntil(page, powerToughness(page, 'P1', 'Eldrazi', '10/10'));
+    },
+    'virulent-sliver-poison': async (page) => {
+      await attack(page, [
+        ['Virulent Sliver', 'P2'],
+        ['Scenario Sliver', 'P2'],
+      ]);
+      await passUntil(
+        page,
+        page.getByRole('button', { name: /Virulent Sliver: whenever/ }).first(),
+      );
+      await page
+        .getByRole('button', { name: /Virulent Sliver: whenever/ })
+        .first()
+        .click();
+      await passUntil(page, life(page, 'P2').filter({ hasText: '37' }));
+    },
+    'requiem-monolith-draw': async (page) => {
+      await activateAtPermanent(page, 'Requiem Monolith', /target creature gains/, [
+        'P1',
+        'Scenario Ogre',
+      ]);
+      await passStackUntil(page, page.getByRole('button', { name: /Have it deal/ }).first());
+      await page
+        .getByRole('button', { name: /Have it deal/ })
+        .first()
+        .click();
+      await passStackUntil(page, hand(page, 'Island'));
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '39' }));
+    },
+    'great-hall-of-the-biblioplex-wizard': async (page) => {
+      await activateNamed(page, 'Great Hall of the Biblioplex', /becomes/);
+      await castOnly(page, 'Scenario Tale');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '45' }));
+      await passStackUntil(page, powerToughness(page, 'P1', 'Great Hall of the Biblioplex', '3/4'));
+    },
+    'dropkick-bomber-throw': async (page) => {
+      await activateAtPermanent(page, 'Dropkick Bomber', /Until end of turn/, [
+        'P1',
+        'Scenario Goblin',
+      ]);
+      await attack(page, [['Scenario Goblin', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Goblin'));
+    },
+    'regal-sliver-crown': async (page) => {
+      await castOnly(page, 'Regal Sliver');
+      await castOnly(page, 'Scenario Sliver');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Regal Sliver', '4/4'));
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Sliver', '3/3'));
+    },
+    'phantom-train-haunt': async (page) => {
+      await activateNamed(page, 'Phantom Train', /counter/);
+      await passStackUntil(page, powerToughness(page, 'P1', 'Phantom Train', '5/5'));
+      await attack(page, [['Phantom Train', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '35' }));
+    },
+    'dwarven-armorer-sharpen': async (page) => {
+      await activateAtPermanent(page, 'Dwarven Armorer', /Put/, ['P1', 'Scenario Bear']);
+      await passStackUntil(page, page.getByRole('button', { name: /1..0 counter/ }).first());
+      await page
+        .getByRole('button', { name: /1..0 counter/ })
+        .first()
+        .click();
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Bear', '3/2'));
+    },
   };
 }
