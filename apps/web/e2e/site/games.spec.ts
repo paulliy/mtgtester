@@ -40,6 +40,19 @@ test('a watch game plays to the end in the browser and rewinds', async ({ page }
     ).toBeGreaterThanOrEqual(28);
   await page.screenshot({ path: test.info().outputPath('phone-end.png') });
 
+  // A long commander name wraps in the narrow results: each row's line still runs straight across.
+  await page.getByRole('button', { name: 'Results', exact: true }).click();
+  await expect(result).toBeVisible();
+  const unevenRows = await result.locator('.standings tbody tr').evaluateAll(
+    (rows) =>
+      rows.filter((row) => {
+        const heights = [...row.children].map((cell) => cell.getBoundingClientRect().height);
+        return Math.max(...heights) - Math.min(...heights) > 0.5;
+      }).length,
+  );
+  expect(unevenRows).toBe(0);
+  await page.getByRole('button', { name: 'Close results' }).click();
+
   // On a phone every playback control is on screen, and Game info covers the seats, whole.
   await page.getByRole('button', { name: 'Playback', exact: true }).click();
   for (const name of ['◀ Turn', '◀ Action', 'Action ▶', 'Turn ▶', 'Abandon Game'])
