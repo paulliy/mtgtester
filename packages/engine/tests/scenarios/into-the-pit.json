@@ -20,24 +20,15 @@
     {
       "id": "into-the-pit-top",
       "title": "Into the Pit: from the top",
-      "clauses": [
-        1,
-        2
-      ],
+      "clauses": [1, 2],
       "instructions": [
         "Cast Scenario Bear from the top of the library, sacrificing Scenario Lens."
       ],
       "expectedOutcome": "Scenario Bear is on the battlefield and Scenario Lens is in the graveyard.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Into the Pit",
-            "Scenario Lens",
-            "Forest"
-          ],
-          "libraryTop": [
-            "Scenario Bear"
-          ]
+          "battlefield": ["Into the Pit", "Scenario Lens", "Forest"],
+          "libraryTop": ["Scenario Bear"]
         }
       },
       "script": [
@@ -55,19 +46,14 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Scenario Bear",
-              "Into the Pit"
-            ]
+            "has": ["Scenario Bear", "Into the Pit"]
           }
         },
         {
           "zone": {
             "player": "P1",
             "zone": "graveyard",
-            "has": [
-              "Scenario Lens"
-            ]
+            "has": ["Scenario Lens"]
           }
         }
       ]

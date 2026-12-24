@@ -25,9 +25,7 @@
     {
       "id": "starfield-of-nyx-five",
       "title": "Starfield of Nyx: five enchantments",
-      "clauses": [
-        2
-      ],
+      "clauses": [2],
       "instructions": [
         "Start with Starfield of Nyx, two copies of Scenario Trial and Scenario Shrine, which costs {3}. Cast Scenario Banner, which costs {2}, as the fifth enchantment."
       ],
@@ -42,9 +40,7 @@
             "Wastes",
             "Wastes"
           ],
-          "hand": [
-            "Scenario Banner"
-          ]
+          "hand": ["Scenario Banner"]
         }
       },
       "script": [

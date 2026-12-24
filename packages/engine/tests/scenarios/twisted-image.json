@@ -15,35 +15,21 @@
     {
       "id": "twisted-image-switches",
       "title": "Twisted Image: Scenario Lancer",
-      "clauses": [
-        1,
-        2
-      ],
-      "instructions": [
-        "Cast Twisted Image on Scenario Lancer, a 1/4."
-      ],
+      "clauses": [1, 2],
+      "instructions": ["Cast Twisted Image on Scenario Lancer, a 1/4."],
       "expectedOutcome": "Scenario Lancer is 4/1 and P1 draws Mountain.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Scenario Lancer",
-            "Island"
-          ],
-          "hand": [
-            "Twisted Image"
-          ],
-          "libraryTop": [
-            "Mountain"
-          ]
+          "battlefield": ["Scenario Lancer", "Island"],
+          "hand": ["Twisted Image"],
+          "libraryTop": ["Mountain"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "/^Cast Twisted Image/",
-          "targets": [
-            "Scenario Lancer"
-          ]
+          "targets": ["Scenario Lancer"]
         }
       ],
       "expect": [
@@ -58,9 +44,7 @@
           "zone": {
             "player": "P1",
             "zone": "hand",
-            "has": [
-              "Mountain"
-            ]
+            "has": ["Mountain"]
           }
         }
       ]

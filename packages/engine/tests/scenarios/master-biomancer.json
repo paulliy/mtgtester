@@ -14,22 +14,15 @@
     {
       "id": "master-biomancer-enters",
       "title": "Master Biomancer: Scenario Bear",
-      "clauses": [
-        1
-      ],
+      "clauses": [1],
       "instructions": [
         "Cast Scenario Bear, a 2/2, with Master Biomancer, a 2/4, on the battlefield."
       ],
       "expectedOutcome": "Scenario Bear enters with two +1/+1 counters and is 4/4.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Master Biomancer",
-            "Forest"
-          ],
-          "hand": [
-            "Scenario Bear"
-          ]
+          "battlefield": ["Master Biomancer", "Forest"],
+          "hand": ["Scenario Bear"]
         }
       },
       "script": [

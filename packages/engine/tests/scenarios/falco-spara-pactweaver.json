@@ -14,11 +14,7 @@
     {
       "id": "falco-spara-pactweaver-top",
       "title": "Falco Spara, Pactweaver: from the top",
-      "clauses": [
-        1,
-        3,
-        4
-      ],
+      "clauses": [1, 3, 4],
       "instructions": [
         "Cast Scenario Bear from the top of the library, removing the shield counter from Falco Spara."
       ],
@@ -34,9 +30,7 @@
             },
             "Forest"
           ],
-          "libraryTop": [
-            "Scenario Bear"
-          ]
+          "libraryTop": ["Scenario Bear"]
         }
       },
       "script": [
@@ -50,9 +44,7 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Scenario Bear"
-            ]
+            "has": ["Scenario Bear"]
           }
         },
         {
@@ -66,10 +58,7 @@
           "keywords": {
             "card": "Falco Spara, Pactweaver",
             "player": "P1",
-            "has": [
-              "flying",
-              "trample"
-            ]
+            "has": ["flying", "trample"]
           }
         }
       ]

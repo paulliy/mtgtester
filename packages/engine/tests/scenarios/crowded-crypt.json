@@ -20,12 +20,8 @@
     {
       "id": "crowded-crypt-zombies",
       "title": "Crowded Crypt: two Zombies",
-      "clauses": [
-        3
-      ],
-      "instructions": [
-        "With two corpse counters, sacrifice Crowded Crypt with six Swamps."
-      ],
+      "clauses": [3],
+      "instructions": ["With two corpse counters, sacrifice Crowded Crypt with six Swamps."],
       "expectedOutcome": "P1 controls two Zombies.",
       "seats": {
         "P1": {
@@ -56,19 +52,14 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Zombie",
-              "Zombie"
-            ]
+            "has": ["Zombie", "Zombie"]
           }
         },
         {
           "zone": {
             "player": "P1",
             "zone": "graveyard",
-            "has": [
-              "Crowded Crypt"
-            ]
+            "has": ["Crowded Crypt"]
           }
         }
       ]
@@ -76,32 +67,22 @@
     {
       "id": "crowded-crypt-dies",
       "title": "Crowded Crypt: a creature dies",
-      "clauses": [
-        1,
-        2
-      ],
+      "clauses": [1, 2],
       "instructions": [
         "Destroy your Scenario Bear with Scenario Smite, paying with the mana of Crowded Crypt."
       ],
       "expectedOutcome": "Crowded Crypt has one corpse counter.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Crowded Crypt",
-            "Scenario Bear"
-          ],
-          "hand": [
-            "Scenario Smite"
-          ]
+          "battlefield": ["Crowded Crypt", "Scenario Bear"],
+          "hand": ["Scenario Smite"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "/^Cast Scenario Smite/",
-          "targets": [
-            "Scenario Bear"
-          ]
+          "targets": ["Scenario Bear"]
         }
       ],
       "expect": [

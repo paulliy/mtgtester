@@ -23,41 +23,29 @@
     {
       "id": "corrosive-mentor-wither",
       "title": "Corrosive Mentor: a block",
-      "clauses": [
-        1
-      ],
+      "clauses": [1],
       "instructions": [
         "Attack P2 with Scenario Rat, a black 2/2. P2 blocks with Scenario Ogre, a 4/4."
       ],
       "expectedOutcome": "Scenario Ogre has two -1/-1 counters and is 2/2.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Corrosive Mentor",
-            "Scenario Rat"
-          ]
+          "battlefield": ["Corrosive Mentor", "Scenario Rat"]
         },
         "P2": {
-          "battlefield": [
-            "Scenario Ogre"
-          ]
+          "battlefield": ["Scenario Ogre"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "Declare attackers",
-          "targets": [
-            "__no_attack__",
-            "P2"
-          ]
+          "targets": ["__no_attack__", "P2"]
         },
         {
           "player": "P2",
           "choose": "Declare blockers",
-          "targets": [
-            "Scenario Rat"
-          ]
+          "targets": ["Scenario Rat"]
         }
       ],
       "continue": {

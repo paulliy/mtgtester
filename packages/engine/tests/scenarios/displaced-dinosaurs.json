@@ -20,25 +20,15 @@
     {
       "id": "displaced-dinosaurs-artifact",
       "title": "Displaced Dinosaurs: an artifact",
-      "clauses": [
-        1
-      ],
+      "clauses": [1],
       "instructions": [
         "Cast Scenario Lens, an artifact, then Scenario Bear, which is not historic."
       ],
       "expectedOutcome": "Scenario Lens is a 7/7 creature and Scenario Bear is 2/2.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Displaced Dinosaurs",
-            "Forest",
-            "Forest",
-            "Forest"
-          ],
-          "hand": [
-            "Scenario Lens",
-            "Scenario Bear"
-          ]
+          "battlefield": ["Displaced Dinosaurs", "Forest", "Forest", "Forest"],
+          "hand": ["Scenario Lens", "Scenario Bear"]
         }
       },
       "script": [

@@ -20,12 +20,8 @@
     {
       "id": "littjara-mirrorlake-copy",
       "title": "Littjara Mirrorlake: Scenario Bear",
-      "clauses": [
-        3
-      ],
-      "instructions": [
-        "Sacrifice Littjara Mirrorlake to copy Scenario Bear, a 2/2."
-      ],
+      "clauses": [3],
+      "instructions": ["Sacrifice Littjara Mirrorlake to copy Scenario Bear, a 2/2."],
       "expectedOutcome": "There are two of Scenario Bear, one of them with a +1/+1 counter.",
       "seats": {
         "P1": {
@@ -44,9 +40,7 @@
         {
           "player": "P1",
           "choose": "/Littjara Mirrorlake.*copy/",
-          "targets": [
-            "Scenario Bear"
-          ]
+          "targets": ["Scenario Bear"]
         }
       ],
       "expect": [
@@ -54,19 +48,14 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Scenario Bear",
-              "Scenario Bear"
-            ]
+            "has": ["Scenario Bear", "Scenario Bear"]
           }
         },
         {
           "zone": {
             "player": "P1",
             "zone": "graveyard",
-            "has": [
-              "Littjara Mirrorlake"
-            ]
+            "has": ["Littjara Mirrorlake"]
           }
         }
       ]
@@ -74,18 +63,12 @@
     {
       "id": "littjara-mirrorlake-enters",
       "title": "Littjara Mirrorlake: enters",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Play Littjara Mirrorlake."
-      ],
+      "clauses": [1],
+      "instructions": ["Play Littjara Mirrorlake."],
       "expectedOutcome": "It is tapped.",
       "seats": {
         "P1": {
-          "hand": [
-            "Littjara Mirrorlake"
-          ]
+          "hand": ["Littjara Mirrorlake"]
         }
       },
       "script": [

@@ -13,22 +13,12 @@
     {
       "id": "crawling-barrens-animates",
       "title": "Crawling Barrens: a creature",
-      "clauses": [
-        2
-      ],
-      "instructions": [
-        "Activate it with four Wastes and have it become a creature."
-      ],
+      "clauses": [2],
+      "instructions": ["Activate it with four Wastes and have it become a creature."],
       "expectedOutcome": "It is a 2/2 with two +1/+1 counters.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Crawling Barrens",
-            "Wastes",
-            "Wastes",
-            "Wastes",
-            "Wastes"
-          ]
+          "battlefield": ["Crawling Barrens", "Wastes", "Wastes", "Wastes", "Wastes"]
         }
       },
       "script": [
@@ -61,22 +51,13 @@
     {
       "id": "crawling-barrens-mana",
       "title": "Crawling Barrens: mana",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Cast Scenario Lens with Crawling Barrens and a Wastes."
-      ],
+      "clauses": [1],
+      "instructions": ["Cast Scenario Lens with Crawling Barrens and a Wastes."],
       "expectedOutcome": "Scenario Lens is on the battlefield.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Crawling Barrens",
-            "Wastes"
-          ],
-          "hand": [
-            "Scenario Lens"
-          ]
+          "battlefield": ["Crawling Barrens", "Wastes"],
+          "hand": ["Scenario Lens"]
         }
       },
       "script": [
@@ -90,9 +71,7 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Scenario Lens"
-            ]
+            "has": ["Scenario Lens"]
           }
         }
       ]

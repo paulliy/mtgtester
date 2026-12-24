@@ -38,9 +38,7 @@
     {
       "id": "heroes-podium-boost",
       "title": "Heroes' Podium: three legends",
-      "clauses": [
-        1
-      ],
+      "clauses": [1],
       "instructions": [
         "Cast Heroes' Podium with Scenario Captain, a 2/2, Scenario Hero, a 3/3, and Scenario Bear, a 2/2 that isn't legendary."
       ],
@@ -57,9 +55,7 @@
             "Wastes",
             "Wastes"
           ],
-          "hand": [
-            "Heroes' Podium"
-          ]
+          "hand": ["Heroes' Podium"]
         }
       },
       "script": [
@@ -95,24 +91,15 @@
     {
       "id": "heroes-podium-dig",
       "title": "Heroes' Podium: X is 2",
-      "clauses": [
-        2
-      ],
+      "clauses": [2],
       "instructions": [
         "Activate it with X = 2. The top two cards are Mountain and Scenario Queen."
       ],
       "expectedOutcome": "Scenario Queen is in hand and Mountain is on the bottom.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Heroes' Podium",
-            "Wastes",
-            "Wastes"
-          ],
-          "libraryTop": [
-            "Mountain",
-            "Scenario Queen"
-          ]
+          "battlefield": ["Heroes' Podium", "Wastes", "Wastes"],
+          "libraryTop": ["Mountain", "Scenario Queen"]
         }
       },
       "script": [
@@ -130,12 +117,8 @@
           "zone": {
             "player": "P1",
             "zone": "hand",
-            "has": [
-              "Scenario Queen"
-            ],
-            "lacks": [
-              "Mountain"
-            ]
+            "has": ["Scenario Queen"],
+            "lacks": ["Mountain"]
           }
         }
       ]

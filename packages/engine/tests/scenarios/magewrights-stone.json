@@ -22,9 +22,7 @@
     {
       "id": "magewrights-stone-untap",
       "title": "Magewright's Stone: Scenario Healer",
-      "clauses": [
-        1
-      ],
+      "clauses": [1],
       "instructions": [
         "Untap Scenario Healer, which has a {T} ability. Scenario Bear, also tapped, has none and isn't a legal target."
       ],
@@ -49,9 +47,7 @@
         {
           "player": "P1",
           "choose": "/Magewright's Stone/",
-          "targets": [
-            "Scenario Healer"
-          ]
+          "targets": ["Scenario Healer"]
         }
       ],
       "expect": [

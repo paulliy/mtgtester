@@ -15,32 +15,22 @@
     {
       "id": "hammerheim-landwalk",
       "title": "Hammerheim: swampwalk",
-      "clauses": [
-        2
-      ],
-      "instructions": [
-        "Tap Hammerheim targeting P2's Scenario Lurker, which has swampwalk."
-      ],
+      "clauses": [2],
+      "instructions": ["Tap Hammerheim targeting P2's Scenario Lurker, which has swampwalk."],
       "expectedOutcome": "Scenario Lurker has no swampwalk.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Hammerheim"
-          ]
+          "battlefield": ["Hammerheim"]
         },
         "P2": {
-          "battlefield": [
-            "Scenario Lurker"
-          ]
+          "battlefield": ["Scenario Lurker"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "/Hammerheim.*landwalk/",
-          "targets": [
-            "Scenario Lurker"
-          ]
+          "targets": ["Scenario Lurker"]
         }
       ],
       "expect": [
@@ -48,9 +38,7 @@
           "keywords": {
             "card": "Scenario Lurker",
             "player": "P2",
-            "lacks": [
-              "swampwalk"
-            ]
+            "lacks": ["swampwalk"]
           }
         }
       ]
