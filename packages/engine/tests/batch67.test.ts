@@ -1108,6 +1108,50 @@ describe('batch 67', () => {
         }),
       ).toEqual([]);
     });
+    it('telling-time-places — one to hand, one on top, one on the bottom', () => {
+      expect(
+        play('Telling Time', {
+          seats: {
+            P1: {
+              hand: ['Telling Time', 'Scenario Study'],
+              battlefield: lands('Island', 3),
+              libraryTop: ['Scenario Bear', 'Scenario Ogre', 'Scenario Imp'],
+            },
+          },
+          script: [
+            cast('Telling Time'),
+            P1('/Scenario Ogre/'),
+            P1('/Scenario Imp/'),
+            cast('Scenario Study'),
+          ],
+
+          expect: [
+            zone('P1', 'hand', ['Scenario Ogre', 'Scenario Imp']),
+            zone('P1', 'library', ['Scenario Bear']),
+          ],
+        }),
+      ).toEqual([]);
+    });
+    it('moment-of-truth-places — one to hand, one into the graveyard, one on the bottom', () => {
+      expect(
+        play('Moment of Truth', {
+          seats: {
+            P1: {
+              hand: ['Moment of Truth'],
+              battlefield: lands('Island', 2),
+              libraryTop: ['Scenario Bear', 'Scenario Ogre', 'Scenario Imp'],
+            },
+          },
+          script: [cast('Moment of Truth'), P1('/Scenario Ogre/'), P1('/Scenario Imp/')],
+
+          expect: [
+            zone('P1', 'hand', ['Scenario Ogre']),
+            zone('P1', 'graveyard', ['Scenario Imp']),
+            zone('P1', 'library', ['Scenario Bear']),
+          ],
+        }),
+      ).toEqual([]);
+    });
     it('druidic-ritual-one-each — one creature and one land', () => {
       expect(
         play('Druidic Ritual', {

@@ -172,7 +172,7 @@ Source: EDHREC average decks of the top 500 commanders, fetched 2026-12-01; Orac
 | Winota, Joiner of Forces | blocked | 70/85 |  | Aven Mindcensor, Boromir, Warden of the Tower, Breath of Fury, Flare of Fortitude, Goblin Rabblemaster, Greymond, Avacyn's Stalwart, +9 more |
 | Blech, Loafing Pest | blocked | 67/82 |  | Arachnogenesis, Blech, Loafing Pest, Blex, Vexing Pest // Search for Blex, Dina's Guidance, Eccentric Pestfinder // Turn Stones, Enduring Tenacity, +9 more |
 | Doran, Besieged by Time | blocked | 68/85 |  | Ancient Adamantoise, Arbor Adherent, Baldin, Century Herdmaster, Bark of Doran, Betor, Kin to All, Brave the Sands, +11 more |
-| Aminatou, Veil Piercer | blocked | 69/89 |  | Aminatou, Veil Piercer, Aminatou, the Fateshifter, Ancient Cellarspawn, Athreos, Shroud-Veiled, Cramped Vents // Access Maze, Demon of Fate's Design, +14 more |
+| Aminatou, Veil Piercer | blocked | 70/89 |  | Aminatou, Veil Piercer, Aminatou, the Fateshifter, Ancient Cellarspawn, Athreos, Shroud-Veiled, Cramped Vents // Access Maze, Demon of Fate's Design, +13 more |
 | The Scarab God | blocked | 71/82 |  | Dread Summons, Dreadhorde Invasion, Gleaming Overseer, Hordewing Skaab, Lazotep Plating, Mikaeus, the Unhallowed, +5 more |
 | Satya, Aetherflux Genius | blocked | 52/87 |  | Aether Refinery, Aether Revolt, Aether Spike, Aethergeode Miner, Aetherstorm Roc, Amped Raptor, +29 more |
 | Temmet, Naktamun's Will | blocked | 74/90 |  | Dread Summons, Dreadhorde Invasion, Dusk // Dawn, Eternal Skylord, Forgotten Creation, Gleaming Overseer, +10 more |
@@ -583,4 +583,4 @@ Ranked by decks where the card is the only unmodeled card, then by decks where i
 | Frostcliff Siege | 0 | 0 | 11 |
 | Hammer of Nazahn | 0 | 0 | 11 |
 
-3256 more cards in the JSON report.
+3255 more cards in the JSON report.

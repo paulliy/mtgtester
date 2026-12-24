@@ -1872,7 +1872,7 @@ export type Effect =
    */
   | { op: 'eachPlayerMayDiscardHandThenDraw'; count: number; damageToOpponents?: number }
   /** "Put one of those cards into your hand, one on top …, and one on the bottom" (Telling Time). */
-  | { op: 'splitTopCards'; to: ('hand' | 'graveyard' | 'libraryTop' | 'libraryBottom')[] }
+  | { op: 'splitTopCards'; places: ('hand' | 'graveyard' | 'libraryTop' | 'libraryBottom')[] }
   /** "Lands you control don't untap during your next untap step" (Bontu's Last Reckoning). */
   | { op: 'skipNextUntapEach'; selector: Selector }
   /** "You may mill two cards" (Another Chance), asked as the spell resolves. */

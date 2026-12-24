@@ -321,7 +321,7 @@ function parseLibrary(s: string, card: OracleCard): Effect[] | null {
     return [
       {
         op: 'splitTopCards',
-        to: [
+        places: [
           'hand',
           split[1] === 'into your graveyard' ? 'graveyard' : 'libraryTop',
           'libraryBottom',

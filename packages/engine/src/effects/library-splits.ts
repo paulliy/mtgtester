@@ -230,8 +230,8 @@ export function* splitTopCards(
   player: EnginePlayerState,
   effect: Extract<Effect, { op: 'splitTopCards' }>,
 ): GameGen<void> {
-  const remaining = player.library.slice(0, effect.to.length);
-  for (const place of effect.to) {
+  const remaining = player.library.slice(0, effect.places.length);
+  for (const place of effect.places) {
     const where = {
       hand: 'into your hand',
       graveyard: 'into your graveyard',

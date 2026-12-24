@@ -1307,6 +1307,7 @@
     "Molten Duplication": "5aba1466b85ee8ee3fdc220eeed44f067a2ec5a06f3b25faea9eb094a801164a",
     "Molten Primordial": "0d83f42cecfa50d65e23df94828e92fd1ed9b9d28ed034225132d1a21054bf93",
     "Molten Slagheap": "0d882588dc5f57b8c482c1731df25154da71836c316ecb7388b890e354a6771a",
+    "Moment of Truth": "0783bfed3795505b8ef6321b6844c73e91a78c5be05a91181754940f94b32085",
     "Momentous Fall": "380bb33fb4d622da179aa10b59782d875950bfb1bc63d8a3321e4b05aaef09bd",
     "Monastery Swiftspear": "2c242984851a6280b0eb0555d780ced3a184e3ccbc298e819f74bacee8a9d12b",
     "Monk Gyatso": "6800576eeb669f5242d5a9e99e62445593a16e40962dcef6ef03e09ea0d0ffe6",
@@ -1976,6 +1977,7 @@
     "Teferi's Protection": "05b8e0aa5425764cf5d2555212a9334a2a84bc250e19882b18b5d210afbe338a",
     "Teferi's Puzzle Box": "911a09eff2cc7a5213c582710eefcfd23a288772a561e19f620cc61f63182c03",
     "Tel-Jilad Stylus": "9d503137d358f2c08ffb1c64d4aa3c8a72cdb75fdd024087c605945c3d744a4b",
+    "Telling Time": "443aaa7d6cdd7027f35a53153efed9cd1a91d790779f9f5db147bee3137f689e",
     "Tempest Caller": "89b16ad6292fc20d9893cc0546b99a105dd689f85a1376e8c01e6565ed741112",
     "Tempest Hart // Scan the Clouds": "cfd60af08656def49aaf5e3cb2c6587d40c591abb89e8e7c086b8406c39aae8a",
     "Temple Altisaur": "1a2756b9de278a30f919bf9a4cb2e1e6359343476b0bdfb1f06154d4c6cf8d28",
@@ -4930,6 +4932,34 @@
       ],
       "subtypes": [],
       "oracleText": "Exile any number of target creatures you control. Return those cards to the battlefield under their owner's control at the beginning of the next end step.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "0783bfed3795505b8ef6321b6844c73e91a78c5be05a91181754940f94b32085": {
+      "oracleId": "ef61fb5c-2ea6-4f82-92c5-c4713dee45fa",
+      "scryfallId": "0e758594-a48c-4508-b400-9028aec07f63",
+      "name": "Moment of Truth",
+      "manaCost": "{1}{U}",
+      "cmc": 2,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Instant",
+      "supertypes": [],
+      "types": [
+        "Instant"
+      ],
+      "subtypes": [],
+      "oracleText": "Look at the top three cards of your library. Put one of those cards into your hand, one into your graveyard, and one on the bottom of your library.",
       "power": null,
       "toughness": null,
       "loyalty": null,
@@ -21651,6 +21681,34 @@
       "keywords": [
         "Flying"
       ],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "443aaa7d6cdd7027f35a53153efed9cd1a91d790779f9f5db147bee3137f689e": {
+      "oracleId": "192f3c8a-1120-4f7f-ae0f-fe9bde59cd08",
+      "scryfallId": "c2616749-699b-4928-8984-aba630d3397a",
+      "name": "Telling Time",
+      "manaCost": "{1}{U}",
+      "cmc": 2,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Instant",
+      "supertypes": [],
+      "types": [
+        "Instant"
+      ],
+      "subtypes": [],
+      "oracleText": "Look at the top three cards of your library. Put one of those cards into your hand, one on top of your library, and one on the bottom of your library.",
+      "power": null,
+      "toughness": null,
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false

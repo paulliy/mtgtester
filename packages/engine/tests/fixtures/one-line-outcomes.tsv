@@ -2451,7 +2451,7 @@ rank	outcome	definition
 5819	modeled	693fa3a2338feef1
 5820	blocked	5567d14c28dd952f
 5821	["instant/sorcery with no interpretable effect"]	0b7006878e442f8d
-5822	["Invalid ability IR at definition: Capability IR: unclassified nested value at card.spellAbility.effects[0].to"]	c7516755ada78433
+5822	modeled	5c3737d2b08f9d99
 5823	blocked	dfabe5fd97d9af3e
 5824	blocked	3b8214997627bda4
 5826	blocked	18a7eeb2bb462036
@@ -5914,5 +5914,5 @@ rank	outcome	definition
 12815	blocked	92e3a4e89f24fb8e
 12816	blocked	ac5381ec4d14c55c
 12817	modeled	6016f14ea3a3fee1
-12818	["Invalid ability IR at definition: Capability IR: unclassified nested value at card.spellAbility.effects[0].to"]	04fc4f531905f54c
+12818	modeled	6e2b56920e666190
 12819	blocked	0a7e3e44274e3a75

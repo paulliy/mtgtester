@@ -3742,6 +3742,7 @@
     "Vona, Butcher of Magan",
     "Cruel Ultimatum",
     "Phyrexian Soulgorger",
+    "Telling Time",
     "Boundless Realms",
     "Dark Tutelage",
     "Doran, the Siege Tower",
@@ -7395,6 +7396,7 @@
     "Watchwolf",
     "Arcbound Hybrid",
     "Bleed Dry",
+    "Moment of Truth",
     "Bile Blight",
     "Swell of Growth"
   ],
@@ -11139,6 +11141,7 @@
     "Vona, Butcher of Magan": "8609a4f146e586ef",
     "Cruel Ultimatum": "8e45a694ed808669",
     "Phyrexian Soulgorger": "c44bfbd7364be84d",
+    "Telling Time": "1655207d513774b8",
     "Boundless Realms": "8697936a3f6753c0",
     "Dark Tutelage": "75313a1c83011296",
     "Doran, the Siege Tower": "f642d9bdbf95e02c",
@@ -14792,6 +14795,7 @@
     "Watchwolf": "a0d29ab04a14a3fc",
     "Arcbound Hybrid": "9046bd2c1d5b9435",
     "Bleed Dry": "783c78978b2a57d1",
+    "Moment of Truth": "ba05a32b4164660a",
     "Bile Blight": "e830593760e61e90",
     "Swell of Growth": "76c4b42968392324"
   }

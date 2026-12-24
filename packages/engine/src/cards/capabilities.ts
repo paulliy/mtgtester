@@ -449,6 +449,7 @@ const shapes = {
     exceptEventPlayer: leaf,
     andEachOpponent: leaf,
     destinations: { array: { node: 'SearchDestination' } },
+    places: { array: leaf },
     differentNames: leaf,
     bind: leaf,
     allowFailToFind: leaf,
