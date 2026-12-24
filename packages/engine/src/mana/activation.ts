@@ -96,11 +96,18 @@ function planActivation(
   const taps = costs.filter((c) =>
     ['tapOther', 'tapOthers', 'tapXOthers', 'tapCreaturesTotalPower'].includes(c.kind),
   );
-  // A permanent returned to hand as a cost is kept away from the mana payment exactly as a
+  // A permanent returned to hand or exiled as a cost is kept away from the mana payment exactly as a
   // sacrificed one is: both are chosen after the mana is made, and each leaves the battlefield.
   const sacrifices = costs.filter(
-    (c): c is Extract<AbilityCost, { kind: 'sacrificeOther' | 'returnPermanentToHand' }> =>
-      c.kind === 'sacrificeOther' || c.kind === 'returnPermanentToHand',
+    (
+      c,
+    ): c is Extract<
+      AbilityCost,
+      { kind: 'sacrificeOther' | 'returnPermanentToHand' | 'exilePermanent' }
+    > =>
+      c.kind === 'sacrificeOther' ||
+      c.kind === 'returnPermanentToHand' ||
+      c.kind === 'exilePermanent',
   );
   const tapCandidates = ctx.state.battlefield.filter(
     (p) => p.controllerId === player.id && !p.tapped,
@@ -158,8 +165,7 @@ function planActivation(
       (p) =>
         p.controllerId === player.id &&
         !reserved.has(p.id) &&
-        (cost.kind === 'returnPermanentToHand' ||
-          sacrificeCandidateAllowed(ctx, cost, source, p)) &&
+        (cost.kind !== 'sacrificeOther' || sacrificeCandidateAllowed(ctx, cost, source, p)) &&
         matchesSelector(ctx, p, cost.selector, scope),
     );
     function choose(start: number, remaining: number): ActivationPlan | null {

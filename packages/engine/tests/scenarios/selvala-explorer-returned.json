@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "card": "Selvala, Explorer Returned",
+  "supportCards": [
+    {
+      "name": "Scenario Growth",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}{G}",
+      "oracleText": "You gain 3 life."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "selvala-explorer-returned-parley",
+      "title": "Selvala: two nonland cards",
+      "clauses": [1],
+      "instructions": [
+        "Tap Selvala. You and P2 reveal nonland cards, and P3 and P4 reveal lands. Cast Scenario Growth with the two mana."
+      ],
+      "expectedOutcome": "You have 45 life and drew Scenario Bear.",
+      "manualMana": ["P1"],
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Growth"],
+          "battlefield": ["Selvala, Explorer Returned"],
+          "libraryTop": ["Scenario Bear"]
+        },
+        "P2": {
+          "libraryTop": ["Scenario Bear"]
+        },
+        "P3": {
+          "libraryTop": ["Island"]
+        },
+        "P4": {
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Selvala/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Growth/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 45
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P3",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

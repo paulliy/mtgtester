@@ -216,6 +216,7 @@ function legalFreeCastSelections(
                     sourceCardId: card.cardId,
                     sourceOracleId: card.oracleId,
                     sourceIsCommander: card.isCommander,
+                    sourceZone: card.zone,
                     spellDefinition: definition,
                     x: 0,
                     targetLifeTax: targetLifeTaxFor(preview, controllerId, [
@@ -291,6 +292,7 @@ function freeCastXChoices(
       sourceCardId: card.cardId,
       sourceOracleId: card.oracleId,
       sourceIsCommander: card.isCommander,
+      sourceZone: card.zone,
       spellDefinition: definition,
       x,
       targetLifeTax: targetLifeTaxFor(ctx, controllerId, [...selection.targets.values()]),

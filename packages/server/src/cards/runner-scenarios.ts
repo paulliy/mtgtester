@@ -508,6 +508,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'altar-of-bhaal-bone-offering.json',
+    file: scenarioFile(
+      'altar-of-bhaal-bone-offering.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/altar-of-bhaal-bone-offering.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'altar-of-dementia.json',
     file: scenarioFile(
       'altar-of-dementia.json',
@@ -3711,6 +3724,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'doubling-cube.json',
+    file: scenarioFile(
+      'doubling-cube.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/doubling-cube.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'dowsing-dagger.json',
     file: scenarioFile(
       'dowsing-dagger.json',
@@ -3986,6 +4009,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/dungeoneers-pack.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'dusk-rose-reliquary.json',
+    file: scenarioFile(
+      'dusk-rose-reliquary.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/dusk-rose-reliquary.json',
           import.meta.url,
         ),
         'utf8',
@@ -4372,6 +4408,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/emissary-escort.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'empowered-autogenerator.json',
+    file: scenarioFile(
+      'empowered-autogenerator.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/empowered-autogenerator.json',
           import.meta.url,
         ),
         'utf8',
@@ -5279,6 +5328,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'folk-hero.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/folk-hero.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'food-chain.json',
+    file: scenarioFile(
+      'food-chain.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/food-chain.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -7413,6 +7472,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'kid-loki.json',
+    file: scenarioFile(
+      'kid-loki.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/kid-loki.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'kindred-discovery.json',
     file: scenarioFile(
       'kindred-discovery.json',
@@ -7558,6 +7627,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/kona-rescue-beastie.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'krarks-thumb.json',
+    file: scenarioFile(
+      'krarks-thumb.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/krarks-thumb.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -8576,6 +8655,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'metalworker.json',
+    file: scenarioFile(
+      'metalworker.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/metalworker.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'michelangelo.json',
     file: scenarioFile(
       'michelangelo.json',
@@ -8704,6 +8793,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/mizzium-mortars.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'mmmenon-the-right-hand.json',
+    file: scenarioFile(
+      'mmmenon-the-right-hand.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/mmmenon-the-right-hand.json',
           import.meta.url,
         ),
         'utf8',
@@ -11432,6 +11534,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'samut-tyrant-of-naktamun.json',
+    file: scenarioFile(
+      'samut-tyrant-of-naktamun.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/samut-tyrant-of-naktamun.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'samut-vizier-of-naktamun.json',
     file: scenarioFile(
       'samut-vizier-of-naktamun.json',
@@ -11700,6 +11815,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'scroll-of-fate.json',
+    file: scenarioFile(
+      'scroll-of-fate.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/scroll-of-fate.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'scrying-sheets.json',
     file: scenarioFile(
       'scrying-sheets.json',
@@ -11864,6 +11989,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/selfless-savior.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'selvala-explorer-returned.json',
+    file: scenarioFile(
+      'selvala-explorer-returned.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/selvala-explorer-returned.json',
           import.meta.url,
         ),
         'utf8',
@@ -12559,6 +12697,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/spectral-denial.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'spectral-searchlight.json',
+    file: scenarioFile(
+      'spectral-searchlight.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/spectral-searchlight.json',
           import.meta.url,
         ),
         'utf8',
@@ -13711,6 +13862,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'thornvault-forager.json',
+    file: scenarioFile(
+      'thornvault-forager.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/thornvault-forager.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'thought-reflection.json',
     file: scenarioFile(
       'thought-reflection.json',
@@ -14661,6 +14825,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/veyran-voice-of-duality.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'victory-chimes.json',
+    file: scenarioFile(
+      'victory-chimes.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/victory-chimes.json', import.meta.url),
         'utf8',
       ),
     ),

@@ -122,6 +122,11 @@ export type AbilityCost =
    */
   | { kind: 'returnPermanentToHand'; selector: Selector }
   /**
+   * "Exile a creature you control" (Food Chain): one controlled permanent matching `selector`, the
+   * source included when it matches. A battlefield activation cost only.
+   */
+  | { kind: 'exilePermanent'; selector: Selector }
+  /**
    * "Exile two cards from your graveyard" (Bearscape), "Exile a creature card from your
    * graveyard" (Moorland Haunt). A battlefield activation cost only; the Escape and Flashback
    * casting cost is `exileOtherCardsFromGraveyard`.
@@ -279,6 +284,12 @@ export interface ActivatedAbility {
    * same permanent, and never below zero generic mana.
    */
   costReduction?: Value;
+  /**
+   * A mana ability whose effect the payment planner can't reckon with (Doubling Cube, Selvala): it
+   * resolves at once, without the stack (CR 605.3b), and is offered only to a player who makes mana
+   * by hand (`EnginePlayerState.manualMana`). Its mana waits in the pool for the next payment.
+   */
+  manaAbility?: true;
 }
 
 /**
@@ -326,6 +337,8 @@ export type PaymentPurpose =
       kind: 'castSpell';
       oracleId: string;
       isCommander?: boolean;
+      /** The zone it's cast from. Left out where a caller doesn't know, which reads as the hand. */
+      zone?: string;
       spellDefinition?: import('./definition').CardDefinition;
     }
   /** Activating an ability of a permanent. */
@@ -363,6 +376,8 @@ export interface ManaRestriction {
    * about spells alone, and any other payment (an ability, a ward tax) may use the mana.
    */
   limitsSpellsOnly?: true;
+  /** "Cast a spell from anywhere other than your hand" (Mm'menon, the Right Hand). */
+  notFromHand?: true;
   /** "… without {X} in its mana cost" (Titans' Nest). */
   withoutXInCost?: true;
   /** Printed text, for prompts and the event log. */
@@ -2029,6 +2044,13 @@ export type Effect =
   | { op: 'parley'; perLand?: Effect[]; perNonland?: Effect[] }
   /** "Discard any number of cards, then draw that many cards" (Flux: `each` player at once). */
   | { op: 'discardAnyNumberThenDraw'; who: 'you' | 'each' }
+  /** "Double the amount of each type of unspent mana you have" (Doubling Cube, CR 701.10f). */
+  | { op: 'doubleUnspentMana' }
+  /**
+   * "Reveal any number of artifact cards in your hand", then `then` with X as how many
+   * (Metalworker).
+   */
+  | { op: 'revealAnyNumberFromHandThen'; filter: Selector; then: Effect[] }
   /** "Sacrifice any number of lands. Search … for up to that many …" (Scapeshift): X in `then`. */
   | { op: 'sacrificeAnyNumberThen'; selector: Selector; then: Effect[] }
   /**
@@ -3642,8 +3664,13 @@ export type Effect =
        * until end of combat (firebending, CR 702.189a).
        */
       persistent?: boolean | 'combat';
-      /** "that player adds {G}{G}" (Eladamri's Vineyard): the trigger's event player gets it. */
-      player?: 'eventPlayer';
+      /** "Add X mana of any one color" (Food Chain): one choice for all of it. */
+      oneColor?: true;
+      /**
+       * "that player adds {G}{G}" (Eladamri's Vineyard): the trigger's event player gets it.
+       * `chosenOpponent`: an opponent chosen as the ability resolves (Victory Chimes).
+       */
+      player?: 'eventPlayer' | 'chosenOpponent';
     }
   | {
       op: 'registerDelayedTrigger';
@@ -3864,6 +3891,8 @@ export type Effect =
     }
   | { op: 'chaosWarp'; target: EffectRef }
   | { op: 'manifestTop'; player: 'you' | 'eventPlayer' }
+  /** "Manifest a card from your hand" (Scroll of Fate). */
+  | { op: 'manifestFromHand' }
   | { op: 'manifestTopForTargetController'; target: EffectRef }
   /**
    * "Look at the top four cards of target opponent's library, exile one of them face down, then

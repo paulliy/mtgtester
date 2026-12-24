@@ -109,6 +109,7 @@ import {
   parseSpellAdditionalCostChoices,
   splitActivation,
 } from './grammar/cost';
+import { manaForAnyPlayer, parseEffectManaAbility } from './grammar/effect-mana';
 import {
   ANTHEM_RE,
   actsOnlyOnSource,
@@ -1544,8 +1545,19 @@ function parseManualManaAbility(
 }
 
 function parseManaAbilityLines(lower: string, card: OracleCard): ManaAbilitySpec[] | null {
+  // "{T}, Forage: …" (Thornvault Forager): a mana ability for each way to forage (CR 701.61a).
+  const foraging = lower.match(/^(.*?)\bforage: (.+)$/);
+  if (foraging !== null) {
+    const ways = ['exile three cards from your graveyard', 'sacrifice a food'].map((way) =>
+      parseManaAbilityLines(`${foraging[1] as string}${way}: ${foraging[2] as string}`, card),
+    );
+    return ways.some((way) => way === null) ? null : (ways as ManaAbilitySpec[][]).flat();
+  }
   const split = splitActivation(lower);
   if (split === null) return null;
+  // "A player of your choice adds {C}" (Victory Chimes): its controller may be that player.
+  const own = manaForAnyPlayer(split.effectText);
+  if (own !== null) return parseManaAbilityLines(`${split.costText}: ${own}`, card);
   const perCounter = parseManaPerRemovedCounter(split, card);
   if (perCounter !== null) return perCounter;
   const costs = parseActivationCosts(split.costText, card);
@@ -1592,6 +1604,34 @@ function parseManaAbilityLines(lower: string, card: OracleCard): ManaAbilitySpec
         );
       }
       return null;
+    }
+  }
+
+  // "Put a charge counter on this artifact. Add X mana of any one color, where X is the number of
+  // charge counters on this artifact" (Empowered Autogenerator): the new counter counts too.
+  {
+    const m = split.effectText.match(
+      /^put an? (\w+) counter on (?:~|this artifact)\. (add x mana of any one color, where x is the number of (\w+) counters on (?:~|this artifact))$/,
+    );
+    const made = m === null ? null : (m[2] as string).match(MANA_X_OF_ONE_COLOR_RE);
+    const amount = made == null ? null : parseDynamicCountValue(made[1] as string, card);
+    if (m !== null && m[1] === m[3] && amount !== null) {
+      const after: Value = { kind: 'plus', of: amount, n: 1 };
+      if (!manaAmountEvaluable(after)) return null;
+      return ALL_COLORS.map((symbol) =>
+        withCosts({
+          units: [[symbol]],
+          amount: after,
+          onActivate: [
+            {
+              op: 'putCounters',
+              target: 'source',
+              counter: m[1] as string,
+              count: constant(1),
+            },
+          ],
+        }),
+      );
     }
   }
 
@@ -3918,6 +3958,15 @@ function parseGrantedSpellKeyword(lower: string, card: OracleCard): RuleStatic[]
       },
     ];
   }
+  // "Instant and sorcery spells you control have split second" (Samut): read while it's on the stack.
+  const controlled = lower.match(/^(.*?spells) you control have split second$/);
+  if (controlled !== null) {
+    const filter = parseSpellFilter(controlled[1] as string, card);
+    if (filter === null) return null;
+    return [{ kind: 'spellsHaveSplitSecond', ...(filter === ANY_SPELL ? {} : { filter }) }];
+  }
+  if (lower === 'if you would flip a coin, instead flip two coins and ignore one')
+    return [{ kind: 'flipsTwoCoins' }];
   const m = lower.match(
     /^(.*?spells) you cast( from your hand)?( with mana value \d+ or greater)? have (cascade|"cascade, cascade[.,]?"|convoke|improvise)$/,
   );
@@ -6231,6 +6280,15 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         }
       }
     }
+    // "As an additional cost to cast this spell, sacrifice …" on a permanent spell (Dusk Rose
+    // Reliquary): one cost only, since a choice of costs is kept on a spell's own ability.
+    if (!isSpell && parseSpellAdditionalCostChoices(lower) === null) {
+      const additionalCosts = parseSpellAdditionalCost(lower);
+      if (additionalCosts?.every((cost) => cost.kind === 'sacrificeOther') === true) {
+        spellAdditionalCosts.push(...additionalCosts);
+        continue;
+      }
+    }
     if (isSpell) {
       const costChoices = parseSpellAdditionalCostChoices(lower);
       if (costChoices !== null && spellAdditionalCostChoices === undefined) {
@@ -7070,8 +7128,10 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     //    payment solver's per-unit backtracking already understands.
     {
       const mana = parseManaAbilityLines(lower, card);
-      if (mana !== null) {
-        manaAbilities.push(...mana);
+      const effectMana = parseEffectManaAbility(line, lower, card, parseManaSpendClause);
+      if (mana !== null || effectMana !== null) {
+        manaAbilities.push(...(mana ?? []));
+        if (effectMana !== null) activatedAbilities.push(effectMana);
         continue;
       }
       // Only judge production once the COST half really is a cost. Otherwise a line that
