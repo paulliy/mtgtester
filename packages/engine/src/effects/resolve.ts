@@ -3708,9 +3708,11 @@ function* executeAbilityEffects(
         break;
       }
       case 'chooseOne': {
+        const chooserId = effect.chooser === undefined ? controller.id : ref(effect.chooser);
+        if (chooserId === null) break;
         const outcome = yield {
           decisionType: 'general',
-          player: controller.id,
+          player: chooserId as PlayerId,
           prompt: `${source.name}: choose one.`,
           options: effect.options.map((option) => ({
             type: 'chooseEffect',

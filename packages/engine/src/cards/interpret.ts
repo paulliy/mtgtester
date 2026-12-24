@@ -1226,6 +1226,14 @@ function parseManaProduction(effectText: string, card: OracleCard): ManaAbilityS
       return { ...base, condition: countPermanents(selector, 'you', '>=', count) };
     }
   }
+  // "Add three mana of any one color. Activate only as an instant." (Lion's Eye Diamond)
+  {
+    const m = effectText.match(/^(add [^.]+)\. activate only as an instant$/);
+    if (m !== null) {
+      const base = parseManaProduction(m[1] as string, card);
+      return base === null ? null : { ...base, onlyAsInstant: true };
+    }
+  }
   // "â€¦ Spend this mana only to cast a Dragon creature spell." (CR 106.6) â€” rides on the mana.
   {
     const m = effectText.match(MANA_SPEND_UNCOUNTERABLE_RE);
@@ -5735,7 +5743,19 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     )
     // "This land becomes a 3/4 Elemental creature until end of turn. It's still a land.": the
     // second sentence only says the first one's object keeps its land type (CR 205.1b).
-    .replace(STILL_A_LAND_RE, " that's still a land$1");
+    .replace(STILL_A_LAND_RE, " that's still a land$1")
+    // "{3}, {T} or {U}, {T}: …" (Crystal Shard): either cost activates the ability, which is the
+    // same as an ability with each cost.
+    .replace(/^((?:\{[^}\n]+\})+, \{T\}) or ((?:\{[^}\n]+\})+, \{T\}): (.+)$/gm, '$1: $3\n$2: $3')
+    // "All Sliver creatures have poisonous 1" (CR 702.70a): the triggered ability it stands for.
+    .replace(
+      /^(All [A-Z][a-z]+ creatures have) poisonous 1\.?[ \t]*$/gm,
+      '$1 "Whenever this creature deals combat damage to a player, that player gets a poison counter."',
+    )
+    // "… if you're the monarch. Otherwise, you become the monarch." (Regal Sliver): one check.
+    .replace(/( if you're the monarch)\. Otherwise, (?=you become the monarch)/g, '$1; otherwise, ')
+    // "Put a +1/+1 counter on this Vehicle. It becomes …" (Phantom Train): "it" is that Vehicle.
+    .replace(/( on this (?:Vehicle|creature|artifact)\. )It (becomes an? )/g, '$1~ $2');
 
   // Whole-card block patterns that only mean something read together: a modal spell's mode
   // choice (CR 601.2b) and Stubborn Denial's Ferocious clause, which shares line 1's target
@@ -6740,10 +6760,17 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         wardOther = { kind: 'mana', cost, aid: 'waterbend' };
         continue;
       }
-      const m = lower.match(/^ward[\u2014\u2013-]\s*(?:sacrifice (an? (.+))|(discard a card))$/);
+      const m = lower.match(
+        /^ward[\u2014\u2013-]\s*(?:sacrifice (an? (.+?)(?: with mana value (\d+) or greater)?)|(discard a card))$/,
+      );
       if (m !== null && ward === undefined && wardLife === undefined && wardOther === undefined) {
-        const filter = m[2] === undefined ? null : parseCardFilterPhrase(m[2], card);
-        if (m[3] !== undefined) wardOther = { kind: 'discard' };
+        const kind = m[2] === undefined ? null : parseCardFilterPhrase(m[2], card);
+        // "Ward—Sacrifice a permanent with mana value 1 or greater" (Ulamog's Dreadsire).
+        const filter: Selector | null =
+          kind === null || m[3] === undefined
+            ? kind
+            : allOf(kind, { kind: 'manaValueAtLeast', n: Number(m[3]) });
+        if (m[4] !== undefined) wardOther = { kind: 'discard' };
         else if (filter !== null) wardOther = { kind: 'sacrifice', filter, noun: m[1] as string };
         if (wardOther !== undefined) continue;
       }

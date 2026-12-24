@@ -247,6 +247,8 @@ export type Condition =
   | { kind: 'controlsACommander' }
   /** "if an opponent is the monarch" (Queen Marchesa). */
   | { kind: 'opponentIsMonarch' }
+  /** "if you're the monarch" (Regal Sliver, CR 725). */
+  | { kind: 'youAreMonarch' }
   /** A non-your-turn restriction, as on Force of Negation. */
   | { kind: 'notYourTurn' }
   /** "During your turn" — checked against the trigger source's controller. */
@@ -535,6 +537,7 @@ export function isChoiceCondition(condition: Condition): boolean {
     case 'controlsYourCommander':
     case 'controlsACommander':
     case 'opponentIsMonarch':
+    case 'youAreMonarch':
     case 'notYourTurn':
     case 'yourTurn':
     case 'eventPlayersTurn':
@@ -996,6 +999,8 @@ export function evaluateCondition(
           p.ownerId === source.controllerId &&
           p.controllerId === source.controllerId,
       );
+    case 'youAreMonarch':
+      return ctx.state.monarchPlayerId === source.controllerId;
     case 'opponentIsMonarch':
       return (
         ctx.state.monarchPlayerId !== null &&

@@ -2589,54 +2589,6 @@ const BATCH_CHUNK_002: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'd22ff377-d282-4a28-9dce-96f25913dc96',
-    name: 'Grazilaxx, Illithid Scholar',
-    handledLines: [
-      "Whenever a creature you control becomes blocked, you may return it to its owner's hand.",
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'becomesBlocked',
-            subject: {
-              kind: 'permanent',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                ],
-              },
-            },
-          },
-          optional: true,
-          targets: [],
-          effects: [
-            {
-              op: 'returnToHand',
-              target: 'triggerObject',
-            },
-          ],
-          description:
-            "Whenever a creature you control becomes blocked, you may return it to its owner's hand.",
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-002',
-    patchSha256: '5f2d6c414806b25fb5032c87195731d4c9b2a2bba3952aa9f3b991d764511197',
-    behaviorSha256: '08742a12a5dda76b092a2440651ae89c7dc15cb02ce0769b830a5cd78218cfd9',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'b347be2d-9aa1-42a9-b652-8fb032832f09',
     name: 'Halana and Alena, Partners',
     handledLines: [
@@ -7650,67 +7602,6 @@ const BATCH_CHUNK_004: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '0389b48a-e64c-44fb-8a41-fd571cba237c',
-    name: 'Strength of Will',
-    handledLines: [
-      'Until end of turn, target creature you control gains indestructible and "Whenever this creature is dealt damage, put that many +1/+1 counters on it."',
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [
-          {
-            kind: 'creature',
-            controller: 'you',
-          },
-        ],
-        effects: [
-          {
-            op: 'grantKeywordUntilEot',
-            target: 0,
-            keyword: 'indestructible',
-          },
-          {
-            op: 'grantAbilityUntilEot',
-            target: 0,
-            ability: {
-              kind: 'triggered',
-              trigger: {
-                when: 'dealtDamage',
-                subject: {
-                  kind: 'self',
-                },
-              },
-              optional: false,
-              targets: [],
-              effects: [
-                {
-                  op: 'putCountersEach',
-                  selector: {
-                    kind: 'self',
-                  },
-                  counter: '+1/+1',
-                  count: {
-                    kind: 'damageDealt',
-                  },
-                },
-              ],
-              description:
-                'Whenever this creature is dealt damage, put that many +1/+1 counters on it.',
-            },
-          },
-        ],
-        description:
-          'Until end of turn, target creature you control gains indestructible and "Whenever this creature is dealt damage, put that many +1/+1 counters on it."',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-004',
-    patchSha256: 'ce9a455ee08d4296658ec624f7637ad8dfe7a12895bff932dd9b4253e389b8fd',
-    behaviorSha256: '22d822fd87c947460a11db90994d99dabd115f890abdfa44f33ccbe3c75fda70',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'ee334bd7-d344-4684-85c8-d0464bbaf2b4',
     name: 'Tormented Soul',
     handledLines: ["~ can't block and can't be blocked."],
@@ -8620,40 +8511,6 @@ const BATCH_CHUNK_005: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-005',
     patchSha256: '500368a3fcafc1cf63695e08cdbed5f1c2eaaa150192cc69a25584920ffe77c8',
     behaviorSha256: '25f88c64aa12b691d0b839e4a38ab9353df69e8cb9208041b657bffe3717e0d7',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '8462a2fa-944b-4fff-a161-10345690b56f',
-    name: 'Ichorclaw Myr',
-    handledLines: ['Whenever this creature becomes blocked, it gets +2/+2 until end of turn.'],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'becomesBlocked',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'pumpUntilEot',
-              target: 'source',
-              power: 2,
-              toughness: 2,
-            },
-          ],
-          description: 'Whenever this creature becomes blocked, it gets +2/+2 until end of turn.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-005',
-    patchSha256: '392dcda16abf2d71bd210fd86da4e910b86f4a40d94be858e1aea7ac77c0aa2e',
-    behaviorSha256: '2bd48f6730cfd17b15ac3cf8797a3e484a5637825d5ca3a13e5445563a63b9d9',
     acceptedBy: 'main-thread',
   },
   {
@@ -12666,104 +12523,6 @@ const BATCH_CHUNK_007: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-007',
     patchSha256: '20baae7b0183d1e7c89070ce26933f05fdf1517cc124aed02cd4c14561454797',
     behaviorSha256: 'a6699f7874ca6ecfd90f6e1c8cac283b3288751df98b600fe4cfdc162eeb1a07',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '5be7a4d5-33b7-464b-8851-d4ad35302e62',
-    name: 'Dragon-Cursed Halls',
-    handledLines: [
-      '{1}, {T}: Until end of turn, target creature gains "Whenever this creature deals combat damage to a player, create a Treasure token."',
-    ],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 1,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 0,
-                  R: 0,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-            {
-              kind: 'tap',
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [
-              {
-                kind: 'creature',
-              },
-            ],
-            effects: [
-              {
-                op: 'grantAbilityUntilEot',
-                target: 0,
-                ability: {
-                  kind: 'triggered',
-                  trigger: {
-                    when: 'dealsCombatDamageToPlayer',
-                    subject: {
-                      kind: 'self',
-                    },
-                  },
-                  optional: false,
-                  targets: [],
-                  effects: [
-                    {
-                      op: 'createToken',
-                      spec: {
-                        name: 'Treasure',
-                        typeLine: 'Artifact — Treasure',
-                        types: ['Artifact'],
-                        subtypes: ['Treasure'],
-                        colors: [],
-                        power: null,
-                        toughness: null,
-                        manaAbilities: [
-                          {
-                            units: [['W', 'U', 'B', 'R', 'G']],
-                            costs: [
-                              {
-                                kind: 'tap',
-                              },
-                              {
-                                kind: 'sacrificeSelf',
-                              },
-                            ],
-                          },
-                        ],
-                      },
-                      count: {
-                        kind: 'const',
-                        n: 1,
-                      },
-                    },
-                  ],
-                  description:
-                    'Whenever this creature deals combat damage to a player, create a Treasure token.',
-                },
-              },
-            ],
-            description:
-              '{1}, {T}: Until end of turn, target creature gains "Whenever this creature deals combat damage to a player, create a Treasure token."',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-007',
-    patchSha256: '1bc4b90005ee8837516761892bdffd473ff4e3940aad62a4275e0cda12f88066',
-    behaviorSha256: '85aee9b0510e56a72fe0d3552b21f7f05e194f9eae63172f1bc5d90a099357fe',
     acceptedBy: 'main-thread',
   },
   {
@@ -17219,54 +16978,6 @@ const BATCH_CHUNK_009: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-009',
     patchSha256: '118ef21aafaeeaa73cd02f4b3e015802d6f761fd50757f2db0356df59b7f8174',
     behaviorSha256: 'd33dfb836dc747fab6221dcdfdb8ed2078ea29081983ab5fefd57ca5f68950ac',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '3e56606d-562e-4c77-9769-213997fea28e',
-    name: 'Cunning Evasion',
-    handledLines: [
-      "Whenever a creature you control becomes blocked, you may return it to its owner's hand.",
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'becomesBlocked',
-            subject: {
-              kind: 'permanent',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                ],
-              },
-            },
-          },
-          optional: true,
-          targets: [],
-          effects: [
-            {
-              op: 'returnToHand',
-              target: 'triggerObject',
-            },
-          ],
-          description:
-            "Whenever a creature you control becomes blocked, you may return it to its owner's hand.",
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-009',
-    patchSha256: 'c2ef897df05b415e5804d2f24d641eefdde65bf2e24a3d1a8267ca09c94de6d3',
-    behaviorSha256: '9dc32ed3ecc49c4be6b6538839ef76741086f663c3cebc12552c33438bd34740',
     acceptedBy: 'main-thread',
   },
   {

@@ -870,6 +870,13 @@
       "reason": "The interpreter now reads tribe tap costs (batch 39)."
     },
     {
+      "name": "Cunning Evasion",
+      "oracleId": "3e56606d-562e-4c77-9769-213997fea28e",
+      "patchSha256": "c2ef897df05b415e5804d2f24d641eefdde65bf2e24a3d1a8267ca09c94de6d3",
+      "batch": "chunk-009",
+      "reason": "the interpreter now reads this line the same way"
+    },
+    {
       "name": "Cunning Maneuver",
       "oracleId": "96335212-ec57-4beb-bab1-11c8eaa62119",
       "patchSha256": "bd5563e638aa61c6fedae80ec1199b87f4625b572558c37cb5662a13f52361e2",
@@ -1113,6 +1120,13 @@
       "patchSha256": "4070d0b2f6744d0d8b6123fc83e4718afc815fe0b413f3139561e8e2b35658fa",
       "batch": "chunk-005",
       "reason": "The self cost-reduction grammar now reads \"as long as\" conditions, so the interpreter models this line itself."
+    },
+    {
+      "name": "Dragon-Cursed Halls",
+      "oracleId": "5be7a4d5-33b7-464b-8851-d4ad35302e62",
+      "patchSha256": "1bc4b90005ee8837516761892bdffd473ff4e3940aad62a4275e0cda12f88066",
+      "batch": "chunk-007",
+      "reason": "the interpreter now reads this line the same way"
     },
     {
       "name": "Drannith Ruins",
@@ -1738,6 +1752,13 @@
       "reason": "The interpreter now parses this damage-doubling line (casting-statics PR #93, damageReplacement); the compiled patch double-claims it."
     },
     {
+      "name": "Grazilaxx, Illithid Scholar",
+      "oracleId": "d22ff377-d282-4a28-9dce-96f25913dc96",
+      "patchSha256": "5f2d6c414806b25fb5032c87195731d4c9b2a2bba3952aa9f3b991d764511197",
+      "batch": "chunk-002",
+      "reason": "the interpreter now reads this line the same way"
+    },
+    {
       "name": "Grim Flayer",
       "oracleId": "21254bdb-7b1f-4ac6-8fdd-f0ac2c35f47d",
       "patchSha256": "27679d757b254a980d2eb66a5d617826b92c2ecf7cf38e96b82e3eed271d29e4",
@@ -2065,6 +2086,13 @@
       "patchSha256": "22b0e853adbe5a569bb14ac8a6eb018fefb25a00ee11692eab8cb4fc7315f61b",
       "batch": "chunk-016",
       "reason": "The card grammar now reads this card's text (coverage batch 61)."
+    },
+    {
+      "name": "Ichorclaw Myr",
+      "oracleId": "8462a2fa-944b-4fff-a161-10345690b56f",
+      "patchSha256": "392dcda16abf2d71bd210fd86da4e910b86f4a40d94be858e1aea7ac77c0aa2e",
+      "batch": "chunk-005",
+      "reason": "the interpreter now reads this line the same way"
     },
     {
       "name": "Idolized",
@@ -3913,6 +3941,13 @@
       "patchSha256": "3bcb2e85dc943188c931df13700bfb0ef3621e7c32b8bb54f444565bc93233fe",
       "batch": "chunk-007",
       "reason": "interpreter reads it (coverage batch 27)"
+    },
+    {
+      "name": "Strength of Will",
+      "oracleId": "0389b48a-e64c-44fb-8a41-fd571cba237c",
+      "patchSha256": "ce9a455ee08d4296658ec624f7637ad8dfe7a12895bff932dd9b4253e389b8fd",
+      "batch": "chunk-004",
+      "reason": "the interpreter now reads this line the same way"
     },
     {
       "name": "Subjugator Angel",

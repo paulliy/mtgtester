@@ -421,6 +421,12 @@ export interface ManaAbilitySpec {
   /** "Until end of turn, you don't lose this mana as steps and phases end" (Klauth). */
   persistent?: boolean;
   /**
+   * "Activate only as an instant" (Lion's Eye Diamond): only while its controller has priority, so
+   * never in the middle of paying for a spell or ability. The payment planner leaves it out, and
+   * the manual mana list, which is only offered with priority, still has it.
+   */
+  onlyAsInstant?: true;
+  /**
    * "…add two mana of any ONE color" — several units of `units` that must all resolve to the
    * SAME symbol, unlike an ordinary multi-unit production where each unit is an independent
    * choice. A separate flag rather than a new `ManaUnit` shape: it changes how the payment
@@ -1053,7 +1059,12 @@ export type Effect =
   /** 'The "legend rule" doesn't apply to permanents you control this turn' (Hall of Echoes). */
   | { op: 'legendRuleOffThisTurn' }
   /** A resolution-time choice between effects (for example Pemmin's Aura's two stat modes). */
-  | { op: 'chooseOne'; options: { effects: Effect[]; description: string }[] }
+  | {
+      op: 'chooseOne';
+      options: { effects: Effect[]; description: string }[];
+      /** "That creature's controller may …" (Requiem Monolith): who chooses; your choice if absent. */
+      chooser?: { controllerOf: number };
+    }
   /** Two creatures deal damage equal to their power to each other simultaneously (CR 701.12). */
   | { op: 'fight'; first: EffectRef; second: EffectRef }
   /**

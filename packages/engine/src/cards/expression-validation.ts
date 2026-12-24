@@ -395,6 +395,7 @@ const conditionShapes = {
   controlsYourCommander: {},
   controlsACommander: {},
   opponentIsMonarch: {},
+  youAreMonarch: {},
   notYourTurn: {},
   duringStep: {
     step: oneOf(

@@ -172,6 +172,7 @@ const shapes = {
     uncounterableWhen: { node: 'ManaRestriction' },
     hasteWhen: { object: { when: { node: 'ManaRestriction' }, permanent: leaf } },
     persistent: leaf,
+    onlyAsInstant: leaf,
     linked: leaf,
     conditionalUnits: {
       object: {
@@ -505,7 +506,7 @@ const shapes = {
     controlling: { node: 'Selector' },
     skipsUntapStep: leaf,
     skipNextUntap: leaf,
-    chooser: leaf,
+    chooser: { union: [leaf, { object: { controllerOf: leaf } }] },
     minManaValue: { node: 'Value' },
     throughNextTurn: leaf,
     onWin: { array: { node: 'Effect' } },
@@ -2125,6 +2126,7 @@ const families = {
       controlsYourCommander: true,
       controlsACommander: true,
       opponentIsMonarch: true,
+      youAreMonarch: true,
       notYourTurn: true,
       duringStep: true,
       beforeAttackersDeclared: true,

@@ -111,7 +111,7 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   damageCantBePreventedThisTurn: {},
   playersCantGainLifeThisTurn: {},
   legendRuleOffThisTurn: {},
-  chooseOne: {},
+  chooseOne: { chooser: optionalRef(player) },
   fight: { first: permanent, second: permanent },
   fightUpToOne: { first: permanent, secondSlot: many(permanent) },
   pumpEachUntilEot: {},
