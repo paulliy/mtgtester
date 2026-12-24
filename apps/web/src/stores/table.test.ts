@@ -60,6 +60,7 @@ vi.stubGlobal('window', {
 
 let sockets: FakeSocket[] = [];
 let now = 1_000;
+const missingTables = new Set<string>();
 
 function setup() {
   setActivePinia(createPinia());
@@ -72,6 +73,7 @@ function setup() {
       return socket;
     },
     now: () => now,
+    hasNoTable: (id) => Promise.resolve(missingTables.has(id)),
   });
   return { table, game: useGameStore() };
 }
@@ -95,6 +97,7 @@ const tableState = (you: Record<string, unknown>, phase = 'open') => ({
 
 beforeEach(() => {
   memory.clear();
+  missingTables.clear();
   vi.useRealTimers();
 });
 
@@ -152,6 +155,38 @@ describe('table store', () => {
       type: 'resumeSeat',
       payload: { seatToken: 'tok-9' },
     });
+  });
+
+  it('stops trying once the server says there is no such table', async () => {
+    vi.useFakeTimers();
+    missingTables.add('t1');
+    const { table } = setup();
+    table.open('t1');
+    sockets[0]!.drop();
+    await vi.advanceTimersByTimeAsync(60_000);
+    expect(table.stopped).toBe('noSuchTable');
+    expect(sockets).toHaveLength(1);
+    // Another table is not affected.
+    table.open('t2');
+    expect(table.stopped).toBeNull();
+    expect(sockets).toHaveLength(2);
+  });
+
+  it('keeps trying a table it cannot reach, and says so after three attempts', async () => {
+    vi.useFakeTimers();
+    const { table } = setup();
+    table.open('t1');
+    sockets[0]!.drop();
+    await vi.advanceTimersByTimeAsync(1_000);
+    sockets[1]!.drop();
+    expect(table.unreachable).toBe(false);
+    await vi.advanceTimersByTimeAsync(2_000);
+    sockets[2]!.drop();
+    expect(table.unreachable).toBe(true);
+    await vi.advanceTimersByTimeAsync(4_000);
+    sockets[3]!.open();
+    expect(table.unreachable).toBe(false);
+    expect(table.stopped).toBeNull();
   });
 
   it('reopens the same table after leaving its page', () => {

@@ -28,7 +28,7 @@ const title = computed(
 </script>
 
 <template>
-  <span v-if="known" class="deck-colors" :title="title" :aria-label="title">
+  <span v-if="known" class="deck-colors" role="img" :title="title" :aria-label="title">
     <span v-for="c in colors" :key="c" class="mana" :class="`mana-${c}`" aria-hidden="true">{{
       c
     }}</span>

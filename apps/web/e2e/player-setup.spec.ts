@@ -71,7 +71,7 @@ test('a modeled deck from a seat deck menu fills that seat and starts', async ({
   await page.goto('/');
   const preview = page.getByLabel('Matchup preview');
   await expect(preview.getByText('Fully modeled')).toHaveCount(4, { timeout: 60_000 });
-  await page.getByRole('button', { name: 'Change the deck for P1' }).click();
+  await page.getByRole('button', { name: 'Change deck for P1' }).click();
   await page.getByRole('button', { name: /^Atarka, World Render Draconic/ }).click();
   await expect(preview.locator('li').first()).toContainText('Atarka, World Render', {
     timeout: 60_000,
@@ -92,14 +92,14 @@ test('opponent seats take decks from their menus, and a blocked import holds Sta
   await expect(seats.getByText('Fully modeled')).toHaveCount(4, { timeout: 60_000 });
 
   // An opponent's "Change deck" opens the deck chooser for that seat.
-  await page.getByRole('button', { name: 'Change the deck for P4' }).click();
+  await page.getByRole('button', { name: 'Change deck for P4' }).click();
   await expect(page.getByRole('group', { name: 'Decks for P4' })).toBeVisible();
   await page.getByRole('button', { name: /^The Ur-Dragon Urdragon/ }).click();
   await expect(seats.nth(3)).toContainText('The Ur-Dragon', { timeout: 60_000 });
   await expect(seats.nth(3)).toContainText('Fully modeled');
 
   // Your seat moves with its deck.
-  await page.getByRole('button', { name: 'Change the deck for P1' }).click();
+  await page.getByRole('button', { name: 'Change deck for P1' }).click();
   await page.getByRole('button', { name: /^Atarka, World Render Draconic/ }).click();
   await page.getByRole('button', { name: 'Use this deck' }).click();
   await sitAt(page, 'P3');
@@ -108,7 +108,7 @@ test('opponent seats take decks from their menus, and a blocked import holds Sta
   await expect(seats.nth(3)).toContainText('The Ur-Dragon', { timeout: 60_000 });
 
   // An import that cannot resolve is caught before the game, and Start stays off.
-  await page.getByRole('button', { name: 'Change the deck for P2' }).click();
+  await page.getByRole('button', { name: 'Change deck for P2' }).click();
   await page
     .getByLabel('Deck link or decklist')
     .fill(['Commander', '1 Azusa, Lost but Seeking', '', 'Deck', '1 Not A Real Card'].join('\n'));
@@ -170,7 +170,7 @@ test('a stopped import opens the Import report, keeps the paste and writes a wor
   await page.goto('/');
   const seats = page.getByLabel('Matchup preview').locator('li');
   await expect(seats.getByText('Fully modeled')).toHaveCount(4, { timeout: 60_000 });
-  await page.getByRole('button', { name: 'Change the deck for P2' }).click();
+  await page.getByRole('button', { name: 'Change deck for P2' }).click();
   const list = ['Commander', '1 Azusa, Lost but Seeking', '', 'Deck', '1 Cauldron Familiar'].join(
     '\n',
   );
@@ -221,7 +221,7 @@ test('Cancel after moving seats brings back the generated deck you started with'
   expect(generated).not.toBe('');
 
   // Try another deck, then move to P2 with the chooser still open: it follows you.
-  await page.getByRole('button', { name: 'Change the deck for P1' }).click();
+  await page.getByRole('button', { name: 'Change deck for P1' }).click();
   await page.getByRole('button', { name: /^Atarka, World Render Draconic/ }).click();
   await expect(seats.nth(0)).toContainText('Atarka, World Render', { timeout: 60_000 });
   await sitAt(page, 'P2');
@@ -238,7 +238,7 @@ test('an imported Ur-Dragon deck can be selected again as one saved deck', async
   const seats = page.getByLabel('Matchup preview').locator('li');
   await page.goto('/');
   for (let repeat = 0; repeat < 2; repeat++) {
-    await page.getByRole('button', { name: 'Change the deck for P1' }).click();
+    await page.getByRole('button', { name: 'Change deck for P1' }).click();
     await page.getByLabel('Deck link or decklist').fill(decklist);
     await page.getByRole('button', { name: 'Check and import' }).click();
     await expect(seats.getByText('Fully modeled')).toHaveCount(4, { timeout: 60_000 });
@@ -250,7 +250,7 @@ test('an imported Ur-Dragon deck can be selected again as one saved deck', async
   const savedDeck = page.locator('.deck-row').filter({ hasText: 'The Ur-Dragon' }).filter({
     hasText: 'Saved',
   });
-  await page.getByRole('button', { name: 'Change the deck for P1' }).click();
+  await page.getByRole('button', { name: 'Change deck for P1' }).click();
   await expect(savedDeck).toHaveCount(1);
   await savedDeck.click();
   await expect(seats.first()).toContainText('The Ur-Dragon', { timeout: 60_000 });
