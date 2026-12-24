@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "card": "Progenitor's Icon",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Beast",
+      "typeLine": "Creature — Beast",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Lore",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 5 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "progenitors-icon-next-beast",
+      "title": "Progenitor's Icon: the next Beast",
+      "clauses": [1, 3],
+      "instructions": [
+        "Cast Progenitor's Icon and choose Beast. On P2's turn, while Scenario Lore is on the stack, activate it and cast Scenario Beast."
+      ],
+      "expectedOutcome": "Scenario Beast is on the battlefield.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Wastes", "Wastes", "Wastes", "Wastes"],
+          "hand": ["Progenitor's Icon", "Scenario Beast"],
+          "graveyard": ["Scenario Bear"]
+        },
+        "P2": {
+          "battlefield": ["Wastes"],
+          "hand": ["Scenario Lore"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Progenitor's Icon/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Beast$/"
+        },
+        {
+          "player": "P2",
+          "choose": "/^Cast Scenario Lore/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Progenitor's Icon.*flash/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Beast/"
+        }
+      ],
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Beast"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Progenitor's Icon",
+            "equals": true,
+            "player": "P1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "progenitors-icon-mana",
+      "title": "Progenitor's Icon: mana",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Bear for {G} with Progenitor's Icon."],
+      "expectedOutcome": "Scenario Bear is on the battlefield.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Progenitor's Icon"],
+          "hand": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

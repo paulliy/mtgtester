@@ -89,7 +89,8 @@ export type ContinuousOp =
     }
   // Layer 6 — ability adding and removing.
   // Layer 5 — color-changing.
-  | { layer: 5; setColors: Color[] }
+  /** `add`: "in addition to its other colors" (Liliana, Death's Majesty), not instead of them. */
+  | { layer: 5; setColors: Color[]; add?: true }
   | { layer: 6; addKeyword: KeywordAbility }
   /**
    * Lose these keywords and can't have them (Arcane Lighthouse): removed where the op applies and

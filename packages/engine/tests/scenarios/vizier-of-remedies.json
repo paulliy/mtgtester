@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "card": "Vizier of Remedies",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Blight",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Put a -1/-1 counter on target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "vizier-of-remedies-minus-one",
+      "title": "Vizier of Remedies: one counter",
+      "clauses": [1],
+      "instructions": [
+        "Cast Scenario Blight on Scenario Bear, which would put one -1/-1 counter on it."
+      ],
+      "expectedOutcome": "Scenario Bear gets no counter and is still 2/2.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Vizier of Remedies", "Scenario Bear", "Wastes"],
+          "hand": ["Scenario Blight"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Blight/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 2,
+            "toughness": 2
+          }
+        }
+      ]
+    }
+  ]
+}

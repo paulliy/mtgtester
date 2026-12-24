@@ -2113,10 +2113,11 @@ export function castMatchingSpellThisTurn(
   playerId: PlayerId,
   filter: Selector | undefined,
   source: SelectorSource,
+  afterSpells = 0,
 ): boolean {
-  return (ctx.state.players.find((p) => p.id === playerId)?.spellsCastThisTurnRecords ?? []).some(
-    (record) => filter === undefined || selectMatches(record.candidate, filter, source),
-  );
+  return (ctx.state.players.find((p) => p.id === playerId)?.spellsCastThisTurnRecords ?? [])
+    .slice(afterSpells)
+    .some((record) => filter === undefined || selectMatches(record.candidate, filter, source));
 }
 
 /**
@@ -2136,20 +2137,15 @@ export function flashPermissionsFor(ctx: GameContext, playerId: PlayerId): Flash
     const rule = entry.static;
     if (rule.kind !== 'castAsThoughFlash') continue;
     if (rule.allPlayers !== true && entry.controllerId !== playerId) continue;
+    const source = { cardId: entry.sourceCardId, controllerId: entry.controllerId };
     if (
-      rule.firstMatchingSpellOfTurn === true &&
-      castMatchingSpellThisTurn(ctx, playerId, rule.filter, {
-        cardId: entry.sourceCardId,
-        controllerId: entry.controllerId,
-      })
+      (rule.firstMatchingSpellOfTurn === true || rule.nextMatchingSpell === true) &&
+      castMatchingSpellThisTurn(ctx, playerId, rule.filter, source, rule.afterSpells)
     )
       continue;
+    if (rule.condition !== undefined && !evaluateCondition(ctx, rule.condition, source)) continue;
     if (rule.filter === undefined) all = true;
-    else
-      filtered.push({
-        filter: rule.filter,
-        source: { cardId: entry.sourceCardId, controllerId: entry.controllerId },
-      });
+    else filtered.push({ filter: rule.filter, source });
   }
   return all || filtered.length > 0 ? { all, filtered } : null;
 }
@@ -3030,13 +3026,19 @@ function counterReplacementsApplying(
   return replacements;
 }
 
-/** `amount` after `order`'s replacements apply, first to last. */
+/**
+ * `amount` after `order`'s replacements apply, first to last. "Can't have +1/+1 counters put on
+ * them" (Blightbeetle, `multiplier: 0`) wins over every other (CR 101.2), and once no counters
+ * would be put, nothing else has an event to replace.
+ */
 export function applyCounterReplacementOrder(
   amount: number,
   order: readonly CounterReplacement[],
 ): number {
+  if (order.some((replacement) => replacement.multiplier === 0)) return 0;
   return order.reduce(
-    (n, replacement) => n * replacement.multiplier + replacement.addition,
+    (n, replacement) =>
+      n <= 0 ? 0 : Math.max(0, n * replacement.multiplier + replacement.addition),
     amount,
   );
 }
@@ -3045,16 +3047,21 @@ export function applyCounterReplacementOrder(
  * The order applied where nobody can be asked (a permanent built outside a generator). The
  * affected player chooses the order (CR 616.1); this is the order they would pick in practice:
  * the most counters, except -1/-1 counters, where the fewest. Adding before multiplying gives
- * the most, multiplying first the fewest. Every place that can ask uses
+ * the most, multiplying first the fewest, and "minus one" (Vizier of Remedies) the other way. Every place that can ask uses
  * `chooseCounterReplacementOrder` instead.
  */
 export function defaultCounterReplacementOrder(
   counter: string,
   replacements: readonly CounterReplacement[],
 ): CounterReplacement[] {
-  const adds = replacements.filter((replacement) => replacement.multiplier === 1);
-  const multiplies = replacements.filter((replacement) => replacement.multiplier !== 1);
-  return counter === '-1/-1' ? [...multiplies, ...adds] : [...adds, ...multiplies];
+  const adds = replacements.filter(({ multiplier, addition }) => multiplier === 1 && addition >= 0);
+  const multiplies = replacements.filter(({ multiplier }) => multiplier !== 1);
+  const subtracts = replacements.filter(
+    ({ multiplier, addition }) => multiplier === 1 && addition < 0,
+  );
+  return counter === '-1/-1'
+    ? [...subtracts, ...multiplies, ...adds]
+    : [...adds, ...multiplies, ...subtracts];
 }
 
 /** The replacements that apply to `counter` counters put on an existing permanent. */

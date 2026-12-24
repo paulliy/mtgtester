@@ -30,6 +30,7 @@ import { computeTargetOptions } from '../actions/legal';
 import { BESTOW_ENCHANT } from '../cards/spell-faces';
 import type {
   Ability,
+  CharacteristicChange,
   CopyExceptions,
   ActivatedAbility,
   Effect,
@@ -88,6 +89,7 @@ import type {
   ControlChangeDuration,
   CopyLayer,
   EngineCardObject,
+  EngineEmblem,
   EngineObject,
   EnginePermanent,
   EnginePlayerState,
@@ -307,6 +309,11 @@ export interface MoveDestination {
    * so enters triggers see the new types, and it lasts for as long as it stays this object.
    */
   addTypes?: string[];
+  /**
+   * Battlefield only: the same for anything else the moving effect says it is ("That creature is a
+   * black Zombie in addition to its other colors and types"), also in place as it enters.
+   */
+  becomes?: CharacteristicChange[];
   /** Battlefield only: the Room door its spell was cast as, unlocked as it enters (CR 709.5d). */
   unlockedDoor?: RoomDoor;
 }
@@ -673,6 +680,8 @@ export interface EnteringCounterChoice {
   collect?: { counter: string; amount: number; replacements: CounterReplacement[] }[];
   /** Filled with the counters of its own and of the moving effect, before anything else applies. */
   own?: Record<string, number>;
+  /** `MoveDestination.becomes`: entering replacements read what it will be (CR 614.12). */
+  becomes?: readonly CharacteristicChange[];
 }
 
 /**
@@ -743,13 +752,17 @@ export function* chooseEnteringCounterTotals(
   controllerId: PlayerId,
   faceDown = false,
   entryCounters: Record<string, number> = {},
+  becomes?: readonly CharacteristicChange[],
 ): GameGen<Record<string, number> | undefined> {
   // Only two or more counter replacements can disagree on order: skip the probe build unless the
   // battlefield prints that many (a cheap scan of definitions, no layer pass).
   if (!counterOrderMayMatter(ctx)) return undefined;
   const collect: NonNullable<EnteringCounterChoice['collect']> = [];
   const { nextObjectNum, nextTimestamp } = ctx.state;
-  makePermanent(ctx, obj, controllerId, undefined, faceDown, entryCounters, { collect });
+  makePermanent(ctx, obj, controllerId, undefined, faceDown, entryCounters, {
+    collect,
+    ...(becomes === undefined ? {} : { becomes }),
+  });
   ctx.state.nextObjectNum = nextObjectNum;
   ctx.state.nextTimestamp = nextTimestamp;
   const totals: Record<string, number> = {};
@@ -782,6 +795,10 @@ function enteringCastState(obj: EngineObject): SourceCastState {
 
 /** What a face-down permanent is called while face down (CR 708.2a). */
 export const FACE_DOWN_PERMANENT_NAME = 'Face-down permanent';
+
+function union<T>(some: readonly T[], more: readonly T[] | undefined): T[] {
+  return [...new Set([...some, ...(more ?? [])])];
+}
 
 /** Build the battlefield form of an object (used by moveObject and by casting). */
 export function makePermanent(
@@ -828,6 +845,7 @@ export function makePermanent(
   const valueScope = {
     controllerId,
     sourceCardId: obj.cardId,
+    ...(ctx.enteringTogether === undefined ? {} : { notYetEntered: ctx.enteringTogether }),
     ...((obj as EngineCardObject).announcedX !== undefined
       ? { x: (obj as EngineCardObject).announcedX }
       : {}),
@@ -876,6 +894,13 @@ export function makePermanent(
       toughness: 2,
       manaValue: 0,
     });
+  for (const { op } of counterChoice?.becomes ?? []) {
+    if (op.layer === 4 && 'addTypes' in op) incoming.types = union(incoming.types, op.addTypes);
+    if (op.layer === 4 && 'addSubtypes' in op)
+      incoming.subtypes = union(incoming.subtypes, op.addSubtypes);
+    if (op.layer === 5)
+      incoming.colors = op.add === true ? union(incoming.colors, op.setColors) : op.setColors;
+  }
   addCountersFromOthers(
     ctx,
     counters,
@@ -1419,7 +1444,12 @@ function* putEntryCountersAfterCopy(
   const add = (counter: string, count: number) => {
     if (count > 0) setCounterCount(totals, counter, counterCount(totals, counter) + count);
   };
-  const scope = { controllerId: perm.controllerId, sourceCardId: perm.cardId, treasureManaSpent };
+  const scope = {
+    controllerId: perm.controllerId,
+    sourceCardId: perm.cardId,
+    treasureManaSpent,
+    notYetEntered: new Set([...(ctx.enteringTogether ?? []), perm.cardId]),
+  };
   const amountOf = (value: number | Value, x: number): number =>
     typeof value === 'number' ? value : evaluateValueIn(ctx, value, { ...scope, x });
   if (copied !== null) {
@@ -1875,9 +1905,12 @@ export function* moveObject(
           controllerId,
           target.faceDown,
           entryCounters,
+          target.becomes,
         );
-    const counterChoice: EnteringCounterChoice =
-      counterTotals === undefined ? {} : { totals: counterTotals };
+    const counterChoice: EnteringCounterChoice = {
+      ...(counterTotals === undefined ? {} : { totals: counterTotals }),
+      ...(target.becomes === undefined ? {} : { becomes: target.becomes }),
+    };
     const perm = makePermanent(
       ctx,
       incoming,
@@ -1906,6 +1939,18 @@ export function* moveObject(
         timestamp: ctx.state.nextTimestamp++,
       });
     }
+    if (target.becomes !== undefined)
+      ctx.state.effects.push({
+        id: `eff-${ctx.state.nextObjectNum++}`,
+        sourceId: perm.cardId,
+        description: `${perm.name} has changed characteristics`,
+        targetCardIds: [perm.cardId],
+        targetObjectIds: [perm.id],
+        kind: 'changeCharacteristics',
+        changes: target.becomes,
+        duration: 'permanent',
+        timestamp: ctx.state.nextTimestamp++,
+      });
 
     // "You may have this enter the battlefield as a copy of …" (CR 707.2, as-enters
     // replacement — Dack's Duplicate, Spark Double, Sculpting Steel). Resolved after the
@@ -3432,6 +3477,7 @@ function* chooseAsItEnters(
     const amount = evaluateValueIn(ctx, value, {
       controllerId: perm.controllerId,
       sourceCardId: perm.cardId,
+      notYetEntered: new Set([...(ctx.enteringTogether ?? []), perm.cardId]),
     });
     if (amount <= 0) continue;
     const count = yield* chooseCounterReplacementOrder(
@@ -4880,7 +4926,10 @@ function queueObjectEventTriggers(
       for (const ability of emblem.abilities) {
         const spec = ability.trigger;
         if (spec === undefined || spec.when !== when || !('subject' in spec)) continue;
-        const from: SelectorSource = { cardId: emblem.id, controllerId: emblem.controllerId };
+        const from: SelectorSource = {
+          cardId: emblemSource(emblem).sourceCardId,
+          controllerId: emblem.controllerId,
+        };
         const matched = subjects.filter((subject) =>
           spec.subject.kind === 'self'
             ? false
@@ -4888,7 +4937,16 @@ function queueObjectEventTriggers(
               enteredWithoutManaIfRequired(spec, subject.permanent) &&
               matchesSelector(ctx, subject.permanent, spec.subject.selector, from),
         );
-        for (const subject of matched) {
+        // "Whenever you attack" is one trigger for the whole declaration.
+        const firings =
+          spec.aggregate === true
+            ? matched.length === 0
+              ? []
+              : [matched]
+            : matched.map((subject) => [subject]);
+        for (const firing of firings) {
+          const subject = firing[0]!;
+          const amounts = firing.flatMap(({ amount }) => (amount === undefined ? [] : [amount]));
           const eventPlayerId =
             spec.defendingPlayerIsEventPlayer === true && subject.permanent.attacking !== null
               ? subject.permanent.attacking
@@ -4896,6 +4954,10 @@ function queueObjectEventTriggers(
           const scope: TriggerScope = {
             ...eventObjectScope(ctx, subject.permanent),
             ...(eventPlayerId === undefined ? {} : { eventPlayerId }),
+            ...(spec.aggregate === true ? { triggerCount: firing.length } : {}),
+            ...(amounts.length === 0
+              ? {}
+              : { damageDealt: amounts.reduce((sum, amount) => sum + amount, 0) }),
           };
           if (
             [spec.eventCondition, spec.condition].some(
@@ -4911,8 +4973,7 @@ function queueObjectEventTriggers(
             continue;
           ctx.state.pendingTriggers.push({
             controllerId: emblem.controllerId,
-            sourceCardId: emblem.id,
-            sourceOracleId: '' as never,
+            ...emblemSource(emblem),
             sourceName: emblem.name,
             ability,
             triggerObjectCardId: subject.permanent.cardId,
@@ -5433,7 +5494,7 @@ export function queueCastTriggers(ctx: GameContext, spell: EngineStackObject): v
         if (spec.caster === 'opponent' && isController) continue;
         if (!castFromMatches(spec, spell)) continue;
         const from: SelectorSource = {
-          cardId: emblem.id,
+          cardId: emblemSource(emblem).sourceCardId,
           controllerId: emblem.controllerId,
           eventPlayerId: spell.controllerId,
         };
@@ -5444,8 +5505,7 @@ export function queueCastTriggers(ctx: GameContext, spell: EngineStackObject): v
         if (spec.condition !== undefined && !evaluateCondition(ctx, spec.condition, from)) continue;
         ctx.state.pendingTriggers.push({
           controllerId: emblem.controllerId,
-          sourceCardId: emblem.id,
-          sourceOracleId: '' as never,
+          ...emblemSource(emblem),
           sourceName: emblem.name,
           ability,
           scope: {
@@ -5975,6 +6035,18 @@ export function graveyardWatchers(ctx: GameContext): TriggerWatcher[] {
 }
 
 /**
+ * What an emblem's trigger names as its source: the emblem itself, or, for a delayed trigger that
+ * lasts the turn, the source of the ability that made it (CR 603.7d-e).
+ */
+function emblemSource(emblem: EngineEmblem): {
+  sourceCardId: CardId;
+  sourceObjectId?: ObjectId;
+  sourceOracleId: OracleId;
+} {
+  return emblem.thisTurn ?? { sourceCardId: emblem.id, sourceOracleId: '' as OracleId };
+}
+
+/**
  * Queue the `attackDeclared` triggers (CR 508.2a) for one declaration: `declared` is every creature
  * declared as an attacker, of any player. Per watcher ability and attacking player the attackers
  * form a group — all of that player's attackers, or only those attacking the player `attacking`
@@ -6016,6 +6088,22 @@ function queueAttackDeclarationTriggersIn(
         ),
     })),
     ...graveyardWatchers(ctx).map((watcher) => ({ ...watcher, attachedTo: null })),
+    // "Whenever you attack this turn" (Dalkovan Encampment), and an emblem that says the same.
+    ...ctx.state.players.flatMap((player) =>
+      player.emblems.map((emblem) => {
+        const { sourceCardId, sourceObjectId, sourceOracleId } = emblemSource(emblem);
+        return {
+          id: sourceObjectId ?? emblem.id,
+          cardId: sourceCardId,
+          oracleId: sourceOracleId,
+          name: emblem.name,
+          controllerId: emblem.controllerId,
+          abilities: emblem.abilities,
+          attachedTo: null,
+          copies: () => 1,
+        };
+      }),
+    ),
   ];
   for (const source of watchers) {
     for (const ability of source.abilities) {
@@ -6192,8 +6280,7 @@ function queueActivationTriggersIn(
     ...ctx.state.players.flatMap((player) =>
       player.emblems.map((emblem) => ({
         controllerId: emblem.controllerId,
-        sourceCardId: emblem.id,
-        sourceOracleId: '' as OracleId,
+        ...emblemSource(emblem),
         sourceName: emblem.name,
         abilities: emblem.abilities,
       })),
@@ -6510,9 +6597,11 @@ export function queuePlayerTriggersForEvent(
     // Emblems (CR 114.4): "Whenever a player draws a card, you lose 2 life" (Ob Nixilis Reignited).
     for (const { emblems } of ctx.state.players) {
       for (const emblem of emblems) {
+        const { sourceCardId, sourceObjectId, sourceOracleId } = emblemSource(emblem);
         const watcher = {
-          cardId: emblem.id,
-          oracleId: '' as OracleId,
+          cardId: sourceCardId,
+          ...(sourceObjectId === undefined ? {} : { id: sourceObjectId }),
+          oracleId: sourceOracleId,
           name: emblem.name,
           controllerId: emblem.controllerId,
         };

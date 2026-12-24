@@ -52,6 +52,21 @@ const support = [
   card('Scenario Engine', 'Artifact', '{3}'),
   card('Scenario Echo', 'Sorcery', '{3}', 'You gain 3 life.\nFlashback {3}'),
   card('Scenario Denial', 'Instant', '{U}', 'Counter target spell.'),
+  card('Scenario Golem', 'Artifact Creature — Golem', '{1}', '', ['1', '1']),
+  card('Scenario Sentry', 'Artifact Creature — Golem', '{1}', '', ['1', '1']),
+  card(
+    'Scenario Muster',
+    'Artifact Creature — Golem',
+    '{1}',
+    'This creature enters with a +1/+1 counter on it for each other creature you control.',
+    ['1', '1'],
+  ),
+  card(
+    'Scenario Vault',
+    'Sorcery',
+    '{1}',
+    'Return all artifact cards from your graveyard to the battlefield.',
+  ),
 ];
 
 function run(card: string, scenario: Record<string, unknown>) {
@@ -203,6 +218,43 @@ describe('entering with counted counters', () => {
           { counters: { card: 'Banner of Kinship', counter: 'fellowship', equals: 1 } },
           stats('Scenario Cub', 2, 2),
         ],
+      }),
+    ).toEqual([]);
+  });
+
+  it('Banner of Kinship: cards that enter with it are not there to count', () => {
+    const returned = (graveyard: string[], already: string[], equals: number) =>
+      play('Banner of Kinship', {
+        seats: {
+          P1: {
+            battlefield: ['Wastes', ...already],
+            hand: ['Scenario Vault'],
+            graveyard,
+          },
+        },
+        script: [p1('/^Cast Scenario Vault/')],
+        expect: [
+          zone('battlefield', { has: graveyard }),
+          { counters: { card: 'Banner of Kinship', counter: 'fellowship', equals } },
+        ],
+      });
+    expect(returned(['Scenario Golem', 'Banner of Kinship'], [], 0)).toEqual([]);
+    expect(returned(['Banner of Kinship', 'Scenario Golem'], [], 0)).toEqual([]);
+    expect(returned(['Scenario Golem', 'Banner of Kinship'], ['Scenario Sentry'], 1)).toEqual([]);
+  });
+
+  it('a creature that enters with a counter for each other creature leaves out fellow entrants', () => {
+    expect(
+      play('Banner of Kinship', {
+        seats: {
+          P1: {
+            battlefield: ['Wastes', 'Scenario Sentry'],
+            hand: ['Scenario Vault'],
+            graveyard: ['Scenario Golem', 'Scenario Muster'],
+          },
+        },
+        script: [p1('/^Cast Scenario Vault/')],
+        expect: [stats('Scenario Muster', 2, 2)],
       }),
     ).toEqual([]);
   });

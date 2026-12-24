@@ -48108,31 +48108,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "e5223a09-f732-4747-8914-e6546ab0ef4c",
-    "name": "Rise of the Dark Realms",
-    "handledLines": [
-      "Put all creature cards from all graveyards onto the battlefield under your control."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Put all creature cards from all graveyards onto the battlefield under your control.",
-        "effects": [
-          {
-            "filter": {
-              "kind": "type",
-              "value": "Creature"
-            },
-            "op": "graveyardToBattlefieldEach",
-            "scope": "all"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "e57025ed-3de6-4b2f-92bd-5481fd33b7f1",
     "name": "Digsite Engineer",
     "handledLines": [
@@ -91295,31 +91270,6 @@
               ]
             },
             "tapped": true
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-rise-of-the-dark-realms",
-    "name": "Rise of the Dark Realms",
-    "handledLines": [
-      "Put all creature cards from all graveyards onto the battlefield under your control."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Put all creature cards from all graveyards onto the battlefield under your control.",
-        "effects": [
-          {
-            "filter": {
-              "kind": "type",
-              "value": "Creature"
-            },
-            "op": "graveyardToBattlefieldEach",
-            "scope": "all"
           }
         ],
         "kind": "spell",

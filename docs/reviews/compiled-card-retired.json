@@ -3257,6 +3257,13 @@
       "reason": "Its condition selects attachedToSource, which never matches in a condition (chunk 011)."
     },
     {
+      "name": "Rise of the Dark Realms",
+      "oracleId": "e5223a09-f732-4747-8914-e6546ab0ef4c",
+      "patchSha256": "c91c7a6fea8925186a4e55e1c6c49704c361418058e2397d568c8af7128c6408",
+      "batch": "api-01",
+      "reason": "the grammar now reads its line"
+    },
+    {
       "name": "Rocksteady, Mutant Marauder",
       "oracleId": "506a972d-d226-44dc-95b7-a6e7a63d76cd",
       "patchSha256": "e3e6360b4a47353fb1e23a3b1a91064c48f3e16a91fabbacce252d8fd0a3d468",

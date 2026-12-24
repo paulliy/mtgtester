@@ -1,0 +1,100 @@
+/**
+ * "Whenever you gain life this turn, each opponent loses that much life" (Vizkopa Guildmage): an
+ * effect that makes a delayed triggered ability, which triggers on every such event until the turn
+ * ends (CR 603.7b). The ability itself reads like any printed trigger line.
+ */
+import type { OracleCard } from '@mtg/shared';
+import type { Effect, TriggerSpec } from '../ability';
+import { parseTriggerLine } from './effect';
+import { ANY_SPELL, parseSpellFilter } from './subject';
+
+const THIS_TURN_RE = /^whenever ([^.]+?) this turn, (.+)$/is;
+
+/** Whether a sentence starts such an ability: the sentences after it are the ability's own. */
+export function startsThisTurnTrigger(sentence: string): boolean {
+  return THIS_TURN_RE.test(sentence);
+}
+
+/**
+ * The events a trigger kept outside the battlefield is offered, with nothing on the head that only
+ * a permanent's own trigger is checked for (a per-turn limit, one trigger for the whole group).
+ */
+function watchedAnywhere(trigger: TriggerSpec): boolean {
+  switch (trigger.when) {
+    case 'gainsLife':
+    case 'castsSpell':
+    case 'attackDeclared':
+      return true;
+    case 'enters':
+    case 'dies':
+    case 'attacks':
+    case 'blocks':
+    case 'dealsCombatDamageToPlayer':
+    case 'dealsCombatDamageToPlayerOrPlaneswalker':
+      return (
+        trigger.subject.kind === 'permanent' &&
+        Object.entries(trigger).every(
+          ([key, value]) =>
+            key === 'when' ||
+            key === 'subject' ||
+            // "Whenever you attack" (Dalkovan Encampment): one trigger for all the attackers.
+            (key === 'aggregate' && value === true),
+        )
+      );
+    default:
+      return false;
+  }
+}
+
+export function parseThisTurnTrigger(sentence: string, card: OracleCard): Effect[] | null {
+  const m = sentence.match(THIS_TURN_RE);
+  if (m === null) return null;
+  const abilities = parseTriggerLine(`Whenever ${m[1] as string}, ${m[2] as string}.`, card);
+  if (
+    abilities === null ||
+    abilities.length === 0 ||
+    abilities.some(
+      ({ trigger, triggersOncePerTurn, functionsInGraveyard }) =>
+        trigger === undefined ||
+        triggersOncePerTurn === true ||
+        functionsInGraveyard === true ||
+        !watchedAnywhere(trigger),
+    )
+  )
+    return null;
+  return [{ op: 'thisTurnAbility', abilities }];
+}
+
+/**
+ * "You may cast creature spells this turn as though they had flash" (Winding Canyons) and "The next
+ * sorcery spell you cast this turn can be cast as though it had flash" (Quicken): a timing
+ * permission for the turn (CR 601.3b).
+ */
+export function parseFlashThisTurn(s: string, card: OracleCard): Effect[] | null {
+  const all = s.match(/^you may cast (.+ spells) this turn as though they had flash$/);
+  const next = s.match(
+    /^the next (.+ )?spell (of the chosen type )?you cast this turn can be cast as though it had flash$/,
+  );
+  const phrase =
+    all !== null
+      ? (all[1] as string)
+      : next !== null
+        ? `${next[1] ?? ''}spells${next[2] === undefined ? '' : ' of the chosen type'}`
+        : null;
+  if (phrase === null) return null;
+  const filter = parseSpellFilter(phrase, card);
+  if (filter === null) return null;
+  return [
+    {
+      op: 'thisTurnAbility',
+      abilities: [],
+      ruleStatics: [
+        {
+          kind: 'castAsThoughFlash',
+          ...(filter === ANY_SPELL ? {} : { filter }),
+          ...(next === null ? {} : { nextMatchingSpell: true as const }),
+        },
+      ],
+    },
+  ];
+}

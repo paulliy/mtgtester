@@ -51,36 +51,6 @@ const BATCH_API_01: readonly CompiledCard[] = [
     acceptedBy: 'claude-opus-main-thread',
   },
   {
-    oracleId: 'e5223a09-f732-4747-8914-e6546ab0ef4c',
-    name: 'Rise of the Dark Realms',
-    handledLines: [
-      'Put all creature cards from all graveyards onto the battlefield under your control.',
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [],
-        effects: [
-          {
-            op: 'graveyardToBattlefieldEach',
-            filter: {
-              kind: 'type',
-              value: 'Creature',
-            },
-            scope: 'all',
-          },
-        ],
-        description:
-          'Put all creature cards from all graveyards onto the battlefield under your control.',
-      },
-    },
-    source: 'compiler-api@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-api-01',
-    patchSha256: 'c91c7a6fea8925186a4e55e1c6c49704c361418058e2397d568c8af7128c6408',
-    behaviorSha256: '833e748fb639f8bc7120fb6e51002781c6571b150c1e7c7ad69d59770235654f',
-    acceptedBy: 'claude-opus-main-thread',
-  },
-  {
     oracleId: '8a2e53f9-8100-488f-8504-b59e9bd1cc29',
     name: 'Rite of Flame',
     handledLines: ['Add {R}{R}, then add {R} for each card named ~ in each graveyard.'],

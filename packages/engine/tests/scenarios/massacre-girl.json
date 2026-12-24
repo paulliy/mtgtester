@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "card": "Massacre Girl",
+  "supportCards": [
+    {
+      "name": "Scenario Whelp",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Cub",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "massacre-girl-chain",
+      "title": "Massacre Girl: a chain",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Massacre Girl. P2 controls Scenario Whelp, a 1/1, Scenario Cub, a 2/2, and Scenario Ogre, a 4/4."
+      ],
+      "expectedOutcome": "Scenario Whelp dies, then Scenario Cub dies. Scenario Ogre has -1/-1 three times and is 1/1. Massacre Girl is still 4/4.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Swamp", "Swamp"],
+          "hand": ["Massacre Girl"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Whelp", "Scenario Cub", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Massacre Girl/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Whelp", "Scenario Cub"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Ogre",
+            "power": 1,
+            "toughness": 1,
+            "player": "P2"
+          }
+        },
+        {
+          "stats": {
+            "card": "Massacre Girl",
+            "power": 4,
+            "toughness": 4
+          }
+        },
+        {
+          "keywords": {
+            "card": "Massacre Girl",
+            "player": "P1",
+            "has": ["menace"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "card": "Blightbeetle",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Growth",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Put two +1/+1 counters on target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "blightbeetle-no-counters",
+      "title": "Blightbeetle: an opponent puts counters",
+      "clauses": [1, 2],
+      "instructions": ["P2 casts Scenario Growth on their Scenario Bear."],
+      "expectedOutcome": "Scenario Bear gets no counters and is still 2/2.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Blightbeetle"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear", "Wastes"],
+          "hand": ["Scenario Growth"]
+        }
+      },
+      "turn": {
+        "player": "P2"
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "/^Cast Scenario Growth/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 2,
+            "toughness": 2,
+            "player": "P2"
+          }
+        }
+      ]
+    }
+  ]
+}

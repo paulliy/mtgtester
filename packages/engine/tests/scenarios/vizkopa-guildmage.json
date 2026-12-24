@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "card": "Vizkopa Guildmage",
+  "supportCards": [
+    {
+      "name": "Scenario Lore",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 5 life."
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{4}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "vizkopa-guildmage-drains",
+      "title": "Vizkopa Guildmage: life gained this turn",
+      "clauses": [2],
+      "instructions": [
+        "Activate the second ability with three Swamps, then gain 5 life with Scenario Lore."
+      ],
+      "expectedOutcome": "P1 has 45 life and each opponent has 35.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Vizkopa Guildmage", "Plains", "Swamp", "Swamp", "Swamp"],
+          "hand": ["Scenario Lore"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Vizkopa Guildmage.*[Ww]henever/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Lore/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 45
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 35
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 35
+          }
+        }
+      ]
+    },
+    {
+      "id": "vizkopa-guildmage-lifelink",
+      "title": "Vizkopa Guildmage: lifelink",
+      "clauses": [1],
+      "instructions": ["Give Scenario Ogre, a 4/4, lifelink and attack P2 with it."],
+      "expectedOutcome": "P1 has 44 life and P2 has 36.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Vizkopa Guildmage", "Scenario Ogre", "Plains", "Swamp", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Vizkopa Guildmage.*lifelink/",
+          "targets": ["Scenario Ogre"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__", "P2"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 44
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        }
+      ]
+    }
+  ]
+}
