@@ -6778,8 +6778,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       );
       if (gorma !== null) {
         const affects = parseSubject(gorma[1] as string, card);
-        const count =
-          gorma[3] === undefined ? constant(1) : parseForEachCount(gorma[3], card);
+        const count = gorma[3] === undefined ? constant(1) : parseForEachCount(gorma[3], card);
         if (affects !== null && count !== null) {
           additionalCountersOnEntry.push({ affects, counter: gorma[2] as string, count });
           continue;

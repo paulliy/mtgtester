@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "card": "Mowu, Loyal Companion",
+  "supportCards": [
+    {
+      "name": "Scenario Growth",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Put two +1/+1 counters on target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "mowu-loyal-companion-three",
+      "title": "Mowu, Loyal Companion: two become three",
+      "clauses": [
+        1,
+        2
+      ],
+      "instructions": [
+        "Cast Scenario Growth, which puts two +1/+1 counters, on Mowu."
+      ],
+      "expectedOutcome": "Mowu has three +1/+1 counters and is 6/6.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Mowu, Loyal Companion",
+            "Wastes"
+          ],
+          "hand": [
+            "Scenario Growth"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Growth/",
+          "targets": [
+            "Mowu, Loyal Companion"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Mowu, Loyal Companion",
+            "counter": "+1/+1",
+            "equals": 3
+          }
+        },
+        {
+          "stats": {
+            "card": "Mowu, Loyal Companion",
+            "power": 6,
+            "toughness": 6
+          }
+        },
+        {
+          "keywords": {
+            "card": "Mowu, Loyal Companion",
+            "player": "P1",
+            "has": [
+              "vigilance",
+              "trample"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

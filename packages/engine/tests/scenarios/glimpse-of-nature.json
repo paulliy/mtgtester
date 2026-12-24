@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "card": "Glimpse of Nature",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Lore",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 5 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "glimpse-of-nature-creature-spell",
+      "title": "Glimpse of Nature: creature spells",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "Cast Glimpse of Nature, then Scenario Bear, then Scenario Lore, a sorcery."
+      ],
+      "expectedOutcome": "P1 draws Mountain for Scenario Bear and nothing for Scenario Lore.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Forest",
+            "Forest",
+            "Forest"
+          ],
+          "hand": [
+            "Glimpse of Nature",
+            "Scenario Bear",
+            "Scenario Lore"
+          ],
+          "libraryTop": [
+            "Mountain",
+            "Swamp"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Glimpse of Nature/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Lore/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": [
+              "Mountain"
+            ],
+            "lacks": [
+              "Swamp"
+            ]
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 45
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "card": "Winding Canyons",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Trinket",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "winding-canyons-opponents-turn",
+      "title": "Winding Canyons: on P2's turn",
+      "clauses": [
+        2
+      ],
+      "instructions": [
+        "On P2's turn, activate Winding Canyons with two Forests, then cast Scenario Bear with a third."
+      ],
+      "expectedOutcome": "Scenario Bear is on the battlefield.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Winding Canyons",
+            "Forest",
+            "Forest",
+            "Forest"
+          ],
+          "hand": [
+            "Scenario Bear"
+          ]
+        }
+      },
+      "turn": {
+        "player": "P2"
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Winding Canyons.*flash/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": [
+              "Scenario Bear"
+            ]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Winding Canyons",
+            "equals": true,
+            "player": "P1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "winding-canyons-mana",
+      "title": "Winding Canyons: mana",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "Cast Scenario Trinket for {1} with Winding Canyons."
+      ],
+      "expectedOutcome": "Scenario Trinket is on the battlefield.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Winding Canyons"
+          ],
+          "hand": [
+            "Scenario Trinket"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Trinket/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": [
+              "Scenario Trinket"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

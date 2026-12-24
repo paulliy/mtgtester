@@ -24499,8 +24499,9 @@
         }
       ],
       "review": {
-        "verdict": "accepted",
-        "by": "claude-opus-main-thread"
+        "verdict": "rejected",
+        "by": "retired",
+        "note": "Retired: the grammar now reads its line"
       }
     },
     {
@@ -24544,8 +24545,8 @@
       ],
       "review": {
         "verdict": "rejected",
-        "by": "main-thread",
-        "note": "graveyardToBattlefieldEach ignores scope 'all' in the executor, so only your own graveyard returns."
+        "by": "retired",
+        "note": "Retired: the grammar now reads its line"
       }
     },
     {

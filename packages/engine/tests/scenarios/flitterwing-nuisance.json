@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "card": "Flitterwing Nuisance",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Cub",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "flitterwing-nuisance-draws",
+      "title": "Flitterwing Nuisance: two creatures connect",
+      "clauses": [
+        2,
+        3
+      ],
+      "instructions": [
+        "Remove its counter with three Islands. Attack P2 with Scenario Bear and Scenario Cub."
+      ],
+      "expectedOutcome": "P1 draws Mountain and Swamp, and Flitterwing Nuisance is 2/2.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "Flitterwing Nuisance",
+              "counters": {
+                "-1/-1": 1
+              }
+            },
+            "Scenario Bear",
+            "Scenario Cub",
+            "Island",
+            "Island",
+            "Island"
+          ],
+          "libraryTop": [
+            "Mountain",
+            "Swamp"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Flitterwing Nuisance/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": [
+            "__no_attack__",
+            "P2",
+            "P2"
+          ]
+        },
+        {
+          "player": "P1",
+          "choose": "/Flitterwing Nuisance/"
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": [
+              "Mountain",
+              "Swamp"
+            ]
+          }
+        },
+        {
+          "stats": {
+            "card": "Flitterwing Nuisance",
+            "power": 2,
+            "toughness": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "flitterwing-nuisance-enters",
+      "title": "Flitterwing Nuisance: enters",
+      "clauses": [
+        1,
+        2
+      ],
+      "instructions": [
+        "Cast Flitterwing Nuisance."
+      ],
+      "expectedOutcome": "It is a 1/1 with flying.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Island"
+          ],
+          "hand": [
+            "Flitterwing Nuisance"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Flitterwing Nuisance/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Flitterwing Nuisance",
+            "power": 1,
+            "toughness": 1
+          }
+        },
+        {
+          "keywords": {
+            "card": "Flitterwing Nuisance",
+            "player": "P1",
+            "has": [
+              "flying"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

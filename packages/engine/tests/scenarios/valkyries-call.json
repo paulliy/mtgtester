@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "card": "Valkyrie's Call",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Seraph",
+      "typeLine": "Creature — Angel",
+      "manaCost": "{3}{W}",
+      "oracleText": "",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Smite",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "valkyries-call-returns",
+      "title": "Valkyrie's Call: a Bear",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "Destroy Scenario Bear, a 2/2, with Scenario Smite."
+      ],
+      "expectedOutcome": "Scenario Bear returns as a 3/3 with flying.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Valkyrie's Call",
+            "Scenario Bear",
+            "Wastes"
+          ],
+          "hand": [
+            "Scenario Smite"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Smite/",
+          "targets": [
+            "Scenario Bear"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 3,
+            "toughness": 3
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Bear",
+            "player": "P1",
+            "has": [
+              "flying"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "valkyries-call-angel",
+      "title": "Valkyrie's Call: an Angel",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "Destroy Scenario Seraph, an Angel."
+      ],
+      "expectedOutcome": "It stays in the graveyard.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Valkyrie's Call",
+            "Scenario Seraph",
+            "Wastes"
+          ],
+          "hand": [
+            "Scenario Smite"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Smite/",
+          "targets": [
+            "Scenario Seraph"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": [
+              "Scenario Seraph"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

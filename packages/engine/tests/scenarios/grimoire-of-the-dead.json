@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "card": "Grimoire of the Dead",
+  "supportCards": [
+    {
+      "name": "Scenario Priest",
+      "typeLine": "Creature — Human Cleric",
+      "manaCost": "{W}",
+      "oracleText": "When Scenario Priest enters, you gain 2 life.",
+      "power": "1",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Lich",
+      "typeLine": "Creature — Zombie Wizard",
+      "manaCost": "{2}{B}",
+      "oracleText": "Whenever another Zombie enters, you gain 4 life.",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "grimoire-of-the-dead-all",
+      "title": "Grimoire of the Dead: every graveyard",
+      "clauses": [
+        2
+      ],
+      "instructions": [
+        "With three study counters, activate the last ability. P1's graveyard holds Scenario Priest and P2's holds Scenario Bear. Scenario Lich sees two Zombies enter."
+      ],
+      "expectedOutcome": "P1 controls both and has 50 life.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "Grimoire of the Dead",
+              "counters": {
+                "study": 3
+              }
+            },
+            "Scenario Lich"
+          ],
+          "graveyard": [
+            "Scenario Priest"
+          ]
+        },
+        "P2": {
+          "graveyard": [
+            "Scenario Bear"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Grimoire of the Dead.*[Pp]ut all/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Lich/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Lich/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 50
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": [
+              "Scenario Priest",
+              "Scenario Bear"
+            ]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": [
+              "Grimoire of the Dead"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "grimoire-of-the-dead-studies",
+      "title": "Grimoire of the Dead: study",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "Activate the first ability with a Swamp, discarding Island."
+      ],
+      "expectedOutcome": "It has one study counter.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Grimoire of the Dead",
+            "Swamp"
+          ],
+          "hand": [
+            "Island"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Grimoire of the Dead.*study/"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Grimoire of the Dead",
+            "counter": "study",
+            "equals": 1
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": [
+              "Island"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

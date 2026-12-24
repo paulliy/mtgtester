@@ -1124,9 +1124,7 @@ function applyOpTo(
       break;
     case 5:
       chars.colors =
-        op.add === true
-          ? [...new Set([...chars.colors, ...op.setColors])]
-          : [...op.setColors];
+        op.add === true ? [...new Set([...chars.colors, ...op.setColors])] : [...op.setColors];
       break;
     case 6:
       if ('loseAllAbilities' in op) {

@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "card": "Final-Word Phantom",
+  "supportCards": [
+    {
+      "name": "Scenario Lore",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 5 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "final-word-phantom-end-step",
+      "title": "Final-Word Phantom: P2's end step",
+      "clauses": [
+        2,
+        3
+      ],
+      "instructions": [
+        "In P2's end step, cast Scenario Lore, a sorcery."
+      ],
+      "expectedOutcome": "P1 has 45 life.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Final-Word Phantom",
+            "Wastes"
+          ],
+          "hand": [
+            "Scenario Lore"
+          ]
+        }
+      },
+      "turn": {
+        "player": "P2"
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Lore/"
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 45
+          }
+        },
+        {
+          "keywords": {
+            "card": "Final-Word Phantom",
+            "player": "P1",
+            "has": [
+              "flying",
+              "flash"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -6075,7 +6075,7 @@ function* executeAbilityEffects(
         const chosen = ctx.state.battlefield.find((perm) => perm.id === source.id)?.chosenOption;
         controller.emblems.push({
           id: `emblem-${ctx.state.nextObjectNum++}`,
-          name: source.name,
+          name: ctx.defs.get(source.oracleId)?.name ?? source.name,
           controllerId: controller.id,
           abilities: effect.abilities,
           ...(effect.ruleStatics === undefined

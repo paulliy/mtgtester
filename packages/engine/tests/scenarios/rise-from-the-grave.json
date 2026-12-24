@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "card": "Rise from the Grave",
+  "supportCards": [
+    {
+      "name": "Scenario Priest",
+      "typeLine": "Creature — Human Cleric",
+      "manaCost": "{W}",
+      "oracleText": "When Scenario Priest enters, you gain 2 life.",
+      "power": "1",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Lich",
+      "typeLine": "Creature — Zombie Wizard",
+      "manaCost": "{2}{B}",
+      "oracleText": "Whenever another Zombie enters, you gain 4 life.",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "rise-from-the-grave-zombie",
+      "title": "Rise from the Grave: a Zombie as it enters",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "With Scenario Lich, which gains 4 life whenever another Zombie enters, return Scenario Priest, a Human Cleric that gains 2 life as it enters, from P2's graveyard."
+      ],
+      "expectedOutcome": "P1 controls Scenario Priest and has 46 life.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Scenario Lich",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp"
+          ],
+          "hand": [
+            "Rise from the Grave"
+          ]
+        },
+        "P2": {
+          "graveyard": [
+            "Scenario Priest"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Rise from the Grave/",
+          "targets": [
+            "Scenario Priest"
+          ]
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Lich/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 46
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": [
+              "Scenario Priest"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

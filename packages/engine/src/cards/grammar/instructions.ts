@@ -139,7 +139,9 @@ function parseDestroyTheRest(s: string, card: OracleCard): Effect[] | null {
 function parseLastingKeywords(text: string): CharacteristicChange[] | null {
   const m = text.match(/^gains? ([a-z, ]+)$/);
   const keywords = m === null ? null : parseGrantedKeywordList(m[1] as string);
-  return keywords === null ? null : keywords.map((addKeyword) => ({ op: { layer: 6, addKeyword } }));
+  return keywords === null
+    ? null
+    : keywords.map((addKeyword) => ({ op: { layer: 6, addKeyword } }));
 }
 
 /**
