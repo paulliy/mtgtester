@@ -799,16 +799,21 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
   }
 
   /** Casts Scenario Bolt at P2 and aims the copy a trigger makes of it at P3. */
-  const copyBoltAtP3 = async (page: Page): Promise<void> => {
-    await castAtSeat(page, 'Scenario Bolt', 'P2');
+  /** The spell aimed at P2 is on the stack: aim its copy at P3, and let both deal `damage`. */
+  const aimCopyAtP3 = async (page: Page, damage: number): Promise<void> => {
+    const left = String(40 - damage);
     const p3 = page.locator('.opponent[data-seat="P3"]');
     const p3Button = page.getByRole('button', { name: /P3/ }).first();
     await passStackUntil(page, p3.and(page.locator('.targetable')).or(p3Button));
     if (await p3.and(page.locator('.targetable')).isVisible()) await p3.locator('> header').click();
     else await p3Button.click();
     if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
-    await passStackUntil(page, life(page, 'P2').filter({ hasText: '37' }));
-    await expect(life(page, 'P3')).toHaveText('37');
+    await passStackUntil(page, life(page, 'P2').filter({ hasText: left }));
+    await expect(life(page, 'P3')).toHaveText(left);
+  };
+  const copyBoltAtP3 = async (page: Page): Promise<void> => {
+    await castAtSeat(page, 'Scenario Bolt', 'P2');
+    await aimCopyAtP3(page, 3);
   };
   return {
     'titanoth-rex-cycle-trample-counter': async (page) => {
@@ -4052,6 +4057,16 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
     },
     'double-vision-copies-first-spell': async (page) => {
       await copyBoltAtP3(page);
+    },
+    'double-vision-copies-a-paid-sacrifice': async (page) => {
+      await castAtSeat(page, 'Scenario Toss', 'P2');
+      await aimCopyAtP3(page, 4);
+      await expect(permanent(page, 'P1', 'Scenario Ogre')).toHaveCount(0);
+    },
+    'double-vision-copy-spent-no-snow': async (page) => {
+      await cast(page, 'Scenario Thaw', /^Scenario Thaw resolves/);
+      await settled(page);
+      await expect(life(page, 'P1')).toHaveText('42');
     },
     'pyromancers-goggles-copies-red-spell': async (page) => {
       await copyBoltAtP3(page);
