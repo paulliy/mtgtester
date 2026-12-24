@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "card": "From the Catacombs",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Smite",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "from-the-catacombs-leaves",
+      "title": "From the Catacombs: it would die",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "Cast From the Catacombs on Scenario Bear in P2's graveyard, find Island in Secret Entrance, then destroy the Bear with Scenario Smite."
+      ],
+      "expectedOutcome": "Scenario Bear is in exile.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp"
+          ],
+          "hand": [
+            "From the Catacombs",
+            "Scenario Smite"
+          ],
+          "libraryTop": [
+            "Island"
+          ]
+        },
+        "P2": {
+          "graveyard": [
+            "Scenario Bear"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast From the Catacombs/",
+          "targets": [
+            "Scenario Bear"
+          ]
+        },
+        {
+          "player": "P1",
+          "choose": "/Island/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Smite/",
+          "targets": [
+            "Scenario Bear"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "exile",
+            "has": [
+              "Scenario Bear"
+            ]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": [
+              "Island"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "from-the-catacombs-escape",
+      "title": "From the Catacombs: escape",
+      "clauses": [
+        2
+      ],
+      "instructions": [
+        "Cast From the Catacombs from the graveyard for {3}{B}{B}, exiling five Plains, and return Scenario Bear from P2’s graveyard."
+      ],
+      "expectedOutcome": "Scenario Bear is on the battlefield with a corpse counter.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp"
+          ],
+          "graveyard": [
+            "From the Catacombs",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains"
+          ],
+          "libraryTop": [
+            "Island"
+          ]
+        },
+        "P2": {
+          "graveyard": [
+            "Scenario Bear"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast From the Catacombs/",
+          "targets": [
+            "Scenario Bear"
+          ]
+        },
+        {
+          "player": "P1",
+          "choose": "Exile Plains"
+        },
+        {
+          "player": "P1",
+          "choose": "Exile Plains"
+        },
+        {
+          "player": "P1",
+          "choose": "Exile Plains"
+        },
+        {
+          "player": "P1",
+          "choose": "Exile Plains"
+        },
+        {
+          "player": "P1",
+          "choose": "/Island/"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Scenario Bear",
+            "counter": "corpse",
+            "equals": 1
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": [
+              "Island"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

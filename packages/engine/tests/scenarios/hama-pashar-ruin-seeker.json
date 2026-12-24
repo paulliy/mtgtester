@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "card": "Hama Pashar, Ruin Seeker",
+  "scenarios": [
+    {
+      "id": "hama-pashar-ruin-seeker-twice",
+      "title": "Hama Pashar, Ruin Seeker: twice",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "Activate Dungeon Map with three Wastes and enter Tomb of Annihilation. Put the two triggers on the stack."
+      ],
+      "expectedOutcome": "Trapped Entry triggers twice, so each player loses 2 life.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Hama Pashar, Ruin Seeker",
+            "Dungeon Map",
+            "Wastes",
+            "Wastes",
+            "Wastes"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Dungeon Map.*Venture/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Tomb of Annihilation/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Trapped Entry/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 38
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 38
+          }
+        },
+        {
+          "life": {
+            "player": "P4",
+            "equals": 38
+          }
+        }
+      ]
+    }
+  ]
+}

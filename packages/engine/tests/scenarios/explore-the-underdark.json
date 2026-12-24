@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "card": "Explore the Underdark",
+  "scenarios": [
+    {
+      "id": "explore-the-underdark-lands",
+      "title": "Explore the Underdark: two lands",
+      "clauses": [
+        1,
+        2
+      ],
+      "instructions": [
+        "Cast Explore the Underdark for Island and Swamp, then find Plains in Secret Entrance."
+      ],
+      "expectedOutcome": "Island and Swamp are on the battlefield tapped, and Plains is in hand.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest"
+          ],
+          "hand": [
+            "Explore the Underdark"
+          ],
+          "libraryTop": [
+            "Island",
+            "Swamp",
+            "Plains"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Explore the Underdark/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Island/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Swamp/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Plains/"
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Island",
+            "equals": true,
+            "player": "P1"
+          }
+        },
+        {
+          "tapped": {
+            "card": "Swamp",
+            "equals": true,
+            "player": "P1"
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": [
+              "Plains"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

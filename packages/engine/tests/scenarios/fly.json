@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "card": "Fly",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "fly-connects",
+      "title": "Fly: combat damage",
+      "clauses": [
+        1,
+        2
+      ],
+      "instructions": [
+        "Attack P2 with Scenario Bear, enchanted with Fly, and enter Tomb of Annihilation."
+      ],
+      "expectedOutcome": "P2 loses 2 life from the damage, then each player loses 1 life.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Scenario Bear",
+            {
+              "card": "Fly",
+              "attachedTo": {
+                "player": "P1",
+                "card": "Scenario Bear"
+              }
+            }
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": [
+            "P2"
+          ]
+        },
+        {
+          "player": "P1",
+          "choose": "/Tomb of Annihilation/"
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 39
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 39
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Bear",
+            "player": "P1",
+            "has": [
+              "flying"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

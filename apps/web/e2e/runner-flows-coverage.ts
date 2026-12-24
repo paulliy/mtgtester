@@ -10410,5 +10410,224 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await attack(page, [['Scenario Rat', 'P2']]);
       await passUntil(page, powerToughness(page, 'P2', 'Scenario Ogre', '2/2'));
     },
+    'dungeon-map-enter': async (page) => {
+      await activateNamed(page, 'Dungeon Map', /Venture/);
+      await passStackUntil(
+        page,
+        page.getByRole('button', { name: /Tomb of Annihilation/ }).first(),
+      );
+      await page
+        .getByRole('button', { name: /Tomb of Annihilation/ })
+        .first()
+        .click();
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '39' }));
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '39' }));
+      await passStackUntil(page, life(page, 'P3').filter({ hasText: '39' }));
+      await passStackUntil(page, life(page, 'P4').filter({ hasText: '39' }));
+      await expect(page.locator('.dungeon-badge')).toHaveText('Trapped Entry');
+    },
+    'dungeon-map-second-room': async (page) => {
+      await activateNamed(page, 'Dungeon Map', /Venture/);
+      await passStackUntil(
+        page,
+        page.getByRole('button', { name: /Lost Mine of Phandelver/ }).first(),
+      );
+      await page
+        .getByRole('button', { name: /Lost Mine of Phandelver/ })
+        .first()
+        .click();
+      await passStackUntil(page, page.getByRole('button', { name: /Keep.*top/ }).first());
+      await page
+        .getByRole('button', { name: /Keep.*top/ })
+        .first()
+        .click();
+      await activateNamed(page, 'Dungeon Map', /Venture/);
+      await passStackUntil(page, page.getByRole('button', { name: /Mine Tunnels/ }).first());
+      await page
+        .getByRole('button', { name: /Mine Tunnels/ })
+        .first()
+        .click();
+      await passStackUntil(page, permanent(page, 'P1', 'Treasure'));
+    },
+    'dungeon-descent-venture': async (page) => {
+      // The tile's middle holds its mana buttons, so the click goes to its name.
+      const source = permanent(page, 'P1', 'Dungeon Descent').first();
+      await passUntil(page, source.and(actionable(page)));
+      await source.click({ position: { x: 12, y: 6 } });
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(
+        page,
+        page.getByRole('button', { name: /Tomb of Annihilation/ }).first(),
+      );
+      await page
+        .getByRole('button', { name: /Tomb of Annihilation/ })
+        .first()
+        .click();
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '39' }));
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '39' }));
+      await passStackUntil(page, life(page, 'P3').filter({ hasText: '39' }));
+      await passStackUntil(page, life(page, 'P4').filter({ hasText: '39' }));
+      await expect(tapBadge(page, 'P1', 'Scenario Captain')).toHaveCount(1);
+    },
+    'displacer-beast-enters': async (page) => {
+      await castOnly(page, 'Displacer Beast');
+      await passStackUntil(
+        page,
+        page.getByRole('button', { name: /Tomb of Annihilation/ }).first(),
+      );
+      await page
+        .getByRole('button', { name: /Tomb of Annihilation/ })
+        .first()
+        .click();
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '39' }));
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '39' }));
+      await passStackUntil(page, life(page, 'P3').filter({ hasText: '39' }));
+      await passStackUntil(page, life(page, 'P4').filter({ hasText: '39' }));
+      await passStackUntil(page, permanent(page, 'P1', 'Displacer Beast'));
+    },
+    'displacer-beast-displacement': async (page) => {
+      await activateOnly(page, 'Displacer Beast');
+      await passStackUntil(page, hand(page, 'Displacer Beast'));
+    },
+    'fly-connects': async (page) => {
+      await attack(page, [['Scenario Bear', 'P2']]);
+      await passUntil(page, page.getByRole('button', { name: /Tomb of Annihilation/ }).first());
+      await page
+        .getByRole('button', { name: /Tomb of Annihilation/ })
+        .first()
+        .click();
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '39' }));
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '37' }));
+    },
+    'bar-the-gate-creature': async (page) => {
+      await castOnly(page, 'Scenario Bear');
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Bear'));
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '39' }));
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '39' }));
+      await passStackUntil(page, life(page, 'P3').filter({ hasText: '39' }));
+      await passStackUntil(page, life(page, 'P4').filter({ hasText: '39' }));
+    },
+    'fates-reversal-return': async (page) => {
+      await castChoosing(page, "Fates' Reversal", ['Scenario Bear'], false);
+      await passStackUntil(
+        page,
+        page.getByRole('button', { name: /Tomb of Annihilation/ }).first(),
+      );
+      await page
+        .getByRole('button', { name: /Tomb of Annihilation/ })
+        .first()
+        .click();
+      await passStackUntil(page, hand(page, 'Scenario Bear'));
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '39' }));
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '39' }));
+      await passStackUntil(page, life(page, 'P3').filter({ hasText: '39' }));
+      await passStackUntil(page, life(page, 'P4').filter({ hasText: '39' }));
+    },
+    'kick-in-the-door-wall': async (page) => {
+      await castTargeting(page, 'Kick in the Door', ['P1', 'Scenario Bear']);
+      await passStackUntil(
+        page,
+        page.getByRole('button', { name: /Tomb of Annihilation/ }).first(),
+      );
+      await page
+        .getByRole('button', { name: /Tomb of Annihilation/ })
+        .first()
+        .click();
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '39' }));
+      await attack(page, [['Scenario Bear', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '36' }));
+    },
+    'aarakocra-sneak-enters': async (page) => {
+      await castOnly(page, 'Aarakocra Sneak');
+      await passStackUntil(page, cardChoice(page, 'Island', 'Put into your hand'));
+      await cardChoice(page, 'Island', 'Put into your hand').click();
+      await passStackUntil(page, hand(page, 'Island'));
+      await expect(
+        page.locator('.human-zone .monarch-badge').filter({ hasText: 'INITIATIVE' }),
+      ).toHaveCount(1);
+    },
+    'aarakocra-sneak-upkeep': async (page) => {
+      await castOnly(page, 'Aarakocra Sneak');
+      await passStackUntil(page, cardChoice(page, 'Island', 'Put into your hand'));
+      await cardChoice(page, 'Island', 'Put into your hand').click();
+      await passUntil(page, page.getByRole('button', { name: /^Forge/ }).first());
+      await page
+        .getByRole('button', { name: /^Forge/ })
+        .first()
+        .click();
+      await passStackUntil(page, powerToughness(page, 'P1', 'Aarakocra Sneak', '3/6'));
+    },
+    'explore-the-underdark-lands': async (page) => {
+      await castOnly(page, 'Explore the Underdark');
+      await passStackUntil(page, cardChoice(page, 'Island', 'Put onto the battlefield'));
+      await cardChoice(page, 'Island', 'Put onto the battlefield').click();
+      await passStackUntil(page, cardChoice(page, 'Swamp', 'Put onto the battlefield'));
+      await cardChoice(page, 'Swamp', 'Put onto the battlefield').click();
+      await passStackUntil(page, cardChoice(page, 'Plains', 'Put into your hand'));
+      await cardChoice(page, 'Plains', 'Put into your hand').click();
+      await passStackUntil(page, permanent(page, 'P1', 'Swamp'));
+      await passStackUntil(page, hand(page, 'Plains'));
+    },
+    'from-the-catacombs-leaves': async (page) => {
+      await startCast(page, 'From the Catacombs');
+      await inZone(page, 'P2', 'Graveyard', 'Scenario Bear').click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, cardChoice(page, 'Island', 'Put into your hand'));
+      await cardChoice(page, 'Island', 'Put into your hand').click();
+      await castTargeting(page, 'Scenario Smite', ['P1', 'Scenario Bear']);
+      await passStackUntil(page, inZone(page, 'P2', 'Exile', 'Scenario Bear'));
+    },
+    'from-the-catacombs-escape': async (page) => {
+      const card = graveyardThumb(page, 'From the Catacombs');
+      await passUntil(page, card.and(actionable(page)));
+      await card.click();
+      await inZone(page, 'P2', 'Graveyard', 'Scenario Bear').click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      for (let i = 0; i < 4; i++) await cardChoice(page, 'Plains', 'Exile').first().click();
+      await passStackUntil(page, cardChoice(page, 'Island', 'Put into your hand'));
+      await cardChoice(page, 'Island', 'Put into your hand').click();
+      await passStackUntil(
+        page,
+        permanent(page, 'P1', 'Scenario Bear').locator('.counters').filter({ hasText: 'corpse×1' }),
+      );
+    },
+    'dungeoneers-pack-open': async (page) => {
+      await activateOnly(page, "Dungeoneer's Pack");
+      await passStackUntil(page, cardChoice(page, 'Island', 'Put into your hand'));
+      await cardChoice(page, 'Island', 'Put into your hand').click();
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '43' }));
+      await passStackUntil(page, permanent(page, 'P1', 'Treasure'));
+      await passStackUntil(page, hand(page, 'Swamp'));
+    },
+    'hama-pashar-ruin-seeker-twice': async (page) => {
+      await activateNamed(page, 'Dungeon Map', /Venture/);
+      await passStackUntil(
+        page,
+        page.getByRole('button', { name: /Tomb of Annihilation/ }).first(),
+      );
+      await page
+        .getByRole('button', { name: /Tomb of Annihilation/ })
+        .first()
+        .click();
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '38' }));
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+      await passStackUntil(page, life(page, 'P3').filter({ hasText: '38' }));
+      await passStackUntil(page, life(page, 'P4').filter({ hasText: '38' }));
+    },
+    'dungeon-delver-commander': async (page) => {
+      await activateNamed(page, 'Dungeon Map', /Venture/);
+      await passStackUntil(
+        page,
+        page.getByRole('button', { name: /Tomb of Annihilation/ }).first(),
+      );
+      await page
+        .getByRole('button', { name: /Tomb of Annihilation/ })
+        .first()
+        .click();
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '38' }));
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+      await passStackUntil(page, life(page, 'P3').filter({ hasText: '38' }));
+      await passStackUntil(page, life(page, 'P4').filter({ hasText: '38' }));
+    },
   };
 }

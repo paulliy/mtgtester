@@ -2645,13 +2645,15 @@ function registerTokenDef(ctx: GameContext, spec: TokenSpec): OracleId {
       );
     return value;
   };
+  // "Create Boo, a legendary 1/1 … token": the legend rule reads the supertype (CR 704.5j).
+  const supertypes = spec.supertypes ?? (spec.legendary === true ? ['Legendary'] : []);
   const oracleId = `token:${JSON.stringify(
     canonical({
       ...copiable,
       ...(copyValues !== undefined ? { copyDefinition: copyValues } : {}),
       power: evalPower,
       toughness: evalToughness,
-      supertypes: spec.supertypes ?? [],
+      supertypes,
       keywords: spec.keywords ?? [],
       triggers: spec.triggers ?? [],
       manaAbilities: spec.manaAbilities ?? [],
@@ -2666,7 +2668,7 @@ function registerTokenDef(ctx: GameContext, spec: TokenSpec): OracleId {
         oracleId,
         name: spec.name,
         typeLine: spec.typeLine,
-        supertypes: spec.supertypes ?? [],
+        supertypes,
         types:
           spec.types ??
           (spec.typeLine.includes('Creature')

@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "card": "Aarakocra Sneak",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "aarakocra-sneak-enters",
+      "title": "Aarakocra Sneak: take the initiative",
+      "clauses": [
+        1,
+        2
+      ],
+      "instructions": [
+        "Cast Aarakocra Sneak. In Secret Entrance, find Island."
+      ],
+      "expectedOutcome": "Island is in hand.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Island",
+            "Island",
+            "Island",
+            "Island"
+          ],
+          "hand": [
+            "Aarakocra Sneak"
+          ],
+          "libraryTop": [
+            "Island"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Aarakocra Sneak/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Island/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": [
+              "Island"
+            ]
+          }
+        },
+        {
+          "keywords": {
+            "card": "Aarakocra Sneak",
+            "player": "P1",
+            "has": [
+              "flying"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "aarakocra-sneak-upkeep",
+      "title": "Aarakocra Sneak: your next upkeep",
+      "clauses": [
+        2
+      ],
+      "instructions": [
+        "Cast Aarakocra Sneak and find Island. At the beginning of your next upkeep, move on to Forge and put the counters on Aarakocra Sneak."
+      ],
+      "expectedOutcome": "Aarakocra Sneak is a 3/6 with two +1/+1 counters.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Island",
+            "Island",
+            "Island",
+            "Island"
+          ],
+          "hand": [
+            "Aarakocra Sneak"
+          ],
+          "libraryTop": [
+            "Island"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Aarakocra Sneak/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Island/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Forge/"
+        }
+      ],
+      "continue": {
+        "throughPrecombatMains": 4
+      },
+      "expect": [
+        {
+          "stats": {
+            "card": "Aarakocra Sneak",
+            "power": 3,
+            "toughness": 6
+          }
+        }
+      ]
+    }
+  ]
+}

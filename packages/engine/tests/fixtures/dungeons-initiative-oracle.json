@@ -1,0 +1,438 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-24",
+  "cards": [
+    {
+      "sha256": "d37a0ce8f1c6a3e756a088b7ef23dd5b924762dbbeb5ff34c04d03b20c90cec7",
+      "card": {
+        "oracleId": "c1882cb4-f69e-441e-8871-743ed636cad0",
+        "scryfallId": "2a83882c-3e03-4e85-aaac-97fa1d08a772",
+        "name": "Aarakocra Sneak",
+        "manaCost": "{3}{U}",
+        "cmc": 4,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Bird Rogue",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Bird",
+          "Rogue"
+        ],
+        "oracleText": "Flying\nWhen this creature enters, you take the initiative.",
+        "power": "1",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "12318b5cb24e03da01394a33f49834473c65f95e376f23f8e8eaee99f4fa5dad",
+      "card": {
+        "oracleId": "11f55ec5-b9a3-4670-8afb-31d29478fb59",
+        "scryfallId": "b9b1e53f-1384-4860-9944-e68922afc65c",
+        "name": "Bar the Gate",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Counter target creature or planeswalker spell. Venture into the dungeon. (Enter the first room or advance to the next room.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Venture into the dungeon"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "274d08421840238fe22958bdc3a1e6feff96fe882516bed5ab879e0bcdc27d14",
+      "card": {
+        "oracleId": "7f24c0b7-1d39-48b6-969f-ee97fdf99305",
+        "scryfallId": "95d5c36c-bcc8-459c-9f4b-b265ccdb1f06",
+        "name": "Displacer Beast",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Cat Beast",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Cat",
+          "Beast"
+        ],
+        "oracleText": "When this creature enters, venture into the dungeon. (Enter the first room or advance to the next room.)\nDisplacement — {3}{U}: Return this creature to its owner's hand.",
+        "power": "3",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Venture into the dungeon"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "48e0f4b25ef27c0d3d7cce51252dfa85792897b92c14b764170e94f04a7ea6fd",
+      "card": {
+        "oracleId": "0073d731-e60d-433a-ac35-a22af855da20",
+        "scryfallId": "cba131bb-b8b3-4577-9f41-4700d9985134",
+        "name": "Dungeon Delver",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Legendary Enchantment — Background",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Background"
+        ],
+        "oracleText": "Commander creatures you own have \"Room abilities of dungeons you own trigger an additional time.\"",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b3861f12ae30cc16b90a47aec8adac80432d3f96e5d59c19176c84b45dec30c2",
+      "card": {
+        "oracleId": "f086a63c-0c62-4674-bd27-82e7aed12b1a",
+        "scryfallId": "f4cccdbc-f4f4-42b6-9747-6ef703ff949a",
+        "name": "Dungeon Descent",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "This land enters tapped.\n{T}: Add {C}.\n{4}, {T}, Tap an untapped legendary creature you control: Venture into the dungeon. Activate only as a sorcery. (Enter the first room or advance to the next room.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Venture into the dungeon"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "601bf017e11ea66f847513a8f4e5ac044d5e0a33f88e6ed29d84b576ce14cdd7",
+      "card": {
+        "oracleId": "20f1bba5-d398-4d6e-a76a-75e29df42aec",
+        "scryfallId": "028506ad-ad36-44e5-b488-d038e2d2445f",
+        "name": "Dungeon Map",
+        "manaCost": "{3}",
+        "cmc": 3,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: Add {C}.\n{3}, {T}: Venture into the dungeon. Activate only as a sorcery. (Enter the first room or advance to the next room.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Venture into the dungeon"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "2e85e2535af82797341960d70e3a28fedcecc998ccf16130ac45455ae32ee973",
+      "card": {
+        "oracleId": "c66976d3-57f1-4c48-ada0-d74081f1699a",
+        "scryfallId": "aa74e656-480a-4c1b-963d-1b207075c27f",
+        "name": "Dungeoneer's Pack",
+        "manaCost": "{3}",
+        "cmc": 3,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "This artifact enters tapped.\n{2}, {T}, Sacrifice this artifact: You take the initiative, gain 3 life, draw a card, and create a Treasure token. Activate only as a sorcery. (A Treasure token is an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Treasure"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "a65a1f12593c91ed307a32c4363899cd5bb8b1a18aac14cee9a23a7821b65ca0",
+      "card": {
+        "oracleId": "13bad22a-6ba3-4197-8658-e47049a1cf1f",
+        "scryfallId": "0cbf06f5-d1c7-474c-8f09-72f5ad0c8120",
+        "name": "Explore the Underdark",
+        "manaCost": "{4}{G}",
+        "cmc": 5,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Search your library for up to two basic land cards and/or Gate cards, put them onto the battlefield tapped, then shuffle.\nYou take the initiative.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "cc9a15fa549a3af8372ab97f95d8f9c9ace7493da6209d9c675b3d7dcb5736df",
+      "card": {
+        "oracleId": "8cd88e87-6585-437a-bcad-b494fffc0544",
+        "scryfallId": "19ff3d76-e985-4d8d-837e-89360cc23824",
+        "name": "Fates' Reversal",
+        "manaCost": "{1}{B}",
+        "cmc": 2,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Return up to one target creature card from your graveyard to your hand. Venture into the dungeon. (Enter the first room or advance to the next room.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Venture into the dungeon"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "0569dbdd097275b24f632169259562c489ba3d3768ca04a4d65e7dbcfb0b96eb",
+      "card": {
+        "oracleId": "da1b633f-82b5-4f3e-884c-58c2fe4fcb0f",
+        "scryfallId": "f1a91cc6-67e1-4f1b-86e2-eb388a75d6ad",
+        "name": "Fly",
+        "manaCost": "{U}",
+        "cmc": 1,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant creature\nEnchanted creature has flying and \"Whenever this creature deals combat damage to a player, venture into the dungeon.\" (Enter the first room or advance to the next room.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant",
+          "Venture into the dungeon"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "cef8cd7aaea20f1716336510c67e83648e483bad4a9c2b997fd2febdfa5a9449",
+      "card": {
+        "oracleId": "cc21b29f-2d1a-4769-9b65-f92bd2ca1cc8",
+        "scryfallId": "08737950-4662-4d36-a1ea-6fd87e38c02b",
+        "name": "From the Catacombs",
+        "manaCost": "{3}{B}{B}",
+        "cmc": 5,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Put target creature card from a graveyard onto the battlefield under your control with a corpse counter on it. You take the initiative. If that creature would leave the battlefield, exile it instead of putting it anywhere else.\nEscape—{3}{B}{B}, Exile five other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Escape"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "864c25f1dcafc56202c06e7389643b987d337240ec0e799a8df86ca5995717bd",
+      "card": {
+        "oracleId": "c7371040-160c-4502-b7f9-77b7f54cc020",
+        "scryfallId": "47b8eb2e-73ac-4ad6-9ab6-4f8da7b41020",
+        "name": "Hama Pashar, Ruin Seeker",
+        "manaCost": "{1}{W}{U}",
+        "cmc": 3,
+        "colors": [
+          "U",
+          "W"
+        ],
+        "colorIdentity": [
+          "U",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Human Wizard",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Wizard"
+        ],
+        "oracleText": "Room abilities of dungeons you own trigger an additional time.",
+        "power": "2",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "685e6e2242f2b91b323c344ec4eac62bb37ade804b62e08a44fb6e9770dac095",
+      "card": {
+        "oracleId": "d3278ddb-c198-450d-946e-8547e5c96dd1",
+        "scryfallId": "222102d0-fed3-41fd-87b0-f6d22766d7fd",
+        "name": "Kick in the Door",
+        "manaCost": "{R}",
+        "cmc": 1,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Put a +1/+1 counter on target creature. That creature gains haste until end of turn and can't be blocked by Walls this turn. Venture into the dungeon. (Enter the first room or advance to the next room.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Venture into the dungeon"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

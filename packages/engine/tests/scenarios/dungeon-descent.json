@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "card": "Dungeon Descent",
+  "supportCards": [
+    {
+      "name": "Scenario Captain",
+      "typeLine": "Legendary Creature — Human Soldier",
+      "manaCost": "{W}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "dungeon-descent-venture",
+      "title": "Dungeon Descent: tap a legend",
+      "clauses": [
+        3
+      ],
+      "instructions": [
+        "Activate Dungeon Descent with four Wastes, tapping Scenario Captain, and enter Tomb of Annihilation."
+      ],
+      "expectedOutcome": "Each player loses 1 life and Scenario Captain is tapped.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Dungeon Descent",
+            "Scenario Captain",
+            "Wastes",
+            "Wastes",
+            "Wastes",
+            "Wastes"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Dungeon Descent.*Venture/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Tomb of Annihilation/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 39
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 39
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 39
+          }
+        },
+        {
+          "life": {
+            "player": "P4",
+            "equals": 39
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Captain",
+            "equals": true,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

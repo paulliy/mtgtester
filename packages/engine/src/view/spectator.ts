@@ -1,4 +1,5 @@
 import type { ProtectionQuality } from '../cards/continuous-types';
+import { dungeonPosition } from '../state/dungeons';
 import { isRingBearer, ringTemptationsOf } from '../state/ring';
 import { withReadScope } from '../effects/layer-cache';
 /**
@@ -236,6 +237,13 @@ function commanderDamage(ctx: GameContext): CommanderDamageEntry[] {
   return entries;
 }
 
+/** Where the player's venture marker is, when they are in a dungeon (public, CR 309.2b). */
+function dungeonOf(player: EnginePlayerState): Pick<SpectatorSeat, 'dungeon'> {
+  const at = dungeonPosition(player);
+  if (at === undefined) return {};
+  return { dungeon: { name: at.dungeon.name, room: at.room.name, text: at.room.text } };
+}
+
 function seatView(ctx: GameContext, player: EnginePlayerState): SpectatorSeat {
   const commanders = commanderViews(ctx, player);
   return {
@@ -249,6 +257,7 @@ function seatView(ctx: GameContext, player: EnginePlayerState): SpectatorSeat {
     commanders,
     manaPool: { ...player.manaPool },
     energy: player.energy,
+    ...dungeonOf(player),
     poisonCounters: player.poisonCounters,
     counters: { ...(player.counters ?? {}) },
     landsPlayedThisTurn: player.landsPlayedThisTurn,
@@ -287,6 +296,7 @@ function spectatorState(ctx: GameContext): SpectatorState {
     turnNumber: s.turnNumber,
     activePlayer: s.currentTurnPlayer,
     monarchSeat: s.monarchPlayerId,
+    ...(s.initiativePlayerId === undefined ? {} : { initiativeSeat: s.initiativePlayerId }),
     priorityPlayer,
     phase: s.phase,
     step: s.step,
@@ -758,6 +768,18 @@ export function formatSpectatorLine(event: GameEvent): SpectatorLogLine | null {
         text: `is tempted by the Ring (${num(p, 'times') ?? 1} time${num(p, 'times') === 1 ? '' : 's'})${bearer === undefined ? '' : `; ${bearer} is the Ring-bearer`}`,
       };
     }
+
+    case 'ventured':
+      return {
+        ...base,
+        text: `ventures into ${str(p, 'room') ?? 'a room'} (${str(p, 'dungeon') ?? 'a dungeon'})`,
+      };
+
+    case 'dungeonCompleted':
+      return { ...base, text: `completes ${str(p, 'dungeon') ?? 'a dungeon'}` };
+
+    case 'initiative':
+      return { ...base, text: 'takes the initiative' };
 
     case 'surveil':
       return { ...base, text: `surveils ${num(p, 'looked') ?? 0}` };
