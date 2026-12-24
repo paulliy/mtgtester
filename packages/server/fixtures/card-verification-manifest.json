@@ -40707,6 +40707,520 @@
       ],
       "gameplayAiScenarioIds": []
     },
+    "b1412eda-e3a4-41b2-932e-795a0ba0f7f8": {
+      "name": "PuPu UFO",
+      "oracleSha256": "70eeb74d9f4d44d656d76d859149cc5d9d6161619687da6d20db276a9f0f33db",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: flying"],
+          "engineTestIds": ["cards/pupu-ufo.test.ts::pupu-ufo-towns"],
+          "viewerScenarioIds": ["pupu-ufo-towns"]
+        },
+        {
+          "oracleText": "{T}: You may put a land card from your hand onto the battlefield.",
+          "implementation": ["interpreter: a land card from hand onto the battlefield"],
+          "engineTestIds": ["cards/pupu-ufo.test.ts::pupu-ufo-land"],
+          "viewerScenarioIds": ["pupu-ufo-land"]
+        },
+        {
+          "oracleText": "{3}: Until end of turn, this creature's base power becomes equal to the number of Towns you control.",
+          "implementation": [
+            "interpreter: base power equal to the number of Towns you control (CR 613.4b)"
+          ],
+          "engineTestIds": ["cards/pupu-ufo.test.ts::pupu-ufo-towns"],
+          "viewerScenarioIds": ["pupu-ufo-towns"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "481fb71a-11b9-462e-a4da-ca35ffd1bd22": {
+      "name": "Squee, the Immortal",
+      "oracleSha256": "445778607223e40c602688ded91203b96149d57dc06792db63c581fea3472358",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "You may cast this card from your graveyard or from exile.",
+          "implementation": ["interpreter: cast from your graveyard or from exile (CR 601.3)"],
+          "engineTestIds": [
+            "cards/squee-the-immortal.test.ts::squee-the-immortal-exile",
+            "cards/squee-the-immortal.test.ts::squee-the-immortal-graveyard"
+          ],
+          "viewerScenarioIds": ["squee-the-immortal-exile", "squee-the-immortal-graveyard"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "922d603e-6623-4455-b91f-fad76f94045a": {
+      "name": "Starfield of Nyx",
+      "oracleSha256": "5c2d7a0d60191812e552c3b72110b530c3e5e32412090ed97f293213d24b2dd2",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of your upkeep, you may return target enchantment card from your graveyard to the battlefield.",
+          "implementation": ["interpreter: an enchantment card from your graveyard at your upkeep"],
+          "engineTestIds": [
+            "static-lines-batch23.test.ts::Starfield of Nyx returns an enchantment card at your upkeep"
+          ],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "As long as you control five or more enchantments, each other non-Aura enchantment you control is a creature in addition to its other types and has base power and base toughness each equal to its mana value.",
+          "implementation": [
+            "interpreter: with five enchantments, each other non-Aura enchantment is a creature with power and toughness equal to its mana value (CR 613.4b)"
+          ],
+          "engineTestIds": ["cards/starfield-of-nyx.test.ts::starfield-of-nyx-five"],
+          "viewerScenarioIds": ["starfield-of-nyx-five"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "25712827-626a-484d-bc52-f3bd6087857f": {
+      "name": "Crowded Crypt",
+      "oracleSha256": "a2ade93203f6a33491297146725311ac08b23902ccc40950604f9971026b2931",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {B}.",
+          "implementation": ["interpreter: one black mana"],
+          "engineTestIds": ["cards/crowded-crypt.test.ts::crowded-crypt-dies"],
+          "viewerScenarioIds": ["crowded-crypt-dies"]
+        },
+        {
+          "oracleText": "Whenever a creature you control dies, put a corpse counter on this artifact.",
+          "implementation": ["interpreter: a corpse counter whenever a creature you control dies"],
+          "engineTestIds": ["cards/crowded-crypt.test.ts::crowded-crypt-dies"],
+          "viewerScenarioIds": ["crowded-crypt-dies"]
+        },
+        {
+          "oracleText": "{4}{B}{B}, {T}, Sacrifice this artifact: Create a 2/2 black Zombie creature token with decayed for each corpse counter on this artifact. (A creature with decayed can't block. When it attacks, sacrifice it at end of combat.)",
+          "implementation": [
+            "interpreter: a 2/2 Zombie with decayed for each corpse counter (CR 702.147)"
+          ],
+          "engineTestIds": ["cards/crowded-crypt.test.ts::crowded-crypt-zombies"],
+          "viewerScenarioIds": ["crowded-crypt-zombies"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "85292bfb-32d7-449e-9ebb-5be828e8ecf6": {
+      "name": "Heroes' Podium",
+      "oracleSha256": "3777e2c602f063ef838d8a50b34ed479dbdcd1aca81014a8910b564710d6dd18",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each legendary creature you control gets +1/+1 for each other legendary creature you control.",
+          "implementation": ["interpreter: +1/+1 for each other legendary creature you control"],
+          "engineTestIds": ["cards/heroes-podium.test.ts::heroes-podium-boost"],
+          "viewerScenarioIds": ["heroes-podium-boost"]
+        },
+        {
+          "oracleText": "{X}, {T}: Look at the top X cards of your library. You may reveal a legendary creature card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.",
+          "implementation": ["interpreter: a legendary creature card from the top X cards"],
+          "engineTestIds": ["cards/heroes-podium.test.ts::heroes-podium-dig"],
+          "viewerScenarioIds": ["heroes-podium-dig"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "afc2269c-d3b5-487d-9445-800c7a8e526b": {
+      "name": "Domri, Anarch of Bolas",
+      "oracleSha256": "ae8856d7f137f29f5add778ae6cacf3a47ae37e4f8d0a52d47ff0f9e3d99ae57",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Creatures you control get +1/+0.",
+          "implementation": ["interpreter: +1/+0 for creatures you control"],
+          "engineTestIds": [
+            "cards/domri-anarch-of-bolas.test.ts::domri-anarch-of-bolas-uncounterable",
+            "cards/domri-anarch-of-bolas.test.ts::domri-anarch-of-bolas-fight"
+          ],
+          "viewerScenarioIds": [
+            "domri-anarch-of-bolas-uncounterable",
+            "domri-anarch-of-bolas-fight"
+          ]
+        },
+        {
+          "oracleText": "+1: Add {R} or {G}. Creature spells you cast this turn can't be countered.",
+          "implementation": [
+            "interpreter: {R} or {G}, and creature spells can't be countered this turn (CR 101.2)"
+          ],
+          "engineTestIds": [
+            "cards/domri-anarch-of-bolas.test.ts::domri-anarch-of-bolas-uncounterable"
+          ],
+          "viewerScenarioIds": ["domri-anarch-of-bolas-uncounterable"]
+        },
+        {
+          "oracleText": "−2: Target creature you control fights target creature you don't control.",
+          "implementation": ["interpreter: fight"],
+          "engineTestIds": ["cards/domri-anarch-of-bolas.test.ts::domri-anarch-of-bolas-fight"],
+          "viewerScenarioIds": ["domri-anarch-of-bolas-fight"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "1e51fab7-3ca5-4fbb-a1e9-b39c842895e8": {
+      "name": "Cyberman Patrol",
+      "oracleSha256": "c66595784807c16fa36f32d98c5bc371560a9ec40be46ab6cac671823016acef",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Artifact creatures you control have afflict 3. (Whenever a creature with afflict 3 becomes blocked, defending player loses 3 life.)",
+          "implementation": [
+            "interpreter: artifact creatures you control have afflict 3 (CR 702.130)"
+          ],
+          "engineTestIds": ["cards/cyberman-patrol.test.ts::cyberman-patrol-blocked"],
+          "viewerScenarioIds": ["cyberman-patrol-blocked"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "9e500094-c430-4c10-89cc-97f4f18b08bc": {
+      "name": "Magewright's Stone",
+      "oracleSha256": "5a7a527adce91cde441693269cfbf3bf5a15c74dc72bc811dd44a6814a52b0ec",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{1}, {T}: Untap target creature that has an activated ability with {T} in its cost.",
+          "implementation": [
+            "interpreter: untap a creature that has an activated ability with {T} in its cost"
+          ],
+          "engineTestIds": ["cards/magewrights-stone.test.ts::magewrights-stone-untap"],
+          "viewerScenarioIds": ["magewrights-stone-untap"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "afeba4d7-b659-4fb1-84dd-27704fbb2621": {
+      "name": "Master Biomancer",
+      "oracleSha256": "6bd385fe34cf0330283033ee83ff0fd7eb77a4b644199f641db68cd593696430",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each other creature you control enters with a number of additional +1/+1 counters on it equal to this creature's power and as a Mutant in addition to its other types.",
+          "implementation": [
+            "interpreter: each other creature enters with counters equal to this creature's power and as a Mutant (CR 614.12)"
+          ],
+          "engineTestIds": ["cards/master-biomancer.test.ts::master-biomancer-enters"],
+          "viewerScenarioIds": ["master-biomancer-enters"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "bc0daba2-c51c-44b0-a4a3-806f2acd9aa6": {
+      "name": "Displaced Dinosaurs",
+      "oracleSha256": "6f9de4ed98fef7e27b65e18ba1f76f12fa89f0ae2a22953526e38a395b6b1c60",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "As a historic permanent you control enters, it becomes a 7/7 Dinosaur creature in addition to its other types. (Artifacts, legendaries, and Sagas are historic.)",
+          "implementation": [
+            "interpreter: a historic permanent enters as a 7/7 Dinosaur creature too (CR 614.12)"
+          ],
+          "engineTestIds": ["cards/displaced-dinosaurs.test.ts::displaced-dinosaurs-artifact"],
+          "viewerScenarioIds": ["displaced-dinosaurs-artifact"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "cfc5dc9c-6f26-460b-a624-3681b8584eb3": {
+      "name": "Zur, Eternal Schemer",
+      "oracleSha256": "7ed859cb961aeaf79ecefb2a8af97e5a4c2abc8aeb05ee223b030090097e2c34",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: flying"],
+          "engineTestIds": ["cards/zur-eternal-schemer.test.ts::zur-eternal-schemer-animates"],
+          "viewerScenarioIds": ["zur-eternal-schemer-animates"]
+        },
+        {
+          "oracleText": "Enchantment creatures you control have deathtouch, lifelink, and hexproof.",
+          "implementation": [
+            "interpreter: deathtouch, lifelink and hexproof for enchantment creatures"
+          ],
+          "engineTestIds": ["cards/zur-eternal-schemer.test.ts::zur-eternal-schemer-animates"],
+          "viewerScenarioIds": ["zur-eternal-schemer-animates"]
+        },
+        {
+          "oracleText": "{1}{W}: Target non-Aura enchantment you control becomes a creature in addition to its other types and has base power and base toughness each equal to its mana value.",
+          "implementation": [
+            "interpreter: a non-Aura enchantment becomes a creature with power and toughness equal to its mana value"
+          ],
+          "engineTestIds": ["cards/zur-eternal-schemer.test.ts::zur-eternal-schemer-animates"],
+          "viewerScenarioIds": ["zur-eternal-schemer-animates"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "e330412f-46a1-4e7c-8766-f644606049e0": {
+      "name": "Into the Pit",
+      "oracleSha256": "82ddc0da8e4bf15da1a9ac8469ea114e25c501c80544068c1ccc73ff22182c99",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "You may look at the top card of your library any time.",
+          "implementation": ["interpreter: look at the top card of your library"],
+          "engineTestIds": ["cards/into-the-pit.test.ts::into-the-pit-top"],
+          "viewerScenarioIds": ["into-the-pit-top"]
+        },
+        {
+          "oracleText": "You may cast spells from the top of your library by sacrificing a nonland permanent in addition to paying their other costs.",
+          "implementation": [
+            "interpreter: cast spells from the top of your library by also sacrificing a nonland permanent (CR 118.8)"
+          ],
+          "engineTestIds": ["cards/into-the-pit.test.ts::into-the-pit-top"],
+          "viewerScenarioIds": ["into-the-pit-top"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "dfe1a112-97aa-4e81-8431-81552ba2cdcf": {
+      "name": "Crawling Barrens",
+      "oracleSha256": "95ce7771358baa0544f9962abfad85cafdb486783a86e71bebdd960d491ced1c",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {C}.",
+          "implementation": ["interpreter: one colorless mana"],
+          "engineTestIds": ["cards/crawling-barrens.test.ts::crawling-barrens-mana"],
+          "viewerScenarioIds": ["crawling-barrens-mana"]
+        },
+        {
+          "oracleText": "{4}: Put two +1/+1 counters on this land. Then you may have it become a 0/0 Elemental creature until end of turn. It's still a land.",
+          "implementation": [
+            "interpreter: two +1/+1 counters, then a 0/0 Elemental creature until end of turn if you like"
+          ],
+          "engineTestIds": ["cards/crawling-barrens.test.ts::crawling-barrens-animates"],
+          "viewerScenarioIds": ["crawling-barrens-animates"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "4a40cee1-fc09-4f97-aef8-440778d8c0ca": {
+      "name": "Twisted Image",
+      "oracleSha256": "d3c0ac0340312863da112e4b470873771dd47fd77a3916c590670826e588b7c9",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Switch target creature's power and toughness until end of turn.",
+          "implementation": [
+            "interpreter: switch power and toughness until end of turn (CR 613.4d)"
+          ],
+          "engineTestIds": ["cards/twisted-image.test.ts::twisted-image-switches"],
+          "viewerScenarioIds": ["twisted-image-switches"]
+        },
+        {
+          "oracleText": "Draw a card.",
+          "implementation": ["interpreter: draw a card"],
+          "engineTestIds": ["cards/twisted-image.test.ts::twisted-image-switches"],
+          "viewerScenarioIds": ["twisted-image-switches"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "3b577179-10d0-43f1-ac17-9dd2d12c965d": {
+      "name": "Littjara Mirrorlake",
+      "oracleSha256": "afddeae67824ff644fd23d75734435e27b7044114d8061de05c079ba9fdf5690",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This land enters tapped.",
+          "implementation": ["interpreter: enters tapped"],
+          "engineTestIds": ["cards/littjara-mirrorlake.test.ts::littjara-mirrorlake-enters"],
+          "viewerScenarioIds": ["littjara-mirrorlake-enters"]
+        },
+        {
+          "oracleText": "{T}: Add {U}.",
+          "implementation": ["interpreter: one blue mana"],
+          "engineTestIds": ["static-lines-batch23.test.ts::Littjara Mirrorlake taps for {U}"],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{2}{G}{G}{U}, {T}, Sacrifice this land: Create a token that's a copy of target creature you control, except it enters with an additional +1/+1 counter on it. Activate only as a sorcery.",
+          "implementation": [
+            "interpreter: a token copy that enters with an additional +1/+1 counter (CR 614.1c)"
+          ],
+          "engineTestIds": ["cards/littjara-mirrorlake.test.ts::littjara-mirrorlake-copy"],
+          "viewerScenarioIds": ["littjara-mirrorlake-copy"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b58737a4-180e-4e2f-95ae-afd6d446d608": {
+      "name": "Gloomshrieker",
+      "oracleSha256": "3ffec6de3c0e3446d222d3d0537f6a7389f561926d2e65dcc2b6541b5c949136",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Menace (This creature can't be blocked except by two or more creatures.)",
+          "implementation": ["interpreter: menace"],
+          "engineTestIds": ["cards/gloomshrieker.test.ts::gloomshrieker-enters"],
+          "viewerScenarioIds": ["gloomshrieker-enters"]
+        },
+        {
+          "oracleText": "When this creature enters, return target permanent card from your graveyard to your hand.",
+          "implementation": ["interpreter: a permanent card from your graveyard to your hand"],
+          "engineTestIds": ["cards/gloomshrieker.test.ts::gloomshrieker-enters"],
+          "viewerScenarioIds": ["gloomshrieker-enters"]
+        },
+        {
+          "oracleText": "If this creature would die, exile it instead.",
+          "implementation": ["interpreter: exiled instead of dying (CR 614.1a)"],
+          "engineTestIds": ["cards/gloomshrieker.test.ts::gloomshrieker-exiled"],
+          "viewerScenarioIds": ["gloomshrieker-exiled"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "741c51f1-cfbe-4c29-ac8f-ca6bcd2652f9": {
+      "name": "Wandering Fumarole",
+      "oracleSha256": "eaf314b57425bff35e9573311e31d1866b9b0d6215770d2b3527cebe5a182929",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This land enters tapped.",
+          "implementation": ["interpreter: enters tapped"],
+          "engineTestIds": ["cards/wandering-fumarole.test.ts::wandering-fumarole-enters"],
+          "viewerScenarioIds": ["wandering-fumarole-enters"]
+        },
+        {
+          "oracleText": "{T}: Add {U} or {R}.",
+          "implementation": ["interpreter: one blue or red mana"],
+          "engineTestIds": [
+            "static-lines-batch23.test.ts::Wandering Fumarole taps for {U}",
+            "static-lines-batch23.test.ts::Wandering Fumarole taps for {R}"
+          ],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{2}{U}{R}: Until end of turn, this land becomes a 1/4 blue and red Elemental creature with \"{0}: Switch this creature's power and toughness until end of turn.\" It's still a land.",
+          "implementation": [
+            "interpreter: a 1/4 Elemental creature that can switch its power and toughness (CR 613.4d)"
+          ],
+          "engineTestIds": ["cards/wandering-fumarole.test.ts::wandering-fumarole-switches"],
+          "viewerScenarioIds": ["wandering-fumarole-switches"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "3e978db3-77ef-4b93-8f8f-e414e27254bd": {
+      "name": "Elixir",
+      "oracleSha256": "c8edddef05254789e7a472dcb361778eb21cfcbb7249d8117754c5dd16345413",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This artifact enters tapped.",
+          "implementation": ["interpreter: enters tapped"],
+          "engineTestIds": ["cards/elixir.test.ts::elixir-enters"],
+          "viewerScenarioIds": ["elixir-enters"]
+        },
+        {
+          "oracleText": "{5}, {T}, Exile this artifact: Shuffle all nonland cards from your graveyard into your library. You gain life equal to the number of cards shuffled into your library this way.",
+          "implementation": [
+            "interpreter: every nonland card from your graveyard into your library, and that much life (CR 701.24)"
+          ],
+          "engineTestIds": ["cards/elixir.test.ts::elixir-shuffles"],
+          "viewerScenarioIds": ["elixir-shuffles"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b9c1ca24-5696-4777-8465-13a8f78e4fb5": {
+      "name": "Falco Spara, Pactweaver",
+      "oracleSha256": "8a65fd7bf15ce65a71683ef020abc5dcb1967047d9e587218cda7d71bcf53004",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying, trample",
+          "implementation": ["interpreter: flying and trample"],
+          "engineTestIds": ["cards/falco-spara-pactweaver.test.ts::falco-spara-pactweaver-top"],
+          "viewerScenarioIds": ["falco-spara-pactweaver-top"]
+        },
+        {
+          "oracleText": "Falco Spara enters with a shield counter on it.",
+          "implementation": ["interpreter: a shield counter"],
+          "engineTestIds": [
+            "static-lines-batch23.test.ts::Falco Spara, Pactweaver enters with a shield counter"
+          ],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "You may look at the top card of your library any time.",
+          "implementation": ["interpreter: look at the top card of your library"],
+          "engineTestIds": ["cards/falco-spara-pactweaver.test.ts::falco-spara-pactweaver-top"],
+          "viewerScenarioIds": ["falco-spara-pactweaver-top"]
+        },
+        {
+          "oracleText": "You may cast spells from the top of your library by removing a counter from a creature you control in addition to paying their other costs.",
+          "implementation": [
+            "interpreter: cast spells from the top of your library by also removing a counter (CR 118.8)"
+          ],
+          "engineTestIds": ["cards/falco-spara-pactweaver.test.ts::falco-spara-pactweaver-top"],
+          "viewerScenarioIds": ["falco-spara-pactweaver-top"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c7476beb-7923-4994-8476-bc69187ecb72": {
+      "name": "Hammerheim",
+      "oracleSha256": "4a38adbb017f4bf08d72c0239b8c0af35de21e6fda1e867eed69eb00a45b63fd",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {R}.",
+          "implementation": ["interpreter: one red mana"],
+          "engineTestIds": ["static-lines-batch23.test.ts::Hammerheim taps for {R}"],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{T}: Target creature loses all landwalk abilities until end of turn.",
+          "implementation": [
+            "interpreter: a creature loses all landwalk abilities until end of turn (CR 702.14)"
+          ],
+          "engineTestIds": ["cards/hammerheim.test.ts::hammerheim-landwalk"],
+          "viewerScenarioIds": ["hammerheim-landwalk"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "98250fad-7fd0-431e-a87e-551185d26ec1": {
+      "name": "Zameck Guildmage",
+      "oracleSha256": "9ba269ef03e8a44b3f716dd707c7bf082ef82fc247268706fc0807fab1676756",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{G}{U}: This turn, each creature you control enters with an additional +1/+1 counter on it.",
+          "implementation": [
+            "interpreter: this turn, each creature you control enters with an additional +1/+1 counter (CR 614.1c)"
+          ],
+          "engineTestIds": ["cards/zameck-guildmage.test.ts::zameck-guildmage-both"],
+          "viewerScenarioIds": ["zameck-guildmage-both"]
+        },
+        {
+          "oracleText": "{G}{U}, Remove a +1/+1 counter from a creature you control: Draw a card.",
+          "implementation": ["interpreter: a card for a +1/+1 counter"],
+          "engineTestIds": ["cards/zameck-guildmage.test.ts::zameck-guildmage-both"],
+          "viewerScenarioIds": ["zameck-guildmage-both"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "380a1fbf-68bc-4456-9a67-f01c0174944c": {
+      "name": "Corrosive Mentor",
+      "oracleSha256": "0faed496072e8f0d88b1268acb7070b2e2fc5ef0984b6a2433d7dc2155032f3c",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Black creatures you control have wither. (They deal damage to creatures in the form of -1/-1 counters.)",
+          "implementation": ["interpreter: black creatures you control have wither (CR 702.80)"],
+          "engineTestIds": ["cards/corrosive-mentor.test.ts::corrosive-mentor-wither"],
+          "viewerScenarioIds": ["corrosive-mentor-wither"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
     "8e356df5-ca92-4be2-871e-8965c2510fbe": {
       "name": "Tempt with Vengeance",
       "oracleSha256": "fec5ff77301bdc9d5e3a2452195b1d3b309e27aff14ae010d55f3b02067496ea",

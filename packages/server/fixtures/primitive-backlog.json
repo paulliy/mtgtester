@@ -14,6 +14,7 @@
     "Count of distinct names/powers",
     "Devour",
     "Global alternative cost for spells",
+    "Grant landwalk, horsemanship and afflict keywords",
     "Grant retrace and umbra armor",
     "Hand-size rule changes",
     "Incubate",
@@ -114,50 +115,6 @@
     },
     {
       "rank": 3,
-      "feature": "Temporary or permanent characteristic-setting effects",
-      "description": "Add set-base-P/T, add/lose types and abilities, set color, and become-copy effects with durations (EOT, until next turn, permanent) and X-valued P/T.",
-      "cards": 4,
-      "weightedCards": 4,
-      "weightedDecks": 117211,
-      "slotShare": 0.00013942,
-      "xmageKnown": 1,
-      "members": [
-        {
-          "name": "Starfield of Nyx",
-          "rank": 2334,
-          "decks": 71079,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-01",
-          "reason": "The layer 7b base power and toughness must equal the affected permanent's own mana value, and the schema has no Value that reads the affected object's mana value in a static effect."
-        },
-        {
-          "name": "Vraska, the Silencer",
-          "rank": 6142,
-          "decks": 24860,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema cannot return a card to the battlefield under your control while making it a Treasure artifact that loses all other card types."
-        },
-        {
-          "name": "Lizard, Connors's Curse",
-          "rank": 10274,
-          "decks": 11664,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No effect makes a targeted creature permanently lose all abilities and become a green Lizard with base power and toughness 4/4 from a trigger; becomeCreatureUntilEot lasts only until end of turn."
-        },
-        {
-          "name": "Fleeting Reflection",
-          "rank": 11479,
-          "decks": 9608,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "'Until end of turn, it becomes a copy of up to one other target creature' needs an optional second target that is a copy source, and the schema has no copy effect that takes an 'up to one' target slot (becomeCopyOfTarget takes a single ref)."
-        }
-      ]
-    },
-    {
-      "rank": 4,
       "feature": "Dynamic mana-value comparand in selectors",
       "description": "Let manaValueAtMost/AtLeast/equals take a Value (announced X, count of Shrines, graveyard permanent count, dead target's mana value) instead of a fixed number.",
       "cards": 4,
@@ -201,7 +158,7 @@
       ]
     },
     {
-      "rank": 5,
+      "rank": 4,
       "feature": "Alternative-cost keyword mechanics",
       "description": "Model evoke (sacrifice on entry), ninjutsu-style return, mayhem, buyback, encore and paradigm as alternative casts with their rider ops.",
       "cards": 2,
@@ -229,7 +186,7 @@
       ]
     },
     {
-      "rank": 6,
+      "rank": 5,
       "feature": "Per-player scope and chooser on effects",
       "description": "Add player-scope/chooser fields so each player (or the event player/chosen opponent) performs hand-shuffle, sacrifice choice, return-to-hand, draw, mana and graveyard returns.",
       "cards": 4,
@@ -273,7 +230,7 @@
       ]
     },
     {
-      "rank": 7,
+      "rank": 6,
       "feature": "Voting generalization",
       "description": "Add per-vote effects for council's dilemma and a players-finish-voting trigger.",
       "cards": 2,
@@ -301,7 +258,7 @@
       ]
     },
     {
-      "rank": 8,
+      "rank": 7,
       "feature": "Exile-and-return with delayed riders",
       "description": "Add exile with a delayed return including optional immediate return, attached Auras and returning all cards exiled by the source.",
       "cards": 3,
@@ -337,7 +294,7 @@
       ]
     },
     {
-      "rank": 9,
+      "rank": 8,
       "feature": "Conditions on the triggering object or event player",
       "description": "Add conditions on the trigger object/event player: power equals toughness, 'other than the entering permanent', event player's own turn, defending player poisoned, cast from hand.",
       "cards": 2,
@@ -366,7 +323,7 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 9,
       "feature": "Reveal/exile/mill-until loops with leftovers handling",
       "description": "Add a repeat-until-predicate reveal/exile/mill op (until creature/land/instant card or N cards) with rest to bottom/graveyard and optional cast or hand.",
       "cards": 4,
@@ -411,27 +368,7 @@
       ]
     },
     {
-      "rank": 11,
-      "feature": "Grant landwalk, horsemanship and afflict keywords",
-      "description": "Add landwalk (forestwalk, mountainwalk), horsemanship and afflict to IMPLEMENTED_KEYWORDS so addKeyword/static grants work.",
-      "cards": 1,
-      "weightedCards": 1,
-      "weightedDecks": 60430,
-      "slotShare": 0.00007188,
-      "xmageKnown": 1,
-      "members": [
-        {
-          "name": "Cyberman Patrol",
-          "rank": 2745,
-          "decks": 60430,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "Afflict is not in IMPLEMENTED_KEYWORDS and cannot be granted to artifact creatures through addKeyword."
-        }
-      ]
-    },
-    {
-      "rank": 12,
+      "rank": 10,
       "feature": "Mana spend restrictions by spell/cost predicate",
       "description": "Extend ManaRestriction with predicates: costs containing X, colored spells without X, nonartifact spells only (abilities/artifact spells allowed).",
       "cards": 4,
@@ -476,7 +413,7 @@
       ]
     },
     {
-      "rank": 13,
+      "rank": 11,
       "feature": "Damage prevention variants",
       "description": "Add permanent prevent combat damage dealt by self and colored-source damage shields.",
       "cards": 1,
@@ -496,7 +433,7 @@
       ]
     },
     {
-      "rank": 14,
+      "rank": 12,
       "feature": "Shares-a-creature-type selector",
       "description": "Add a selector for cards sharing a creature type with the source or dying creature.",
       "cards": 2,
@@ -524,7 +461,7 @@
       ]
     },
     {
-      "rank": 15,
+      "rank": 13,
       "feature": "Turn-history conditions",
       "description": "Add conditions for this-turn history: attacked, descended, any player (incl. you) lost N life, nonland permanent left battlefield / spell warped, Pirates dealt combat damage, creatures died under your control.",
       "cards": 3,
@@ -560,7 +497,7 @@
       ]
     },
     {
-      "rank": 16,
+      "rank": 14,
       "feature": "Random selection of permanent, player or card",
       "description": "Add random-choice ops: random one of chosen permanents, random player per permanent with control change, random card from hand to reveal/cast.",
       "cards": 3,
@@ -596,7 +533,7 @@
       ]
     },
     {
-      "rank": 17,
+      "rank": 15,
       "feature": "Variable-count target slots and chosen-count value",
       "description": "Support 'any number of target' slots, distributing counters among them, and a Value counting the cards/targets chosen.",
       "cards": 3,
@@ -632,7 +569,43 @@
       ]
     },
     {
-      "rank": 18,
+      "rank": 16,
+      "feature": "Temporary or permanent characteristic-setting effects",
+      "description": "Add set-base-P/T, add/lose types and abilities, set color, and become-copy effects with durations (EOT, until next turn, permanent) and X-valued P/T.",
+      "cards": 3,
+      "weightedCards": 3,
+      "weightedDecks": 46132,
+      "slotShare": 0.00005487,
+      "xmageKnown": 1,
+      "members": [
+        {
+          "name": "Vraska, the Silencer",
+          "rank": 6142,
+          "decks": 24860,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The schema cannot return a card to the battlefield under your control while making it a Treasure artifact that loses all other card types."
+        },
+        {
+          "name": "Lizard, Connors's Curse",
+          "rank": 10274,
+          "decks": 11664,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "No effect makes a targeted creature permanently lose all abilities and become a green Lizard with base power and toughness 4/4 from a trigger; becomeCreatureUntilEot lasts only until end of turn."
+        },
+        {
+          "name": "Fleeting Reflection",
+          "rank": 11479,
+          "decks": 9608,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "'Until end of turn, it becomes a copy of up to one other target creature' needs an optional second target that is a copy source, and the schema has no copy effect that takes an 'up to one' target slot (becomeCopyOfTarget takes a single ref)."
+        }
+      ]
+    },
+    {
+      "rank": 17,
       "feature": "Conditional spell cost modification",
       "description": "Extend costReduction/tax with conditions: spell cast from graveyard, target is tapped, spells targeting this creature, spells the drawing player casts.",
       "cards": 3,
@@ -669,7 +642,7 @@
       ]
     },
     {
-      "rank": 19,
+      "rank": 18,
       "feature": "Announced X where a fixed number is required",
       "description": "Allow announced X (or a Value) for look-at-top counts, target counts and repeat counts (populate X times).",
       "cards": 1,
@@ -689,7 +662,7 @@
       ]
     },
     {
-      "rank": 20,
+      "rank": 19,
       "feature": "Cross-player hand and graveyard comparison values",
       "description": "Add Values for hand-size difference vs a chosen opponent, opponents with more cards in hand, and a single opponent's graveyard count.",
       "cards": 1,
@@ -709,7 +682,7 @@
       ]
     },
     {
-      "rank": 21,
+      "rank": 20,
       "feature": "Protection from creature types and players",
       "description": "Let protection name a creature type (Dogs) or a player set (each of your opponents), not only a color, multicolored or creatures.",
       "cards": 1,
@@ -729,7 +702,7 @@
       ]
     },
     {
-      "rank": 22,
+      "rank": 21,
       "feature": "Trigger events and filters that do not exist yet",
       "description": "Add trigger events/filters for combat damage to a planeswalker or creature, playing a land, a permanent entering tapped, cycling a card, and a land-entering filter on trigger doubling.",
       "cards": 2,
@@ -757,7 +730,7 @@
       ]
     },
     {
-      "rank": 23,
+      "rank": 22,
       "feature": "Division/halving Value",
       "description": "Add Value division with round-down (half the Zombies, half the non-God creatures).",
       "cards": 1,
@@ -777,7 +750,7 @@
       ]
     },
     {
-      "rank": 24,
+      "rank": 23,
       "feature": "Face-down pile split with opponent choice",
       "description": "Add two-pile split where an opponent chooses which pile goes to hand.",
       "cards": 2,
@@ -805,7 +778,7 @@
       ]
     },
     {
-      "rank": 25,
+      "rank": 24,
       "feature": "Token creation replacement generalization",
       "description": "Generalize tokenCreationReplacement to any token type (Food, Treasure, Clue), add-extra-token and choose-between-token-specs variants.",
       "cards": 1,
@@ -825,7 +798,7 @@
       ]
     },
     {
-      "rank": 26,
+      "rank": 25,
       "feature": "Modern keyword actions (venture, ring tempts, suspect, crime)",
       "description": "Add venture, the Ring tempts you, suspect state and commit-a-crime trigger.",
       "cards": 3,
@@ -861,7 +834,7 @@
       ]
     },
     {
-      "rank": 27,
+      "rank": 26,
       "feature": "Count of objects affected by the previous effect",
       "description": "Add a Value for 'for each creature destroyed/sacrificed this way' counting results of the preceding effect.",
       "cards": 1,
@@ -881,7 +854,7 @@
       ]
     },
     {
-      "rank": 28,
+      "rank": 27,
       "feature": "Mana production variants",
       "description": "Add single-shared-color X mana and optional addMana.",
       "cards": 1,
@@ -901,7 +874,7 @@
       ]
     },
     {
-      "rank": 29,
+      "rank": 28,
       "feature": "Put onto battlefield tapped and attacking or attached",
       "description": "Add ops to put a card onto the battlefield tapped and attacking, or attached to a chosen creature.",
       "cards": 1,
@@ -921,7 +894,7 @@
       ]
     },
     {
-      "rank": 30,
+      "rank": 29,
       "feature": "Enter-with-counters rider on blink, reanimation and copy",
       "description": "Let blink/graveyardToBattlefield/copy-as-enters ops place (variable) +1/+1 counters on the returned object.",
       "cards": 1,
@@ -941,7 +914,7 @@
       ]
     },
     {
-      "rank": 31,
+      "rank": 30,
       "feature": "Select-by-target-player scope",
       "description": "Let selectors/ops scope to a targeted player's permanents (tap all, destroy all, return each commander).",
       "cards": 1,
@@ -961,7 +934,7 @@
       ]
     },
     {
-      "rank": 32,
+      "rank": 31,
       "feature": "Counters read from events and other permanents",
       "description": "Add Values for number/kind of counters placed in the triggering event and counters on another permanent (token P/T).",
       "cards": 2,
@@ -989,7 +962,7 @@
       ]
     },
     {
-      "rank": 33,
+      "rank": 32,
       "feature": "Counterspell riders",
       "description": "Add counter variants: counter then put on battlefield under your control, counter unless pay X with tap-lands penalty, lose life per creature for countered object's controller.",
       "cards": 1,
@@ -1009,7 +982,7 @@
       ]
     },
     {
-      "rank": 34,
+      "rank": 33,
       "feature": "Unless-you-do non-mana payments",
       "description": "Support 'unless you return a land / tap two creatures' as a choice with sacrifice-or-draw fallback.",
       "cards": 1,
@@ -1029,7 +1002,7 @@
       ]
     },
     {
-      "rank": 35,
+      "rank": 34,
       "feature": "Damage-would-kill replacement: exile instead",
       "description": "Add a this-turn replacement exiling creatures damaged by the effect that would die.",
       "cards": 1,
@@ -1049,7 +1022,7 @@
       ]
     },
     {
-      "rank": 36,
+      "rank": 35,
       "feature": "Ability cost forms",
       "description": "Add AbilityCost forms: exert this permanent, return a land you control to hand, exile a creature card from graveyard.",
       "cards": 1,
@@ -1336,6 +1309,10 @@
     },
     {
       "name": "Crosis's Catacombs",
+      "by": "modeled"
+    },
+    {
+      "name": "Cyberman Patrol",
       "by": "modeled"
     },
     {
@@ -1636,6 +1613,10 @@
     },
     {
       "name": "Stalwart Pathlighter",
+      "by": "modeled"
+    },
+    {
+      "name": "Starfield of Nyx",
       "by": "modeled"
     },
     {

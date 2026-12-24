@@ -61,6 +61,7 @@ function permanentNoun(noun: string, card: OracleCard): Selector | null {
  */
 function sacrificeNoun(phrase: string, card: OracleCard): Selector | null {
   if (phrase === 'enchantment') return ofType('Enchantment');
+  if (phrase === 'nonland permanent') return not(ofType('Land'));
   if (phrase === 'nontoken artifact') return allOf(ofType('Artifact'), not(IS_TOKEN));
   if (phrase === 'creature of the chosen type') return allOf(ofType('Creature'), CHOSEN_SUBTYPE);
   // The older reading of this one is pinned by existing definitions.

@@ -452,6 +452,8 @@ export type Value =
   | { kind: 'othersSharingCreatureType'; scope: 'you' | 'all' }
   /** "For each of its colors" (Knight of New Alara): the affected object's own colors. */
   | { kind: 'colorsOfAffected' }
+  /** "Base power and toughness each equal to its mana value" (Starfield of Nyx, Opalescence). */
+  | { kind: 'manaValueOfAffected' }
   /** "The number of cards you've drawn this turn" (Knowledge Is Power). */
   | { kind: 'cardsDrawnThisTurn' }
   | { kind: 'toughnessOfSource' }
@@ -619,6 +621,7 @@ export function isDynamicValue(value: Value): boolean {
     case 'timesAttackedThisTurn':
     case 'othersSharingCreatureType':
     case 'colorsOfAffected':
+    case 'manaValueOfAffected':
     case 'cardsDrawnThisTurn':
     case 'ifCondition':
     case 'powerOfSource':
@@ -677,6 +680,7 @@ export function layerEvaluable(value: Value): boolean {
     case 'timesAttackedThisTurn':
     case 'othersSharingCreatureType':
     case 'colorsOfAffected':
+    case 'manaValueOfAffected':
     case 'cardsDrawnThisTurn':
     case 'countersOnSelf':
     case 'allCountersOnSelf':
@@ -817,6 +821,7 @@ export function needsScope(value: Value): boolean {
     case 'timesAttackedThisTurn':
     case 'othersSharingCreatureType':
     case 'colorsOfAffected':
+    case 'manaValueOfAffected':
     case 'cardsDrawnThisTurn':
     case 'ifCondition':
     case 'powerOfSource':
@@ -932,6 +937,8 @@ export type LayerValueScope = Pick<ValueScope, 'controllerId' | 'countPermanents
   affectedSharesCreatureType?: (scope: 'you' | 'all') => number;
   /** For `colorsOfAffected`: how many colors that one object has. */
   affectedColors?: number;
+  /** For `manaValueOfAffected`: that one object's mana value. */
+  affectedManaValue?: number;
   greatestManaValueAmong?: (selector: Selector, scope: 'you' | 'opponents' | 'all') => number;
   countAurasYouControlAttachedToCreatures?: () => number;
   countCardsInZone?: (
@@ -981,6 +988,8 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
       return scope?.affectedSharesCreatureType?.(value.scope) ?? 0;
     case 'colorsOfAffected':
       return scope?.affectedColors ?? 0;
+    case 'manaValueOfAffected':
+      return scope?.affectedManaValue ?? 0;
     case 'cardsDrawnThisTurn':
       return ctx.state.players.find((p) => p.id === scope?.controllerId)?.cardsDrawnThisTurn ?? 0;
     case 'allCountersOnSelf':

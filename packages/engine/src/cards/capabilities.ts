@@ -265,6 +265,8 @@ const shapes = {
         } satisfies Fields<Objects<CharacteristicChange>>,
       },
     },
+    withCounters: { record: leaf },
+    gainLifePerCard: leaf,
     becomes: {
       array: {
         object: {
@@ -809,6 +811,7 @@ const shapes = {
     entersWithCounterOfChoice: { array: leaf },
     entersWithCountersAfterChoice: { record: { node: 'Value' } },
     shuffleIntoLibraryInsteadOfGraveyard: leaf,
+    exileInsteadOfDying: leaf,
     handManaAbility: { object: { units: { array: { array: leaf } } } },
     entersChoosingOption: {
       object: {
@@ -836,6 +839,22 @@ const shapes = {
           counter: leaf,
           count: { node: 'Value' },
         } satisfies Fields<Objects<Element<Property<CardDefinition, 'additionalCountersOnEntry'>>>>,
+      },
+    },
+    othersEnterAs: {
+      array: {
+        object: {
+          affects: { node: 'Selector' },
+          becomes: {
+            array: {
+              object: {
+                op: { node: 'ContinuousOp' },
+                live: leaf,
+                condition: { node: 'Condition' },
+              } satisfies Fields<Objects<CharacteristicChange>>,
+            },
+          },
+        } satisfies Fields<Objects<Element<Property<CardDefinition, 'othersEnterAs'>>>>,
       },
     },
     copyLastExiledCreature: leaf,
@@ -918,6 +937,7 @@ const shapes = {
     faceDownVariant: leaf,
     asTurnedFaceUpCounters: { record: leaf },
     castFromGraveyard: leaf,
+    castFromExile: leaf,
     mayhemPlay: leaf,
     castFromGraveyardCondition: { node: 'Condition' },
     castFromGraveyardCosts: { array: { node: 'AbilityCost' } },
@@ -1009,6 +1029,7 @@ const shapes = {
     anyPlayer: leaf,
   } satisfies Fields<Objects<Condition>>,
   RuleStatic: {
+    affects: { node: 'Selector' },
     powerAbove: { node: 'Value' },
     max: leaf,
     byToughness: leaf,
@@ -1103,6 +1124,7 @@ const shapes = {
     condition: { node: 'Condition' },
     reduction: leaf,
     lifeInsteadOfMana: leaf,
+    extraCosts: { array: { node: 'AbilityCost' } },
     opponentsOnly: leaf,
     exceptCastersTurn: leaf,
     recipient: leaf,
@@ -1166,7 +1188,8 @@ const shapes = {
     loseAllAbilities: leaf,
     sublayer: leaf,
     setToughness: leaf,
-    setPower: leaf,
+    setPower: { union: [{ node: 'Value' }, leaf] },
+    switchPowerToughness: leaf,
     power: { union: [{ node: 'Value' }, leaf] },
     toughness: { union: [{ node: 'Value' }, leaf] },
   } satisfies Fields<Objects<ContinuousOp>>,
@@ -1889,6 +1912,7 @@ const families = {
       manaValueParity: true,
       isModified: true,
       powerEqualsToughness: true,
+      hasTapAbility: true,
       hasAdventure: true,
       toughnessAtLeast: true,
       toughnessAtMost: true,
@@ -2005,6 +2029,7 @@ const families = {
       timesAttackedThisTurn: true,
       othersSharingCreatureType: true,
       colorsOfAffected: true,
+      manaValueOfAffected: true,
       ifCondition: true,
       cardsDrawnThisTurn: true,
       toughnessOfSource: true,
@@ -2151,6 +2176,7 @@ const families = {
       opponentNonHandSpellCostIncrease: true,
       spellCostIncrease: true,
       castAsThoughFlash: true,
+      additionalCountersOnEntry: true,
       castWithoutPayingManaCost: true,
       cantBeCountered: true,
       cantCastSpells: true,

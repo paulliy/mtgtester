@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "card": "Starfield of Nyx",
+  "supportCards": [
+    {
+      "name": "Scenario Shrine",
+      "typeLine": "Enchantment",
+      "manaCost": "{3}",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Banner",
+      "typeLine": "Enchantment",
+      "manaCost": "{2}",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Trial",
+      "typeLine": "Enchantment",
+      "manaCost": "{4}",
+      "oracleText": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "starfield-of-nyx-five",
+      "title": "Starfield of Nyx: five enchantments",
+      "clauses": [2],
+      "instructions": [
+        "Start with Starfield of Nyx, two copies of Scenario Trial and Scenario Shrine, which costs {3}. Cast Scenario Banner, which costs {2}, as the fifth enchantment."
+      ],
+      "expectedOutcome": "Scenario Shrine is a 3/3 creature and Scenario Banner is a 2/2 creature.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Starfield of Nyx",
+            "Scenario Trial",
+            "Scenario Trial",
+            "Scenario Shrine",
+            "Wastes",
+            "Wastes"
+          ],
+          "hand": ["Scenario Banner"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Banner/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Shrine",
+            "power": 3,
+            "toughness": 3
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Banner",
+            "power": 2,
+            "toughness": 2
+          }
+        }
+      ]
+    }
+  ]
+}

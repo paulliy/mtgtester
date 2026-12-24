@@ -10177,5 +10177,238 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await passStackUntil(page, permanent(page, 'P1', 'Scenario Bear'));
       await expect(keyword(page, 'P1', 'Scenario Bear', 'indestructible')).toHaveCount(1);
     },
+    'pupu-ufo-towns': async (page) => {
+      await activateNamed(page, 'PuPu UFO', /base power/);
+      await passStackUntil(page, powerToughness(page, 'P1', 'PuPu UFO', '2/4'));
+    },
+    'pupu-ufo-land': async (page) => {
+      await activateNamed(page, 'PuPu UFO', /land card/);
+      await passStackUntil(page, hand(page, 'Island').and(actionable(page)));
+      await hand(page, 'Island').click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, permanent(page, 'P1', 'Island'));
+    },
+    'squee-the-immortal-exile': async (page) => {
+      await castTargeting(page, 'Scenario Banish', ['P1', 'Squee, the Immortal']);
+      const exiled = page
+        .locator('.zones-strip .zone', { hasText: 'Exile' })
+        .locator('.zone-card-thumb')
+        .first();
+      await passStackUntil(page, exiled.and(actionable(page)));
+      await exiled.click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, permanent(page, 'P1', 'Squee, the Immortal'));
+    },
+    'squee-the-immortal-graveyard': async (page) => {
+      await castFromGraveyard(page, 'Squee, the Immortal');
+      await passStackUntil(page, permanent(page, 'P1', 'Squee, the Immortal'));
+    },
+    'starfield-of-nyx-five': async (page) => {
+      await castOnly(page, 'Scenario Banner');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Shrine', '3/3'));
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Banner', '2/2'));
+    },
+    'crowded-crypt-zombies': async (page) => {
+      // The tile's middle holds its mana buttons, so the click goes to its name.
+      const source = permanent(page, 'P1', 'Crowded Crypt').first();
+      await passUntil(page, source.and(actionable(page)));
+      await source.click({ position: { x: 12, y: 6 } });
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, permanent(page, 'P1', 'Zombie'));
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Crowded Crypt'));
+    },
+    'crowded-crypt-dies': async (page) => {
+      await castTargeting(page, 'Scenario Smite', ['P1', 'Scenario Bear']);
+      await passStackUntil(
+        page,
+        permanent(page, 'P1', 'Crowded Crypt').locator('.counters').filter({ hasText: 'corpse×1' }),
+      );
+      await expect(tapBadge(page, 'P1', 'Crowded Crypt')).toHaveCount(1);
+    },
+    'heroes-podium-boost': async (page) => {
+      await castOnly(page, "Heroes' Podium");
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Captain', '3/3'));
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Hero', '4/4'));
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Bear', '2/2'));
+    },
+    'heroes-podium-dig': async (page) => {
+      await activateWithX(page, "Heroes' Podium", 2);
+      await passStackUntil(page, cardChoice(page, 'Scenario Queen', 'Put into your hand'));
+      await cardChoice(page, 'Scenario Queen', 'Put into your hand').click();
+      await passStackUntil(page, hand(page, 'Scenario Queen'));
+    },
+    'domri-anarch-of-bolas-uncounterable': async (page) => {
+      await activateNamed(page, 'Domri, Anarch of Bolas', /Add/);
+      await passStackUntil(page, page.getByRole('button', { name: /allowed: \{G\}/ }).first());
+      await page
+        .getByRole('button', { name: /allowed: \{G\}/ })
+        .first()
+        .click();
+      await castOnly(page, 'Scenario Bear');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Bear', '3/2'));
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Denial'));
+    },
+    'domri-anarch-of-bolas-fight': async (page) => {
+      const domri = permanent(page, 'P1', 'Domri, Anarch of Bolas').first();
+      await passUntil(page, domri.and(actionable(page)));
+      await domri.click();
+      await page
+        .locator('.source-actions')
+        .getByRole('button', { name: /fights/ })
+        .first()
+        .click();
+      await permanent(page, 'P1', 'Scenario Bear').first().click();
+      await permanent(page, 'P2', 'Scenario Bear').first().click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Bear'));
+    },
+    'cyberman-patrol-blocked': async (page) => {
+      await attack(page, [['Scenario Robot', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '37' }));
+    },
+    'magewrights-stone-untap': async (page) => {
+      await activateAtPermanent(page, "Magewright's Stone", /Untap/, ['P1', 'Scenario Healer']);
+      await passStackUntil(page, logLine(page, /Magewright's Stone[^]*resolves/));
+      await expect(tapBadge(page, 'P1', 'Scenario Healer')).toHaveCount(0);
+      await expect(tapBadge(page, 'P1', 'Scenario Bear')).toHaveCount(1);
+    },
+    'master-biomancer-enters': async (page) => {
+      await castOnly(page, 'Scenario Bear');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Bear', '4/4'));
+      await passStackUntil(
+        page,
+        permanent(page, 'P1', 'Scenario Bear').locator('.counters').filter({ hasText: '+1/+1×2' }),
+      );
+    },
+    'displaced-dinosaurs-artifact': async (page) => {
+      await castOnly(page, 'Scenario Lens');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Lens', '7/7'));
+      await castOnly(page, 'Scenario Bear');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Bear', '2/2'));
+    },
+    'zur-eternal-schemer-animates': async (page) => {
+      await activateAtPermanent(page, 'Zur, Eternal Schemer', /becomes/, ['P1', 'Scenario Shrine']);
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Shrine', '3/3'));
+      await expect(keyword(page, 'P1', 'Scenario Shrine', 'lifelink')).toHaveCount(1);
+      await expect(keyword(page, 'P1', 'Scenario Shrine', 'hexproof')).toHaveCount(1);
+    },
+    'into-the-pit-top': async (page) => {
+      await castTopOfLibrary(page, 'Scenario Bear');
+      if (await visibleSoon(cardChoice(page, 'Scenario Lens', 'Sacrifice')))
+        await cardChoice(page, 'Scenario Lens', 'Sacrifice').click();
+      else await chooseOnBoard(page, 'Scenario Lens');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Bear'));
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Lens'));
+    },
+    'crawling-barrens-animates': async (page) => {
+      // The tile's middle holds its mana buttons, so the click goes to its name.
+      const source = permanent(page, 'P1', 'Crawling Barrens').first();
+      await passUntil(page, source.and(actionable(page)));
+      await source.click({ position: { x: 12, y: 6 } });
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, page.getByRole('button', { name: /become/i }).first());
+      await page
+        .getByRole('button', { name: /become/i })
+        .first()
+        .click();
+      await passStackUntil(page, powerToughness(page, 'P1', 'Crawling Barrens', '2/2'));
+    },
+    'crawling-barrens-mana': async (page) => {
+      await castOnly(page, 'Scenario Lens');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Lens'));
+      await expect(tapBadge(page, 'P1', 'Crawling Barrens')).toHaveCount(1);
+    },
+    'twisted-image-switches': async (page) => {
+      await castTargeting(page, 'Twisted Image', ['P1', 'Scenario Lancer']);
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Lancer', '4/1'));
+      await passStackUntil(page, hand(page, 'Mountain'));
+    },
+    'littjara-mirrorlake-copy': async (page) => {
+      const lake = permanent(page, 'P1', 'Littjara Mirrorlake').first();
+      await passUntil(page, lake.and(actionable(page)));
+      await lake.click({ position: { x: 12, y: 6 } });
+      const copy = page.locator('.source-actions').getByRole('button', { name: /copy/ }).first();
+      if (await visibleSoon(copy)) await copy.click();
+      await permanent(page, 'P1', 'Scenario Bear').first().click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Bear', '3/3'));
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Littjara Mirrorlake'));
+    },
+    'littjara-mirrorlake-enters': async (page) => {
+      await playLand(page, 'Littjara Mirrorlake');
+      await passStackUntil(page, permanent(page, 'P1', 'Littjara Mirrorlake'));
+      await expect(tapBadge(page, 'P1', 'Littjara Mirrorlake')).toHaveCount(1);
+    },
+    'gloomshrieker-exiled': async (page) => {
+      await castTargeting(page, 'Scenario Smite', ['P1', 'Gloomshrieker']);
+      await passStackUntil(page, inZone(page, 'P1', 'Exile', 'Gloomshrieker'));
+      await expect(permanent(page, 'P1', 'Gloomshrieker')).toHaveCount(0);
+    },
+    'gloomshrieker-enters': async (page) => {
+      await castOnly(page, 'Gloomshrieker');
+      await passStackUntil(page, permanent(page, 'P1', 'Gloomshrieker'));
+      await passStackUntil(page, hand(page, 'Scenario Lens'));
+      await expect(keyword(page, 'P1', 'Gloomshrieker', 'menace')).toHaveCount(1);
+    },
+    'wandering-fumarole-switches': async (page) => {
+      // The tile's middle holds its mana buttons, so the click goes to its name.
+      const source = permanent(page, 'P1', 'Wandering Fumarole').first();
+      await passUntil(page, source.and(actionable(page)));
+      await source.click({ position: { x: 12, y: 6 } });
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, powerToughness(page, 'P1', 'Wandering Fumarole', '1/4'));
+      // The tile's middle holds its mana buttons, so the click goes to its name.
+      const animated = permanent(page, 'P1', 'Wandering Fumarole').first();
+      await passUntil(page, animated.and(actionable(page)));
+      await animated.click({ position: { x: 12, y: 6 } });
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, powerToughness(page, 'P1', 'Wandering Fumarole', '4/1'));
+    },
+    'wandering-fumarole-enters': async (page) => {
+      await playLand(page, 'Wandering Fumarole');
+      await passStackUntil(page, permanent(page, 'P1', 'Wandering Fumarole'));
+      await expect(tapBadge(page, 'P1', 'Wandering Fumarole')).toHaveCount(1);
+    },
+    'elixir-shuffles': async (page) => {
+      await activateOnly(page, 'Elixir');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '42' }));
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Mountain'));
+      await passStackUntil(page, inZone(page, 'P1', 'Exile', 'Elixir'));
+    },
+    'elixir-enters': async (page) => {
+      await castOnly(page, 'Elixir');
+      await passStackUntil(page, permanent(page, 'P1', 'Elixir'));
+      await expect(tapBadge(page, 'P1', 'Elixir')).toHaveCount(1);
+    },
+    'falco-spara-pactweaver-top': async (page) => {
+      await castTopOfLibrary(page, 'Scenario Bear');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Bear'));
+      await expect(
+        permanent(page, 'P1', 'Falco Spara, Pactweaver').locator('.counters'),
+      ).toHaveCount(0);
+    },
+    'hammerheim-landwalk': async (page) => {
+      await expect(keyword(page, 'P2', 'Scenario Lurker', 'swampwalk')).toHaveCount(1);
+      const land = permanent(page, 'P1', 'Hammerheim').first();
+      await passUntil(page, land.and(actionable(page)));
+      await land.click({ position: { x: 12, y: 6 } });
+      await permanent(page, 'P2', 'Scenario Lurker').first().click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, logLine(page, /Hammerheim[^]*resolves/));
+      await expect(keyword(page, 'P2', 'Scenario Lurker', 'swampwalk')).toHaveCount(0);
+    },
+    'zameck-guildmage-both': async (page) => {
+      await activateNamed(page, 'Zameck Guildmage', /enters/);
+      await passStackUntil(page, logLine(page, /Zameck Guildmage[^]*resolves/));
+      await castOnly(page, 'Scenario Bear');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Bear', '3/3'));
+      await activateNamed(page, 'Zameck Guildmage', /[Dd]raw/);
+      await passStackUntil(page, hand(page, 'Mountain'));
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Bear', '2/2'));
+    },
+    'corrosive-mentor-wither': async (page) => {
+      await attack(page, [['Scenario Rat', 'P2']]);
+      await passUntil(page, powerToughness(page, 'P2', 'Scenario Ogre', '2/2'));
+    },
   };
 }
