@@ -51,6 +51,13 @@ test('a refused start shows its whole reason on a phone', async ({ page, browser
   const other = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const phone = await other.newPage();
   await phone.goto('/');
+  // The setup in five lines: each one whole, not cut to the width of the phone.
+  const lines = phone.locator('.plate-v');
+  await expect(lines).toHaveCount(5);
+  const cut = await lines.evaluateAll((all) =>
+    all.filter((line) => line.scrollWidth > line.clientWidth).map((line) => line.textContent),
+  );
+  expect(cut).toEqual([]);
   await phone.getByRole('button', { name: 'Start game' }).click();
   const reason = phone.getByRole('alert').filter({ hasText: 'The game did not start' });
   await expect(reason).toContainText('Another player game is still in progress');

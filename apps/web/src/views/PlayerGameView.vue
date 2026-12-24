@@ -1904,7 +1904,7 @@ function abandon(): void {
 <template>
   <div class="player-game">
     <YourTurnFlash
-      :active="isYourTurn"
+      :active="isYourTurn && (state?.turnNumber ?? 0) > 0"
       :turn="state?.turnNumber ?? null"
       :reduced-motion="store.reducedMotion"
       :suppressed="openingHand !== null"

@@ -33,6 +33,11 @@ test('a watch game plays to the end in the browser and rewinds', async ({ page }
       );
   await expect(page.locator('.battlefield-col > .row-header').first()).toBeAttached();
   await expect.poll(cutLabels).toEqual([]);
+  // The small buttons around the seats are tall enough for a finger.
+  for (const name of [/zones/, 'Results'])
+    expect(
+      (await page.getByRole('button', { name }).first().boundingBox())!.height,
+    ).toBeGreaterThanOrEqual(28);
   await page.screenshot({ path: test.info().outputPath('phone-end.png') });
 
   // On a phone every playback control is on screen, and Game info covers the seats, whole.
