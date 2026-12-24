@@ -888,6 +888,31 @@ describe('MatchSession — presentation survives a gap in turn numbering', () =>
     // that was never snapshotted.
     expect(lastPresented?.turn).toBe(gameOver?.payload.result.turnCount);
     expect(lastPresented?.atFrontier).toBe(true);
+
+    // Stepping by turn crosses the same gap in both directions. "Back" used to ask for the turn
+    // with no board, be refused, and leave the viewer stuck on the turn after it.
+    const shown = session.runner.getSnapshotTurns();
+    const first = shown[0]!;
+    const last = shown.at(-1)!;
+    expect(shown.length).toBeLessThan(last - first + 1);
+    session.setPlaybackMode('manual');
+    const seek = (turn: number): number | undefined => {
+      sent.length = 0;
+      session.jumpToTurn(turn);
+      const replies = sent.flatMap((m) => (m.type === 'stateSnapshot' ? [m.payload] : []));
+      expect(replies[0]?.state.turnNumber).toBe(replies[0]?.turn);
+      return replies[0]?.turn;
+    };
+    const back = shown.slice(1).map((turn) => {
+      seek(turn);
+      return seek(turn - 1);
+    });
+    expect(back).toEqual(shown.slice(0, -1));
+    const forward = shown.slice(0, -1).map((turn) => {
+      seek(turn);
+      return seek(turn + 1);
+    });
+    expect(forward).toEqual(shown.slice(1));
     // A whole bot game to deck-out takes about 4-5 s of engine time; the hang this guards
     // against never ends, so a roomier timeout still catches it.
   }, 20_000);
