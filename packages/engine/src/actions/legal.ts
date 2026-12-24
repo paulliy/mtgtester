@@ -214,6 +214,8 @@ export type PriorityActionPayload =
       fromHand?: boolean;
       /** The announced modes of a modal activated ability (CR 602.2b, 700.2a). */
       modes?: number[];
+      /** It is a mana ability: it resolves without the stack (CR 605.3b). */
+      manaAbility?: true;
     }
   | { kind: 'companionToHand' }
   /** Activate a mana ability by hand (CR 605.3a, ADR 0030). */
@@ -1126,6 +1128,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
         sourceCardId: obj.cardId,
         sourceOracleId: obj.oracleId,
         sourceIsCommander: obj.isCommander,
+        sourceZone: obj.zone,
         spellDefinition: paymentDefinition,
         sources: paymentSources,
         x,
@@ -1590,6 +1593,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
           kind: 'castSpell',
           oracleId: obj.oracleId,
           isCommander: obj.isCommander,
+          zone: obj.zone,
           spellDefinition: castingDef,
         });
 
@@ -2446,6 +2450,8 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
       computeCharacteristics(ctx, perm).activatedAbilities ?? def.activatedAbilities;
     for (const [index, activated] of activatedAbilities.entries()) {
       if (!own && activated.anyPlayer !== true) continue;
+      // Its mana would be lost on a player whose costs are paid automatically.
+      if (activated.manaAbility === true && player.manualMana !== true) continue;
       // An ability that functions from another zone is NOT activatable from the battlefield
       // (CR 112.6). Without this the loop offered a creature its own cycling ability while it
       // was on the battlefield — and the `discardSelf` cost would then have been paid by a
@@ -2623,6 +2629,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
               index,
               ...(announcesX ? { x } : {}),
               ...(selectedModes !== undefined ? { modes: selectedModes } : {}),
+              ...(activated.manaAbility === true ? { manaAbility: true as const } : {}),
             },
             data: {
               sourceName: perm.name,
@@ -3051,7 +3058,10 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
   if (splitSecondOnStack(ctx))
     return options.filter((option) => {
       const payload = option.payload as PriorityActionPayload;
-      return payload.kind !== 'castSpell' && payload.kind !== 'activateAbility';
+      return (
+        payload.kind !== 'castSpell' &&
+        (payload.kind !== 'activateAbility' || payload.manaAbility === true)
+      );
     });
   return options;
 }

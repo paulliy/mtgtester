@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "card": "Dusk Rose Reliquary",
+  "supportCards": [
+    {
+      "name": "Scenario Trinket",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Rust",
+      "typeLine": "Instant",
+      "manaCost": "{G}",
+      "oracleText": "Destroy target artifact."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "dusk-rose-reliquary-exile",
+      "title": "Dusk Rose Reliquary: sacrifice and exile",
+      "clauses": [1, 3],
+      "instructions": [
+        "Cast Dusk Rose Reliquary, sacrificing Scenario Trinket, and exile Scenario Brute."
+      ],
+      "expectedOutcome": "Scenario Trinket is in your graveyard and Scenario Brute is in exile.",
+      "seats": {
+        "P1": {
+          "hand": ["Dusk Rose Reliquary"],
+          "battlefield": ["Scenario Trinket", "Plains"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Brute"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Dusk Rose Reliquary/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Trinket"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "exile",
+            "has": ["Scenario Brute"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "dusk-rose-reliquary-ward",
+      "title": "Dusk Rose Reliquary: ward {2}",
+      "clauses": [2],
+      "instructions": ["P2 casts Scenario Rust on Dusk Rose Reliquary and can’t pay {2}."],
+      "expectedOutcome": "Dusk Rose Reliquary is still on the battlefield.",
+      "turn": {
+        "player": "P2",
+        "number": 5
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Dusk Rose Reliquary"]
+        },
+        "P2": {
+          "hand": ["Scenario Rust"],
+          "battlefield": ["Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "/^Cast Scenario Rust/",
+          "targets": ["Dusk Rose Reliquary"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Dusk Rose Reliquary"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Rust"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -4962,7 +4962,13 @@ export function departedPermanent(facts: ObjectFacts): EnginePermanent {
 
 /** Remember who put a counter on a creature this turn (Lasting Tarfire). */
 function notePutCounters(ctx: GameContext, subjects: TriggerEventSubject[]): void {
-  for (const { permanent, playerId } of subjects) {
+  for (const { permanent, playerId, counterKinds } of subjects) {
+    if (
+      playerId !== undefined &&
+      counterKinds?.includes('+1/+1') === true &&
+      permanent.plusCountersPutByThisTurn?.includes(playerId) !== true
+    )
+      (permanent.plusCountersPutByThisTurn ??= []).push(playerId);
     if (playerId === undefined || ctx.state.putCounterOnCreatureThisTurn?.includes(playerId))
       continue;
     if (computeCharacteristics(ctx, permanent).types.includes('Creature'))

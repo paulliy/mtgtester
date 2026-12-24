@@ -114,6 +114,8 @@ export interface SelectorCandidate {
   attackingDefendingPlayerId?: string;
   /** Declared as an attacker this turn. */
   attackedThisTurn?: boolean;
+  /** The players who put a +1/+1 counter on it this turn (CR 122.6). */
+  plusCountersPutBy?: readonly string[];
   /** Was dealt damage this turn (CR 120.3; -1/-1 counters from infect count, 702.90e). */
   dealtDamageThisTurn?: boolean;
   /** EVENT-ONLY: the players this object has dealt damage to this turn. */
@@ -344,6 +346,8 @@ export type Selector =
    * battlefield attacking) — "creatures that didn't attack this turn" (Siren's Call).
    */
   | { kind: 'attackedThisTurn' }
+  /** "That you've put one or more +1/+1 counters on this turn" (Kid Loki). */
+  | { kind: 'youPutPlusCounterThisTurn' }
   /** EVENT-ONLY: "that was dealt damage this turn" (You Are Already Dead), infect damage included. */
   | { kind: 'dealtDamageThisTurn' }
   /** "… that dealt damage to you this turn" (Spear of Heliod): to the ability's controller. */
@@ -572,6 +576,7 @@ export function selectorIsEventOnly(selector: Selector): boolean {
     case 'combatRole':
     case 'attackingOpponent':
     case 'attackingChosenPlayer':
+    case 'youPutPlusCounterThisTurn':
     case 'tapped':
       // Being tapped is game state too; a layer pass that reads it keeps it in its cache key
       // (`tappedState`). Attack/block assignment is game state, not output from a continuous-effect layer.
@@ -673,6 +678,9 @@ export function selectMatches(
     case 'attackedThisTurn':
       gameStateRead();
       return candidate.attackedThisTurn === true;
+    case 'youPutPlusCounterThisTurn':
+      gameStateRead();
+      return candidate.plusCountersPutBy?.includes(source.controllerId) === true;
     case 'dealtDamageThisTurn':
       gameStateRead();
       return candidate.dealtDamageThisTurn === true;

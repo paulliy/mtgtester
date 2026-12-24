@@ -810,6 +810,10 @@ export type RuleStatic =
       /** "Cascade, cascade" (Zhulodok): how many times the spell has it. */
       times?: number;
     }
+  /** "Instant and sorcery spells you control have split second" (Samut, CR 702.61a). */
+  | { kind: 'spellsHaveSplitSecond'; filter?: Selector }
+  /** "If you would flip a coin, instead flip two coins and ignore one" (Krark's Thumb). */
+  | { kind: 'flipsTwoCoins' }
   /** Delve (CR 702.66a): graveyard cards may be exiled to pay this spell's generic mana. */
   | { kind: 'delve' }
   /**
