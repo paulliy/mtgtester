@@ -467,6 +467,12 @@ header {
   color: var(--muted);
   background: var(--surface-2);
 }
+/* Tall enough for a finger. */
+@media (max-width: 760px) {
+  .zones-toggle {
+    min-height: 28px;
+  }
+}
 .battlefield-grid {
   flex: 1;
   min-height: 0;
