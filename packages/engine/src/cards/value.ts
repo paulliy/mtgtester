@@ -103,6 +103,8 @@ export interface ValueScope {
   destroyedIds?: ObjectId[];
   /** What a `destroyEach` earlier in this same resolution destroyed, as last known. */
   destroyedThisWay?: Array<{ controllerId: PlayerId; token: boolean; creature: boolean }>;
+  /** What the latest discard of this resolution discarded. */
+  discardedThisWay?: Array<{ cardId: string; types: string[]; manaValue: number }>;
   /** What the latest exiling effect of this resolution exiled. */
   exiledThisWay?: Array<{ controllerId: PlayerId; creature: boolean }>;
   stationPower?: number;
@@ -215,6 +217,7 @@ export type TriggerScope = Pick<
   | 'sacrificedLegendary'
   | 'costObject'
   | 'sourceCountersTotal'
+  | 'discardedThisWay'
   | 'triggerObjectId'
   | 'eventObjectId'
   | 'eventObjectDestinationId'
@@ -240,7 +243,17 @@ export type Value =
   /** `of` multiplied — Thrakkus's "double the power of each Dragon". */
   | { kind: 'times'; of: Value; n: number }
   /** "The number of creatures you control plus the number of Foods you control" (Hobbit's Sting). */
-  | { kind: 'sum'; of: Value; addend: Value }
+  /**
+   * `how`: "… or …, whichever is greater" (Prophet of the Scarab) and "the difference between … and
+   * …" (Jaws of Defeat) instead of the total.
+   */
+  | { kind: 'sum'; of: Value; addend: Value; how?: 'greater' | 'difference' }
+  /** Opponents with more, or less, life than you (Beza, Great Unclean One). */
+  | { kind: 'opponentsWithLife'; than: 'more' | 'less' }
+  /** Named counters the event's player has, such as rad counters (Vexing Radgull). */
+  | { kind: 'eventPlayerCounters'; counter: string }
+  /** The card types, or greatest mana value, among cards discarded earlier in this resolution. */
+  | { kind: 'discardedThisWay'; measure: 'cardTypes' | 'greatestManaValue' }
   /** "For each card you've discarded this turn" (Change of Fortune). */
   | { kind: 'cardsDiscardedThisTurn' }
   /** "Half the number of Zombies you control, rounded down" (Endless Ranks of the Dead). */
@@ -558,6 +571,10 @@ export function lifeBelowStarting(ctx: GameContext, playerId: PlayerId): number 
 
 export const constant = (n: number): Value => ({ kind: 'const', n });
 
+/** Two amounts taken together as a `sum` value says. */
+export const combined = (a: number, b: number, how?: 'greater' | 'difference'): number =>
+  how === 'greater' ? Math.max(a, b) : how === 'difference' ? Math.abs(a - b) : a + b;
+
 export const halfOf = (n: number, round: 'up' | 'down', by = 2): number =>
   round === 'up' ? Math.ceil(n / by) : Math.floor(n / by);
 
@@ -682,6 +699,9 @@ export function isDynamicValue(value: Value): boolean {
     case 'cardsDrawnThisTurnByTarget':
     case 'opponentsControllingMore':
     case 'opponentsThisTurn':
+    case 'opponentsWithLife':
+    case 'eventPlayerCounters':
+    case 'discardedThisWay':
     case 'colorsOfTarget':
     case 'cursesOnEventPlayer':
     case 'revealedManaValue':
@@ -895,6 +915,9 @@ export function needsScope(value: Value): boolean {
     case 'cardsDrawnThisTurnByTarget':
     case 'opponentsControllingMore':
     case 'opponentsThisTurn':
+    case 'opponentsWithLife':
+    case 'eventPlayerCounters':
+    case 'discardedThisWay':
     case 'colorsOfTarget':
     case 'cursesOnEventPlayer':
     case 'revealedManaValue':
@@ -1025,7 +1048,11 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
     case 'half':
       return halfOf(evaluateValue(ctx, value.of, scope), value.round, value.by);
     case 'sum':
-      return evaluateValue(ctx, value.of, scope) + evaluateValue(ctx, value.addend, scope);
+      return combined(
+        evaluateValue(ctx, value.of, scope),
+        evaluateValue(ctx, value.addend, scope),
+        value.how,
+      );
     case 'cardsDiscardedThisTurn':
       return (
         ctx.state.players.find((p) => p.id === scope?.controllerId)?.discardedCardsThisTurn ?? 0
@@ -1207,6 +1234,9 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
     case 'cardsDrawnThisTurnByTarget':
     case 'opponentsControllingMore':
     case 'opponentsThisTurn':
+    case 'opponentsWithLife':
+    case 'eventPlayerCounters':
+    case 'discardedThisWay':
     case 'colorsOfTarget':
     case 'cursesOnEventPlayer':
     case 'revealedManaValue':

@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "card": "Demonlord Belzenlok",
+  "supportCards": [
+    {
+      "name": "Scenario Colossus",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{5}{G}",
+      "power": "6",
+      "toughness": "6"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "demonlord-belzenlok-four-or-more",
+      "title": "Demonlord Belzenlok: repeat at mana value 4",
+      "clauses": [2],
+      "instructions": [
+        "Cast Demonlord Belzenlok with Scenario Colossus (mana value 6) and Scenario Bear next in your library."
+      ],
+      "expectedOutcome": "Both go to P1's hand and P1 is dealt 2 damage. Scenario Ogre stays in the library.",
+      "seats": {
+        "P1": {
+          "hand": ["Demonlord Belzenlok"],
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Swamp", "Swamp", "Swamp"],
+          "libraryTop": ["Forest", "Scenario Colossus", "Scenario Bear", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Demonlord Belzenlok/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Colossus", "Scenario Bear"],
+            "lacks": ["Scenario Ogre"]
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 38
+          }
+        }
+      ]
+    }
+  ]
+}

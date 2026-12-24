@@ -9919,120 +9919,6 @@ const BATCH_CHUNK_006: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'e57025ed-3de6-4b2f-92bd-5481fd33b7f1',
-    name: 'Digsite Engineer',
-    handledLines: [
-      'Whenever you cast an artifact spell, you may pay {2}. If you do, create a 0/0 colorless Construct artifact creature token with "~ gets +1/+1 for each artifact you control."',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'castsSpell',
-            caster: 'you',
-            filter: {
-              kind: 'type',
-              value: 'Artifact',
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'conditionalEffect',
-              condition: {
-                kind: 'mayPayMana',
-                cost: {
-                  generic: 2,
-                  colored: {
-                    W: 0,
-                    U: 0,
-                    B: 0,
-                    R: 0,
-                    G: 0,
-                  },
-                  colorless: 0,
-                },
-              },
-              then: [
-                {
-                  op: 'createToken',
-                  spec: {
-                    name: 'Construct',
-                    typeLine: 'Artifact Creature — Construct',
-                    types: ['Artifact', 'Creature'],
-                    subtypes: ['Construct'],
-                    colors: [],
-                    power: 0,
-                    toughness: 0,
-                    staticEffects: [
-                      {
-                        affects: {
-                          kind: 'self',
-                        },
-                        op: {
-                          layer: 7,
-                          sublayer: 'd',
-                          power: {
-                            kind: 'countPermanents',
-                            selector: {
-                              kind: 'allOf',
-                              of: [
-                                {
-                                  kind: 'type',
-                                  value: 'Artifact',
-                                },
-                                {
-                                  kind: 'controller',
-                                  who: 'you',
-                                },
-                              ],
-                            },
-                            scope: 'you',
-                          },
-                          toughness: {
-                            kind: 'countPermanents',
-                            selector: {
-                              kind: 'allOf',
-                              of: [
-                                {
-                                  kind: 'type',
-                                  value: 'Artifact',
-                                },
-                                {
-                                  kind: 'controller',
-                                  who: 'you',
-                                },
-                              ],
-                            },
-                            scope: 'you',
-                          },
-                        },
-                      },
-                    ],
-                  },
-                  count: {
-                    kind: 'const',
-                    n: 1,
-                  },
-                },
-              ],
-              else: [],
-            },
-          ],
-          description:
-            'Whenever you cast an artifact spell, you may pay {2}. If you do, create a 0/0 colorless Construct artifact creature token with "~ gets +1/+1 for each artifact you control."',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-006',
-    patchSha256: '2d7ef04e4c12da5047f66959f66ffba1f1106a3b77b33c8ea95ec95acb87ca9d',
-    behaviorSha256: '606c665886449e8cae8fe3786a4764fc2e4caa9fa06a9c098cbc3d2e444e1b88',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '44b90948-e85a-4f69-a9e2-aba63775ba40',
     name: 'Filigree Vector',
     handledLines: [
@@ -17697,59 +17583,6 @@ const BATCH_CHUNK_009: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '390b862a-2a85-44bd-832c-f5bbd3eb4ea0',
-    name: 'Rise from the Tides',
-    handledLines: [
-      'Create a tapped 2/2 black Zombie creature token for each instant and sorcery card in your graveyard.',
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [],
-        effects: [
-          {
-            op: 'createToken',
-            spec: {
-              name: 'Zombie',
-              typeLine: 'Creature — Zombie',
-              types: ['Creature'],
-              subtypes: ['Zombie'],
-              colors: ['B'],
-              power: 2,
-              toughness: 2,
-            },
-            count: {
-              kind: 'countCardsInZone',
-              zone: 'graveyard',
-              selector: {
-                kind: 'anyOf',
-                of: [
-                  {
-                    kind: 'type',
-                    value: 'Instant',
-                  },
-                  {
-                    kind: 'type',
-                    value: 'Sorcery',
-                  },
-                ],
-              },
-              owner: 'you',
-            },
-            tapped: true,
-          },
-        ],
-        description:
-          'Create a tapped 2/2 black Zombie creature token for each instant and sorcery card in your graveyard.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-009',
-    patchSha256: '09db6bebb15c33631f475544930714d2496fa5b137a89792b838ab17a7801363',
-    behaviorSha256: '316e8484f53bc1ff2f3e43a48d8e410f8f0740f594052df0332187f6646b9259',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '0232418d-1c52-4573-b488-c62345ca1c8d',
     name: 'Search the Premises',
     handledLines: ['Whenever a creature attacks you or a planeswalker you control, investigate.'],
@@ -24184,59 +24017,6 @@ const BATCH_CHUNK_012: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '2efea460-c3e1-4578-a587-134e13bdf264',
-    name: "Runechanter's Pike",
-    handledLines: [
-      'Equipped creature has first strike and gets +X/+0, where X is the number of instant and sorcery cards in your graveyard.',
-    ],
-    def: {
-      staticEffects: [
-        {
-          affects: {
-            kind: 'attachedToSource',
-          },
-          op: {
-            layer: 6,
-            addKeyword: 'first strike',
-          },
-        },
-        {
-          affects: {
-            kind: 'attachedToSource',
-          },
-          op: {
-            layer: 7,
-            sublayer: 'd',
-            power: {
-              kind: 'countCardsInZone',
-              zone: 'graveyard',
-              owner: 'you',
-              selector: {
-                kind: 'anyOf',
-                of: [
-                  {
-                    kind: 'type',
-                    value: 'Instant',
-                  },
-                  {
-                    kind: 'type',
-                    value: 'Sorcery',
-                  },
-                ],
-              },
-            },
-            toughness: 0,
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-012',
-    patchSha256: '7056181affb2f5d496284399f8a563b30330639fa718665320a4655bebbcc5ae',
-    behaviorSha256: '170cf3f8201f566f3b6d17233c5f3e985349237a051c15ce19c40bbdc20c0028',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'c6d89c4a-351f-4d63-ba57-b978a695191e',
     name: 'Seedship Impact',
     handledLines: [
@@ -25590,46 +25370,6 @@ const BATCH_CHUNK_013: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '7e3fe8e4-e56a-4109-a314-96c44bbe7d22',
-    name: 'Fall of the Hammer',
-    handledLines: [
-      'Target creature you control deals damage equal to its power to another target creature.',
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [
-          {
-            kind: 'creature',
-            controller: 'you',
-          },
-          {
-            kind: 'creature',
-            differentFromSlots: [0],
-          },
-        ],
-        effects: [
-          {
-            op: 'dealDamage',
-            target: 1,
-            amount: {
-              kind: 'powerOfTarget',
-              target: 0,
-            },
-            source: 0,
-          },
-        ],
-        description:
-          'Target creature you control deals damage equal to its power to another target creature.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-013',
-    patchSha256: '01ec7a8ff29adc8857550f246460c1d090bfb09173d224e58ae9d6962a3cb208',
-    behaviorSha256: 'a6a17aa289d51b7165240fb2b354cd9317bcd465d05d6ba401c9cc7d75de486a',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '2038f505-7b03-4c63-bc44-c5139729dd05',
     name: 'Feat of Resistance',
     handledLines: [
@@ -26904,44 +26644,6 @@ const BATCH_CHUNK_013: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-013',
     patchSha256: '2591cef3a378f45481c38e7d0130eb268f35af9a0c7f60cf1cc39274ca8d0674',
     behaviorSha256: 'ef8e450e7d23074a64d196d368d2a48cd2d578a1f8438abb943f265a473514d0',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'b9d0f2e1-62c2-44fd-ad38-471daf17bb0a',
-    name: 'Tolarian Terror',
-    handledLines: [
-      'This spell costs {1} less to cast for each instant and sorcery card in your graveyard.',
-    ],
-    def: {
-      ruleStatics: [
-        {
-          kind: 'costReduction',
-          amount: {
-            kind: 'countCardsInZone',
-            zone: 'graveyard',
-            selector: {
-              kind: 'anyOf',
-              of: [
-                {
-                  kind: 'type',
-                  value: 'Instant',
-                },
-                {
-                  kind: 'type',
-                  value: 'Sorcery',
-                },
-              ],
-            },
-            owner: 'you',
-          },
-          selfOnly: true,
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-013',
-    patchSha256: 'e08114e660d20c1ea02b2aface9d1f2969b46a96009bfe467721cd86975a69f2',
-    behaviorSha256: 'f51597f41441dae050defe1814195d51636cc81343be4985f43dc14c16499e51',
     acceptedBy: 'main-thread',
   },
   {
@@ -30490,71 +30192,6 @@ const BATCH_CHUNK_015: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-015',
     patchSha256: 'cb90efff42122a06a106129559264fc45c0055a9b7cc4f754b6a2b357d6cba21',
     behaviorSha256: '615ebb2715d2cf00b4d15bbaef266f89a66d4c3d2640910743baae20685a4f91',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '1888b473-e26a-4882-ae18-5a0a6caee410',
-    name: 'Immolating Gyre',
-    handledLines: [
-      "~ deals X damage to each creature and planeswalker you don't control, where X is the number of instant and sorcery cards in your graveyard.",
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [],
-        effects: [
-          {
-            op: 'damageEach',
-            selector: {
-              kind: 'allOf',
-              of: [
-                {
-                  kind: 'controller',
-                  who: 'opponents',
-                },
-                {
-                  kind: 'anyOf',
-                  of: [
-                    {
-                      kind: 'type',
-                      value: 'Creature',
-                    },
-                    {
-                      kind: 'type',
-                      value: 'Planeswalker',
-                    },
-                  ],
-                },
-              ],
-            },
-            amount: {
-              kind: 'countCardsInZone',
-              zone: 'graveyard',
-              selector: {
-                kind: 'anyOf',
-                of: [
-                  {
-                    kind: 'type',
-                    value: 'Instant',
-                  },
-                  {
-                    kind: 'type',
-                    value: 'Sorcery',
-                  },
-                ],
-              },
-              owner: 'you',
-            },
-          },
-        ],
-        description:
-          "Immolating Gyre deals X damage to each creature and planeswalker you don't control, where X is the number of instant and sorcery cards in your graveyard.",
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-015',
-    patchSha256: '331c60755bed7729a41b969e449c427bb68b1d1b245290416357c77b45242166',
-    behaviorSha256: 'aed2ad0e90d26a27fc404e9ee0216f2d93570cc0a5a08e1c7a8f354edaf8e061',
     acceptedBy: 'main-thread',
   },
   {

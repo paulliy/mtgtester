@@ -122,11 +122,11 @@ describe('batch 14: cycle triggers, cycle-or-discard, crimes, cast-this-spell tr
       'Desolation Twin',
       'Forsaken Miner',
       'Decree of Justice',
+      'Hydroid Krasis',
     ])
       expect(interpretCard(pinned(name)).modeled, name).toBe(true);
-    // "For the first time each turn" is not "only once each turn"; half X from the cast.
-    for (const name of ['Valiant Rescuer', 'Hydroid Krasis'])
-      expect(interpretCard(pinned(name)).modeled, name).toBe(false);
+    // "For the first time each turn" is not "only once each turn".
+    expect(interpretCard(pinned('Valiant Rescuer')).modeled).toBe(false);
     expect(interpretCard(pinned('Titanoth Rex')).triggers[0]?.trigger).toEqual({
       when: 'discardsCard',
       player: 'you',

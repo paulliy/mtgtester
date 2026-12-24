@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "card": "Jaws of Defeat",
+  "supportCards": [
+    {
+      "name": "Scenario Lopsided",
+      "typeLine": "Creature — Wall",
+      "manaCost": "{1}",
+      "power": "1",
+      "toughness": "5"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "jaws-of-defeat-power-and-toughness",
+      "title": "Jaws of Defeat: power against toughness",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Lopsided, a 1/5, and target P2."],
+      "expectedOutcome": "P2 loses 4 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Lopsided"],
+          "battlefield": ["Jaws of Defeat", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Lopsided/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Targets for/",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        }
+      ]
+    }
+  ]
+}

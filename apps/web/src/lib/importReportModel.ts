@@ -4,6 +4,7 @@
  * every state comes from the preview's `unmodeledCards` or `GET /api/card-report`, and a fact the
  * server did not send stays "unknown" instead of being filled in.
  */
+import { parsePlaintextDeck } from '@mtg/shared';
 import type { CardReportEntry, CardReportStatus, UnmodeledCard } from '@mtg/shared';
 
 export type ReportFilter = 'needs-work' | 'supported' | 'all';
@@ -196,39 +197,18 @@ export interface DeckLine {
   qty: number;
 }
 
-const SECTION =
-  /^(commander|commanders|companion|deck|main|mainboard|sideboard|maybeboard|considering)s?:?$/i;
-
 /**
- * The card names of a pasted decklist, for asking the server about each. It reads the shapes the
- * server's plaintext importer reads (`1 Name`, `1x Name`, section headers, set codes, comments)
- * and ignores the sideboard. It is a convenience: a name it gets wrong just comes back
- * unresolved, and the report says so.
+ * The card names of a pasted decklist, for asking the server about each: the commanders, the
+ * companion and the deck, read by the same parser as the importer. A name it gets wrong just
+ * comes back unresolved, and the report says so.
  */
 export function parseDeckLines(list: string): DeckLine[] {
-  const lines: DeckLine[] = [];
-  let skipping = false;
-  for (const raw of list.split(/\r?\n/)) {
-    const line = raw.trim();
-    if (line === '' || line.startsWith('#') || line.startsWith('//')) continue;
-    const section = SECTION.exec(line);
-    if (section !== null) {
-      skipping = /^(sideboard|maybeboard|considering)/i.test(line);
-      continue;
-    }
-    if (skipping) continue;
-    const inline = /^(?:commander|companion)\s*:\s*(.+)$/i.exec(line);
-    const body = (inline?.[1] ?? line)
-      .replace(/^(\d+)\s*x?\s+/i, '$1 ')
-      .replace(/\s+\([A-Za-z0-9]{2,6}\)(\s+\S+)?\s*(\*[A-Za-z]\*)?$/, '')
-      .replace(/\s+\*[A-Za-z]\*$/, '')
-      .trim();
-    const counted = /^(\d+)\s+(.+)$/.exec(body);
-    const name = (counted?.[2] ?? body).trim();
-    if (name === '') continue;
-    lines.push({ name, qty: counted === null ? 1 : Number(counted[1]) });
-  }
-  return lines;
+  const deck = parsePlaintextDeck(list);
+  return [
+    ...deck.commanderNames.map((name) => ({ name, qty: 1 })),
+    ...(deck.companionName === null ? [] : [{ name: deck.companionName, qty: 1 }]),
+    ...deck.cards.map(({ name, quantity }) => ({ name, qty: quantity })),
+  ];
 }
 
 /** Distinct names of a list, in order, for a request. */

@@ -476,6 +476,9 @@ function parseMoreCounts(text: string, card: OracleCard): Value | null {
     const selector = parseSubject(more[1] as string, card);
     return selector === null ? null : { kind: 'opponentsControllingMore', selector };
   }
+  // "Instant and sorcery cards": a card of either type counts once.
+  if (text === 'the number of instant and sorcery cards in your graveyard')
+    return parseDynamicCountValue('the number of instant or sorcery cards in your graveyard', card);
   const onePlus = text.match(/^(one|two|three|\d) plus (the number of .+)$/);
   if (onePlus !== null)
     return parseMoreCounts(`${onePlus[2] as string} plus ${onePlus[1] as string}`, card);

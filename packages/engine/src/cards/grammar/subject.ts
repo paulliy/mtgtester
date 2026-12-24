@@ -580,7 +580,9 @@ function parseTriggerSubjectUntraced(phrase: string, card: OracleCard): Selector
   {
     const m = noun.match(/^non(land|creature|artifact|enchantment) (.+)$/);
     const type = m === null ? undefined : CARD_TYPE_SINGULARS[m[1] as string];
-    if (m !== null && type !== undefined && !/^permanents?\b/.test(m[2] as string)) {
+    // "A nonartifact permanent you control" (Cloudstone Curio); nonland permanents are read below.
+    const permanent = m !== null && m[1] !== 'land' && /^permanent\b/.test(m[2] as string);
+    if (m !== null && type !== undefined && (permanent || !/^permanents?\b/.test(m[2] as string))) {
       parts.push(not(ofType(type)));
       noun = m[2] as string;
     }

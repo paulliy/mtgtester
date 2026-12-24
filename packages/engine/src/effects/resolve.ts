@@ -46,6 +46,18 @@ import {
   mayReturnAnotherCard,
   returnDestroyedCard,
 } from './per-player';
+import {
+  acceptsChain,
+  choosePair,
+  commanderManaValue,
+  drawUpToOpponentsHand,
+  flipUntilBothHeads,
+  givePlayerCounters,
+  radiation,
+  repeatProcess,
+  sacrificeEachUnlessLifePaid,
+  tokensFightEach,
+} from './repeats';
 import { exileTopThenUse, millThen, millThenTake, searchOpponentLibrary } from './library-takes';
 import { lookAtLibraryAndCast } from './library-cast';
 import {
@@ -1324,7 +1336,7 @@ function* chooseEnteringAttackTarget(
 }
 
 /** Deal non-combat damage from `source` to whichever kind of object `id` names. */
-function* dealDamageToObject(
+export function* dealDamageToObject(
   ctx: GameContext,
   source: EffectSource,
   id: ObjectId,
@@ -3412,6 +3424,9 @@ function* executeAbilityEffects(
             ...(source.resolvingStackObject.evoked === true ? { evoked: true } : {}),
             castDuringOwnMainPhase: source.resolvingStackObject.castDuringOwnMainPhase === true,
             castFromGraveyard: source.resolvingStackObject.card?.castFromZone === 'graveyard',
+            ...(source.resolvingStackObject.kind === 'spell'
+              ? { spellCastFrom: source.resolvingStackObject.card?.castFromZone ?? 'notCast' }
+              : {}),
             castFromElsewhereThanHand: !['hand', undefined].includes(
               source.resolvingStackObject.card?.castFromZone,
             ),
@@ -3556,8 +3571,24 @@ function* executeAbilityEffects(
   };
   /** What the latest mass or multi-target removal of this ability destroyed or exiled. */
   let removedThisWay:
-    | { how: 'destroyed' | 'exiled'; objects: { controllerId: PlayerId; creature: boolean }[] }
+    | {
+        how: 'destroyed' | 'exiled' | 'returned';
+        objects: { controllerId: PlayerId; creature: boolean; buried?: boolean }[];
+      }
     | undefined;
+  /** The cards the latest discard of this resolution discarded, for "discarded this way". */
+  const noteDiscarded = (cards: readonly EngineCardObject[]): void => {
+    scope.discardedThisWay = cards.map((card) => {
+      const definition = getDefByOracleId(ctx, card.oracleId, card.name);
+      return {
+        cardId: card.cardId,
+        types: [...definition.types],
+        manaValue: spellManaValue(definition, undefined),
+      };
+    });
+    // Branches of this ability run on their own and read it too.
+    extraScope = { ...extraScope, discardedThisWay: scope.discardedThisWay };
+  };
   /** The legal targets the latest multi-target removal acted on, removed or not. */
   let removalTargets: { controllerId: PlayerId; creature: boolean }[] | undefined;
   const noteRemovalTargets = (permanents: readonly EnginePermanent[]): void => {
@@ -3936,8 +3967,12 @@ function* executeAbilityEffects(
   };
   // "You gain life equal to the damage dealt this way" (Creeping Bloodsucker): the damage this
   // ability's source actually dealt across the instructions already done (CR 608.2h).
-  const damageBefore = ctx.noncombatDamageBySourceCard?.get(source.cardId) ?? 0;
-  const excessBefore = ctx.noncombatExcessDamageTotal ?? 0;
+  // Instructions run inside another one ("If excess damage was dealt this way, discover X",
+  // Contest of Claws) count on from what the ones before it dealt.
+  const damageBefore =
+    (ctx.noncombatDamageBySourceCard?.get(source.cardId) ?? 0) - (scope.damageDealtThisWay ?? 0);
+  const excessBefore =
+    (ctx.noncombatExcessDamageTotal ?? 0) - (scope.excessDamageDealtThisWay ?? 0);
   if (listedEffects.some((listed) => listed.op === 'exileDamagedIfWouldDieThisTurn'))
     ctx.damagedThisWay = new Set();
   for (const [index, listed] of listedEffects.entries()) {
@@ -4697,7 +4732,34 @@ function* executeAbilityEffects(
         if (t === null) break;
         const damageSource = effect.source === undefined ? source : damageSourceOf(effect.source);
         if (damageSource === undefined) break;
-        yield* dealDamageToObject(ctx, damageSource, t, amountOf(effect.amount));
+        const amount = amountOf(effect.amount);
+        const struck = effect.excessToController === undefined ? undefined : findPermanent(ctx, t);
+        const dealer =
+          damageSource.id === undefined ? undefined : findPermanent(ctx, damageSource.id);
+        if (
+          struck === undefined ||
+          (effect.excessToController === 'ifTrample' &&
+            (dealer === undefined || !hasKeyword(ctx, dealer, 'trample')))
+        ) {
+          yield* dealDamageToObject(ctx, damageSource, t, amount);
+          break;
+        }
+        // The division comes before anything modifies the damage (CR 120.4a): what is left once
+        // lethal damage is set aside goes to the creature's controller at the same time.
+        const deathtouch =
+          dealer === undefined
+            ? (damageSource.lastKnownDamageKeywords?.includes('deathtouch') ?? false)
+            : hasKeyword(ctx, dealer, 'deathtouch');
+        const toughness = Math.max(0, effectivePT(ctx, struck).toughness - struck.damageMarked);
+        const lethal = struck.damagedByDeathtouch
+          ? 0
+          : deathtouch
+            ? Math.min(1, toughness)
+            : toughness;
+        const kept = Math.min(amount, lethal);
+        const struckController = struck.controllerId;
+        yield* dealDamageToObject(ctx, damageSource, t, kept);
+        yield* dealDamageToObject(ctx, damageSource, struckController, amount - kept);
         break;
       }
       case 'dealDamageToAttackedDefender': {
@@ -4886,9 +4948,15 @@ function* executeAbilityEffects(
           how: 'destroyed',
           objects: facts
             .filter((fact) => !ctx.state.battlefield.some((perm) => perm.id === fact.id))
-            .map(({ controllerId, creature }) => ({
+            .map(({ id, controllerId, token, creature }) => ({
               controllerId: controllerId as PlayerId,
               creature,
+              // A token is put into the graveyard before it ceases to exist (CR 111.7).
+              buried:
+                token ||
+                ctx.state.players.some((player) =>
+                  player.graveyard.some((card) => card.leftBattlefieldObjectId === id),
+                ),
             })),
         };
         break;
@@ -6549,9 +6617,24 @@ function* executeAbilityEffects(
         // permanent can change what the selector would match (an anthem leaving, a type-changer
         // going away), and a mass bounce must not re-derive its own targets mid-resolution.
         // They leave in one event, so leave triggers see each other leave (CR 603.10a).
-        yield* movePermanentsTogether(ctx, massAffected(effect), {
+        const returning = massAffected(effect);
+        const objects = returning.map((perm) => ({
+          controllerId: perm.controllerId,
+          creature: isCreaturePermanent(ctx, perm),
+          token: perm.isToken,
+          perm,
+        }));
+        yield* movePermanentsTogether(ctx, returning, {
           zone: 'hand',
         });
+        const gone = objects.filter(({ perm }) => findPermanent(ctx, perm.id) === undefined);
+        removedThisWay = { how: 'returned', objects: gone };
+        if (
+          effect.ifYoursReturned !== undefined &&
+          gone.filter((object) => object.controllerId === controller.id && !object.token).length >=
+            effect.ifYoursReturned.atLeast
+        )
+          yield* runWith(effect.ifYoursReturned.then);
         break;
       }
       case 'exileEach': {
@@ -6746,6 +6829,98 @@ function* executeAbilityEffects(
           }
         }
         break;
+      case 'givePlayerCounters': {
+        const id =
+          typeof effect.who === 'number' ||
+          typeof effect.who === 'object' ||
+          effect.who === 'eventPlayer'
+            ? ref(effect.who)
+            : null;
+        const players =
+          effect.who === 'you'
+            ? [controller]
+            : effect.who === 'eachOpponent'
+              ? opponentsOf(ctx, controller.id)
+              : playersInApnapOrder(ctx).filter(
+                  (player) => effect.who === 'eachPlayer' || player.id === id,
+                );
+        givePlayerCounters(ctx, source, players, effect.counter, amountOf(effect.count));
+        break;
+      }
+      case 'radiation':
+        yield* radiation(ctx, controller);
+        break;
+      case 'repeatProcess':
+        yield* repeatProcess(ctx, source, controller, effect.loop);
+        break;
+      case 'sacrificeEachUnlessLifePaid':
+        yield* sacrificeEachUnlessLifePaid(ctx, source, Math.max(0, amountOf(effect.amount)));
+        break;
+      case 'flipUntilBothHeads': {
+        const id = ref(effect.target);
+        const opponent = ctx.state.players.find((player) => player.id === id);
+        if (opponent !== undefined) yield* flipUntilBothHeads(ctx, source, [controller, opponent]);
+        break;
+      }
+      case 'mayCopyThisSpell': {
+        // "That player or that permanent's controller", as they last controlled it (CR 608.2h).
+        const id = ref(effect.target);
+        const affected =
+          ctx.state.players.find((player) => player.id === id) ??
+          ctx.state.players.find((player) => player.id === ref({ controllerOf: effect.target }));
+        const original = source.resolvingStackObject;
+        if (affected === undefined || affected.hasLost || original === undefined) break;
+        if (yield* acceptsChain(ctx, source, affected, effect))
+          yield* copySpellOnStack(ctx, original, affected.id, source.name, true);
+        break;
+      }
+      case 'drawUpToOpponentsHand':
+        yield* drawUpToOpponentsHand(ctx, source, controller);
+        break;
+      case 'commanderManaValueThen':
+        yield* runWith(effect.then, {
+          x: yield* commanderManaValue(ctx, source, controller, effect.greatest === true),
+        });
+        break;
+      case 'chosenPairByDifference': {
+        const { pair, difference } = yield* choosePair(ctx, source, controller);
+        yield* drawCards(ctx, controller, difference);
+        for (const perm of pair) {
+          if (findPermanent(ctx, perm.id) === undefined) continue;
+          pumpUntilEot(perm, difference, difference);
+          ctx.state.effects.push({
+            id: `eff-${ctx.state.nextObjectNum++}`,
+            sourceId: source.cardId,
+            description: `${perm.name} gains trample until end of turn`,
+            targetCardIds: [perm.cardId],
+            targetObjectIds: [perm.id],
+            kind: 'grantKeyword',
+            keyword: 'trample',
+            timestamp: ctx.state.nextTimestamp++,
+          });
+        }
+        break;
+      }
+      case 'tokensFightEach':
+        createdThisResolutionEvent.push(...(yield* tokensFightEach(ctx, source, effect)));
+        break;
+      case 'castDiscardedFree': {
+        const card = controller.graveyard.find((candidate) =>
+          (scope.discardedThisWay ?? []).some((fact) => fact.cardId === candidate.cardId),
+        );
+        if (
+          card !== undefined &&
+          freeCardIsCastable(ctx, card, controller.id) &&
+          (yield* playerAccepts(
+            controller.id,
+            `cast ${card.name} without paying its mana cost?`,
+            `Cast ${card.name}`,
+            "Don't cast it",
+          ))
+        )
+          yield* resolveFreeCard(ctx, card, controller.id);
+        break;
+      }
       case 'giveTargetPoisonCounters': {
         const count = amountOf(effect.count);
         const players =
@@ -6874,7 +7049,13 @@ function* executeAbilityEffects(
         break;
       }
       case 'discard':
-        yield* discardCards(ctx, controller, effect.count);
+        noteDiscarded(
+          (yield* discardCards(
+            ctx,
+            controller,
+            typeof effect.count === 'number' ? effect.count : amountOf(effect.count),
+          )).map(({ card }) => card),
+        );
         break;
       case 'discardUnlessDiscard': {
         const discarderId = effect.player === undefined ? controller.id : ref(effect.player);
@@ -8175,10 +8356,20 @@ function* executeAbilityEffects(
               : {}),
           });
         let done = false;
+        const eventFacts =
+          effect.sharesTypeWithEventObject === true ? eventObjectFacts(ctx, scope) : undefined;
+        const sharesTypeWithEvent = (permanent: EnginePermanent): boolean =>
+          eventFacts !== undefined &&
+          permanent.id !== eventFacts.objectId &&
+          computeCharacteristics(ctx, permanent).types.some(
+            (type) => type !== 'Kindred' && eventFacts.candidate.types.includes(type),
+          );
         if (effect.action === 'returnToHand') {
           const pick = yield* chosen(
             affectedBy(ctx, source, effect.selector!).filter(
-              (permanent) => permanent.controllerId === controller.id,
+              (permanent) =>
+                permanent.controllerId === controller.id &&
+                (effect.sharesTypeWithEventObject !== true || sharesTypeWithEvent(permanent)),
             ),
             "a permanent to return to its owner's hand",
             'Return',
@@ -8229,11 +8420,12 @@ function* executeAbilityEffects(
             done = true;
           }
         }
-        if (done)
+        const next = done ? effect.then : (effect.otherwise ?? []);
+        if (next.length > 0)
           yield* executeAbility(
             ctx,
             source,
-            { ...ability, effects: effect.then },
+            { ...ability, effects: next },
             targets,
             triggerObjectCardId,
             extraScope,
@@ -8657,10 +8849,14 @@ function* executeAbilityEffects(
           if (effect.otherwise !== undefined) yield* runWith(effect.otherwise);
           break;
         }
+        const given: EngineCardObject[] = [];
         for (const id of chosenIds) {
           const card = controller.hand.find((entry) => entry.id === id);
-          if (card !== undefined) yield* discardCard(ctx, card, controller.id, 'effect');
+          if (card === undefined) continue;
+          given.push(card);
+          yield* discardCard(ctx, card, controller.id, 'effect');
         }
+        noteDiscarded(given);
         if (effect.then.length > 0)
           yield* executeAbility(
             ctx,
@@ -9922,9 +10118,20 @@ function* executeAbilityEffects(
         if (moved?.zone === 'exile') yield* runWith(effect.then);
         break;
       }
-      case 'discover':
-        yield* discover(ctx, source, controller.id, amountOf(effect.count));
+      case 'discover': {
+        const maximum = amountOf(effect.count);
+        const found = yield* discover(ctx, source, controller.id, maximum);
+        if (effect.treasuresForDifference === true && found !== undefined && found < maximum)
+          yield* runWith([
+            {
+              op: 'createToken',
+              spec: TREASURE,
+              tapped: true,
+              count: { kind: 'const', n: maximum - found },
+            },
+          ]);
         break;
+      }
       case 'revealUntilAura':
         yield* revealUntilAura(ctx, source, controller.id);
         break;
@@ -11401,7 +11608,21 @@ function* executeAbilityEffects(
             'resolve.createTokensForRemoved',
             `no earlier effect of this ability removed anything (${effect.how})`,
           );
-        const counted = removed.filter((object) => effect.creature !== true || object.creature);
+        const matching = removed.filter(
+          (object) =>
+            (effect.creature !== true || object.creature) &&
+            (effect.buried !== true || ('buried' in object && object.buried === true)),
+        );
+        // "For each opponent who controlled a creature returned this way": one for each player.
+        const counted =
+          effect.perOpponent === undefined
+            ? matching
+            : opponentsOf(ctx, controller.id).flatMap((opponent) => {
+                const theirs = matching.find((object) => object.controllerId === opponent.id);
+                return theirs === undefined
+                  ? []
+                  : Array.from({ length: effect.perOpponent ?? 0 }, () => theirs);
+              });
         const creators =
           effect.creator === 'you'
             ? [controller.id]
@@ -14205,8 +14426,12 @@ function* executeAbilityEffects(
           ? yield* resolveCondition(ctx, effect.condition, conditionSource, source.name)
           : evaluateCondition(ctx, effect.condition, conditionSource);
         const chosen = holds ? effect.then : effect.else;
-        const branchScope =
-          destroyedIds.size === 0 ? extraScope : { ...extraScope, destroyedIds: [...destroyedIds] };
+        const branchScope = {
+          ...extraScope,
+          damageDealtThisWay: scope.damageDealtThisWay ?? 0,
+          excessDamageDealtThisWay: scope.excessDamageDealtThisWay ?? 0,
+          ...(destroyedIds.size === 0 ? {} : { destroyedIds: [...destroyedIds] }),
+        };
         if (chosen.length > 0) {
           yield* executeAbility(
             ctx,
@@ -15223,11 +15448,15 @@ function* executeAbilityEffects(
           effect.library === 'eventPlayer' ? drawRecipient('eventPlayer') : controller
         ).library;
         let exiledManaValue = 0;
+        const exiledCards: EngineCardObject[] = [];
+        const isLandCard = (card: EngineCardObject): boolean =>
+          getDefByOracleId(ctx, card.oracleId, card.name).types.includes('Land');
         for (let i = 0; i < count; i++) {
           const top = library[0];
           if (top === undefined) break;
           const moved = (yield* moveObject(ctx, top, { zone: 'exile' })) as EngineCardObject | null;
           if (moved !== null) {
+            exiledCards.push(moved);
             exiledManaValue += spellManaValue(
               getDefByOracleId(ctx, moved.oracleId, moved.name),
               undefined,
@@ -15243,6 +15472,8 @@ function* executeAbilityEffects(
               };
           }
         }
+        for (const { land, then } of effect.ifExiled ?? [])
+          if (exiledCards.some((card) => isLandCard(card) === land)) yield* runWith(then);
         const pumped = effect.pumpSourceByManaValue === true ? sourcePermanent() : undefined;
         if (pumped !== undefined)
           ctx.state.effects.push({
@@ -16360,18 +16591,29 @@ function* executeAbilityEffects(
         break;
       }
       case 'exchangeControl': {
-        const [a, b] = [ref(effect.first), ref(effect.second)].map((id) =>
-          id === null ? undefined : findPermanent(ctx, id),
-        );
-        if (a === undefined || b === undefined || a.controllerId === b.controllerId) break;
-        const [toA, toB] = [b.controllerId, a.controllerId];
-        changeController(ctx, a, toA);
-        changeController(ctx, b, toB);
-        for (const [perm, newController] of [
-          [a, toA],
-          [b, toB],
-        ] as const)
-          emit(ctx, 'gainControl', { source: source.name, target: perm.name, newController });
+        const [a, b] =
+          effect.targetSlot === undefined
+            ? [effect.first, effect.second].map((each) => {
+                const id = each === undefined ? null : ref(each);
+                return id === null ? undefined : findPermanent(ctx, id);
+              })
+            : legalChosenPermanents(effect.targetSlot);
+        const exchanged = a !== undefined && b !== undefined && a.controllerId !== b.controllerId;
+        if (exchanged) {
+          const [toA, toB] = [b.controllerId, a.controllerId];
+          changeController(ctx, a, toA);
+          changeController(ctx, b, toB);
+          for (const [perm, newController] of [
+            [a, toA],
+            [b, toB],
+          ] as const)
+            emit(ctx, 'gainControl', { source: source.name, target: perm.name, newController });
+        }
+        if (
+          effect.ifNeitherYours !== undefined &&
+          ![a, b].some((perm) => perm?.controllerId === controller.id)
+        )
+          yield* runWith(effect.ifNeitherYours);
         break;
       }
       case 'earthbend': {
@@ -18485,7 +18727,8 @@ function* proliferate(
     }
   }
   for (const player of ctx.state.players) {
-    if (player.energy <= 0 && player.poisonCounters <= 0) continue;
+    const named = Object.entries(player.counters ?? {}).filter(([, have]) => have > 0);
+    if (player.energy <= 0 && player.poisonCounters <= 0 && named.length === 0) continue;
     const outcome = yield {
       decisionType: 'general',
       player: controller.id,
@@ -18530,6 +18773,7 @@ function* proliferate(
         controller.id,
       );
     }
+    for (const [counter] of named) givePlayerCounters(ctx, source, [player], counter, 1);
   }
 }
 

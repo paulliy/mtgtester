@@ -5,11 +5,11 @@
  * check resolved against.
  */
 
-import type { OracleCard } from '@mtg/shared';
+import { parsePlaintextDeck, type OracleCard } from '@mtg/shared';
 import type { OracleIndex } from '../cards/oracle-index';
 import type { SupportedPool } from '../cards/pool';
 import type { BannedList } from '../decks/banned';
-import { parsePlaintextDeck } from '../decks/plaintext';
+import { deckCardNames } from '../decks/resolve';
 import type { TableSessionConfig } from './session-port';
 import type { TableWorkerCards } from './worker-protocol';
 
@@ -29,13 +29,7 @@ export function workerCardsFor(
     const deckCards = new Map<string, OracleCard>();
     for (const seat of config.seats) {
       if (seat.controller !== 'human') continue;
-      const parsed = parsePlaintextDeck(seat.decklist);
-      const names = [
-        ...parsed.commanderNames,
-        ...(parsed.companionName === null ? [] : [parsed.companionName]),
-        ...parsed.cards.map((entry) => entry.name),
-      ];
-      for (const name of names) {
+      for (const name of deckCardNames(parsePlaintextDeck(seat.decklist))) {
         const card = deps.index.resolve(name);
         if (card !== null) deckCards.set(card.oracleId, card);
       }

@@ -15,6 +15,7 @@ import type { ScopeField } from '../cards/scope-contracts';
 import { evaluateCondition } from '../cards/condition';
 import {
   cardsInCountedZone,
+  combined,
   halfOf,
   lifeBelowStarting,
   type Value,
@@ -104,7 +105,10 @@ function scopedPermanents(
  */
 function scopeFact(
   scope: ValueScope,
-  field: Exclude<ScopeField, 'destroyedThisWay' | 'exiledThisWay' | 'costObject'>,
+  field: Exclude<
+    ScopeField,
+    'destroyedThisWay' | 'exiledThisWay' | 'discardedThisWay' | 'costObject'
+  >,
 ): number {
   const fact = scope[field];
   if (fact === undefined)
@@ -138,7 +142,32 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
     case 'times':
       return evaluateValueIn(ctx, value.of, scope) * value.n;
     case 'sum':
-      return evaluateValueIn(ctx, value.of, scope) + evaluateValueIn(ctx, value.addend, scope);
+      return combined(
+        evaluateValueIn(ctx, value.of, scope),
+        evaluateValueIn(ctx, value.addend, scope),
+        value.how,
+      );
+    case 'opponentsWithLife': {
+      const life = ctx.state.players.find((p) => p.id === scope.controllerId)?.life ?? 0;
+      return opponentsOf(ctx, scope.controllerId).filter((player) =>
+        value.than === 'more' ? player.life > life : player.life < life,
+      ).length;
+    }
+    case 'eventPlayerCounters':
+      return (
+        ctx.state.players.find((p) => p.id === scope.eventPlayerId)?.counters?.[value.counter] ?? 0
+      );
+    case 'discardedThisWay': {
+      const discarded = scope.discardedThisWay;
+      if (discarded === undefined)
+        throw new EngineInvariantError(
+          'values.discardedThisWay',
+          'the discardedThisWay value was read from a scope that does not carry it',
+        );
+      return value.measure === 'cardTypes'
+        ? new Set(discarded.flatMap((fact) => fact.types)).size
+        : Math.max(0, ...discarded.map((fact) => fact.manaValue));
+    }
     case 'cardsDiscardedThisTurn':
       return (
         ctx.state.players.find((p) => p.id === scope.controllerId)?.discardedCardsThisTurn ?? 0

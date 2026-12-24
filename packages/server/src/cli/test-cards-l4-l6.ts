@@ -7,7 +7,7 @@ import { loadScryfallBulkOrNull } from '../cards/scryfall-bulk-fixture';
 import { toOracleCard } from '../cards/scryfall';
 import type { OracleCard } from '@mtg/shared';
 import type { RawScryfallCard } from '../cards/scryfall';
-import { parsePlaintextDeck } from '../decks/plaintext';
+import { parsePlaintextDeck } from '@mtg/shared';
 import { type CheckResult, RequiredInputError } from './card-test-reporting';
 
 /**
