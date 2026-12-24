@@ -19,6 +19,11 @@ test('a watch game plays to the end in the browser and rewinds', async ({ page }
   await expect(result).toBeVisible({ timeout: 180_000 });
   await page.getByRole('button', { name: 'Close results' }).click();
   await expect(result).toBeHidden();
+  // With one player left, nobody is shown as having priority.
+  await expect(page.locator('.priority-badge, .priority-dot')).toHaveCount(0);
+  // Every player who is out says why, since their life total alone may not.
+  for (const seat of await page.locator('.seat.eliminated').all())
+    await expect(seat.locator('.empty')).toHaveText(/^(Lost |Out of the game)/);
 
   // On a phone, a player with nothing left, or with only lands, still shows whole labels.
   const desktop = page.viewportSize()!;
