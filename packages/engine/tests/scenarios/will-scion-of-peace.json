@@ -19,25 +19,15 @@
     {
       "id": "will-scion-of-peace-discount",
       "title": "Will, Scion of Peace: a cheaper spell",
-      "clauses": [
-        2
-      ],
+      "clauses": [2],
       "instructions": [
         "Cast Scenario Mend to gain 3 life, tap Will, then cast Scenario Choir with two Plains."
       ],
       "expectedOutcome": "Scenario Choir costs {1}{W}, so P1 has 50 life.",
       "seats": {
         "P1": {
-          "hand": [
-            "Scenario Mend",
-            "Scenario Choir"
-          ],
-          "battlefield": [
-            "Will, Scion of Peace",
-            "Plains",
-            "Plains",
-            "Plains"
-          ]
+          "hand": ["Scenario Mend", "Scenario Choir"],
+          "battlefield": ["Will, Scion of Peace", "Plains", "Plains", "Plains"]
         }
       },
       "script": [

@@ -14,33 +14,22 @@
     {
       "id": "tariel-reckoner-of-souls-reckon",
       "title": "Tariel, Reckoner of Souls: reckon",
-      "clauses": [
-        2
-      ],
-      "instructions": [
-        "Tap Tariel, targeting P2, whose graveyard holds Scenario Bear and Island."
-      ],
+      "clauses": [2],
+      "instructions": ["Tap Tariel, targeting P2, whose graveyard holds Scenario Bear and Island."],
       "expectedOutcome": "Scenario Bear is on the battlefield under P1’s control.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Tariel, Reckoner of Souls"
-          ]
+          "battlefield": ["Tariel, Reckoner of Souls"]
         },
         "P2": {
-          "graveyard": [
-            "Scenario Bear",
-            "Island"
-          ]
+          "graveyard": ["Scenario Bear", "Island"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "/Tariel/",
-          "targets": [
-            "P2"
-          ]
+          "targets": ["P2"]
         }
       ],
       "expect": [
@@ -48,21 +37,15 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Scenario Bear"
-            ]
+            "has": ["Scenario Bear"]
           }
         },
         {
           "zone": {
             "player": "P2",
             "zone": "graveyard",
-            "has": [
-              "Island"
-            ],
-            "lacks": [
-              "Scenario Bear"
-            ]
+            "has": ["Island"],
+            "lacks": ["Scenario Bear"]
           }
         }
       ]

@@ -14,9 +14,7 @@
     {
       "id": "nesting-grounds-move",
       "title": "Nesting Grounds: move a counter",
-      "clauses": [
-        2
-      ],
+      "clauses": [2],
       "instructions": [
         "Activate Nesting Grounds with one Wastes, moving a counter from Scenario Bear to P2’s Forest."
       ],
@@ -35,19 +33,14 @@
           ]
         },
         "P2": {
-          "battlefield": [
-            "Forest"
-          ]
+          "battlefield": ["Forest"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "/Nesting Grounds.*Move/",
-          "targets": [
-            "Scenario Bear",
-            "Forest"
-          ]
+          "targets": ["Scenario Bear", "Forest"]
         }
       ],
       "expect": [

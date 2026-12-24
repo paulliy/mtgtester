@@ -19,23 +19,15 @@
     {
       "id": "elsewhere-flask-islands",
       "title": "Elsewhere Flask: all Islands",
-      "clauses": [
-        2
-      ],
+      "clauses": [2],
       "instructions": [
         "Sacrifice Elsewhere Flask, choose Island, then cast Scenario Drown for {U}{U} with two Mountains."
       ],
       "expectedOutcome": "P1 has 47 life.",
       "seats": {
         "P1": {
-          "hand": [
-            "Scenario Drown"
-          ],
-          "battlefield": [
-            "Elsewhere Flask",
-            "Mountain",
-            "Mountain"
-          ]
+          "hand": ["Scenario Drown"],
+          "battlefield": ["Elsewhere Flask", "Mountain", "Mountain"]
         }
       },
       "script": [

@@ -21,24 +21,13 @@
     {
       "id": "audacious-reshapers-reshape",
       "title": "Audacious Reshapers: reshape",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Tap Audacious Reshapers, sacrificing Scenario Gem."
-      ],
+      "clauses": [1],
+      "instructions": ["Tap Audacious Reshapers, sacrificing Scenario Gem."],
       "expectedOutcome": "Three cards are revealed, Scenario Robot enters, and P1 has 37 life.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Audacious Reshapers",
-            "Scenario Gem"
-          ],
-          "libraryTop": [
-            "Island",
-            "Swamp",
-            "Scenario Robot"
-          ]
+          "battlefield": ["Audacious Reshapers", "Scenario Gem"],
+          "libraryTop": ["Island", "Swamp", "Scenario Robot"]
         }
       },
       "script": [
@@ -58,9 +47,7 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Scenario Robot"
-            ]
+            "has": ["Scenario Robot"]
           }
         }
       ]

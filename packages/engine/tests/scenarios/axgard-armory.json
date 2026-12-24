@@ -19,27 +19,15 @@
     {
       "id": "axgard-armory-search",
       "title": "Axgard Armory: find both",
-      "clauses": [
-        3
-      ],
+      "clauses": [3],
       "instructions": [
         "Sacrifice Axgard Armory with four Plateaus. Find Scenario Halo, then Scenario Blade."
       ],
       "expectedOutcome": "Both cards are in P1’s hand.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Axgard Armory",
-            "Plateau",
-            "Plateau",
-            "Plateau",
-            "Plateau"
-          ],
-          "libraryTop": [
-            "Island",
-            "Scenario Halo",
-            "Scenario Blade"
-          ]
+          "battlefield": ["Axgard Armory", "Plateau", "Plateau", "Plateau", "Plateau"],
+          "libraryTop": ["Island", "Scenario Halo", "Scenario Blade"]
         }
       },
       "script": [
@@ -61,19 +49,14 @@
           "zone": {
             "player": "P1",
             "zone": "hand",
-            "has": [
-              "Scenario Halo",
-              "Scenario Blade"
-            ]
+            "has": ["Scenario Halo", "Scenario Blade"]
           }
         },
         {
           "zone": {
             "player": "P1",
             "zone": "graveyard",
-            "has": [
-              "Axgard Armory"
-            ]
+            "has": ["Axgard Armory"]
           }
         }
       ]

@@ -14,25 +14,15 @@
     {
       "id": "windbrisk-heights-enters",
       "title": "Windbrisk Heights: hide a card",
-      "clauses": [
-        1,
-        2
-      ],
+      "clauses": [1, 2],
       "instructions": [
         "Play Windbrisk Heights and exile Plains face down from the top four cards."
       ],
       "expectedOutcome": "Windbrisk Heights is tapped and one card is in exile.",
       "seats": {
         "P1": {
-          "hand": [
-            "Windbrisk Heights"
-          ],
-          "libraryTop": [
-            "Plains",
-            "Island",
-            "Swamp",
-            "Forest"
-          ]
+          "hand": ["Windbrisk Heights"],
+          "libraryTop": ["Plains", "Island", "Swamp", "Forest"]
         }
       },
       "script": [
@@ -57,9 +47,7 @@
           "zone": {
             "player": "P1",
             "zone": "exile",
-            "has": [
-              "Plains"
-            ]
+            "has": ["Plains"]
           }
         }
       ]

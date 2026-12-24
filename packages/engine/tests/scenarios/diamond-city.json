@@ -23,19 +23,14 @@
     {
       "id": "diamond-city-shield",
       "title": "Diamond City: shield a creature",
-      "clauses": [
-        3
-      ],
+      "clauses": [3],
       "instructions": [
         "Cast Scenario Archer and Scenario Rat, then move the shield counter onto Scenario Archer."
       ],
       "expectedOutcome": "Scenario Archer has a shield counter and Diamond City has none.",
       "seats": {
         "P1": {
-          "hand": [
-            "Scenario Archer",
-            "Scenario Rat"
-          ],
+          "hand": ["Scenario Archer", "Scenario Rat"],
           "battlefield": [
             {
               "card": "Diamond City",
@@ -60,9 +55,7 @@
         {
           "player": "P1",
           "choose": "/Diamond City.*Move/",
-          "targets": [
-            "Scenario Archer"
-          ]
+          "targets": ["Scenario Archer"]
         }
       ],
       "expect": [

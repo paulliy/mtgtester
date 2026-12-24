@@ -13,38 +13,24 @@
     {
       "id": "chaos-wand-cast",
       "title": "Chaos Wand: cast a borrowed spell",
-      "clauses": [
-        1
-      ],
+      "clauses": [1],
       "instructions": [
         "Activate Chaos Wand with four Wastes, targeting P2, and cast Scenario Tale from P2’s library."
       ],
       "expectedOutcome": "P1 has 45 life, Scenario Tale is in P2’s graveyard, and nothing is left in exile.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Chaos Wand",
-            "Wastes",
-            "Wastes",
-            "Wastes",
-            "Wastes"
-          ]
+          "battlefield": ["Chaos Wand", "Wastes", "Wastes", "Wastes", "Wastes"]
         },
         "P2": {
-          "libraryTop": [
-            "Island",
-            "Swamp",
-            "Scenario Tale"
-          ]
+          "libraryTop": ["Island", "Swamp", "Scenario Tale"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "/Chaos Wand/",
-          "targets": [
-            "P2"
-          ]
+          "targets": ["P2"]
         },
         {
           "player": "P1",
@@ -62,19 +48,14 @@
           "zone": {
             "player": "P2",
             "zone": "graveyard",
-            "has": [
-              "Scenario Tale"
-            ]
+            "has": ["Scenario Tale"]
           }
         },
         {
           "zone": {
             "player": "P2",
             "zone": "exile",
-            "lacks": [
-              "Island",
-              "Swamp"
-            ]
+            "lacks": ["Island", "Swamp"]
           }
         }
       ]
