@@ -1732,6 +1732,8 @@ export type Effect =
       op: 'playersMayAvoid';
       /** The player asked; each opponent, in turn order, when absent. */
       target?: EffectRef;
+      /** "Each player loses 2 life unless they …" (Tomb of Annihilation), the controller included. */
+      everyone?: true;
       ways: AvoidWay[];
       loses?: Value;
       otherwise?: Effect[];
@@ -3109,8 +3111,11 @@ export type Effect =
       relativeTo?: 'activePlayer' | 'eventPlayer';
       /** "each creature target player controls" during that player's next turn (Rowan Kenrith). */
       relativeToPlayer?: EffectRef;
-      /** "can't attack you or planeswalkers you control": the controller and what they control. */
-      cantAttack?: 'you';
+      /**
+       * `you`: "can't attack you or planeswalkers you control", the controller and what they
+       * control. `anyone`: "can't attack" at all (Twisted Caverns).
+       */
+      cantAttack?: 'you' | 'anyone';
     }
   /**
    * "That player may draw a card. If they do, …" (Willie Lumpkin): the event player chooses, and
@@ -3307,6 +3312,30 @@ export type Effect =
    * Ring's temptation count goes up, and they choose a creature they control as their Ring-bearer.
    */
   | { op: 'ringTemptsYou' }
+  /**
+   * "Venture into the dungeon" (CR 701.49): the controller moves to the next room of their
+   * dungeon, or enters one. `dungeon`: "venture into Undercity".
+   */
+  | { op: 'ventureIntoDungeon'; dungeon?: 'Undercity' }
+  /** "You take the initiative" (CR 726); `player`: whoever else takes it. */
+  | { op: 'takeInitiative'; player?: EffectRef }
+  /**
+   * "Draw three cards and reveal them. You may cast one of them without paying its mana cost"
+   * (Dungeon of the Mad Mage): only cards this instruction really drew count.
+   */
+  | { op: 'drawRevealCastOneFree'; count: number }
+  /**
+   * "Reveal the top ten cards of your library. Put a creature card from among them onto the
+   * battlefield with three +1/+1 counters on it. It gains hexproof until your next turn"
+   * (Undercity). A matching card must be put there; the rest stay where they are.
+   */
+  | {
+      op: 'revealTopPutOntoBattlefield';
+      count: number;
+      filter: Selector;
+      withCounters?: Record<string, number>;
+      keywordUntilYourNextTurn?: KeywordAbility;
+    }
   /**
    * Encore's effect (CR 702.141a): "For each opponent, create a token copy of this card that
    * attacks that opponent this turn if able. They gain haste. Sacrifice them at the beginning of
@@ -3746,6 +3775,8 @@ export type Effect =
        * survives cleanup until the controller's next turn ends.
        */
       throughNextTurn?: true;
+      /** "You may play them", with no end: for as long as they remain exiled (Runestone Caverns). */
+      whileExiled?: true;
       /**
        * "Exile the top card of that player's library" (Ragavan): the event player's library, not
        * the controller's. The controller may still cast the card; its owner keeps it.

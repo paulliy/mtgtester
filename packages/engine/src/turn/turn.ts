@@ -26,6 +26,7 @@ import {
   queueBecameUntapped,
   untapPermanent,
 } from '../state/objects';
+import { queueInitiativeUpkeepTrigger } from '../state/dungeons';
 import {
   gatherRuleStatics,
   ruleStaticView,
@@ -773,6 +774,7 @@ export function* runBeginningAndPrecombatMain(ctx: GameContext): GameGen<void> {
   setStep(ctx, 'upkeep');
   queueStepTriggers(ctx, 'upkeep');
   queueSuspendUpkeepTriggers(ctx);
+  queueInitiativeUpkeepTrigger(ctx);
   yield* runPrioritySequence(ctx);
   emptyManaPools(ctx);
 

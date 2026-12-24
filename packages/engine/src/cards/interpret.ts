@@ -2687,6 +2687,8 @@ function parseStaticLineShapes(lower: string, card: OracleCard): StaticEffect[] 
       const affects = allOf(IS_COMMANDER, ofType('Creature'), { kind: 'owner', who: 'you' });
       // The printed casing, so the granted ability reads as printed on the board.
       const quoted = (m[1] as string).replace(/\.$/, '');
+      if (quoted === ROOM_ABILITIES_TRIGGER_AGAIN)
+        return [{ affects, op: { layer: 6, addRoomAbilityTrigger: true } }];
       const at = card.oracleText.toLowerCase().indexOf(quoted);
       const printed = at < 0 ? quoted : card.oracleText.slice(at, at + quoted.length);
       // "{2}, Sacrifice an artifact: Put a +1/+1 counter on this creature and draw a card"
@@ -3518,6 +3520,10 @@ function parseTappedTargetNoun(noun: string, card: OracleCard): Selector | null 
   return selector === null ? null : allOf(selector, { kind: 'tapped' });
 }
 
+/** Hama Pashar's static, and what Dungeon Delver gives commander creatures. */
+const ROOM_ABILITIES_TRIGGER_AGAIN =
+  'room abilities of dungeons you own trigger an additional time';
+
 /**
  * "If [subject] [event] causes a triggered ability of a permanent you control to trigger, that
  * ability triggers an additional time" (Yarok, Teysa Karlov, Isshin, Veyran), and "If a triggered
@@ -3525,6 +3531,8 @@ function parseTappedTargetNoun(noun: string, card: OracleCard): Selector | null 
  * Travelers, Katara). Other wordings of either stay unread.
  */
 function parseAdditionalTriggerStatic(lower: string, card: OracleCard): RuleStatic[] | null {
+  if (lower === ROOM_ABILITIES_TRIGGER_AGAIN)
+    return [{ kind: 'roomAbilitiesTriggerAdditionalTime' }];
   const tribe = lower.match(
     /^if a triggered ability of (an?|another) ([a-z]+) you control triggers, (?:it|that ability) triggers an additional time$/,
   );
@@ -3845,7 +3853,7 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
   if (crewPower !== null) return [crewPower];
   if (lower === 'you control enchanted creature' || lower === 'you control enchanted permanent')
     return [{ kind: 'controlsAttached' }];
-  if (lower.startsWith('if ') && lower.endsWith(' triggers an additional time'))
+  if (/^(?:if|room) .+ triggers? an additional time$/.test(lower))
     return parseAdditionalTriggerStatic(lower, card);
   {
     const parsed =
@@ -8007,30 +8015,32 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
           continue;
         }
       }
-      // Suspend (the card): two sentences about one exiled card, matched whole.
+      // Suspend (the card): two sentences about one exiled card, matched whole. So is "Put target
+      // creature card … onto the battlefield … If that creature would leave the battlefield, exile
+      // it instead" (From the Catacombs).
       {
-        const suspendTargets: TargetSpec[] = [];
-        const suspendBlock = parseExileWithTimeCountersBlock(
-          lower,
-          (kind, filter, controller, graveyardOwnerScope) => {
-            suspendTargets.push(
-              kind === 'cardInGraveyard'
-                ? graveyardCardTarget(
-                    graveyardOwnerScope ?? 'controller',
-                    filter === undefined ? {} : { filter },
-                  )
-                : {
-                    kind,
-                    ...(filter !== undefined ? { filter } : {}),
-                    ...(controller !== undefined ? { controller } : {}),
-                  },
-            );
-            return spellTargets.length + suspendTargets.length - 1;
-          },
-        );
-        if (suspendBlock !== null) {
-          spellTargets.push(...suspendTargets);
-          spellEffects.push(...suspendBlock);
+        const blockTargets: TargetSpec[] = [];
+        const blockAlloc: SlotAllocator = (kind, filter, controller, graveyardOwnerScope) => {
+          blockTargets.push(
+            kind === 'cardInGraveyard'
+              ? graveyardCardTarget(
+                  graveyardOwnerScope ?? 'controller',
+                  filter === undefined ? {} : { filter },
+                )
+              : {
+                  kind,
+                  ...(filter !== undefined ? { filter } : {}),
+                  ...(controller !== undefined ? { controller } : {}),
+                },
+          );
+          return spellTargets.length + blockTargets.length - 1;
+        };
+        const wholeBlock =
+          parseExileWithTimeCountersBlock(lower, blockAlloc) ??
+          parseTemporaryStayBlock(lower, blockAlloc, card);
+        if (wholeBlock !== null) {
+          spellTargets.push(...blockTargets);
+          spellEffects.push(...wholeBlock);
           continue;
         }
       }
