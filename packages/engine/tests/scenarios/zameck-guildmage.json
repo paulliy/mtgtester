@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "card": "Zameck Guildmage",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "zameck-guildmage-both",
+      "title": "Zameck Guildmage: a counter, then a card",
+      "clauses": [1, 2],
+      "instructions": [
+        "Activate the first ability, cast Scenario Bear, then remove its counter with the second."
+      ],
+      "expectedOutcome": "P1 draws Mountain and Scenario Bear is 2/2.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Zameck Guildmage", "Forest", "Forest", "Forest", "Island", "Island"],
+          "hand": ["Scenario Bear"],
+          "libraryTop": ["Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Zameck Guildmage.*enters/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Zameck Guildmage.*[Dd]raw/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Mountain"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 2,
+            "toughness": 2
+          }
+        }
+      ]
+    }
+  ]
+}

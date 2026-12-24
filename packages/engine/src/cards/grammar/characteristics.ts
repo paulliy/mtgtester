@@ -227,6 +227,15 @@ export function parseCharacteristicPredicates(
       out.pt.push(op);
       continue;
     }
+    // "Has base power and base toughness each equal to its mana value" (Starfield of Nyx).
+    if (
+      /^(?:has|have) base power and base toughness each equal to its mana value$/.test(predicate)
+    ) {
+      if (out.pt.length > 0) return null;
+      const itsManaValue: Value = { kind: 'manaValueOfAffected' };
+      out.pt.push({ layer: 7, sublayer: 'b', power: itsManaValue, toughness: itsManaValue });
+      continue;
+    }
     if (predicate === 'is goaded') {
       out.abilities.push({ layer: 6, addGoad: true });
       continue;

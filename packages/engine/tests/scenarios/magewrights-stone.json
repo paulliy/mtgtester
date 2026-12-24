@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "card": "Magewright's Stone",
+  "supportCards": [
+    {
+      "name": "Scenario Healer",
+      "typeLine": "Creature — Elf Druid",
+      "manaCost": "{G}",
+      "oracleText": "{T}: You gain 3 life.",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "magewrights-stone-untap",
+      "title": "Magewright's Stone: Scenario Healer",
+      "clauses": [1],
+      "instructions": [
+        "Untap Scenario Healer, which has a {T} ability. Scenario Bear, also tapped, has none and isn't a legal target."
+      ],
+      "expectedOutcome": "Scenario Healer is untapped and Scenario Bear is still tapped.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Magewright's Stone",
+            {
+              "card": "Scenario Healer",
+              "tapped": true
+            },
+            {
+              "card": "Scenario Bear",
+              "tapped": true
+            },
+            "Wastes"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Magewright's Stone/",
+          "targets": ["Scenario Healer"]
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Scenario Healer",
+            "equals": false,
+            "player": "P1"
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Bear",
+            "equals": true,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

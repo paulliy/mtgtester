@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "card": "Crowded Crypt",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Smite",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "crowded-crypt-zombies",
+      "title": "Crowded Crypt: two Zombies",
+      "clauses": [3],
+      "instructions": ["With two corpse counters, sacrifice Crowded Crypt with six Swamps."],
+      "expectedOutcome": "P1 controls two Zombies.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "Crowded Crypt",
+              "counters": {
+                "corpse": 2
+              }
+            },
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Crowded Crypt.*Zombie/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Zombie", "Zombie"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Crowded Crypt"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "crowded-crypt-dies",
+      "title": "Crowded Crypt: a creature dies",
+      "clauses": [1, 2],
+      "instructions": [
+        "Destroy your Scenario Bear with Scenario Smite, paying with the mana of Crowded Crypt."
+      ],
+      "expectedOutcome": "Crowded Crypt has one corpse counter.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Crowded Crypt", "Scenario Bear"],
+          "hand": ["Scenario Smite"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Smite/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Crowded Crypt",
+            "counter": "corpse",
+            "equals": 1
+          }
+        },
+        {
+          "tapped": {
+            "card": "Crowded Crypt",
+            "equals": true,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

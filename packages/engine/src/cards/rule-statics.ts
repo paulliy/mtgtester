@@ -12,7 +12,7 @@
 
 import type { Color } from '@mtg/shared';
 import type { ManaUnit, ParsedManaCost } from '../mana/cost';
-import type { ActivatedAbility, TokenSpec } from './ability';
+import type { AbilityCost, ActivatedAbility, TokenSpec } from './ability';
 import type { Condition } from './condition';
 import type { Selector } from './selector';
 import type { Value } from './value';
@@ -323,6 +323,12 @@ export type RuleStatic =
       allPlayers?: true;
     }
   /**
+   * "This turn, each creature you control enters with an additional +1/+1 counter on it" (Zameck
+   * Guildmage): an entry replacement no permanent has (CR 614.1c). A permanent's own is
+   * `CardDefinition.additionalCountersOnEntry`.
+   */
+  | { kind: 'additionalCountersOnEntry'; affects: Selector; counter: string; count: Value }
+  /**
    * "Your opponents can't cast spells during your turn" (Dragonlord Dromoka). `who: 'you'` binds
    * only the source's controller ("You can't cast creature spells", Steel Golem), and
    * `creatureSpellsOnly` limits it to creature spells, read from the spell's own types as it is
@@ -372,7 +378,14 @@ export type RuleStatic =
    * than pay its mana cost" (Bolas's Citadel) — an alternative cost (CR 118.9), so a spell cast
    * under it is never cast for mana, and X is 0 (CR 107.3b).
    */
-  | { kind: 'castFromZone'; zone: 'libraryTop'; filter?: Selector; lifeInsteadOfMana?: true }
+  | {
+      kind: 'castFromZone';
+      zone: 'libraryTop';
+      filter?: Selector;
+      lifeInsteadOfMana?: true;
+      /** "… by sacrificing a nonland permanent in addition to paying their other costs" (Into the Pit). */
+      extraCosts?: AbilityCost[];
+    }
   /** Private permission to look, without revealing the library top to other players. */
   | { kind: 'lookTopLibrary' }
   /** "You may play lands from the top of your library/your graveyard." */

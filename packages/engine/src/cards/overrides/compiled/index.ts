@@ -8559,52 +8559,6 @@ const BATCH_CHUNK_005: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'fa4afcf7-9cf7-4f67-95b9-1f7fe66bf332',
-    name: 'Grumgully, the Generous',
-    handledLines: [
-      'Each other non-Human creature you control enters with an additional +1/+1 counter on it.',
-    ],
-    def: {
-      additionalCountersOnEntry: [
-        {
-          affects: {
-            kind: 'allOf',
-            of: [
-              {
-                kind: 'other',
-              },
-              {
-                kind: 'controller',
-                who: 'you',
-              },
-              {
-                kind: 'type',
-                value: 'Creature',
-              },
-              {
-                kind: 'not',
-                of: {
-                  kind: 'subtype',
-                  value: 'Human',
-                },
-              },
-            ],
-          },
-          counter: '+1/+1',
-          count: {
-            kind: 'const',
-            n: 1,
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-005',
-    patchSha256: '5b9438cb4cfdb5b6a128cb4b74ff05dac5aa98210cfe259793bf3855ac6cbf3e',
-    behaviorSha256: 'f84e84ff2d4a3e09421948aa460fa6714ac633cdd08a3def12de17edb62e6d0a',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '3469463e-ed4d-44bb-81f3-42bbe09d34ad',
     name: 'Hunted Horror',
     handledLines: [
@@ -20841,61 +20795,6 @@ const BATCH_CHUNK_010: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-010',
     patchSha256: '373045792e7a91f20b3a3be947a84c87d3e40756c1bfcde8a7f7e82d31199e8e',
     behaviorSha256: 'cba3f4b86471e617b7ead7c283a4b56f25e03c67613c93380f039697d5f5ad5c',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'ac5c2975-6a56-42c7-97c5-6a0e75c000bb',
-    name: 'Traverse Eternity',
-    handledLines: [
-      'Draw cards equal to the greatest mana value among historic permanents you control.',
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [],
-        effects: [
-          {
-            op: 'draw',
-            count: {
-              kind: 'greatestManaValueAmong',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'anyOf',
-                    of: [
-                      {
-                        kind: 'type',
-                        value: 'Artifact',
-                      },
-                      {
-                        kind: 'supertype',
-                        value: 'Legendary',
-                      },
-                      {
-                        kind: 'subtype',
-                        value: 'Saga',
-                      },
-                    ],
-                  },
-                ],
-              },
-              scope: 'you',
-            },
-          },
-        ],
-        description:
-          'Draw cards equal to the greatest mana value among historic permanents you control. (Artifacts, legendaries, and Sagas are historic.)',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-010',
-    patchSha256: '844e2e6c1aa29eb7f7b7366872cbc1a12d6e83226f5964529fa98781e93ab60d',
-    behaviorSha256: '075363ff61be5f15cfd08adea3b416b9c415e72cb2cd41b37c8c0a126dd8a92a',
     acceptedBy: 'main-thread',
   },
   {

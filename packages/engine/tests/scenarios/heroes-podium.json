@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "card": "Heroes' Podium",
+  "supportCards": [
+    {
+      "name": "Scenario Captain",
+      "typeLine": "Legendary Creature — Human Soldier",
+      "manaCost": "{W}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Hero",
+      "typeLine": "Legendary Creature — Human",
+      "manaCost": "{W}",
+      "oracleText": "",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Queen",
+      "typeLine": "Legendary Creature — Elf",
+      "manaCost": "{G}",
+      "oracleText": "",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "heroes-podium-boost",
+      "title": "Heroes' Podium: three legends",
+      "clauses": [1],
+      "instructions": [
+        "Cast Heroes' Podium with Scenario Captain, a 2/2, Scenario Hero, a 3/3, and Scenario Bear, a 2/2 that isn't legendary."
+      ],
+      "expectedOutcome": "With one other legend each, Scenario Captain is 3/3 and Scenario Hero is 4/4. Scenario Bear is still 2/2.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Scenario Captain",
+            "Scenario Hero",
+            "Scenario Bear",
+            "Wastes",
+            "Wastes",
+            "Wastes",
+            "Wastes",
+            "Wastes"
+          ],
+          "hand": ["Heroes' Podium"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Heroes' Podium/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Captain",
+            "power": 3,
+            "toughness": 3
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Hero",
+            "power": 4,
+            "toughness": 4
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 2,
+            "toughness": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "heroes-podium-dig",
+      "title": "Heroes' Podium: X is 2",
+      "clauses": [2],
+      "instructions": [
+        "Activate it with X = 2. The top two cards are Mountain and Scenario Queen."
+      ],
+      "expectedOutcome": "Scenario Queen is in hand and Mountain is on the bottom.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Heroes' Podium", "Wastes", "Wastes"],
+          "libraryTop": ["Mountain", "Scenario Queen"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Heroes' Podium.*top X.*X=2/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Queen/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Queen"],
+            "lacks": ["Mountain"]
+          }
+        }
+      ]
+    }
+  ]
+}

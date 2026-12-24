@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "card": "Displaced Dinosaurs",
+  "supportCards": [
+    {
+      "name": "Scenario Lens",
+      "typeLine": "Artifact",
+      "manaCost": "{2}",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "displaced-dinosaurs-artifact",
+      "title": "Displaced Dinosaurs: an artifact",
+      "clauses": [1],
+      "instructions": [
+        "Cast Scenario Lens, an artifact, then Scenario Bear, which is not historic."
+      ],
+      "expectedOutcome": "Scenario Lens is a 7/7 creature and Scenario Bear is 2/2.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Displaced Dinosaurs", "Forest", "Forest", "Forest"],
+          "hand": ["Scenario Lens", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Lens/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Lens",
+            "power": 7,
+            "toughness": 7
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 2,
+            "toughness": 2
+          }
+        }
+      ]
+    }
+  ]
+}

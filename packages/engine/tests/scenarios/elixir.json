@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "card": "Elixir",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Lens",
+      "typeLine": "Artifact",
+      "manaCost": "{2}",
+      "oracleText": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "elixir-shuffles",
+      "title": "Elixir: two cards",
+      "clauses": [2],
+      "instructions": [
+        "Activate Elixir with Scenario Bear, Scenario Lens and Mountain in the graveyard."
+      ],
+      "expectedOutcome": "Only Mountain stays in the graveyard, and P1 has 42 life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Elixir", "Wastes", "Wastes", "Wastes", "Wastes", "Wastes"],
+          "graveyard": ["Scenario Bear", "Scenario Lens", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Elixir/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 42
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Mountain"],
+            "lacks": ["Scenario Bear", "Scenario Lens"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Elixir"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "elixir-enters",
+      "title": "Elixir: enters",
+      "clauses": [1],
+      "instructions": ["Cast Elixir."],
+      "expectedOutcome": "It is tapped.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Wastes"],
+          "hand": ["Elixir"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Elixir/"
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Elixir",
+            "equals": true,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}
