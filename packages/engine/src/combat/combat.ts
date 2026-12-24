@@ -793,7 +793,6 @@ function* payAttackCosts(
   yield* payManaCost(ctx, player, mana, { kind: 'other' });
 }
 
-/** Evasion check: may `blocker` block `attacker`? (flying/reach, protection — CR 509.1b.) */
 /** "Tapped creatures you control can block as though they were untapped" (Masako). */
 function tappedMayBlock(ctx: GameContext, blocker: EnginePermanent): boolean {
   return gatherRuleStatics(ctx).some(
@@ -803,6 +802,7 @@ function tappedMayBlock(ctx: GameContext, blocker: EnginePermanent): boolean {
   );
 }
 
+/** Evasion check: may `blocker` block `attacker`? (flying/reach, protection — CR 509.1b.) */
 export function canBlock(
   ctx: GameContext,
   blocker: EnginePermanent,

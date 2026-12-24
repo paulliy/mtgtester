@@ -187,9 +187,7 @@ function legalFreeCastSelections(
                 targetingCostIncreaseFor(preview, controllerId, chosen),
             );
             return subtractGeneric(
-              reduction.colored === undefined
-                ? total
-                : subtractColored(total, reduction.colored),
+              reduction.colored === undefined ? total : subtractColored(total, reduction.colored),
               reduction.generic,
             );
           };

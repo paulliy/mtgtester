@@ -215,6 +215,7 @@ export const SOURCE_FILES = [
   'packages/engine/src/cards/grammar/instructions.ts',
   'packages/engine/src/cards/grammar/linked-sentences.ts',
   'packages/engine/src/cards/grammar/mass.ts',
+  'packages/engine/src/cards/grammar/permission-statics.ts',
   'packages/engine/src/cards/grammar/player-verb.ts',
   'packages/engine/src/cards/grammar/double-power.ts',
   'packages/engine/src/cards/grammar/event-heads.ts',

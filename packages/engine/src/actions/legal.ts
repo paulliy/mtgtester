@@ -231,10 +231,6 @@ export type PriorityActionPayload =
   /** Paying a locked Room door's mana cost to unlock it (CR 709.5e). */
   | { kind: 'unlockDoor'; objectId: ObjectId; door: RoomDoor };
 
-/**
- * The locked doors of a Room permanent and their unlock costs (CR 709.5e): each door's own mana
- * cost, with {X} as 0 (CR 107.3). A door with no mana cost can't be unlocked this way.
- */
 /** An equip ability (CR 702.6a), whichever creatures it may be attached to. */
 function isEquip(activated: ActivatedAbility): boolean {
   return (
@@ -246,11 +242,16 @@ function isEquip(activated: ActivatedAbility): boolean {
 /** Cheap printed check for an ability any player may activate, before its characteristics are read. */
 function mayHaveOpenAbility(ctx: GameContext, perm: EnginePermanent): boolean {
   return (
-    ctx.defs.get(perm.oracleId)?.activatedAbilities.some((ability) => ability.anyPlayer === true) ===
-    true
+    ctx.defs
+      .get(perm.oracleId)
+      ?.activatedAbilities.some((ability) => ability.anyPlayer === true) === true
   );
 }
 
+/**
+ * The locked doors of a Room permanent and their unlock costs (CR 709.5e): each door's own mana
+ * cost, with {X} as 0 (CR 107.3). A door with no mana cost can't be unlocked this way.
+ */
 export function roomUnlockCosts(
   ctx: GameContext,
   perm: EnginePermanent,
@@ -932,13 +933,14 @@ export function targetingCostIncreaseFor(
   return total;
 }
 
-function taxedPermanents(ctx: GameContext, entry: ReturnType<typeof gatherRuleStatics>[number]): EnginePermanent[] {
+function taxedPermanents(
+  ctx: GameContext,
+  entry: ReturnType<typeof gatherRuleStatics>[number],
+): EnginePermanent[] {
   const rule = entry.static;
   if (rule.kind !== 'targetingCostIncrease') return [];
   const source: SelectorSource = { cardId: entry.sourceCardId, controllerId: entry.controllerId };
-  return ctx.state.battlefield.filter((perm) =>
-    matchesSelector(ctx, perm, rule.taxed, source),
-  );
+  return ctx.state.battlefield.filter((perm) => matchesSelector(ctx, perm, rule.taxed, source));
 }
 
 /** One price a spell may be cast for, by what its targets take off and add. */
@@ -1668,10 +1670,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
               }
               const additionalCosts = [...spellAdditionalCosts, ...modeCosts, ...optionalCosts];
               const fullCostAt = (increase: number): ParsedManaCost =>
-                reduce(
-                  addGeneric(addManaCosts(cost, manaPortionOf(additionalCosts)), increase),
-                  x,
-                );
+                reduce(addGeneric(addManaCosts(cost, manaPortionOf(additionalCosts)), increase), x);
               const taxesTargets = gatherRuleStatics(castCtx).some(
                 (entry) =>
                   entry.static.kind === 'targetLifeTax' && entry.controllerId !== player.id,
@@ -1729,14 +1728,10 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
                   },
                 );
               // Lock the target-dependent price across ordinary AND counted target slots.
-              const priced: {
-                slot: number | undefined;
-                discount: number;
-                increase: number;
-                selectionCost: ParsedManaCost;
+              const priced: (CostVariant & {
                 payment: NonNullable<ReturnType<typeof jointPayment>>;
                 payableTargets: TargetMenu[];
-              }[] = [];
+              })[] = [];
               const activeSlots = selectedModeTargetSlots(castingDef, selectedModes);
               // Every discount the targets could earn, not just all-or-nothing: an untapped
               // creature earns Killian's {2} but not Luminous Rebuke's own {3} (CR 601.2f).

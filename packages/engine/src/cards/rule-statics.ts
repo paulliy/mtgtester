@@ -248,7 +248,11 @@ export type RuleStatic =
    * the controller's opponents' creatures stops nobody (`anyone`, Nowhere to Run), or that and the
    * opponents' own hexproof don't stop the controller (`you`, Detection Tower).
    */
-  | { kind: 'ignoresHexproof'; by: 'anyone' | 'you'; of: 'opponentsCreatures' | 'opponentsAndCreatures' }
+  | {
+      kind: 'ignoresHexproof';
+      by: 'anyone' | 'you';
+      of: 'opponentsCreatures' | 'opponentsAndCreatures';
+    }
   /** "Ward abilities of [creatures your opponents control] don't trigger" (Nowhere to Run). */
   | { kind: 'opponentsWardDoesntTrigger' }
   /** "… activate the loyalty abilities of planeswalkers you control twice each turn" (CR 606.3). */

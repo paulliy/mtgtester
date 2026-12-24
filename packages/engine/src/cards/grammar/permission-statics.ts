@@ -87,13 +87,22 @@ export function parsePermissionStatic(
         : parseMassSubject(each[1] as string, card);
     return creatures === null
       ? null
-      : [{ kind: 'targetingCostIncrease', amount: Number(each[2]), taxed: creatures, perTarget: true }];
+      : [
+          {
+            kind: 'targetingCostIncrease',
+            amount: Number(each[2]),
+            taxed: creatures,
+            perTarget: true,
+          },
+        ];
   }
 
   const unlock = lower.match(/^unlock costs you pay cost \{(\d+)\} less$/);
   if (unlock !== null) return [{ kind: 'unlockCostReduction', amount: Number(unlock[1]) }];
 
-  const tapped = lower.match(/^tapped (creatures you control) can block as though they were untapped$/);
+  const tapped = lower.match(
+    /^tapped (creatures you control) can block as though they were untapped$/,
+  );
   if (tapped !== null) {
     const creatures = parseMassSubject(tapped[1] as string, card);
     return creatures === null ? null : [{ kind: 'tappedMayBlock', creatures }];

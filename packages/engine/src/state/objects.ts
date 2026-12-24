@@ -1646,7 +1646,10 @@ function finalityApplies(obj: EngineObject): boolean {
 }
 
 /** Rest in Peace and its kin: the statics that exile a card that would go to a graveyard. */
-function graveyardToExileStatics(ctx: GameContext, obj: EngineObject): ReturnType<typeof gatherRuleStatics>[number][] {
+function graveyardToExileStatics(
+  ctx: GameContext,
+  obj: EngineObject,
+): ReturnType<typeof gatherRuleStatics>[number][] {
   return gatherRuleStatics(ctx).filter(({ controllerId, static: rule }) => {
     if (rule.kind !== 'graveyardToExile' || (!rule.includeTokens && obj.isToken)) return false;
     const subjectPlayer =
@@ -1667,7 +1670,10 @@ function graveyardToExileStatics(ctx: GameContext, obj: EngineObject): ReturnTyp
 }
 
 /** "When you do, create a 1/1 green Saproling creature token" (Nemata): a reflexive trigger. */
-function queueExiledInsteadTrigger(ctx: GameContext, entry: ReturnType<typeof gatherRuleStatics>[number]): void {
+function queueExiledInsteadTrigger(
+  ctx: GameContext,
+  entry: ReturnType<typeof gatherRuleStatics>[number],
+): void {
   const rule = entry.static;
   const source = ctx.state.battlefield.find((perm) => perm.cardId === entry.sourceCardId);
   if (rule.kind !== 'graveyardToExile' || rule.thenCreate === undefined || source === undefined)
@@ -1753,8 +1759,7 @@ function* graveyardDestination(
   const paying = statics.filter(
     ({ static: rule }) => rule.kind === 'graveyardToExile' && rule.thenCreate !== undefined,
   );
-  const plain =
-    statics.length > paying.length || finalityApplies(obj) || diesAsExile(ctx, obj);
+  const plain = statics.length > paying.length || finalityApplies(obj) || diesAsExile(ctx, obj);
   const exile = statics.length > 0 || plain;
   const shuffle = shufflesInsteadOfGraveyard(ctx, obj);
   if (exile && shuffle) {
@@ -4241,7 +4246,8 @@ export function* discardCard(
     hidden = choice.index === 0;
   }
   const causingPlayer = ctx.resolvingControllerId;
-  const opponentCaused = cause === 'effect' && causingPlayer !== undefined && causingPlayer !== playerId;
+  const opponentCaused =
+    cause === 'effect' && causingPlayer !== undefined && causingPlayer !== playerId;
   if (
     !hidden &&
     opponentCaused &&
@@ -4347,10 +4353,10 @@ export function* discardCard(
     enters
       ? { zone: 'battlefield', controllerId: playerId }
       : toLibrary
-      ? { zone: 'library', libraryPosition: 'top' }
-      : madness !== undefined
-        ? { zone: 'exile' }
-        : { zone: 'graveyard' },
+        ? { zone: 'library', libraryPosition: 'top' }
+        : madness !== undefined
+          ? { zone: 'exile' }
+          : { zone: 'graveyard' },
   );
   if (discarded !== null && discarded.zone === 'graveyard')
     (discarded as EngineCardObject).discardedTurn = ctx.state.turnNumber;
