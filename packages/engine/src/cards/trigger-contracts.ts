@@ -245,7 +245,7 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
         : family === 'attackDeclaration'
           ? ['attacker', 'attacking', 'perDefender', 'minAttackers', 'attackerFilter']
           : family === 'card'
-            ? ['player', 'filter', 'cycled']
+            ? ['player', 'filter', 'cycled', 'aggregate']
             : [
                 'player',
                 ...(head['when'] === 'playerDealtDamage'

@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "card": "Nylea's Colossus",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "nyleas-colossus-doubles",
+      "title": "Nylea's Colossus: power and toughness doubled",
+      "clauses": [1],
+      "instructions": ["Cast Nylea's Colossus and target Scenario Bear."],
+      "expectedOutcome": "Scenario Bear is 4/4 until end of turn.",
+      "seats": {
+        "P1": {
+          "hand": ["Nylea's Colossus"],
+          "battlefield": [
+            "Scenario Bear",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Nylea's Colossus/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Targets for Nylea/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 4,
+            "toughness": 4,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

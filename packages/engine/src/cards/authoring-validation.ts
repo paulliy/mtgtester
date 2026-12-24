@@ -1184,6 +1184,7 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
     [
       'powerOfTriggerObject',
       'toughnessOfTriggerObject',
+      'manaValueOfTriggerObject',
       'countersOnTriggerObject',
       'aurasYouControlledAttachedToTriggerObject',
       'triggerObjectMatches',
@@ -1809,6 +1810,9 @@ function nestedScope(
     )
   )
     return { ...(owningScope ?? { targets: [] }), providedScopeFields: ['stationPower'] };
+  // "That player" in a villainous choice is whoever faces it.
+  if (key === 'options' && record['op'] === 'villainousChoice' && owningScope !== undefined)
+    return { ...owningScope, eventPlayer: true };
   if (key === 'then' && ENERGY_PAYMENT_OPS.has(String(record['op'])) && owningScope !== undefined)
     return {
       ...owningScope,

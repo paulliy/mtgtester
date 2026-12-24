@@ -26,6 +26,7 @@
 
 import type { Color, ManaCostString } from '@mtg/shared';
 import type { Effect, KeywordAbility, ManaAbilitySpec, TokenSpec } from './ability';
+import type { StaticEffect } from './continuous-types';
 import { ofType } from './selector';
 import type { Value } from './value';
 import type { ParsedManaCost } from '../mana/cost';
@@ -756,6 +757,82 @@ export const MAP: TokenSpec = {
   ],
 };
 
+/** A Role (CR 111.10): a colorless Aura enchantment token, named for its kind, enchanting a creature. */
+function roleToken(
+  name: string,
+  staticEffects: StaticEffect[],
+  triggers?: TokenSpec['triggers'],
+): TokenSpec {
+  return {
+    name,
+    typeLine: 'Enchantment — Aura Role',
+    types: ['Enchantment'],
+    subtypes: ['Aura', 'Role'],
+    colors: [],
+    power: null,
+    toughness: null,
+    staticEffects: [
+      {
+        affects: { kind: 'attachedToSource' },
+        op: { layer: 7, sublayer: 'd', power: 1, toughness: 1 },
+      },
+      ...staticEffects,
+    ],
+    ...(triggers === undefined ? {} : { triggers }),
+  };
+}
+
+/** "Enchanted creature gets +1/+1 and has trample." */
+export const MONSTER_ROLE = roleToken('Monster', [
+  { affects: { kind: 'attachedToSource' }, op: { layer: 6, addKeyword: 'trample' } },
+]);
+
+/** "Enchanted creature gets +1/+1 and has ward {1}." */
+export const ROYAL_ROLE = roleToken('Royal', [
+  {
+    affects: { kind: 'attachedToSource' },
+    op: {
+      layer: 6,
+      addWard: {
+        kind: 'mana',
+        cost: parseManaCost('{1}' as ManaCostString).cost as ParsedManaCost,
+      },
+    },
+  },
+]);
+
+/** 'Enchanted creature gets +1/+1 and has "Whenever this creature attacks, scry 1."' */
+export const SORCERER_ROLE = roleToken('Sorcerer', [
+  {
+    affects: { kind: 'attachedToSource' },
+    op: {
+      layer: 6,
+      addTrigger: {
+        kind: 'triggered',
+        trigger: { when: 'attacks', subject: { kind: 'self' } },
+        targets: [],
+        effects: [{ op: 'scry', count: 1 }],
+        description: 'Whenever this creature attacks, scry 1.',
+      },
+    },
+  },
+]);
+
+/** "Enchanted creature gets +1/+1. When this token is put into a graveyard, each opponent loses 1 life." */
+export const WICKED_ROLE = roleToken(
+  'Wicked',
+  [],
+  [
+    {
+      kind: 'triggered',
+      trigger: { when: 'leavesBattlefield', subject: { kind: 'self' }, leavesTo: ['graveyard'] },
+      targets: [],
+      effects: [{ op: 'eachOpponentLosesLife', amount: 1 }],
+      description: 'When this token is put into a graveyard, each opponent loses 1 life.',
+    },
+  ],
+);
+
 // ---------------------------------------------------------------------------
 // The whole catalog, for structural lookup
 // ---------------------------------------------------------------------------
@@ -823,6 +900,10 @@ export const ALL_TOKENS: TokenSpec[] = [
   JUNK,
   LANDER,
   MAP,
+  MONSTER_ROLE,
+  ROYAL_ROLE,
+  SORCERER_ROLE,
+  WICKED_ROLE,
 ];
 
 /** A key two structurally-identical `TokenSpec`s always share, regardless of property order. */

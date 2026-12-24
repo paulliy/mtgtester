@@ -7,7 +7,6 @@
 import type { ManaCostString, OracleCard } from '@mtg/shared';
 import { parseManaCost } from '../../mana/cost';
 import type { Ability, CumulativeUpkeepCost, Effect, TargetSpec } from '../ability';
-import type { RuleStatic } from '../rule-statics';
 import { allOf, not, ofType, type Selector } from '../selector';
 import { constant, type Value } from '../value';
 
@@ -325,35 +324,3 @@ export function parseAfflict(text: string): Ability | null {
     description: `Afflict ${m[1] as string}`,
   };
 }
-
-/**
- * Decayed (CR 702.147a): "This creature can't block" and "When this creature attacks, sacrifice it
- * at end of combat."
- */
-export const DECAYED: { triggers: Ability[]; ruleStatics: RuleStatic[] } = {
-  ruleStatics: [{ kind: 'cantBlockMatching', filter: { kind: 'self' } }],
-  triggers: [
-    {
-      kind: 'triggered',
-      trigger: { when: 'attacks', subject: { kind: 'self' } },
-      optional: false,
-      targets: [],
-      effects: [
-        {
-          op: 'registerDelayedTrigger',
-          when: 'endOfCombat',
-          expiry: 'onFire',
-          target: 'source',
-          sameObject: true,
-          ability: {
-            kind: 'triggered',
-            targets: [],
-            effects: [{ op: 'sacrifice', target: 'triggerObject' }],
-            description: 'Decayed: sacrifice it at end of combat',
-          },
-        },
-      ],
-      description: 'Decayed: when this creature attacks, sacrifice it at end of combat',
-    },
-  ],
-};

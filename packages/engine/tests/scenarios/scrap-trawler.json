@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "card": "Scrap Trawler",
+  "supportCards": [
+    {
+      "name": "Scenario Crush",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target permanent."
+    },
+    {
+      "name": "Scenario Relic",
+      "typeLine": "Artifact",
+      "manaCost": "{3}",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Trinket",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "scrap-trawler-lesser-mana-value",
+      "title": "Scrap Trawler: an artifact with lesser mana value returns",
+      "clauses": [1],
+      "instructions": ["Destroy your Scenario Relic, which has mana value 3, with Scenario Crush."],
+      "expectedOutcome": "Scenario Trinket, with mana value 1, returns to your hand. Scenario Relic can't return itself.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Crush"],
+          "battlefield": ["Scrap Trawler", "Scenario Relic", "Mountain"],
+          "graveyard": ["Scenario Trinket"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Crush/",
+          "targets": ["Scenario Relic"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Trinket"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Relic"]
+          }
+        }
+      ]
+    }
+  ]
+}

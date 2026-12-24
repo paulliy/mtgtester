@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "card": "Jadar, Ghoulcaller of Nephalia",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "jadar-ghoulcaller-of-nephalia-decayed-zombie",
+      "title": "Jadar, Ghoulcaller of Nephalia: no creature with decayed",
+      "clauses": [1],
+      "instructions": ["Move to your end step."],
+      "expectedOutcome": "P1 creates a 2/2 Zombie with decayed.",
+      "continue": {
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Jadar, Ghoulcaller of Nephalia"]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "stats": {
+            "card": "Zombie",
+            "power": 2,
+            "toughness": 2,
+            "player": "P1"
+          }
+        },
+        {
+          "keywords": {
+            "card": "Zombie",
+            "player": "P1",
+            "has": ["decayed"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "card": "Hate Mirage",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "hate-mirage-copies-two",
+      "title": "Hate Mirage: a hasty copy of each creature chosen",
+      "clauses": [1],
+      "instructions": ["Cast Hate Mirage on P2's Scenario Bear and Scenario Ogre."],
+      "expectedOutcome": "P1 has a token copy of each, with haste.",
+      "seats": {
+        "P1": {
+          "hand": ["Hate Mirage"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Hate Mirage/"
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Bear"
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Ogre"
+        }
+      ],
+      "expect": [
+        {
+          "keywords": {
+            "card": "Scenario Bear",
+            "player": "P1",
+            "has": ["haste"]
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Ogre",
+            "player": "P1",
+            "has": ["haste"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Bear", "Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

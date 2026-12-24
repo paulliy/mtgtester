@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "card": "Capital Punishment",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "capital-punishment-every-vote-counts",
+      "title": "Capital Punishment: one sacrifice for each death vote and one discard for each taxes vote",
+      "clauses": [1],
+      "instructions": ["Cast Capital Punishment. P1 and P2 vote for death, P3 and P4 for taxes."],
+      "expectedOutcome": "P2 sacrifices both Scenario Bears and discards both cards.",
+      "seats": {
+        "P1": {
+          "hand": ["Capital Punishment"],
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Swamp", "Swamp", "Swamp"]
+        },
+        "P2": {
+          "hand": ["Island", "Forest"],
+          "battlefield": ["Scenario Bear", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Capital Punishment/"
+        },
+        {
+          "player": "P1",
+          "choose": "Vote for death"
+        },
+        {
+          "player": "P2",
+          "choose": "Vote for death"
+        },
+        {
+          "player": "P3",
+          "choose": "Vote for taxes"
+        },
+        {
+          "player": "P4",
+          "choose": "Vote for taxes"
+        },
+        {
+          "player": "P2",
+          "choose": "Discard Island"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Bear", "Scenario Bear", "Island", "Forest"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "lacks": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "card": "Determined Iteration",
+  "supportCards": [
+    {
+      "name": "Scenario Rally",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Create a 2/2 green Bear creature token with vigilance."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "determined-iteration-hasty-copy",
+      "title": "Determined Iteration: populate, haste, then sacrifice",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Rally, move to combat and attack P2 with the new Bear."],
+      "expectedOutcome": "The copy has vigilance and haste and deals 2 damage. It is sacrificed at the end step, and the first Bear stays.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Rally"],
+          "battlefield": ["Determined Iteration", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Rally/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "stats": {
+            "card": "Bear",
+            "player": "P1",
+            "power": 2,
+            "toughness": 2
+          }
+        }
+      ]
+    }
+  ]
+}

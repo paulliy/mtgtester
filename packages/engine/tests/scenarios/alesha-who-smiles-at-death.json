@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "card": "Alesha, Who Smiles at Death",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "alesha-who-smiles-at-death-returns-attacking",
+      "title": "Alesha, Who Smiles at Death: a creature card returns attacking",
+      "clauses": [2],
+      "instructions": [
+        "Attack P2 with Alesha, pay the cost, and return Scenario Bear. It attacks P2 too."
+      ],
+      "expectedOutcome": "P2 takes 3 damage from Alesha and 2 from Scenario Bear.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Alesha, Who Smiles at Death", "Swamp", "Plains"],
+          "graveyard": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Pay /"
+        },
+        {
+          "player": "P1",
+          "choose": "/P2/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 35
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

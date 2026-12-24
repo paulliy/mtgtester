@@ -705,7 +705,6 @@ export function registerLIVING_ENERGYOverrides(): void {
     '775617cd-7264-4365-94c4-ffae4eb9ec8b',
     'Aetherflux Conduit',
     [
-      'Whenever you cast a spell, you get an amount of {E} equal to the amount of mana spent to cast that spell.',
       '{T}, Pay fifty {E}: Draw seven cards. You may cast any number of spells from your hand without paying their mana costs.',
     ],
     AETHERFLUX_CONDUIT_DEF,

@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "card": "Refurbished Familiar",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "refurbished-familiar-one-cannot",
+      "title": "Refurbished Familiar: an opponent with no hand",
+      "clauses": [3],
+      "instructions": [
+        "Cast Refurbished Familiar. P2 discards Island, and P3 and P4 have no cards."
+      ],
+      "expectedOutcome": "P2 discards Island and P1 draws two cards.",
+      "seats": {
+        "P1": {
+          "hand": ["Refurbished Familiar"],
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Swamp"],
+          "libraryTop": ["Plains", "Forest"]
+        },
+        "P2": {
+          "hand": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Refurbished Familiar/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Plains", "Forest"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

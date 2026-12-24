@@ -335,7 +335,6 @@ describe('return this card from your graveyard to the battlefield', () => {
     for (const text of [
       '{1}{B}: Return this card from your graveyard to the battlefield. Activate only if a non-Skeleton creature you controlled was exiled this turn.',
       '{1}{B}: Return this card from your graveyard to the battlefield attached to target creature.',
-      '{1}{B}: Return target creature card from your graveyard to the battlefield tapped and attacking.',
     ])
       expect(interpretCard(lineCard(text)).modeled, text).toBe(false);
   });
