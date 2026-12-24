@@ -81,7 +81,7 @@ describe('Tier 3 modal triggered and activated abilities', () => {
     const modes = def.activatedAbilities[0]?.ability.modes;
     expect(def.modeled, def.unmodeledReasons.join('; ')).toBe(true);
     expect(modes).toMatchObject({ minChoices: 3, maxChoices: 3, repeatable: true });
-    expect(modes?.options[1]?.description).toBe('vitality: you gain 1 life');
+    expect(modes?.options[1]?.description).toBe('Vitality: You gain 1 life');
 
     const ctx = pod('tier3-repeatable-modal');
     const player = p1(ctx);
@@ -100,7 +100,7 @@ describe('Tier 3 modal triggered and activated abilities', () => {
       ),
       (decision) => {
         const index = decision.options.findIndex(
-          (option) => option.description.split('vitality').length - 1 === 3,
+          (option) => option.description.split('Vitality').length - 1 === 3,
         );
         return { index: Math.max(0, index), targets: new Map() };
       },
