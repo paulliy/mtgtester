@@ -14122,6 +14122,7 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await passStackUntil(page, permanent(page, 'P1', 'Riders of Gavony'));
       await attack(page, [['Scenario Squire', 'P2']]);
       await passUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+    },
     'ad-nauseam-repeat-then-stop': async (page) => {
       await castOnly(page, 'Ad Nauseam');
       await decide(page, 'Repeat');
