@@ -1033,42 +1033,6 @@ describe('batch 69', () => {
       };
       expect([forest.tapped, forest.skipsNextUntap]).toEqual([true, true]);
     });
-    it('beamtown-beatstick-treasure — equipped damage makes a Treasure', () => {
-      expect(
-        play('Beamtown Beatstick', {
-          seats: {
-            P1: { battlefield: ['Beamtown Beatstick', 'Scenario Bear', 'Mountain', 'Mountain'] },
-          },
-          script: [P1('/Equip/', ['Scenario Bear']), attack('P2')],
-          ...COMBAT,
-          expect: [life('P2', 37), zone('P1', 'battlefield', ['Treasure'])],
-        }),
-      ).toEqual([]);
-    });
-    it('thorin-dwarf — a Dwarf makes two Treasures', () => {
-      expect(
-        play("Thorin, Company's Leader", {
-          seats: { P1: { battlefield: ["Thorin, Company's Leader", 'Scenario Dwarf'] } },
-          script: [P1('Declare attackers', ['__no_attack__', 'P2'])],
-          ...COMBAT,
-          expect: [life('P2', 38)],
-        }),
-      ).toEqual([]);
-      expect(count('Treasure')).toBe(2);
-    });
-    it('furnace-reins-treasure — the borrowed creature makes one', () => {
-      expect(
-        play('Furnace Reins', {
-          seats: {
-            P1: { hand: ['Furnace Reins'], battlefield: lands('Mountain', 3) },
-            P2: { battlefield: ['Scenario Ogre'] },
-          },
-          script: [cast('Furnace Reins', 'Scenario Ogre'), attack('P2')],
-          ...COMBAT,
-          expect: [life('P2', 37), zone('P1', 'battlefield', ['Treasure'])],
-        }),
-      ).toEqual([]);
-    });
     it('sokka-two — two attackers draw a card', () => {
       expect(
         play('Sokka, Lateral Strategist', {

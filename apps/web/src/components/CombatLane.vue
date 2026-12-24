@@ -389,8 +389,9 @@ const confirmWord = computed(() => (props.model?.kind === 'attackers' ? 'attacks
 }
 .lane-beats li {
   position: relative;
-  flex: 1;
-  padding-top: 0.4rem;
+  /* Each step is as wide as its label at least: "First strike" is longer than an equal share. */
+  flex: 1 0 auto;
+  padding: 0.4rem 0.5rem 0 0;
   border-top: 1px solid var(--rule);
   white-space: nowrap;
 }
@@ -402,6 +403,9 @@ const confirmWord = computed(() => (props.model?.kind === 'attackers' ? 'attacks
   border-top: 2px solid var(--ink);
   padding-top: calc(0.4rem - 1px);
   color: var(--ink);
+}
+.lane-beats li:last-child {
+  padding-right: 0;
 }
 .lane-beats li.now::before {
   content: '';

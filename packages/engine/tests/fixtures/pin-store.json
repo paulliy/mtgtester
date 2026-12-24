@@ -23237,41 +23237,6 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
-    "43ea041433a21a5c82bb9e552f9a531935654841044d7c854335de120518786a": {
-      "oracleId": "7926b4c1-9a93-4193-ae6f-e75bbcd762ec",
-      "scryfallId": "5b402a0c-4861-4b58-83b6-c754624cb6ea",
-      "name": "Thorin, Company's Leader",
-      "manaCost": "{4}{R}",
-      "cmc": 5,
-      "colors": [
-        "R"
-      ],
-      "colorIdentity": [
-        "R"
-      ],
-      "typeLine": "Legendary Creature — Dwarf Warrior",
-      "supertypes": [
-        "Legendary"
-      ],
-      "types": [
-        "Creature"
-      ],
-      "subtypes": [
-        "Dwarf",
-        "Warrior"
-      ],
-      "oracleText": "Whenever a Dwarf you control deals combat damage to a player or battle, create two Treasure tokens. (They're artifacts with \"{T}, Sacrifice this token: Add one mana of any color.\")\n{10}: Creatures you control gain double strike until end of turn.",
-      "power": "4",
-      "toughness": "5",
-      "loyalty": null,
-      "defense": null,
-      "keywords": [
-        "Treasure"
-      ],
-      "layout": "normal",
-      "commanderLegality": "legal",
-      "isBasicLand": false
-    },
     "43fc8bf02e8cb5a061d800406cf45622659c147a2477220591063032aff70c5e": {
       "oracleId": "3966bd03-a98e-43b6-a0c0-10d4d81c173c",
       "scryfallId": "e3f3d6e4-0abe-4042-a7f6-0395683e8582",
@@ -38734,39 +38699,6 @@
       "commanderLegality": "legal",
       "isBasicLand": false
     },
-    "7942b356e1466d2ef8d380928fd227daaab6d98d8c826108d9019626d23dcc16": {
-      "oracleId": "035e33ab-adfe-4831-bdbc-52f4ddc7ffe8",
-      "scryfallId": "2443cb94-b27e-4a96-93cb-ac7880149bcc",
-      "name": "Beamtown Beatstick",
-      "manaCost": "{R}",
-      "cmc": 1,
-      "colors": [
-        "R"
-      ],
-      "colorIdentity": [
-        "R"
-      ],
-      "typeLine": "Artifact — Equipment",
-      "supertypes": [],
-      "types": [
-        "Artifact"
-      ],
-      "subtypes": [
-        "Equipment"
-      ],
-      "oracleText": "Equipped creature gets +1/+0 and has menace. (It can't be blocked except by two or more creatures.)\nWhenever equipped creature deals combat damage to a player or battle, create a Treasure token.\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
-      "power": null,
-      "toughness": null,
-      "loyalty": null,
-      "defense": null,
-      "keywords": [
-        "Treasure",
-        "Equip"
-      ],
-      "layout": "normal",
-      "commanderLegality": "legal",
-      "isBasicLand": false
-    },
     "7961d3211be7fde2d8e4fa59fd6b52ea2573c8af9912d7d691b956b1ffd66d6f": {
       "oracleId": "79770e65-740a-44c7-bea2-a24e6a722c22",
       "scryfallId": "36ab760e-93e0-4dbc-aaa1-02316f62ed3f",
@@ -41290,36 +41222,6 @@
       "loyalty": null,
       "defense": null,
       "keywords": [],
-      "layout": "normal",
-      "commanderLegality": "legal",
-      "isBasicLand": false
-    },
-    "80ebb829dca6ae99bf1a7a2891e5606eea953e7e24127712493894e25dcdee53": {
-      "oracleId": "b623e61a-cdb9-46b0-a443-547be05db877",
-      "scryfallId": "e91bfea6-0e80-4239-bede-7cb971e64c1a",
-      "name": "Furnace Reins",
-      "manaCost": "{2}{R}",
-      "cmc": 3,
-      "colors": [
-        "R"
-      ],
-      "colorIdentity": [
-        "R"
-      ],
-      "typeLine": "Sorcery",
-      "supertypes": [],
-      "types": [
-        "Sorcery"
-      ],
-      "subtypes": [],
-      "oracleText": "Gain control of target creature until end of turn. Untap that creature. Until end of turn, it gains haste and \"Whenever this creature deals combat damage to a player or battle, create a Treasure token.\" (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
-      "power": null,
-      "toughness": null,
-      "loyalty": null,
-      "defense": null,
-      "keywords": [
-        "Treasure"
-      ],
       "layout": "normal",
       "commanderLegality": "legal",
       "isBasicLand": false

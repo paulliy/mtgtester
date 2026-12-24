@@ -2049,7 +2049,9 @@ function parseStaticLine(lower: string, card: OracleCard): StaticEffect[] | null
     const granted = parseStaticLine(sparing[1] as string, card);
     if (granted?.some(({ op }) => 'addProtection' in op) !== true) return null;
     return granted.map((effect) =>
-      'addProtection' in effect.op ? { ...effect, op: { ...effect.op, sparesAuras: true } } : effect,
+      'addProtection' in effect.op
+        ? { ...effect, op: { ...effect.op, sparesAuras: true } }
+        : effect,
     );
   }
   const effects = parseStaticLineShapes(lower, card) ?? parseCharacteristicStatic(lower, card);
