@@ -5772,6 +5772,18 @@ button.selected,
   .opponent > header .seat-sub > .deck-colors {
     margin-right: 0.4em;
   }
+  /* A player who is out keeps only a sliver, so their name takes a whole line under the rest. */
+  .opponent.out > header .seat-name {
+    grid-area: 2 / 1 / 3 / -1;
+    overflow-wrap: anywhere;
+  }
+  .opponent.out > header .seat-sub {
+    grid-area: 1 / 2 / 2 / 6;
+  }
+  .opponent.out > header > .id-badge,
+  .opponent.out > header > .life-badge {
+    grid-row: 1;
+  }
 }
 
 /* A phone on its side has no height to spare: the bar stays on one line, with the current phase by

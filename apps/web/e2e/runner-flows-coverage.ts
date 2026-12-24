@@ -10511,6 +10511,19 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
     'vorpal-sword-loses-the-game': async (page) => {
       await activateNamed(page, 'Vorpal Sword', /Until end of turn/);
       await attack(page, [['Scenario Bear', 'P2']]);
+      // P2 is out and keeps a narrow panel: the name has the panel's whole width to itself.
+      const out = page.locator('.opponent.out[data-seat="P2"]');
+      await passUntil(page, out);
+      const desktop = page.viewportSize()!;
+      await page.setViewportSize({ width: 1366, height: 768 });
+      const width = async (part: Locator) => (await part.boundingBox())!.width;
+      await expect
+        .poll(
+          async () =>
+            (await width(out.locator('.seat-name'))) / (await width(out.locator('header'))),
+        )
+        .toBeGreaterThan(0.95);
+      await page.setViewportSize(desktop);
       await passUntil(page, gameOver(page));
       await expect(logLine(page, /P2[^]*loses the game/)).toBeVisible();
     },
