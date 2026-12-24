@@ -300,3 +300,71 @@ test('a seeded player game plays a land, casts a spell, and abandons cleanly', a
   await expect(page).toHaveURL(/\/$/);
   await expect(page.getByRole('heading', { name: 'New game' })).toBeVisible();
 });
+
+/** Give P2 the initiative and a dungeon room in every board state the server sends. */
+function giveInitiative(value: unknown): void {
+  if (Array.isArray(value)) value.forEach(giveInitiative);
+  else if (typeof value === 'object' && value !== null) {
+    const state = value as { initiativeSeat?: string; seats?: unknown };
+    if (Array.isArray(state.seats)) {
+      const p2 = state.seats.find((seat) => seat?.seat === 'P2' && 'life' in seat);
+      if (p2 !== undefined) {
+        state.initiativeSeat = 'P2';
+        p2.dungeon = { name: 'Undercity', room: 'Secret Entrance', text: 'Search your library.' };
+      }
+    }
+    Object.values(value).forEach(giveInitiative);
+  }
+}
+
+test("an opponent's initiative and dungeon room are readable beside their name", async ({
+  page,
+}) => {
+  await page.routeWebSocket('**/ws', (socket) => {
+    const server = socket.connectToServer();
+    server.onMessage((frame) => {
+      const message: unknown = JSON.parse(String(frame));
+      giveInitiative(message);
+      socket.send(JSON.stringify(message));
+    });
+  });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Start game' }).click();
+  await expect(page).toHaveURL(/\/game$/);
+  await page.getByRole('button', { name: /^Keep \d+$/ }).click({ timeout: 60_000 });
+
+  const header = page.locator('.opponent > header').first();
+  const badges = header.locator('.monarch-badge');
+  await expect(badges).toHaveText(['INITIATIVE', 'Secret Entrance'], { timeout: 60_000 });
+  // Badges in one narrow seat used to be printed on top of each other.
+  for (const viewport of [
+    { width: 1280, height: 800 },
+    { width: 1024, height: 768 },
+    { width: 390, height: 844 },
+  ]) {
+    await page.setViewportSize(viewport);
+    await expect
+      .poll(
+        async () => {
+          const boxes = await header
+            .locator('.seat-name, .monarch-badge, .life-badge')
+            .evaluateAll((parts) => parts.map((part) => part.getBoundingClientRect().toJSON()));
+          return boxes.some((a, i) =>
+            boxes
+              .slice(i + 1)
+              .some(
+                (b) =>
+                  Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 &&
+                  Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1,
+              ),
+          );
+        },
+        { message: `nothing overlaps at ${viewport.width} wide` },
+      )
+      .toBe(false);
+  }
+
+  await page.getByRole('button', { name: 'Leave game', exact: true }).click();
+  await page.getByRole('button', { name: 'Confirm Abandon' }).click();
+  await expect(page).toHaveURL(/\/$/);
+});
