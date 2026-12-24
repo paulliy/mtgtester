@@ -863,6 +863,33 @@ describe('a counted amount', () => {
     expect(search(ctx, parseManaCost('{12}{W}').cost!, true)).not.toEqual({ plan: null });
   }, 30_000);
 
+  const background = () =>
+    oracle({
+      name: 'Test Background',
+      typeLine: 'Legendary Enchantment — Background',
+      manaCost: '{B}',
+      oracleText: 'Commander creatures you own get +3/+3 and have flying.',
+      power: null,
+      toughness: null,
+    });
+
+  it('stateful-planner-background — "commander creatures you own" at the table keeps the bound (random deck 2784)', () => {
+    const ctx = brigidWithTreasure();
+    spawn(ctx, 'P2', background());
+    expect(search(ctx, parseManaCost('{13}{W}').cost!, true)).toEqual({ plan: null });
+    expect(search(ctx, parseManaCost('{12}{W}').cost!, true)).not.toEqual({ plan: null });
+  }, 30_000);
+
+  it('stateful-planner-background-agrees — on a small board both searches agree on every cost', () => {
+    const ctx = board((c) => {
+      spawn(c, 'P1', orchard());
+      spawn(c, 'P1', treasure());
+      spawn(c, 'P1', plains());
+      spawn(c, 'P1', background());
+    });
+    for (const cost of [...COSTS, '{2}{W}', '{3}', '{4}', '{1}{G}{W}']) agree(ctx, cost);
+  });
+
   it('stateful-planner-counted-power-agrees — on a small board both searches agree on every cost', () => {
     const ctx = board((c) => {
       spawn(c, 'P1', brigid());

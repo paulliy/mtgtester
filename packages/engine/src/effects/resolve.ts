@@ -5468,6 +5468,9 @@ function* executeAbilityEffects(
         break;
       }
       case 'destroy': {
+        // Nothing destroyed yet is a fact too: a target that survives, or has already left, must
+        // read as none destroyed rather than as a destruction that never ran.
+        scope.destroyedThisWay ??= [];
         const t = ref(effect.target);
         if (t === null) break;
         const perm = findPermanent(ctx, t);

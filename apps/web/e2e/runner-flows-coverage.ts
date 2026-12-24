@@ -12448,6 +12448,14 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await passStackUntil(page, life(page, 'P1').filter({ hasText: '44' }));
       await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Hulk')).toHaveCount(1);
     },
+    'noxious-gearhulk-target-survives': async (page) => {
+      await castOnly(page, 'Noxious Gearhulk');
+      await passStackUntil(page, page.getByRole('button', { name: 'Yes', exact: true }).first());
+      await decide(page, 'Yes');
+      await passStackUntil(page, logLine(page, /Noxious Gearhulk.*resolves/));
+      await expect(permanent(page, 'P2', 'Scenario Idol')).toHaveCount(1);
+      await expect(life(page, 'P1').filter({ hasText: '40' })).toHaveCount(1);
+    },
     'nightmare-shepherd-one-one-copy': async (page) => {
       await castTargeting(page, 'Scenario Doom', ['P1', 'Scenario Hulk']);
       await passStackUntil(page, page.getByRole('button', { name: 'Yes', exact: true }).first());
