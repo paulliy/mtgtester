@@ -542,6 +542,7 @@ function foldGameState(ctx: GameContext, includeGameState: boolean): void {
     // "As long as an artifact entered the battlefield under your control this turn" (a static
     // reading `turnHistoryCount`): the records only grow within a turn, so their sizes suffice.
     feed(s.turnHistory?.entered?.length ?? 0);
+    feed(s.turnHistory?.created?.length ?? 0);
     feed(s.turnHistory?.died?.length ?? 0);
     feed(Object.keys(s.turnHistory?.permanentLeftBattlefield ?? {}).length);
     feed(Object.keys(s.turnHistory?.descended ?? {}).length);

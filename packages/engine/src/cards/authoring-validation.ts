@@ -94,7 +94,7 @@ function checkReference(
         inner,
         `${path}.controllerOf`,
         {
-          domains: ['permanent', 'spell'],
+          domains: ['permanent', 'spell', 'stackAbility'],
           selection: 'ordinary',
           nonTargetRefs: ['triggerObject'],
         },
@@ -1241,9 +1241,13 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
       issues,
     );
   if (
-    ['powerOfTarget', 'toughnessOfTarget', 'countersOnTarget', 'manaValueOfTarget'].includes(
-      String(valueKind),
-    )
+    [
+      'powerOfTarget',
+      'toughnessOfTarget',
+      'countersOnTarget',
+      'manaValueOfTarget',
+      'colorsOfTarget',
+    ].includes(String(valueKind))
   ) {
     if (record['target'] === 'attachedToSource')
       issues.push({
@@ -1799,6 +1803,26 @@ function nestedScope(
     return {
       ...owningScope,
       scopeFields: new Set([...(owningScope.scopeFields ?? []), 'energyPaid']),
+    };
+  if (key === 'then' && record['op'] === 'sacrificeOneThen' && owningScope !== undefined)
+    return {
+      ...owningScope,
+      scopeFields: new Set([
+        ...(owningScope.scopeFields ?? []),
+        'sacrificedPower',
+        'sacrificedToughness',
+        'sacrificedManaValue',
+        'sacrificedLegendary',
+      ]),
+    };
+  if (
+    ['branches', 'elseBranch'].includes(key) &&
+    record['op'] === 'revealTopThen' &&
+    owningScope !== undefined
+  )
+    return {
+      ...owningScope,
+      scopeFields: new Set([...(owningScope.scopeFields ?? []), 'revealedManaValue']),
     };
   if (key === 'then' && record['op'] === 'mayPayEnergyThenReflexive' && owningScope !== undefined)
     return {

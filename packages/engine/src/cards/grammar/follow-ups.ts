@@ -334,7 +334,7 @@ function parseIfNow(
   sentence: Sentence,
 ): Effect[] | null {
   const m = s.match(
-    /^if (it's (?:not )?your turn|you (?:don't )?control(?:led)? [^,]+|that (?:permanent|creature|artifact|enchantment) had mana value \d+ or (?:less|greater)), (.+)$/,
+    /^if (it's (?:not )?your turn|you (?:don't )?control(?:led)? [^,]+|this spell was cast from (?:a graveyard|anywhere other than your hand)|that (?:permanent|creature|artifact|enchantment) had mana value \d+ or (?:less|greater)), (.+)$/,
   );
   // "Instead" replaces an earlier instruction, which this only adds to.
   if (m === null || /\b(?:instead|end the turn)\b/.test(m[2] as string)) return null;

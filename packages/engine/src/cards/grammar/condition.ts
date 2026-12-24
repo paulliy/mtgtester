@@ -136,6 +136,27 @@ function parseConditionClauseUntraced(clause: string, card: OracleCard): Conditi
       );
   }
   if (clause === 'this spell was cast from a graveyard') return { kind: 'castFromGraveyard' };
+  if (clause === 'this spell was cast from anywhere other than your hand')
+    return { kind: 'castFromElsewhereThanHand' };
+  // "If you control more creatures of the chosen type than each other player" (Peer Pressure): no
+  // opponent controls as many. With none of your own, every opponent does.
+  {
+    const m = clause.match(/^you control more (.+) than each other player$/);
+    const selector = m === null ? null : parseSubject(m[1] as string, card);
+    if (selector !== null)
+      return {
+        kind: 'compareValues',
+        left: { kind: 'opponentsControllingMore', selector, orAsMany: true },
+        cmp: '<=',
+        right: constant(0),
+      };
+  }
+  // "If you've cast both a creature spell and a noncreature spell this turn" (Fae Offering).
+  if (clause === "you've cast both a creature spell and a noncreature spell this turn") {
+    const cast = (filter: Selector): Condition =>
+      atLeast({ kind: 'spellsCastThisTurn', filter }, 1);
+    return { kind: 'allOf', of: [cast(ofType('Creature')), cast(not(ofType('Creature')))] };
+  }
   // "if the sacrificed creature was legendary" (Nasty End), "if the sacrificed creature's
   // toughness was 4 or greater" (Witch's Oven): the permanent the cost took, as it last was.
   if (/^the sacrificed (?:creature|artifact|permanent) was legendary$/.test(clause))
@@ -727,9 +748,16 @@ function parseMoreConditions(clause: string, card: OracleCard): Condition | null
     if (n !== null) return atLeast({ kind: 'cardTypesInYourGraveyard' }, n);
   }
   {
-    const m = clause.match(/^creatures you control have total power (\w+) or greater$/);
-    const n = m === null ? null : parseAmount(m[1] as string);
-    if (n !== null) return { kind: 'totalCreaturePower', scope: 'you', cmp: '>=', n };
+    const m = clause.match(/^creatures you control have total (power|toughness) (\w+) or greater$/);
+    const n = m === null ? null : parseAmount(m[2] as string);
+    if (n !== null)
+      return {
+        kind: 'totalCreaturePower',
+        scope: 'you',
+        cmp: '>=',
+        n,
+        ...(m?.[1] === 'toughness' ? { stat: 'toughness' as const } : {}),
+      };
   }
   // Per-opponent and per-player tallies (cost reductions such as Hagra Mauling, Into the Story,
   // Gwaihir, Distorted Curiosity, Even the Score, Ertai's Scorn): "an opponent" asks whether any

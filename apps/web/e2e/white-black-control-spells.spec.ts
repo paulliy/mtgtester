@@ -74,6 +74,21 @@ test('Restoration Magic casts the Cura tier and protects a chosen permanent', as
   await spell.click();
   const cura = page.getByRole('button', { name: /Cura/ });
   await expect(cura).toBeVisible();
+  // On a small laptop or a tablet the ways to cast it come first: nothing covers the top two.
+  const windowSize = page.viewportSize()!;
+  await page.setViewportSize({ width: 1024, height: 768 });
+  const uncovered = () =>
+    page.locator('.source-action-row > button:first-child').evaluateAll((buttons) =>
+      buttons.slice(0, 2).map((button) => {
+        const box = button.getBoundingClientRect();
+        const x = box.left + box.width / 2;
+        return [box.top + 3, box.bottom - 3].every((y) =>
+          button.contains(document.elementFromPoint(x, y)),
+        );
+      }),
+    );
+  await expect.poll(uncovered).toEqual([true, true]);
+  await page.setViewportSize(windowSize);
   await cura.click();
   await expect(page.getByText(/Target 1 of 1/)).toBeVisible();
   await permanent(page, 'Lab P1 Cura Target').click();

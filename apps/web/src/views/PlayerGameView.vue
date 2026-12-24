@@ -683,6 +683,10 @@ const selectedSourceActions = computed(() =>
     ? []
     : sourceActions.value.filter((action) => sourceId(action) === focusedSourceId.value),
 );
+/** You picked a card with several uses, and the tray lists them. */
+const choosingSourceAction = computed(
+  () => focusedSourceId.value !== null && selectedSourceActions.value.length > 0,
+);
 const selectedSourceGrouped = computed(() =>
   groupByXFamily(selectedSourceActions.value, (action) => entryFor(request.value, action)?.xFamily),
 );
@@ -3001,7 +3005,7 @@ function abandon(): void {
                 <p v-else-if="combatPlan.mode === 'replaying'" class="tray-hint">
                   Submitting your {{ combatPlan.kind === 'attackers' ? 'attacks' : 'blocks' }}…
                 </p>
-                <template v-else-if="focusedSourceId !== null && selectedSourceActions.length > 0">
+                <template v-else-if="choosingSourceAction">
                   <div class="tray-heading">
                     <strong>{{ selectedSourceName ?? 'Selected card' }}</strong
                     ><span>Choose an action</span>
@@ -3080,11 +3084,12 @@ function abandon(): void {
                   <p class="prompt" :class="{ 'dt-sr': isPlainPriority(request) }">
                     {{ promptOf(request) }}
                   </p>
-                  <!-- Pinned while there are few of them: a long list would cover the question. -->
+                  <!-- Pinned while there are few of them: a long list would cover the question. Not
+                       while you pick how to use a card, whose choices they would cover. -->
                   <div
                     v-if="immediateActions.length > 0"
                     class="quick-actions"
-                    :class="{ pinned: immediateActions.length <= 3 }"
+                    :class="{ pinned: immediateActions.length <= 3 && !choosingSourceAction }"
                   >
                     <button
                       v-for="(action, i) in immediateActions"

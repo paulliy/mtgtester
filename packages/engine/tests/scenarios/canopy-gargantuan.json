@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "card": "Canopy Gargantuan",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "canopy-gargantuan-own-toughness",
+      "title": "Canopy Gargantuan: counters equal to its own toughness",
+      "clauses": [1, 2],
+      "instructions": ["Let your next upkeep begin."],
+      "expectedOutcome": "Scenario Bear gets two +1/+1 counters and Scenario Ogre three. Canopy Gargantuan gets none.",
+      "continue": {
+        "throughUpkeeps": 4
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Canopy Gargantuan", "Scenario Bear", "Scenario Ogre"]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 4,
+            "toughness": 4,
+            "player": "P1"
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Ogre",
+            "power": 6,
+            "toughness": 6,
+            "player": "P1"
+          }
+        },
+        {
+          "stats": {
+            "card": "Canopy Gargantuan",
+            "power": 7,
+            "toughness": 7,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

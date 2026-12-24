@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "card": "Peer Pressure",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "peer-pressure-steals-the-type",
+      "title": "Peer Pressure: more of the type than anyone else",
+      "clauses": [1],
+      "instructions": [
+        "Cast Peer Pressure and choose Bear. You control two Bears and P2 controls one."
+      ],
+      "expectedOutcome": "P1 gains control of P2's Scenario Bear, but not of Scenario Ogre.",
+      "seats": {
+        "P1": {
+          "hand": ["Peer Pressure"],
+          "battlefield": ["Scenario Bear", "Scenario Bear", "Island", "Island", "Island", "Island"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Peer Pressure/"
+        },
+        {
+          "player": "P1",
+          "choose": "Bear"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear", "Scenario Bear", "Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"],
+            "lacks": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}
