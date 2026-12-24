@@ -269,7 +269,7 @@ function validateTargets(
       issues.push({ path: `${at}.controller`, message: 'unknown target controller scope' });
     if (
       spec.graveyardOwnerScope !== undefined &&
-      !['controller', 'opponent', 'any'].includes(spec.graveyardOwnerScope)
+      !['controller', 'opponent', 'any', 'eventPlayer'].includes(spec.graveyardOwnerScope)
     )
       issues.push({ path: `${at}.graveyardOwnerScope`, message: 'unknown graveyard owner scope' });
     if (
@@ -690,7 +690,8 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
           ? scope?.providedEventObject
           : trigger.when === 'discardsCard'
             ? 'card'
-            : trigger.subject?.kind !== 'permanent'
+            : trigger.subject?.kind !== 'permanent' &&
+                (trigger as { objectIsDamaged?: unknown }).objectIsDamaged !== true
               ? undefined
               : ['putIntoGraveyardFromAnywhere', 'leavesGraveyard'].includes(trigger.when ?? '')
                 ? 'card'
@@ -1645,6 +1646,13 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
       visit(entry, `${path}.${key}`, issues, { ...owningScope, eventObject: 'permanent' });
     } else if ((key === 'then' || key === 'thenWithArmy') && record['op'] === 'amass') {
       // Both are about the Army that was amassed, their trigger object.
+      visit(entry, `${path}.${key}`, issues, {
+        ...(owningScope ?? { targets: [] }),
+        eventObject: 'permanent',
+        providedEventObject: 'permanent',
+      });
+    } else if (key === 'then' && record['op'] === 'forEachChosen') {
+      // Each chosen permanent in turn is the trigger object.
       visit(entry, `${path}.${key}`, issues, {
         ...(owningScope ?? { targets: [] }),
         eventObject: 'permanent',

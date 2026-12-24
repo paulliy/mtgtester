@@ -495,6 +495,9 @@ function parseMoreCounts(text: string, card: OracleCard): Value | null {
   if (/^the number of cards? you(?:'ve| have) discarded this turn$/.test(text))
     return { kind: 'cardsDiscardedThisTurn' };
   // The cards an "up to X target" trigger on scrying counts (Elrond, Master of Healing).
+  // "… where X is the amount of damage this creature dealt to that player" (Venerable Warsinger).
+  if (/^the amount of damage (?:~|this creature) dealt to that player$/.test(text))
+    return { kind: 'damageDealt' };
   if (text === 'the number of cards looked at while scrying this way')
     return { kind: 'damageDealt' };
   // "The number of creatures you control plus the number of Foods you control": a permanent that is

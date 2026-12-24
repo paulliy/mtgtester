@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "card": "Rise of the Witch-king",
+  "supportCards": [
+    {
+      "name": "Scenario Elf",
+      "typeLine": "Creature — Elf",
+      "manaCost": "{1}",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Relic",
+      "typeLine": "Artifact",
+      "manaCost": "{3}",
+      "oracleText": "{T}: Add {C}."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "rise-of-the-witch-king-another-card",
+      "title": "Rise of the Witch-king: another card than the one sacrificed",
+      "clauses": [1],
+      "instructions": ["Cast Rise of the Witch-king and return Scenario Relic."],
+      "expectedOutcome": "P1 and P2 each sacrifice a creature, and Scenario Relic returns to the battlefield.",
+      "seats": {
+        "P1": {
+          "hand": ["Rise of the Witch-king"],
+          "battlefield": ["Swamp", "Swamp", "Forest", "Forest", "Scenario Elf"],
+          "graveyard": ["Scenario Relic"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Rise of the Witch-king/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Relic/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Relic"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Elf"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

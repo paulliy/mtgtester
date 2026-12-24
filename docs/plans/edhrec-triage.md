@@ -6,20 +6,20 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| line | 3208 | 16.74% |
-| subject | 1211 | 5.47% |
-| effect | 957 | 4.11% |
+| line | 3248 | 16.86% |
+| subject | 1203 | 5.45% |
+| effect | 930 | 4.03% |
 | cost | 131 | 0.48% |
-| target | 127 | 0.51% |
-| trigger event | 109 | 0.40% |
+| target | 129 | 0.51% |
+| trigger event | 106 | 0.39% |
 | condition | 82 | 0.27% |
-| amount | 75 | 0.26% |
+| amount | 71 | 0.25% |
 | card filter | 12 | 0.03% |
 | spell filter | 5 | 0.02% |
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## line (3208)
+## line (3248)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -37,7 +37,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `suspend n—{m}` (Search for Tomorrow, Sol Talisman, Ancestral Vision)
 - 5 × `prowess` (Stormcatch Mentor, Queen Brahne, Monastery Swiftspear)
 
-## subject (1211)
+## subject (1203)
 
 - 28 × `target creature you control` (Bridgeworks Battle, Tyvar's Stand, Sylvan Safekeeper)
 - 25 × `~` (Yahenni, Undying Partisan, Paradise Druid, Poison Dart Frog)
@@ -55,13 +55,13 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 6 × `enchanted creature gets +n/+n,` (Vow of Duty, Vow of Lightning, Vow of Malice)
 - 5 × `that creature` (Tragic Slip, Reyav, Master Smith, Ogre Battledriver)
 
-## effect (957)
+## effect (930)
 
 - 18 × `look at the top n cards of your library` (Experimental Augury, Lim-Dûl's Vault, Flow State)
 - 9 × `attacking` (Ilharg, the Raze-Boar, Doors of Durin, Olivia, Crimson Bride)
 - 8 × `exile the top n cards of your library` (Bonehoard Dracosaur, Sword of Forge and Frontier, Ignite the Future)
-- 8 × `attach it to target creature you control` (Celestial Armor, Maul of the Skyclaves, Cliffhaven Kitesail)
 - 7 × `ninjutsu {m}{m}` (Ingenious Infiltrator, Ninja of the Deep Hours, Moonsnare Specialist)
+- 7 × `attach it to target creature you control` (Celestial Armor, Maul of the Skyclaves, Cliffhaven Kitesail)
 - 6 × `reveal the top n cards of your library` (Genesis Wave, Genesis Hydra, Bounty of Skemfar)
 - 5 × `target player draws n cards` (Blue Sun's Zenith, Damnable Pact, Stroke of Genius)
 - 5 × `each player shuffles their hand` (Echo of Eons, Timetwister, Day's Undoing)
@@ -91,7 +91,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `equipped creature has "{m}, {m}` (Umbral Mantle)
 - 1 × `at the beginning of your end step, return target creature card with mana value n or less from your graveyard to the battlefield, where n is the amount of life you gained this turn` (Celestine, the Living Saint)
 
-## target (127)
+## target (129)
 
 - 13 × `creatures` (Protection Magic, Cauldron of Souls, Elrond, Master of Healing)
 - 5 × `creatures you control` (Eerie Interlude, Guardian of Faith, Verdurous Gearhulk)
@@ -109,7 +109,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `card that's an instant or sorcery from your graveyard` (Mizzix's Mastery)
 - 1 × `artifact, target creature, target enchantment,` (Decimate)
 
-## trigger event (109)
+## trigger event (106)
 
 - 4 × `whenever enchanted land is tapped for mana, its controller adds an additional n mana of any color` (Fertile Ground, Trace of Abundance, Buried in the Garden)
 - 2 × `whenever this equipment becomes unattached from a permanent, sacrifice that permanent` (Grafted Exoskeleton, Grafted Wargear)
@@ -118,7 +118,6 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `{m}, {m}: add {m} for each creature you control` (Evendo, Waking Haven)
 - 1 × `{m}, {m}: add {m} for each artifact you control` (Uthros, Titanic Godcore)
 - 1 × `{m}{m}, {m}, pay n life, sacrifice a creature: draw cards equal to the sacrificed creature's power. activate only as a sorcery` (Susur Secundi, Void Altar)
-- 1 × `whenever a source deals damage to this creature, that source's controller sacrifices that many permanents of their choice` (Phyrexian Obliterator)
 - 1 × `{m}{m}: target player searches their library for a card, then shuffles and puts that card on top` (Varragoth, Bloodsky Sire)
 - 1 × `{m}: each player reveals the top card of their library. for each nonland card revealed this way, add {m} and you gain n life. then each player draws a card` (Selvala, Explorer Returned)
 - 1 × `{m}{m}, exile this card from your graveyard: put a flying counter, a deathtouch counter, and a lifelink counter on target creature. activate only as a sorcery` (Qarsi Revenant)
@@ -126,6 +125,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `whenever equipped creature deals combat damage to a player or battle, create a treasure token` (Beamtown Beatstick)
 - 1 × `when you sacrifice it, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle` (Heaped Harvest)
 - 1 × `creature tokens you control get +n/+n` (Inspiring Leader)
+- 1 × `{m}, {m}, sacrifice an artifact: search your library for an artifact card with mana value equal to n plus the sacrificed artifact's mana value, put it onto the battlefield, then shuffle. activate only as a sorcery` (Oswald Fiddlebender)
 
 ## condition (82)
 
@@ -145,9 +145,9 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `your devotion to green is less than n` (Nylea, God of the Hunt)
 - 1 × `it's your main phase` (All-Out Assault)
 
-## amount (75)
+## amount (71)
 
-- 14 × `its power` (Threefold Thunderhulk, Itzquinth, Firstborn of Gishath, Sapling of Colfenor)
+- 15 × `its power` (Threefold Thunderhulk, Itzquinth, Firstborn of Gishath, Sapling of Colfenor)
 - 6 × `that many` (Elder Brain, Hex Magic, Illuminate History)
 - 3 × `the result` (Ancient Brass Dragon, Ancient Bronze Dragon, Bucknard's Everfull Purse)
 - 3 × `the difference` (Hit the Mother Lode, Sovereign Okinec Ahau, Conformer Shuriken)
@@ -156,12 +156,12 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `the power of target creature you control` (Soul's Majesty, Wall of Reverence)
 - 2 × `all` (Coalition Relic, Bounty of the Luxa)
 - 2 × `its mana value` (Sister Hospitaller, Enchanter's Bane)
-- 2 × `half their` (Fraying Omnipotence, Pox Plague)
-- 2 × `that creature's power` (Azog, Moria's Ruin, Brightmare)
 - 2 × `that much` (Foul-Tongue Shriek, Amazing Alliance)
 - 1 × `half n` (Hydroid Krasis)
 - 1 × `the amount of damage those creatures dealt to that player` (Quartzwood Crasher)
 - 1 × `n times n` (Debt to the Deathless)
+- 1 × `its toughness` (Momentous Fall)
+- 1 × `the total mana value of those exiled cards` (Ensnared by the Mara)
 
 ## card filter (12)
 

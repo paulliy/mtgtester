@@ -38,6 +38,7 @@ export function triggerEventFamily(
     case 'becomesBlocked':
     case 'blockedByCreature':
     case 'connives':
+    case 'dealtDamageBySource':
     case 'dealsCombatDamageToCreature':
     case 'dealsCombatDamageToPlayer':
     case 'dealsCombatDamageToPlayerOrPlaneswalker':
@@ -157,6 +158,7 @@ export function triggerProvidesEventPlayer(when: TriggerHead['when']): boolean {
     case 'mainPhase':
     case 'precombatMain':
     case 'secondMainPhase':
+    case 'dealtDamageBySource':
       return true;
     case 'enters':
     case 'dies':
@@ -228,6 +230,8 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
           'defendingPlayerIsEventPlayer',
           'attackingPlayerIsEventPlayer',
           'subjectControllerIsEventPlayer',
+          'objectIsDamaged',
+          'toEnchantedPlayer',
           'withOtherAttackers',
           'alone',
           'firstAttackThisTurn',
@@ -496,6 +500,8 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
       });
     for (const [field, expected, event] of [
       ['noncombat', true, 'dealtDamage'],
+      ['objectIsDamaged', true, 'dealsCombatDamageToCreature'],
+      ['toEnchantedPlayer', true, 'dealsCombatDamageToPlayer'],
       ['damagedBySourceThisTurn', true, 'dies'],
       ['cardFrom', 'library', 'putIntoGraveyardFromAnywhere'],
     ] as const)

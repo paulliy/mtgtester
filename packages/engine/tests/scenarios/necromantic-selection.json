@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "card": "Necromantic Selection",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Angel",
+      "typeLine": "Creature — Angel",
+      "manaCost": "{2}{W}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Dragon",
+      "typeLine": "Creature — Dragon",
+      "manaCost": "{1}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "necromantic-selection-destroyed-this-way",
+      "title": "Necromantic Selection: only what it destroyed",
+      "clauses": [1],
+      "instructions": ["Cast Necromantic Selection and return Scenario Angel."],
+      "expectedOutcome": "Every creature is destroyed, and P2's Scenario Angel returns under P1's control. Scenario Dragon was already in the graveyard, so it stays.",
+      "seats": {
+        "P1": {
+          "hand": ["Necromantic Selection"],
+          "battlefield": [
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Scenario Bear"
+          ],
+          "graveyard": ["Scenario Dragon"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Angel"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Necromantic Selection/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Angel/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Angel"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Dragon", "Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Necromantic Selection"]
+          }
+        }
+      ]
+    }
+  ]
+}

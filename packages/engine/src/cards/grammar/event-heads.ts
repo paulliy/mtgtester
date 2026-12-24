@@ -164,18 +164,21 @@ function parseCreatureEvent(line: string, card: OracleCard): EventHead | null {
     const m = line.match(re);
     if (m === null) continue;
     const phrase = m[1] as string;
-    // Damage names "that creature" or "it" as the creature damaged, which this event doesn't carry.
-    if (
-      / deals combat damage to a creature,/.test(line) &&
-      /\bthat creature\b/.test(m[2] as string)
-    )
-      return null;
+    // "That creature" is the one dealt the damage (Toxin Sliver); beside it, "it" could be either.
+    const damaged =
+      / deals combat damage to a creature,/.test(line) && /\bthat creature\b/.test(m[2] as string);
+    if (damaged && /\b(?:it|its)\b(?! can't be regenerated)/.test(m[2] as string)) return null;
     if (/ becomes blocked by a creature,/.test(line) && /\bthat creature\b/.test(m[2] as string))
       return null;
     const selector = SELF_PHRASE.test(phrase) ? null : parseTriggerSubject(phrase, card);
     if (selector === null && !SELF_PHRASE.test(phrase)) return null;
+    const read = head(selector === null ? SELF_SUBJECT : permanent(selector));
     return {
-      heads: [head(selector === null ? SELF_SUBJECT : permanent(selector))],
+      heads: [
+        damaged && read.when === 'dealsCombatDamageToCreature'
+          ? { ...read, objectIsDamaged: true }
+          : read,
+      ],
       body: m[2] as string,
     };
   }

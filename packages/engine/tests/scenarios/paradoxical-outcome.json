@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "card": "Paradoxical Outcome",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Relic",
+      "typeLine": "Artifact",
+      "manaCost": "{3}",
+      "oracleText": "{T}: Add {C}."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "paradoxical-outcome-draw-for-each",
+      "title": "Paradoxical Outcome: a card for each one returned",
+      "clauses": [1],
+      "instructions": ["Cast Paradoxical Outcome on Scenario Bear and Scenario Relic."],
+      "expectedOutcome": "Both return to P1's hand, and P1 draws two cards.",
+      "seats": {
+        "P1": {
+          "hand": ["Paradoxical Outcome"],
+          "battlefield": [
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Scenario Bear",
+            "Scenario Relic"
+          ],
+          "libraryTop": ["Plains", "Swamp", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Paradoxical Outcome/"
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Bear"
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Relic"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Bear", "Scenario Relic", "Plains", "Swamp"],
+            "lacks": ["Forest"]
+          }
+        }
+      ]
+    }
+  ]
+}

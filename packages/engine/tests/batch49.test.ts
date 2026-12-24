@@ -344,11 +344,13 @@ describe('batch 49', () => {
     ).toThrow(/unused step/);
   });
 
-  it('vendetta-amount-needs-one-target — Vendetta: "up to one target" has no single creature to read', () => {
+  it('vendetta-amount-optional-target — Vendetta: "up to one target" may name no creature, for 0', () => {
     const body = (target: string) =>
       `When this creature enters, tap ${target}. You gain life equal to that creature's power.`;
     expect(probe(body('target creature')).modeled).toBe(true);
-    expect(probe(body('up to one target creature')).modeled).toBe(false);
+    const optional = probe(body('up to one target creature'));
+    expect(optional.modeled).toBe(true);
+    expect(optional.triggers[0]!.targets[0]).toMatchObject({ count: { min: 0, max: 1 } });
   });
 
   it("electrosiphon-energy — Electrosiphon: energy equal to the countered spell's mana value", () => {

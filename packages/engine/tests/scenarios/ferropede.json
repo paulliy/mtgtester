@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "card": "Ferropede",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "ferropede-one-counter",
+      "title": "Ferropede: you pick the kind of counter",
+      "clauses": [2],
+      "instructions": [
+        "Attack P2 with Ferropede and remove a +1/+1 counter from P2's Scenario Bear."
+      ],
+      "expectedOutcome": "Scenario Bear keeps one +1/+1 counter and its stun counter.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Ferropede"]
+        },
+        "P2": {
+          "battlefield": [
+            {
+              "card": "Scenario Bear",
+              "counters": {
+                "+1/+1": 2,
+                "stun": 1
+              }
+            }
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Targets for/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use)/"
+        },
+        {
+          "player": "P1",
+          "choose": "/\\+1\\/\\+1/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 3,
+            "toughness": 3,
+            "player": "P2"
+          }
+        },
+        {
+          "counters": {
+            "card": "Scenario Bear",
+            "counter": "stun",
+            "equals": 1,
+            "player": "P2"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "card": "Ghouls' Night Out",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Angel",
+      "typeLine": "Creature — Angel",
+      "manaCost": "{2}{W}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "ghouls-night-out-one-from-each",
+      "title": "Ghouls' Night Out: one card from each graveyard",
+      "clauses": [1],
+      "instructions": ["Cast Ghouls' Night Out and choose Scenario Ogre from your graveyard."],
+      "expectedOutcome": "P1 controls Scenario Ogre and P2's Scenario Angel. Both have decayed. Scenario Bear stays.",
+      "seats": {
+        "P1": {
+          "hand": ["Ghouls' Night Out"],
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Swamp", "Swamp"],
+          "graveyard": ["Scenario Bear", "Scenario Ogre"]
+        },
+        "P2": {
+          "graveyard": ["Scenario Angel"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Ghouls' Night Out/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Ogre/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre", "Scenario Angel"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Angel",
+            "player": "P1",
+            "has": ["decayed"]
+          }
+        }
+      ]
+    }
+  ]
+}

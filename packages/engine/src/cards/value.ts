@@ -99,6 +99,8 @@ export interface ValueScope {
   damageDealtThisWay?: number;
   /** The excess part of that damage to creatures and planeswalkers (CR 120.10). */
   excessDamageDealtThisWay?: number;
+  /** The permanents a `destroyEach` before this branch of the resolution destroyed. */
+  destroyedIds?: ObjectId[];
   /** What a `destroyEach` earlier in this same resolution destroyed, as last known. */
   destroyedThisWay?: Array<{ controllerId: PlayerId; token: boolean; creature: boolean }>;
   /** What the latest exiling effect of this resolution exiled. */
@@ -344,6 +346,8 @@ export type Value =
       players?: true;
     }
   | { kind: 'poisonCountersOfOpponents' }
+  /** "for each poison counter they have" (Whispering Specter): the event player's. */
+  | { kind: 'poisonCountersOfEventPlayer' }
   /**
    * "the number of your opponents with four or more cards in hand" (Wolfcaller's Howl); without
    * `n`, "each opponent who has more cards in hand than you" (Wojek Investigator).
@@ -608,6 +612,7 @@ export function isDynamicValue(value: Value): boolean {
     case 'differentAmong':
     case 'countersAmong':
     case 'poisonCountersOfOpponents':
+    case 'poisonCountersOfEventPlayer':
     case 'opponentsWithCardsInHand':
     case 'greatestManaValueAmong':
     case 'totalPowerOfAttackers':
@@ -819,6 +824,7 @@ export function needsScope(value: Value): boolean {
     case 'differentAmong':
     case 'countersAmong':
     case 'poisonCountersOfOpponents':
+    case 'poisonCountersOfEventPlayer':
     case 'opponentsWithCardsInHand':
     case 'greatestManaValueAmong':
     case 'totalPowerOfAttackers':
@@ -1142,6 +1148,7 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
     case 'differentAmong':
     case 'countersAmong':
     case 'poisonCountersOfOpponents':
+    case 'poisonCountersOfEventPlayer':
     case 'opponentsWithCardsInHand':
     case 'totalPowerOfAttackers':
     case 'totalPowerAmong':

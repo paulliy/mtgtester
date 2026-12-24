@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "card": "Curse of Stalked Prey",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "curse-of-stalked-prey-enchanted-player",
+      "title": "Curse of Stalked Prey: only damage to the enchanted player",
+      "clauses": [2],
+      "instructions": [
+        "Attack P2, who has Curse of Stalked Prey, with Scenario Bear. Attack P3 with Scenario Ogre."
+      ],
+      "expectedOutcome": "Scenario Bear gets a +1/+1 counter. Scenario Ogre doesn't.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Curse of Stalked Prey"],
+          "battlefield": ["Mountain", "Mountain", "Scenario Bear", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Curse of Stalked Prey/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "P3"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 3,
+            "toughness": 3,
+            "player": "P1"
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Ogre",
+            "power": 3,
+            "toughness": 3,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

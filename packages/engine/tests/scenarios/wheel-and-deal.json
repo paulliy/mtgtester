@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "card": "Wheel and Deal",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "wheel-and-deal-chosen-opponents",
+      "title": "Wheel and Deal: the opponents you choose",
+      "clauses": [1, 2],
+      "instructions": ["Cast Wheel and Deal on P2 only."],
+      "expectedOutcome": "P2 discards Scenario Bear and draws seven cards. P3 keeps Scenario Ogre. P1 draws a card.",
+      "seats": {
+        "P1": {
+          "hand": ["Wheel and Deal"],
+          "battlefield": ["Island", "Island", "Island", "Island"],
+          "libraryTop": ["Plains"]
+        },
+        "P2": {
+          "hand": ["Scenario Bear"]
+        },
+        "P3": {
+          "hand": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Wheel and Deal/"
+        },
+        {
+          "player": "P1",
+          "choose": "Target P2"
+        },
+        {
+          "player": "P1",
+          "choose": "Choose no more targets"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P3",
+            "zone": "hand",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Plains"]
+          }
+        }
+      ]
+    }
+  ]
+}

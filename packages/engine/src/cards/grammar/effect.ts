@@ -122,6 +122,7 @@ import {
   parsePairedSentence,
 } from './paired-forms';
 import { parseEventFormSentence, parseMillBlock } from './event-forms';
+import { parseForageBlock, parseSacrificeForPowerBlock, parseShareSentence } from './share-forms';
 import { parseGroupSentence } from './group-forms';
 import { markSpellX, parsePileSentence } from './pile-forms';
 import { bindX, parseForEachCount, rewriteEqualTo, scaleByCount } from './amount-forms';
@@ -1862,7 +1863,7 @@ export function parseSacrificeSelfIfYouDoBlock(
   opts: Parameters<typeof parseEffectSentence>[3],
 ): Effect[] | null {
   const self = body.match(
-    /^sacrifice (?:~|this (?:creature|artifact|enchantment|land))\. if you do, (.+?)\.?$/,
+    /^sacrifice (~|it|this (?:creature|artifact|enchantment|land))\. if you do, (.+?)\.?$/,
   );
   // "You may sacrifice a Food. If you do, mill three cards" (the "you may" is already the
   // ability's yes/no): one permanent you control matching the noun. A follow-up that reads the
@@ -1871,9 +1872,10 @@ export function parseSacrificeSelfIfYouDoBlock(
     self === null
       ? body.match(/^sacrifice ((?:another|an?) [a-z -]+)\. if you do, ([^.]+?)\.?$/)
       : null;
+  if (self?.[1] === 'it' && opts?.selfSubject !== true) return null;
   let selector: Selector | null = SELF;
   let sentence: string;
-  if (self !== null) sentence = self[1] as string;
+  if (self !== null) sentence = self[2] as string;
   else if (other !== null) {
     sentence = other[2] as string;
     // "… where X is the sacrificed creature's toughness" (Feed the Pack) is read from the
@@ -7274,6 +7276,7 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     body.replace(/\.$/, ''),
     card,
     heads.every((head) => head.when === 'castsSpell'),
+    heads.every((head) => head.when === 'dealsCombatDamageToPlayer'),
   );
   if (bounded.targetsX !== undefined) {
     body = bounded.body;
@@ -7325,8 +7328,12 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
   // "it" is only meaningful when the trigger watches an object other than its own source.
   const firstHead = heads[0] as TriggerHead;
   const opts = {
-    triggerObject: 'subject' in firstHead && firstHead.subject.kind === 'permanent',
-    selfSubject: heads.every((head) => 'subject' in head && head.subject.kind === 'self'),
+    triggerObject:
+      'subject' in firstHead &&
+      (firstHead.subject.kind === 'permanent' || namesDamagedCreature(firstHead)),
+    selfSubject: heads.every(
+      (head) => 'subject' in head && head.subject.kind === 'self' && !namesDamagedCreature(head),
+    ),
     ...(fromGraveyard ? { sourceInGraveyard: true } : {}),
     eventPlayer: heads.every(
       (head) =>
@@ -7397,6 +7404,7 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     firstHead.when === 'dealsDamageToOpponent' ||
     firstHead.when === 'dealsDamageToPlayer' ||
     firstHead.when === 'dealtDamage' ||
+    firstHead.when === 'dealtDamageBySource' ||
     firstHead.when === 'playerDealtDamage' ||
     firstHead.when === 'gainsLife' ||
     firstHead.when === 'losesLife' ||
@@ -7433,6 +7441,8 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
         parseSacrificeSelfIfYouDoBlock(body, alloc, card, opts) ??
         parseDiscardIfYouDoBlock(body, alloc, card, opts) ??
         parseDoThenBlock(body, alloc, card, opts) ??
+        parseForageBlock(body, (text) => parseEffectSentence(text, alloc, card, opts)) ??
+        parseSacrificeForPowerBlock(body) ??
         parseExileDepartedSelfIfYouDoBlock(body, alloc, card, opts, heads) ??
         parseCountersThenTheyGainBlock(body, card) ??
         parseExileReturnAtNextEndStepBlock(body, alloc) ??
@@ -7553,6 +7563,10 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     description: line,
   }));
 }
+
+/** Whether the head's object is the creature dealt the damage, not the card itself. */
+const namesDamagedCreature = (head: TriggerHead): boolean =>
+  'objectIsDamaged' in head && head.objectIsDamaged === true;
 
 /**
  * A trigger's body is read in lower case; the modes a player picks from keep the printed
@@ -7731,6 +7745,14 @@ export function parseEffectSentence(
     (text, more) => parseEffectSentence(text, args[1], args[2], { ...args[3], ...more }),
   );
   if (aboutEvent !== null) return aboutEvent;
+  const shared = parseShareSentence(
+    args[0].toLowerCase().replace(/’/g, "'").replace(/\.$/, ''),
+    args[1],
+    args[2],
+    args[3] ?? {},
+    (text, more) => parseEffectSentence(text, args[1], args[2], { ...args[3], ...more }),
+  );
+  if (shared !== null) return shared;
   const lower = args[0].toLowerCase().replace(/’/g, "'");
   // "Its controller investigates" (Fateful Absence): that player creates a Clue (CR 701.16a).
   if (/^its controller investigates\.?$/.test(lower))

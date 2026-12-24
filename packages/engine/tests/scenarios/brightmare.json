@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "card": "Brightmare",
+  "supportCards": [
+    {
+      "name": "Scenario Dragon",
+      "typeLine": "Creature — Dragon",
+      "manaCost": "{1}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "brightmare-life-for-power",
+      "title": "Brightmare: life equal to the tapped creature’s power",
+      "clauses": [1],
+      "instructions": ["Cast Brightmare and tap P2's Scenario Dragon."],
+      "expectedOutcome": "Scenario Dragon is tapped, and P1 gains 4 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Brightmare"],
+          "battlefield": ["Plains", "Plains", "Plains"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Dragon"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Brightmare/"
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Dragon"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 44
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Dragon",
+            "player": "P2",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}
