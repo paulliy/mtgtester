@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "card": "Mark of Sakiko",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Growth",
+      "typeLine": "Sorcery",
+      "manaCost": "{G}{G}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "mark-of-sakiko-mana",
+      "title": "Mark of Sakiko: mana for the second main phase",
+      "clauses": [1, 2],
+      "instructions": [
+        "Attack P2 with Scenario Bear. After combat, cast Scenario Growth, which costs {G}{G}, with the mana from the damage."
+      ],
+      "expectedOutcome": "You gained 3 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Growth"],
+          "battlefield": [
+            "Scenario Bear",
+            {
+              "card": "Mark of Sakiko",
+              "attachedTo": {
+                "player": "P1",
+                "card": "Scenario Bear"
+              }
+            }
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Growth/"
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        }
+      ]
+    }
+  ]
+}

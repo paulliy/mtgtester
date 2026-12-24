@@ -6,20 +6,20 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| line | 3115 | 16.31% |
-| subject | 1230 | 5.58% |
-| effect | 1005 | 4.28% |
+| line | 3125 | 16.34% |
+| subject | 1229 | 5.57% |
+| effect | 997 | 4.26% |
 | cost | 138 | 0.49% |
 | target | 129 | 0.51% |
 | trigger event | 111 | 0.42% |
-| condition | 87 | 0.35% |
+| condition | 86 | 0.35% |
 | amount | 82 | 0.29% |
 | card filter | 15 | 0.04% |
 | spell filter | 5 | 0.02% |
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## line (3115)
+## line (3125)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -37,7 +37,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `suspend n—{m}` (Search for Tomorrow, Sol Talisman, Ancestral Vision)
 - 5 × `prowess` (Stormcatch Mentor, Queen Brahne, Monastery Swiftspear)
 
-## subject (1230)
+## subject (1229)
 
 - 28 × `target creature you control` (Bridgeworks Battle, Tyvar's Stand, Sylvan Safekeeper)
 - 24 × `~` (Yahenni, Undying Partisan, Paradise Druid, Poison Dart Frog)
@@ -55,7 +55,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `that creature` (Tragic Slip, Reyav, Master Smith, Ogre Battledriver)
 - 5 × `creatures with different powers` (Augur of Autumn, Redemption Choir, Leinore, Autumn Sovereign)
 
-## effect (1005)
+## effect (997)
 
 - 22 × `look at the top n cards of your library` (Experimental Augury, Lim-Dûl's Vault, Flow State)
 - 9 × `exile the top n cards of your library` (Bonehoard Dracosaur, Sword of Forge and Frontier, Ignite the Future)
@@ -64,10 +64,10 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 7 × `ninjutsu {m}{m}` (Ingenious Infiltrator, Ninja of the Deep Hours, Moonsnare Specialist)
 - 6 × `reveal the top n cards of your library` (Genesis Wave, Genesis Hydra, Bounty of Skemfar)
 - 6 × `exile it` (Patron of the Vein, Nightmare Shepherd, Moldgraf Monstrosity)
-- 6 × `exile the top card of your library` (Tavern Brawler, Rundvelt Hordemaster, Primal Surge)
 - 5 × `target player draws n cards` (Blue Sun's Zenith, Damnable Pact, Stroke of Genius)
 - 5 × `each player shuffles their hand` (Echo of Eons, Timetwister, Day's Undoing)
 - 5 × `living weapon` (Bitterthorn, Nissa's Animus, Batterbone, Lashwrithe)
+- 5 × `exile the top card of your library` (Rundvelt Hordemaster, Primal Surge, Furious Rise)
 - 4 × `eternalize {m}{m}{m}` (Fanatic of Rhonas, Timeless Witness, Adorned Pouncer)
 - 4 × `adapt n` (Evolution Witness, Benthic Biomancer, Zegana, Utopian Speaker)
 - 4 × `that player adds n mana of any type that land produced` (Mana Flare, Heartbeat of Spring, Dictate of Karametra)
@@ -127,7 +127,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `whenever equipped creature deals combat damage to a player or battle, create a treasure token` (Beamtown Beatstick)
 - 1 × `when you sacrifice it, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle` (Heaped Harvest)
 
-## condition (87)
+## condition (86)
 
 - 5 × `this land entered this turn or if you control a basic land` (Dark Fortress, Gleaming Bastion, Hidden Lair)
 - 3 × `it was a creature` (Enduring Vitality, Enduring Curiosity, Harold and Bob, First Numens)

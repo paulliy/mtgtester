@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "card": "Reed Richards, Smartest Man",
+  "supportCards": [
+    {
+      "name": "Scenario Tome",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Draw two cards."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "reed-richards-smartest-man-draw",
+      "title": "Reed Richards, Smartest Man: five cards",
+      "clauses": [3],
+      "instructions": ["Cast Scenario Tome to draw two cards. The first becomes four."],
+      "expectedOutcome": "You drew five cards, and Swamp is still in your library.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Tome"],
+          "battlefield": ["Reed Richards, Smartest Man", "Wastes"],
+          "libraryTop": ["Island", "Forest", "Plains", "Mountain", "Scenario Tome", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Tome/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island", "Forest", "Plains", "Mountain", "Scenario Tome"],
+            "lacks": ["Swamp"]
+          }
+        }
+      ]
+    }
+  ]
+}

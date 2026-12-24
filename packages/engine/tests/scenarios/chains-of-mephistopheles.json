@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "card": "Chains of Mephistopheles",
+  "supportCards": [
+    {
+      "name": "Scenario Insight",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Draw a card."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "chains-of-mephistopheles-discard",
+      "title": "Chains of Mephistopheles: discard to draw",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Insight. Discard Scenario Bear, not Scenario Ogre."],
+      "expectedOutcome": "You drew Island, and Scenario Bear is in your graveyard.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Insight", "Scenario Bear", "Scenario Ogre"],
+          "battlefield": ["Chains of Mephistopheles", "Wastes"],
+          "libraryTop": ["Island", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Insight/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Ogre", "Island"],
+            "lacks": ["Forest"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

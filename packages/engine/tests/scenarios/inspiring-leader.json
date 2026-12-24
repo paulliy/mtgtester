@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "card": "Inspiring Leader",
+  "supportCards": [
+    {
+      "name": "Scenario Captain",
+      "typeLine": "Legendary Creature — Human Knight",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Muster",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Create a 1/1 white Soldier creature token."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "inspiring-leader-token",
+      "title": "Inspiring Leader: a bigger Soldier",
+      "clauses": [1],
+      "instructions": [
+        "Cast Scenario Muster to create a 1/1 Soldier while your commander, Scenario Captain, is on the battlefield."
+      ],
+      "expectedOutcome": "The Soldier is 3/3, and Scenario Captain is still 2/2.",
+      "commanders": {
+        "P1": ["Scenario Captain"]
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Muster"],
+          "battlefield": ["Inspiring Leader", "Scenario Captain", "Wastes"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Muster/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Soldier",
+            "power": 3,
+            "toughness": 3
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Captain",
+            "power": 2,
+            "toughness": 2
+          }
+        }
+      ]
+    }
+  ]
+}

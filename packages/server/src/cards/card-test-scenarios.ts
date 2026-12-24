@@ -102,7 +102,7 @@ import { PR02_FOLLOW_UP_SCENARIO_IDS, pr02FollowUpScenario } from './pr02-follow
 import { PILOT_CURRENT_SCENARIOS, pilotCurrentScenario } from './pilot-current-scenarios';
 import { PR13_SCENARIOS, pr13Scenario } from './pr13-scenarios';
 import { CASTING_STATICS_SCENARIOS, castingStaticsScenario } from './casting-statics-scenarios';
-import { RUNNER_SCENARIOS, runnerScenario } from './runner-scenarios';
+import { RUNNER_SCENARIOS, runnerScenario, runnerScenarioMetadata } from './runner-scenarios';
 import { PR12_SCENARIOS, pr12Scenario } from './pr12-scenarios';
 import { PR11B_SCENARIOS, pr11bScenario } from './pr11b-scenarios';
 import { PR11_SCENARIOS, pr11Scenario } from './pr11-scenarios';
@@ -16445,13 +16445,15 @@ export function strictCardTestScenario(
 
 let catalog: readonly CardTestScenarioMetadata[] | undefined;
 /**
- * Catalog for the lab page's scenario picker: metadata only, engines are discarded. Building it
- * sets up every scenario's game (about a second), and the metadata is static, so it is built once
- * per process rather than on each page load.
+ * Catalog for the lab page's scenario picker: metadata only. A runner scenario's comes straight
+ * from its file; the others set up their game and discard it. The metadata is static, so it is
+ * built once per process rather than on each page load.
  */
 export function listCardTestScenarios(): CardTestScenarioMetadata[] {
   catalog ??= CARD_TEST_SCENARIO_IDS.map(
-    (scenarioId) => createCardTestScenario(scenarioId, 'card-lab-catalog' as GameId)!.metadata,
+    (scenarioId) =>
+      runnerScenarioMetadata(scenarioId) ??
+      createCardTestScenario(scenarioId, 'card-lab-catalog' as GameId)!.metadata,
   );
   return [...catalog];
 }

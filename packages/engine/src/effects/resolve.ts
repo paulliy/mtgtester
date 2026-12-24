@@ -1718,8 +1718,10 @@ function* chooseDrawReplacement(
         plainOption({
           type: 'drawReplacement',
           description: `Apply ${permanent.name}`,
-          payload: permanent.id,
-          verb: 'Apply',
+          // Several are picked on the board; a single one is a plain yes beside "Draw the card".
+          ...(only === undefined
+            ? { payload: permanent.id, verb: 'Apply' }
+            : { verb: `Apply ${permanent.name}`, role: 'affirm' as const }),
         }),
       ),
       ...(mayDecline

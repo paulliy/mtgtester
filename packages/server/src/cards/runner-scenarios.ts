@@ -116,6 +116,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'abundance.json',
+    file: scenarioFile(
+      'abundance.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/abundance.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'abyssal-harvester.json',
     file: scenarioFile(
       'abyssal-harvester.json',
@@ -158,6 +168,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/accursed-marauder.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'acolyte-of-bahamut.json',
+    file: scenarioFile(
+      'acolyte-of-bahamut.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/acolyte-of-bahamut.json',
           import.meta.url,
         ),
         'utf8',
@@ -1854,6 +1877,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'chains-of-mephistopheles.json',
+    file: scenarioFile(
+      'chains-of-mephistopheles.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/chains-of-mephistopheles.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'challenger-troll.json',
     file: scenarioFile(
       'challenger-troll.json',
@@ -2654,6 +2690,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'custody-battle.json',
+    file: scenarioFile(
+      'custody-battle.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/custody-battle.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'cut-down.json',
     file: scenarioFile(
       'cut-down.json',
@@ -3427,6 +3473,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'dragon-cultist.json',
+    file: scenarioFile(
+      'dragon-cultist.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/dragon-cultist.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'dragonborn-champion.json',
     file: scenarioFile(
       'dragonborn-champion.json',
@@ -4151,6 +4207,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'erratic-portal.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/erratic-portal.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'eruth-tormented-prophet.json',
+    file: scenarioFile(
+      'eruth-tormented-prophet.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/eruth-tormented-prophet.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),
@@ -5272,6 +5341,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'glowcap-lantern.json',
+    file: scenarioFile(
+      'glowcap-lantern.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/glowcap-lantern.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'gnat-miser.json',
     file: scenarioFile(
       'gnat-miser.json',
@@ -5872,6 +5954,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'haunted-one.json',
+    file: scenarioFile(
+      'haunted-one.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/haunted-one.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'hazardous-blast.json',
     file: scenarioFile(
       'hazardous-blast.json',
@@ -6369,6 +6461,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'inspiring-call.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/inspiring-call.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'inspiring-leader.json',
+    file: scenarioFile(
+      'inspiring-leader.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/inspiring-leader.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),
@@ -7450,6 +7555,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'mark-of-sakiko.json',
+    file: scenarioFile(
+      'mark-of-sakiko.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/mark-of-sakiko.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'martial-coup.json',
     file: scenarioFile(
       'martial-coup.json',
@@ -8274,6 +8389,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/nephalia-academy.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'nerd-rage.json',
+    file: scenarioFile(
+      'nerd-rage.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/nerd-rage.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -9812,6 +9937,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'reed-richards-smartest-man.json',
+    file: scenarioFile(
+      'reed-richards-smartest-man.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/reed-richards-smartest-man.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'refurbished-familiar.json',
     file: scenarioFile(
       'refurbished-familiar.json',
@@ -10426,6 +10564,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'scion-of-draco.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/scion-of-draco.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'scion-of-halaster.json',
+    file: scenarioFile(
+      'scion-of-halaster.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/scion-of-halaster.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),
@@ -12015,6 +12166,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/tariel-reckoner-of-souls.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'tavern-brawler.json',
+    file: scenarioFile(
+      'tavern-brawler.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/tavern-brawler.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -14047,24 +14208,33 @@ for (const file of FILES)
   for (const scenario of file.scenarios)
     if (!scenarioById.has(scenario.id)) scenarioById.set(scenario.id, { file, scenario });
 
+/** What the lab's picker shows for a runner scenario, read without setting up its game. */
+export function runnerScenarioMetadata(id: string): CardTestScenario['metadata'] | null {
+  const found = scenarioById.get(id);
+  if (found === undefined) return null;
+  const { file, scenario } = found;
+  const sha = store.names[file.card];
+  if (sha === undefined) throw new Error(`Scenario card ${file.card} is not pinned`);
+  return {
+    id,
+    version: 1,
+    title: scenario.title,
+    instructions: scenario.instructions,
+    expectedOutcome: scenario.expectedOutcome,
+    oracleSha256: sha,
+    clauseIds: runnerClauseIds(file.card, scenario.clauses),
+  };
+}
+
 export function runnerScenario(id: string, gameId: GameId): CardTestScenario {
   const found = scenarioById.get(id);
-  if (found !== undefined) {
+  const metadata = runnerScenarioMetadata(id);
+  if (found !== undefined && metadata !== null) {
     const { file, scenario } = found;
     const built = buildCardScenario(file, scenario, resolveCard, { gameId });
     const engine = built.engine;
-    const sha = store.names[file.card];
-    if (sha === undefined) throw new Error(`Scenario card ${file.card} is not pinned`);
     return {
-      metadata: {
-        id,
-        version: 1,
-        title: scenario.title,
-        instructions: scenario.instructions,
-        expectedOutcome: scenario.expectedOutcome,
-        oracleSha256: sha,
-        clauseIds: runnerClauseIds(file.card, scenario.clauses),
-      },
+      metadata,
       seed: built.seed,
       seats: built.players.map((config) => ({
         seat: config.id,
