@@ -37,6 +37,18 @@
       "oracleText": "",
       "power": "4",
       "toughness": "4"
+    },
+    {
+      "name": "Scenario Relic",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Shrine",
+      "typeLine": "Enchantment",
+      "manaCost": "{2}{B}",
+      "oracleText": "At the beginning of your end step, if a creature died under your control this turn, draw a card."
     }
   ],
   "scenarios": [
@@ -153,6 +165,63 @@
           "tapped": {
             "card": "Nyx Lotus",
             "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "nyx-lotus-pays-after-a-permanent-entered",
+      "title": "Nyx Lotus: still pays when a card is counting what entered or died this turn",
+      "clauses": [2],
+      "instructions": [
+        "Cast Scenario Relic with the Mountain.",
+        "Then cast Scenario Ogre with Nyx Lotus and Scenario Altar."
+      ],
+      "expectedOutcome": "Scenario Shrine makes the game keep a record of what enters and dies each turn, so Scenario Relic is recorded. Nyx Lotus then adds {R}{R}, sacrificing Scenario Zealot adds the third mana, and Scenario Ogre enters.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Nyx Lotus",
+            "Scenario Altar",
+            "Scenario Zealot",
+            "Scenario Shrine",
+            "Mountain"
+          ],
+          "hand": ["Scenario Relic", "Scenario Ogre"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bell"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Relic/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Ogre/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Relic", "Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Zealot"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Nyx Lotus",
+            "equals": true
           }
         }
       ]

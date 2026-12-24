@@ -40669,9 +40669,14 @@
           "implementation": ["interpreter: one mana ability per color with a devotionTo amount"],
           "engineTestIds": [
             "cards/nyx-lotus.test.ts::nyx-lotus-pays-beside-a-sacrifice",
-            "cards/nyx-lotus.test.ts::nyx-lotus-cannot-pay-four"
+            "cards/nyx-lotus.test.ts::nyx-lotus-cannot-pay-four",
+            "cards/nyx-lotus.test.ts::nyx-lotus-pays-after-a-permanent-entered"
           ],
-          "viewerScenarioIds": ["nyx-lotus-pays-beside-a-sacrifice", "nyx-lotus-cannot-pay-four"]
+          "viewerScenarioIds": [
+            "nyx-lotus-pays-beside-a-sacrifice",
+            "nyx-lotus-cannot-pay-four",
+            "nyx-lotus-pays-after-a-permanent-entered"
+          ]
         }
       ],
       "gameplayAiScenarioIds": []
