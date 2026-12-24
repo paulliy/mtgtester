@@ -233,6 +233,22 @@ export function firebendingAbility(amount: Value, printed: string): Ability {
   };
 }
 
+/** Prowess (CR 702.108a), for a token created with it. */
+export function prowessAbility(): Ability {
+  return {
+    kind: 'triggered',
+    trigger: {
+      when: 'castsSpell',
+      caster: 'you',
+      filter: { kind: 'not', of: { kind: 'type', value: 'Creature' } },
+    },
+    optional: false,
+    targets: [],
+    effects: [{ op: 'pumpEachUntilEot', selector: { kind: 'self' }, power: 1, toughness: 1 }],
+    description: 'Prowess',
+  };
+}
+
 /** "Firebending 2" / "firebending X, where X is …" as the ability it is, or null. */
 export function parseFirebending(line: string, card: OracleCard): Ability | null {
   const m = line

@@ -2158,6 +2158,13 @@
       "reason": "The grammar reads 'X damage to each of up to three targets'."
     },
     {
+      "name": "Jhoira, Ageless Innovator",
+      "oracleId": "83b9a734-ee92-44c8-bf47-ca69b6d6405e",
+      "patchSha256": "fa55daeffca68809d04cc35ca9b7a3c4ae45901facf4fe977833b739f5ff86cc",
+      "batch": "chunk-015",
+      "reason": "The interpreter reads the printed line since coverage batch 63."
+    },
+    {
       "name": "Jiang Yanggu, Wildcrafter",
       "oracleId": "04f2c320-dfcc-440a-9e24-3c2083d74e7c",
       "patchSha256": "f65fc1164c4f519f147dc18cf795d125ddd187a60c98d7c63b753c6f3096d588",
@@ -2781,6 +2788,13 @@
       "reason": "Owner review on PR #72, 2026-11-17: the copy reads the event object after it left; a bounced Zombie yields no copy."
     },
     {
+      "name": "Necrotic Hex",
+      "oracleId": "a6e720a2-9819-40ec-a811-7812898b531a",
+      "patchSha256": "c28845423246637160ca5fbb3e95823d8ef3e39e0834dad306d36c41c13876b4",
+      "batch": "chunk-008",
+      "reason": "The interpreter reads the printed line since coverage batch 63."
+    },
+    {
       "name": "Necrotic Sliver",
       "oracleId": "9655569d-bfa5-4665-9371-9f275b8d223e",
       "patchSha256": "b2cae04f310f7b62b3344c5ccf74e3044881c593a92ccb986ca070784e2814d3",
@@ -3269,6 +3283,13 @@
       "patchSha256": "c91c7a6fea8925186a4e55e1c6c49704c361418058e2397d568c8af7128c6408",
       "batch": "api-01",
       "reason": "the grammar now reads its line"
+    },
+    {
+      "name": "Roadside Reliquary",
+      "oracleId": "2fb13687-0518-4ba0-a5ae-dd609464b026",
+      "patchSha256": "498bdd3dba7dbe0f5d46ef54a985c49d00352d2d92fb2ba1be62fe5e420620cc",
+      "batch": "chunk-004",
+      "reason": "The interpreter reads the printed line since coverage batch 63."
     },
     {
       "name": "Rocksteady, Mutant Marauder",
@@ -3873,6 +3894,13 @@
       "reason": "The interpreter reads this line itself since batch 56."
     },
     {
+      "name": "Stormbeacon Blade",
+      "oracleId": "f4b3ee43-fc01-425f-8322-29bf6d16cb3f",
+      "patchSha256": "9714961d4a656fd14de2822369c4aab3262d4694539271f2fbaa315b41fba2d8",
+      "batch": "chunk-015",
+      "reason": "The interpreter reads the printed line since coverage batch 63."
+    },
+    {
       "name": "Street Riot",
       "oracleId": "526db754-abb6-450c-bead-81dd1e1c347c",
       "patchSha256": "88d6c9d24894b95daf1203510dece566949bbde94bc79ed1d033e15932eedea3",
@@ -4389,6 +4417,13 @@
       "patchSha256": "ca7096d6820c353e53d3d79d0bd532c8762892d6a83babd7c69b9ec0677ecdc5",
       "batch": "chunk-016",
       "reason": "The shared grammar reads this line now."
+    },
+    {
+      "name": "Voidslime",
+      "oracleId": "c4851768-e210-4aaf-935e-715942e198f9",
+      "patchSha256": "332f9f2ae99d9ccc3e6a84ed74eb71e7d10e7efaa53e514cb636b1ec7bf55453",
+      "batch": "chunk-005",
+      "reason": "The interpreter reads the printed line since coverage batch 63."
     },
     {
       "name": "Voldaren Epicure",

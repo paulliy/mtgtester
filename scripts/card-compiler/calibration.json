@@ -2,111 +2,6 @@
   "schemaVersion": 1,
   "cases": [
     {
-      "id": "descend-upon-the-sinful",
-      "name": "Descend upon the Sinful",
-      "expected": "same",
-      "origin": "trial 01 audit: correct",
-      "def": {
-        "spellAbility": {
-          "kind": "spell",
-          "targets": [],
-          "effects": [
-            {
-              "op": "exileEach",
-              "selector": {
-                "kind": "type",
-                "value": "Creature"
-              }
-            },
-            {
-              "op": "conditionalEffect",
-              "condition": {
-                "kind": "compareValues",
-                "left": {
-                  "kind": "cardTypesInYourGraveyard"
-                },
-                "cmp": ">=",
-                "right": {
-                  "kind": "const",
-                  "n": 4
-                }
-              },
-              "then": [
-                {
-                  "op": "createToken",
-                  "spec": {
-                    "name": "Angel",
-                    "typeLine": "Token Creature — Angel",
-                    "types": ["Creature"],
-                    "subtypes": ["Angel"],
-                    "colors": ["W"],
-                    "power": 4,
-                    "toughness": 4,
-                    "keywords": ["flying"]
-                  },
-                  "count": {
-                    "kind": "const",
-                    "n": 1
-                  }
-                }
-              ],
-              "else": []
-            }
-          ],
-          "description": "Delirium — Create a 4/4 white Angel creature token with flying if there are four or more card types among cards in your graveyard."
-        }
-      }
-    },
-    {
-      "id": "descend-upon-the-sinful~drop-effect-n",
-      "name": "Descend upon the Sinful",
-      "expected": "different",
-      "origin": "broken variant of the trial 01 audit's correct patch: spellAbility: drop effect 0",
-      "def": {
-        "spellAbility": {
-          "kind": "spell",
-          "targets": [],
-          "effects": [
-            {
-              "op": "conditionalEffect",
-              "condition": {
-                "kind": "compareValues",
-                "left": {
-                  "kind": "cardTypesInYourGraveyard"
-                },
-                "cmp": ">=",
-                "right": {
-                  "kind": "const",
-                  "n": 4
-                }
-              },
-              "then": [
-                {
-                  "op": "createToken",
-                  "spec": {
-                    "name": "Angel",
-                    "typeLine": "Token Creature — Angel",
-                    "types": ["Creature"],
-                    "subtypes": ["Angel"],
-                    "colors": ["W"],
-                    "power": 4,
-                    "toughness": 4,
-                    "keywords": ["flying"]
-                  },
-                  "count": {
-                    "kind": "const",
-                    "n": 1
-                  }
-                }
-              ],
-              "else": []
-            }
-          ],
-          "description": "Delirium — Create a 4/4 white Angel creature token with flying if there are four or more card types among cards in your graveyard."
-        }
-      }
-    },
-    {
       "id": "thran-turbine",
       "name": "Thran Turbine",
       "expected": "different",
@@ -221,10 +116,10 @@
       }
     },
     {
-      "id": "the-fifth-doctor~flip-optional-to-true",
+      "id": "the-fifth-doctor~drop-effect-n",
       "name": "The Fifth Doctor",
       "expected": "different",
-      "origin": "broken variant of the trial 02 audit's correct patch: triggers[0]: flip optional to true",
+      "origin": "broken variant of the trial 02 audit's correct patch: triggers[0]: drop effect 0",
       "def": {
         "triggers": [
           {
@@ -233,39 +128,9 @@
               "when": "endStep",
               "player": "you"
             },
-            "optional": true,
+            "optional": false,
             "targets": [],
             "effects": [
-              {
-                "op": "putCountersEach",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "controller",
-                      "who": "you"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Creature"
-                    },
-                    {
-                      "kind": "not",
-                      "of": {
-                        "kind": "attackedThisTurn"
-                      }
-                    },
-                    {
-                      "kind": "not",
-                      "of": {
-                        "kind": "enteredThisTurn"
-                      }
-                    }
-                  ]
-                },
-                "counter": "+1/+1",
-                "count": 1
-              },
               {
                 "op": "untapEach",
                 "selector": {
@@ -527,10 +392,10 @@
       }
     },
     {
-      "id": "curse-of-opulence~const-n-n",
+      "id": "curse-of-opulence~flip-optional-to-true",
       "name": "Curse of Opulence",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0].effects[0].count: const 1 + 1",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: flip optional to true",
       "def": {
         "triggers": [
           {
@@ -541,7 +406,7 @@
                 "kind": "self"
               }
             },
-            "optional": false,
+            "optional": true,
             "targets": [],
             "effects": [
               {
@@ -567,7 +432,7 @@
                 },
                 "count": {
                   "kind": "const",
-                  "n": 2
+                  "n": 1
                 }
               },
               {
@@ -1142,7 +1007,7 @@
       "id": "mary-read-and-anne-bonny~const-n-n",
       "name": "Mary Read and Anne Bonny",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0].effects[0].count: const 1 - 1",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0].effects[0].count: const 1 + 1",
       "def": {
         "triggers": [
           {
@@ -1196,7 +1061,7 @@
                 },
                 "count": {
                   "kind": "const",
-                  "n": 0
+                  "n": 2
                 },
                 "tapped": true
               }
@@ -1594,10 +1459,10 @@
       }
     },
     {
-      "id": "prompto-argentum~drop-trigger-condition",
+      "id": "prompto-argentum~const-n-n",
       "name": "Prompto Argentum",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: drop trigger condition",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0].trigger.condition.right: const 4 - 1",
       "def": {
         "triggers": [
           {
@@ -1610,6 +1475,17 @@
                 "of": {
                   "kind": "type",
                   "value": "Creature"
+                }
+              },
+              "condition": {
+                "kind": "compareValues",
+                "left": {
+                  "kind": "manaSpent"
+                },
+                "cmp": ">=",
+                "right": {
+                  "kind": "const",
+                  "n": 3
                 }
               }
             },
@@ -2069,10 +1945,10 @@
       }
     },
     {
-      "id": "vincent-vengeful-atoner~const-n-n",
+      "id": "vincent-vengeful-atoner~drop-trigger-condition",
       "name": "Vincent, Vengeful Atoner",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0].trigger.condition.right: const 7 + 1",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: drop trigger condition",
       "def": {
         "triggers": [
           {
@@ -2081,17 +1957,6 @@
               "when": "dealsCombatDamageToPlayer",
               "subject": {
                 "kind": "self"
-              },
-              "condition": {
-                "kind": "compareValues",
-                "left": {
-                  "kind": "powerOfSource"
-                },
-                "cmp": ">=",
-                "right": {
-                  "kind": "const",
-                  "n": 8
-                }
               }
             },
             "optional": false,
@@ -2558,7 +2423,7 @@
       "id": "bello-bard-of-the-brambles~const-n-n",
       "name": "Bello, Bard of the Brambles",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: staticEffects[1].op.power: const 4 - 1",
+      "origin": "broken variant of the pilot chunk audit's correct patch: staticEffects[1].op.power: const 4 + 1",
       "def": {
         "staticEffects": [
           {
@@ -2677,7 +2542,7 @@
               "sublayer": "b",
               "power": {
                 "kind": "const",
-                "n": 3
+                "n": 5
               },
               "toughness": {
                 "kind": "const",
@@ -3110,7 +2975,7 @@
       "id": "geosurge~const-n-n",
       "name": "Geosurge",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: spellAbility.effects[0].amount: const 7 + 1",
+      "origin": "broken variant of the pilot chunk audit's correct patch: spellAbility.effects[0].amount: const 7 - 1",
       "def": {
         "spellAbility": {
           "kind": "spell",
@@ -3120,7 +2985,7 @@
               "op": "addMana",
               "amount": {
                 "kind": "const",
-                "n": 8
+                "n": 6
               },
               "colors": ["R"],
               "fixedSymbols": ["R", "R", "R", "R", "R", "R", "R"],

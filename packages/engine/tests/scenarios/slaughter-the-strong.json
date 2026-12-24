@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "card": "Slaughter the Strong",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Titan",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{4}{G}",
+      "power": "5",
+      "toughness": "5"
+    },
+    {
+      "name": "Scenario Elf",
+      "typeLine": "Creature — Elf",
+      "manaCost": "{G}",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "slaughter-the-strong-total-power-four",
+      "title": "Slaughter the Strong: each player keeps total power 4 or less",
+      "clauses": [1],
+      "instructions": ["Cast Slaughter the Strong. P1 keeps both Scenario Bears."],
+      "expectedOutcome": "P1 keeps two 2/2 creatures and sacrifices Scenario Elf. P2's 5/5 Scenario Titan can't be kept.",
+      "seats": {
+        "P1": {
+          "hand": ["Slaughter the Strong"],
+          "battlefield": [
+            "Scenario Bear",
+            "Scenario Bear",
+            "Scenario Elf",
+            "Plains",
+            "Plains",
+            "Plains"
+          ]
+        },
+        "P2": {
+          "battlefield": ["Scenario Titan"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Slaughter the Strong/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Keep Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Keep Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear", "Scenario Bear"],
+            "lacks": ["Scenario Elf"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Titan"]
+          }
+        }
+      ]
+    }
+  ]
+}

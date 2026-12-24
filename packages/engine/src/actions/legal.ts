@@ -70,7 +70,7 @@ import type {
 } from '../cards/definition';
 import type { Selector, SelectorCandidate, SelectorSource } from '../cards/selector';
 import type { RuleStatic } from '../cards/rule-statics';
-import { bindAnnouncedX, selectMatches } from '../cards/selector';
+import { bindAnnouncedX, bindSpellX, selectMatches } from '../cards/selector';
 import { costsAnnounceX, costsAtX, costsBeforeX, costsMatchX } from '../cards/x-costs';
 import type { EngineActionOption } from '../decisions';
 import { computeCharacteristics, matchesSelector } from '../effects/continuous';
@@ -1582,7 +1582,11 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
               const menusAt = (price: ParsedManaCost, discount: number, requiredSlot?: number) =>
                 legalTargetMenus(
                   castCtx,
-                  castingDef.spellAbility ?? { kind: 'spell', targets: [], effects: [] },
+                  bindSpellX(castingDef, x).spellAbility ?? {
+                    kind: 'spell',
+                    targets: [],
+                    effects: [],
+                  },
                   {
                     controllerId: player.id,
                     sourceCardId: obj.cardId,

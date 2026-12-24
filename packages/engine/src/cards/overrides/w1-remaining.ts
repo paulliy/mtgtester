@@ -45,30 +45,7 @@ export function registerW1RemainingOverrides(): void {
   // attacking X/X … token" as createTokenAttacking with the same X, and the Vampire mode as the
   // same createToken.
 
-  defineCard(
-    'f4310dfd-52eb-4c1f-b1ad-bfbc9b50fe7b',
-    'Nova Flame',
-    [
-      'Put X +1/+1 counters on target creature you control. It deals damage equal to its power to each other creature.',
-    ],
-    {
-      spellAbility: {
-        kind: 'spell',
-        targets: [{ kind: 'creature', controller: 'you' }],
-        effects: [
-          { op: 'putCounters', target: 0, counter: '+1/+1', count: { kind: 'xValue' } },
-          {
-            op: 'damageEach',
-            selector: ofType('Creature'),
-            amount: { kind: 'powerOfTarget', target: 0 },
-            source: 0,
-            exceptSource: true,
-          },
-        ],
-        description: 'Put X counters on your creature; it deals its power to each other creature',
-      },
-    },
-  );
+  // Nova Flame no longer needs an override: the interpreter reads its whole paragraph.
 
   const auraCount = { kind: 'aurasYouControlAttachedToCreatures' } as const;
   defineCard(

@@ -5,7 +5,7 @@
  */
 import type { OracleCard } from '@mtg/shared';
 import type { Effect, SearchDestination } from '../ability';
-import { allOf, manaValueAtMost } from '../selector';
+import { allOf, CHOSEN_SUBTYPE, manaValueAtMost } from '../selector';
 import type { Value } from '../value';
 import { parseDynamicCountValue } from './amount';
 import { parseSearchFilter } from './subject';
@@ -84,7 +84,10 @@ export function parseDig(
   const amount = may[2] as string;
   // "creature cards with mana value 3 or less" (Collected Company): a printed bound.
   const bounded = (may[3] as string).match(/^(.+?) cards? with mana value (\d+) or less$/);
-  const kind = parseSearchFilter(`${bounded === null ? may[3] : bounded[1]} card`, card);
+  // "Any number of cards of the chosen type" (For the Ancestors).
+  const kind = /^cards? of the chosen type$/.test(may[3] as string)
+    ? CHOSEN_SUBTYPE
+    : parseSearchFilter(`${bounded === null ? may[3] : bounded[1]} card`, card);
   const filter =
     kind === null || bounded === null ? kind : allOf(kind, manaValueAtMost(Number(bounded[2])));
   const rest = parseRest(may[9] as string);

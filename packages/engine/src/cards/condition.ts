@@ -142,7 +142,14 @@ export type Condition =
   /** "during extra turns" (Medomai the Ageless): the turn was given by an effect (CR 500.7). */
   | { kind: 'extraTurn' }
   /** "creatures you control have total power 10 or greater" (Mosswort Bridge). */
-  | { kind: 'totalCreaturePower'; scope: 'you' | 'opponents' | 'all'; cmp: '>=' | '<='; n: number }
+  | {
+      kind: 'totalCreaturePower';
+      scope: 'you' | 'opponents' | 'all';
+      cmp: '>=' | '<=';
+      n: number;
+      /** "Have total toughness 10 or greater" (Betor, Kin to All). */
+      stat?: 'toughness';
+    }
   | { kind: 'isUntapped' }
   /** "As long as the top card of your library is black" (Vampire Nocturnus). */
   | { kind: 'libraryTopMatches'; selector: Selector }
@@ -172,6 +179,8 @@ export type Condition =
   | { kind: 'castDuringYourMainPhase' }
   /** "If this spell was cast from a graveyard" (Increasing Devotion). A copy was not cast. */
   | { kind: 'castFromGraveyard' }
+  /** "If this spell was cast from anywhere other than your hand" (Otterball Antics). */
+  | { kind: 'castFromElsewhereThanHand' }
   /** Echo: "if this came under your control since the beginning of your last upkeep". */
   | { kind: 'controlledSinceLastUpkeep' }
   | { kind: 'hasCounters'; selector: Selector; counter: string; cmp: '>=' | '<='; n: number }
@@ -507,6 +516,7 @@ export function isChoiceCondition(condition: Condition): boolean {
     case 'evolves':
     case 'castDuringYourMainPhase':
     case 'castFromGraveyard':
+    case 'castFromElsewhereThanHand':
     case 'controlledSinceLastUpkeep':
     case 'hasCounters':
     case 'enteredThisTurn':
@@ -838,7 +848,7 @@ export function evaluateCondition(
       });
       const totalPower = inScope.reduce((sum: number, p: EnginePermanent) => {
         const chars = computeCharacteristics(ctx, p);
-        return sum + (chars.power ?? 0);
+        return sum + ((condition.stat === 'toughness' ? chars.toughness : chars.power) ?? 0);
       }, 0);
       return compare(totalPower, condition.cmp, condition.n);
     }
@@ -1093,6 +1103,15 @@ export function evaluateCondition(
       return ctx.state.stack.some(
         (candidate) =>
           candidate.id === source.objectId && candidate.card?.castFromZone === 'graveyard',
+      );
+    case 'castFromElsewhereThanHand':
+      if (source.sourceCastState !== undefined)
+        return source.sourceCastState.castFromElsewhereThanHand === true;
+      return ctx.state.stack.some(
+        (candidate) =>
+          candidate.id === source.objectId &&
+          candidate.card?.castFromZone !== undefined &&
+          candidate.card.castFromZone !== 'hand',
       );
     case 'castDuringYourMainPhase':
       if (source.sourceCastState !== undefined)
