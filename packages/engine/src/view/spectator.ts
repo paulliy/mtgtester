@@ -809,13 +809,11 @@ export function formatSpectatorLine(event: GameEvent): SpectatorLogLine | null {
         ? { ...base, text: `reveals ${str(p, 'name') ?? 'a card'}` }
         : null;
     // The look is private (CR 402.3): the log says it happened and how many cards, never which.
-    case 'lookAtHand': {
-      const count = num(p, 'count') ?? 0;
+    case 'lookAtHand':
       return {
         ...base,
-        text: `looks at ${str(p, 'target') ?? 'a player'}'s hand (${count} card${count === 1 ? '' : 's'})`,
+        text: `looks at ${str(p, 'target') ?? 'a player'}'s hand (${num(p, 'count') ?? 0} cards)`,
       };
-    }
     case 'lookAtLibraryTop':
       return {
         ...base,

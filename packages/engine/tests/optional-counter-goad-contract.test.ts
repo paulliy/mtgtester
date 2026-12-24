@@ -93,8 +93,6 @@ const permanentChoices = (ctx: GameContext) =>
     .filter((event) => event.type === 'permanentChoice')
     .map((event) => ({ acter: event.actorSeat, name: event.payload['name'] ?? null }));
 
-const counters = (count: number): string => `${count} +1/+1 counter${count === 1 ? '' : 's'}`;
-
 /**
  * Answer the primitive's per-player `chooseCard` menus in the planned choice order. Each plan
  * maps the choosing player onto a creature they control, or null to decline. The callback
@@ -117,7 +115,7 @@ function menuAnswers(
     expect(decision.prompt.startsWith('Independent counter-goad probe')).toBe(true);
     expect(
       decision.prompt.includes(
-        `put ${counters(placedCount)} on a creature you control, or put none.`,
+        `put ${placedCount} +1/+1 counters on a creature you control, or put none.`,
       ),
     ).toBe(true);
     expect(decision.options.at(-1)?.description).toBe('Put no counters');
@@ -136,7 +134,7 @@ function menuAnswers(
     // Only the chooser's OWN CREATURES are offered.
     const offered = decision.options
       .slice(0, decision.options.length - 1)
-      .map((option) => option.description.replace(`Put ${counters(placedCount)} on `, ''));
+      .map((option) => option.description.replace(`Put ${placedCount} +1/+1 counters on `, ''));
     expect(offered).toEqual(
       ctx.state.battlefield
         .filter(
@@ -147,7 +145,7 @@ function menuAnswers(
         .map((perm) => perm.name),
     );
     const index = decision.options.findIndex(
-      (option) => option.description === `Put ${counters(placedCount)} on ${plan![1]}`,
+      (option) => option.description === `Put ${placedCount} +1/+1 counters on ${plan![1]}`,
     );
     expect(index, `a choice for ${plan![1]}`).toBeGreaterThan(-1);
     return { index, targets: new Map() };

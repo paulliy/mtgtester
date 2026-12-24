@@ -48,11 +48,6 @@ describe('game log', () => {
     );
   });
 
-  it('counts one card in a hand in the singular', () => {
-    expect(line('lookAtHand', { target: 'P4', count: 1 })).toBe("looks at P4's hand (1 card)");
-    expect(line('lookAtHand', { target: 'P4', count: 3 })).toBe("looks at P4's hand (3 cards)");
-  });
-
   it('names no Ring-bearer when the player has no creature', () => {
     expect(line('ringTempts', { player: 'P1', times: 1 })).toBe('is tempted by the Ring (1 time)');
     expect(line('ringTempts', { player: 'P1', times: 2, ringBearer: 'Frodo' })).toBe(
