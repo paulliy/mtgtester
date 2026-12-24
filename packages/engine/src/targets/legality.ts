@@ -1,4 +1,4 @@
-import { playerProtectedFromEverything } from '../state/phasing';
+import { playerProtectedFromSourceOf } from '../state/phasing';
 import { offBattlefieldSubtypes, offBattlefieldTypes } from '../state/off-battlefield-types';
 import {
   gatherRuleStatics,
@@ -378,7 +378,7 @@ export function targetIsLegal(
     return (
       (kind === 'player' || kind === 'anyTarget' || kind === 'playerOrPlaneswalker') &&
       !player.hasLost &&
-      (context.targeting === false || !playerProtectedFromEverything(ctx, player.id)) &&
+      (context.targeting === false || !playerProtectedFromSourceOf(ctx, player.id, controllerId)) &&
       !(
         context.targeting !== false &&
         player.id !== controllerId &&

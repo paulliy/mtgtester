@@ -48,6 +48,10 @@ export interface ParsedManaCost {
   spendAsAnyColor?: true;
   /** "Spend only mana produced by creatures to cast this spell" (Myr Superion). */
   onlyCreatureMana?: true;
+  /** "Spend only black mana on X" (Crypt Rats), until X is announced. */
+  xColor?: Color;
+  /** That announced X: this much of the generic cost is paid with mana of `color` alone. */
+  genericFrom?: { color: Color; count: number };
 }
 
 export interface ManaCostParseResult {
@@ -112,8 +116,15 @@ export function addGeneric(cost: ParsedManaCost, extraGeneric: number): ParsedMa
  * becomes `chosen` generic mana, and the `x` marker is dropped so nothing double-counts it.
  */
 export function withX(cost: ParsedManaCost, chosen: number): ParsedManaCost {
-  const { x = 0, ...rest } = cost;
-  return { ...rest, colored: { ...cost.colored }, generic: cost.generic + x * chosen };
+  const { x = 0, xColor, ...rest } = cost;
+  return {
+    ...rest,
+    colored: { ...cost.colored },
+    generic: cost.generic + x * chosen,
+    ...(xColor === undefined || x * chosen === 0
+      ? {}
+      : { genericFrom: { color: xColor, count: x * chosen } }),
+  };
 }
 
 /** Cost `minus` generic mana, floored at zero (CR 601.2f — a reduction never pays you). */
@@ -650,6 +661,7 @@ function planPaymentWith(
             colored,
             ...(cost.spendAsAnyColor === true ? { spendAsAnyColor: true as const } : {}),
             ...(cost.onlyCreatureMana === true ? { onlyCreatureMana: true as const } : {}),
+            ...(cost.genericFrom === undefined ? {} : { genericFrom: cost.genericFrom }),
           },
           poolEntries,
           sources,
@@ -670,6 +682,20 @@ function planPaymentWith(
       return null;
     };
     return expand(0, cost.colored);
+  }
+  // An X that only one color pays is that many more pips of it, after what a reduction left. It is
+  // still generic mana, which K'rrik's life (settled above) can't pay.
+  if (cost.genericFrom !== undefined) {
+    const { genericFrom, ...rest } = cost;
+    const pips = Math.min(genericFrom.count, cost.generic);
+    cost = {
+      ...rest,
+      generic: cost.generic - pips,
+      colored: {
+        ...cost.colored,
+        [genericFrom.color]: cost.colored[genericFrom.color] + pips,
+      },
+    };
   }
   // This is an internal permission for the spell's colored pips only. Once alternative
   // Phyrexian and hybrid payments are selected, those pips become generic; {C} remains strict.

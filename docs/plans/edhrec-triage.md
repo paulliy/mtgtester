@@ -6,20 +6,20 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| line | 3338 | 17.40% |
-| subject | 1167 | 5.30% |
-| effect | 867 | 3.68% |
-| cost | 172 | 0.59% |
+| line | 3345 | 17.41% |
+| subject | 1166 | 5.29% |
+| effect | 865 | 3.68% |
+| cost | 170 | 0.59% |
 | target | 125 | 0.48% |
 | trigger event | 85 | 0.31% |
 | condition | 80 | 0.27% |
-| amount | 66 | 0.21% |
+| amount | 64 | 0.21% |
 | card filter | 12 | 0.03% |
 | spell filter | 5 | 0.02% |
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## line (3338)
+## line (3345)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -37,7 +37,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `suspend n—{m}` (Search for Tomorrow, Sol Talisman, Ancestral Vision)
 - 5 × `prowess` (Stormcatch Mentor, Queen Brahne, Monastery Swiftspear)
 
-## subject (1167)
+## subject (1166)
 
 - 28 × `target creature you control` (Bridgeworks Battle, Tyvar's Stand, Sylvan Safekeeper)
 - 25 × `~` (Yahenni, Undying Partisan, Paradise Druid, Poison Dart Frog)
@@ -55,7 +55,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 6 × `enchanted creature gets +n/+n,` (Vow of Duty, Vow of Lightning, Vow of Malice)
 - 5 × `that creature` (Tragic Slip, Reyav, Master Smith, Ogre Battledriver)
 
-## effect (867)
+## effect (865)
 
 - 18 × `look at the top n cards of your library` (Experimental Augury, Lim-Dûl's Vault, Flow State)
 - 9 × `attacking` (Ilharg, the Raze-Boar, Doors of Durin, Olivia, Crimson Bride)
@@ -73,7 +73,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 4 × `sacrifice it unless you pay {m}` (Gateway Plaza, Rupture Spire, Transguild Promenade)
 - 4 × `exile it` (Patron of the Vein, Moldgraf Monstrosity, Norin, Swift Survivalist)
 
-## cost (172)
+## cost (170)
 
 - 5 × `enchanted land has "{m}` (Abundant Growth, Squirrel Nest, Gift of Paradise)
 - 4 × `all slivers have "{m}` (Gemhide Sliver, Crypt Sliver, Clot Sliver)
@@ -145,11 +145,10 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `your devotion to green is less than n` (Nylea, God of the Hunt)
 - 1 × `it's your main phase` (All-Out Assault)
 
-## amount (66)
+## amount (64)
 
 - 15 × `its power` (Threefold Thunderhulk, Itzquinth, Firstborn of Gishath, Sapling of Colfenor)
 - 6 × `that many` (Elder Brain, Hex Magic, Illuminate History)
-- 3 × `n` (Arabella, Abandoned Doll, Crypt Rats, Silklash Spider)
 - 3 × `that creature's mana value` (Industrial Advancement, Radagast the Brown, Monkey Cage)
 - 2 × `the difference` (Sovereign Okinec Ahau, Conformer Shuriken)
 - 2 × `the power of target creature you control` (Soul's Majesty, Wall of Reverence)
@@ -160,6 +159,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `the amount of damage those creatures dealt to that player` (Quartzwood Crasher)
 - 1 × `n times n` (Debt to the Deathless)
 - 1 × `its toughness` (Momentous Fall)
+- 1 × `n` (Arabella, Abandoned Doll)
 - 1 × `the total mana value of those exiled cards` (Ensnared by the Mara)
 - 1 × `the power of the creature exiled this way` (Astarion's Thirst)
 

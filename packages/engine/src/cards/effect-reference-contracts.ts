@@ -178,6 +178,8 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   grantCastFromGraveyardThisTurn: { target: graveyard },
   chosenPlayersLoseLifeAndSacrifice: { targetSlot: many(player) },
   moveAllCounters: { from: permanent, to: permanent },
+  replaceNextDraw: {},
+  putSourceFromHandOntoBattlefield: {},
   bolster: {},
   distributeCountersFromSource: {},
   distributeCounters: {},

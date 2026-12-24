@@ -16161,61 +16161,6 @@ const BATCH_CHUNK_009: readonly CompiledCard[] = [
     },
   },
   {
-    oracleId: '2d0c73da-ed8c-44fc-abd9-7c344b1f890d',
-    name: 'Silklash Spider',
-    handledLines: ['{X}{G}{G}: ~ deals X damage to each creature with flying.'],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 0,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 0,
-                  R: 0,
-                  G: 2,
-                },
-                colorless: 0,
-                x: 1,
-              },
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'damageEach',
-                selector: {
-                  kind: 'allOf',
-                  of: [
-                    {
-                      kind: 'type',
-                      value: 'Creature',
-                    },
-                    {
-                      kind: 'hasKeyword',
-                      keyword: 'flying',
-                    },
-                  ],
-                },
-                amount: {
-                  kind: 'xValue',
-                },
-              },
-            ],
-            description: '{X}{G}{G}: This creature deals X damage to each creature with flying.',
-          },
-        },
-      ],
-    },
-  },
-  {
     oracleId: '1f2d6cf4-b8f4-440f-ac08-ca47ada868ac',
     name: 'Slobad, Goblin Tinkerer',
     handledLines: [
@@ -23579,51 +23524,6 @@ const BATCH_CHUNK_013: readonly CompiledCard[] = [
         description:
           'Put a +1/+1 counter on target creature you control. It fights target creature an opponent controls.',
       },
-    },
-  },
-  {
-    oracleId: 'bd31c248-8b3f-4fa5-a639-19b0e37b15c3',
-    name: "Kemba's Banner",
-    handledLines: ['For Mirrodin!'],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'createToken',
-              spec: {
-                name: 'Rebel',
-                typeLine: 'Creature — Rebel',
-                types: ['Creature'],
-                subtypes: ['Rebel'],
-                colors: ['R'],
-                power: 2,
-                toughness: 2,
-              },
-              count: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-            {
-              op: 'attach',
-              what: 'source',
-              to: 'createdToken',
-            },
-          ],
-          description:
-            'For Mirrodin! When this Equipment enters, create a 2/2 red Rebel creature token, then attach this to it.',
-        },
-      ],
     },
   },
   {

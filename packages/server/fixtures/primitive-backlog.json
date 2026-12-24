@@ -24,6 +24,7 @@
     "Hand-size rule changes",
     "Incubate",
     "Mana production variants",
+    "Protection from creature types and players",
     "Put onto battlefield tapped and attacking or attached",
     "Sacrificed cost object's power/mana value",
     "Select-by-target-player scope",
@@ -319,42 +320,6 @@
     },
     {
       "rank": 10,
-      "feature": "Mana spend restrictions by spell/cost predicate",
-      "description": "Extend ManaRestriction with predicates: costs containing X, colored spells without X, nonartifact spells only (abilities/artifact spells allowed).",
-      "cards": 3,
-      "weightedCards": 3,
-      "weightedDecks": 48975,
-      "slotShare": 0.00005825,
-      "xmageKnown": 2,
-      "members": [
-        {
-          "name": "Nexos",
-          "rank": 5125,
-          "decks": 30853,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The granted mana may be spent only on costs containing {X}, and ManaRestriction has no predicate for costs containing X."
-        },
-        {
-          "name": "The Great Mound",
-          "rank": 11319,
-          "decks": 9871,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The Vibranium's mana cannot be spent to cast a nonartifact spell while still allowing abilities and artifact spells, and the mana restriction schema cannot express that exclusion exactly."
-        },
-        {
-          "name": "Vibranium Mining Mech",
-          "rank": 12384,
-          "decks": 8251,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The Vibranium token's mana may not be spent to cast nonartifact spells, but a ManaRestriction filter also applies to abilities and cannot express that exactly."
-        }
-      ]
-    },
-    {
-      "rank": 11,
       "feature": "Per-player scope and chooser on effects",
       "description": "Add player-scope/chooser fields so each player (or the event player/chosen opponent) performs hand-shuffle, sacrifice choice, return-to-hand, draw, mana and graveyard returns.",
       "cards": 3,
@@ -390,7 +355,7 @@
       ]
     },
     {
-      "rank": 12,
+      "rank": 11,
       "feature": "Temporary or permanent characteristic-setting effects",
       "description": "Add set-base-P/T, add/lose types and abilities, set color, and become-copy effects with durations (EOT, until next turn, permanent) and X-valued P/T.",
       "cards": 3,
@@ -426,7 +391,7 @@
       ]
     },
     {
-      "rank": 13,
+      "rank": 12,
       "feature": "Dynamic mana-value comparand in selectors",
       "description": "Let manaValueAtMost/AtLeast/equals take a Value (announced X, count of Shrines, graveyard permanent count, dead target's mana value) instead of a fixed number.",
       "cards": 2,
@@ -454,7 +419,7 @@
       ]
     },
     {
-      "rank": 14,
+      "rank": 13,
       "feature": "Announced X where a fixed number is required",
       "description": "Allow announced X (or a Value) for look-at-top counts, target counts and repeat counts (populate X times).",
       "cards": 1,
@@ -474,27 +439,7 @@
       ]
     },
     {
-      "rank": 15,
-      "feature": "Protection from creature types and players",
-      "description": "Let protection name a creature type (Dogs) or a player set (each of your opponents), not only a color, multicolored or creatures.",
-      "cards": 1,
-      "weightedCards": 1,
-      "weightedDecks": 37599,
-      "slotShare": 0.00004472,
-      "xmageKnown": 1,
-      "members": [
-        {
-          "name": "Absolute Virtue",
-          "rank": 4297,
-          "decks": 37599,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-01",
-          "reason": "The schema has no protection quality for a player: protectionFrom only takes colors, 'multicolored' or 'creatures', so 'protection from each of your opponents' cannot be stated."
-        }
-      ]
-    },
-    {
-      "rank": 16,
+      "rank": 14,
       "feature": "Division/halving Value",
       "description": "Add Value division with round-down (half the Zombies, half the non-God creatures).",
       "cards": 1,
@@ -514,7 +459,7 @@
       ]
     },
     {
-      "rank": 17,
+      "rank": 15,
       "feature": "Token creation replacement generalization",
       "description": "Generalize tokenCreationReplacement to any token type (Food, Treasure, Clue), add-extra-token and choose-between-token-specs variants.",
       "cards": 1,
@@ -534,7 +479,7 @@
       ]
     },
     {
-      "rank": 18,
+      "rank": 16,
       "feature": "Reveal/exile/mill-until loops with leftovers handling",
       "description": "Add a repeat-until-predicate reveal/exile/mill op (until creature/land/instant card or N cards) with rest to bottom/graveyard and optional cast or hand.",
       "cards": 3,
@@ -571,7 +516,27 @@
       ]
     },
     {
-      "rank": 19,
+      "rank": 17,
+      "feature": "Mana spend restrictions by spell/cost predicate",
+      "description": "Extend ManaRestriction with predicates: costs containing X, colored spells without X, nonartifact spells only (abilities/artifact spells allowed).",
+      "cards": 1,
+      "weightedCards": 1,
+      "weightedDecks": 30853,
+      "slotShare": 0.0000367,
+      "xmageKnown": 0,
+      "members": [
+        {
+          "name": "Nexos",
+          "rank": 5125,
+          "decks": 30853,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The granted mana may be spent only on costs containing {X}, and ManaRestriction has no predicate for costs containing X."
+        }
+      ]
+    },
+    {
+      "rank": 18,
       "feature": "Trigger events and filters that do not exist yet",
       "description": "Add trigger events/filters for combat damage to a planeswalker or creature, playing a land, a permanent entering tapped, cycling a card, and a land-entering filter on trigger doubling.",
       "cards": 1,
@@ -591,7 +556,7 @@
       ]
     },
     {
-      "rank": 20,
+      "rank": 19,
       "feature": "Face-down pile split with opponent choice",
       "description": "Add two-pile split where an opponent chooses which pile goes to hand.",
       "cards": 1,
@@ -611,7 +576,7 @@
       ]
     },
     {
-      "rank": 21,
+      "rank": 20,
       "feature": "Variable-count target slots and chosen-count value",
       "description": "Support 'any number of target' slots, distributing counters among them, and a Value counting the cards/targets chosen.",
       "cards": 2,
@@ -639,7 +604,7 @@
       ]
     },
     {
-      "rank": 22,
+      "rank": 21,
       "feature": "Modern keyword actions (venture, ring tempts, suspect, crime)",
       "description": "Add venture, the Ring tempts you, suspect state and commit-a-crime trigger.",
       "cards": 2,
@@ -667,7 +632,7 @@
       ]
     },
     {
-      "rank": 23,
+      "rank": 22,
       "feature": "Conditional spell cost modification",
       "description": "Extend costReduction/tax with conditions: spell cast from graveyard, target is tapped, spells targeting this creature, spells the drawing player casts.",
       "cards": 2,
@@ -696,7 +661,7 @@
       ]
     },
     {
-      "rank": 24,
+      "rank": 23,
       "feature": "Counters read from events and other permanents",
       "description": "Add Values for number/kind of counters placed in the triggering event and counters on another permanent (token P/T).",
       "cards": 2,
@@ -724,7 +689,7 @@
       ]
     },
     {
-      "rank": 25,
+      "rank": 24,
       "feature": "Counterspell riders",
       "description": "Add counter variants: counter then put on battlefield under your control, counter unless pay X with tap-lands penalty, lose life per creature for countered object's controller.",
       "cards": 1,
@@ -744,7 +709,7 @@
       ]
     },
     {
-      "rank": 26,
+      "rank": 25,
       "feature": "Unless-you-do non-mana payments",
       "description": "Support 'unless you return a land / tap two creatures' as a choice with sacrifice-or-draw fallback.",
       "cards": 1,
@@ -764,7 +729,7 @@
       ]
     },
     {
-      "rank": 27,
+      "rank": 26,
       "feature": "Damage-would-kill replacement: exile instead",
       "description": "Add a this-turn replacement exiling creatures damaged by the effect that would die.",
       "cards": 1,
@@ -856,18 +821,14 @@
       "xmageBucket": "xmage-custom-classes",
       "trial": "docs/reviews/card-compiler-trial-02",
       "reason": "The schema has no way to choose creatures one at a time and give each a bonus equal to the number chosen before it."
-    },
-    {
-      "name": "Ambitious Dragonborn",
-      "rank": 12774,
-      "decks": 7761,
-      "xmageBucket": "xmage-known-classes",
-      "trial": "docs/reviews/card-compiler-trial-02",
-      "reason": "X is the greatest power among creatures you control and creature cards in your graveyard; greatestPowerAmong reads battlefield permanents only, and no Value takes the maximum across both zones."
     }
   ],
   "ungrouped": [],
   "unblocked": [
+    {
+      "name": "Absolute Virtue",
+      "by": "modeled"
+    },
     {
       "name": "Abyssal Harvester",
       "by": "modeled"
@@ -878,6 +839,10 @@
     },
     {
       "name": "Altered Ego",
+      "by": "modeled"
+    },
+    {
+      "name": "Ambitious Dragonborn",
       "by": "modeled"
     },
     {
@@ -1405,6 +1370,10 @@
       "by": "modeled"
     },
     {
+      "name": "The Great Mound",
+      "by": "modeled"
+    },
+    {
       "name": "The Peregrine Dynamo",
       "by": "modeled"
     },
@@ -1466,6 +1435,10 @@
     },
     {
       "name": "Vexing Shusher",
+      "by": "modeled"
+    },
+    {
+      "name": "Vibranium Mining Mech",
       "by": "modeled"
     },
     {

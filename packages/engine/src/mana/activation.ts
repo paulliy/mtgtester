@@ -1,3 +1,4 @@
+import type { OracleId } from '@mtg/shared';
 import type { AbilityCost } from '../cards/definition';
 import { computeCharacteristics, matchesSelector } from '../effects/continuous';
 import {
@@ -255,4 +256,36 @@ export function activationReservation(
   x = 0,
 ): ActivationReservation | null {
   return planActivation(ctx, player, source, costs, mana, x, [], new Set())?.reservation ?? null;
+}
+
+/**
+ * What a hand card's ability may return to hand as its cost (Urban Retreat's tapped creature): each
+ * choice leaves the mana payable without a mana ability sacrificing it first. Null with no such cost.
+ */
+export function handReturnChoices(
+  ctx: GameContext,
+  player: EnginePlayerState,
+  card: { cardId: string; oracleId: OracleId },
+  costs: readonly AbilityCost[],
+  mana: ParsedManaCost,
+): EnginePermanent[] | null {
+  const cost = costs.find((entry) => entry.kind === 'returnPermanentToHand');
+  if (cost === undefined) return null;
+  const source = { cardId: card.cardId, controllerId: player.id };
+  const allows = allowanceFor(ctx, player.id, {
+    kind: 'activateAbility',
+    sourceOracleId: card.oracleId,
+  });
+  return ctx.state.battlefield.filter(
+    (perm) =>
+      perm.controllerId === player.id &&
+      matchesSelector(ctx, perm, cost.selector, source) &&
+      planPayment(
+        mana,
+        player.manaEntries,
+        withoutReserved(ctx, manaSourcesFor(ctx, player.id), new Set([perm.id])),
+        allows,
+        lifeBudget(ctx, player),
+      ) !== null,
+  );
 }

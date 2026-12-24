@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "card": "Public Enemy",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Raze",
+      "typeLine": "Sorcery",
+      "manaCost": "{B}",
+      "oracleText": "Destroy target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "public-enemy-forced",
+      "title": "Public Enemy: everyone attacks P3",
+      "clauses": [1, 2],
+      "instructions": ["Enchant P3’s Scenario Ogre with Public Enemy, then go to combat."],
+      "expectedOutcome": "Scenario Bear had to attack P3, who is at 38 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Public Enemy"],
+          "battlefield": ["Scenario Bear", "Island", "Island", "Island"]
+        },
+        "P3": {
+          "battlefield": [
+            {
+              "card": "Scenario Ogre",
+              "tapped": true
+            }
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Public Enemy/",
+          "targets": ["Scenario Ogre"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P3",
+            "equals": 38
+          }
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      }
+    },
+    {
+      "id": "public-enemy-dies",
+      "title": "Public Enemy: draw when the creature dies",
+      "clauses": [3],
+      "instructions": ["Cast Scenario Raze on P3’s enchanted Scenario Ogre."],
+      "expectedOutcome": "You drew a card, and Public Enemy is in your graveyard.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Raze"],
+          "battlefield": [
+            "Swamp",
+            {
+              "card": "Public Enemy",
+              "attachedTo": {
+                "player": "P3",
+                "card": "Scenario Ogre"
+              }
+            }
+          ],
+          "libraryTop": ["Forest"]
+        },
+        "P3": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Raze/",
+          "targets": ["Scenario Ogre"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Forest"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Public Enemy"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -96,6 +96,7 @@ const shapes = {
     amount: { union: [leaf, { node: 'Value' }] },
     delta: leaf,
     cost: { node: 'ParsedManaCost' },
+    orSuspended: leaf,
   } satisfies Fields<Objects<AbilityCost>>,
   AlternativeCast: {
     kind: leaf,
@@ -577,6 +578,8 @@ const shapes = {
     buried: leaf,
     sharesTypeWithEventObject: leaf,
     ifNeitherYours: { array: { node: 'Effect' } },
+    ifMoved: { array: { node: 'Effect' } },
+    insteadOfDraw: { array: { node: 'Effect' } },
     ifExiled: { array: { object: { land: leaf, then: { array: { node: 'Effect' } } } } },
     ifYoursReturned: { object: { atLeast: leaf, then: { array: { node: 'Effect' } } } },
     greatest: leaf,
@@ -1317,6 +1320,7 @@ const shapes = {
     grant: { object: { kind: leaf, activatedAbility: { node: 'ActivatedAbility' } } },
     ignoreCost: { node: 'ParsedManaCost' },
     cards: leaf,
+    minHand: leaf,
   } satisfies Fields<Objects<RuleStatic>>,
   ContinuousOp: {
     layer: leaf,
@@ -1385,6 +1389,8 @@ const shapes = {
     snow: leaf,
     spendAsAnyColor: leaf,
     onlyCreatureMana: leaf,
+    xColor: leaf,
+    genericFrom: { object: { color: leaf, count: leaf } },
   } satisfies Fields<Objects<ParsedManaCost>>,
 } satisfies { [N in NodeName]: Fields<Models[N]> };
 
@@ -1570,6 +1576,8 @@ const families = {
       grantCastFromGraveyardThisTurn: true,
       chosenPlayersLoseLifeAndSacrifice: true,
       moveAllCounters: true,
+      replaceNextDraw: true,
+      putSourceFromHandOntoBattlefield: true,
       bolster: true,
       distributeCountersFromSource: true,
       distributeCounters: true,
@@ -2448,6 +2456,9 @@ const families = {
       cantAttackOwner: true,
       controlsAttached: true,
       controllerHexproof: true,
+      controllerProtectedFromOpponents: true,
+      allAttackEnchantedController: true,
+      freeCycling: true,
       cantGainLife: true,
       opponentLifeGainBecomesLoss: true,
       opponentLossMultiplier: true,

@@ -79,6 +79,27 @@ function readsCostObject(effects: readonly Effect[]): boolean {
 }
 
 const BLOCKS: readonly (readonly [RegExp, Block])[] = [
+  // Urban Retreat: the ability functions only from the hand.
+  [
+    /^put this card from your hand onto the battlefield$/,
+    () => [{ op: 'putSourceFromHandOntoBattlefield' }],
+  ],
+  // Black Panther, Wakandan King.
+  [
+    /^move all \+1\/\+1 counters from target land you control onto target creature\. if one or more \+1\/\+1 counters are moved this way, you gain that much life and draw a card$/,
+    (_m, slot) => [
+      {
+        op: 'moveAllCounters',
+        from: slot({ kind: 'land', controller: 'you' }),
+        to: slot({ kind: 'creature' }),
+        counter: '+1/+1',
+        ifMoved: [
+          { op: 'gainLife', amount: { kind: 'xValue' } },
+          { op: 'draw', count: constant(1) },
+        ],
+      },
+    ],
+  ],
   // Cleaver Skaab. The creature is copied as it last existed on the battlefield (CR 608.2h).
   [
     /^create (a token that's a copy|(\w+) tokens that are copies) of the sacrificed creature$/,

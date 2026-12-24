@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "card": "Vibranium Mining Mech",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "vibranium-mining-mech-attacks",
+      "title": "Vibranium Mining Mech: crew it and attack",
+      "clauses": [1, 2, 3, 4],
+      "instructions": [
+        "Activate the Mech’s {2} ability, crew it with Scenario Bear, then attack P2."
+      ],
+      "expectedOutcome": "P2 is at 33 life, and you have a tapped Vibranium token.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Vibranium Mining Mech", "Scenario Bear", "Wastes", "Wastes"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/gets \\+1/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Crew/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 33
+          }
+        },
+        {
+          "tapped": {
+            "card": "Vibranium",
+            "equals": true
+          }
+        },
+        {
+          "keywords": {
+            "card": "Vibranium Mining Mech",
+            "has": ["trample"]
+          }
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      }
+    },
+    {
+      "id": "vibranium-mining-mech-enters",
+      "title": "Vibranium Mining Mech: a token as it enters",
+      "clauses": [2],
+      "instructions": ["Cast Vibranium Mining Mech."],
+      "expectedOutcome": "You have a tapped Vibranium token.",
+      "seats": {
+        "P1": {
+          "hand": ["Vibranium Mining Mech"],
+          "battlefield": ["Wastes", "Wastes", "Wastes", "Wastes"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Vibranium Mining Mech/"
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Vibranium",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}

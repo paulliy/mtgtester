@@ -50714,6 +50714,356 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "6b78e417-44f8-4ab6-9d3c-e71704fc648e": {
+      "name": "The Great Mound",
+      "oracleSha256": "08a131436e625ac6b3bf953b84e17263a353ae6f9fed068411631ab1668a3270",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {C}.",
+          "implementation": ["interpreter: {C}"],
+          "engineTestIds": ["cards/the-great-mound.test.ts::great-mound-vibranium"],
+          "viewerScenarioIds": ["great-mound-vibranium"]
+        },
+        {
+          "oracleText": "{3}, {T}: Create a tapped Vibranium token. (It's an artifact with indestructible and \"{T}: Add {C}. This mana can't be spent to cast a nonartifact spell.\")",
+          "implementation": ["interpreter: a tapped Vibranium token"],
+          "engineTestIds": [
+            "cards/the-great-mound.test.ts::great-mound-vibranium",
+            "draws-and-attacks.test.ts::great-mound-token — The Great Mound: Vibranium is indestructible, and its mana casts artifacts only"
+          ],
+          "viewerScenarioIds": ["great-mound-vibranium"]
+        },
+        {
+          "oracleText": "{6}, {T}: Draw a card.",
+          "implementation": ["interpreter: draw a card"],
+          "engineTestIds": ["cards/the-great-mound.test.ts::great-mound-draw"],
+          "viewerScenarioIds": ["great-mound-draw"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "1bea6d02-186e-46d8-b788-d4cc37dbb480": {
+      "name": "Vibranium Mining Mech",
+      "oracleSha256": "c78408e091f459d8b179f25e140c9dccfcc02f0d1e8eb1015552e7bf44ab75ee",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Trample",
+          "implementation": ["interpreter: trample"],
+          "engineTestIds": ["cards/vibranium-mining-mech.test.ts::vibranium-mining-mech-attacks"],
+          "viewerScenarioIds": ["vibranium-mining-mech-attacks"]
+        },
+        {
+          "oracleText": "Whenever this Vehicle enters or attacks, create a tapped Vibranium token. (It's an artifact with indestructible and \"{T}: Add {C}. This mana can't be spent to cast a nonartifact spell.\")",
+          "implementation": ["interpreter: a tapped Vibranium token on entering and on attacking"],
+          "engineTestIds": [
+            "cards/vibranium-mining-mech.test.ts::vibranium-mining-mech-attacks",
+            "cards/vibranium-mining-mech.test.ts::vibranium-mining-mech-enters"
+          ],
+          "viewerScenarioIds": ["vibranium-mining-mech-attacks", "vibranium-mining-mech-enters"]
+        },
+        {
+          "oracleText": "{2}: This Vehicle gets +1/+0 until end of turn.",
+          "implementation": ["interpreter: {2}, +1/+0 until end of turn"],
+          "engineTestIds": ["cards/vibranium-mining-mech.test.ts::vibranium-mining-mech-attacks"],
+          "viewerScenarioIds": ["vibranium-mining-mech-attacks"]
+        },
+        {
+          "oracleText": "Crew 2",
+          "implementation": ["interpreter: crew 2"],
+          "engineTestIds": ["cards/vibranium-mining-mech.test.ts::vibranium-mining-mech-attacks"],
+          "viewerScenarioIds": ["vibranium-mining-mech-attacks"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "4cd4c6da-a84e-4cba-893b-799a7cb5c411": {
+      "name": "Dragonwing Glider",
+      "oracleSha256": "4df10248cf23e91912028ca8ad4de793f0c8d7a121b3e0e98cd41187ec5566f3",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "For Mirrodin! (When this Equipment enters, create a 2/2 red Rebel creature token, then attach this to it.)",
+          "implementation": ["interpreter: For Mirrodin!, a Rebel token wearing it"],
+          "engineTestIds": ["cards/dragonwing-glider.test.ts::dragonwing-glider-rebel"],
+          "viewerScenarioIds": ["dragonwing-glider-rebel"]
+        },
+        {
+          "oracleText": "Equipped creature gets +2/+2 and has flying and haste.",
+          "implementation": ["interpreter: +2/+2, flying and haste"],
+          "engineTestIds": [
+            "cards/dragonwing-glider.test.ts::dragonwing-glider-rebel",
+            "cards/dragonwing-glider.test.ts::dragonwing-glider-equip"
+          ],
+          "viewerScenarioIds": ["dragonwing-glider-rebel", "dragonwing-glider-equip"]
+        },
+        {
+          "oracleText": "Equip {3}{R}{R}",
+          "implementation": ["interpreter: equip {3}{R}{R}"],
+          "engineTestIds": ["cards/dragonwing-glider.test.ts::dragonwing-glider-equip"],
+          "viewerScenarioIds": ["dragonwing-glider-equip"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "9b8b5812-73bd-453e-bdff-aad1fafa9226": {
+      "name": "Samurai's Katana",
+      "oracleSha256": "f6c1706e1c9e4654ec809106a0ed6bd0dceab03ef1d01242d0e80bea2f05cbf0",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Job select (When this Equipment enters, create a 1/1 colorless Hero creature token, then attach this to it.)",
+          "implementation": ["interpreter: job select, a Hero token wearing it"],
+          "engineTestIds": ["cards/samurais-katana.test.ts::samurais-katana-hero"],
+          "viewerScenarioIds": ["samurais-katana-hero"]
+        },
+        {
+          "oracleText": "Equipped creature gets +2/+2, has trample and haste, and is a Samurai in addition to its other types.",
+          "implementation": ["interpreter: +2/+2, trample, haste and the Samurai type"],
+          "engineTestIds": [
+            "cards/samurais-katana.test.ts::samurais-katana-hero",
+            "cards/samurais-katana.test.ts::samurais-katana-equip"
+          ],
+          "viewerScenarioIds": ["samurais-katana-hero", "samurais-katana-equip"]
+        },
+        {
+          "oracleText": "Murasame — Equip {5}",
+          "implementation": ["interpreter: equip {5}"],
+          "engineTestIds": ["cards/samurais-katana.test.ts::samurais-katana-equip"],
+          "viewerScenarioIds": ["samurais-katana-equip"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "934094d6-c897-4ae2-89cd-08d106600d3c": {
+      "name": "Ambitious Dragonborn",
+      "oracleSha256": "4d537e219e9e4ef05432425342fe3f6f56f42564827934a3c8369b2c1e0ba2a0",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This creature enters with X +1/+1 counters on it, where X is the greatest power among creatures you control and creature cards in your graveyard.",
+          "implementation": [
+            "interpreter: +1/+1 counters, the greater of the greatest power on its controller’s side and in their graveyard"
+          ],
+          "engineTestIds": [
+            "cards/ambitious-dragonborn.test.ts::ambitious-dragonborn-graveyard",
+            "draws-and-attacks.test.ts::dragonborn-either-place — Ambitious Dragonborn: the battlefield counts too, and only your own creatures"
+          ],
+          "viewerScenarioIds": ["ambitious-dragonborn-graveyard"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "104095ed-55e3-408e-bf70-4fe06bb16d2f": {
+      "name": "Crypt Rats",
+      "oracleSha256": "2dade64fb737c9f756d5d6d6ee7e38f03db042b92040c0b25404e574f1d0715f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{X}: This creature deals X damage to each creature and each player. Spend only black mana on X.",
+          "implementation": [
+            "interpreter: X damage to each creature and each player, X paid with black mana alone"
+          ],
+          "engineTestIds": [
+            "cards/crypt-rats.test.ts::crypt-rats-sweep",
+            "draws-and-attacks.test.ts::crypt-rats-black-only — Crypt Rats: only black mana pays for X"
+          ],
+          "viewerScenarioIds": ["crypt-rats-sweep"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d4fddf20-6b3a-42c3-a245-002dacbb4725": {
+      "name": "Absolute Virtue",
+      "oracleSha256": "20cc0da31652ebb1607fec0398aa6e51b03223ce04d172aebd4bd30ed0c0c0e5",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This spell can't be countered.",
+          "implementation": ["interpreter: can’t be countered"],
+          "engineTestIds": ["cards/absolute-virtue.test.ts::absolute-virtue-cast"],
+          "viewerScenarioIds": ["absolute-virtue-cast"]
+        },
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: flying"],
+          "engineTestIds": ["cards/absolute-virtue.test.ts::absolute-virtue-cast"],
+          "viewerScenarioIds": ["absolute-virtue-cast"]
+        },
+        {
+          "oracleText": "You have protection from each of your opponents. (You can't be dealt damage, enchanted, or targeted by anything controlled by your opponents.)",
+          "implementation": ["interpreter: its controller has protection from each opponent"],
+          "engineTestIds": [
+            "cards/absolute-virtue.test.ts::absolute-virtue-no-damage",
+            "draws-and-attacks.test.ts::absolute-virtue-targets — Absolute Virtue: opponents can’t target you, and you still can",
+            "draws-and-attacks.test.ts::absolute-virtue-aura — Absolute Virtue: an opponent’s Aura on you is put into the graveyard"
+          ],
+          "viewerScenarioIds": ["absolute-virtue-no-damage"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "3fe5cfcd-b25f-49d8-9f60-8b4c388a9c68": {
+      "name": "Words of Waste",
+      "oracleSha256": "07ad8e579182678233640e9517f9bbd0ae226d5d01a722750dcf6e80aef35630",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{1}: The next time you would draw a card this turn, each opponent discards a card instead.",
+          "implementation": [
+            "interpreter: the next draw this turn is replaced by each opponent discarding a card"
+          ],
+          "engineTestIds": [
+            "cards/words-of-waste.test.ts::words-of-waste-discard",
+            "draws-and-attacks.test.ts::words-of-waste-each — Words of Waste: each activation replaces one draw",
+            "draws-and-attacks.test.ts::words-of-waste-expires — Words of Waste: it ends with the turn"
+          ],
+          "viewerScenarioIds": ["words-of-waste-discard"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c5f360dc-fe4e-4796-b5c1-468cbd0f6d24": {
+      "name": "Public Enemy",
+      "oracleSha256": "79542b7c2c0b70a31680c6bfcbafba20e22c06adf208c2887b43d56930349980",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Enchant creature",
+          "implementation": ["interpreter: enchant creature"],
+          "engineTestIds": ["cards/public-enemy.test.ts::public-enemy-forced"],
+          "viewerScenarioIds": ["public-enemy-forced"]
+        },
+        {
+          "oracleText": "All creatures attack enchanted creature's controller each combat if able.",
+          "implementation": [
+            "interpreter: every creature attacks the enchanted creature’s controller if able"
+          ],
+          "engineTestIds": [
+            "cards/public-enemy.test.ts::public-enemy-forced",
+            "draws-and-attacks.test.ts::public-enemy-own-creatures — Public Enemy: the enchanted creature’s controller attacks freely, and no one else does"
+          ],
+          "viewerScenarioIds": ["public-enemy-forced"]
+        },
+        {
+          "oracleText": "When enchanted creature dies, draw a card.",
+          "implementation": ["interpreter: draw when the enchanted creature dies"],
+          "engineTestIds": ["cards/public-enemy.test.ts::public-enemy-dies"],
+          "viewerScenarioIds": ["public-enemy-dies"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "e1b8a89a-b308-4fc5-ada7-61de6e21b7f9": {
+      "name": "New Perspectives",
+      "oracleSha256": "462d74b710e94b7d2053315c0add6c869e4e02e0ada58e059c1c75b8c300f02f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When this enchantment enters, draw three cards.",
+          "implementation": ["interpreter: draw three cards on entering"],
+          "engineTestIds": ["cards/new-perspectives.test.ts::new-perspectives-free-cycling"],
+          "viewerScenarioIds": ["new-perspectives-free-cycling"]
+        },
+        {
+          "oracleText": "As long as you have seven or more cards in hand, you may pay {0} rather than pay cycling costs.",
+          "implementation": ["interpreter: cycling costs {0} with seven or more cards in hand"],
+          "engineTestIds": [
+            "cards/new-perspectives.test.ts::new-perspectives-free-cycling",
+            "draws-and-attacks.test.ts::new-perspectives-hand — New Perspectives: the hand is counted with the cycled card, and six isn’t enough",
+            "draws-and-attacks.test.ts::new-perspectives-x — New Perspectives: a chosen X above 0 is still paid for"
+          ],
+          "viewerScenarioIds": ["new-perspectives-free-cycling"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "18290c4b-cff6-4ee5-a487-fe0d5706d3de": {
+      "name": "Urban Retreat",
+      "oracleSha256": "7cc63c053107775070e71d17de5687f55f520e2c06059f8ea9225b5886c9d286",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This land enters tapped.",
+          "implementation": ["interpreter: enters tapped"],
+          "engineTestIds": ["cards/urban-retreat.test.ts::urban-retreat-from-hand"],
+          "viewerScenarioIds": ["urban-retreat-from-hand"]
+        },
+        {
+          "oracleText": "{T}: Add {G}, {W}, or {U}.",
+          "implementation": ["interpreter: {G}, {W} or {U}"],
+          "engineTestIds": ["cards/urban-retreat.test.ts::urban-retreat-from-hand"],
+          "viewerScenarioIds": ["urban-retreat-from-hand"]
+        },
+        {
+          "oracleText": "{2}, Return a tapped creature you control to its owner's hand: Put this card from your hand onto the battlefield. Activate only as a sorcery.",
+          "implementation": [
+            "interpreter: put onto the battlefield from the hand for {2} and a tapped creature returned"
+          ],
+          "engineTestIds": [
+            "cards/urban-retreat.test.ts::urban-retreat-from-hand",
+            "draws-and-attacks.test.ts::urban-retreat-needs-tapped — Urban Retreat: an untapped creature can’t pay for it",
+            "draws-and-attacks.test.ts::urban-retreat-left-hand — Urban Retreat: nothing enters if the card left your hand"
+          ],
+          "viewerScenarioIds": ["urban-retreat-from-hand"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "e9602731-2e8e-44ea-96a1-6b38e1efbbd9": {
+      "name": "Rift Elemental",
+      "oracleSha256": "bd64bf08e6bbb17ac8905e6d974f105a0308c1cd1765db1c0edd985982a7b67d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{1}{R}, Remove a time counter from a permanent you control or suspended card you own: This creature gets +2/+0 until end of turn.",
+          "implementation": [
+            "interpreter: +2/+0 for a time counter from a permanent or suspended card"
+          ],
+          "engineTestIds": [
+            "cards/rift-elemental.test.ts::rift-elemental-suspended",
+            "draws-and-attacks.test.ts::rift-elemental-permanent — Rift Elemental: a permanent’s time counter pays too, an opponent’s suspended card doesn’t"
+          ],
+          "viewerScenarioIds": ["rift-elemental-suspended"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "48deff27-b421-430b-a484-55b4a593010a": {
+      "name": "Black Panther, Wakandan King",
+      "oracleSha256": "6f740ce842d1294c8c061c8c0bb1b661de2760f6af095b776ffd3bebcff32c80",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "First strike",
+          "implementation": ["interpreter: first strike"],
+          "engineTestIds": [
+            "cards/black-panther-wakandan-king.test.ts::black-panther-first-strike"
+          ],
+          "viewerScenarioIds": ["black-panther-first-strike"]
+        },
+        {
+          "oracleText": "Survey the Realm — Whenever Black Panther or another creature you control enters, put a +1/+1 counter on target land you control.",
+          "implementation": ["interpreter: a +1/+1 counter on a land when your creatures enter"],
+          "engineTestIds": ["cards/black-panther-wakandan-king.test.ts::black-panther-mine"],
+          "viewerScenarioIds": ["black-panther-mine"]
+        },
+        {
+          "oracleText": "Mine Vibranium — {3}: Move all +1/+1 counters from target land you control onto target creature. If one or more +1/+1 counters are moved this way, you gain that much life and draw a card.",
+          "implementation": [
+            "interpreter: move those counters onto a creature, gain that much life and draw"
+          ],
+          "engineTestIds": [
+            "cards/black-panther-wakandan-king.test.ts::black-panther-mine",
+            "draws-and-attacks.test.ts::black-panther-no-counters — Black Panther, Wakandan King: no counters moved, no life and no card",
+            "draws-and-attacks.test.ts::black-panther-only-p1p1 — Black Panther, Wakandan King: other counters stay on the land"
+          ],
+          "viewerScenarioIds": ["black-panther-mine"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

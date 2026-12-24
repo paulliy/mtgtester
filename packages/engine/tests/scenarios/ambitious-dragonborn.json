@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "card": "Ambitious Dragonborn",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Giant",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{2}{G}{G}",
+      "oracleText": "",
+      "power": "5",
+      "toughness": "5"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "ambitious-dragonborn-graveyard",
+      "title": "Ambitious Dragonborn: as big as your best creature",
+      "clauses": [1],
+      "instructions": [
+        "Cast Ambitious Dragonborn with Scenario Ogre in play and Scenario Giant in your graveyard."
+      ],
+      "expectedOutcome": "It’s a 5/5, from Scenario Giant.",
+      "seats": {
+        "P1": {
+          "hand": ["Ambitious Dragonborn"],
+          "battlefield": ["Scenario Ogre", "Forest", "Forest", "Forest", "Forest"],
+          "graveyard": ["Scenario Giant"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Ambitious Dragonborn/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Ambitious Dragonborn",
+            "power": 5,
+            "toughness": 5
+          }
+        }
+      ]
+    }
+  ]
+}

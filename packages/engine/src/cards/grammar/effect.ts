@@ -110,6 +110,7 @@ import {
   MAP,
   MUTAGEN,
   POWERSTONE,
+  VIBRANIUM,
   TREASURE,
 } from '../tokens';
 import { noteSlotFailure } from './diagnostics';
@@ -541,6 +542,7 @@ export const PREDEFINED_TOKENS: Record<string, TokenSpec> = {
   map: MAP,
   junk: JUNK,
   powerstone: POWERSTONE,
+  vibranium: VIBRANIUM,
 };
 
 /** "1/1 black and green Pest creature token" → a `TokenSpec`, or null if any part is unread. */
@@ -6608,7 +6610,11 @@ function parseEffectSentenceUntraced(
   {
     const m = s.match(/^(?:~|it) deals (\w+) damage to each (.+?)( and each player)?$/);
     if (m) {
-      const amount = parseDamageAmount(m[1] as string, card);
+      // "{X}: This creature deals X damage to each creature and each player" (Crypt Rats).
+      const amount: Value | null =
+        m[1] === 'x' && opts.announcesX === true
+          ? { kind: 'xValue' }
+          : parseDamageAmount(m[1] as string, card);
       const selector = parseMassSubject(m[2] as string, card);
       if (amount === null || selector === null) return null;
       const effects: Effect[] = [{ op: 'damageEach', selector, amount }];
@@ -7711,6 +7717,24 @@ export function parseEffectSentence(
   ...args: Parameters<typeof parseEffectSentenceUntraced>
 ): ReturnType<typeof parseEffectSentenceUntraced> {
   if (startsThisTurnTrigger(args[0])) return parseThisTurnTrigger(args[0], args[2]);
+  // "The next time you would draw a card this turn, … instead" (the Words of enchantments).
+  const nextDraw = args[0].match(
+    /^the next time you would draw a card this turn, (.+) instead\.?$/i,
+  );
+  if (nextDraw !== null) {
+    let targeted = false;
+    const instead = parseEffectSentence(
+      nextDraw[1] as string,
+      () => {
+        targeted = true;
+        return 0;
+      },
+      args[2],
+    );
+    return instead === null || targeted
+      ? null
+      : [{ op: 'replaceNextDraw', insteadOfDraw: instead }];
+  }
   const repeated = parseRepeatSentence(
     args[0].toLowerCase().replace(/’/g, "'").replace(/\.$/, ''),
     args[1],

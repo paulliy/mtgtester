@@ -860,6 +860,13 @@ export function resolveConditionalUnits(
  * pool and the full source list, which is the caller's job (`canPay`). Folding it in here would
  * make mana-source enumeration recursive.
  */
+/** The suspended cards a player owns: in exile with suspend and a time counter (CR 702.62b). */
+export function suspendedCardsOf(ctx: GameContext, playerId: PlayerId): EngineCardObject[] {
+  return ctx.state.exile.filter(
+    (card) => card.ownerId === playerId && (card.timeCounters ?? 0) > 0,
+  );
+}
+
 /** The selector source of a cost `perm`'s own ability pays, with its as-enters choice. */
 export function costSource(perm: EnginePermanent): SelectorSource {
   return {
@@ -1391,12 +1398,14 @@ export function canPayNonManaCosts(
         break;
       }
       case 'removeCountersFromAmong': {
-        const payable = ctx.state.battlefield.some(
-          (candidate) =>
-            candidate.controllerId === perm.controllerId &&
-            (candidate.counters[cost.counter] ?? 0) >= cost.count &&
-            matchesSelector(ctx, candidate, cost.selector, costSource(perm)),
-        );
+        const payable =
+          (cost.orSuspended === true && suspendedCardsOf(ctx, perm.controllerId).length > 0) ||
+          ctx.state.battlefield.some(
+            (candidate) =>
+              candidate.controllerId === perm.controllerId &&
+              (candidate.counters[cost.counter] ?? 0) >= cost.count &&
+              matchesSelector(ctx, candidate, cost.selector, costSource(perm)),
+          );
         if (!payable) return false;
         break;
       }

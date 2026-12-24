@@ -14,7 +14,7 @@ import {
   parseSpellFilter,
   parseSubject,
 } from './subject';
-import { ENTERED_THIS_TURN, YOURS, allOf, anyOf } from '../selector';
+import { ENTERED_THIS_TURN, YOURS, allOf, anyOf, ofType } from '../selector';
 import type { Selector } from '../selector';
 import type { Value } from '../value';
 import { constant } from '../value';
@@ -176,6 +176,18 @@ function parseDynamicCountValueUntraced(
     return selector === null
       ? null
       : { kind: 'differentAmong', by: 'creatureType', selector, scope: 'you' };
+  }
+  // "… among creatures you control and creature cards in your graveyard" (Ambitious Dragonborn).
+  if (
+    text === 'the greatest power among creatures you control and creature cards in your graveyard'
+  ) {
+    const selector = ofType('Creature');
+    return {
+      kind: 'sum',
+      of: { kind: 'greatestPowerAmong', selector, scope: 'you' },
+      addend: { kind: 'greatestPowerInYourGraveyard', selector },
+      how: 'greater',
+    };
   }
   const graveyardPower = text.match(/^the greatest power among (.+ cards) in your graveyard$/);
   if (graveyardPower !== null) {

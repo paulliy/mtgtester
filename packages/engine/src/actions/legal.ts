@@ -42,7 +42,7 @@ export {
   withinGroupLimits,
   permanentManaValue,
 } from '../targets/legality';
-import { activationManaSources } from '../mana/activation';
+import { activationManaSources, handReturnChoices } from '../mana/activation';
 import { handOnlyMana, manualManaOptions, type ActivateManaAbilityPayload } from '../mana/manual';
 import {
   abilityModeLabel,
@@ -446,6 +446,7 @@ export function manaPortionOf(costs: readonly AbilityCost[]): ParsedManaCost {
     total.colorless += cost.cost.colorless;
     for (const c of ['W', 'U', 'B', 'R', 'G'] as const) total.colored[c] += cost.cost.colored[c];
     if (cost.cost.x !== undefined) total.x = (total.x ?? 0) + cost.cost.x;
+    if (cost.cost.xColor !== undefined) total.xColor = cost.cost.xColor;
     if (cost.cost.snow !== undefined) total.snow = (total.snow ?? 0) + cost.cost.snow;
     if (cost.cost.hybrid !== undefined) {
       total.hybrid = [...(total.hybrid ?? []), ...cost.cost.hybrid];
@@ -829,6 +830,17 @@ export function handActivationCost(
   /** The X announced for it (CR 602.2b, 601.2b): it is part of the total before a reduction. */
   x = 0,
 ): ParsedManaCost {
+  // New Perspectives: {0} in place of the whole cycling cost. An announced X above 0 is paid for.
+  if (x === 0 && isCyclingAbility(activated)) {
+    const hand = ctx.state.players.find((player) => player.id === playerId)?.hand.length ?? 0;
+    if (
+      gatherRuleStatics(ctx).some(
+        ({ static: rule, controllerId }) =>
+          rule.kind === 'freeCycling' && controllerId === playerId && hand >= rule.minHand,
+      )
+    )
+      return emptyCost();
+  }
   const base = withX(manaPortionOf(activated.costs), x);
   let reduction =
     activated.costReduction === undefined
@@ -2726,7 +2738,10 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
       if (
         activated.costs.some(
           (c) =>
-            c.kind !== 'mana' && c.kind !== 'discardSelf' && c.kind !== 'returnUnblockedAttacker',
+            c.kind !== 'mana' &&
+            c.kind !== 'discardSelf' &&
+            c.kind !== 'returnUnblockedAttacker' &&
+            c.kind !== 'returnPermanentToHand',
         )
       )
         continue;
@@ -2740,6 +2755,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
       for (let x = 0; x === 0 || xSymbols > 0; x++) {
         const manaCost = handActivationCost(ctx, def, activated, player.id, card.cardId, x);
         if (!canPay(manaCost, player.manaEntries, sources, allows, lifeBudget(ctx, player))) break;
+        if (handReturnChoices(ctx, player, card, activated.costs, manaCost)?.length === 0) break;
         const ability = bindAnnouncedX(activated.ability, x);
 
         // CR 602.2b — an ability with no legal target for a slot cannot be activated at all.

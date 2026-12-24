@@ -231,11 +231,18 @@ function parseActivationCostsUntraced(costText: string, card?: OracleCard): Abil
     }
     // "Return a land you control to its owner's hand" (Meloku), "Return an Elf you control …"
     // (Wirewood Symbiote).
-    const returned = part.match(/^return an? ([a-z]+) you control to its owner's hand$/);
+    const returned = part.match(/^return an? (tapped )?([a-z]+) you control to its owner's hand$/);
     if (returned !== null) {
-      const noun = card === undefined ? null : permanentNoun(returned[1] as string, card);
+      const noun = card === undefined ? null : permanentNoun(returned[2] as string, card);
       if (noun === null) return null;
-      costs.push({ kind: 'returnPermanentToHand', selector: allOf(noun, YOURS) });
+      costs.push({
+        kind: 'returnPermanentToHand',
+        selector: allOf(
+          noun,
+          YOURS,
+          ...(returned[1] === undefined ? [] : [{ kind: 'tapped' as const }]),
+        ),
+      });
       continue;
     }
     // "Exile a creature you control" (Food Chain).
@@ -543,6 +550,16 @@ function parseActivationCostsUntraced(costText: string, card?: OracleCard): Abil
     const payEnergy = part.match(/^pay (\d+) \{e\}$/);
     if (payEnergy !== null) {
       costs.push({ kind: 'payEnergy', amount: Number(payEnergy[1]) });
+      continue;
+    }
+    if (part === 'remove a time counter from a permanent you control or suspended card you own') {
+      costs.push({
+        kind: 'removeCountersFromAmong',
+        counter: 'time',
+        count: 1,
+        selector: YOURS,
+        orSuspended: true,
+      });
       continue;
     }
     // "Remove a +1/+1 counter from a creature you control" (Sage of Fables): the counter comes off
