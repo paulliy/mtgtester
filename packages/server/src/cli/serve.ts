@@ -161,7 +161,7 @@ function main(): void {
   });
   const handle = server.listen();
   // Recover only after acquiring the port: a failed second launch must not close live work.
-  store?.batches().recoverInterrupted();
+  store?.recoverInterruptedGames();
 
   console.log(`\nMTG Commander AI Simulator — spectator server`);
   console.log('─'.repeat(45));

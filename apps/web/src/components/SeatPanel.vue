@@ -65,7 +65,7 @@ function previewCommander(
   commander: { scryfallId: string | null; name: string },
   event: MouseEvent,
 ): void {
-  cardPreview.show({ scryfallId: commander.scryfallId, name: commander.name });
+  cardPreview.show({ scryfallId: commander.scryfallId, name: commander.name }, event.currentTarget);
   cardPreview.updateCursor(event.clientX, event.clientY);
 }
 function moveCommanderPreview(event: MouseEvent): void {

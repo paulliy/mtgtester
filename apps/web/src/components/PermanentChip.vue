@@ -218,20 +218,23 @@ function onEnter(event: MouseEvent): void {
   // A borrowed token printing shows whole only when it matched on P/T too; otherwise the preview
   // falls back to the token's own text rather than a card with the wrong numbers.
   const exactArt = tokenArt.value?.exact === true ? tokenArt.value : null;
-  cardPreview.show({
-    scryfallId: p.scryfallId ?? exactArt?.scryfallId ?? null,
-    name: p.name,
-    imageFace: p.scryfallId !== null ? (p.imageFace ?? 'front') : (exactArt?.face ?? 'front'),
-    typeLine: p.typeLine,
-    manaCost: p.manaCost,
-    oracleText: p.oracleText,
-    power: p.power,
-    toughness: p.toughness,
-    keywords: p.keywords,
-    counters: counterText.value,
-    damageMarked: p.damageMarked,
-    status: statusLines.value,
-  });
+  cardPreview.show(
+    {
+      scryfallId: p.scryfallId ?? exactArt?.scryfallId ?? null,
+      name: p.name,
+      imageFace: p.scryfallId !== null ? (p.imageFace ?? 'front') : (exactArt?.face ?? 'front'),
+      typeLine: p.typeLine,
+      manaCost: p.manaCost,
+      oracleText: p.oracleText,
+      power: p.power,
+      toughness: p.toughness,
+      keywords: p.keywords,
+      counters: counterText.value,
+      damageMarked: p.damageMarked,
+      status: statusLines.value,
+    },
+    event.currentTarget,
+  );
   cardPreview.updateCursor(event.clientX, event.clientY);
 }
 function onMove(event: MouseEvent): void {
