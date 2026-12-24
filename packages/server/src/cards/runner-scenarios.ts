@@ -11,6 +11,7 @@ import {
   buildCardScenario,
   parseCardScenarioFile,
   scenarioAction,
+  scenarioSplit,
   scenarioTargets,
   type CardScenario,
   type CardScenarioFile,
@@ -15468,6 +15469,7 @@ function scriptedSeat(seat: PlayerId, scenario: CardScenario, engine: () => Engi
           requestId: request.requestId,
           actionId: action.id,
           ...(targets !== undefined && { targets }),
+          ...scenarioSplit(engine().getState(), request, step),
         };
       }
       const pass = request.legalActions.find((candidate) => candidate.type === 'pass');

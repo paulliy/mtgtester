@@ -619,6 +619,9 @@ button.lane-slot {
   width: calc(var(--card-w) * 0.45);
 }
 .lane-slot.quiet {
+  /* "Blocks" is nearly as wide as the smallest card, so padding would push it over the edge. */
+  padding-inline: 0;
+  font-size: min(0.62rem, calc(var(--card-w) * 0.25));
   border-color: var(--rule);
 }
 .lane-slot.attack-slot {

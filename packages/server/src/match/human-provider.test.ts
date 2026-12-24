@@ -55,6 +55,26 @@ describe('HumanDecisionProvider', () => {
     await expect(pending).resolves.toEqual({ requestId: 'r1', actionId: 0 });
   });
 
+  it("passes a player's damage split on, and refuses one the engine would replace", async () => {
+    const provider = new HumanDecisionProvider(
+      () => 1,
+      () => undefined,
+    );
+    const pending = provider.decide({
+      ...request(),
+      decisionType: 'assignCombatDamage',
+      combatDamageSplit: { amount: 3, targets: ['wall', 'P2'], lethal: { wall: 1 } },
+    });
+    const answer = { requestId: 'r1', actionId: 0, revision: 1 };
+    expect(provider.submit({ ...answer, combatDamageSplit: { P2: 3 } })).toContain('lethal');
+    expect(provider.submit({ ...answer, combatDamageSplit: { wall: 1, P2: 2 } })).toBeNull();
+    await expect(pending).resolves.toEqual({
+      requestId: 'r1',
+      actionId: 0,
+      combatDamageSplit: { wall: 1, P2: 2 },
+    });
+  });
+
   it('rejects missing and illegal targets without releasing the engine', () => {
     const provider = new HumanDecisionProvider(
       () => 2,

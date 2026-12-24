@@ -152,6 +152,74 @@
           }
         }
       ]
+    },
+    {
+      "id": "reaver-cleaver-tramples-past-a-blocker",
+      "title": "The Reaver Cleaver: trample damage past a blocker makes that many Treasures",
+      "clauses": [1],
+      "instructions": [
+        "Equip The Reaver Cleaver to Scenario Bear and attack P2; P2 blocks with its 0/1 Scenario Wall.",
+        "Divide the 3 damage: 1 to the Wall, which is lethal, and 2 to P2."
+      ],
+      "expectedOutcome": "Scenario Wall dies, P2 is at 38, and you create two Treasures.",
+      "seats": {
+        "P1": {
+          "battlefield": ["The Reaver Cleaver", "Mountain", "Mountain", "Mountain", "Scenario Bear"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Wall"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Equip/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P2",
+          "choose": "Declare blockers",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "All 3 damage to Scenario Wall",
+          "split": {
+            "Scenario Wall": 1,
+            "P2": 2
+          }
+        }
+      ],
+      "continue": {
+        "throughCombat": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Wall"]
+          }
+        },
+        {
+          "event": {
+            "type": "tokenCreated",
+            "payload": "/\"name\":\"Treasure\"/",
+            "count": 2
+          }
+        }
+      ]
     }
   ]
 }

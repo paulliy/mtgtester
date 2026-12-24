@@ -74,8 +74,8 @@ One line per `decision-required`:
 
 Exactly the fields `SubmitPlayerActionPayload` supports. Unknown reply fields and unknown fields
 inside target choices are rejected rather than dropped. Target slots must be unique. A decision
-requiring `manaSplit` or `combatDamageSplit` cannot be answered in v1 because
-`submitPlayerAction` has nowhere on the wire to put the distribution. The client emits a fatal
+requiring `manaSplit` or `combatDamageSplit` cannot be answered in v1: `submitPlayerAction` carries
+the distribution for the browser, but this client's reply format does not. The client emits a fatal
 error and ends the run without submitting an action for that decision.
 
 A reply is rejected locally, without reaching the server, when it is not valid JSON, carries an

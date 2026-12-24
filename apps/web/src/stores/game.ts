@@ -34,6 +34,7 @@ import type {
   SpectatorLogLine,
   SpectatorState,
   TableTalkLine,
+  SubmitPlayerActionPayload,
   TargetChoice,
 } from '@mtg/shared';
 import type {
@@ -870,7 +871,10 @@ export const useGameStore = defineStore('game', () => {
   function submitPlayerAction(
     actionId: number,
     targets?: TargetChoice[],
-    options: { dealConfirmed?: boolean } = {},
+    options: {
+      dealConfirmed?: boolean;
+      split?: Pick<SubmitPlayerActionPayload, 'manaSplit' | 'combatDamageSplit'>;
+    } = {},
   ): boolean {
     const pending = playerAction.value;
     if (pending === null) {
@@ -910,6 +914,7 @@ export const useGameStore = defineStore('game', () => {
         actionId,
         revision: pending.revision,
         ...(targets !== undefined && targets.length > 0 ? { targets } : {}),
+        ...options.split,
       },
     });
     return true;

@@ -205,8 +205,12 @@ describe('isClientToServerMessage', () => {
     expect(submission(payload)).toBe(true);
     expect(submission({ requestId: 'request-1', revision: 3, actionId: 2 })).toBe(true);
     expect(submission({ ...payload, unexpected: true })).toBe(false);
-    expect(submission({ ...payload, manaSplit: { G: 1 } })).toBe(false);
-    expect(submission({ ...payload, combatDamageSplit: { P2: 1 } })).toBe(false);
+    expect(submission({ ...payload, manaSplit: { G: 1 } })).toBe(true);
+    expect(submission({ ...payload, combatDamageSplit: { P2: 1 } })).toBe(true);
+    for (const split of [{ P2: -1 }, { P2: 0.5 }, { P2: '1' }, [1], 'P2', null]) {
+      expect(submission({ ...payload, manaSplit: split })).toBe(false);
+      expect(submission({ ...payload, combatDamageSplit: split })).toBe(false);
+    }
     expect(submission({ ...payload, targets: [{ slot: 0, choice: 'P2', amount: 1 }] })).toBe(false);
   });
 

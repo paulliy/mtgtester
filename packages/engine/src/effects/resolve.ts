@@ -6891,9 +6891,13 @@ function* executeAbilityEffects(
       }
       case 'mayDiscardThenDraw': {
         if (controller.hand.length === 0) break;
+        const least = Math.min(effect.count, effect.instead?.count ?? effect.count);
         const chosen = yield* chooseCard(ctx, {
           player: controller.id,
-          prompt: `${source.name}: you may discard a card. If you do, draw a card.`,
+          prompt:
+            `${source.name}: you may discard a card. If you do, draw ` +
+            `${effect.instead === undefined ? '' : 'at least '}` +
+            `${least === 1 ? 'a card' : `${least} cards`}.`,
           cards: [...controller.hand],
           type: 'discard',
           verb: 'Discard',
