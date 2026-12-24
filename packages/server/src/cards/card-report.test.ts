@@ -30,30 +30,30 @@ describe('card report', () => {
   });
 
   it('reports an unsupported card with the ledger reason and only the evidence the ledger holds', () => {
-    const timely = lab.find((card) => card.name === 'Timely Ward')!;
+    const lightning = lab.find((card) => card.name === 'Lightning, Army of One')!;
     const ledger: CatalogAudit = new Map([
       [
-        timely.oracleId,
+        lightning.oracleId,
         {
-          oracleId: timely.oracleId,
-          name: timely.name,
+          oracleId: lightning.oracleId,
+          name: lightning.name,
           implementationStatus: 'unsupported',
-          unsupportedReason: 'Cast as though it had flash is not modeled.',
+          unsupportedReason: 'Doubling damage until your next turn is not modeled.',
           engineEvidence: 'contained',
         },
       ],
     ]);
-    const labIndex = buildOracleIndexFromCards([timely]);
-    const card = buildCardReport(['Timely Ward'], {
+    const labIndex = buildOracleIndexFromCards([lightning]);
+    const card = buildCardReport(['Lightning, Army of One'], {
       index: labIndex,
       audit: ledger,
       scenarios: null,
     }).cards[0]!;
     expect(card.status).toBe('unsupported');
     expect(card.unmodeledReasons[0]).toMatch(/unrecognized rules text/);
-    expect(card.unsupportedReason).toMatch(/flash/);
-    expect(card.oracleText).toBe(timely.oracleText);
-    expect(card.oracleSha256).toBe(oracleSha256(timely));
+    expect(card.unsupportedReason).toMatch(/until your next turn/);
+    expect(card.oracleText).toBe(lightning.oracleText);
+    expect(card.oracleSha256).toBe(oracleSha256(lightning));
     // The ledger recorded engine evidence only: nothing is said about the viewer or the AI.
     expect(card.evidence).toEqual({ engine: 'contained' });
   });

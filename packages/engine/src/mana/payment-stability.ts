@@ -145,6 +145,7 @@ const PAYMENT_STATE_KINDS: ReadonlySet<string> = new Set([
   'manaSpent',
   'treasureManaSpent',
   'snowManaSpent',
+  'colorsOfManaSpent',
 ]);
 
 /** The `PAYMENT_STATE_KINDS` only a life payment, a life gain or damage changes. */
@@ -337,6 +338,7 @@ const OPS_OUTSIDE_PAYMENT = [
   'addRuleStatic',
   'addProtection',
   'addProtectionFromChosenColor',
+  'addProtectionFromChosenCreatureType',
   'addProtectionOutsideCommanderIdentity',
   'setCantBeBlocked',
   'setMustAttackEachCombat',
@@ -350,6 +352,10 @@ const RULES_IN_PAYMENT: ReadonlySet<string> = new Set([
   'cantActivateAbilities',
   'convoke',
   'improvise',
+  'tapCreaturesDiscount',
+  'spendAnyTypeToCast',
+  'payLifeForBlackMana',
+  'onlyCreatureMana',
   'spellsHavePaymentAid',
 ]);
 
@@ -643,6 +649,17 @@ const RULES_IRRELEVANT_TO_PRODUCTION: ReadonlySet<string> = new Set([
   'spellsHaveCascade',
   'spellsHaveSplitSecond',
   'flipsTwoCoins',
+  'playersCantSearch',
+  'opponentsSearchTop',
+  'additionalVote',
+  'rollsExtraDie',
+  'lethalDamageByPower',
+  'tapCreaturesDiscount',
+  'spendAnyTypeToCast',
+  'payLifeForBlackMana',
+  'opponentsRevealHands',
+  'spellsHaveLifelink',
+  'onlyCreatureMana',
   // Convoke or improvise for a matching spell: ending one only takes payment away.
   'spellsHavePaymentAid',
   'gameOutcomeRestriction',
@@ -688,6 +705,9 @@ const RULES_IRRELEVANT_TO_PRODUCTION: ReadonlySet<string> = new Set([
   // hexproof, combat damage, and land plays and draws, none of which a payment makes.
   'blockRestriction',
   'controllerHexproof',
+  'controllerProtectedFromOpponents',
+  'allAttackEnchantedController',
+  'freeCycling',
   'combatDamageCantBePrevented',
   'cantPlayLands',
   'drawLimit',

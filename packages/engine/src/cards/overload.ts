@@ -1,6 +1,6 @@
 import type { Ability, Effect, TargetSpec } from './ability';
 import type { CardDefinition } from './definition';
-import { allOf, ofType, OPPONENTS, YOURS } from './selector';
+import { allOf, ofType, OPPONENTS, YOURS, type Selector } from './selector';
 import { enforceCardDefinition } from './authoring-validation';
 
 type FieldRole = 'copy' | 'lower' | 'unsupported';
@@ -28,6 +28,9 @@ const targetFields = {
   xTargets: 'unsupported',
   atMost: 'unsupported',
   totalManaValueAtMost: 'unsupported',
+  totalPowerAtMost: 'unsupported',
+  differentNames: 'unsupported',
+  equalToughness: 'unsupported',
   shareCreatureType: 'unsupported',
   differentControllers: 'unsupported',
   graveyardOwnerSlot: 'unsupported',
@@ -74,6 +77,45 @@ function withinFields(value: object, fields: Record<string, FieldRole>): boolean
   );
 }
 
+/** "Creature you control" / "creature", as "each" in an overloaded spell's text (CR 702.96b). */
+function eachCreature(target: TargetSpec): Selector | null {
+  if (
+    target.kind !== 'creature' ||
+    (target.controller !== undefined && target.controller !== 'you')
+  )
+    return null;
+  return allOf(
+    ofType('Creature'),
+    ...(target.controller === 'you' ? [YOURS] : []),
+    ...(target.filter === undefined ? [] : [target.filter]),
+  );
+}
+
+/** One instruction about the target, as the same instruction about each such creature. */
+function lowerToEach(effect: Effect, selector: Selector): Effect | null {
+  const only = (...fields: string[]): boolean =>
+    Object.keys(effect).every((field) => field === 'op' || fields.includes(field));
+  if (effect.op === 'putCounters' && effect.target === 0 && only('target', 'counter', 'count'))
+    return { op: 'putCountersEach', selector, counter: effect.counter, count: effect.count };
+  if (effect.op === 'doubleCountersTarget' && effect.target === 0 && only('target', 'counter'))
+    return {
+      op: 'doubleCountersEach',
+      selector,
+      ...(effect.counter === undefined ? {} : { counter: effect.counter }),
+    };
+  if (effect.op === 'goad' && effect.target === 0) return { op: 'goadEach', selector };
+  if (
+    effect.op === 'createTokenCopyOf' &&
+    effect.ref === 0 &&
+    only('ref', 'count') &&
+    typeof effect.count === 'object' &&
+    effect.count.kind === 'const' &&
+    effect.count.n === 1
+  )
+    return { op: 'createTokenCopiesOfEach', selector, creator: 'you' };
+  return null;
+}
+
 /** Faithful, deliberately bounded lowering; unsupported text never borrows another effect. */
 export function deriveOverloadAbility(ability: Ability | null): Ability | null {
   if (
@@ -81,10 +123,21 @@ export function deriveOverloadAbility(ability: Ability | null): Ability | null {
     ability.kind !== 'spell' ||
     !withinFields(ability, abilityFields) ||
     ability.targets.length !== 1 ||
-    ability.effects.length !== 1
+    ability.effects.length === 0
   )
     return null;
   const target = ability.targets[0]!;
+  // "Put a +1/+1 counter on target creature you control, then double …" (Fangs of Kalonia) and
+  // "choose target artifact creature you control. For each creature chosen this way, …" (March of
+  // Progress): each instruction is about each of those creatures.
+  if (withinFields(target, { ...targetFields, filter: 'lower' })) {
+    const selector = eachCreature(target);
+    const lowered =
+      selector === null ? [] : ability.effects.map((effect) => lowerToEach(effect, selector));
+    if (lowered.length > 0 && lowered.every((effect) => effect !== null))
+      return { ...ability, targets: [], effects: lowered };
+  }
+  if (ability.effects.length !== 1) return null;
   const effect = ability.effects[0]!;
   if (!withinFields(target, targetFields)) return null;
   if (

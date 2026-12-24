@@ -112,6 +112,7 @@ describe('scope contracts (ADR 0034 decision 2)', () => {
       'triggerCount',
       'manaSpent',
       'snowManaSpent',
+      'colorsOfManaSpent',
       'treasureManaSpent',
       'energyPaid',
       'stationPower',
@@ -135,6 +136,8 @@ describe('scope contracts (ADR 0034 decision 2)', () => {
       'excessDamageDealtThisWay',
       // Written by the revealed-card effects for the instruction that uses its mana value.
       'revealedManaValue',
+      // Written by the discard effects for the later effects of the same resolution.
+      'discardedThisWay',
     ]);
     const needed = Object.values(VALUE_SCOPE_NEEDS).filter((field) => field !== null);
 

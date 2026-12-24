@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "card": "Isolated Watchtower",
+  "supportCards": [
+    {
+      "name": "Scenario Trinket",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "isolated-watchtower-colorless",
+      "title": "Isolated Watchtower: colorless mana",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Trinket with Isolated Watchtower."],
+      "expectedOutcome": "Scenario Trinket is on the battlefield.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Trinket"],
+          "battlefield": ["Isolated Watchtower"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Trinket/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Trinket"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Isolated Watchtower",
+            "equals": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "isolated-watchtower-basic",
+      "title": "Isolated Watchtower: a land from the top",
+      "clauses": [2],
+      "instructions": [
+        "P2 has five lands to your three. Activate Isolated Watchtower, keep the Swamp on top and reveal it."
+      ],
+      "expectedOutcome": "The Swamp is on the battlefield, tapped.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Isolated Watchtower", "Island", "Island"],
+          "libraryTop": ["Swamp"]
+        },
+        "P2": {
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Isolated Watchtower/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Keep/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Reveal/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Swamp"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Swamp",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}

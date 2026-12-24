@@ -82,7 +82,14 @@ export type CountSlotAllocator = (
   /** "For each opponent, … up to one target … that player controls": a `perPlayer` slot. */
   extra?: Pick<
     TargetSpec,
-    'perPlayer' | 'xTargets' | 'shareCreatureType' | 'differentControllers' | 'differentFromSlots'
+    | 'perPlayer'
+    | 'xTargets'
+    | 'shareCreatureType'
+    | 'differentControllers'
+    | 'differentFromSlots'
+    | 'totalPowerAtMost'
+    | 'differentNames'
+    | 'equalToughness'
   >,
 ) => number;
 
@@ -357,8 +364,8 @@ function parseSubjectUntraced(phrase: string, card: OracleCard): Selector | null
   }
 
   // "Other creatures you control with flying get +1/+1" (Empyrean Eagle, Alela): a keyword the
-  // creature has. Only a layer 7 effect may use it as its affected set (`selectorIsEventOnlyInLayer`);
-  // a keyword grant reading it is refused by authoring validation.
+  // creature has. Only an effect in layer 6 or 7 may use it as its affected set
+  // (`selectorIsEventOnlyInLayer`).
   const keywordClause = noun.match(/^(.+) with(out)? ([a-z ]+)$/);
   if (keywordClause !== null && KEYWORD_SET.has(keywordClause[3] as string)) {
     const leaf = withKeyword(keywordClause[3] as string);
@@ -374,6 +381,14 @@ function parseSubjectUntraced(phrase: string, card: OracleCard): Selector | null
         break;
       }
     }
+  }
+
+  // "Creatures with no abilities get +2/+2" (Muraganda Petroglyphs). Like a keyword, only a layer 7
+  // effect may use it as its affected set.
+  const abilityless = noun.match(/^(creatures) with no abilities$/);
+  if (abilityless !== null) {
+    parts.push({ kind: 'hasNoAbilities' });
+    noun = abilityless[1] as string;
   }
 
   // "creature tokens" is an intersection too: the token status is not a subtype. Keep it in
@@ -573,7 +588,9 @@ function parseTriggerSubjectUntraced(phrase: string, card: OracleCard): Selector
   {
     const m = noun.match(/^non(land|creature|artifact|enchantment) (.+)$/);
     const type = m === null ? undefined : CARD_TYPE_SINGULARS[m[1] as string];
-    if (m !== null && type !== undefined && !/^permanents?\b/.test(m[2] as string)) {
+    // "A nonartifact permanent you control" (Cloudstone Curio); nonland permanents are read below.
+    const permanent = m !== null && m[1] !== 'land' && /^permanent\b/.test(m[2] as string);
+    if (m !== null && type !== undefined && (permanent || !/^permanents?\b/.test(m[2] as string))) {
       parts.push(not(ofType(type)));
       noun = m[2] as string;
     }
@@ -1419,6 +1436,19 @@ function parseTargetClauseUntraced(
     const same: Selector =
       relative[2] === undefined ? CHOSEN_SUBTYPE : { kind: 'sameNameAsSource' };
     return { ...rest, filter: rest.filter === undefined ? same : allOf(rest.filter, same) };
+  }
+  // "attacking creature with lesser power" (mentor), "creature it's blocking" (Tinder Wall).
+  const toSource = cleaned.match(
+    /^(.+?) (?:(with lesser power)|(?:it's|~ is|this creature is) blocking)$/,
+  );
+  if (toSource !== null) {
+    const rest = parseTargetClauseUntraced(toSource[1] as string);
+    if (rest === null || rest.kind !== 'creature') return null;
+    const which: Selector =
+      toSource[2] === undefined
+        ? { kind: 'blockedBySource' }
+        : { kind: 'powerAtMostSource', strict: true };
+    return { ...rest, filter: rest.filter === undefined ? which : allOf(rest.filter, which) };
   }
   // "creature you control without flying" (Salvation Swan).
   const lacking = cleaned.match(/^(.+ you control) without ([a-z ]+)$/);

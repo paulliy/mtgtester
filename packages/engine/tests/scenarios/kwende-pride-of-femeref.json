@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "card": "Kwende, Pride of Femeref",
+  "supportCards": [
+    {
+      "name": "Scenario Lancer",
+      "typeLine": "Creature — Knight",
+      "manaCost": "{2}",
+      "oracleText": "First strike",
+      "power": "3",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "kwende-pride-of-femeref-lancer",
+      "title": "Kwende: first strike becomes double strike",
+      "clauses": [1, 2],
+      "instructions": ["Attack P2 with Scenario Lancer."],
+      "expectedOutcome": "P2 is at 34 life, and Scenario Bear has no double strike.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Kwende, Pride of Femeref", "Scenario Lancer", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__", "P2", "__no_attack__"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 34
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Lancer",
+            "has": ["double strike"]
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Bear",
+            "lacks": ["double strike"]
+          }
+        }
+      ]
+    }
+  ]
+}

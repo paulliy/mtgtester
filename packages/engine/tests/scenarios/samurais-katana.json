@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "card": "Samurai's Katana",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "samurais-katana-hero",
+      "title": "Samurai’s Katana: a Hero that attacks at once",
+      "clauses": [1, 2],
+      "instructions": ["Cast Samurai’s Katana, then attack P2 with the Hero."],
+      "expectedOutcome": "The Hero is a 3/3 with trample and haste, and P2 is at 37 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Samurai's Katana"],
+          "battlefield": ["Mountain", "Mountain", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Samurai's Katana/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Hero",
+            "power": 3,
+            "toughness": 3
+          }
+        },
+        {
+          "keywords": {
+            "card": "Hero",
+            "has": ["trample", "haste"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      }
+    },
+    {
+      "id": "samurais-katana-equip",
+      "title": "Samurai’s Katana: equip another creature",
+      "clauses": [2, 3],
+      "instructions": ["Equip Samurai’s Katana to Scenario Bear."],
+      "expectedOutcome": "Scenario Bear is a 4/4 with trample.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Samurai's Katana",
+            "Scenario Bear",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Equip/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 4,
+            "toughness": 4
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Bear",
+            "has": ["trample", "haste"]
+          }
+        }
+      ]
+    }
+  ]
+}

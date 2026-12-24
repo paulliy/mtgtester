@@ -377,6 +377,18 @@ function validateTargets(
         message: 'collective mana value requires a counted battlefield or graveyard target',
       });
     if (
+      (spec.totalPowerAtMost !== undefined ||
+        spec.differentNames !== undefined ||
+        spec.equalToughness !== undefined) &&
+      (spec.count === undefined ||
+        (spec.kind !== 'creature' && spec.kind !== 'cardInGraveyard') ||
+        (spec.totalPowerAtMost !== undefined && !integer(spec.totalPowerAtMost)))
+    )
+      issues.push({
+        path: at,
+        message: 'a limit on the whole group requires a counted creature or graveyard target',
+      });
+    if (
       spec.shareCreatureType !== undefined &&
       ((spec.shareCreatureType as unknown) !== true ||
         spec.count === undefined ||
@@ -431,6 +443,7 @@ function validateCost(cost: AbilityCost, path: string, issues: AuthoringIssue[])
   switch (cost.kind) {
     case 'payLife':
     case 'payEnergy':
+    case 'opponentGainsLife':
       amount = cost.amount;
       break;
     case 'discardCard':
@@ -474,6 +487,7 @@ function validateCost(cost: AbilityCost, path: string, issues: AuthoringIssue[])
     case 'exertSelf':
     case 'returnPermanentToHand':
     case 'exilePermanent':
+    case 'revealCardFromHand':
       break;
     case 'mana':
       validateManaCost(cost.cost, `${path}.cost`, issues);
@@ -548,6 +562,7 @@ function abilityScopeFields(
     fields.add('manaSpent');
     fields.add('treasureManaSpent');
     fields.add('snowManaSpent');
+    fields.add('colorsOfManaSpent');
   }
   return fields;
 }
@@ -587,6 +602,12 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
         currentScope = {
           ...currentScope,
           scopeFields: new Set([...(currentScope.scopeFields ?? []), 'destroyedThisWay']),
+        };
+      // And a discard, for "among cards discarded this way".
+      if (effect['op'] === 'discard')
+        currentScope = {
+          ...currentScope,
+          scopeFields: new Set([...(currentScope.scopeFields ?? []), 'discardedThisWay']),
         };
       // So does an exile, for "the number of creature cards exiled this way".
       if (
@@ -1872,6 +1893,11 @@ function nestedScope(
         'sacrificedManaValue',
         'sacrificedLegendary',
       ],
+    };
+  if (key === 'then' && record['op'] === 'discardOneThen' && owningScope !== undefined)
+    return {
+      ...owningScope,
+      scopeFields: new Set([...(owningScope.scopeFields ?? []), 'discardedThisWay']),
     };
   if (
     key === 'then' &&

@@ -1,3 +1,4 @@
+import { searchesLibrary } from '../effects/library-search';
 import { zoneActivatedAbilities } from '../state/zone-grants';
 import { countBounds, isCountSlot } from '../targets/count-bounds';
 import { targetingSourceFields } from '../targets/context';
@@ -16,6 +17,7 @@ import { assertNever } from '../utils/assert-never';
 import { withReadScope } from '../effects/layer-cache';
 import { castingPreviewContext } from '../casting/preview';
 import {
+  alternativeManaCost,
   castsItselfFromExile,
   castsItselfFromGraveyard,
   discardedThisTurn,
@@ -40,7 +42,7 @@ export {
   withinGroupLimits,
   permanentManaValue,
 } from '../targets/legality';
-import { activationManaSources } from '../mana/activation';
+import { activationManaSources, handReturnChoices } from '../mana/activation';
 import { handOnlyMana, manualManaOptions, type ActivateManaAbilityPayload } from '../mana/manual';
 import {
   abilityModeLabel,
@@ -87,6 +89,7 @@ import {
   planPayment,
   subtractColored,
   subtractGeneric,
+  pipsPayableWithLife,
   totalPips,
   withX,
 } from '../mana/cost';
@@ -128,6 +131,7 @@ import {
   lifeBudget,
   castMatchingSpellThisTurn,
   hasOwnRuleStatic,
+  spellCostAsSpent,
 } from '../state/queries';
 import { spellManaValue, faceDownSpellOracleId } from '../state/objects';
 import type {
@@ -218,6 +222,8 @@ export type PriorityActionPayload =
       manaAbility?: true;
     }
   | { kind: 'companionToHand' }
+  /** Pay to ignore a permanent's "players can't search libraries" this turn (CR 116.2d). */
+  | { kind: 'paySearchTax'; objectId: ObjectId }
   /** Activate a mana ability by hand (CR 605.3a, ADR 0030). */
   | ActivateManaAbilityPayload
   /** Foretell (CR 702.143a): pay {2} and exile this hand card face down. */
@@ -440,6 +446,7 @@ export function manaPortionOf(costs: readonly AbilityCost[]): ParsedManaCost {
     total.colorless += cost.cost.colorless;
     for (const c of ['W', 'U', 'B', 'R', 'G'] as const) total.colored[c] += cost.cost.colored[c];
     if (cost.cost.x !== undefined) total.x = (total.x ?? 0) + cost.cost.x;
+    if (cost.cost.xColor !== undefined) total.xColor = cost.cost.xColor;
     if (cost.cost.snow !== undefined) total.snow = (total.snow ?? 0) + cost.cost.snow;
     if (cost.cost.hybrid !== undefined) {
       total.hybrid = [...(total.hybrid ?? []), ...cost.cost.hybrid];
@@ -823,6 +830,17 @@ export function handActivationCost(
   /** The X announced for it (CR 602.2b, 601.2b): it is part of the total before a reduction. */
   x = 0,
 ): ParsedManaCost {
+  // New Perspectives: {0} in place of the whole cycling cost. An announced X above 0 is paid for.
+  if (x === 0 && isCyclingAbility(activated)) {
+    const hand = ctx.state.players.find((player) => player.id === playerId)?.hand.length ?? 0;
+    if (
+      gatherRuleStatics(ctx).some(
+        ({ static: rule, controllerId }) =>
+          rule.kind === 'freeCycling' && controllerId === playerId && hand >= rule.minHand,
+      )
+    )
+      return emptyCost();
+  }
   const base = withX(manaPortionOf(activated.costs), x);
   let reduction =
     activated.costReduction === undefined
@@ -1114,16 +1132,20 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
       energyAlternativeCost = 0,
     ) =>
       planSpellPayment(paymentCtx, paymentPlayer, {
-        mana:
+        mana: spellCostAsSpent(
+          paymentCtx,
+          player.id,
+          { def: paymentDefinition, cardId: obj.cardId },
           fromExile &&
-          obj.playableUntilEotBy === player.id &&
-          obj.spendAsAnyTypeWhileExiled === true
+            obj.playableUntilEotBy === player.id &&
+            obj.spendAsAnyTypeWhileExiled === true
             ? anyTypeCost(mana)
             : fromExile &&
                 obj.playableUntilEotBy === player.id &&
                 obj.spendAsAnyColorUntilEot === true
               ? { ...mana, spendAsAnyColor: true }
               : mana,
+        ),
         costs,
         sourceCardId: obj.cardId,
         sourceOracleId: obj.oracleId,
@@ -1407,6 +1429,8 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
     // One configuration/target/payment loop for each permitted mana-cost alternative.
     // Alternative costs replace only the printed mana cost, never modes or additional costs.
     // A spell with an "<A> or <B>" additional cost is offered once per choice (CR 601.2b).
+    /** The highest X the way of casting being offered allows (Silver Scrutiny). */
+    let maximumX: number | undefined;
     const offerCast = (
       baseCost: ParsedManaCost,
       spellAdditionalCosts: readonly AbilityCost[],
@@ -1569,7 +1593,11 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
           ) {
             const floor = reduceBest(addManaCosts(costWithX(0), additionalManaCost), 0);
             const capacity = fixedManaCapacity(castCtx, paymentPlayer);
-            if (capacity !== null && totalPips(floor) - (floor.phyrexian?.length ?? 0) > capacity) {
+            if (
+              capacity !== null &&
+              totalPips(floor) - pipsPayableWithLife(floor, lifeBudget(castCtx, paymentPlayer)) >
+                capacity
+            ) {
               if (!VERIFY_MANA_CAPACITY) return null;
               ruledOutAt = options.length;
             }
@@ -1631,7 +1659,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
             xChoices.push(x);
           }
         } else {
-          for (let x = 0; ; x++) {
+          for (let x = 0; maximumX === undefined || x <= maximumX; x++) {
             if (
               !jointlyPayable(
                 reduceBest(addManaCosts(costWithX(x), additionalManaCost), x),
@@ -2213,10 +2241,13 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
           offerStaticAlternatives(selectedSpellDefinition(def, alt), index);
         switch (alt.kind) {
           case 'nonMana':
+            // Casting it "as though it had flash" is worth offering only when it can't be cast now.
+            if (alt.mechanic === 'flash' && (instantSpeed || sorcerySpeed)) break;
+            maximumX = alt.maxX;
             offerCast(
-              alt.manaCost,
+              alternativeManaCost(ctx, player.id, obj.cardId, alt),
               [...spellAdditionalCosts, ...(alt.costs ?? [])],
-              def,
+              selectedSpellDefinition(def, alt),
               { alternativeCast: alt.kind, altIndex: index },
               alt.dashed === true
                 ? ' (dash)'
@@ -2228,6 +2259,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
               0,
               instantSpeed || alt.instantTiming === true,
             );
+            maximumX = undefined;
             break;
           case 'overload':
             if (alt.ability === undefined)
@@ -2706,7 +2738,10 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
       if (
         activated.costs.some(
           (c) =>
-            c.kind !== 'mana' && c.kind !== 'discardSelf' && c.kind !== 'returnUnblockedAttacker',
+            c.kind !== 'mana' &&
+            c.kind !== 'discardSelf' &&
+            c.kind !== 'returnUnblockedAttacker' &&
+            c.kind !== 'returnPermanentToHand',
         )
       )
         continue;
@@ -2720,6 +2755,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
       for (let x = 0; x === 0 || xSymbols > 0; x++) {
         const manaCost = handActivationCost(ctx, def, activated, player.id, card.cardId, x);
         if (!canPay(manaCost, player.manaEntries, sources, allows, lifeBudget(ctx, player))) break;
+        if (handReturnChoices(ctx, player, card, activated.costs, manaCost)?.length === 0) break;
         const ability = bindAnnouncedX(activated.ability, x);
 
         // CR 602.2b — an ability with no legal target for a slot cannot be activated at all.
@@ -3035,6 +3071,30 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
       type: 'companionToHand',
       description: `Pay {3}: put your companion ${player.companion.name} into your hand`,
       payload: { kind: 'companionToHand' },
+    });
+  }
+
+  // "Any player may pay {2} for that player to ignore this effect until end of turn" (Leonin
+  // Arbiter): a special action, any time they have priority (CR 116.2d).
+  for (const { static: rule, sourceCardId } of gatherRuleStatics(ctx)) {
+    if (rule.kind !== 'playersCantSearch') continue;
+    const perm = ctx.state.battlefield.find((candidate) => candidate.cardId === sourceCardId);
+    if (perm === undefined || perm.searchTaxPaidByThisTurn?.includes(player.id) === true) continue;
+    if (!canPay(rule.ignoreCost, player.manaEntries, sources, undefined, lifeBudget(ctx, player)))
+      continue;
+    const searches = ctx.state.stack.filter(
+      (entry) => entry.ability !== null && searchesLibrary(entry.ability),
+    );
+    options.push({
+      type: 'paySearchTax',
+      description: `Pay ${describeManaCost(rule.ignoreCost)}: ignore ${perm.name} until end of turn`,
+      payload: { kind: 'paySearchTax', objectId: perm.id },
+      interaction: { kind: 'source', sourceId: perm.id, sourceCardId: perm.cardId },
+      data: {
+        sourceName: perm.name,
+        ownSearchPending: searches.some((entry) => entry.controllerId === player.id),
+      },
+      ...(searches.length > 0 ? { unlocksPlay: true as const } : {}),
     });
   }
 

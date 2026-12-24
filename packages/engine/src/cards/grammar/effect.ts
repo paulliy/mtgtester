@@ -110,6 +110,7 @@ import {
   MAP,
   MUTAGEN,
   POWERSTONE,
+  VIBRANIUM,
   TREASURE,
 } from '../tokens';
 import { noteSlotFailure } from './diagnostics';
@@ -122,6 +123,9 @@ import {
   parsePairedSentence,
 } from './paired-forms';
 import { parseEventFormSentence, parseMillBlock } from './event-forms';
+import { parseCopyForm } from './copy-forms';
+import { ASKS_BY_ITSELF_RE, parseRepeatSentence } from './repeat-forms';
+import { parseGroupTargets, parseMomentSentence, parseTurnabout } from './moment-forms';
 import { parseForageBlock, parseSacrificeForPowerBlock, parseShareSentence } from './share-forms';
 import { parseGroupSentence } from './group-forms';
 import { markSpellX, parsePileSentence } from './pile-forms';
@@ -538,6 +542,7 @@ export const PREDEFINED_TOKENS: Record<string, TokenSpec> = {
   map: MAP,
   junk: JUNK,
   powerstone: POWERSTONE,
+  vibranium: VIBRANIUM,
 };
 
 /** "1/1 black and green Pest creature token" → a `TokenSpec`, or null if any part is unread. */
@@ -6605,7 +6610,11 @@ function parseEffectSentenceUntraced(
   {
     const m = s.match(/^(?:~|it) deals (\w+) damage to each (.+?)( and each player)?$/);
     if (m) {
-      const amount = parseDamageAmount(m[1] as string, card);
+      // "{X}: This creature deals X damage to each creature and each player" (Crypt Rats).
+      const amount: Value | null =
+        m[1] === 'x' && opts.announcesX === true
+          ? { kind: 'xValue' }
+          : parseDamageAmount(m[1] as string, card);
       const selector = parseMassSubject(m[2] as string, card);
       if (amount === null || selector === null) return null;
       const effects: Effect[] = [{ op: 'damageEach', selector, amount }];
@@ -6793,7 +6802,9 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     ];
   // Battalion: "Whenever ~ and at least two other creatures attack" is ~'s own attack trigger
   // with an attacker count on the event; the count is put back on the head below.
-  const battalion = lower.match(/^whenever ~ and at least (\w+) other creatures? attacks?, /);
+  const battalion = lower.match(
+    /^whenever (?:~|this creature) and at least (\w+) other creatures? attacks?, /,
+  );
   const otherAttackers = battalion === null ? null : parseAmount(battalion[1] as string);
   if (battalion !== null) {
     if (otherAttackers === null || otherAttackers < 1) return null;
@@ -7247,6 +7258,9 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     paidLife === null &&
     body.startsWith('you may ') &&
     !RUMMAGE_RE.test(body) &&
+    // Its "if you don't" also answers for a declined cast (Kellan, the Kid).
+    !/^you may cast [^;]+; if you don't, /.test(body) &&
+    !ASKS_BY_ITSELF_RE.test(body) &&
     !body.startsWith('you may move any number of ');
   if (body.startsWith('you may have ')) {
     optional = true;
@@ -7275,6 +7289,12 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     const exileThen = body.match(/^(exile target [^.]+)\. if you do, (create [^.]+)\.?$/);
     if (exileThen !== null) body = `${exileThen[1]}. ${exileThen[2]}`;
   }
+  // "Whenever ~ deals combat damage to a player, put a chorus counter on it" (Malcolm, Alluring
+  // Scoundrel): nothing before "it" could be the creature meant but this one.
+  if (
+    heads.every((head) => head.when === 'dealsCombatDamageToPlayer' && head.subject.kind === 'self')
+  )
+    body = body.replace(/^(put (?:an?|\w+) [a-z]+ counters? on )it(?=[.,])/, '$1~');
   body = otherThanSelf(joinedTriggerBody(body));
   const bounded = boundedTargetBody(
     body.replace(/\.$/, ''),
@@ -7392,6 +7412,7 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
         head.subject.selector.kind === 'attachedToSource',
     ),
     allocCount,
+    eventGroup: heads.every((head) => 'aggregate' in head && head.aggregate === true),
     ...(reflexiveThen === undefined ? {} : { reflexiveThen }),
     ...(paidX === null ? {} : { xBound: true }),
     // Its X counts targets, not an announced number, and nothing else in the body reads it.
@@ -7696,6 +7717,32 @@ export function parseEffectSentence(
   ...args: Parameters<typeof parseEffectSentenceUntraced>
 ): ReturnType<typeof parseEffectSentenceUntraced> {
   if (startsThisTurnTrigger(args[0])) return parseThisTurnTrigger(args[0], args[2]);
+  // "The next time you would draw a card this turn, … instead" (the Words of enchantments).
+  const nextDraw = args[0].match(
+    /^the next time you would draw a card this turn, (.+) instead\.?$/i,
+  );
+  if (nextDraw !== null) {
+    let targeted = false;
+    const instead = parseEffectSentence(
+      nextDraw[1] as string,
+      () => {
+        targeted = true;
+        return 0;
+      },
+      args[2],
+    );
+    return instead === null || targeted
+      ? null
+      : [{ op: 'replaceNextDraw', insteadOfDraw: instead }];
+  }
+  const repeated = parseRepeatSentence(
+    args[0].toLowerCase().replace(/’/g, "'").replace(/\.$/, ''),
+    args[1],
+    args[2],
+    args[3] ?? {},
+    (text, more) => parseEffectSentence(text, args[1], args[2], { ...args[3], ...more }),
+  );
+  if (repeated !== null) return repeated;
   // A merged "A. If C, B instead." is read as that choice or not at all.
   if (/; if [^,]+, instead /i.test(args[0]))
     return parseInsteadSentence(
@@ -7725,6 +7772,11 @@ export function parseEffectSentence(
     return args[3]?.reflexiveThen === undefined
       ? null
       : [{ op: 'reflexiveTrigger', then: args[3].reflexiveThen }];
+  const grouping = parseGroupTargets(
+    args[0].toLowerCase().replace(/’/g, "'").replace(/\.$/, ''),
+    args[3] ?? {},
+  );
+  if (grouping !== null) return grouping;
   const xTargets = parseXTargetsSentence(...args);
   if (xTargets !== undefined) return xTargets;
   // Read whole and first: a general reading would take part of one of these and leave a slot behind.
@@ -7757,6 +7809,15 @@ export function parseEffectSentence(
     (text, more) => parseEffectSentence(text, args[1], args[2], { ...args[3], ...more }),
   );
   if (shared !== null) return shared;
+  const plain = args[0].toLowerCase().replace(/’/g, "'").replace(/\.$/, '');
+  const copied = parseCopyForm(plain, args[1], args[2], args[3] ?? {});
+  if (copied !== null) return copied;
+  const moment =
+    parseTurnabout(plain, args[1]) ??
+    parseMomentSentence(plain, args[1], args[2], args[3] ?? {}, (text, more) =>
+      parseEffectSentence(text, args[1], args[2], { ...args[3], ...more }),
+    );
+  if (moment !== null) return moment;
   const lower = args[0].toLowerCase().replace(/’/g, "'");
   // "Its controller investigates" (Fateful Absence): that player creates a Clue (CR 701.16a).
   if (/^its controller investigates\.?$/.test(lower))

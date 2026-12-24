@@ -72,7 +72,7 @@ test('Restoration Magic casts the Cura tier and protects a chosen permanent', as
   const spell = handCard(page, 'Restoration Magic');
   await expect(spell).toHaveClass(/actionable/);
   await spell.click();
-  const cura = page.getByRole('button', { name: /Cura/ });
+  const cura = page.getByRole('button', { name: /^Cura \{/ });
   await expect(cura).toBeVisible();
   // On a small laptop or a tablet the ways to cast it come first: nothing covers the top two.
   const windowSize = page.viewportSize()!;

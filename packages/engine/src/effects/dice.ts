@@ -4,6 +4,7 @@ import type { PlayerId } from '@mtg/shared';
 import { EngineInvariantError } from '../errors';
 import { emit } from '../log/log';
 import { queuePlayerTriggersForEvent } from '../state/objects';
+import { gatherRuleStatics } from '../state/queries';
 import type { GameContext } from '../state/types';
 
 /** Roll `count` dice; each face is equally likely and every result is public (CR 706.2). */
@@ -16,12 +17,31 @@ export function rollDice(
 ): number[] {
   if (!Number.isInteger(sides) || sides < 2)
     throw new EngineInvariantError('dice.rollDice', `a die needs 2+ sides, got ${sides}`);
-  const results: number[] = [];
-  for (let i = 0; i < count; i++) {
-    const result = 1 + ctx.rng.nextInt(sides);
-    results.push(result);
-    emit(ctx, 'dieRolled', { player: playerId, source: sourceName, sides, result }, playerId);
+  if (count <= 0) return [];
+  // "Roll that many dice plus one and ignore the lowest roll" (Pixie Guide): an ignored roll never
+  // happened (CR 706.6), so the log only says it was ignored.
+  const extra = gatherRuleStatics(ctx).filter(
+    (entry) => entry.static.kind === 'rollsExtraDie' && entry.controllerId === playerId,
+  ).length;
+  const rolls = Array.from({ length: count + extra }, () => 1 + ctx.rng.nextInt(sides));
+  const ignored = new Set<number>();
+  for (let i = 0; i < extra; i++) {
+    const kept = rolls.flatMap((roll, index) => (ignored.has(index) ? [] : [{ roll, index }]));
+    ignored.add(kept.reduce((low, each) => (each.roll < low.roll ? each : low)).index);
   }
-  if (count > 0) queuePlayerTriggersForEvent(ctx, 'rollsDice', playerId);
-  return results;
+  for (const [index, result] of rolls.entries())
+    emit(
+      ctx,
+      'dieRolled',
+      {
+        player: playerId,
+        source: sourceName,
+        sides,
+        result,
+        ...(ignored.has(index) ? { ignored: true } : {}),
+      },
+      playerId,
+    );
+  queuePlayerTriggersForEvent(ctx, 'rollsDice', playerId);
+  return rolls.filter((_, index) => !ignored.has(index));
 }

@@ -85,7 +85,12 @@ export type Condition =
    * "do the three of them have more between them", which is true almost immediately and for
    * almost any threshold. The printed line asks whether ANY SINGLE opponent is ahead of you.
    */
-  | { kind: 'opponentControlsMore'; selector: Selector }
+  | {
+      kind: 'opponentControlsMore';
+      selector: Selector;
+      /** "At least two more lands than you" (Isolated Watchtower); one more when absent. */
+      by?: number;
+    }
   /**
    * "you control three or more lands with the same name" (Endless Atlas, Sceptre of Eternal
    * Glory): some single name is shared by at least `n` lands you control.
@@ -734,7 +739,9 @@ export function evaluateCondition(
       const matched = selectPermanents(ctx, condition.selector, source);
       const yours = matched.filter((perm) => perm.controllerId === source.controllerId).length;
       return opponentsOf(ctx, source.controllerId).some(
-        (opp) => matched.filter((perm) => perm.controllerId === opp.id).length > yours,
+        (opp) =>
+          matched.filter((perm) => perm.controllerId === opp.id).length >=
+          yours + (condition.by ?? 1),
       );
     }
     case 'controlsLandsWithSameName': {
@@ -1140,6 +1147,11 @@ export function evaluateCondition(
       return count >= condition.n;
     }
     case 'sourceWasCast': {
+      // A resolving spell knows where it was cast from; a copy of it wasn't cast (CR 707.10).
+      if (source.sourceCastState?.spellCastFrom !== undefined) {
+        const from = source.sourceCastState.spellCastFrom;
+        return from !== 'notCast' && (condition.fromZone ?? from) === from;
+      }
       const self = sourceState();
       if (self === undefined) return false;
       if (self.castByPlayerId === undefined || self.castByPlayerId !== source.controllerId)

@@ -79,6 +79,27 @@ function readsCostObject(effects: readonly Effect[]): boolean {
 }
 
 const BLOCKS: readonly (readonly [RegExp, Block])[] = [
+  // Urban Retreat: the ability functions only from the hand.
+  [
+    /^put this card from your hand onto the battlefield$/,
+    () => [{ op: 'putSourceFromHandOntoBattlefield' }],
+  ],
+  // Black Panther, Wakandan King.
+  [
+    /^move all \+1\/\+1 counters from target land you control onto target creature\. if one or more \+1\/\+1 counters are moved this way, you gain that much life and draw a card$/,
+    (_m, slot) => [
+      {
+        op: 'moveAllCounters',
+        from: slot({ kind: 'land', controller: 'you' }),
+        to: slot({ kind: 'creature' }),
+        counter: '+1/+1',
+        ifMoved: [
+          { op: 'gainLife', amount: { kind: 'xValue' } },
+          { op: 'draw', count: constant(1) },
+        ],
+      },
+    ],
+  ],
   // Cleaver Skaab. The creature is copied as it last existed on the battlefield (CR 608.2h).
   [
     /^create (a token that's a copy|(\w+) tokens that are copies) of the sacrificed creature$/,
@@ -866,6 +887,44 @@ const BLOCKS: readonly (readonly [RegExp, Block])[] = [
   [
     /^put all commanders you own from the command zone and from your graveyard into your hand\. then shuffle your graveyard into your library$/,
     () => [{ op: 'commandZoneToHand', andGraveyard: true }, { op: 'shuffleGraveyardIntoLibrary' }],
+  ],
+  // Dakra Mystic.
+  [
+    /^each player reveals the top card of their library\. you may put the revealed cards into their owners' graveyards\. if you don't, each player draws a card$/,
+    () => [{ op: 'revealTopsMillOrDraw' }],
+  ],
+  // The Black Gate.
+  [
+    /^choose a player with the most life or tied for most life\. target creature can't be blocked by creatures that player controls this turn$/,
+    (_m, slot) => [{ op: 'mostLifePlayerCantBlockTarget', target: slot({ kind: 'creature' }) }],
+  ],
+  // Bucknard's Everfull Purse.
+  [
+    new RegExp(
+      `^roll a d(\\d+) and create a number of treasure tokens equal to the result\\. the player to your right gains control of ${SELF}$`,
+    ),
+    (m) => [
+      { op: 'rollDie', sides: Number(m[1]) },
+      { op: 'createToken', spec: TREASURE, count: { kind: 'dieRolled' } },
+      { op: 'playerToRightGainsControl' },
+    ],
+  ],
+  // Dwarven Scorcher.
+  [
+    new RegExp(
+      `^${SELF} deals (\\d+) damage to target creature unless that creature's controller has ${SELF} deal (\\d+) damage to them$`,
+    ),
+    (m, slot) => {
+      const target = slot({ kind: 'creature' });
+      return [
+        {
+          op: 'anyPlayerMayTakeDamage',
+          amount: Number(m[2]),
+          controllerOfTarget: target,
+          otherwise: [{ op: 'dealDamage', target, amount: constant(Number(m[1])) }],
+        },
+      ];
+    },
   ],
   // Surveyor's Scope. You never control two more lands than yourself, so only opponents count.
   [

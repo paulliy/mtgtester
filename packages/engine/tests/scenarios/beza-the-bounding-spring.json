@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "card": "Beza, the Bounding Spring",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "beza-the-bounding-spring-behind-on-two",
+      "title": "Beza, the Bounding Spring: each comparison alone",
+      "clauses": [1],
+      "instructions": ["Cast Beza at 20 life while P2 controls two creatures."],
+      "expectedOutcome": "P1 gains 4 life and creates two Fish. P1 has the most lands, so no Treasure is created.",
+      "seats": {
+        "P1": {
+          "hand": ["Beza, the Bounding Spring"],
+          "battlefield": ["Plains", "Plains", "Plains", "Plains"],
+          "life": 20
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Beza, the Bounding Spring/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 24
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Fish", "Fish"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "lacks": ["Treasure"]
+          }
+        }
+      ]
+    }
+  ]
+}

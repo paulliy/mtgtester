@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "card": "Cultivator Colossus",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "cultivator-colossus-lands-and-cards",
+      "title": "Cultivator Colossus: a card for each land",
+      "clauses": [3],
+      "instructions": [
+        "Cast Cultivator Colossus. Put Island and then the Plains you draw onto the battlefield."
+      ],
+      "expectedOutcome": "Two lands enter tapped, P1 draws two cards, and Cultivator Colossus is 9/9.",
+      "seats": {
+        "P1": {
+          "hand": ["Cultivator Colossus", "Island"],
+          "battlefield": ["Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest"],
+          "libraryTop": ["Plains", "Scenario Bear", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Cultivator Colossus/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Island/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Plains/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Bear"],
+            "lacks": ["Scenario Ogre"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Cultivator Colossus",
+            "power": 9,
+            "toughness": 9
+          }
+        }
+      ]
+    }
+  ]
+}

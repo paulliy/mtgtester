@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "card": "Bucknard's Everfull Purse",
+  "scenarios": [
+    {
+      "id": "bucknards-everfull-purse-pass",
+      "title": "Bucknard’s Everfull Purse: Treasures, then pass it on",
+      "clauses": [1],
+      "instructions": ["Activate Bucknard’s Everfull Purse and roll a d4."],
+      "expectedOutcome": "You have that many Treasure tokens, and P4, the player to your right, controls the Purse.",
+      "seed": "purse-1",
+      "seats": {
+        "P1": {
+          "battlefield": ["Bucknard's Everfull Purse", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Bucknard's Everfull Purse/"
+        }
+      ],
+      "expect": [
+        {
+          "event": {
+            "type": "dieRolled",
+            "count": 1
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Treasure"],
+            "lacks": ["Bucknard's Everfull Purse"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P4",
+            "zone": "battlefield",
+            "has": ["Bucknard's Everfull Purse"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -18,7 +18,7 @@ import type { PendingDecision } from '../decisions';
 import { battlefieldCharacteristics } from '../effects/continuous';
 import type { AbilityCost, ManaAbilitySpec, ManaEntry } from '../cards/ability';
 import { activationInvariantProduction } from '../cards/mana-production';
-import { totalPips } from './cost';
+import { pipsPayableWithLife, totalPips } from './cost';
 import { resolveProduction, lifeBudget } from '../state/queries';
 import {
   characteristicsFixedDuringPayment,
@@ -154,7 +154,7 @@ export function needsStatefulManaPayment(
     abilities.some((a) => !activationInvariantProduction(a)) ||
     (abilities.some((a) => (a.onActivate?.length ?? 0) > 0) &&
       (lifeReserved > 0 ||
-        (cost.phyrexian?.length ?? 0) > 0 ||
+        pipsPayableWithLife(cost, lifeBudget(ctx, player)) > 0 ||
         abilities.some((a) =>
           a.costs?.some((c) => ['payLife', 'payLifeValue', 'removeCounters'].includes(c.kind)),
         )))
@@ -560,9 +560,15 @@ export function searchPayment(
     .filter((permanent) => permanent.controllerId === player.id)
     .map(charsOf);
   const ownAbilities = ownCharacteristics.flatMap((chars) => chars.manaAbilities);
+  const payerBudget = lifeBudget(ctx, player, lifeReserved);
+  /** Pips a payment may leave to life, so no mana need be found for them. */
+  const lifePips = pipsPayableWithLife(cost, payerBudget);
   const characteristicsFixed = characteristicsFixedDuringPayment(
     definitionsInPlay(ctx),
-    current && lifeReserved === 0 && paymentLeavesLifeAlone(cost, ownAbilities),
+    current &&
+      lifeReserved === 0 &&
+      payerBudget.blackForLife !== true &&
+      paymentLeavesLifeAlone(cost, ownAbilities),
   );
   const premise = current && characteristicsFixed;
   const gatedBound = premise;
@@ -1059,13 +1065,12 @@ export function searchPayment(
       const capacity =
         [...alternatives.values()].reduce((sum, count) => sum + count, 0) +
         [...repeats.values()].reduce((sum, count) => sum + count, 0);
-      if (payer.manaEntries.length + capacity < totalPips(cost) - (cost.phyrexian?.length ?? 0))
-        return null;
+      if (payer.manaEntries.length + capacity < totalPips(cost) - lifePips) return null;
       // The same bound with colors: each source at its ceiling, a dynamic one making any type.
       // Nothing an activation does can beat that, so if the static solver cannot pay from it,
       // no order of activations can, and the search would only exhaust its budget proving so.
       if (
-        (cost.phyrexian?.length ?? 0) === 0 &&
+        lifePips === 0 &&
         !staticSolverIncomplete(availableSources, payer.manaEntries) &&
         planPayment(
           cost,
@@ -1313,10 +1318,10 @@ export function searchPayment(
         Math.max(mostPerCard.get(source.cardId) ?? 0, ceilings[index]!.length),
       );
     const capacity = [...mostPerCard.values()].reduce((sum, count) => sum + count, 0);
-    const pips = totalPips(cost) - (cost.phyrexian?.length ?? 0);
+    const pips = totalPips(cost) - lifePips;
     if (payer.manaEntries.length + capacity < pips) return (impossibleProof = true);
     if (
-      (cost.phyrexian?.length ?? 0) === 0 &&
+      lifePips === 0 &&
       !staticSolverIncomplete(listed, payer.manaEntries) &&
       planPayment(
         cost,
@@ -1392,7 +1397,7 @@ export function searchPayment(
     // A life rider (a painland's damage, a life-gain land) matters to a payment only through a
     // life total it must keep or spend: with no life reserved and no Phyrexian pip, the ordinary
     // payment ignores it too (`needsStatefulManaPayment`), and `payManaCost` still applies it.
-    const lifeBlind = lifeReserved === 0 && (cost.phyrexian?.length ?? 0) === 0;
+    const lifeBlind = lifeReserved === 0 && lifePips === 0;
     // An inert counter matters to no payment.
     const bare = (source: ManaSource): ManaSource =>
       (source.onActivate ?? []).every(

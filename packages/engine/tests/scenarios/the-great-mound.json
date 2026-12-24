@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "card": "The Great Mound",
+  "supportCards": [
+    {
+      "name": "Scenario Raider",
+      "typeLine": "Creature — Orc",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "great-mound-vibranium",
+      "title": "The Great Mound: make Vibranium",
+      "clauses": [1, 2],
+      "instructions": ["Activate The Great Mound’s token ability with three Wastes."],
+      "expectedOutcome": "You have a tapped Vibranium token with indestructible.",
+      "seats": {
+        "P1": {
+          "battlefield": ["The Great Mound", "Wastes", "Wastes", "Wastes"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Create a tapped Vibranium/"
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Vibranium",
+            "equals": true
+          }
+        },
+        {
+          "keywords": {
+            "card": "Vibranium",
+            "has": ["indestructible"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "The Great Mound",
+            "equals": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "great-mound-draw",
+      "title": "The Great Mound: draw a card",
+      "clauses": [3],
+      "instructions": ["Activate The Great Mound’s last ability with six Wastes."],
+      "expectedOutcome": "You drew a card.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "The Great Mound",
+            "Wastes",
+            "Wastes",
+            "Wastes",
+            "Wastes",
+            "Wastes",
+            "Wastes"
+          ],
+          "libraryTop": ["Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Draw a card/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Forest"]
+          }
+        }
+      ]
+    }
+  ]
+}

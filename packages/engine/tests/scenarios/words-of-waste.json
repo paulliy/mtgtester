@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "card": "Words of Waste",
+  "supportCards": [
+    {
+      "name": "Scenario Insight",
+      "typeLine": "Sorcery",
+      "manaCost": "{U}",
+      "oracleText": "Draw a card."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "words-of-waste-discard",
+      "title": "Words of Waste: opponents discard instead",
+      "clauses": [1],
+      "instructions": ["Activate Words of Waste, then cast Scenario Insight to draw a card."],
+      "expectedOutcome": "You didn’t draw. P2 discarded Scenario Bear.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Insight"],
+          "battlefield": ["Words of Waste", "Swamp", "Island"],
+          "libraryTop": ["Forest"]
+        },
+        "P2": {
+          "hand": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Words of Waste/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Insight/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "lacks": ["Forest"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

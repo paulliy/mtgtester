@@ -606,6 +606,15 @@ function addEffect(
       );
       return null;
     }
+    case 'playersMayAvoid': {
+      // The opponents have no cards or permanents to avoid it with (Perforating Artist).
+      const n = constant(e['loses'] as Value | undefined);
+      if (n === null || Object.keys(e).some((key) => !['op', 'ways', 'loses'].includes(key)))
+        return `the ${effect.op} effect`;
+      for (const seat of OPPONENTS) draft.lifeDelta[seat] -= n;
+      draft.outcome.push(`each opponent, with nothing to give up, loses ${n} life`);
+      return null;
+    }
     case 'exileTargetPlayerGraveyard': {
       // P2 has one card in the graveyard to lose.
       const target = targetSlot(e['target']);
@@ -912,6 +921,23 @@ function addEffect(
       draft.outcome.push(`each creature P1 controls gains ${keywordText(keyword)}`);
       return null;
     }
+    case 'pumpEachUntilEot': {
+      if (Object.keys(e).some((key) => !['op', 'selector', 'power', 'toughness'].includes(key)))
+        return 'a team pump with a rider';
+      const amount = (side: unknown): number | null =>
+        typeof side === 'number' ? side : amountOf(side as Value);
+      const power = amount(e['power']);
+      const toughness = amount(e['toughness']);
+      if (power === null || toughness === null || toughness < 0)
+        return 'a team pump the draft cannot arrange';
+      if (!placeTeamAlly(draft, e['selector'] as Selector | undefined, ability))
+        return 'a pump for a selection';
+      draft.expect.push({
+        stats: { card: ALLY, player: 'P1', power: 1 + power, toughness: 1 + toughness },
+      });
+      draft.outcome.push(`${ALLY} is ${1 + power}/${1 + toughness} until end of turn`);
+      return null;
+    }
     case 'putCountersEach': {
       // "Put a quest counter on Sierra" (Sierra, Nuka's Biggest Fan): the source alone, the same
       // check `putCounters` on the source makes.
@@ -1059,12 +1085,14 @@ function addEffect(
       }
       return null;
     }
+    case 'graveyardToHandEachChosen':
     case 'graveyardToHand':
     case 'graveyardToBattlefield': {
       // One card of the kind the target asks for waits in P1's graveyard; the effect returns it.
-      const target = targetSlot(e['target']);
+      // "Up to one target" (True Ancestry) takes it too.
+      const target = targetSlot(e['target'] ?? e['targetSlot']);
       if (target?.spec.kind !== 'cardInGraveyard') return `the ${effect.op} effect`;
-      if (Object.keys(e).some((key) => key !== 'op' && key !== 'target'))
+      if (Object.keys(e).some((key) => !['op', 'target', 'targetSlot'].includes(key)))
         return `a ${effect.op} effect with a rider`;
       const spec = graveyardCard(target.spec.filter);
       if (spec === null) return 'a graveyard card the generator does not make';
@@ -1072,12 +1100,61 @@ function addEffect(
       draft.support.set(spec.name, spec);
       (draft.seats.P1.graveyard ??= []).push(spec.name);
       draft.slotChoice.set(target.slot, spec.name);
-      const zone = effect.op === 'graveyardToHand' ? 'hand' : 'battlefield';
+      const zone = effect.op === 'graveyardToBattlefield' ? 'battlefield' : 'hand';
       draft.expect.push(
         { zone: { player: 'P1', zone, has: [spec.name] } },
         { zone: { player: 'P1', zone: 'graveyard', lacks: [spec.name] } },
       );
       draft.outcome.push(`${spec.name} returns from P1's graveyard to the ${zone}`);
+      return null;
+    }
+    case 'returnCardFromGraveyardToHand': {
+      // The one card of the asked-for kind in P1's graveyard is the only choice, random or not.
+      if (Object.keys(e).some((key) => !['op', 'filter', 'random'].includes(key)))
+        return `a ${effect.op} effect with a rider`;
+      const spec = graveyardCard(e['filter']);
+      if (spec === null) return 'a graveyard card the generator does not make';
+      if (draft.support.has(spec.name)) return 'two returned graveyard cards';
+      draft.support.set(spec.name, spec);
+      (draft.seats.P1.graveyard ??= []).push(spec.name);
+      draft.expect.push(
+        { zone: { player: 'P1', zone: 'hand', has: [spec.name] } },
+        { zone: { player: 'P1', zone: 'graveyard', lacks: [spec.name] } },
+      );
+      draft.outcome.push(`${spec.name} returns from P1's graveyard to their hand`);
+      return null;
+    }
+    case 'damageEach': {
+      // One P2 creature whose toughness is the damage dealt, so it dies; the card itself must be
+      // a spell or out of the damage's reach.
+      const n = amountOf(e['amount'] as Value);
+      const allowed = ['op', 'selector', 'amount', 'andEachOpponent'];
+      if (n === null || n === 0) return 'mass damage of a non-constant amount';
+      if (Object.keys(e).some((key) => !allowed.includes(key))) return 'mass damage with a rider';
+      const reach = JSON.stringify(e['selector']);
+      const creatures = '{"kind":"type","value":"Creature"}';
+      const opposing = [
+        `{"kind":"allOf","of":[{"kind":"controller","who":"opponents"},${creatures}]}`,
+        `{"kind":"allOf","of":[${creatures},{"kind":"not","of":{"kind":"controller","who":"you"}}]}`,
+      ];
+      const isSpell = draft.sourceTypes.some((t) => t === 'Instant' || t === 'Sorcery');
+      if (!opposing.some((shape) => reach.includes(shape)) && !(reach === creatures && isSpell))
+        return 'mass damage the draft cannot arrange';
+      const spec = creatureSpec(`${FOE} ${n}`, n);
+      if (draft.support.has(spec.name)) return 'two creatures of one name';
+      draft.support.set(spec.name, spec);
+      (draft.seats.P2.battlefield ??= []).push(spec.name);
+      draft.expect.push(
+        { zone: { player: 'P2', zone: 'battlefield', lacks: [spec.name] } },
+        {
+          event: {
+            type: 'damage',
+            payload: `"amount":${n}`,
+            count: e['andEachOpponent'] === true ? 4 : 1,
+          },
+        },
+      );
+      draft.outcome.push(`${sourceName} deals ${n} damage to ${spec.name}, which dies`);
       return null;
     }
     case 'doublePowerTarget': {
@@ -1655,6 +1732,8 @@ interface PhaseStart {
   says: string;
   /** An action before the turn gets there that makes the trigger's intervening-if true. */
   primer?: Primer;
+  /** The intervening-if already holds, or the attack makes it hold. */
+  holds?: boolean;
 }
 
 /**
@@ -1871,16 +1950,27 @@ function phaseStart(trigger: Record<string, unknown>, card?: OracleCard): PhaseS
     case 'endStep': {
       // An intervening-if the draft can make true first ("if a creature died under your control
       // this turn") is primed by a cast in P1's main phase.
-      const primer = primerFor(trigger['condition'] as Condition | undefined);
-      const plain = primer === null ? keys : keys.replace(/^condition,/, '');
+      const condition = trigger['condition'] as Condition | undefined;
+      const primer = primerFor(condition);
+      // Raid ("if you attacked this turn") attacks with the card first. "If you control no
+      // creatures with decayed" (Jadar) already holds.
+      const raid = condition?.kind === 'youAttackedThisTurn';
+      const holds =
+        primer !== null ||
+        raid ||
+        (condition?.kind === 'countPermanents' && condition.cmp === '<=');
+      const plain = holds ? keys.replace(/^condition,/, '') : keys;
       if (plain !== 'player,when' || (trigger['player'] !== 'you' && trigger['player'] !== 'each'))
         return null;
       return {
-        continue: { toEndStep: true },
-        attack: false,
+        continue: raid
+          ? { throughCombat: true, toPostcombatMain: true, toEndStep: true }
+          : { toEndStep: true },
+        attack: raid,
         line: /\bend step\b/i,
-        says: "P1's end step begins",
+        says: raid ? "it attacks P2, unblocked, and P1's end step begins" : "P1's end step begins",
         ...(primer !== null && { primer }),
+        ...(holds && { holds }),
       };
     }
     case 'beginningOfCombat':
@@ -2161,7 +2251,7 @@ function draftPart(
   part: Part,
   resolve: CardResolver,
 ): { scenario?: CardScenario; support?: SupportCardSpec[]; gap?: string; failure?: string } {
-  const gap = envelopeGap(part.ability, part.phase?.primer !== undefined);
+  const gap = envelopeGap(part.ability, part.phase?.holds === true);
   if (gap !== null) return { gap };
   const draft = emptyDraft();
   draft.sourcePower = card.power;

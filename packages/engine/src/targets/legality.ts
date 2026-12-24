@@ -1,4 +1,4 @@
-import { playerProtectedFromEverything } from '../state/phasing';
+import { playerProtectedFromSourceOf } from '../state/phasing';
 import { offBattlefieldSubtypes, offBattlefieldTypes } from '../state/off-battlefield-types';
 import {
   gatherRuleStatics,
@@ -14,6 +14,7 @@ import { CREATURE_TYPES } from '../cards/creature-types';
 import {
   selectMatches,
   selectorReadsSourceIdentity,
+  selectorReadsSourceBlocks,
   selectorReadsSourcePower,
 } from '../cards/selector';
 import { candidateOf, computeCharacteristics, matchesSelector } from '../effects/continuous';
@@ -23,6 +24,7 @@ import { offBattlefieldCdaPower, offBattlefieldCdaToughness } from '../effects/v
 import { spellManaValue } from '../state/objects';
 import {
   cardZoneCandidate,
+  effectivePT,
   findPermanent,
   hasKeyword,
   cantBeTargetedByOpponentAbilities,
@@ -31,6 +33,7 @@ import {
   playersInApnapOrder,
   hexproofIgnored,
 } from '../state/queries';
+import { blockedCardIds } from '../cards/source-identity';
 import type {
   EngineCardObject,
   EnginePermanent,
@@ -99,6 +102,19 @@ function sourcePowerFor(ctx: GameContext, context: TargetContext): { sourcePower
   return permanent === undefined
     ? {}
     : { sourcePower: computeCharacteristics(ctx, permanent).power };
+}
+
+/** What the source blocks, or last blocked once it has left the battlefield (Tinder Wall). */
+function sourceBlocksFor(
+  ctx: GameContext,
+  context: TargetContext,
+): { sourceBlocks?: readonly string[] } {
+  if (context.sourceFacts !== undefined)
+    return { sourceBlocks: context.sourceFacts.blockedCardIds ?? [] };
+  const permanent = ctx.state.battlefield.find(
+    (candidate) => candidate.cardId === context.sourceCardId,
+  );
+  return permanent === undefined ? {} : { sourceBlocks: blockedCardIds(ctx, permanent) };
 }
 
 /**
@@ -190,6 +206,9 @@ export function targetIsLegal(
     controllerId,
     ...(filter !== undefined && selectorReadsSourcePower(filter)
       ? sourcePowerFor(ctx, context)
+      : {}),
+    ...(filter !== undefined && selectorReadsSourceBlocks(filter)
+      ? sourceBlocksFor(ctx, context)
       : {}),
     ...(filter !== undefined && selectorReadsSourceIdentity(filter)
       ? sourceIdentityFor(ctx, context)
@@ -359,7 +378,7 @@ export function targetIsLegal(
     return (
       (kind === 'player' || kind === 'anyTarget' || kind === 'playerOrPlaneswalker') &&
       !player.hasLost &&
-      (context.targeting === false || !playerProtectedFromEverything(ctx, player.id)) &&
+      (context.targeting === false || !playerProtectedFromSourceOf(ctx, player.id, controllerId)) &&
       !(
         context.targeting !== false &&
         player.id !== controllerId &&
@@ -530,6 +549,15 @@ export function withinGroupLimits(
     return candidates.filter((id) => shareACreatureType(ctx, [...picked, id]));
   if (spec.differentControllers === true)
     return candidates.filter((id) => haveDifferentControllers(ctx, [...picked, id]));
+  if (spec.differentNames === true)
+    return candidates.filter((id) => haveDifferentNames(ctx, [...picked, id]));
+  if (spec.equalToughness === true)
+    return candidates.filter((id) => haveEqualToughness(ctx, [...picked, id]));
+  if (spec.totalPowerAtMost !== undefined) {
+    const left = spec.totalPowerAtMost - picked.reduce((sum, id) => sum + targetPower(ctx, id), 0);
+    // A creature with negative power makes room for others, so the total is what counts.
+    return candidates.filter((id) => targetPower(ctx, id) <= left);
+  }
   const budget = spec.totalManaValueAtMost;
   if (budget === undefined) return candidates;
   const manaValue = (id: ObjectId): number => targetManaValue(ctx, id);
@@ -582,6 +610,41 @@ function controllerOfPermanent(ctx: GameContext, id: ObjectId): PlayerId | undef
 /** Whether no two of these permanents have the same controller. */
 export function haveDifferentControllers(ctx: GameContext, ids: readonly ObjectId[]): boolean {
   return new Set(ids.map((id) => controllerOfPermanent(ctx, id))).size === ids.length;
+}
+
+/** "With different names": no name is shared, and a nameless card shares none (CR 201.2b). */
+export function haveDifferentNames(ctx: GameContext, ids: readonly ObjectId[]): boolean {
+  const names = ids.flatMap((id) => {
+    const name =
+      ctx.state.battlefield.find((perm) => perm.id === id)?.name ??
+      graveyardCardOf(ctx, id)?.name ??
+      '';
+    return name === '' ? [] : [name];
+  });
+  return new Set(names).size === names.length;
+}
+
+/** "With equal toughness" (V.A.T.S.), as the creatures are now. */
+export function haveEqualToughness(ctx: GameContext, ids: readonly ObjectId[]): boolean {
+  const toughness = ids.map((id) => {
+    const perm = ctx.state.battlefield.find((candidate) => candidate.id === id);
+    return perm === undefined ? undefined : effectivePT(ctx, perm).toughness;
+  });
+  return new Set(toughness).size <= 1;
+}
+
+/** A target's power: a permanent's current one, or a graveyard card's (CR 208.2a). */
+export function targetPower(ctx: GameContext, id: ObjectId): number {
+  const perm = ctx.state.battlefield.find((candidate) => candidate.id === id);
+  if (perm !== undefined) return effectivePT(ctx, perm).power;
+  const card = graveyardCardOf(ctx, id);
+  return card === undefined ? 0 : (cardZoneCandidate(ctx, card, card.ownerId).power ?? 0);
+}
+
+function graveyardCardOf(ctx: GameContext, id: ObjectId): EngineCardObject | undefined {
+  return ctx.state.players
+    .flatMap((player) => player.graveyard)
+    .find((candidate) => candidate.id === id);
 }
 
 /** Whether one creature type is on every one of these permanents (CR 205.3m, 702.73a). */

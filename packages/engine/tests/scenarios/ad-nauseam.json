@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "card": "Ad Nauseam",
+  "supportCards": [
+    {
+      "name": "Scenario Hulk",
+      "typeLine": "Creature — Beast",
+      "manaCost": "{2}{G}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "ad-nauseam-repeat-then-stop",
+      "title": "Ad Nauseam: stop when you like",
+      "clauses": [1],
+      "instructions": ["Cast Ad Nauseam. Repeat twice, then stop."],
+      "expectedOutcome": "Scenario Hulk, Forest and Scenario Bear go to P1's hand, and P1 loses 4 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Ad Nauseam"],
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Swamp", "Swamp"],
+          "libraryTop": ["Scenario Hulk", "Forest", "Scenario Bear", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Ad Nauseam/"
+        },
+        {
+          "player": "P1",
+          "choose": "Repeat"
+        },
+        {
+          "player": "P1",
+          "choose": "Repeat"
+        },
+        {
+          "player": "P1",
+          "choose": "Stop"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 36
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Hulk", "Forest", "Scenario Bear"],
+            "lacks": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

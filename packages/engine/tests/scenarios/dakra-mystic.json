@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "card": "Dakra Mystic",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "dakra-mystic-graveyards",
+      "title": "Dakra Mystic: put them into graveyards",
+      "clauses": [1],
+      "instructions": [
+        "Activate Dakra Mystic and put the revealed cards into their owners’ graveyards."
+      ],
+      "expectedOutcome": "Scenario Bear is in your graveyard and Scenario Brute is in P2’s.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Dakra Mystic", "Island"],
+          "libraryTop": ["Scenario Bear"]
+        },
+        "P2": {
+          "libraryTop": ["Scenario Brute"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Dakra Mystic/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Put the revealed cards/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Brute"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "dakra-mystic-draw",
+      "title": "Dakra Mystic: everyone draws",
+      "clauses": [1],
+      "instructions": ["Activate Dakra Mystic and leave the revealed cards."],
+      "expectedOutcome": "You drew Scenario Bear and P2 drew Scenario Brute.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Dakra Mystic", "Island"],
+          "libraryTop": ["Scenario Bear"]
+        },
+        "P2": {
+          "libraryTop": ["Scenario Brute"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Dakra Mystic/"
+        },
+        {
+          "player": "P1",
+          "choose": "/each player draws/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "hand",
+            "has": ["Scenario Brute"]
+          }
+        }
+      ]
+    }
+  ]
+}

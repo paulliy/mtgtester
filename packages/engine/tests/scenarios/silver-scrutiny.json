@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "card": "Silver Scrutiny",
+  "scenarios": [
+    {
+      "id": "silver-scrutiny-flash",
+      "title": "Silver Scrutiny: X is 3 on another turn",
+      "clauses": [1, 2],
+      "instructions": ["On P2’s turn, cast Silver Scrutiny with X as 3."],
+      "expectedOutcome": "You drew three cards.",
+      "turn": {
+        "player": "P2",
+        "number": 5
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Silver Scrutiny"],
+          "battlefield": ["Island", "Island", "Island", "Island", "Island", "Island", "Island"],
+          "libraryTop": ["Forest", "Swamp", "Plains", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Silver Scrutiny.*3/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Forest", "Swamp", "Plains"],
+            "lacks": ["Mountain"]
+          }
+        }
+      ]
+    }
+  ]
+}

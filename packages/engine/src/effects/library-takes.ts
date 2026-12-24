@@ -14,6 +14,7 @@ import { moveObject, moveObjects, spellManaValue } from '../state/objects';
 import { cardZoneCandidate, getDefByOracleId } from '../state/queries';
 import type { EngineCardObject, EnginePlayerState, GameContext } from '../state/types';
 import { chooseCard } from './choose';
+import { searchedLibrary } from './library-search';
 import { findObjectById, millBatch, shuffleLibrary, type EffectSource } from './resolve';
 
 /**
@@ -229,7 +230,7 @@ export function* searchOpponentLibrary(
   const card = yield* chooseCard(ctx, {
     player: controller.id,
     prompt: `${source.name}: search ${owner.id}'s library for a card to put onto the battlefield.`,
-    cards: matching(ctx, source, controller, owner.library, filter),
+    cards: matching(ctx, source, controller, searchedLibrary(ctx, controller, owner), filter),
     type: 'findCard',
     verb: 'Put onto the battlefield',
     describe: (card) => `Put ${card.name} onto the battlefield`,

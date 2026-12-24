@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "card": "K'rrik, Son of Yawgmoth",
+  "supportCards": [
+    {
+      "name": "Scenario Shade",
+      "typeLine": "Creature — Shade",
+      "manaCost": "{1}{B}{B}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "krrik-cast-for-life",
+      "title": "K’rrik: pay 6 life for its own black mana",
+      "clauses": [1],
+      "instructions": ["Cast K’rrik with four Swamps."],
+      "expectedOutcome": "K’rrik is on the battlefield, and you’re at 34 life.",
+      "seats": {
+        "P1": {
+          "hand": ["K'rrik, Son of Yawgmoth"],
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast K'rrik/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 34
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["K'rrik, Son of Yawgmoth"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "krrik-pay-life",
+      "title": "K’rrik: cast a black spell with one land",
+      "clauses": [2, 3, 4],
+      "instructions": [
+        "Cast Scenario Shade, which costs {1}{B}{B}, with one Swamp, then attack P2 with K’rrik."
+      ],
+      "expectedOutcome": "You paid 4 life, K’rrik is 3/3, and its lifelink brought you to 39.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Shade"],
+          "battlefield": ["K'rrik, Son of Yawgmoth", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Shade/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 39
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        },
+        {
+          "stats": {
+            "card": "K'rrik, Son of Yawgmoth",
+            "power": 3,
+            "toughness": 3
+          }
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      }
+    }
+  ]
+}

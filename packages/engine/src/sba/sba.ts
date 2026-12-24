@@ -11,7 +11,7 @@ import { runCheckpointHook } from '../testing/checkpoint-hook';
 import type { TargetingSource } from '../targets/context';
 import { COMMANDER_DAMAGE_LETHAL } from '@mtg/shared';
 import type { LossReason, ObjectId, PlayerId } from '@mtg/shared';
-import { playerProtectedFromEverything } from '../state/phasing';
+import { playerProtectedFromSourceOf } from '../state/phasing';
 import { queueBecomesTargetedTriggers, queueWardTriggers } from '../actions/apply';
 import {
   abilityForModes,
@@ -27,6 +27,7 @@ import type { Ability } from '../cards/ability';
 import type { GameGen } from '../decisions';
 import { optionAt } from '../decisions';
 import { battlefieldCharacteristics, matchesSelector } from '../effects/continuous';
+import { hasLethalDamage } from '../effects/lethal-damage';
 import { replaceGameLoss } from '../effects/game-loss';
 import { lastReadScope, withReadScope } from '../effects/layer-cache';
 import { bindTargetsX } from '../effects/targets-x';
@@ -522,7 +523,7 @@ function scanLethal(ctx: GameContext, start: number): LethalScan {
       }
       if (
         perm.damageMarked > 0 &&
-        (perm.damageMarked >= chars.toughness || perm.damagedByDeathtouch) &&
+        (hasLethalDamage(ctx, perm, chars) || perm.damagedByDeathtouch) &&
         !chars.keywords.includes('indestructible')
       ) {
         // A regeneration shield or an Aura with umbra armor (CR 702.89a) replaces this
@@ -1261,7 +1262,7 @@ export function* priorityCheckpoint(ctx: GameContext, resume?: object): GameGen<
 /** Whether a player is still a legal host for `aura`'s enchant ability (CR 303.4d, 704.5m). */
 function auraPlayerHostIsLegal(ctx: GameContext, aura: EnginePermanent, playerId: string): boolean {
   // Protection forbids enchantment; hexproof only forbids targeting, not attachment.
-  if (playerProtectedFromEverything(ctx, playerId)) return false;
+  if (playerProtectedFromSourceOf(ctx, playerId, aura.controllerId)) return false;
   const enchant = getDefByOracleId(ctx, aura.oracleId, aura.name).spellAbility?.targets[0];
   if (enchant === undefined || enchant.kind !== 'player') return false;
   return computeTargetOptions(

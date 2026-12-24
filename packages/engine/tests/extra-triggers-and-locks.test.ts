@@ -115,16 +115,11 @@ const combat = (P1: unknown[], P2: unknown[], script: unknown[], expect: unknown
   expect,
 });
 
-const REFUSED = ['Riftstone Portal'];
-const MODELED = fixture.cards.map(({ card }) => card.name).filter((n) => !REFUSED.includes(n));
+const MODELED = fixture.cards.map(({ card }) => card.name);
 
 describe('extra triggers and locks', () => {
   it.each(MODELED)('%s parses with no unread line', (name) => {
     expect(interpretCard(pinned(name)).unmodeledReasons).toEqual([]);
-  });
-
-  it.each(REFUSED)('%s keeps its unread line explicit', (name) => {
-    expect(interpretCard(pinned(name)).unmodeledReasons).not.toEqual([]);
   });
 
   it('isshin-doubles-attack-triggers — Isshin, Two Heavens as One: an attack trigger fires twice', () => {

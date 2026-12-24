@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "card": "Contest of Claws",
+  "supportCards": [
+    {
+      "name": "Scenario Rhino",
+      "typeLine": "Creature — Rhino",
+      "manaCost": "{4}",
+      "power": "6",
+      "toughness": "6",
+      "oracleText": "Trample"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Glass",
+      "typeLine": "Artifact",
+      "manaCost": "{2}",
+      "oracleText": "{T}: Add {C}."
+    },
+    {
+      "name": "Scenario Relic",
+      "typeLine": "Artifact",
+      "manaCost": "{3}",
+      "oracleText": "{T}: Add {C}."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "contest-of-claws-discover-the-excess",
+      "title": "Contest of Claws: discover the excess",
+      "clauses": [1],
+      "instructions": [
+        "Cast Contest of Claws with Scenario Rhino at P2's Scenario Ogre: 3 excess damage. Put the discovered card into your hand."
+      ],
+      "expectedOutcome": "P1 discovers 3 and puts Scenario Relic, which costs 3, into hand.",
+      "seats": {
+        "P1": {
+          "hand": ["Contest of Claws"],
+          "battlefield": ["Forest", "Forest", "Scenario Rhino"],
+          "libraryTop": ["Forest", "Scenario Relic", "Scenario Glass"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Contest of Claws/",
+          "targets": ["Scenario Rhino", "Scenario Ogre"]
+        },
+        {
+          "player": "P1",
+          "choose": "/hand/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Relic"]
+          }
+        }
+      ]
+    }
+  ]
+}

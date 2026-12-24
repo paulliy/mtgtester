@@ -653,6 +653,15 @@ export const POWERSTONE: TokenSpec = artifactToken({
   ],
 });
 
+/** Vibranium (The Great Mound): a Powerstone with indestructible. */
+export const VIBRANIUM: TokenSpec = {
+  ...POWERSTONE,
+  name: 'Vibranium',
+  typeLine: 'Artifact — Vibranium',
+  subtypes: ['Vibranium'],
+  keywords: ['indestructible'],
+};
+
 /** Gold (CR 111.10c) — "Sacrifice this token: Add one mana of any color." No tap, unlike Treasure. */
 export const GOLD: TokenSpec = artifactToken({
   name: 'Gold',
@@ -913,6 +922,7 @@ export const ALL_TOKENS: TokenSpec[] = [
   MONSTER_ROLE,
   ROYAL_ROLE,
   SORCERER_ROLE,
+  VIBRANIUM,
   WICKED_ROLE,
 ];
 

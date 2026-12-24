@@ -4,6 +4,7 @@ import type { GameContext } from '../state/types';
 import type { TargetContext } from './context';
 import {
   haveDifferentControllers,
+  haveEqualToughness,
   shareACreatureType,
   targetIsLegal,
   targetManaValue,
@@ -65,6 +66,11 @@ export function captureResolutionTargets(
       const legal = chosen.filter((id) => results.get(id) === true);
       if (legal.length > 1 && !shareACreatureType(ctx, legal))
         for (const id of chosen) results.set(id, false);
+    }
+    // "Any number of target creatures with equal toughness" (V.A.T.S.): likewise.
+    if (spec.equalToughness === true) {
+      const legal = chosen.filter((id) => results.get(id) === true);
+      if (!haveEqualToughness(ctx, legal)) for (const id of chosen) results.set(id, false);
     }
     // "Controlled by different players" (Run Away Together): one that changed hands since leaves
     // the pair no longer what the spell asked for (CR 608.2b), though it be illegal itself. "That
