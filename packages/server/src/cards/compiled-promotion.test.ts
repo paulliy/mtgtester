@@ -270,7 +270,7 @@ describe('a promotion may only add cards', () => {
 
   it('fails when engine source outside the generated modules changed', () => {
     expect(check({}, [...sources, 'packages/engine/src/cards/interpret.ts'])).toEqual([
-      'engine source changed outside the generated compiled module: packages/engine/src/cards/interpret.ts',
+      'engine source changed outside the generated compiled modules: packages/engine/src/cards/interpret.ts',
     ]);
     expect(check({}, ['packages/engine/src/cards/overrides/compiled/register.ts'])).toHaveLength(1);
   });

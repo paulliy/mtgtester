@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "card": "Disorder in the Court",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Imp",
+      "typeLine": "Creature — Imp",
+      "manaCost": "{3}",
+      "power": "2",
+      "toughness": "2",
+      "oracleText": "Flying"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "disorder-in-the-court-exile-and-clues",
+      "title": "Disorder in the Court: X exiled, X Clues",
+      "clauses": [1],
+      "instructions": ["Cast Disorder in the Court for X = 2 on Scenario Bear and Scenario Imp."],
+      "expectedOutcome": "Both are exiled until the next end step, and P1 creates two Clues.",
+      "seats": {
+        "P1": {
+          "hand": ["Disorder in the Court"],
+          "battlefield": ["Plains", "Plains", "Island", "Island"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear", "Scenario Imp", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Disorder in the Court.*X ?= ?2/"
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Bear"
+        },
+        {
+          "player": "P1",
+          "choose": "Target Scenario Imp"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "exile",
+            "has": ["Scenario Bear", "Scenario Imp"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Clue", "Clue"]
+          }
+        }
+      ]
+    }
+  ]
+}

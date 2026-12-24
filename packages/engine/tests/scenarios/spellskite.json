@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "card": "Spellskite",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Ruin",
+      "typeLine": "Instant",
+      "manaCost": "{B}",
+      "oracleText": "Destroy target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "spellskite-take-the-spell",
+      "title": "Spellskite: take a spell aimed at your creature",
+      "clauses": [1],
+      "instructions": [
+        "P2 casts Scenario Ruin on your Scenario Ogre. Activate Spellskite and target Scenario Ruin."
+      ],
+      "expectedOutcome": "Spellskite is destroyed instead of Scenario Ogre.",
+      "turn": {
+        "player": "P2",
+        "number": 5
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Spellskite", "Scenario Ogre", "Island"]
+        },
+        "P2": {
+          "hand": ["Scenario Ruin"],
+          "battlefield": ["Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "/^Cast Scenario Ruin/",
+          "targets": ["Scenario Ogre"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Spellskite/",
+          "targets": ["Scenario Ruin"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Spellskite"]
+          }
+        }
+      ]
+    }
+  ]
+}

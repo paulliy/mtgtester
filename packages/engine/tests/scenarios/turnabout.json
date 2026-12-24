@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "card": "Turnabout",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "turnabout-tap-one-type",
+      "title": "Turnabout: one type of one player",
+      "clauses": [1],
+      "instructions": ["Cast Turnabout on P2 and tap their creatures."],
+      "expectedOutcome": "P2's Scenario Bear is tapped, and their Forest isn't.",
+      "seats": {
+        "P1": {
+          "hand": ["Turnabout"],
+          "battlefield": ["Island", "Island", "Island", "Island"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Turnabout/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "Tap all untapped creatures that player controls"
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Scenario Bear",
+            "player": "P2",
+            "equals": true
+          }
+        },
+        {
+          "tapped": {
+            "card": "Forest",
+            "player": "P2",
+            "equals": false
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "card": "Abundant Harvest",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "abundant-harvest-land-or-nonland",
+      "title": "Abundant Harvest: the kind you chose",
+      "clauses": [1],
+      "instructions": ["Cast Abundant Harvest and choose nonland."],
+      "expectedOutcome": "Scenario Bear goes to P1's hand, and Island goes to the bottom of the library.",
+      "seats": {
+        "P1": {
+          "hand": ["Abundant Harvest"],
+          "battlefield": ["Forest"],
+          "libraryTop": ["Island", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Abundant Harvest/"
+        },
+        {
+          "player": "P1",
+          "choose": "Nonland"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Bear"],
+            "lacks": ["Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

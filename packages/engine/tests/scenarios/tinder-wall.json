@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "card": "Tinder Wall",
+  "supportCards": [
+    {
+      "name": "Scenario Scout",
+      "typeLine": "Creature — Orc",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Blaze",
+      "typeLine": "Sorcery",
+      "manaCost": "{R}{R}",
+      "oracleText": "Scenario Blaze deals 3 damage to any target."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "tinder-wall-mana",
+      "title": "Tinder Wall: sacrifice it for two red mana",
+      "clauses": [1, 2],
+      "instructions": [
+        "Attack P2 with Scenario Bear. Then sacrifice Tinder Wall for mana and cast Scenario Blaze at P2."
+      ],
+      "expectedOutcome": "P2 is at 35 life, and Tinder Wall is in your graveyard.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Blaze"],
+          "battlefield": ["Tinder Wall", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Blaze/",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 35
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Tinder Wall", "Scenario Blaze"]
+          }
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      }
+    },
+    {
+      "id": "tinder-wall-block",
+      "title": "Tinder Wall: burn the creature it blocks",
+      "clauses": [3],
+      "instructions": [
+        "P2 attacks with Scenario Scout. Block it with Tinder Wall, then activate Tinder Wall’s last ability."
+      ],
+      "expectedOutcome": "Scenario Scout is destroyed, and you’re still at 40 life.",
+      "turn": {
+        "player": "P2",
+        "number": 5
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Tinder Wall", "Mountain"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Scout"]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "Declare attackers",
+          "targets": ["P1"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare blockers",
+          "targets": ["Scenario Scout"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Tinder Wall/",
+          "targets": ["Scenario Scout"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Scout"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Tinder Wall"]
+          }
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      }
+    }
+  ]
+}

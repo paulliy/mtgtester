@@ -465,7 +465,7 @@ function commanderHidden(ctx: GameContext, commander: SpectatorCommander): boole
 /** What `playerId` still knows of other hands, as a field only when there is any. */
 function knownHandsField(ctx: GameContext, playerId: string): Pick<PlayerBoardState, 'knownHands'> {
   const viewer = ctx.state.players.find((player) => player.id === playerId);
-  if (viewer?.knownHandCards === undefined) return {};
+  if (viewer === undefined) return {};
   const knownHands = ctx.state.players.flatMap((owner) => {
     const cards = knownHandOf(ctx, viewer, owner);
     return cards.length === 0
@@ -612,7 +612,13 @@ export function formatSpectatorLine(event: GameEvent): SpectatorLogLine | null {
     case 'dieRolled':
       return {
         ...base,
-        text: `${sourceName(p, 'source') ?? 'An ability'}: rolls a d${num(p, 'sides') ?? '?'} and gets ${num(p, 'result') ?? '?'}`,
+        text: `${sourceName(p, 'source') ?? 'An ability'}: rolls a d${num(p, 'sides') ?? '?'} and gets ${num(p, 'result') ?? '?'}${p['ignored'] === true ? ' (ignored)' : ''}`,
+      };
+
+    case 'searchTaxPaid':
+      return {
+        ...base,
+        text: `${str(p, 'player') ?? 'A player'} pays to search despite ${sourceName(p, 'name') ?? 'a permanent'} this turn`,
       };
 
     case 'noMaximumHandSize':

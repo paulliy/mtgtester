@@ -804,6 +804,8 @@ describe('independent selected spell face contracts', () => {
     // tests/batch65.test.ts casts both faces.
     'Conceited Witch // Price of Beauty',
     'Ferocious Werefox // Guard Change',
+    // Batch 71 reads "gain indestructible until your next turn"; tests/batch71.test.ts casts it.
+    'Karvanista, Loyal Lupari // Lupari Shield',
   ];
 
   it.each(

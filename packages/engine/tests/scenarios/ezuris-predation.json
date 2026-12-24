@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "card": "Ezuri's Predation",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Wall",
+      "typeLine": "Creature — Wall",
+      "manaCost": "{1}",
+      "power": "5",
+      "toughness": "5",
+      "oracleText": "Defender"
+    },
+    {
+      "name": "Scenario Imp",
+      "typeLine": "Creature — Imp",
+      "manaCost": "{3}",
+      "power": "2",
+      "toughness": "2",
+      "oracleText": "Flying"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "ezuris-predation-each-fights-one",
+      "title": "Ezuri's Predation: each Beast fights a different creature",
+      "clauses": [1],
+      "instructions": [
+        "Cast Ezuri's Predation against Scenario Bear, Scenario Wall and Scenario Imp."
+      ],
+      "expectedOutcome": "Three Beasts fight. Scenario Bear, Scenario Imp and the Beast that fought the 5/5 Scenario Wall die.",
+      "seats": {
+        "P1": {
+          "hand": ["Ezuri's Predation"],
+          "battlefield": [
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest"
+          ]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear", "Scenario Wall"]
+        },
+        "P3": {
+          "battlefield": ["Scenario Imp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Ezuri's Predation/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P3",
+            "zone": "graveyard",
+            "has": ["Scenario Imp"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Wall"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Phyrexian Beast", "Phyrexian Beast"]
+          }
+        }
+      ]
+    }
+  ]
+}

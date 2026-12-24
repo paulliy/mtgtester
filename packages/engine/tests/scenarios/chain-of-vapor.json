@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "card": "Chain of Vapor",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "chain-of-vapor-they-copy-it",
+      "title": "Chain of Vapor: its controller copies it",
+      "clauses": [1],
+      "instructions": [
+        "Cast Chain of Vapor on P2's Scenario Bear. P2 sacrifices Forest and copies it at Scenario Ogre."
+      ],
+      "expectedOutcome": "Scenario Bear and Scenario Ogre return to their owners' hands.",
+      "seats": {
+        "P1": {
+          "hand": ["Chain of Vapor"],
+          "battlefield": ["Island", "Scenario Ogre"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Chain of Vapor/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P2",
+          "choose": "/Forest/"
+        },
+        {
+          "player": "P2",
+          "choose": "Copy this spell"
+        },
+        {
+          "player": "P2",
+          "choose": "/Scenario Ogre/"
+        },
+        {
+          "player": "P1",
+          "choose": "/[Dd]on.t sacrifice/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "hand",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Forest"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

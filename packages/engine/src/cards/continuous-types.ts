@@ -19,11 +19,17 @@ import type { Value } from './value';
 
 /**
  * What a permanent can have protection from (CR 702.16a): a color, multicolored (two or more
- * colors, CR 105.4), colorless (no color), everything (CR 702.16j), a card type ("protection from creatures" — the source is a creature) or a
- * subtype ("protection from Demons").
+ * colors, CR 105.4), colorless (no color), everything (CR 702.16j), a card type ("protection from creatures" — the source is a creature), a
+ * subtype ("protection from Demons") or creatures of one type (Riders of Gavony).
  */
 export type ProtectionQuality =
-  Color | 'multicolored' | 'colorless' | 'everything' | ProtectedCardType | `subtype:${string}`;
+  | Color
+  | 'multicolored'
+  | 'colorless'
+  | 'everything'
+  | ProtectedCardType
+  | `subtype:${string}`
+  | `creature:${string}`;
 
 /** The card types a card gives protection from, as printed, and the type each one names. */
 export const PROTECTED_CARD_TYPES = {
@@ -141,6 +147,8 @@ export type ContinuousOp =
    * concrete `addProtection` per application rather than `applyOpTo` reading it directly.
    */
   | { layer: 6; addProtectionFromChosenColor: true }
+  /** "Protection from creatures of the chosen type" (Riders of Gavony): resolved the same way. */
+  | { layer: 6; addProtectionFromChosenCreatureType: true }
   /** "Protection from each color that's not in your commander's color identity" (Commander's Plate). */
   | { layer: 6; addProtectionOutsideCommanderIdentity: true }
   /** Grant a triggered ability — "Equipped creature has 'Whenever …'". */

@@ -91498,16 +91498,16 @@
           {
             "count": {
               "kind": "countPermanents",
-              "scope": "all",
+              "scope": "you",
               "selector": {
                 "kind": "allOf",
                 "of": [
                   {
-                    "kind": "isToken"
-                  },
-                  {
                     "kind": "controller",
                     "who": "you"
+                  },
+                  {
+                    "kind": "isToken"
                   }
                 ]
               }

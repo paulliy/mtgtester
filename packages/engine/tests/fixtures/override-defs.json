@@ -5362,66 +5362,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "1888b473-e26a-4882-ae18-5a0a6caee410",
-    "name": "Immolating Gyre",
-    "handledLines": [
-      "~ deals X damage to each creature and planeswalker you don't control, where X is the number of instant and sorcery cards in your graveyard."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Immolating Gyre deals X damage to each creature and planeswalker you don't control, where X is the number of instant and sorcery cards in your graveyard.",
-        "effects": [
-          {
-            "amount": {
-              "kind": "countCardsInZone",
-              "owner": "you",
-              "selector": {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Instant"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Sorcery"
-                  }
-                ]
-              },
-              "zone": "graveyard"
-            },
-            "op": "damageEach",
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "controller",
-                  "who": "opponents"
-                },
-                {
-                  "kind": "anyOf",
-                  "of": [
-                    {
-                      "kind": "type",
-                      "value": "Creature"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Planeswalker"
-                    }
-                  ]
-                }
-              ]
-            }
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "18ca77c9-e7d2-4afc-a72b-98772578fad7",
     "name": "Juniper Order Ranger",
     "handledLines": [
@@ -9966,55 +9906,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "2efea460-c3e1-4578-a587-134e13bdf264",
-    "name": "Runechanter's Pike",
-    "handledLines": [
-      "Equipped creature has first strike and gets +X/+0, where X is the number of instant and sorcery cards in your graveyard."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "addKeyword": "first strike",
-            "layer": 6
-          }
-        },
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "layer": 7,
-            "power": {
-              "kind": "countCardsInZone",
-              "owner": "you",
-              "selector": {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Instant"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Sorcery"
-                  }
-                ]
-              },
-              "zone": "graveyard"
-            },
-            "sublayer": "d",
-            "toughness": 0
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "2f092562-9e17-43cd-aeb8-d0567f99363e",
     "name": "Go for the Throat",
     "handledLines": [],
@@ -12509,60 +12400,6 @@
     }
   },
   {
-    "oracleId": "390b862a-2a85-44bd-832c-f5bbd3eb4ea0",
-    "name": "Rise from the Tides",
-    "handledLines": [
-      "Create a tapped 2/2 black Zombie creature token for each instant and sorcery card in your graveyard."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Create a tapped 2/2 black Zombie creature token for each instant and sorcery card in your graveyard.",
-        "effects": [
-          {
-            "count": {
-              "kind": "countCardsInZone",
-              "owner": "you",
-              "selector": {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Instant"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Sorcery"
-                  }
-                ]
-              },
-              "zone": "graveyard"
-            },
-            "op": "createToken",
-            "spec": {
-              "colors": [
-                "B"
-              ],
-              "name": "Zombie",
-              "power": 2,
-              "subtypes": [
-                "Zombie"
-              ],
-              "toughness": 2,
-              "typeLine": "Creature — Zombie",
-              "types": [
-                "Creature"
-              ]
-            },
-            "tapped": true
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "391fdf1e-e489-410e-9f33-b674fd98d0fc",
     "name": "Turntimber Ranger",
     "handledLines": [
@@ -12829,58 +12666,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "3a1efa7e-21d5-47a1-bcd8-7d4616be0d58",
-    "name": "Haazda Marshal",
-    "handledLines": [
-      "Whenever this creature and at least two other creatures attack, create a 1/1 white Soldier creature token with lifelink."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature and at least two other creatures attack, create a 1/1 white Soldier creature token with lifelink.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "createToken",
-              "spec": {
-                "colors": [
-                  "W"
-                ],
-                "keywords": [
-                  "lifelink"
-                ],
-                "name": "Soldier",
-                "power": 1,
-                "subtypes": [
-                  "Soldier"
-                ],
-                "toughness": 1,
-                "typeLine": "Token Creature — Soldier",
-                "types": [
-                  "Creature"
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "attacks",
-            "withOtherAttackers": 2
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "3a92b235-196b-4f46-9d20-06f4d3653d36",
@@ -25331,43 +25116,6 @@
     }
   },
   {
-    "oracleId": "7e3fe8e4-e56a-4109-a314-96c44bbe7d22",
-    "name": "Fall of the Hammer",
-    "handledLines": [
-      "Target creature you control deals damage equal to its power to another target creature."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Target creature you control deals damage equal to its power to another target creature.",
-        "effects": [
-          {
-            "amount": {
-              "kind": "powerOfTarget",
-              "target": 0
-            },
-            "op": "dealDamage",
-            "source": 0,
-            "target": 1
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "controller": "you",
-            "kind": "creature"
-          },
-          {
-            "differentFromSlots": [
-              0
-            ],
-            "kind": "creature"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "7e4931f4-f518-4200-aad4-4ac8acf202e5",
     "name": "Knockout Maneuver",
     "handledLines": [
@@ -25405,52 +25153,6 @@
           }
         ]
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "7ea71a36-8fa8-4ba3-9cb1-7fc6917c3ddd",
-    "name": "Firemane Avenger",
-    "handledLines": [
-      "Whenever this creature and at least two other creatures attack, this creature deals 3 damage to any target and you gain 3 life."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Battalion — Whenever this creature and at least two other creatures attack, this creature deals 3 damage to any target and you gain 3 life.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "const",
-                "n": 3
-              },
-              "op": "dealDamage",
-              "target": 0
-            },
-            {
-              "amount": {
-                "kind": "const",
-                "n": 3
-              },
-              "op": "gainLife"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "kind": "anyTarget"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "attacks",
-            "withOtherAttackers": 2
-          }
-        }
-      ]
     },
     "compose": "append"
   },
@@ -36768,40 +36470,6 @@
     }
   },
   {
-    "oracleId": "b9d0f2e1-62c2-44fd-ad38-471daf17bb0a",
-    "name": "Tolarian Terror",
-    "handledLines": [
-      "This spell costs {1} less to cast for each instant and sorcery card in your graveyard."
-    ],
-    "def": {
-      "ruleStatics": [
-        {
-          "amount": {
-            "kind": "countCardsInZone",
-            "owner": "you",
-            "selector": {
-              "kind": "anyOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Instant"
-                },
-                {
-                  "kind": "type",
-                  "value": "Sorcery"
-                }
-              ]
-            },
-            "zone": "graveyard"
-          },
-          "kind": "costReduction",
-          "selfOnly": true
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "b9d388ca-1a63-4a11-bf33-9f7b87305a52",
     "name": "Skeletal Changeling",
     "handledLines": [
@@ -46490,120 +46158,6 @@
         "kind": "spell",
         "targets": []
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "e57025ed-3de6-4b2f-92bd-5481fd33b7f1",
-    "name": "Digsite Engineer",
-    "handledLines": [
-      "Whenever you cast an artifact spell, you may pay {2}. If you do, create a 0/0 colorless Construct artifact creature token with \"~ gets +1/+1 for each artifact you control.\""
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever you cast an artifact spell, you may pay {2}. If you do, create a 0/0 colorless Construct artifact creature token with \"~ gets +1/+1 for each artifact you control.\"",
-          "effects": [
-            {
-              "condition": {
-                "cost": {
-                  "colored": {
-                    "B": 0,
-                    "G": 0,
-                    "R": 0,
-                    "U": 0,
-                    "W": 0
-                  },
-                  "colorless": 0,
-                  "generic": 2
-                },
-                "kind": "mayPayMana"
-              },
-              "else": [],
-              "op": "conditionalEffect",
-              "then": [
-                {
-                  "count": {
-                    "kind": "const",
-                    "n": 1
-                  },
-                  "op": "createToken",
-                  "spec": {
-                    "colors": [],
-                    "name": "Construct",
-                    "power": 0,
-                    "staticEffects": [
-                      {
-                        "affects": {
-                          "kind": "self"
-                        },
-                        "op": {
-                          "layer": 7,
-                          "power": {
-                            "kind": "countPermanents",
-                            "scope": "you",
-                            "selector": {
-                              "kind": "allOf",
-                              "of": [
-                                {
-                                  "kind": "type",
-                                  "value": "Artifact"
-                                },
-                                {
-                                  "kind": "controller",
-                                  "who": "you"
-                                }
-                              ]
-                            }
-                          },
-                          "sublayer": "d",
-                          "toughness": {
-                            "kind": "countPermanents",
-                            "scope": "you",
-                            "selector": {
-                              "kind": "allOf",
-                              "of": [
-                                {
-                                  "kind": "type",
-                                  "value": "Artifact"
-                                },
-                                {
-                                  "kind": "controller",
-                                  "who": "you"
-                                }
-                              ]
-                            }
-                          }
-                        }
-                      }
-                    ],
-                    "subtypes": [
-                      "Construct"
-                    ],
-                    "toughness": 0,
-                    "typeLine": "Artifact Creature — Construct",
-                    "types": [
-                      "Artifact",
-                      "Creature"
-                    ]
-                  }
-                }
-              ]
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "caster": "you",
-            "filter": {
-              "kind": "type",
-              "value": "Artifact"
-            },
-            "when": "castsSpell"
-          }
-        }
-      ]
     },
     "compose": "append"
   },
@@ -63430,120 +62984,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-digsite-engineer",
-    "name": "Digsite Engineer",
-    "handledLines": [
-      "Whenever you cast an artifact spell, you may pay {2}. If you do, create a 0/0 colorless Construct artifact creature token with \"~ gets +1/+1 for each artifact you control.\""
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever you cast an artifact spell, you may pay {2}. If you do, create a 0/0 colorless Construct artifact creature token with \"~ gets +1/+1 for each artifact you control.\"",
-          "effects": [
-            {
-              "condition": {
-                "cost": {
-                  "colored": {
-                    "B": 0,
-                    "G": 0,
-                    "R": 0,
-                    "U": 0,
-                    "W": 0
-                  },
-                  "colorless": 0,
-                  "generic": 2
-                },
-                "kind": "mayPayMana"
-              },
-              "else": [],
-              "op": "conditionalEffect",
-              "then": [
-                {
-                  "count": {
-                    "kind": "const",
-                    "n": 1
-                  },
-                  "op": "createToken",
-                  "spec": {
-                    "colors": [],
-                    "name": "Construct",
-                    "power": 0,
-                    "staticEffects": [
-                      {
-                        "affects": {
-                          "kind": "self"
-                        },
-                        "op": {
-                          "layer": 7,
-                          "power": {
-                            "kind": "countPermanents",
-                            "scope": "you",
-                            "selector": {
-                              "kind": "allOf",
-                              "of": [
-                                {
-                                  "kind": "type",
-                                  "value": "Artifact"
-                                },
-                                {
-                                  "kind": "controller",
-                                  "who": "you"
-                                }
-                              ]
-                            }
-                          },
-                          "sublayer": "d",
-                          "toughness": {
-                            "kind": "countPermanents",
-                            "scope": "you",
-                            "selector": {
-                              "kind": "allOf",
-                              "of": [
-                                {
-                                  "kind": "type",
-                                  "value": "Artifact"
-                                },
-                                {
-                                  "kind": "controller",
-                                  "who": "you"
-                                }
-                              ]
-                            }
-                          }
-                        }
-                      }
-                    ],
-                    "subtypes": [
-                      "Construct"
-                    ],
-                    "toughness": 0,
-                    "typeLine": "Artifact Creature — Construct",
-                    "types": [
-                      "Artifact",
-                      "Creature"
-                    ]
-                  }
-                }
-              ]
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "caster": "you",
-            "filter": {
-              "kind": "type",
-              "value": "Artifact"
-            },
-            "when": "castsSpell"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-dimir-keyrune",
     "name": "Dimir Keyrune",
     "handledLines": [
@@ -67106,43 +66546,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-fall-of-the-hammer",
-    "name": "Fall of the Hammer",
-    "handledLines": [
-      "Target creature you control deals damage equal to its power to another target creature."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Target creature you control deals damage equal to its power to another target creature.",
-        "effects": [
-          {
-            "amount": {
-              "kind": "powerOfTarget",
-              "target": 0
-            },
-            "op": "dealDamage",
-            "source": 0,
-            "target": 1
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "controller": "you",
-            "kind": "creature"
-          },
-          {
-            "differentFromSlots": [
-              0
-            ],
-            "kind": "creature"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-far-wanderings",
     "name": "Far Wanderings",
     "handledLines": [
@@ -67886,52 +67289,6 @@
           }
         ]
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-firemane-avenger",
-    "name": "Firemane Avenger",
-    "handledLines": [
-      "Whenever this creature and at least two other creatures attack, this creature deals 3 damage to any target and you gain 3 life."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Battalion — Whenever this creature and at least two other creatures attack, this creature deals 3 damage to any target and you gain 3 life.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "const",
-                "n": 3
-              },
-              "op": "dealDamage",
-              "target": 0
-            },
-            {
-              "amount": {
-                "kind": "const",
-                "n": 3
-              },
-              "op": "gainLife"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "kind": "anyTarget"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "attacks",
-            "withOtherAttackers": 2
-          }
-        }
-      ]
     },
     "compose": "append"
   },
@@ -71826,58 +71183,6 @@
     }
   },
   {
-    "oracleId": "oracle-haazda-marshal",
-    "name": "Haazda Marshal",
-    "handledLines": [
-      "Whenever this creature and at least two other creatures attack, create a 1/1 white Soldier creature token with lifelink."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature and at least two other creatures attack, create a 1/1 white Soldier creature token with lifelink.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "createToken",
-              "spec": {
-                "colors": [
-                  "W"
-                ],
-                "keywords": [
-                  "lifelink"
-                ],
-                "name": "Soldier",
-                "power": 1,
-                "subtypes": [
-                  "Soldier"
-                ],
-                "toughness": 1,
-                "typeLine": "Token Creature — Soldier",
-                "types": [
-                  "Creature"
-                ]
-              }
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "attacks",
-            "withOtherAttackers": 2
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-hall-of-heliod-s-generosity",
     "name": "Hall of Heliod's Generosity",
     "handledLines": [
@@ -73882,66 +73187,6 @@
           }
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-immolating-gyre",
-    "name": "Immolating Gyre",
-    "handledLines": [
-      "~ deals X damage to each creature and planeswalker you don't control, where X is the number of instant and sorcery cards in your graveyard."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Immolating Gyre deals X damage to each creature and planeswalker you don't control, where X is the number of instant and sorcery cards in your graveyard.",
-        "effects": [
-          {
-            "amount": {
-              "kind": "countCardsInZone",
-              "owner": "you",
-              "selector": {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Instant"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Sorcery"
-                  }
-                ]
-              },
-              "zone": "graveyard"
-            },
-            "op": "damageEach",
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "controller",
-                  "who": "opponents"
-                },
-                {
-                  "kind": "anyOf",
-                  "of": [
-                    {
-                      "kind": "type",
-                      "value": "Creature"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Planeswalker"
-                    }
-                  ]
-                }
-              ]
-            }
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
     },
     "compose": "append"
   },
@@ -88047,60 +87292,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-rise-from-the-tides",
-    "name": "Rise from the Tides",
-    "handledLines": [
-      "Create a tapped 2/2 black Zombie creature token for each instant and sorcery card in your graveyard."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Create a tapped 2/2 black Zombie creature token for each instant and sorcery card in your graveyard.",
-        "effects": [
-          {
-            "count": {
-              "kind": "countCardsInZone",
-              "owner": "you",
-              "selector": {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Instant"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Sorcery"
-                  }
-                ]
-              },
-              "zone": "graveyard"
-            },
-            "op": "createToken",
-            "spec": {
-              "colors": [
-                "B"
-              ],
-              "name": "Zombie",
-              "power": 2,
-              "subtypes": [
-                "Zombie"
-              ],
-              "toughness": 2,
-              "typeLine": "Creature — Zombie",
-              "types": [
-                "Creature"
-              ]
-            },
-            "tapped": true
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-rishkar-peema-renegade",
     "name": "Rishkar, Peema Renegade",
     "handledLines": [
@@ -88701,55 +87892,6 @@
       "Phalanx Commander — When this creature enters, create two tapped 2/2 black Necron Warrior artifact creature tokens."
     ],
     "def": {}
-  },
-  {
-    "oracleId": "oracle-runechanter-s-pike",
-    "name": "Runechanter's Pike",
-    "handledLines": [
-      "Equipped creature has first strike and gets +X/+0, where X is the number of instant and sorcery cards in your graveyard."
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "addKeyword": "first strike",
-            "layer": 6
-          }
-        },
-        {
-          "affects": {
-            "kind": "attachedToSource"
-          },
-          "op": {
-            "layer": 7,
-            "power": {
-              "kind": "countCardsInZone",
-              "owner": "you",
-              "selector": {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Instant"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Sorcery"
-                  }
-                ]
-              },
-              "zone": "graveyard"
-            },
-            "sublayer": "d",
-            "toughness": 0
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-runehorn-hellkite",
@@ -98110,40 +97252,6 @@
             },
             "when": "enters"
           }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-tolarian-terror",
-    "name": "Tolarian Terror",
-    "handledLines": [
-      "This spell costs {1} less to cast for each instant and sorcery card in your graveyard."
-    ],
-    "def": {
-      "ruleStatics": [
-        {
-          "amount": {
-            "kind": "countCardsInZone",
-            "owner": "you",
-            "selector": {
-              "kind": "anyOf",
-              "of": [
-                {
-                  "kind": "type",
-                  "value": "Instant"
-                },
-                {
-                  "kind": "type",
-                  "value": "Sorcery"
-                }
-              ]
-            },
-            "zone": "graveyard"
-          },
-          "kind": "costReduction",
-          "selfOnly": true
         }
       ]
     },

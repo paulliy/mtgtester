@@ -158,6 +158,8 @@ export interface EventFormOptions extends PairedOptions {
   thatMany?: Value;
   targetedTrigger?: boolean;
   departedSelf?: boolean;
+  /** The trigger watched a group ("one or more tokens"), which "each of them" names. */
+  eventGroup?: boolean;
 }
 
 type Sentence = (text: string, opts?: PairedOptions) => Effect[] | null;

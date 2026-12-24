@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "card": "Cactus Preserve",
+  "supportCards": [
+    {
+      "name": "Scenario Leader",
+      "typeLine": "Legendary Creature — Human",
+      "manaCost": "{3}{G}{W}",
+      "oracleText": "",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Vine",
+      "typeLine": "Sorcery",
+      "manaCost": "{G}{G}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "cactus-preserve-enters",
+      "title": "Cactus Preserve: enters tapped",
+      "clauses": [1],
+      "instructions": ["Play Cactus Preserve."],
+      "expectedOutcome": "Cactus Preserve is tapped.",
+      "seats": {
+        "P1": {
+          "hand": ["Cactus Preserve"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Play Cactus Preserve/"
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Cactus Preserve",
+            "equals": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "cactus-preserve-mana",
+      "title": "Cactus Preserve: the mana your other lands make",
+      "clauses": [2],
+      "instructions": [
+        "Cast Scenario Vine, which costs {G}{G}, with a Forest and Cactus Preserve."
+      ],
+      "expectedOutcome": "You’re at 43 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Vine"],
+          "battlefield": ["Cactus Preserve", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Vine/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "tapped": {
+            "card": "Cactus Preserve",
+            "equals": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "cactus-preserve-creature",
+      "title": "Cactus Preserve: as big as your commander’s mana value",
+      "clauses": [3],
+      "instructions": [
+        "Scenario Leader, with mana value 5, is in your command zone. Activate Cactus Preserve with three Forests."
+      ],
+      "expectedOutcome": "Cactus Preserve is a 5/5 creature with reach.",
+      "commanders": {
+        "P1": ["Scenario Leader"]
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Cactus Preserve", "Forest", "Forest", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cactus Preserve/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Cactus Preserve",
+            "power": 5,
+            "toughness": 5
+          }
+        },
+        {
+          "keywords": {
+            "card": "Cactus Preserve",
+            "has": ["reach"]
+          }
+        }
+      ]
+    }
+  ]
+}

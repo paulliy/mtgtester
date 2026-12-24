@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "card": "Fork",
+  "supportCards": [
+    {
+      "name": "Scenario Mend",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "You gain 1 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "fork-red-copy",
+      "title": "Fork: a red copy",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Mend and copy it with Fork."],
+      "expectedOutcome": "Both resolve, so P1 gains 2 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Fork", "Scenario Mend"],
+          "battlefield": ["Mountain", "Mountain", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Mend/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Fork/",
+          "targets": ["Scenario Mend"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 42
+          }
+        }
+      ]
+    }
+  ]
+}

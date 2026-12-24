@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "card": "Transpose",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "transpose-cast-from-hand",
+      "title": "Transpose: only from your hand",
+      "clauses": [1],
+      "instructions": ["Cast Transpose from your hand and discard Scenario Bear."],
+      "expectedOutcome": "P1 loses 1 life and creates a Wizard. Transpose is exiled with rebound.",
+      "seats": {
+        "P1": {
+          "hand": ["Transpose", "Scenario Bear"],
+          "battlefield": ["Swamp", "Swamp", "Swamp"],
+          "libraryTop": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Transpose/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 39
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Wizard"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Transpose"]
+          }
+        }
+      ]
+    }
+  ]
+}

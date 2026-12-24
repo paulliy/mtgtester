@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "card": "Stinging Study",
+  "supportCards": [
+    {
+      "name": "Scenario Chief",
+      "typeLine": "Legendary Creature — Human",
+      "manaCost": "{4}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "stinging-study-commander-mana-value",
+      "title": "Stinging Study: your commander’s mana value",
+      "clauses": [1],
+      "instructions": [
+        "Cast Stinging Study with Scenario Chief, which costs {4}, in the command zone."
+      ],
+      "expectedOutcome": "P1 draws four cards and loses 4 life.",
+      "commanders": {
+        "P1": ["Scenario Chief"]
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Stinging Study"],
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Swamp", "Swamp"],
+          "libraryTop": ["Island", "Plains", "Mountain", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Stinging Study/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 36
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island", "Plains", "Mountain", "Forest"]
+          }
+        }
+      ]
+    }
+  ]
+}

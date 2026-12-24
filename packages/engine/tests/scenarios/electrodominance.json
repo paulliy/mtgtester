@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "card": "Electrodominance",
+  "supportCards": [
+    {
+      "name": "Scenario Glass",
+      "typeLine": "Artifact",
+      "manaCost": "{2}",
+      "oracleText": "{T}: Add {C}."
+    },
+    {
+      "name": "Scenario Relic",
+      "typeLine": "Artifact",
+      "manaCost": "{3}",
+      "oracleText": "{T}: Add {C}."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "electrodominance-x-or-less",
+      "title": "Electrodominance: mana value X or less",
+      "clauses": [1],
+      "instructions": ["Cast Electrodominance for X = 2 at P2, then cast Scenario Glass for free."],
+      "expectedOutcome": "P2 loses 2 life and Scenario Glass enters. Scenario Relic costs 3, so it isn't offered.",
+      "seats": {
+        "P1": {
+          "hand": ["Electrodominance", "Scenario Glass", "Scenario Relic"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Electrodominance.*X ?= ?2/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Cast Scenario Glass/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Glass"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Relic"]
+          }
+        }
+      ]
+    }
+  ]
+}

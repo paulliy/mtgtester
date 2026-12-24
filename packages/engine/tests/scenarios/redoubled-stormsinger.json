@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "card": "Redoubled Stormsinger",
+  "supportCards": [
+    {
+      "name": "Scenario Horde",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Create two 1/1 white Soldier creature tokens."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "redoubled-stormsinger-attacking-copies",
+      "title": "Redoubled Stormsinger: attacking copies of new tokens",
+      "clauses": [2],
+      "instructions": [
+        "Cast Scenario Horde, then attack P2 with Redoubled Stormsinger. Both copies attack P2."
+      ],
+      "expectedOutcome": "Two more Soldiers attack, and P2 loses 5 life.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Horde"],
+          "battlefield": ["Redoubled Stormsinger", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Horde/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/P2/"
+        },
+        {
+          "player": "P1",
+          "choose": "/P2/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Soldier", "Soldier", "Soldier", "Soldier"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 35
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "card": "Pixie Guide",
+  "scenarios": [
+    {
+      "id": "pixie-guide-advantage",
+      "title": "Pixie Guide: roll twice, keep the higher",
+      "clauses": [1, 2],
+      "instructions": ["Activate Bucknard’s Everfull Purse. You roll two dice, a 1 and a 4."],
+      "expectedOutcome": "You have four Treasure tokens.",
+      "seed": "pixie-guide-12",
+      "seats": {
+        "P1": {
+          "battlefield": ["Pixie Guide", "Bucknard's Everfull Purse", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Bucknard's Everfull Purse/"
+        }
+      ],
+      "expect": [
+        {
+          "event": {
+            "type": "dieRolled",
+            "count": 2
+          }
+        },
+        {
+          "event": {
+            "type": "dieRolled",
+            "payload": "\"ignored\":true",
+            "count": 1
+          }
+        },
+        {
+          "event": {
+            "type": "tokenCreated",
+            "count": 4
+          }
+        },
+        {
+          "keywords": {
+            "card": "Pixie Guide",
+            "has": ["flying"]
+          }
+        }
+      ]
+    }
+  ]
+}

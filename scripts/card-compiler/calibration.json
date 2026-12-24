@@ -392,213 +392,6 @@
       }
     },
     {
-      "id": "simulacrum-synthesizer",
-      "name": "Simulacrum Synthesizer",
-      "expected": "same",
-      "origin": "pilot chunk audit: correct",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "enters",
-              "subject": {
-                "kind": "permanent",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "other"
-                    },
-                    {
-                      "kind": "controller",
-                      "who": "you"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Artifact"
-                    },
-                    {
-                      "kind": "manaValueAtLeast",
-                      "n": 3
-                    }
-                  ]
-                }
-              }
-            },
-            "optional": false,
-            "targets": [],
-            "effects": [
-              {
-                "op": "createToken",
-                "spec": {
-                  "name": "Construct",
-                  "typeLine": "Artifact Creature — Construct",
-                  "types": ["Artifact", "Creature"],
-                  "subtypes": ["Construct"],
-                  "colors": [],
-                  "power": 0,
-                  "toughness": 0,
-                  "staticEffects": [
-                    {
-                      "affects": {
-                        "kind": "self"
-                      },
-                      "op": {
-                        "layer": 7,
-                        "sublayer": "d",
-                        "power": {
-                          "kind": "countPermanents",
-                          "selector": {
-                            "kind": "allOf",
-                            "of": [
-                              {
-                                "kind": "controller",
-                                "who": "you"
-                              },
-                              {
-                                "kind": "type",
-                                "value": "Artifact"
-                              }
-                            ]
-                          },
-                          "scope": "you"
-                        },
-                        "toughness": {
-                          "kind": "countPermanents",
-                          "selector": {
-                            "kind": "allOf",
-                            "of": [
-                              {
-                                "kind": "controller",
-                                "who": "you"
-                              },
-                              {
-                                "kind": "type",
-                                "value": "Artifact"
-                              }
-                            ]
-                          },
-                          "scope": "you"
-                        }
-                      }
-                    }
-                  ]
-                },
-                "count": {
-                  "kind": "const",
-                  "n": 1
-                }
-              }
-            ],
-            "description": "Whenever another artifact you control with mana value 3 or greater enters, create a 0/0 colorless Construct artifact creature token with \"This token gets +1/+1 for each artifact you control.\""
-          }
-        ]
-      }
-    },
-    {
-      "id": "simulacrum-synthesizer~widen-trigger-subject-drop-condition-n-",
-      "name": "Simulacrum Synthesizer",
-      "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: widen trigger subject (drop condition 0)",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "enters",
-              "subject": {
-                "kind": "permanent",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "controller",
-                      "who": "you"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Artifact"
-                    },
-                    {
-                      "kind": "manaValueAtLeast",
-                      "n": 3
-                    }
-                  ]
-                }
-              }
-            },
-            "optional": false,
-            "targets": [],
-            "effects": [
-              {
-                "op": "createToken",
-                "spec": {
-                  "name": "Construct",
-                  "typeLine": "Artifact Creature — Construct",
-                  "types": ["Artifact", "Creature"],
-                  "subtypes": ["Construct"],
-                  "colors": [],
-                  "power": 0,
-                  "toughness": 0,
-                  "staticEffects": [
-                    {
-                      "affects": {
-                        "kind": "self"
-                      },
-                      "op": {
-                        "layer": 7,
-                        "sublayer": "d",
-                        "power": {
-                          "kind": "countPermanents",
-                          "selector": {
-                            "kind": "allOf",
-                            "of": [
-                              {
-                                "kind": "controller",
-                                "who": "you"
-                              },
-                              {
-                                "kind": "type",
-                                "value": "Artifact"
-                              }
-                            ]
-                          },
-                          "scope": "you"
-                        },
-                        "toughness": {
-                          "kind": "countPermanents",
-                          "selector": {
-                            "kind": "allOf",
-                            "of": [
-                              {
-                                "kind": "controller",
-                                "who": "you"
-                              },
-                              {
-                                "kind": "type",
-                                "value": "Artifact"
-                              }
-                            ]
-                          },
-                          "scope": "you"
-                        }
-                      }
-                    }
-                  ]
-                },
-                "count": {
-                  "kind": "const",
-                  "n": 1
-                }
-              }
-            ],
-            "description": "Whenever another artifact you control with mana value 3 or greater enters, create a 0/0 colorless Construct artifact creature token with \"This token gets +1/+1 for each artifact you control.\""
-          }
-        ]
-      }
-    },
-    {
       "id": "alandra-sky-dreamer",
       "name": "Alandra, Sky Dreamer",
       "expected": "same",
@@ -1165,10 +958,10 @@
       }
     },
     {
-      "id": "termination-facilitator~flip-optional-to-true",
+      "id": "termination-facilitator~widen-trigger-subject-drop-condition-n-",
       "name": "Termination Facilitator",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: flip optional to true",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: widen trigger subject (drop condition 0)",
       "def": {
         "triggers": [
           {
@@ -1180,10 +973,6 @@
                 "selector": {
                   "kind": "allOf",
                   "of": [
-                    {
-                      "kind": "controller",
-                      "who": "opponents"
-                    },
                     {
                       "kind": "anyOf",
                       "of": [
@@ -1205,7 +994,7 @@
                 }
               }
             },
-            "optional": true,
+            "optional": false,
             "targets": [],
             "effects": [
               {
@@ -2218,10 +2007,10 @@
       }
     },
     {
-      "id": "aether-membrane~drop-effect-n",
+      "id": "aether-membrane~flip-optional-to-true",
       "name": "Aether Membrane",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: drop effect 0",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: flip optional to true",
       "def": {
         "triggers": [
           {
@@ -2232,9 +2021,13 @@
                 "kind": "self"
               }
             },
-            "optional": false,
+            "optional": true,
             "targets": [],
-            "effects": [],
+            "effects": [
+              {
+                "op": "returnBlockedCreatureAtEndOfCombat"
+              }
+            ],
             "description": "Whenever this creature blocks a creature, return that creature to its owner's hand at end of combat."
           }
         ]
@@ -2569,10 +2362,10 @@
       }
     },
     {
-      "id": "dragon-egg~flip-optional-to-true",
+      "id": "dragon-egg~drop-effect-n",
       "name": "Dragon Egg",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: flip optional to true",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: drop effect 0",
       "def": {
         "triggers": [
           {
@@ -2583,63 +2376,9 @@
                 "kind": "self"
               }
             },
-            "optional": true,
+            "optional": false,
             "targets": [],
-            "effects": [
-              {
-                "op": "createToken",
-                "spec": {
-                  "name": "Dragon",
-                  "typeLine": "Token Creature — Dragon",
-                  "types": ["Creature"],
-                  "subtypes": ["Dragon"],
-                  "colors": ["R"],
-                  "power": 2,
-                  "toughness": 2,
-                  "keywords": ["flying"],
-                  "activatedAbilities": [
-                    {
-                      "costs": [
-                        {
-                          "kind": "mana",
-                          "cost": {
-                            "generic": 0,
-                            "colored": {
-                              "W": 0,
-                              "U": 0,
-                              "B": 0,
-                              "R": 1,
-                              "G": 0
-                            },
-                            "colorless": 0
-                          }
-                        }
-                      ],
-                      "timing": "any",
-                      "ability": {
-                        "kind": "activated",
-                        "targets": [],
-                        "effects": [
-                          {
-                            "op": "pumpEachUntilEot",
-                            "selector": {
-                              "kind": "self"
-                            },
-                            "power": 1,
-                            "toughness": 0
-                          }
-                        ],
-                        "description": "{R}: This token gets +1/+0 until end of turn."
-                      }
-                    }
-                  ]
-                },
-                "count": {
-                  "kind": "const",
-                  "n": 1
-                }
-              }
-            ],
+            "effects": [],
             "description": "When this creature dies, create a 2/2 red Dragon creature token with flying and \"{R}: This token gets +1/+0 until end of turn.\""
           }
         ]
@@ -2803,10 +2542,10 @@
       }
     },
     {
-      "id": "sergeant-john-benton~drop-effect-n",
+      "id": "sergeant-john-benton~flip-optional-to-true",
       "name": "Sergeant John Benton",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: drop effect 0",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: flip optional to true",
       "def": {
         "triggers": [
           {
@@ -2817,9 +2556,15 @@
                 "kind": "self"
               }
             },
-            "optional": false,
+            "optional": true,
             "targets": [],
             "effects": [
+              {
+                "op": "draw",
+                "count": {
+                  "kind": "damageDealt"
+                }
+              },
               {
                 "op": "draw",
                 "count": {
@@ -2951,10 +2696,10 @@
       }
     },
     {
-      "id": "enigma-sphinx~flip-optional-to-true",
+      "id": "enigma-sphinx~drop-effect-n",
       "name": "Enigma Sphinx",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: flip optional to true",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: drop effect 0",
       "def": {
         "triggers": [
           {
@@ -2966,14 +2711,9 @@
               },
               "leavesTo": ["graveyard"]
             },
-            "optional": true,
+            "optional": false,
             "targets": [],
-            "effects": [
-              {
-                "op": "putDepartedSourceIntoLibrary",
-                "fromTop": 3
-              }
-            ],
+            "effects": [],
             "description": "When this creature is put into your graveyard from the battlefield, put it into your library third from the top."
           }
         ]
@@ -3024,10 +2764,10 @@
       }
     },
     {
-      "id": "oathkeeper-takeno-s-daisho~drop-effect-n",
+      "id": "oathkeeper-takeno-s-daisho~flip-optional-to-true",
       "name": "Oathkeeper, Takeno's Daisho",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: drop effect 0",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: flip optional to true",
       "def": {
         "triggers": [
           {
@@ -3041,9 +2781,27 @@
                 }
               }
             },
-            "optional": false,
+            "optional": true,
             "targets": [],
-            "effects": [],
+            "effects": [
+              {
+                "op": "conditionalEffect",
+                "condition": {
+                  "kind": "triggerObjectMatches",
+                  "selector": {
+                    "kind": "subtype",
+                    "value": "Samurai"
+                  }
+                },
+                "then": [
+                  {
+                    "op": "graveyardToBattlefield",
+                    "target": "triggerObject"
+                  }
+                ],
+                "else": []
+              }
+            ],
             "description": "Whenever equipped creature dies, return that card to the battlefield under your control if it's a Samurai card."
           }
         ]

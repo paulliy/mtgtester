@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "card": "The Black Gate",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Guard",
+      "typeLine": "Creature — Soldier",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "1",
+      "toughness": "6"
+    },
+    {
+      "name": "Scenario Rite",
+      "typeLine": "Sorcery",
+      "manaCost": "{B}",
+      "oracleText": "You gain 4 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "the-black-gate-pay",
+      "title": "The Black Gate: pay 3 life",
+      "clauses": [1, 2],
+      "instructions": ["Play The Black Gate, pay 3 life, and cast Scenario Rite with it."],
+      "expectedOutcome": "You have 41 life.",
+      "seats": {
+        "P1": {
+          "hand": ["The Black Gate", "Scenario Rite"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Play The Black Gate/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Pay 3 life/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Rite/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 41
+          }
+        },
+        {
+          "tapped": {
+            "card": "The Black Gate",
+            "equals": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "the-black-gate-unblockable",
+      "title": "The Black Gate: past the leader’s blockers",
+      "clauses": [3],
+      "instructions": [
+        "Everyone has 40 life. Activate The Black Gate, choose P2, and target Scenario Bear. Attack P2 with it."
+      ],
+      "expectedOutcome": "P2, whose own Scenario Guard can’t block Scenario Bear, is at 38 life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["The Black Gate", "Scenario Bear", "Swamp", "Swamp"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Guard"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^The Black Gate/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "/P2/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        }
+      ]
+    }
+  ]
+}

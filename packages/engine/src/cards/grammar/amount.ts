@@ -361,6 +361,8 @@ function parseDynamicCountValueUntraced(
   // "The amount of {S} spent to cast this spell" (Blessing of Frost, CR 107.4h).
   if (/^the (?:amount|number) of \{s\} spent to cast this spell$/i.test(text))
     return { kind: 'snowManaSpent' };
+  if (text === 'the number of colors of mana spent to cast this spell')
+    return { kind: 'colorsOfManaSpent' };
   if (text === 'your life total') return { kind: 'lifeTotal', scope: 'you' };
   if (text === 'the number of card types among cards in your graveyard')
     return { kind: 'cardTypesInYourGraveyard' };
@@ -471,11 +473,21 @@ export function parseDynamicCountValue(
 
 /** Counted phrases tried once the readings above fail. */
 function parseMoreCounts(text: string, card: OracleCard): Value | null {
+  if (
+    text ===
+    'the greatest mana value of a commander you own on the battlefield or in the command zone'
+  )
+    return { kind: 'greatestCommanderManaValue' };
+  if (text === 'the greatest mana value among your commanders')
+    return { kind: 'greatestCommanderManaValue', anyZone: true };
   const more = text.match(/^the number of opponents who control more (.+) than you$/);
   if (more !== null) {
     const selector = parseSubject(more[1] as string, card);
     return selector === null ? null : { kind: 'opponentsControllingMore', selector };
   }
+  // "Instant and sorcery cards": a card of either type counts once.
+  if (text === 'the number of instant and sorcery cards in your graveyard')
+    return parseDynamicCountValue('the number of instant or sorcery cards in your graveyard', card);
   const onePlus = text.match(/^(one|two|three|\d) plus (the number of .+)$/);
   if (onePlus !== null)
     return parseMoreCounts(`${onePlus[2] as string} plus ${onePlus[1] as string}`, card);
@@ -498,6 +510,9 @@ function parseMoreCounts(text: string, card: OracleCard): Value | null {
   // "… where X is the amount of damage this creature dealt to that player" (Venerable Warsinger).
   if (/^the amount of damage (?:~|this creature) dealt to that player$/.test(text))
     return { kind: 'damageDealt' };
+  // Arachnogenesis: attacking the player, not a planeswalker they control (CR 508.1b).
+  if (text === 'the number of creatures attacking you')
+    return { kind: 'countPermanents', selector: { kind: 'attackingYou' }, scope: 'all' };
   if (text === 'the number of cards looked at while scrying this way')
     return { kind: 'damageDealt' };
   // "The number of creatures you control plus the number of Foods you control": a permanent that is

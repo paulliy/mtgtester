@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "card": "Malcolm, Alluring Scoundrel",
+  "supportCards": [
+    {
+      "name": "Scenario Relic",
+      "typeLine": "Artifact",
+      "manaCost": "{3}",
+      "oracleText": "{T}: Add {C}."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "malcolm-alluring-scoundrel-fourth-counter",
+      "title": "Malcolm, Alluring Scoundrel: cast the discarded card",
+      "clauses": [3],
+      "instructions": [
+        "Attack P2 with Malcolm, which has three chorus counters. Discard Scenario Relic and cast it."
+      ],
+      "expectedOutcome": "Malcolm gets a fourth counter and Scenario Relic enters for free.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Relic"],
+          "battlefield": [
+            {
+              "card": "Malcolm, Alluring Scoundrel",
+              "counters": {
+                "chorus": 3
+              }
+            }
+          ],
+          "libraryTop": ["Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Relic/"
+        },
+        {
+          "player": "P1",
+          "choose": "Cast Scenario Relic"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Malcolm, Alluring Scoundrel",
+            "counter": "chorus",
+            "equals": 4
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Relic"]
+          }
+        }
+      ]
+    }
+  ]
+}
