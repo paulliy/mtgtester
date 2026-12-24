@@ -141,149 +141,6 @@
       }
     },
     {
-      "id": "thundering-raiju",
-      "name": "Thundering Raiju",
-      "expected": "same",
-      "origin": "trial 01 audit: correct",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "attacks",
-              "subject": {
-                "kind": "self"
-              }
-            },
-            "optional": false,
-            "targets": [
-              {
-                "kind": "creature",
-                "controller": "you"
-              }
-            ],
-            "effects": [
-              {
-                "op": "putCounters",
-                "target": 0,
-                "counter": "+1/+1",
-                "count": 1
-              },
-              {
-                "op": "eachOpponentDamage",
-                "amount": {
-                  "kind": "countPermanents",
-                  "selector": {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "other"
-                      },
-                      {
-                        "kind": "controller",
-                        "who": "you"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Creature"
-                      },
-                      {
-                        "kind": "anyOf",
-                        "of": [
-                          {
-                            "kind": "hasAnyCounter"
-                          },
-                          {
-                            "kind": "enchantedByAuraYouControl"
-                          },
-                          {
-                            "kind": "isEquipped"
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  "scope": "you"
-                }
-              }
-            ],
-            "description": "Whenever this creature attacks, put a +1/+1 counter on target creature you control. Then this creature deals X damage to each opponent, where X is the number of modified creatures you control other than this creature."
-          }
-        ]
-      }
-    },
-    {
-      "id": "thundering-raiju~widen-target-n-to-its-kind-drop-controller-",
-      "name": "Thundering Raiju",
-      "expected": "different",
-      "origin": "broken variant of the trial 01 audit's correct patch: triggers[0]: widen target 0 to its kind (drop controller)",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "attacks",
-              "subject": {
-                "kind": "self"
-              }
-            },
-            "optional": false,
-            "targets": [
-              {
-                "kind": "creature"
-              }
-            ],
-            "effects": [
-              {
-                "op": "putCounters",
-                "target": 0,
-                "counter": "+1/+1",
-                "count": 1
-              },
-              {
-                "op": "eachOpponentDamage",
-                "amount": {
-                  "kind": "countPermanents",
-                  "selector": {
-                    "kind": "allOf",
-                    "of": [
-                      {
-                        "kind": "other"
-                      },
-                      {
-                        "kind": "controller",
-                        "who": "you"
-                      },
-                      {
-                        "kind": "type",
-                        "value": "Creature"
-                      },
-                      {
-                        "kind": "anyOf",
-                        "of": [
-                          {
-                            "kind": "hasAnyCounter"
-                          },
-                          {
-                            "kind": "enchantedByAuraYouControl"
-                          },
-                          {
-                            "kind": "isEquipped"
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  "scope": "you"
-                }
-              }
-            ],
-            "description": "Whenever this creature attacks, put a +1/+1 counter on target creature you control. Then this creature deals X damage to each opponent, where X is the number of modified creatures you control other than this creature."
-          }
-        ]
-      }
-    },
-    {
       "id": "the-fifth-doctor",
       "name": "The Fifth Doctor",
       "expected": "same",
@@ -1417,10 +1274,10 @@
       }
     },
     {
-      "id": "host-of-the-hereafter~drop-trigger-condition",
+      "id": "host-of-the-hereafter~widen-target-n-to-its-kind-drop-controller-",
       "name": "Host of the Hereafter",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: drop trigger condition",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: widen target 0 to its kind (drop controller)",
       "def": {
         "triggers": [
           {
@@ -1453,6 +1310,12 @@
                     }
                   ]
                 }
+              },
+              "condition": {
+                "kind": "triggerObjectMatches",
+                "selector": {
+                  "kind": "hasAnyCounter"
+                }
               }
             },
             "optional": false,
@@ -1462,8 +1325,7 @@
                 "count": {
                   "min": 0,
                   "max": 1
-                },
-                "controller": "you"
+                }
               }
             ],
             "effects": [
@@ -1619,10 +1481,10 @@
       }
     },
     {
-      "id": "gatewatch-beacon~flip-optional-to-false",
+      "id": "gatewatch-beacon~drop-trigger-condition",
       "name": "Gatewatch Beacon",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: flip optional to false",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: drop trigger condition",
       "def": {
         "triggers": [
           {
@@ -1644,14 +1506,9 @@
                     }
                   ]
                 }
-              },
-              "condition": {
-                "kind": "sourceHasCounters",
-                "counter": "loyalty",
-                "cmp": ">=",
-                "n": 1
               }
             },
+            "optional": true,
             "targets": [],
             "effects": [
               {
@@ -2309,10 +2166,10 @@
       }
     },
     {
-      "id": "stormsurge-kraken~const-n-n",
+      "id": "stormsurge-kraken~flip-optional-to-false",
       "name": "Stormsurge Kraken",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: staticEffects[1].op.addTrigger.effects[0].count: const 2 - 1",
+      "origin": "broken variant of the pilot chunk audit's correct patch: staticEffects[1].op.addTrigger: flip optional to false",
       "def": {
         "staticEffects": [
           {
@@ -2343,14 +2200,13 @@
                     "kind": "self"
                   }
                 },
-                "optional": true,
                 "targets": [],
                 "effects": [
                   {
                     "op": "draw",
                     "count": {
                       "kind": "const",
-                      "n": 1
+                      "n": 2
                     }
                   }
                 ],
@@ -2702,7 +2558,7 @@
       "id": "bello-bard-of-the-brambles~const-n-n",
       "name": "Bello, Bard of the Brambles",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: staticEffects[1].op.power: const 4 + 1",
+      "origin": "broken variant of the pilot chunk audit's correct patch: staticEffects[1].op.power: const 4 - 1",
       "def": {
         "staticEffects": [
           {
@@ -2821,7 +2677,7 @@
               "sublayer": "b",
               "power": {
                 "kind": "const",
-                "n": 5
+                "n": 3
               },
               "toughness": {
                 "kind": "const",
@@ -3254,7 +3110,7 @@
       "id": "geosurge~const-n-n",
       "name": "Geosurge",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: spellAbility.effects[0].amount: const 7 - 1",
+      "origin": "broken variant of the pilot chunk audit's correct patch: spellAbility.effects[0].amount: const 7 + 1",
       "def": {
         "spellAbility": {
           "kind": "spell",
@@ -3264,7 +3120,7 @@
               "op": "addMana",
               "amount": {
                 "kind": "const",
-                "n": 6
+                "n": 8
               },
               "colors": ["R"],
               "fixedSymbols": ["R", "R", "R", "R", "R", "R", "R"],
