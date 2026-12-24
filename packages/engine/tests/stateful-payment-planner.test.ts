@@ -826,6 +826,53 @@ describe('a counted amount', () => {
     expect('error' in outcome).toBe(false);
     expect(outcome).not.toEqual({ plan: null });
   });
+
+  const axe = () =>
+    oracle({
+      name: 'Test Axe',
+      typeLine: 'Artifact — Equipment',
+      manaCost: '{2}',
+      oracleText: 'Equipped creature gets +1/+1 for each Equipment you control.\nEquip {2}',
+      power: null,
+      toughness: null,
+    });
+
+  it('stateful-planner-block-rule — "can\'t be blocked by more than one creature" at the table keeps the bound (random deck 2179)', () => {
+    const ctx = brigidWithTreasure();
+    spawn(
+      ctx,
+      'P2',
+      oracle({
+        name: 'Test Battlehorns',
+        typeLine: 'Artifact — Equipment',
+        manaCost: '{2}',
+        oracleText:
+          "Equipped creature has trample and can't be blocked by more than one creature.\nEquip {1}",
+        power: null,
+        toughness: null,
+      }),
+    );
+    expect(search(ctx, parseManaCost('{13}{W}').cost!, true)).toEqual({ plan: null });
+    expect(search(ctx, parseManaCost('{12}{W}').cost!, true)).not.toEqual({ plan: null });
+  }, 30_000);
+
+  it('stateful-planner-counted-power — a bonus that counts Equipment keeps the bound of a count that reads no power (random deck 2208)', () => {
+    const ctx = brigidWithTreasure();
+    spawn(ctx, 'P2', axe());
+    expect(search(ctx, parseManaCost('{13}{W}').cost!, true)).toEqual({ plan: null });
+    expect(search(ctx, parseManaCost('{12}{W}').cost!, true)).not.toEqual({ plan: null });
+  }, 30_000);
+
+  it('stateful-planner-counted-power-agrees — on a small board both searches agree on every cost', () => {
+    const ctx = board((c) => {
+      spawn(c, 'P1', brigid());
+      spawn(c, 'P1', bear());
+      spawn(c, 'P1', treasure());
+      spawn(c, 'P1', plains());
+      spawn(c, 'P2', axe());
+    });
+    for (const cost of [...COSTS, '{2}{W}', '{3}', '{4}', '{1}{G}{W}']) agree(ctx, cost);
+  });
 });
 
 describe('the static solve, widened (#46)', () => {

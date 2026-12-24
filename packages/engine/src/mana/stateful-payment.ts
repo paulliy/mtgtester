@@ -28,7 +28,7 @@ import {
   definitionsInPlay,
   departuresCannotAddCapacity,
   gateCannotOpenDuringPayment,
-  gateReadsPower,
+  readsPower,
   leavingPermanentsKeepProduction,
   paymentLeavesLifeAlone,
   selectorOnlyFallsAsPermanentsLeave,
@@ -591,7 +591,7 @@ export function searchPayment(
       ),
   );
   // Mox Opal's "three or more artifacts" reads no power, so an anthem beside it moves no gate.
-  const powerGated = ownAbilities.some((ability) => gateReadsPower(ability.condition));
+  const powerGated = ownAbilities.some((ability) => readsPower(ability.condition));
   const leavingBound =
     characteristicsFixed && leavingPermanentsKeepProduction(departing, powerGated);
   const sacrificeBound =
@@ -667,14 +667,22 @@ export function searchPayment(
           change.duration.kind === 'whileAttachedSource',
       ),
     );
-  const departuresLowerCounts =
-    nothingComesBack &&
-    leavingPermanentsKeepProduction(departing, true) &&
-    departuresCannotAddCapacity(departing, true);
+  // Power counts in both only for a selector that reads it: "the number of Elves" (Wirewood
+  // Channeler) stays a ceiling beside "gets +1/+1 for each Equipment you control" (Bearded Axe).
+  // Without this one Axe at the table dropped the bound, and an unpayable {6} from five Islands and
+  // a Terrarion took 20 seconds (random deck 2208).
+  const departuresLowerCounts = (selector: Selector): boolean => {
+    const power = readsPower(selector);
+    return (
+      nothingComesBack &&
+      leavingPermanentsKeepProduction(departing, power) &&
+      departuresCannotAddCapacity(departing, power)
+    );
+  };
   const conditionCannotStart = (condition: Condition): boolean =>
-    departuresLowerCounts &&
     gateCannotOpenDuringPayment(condition) &&
     condition.kind === 'countPermanents' &&
+    departuresLowerCounts(condition.selector) &&
     selectorOnlyFallsAsPermanentsLeave(condition.selector);
   // A counted amount falls the same way: "X is the number of other creatures you control" beside a
   // Treasure is not fixed (the Treasure may be a creature), but no departure raises it, so what it
@@ -687,8 +695,8 @@ export function searchPayment(
   const amountCannotRise = (amount: NonNullable<ManaAbilitySpec['amount']>): boolean =>
     fixedAmount(amount) ||
     (nothingComesBack && amount.kind === 'devotionTo') ||
-    (departuresLowerCounts &&
-      amount.kind === 'countPermanents' &&
+    (amount.kind === 'countPermanents' &&
+      departuresLowerCounts(amount.selector) &&
       stableSelector(amount.selector) &&
       selectorOnlyFallsAsPermanentsLeave(amount.selector));
   // Under fixed capacity the only cost that touches energy pays it and the only riders gain life or
