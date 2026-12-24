@@ -120,6 +120,14 @@ export function parseRuleThisTurn(s: string, card: OracleCard): Effect[] | null 
       ? null
       : rule({ kind: 'cantBeCountered', filter });
   }
+  // "Until end of turn, your opponents and creatures your opponents control with hexproof can be the
+  // targets of spells and abilities you control as though they didn't have hexproof." (Detection
+  // Tower): whoever and whatever has hexproof later in the turn too.
+  if (
+    s ===
+    "until end of turn, your opponents and creatures your opponents control with hexproof can be the targets of spells and abilities you control as though they didn't have hexproof"
+  )
+    return rule({ kind: 'ignoresHexproof', by: 'you', of: 'opponentsAndCreatures' });
   const counters = s.match(
     /^this turn, each (.+) enters with an additional ([+-]\d+\/[+-]\d+) counter on it$/,
   );

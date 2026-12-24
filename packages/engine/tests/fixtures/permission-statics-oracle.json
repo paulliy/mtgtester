@@ -1,0 +1,629 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-24",
+  "cards": [
+    {
+      "sha256": "a1330c9afcccb97795642188da6a1ee6044f9c64a1e458b99b3efd50725492fc",
+      "card": {
+        "oracleId": "8a76a9b9-3127-45fe-b20f-a8f643276281",
+        "scryfallId": "a24e8dba-5c86-4e32-8a52-61402f7fe9f0",
+        "name": "Containment Priest",
+        "manaCost": "{1}{W}",
+        "cmc": 2,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Human Cleric",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Cleric"
+        ],
+        "oracleText": "Flash\nIf a nontoken creature would enter and it wasn't cast, exile it instead.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flash"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "3d212ffd3e612c7f7cd504879830f79c25f3e5fdf7ddb79af3cb966f541a13ad",
+      "card": {
+        "oracleId": "93695c16-c441-492d-af12-b57df9739846",
+        "scryfallId": "02f99756-d334-4dba-a375-ba3d91ecae62",
+        "name": "Detection Tower",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: Add {C}.\n{1}, {T}: Until end of turn, your opponents and creatures your opponents control with hexproof can be the targets of spells and abilities you control as though they didn't have hexproof.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "d0f9e5aaa9babdaa9e0f6e2fb91fa7e9b2a122d120f173ada839c317c72dba84",
+      "card": {
+        "oracleId": "b5d5dd1f-2d31-4849-8cb9-08354dd48d31",
+        "scryfallId": "45bc8745-9aaf-4b3c-922f-5a577324bb1f",
+        "name": "Feral Hydra",
+        "manaCost": "{X}{G}",
+        "cmc": 1,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Hydra Beast",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Hydra",
+          "Beast"
+        ],
+        "oracleText": "This creature enters with X +1/+1 counters on it.\n{3}: Put a +1/+1 counter on this creature. Any player may activate this ability.",
+        "power": "0",
+        "toughness": "0",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "eeec9add3174b7d3cd0abdbab8c158ffab795402b9e4bd24299a7bde554330ee",
+      "card": {
+        "oracleId": "f9d72bd4-8b4c-47bb-9361-a8cb5e5f64cb",
+        "scryfallId": "d518fffb-542f-4752-be05-d0dbcf4dd6c2",
+        "name": "Frenzied Saddlebrute",
+        "manaCost": "{4}{R}",
+        "cmc": 5,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Orc Warrior",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Orc",
+          "Warrior"
+        ],
+        "oracleText": "Haste\nAll creatures can attack your opponents and planeswalkers your opponents control as though those creatures had haste.",
+        "power": "5",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Haste"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "cf0a703d8a43995dc4a38fd0a89725a0973e966e80a8cc877bd4d4e1d04d1535",
+      "card": {
+        "oracleId": "0523e271-5e0b-4e4b-9eac-86f915d18952",
+        "scryfallId": "3ffe34d4-72f4-4562-a948-8909b9321e59",
+        "name": "Head of the Hunt",
+        "manaCost": "{2}{B}{B}",
+        "cmc": 4,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Wolf",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Wolf"
+        ],
+        "oracleText": "Flash\nIf a creature an opponent controls would die, exile it instead. When you do, create a 2/2 green Wolf creature token.",
+        "power": "4",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flash"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "d1bdf335a809a2c9c371bea078f377a1f0be6716875e6454373f1a06ec699c5f",
+      "card": {
+        "oracleId": "069c3c87-81a8-4d2a-ad2f-8d3243d0e3db",
+        "scryfallId": "063b156b-7e05-4b49-a40a-54d713004ebf",
+        "name": "Indomitable Might",
+        "manaCost": "{3}{G}",
+        "cmc": 4,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Flash\nEnchant creature\nEnchanted creature gets +3/+3.\nEnchanted creature's controller may have it assign its combat damage as though it weren't blocked.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant",
+          "Flash"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "89090024d9c557ccf168645fa54a29880d166c69d69c8b0b47f51a39af811301",
+      "card": {
+        "oracleId": "4abb227a-534e-4300-9009-065a10f10e8a",
+        "scryfallId": "f1f66e3e-9f1f-4601-aa30-30b66805a5a8",
+        "name": "Inquisitive Glimmer",
+        "manaCost": "{W}{U}",
+        "cmc": 2,
+        "colors": [
+          "U",
+          "W"
+        ],
+        "colorIdentity": [
+          "U",
+          "W"
+        ],
+        "typeLine": "Enchantment Creature — Fox Glimmer",
+        "supertypes": [],
+        "types": [
+          "Enchantment",
+          "Creature"
+        ],
+        "subtypes": [
+          "Fox",
+          "Glimmer"
+        ],
+        "oracleText": "Enchantment spells you cast cost {1} less to cast.\nUnlock costs you pay cost {1} less.",
+        "power": "2",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "093f80461afc2685262613f2defc6940855384e856eb8a051ad42827bac9250e",
+      "card": {
+        "oracleId": "aab55af7-8084-47b6-910f-75a75a6313a4",
+        "scryfallId": "7f8f2d69-fba9-40e5-8ef7-75e14ef4070a",
+        "name": "Jubilant Skybonder",
+        "manaCost": "{1}{W/U}{W/U}",
+        "cmc": 3,
+        "colors": [
+          "U",
+          "W"
+        ],
+        "colorIdentity": [
+          "U",
+          "W"
+        ],
+        "typeLine": "Creature — Human Wizard",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Wizard"
+        ],
+        "oracleText": "Flying\nCreatures you control with flying have \"Spells your opponents cast that target this creature cost {2} more to cast.\"",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "67cc92b09debdcd52123111960cd4eb7267a892e6c770173fd47c7572be4cb7e",
+      "card": {
+        "oracleId": "df561b38-fe2a-4db9-a9d4-ec25b1c7572a",
+        "scryfallId": "c77d9454-a78c-4063-ad66-46b2f5a030aa",
+        "name": "Kasmina, Enigmatic Mentor",
+        "manaCost": "{3}{U}",
+        "cmc": 4,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Legendary Planeswalker — Kasmina",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Planeswalker"
+        ],
+        "subtypes": [
+          "Kasmina"
+        ],
+        "oracleText": "Spells your opponents cast that target a creature or planeswalker you control cost {2} more to cast.\n−2: Create a 2/2 blue Wizard creature token. Draw a card, then discard a card.",
+        "power": null,
+        "toughness": null,
+        "loyalty": "5",
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "fa0f7dccfba5a70ed12e4f5e0920a2ba07c81f1d838b9f38801fbd3eca3fc2a0",
+      "card": {
+        "oracleId": "857d94f7-113c-45a4-a88a-5d087347d57f",
+        "scryfallId": "47db94ce-e9f3-4bc3-b05f-17fde1d91329",
+        "name": "Leonin Shikari",
+        "manaCost": "{1}{W}",
+        "cmc": 2,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Cat Soldier",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Cat",
+          "Soldier"
+        ],
+        "oracleText": "You may activate equip abilities any time you could cast an instant.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "6469cf524a3bec95afc82b62223d8c34452dd6fc9231a11b357067f9408b6306",
+      "card": {
+        "oracleId": "bb9e77c0-eb94-4bba-9b71-1935be280b75",
+        "scryfallId": "d6b2507f-4035-47d5-8295-0a3773f187fb",
+        "name": "Masako the Humorless",
+        "manaCost": "{2}{W}",
+        "cmc": 3,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Human Advisor",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Advisor"
+        ],
+        "oracleText": "Flash\nTapped creatures you control can block as though they were untapped.",
+        "power": "2",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flash"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "45a07ca58a8169621d359b1a42eeb0ac74e8336d309e679f02c75b215ddc3411",
+      "card": {
+        "oracleId": "f72558f5-ac5c-4efa-b01b-439bc0bbf18d",
+        "scryfallId": "adcd556d-351f-4faf-9456-0e47def69a69",
+        "name": "Nemata, Primeval Warden",
+        "manaCost": "{2}{B}{G}",
+        "cmc": 4,
+        "colors": [
+          "B",
+          "G"
+        ],
+        "colorIdentity": [
+          "B",
+          "G"
+        ],
+        "typeLine": "Legendary Creature — Treefolk",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Treefolk"
+        ],
+        "oracleText": "Reach\nIf a creature an opponent controls would die, exile it instead. When you do, create a 1/1 green Saproling creature token.\n{G}, Sacrifice a Saproling: Nemata gets +2/+2 until end of turn.\n{1}{B}, Sacrifice two Saprolings: Draw a card.",
+        "power": "3",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Reach"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "71e096b8ca0277c387fdf2d64e82703d582bb6c71f356a421cacaa93cc502942",
+      "card": {
+        "oracleId": "3b7e7a11-bf59-413d-8796-640d17c2c1c6",
+        "scryfallId": "9243eb5b-905e-446f-9ee0-7557e3b31db3",
+        "name": "Nephalia Academy",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "If a spell or ability an opponent controls causes you to discard a card, you may reveal that card and put it on top of your library instead of putting it anywhere else.\n{T}: Add {C}.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "a871a993741ce9b5e5eb0b6eb6764b34dfd52eefd8a841b216f87625febee65a",
+      "card": {
+        "oracleId": "da82ca96-a613-4d00-9e6b-1fece4fc23d0",
+        "scryfallId": "fee60e9d-9ee7-444a-88f3-c1929e1888fb",
+        "name": "Nowhere to Run",
+        "manaCost": "{1}{B}",
+        "cmc": 2,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Flash\nWhen this enchantment enters, target creature an opponent controls gets -3/-3 until end of turn.\nCreatures your opponents control can be the targets of spells and abilities as though they didn't have hexproof. Ward abilities of those creatures don't trigger.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flash"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "d8af1315a904212d14ea5223bb92ad1c14b60aa3d7e4b43fccd2f2f1e3b7c3ad",
+      "card": {
+        "oracleId": "5641c831-5254-4ef2-ba48-328d86007479",
+        "scryfallId": "08db5b31-6b5a-4b99-b103-d628afaea2ba",
+        "name": "O-Naginata",
+        "manaCost": "{1}",
+        "cmc": 1,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact — Equipment",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Equipment"
+        ],
+        "oracleText": "This Equipment can be attached only to a creature with power 3 or greater.\nEquipped creature gets +3/+0 and has trample.\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Equip"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "4aa9e9f031db199fcc67d82cc81062743f0aa64ce5fde1450ebadcf1a1baed32",
+      "card": {
+        "oracleId": "ee00a42d-6ee4-4e46-92d6-62e8e5910880",
+        "scryfallId": "f7474f9e-a994-4ed7-83df-22edd8219e24",
+        "name": "Oath of Teferi",
+        "manaCost": "{3}{W}{U}",
+        "cmc": 5,
+        "colors": [
+          "U",
+          "W"
+        ],
+        "colorIdentity": [
+          "U",
+          "W"
+        ],
+        "typeLine": "Legendary Enchantment",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "When Oath of Teferi enters, exile another target permanent you control. Return it to the battlefield under its owner's control at the beginning of the next end step.\nYou may activate the loyalty abilities of planeswalkers you control twice each turn rather than only once.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "bd7d9a5c0e6d16df32a3a47d2335724557cd5f076a43e8080ad25a11d89aa3cc",
+      "card": {
+        "oracleId": "cadf7be1-4a74-4163-bb2f-6bfbbb557973",
+        "scryfallId": "46440515-7923-45ba-ad80-052999eaeaac",
+        "name": "Siege Behemoth",
+        "manaCost": "{5}{G}{G}",
+        "cmc": 7,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Beast",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Beast"
+        ],
+        "oracleText": "Hexproof\nAs long as this creature is attacking, for each creature you control, you may have that creature assign its combat damage as though it weren't blocked.",
+        "power": "7",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Hexproof"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ed0fc43efa8736b7abca28e780da869a28786045bf3216a0896e028ae032b10d",
+      "card": {
+        "oracleId": "2441696b-a9ba-4813-ba2e-e71f85281d05",
+        "scryfallId": "4d383bbf-6bb1-4c2c-899b-65d8df9d0889",
+        "name": "Wilt-Leaf Liege",
+        "manaCost": "{1}{G/W}{G/W}{G/W}",
+        "cmc": 4,
+        "colors": [
+          "G",
+          "W"
+        ],
+        "colorIdentity": [
+          "G",
+          "W"
+        ],
+        "typeLine": "Creature — Elf Knight",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elf",
+          "Knight"
+        ],
+        "oracleText": "({G/W} can be paid with either {G} or {W}.)\nOther green creatures you control get +1/+1.\nOther white creatures you control get +1/+1.\nIf a spell or ability an opponent controls causes you to discard this card, put it onto the battlefield instead of putting it into your graveyard.",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

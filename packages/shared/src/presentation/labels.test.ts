@@ -11,6 +11,10 @@ describe('actionLabel', () => {
     expect(actionLabel(action({ data: { targetReductionSlot: 0 } }))).toBe(
       'Cast — reduced for target slot 1',
     );
+    expect(actionLabel(action({ data: { targetingIncrease: 2 } }))).toBe(
+      'Cast — {2} more for its targets',
+    );
+    expect(actionLabel(action({ data: { targetingIncrease: 0 } }))).toBe('Cast');
     expect(actionLabel(action({ data: { targetReductionSlot: 1 } }))).toBe(
       'Cast — reduced for target slot 2',
     );

@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "card": "Leonin Shikari",
+  "supportCards": [
+    {
+      "name": "Scenario Blade",
+      "typeLine": "Artifact — Equipment",
+      "manaCost": "{2}",
+      "oracleText": "Equipped creature gets +2/+0.\nEquip {1}"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "leonin-shikari-ambush",
+      "title": "Leonin Shikari: equip on another player’s turn",
+      "clauses": [1],
+      "instructions": ["On P2’s turn, equip Scenario Blade to Scenario Bear."],
+      "expectedOutcome": "Scenario Bear is 4/2.",
+      "turn": {
+        "player": "P2"
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Leonin Shikari", "Scenario Blade", "Scenario Bear", "Wastes"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Equip/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 4,
+            "toughness": 2
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -9,7 +9,7 @@
  * (CR 616.1f), and the rest are re-checked after each one.
  */
 
-import type { ObjectId, OracleId, PlayerId } from '@mtg/shared';
+import type { Color, ObjectId, OracleId, PlayerId } from '@mtg/shared';
 import type { GameGen } from '../decisions';
 import { optionAt } from '../decisions';
 import { emit } from '../log/log';
@@ -42,6 +42,11 @@ export interface DamageEvent {
   combat: boolean;
   /** The source's colors and types, for protection (CR 702.16e). Omitted: protection never applies. */
   sourceTraits?: ProtectionSource;
+  /**
+   * What identifies the damage dealt at the same time as this (one combat damage step): a
+   * prevention with something else to do does it once for all of it (Undergrowth Champion).
+   */
+  batch?: object;
 }
 
 /** A prevention static's additional effect (CR 615.5), and what it applies to. */
@@ -50,7 +55,11 @@ export interface PendingFollowUp {
   /** The permanent whose static this is. */
   sourceCardId: string;
   recipient: DamageEvent['recipient'];
+  batch?: object;
 }
+
+/** The preventions that have applied to each batch of simultaneous damage, by modifier id. */
+const BATCH_APPLIED = new WeakMap<object, Set<string>>();
 
 export type DamageModifier =
   | {
@@ -203,18 +212,48 @@ export function collectDamageModifiers(ctx: GameContext, event: DamageEvent): Da
       event.source.controllerId === damageShield.sourceNotControlledBy
     )
       continue;
+    if (
+      damageShield.sourceColors !== undefined &&
+      !damageShield.sourceColors.some((color) =>
+        (sourceCandidate ??= damageSourceCandidate(ctx, event.source)).colors.includes(color),
+      )
+    )
+      continue;
+    const { remaining, half } = damageShield;
+    const spend = (): void => {
+      ctx.state.damageShields = ctx.state.damageShields.filter(
+        (entry) => entry.id !== damageShield.id,
+      );
+    };
     modifiers.push({
       kind: 'prevention',
       id: `shield:${damageShield.id}`,
-      label: `${damageShield.effectSource.name}: prevent ${damageShield.sourceObjectId === undefined ? 'the' : 'that'} damage to ${recipientName(event)}`,
+      ...(remaining === undefined ? {} : { prevents: () => remaining }),
+      // Half of 1, rounded down, is nothing, but that was still the next time (Dark Sphere).
+      ...(half === undefined
+        ? {}
+        : { prevents: (amount: number) => Math.floor(amount / 2), unpreventableEffect: spend }),
+      label: `${damageShield.effectSource.name}: prevent ${
+        remaining !== undefined
+          ? `${remaining}`
+          : half === true
+            ? 'half'
+            : damageShield.sourceObjectId === undefined
+              ? 'the'
+              : 'that'
+      } damage to ${recipientName(event)}`,
       reason: 'damageShield',
       // Reflection and one-shot shields have consequences beyond the amount prevented.
-      outcomeBearing: damageShield.reflect !== undefined || damageShield.oneShot === true,
+      outcomeBearing:
+        damageShield.reflect !== undefined ||
+        damageShield.oneShot === true ||
+        remaining !== undefined,
       onPrevented: (prevented) => {
-        if (damageShield.oneShot === true)
-          ctx.state.damageShields = ctx.state.damageShields.filter(
-            (entry) => entry.id !== damageShield.id,
-          );
+        if (damageShield.oneShot === true) spend();
+        if (remaining !== undefined) {
+          if (prevented >= remaining) spend();
+          else damageShield.remaining = remaining - prevented;
+        }
         if (damageShield.reflect === undefined) return;
         const toId = reflectionTarget(ctx, event.source, damageShield.reflect);
         if (toId === null) return;
@@ -322,10 +361,24 @@ export function collectDamageModifiers(ctx: GameContext, event: DamageEvent): Da
       sourcePerm !== undefined &&
       matchesSelector(ctx, sourcePerm, rule.sourceFilter, from);
     if (!toMatch && !byMatch) continue;
-    const { prevents, andThen } = rule;
+    const id = idFor(entry.sourceCardId, rule.kind);
+    const inBatch = event.batch !== undefined && BATCH_APPLIED.get(event.batch)?.has(id) === true;
+    if (
+      rule.whileCounter !== undefined &&
+      !inBatch &&
+      (recipient.kind !== 'permanent' ||
+        counterCount(recipient.permanent.counters, rule.whileCounter) === 0)
+    )
+      continue;
+    const { prevents } = rule;
+    // "Remove a +1/+1 counter" happens once for all the damage prevented at the same time.
+    const andThen =
+      inBatch && rule.andThen?.do === 'removePlusOneCounters' && rule.andThen.count === 1
+        ? undefined
+        : rule.andThen;
     modifiers.push({
       kind: 'prevention',
-      id: idFor(entry.sourceCardId, rule.kind),
+      id,
       label: `${nameOf(entry.sourceCardId)}: prevent ${
         prevents === undefined
           ? ''
@@ -342,7 +395,14 @@ export function collectDamageModifiers(ctx: GameContext, event: DamageEvent): Da
           }),
       ...(andThen === undefined
         ? {}
-        : { followUp: { effect: andThen, sourceCardId: entry.sourceCardId, recipient } }),
+        : {
+            followUp: {
+              effect: andThen,
+              sourceCardId: entry.sourceCardId,
+              recipient,
+              ...(event.batch === undefined ? {} : { batch: event.batch }),
+            },
+          }),
       outcomeBearing: andThen !== undefined,
     });
   }
@@ -599,9 +659,14 @@ export function* chooseDamageSource(
   ctx: GameContext,
   playerId: PlayerId,
   effectSource: EffectSource,
+  /** "A black or red source of your choice" (Penance). */
+  colors?: readonly Color[],
 ): GameGen<ObjectId | null> {
+  const allowed = (found: readonly Color[]): boolean =>
+    colors === undefined || found.some((color) => colors.includes(color));
   const candidates: { id: ObjectId; option: ReturnType<typeof cardOption> }[] = [];
-  for (const perm of ctx.state.battlefield)
+  for (const perm of ctx.state.battlefield) {
+    if (colors !== undefined && !allowed(computeCharacteristics(ctx, perm).colors)) continue;
     candidates.push({
       id: perm.id,
       option: cardOption(ctx, perm, {
@@ -612,8 +677,13 @@ export function* chooseDamageSource(
         role: 'select',
       }),
     });
+  }
   for (const entry of ctx.state.stack)
-    if (entry.kind === 'spell' && entry.card !== null)
+    if (
+      entry.kind === 'spell' &&
+      entry.card !== null &&
+      allowed(entry.sourceColors ?? ctx.defs.get(entry.sourceOracleId)?.colors ?? [])
+    )
       candidates.push({
         id: entry.id,
         option: cardOption(ctx, entry.card, {
@@ -718,6 +788,10 @@ export function* runDamageModifiers(
       next = optionAt(pending, outcome, 'damageModifiers.runDamageModifiers');
     }
     applied.add(next.id);
+    if (next.kind === 'prevention' && event.batch !== undefined) {
+      const ids = BATCH_APPLIED.get(event.batch) ?? new Set<string>();
+      BATCH_APPLIED.set(event.batch, ids.add(next.id));
+    }
     if (next.kind === 'replacement') {
       amount = next.apply(amount);
       continue;

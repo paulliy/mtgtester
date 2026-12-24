@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "card": "Inquisitive Glimmer",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "inquisitive-glimmer-room",
+      "title": "Inquisitive Glimmer: both halves of a Room for less",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Dollmaker's Shop for {W} instead of {1}{W}, then unlock Porcelain Gallery for {3}{W}{W} instead of {4}{W}{W}."
+      ],
+      "expectedOutcome": "Both doors are unlocked with six Plains.",
+      "seats": {
+        "P1": {
+          "hand": ["Dollmaker's Shop // Porcelain Gallery"],
+          "battlefield": [
+            "Inquisitive Glimmer",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Dollmaker's Shop/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Unlock Porcelain Gallery/"
+        }
+      ],
+      "expect": [
+        {
+          "event": {
+            "type": "doorUnlocked",
+            "payload": "Porcelain Gallery"
+          }
+        }
+      ]
+    }
+  ]
+}

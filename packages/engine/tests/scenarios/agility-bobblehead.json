@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "card": "Agility Bobblehead",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Guard",
+      "typeLine": "Creature — Soldier",
+      "manaCost": "{W}",
+      "oracleText": "",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "agility-bobblehead-rush",
+      "title": "Agility Bobblehead: rush past",
+      "clauses": [2],
+      "instructions": [
+        "Activate Agility Bobblehead with three Wastes, targeting Scenario Bear, then attack P2, who has Scenario Guard."
+      ],
+      "expectedOutcome": "Scenario Guard can’t block and P2 has 38 life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Agility Bobblehead", "Scenario Bear", "Wastes", "Wastes", "Wastes"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Guard"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Agility Bobblehead/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        }
+      ]
+    }
+  ]
+}

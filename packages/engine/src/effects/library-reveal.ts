@@ -1,9 +1,9 @@
-import type { PlayerId } from '@mtg/shared';
+import type { Color, PlayerId } from '@mtg/shared';
 import { computeTargetOptions } from '../actions/legal';
 import { freeCardIsCastable, resolveFreeCard } from '../casting/free';
 import type { Effect } from '../cards/ability';
 import type { CardDefinition } from '../cards/definition';
-import { selectMatches, type Selector } from '../cards/selector';
+import { ofColor, selectMatches, type Selector } from '../cards/selector';
 import type { GameGen } from '../decisions';
 import { cardOption, plainOption } from '../present';
 import { chooseCard } from './choose';
@@ -442,4 +442,59 @@ export function* revealCreatureOrBottom(
     ],
   };
   if (outcome.index === 0) yield* bottomCards(ctx, [top]);
+}
+
+/**
+ * "Look at the top X cards of your library. You may cast a spell with mana value N or less from
+ * among them without paying its mana cost. Put the rest on the bottom … in a random order"
+ * (Perception Bobblehead). The rest move once the spell is on the stack (CR 608.2g).
+ */
+export function* lookAtTopCastOneFree(
+  ctx: GameContext,
+  source: EffectSource,
+  controllerId: PlayerId,
+  count: number,
+  manaValueAtMost: number,
+): GameGen<void> {
+  const looked = playerById(ctx, controllerId).library.slice(0, count);
+  const castable = looked.filter((card) =>
+    freeCardIsCastable(ctx, card, controllerId, manaValueAtMost + 1),
+  );
+  const chosen = yield* chooseCard(ctx, {
+    player: controllerId,
+    cards: castable,
+    type: 'castFree',
+    verb: 'Cast for free',
+    describe: (card) => `Cast ${card.name} without paying its mana cost`,
+    prompt: `${source.name}: you may cast a spell with mana value ${manaValueAtMost} or less from among the cards you looked at.`,
+    decline: { type: 'stopCasting', description: "Don't cast a spell", verb: 'Decline' },
+  });
+  if (chosen !== null) yield* resolveFreeCard(ctx, chosen, controllerId, manaValueAtMost + 1);
+  yield* bottomCards(
+    ctx,
+    looked.filter((card) => card !== chosen),
+  );
+}
+
+/** "Target opponent exiles the top X cards of their library": the cards of one color among them. */
+export function* exileTopCountingColor(
+  ctx: GameContext,
+  controllerId: PlayerId,
+  ownerId: PlayerId,
+  count: number,
+  color: Color,
+): GameGen<number> {
+  let matching = 0;
+  for (const card of playerById(ctx, ownerId).library.slice(0, count)) {
+    // The card's own color counts, wherever a replacement sends it (CR 608.2h).
+    const isColor = selectMatches(offBattlefieldCandidate(ctx, card, ownerId), ofColor(color), {
+      cardId: '',
+      controllerId,
+    });
+    const moved = yield* moveObject(ctx, card, { zone: 'exile' });
+    if (moved?.zone !== 'exile') continue;
+    emit(ctx, 'exile', { player: ownerId, name: card.name, cardId: card.cardId }, ownerId);
+    if (isColor) matching += 1;
+  }
+  return matching;
 }

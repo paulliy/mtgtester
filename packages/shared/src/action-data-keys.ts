@@ -139,6 +139,12 @@ export const ACTION_DATA_KEYS: Readonly<Record<string, ActionDataKeyInfo>> = {
     types: ['number'],
     consumers: ['presentation'],
   },
+  targetingIncrease: {
+    meaning:
+      'What the chosen targets add to the cost (Kasmina, Enigmatic Mentor); 0 on the option for targets that add nothing.',
+    types: ['number'],
+    consumers: ['presentation'],
+  },
   zoneBudgetType: {
     meaning: 'Card type this play-from-zone permission is budgeted against.',
     types: ['string'],

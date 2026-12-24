@@ -144,6 +144,7 @@ import type { Condition } from './condition';
 import { countPermanents } from './condition';
 import { CREATURE_TYPE_BY_LOWER, CREATURE_TYPES, LAND_TYPES } from './creature-types';
 import { parseCharacteristicPredicates } from './grammar/characteristics';
+import { parsePermissionStatic } from './grammar/permission-statics';
 import { parseStaticSentence } from './grammar/static-sentence';
 import type { ContinuousOp, ProtectionQuality, StaticEffect } from './continuous-types';
 import type { RuleStatic } from './rule-statics';
@@ -1632,7 +1633,23 @@ function parseLandForLandEffect(
   return [...removal.effects, ...after];
 }
 
+/**
+ * "[Cost]: [Effect]. Any player may activate this ability." (Feral Hydra) is the ability without
+ * that sentence, open to everyone. Only costs of mana: another cost names its payer's own things.
+ */
 function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | null {
+  const open = line.match(/^([^\n]+)\. any player may activate this ability\.?$/i);
+  if (open === null) return parseActivatedLineForController(line, card);
+  const ability = parseActivatedLineForController(`${open[1] as string}.`, card);
+  if (ability === null || !ability.costs.every((cost) => cost.kind === 'mana')) return null;
+  return {
+    ...ability,
+    anyPlayer: true,
+    ability: { ...ability.ability, description: line },
+  };
+}
+
+function parseActivatedLineForController(line: string, card: OracleCard): ActivatedAbility | null {
   // A modal activation arrives as its header line plus the bullet lines. Its "Activate only …"
   // restrictions trail the header ("{4}, {T}: Choose one. Activate only as a sorcery." —
   // Aetheric Amplifier), so they are stripped from that first line; the bullets rejoin after.
@@ -1830,7 +1847,9 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
     );
     return targets.length - 1;
   };
+  const block = parseActivatedBlock(split.effectText, card, costs, targets);
   const effects: Effect[] =
+    block?.effects ??
     parseHerdHeirloomEffect(split.effectText, alloc, card) ??
     parseLandForLandEffect(split.effectText, alloc, card) ??
     parseGraveyardExileCreatureRider(split.effectText, alloc) ??
@@ -1845,7 +1864,6 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
     parseExileTopPlayableBlock(split.effectText.toLowerCase()) ??
     parseRummageBlock(split.effectText.toLowerCase()) ??
     parseDoThenBlock(split.effectText.toLowerCase(), alloc, card, { allocCount }) ??
-    parseActivatedBlock(split.effectText, card, costs, targets) ??
     [];
   if (effects.length === 0) {
     let lastTarget: number | undefined;
@@ -1931,7 +1949,13 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
     // (CR 112.6a) — channel lands, Boseiju and Otawara. Without the zone the battlefield loop
     // would offer it and `canPayNonManaCosts` would refuse the cost, making it dead either way.
     ...(costs.some((c) => c.kind === 'discardSelf') ? { zone: 'hand' as const } : {}),
-    ability: { kind: 'activated', targets, effects, description: line },
+    ability: {
+      kind: 'activated',
+      targets,
+      effects,
+      ...(block?.targetsX === undefined ? {} : { targetsX: block.targetsX }),
+      description: line,
+    },
   };
 }
 
@@ -3390,7 +3414,49 @@ function parseDamagePrevention(lower: string, card: OracleCard): RuleStatic[] | 
         andThen: { do: 'plusOneCounters', count: 1 },
       },
     ];
+  // Undergrowth Champion and Ugin's Conjurant.
+  const shed = lower.match(
+    /^if damage would be dealt to (?:~|this creature) while it has a \+1\/\+1 counter on it, prevent that damage and remove (a|that many) \+1\/\+1 counters? from (?:~|this creature|it)$/,
+  );
+  if (shed !== null)
+    return [
+      {
+        kind: 'preventDamage',
+        recipientFilter: SELF,
+        whileCounter: '+1/+1',
+        andThen: { do: 'removePlusOneCounters', count: shed[1] === 'a' ? 1 : 'prevented' },
+      },
+    ];
+  // Phyrexian Vindicator.
+  if (
+    /^if damage would be dealt to (?:~|this creature), prevent that damage\. when damage is prevented this way, (?:~|this creature|it) deals that much damage to any other target$/.test(
+      lower,
+    )
+  )
+    return [
+      { kind: 'preventDamage', recipientFilter: SELF, andThen: { do: 'triggerPreventedDamage' } },
+    ];
   return null;
+}
+
+/** Statics about a player's life total and about losing the game (Worship, Platinum Emperion). */
+function parseLifeTotalStatic(lower: string): RuleStatic[] | null {
+  if (lower === "your life total can't change") return [{ kind: 'lifeTotalCantChange' }];
+  if (
+    lower ===
+    'if you control a creature, damage that would reduce your life total to less than 1 reduces it to 1 instead'
+  )
+    return [{ kind: 'damageLifeFloor', whileYouControl: ofType('Creature') }];
+  const replaced = lower.match(
+    /^if you would lose the game, instead exile (?:~|this (?:creature|artifact|enchantment)) and your life total becomes (?:(\d+)|equal to your starting life total)$/,
+  );
+  if (replaced === null) return null;
+  return [
+    {
+      kind: 'loseGameReplacement',
+      life: replaced[1] === undefined ? 'startingLife' : Number(replaced[1]),
+    },
+  ];
 }
 
 function damageReplacementAmount(
@@ -3917,6 +3983,10 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
       parseGrantedSpellKeyword(lower, card) ??
       parseZoneGrant(lower, card) ??
       parseHandSizeReduction(lower) ??
+      parsePermissionStatic(lower, card, (sentence) => {
+        const phrase = sentence.match(/^create an? (.+ token)$/)?.[1];
+        return phrase === undefined ? null : parseTokenFace(phrase, card);
+      }) ??
       parseDamageByToughness(lower, card) ??
       parseLure(lower, card);
     if (parsed !== null) return parsed;
@@ -3934,7 +4004,7 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
     return [{ kind: 'preventDamage', recipientFilter: SELF, sourceFilter: SELF, combatOnly: true }];
   }
   {
-    const parsed = parseDamagePrevention(lower, card);
+    const parsed = parseDamagePrevention(lower, card) ?? parseLifeTotalStatic(lower);
     if (parsed !== null) return parsed;
   }
   // "Prevent all combat damage that would be dealt to attacking creatures you control" (Dolmen
@@ -5522,6 +5592,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
   let doesntUntapDuringUntapStep = false;
   let asTurnedFaceUpCounters: Record<string, number> | undefined;
   let shuffleIntoLibraryInsteadOfGraveyard = false;
+  let opponentDiscardToBattlefield = false;
   let exileInsteadOfDying = false;
   let handManaAbility: { units: ManaUnit[] } | undefined;
   let entersAsCopy: CardDefinition['entersAsCopy'];
@@ -7335,6 +7406,13 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     //      "opponents can't cast spells", casting from a non-hand zone. Tried after the
     //      permanent-shaped statics above: none of these patterns overlap, but the ordering
     //      keeps the "which category owns this line" story linear.
+    if (
+      lower ===
+      'if a spell or ability an opponent controls causes you to discard this card, put it onto the battlefield instead of putting it into your graveyard'
+    ) {
+      opponentDiscardToBattlefield = true;
+      continue;
+    }
     {
       const rule = parseRuleStaticLine(lower, card);
       if (rule !== null) {
@@ -8448,6 +8526,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       ...(faceDownVariant !== undefined && morphCost !== undefined ? { faceDownVariant } : {}),
       ...(asTurnedFaceUpCounters !== undefined ? { asTurnedFaceUpCounters } : {}),
       ...(exileInsteadOfDying ? { exileInsteadOfDying: true as const } : {}),
+      ...(opponentDiscardToBattlefield ? { opponentDiscardToBattlefield: true as const } : {}),
       ...(shuffleIntoLibraryInsteadOfGraveyard
         ? { shuffleIntoLibraryInsteadOfGraveyard: true as const }
         : {}),

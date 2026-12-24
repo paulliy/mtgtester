@@ -1,0 +1,760 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-24",
+  "cards": [
+    {
+      "sha256": "fe7d197b62c9662c1cfce99df8f2c8b7fc701dfa37e2f5a3a7fc34ce40d830b3",
+      "card": {
+        "oracleId": "83a3897c-c245-4fad-b253-3f8bbe6445fb",
+        "scryfallId": "cff8b0c5-5457-432a-8c27-f193c9922aec",
+        "name": "Agility Bobblehead",
+        "manaCost": "{3}",
+        "cmc": 3,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact — Bobblehead",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Bobblehead"
+        ],
+        "oracleText": "{T}: Add one mana of any color.\n{3}, {T}: Up to X target creatures you control each gain haste until end of turn and can't be blocked this turn except by creatures with haste, where X is the number of Bobbleheads you control as you activate this ability.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f1b677681d81a2fc23fbb5dd372b948266706d868d9ac749addf6d4a90375e65",
+      "card": {
+        "oracleId": "20c20c86-4435-49e0-bbf3-b51c49c2eadd",
+        "scryfallId": "e21ae024-d565-48a1-8004-5aa320a5d24d",
+        "name": "Beguiler of Wills",
+        "manaCost": "{3}{U}{U}",
+        "cmc": 5,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Human Wizard",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Wizard"
+        ],
+        "oracleText": "{T}: Gain control of target creature with power less than or equal to the number of creatures you control.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "5dbfe717217a35601eb19f31ed08212edadf44e670ed81879e6993febb8c72ed",
+      "card": {
+        "oracleId": "397f53f7-f801-4442-a778-2f26ac246b62",
+        "scryfallId": "72cfe9b9-677d-4ecb-83ab-67fb6481371d",
+        "name": "Dark Sphere",
+        "manaCost": "{0}",
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}, Sacrifice this artifact: The next time a source of your choice would deal damage to you this turn, prevent half that damage, rounded down.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "717f142e552fa0a0ca3ce8b0ecd1c2e4ead9e1914aa2ddac66561ac03c2dd47d",
+      "card": {
+        "oracleId": "895a0e00-20a9-44f8-9215-66edcdf016b7",
+        "scryfallId": "219c1d76-40cf-4edf-8145-e6cec8ca39ad",
+        "name": "Eiganjo Castle",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Legendary Land",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: Add {W}.\n{W}, {T}: Prevent the next 2 damage that would be dealt to target legendary creature this turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "0c0def537dd00ffd9312eff542cd0ab883b2c34016817beffb54966c543c1df3",
+      "card": {
+        "oracleId": "97a2cd39-6b54-496b-b3ac-dab9dfed7edc",
+        "scryfallId": "dd1fd2ab-2565-4798-a832-fc849df82f74",
+        "name": "Elven Passage",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}, Pay 1 life, Sacrifice this land: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle. You may behold an Elf. If you do, untap that land. (To behold an Elf, choose an Elf you control or reveal an Elf card from your hand.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Behold"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "efefc0e6ac1e1e47dcbaefadc71b66e0508bd380bd1149e8342c2f339f7615f4",
+      "card": {
+        "oracleId": "6a69116b-3d2e-4eac-9d02-902373de3cb7",
+        "scryfallId": "8768789b-c414-4e35-bff3-d06a69dccff6",
+        "name": "Endurance Bobblehead",
+        "manaCost": "{3}",
+        "cmc": 3,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact — Bobblehead",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Bobblehead"
+        ],
+        "oracleText": "{T}: Add one mana of any color.\n{3}, {T}: Up to X target creatures you control get +1/+0 and gain indestructible until end of turn, where X is the number of Bobbleheads you control as you activate this ability. Activate only as a sorcery.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "46721f6cfe5fc1ceb44f9527e6eb7d36596a73fc37c1f5ddbfdaf5ecaf33b846",
+      "card": {
+        "oracleId": "472efb69-47c8-4c93-b60a-f6dba4364b8c",
+        "scryfallId": "d04018c9-510c-4610-9daa-677434628805",
+        "name": "Exquisite Archangel",
+        "manaCost": "{5}{W}{W}",
+        "cmc": 7,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Angel",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Angel"
+        ],
+        "oracleText": "Flying\nIf you would lose the game, instead exile this creature and your life total becomes equal to your starting life total.",
+        "power": "5",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "a38c2042351b23251c232cdefa6df90bb09ccbb389ea0c5389f28d3f08c230df",
+      "card": {
+        "oracleId": "b7163800-41fc-410a-9650-50ae90842170",
+        "scryfallId": "a4164af6-356e-4de2-8377-dbe70434a996",
+        "name": "Gristle Glutton",
+        "manaCost": "{1}{R}",
+        "cmc": 2,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Goblin Scout",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Goblin",
+          "Scout"
+        ],
+        "oracleText": "{T}, Blight 1: Discard a card. If you do, draw a card. (To blight 1, put a -1/-1 counter on a creature you control.)",
+        "power": "1",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Blight"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "83974868902971771a60f39ae2533d2663d01f301db19b870a5ab23bfaf94dfe",
+      "card": {
+        "oracleId": "c180f21b-f553-4839-80c7-a3ce2fae9b5a",
+        "scryfallId": "43502078-5349-4e29-8e7d-277654a9a71e",
+        "name": "Hex Parasite",
+        "manaCost": "{1}",
+        "cmc": 1,
+        "colors": [],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Artifact Creature — Phyrexian Insect",
+        "supertypes": [],
+        "types": [
+          "Artifact",
+          "Creature"
+        ],
+        "subtypes": [
+          "Phyrexian",
+          "Insect"
+        ],
+        "oracleText": "{X}{B/P}: Remove up to X counters from target permanent. For each counter removed this way, this creature gets +1/+0 until end of turn. ({B/P} can be paid with either {B} or 2 life.)",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f749e274b6336c9206403433ad5a8e1e7b0ca886c50cbbb2af6db7d99a689f39",
+      "card": {
+        "oracleId": "a7656948-4d7d-47f7-b8a1-fc9716155e37",
+        "scryfallId": "e7d3e472-5589-4655-b246-6f2d7ccf029e",
+        "name": "Horde of Notions",
+        "manaCost": "{W}{U}{B}{R}{G}",
+        "cmc": 5,
+        "colors": [
+          "B",
+          "G",
+          "R",
+          "U",
+          "W"
+        ],
+        "colorIdentity": [
+          "B",
+          "G",
+          "R",
+          "U",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Elemental",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elemental"
+        ],
+        "oracleText": "Vigilance, trample, haste\n{W}{U}{B}{R}{G}: You may play target Elemental card from your graveyard without paying its mana cost.",
+        "power": "5",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Vigilance",
+          "Haste",
+          "Trample"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "9e9a837c88c6b3efb771fb6a28911f36527faaf054467b2999a2b9060d46b30c",
+      "card": {
+        "oracleId": "a8a8407c-d0e3-4311-82ed-1ab1f75159d9",
+        "scryfallId": "da1fb1a6-7f64-45a6-9fc0-a325b7600afa",
+        "name": "Lena, Selfless Champion",
+        "manaCost": "{4}{W}{W}",
+        "cmc": 6,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Human Knight",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Knight"
+        ],
+        "oracleText": "When Lena enters, create a 1/1 white Soldier creature token for each nontoken creature you control.\nSacrifice Lena: Creatures you control with power less than Lena's power gain indestructible until end of turn.",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "13036d542bdb9b83e634858956c8689986df461e915528346a2244df31e26feb",
+      "card": {
+        "oracleId": "d870a93a-8399-4004-9b45-2b49b001f165",
+        "scryfallId": "13281945-47ff-464d-96ef-9b26ef6783fa",
+        "name": "Luck Bobblehead",
+        "manaCost": "{3}",
+        "cmc": 3,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact — Bobblehead",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Bobblehead"
+        ],
+        "oracleText": "{T}: Add one mana of any color.\n{1}, {T}: Roll X six-sided dice, where X is the number of Bobbleheads you control. Create a tapped Treasure token for each even result. If you rolled 6 exactly seven times, you win the game.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Treasure"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "4273604e7d73e98fe5a4ec16c2235c708f3c9ac45b2049ba5b7045326c077885",
+      "card": {
+        "oracleId": "72d1c789-e79f-4f15-80d0-981d4120b085",
+        "scryfallId": "4c1f026b-8c7f-4051-9922-5684a6b2c06b",
+        "name": "Martyr's Cause",
+        "manaCost": "{2}{W}",
+        "cmc": 3,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Sacrifice a creature: The next time a source of your choice would deal damage to any target this turn, prevent that damage.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "8b5250522c55ca03663266f0a502ae33e8bedf22644baf7783fe715d7b051e3d",
+      "card": {
+        "oracleId": "3165fe8f-52d7-40f7-bb14-8f4300a564e6",
+        "scryfallId": "52a0eca1-f936-4f5a-820b-fa12542c593d",
+        "name": "Night Soil",
+        "manaCost": "{G}{G}",
+        "cmc": 2,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "{1}, Exile two creature cards from a single graveyard: Create a 1/1 green Saproling creature token.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "95b61c029f40b15a8fe93d99c27054ea3ca865f39e8b16707a9f82d520af7ee8",
+      "card": {
+        "oracleId": "6052822d-47a2-4d69-a32d-40cdd600d7a9",
+        "scryfallId": "fbea42c8-6e9f-499d-9d26-401536afd5c2",
+        "name": "Oona, Queen of the Fae",
+        "manaCost": "{3}{U/B}{U/B}{U/B}",
+        "cmc": 6,
+        "colors": [
+          "B",
+          "U"
+        ],
+        "colorIdentity": [
+          "B",
+          "U"
+        ],
+        "typeLine": "Legendary Creature — Faerie Wizard",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Faerie",
+          "Wizard"
+        ],
+        "oracleText": "Flying\n{X}{U/B}: Choose a color. Target opponent exiles the top X cards of their library. For each card of the chosen color exiled this way, create a 1/1 blue and black Faerie Rogue creature token with flying.",
+        "power": "5",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "837e1eb8de2f652773c4014c80c3c738cb6bce4526d5c2a4afea455ef39139b0",
+      "card": {
+        "oracleId": "7818d6e0-74d8-46ae-94f6-d2a349c9507b",
+        "scryfallId": "1f3db848-8394-43bd-a236-264641033a6d",
+        "name": "Penance",
+        "manaCost": "{2}{W}",
+        "cmc": 3,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Put a card from your hand on top of your library: The next time a black or red source of your choice would deal damage this turn, prevent that damage.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b9687a9a570f3736cf506d46fc0c10ca531121975824ea15520e02b1ebcaa9ad",
+      "card": {
+        "oracleId": "f0bcdc43-c43d-4ce7-a283-b8dcab4fc497",
+        "scryfallId": "e2a8c89c-2cd1-4f68-9758-449177be2880",
+        "name": "Perception Bobblehead",
+        "manaCost": "{3}",
+        "cmc": 3,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact — Bobblehead",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Bobblehead"
+        ],
+        "oracleText": "{T}: Add one mana of any color.\n{3}, {T}: Look at the top X cards of your library, where X is the number of Bobbleheads you control. You may cast a spell with mana value 3 or less from among them without paying its mana cost. Put the rest on the bottom of your library in a random order.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ca405ab7db6fc459cad0b3492aa8c15b527c3b3287851dda9b86f2b693ac6530",
+      "card": {
+        "oracleId": "9b5cfbb7-21ed-491d-b77d-547e4d30a7da",
+        "scryfallId": "e18780ce-add4-4346-8028-4bc3b4099d71",
+        "name": "Phyrexian Vindicator",
+        "manaCost": "{W}{W}{W}{W}",
+        "cmc": 4,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Phyrexian Horror",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Phyrexian",
+          "Horror"
+        ],
+        "oracleText": "Flying\nIf damage would be dealt to this creature, prevent that damage. When damage is prevented this way, this creature deals that much damage to any other target.",
+        "power": "5",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "556d1450ed8b41c134dd00769ec4a1f9bf0fd28620c4fe4f14a3ce84756865e8",
+      "card": {
+        "oracleId": "bcd2f70c-36c2-44b2-9d4b-1000e9bb62b6",
+        "scryfallId": "71b03143-9e85-4061-88e6-ad621f75ec3b",
+        "name": "Platinum Emperion",
+        "manaCost": "{8}",
+        "cmc": 8,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact Creature — Golem",
+        "supertypes": [],
+        "types": [
+          "Artifact",
+          "Creature"
+        ],
+        "subtypes": [
+          "Golem"
+        ],
+        "oracleText": "Your life total can't change. (You can't gain or lose life. You can't pay any amount of life except 0.)",
+        "power": "8",
+        "toughness": "8",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "22c842f94ff4745e8b99dd07e62500ebe6343ba872d3fd26e959296b04e9c088",
+      "card": {
+        "oracleId": "a68f41a2-37ee-46e1-bf3c-164c78b003ca",
+        "scryfallId": "fa515b78-f54d-4c65-a197-c860eaf2c780",
+        "name": "The Golden Throne",
+        "manaCost": "{4}",
+        "cmc": 4,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Legendary Artifact",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "Arcane Life-support — If you would lose the game, instead exile The Golden Throne and your life total becomes 1.\nA Thousand Souls Die Every Day — {T}, Sacrifice a creature: Add three mana in any combination of colors.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Arcane Life-support",
+          "A Thousand Souls Die Every Day"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "1ade42ac3f0d0d6a3281a21ae9c5e91c7d891134227afb3051522203bf4298ce",
+      "card": {
+        "oracleId": "787055e6-5d65-458e-a56e-66ef0574d2ca",
+        "scryfallId": "9957ecca-5ea0-446f-bfd3-46c2aaa42f08",
+        "name": "Ugin's Conjurant",
+        "manaCost": "{X}",
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Creature — Spirit Monk",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Spirit",
+          "Monk"
+        ],
+        "oracleText": "This creature enters with X +1/+1 counters on it.\nIf damage would be dealt to this creature while it has a +1/+1 counter on it, prevent that damage and remove that many +1/+1 counters from this creature.",
+        "power": "0",
+        "toughness": "0",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ba0ab0844e133c2f28973c64e046afa10319e75a3a77df7f489d4bf05cfa4be4",
+      "card": {
+        "oracleId": "cb0eb84d-b41b-4147-aa7c-089b7fabd835",
+        "scryfallId": "d53104d8-5b9a-45b6-a2f9-b2c5d231a03d",
+        "name": "Undergrowth Champion",
+        "manaCost": "{1}{G}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Elemental",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elemental"
+        ],
+        "oracleText": "If damage would be dealt to this creature while it has a +1/+1 counter on it, prevent that damage and remove a +1/+1 counter from this creature.\nLandfall — Whenever a land you control enters, put a +1/+1 counter on this creature.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Landfall"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "47a6faae862597ab6e25573e97dfb3e2de7012579d8f74e51512c9b2a35c8ba2",
+      "card": {
+        "oracleId": "99f9a4c8-b59f-4a41-8577-6c1e4684b240",
+        "scryfallId": "4ad20044-8ed8-49ae-9a07-d4cb18527cc7",
+        "name": "Worship",
+        "manaCost": "{3}{W}",
+        "cmc": 4,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "If you control a creature, damage that would reduce your life total to less than 1 reduces it to 1 instead.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "card": "Jubilant Skybonder",
+  "supportCards": [
+    {
+      "name": "Scenario Flare",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Scenario Flare deals 3 damage to any target."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "jubilant-skybonder-tax",
+      "title": "Jubilant Skybonder: pay to target it",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Flare, which costs {1}, at P2’s Jubilant Skybonder for {3}."],
+      "expectedOutcome": "All three Wastes are tapped and Jubilant Skybonder dies.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Flare"],
+          "battlefield": ["Wastes", "Wastes", "Wastes"]
+        },
+        "P2": {
+          "battlefield": ["Jubilant Skybonder"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Flare.*more/",
+          "targets": ["Jubilant Skybonder"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Jubilant Skybonder"]
+          }
+        },
+        {
+          "event": {
+            "type": "tapForMana",
+            "count": 3
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -23,7 +23,7 @@ import {
   type Selector,
 } from '../selector';
 import { takesOneObject } from '../source-identity';
-import { TREASURE } from '../tokens';
+import { FAERIE_ROGUE_1_1, TREASURE } from '../tokens';
 import { constant, type Value } from '../value';
 
 import { parseDynamicCountValue } from './amount';
@@ -43,7 +43,17 @@ const SELF = '(?:~|this (?:creature|artifact|land|enchantment))';
 /** Pushes a slot and returns its index. */
 type Slot = (spec: TargetSpec) => number;
 
-type Block = (match: RegExpMatchArray, slot: Slot, card: OracleCard) => Effect[] | null;
+/** What a block reads as: its effects and, when a target's bound is an X, what X is. */
+interface BlockReading {
+  effects: Effect[];
+  targetsX?: Value;
+}
+
+type Block = (
+  match: RegExpMatchArray,
+  slot: Slot,
+  card: OracleCard,
+) => Effect[] | BlockReading | null;
 
 const whenCostObject = (selector: Selector, then: Effect[], otherwise: Effect[]): Effect => ({
   op: 'conditionalEffect',
@@ -497,7 +507,222 @@ const BLOCKS: readonly (readonly [RegExp, Block])[] = [
           ];
     },
   ],
+  // Martyr's Cause, Penance and Dark Sphere: the source is chosen as the ability resolves.
+  [
+    /^the next time a (?:(black|red|white|blue|green) or (black|red|white|blue|green) )?source of your choice would deal damage (?:(to any target|to you) )?this turn, prevent (that|half that) damage(, rounded down)?$/,
+    (m, slot) => {
+      if ((m[4] === 'half that') !== (m[5] !== undefined)) return null;
+      return [
+        {
+          op: 'createDamageShield',
+          chosenSource: true,
+          oneShot: true,
+          ...(m[3] === 'to you'
+            ? { player: 'you' as const }
+            : m[3] === 'to any target'
+              ? { target: slot({ kind: 'anyTarget' }), dealtTo: true as const }
+              : { anyRecipient: true as const }),
+          ...(m[1] === undefined
+            ? {}
+            : {
+                sourceColors: [
+                  COLOR_LETTERS[m[1]] as Color,
+                  COLOR_LETTERS[m[2] as string] as Color,
+                ],
+              }),
+          ...(m[4] === 'half that' ? { half: true as const } : {}),
+        },
+      ];
+    },
+  ],
+  // Eiganjo Castle.
+  [
+    /^prevent the next (\d+) damage that would be dealt to target (legendary )?creature this turn$/,
+    (m, slot) => [
+      {
+        op: 'createDamageShield',
+        target: slot({
+          kind: 'creature',
+          ...(m[2] === undefined ? {} : { filter: ofSupertype('Legendary') }),
+        }),
+        dealtTo: true,
+        next: constant(Number(m[1])),
+      },
+    ],
+  ],
+  // Luck Bobblehead.
+  [
+    /^roll x six-sided dice, where x is (the number of .+?)\. create a tapped treasure token for each even result\. if you rolled 6 exactly seven times, you win the game$/,
+    (m, _slot, card) => {
+      const count = parseDynamicCountValue(m[1] as string, card);
+      return count === null
+        ? null
+        : [
+            {
+              op: 'rollDice',
+              count,
+              sides: 6,
+              tokenPerEven: TREASURE,
+              winIfRolled: { result: 6, times: 7 },
+            },
+          ];
+    },
+  ],
+  // Agility Bobblehead and Endurance Bobblehead: X is counted once, as the ability is activated.
+  [
+    /^up to x target creatures you control each gain haste until end of turn and can't be blocked this turn except by creatures with haste, where x is (the number of .+?) as you activate this ability$/,
+    (m, slot, card) => {
+      const atMost = parseDynamicCountValue(m[1] as string, card);
+      if (atMost === null) return null;
+      const targetSlot = slot(upToYourCreatures(atMost));
+      return [
+        { op: 'grantKeywordEachChosenUntilEot', targetSlot, keyword: 'haste' },
+        {
+          op: 'cantBeBlockedEachChosen',
+          targetSlot,
+          exceptBy: allOf(ofType('Creature'), { kind: 'hasKeyword', keyword: 'haste' }),
+        },
+      ];
+    },
+  ],
+  [
+    /^up to x target creatures you control get \+(\d+)\/\+(\d+) and gain indestructible until end of turn, where x is (the number of .+?) as you activate this ability$/,
+    (m, slot, card) => {
+      const atMost = parseDynamicCountValue(m[3] as string, card);
+      if (atMost === null) return null;
+      const targetSlot = slot(upToYourCreatures(atMost));
+      return [
+        {
+          op: 'pumpEachChosenUntilEot',
+          targetSlot,
+          power: Number(m[1]),
+          toughness: Number(m[2]),
+        },
+        { op: 'grantKeywordEachChosenUntilEot', targetSlot, keyword: 'indestructible' },
+      ];
+    },
+  ],
+  // Perception Bobblehead.
+  [
+    /^look at the top x cards of your library, where x is (the number of .+?)\. you may cast a spell with mana value (\d+) or less from among them without paying its mana cost\. put the rest on the bottom of your library in a random order$/,
+    (m, _slot, card) => {
+      const count = parseDynamicCountValue(m[1] as string, card);
+      return count === null
+        ? null
+        : [{ op: 'lookAtTopCastOneFree', count, manaValueAtMost: Number(m[2]) }];
+    },
+  ],
+  // Oona, Queen of the Fae.
+  [
+    /^choose a color\. target opponent exiles the top x cards of their library\. for each card of the chosen color exiled this way, create a 1\/1 blue and black faerie rogue creature token with flying$/,
+    (_m, slot) => [
+      {
+        op: 'exileTopTokenPerChosenColor',
+        target: slot({ kind: 'player', controller: 'opponent' }),
+        count: { kind: 'xValue' },
+        token: FAERIE_ROGUE_1_1,
+      },
+    ],
+  ],
+  // Hex Parasite.
+  [
+    new RegExp(
+      `^remove up to x counters from target permanent\\. for each counter removed this way, ${SELF} gets \\+1/\\+0 until end of turn$`,
+    ),
+    (_m, slot) => [
+      {
+        op: 'removeUpToCountersPumpSource',
+        target: slot({ kind: 'permanent' }),
+        count: { kind: 'xValue' },
+      },
+    ],
+  ],
+  // Gristle Glutton: the discard isn't optional; with an empty hand nothing is drawn.
+  [
+    /^discard a card\. if you do, draw a card$/,
+    () => [{ op: 'discardOneThen', then: [{ op: 'draw', count: constant(1) }] }],
+  ],
+  // Horde of Notions. No Elemental card is a land, so "play" only ever casts a spell.
+  [
+    /^you may play target (.+ card) from your graveyard without paying its mana cost$/,
+    (m, slot, card) => {
+      const filter = parseSearchFilter(m[1] as string, card);
+      return filter === null || m[1] !== 'elemental card'
+        ? null
+        : [
+            {
+              op: 'castTargetFromGraveyardFree',
+              target: slot({ kind: 'cardInGraveyard', graveyardOwnerScope: 'controller', filter }),
+              optional: true,
+            },
+          ];
+    },
+  ],
+  // Elven Passage. An Elf you control is beheld without asking which (CR 701.4a).
+  [
+    /^search your library for a basic land card, put it onto the battlefield tapped, then shuffle\. you may behold an? ([a-z]+)\. if you do, untap that land$/,
+    (m, _slot, card) => {
+      const kind = parseSearchFilter(`${m[1] as string} card`, card);
+      if (kind?.kind !== 'subtype') return null;
+      return [
+        {
+          op: 'searchLibrary',
+          filter: allOf(ofSupertype('Basic'), ofType('Land')),
+          destinations: [{ zone: 'battlefield', tapped: true }],
+          bind: 'found',
+        },
+        SHUFFLE,
+        {
+          op: 'untapBoundIf',
+          binding: 'found',
+          condition: {
+            kind: 'anyOf',
+            of: [
+              { kind: 'countPermanents', selector: kind, scope: 'you', cmp: '>=', n: 1 },
+              { kind: 'mayRevealCardFromHand', subtypes: [kind.value], behold: true },
+            ],
+          },
+        },
+      ];
+    },
+  ],
+  // Lena, Selfless Champion: her power as she last existed on the battlefield.
+  [
+    new RegExp(
+      `^creatures you control with power less than ${SELF}'s power gain indestructible until end of turn$`,
+    ),
+    () => [
+      {
+        op: 'grantKeywordEachUntilEot',
+        selector: allOf(ofType('Creature'), YOURS, { kind: 'powerAtMostSource', strict: true }),
+        keyword: 'indestructible',
+      },
+    ],
+  ],
+  // Beguiler of Wills: the bound is counted on activation and again on resolution.
+  [
+    /^gain control of target creature with power less than or equal to (the number of .+)$/,
+    (m, slot, card) => {
+      const targetsX = parseDynamicCountValue(m[1] as string, card);
+      return targetsX === null
+        ? null
+        : {
+            effects: [
+              {
+                op: 'gainControlTarget',
+                target: slot({ kind: 'creature', filter: { kind: 'powerAtMostX' } }),
+              },
+            ],
+            targetsX,
+          };
+    },
+  ],
 ];
+
+/** "Up to X target creatures you control", X worked out as the ability is activated. */
+function upToYourCreatures(atMost: Value): TargetSpec {
+  return { kind: 'creature', controller: 'you', count: { min: 0, max: Infinity }, atMost };
+}
 
 const COLOR_LETTERS: Record<string, Color> = {
   white: 'W',
@@ -512,16 +737,18 @@ export function parseActivatedBlock(
   card: OracleCard,
   costs: readonly AbilityCost[],
   targets: TargetSpec[],
-): Effect[] | null {
+): BlockReading | null {
   const body = text.toLowerCase().trim().replace(/\.$/, '');
   for (const [pattern, read] of BLOCKS) {
     const match = body.match(pattern);
     if (match === null) continue;
     const slots: TargetSpec[] = [];
-    const effects = read(match, (spec) => targets.length + slots.push(spec) - 1, card);
-    if (effects === null || (readsCostObject(effects) && !takesOneObject(costs))) continue;
+    const reading = read(match, (spec) => targets.length + slots.push(spec) - 1, card);
+    if (reading === null) continue;
+    const block = Array.isArray(reading) ? { effects: reading } : reading;
+    if (readsCostObject(block.effects) && !takesOneObject(costs)) continue;
     targets.push(...slots);
-    return effects;
+    return block;
   }
   return null;
 }
