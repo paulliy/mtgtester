@@ -87,6 +87,8 @@ export interface ValueScope {
   treasureManaSpent?: number;
   /** Mana from snow permanents that was spent to cast this spell ("for each {S} spent"). */
   snowManaSpent?: number;
+  /** How many colors of mana were spent to cast this spell (converge, sunburst). */
+  colorsOfManaSpent?: number;
   /** Life paid to activate the ability that fired an `activatesAbility` trigger (Verrak). */
   lifePaid?: number;
   /** Energy paid by a preceding variable-payment effect in this same resolution. */
@@ -200,6 +202,7 @@ export type TriggerScope = Pick<
   | 'manaSpent'
   | 'treasureManaSpent'
   | 'snowManaSpent'
+  | 'colorsOfManaSpent'
   | 'eventPlayerId'
   | 'attackGroupIds'
   | 'eventGroupIds'
@@ -398,6 +401,8 @@ export type Value =
   | { kind: 'treasureManaSpent' }
   /** "The amount of {S} spent to cast this spell" (Graven Lore), CR 107.4h. */
   | { kind: 'snowManaSpent' }
+  /** "The number of colors of mana spent to cast this spell" (Painful Truths, Pentad Prism). */
+  | { kind: 'colorsOfManaSpent' }
   | { kind: 'energyPaid' }
   /** "Equal to the result": the die a `rollDie` earlier in this resolution rolled (CR 706). */
   | { kind: 'dieRolled' }
@@ -451,7 +456,8 @@ export type Value =
   /** Number of distinct colors in the controller's commanders' color identity. */
   | { kind: 'commanderIdentityColorCount' }
   /** Among the commanders the player owns on the battlefield or in the command zone (Visions of Glory). */
-  | { kind: 'greatestCommanderManaValue' }
+  /** `anyZone`: "among your commanders" (Cactus Preserve), wherever each one is. */
+  | { kind: 'greatestCommanderManaValue'; anyZone?: true }
   | { kind: 'lifeTotal'; scope?: 'you' | 'eventPlayer' }
   | { kind: 'countOpponentsWithFewerCreatures' }
   /** "The number of opponents who control more lands than you" (Priest of the Blessed Graf). */
@@ -632,6 +638,7 @@ export function isDynamicValue(value: Value): boolean {
     case 'manaSpent':
     case 'treasureManaSpent':
     case 'snowManaSpent':
+    case 'colorsOfManaSpent':
     case 'energyPaid':
     case 'dieRolled':
     case 'damageDealtThisWay':
@@ -845,6 +852,7 @@ export function needsScope(value: Value): boolean {
     case 'manaSpent':
     case 'treasureManaSpent':
     case 'snowManaSpent':
+    case 'colorsOfManaSpent':
     case 'energyPaid':
     case 'dieRolled':
     case 'damageDealtThisWay':
@@ -1169,6 +1177,7 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
     case 'manaSpent':
     case 'treasureManaSpent':
     case 'snowManaSpent':
+    case 'colorsOfManaSpent':
     case 'energyPaid':
     case 'dieRolled':
     case 'damageDealtThisWay':

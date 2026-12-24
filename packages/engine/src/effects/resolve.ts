@@ -89,7 +89,12 @@ import {
 import { assertDelayedTriggerEvent } from '../cards/trigger-contracts';
 import { queueAbilityCopy, queueReplicateCopy, queueSpellCopy } from '../stack/copy';
 import { chooseReplicateTargets } from '../stack/replicate-targets';
-import { allStackTargets, changeSingleStackTarget, chooseNewStackTargets } from '../stack/retarget';
+import {
+  allStackTargets,
+  changeSingleStackTarget,
+  changeStackTargetTo,
+  chooseNewStackTargets,
+} from '../stack/retarget';
 import {
   createPreparedCopy,
   creatureTypeChoicesFor,
@@ -188,6 +193,7 @@ import {
   addGeneric,
   canPay,
   describeManaCost,
+  creatureManaFits,
   entryIsUsable,
   manaCostTextOf,
   planPayment,
@@ -4598,6 +4604,13 @@ function* executeAbilityEffects(
       case 'changeSingleTarget': {
         const entry = ctx.state.stack.find((candidate) => candidate.id === ref(effect.target));
         if (entry !== undefined) yield* changeSingleStackTarget(ctx, entry, controller.id);
+        break;
+      }
+      case 'changeTargetToSource': {
+        const entry = ctx.state.stack.find((candidate) => candidate.id === ref(effect.target));
+        // A source that left the battlefield is a new object, or none (CR 400.7).
+        if (entry !== undefined && source.id !== undefined && findPermanent(ctx, source.id))
+          yield* changeStackTargetTo(ctx, entry, controller.id, source.id);
         break;
       }
       case 'chooseNewTargets': {
@@ -18626,6 +18639,7 @@ export function* payManaCost(
   spellHaste?: true | 'permanent';
   treasureManaSpent: number;
   snowManaSpent: number;
+  colorsOfManaSpent: number;
   manaSpent: number;
   /** Creatures tapped for convoke: each paid one mana of the cost (CR 702.51a). */
   creaturesConvoked: number;
@@ -18865,6 +18879,7 @@ export function* payManaCost(
       ...(source.hasteWhen === undefined ? {} : { hasteWhen: source.hasteWhen }),
       ...(fromTreasure ? { fromTreasure: true as const } : {}),
       ...(source.snow === true ? { snow: true as const } : {}),
+      ...(source.creature === true ? { creature: true as const } : {}),
       ...(source.persistent === true ? { persistent: true } : {}),
       ...(source.convoke === true ? { convoked: true as const } : {}),
     }));
@@ -18891,7 +18906,10 @@ export function* payManaCost(
     ...convokedEntries,
   ];
   const paidManaCost = plan.resolvedCost ?? cost;
-  const spent = selectEntriesToSpend(eligible, paidManaCost);
+  const spent = selectEntriesToSpend(
+    eligible.filter((entry) => creatureManaFits(cost, entry)),
+    paidManaCost,
+  );
   if (spent === null) {
     throw new Error(`engine bug: payment shortfall for ${player.id} after producing mana`);
   }
@@ -18954,6 +18972,12 @@ export function* payManaCost(
         : 0,
     snowManaSpent:
       purpose.kind === 'castSpell' ? spent.filter((entry) => entry.snow === true).length : 0,
+    // A creature tapped for convoke isn't mana, so it counts for no color.
+    colorsOfManaSpent: new Set(
+      spent
+        .filter((entry) => entry.convoked !== true && entry.symbol !== 'C')
+        .map((entry) => entry.symbol),
+    ).size,
     manaSpent,
     creaturesConvoked: spent.filter((entry) => entry.convoked === true).length,
   };

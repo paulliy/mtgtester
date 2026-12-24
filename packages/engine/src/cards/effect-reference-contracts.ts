@@ -142,6 +142,7 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   phaseOutEachChosen: { targetSlot: many(permanent) },
   controllerHexproofUntilEot: {},
   changeSingleTarget: { target: stack },
+  changeTargetToSource: { target: stack },
   chooseNewTargets: { target: stack },
   exileGraveyardEventCard: {},
   graveyardEventCardsToBattlefield: {},

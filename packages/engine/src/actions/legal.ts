@@ -89,6 +89,7 @@ import {
   planPayment,
   subtractColored,
   subtractGeneric,
+  pipsPayableWithLife,
   totalPips,
   withX,
 } from '../mana/cost';
@@ -130,7 +131,7 @@ import {
   lifeBudget,
   castMatchingSpellThisTurn,
   hasOwnRuleStatic,
-  spendsAnyTypeToCast,
+  spellCostAsSpent,
 } from '../state/queries';
 import { spellManaValue, faceDownSpellOracleId } from '../state/objects';
 import type {
@@ -1120,10 +1121,9 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
     ) =>
       planSpellPayment(paymentCtx, paymentPlayer, {
         mana:
-          (fromExile &&
-            obj.playableUntilEotBy === player.id &&
-            obj.spendAsAnyTypeWhileExiled === true) ||
-          spendsAnyTypeToCast(ctx, player.id, { def: paymentDefinition, cardId: obj.cardId })
+          fromExile &&
+          obj.playableUntilEotBy === player.id &&
+          obj.spendAsAnyTypeWhileExiled === true
             ? anyTypeCost(mana)
             : fromExile &&
                 obj.playableUntilEotBy === player.id &&
@@ -1577,7 +1577,8 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
           ) {
             const floor = reduceBest(addManaCosts(costWithX(0), additionalManaCost), 0);
             const capacity = fixedManaCapacity(castCtx, paymentPlayer);
-            if (capacity !== null && totalPips(floor) - (floor.phyrexian?.length ?? 0) > capacity) {
+            if (capacity !== null && totalPips(floor) - pipsPayableWithLife(floor, lifeBudget(castCtx, paymentPlayer)) >
+                capacity) {
               if (!VERIFY_MANA_CAPACITY) return null;
               ruledOutAt = options.length;
             }

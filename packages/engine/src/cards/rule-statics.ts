@@ -791,6 +791,14 @@ export type RuleStatic =
   | { kind: 'improvise' }
   /** "You may tap any number of untapped creatures you control. … costs {1} less … for each" (Explosive Singularity). */
   | { kind: 'tapCreaturesDiscount' }
+  /** "Spend only mana produced by creatures to cast this spell" (Myr Superion). */
+  | { kind: 'onlyCreatureMana' }
+  /** "Your opponents play with their hands revealed" (Telepathy). */
+  | { kind: 'opponentsRevealHands' }
+  /** "Instant and sorcery spells you control have lifelink" (Heartflame Duelist). */
+  | { kind: 'spellsHaveLifelink'; filter: Selector }
+  /** "For each {B} in a cost, you may pay 2 life rather than pay that mana" (K'rrik). */
+  | { kind: 'payLifeForBlackMana' }
   /** "You can spend mana of any type to cast creature spells" (Vizier of the Menagerie). */
   | { kind: 'spendAnyTypeToCast'; filter: Selector }
   /**

@@ -80,6 +80,23 @@ export function* chooseNewStackTargets(
   );
 }
 
+/** What `entry`'s targets are judged against, as an announcement of that object would. */
+function targetContextOf(ctx: GameContext, entry: EngineStackObject) {
+  return {
+    controllerId: entry.controllerId,
+    sourceCardId: entry.sourceCardId,
+    ...targetingSourceFields({
+      traits: stackSourceTraits(ctx, entry),
+      kind: entry.kind === 'spell' ? 'spell' : 'ability',
+    }),
+    chosenTargets: entry.targets,
+    ...(entry.triggerScope?.eventPlayerId === undefined
+      ? {}
+      : { eventPlayerId: entry.triggerScope.eventPlayerId }),
+    ...(entry.sourceFacts === undefined ? {} : { sourceFacts: entry.sourceFacts }),
+  };
+}
+
 /**
  * "Change the target of target spell or ability with a single target" (Bolt Bend, CR 115.7a):
  * the object must change to another legal target if one exists, and keeps its target otherwise.
@@ -95,19 +112,7 @@ export function* changeSingleStackTarget(
   if (entry.ability === null || positions.length !== 1) return;
   const position = positions[0]!;
   const targetSpec = entry.ability.targets[position.slot]!;
-  const targetContext = {
-    controllerId: entry.controllerId,
-    sourceCardId: entry.sourceCardId,
-    ...targetingSourceFields({
-      traits: stackSourceTraits(ctx, entry),
-      kind: entry.kind === 'spell' ? 'spell' : 'ability',
-    }),
-    chosenTargets: entry.targets,
-    ...(entry.triggerScope?.eventPlayerId === undefined
-      ? {}
-      : { eventPlayerId: entry.triggerScope.eventPlayerId }),
-    ...(entry.sourceFacts === undefined ? {} : { sourceFacts: entry.sourceFacts }),
-  };
+  const targetContext = targetContextOf(ctx, entry);
   const choices = withinGroupLimits(
     ctx,
     targetSpec,
@@ -134,6 +139,19 @@ export function* changeSingleStackTarget(
   };
   const chosen = choices[choice.index];
   if (chosen === undefined) throw new Error('engine bug: invalid new stack target');
+  replaceStackTarget(ctx, entry, position, chosen, chooserId);
+}
+
+type TargetPosition = ReturnType<typeof spellTargetOccurrences>[number];
+
+/** `entry` now targets `chosen` at `position`, which announces it like a cast would. */
+function replaceStackTarget(
+  ctx: GameContext,
+  entry: EngineStackObject,
+  position: TargetPosition,
+  chosen: ObjectId,
+  chooserId: PlayerId,
+): void {
   if (position.ordinal === undefined) entry.targets[position.slot] = chosen;
   else entry.countTargets![position.slot]![position.ordinal] = chosen;
   if (entry.divisionAmounts?.[position.id] !== undefined) {
@@ -154,6 +172,76 @@ export function* changeSingleStackTarget(
     'spellTargetChanged',
     { spell: entry.description, from: position.id, to: chosen },
     chooserId,
+  );
+}
+
+/**
+ * "Change a target of target spell or ability to this creature" (Spellskite, CR 115.7b): exactly
+ * one target becomes `newTarget`, chosen by `chooserId` when several could. A change that would
+ * make `newTarget` or another of the object's targets illegal can't be made.
+ */
+export function* changeStackTargetTo(
+  ctx: GameContext,
+  entry: EngineStackObject,
+  chooserId: PlayerId,
+  newTarget: ObjectId,
+): GameGen<void> {
+  const { ability } = entry;
+  if (ability === null) return;
+  const context = targetContextOf(ctx, entry);
+  const positions = spellTargetOccurrences(entry);
+  const legalAt = (at: TargetPosition, id: ObjectId, targets: ObjectId[]): boolean =>
+    targetIsLegal(ctx, ability.targets[at.slot]!, id, { ...context, chosenTargets: targets });
+  const changeable = positions.filter((position) => {
+    const spec = ability.targets[position.slot]!;
+    if (position.id === newTarget) return false;
+    const after = [...entry.targets];
+    if (position.ordinal === undefined) after[position.slot] = newTarget;
+    const others = positions.filter((other) => other !== position);
+    // One instance of the word "target" can't choose the same object twice (CR 115.3).
+    const sameSlot = others.filter((other) => other.slot === position.slot);
+    if (sameSlot.some((other) => other.id === newTarget)) return false;
+    return (
+      targetDomainCandidates(ctx, spec.kind).includes(newTarget) &&
+      legalAt(position, newTarget, after) &&
+      withinGroupLimits(
+        ctx,
+        spec,
+        sameSlot.map((other) => other.id as ObjectId),
+        [newTarget],
+      ).length > 0 &&
+      others.every(
+        (other) =>
+          !legalAt(other, other.id as ObjectId, entry.targets) ||
+          legalAt(other, other.id as ObjectId, after),
+      )
+    );
+  });
+  if (changeable.length === 0) return;
+  let position = changeable[0]!;
+  if (changeable.length > 1) {
+    const choice = yield {
+      decisionType: 'general',
+      player: chooserId,
+      prompt: `Choose which target of ${entry.description} to change to ${targetName(ctx, newTarget)}.`,
+      options: changeable.map((at) => ({
+        type: 'changeTarget',
+        description: `Change ${targetName(ctx, at.id as ObjectId)}`,
+      })),
+    };
+    const picked = changeable[choice.index];
+    if (picked === undefined) throw new Error('engine bug: invalid target to change');
+    position = picked;
+  }
+  replaceStackTarget(ctx, entry, position, newTarget, chooserId);
+}
+
+/** What a target is called in a prompt: a permanent, an object on the stack or a player. */
+function targetName(ctx: GameContext, id: ObjectId): string {
+  return (
+    findPermanent(ctx, id)?.name ??
+    ctx.state.stack.find((candidate) => candidate.id === id)?.description ??
+    id
   );
 }
 

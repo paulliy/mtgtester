@@ -544,6 +544,8 @@ export interface ManaEntry {
   fromTreasure?: true;
   /** A snow permanent made this mana (CR 107.4h): it can pay {S}. */
   snow?: true;
+  /** A creature on the battlefield made this mana (Myr Superion). */
+  creature?: true;
   /** Survives `emptyManaPools` at the end of a step/phase (CR 500.4 exception — Klauth). */
   persistent?: boolean | 'combat';
   /**
@@ -1305,6 +1307,8 @@ export type Effect =
   | { op: 'returnSpellToOwnerHand'; target: EffectRef }
   /** "Change the target of target spell or ability with a single target" (CR 115.7a). */
   | { op: 'changeSingleTarget'; target: EffectRef }
+  /** "Change a target of target spell or ability to this creature" (Spellskite, CR 115.7b). */
+  | { op: 'changeTargetToSource'; target: EffectRef }
   /** "You may choose new targets for target spell or ability" (CR 115.7d); not a copy. */
   | { op: 'chooseNewTargets'; target: EffectRef }
   /** Exile the exact graveyard incarnation that fired this card-zone trigger. */

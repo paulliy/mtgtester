@@ -46,6 +46,8 @@ export interface ParsedManaCost {
   snow?: number;
   /** Internal casting permission: colored pips may be paid with mana of any color. */
   spendAsAnyColor?: true;
+  /** "Spend only mana produced by creatures to cast this spell" (Myr Superion). */
+  onlyCreatureMana?: true;
 }
 
 export interface ManaCostParseResult {
@@ -293,6 +295,8 @@ export interface ManaSource {
   oncePerTurn?: true;
   /** Its mana comes from a snow permanent and nothing else adds to it: it can pay {S} (CR 107.4h). */
   snow?: true;
+  /** A creature makes it, and nothing else adds to it (Myr Superion). */
+  creature?: true;
   /** Automatic payment never activates it: only its controller does, by hand (`mana/manual.ts`). */
   handOnly?: true;
   /**
@@ -422,6 +426,19 @@ export interface LifeBudget {
   factor: number;
   /** True when more life is paid after the mana, so every payment here counts at its full loss. */
   moreToPay: boolean;
+  /** "For each {B} in a cost, you may pay 2 life rather than pay that mana" (K'rrik). */
+  blackForLife?: true;
+}
+
+/** How many pips of `cost` the payer may pay with life instead of mana. */
+export function pipsPayableWithLife(
+  cost: ParsedManaCost,
+  life: Pick<LifeBudget, 'blackForLife'>,
+): number {
+  const phyrexian = cost.phyrexian?.length ?? 0;
+  if (life.blackForLife !== true) return phyrexian;
+  const hybrid = (cost.hybrid ?? []).filter((colors) => colors.includes('B')).length;
+  return phyrexian + cost.colored.B + hybrid;
 }
 
 /** A plain life total is a budget nothing multiplies. */
@@ -470,6 +487,19 @@ function largestLifeLast(plan: PaymentPlan | null, budget: LifeBudget): PaymentP
   if (plan === null || budget.factor <= 1) return plan;
   const tapSources = [...plan.tapSources].sort((a, b) => lifePaidBy(a) - lifePaidBy(b));
   return { ...plan, tapSources, tapCardIds: tapSources.map((source) => source.cardId) };
+}
+
+/** Mana, or a source of it, that may pay a cost creatures' mana alone can pay. Convoke isn't mana. */
+export function creatureManaFits(
+  cost: Pick<ParsedManaCost, 'onlyCreatureMana'>,
+  mana: { creature?: true; convoke?: true; convoked?: true },
+): boolean {
+  return (
+    cost.onlyCreatureMana !== true ||
+    mana.creature === true ||
+    mana.convoke === true ||
+    mana.convoked === true
+  );
 }
 
 /** Is this mana spendable on the payment in progress? Unrestricted mana always is. */
@@ -528,6 +558,25 @@ function planPaymentWith(
 ): PaymentPlan | null {
   if ((cost.snow ?? 0) > 0)
     return planWithSnow(cost, poolEntries, sources, allows, budget, phyrexianLife);
+  // K'rrik: a {B} is then a pip payable with {B} or 2 life. A hybrid pip becomes a {B} first, if
+  // that's how its payer chooses to pay it, so those are chosen before.
+  if (
+    budget.blackForLife === true &&
+    cost.colored.B > 0 &&
+    (cost.hybrid?.length ?? 0) === 0 &&
+    (cost.phyrexian?.length ?? 0) === 0
+  ) {
+    const { blackForLife: _spent, ...plain } = budget;
+    const pips: Color[] = Array.from({ length: cost.colored.B }, () => 'B');
+    return planPaymentWith(
+      { ...cost, colored: { ...cost.colored, B: 0 }, phyrexian: pips },
+      poolEntries,
+      sources,
+      allows,
+      plain,
+      phyrexianLife,
+    );
+  }
   // CR 119.4b: even below zero, no-life payments and Phyrexian pips paid with mana are legal.
   const covers: LifeCheck = (paid) => lifeCovers(budget, paid, phyrexianLife);
   if ((cost.phyrexian?.length ?? 0) > 0) {
@@ -544,7 +593,7 @@ function planPaymentWith(
       colored: ParsedManaCost['colored'],
       lifePaid: number,
     ): PaymentPlan | null => {
-      if (!lifeCovers(budget, [], lifePaid)) return null;
+      if (!lifeCovers(budget, [], phyrexianLife + lifePaid)) return null;
       const key = `${index}|${ALL_COLORS.map((c) => colored[c]).join(',')}|${lifePaid}`;
       if (failed.has(key)) return null;
       const plan = expandAt(index, colored, lifePaid);
@@ -562,13 +611,20 @@ function planPaymentWith(
           colored,
         };
         delete resolvedCost.phyrexian;
-        const plan = planPaymentWith(resolvedCost, poolEntries, sources, allows, budget, lifePaid);
+        const plan = planPaymentWith(
+          resolvedCost,
+          poolEntries,
+          sources,
+          allows,
+          budget,
+          phyrexianLife + lifePaid,
+        );
         return plan === null
           ? null
           : {
               ...plan,
               lifePaid: (plan.lifePaid ?? 0) + lifePaid,
-              resolvedCost,
+              resolvedCost: plan.resolvedCost ?? resolvedCost,
             };
       }
       const color = pips[index] as Color;
@@ -593,6 +649,7 @@ function planPaymentWith(
             colorless: cost.colorless,
             colored,
             ...(cost.spendAsAnyColor === true ? { spendAsAnyColor: true as const } : {}),
+            ...(cost.onlyCreatureMana === true ? { onlyCreatureMana: true as const } : {}),
           },
           poolEntries,
           sources,
@@ -601,7 +658,12 @@ function planPaymentWith(
           phyrexianLife,
         );
       }
-      for (const color of cost.hybrid![index]!) {
+      // A {B} may cost life (K'rrik), so the other color comes first.
+      const colors =
+        budget.blackForLife === true
+          ? [...cost.hybrid![index]!].sort((a, b) => Number(a === 'B') - Number(b === 'B'))
+          : cost.hybrid![index]!;
+      for (const color of colors) {
         const result = expand(index + 1, { ...colored, [color]: colored[color] + 1 });
         if (result !== null) return result;
       }
@@ -622,8 +684,12 @@ function planPaymentWith(
         }
       : cost;
   // Drop everything this payment may not legally spend, then solve the unrestricted problem.
-  const usableEntries = poolEntries.filter((e) => entryIsUsable(e, allows));
-  const usableSources = sources.filter((s) => s.restriction === undefined || allows(s.restriction));
+  const usableEntries = poolEntries.filter(
+    (e) => entryIsUsable(e, allows) && creatureManaFits(cost, e),
+  );
+  const usableSources = sources.filter(
+    (s) => (s.restriction === undefined || allows(s.restriction)) && creatureManaFits(cost, s),
+  );
 
   // Sources that cost mana to activate are held back for a second pass (see `solveWithCostly`):
   // the first pass is byte-identical to the payment this function has always planned, so every
@@ -648,6 +714,32 @@ function planPaymentWith(
     covers,
     cost,
   );
+}
+
+/**
+ * `planPayment` for a spell that counts the colors of mana spent to cast it (sunburst, converge):
+ * as many different colors as the payer can make go to its generic cost.
+ */
+export function planWithMostColors(...args: Parameters<typeof planPayment>): PaymentPlan | null {
+  const [cost, ...rest] = args;
+  const missing = ALL_COLORS.filter((color) => cost.colored[color] === 0);
+  const picks = Array.from({ length: 2 ** missing.length }, (_, bits) =>
+    missing.filter((_color, index) => (bits >> index) % 2 === 1),
+  )
+    .filter((colors) => colors.length > 0 && colors.length <= cost.generic)
+    .sort((a, b) => b.length - a.length);
+  for (const colors of picks) {
+    const colored = { ...cost.colored };
+    for (const color of colors) colored[color] += 1;
+    const asked = { ...cost, generic: cost.generic - colors.length, colored };
+    // These pips are generic mana, which K'rrik's life can't pay.
+    const [pool, sources, allows, life] = rest;
+    const budget = typeof life === 'object' ? { ...life } : life;
+    if (typeof budget === 'object') delete budget.blackForLife;
+    const plan = planPayment(asked, pool, sources, allows, budget);
+    if (plan !== null) return { ...plan, resolvedCost: plan.resolvedCost ?? asked };
+  }
+  return planPayment(...args);
 }
 
 /**

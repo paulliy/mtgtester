@@ -1428,6 +1428,17 @@ function parseTargetClauseUntraced(
       relative[2] === undefined ? CHOSEN_SUBTYPE : { kind: 'sameNameAsSource' };
     return { ...rest, filter: rest.filter === undefined ? same : allOf(rest.filter, same) };
   }
+  // "attacking creature with lesser power" (mentor), "creature it's blocking" (Tinder Wall).
+  const toSource = cleaned.match(/^(.+?) (?:(with lesser power)|(?:it's|~ is|this creature is) blocking)$/);
+  if (toSource !== null) {
+    const rest = parseTargetClauseUntraced(toSource[1] as string);
+    if (rest === null || rest.kind !== 'creature') return null;
+    const which: Selector =
+      toSource[2] === undefined
+        ? { kind: 'blockedBySource' }
+        : { kind: 'powerAtMostSource', strict: true };
+    return { ...rest, filter: rest.filter === undefined ? which : allOf(rest.filter, which) };
+  }
   // "creature you control without flying" (Salvation Swan).
   const lacking = cleaned.match(/^(.+ you control) without ([a-z ]+)$/);
   if (lacking !== null) {

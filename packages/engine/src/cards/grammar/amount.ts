@@ -361,6 +361,8 @@ function parseDynamicCountValueUntraced(
   // "The amount of {S} spent to cast this spell" (Blessing of Frost, CR 107.4h).
   if (/^the (?:amount|number) of \{s\} spent to cast this spell$/i.test(text))
     return { kind: 'snowManaSpent' };
+  if (text === 'the number of colors of mana spent to cast this spell')
+    return { kind: 'colorsOfManaSpent' };
   if (text === 'your life total') return { kind: 'lifeTotal', scope: 'you' };
   if (text === 'the number of card types among cards in your graveyard')
     return { kind: 'cardTypesInYourGraveyard' };
@@ -476,6 +478,8 @@ function parseMoreCounts(text: string, card: OracleCard): Value | null {
     'the greatest mana value of a commander you own on the battlefield or in the command zone'
   )
     return { kind: 'greatestCommanderManaValue' };
+  if (text === 'the greatest mana value among your commanders')
+    return { kind: 'greatestCommanderManaValue', anyZone: true };
   const more = text.match(/^the number of opponents who control more (.+) than you$/);
   if (more !== null) {
     const selector = parseSubject(more[1] as string, card);

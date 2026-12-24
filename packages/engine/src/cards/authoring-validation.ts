@@ -550,6 +550,7 @@ function abilityScopeFields(
     fields.add('manaSpent');
     fields.add('treasureManaSpent');
     fields.add('snowManaSpent');
+    fields.add('colorsOfManaSpent');
   }
   return fields;
 }
