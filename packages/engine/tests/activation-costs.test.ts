@@ -83,9 +83,7 @@ const p1 = (choose: string, targets?: string[]) => ({
   ...(targets === undefined ? {} : { targets }),
 });
 
-const MODELED = fixture.cards
-  .map(({ card }) => card.name)
-  .filter((name) => name !== 'Night Soil');
+const MODELED = fixture.cards.map(({ card }) => card.name).filter((name) => name !== 'Night Soil');
 
 describe('activation costs', () => {
   it.each(MODELED)('%s parses with no unread line', (name) => {
