@@ -74,7 +74,7 @@ export interface SelectorCandidate {
    */
   manaCostText?: string | null;
   /** EVENT-ONLY: whether one of its activated abilities has {T} in its cost (CR 605.1a counts). */
-  hasTapAbility?: () => boolean;
+  readonly hasTapAbility?: boolean;
   /** Token-ness (CR 111.1). NOT event-only: no layer can change it. */
   isToken: boolean;
   /** Did this permanent enter the battlefield during the CURRENT turn (Neriv)? */
@@ -683,7 +683,7 @@ export function selectMatches(
     case 'hasAdventure':
       return candidate.hasAdventure === true;
     case 'hasTapAbility':
-      return candidate.hasTapAbility?.() === true;
+      return candidate.hasTapAbility === true;
     case 'powerEqualsToughness':
       return candidate.power !== undefined && candidate.power === candidate.toughness;
     case 'manaValueAtMostSourcePower':
