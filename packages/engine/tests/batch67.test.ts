@@ -122,11 +122,9 @@ const count = (name: string, player = 'P1'): number =>
 
 const cast = (name: string, ...targets: string[]) =>
   P1(`/^Cast ${name}/`, targets.length === 0 ? undefined : targets);
-const PASS = P1('Pass priority');
 
 const attack = (...defenders: string[]) => P1('Declare attackers', defenders);
 const COMBAT = { continue: { throughCombat: true } };
-const END_STEP = { continue: { toEndStep: true } };
 
 describe('batch 67', () => {
   it('refuses the wordings next to the ones it reads', () => {
