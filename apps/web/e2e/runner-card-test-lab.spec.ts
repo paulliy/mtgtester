@@ -1969,6 +1969,27 @@ const scenarioFlows: Record<string, (page: Page) => Promise<void>> = {
     await expect(page.locator('.opponent[data-seat="P2"] .counter-poison')).toContainText('1');
   },
   'myr-convert-pays-life-for-mana': async (page) => {
+    // On a middling tile five mana buttons make one row across it: they leave its power and toughness readable.
+    const convert = permanent(page, 'P1', 'Myr Convert');
+    await expect(convert.locator('.mana-tap')).toHaveCount(5);
+    const desktop = page.viewportSize()!;
+    for (const viewport of [{ width: 1680, height: 950 }, desktop, { width: 390, height: 844 }]) {
+      await page.setViewportSize(viewport);
+      await expect
+        .poll(
+          () =>
+            convert.evaluate((tile) => {
+              const corner = tile.querySelector('.corner')!.getBoundingClientRect();
+              return [...tile.querySelectorAll('.mana-tap')].filter((button) => {
+                const box = button.getBoundingClientRect();
+                return box.right > corner.left + 1 && box.bottom > corner.top + 1;
+              }).length;
+            }),
+          { message: `mana buttons over the power and toughness at ${viewport.width} wide` },
+        )
+        .toBe(0);
+    }
+    await page.setViewportSize(desktop);
     await castWith(page, hand(page, 'Scenario Owl'), { resolves: /Scenario Owl[^]*resolves/ });
     await expect(permanent(page, 'P1', 'Scenario Owl')).toHaveCount(1);
     await expect(life(page, 'P1')).toHaveText('38');
