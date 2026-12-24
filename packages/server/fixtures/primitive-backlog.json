@@ -15,6 +15,7 @@
     "Devour",
     "Global alternative cost for spells",
     "Grant retrace and umbra armor",
+    "Hand-size rule changes",
     "Incubate",
     "Sacrificed cost object's power/mana value",
     "Selector predicates in targets and statics",
@@ -667,42 +668,6 @@
     },
     {
       "rank": 19,
-      "feature": "Counterspell riders",
-      "description": "Add counter variants: counter then put on battlefield under your control, counter unless pay X with tap-lands penalty, lose life per creature for countered object's controller.",
-      "cards": 3,
-      "weightedCards": 3,
-      "weightedDecks": 46716,
-      "slotShare": 0.00005557,
-      "xmageKnown": 1,
-      "members": [
-        {
-          "name": "Desertion",
-          "rank": 7131,
-          "decks": 20430,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema can exile a countered spell but cannot put a countered artifact or creature spell onto the battlefield under your control instead."
-        },
-        {
-          "name": "Power Sink",
-          "rank": 9500,
-          "decks": 13294,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "Tapping all lands with mana abilities that the spell's controller controls and losing all unspent mana, as the consequence of not paying X, has no effect form in the schema."
-        },
-        {
-          "name": "Deny the Witch",
-          "rank": 9646,
-          "decks": 12992,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema's controllerOf reference is defined only for a permanent in a target slot, so it cannot say that the countered spell or ability's controller loses life."
-        }
-      ]
-    },
-    {
-      "rank": 20,
       "feature": "Conditional spell cost modification",
       "description": "Extend costReduction/tax with conditions: spell cast from graveyard, target is tapped, spells targeting this creature, spells the drawing player casts.",
       "cards": 3,
@@ -739,7 +704,7 @@
       ]
     },
     {
-      "rank": 21,
+      "rank": 20,
       "feature": "Announced X where a fixed number is required",
       "description": "Allow announced X (or a Value) for look-at-top counts, target counts and repeat counts (populate X times).",
       "cards": 1,
@@ -759,7 +724,7 @@
       ]
     },
     {
-      "rank": 22,
+      "rank": 21,
       "feature": "Cross-player hand and graveyard comparison values",
       "description": "Add Values for hand-size difference vs a chosen opponent, opponents with more cards in hand, and a single opponent's graveyard count.",
       "cards": 1,
@@ -779,7 +744,7 @@
       ]
     },
     {
-      "rank": 23,
+      "rank": 22,
       "feature": "Protection from creature types and players",
       "description": "Let protection name a creature type (Dogs) or a player set (each of your opponents), not only a color, multicolored or creatures.",
       "cards": 1,
@@ -799,27 +764,7 @@
       ]
     },
     {
-      "rank": 24,
-      "feature": "Hand-size rule changes",
-      "description": "Add maximum-hand-size reduction and time-limited no-maximum-hand-size.",
-      "cards": 1,
-      "weightedCards": 1,
-      "weightedDecks": 37282,
-      "slotShare": 0.00004434,
-      "xmageKnown": 0,
-      "members": [
-        {
-          "name": "Enter the Infinite",
-          "rank": 4332,
-          "decks": 37282,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The 'no maximum hand size until your next turn' duration cannot be expressed, since noMaximumHandSize is a permanent ruleStatic with no duration."
-        }
-      ]
-    },
-    {
-      "rank": 25,
+      "rank": 23,
       "feature": "Trigger events and filters that do not exist yet",
       "description": "Add trigger events/filters for combat damage to a planeswalker or creature, playing a land, a permanent entering tapped, cycling a card, and a land-entering filter on trigger doubling.",
       "cards": 2,
@@ -847,7 +792,7 @@
       ]
     },
     {
-      "rank": 26,
+      "rank": 24,
       "feature": "Division/halving Value",
       "description": "Add Value division with round-down (half the Zombies, half the non-God creatures).",
       "cards": 1,
@@ -867,7 +812,7 @@
       ]
     },
     {
-      "rank": 27,
+      "rank": 25,
       "feature": "Face-down pile split with opponent choice",
       "description": "Add two-pile split where an opponent chooses which pile goes to hand.",
       "cards": 2,
@@ -895,7 +840,7 @@
       ]
     },
     {
-      "rank": 28,
+      "rank": 26,
       "feature": "Token creation replacement generalization",
       "description": "Generalize tokenCreationReplacement to any token type (Food, Treasure, Clue), add-extra-token and choose-between-token-specs variants.",
       "cards": 1,
@@ -915,7 +860,7 @@
       ]
     },
     {
-      "rank": 29,
+      "rank": 27,
       "feature": "Modern keyword actions (venture, ring tempts, suspect, crime)",
       "description": "Add venture, the Ring tempts you, suspect state and commit-a-crime trigger.",
       "cards": 3,
@@ -951,7 +896,7 @@
       ]
     },
     {
-      "rank": 30,
+      "rank": 28,
       "feature": "Count of objects affected by the previous effect",
       "description": "Add a Value for 'for each creature destroyed/sacrificed this way' counting results of the preceding effect.",
       "cards": 1,
@@ -971,7 +916,7 @@
       ]
     },
     {
-      "rank": 31,
+      "rank": 29,
       "feature": "Mana production variants",
       "description": "Add single-shared-color X mana and optional addMana.",
       "cards": 1,
@@ -991,7 +936,7 @@
       ]
     },
     {
-      "rank": 32,
+      "rank": 30,
       "feature": "Put onto battlefield tapped and attacking or attached",
       "description": "Add ops to put a card onto the battlefield tapped and attacking, or attached to a chosen creature.",
       "cards": 1,
@@ -1011,7 +956,7 @@
       ]
     },
     {
-      "rank": 33,
+      "rank": 31,
       "feature": "Static permission to cast spells with flash",
       "description": "Add static rule letting players cast (matching) spells as though they had flash, optionally only during a given step.",
       "cards": 1,
@@ -1031,7 +976,7 @@
       ]
     },
     {
-      "rank": 34,
+      "rank": 32,
       "feature": "Select-by-target-player scope",
       "description": "Let selectors/ops scope to a targeted player's permanents (tap all, destroy all, return each commander).",
       "cards": 1,
@@ -1051,7 +996,7 @@
       ]
     },
     {
-      "rank": 35,
+      "rank": 33,
       "feature": "Counters read from events and other permanents",
       "description": "Add Values for number/kind of counters placed in the triggering event and counters on another permanent (token P/T).",
       "cards": 2,
@@ -1079,7 +1024,27 @@
       ]
     },
     {
-      "rank": 36,
+      "rank": 34,
+      "feature": "Counterspell riders",
+      "description": "Add counter variants: counter then put on battlefield under your control, counter unless pay X with tap-lands penalty, lose life per creature for countered object's controller.",
+      "cards": 1,
+      "weightedCards": 1,
+      "weightedDecks": 13294,
+      "slotShare": 0.00001581,
+      "xmageKnown": 0,
+      "members": [
+        {
+          "name": "Power Sink",
+          "rank": 9500,
+          "decks": 13294,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "Tapping all lands with mana abilities that the spell's controller controls and losing all unspent mana, as the consequence of not paying X, has no effect form in the schema."
+        }
+      ]
+    },
+    {
+      "rank": 35,
       "feature": "Unless-you-do non-mana payments",
       "description": "Support 'unless you return a land / tap two creatures' as a choice with sacrifice-or-draw fallback.",
       "cards": 1,
@@ -1099,7 +1064,7 @@
       ]
     },
     {
-      "rank": 37,
+      "rank": 36,
       "feature": "Damage-would-kill replacement: exile instead",
       "description": "Add a this-turn replacement exiling creatures damaged by the effect that would die.",
       "cards": 1,
@@ -1119,7 +1084,7 @@
       ]
     },
     {
-      "rank": 38,
+      "rank": 37,
       "feature": "Ability cost forms",
       "description": "Add AbilityCost forms: exert this permanent, return a land you control to hand, exile a creature card from graveyard.",
       "cards": 1,
@@ -1429,6 +1394,14 @@
       "by": "modeled"
     },
     {
+      "name": "Deny the Witch",
+      "by": "modeled"
+    },
+    {
+      "name": "Desertion",
+      "by": "modeled"
+    },
+    {
       "name": "Dina, Essence Brewer",
       "by": "modeled"
     },
@@ -1458,6 +1431,10 @@
     },
     {
       "name": "Endless Ranks of the Dead",
+      "by": "modeled"
+    },
+    {
+      "name": "Enter the Infinite",
       "by": "modeled"
     },
     {

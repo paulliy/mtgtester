@@ -130,6 +130,7 @@ import {
   splitSentences,
   parseReturnSelfFromGraveyard,
 } from './grammar/effect';
+import { parseChosenKindLine } from './grammar/choices';
 import { parseForEachCount } from './grammar/amount-forms';
 import { collectSlotDiagnostics, type SlotFailure } from './grammar/diagnostics';
 import type { Condition } from './condition';
@@ -7869,16 +7870,30 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
           continue;
         }
       }
+      const chosenKind = parseChosenKindLine(line, card);
+      if (chosenKind !== null) {
+        spellEffects.push(chosenKind);
+        continue;
+      }
       // "Choose a creature type. Destroy all creatures that aren't of the chosen type." (Kindred
       // Dominance): the type is chosen as the spell resolves, and the rest reads it.
       const allSentences = splitSentences(line);
       const choosesCreatureType =
         allSentences.length > 1 &&
-        /^choose a creature type\.?$/i.test((allSentences[0] as string).trim());
+        /^(?:choose|each player chooses) a creature type\.?$/i.test(
+          (allSentences[0] as string).trim(),
+        );
+      // "Each player chooses a creature type. … of a type chosen this way" (Harsh Mercy).
+      const everyoneChooses = choosesCreatureType && /^each player/i.test(line.trim());
       const sentences = choosesCreatureType
         ? allSentences
             .slice(1)
-            .map((sentence) => sentence.replace(/\bof that type\b/gi, 'of the chosen type'))
+            .map((sentence) =>
+              sentence.replace(
+                everyoneChooses ? /\bof a type chosen this way\b/gi : /\bof that type\b/gi,
+                'of the chosen type',
+              ),
+            )
         : allSentences;
       const lineEffects: Effect[] = [];
       const lineTargets: TargetSpec[] = [];
@@ -7937,6 +7952,14 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         );
         return base + lineTargets.length - 1;
       };
+      // A dig is one reading of several sentences (For the Ancestors).
+      const chosenDig = choosesCreatureType
+        ? parseLookAtTopBlock(sentences.join('. ').toLowerCase(), card)
+        : null;
+      if (chosenDig !== null && JSON.stringify(chosenDig).includes('"chosenSubtype"')) {
+        spellEffects.push({ op: 'chooseCreatureTypeThen', then: chosenDig });
+        continue;
+      }
       let allParsed = sentences.length > 0;
       let lastTarget: number | undefined;
       let lastPlayerTarget: number | undefined;
@@ -7973,7 +7996,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         if (lineTargets.length !== slotsBefore)
           lastSpellTarget =
             lineTargets.length === slotsBefore + 1 &&
-            ['spell', 'noncreatureSpell'].includes(lineTargets[slotsBefore]!.kind)
+            ['spell', 'noncreatureSpell', 'stackObject'].includes(lineTargets[slotsBefore]!.kind)
               ? base + slotsBefore
               : undefined;
       }
@@ -7988,7 +8011,11 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       if (allParsed) {
         spellTargets.push(...lineTargets);
         if (choosesCreatureType)
-          spellEffects.push({ op: 'chooseCreatureTypeThen', then: [...lineEffects] });
+          spellEffects.push({
+            op: 'chooseCreatureTypeThen',
+            ...(everyoneChooses ? { who: 'eachPlayer' as const } : {}),
+            then: [...lineEffects],
+          });
         else spellEffects.push(...lineEffects);
         continue;
       }

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "card": "Baneful Omen",
+  "supportCards": [
+    {
+      "name": "Scenario Titan",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{4}{G}",
+      "power": "5",
+      "toughness": "5"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "baneful-omen-reveals-five",
+      "title": "Baneful Omen: the revealed mana value",
+      "clauses": [1],
+      "instructions": ["Move to the end step and reveal Scenario Titan."],
+      "expectedOutcome": "Each opponent loses 5 life.",
+      "continue": {
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Baneful Omen"],
+          "libraryTop": ["Scenario Titan"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Yes|Accept|Use/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 35
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 35
+          }
+        },
+        {
+          "life": {
+            "player": "P4",
+            "equals": 35
+          }
+        }
+      ]
+    }
+  ]
+}

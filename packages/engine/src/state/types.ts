@@ -814,6 +814,8 @@ export interface EnginePlayerState extends PlayerState {
   additionalLandPlays?: { turn: number; count: number };
   /** "You have no maximum hand size for the rest of the game" (Ancient Silver Dragon). */
   noMaximumHandSizeForRestOfGame?: true;
+  /** "You have no maximum hand size until your next turn" (Enter the Infinite). */
+  noMaximumHandSizeUntilNextTurn?: true;
   /** An effect said this player wins the game (CR 104.2b), so nothing can make them lose it. */
   wonGame?: true;
   /** How many times the Ring has tempted this player (CR 701.54c); absent before the first. */
@@ -1533,6 +1535,11 @@ export type { GameEvent };
 export interface TurnHistory {
   /** Each permanent that entered the battlefield, as it entered; `controllerId` is its controller then. */
   entered?: SelectorCandidate[];
+  /**
+   * Each token created, as it entered; `controllerId` created it. The token a copy of a permanent
+   * spell becomes was never created (CR 608.3f), so it is in `entered` only.
+   */
+  created?: SelectorCandidate[];
   /** Each creature that died, by last-known information (CR 603.10a); `controllerId` is its controller as it died. */
   died?: SelectorCandidate[];
   /** Players under whose control a permanent left the battlefield (revolt). */

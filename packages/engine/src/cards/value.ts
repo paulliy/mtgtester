@@ -86,6 +86,8 @@ export interface ValueScope {
   energyPaid?: number;
   /** The result of a `rollDie` earlier in this same resolution (CR 706). */
   dieRolled?: number;
+  /** Mana value of the card an enclosing `revealTopThen` revealed. */
+  revealedManaValue?: number;
   /** Noncombat damage this resolution's source has dealt so far in it ("dealt this way"). */
   damageDealtThisWay?: number;
   /** The excess part of that damage to creatures and planeswalkers (CR 120.10). */
@@ -179,6 +181,7 @@ export type TriggerScope = Pick<
   | 'dieRolled'
   | 'damageDealtThisWay'
   | 'excessDamageDealtThisWay'
+  | 'revealedManaValue'
   | 'lifePaid'
   | 'triggerCount'
   | 'spellManaValue'
@@ -397,7 +400,8 @@ export type Value =
    */
   | {
       kind: 'turnHistoryCount';
-      event: 'died';
+      /** `created`: "tokens you created this turn" (Thalisse). */
+      event: 'died' | 'entered' | 'created';
       selector: Selector;
       who: 'yourControl' | 'yourGraveyard';
     }
@@ -421,6 +425,14 @@ export type Value =
   | { kind: 'commanderIdentityColorCount' }
   | { kind: 'lifeTotal'; scope?: 'you' | 'eventPlayer' }
   | { kind: 'countOpponentsWithFewerCreatures' }
+  /** "The number of opponents who control more lands than you" (Priest of the Blessed Graf). */
+  | { kind: 'opponentsControllingMore'; selector: Selector; orAsMany?: true }
+  /** "For each of its colors" about a target, as it last was (Breathe Your Last, CR 608.2h). */
+  | { kind: 'colorsOfTarget'; target: EffectRef }
+  /** "The number of Curses attached to them" (Curse of Thirst): the trigger's player. */
+  | { kind: 'cursesOnEventPlayer' }
+  /** "That card's mana value", about the card a `revealTopThen` just revealed (Baneful Omen). */
+  | { kind: 'revealedManaValue' }
   | { kind: 'creaturesDiedThisTurn' }
   | { kind: 'powerOfSource' }
   /**
@@ -618,6 +630,10 @@ export function isDynamicValue(value: Value): boolean {
     case 'cardsInTargetGraveyard':
     case 'totalLifeLostThisTurn':
     case 'cardsDrawnThisTurnByTarget':
+    case 'opponentsControllingMore':
+    case 'colorsOfTarget':
+    case 'cursesOnEventPlayer':
+    case 'revealedManaValue':
     case 'tappedCreaturesControlledByTarget':
     case 'attackingCreatures':
     case 'spellsCastThisTurn':
@@ -812,6 +828,10 @@ export function needsScope(value: Value): boolean {
     case 'cardsInTargetGraveyard':
     case 'totalLifeLostThisTurn':
     case 'cardsDrawnThisTurnByTarget':
+    case 'opponentsControllingMore':
+    case 'colorsOfTarget':
+    case 'cursesOnEventPlayer':
+    case 'revealedManaValue':
     case 'tappedCreaturesControlledByTarget':
     case 'attackingCreatures':
     case 'spellsCastThisTurn':
@@ -1105,6 +1125,10 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
     case 'cardsInTargetGraveyard':
     case 'totalLifeLostThisTurn':
     case 'cardsDrawnThisTurnByTarget':
+    case 'opponentsControllingMore':
+    case 'colorsOfTarget':
+    case 'cursesOnEventPlayer':
+    case 'revealedManaValue':
     case 'tappedCreaturesControlledByTarget':
     case 'attackingCreatures':
     case 'spellsCastThisTurn':

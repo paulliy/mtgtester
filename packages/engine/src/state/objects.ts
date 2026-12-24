@@ -2725,7 +2725,7 @@ export function createToken(
   ctx.state.battlefield.push(perm);
   // "If you created a token this turn" — set by token creation, not by any permanent entering.
   if (ctx.state.createdTokenThisTurn) ctx.state.createdTokenThisTurn[controllerId] = true;
-  recordEnteredHistory(ctx, perm);
+  recordEnteredHistory(ctx, perm, true);
   if (spec.grantHasteUntilEot === true) {
     ctx.state.effects.push({
       id: `eff-${ctx.state.nextObjectNum++}`,
@@ -5884,18 +5884,22 @@ function recordLeftBattlefield(ctx: GameContext, perm: EnginePermanent): void {
 /**
  * "If an artifact entered the battlefield under your control this turn": as it entered. Every way
  * onto the battlefield calls it: `moveObject`, `createToken`, and a resolving copy of a permanent
- * spell (CR 608.3f). Phasing in is not entering (CR 702.26d).
+ * spell (CR 608.3f). Phasing in is not entering (CR 702.26d). `created` marks a created token.
  */
-export function recordEnteredHistory(ctx: GameContext, perm: EnginePermanent): void {
+export function recordEnteredHistory(
+  ctx: GameContext,
+  perm: EnginePermanent,
+  created = false,
+): void {
   if (!gameReadsTurnHistoryRecords(ctx)) return;
   const candidate = ctx.state.battlefield.includes(perm)
     ? captureObjectFacts(ctx, perm).candidate
     : perm.lastKnownFacts?.candidate;
   if (candidate === undefined) return;
-  ((ctx.state.turnHistory ??= {}).entered ??= []).push({
-    ...candidate,
-    controllerId: perm.controllerId,
-  });
+  const record = { ...candidate, controllerId: perm.controllerId };
+  const history = (ctx.state.turnHistory ??= {});
+  (history.entered ??= []).push(record);
+  if (created) (history.created ??= []).push(record);
 }
 
 /**

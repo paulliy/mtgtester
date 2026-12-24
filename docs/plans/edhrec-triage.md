@@ -6,20 +6,20 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| line | 2840 | 15.11% |
-| subject | 1308 | 5.98% |
-| effect | 1166 | 4.93% |
+| line | 2872 | 15.24% |
+| subject | 1302 | 5.97% |
+| effect | 1143 | 4.83% |
 | target | 141 | 0.56% |
 | cost | 139 | 0.50% |
-| trigger event | 126 | 0.47% |
-| condition | 90 | 0.36% |
-| amount | 86 | 0.31% |
+| trigger event | 125 | 0.47% |
+| condition | 89 | 0.36% |
+| amount | 85 | 0.30% |
 | card filter | 16 | 0.04% |
 | spell filter | 5 | 0.02% |
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## line (2840)
+## line (2872)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -37,14 +37,14 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `suspend n—{m}` (Search for Tomorrow, Sol Talisman, Ancestral Vision)
 - 5 × `prowess` (Stormcatch Mentor, Queen Brahne, Monastery Swiftspear)
 
-## subject (1308)
+## subject (1302)
 
 - 28 × `target creature you control` (Bridgeworks Battle, Tyvar's Stand, Sylvan Safekeeper)
 - 24 × `~` (Yahenni, Undying Partisan, Paradise Druid, Poison Dart Frog)
 - 21 × `target creature` (Basilisk Gate, Renegade Tactics, Monstrous Rage)
 - 11 × `opponent` (Fanatic of Mogis, Zhur-Taa Druid, Goblin Chainwhirler)
+- 10 × `cards in your hand` (Sea Gate Restoration, Castle Locthwain, Alandra, Sky Dreamer)
 - 10 × `this creature enters or` (Stitcher's Supplier, Patron of the Arts, Vinereap Mentor)
-- 9 × `cards in your hand` (Castle Locthwain, Alandra, Sky Dreamer, Jolrael, Mwonvuli Recluse)
 - 8 × `until end of turn, target creature` (Fake Your Own Death, Supernatural Stamina, Return to Action)
 - 8 × `whenever a creature` (Revenge of Ravens, Search the Premises, Angelic Renewal)
 - 7 × `whenever you` (Echoing Assault, Soaring Lightbringer, Shriekwood Devourer)
@@ -55,7 +55,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 6 × `another target creature you control` (Selfless Savior, Duke Ulder Ravengard, Starry-Eyed Skyrider)
 - 6 × `enchanted creature gets +n/+n,` (Vow of Duty, Vow of Lightning, Vow of Malice)
 
-## effect (1166)
+## effect (1143)
 
 - 25 × `look at the top n cards of your library` (Experimental Augury, Lim-Dûl's Vault, Heroes' Podium)
 - 9 × `reveal the top n cards of your library` (Fact or Fiction, Genesis Wave, Genesis Hydra)
@@ -70,8 +70,8 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `exile it` (Patron of the Vein, Nightmare Shepherd, Moldgraf Monstrosity)
 - 4 × `eternalize {m}{m}{m}` (Fanatic of Rhonas, Timeless Witness, Adorned Pouncer)
 - 4 × `adapt n` (Evolution Witness, Benthic Biomancer, Zegana, Utopian Speaker)
-- 4 × `reveal the top card of your library` (Ad Nauseam, Rashmi, Eternities Crafter, Dark Tutelage)
 - 4 × `that player adds n mana of any type that land produced` (Mana Flare, Heartbeat of Spring, Dictate of Karametra)
+- 4 × `sacrifice it unless you pay {m}` (Gateway Plaza, Rupture Spire, Transguild Promenade)
 
 ## target (141)
 
@@ -109,7 +109,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `whenever n or more lands enter under an opponent's control without being played, you may search your library for a plains card, put it onto the battlefield tapped, then shuffle. do this only once each turn` (Deep Gnome Terramancer)
 - 1 × `whenever an enchantment you control enters and whenever you fully unlock a room, draw a card` (Entity Tracker)
 
-## trigger event (126)
+## trigger event (125)
 
 - 4 × `whenever enchanted land is tapped for mana, its controller adds an additional n mana of any color` (Fertile Ground, Trace of Abundance, Buried in the Garden)
 - 2 × `whenever a creature you control becomes blocked, you may return it to its owner's hand` (Grazilaxx, Illithid Scholar, Cunning Evasion)
@@ -127,7 +127,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `{m}: each player reveals the top card of their library. for each nonland card revealed this way, add {m} and you gain n life. then each player draws a card` (Selvala, Explorer Returned)
 - 1 × `{m}{m}, exile this card from your graveyard: put a flying counter, a deathtouch counter, and a lifelink counter on target creature. activate only as a sorcery` (Qarsi Revenant)
 
-## condition (90)
+## condition (89)
 
 - 5 × `this land entered this turn or if you control a basic land` (Dark Fortress, Gleaming Bastion, Hidden Lair)
 - 3 × `it was a creature` (Enduring Vitality, Enduring Curiosity, Harold and Bob, First Numens)
@@ -145,7 +145,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `it's the first end step of the turn` (Y'shtola Rhul)
 - 1 × `it remains exiled, and you may spend mana as though it were mana of any color to cast it` (Cunning Rhetoric)
 
-## amount (86)
+## amount (85)
 
 - 15 × `its power` (Threefold Thunderhulk, Murderous Redcap, Itzquinth, Firstborn of Gishath)
 - 5 × `that many` (Elder Brain, Hex Magic, Illuminate History)
@@ -157,11 +157,11 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `the difference` (Hit the Mother Lode, Sovereign Okinec Ahau)
 - 2 × `the power of target creature you control` (Soul's Majesty, Wall of Reverence)
 - 2 × `that card's mana value` (Phyrexian Delver, Volcanic Vision)
-- 2 × `that creature's toughness` (Canopy Gargantuan, Consuming Vapors)
 - 2 × `all` (Coalition Relic, Bounty of the Luxa)
 - 2 × `its mana value` (Sister Hospitaller, Enchanter's Bane)
 - 2 × `half their` (Fraying Omnipotence, Pox Plague)
 - 2 × `that much` (Foul-Tongue Shriek, Amazing Alliance)
+- 1 × `half the number of cards in their library` (Peer into the Abyss)
 
 ## card filter (16)
 

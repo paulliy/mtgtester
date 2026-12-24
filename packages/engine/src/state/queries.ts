@@ -2290,8 +2290,8 @@ export function landPlayLimitFor(ctx: GameContext, playerId: PlayerId): number {
 
 /** Does this player currently have no maximum hand size? */
 export function hasNoMaximumHandSize(ctx: GameContext, playerId: PlayerId): boolean {
-  if (ctx.state.players.find((player) => player.id === playerId)?.noMaximumHandSizeForRestOfGame)
-    return true;
+  const player = ctx.state.players.find((entry) => entry.id === playerId);
+  if (player?.noMaximumHandSizeForRestOfGame || player?.noMaximumHandSizeUntilNextTurn) return true;
   return gatherRuleStatics(ctx).some(
     (entry) => entry.static.kind === 'noMaximumHandSize' && entry.controllerId === playerId,
   );

@@ -553,6 +553,31 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
       return eventObjectFacts(ctx, scope)?.power ?? 0;
     case 'toughnessOfTriggerObject':
       return eventObjectFacts(ctx, scope)?.toughness ?? 0;
+    case 'revealedManaValue':
+      return scopeFact(scope, 'revealedManaValue');
+    case 'opponentsControllingMore': {
+      const source = { cardId: scope.sourceCardId ?? '', controllerId: scope.controllerId };
+      const matching = selectPermanents(ctx, value.selector, source);
+      const held = (playerId: string): number =>
+        matching.filter((perm) => perm.controllerId === playerId).length;
+      const yours = held(scope.controllerId);
+      const least = value.orAsMany === true ? yours : yours + 1;
+      return opponentsOf(ctx, scope.controllerId).filter((player) => held(player.id) >= least)
+        .length;
+    }
+    case 'colorsOfTarget': {
+      assertNumericReference(value.target);
+      if (typeof value.target !== 'number') return 0;
+      return targetObjectFacts(ctx, scope, value.target)?.candidate.colors?.length ?? 0;
+    }
+    case 'cursesOnEventPlayer':
+      return scope.eventPlayerId === undefined
+        ? 0
+        : ctx.state.battlefield.filter(
+            (perm) =>
+              perm.attachedTo === scope.eventPlayerId &&
+              computeCharacteristics(ctx, perm).subtypes.includes('Curse'),
+          ).length;
     case 'cardsDrawnThisTurnByTarget': {
       const targetId = typeof value.target === 'number' ? scope.targets?.[value.target] : undefined;
       return ctx.state.players.find((player) => player.id === targetId)?.cardsDrawnThisTurn ?? 0;
