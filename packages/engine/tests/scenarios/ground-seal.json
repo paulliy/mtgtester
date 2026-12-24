@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "card": "Ground Seal",
+  "supportCards": [
+    {
+      "name": "Scenario Digger",
+      "typeLine": "Creature — Human",
+      "manaCost": "{1}",
+      "oracleText": "{T}: Return target card from your graveyard to your hand.",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "ground-seal-graveyard",
+      "title": "Ground Seal: no graveyard targets",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Ground Seal. Scenario Digger could have returned Scenario Bear before, but not now."
+      ],
+      "expectedOutcome": "You drew Island, and Scenario Bear is still in your graveyard.",
+      "seats": {
+        "P1": {
+          "hand": ["Ground Seal"],
+          "graveyard": ["Scenario Bear"],
+          "battlefield": ["Scenario Digger", "Forest", "Forest"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Ground Seal/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Digger",
+            "equals": false
+          }
+        }
+      ]
+    }
+  ]
+}

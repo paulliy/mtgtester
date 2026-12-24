@@ -50,6 +50,7 @@ const support = [
   card('Lab Surge', 'Sorcery', 'Target creature gets +3/+3 until end of turn.'),
   card('Lab Gift', 'Sorcery', 'You gain 3 life.'),
   card('Lab Quick Gift', 'Instant', 'You gain 3 life.'),
+  card('Lab Green Flash', 'Instant', 'You gain 3 life.', '{G}'),
   card('Lab Green Gift', 'Sorcery', 'You gain 3 life.', '{G}'),
   card('Lab Green Pair', 'Sorcery', 'You gain 3 life.', '{G}{G}'),
   card('Lab Large Gift', 'Sorcery', 'You gain 3 life.', '{2}{R}'),
@@ -59,15 +60,17 @@ const support = [
   card('Lab Green Zap', 'Sorcery', 'Lab Green Zap deals 3 damage to target creature.', '{G}'),
   card('Lab Quake', 'Sorcery', 'Lab Quake deals 3 damage to each creature.'),
   card('Lab Regrowth', 'Sorcery', 'Return target card from your graveyard to your hand.'),
+  card('Lab Recall', 'Sorcery', 'Return a card from your graveyard to your hand.'),
   card(
-    'Lab Recall',
-    'Sorcery',
-    'Return a creature card from your graveyard to the battlefield.',
+    'Lab Green Mark',
+    'Enchantment — Aura',
+    'Enchant creature\nEnchanted creature gets +1/+1.',
+    '{G}',
   ),
-  card('Lab Green Mark', 'Enchantment — Aura', 'Enchant creature\nEnchanted creature gets +1/+1.', '{G}'),
   card('Lab Shield', 'Enchantment', 'Creatures you control have protection from green.'),
   card('Lab Archive', 'Enchantment', 'Whenever you discard a card, you gain 1 life.'),
   card('Lab Blade', 'Artifact — Equipment', 'Equipped creature gets +1/+1.\nEquip {1}'),
+  card('Lab Orrery', 'Artifact', 'You may cast spells as though they had flash.'),
   card('Lab Cave', 'Land', '{T}: Add {C}.'),
 ];
 
@@ -182,7 +185,10 @@ describe('ending the turn', () => {
   it('Time Stop: exiles the whole stack, itself included, and damage and bonuses wear off', () => {
     play('Time Stop', {
       seats: {
-        P1: { hand: ['Lab Surge', 'Lab Large Gift'], battlefield: ['Lab Bear', ...many('Mountain', 4)] },
+        P1: {
+          hand: ['Lab Surge', 'Lab Large Gift'],
+          battlefield: ['Lab Bear', ...many('Mountain', 4)],
+        },
         P2: { hand: ['Time Stop'], battlefield: many('Island', 6) },
       },
       script: [
@@ -326,11 +332,26 @@ describe('mana abilities activated by hand', () => {
   it('Wall of Roots: again on the next player’s turn', () => {
     play('Wall of Roots', {
       manualMana: ['P1'],
-      seats: { P1: { battlefield: ['Wall of Roots'] } },
-      script: [p1('/^Wall of Roots/'), p1('/^Wall of Roots/')],
+      seats: { P1: { hand: many('Lab Green Flash', 2), battlefield: ['Wall of Roots'] } },
+      script: [
+        p1('/^Wall of Roots/'),
+        p1('/^Cast Lab Green Flash/'),
+        p1('/^Wall of Roots/'),
+        p1('/^Cast Lab Green Flash/'),
+      ],
       continue: { throughPrecombatMains: 1 },
-      expect: [stats('Wall of Roots', 0, 3)],
+      expect: [life('P1', 46), stats('Wall of Roots', 0, 3)],
     });
+  });
+
+  it('Wall of Roots: a turn with nothing to spend the mana on isn’t stopped for', () => {
+    expect(
+      plays('Wall of Roots', {
+        manualMana: ['P1'],
+        seats: { P1: { hand: ['Lab Large Gift'], battlefield: ['Wall of Roots'] } },
+        script: [p1('/^Wall of Roots/')],
+      }),
+    ).toThrow(/unused step/);
   });
 
   it('Wall of Roots: automatic payment never puts the counter on it', () => {
@@ -364,7 +385,7 @@ describe('mana abilities activated by hand', () => {
     ).toThrow(/unused step/);
   });
 
-  it('Titans’ Nest (Titans\' Nest): the mana casts only a colored spell without {X}', () => {
+  it("Titans' Nest: the mana casts only a colored spell without {X}", () => {
     const seats = (spell: string) => ({
       P1: {
         hand: [spell],
@@ -402,15 +423,17 @@ describe('mana abilities activated by hand', () => {
       seats: {
         P1: { hand: ['Lab Large Gift'], battlefield: ['Grinning Ignus', 'Mountain'] },
       },
-      script: [p1('/^Grinning Ignus/'), p1('/^Cast Lab Large Gift/')],
+      script: [p1('/^Mountain/'), p1('/^Grinning Ignus/'), p1('/^Cast Lab Large Gift/')],
       expect: [life('P1', 43), zone('P1', 'hand', { has: ['Grinning Ignus'] })],
     });
     expect(
       plays('Grinning Ignus', {
         manualMana: ['P1'],
         turn: { player: 'P2' },
-        seats: { P1: { battlefield: ['Grinning Ignus', 'Mountain'] } },
-        script: [p1('/^Grinning Ignus/')],
+        seats: {
+          P1: { hand: ['Lab Quick Gift'], battlefield: ['Grinning Ignus', 'Mountain'] },
+        },
+        script: [p1('/^Mountain/'), p1('/^Grinning Ignus/')],
       }),
     ).toThrow(/unused step/);
   });
@@ -424,14 +447,21 @@ describe('mana abilities activated by hand', () => {
           battlefield: [{ card: 'Pili-Pala', tapped: true }, ...many('Wastes', 2)],
         },
       },
-      script: [p1('/^Pili-Pala.*add .G./i'), p1('/^Cast Lab Green Gift/')],
+      script: [
+        p1('/^Wastes/'),
+        p1('/^Wastes/'),
+        p1('/^Pili-Pala.*add .G./i'),
+        p1('/^Cast Lab Green Gift/'),
+      ],
       expect: [life('P1', 43), { tapped: { card: 'Pili-Pala', equals: false } }],
     });
     expect(
       plays('Pili-Pala', {
         manualMana: ['P1'],
-        seats: { P1: { battlefield: ['Pili-Pala', ...many('Wastes', 2)] } },
-        script: [p1('/^Pili-Pala.*add .G./i')],
+        seats: {
+          P1: { hand: ['Lab Quick Gift'], battlefield: ['Pili-Pala', ...many('Wastes', 2)] },
+        },
+        script: [p1('/^Wastes/'), p1('/^Wastes/'), p1('/^Pili-Pala.*add .G./i')],
       }),
     ).toThrow(/unused step/);
   });
@@ -606,15 +636,30 @@ describe('graveyards', () => {
         script: [p1('/^Cast Lab Regrowth/')],
       }),
     ).toThrow(/unused step/);
+    play('Ground Seal', {
+      seats: {
+        P1: {
+          hand: ['Lab Recall'],
+          graveyard: ['Lab Bear'],
+          battlefield: ['Ground Seal', 'Wastes'],
+        },
+      },
+      script: [p1('/^Cast Lab Recall/')],
+      expect: [zone('P1', 'hand', { has: ['Lab Bear'] })],
+    });
   });
 
   it('Ground Seal: a spell whose graveyard target became illegal does nothing', () => {
     play('Ground Seal', {
       seats: {
-        P1: { hand: ['Lab Regrowth'], graveyard: ['Lab Bear'], battlefield: ['Wastes'] },
+        P1: {
+          hand: ['Lab Regrowth', 'Ground Seal'],
+          graveyard: ['Lab Bear'],
+          battlefield: ['Lab Orrery', ...many('Forest', 3)],
+        },
       },
-      script: [p1('/^Cast Lab Regrowth/', ['Lab Bear'])],
-      expect: [zone('P1', 'hand', { has: ['Lab Bear'] })],
+      script: [p1('/^Cast Lab Regrowth/', ['Lab Bear']), p1('/^Cast Ground Seal/')],
+      expect: [zone('P1', 'graveyard', { has: ['Lab Bear', 'Lab Regrowth'] })],
     });
   });
 
@@ -641,18 +686,17 @@ describe('graveyards', () => {
   });
 
   it('Razorlash Transmogrant: full price otherwise, and your own lands don’t count', () => {
-    play('Razorlash Transmogrant', {
+    const spec = (caves: number): Play => ({
       seats: {
         P1: {
           graveyard: ['Razorlash Transmogrant'],
-          battlefield: [...many('Lab Cave', 4), ...many('Swamp', 2)],
+          battlefield: [...many('Lab Cave', caves), ...many('Swamp', 2)],
         },
       },
       script: [p1('/^Razorlash Transmogrant/')],
-      expect: [
-        stats('Razorlash Transmogrant', 4, 2),
-        { tapped: { card: 'Lab Cave', equals: true } },
-      ],
+      expect: [stats('Razorlash Transmogrant', 4, 2)],
     });
+    play('Razorlash Transmogrant', spec(4));
+    expect(plays('Razorlash Transmogrant', { ...spec(3), expect: [] })).toThrow(/unused step/);
   });
 });

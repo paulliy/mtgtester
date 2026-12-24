@@ -7,9 +7,10 @@
     "docs/reviews/card-compiler-trial-01",
     "docs/reviews/card-compiler-trial-02"
   ],
-  "multiFeatureCards": 3,
+  "multiFeatureCards": 2,
   "clearedFeatures": [
     "Ability and spell copying with source filters",
+    "Ability cost forms",
     "Blocker restriction by creature selector",
     "Count of distinct names/powers",
     "Count of objects affected by the previous effect",
@@ -304,51 +305,6 @@
     },
     {
       "rank": 9,
-      "feature": "Mana spend restrictions by spell/cost predicate",
-      "description": "Extend ManaRestriction with predicates: costs containing X, colored spells without X, nonartifact spells only (abilities/artifact spells allowed).",
-      "cards": 4,
-      "weightedCards": 3.5,
-      "weightedDecks": 55322,
-      "slotShare": 0.0000658,
-      "xmageKnown": 2,
-      "members": [
-        {
-          "name": "Nexos",
-          "rank": 5125,
-          "decks": 30853,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The granted mana may be spent only on costs containing {X}, and ManaRestriction has no predicate for costs containing X."
-        },
-        {
-          "name": "Titans' Nest",
-          "rank": 9777,
-          "decks": 12693,
-          "weight": 0.5,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "Its graveyard-exile cost is not expressible as the mana ability's cost, and the spend restriction (a colored spell without {X} in its mana cost) has no selector."
-        },
-        {
-          "name": "The Great Mound",
-          "rank": 11319,
-          "decks": 9871,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The Vibranium's mana cannot be spent to cast a nonartifact spell while still allowing abilities and artifact spells, and the mana restriction schema cannot express that exclusion exactly."
-        },
-        {
-          "name": "Vibranium Mining Mech",
-          "rank": 12384,
-          "decks": 8251,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The Vibranium token's mana may not be spent to cast nonartifact spells, but a ManaRestriction filter also applies to abilities and cannot express that exactly."
-        }
-      ]
-    },
-    {
-      "rank": 10,
       "feature": "Damage prevention variants",
       "description": "Add permanent prevent combat damage dealt by self and colored-source damage shields.",
       "cards": 1,
@@ -368,7 +324,7 @@
       ]
     },
     {
-      "rank": 11,
+      "rank": 10,
       "feature": "Shares-a-creature-type selector",
       "description": "Add a selector for cards sharing a creature type with the source or dying creature.",
       "cards": 2,
@@ -396,7 +352,7 @@
       ]
     },
     {
-      "rank": 12,
+      "rank": 11,
       "feature": "Turn-history conditions",
       "description": "Add conditions for this-turn history: attacked, descended, any player (incl. you) lost N life, nonland permanent left battlefield / spell warped, Pirates dealt combat damage, creatures died under your control.",
       "cards": 3,
@@ -432,7 +388,7 @@
       ]
     },
     {
-      "rank": 13,
+      "rank": 12,
       "feature": "Random selection of permanent, player or card",
       "description": "Add random-choice ops: random one of chosen permanents, random player per permanent with control change, random card from hand to reveal/cast.",
       "cards": 3,
@@ -464,6 +420,42 @@
           "xmageBucket": "xmage-custom-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
           "reason": "The schema cannot reveal a card at random from each player's hand and then cast it without paying its mana cost, or put a land onto the battlefield, as an upkeep trigger for each player."
+        }
+      ]
+    },
+    {
+      "rank": 13,
+      "feature": "Mana spend restrictions by spell/cost predicate",
+      "description": "Extend ManaRestriction with predicates: costs containing X, colored spells without X, nonartifact spells only (abilities/artifact spells allowed).",
+      "cards": 3,
+      "weightedCards": 3,
+      "weightedDecks": 48975,
+      "slotShare": 0.00005825,
+      "xmageKnown": 2,
+      "members": [
+        {
+          "name": "Nexos",
+          "rank": 5125,
+          "decks": 30853,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The granted mana may be spent only on costs containing {X}, and ManaRestriction has no predicate for costs containing X."
+        },
+        {
+          "name": "The Great Mound",
+          "rank": 11319,
+          "decks": 9871,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The Vibranium's mana cannot be spent to cast a nonartifact spell while still allowing abilities and artifact spells, and the mana restriction schema cannot express that exclusion exactly."
+        },
+        {
+          "name": "Vibranium Mining Mech",
+          "rank": 12384,
+          "decks": 8251,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The Vibranium token's mana may not be spent to cast nonartifact spells, but a ManaRestriction filter also applies to abilities and cannot express that exactly."
         }
       ]
     },
@@ -877,27 +869,6 @@
           "xmageBucket": "xmage-known-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
           "reason": "The schema cannot select an Equipment attached to the chosen target creature (the attachedToSource selector is relative to the source, not another target), and it has no 'if that creature would die this turn, exile it instead' replacement."
-        }
-      ]
-    },
-    {
-      "rank": 31,
-      "feature": "Ability cost forms",
-      "description": "Add AbilityCost forms: exert this permanent, return a land you control to hand, exile a creature card from graveyard.",
-      "cards": 1,
-      "weightedCards": 0.5,
-      "weightedDecks": 6347,
-      "slotShare": 0.00000755,
-      "xmageKnown": 0,
-      "members": [
-        {
-          "name": "Titans' Nest",
-          "rank": 9777,
-          "decks": 12693,
-          "weight": 0.5,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "Its graveyard-exile cost is not expressible as the mana ability's cost, and the spend restriction (a colored spell without {X} in its mana cost) has no selector."
         }
       ]
     }
@@ -1548,6 +1519,10 @@
     },
     {
       "name": "Thunderclap Wyvern",
+      "by": "modeled"
+    },
+    {
+      "name": "Titans' Nest",
       "by": "modeled"
     },
     {

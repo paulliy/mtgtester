@@ -1804,6 +1804,9 @@ function manaSources(
         ...(first.hasteWhen === undefined ? {} : { hasteWhen: first.hasteWhen }),
         ...(first.persistent === true ? { persistent: true } : {}),
         ...(first.oncePerTurn === true ? { oncePerTurn: true as const } : {}),
+        ...(first.manualOnly === true || first.onlyAsInstant === true
+          ? { handOnly: true as const }
+          : {}),
         ...(first.linked === true ? { linked: true as const } : {}),
         ...(first.amountFromCountersRemoved === true
           ? { countersRemovedForMana: true as const }

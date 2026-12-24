@@ -47151,6 +47151,334 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "79d46e09-2548-440f-9c02-3c3dc39a0cd1": {
+      "name": "Sundial of the Infinite",
+      "oracleSha256": "62f4059e6fabf608e9023fcbd47821f6a14957950bd5e3b3a72413124b2477ff",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{1}, {T}: End the turn. Activate only during your turn. (Exile all spells and abilities from the stack. Discard down to your maximum hand size. Damage wears off, and \"this turn\" and \"until end of turn\" effects end.)",
+          "implementation": [
+            "interpreter: ends the turn, only during your turn: the stack is exiled and the cleanup step begins"
+          ],
+          "engineTestIds": [
+            "cards/sundial-of-the-infinite.test.ts::sundial-of-the-infinite-end",
+            "ended-turns-and-protection.test.ts::Sundial of the Infinite: the end step and its triggers are skipped",
+            "ended-turns-and-protection.test.ts::Sundial of the Infinite: only during your turn"
+          ],
+          "viewerScenarioIds": ["sundial-of-the-infinite-end"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "21b76a94-d9f3-4c34-ab24-7e89321b04f0": {
+      "name": "Obeka, Brute Chronologist",
+      "oracleSha256": "f56802ecf0add691aa20ac04bb78846a83e6dfe97875b57d175d18159163dc28",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: The player whose turn it is may end the turn. (Exile all spells and abilities from the stack. The player whose turn it is discards down to their maximum hand size. Damage wears off, and \"this turn\" and \"until end of turn\" effects end.)",
+          "implementation": ["interpreter: the player whose turn it is may end the turn"],
+          "engineTestIds": [
+            "cards/obeka-brute-chronologist.test.ts::obeka-brute-chronologist-end",
+            "ended-turns-and-protection.test.ts::Obeka, Brute Chronologist: the player whose turn it is chooses"
+          ],
+          "viewerScenarioIds": ["obeka-brute-chronologist-end"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "55bc6a7e-2356-48f0-a93a-8bf19044ee4b": {
+      "name": "Time Stop",
+      "oracleSha256": "e5e15cefb5077595fb6c037aedfc3b977ed9731a06013daecc19f3fc3ce8bf7e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "End the turn. (Exile all spells and abilities, including this spell. The player whose turn it is discards down to their maximum hand size. Damage heals and \"this turn\" and \"until end of turn\" effects end.)",
+          "implementation": [
+            "interpreter: ends the turn: the whole stack is exiled, Time Stop included, and the cleanup step begins"
+          ],
+          "engineTestIds": [
+            "cards/time-stop.test.ts::time-stop-own-spell",
+            "ended-turns-and-protection.test.ts::Time Stop: exiles the whole stack, itself included, and damage and bonuses wear off",
+            "ended-turns-and-protection.test.ts::Time Stop: attackers deal no damage once the turn ends in combat",
+            "ended-turns-and-protection.test.ts::Time Stop: a trigger already on the stack never resolves",
+            "ended-turns-and-protection.test.ts::Time Stop: the next player’s turn follows as usual"
+          ],
+          "viewerScenarioIds": ["time-stop-own-spell"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c9a45c28-826e-4e6e-8adc-1368ea1af11a": {
+      "name": "Ultima",
+      "oracleSha256": "bee4011557a2d72af93f9915a549b0abe956cd703e733d922d426ae05b9b8f1a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Destroy all artifacts and creatures. End the turn. (Exile all spells and abilities from the stack, including this card. The player whose turn it is discards down to their maximum hand size. Damage wears off, and \"this turn\" and \"until end of turn\" effects end.)",
+          "implementation": [
+            "interpreter: destroys all artifacts and creatures, then ends the turn"
+          ],
+          "engineTestIds": [
+            "cards/ultima.test.ts::ultima-clear",
+            "ended-turns-and-protection.test.ts::Ultima: waiting dies triggers are gone, and one from the cleanup discard still resolves"
+          ],
+          "viewerScenarioIds": ["ultima-clear"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "810a6cf5-e9f4-48e1-8e06-3e0af85633ce": {
+      "name": "Day's Undoing",
+      "oracleSha256": "e738f9f84734627a6eeee23c11a025b98539c21cdca42efb5e179b9f3ffb1e60",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each player shuffles their hand and graveyard into their library, then draws seven cards. If it's your turn, end the turn. (Exile all spells and abilities from the stack, including this card. Discard down to your maximum hand size. Damage wears off, and \"this turn\" and \"until end of turn\" effects end.)",
+          "implementation": [
+            "interpreter: each player shuffles hand and graveyard into the library and draws seven; then your turn ends"
+          ],
+          "engineTestIds": [
+            "cards/days-undoing.test.ts::days-undoing-own-turn",
+            "ended-turns-and-protection.test.ts::Day's Undoing: ends your own turn and is exiled"
+          ],
+          "viewerScenarioIds": ["days-undoing-own-turn"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "9a39ca64-e1a9-42ef-8efd-6aa3edde3d93": {
+      "name": "Molt Tender",
+      "oracleSha256": "927529e202620934b0b3d35f4b467b21b063bcd88995880ad37c1a9e2c12cef8",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Mill a card. (Put the top card of your library into your graveyard.)",
+          "implementation": ["interpreter: mills a card"],
+          "engineTestIds": ["cards/molt-tender.test.ts::molt-tender-mill"],
+          "viewerScenarioIds": ["molt-tender-mill"]
+        },
+        {
+          "oracleText": "{T}, Exile a card from your graveyard: Add one mana of any color.",
+          "implementation": [
+            "interpreter: a mana ability only its controller activates by hand, exiling a card from their graveyard"
+          ],
+          "engineTestIds": [
+            "cards/molt-tender.test.ts::molt-tender-mana",
+            "ended-turns-and-protection.test.ts::Molt Tender: needs a card in your graveyard to exile"
+          ],
+          "viewerScenarioIds": ["molt-tender-mana"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "04505544-8341-4bd9-afa7-b31d6b415c47": {
+      "name": "Titans' Nest",
+      "oracleSha256": "8a19dbb88df3c66cce5aeed8c38b7b56cac25eccb03106dc26de1d48c29edc11",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of your upkeep, surveil 1. (Look at the top card of your library. You may put that card into your graveyard.)",
+          "implementation": ["interpreter: surveil 1 at your upkeep"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Exile a card from your graveyard: Add {C}. Spend this mana only to cast a spell that's one or more colors without {X} in its mana cost.",
+          "implementation": [
+            "interpreter: a mana ability activated by hand for a graveyard card; its mana casts only a colored spell without {X}"
+          ],
+          "engineTestIds": [
+            "cards/titans-nest.test.ts::titans-nest-mana",
+            "ended-turns-and-protection.test.ts::Titans' Nest: the mana casts only a colored spell without {X}"
+          ],
+          "viewerScenarioIds": ["titans-nest-mana"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "3a21a6ae-b2f2-4f0c-acfd-5f3e8d63fd2f": {
+      "name": "Wall of Roots",
+      "oracleSha256": "b1aecfc53cc9906fdf1328e1d4ab9a38da12f9c83a725ff16f14a175f42a71f1",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Defender",
+          "implementation": ["native: defender"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Put a -0/-1 counter on this creature: Add {G}. Activate only once each turn.",
+          "implementation": [
+            "interpreter: a mana ability activated by hand once each turn for a -0/-1 counter"
+          ],
+          "engineTestIds": [
+            "cards/wall-of-roots.test.ts::wall-of-roots-mana",
+            "ended-turns-and-protection.test.ts::Wall of Roots: once each turn, for a -0/-1 counter",
+            "ended-turns-and-protection.test.ts::Wall of Roots: again on the next player’s turn",
+            "ended-turns-and-protection.test.ts::Wall of Roots: automatic payment never puts the counter on it",
+            "ended-turns-and-protection.test.ts::Wall of Roots: a turn with nothing to spend the mana on isn’t stopped for"
+          ],
+          "viewerScenarioIds": ["wall-of-roots-mana"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "eca27964-accc-46cc-8aff-a06183e61e9c": {
+      "name": "Grinning Ignus",
+      "oracleSha256": "15f89741898133baf0714f15acb1be67d3d07e65c18fe0caadd0989bf2fc2bc7",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{R}, Return this creature to its owner's hand: Add {C}{C}{R}. Activate only as a sorcery.",
+          "implementation": [
+            "interpreter: a mana ability activated by hand as a sorcery, returning it to its owner’s hand"
+          ],
+          "engineTestIds": [
+            "cards/grinning-ignus.test.ts::grinning-ignus-mana",
+            "ended-turns-and-protection.test.ts::Grinning Ignus: only as a sorcery, and back to its owner’s hand"
+          ],
+          "viewerScenarioIds": ["grinning-ignus-mana"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ad97333e-733c-402f-8ca3-e836c96b843c": {
+      "name": "Pili-Pala",
+      "oracleSha256": "70cc069ee2339d626134c17843b1c958373136f5c419b69cb97b5211751bde47",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["native: flying"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{2}, {Q}: Add one mana of any color. ({Q} is the untap symbol.)",
+          "implementation": [
+            "interpreter: a mana ability activated by hand that untaps it, only while it is tapped"
+          ],
+          "engineTestIds": [
+            "cards/pili-pala.test.ts::pili-pala-mana",
+            "ended-turns-and-protection.test.ts::Pili-Pala: only while it is tapped, and it untaps"
+          ],
+          "viewerScenarioIds": ["pili-pala-mana"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "e3a65df1-ba3a-4635-a321-8cab9a1f0740": {
+      "name": "Vexilus Praetor",
+      "oracleSha256": "fa5539d2c9319c021b0f455fec9dab658db17206e221bd26f86dcdd6b4b6ee6b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flash",
+          "implementation": ["native: flash"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Vigilance",
+          "implementation": ["native: vigilance"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Aegis of the Emperor — Commanders you control have protection from everything.",
+          "implementation": ["interpreter: commanders you control have protection from everything"],
+          "engineTestIds": [
+            "cards/vexilus-praetor.test.ts::vexilus-praetor-quake",
+            "ended-turns-and-protection.test.ts::Vexilus Praetor: your commander can’t be targeted, damaged or equipped, colorless or not",
+            "ended-turns-and-protection.test.ts::Vexilus Praetor: Auras and Equipment already on your commander come off",
+            "ended-turns-and-protection.test.ts::Vexilus Praetor: nothing can block your commander, and other creatures aren’t protected",
+            "ended-turns-and-protection.test.ts::Vexilus Praetor: a planeswalker commander is protected too"
+          ],
+          "viewerScenarioIds": ["vexilus-praetor-quake"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "effb99e6-db1b-4ada-879d-431d9d13d4b7": {
+      "name": "Spectra Ward",
+      "oracleSha256": "5780a6844ca8522131e5f1f555fb09b6eb73222c60cdadfce61f038a6cdbf4f7",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Enchant creature",
+          "implementation": ["interpreter: enchant creature"],
+          "engineTestIds": ["cards/spectra-ward.test.ts::spectra-ward-keeps-auras"],
+          "viewerScenarioIds": ["spectra-ward-keeps-auras"]
+        },
+        {
+          "oracleText": "Enchanted creature gets +2/+2 and has protection from each color. This effect doesn't remove Auras. (It can't be blocked, targeted, or dealt damage by anything that's white, blue, black, red, or green.)",
+          "implementation": [
+            "interpreter: +2/+2 and protection from each color, which leaves Auras already attached alone"
+          ],
+          "engineTestIds": [
+            "cards/spectra-ward.test.ts::spectra-ward-keeps-auras",
+            "ended-turns-and-protection.test.ts::Spectra Ward: Auras already on the creature stay, a colored one can’t join them",
+            "ended-turns-and-protection.test.ts::Spectra Ward: another effect’s protection from green removes a green Aura as usual",
+            "ended-turns-and-protection.test.ts::Spectra Ward: a colorless source still gets through"
+          ],
+          "viewerScenarioIds": ["spectra-ward-keeps-auras"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "13f6f960-ef79-4f2c-8874-90fe9e77099e": {
+      "name": "Ground Seal",
+      "oracleSha256": "a96794fa8f6a0846bd95bcbabad0545ab190781539a3679a4ba02a28bdd689f1",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When this enchantment enters, draw a card.",
+          "implementation": ["interpreter: draws a card when it enters"],
+          "engineTestIds": ["cards/ground-seal.test.ts::ground-seal-graveyard"],
+          "viewerScenarioIds": ["ground-seal-graveyard"]
+        },
+        {
+          "oracleText": "Cards in graveyards can't be the targets of spells or abilities.",
+          "implementation": ["interpreter: no card in a graveyard is a legal target"],
+          "engineTestIds": [
+            "cards/ground-seal.test.ts::ground-seal-graveyard",
+            "ended-turns-and-protection.test.ts::Ground Seal: no card in a graveyard can be a target, but one can still be chosen",
+            "ended-turns-and-protection.test.ts::Ground Seal: a spell whose graveyard target became illegal does nothing"
+          ],
+          "viewerScenarioIds": ["ground-seal-graveyard"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "580996d4-db9a-4b57-a0e1-a2dbb524121a": {
+      "name": "Razorlash Transmogrant",
+      "oracleSha256": "be0b0405daca91c90bd311228db26ebe6154cb9c1bf78484590cc74e7e734072",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This creature can't block.",
+          "implementation": ["interpreter: can’t block"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{4}{B}{B}: Return this card from your graveyard to the battlefield with a +1/+1 counter on it. This ability costs {4} less to activate if an opponent controls four or more nonbasic lands.",
+          "implementation": [
+            "interpreter: returns from the graveyard with a +1/+1 counter, for {4} less if an opponent controls four or more nonbasic lands"
+          ],
+          "engineTestIds": [
+            "cards/razorlash-transmogrant.test.ts::razorlash-transmogrant-return",
+            "ended-turns-and-protection.test.ts::Razorlash Transmogrant: {4} less with four nonbasic lands across the table",
+            "ended-turns-and-protection.test.ts::Razorlash Transmogrant: full price otherwise, and your own lands don’t count"
+          ],
+          "viewerScenarioIds": ["razorlash-transmogrant-return"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

@@ -636,6 +636,8 @@ function findBattlefieldSba(ctx: GameContext): BattlefieldSba | undefined {
         host === undefined ||
         !isCreaturePermanent(ctx, host) ||
         chars.types.includes('Creature') ||
+        // Protection from the Equipment's qualities (CR 702.16d).
+        hasProtectionFrom(ctx, host, chars) ||
         !equipmentAllowsPower(ctx, perm, host)
       )
         return { kind: 'equipmentUnattached', perm };

@@ -284,6 +284,8 @@ export interface ManaSource {
   persistent?: boolean;
   /** "Activate only once each turn": the activation is noted on the permanent. */
   oncePerTurn?: true;
+  /** Automatic payment never activates it: only its controller does, by hand (`mana/manual.ts`). */
+  handOnly?: true;
   /**
    * Convoke (CR 702.51a): an untapped creature you control, tapped to pay for {1} or one mana of
    * its color while casting a spell with convoke. Not a mana ability, so summoning sickness does
