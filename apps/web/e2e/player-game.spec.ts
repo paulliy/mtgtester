@@ -121,6 +121,15 @@ test('a seeded player game plays a land, casts a spell, and abandons cleanly', a
   await expect(page.locator('.turn-badge')).toContainText('Your turn');
   await expect(page.getByText('Land drop available')).toBeVisible();
 
+  // On a phone every answer is tall enough to tap, in the reminder below too.
+  const phoneHeight = async (button: Locator) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    const height = (await button.boundingBox())!.height;
+    await page.setViewportSize(desktop);
+    return height;
+  };
+  expect(await phoneHeight(playBasic)).toBeGreaterThanOrEqual(44);
+
   // The answer stays on screen in a short window, where the board and the decision both scroll.
   const staysOnScreen = async (answer: Locator) => {
     for (const height of [760, 640, 560]) {
@@ -135,6 +144,10 @@ test('a seeded player game plays a land, casts a spell, and abandons cleanly', a
   await page.getByRole('button', { name: 'Pass priority', exact: true }).click();
   const reminder = page.getByRole('alertdialog', { name: /haven't played a land/ });
   await expect(reminder).toBeVisible();
+  for (const name of ['Play a land', 'Pass anyway'])
+    expect(
+      await phoneHeight(reminder.getByRole('button', { name, exact: true })),
+    ).toBeGreaterThanOrEqual(44);
   await page.getByRole('button', { name: 'Play a land' }).click();
   await expect(reminder).toBeHidden();
 
