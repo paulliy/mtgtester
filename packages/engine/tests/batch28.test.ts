@@ -66,10 +66,10 @@ describe('batch 28', () => {
     ).toMatchObject({ kind: 'countPermanents', n: 5, exceptTriggerObject: true });
     // A condition about whom it attacks is a different rule.
     expect(probe("~ can't attack unless defending player controls an Island.").modeled).toBe(false);
-    // The follow-up reads the sacrificed creature, which "if you do" doesn't bind here.
+    // The follow-up reads the sacrificed creature; without one named, "that creature" binds nothing.
     expect(
       probe(
-        "When this creature enters, you may sacrifice another creature. If you do, you gain X life and draw X cards, where X is that creature's power.",
+        "When this creature enters, you may discard a card. If you do, you gain X life and draw X cards, where X is that creature's power.",
       ).modeled,
     ).toBe(false);
   });

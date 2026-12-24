@@ -246,6 +246,9 @@ export function targetIsLegal(
           case 'opponent':
             if (player.id === controllerId) return false;
             break;
+          case 'eventPlayer':
+            if (player.id !== eventPlayerId) return false;
+            break;
           case 'any':
             break;
           default:

@@ -47479,6 +47479,475 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "539d7c1a-b5e9-4204-9109-ddb2e8dec168": {
+      "name": "Pox",
+      "oracleSha256": "8c0501e88d90113a7aec7d7d5fa4d48c76b51bfac7c2c4e406d0b6520a991d6f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each player loses a third of their life, then discards a third of the cards in their hand, then sacrifices a third of the creatures they control of their choice, then sacrifices a third of the lands they control of their choice. Round up each time.",
+          "implementation": [
+            "interpreter: each player's third of life, hand, creatures and lands, rounded up"
+          ],
+          "engineTestIds": ["cards/pox.test.ts::pox-thirds", "batch70.test.ts::pox-thirds"],
+          "viewerScenarioIds": ["pox-thirds"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d64e96bf-6815-462c-93b4-c9c22dc43eda": {
+      "name": "By Invitation Only",
+      "oracleSha256": "d9967c881d323123b0818d632cf16d61db2caec209730bb26ab537e9015a309d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Choose a number between 0 and 13. Each player sacrifices that many creatures of their choice.",
+          "implementation": [
+            "interpreter: choose 0 to 13; each player sacrifices that many creatures"
+          ],
+          "engineTestIds": [
+            "cards/by-invitation-only.test.ts::by-invitation-only-chosen-number",
+            "batch70.test.ts::by-invitation-only-number"
+          ],
+          "viewerScenarioIds": ["by-invitation-only-chosen-number"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "06fa6719-aa4f-4857-8029-e42d01232645": {
+      "name": "Awaken the Erstwhile",
+      "oracleSha256": "53767a6a2a0ea1a84511d2ad8df41cfd13e9e181086a3c7674f50eb3170a0be6",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each player discards all the cards in their hand, then creates that many 2/2 black Zombie creature tokens.",
+          "implementation": ["interpreter: each player discards their hand for as many Zombies"],
+          "engineTestIds": [
+            "cards/awaken-the-erstwhile.test.ts::awaken-the-erstwhile-zombie-for-each",
+            "batch70.test.ts::awaken-the-erstwhile-counts"
+          ],
+          "viewerScenarioIds": ["awaken-the-erstwhile-zombie-for-each"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "cc9f9f14-a11c-4e33-9e11-8bf6ef13cf2b": {
+      "name": "Ghouls' Night Out",
+      "oracleSha256": "e0fb441bb522c1270cafd20dbd44e838a9119a9e2f1af20da01197dfb1766def",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "For each player, choose a creature card in that player's graveyard. Put those cards onto the battlefield under your control. They're black Zombies in addition to their other colors and types and they gain decayed. (A creature with decayed can't block. When it attacks, sacrifice it at end of combat.)",
+          "implementation": [
+            "interpreter: a creature card from each graveyard, as black Zombies with decayed"
+          ],
+          "engineTestIds": [
+            "cards/ghouls-night-out.test.ts::ghouls-night-out-one-from-each",
+            "batch70.test.ts::ghouls-night-out-each"
+          ],
+          "viewerScenarioIds": ["ghouls-night-out-one-from-each"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b48a149c-aead-43b2-a99e-c964d6d28aa0": {
+      "name": "Necromantic Selection",
+      "oracleSha256": "981d7fc15a00156e0a14cf3151b721af29628768f3373fa615f2c2fcc3b09835",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Destroy all creatures, then return a creature card put into a graveyard this way to the battlefield under your control. It's a black Zombie in addition to its other colors and types. Exile Necromantic Selection.",
+          "implementation": [
+            "interpreter: destroy all creatures; return one destroyed this way; exiled"
+          ],
+          "engineTestIds": [
+            "cards/necromantic-selection.test.ts::necromantic-selection-destroyed-this-way",
+            "batch70.test.ts::necromantic-selection-destroyed"
+          ],
+          "viewerScenarioIds": ["necromantic-selection-destroyed-this-way"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "3c86541c-3601-4a38-8872-39705e41303a": {
+      "name": "Rise of the Witch-king",
+      "oracleSha256": "456b948af58b38f07c424d281380f5770adb965fd71bf5d9b6344898b51ebb52",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each player sacrifices a creature of their choice. If you sacrificed a creature this way, you may return another permanent card from your graveyard to the battlefield.",
+          "implementation": [
+            "interpreter: each player sacrifices; another permanent card returned"
+          ],
+          "engineTestIds": [
+            "cards/rise-of-the-witch-king.test.ts::rise-of-the-witch-king-another-card",
+            "batch70.test.ts::rise-of-the-witch-king-another",
+            "batch70.test.ts::rise-of-the-witch-king-none"
+          ],
+          "viewerScenarioIds": ["rise-of-the-witch-king-another-card"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d3d8dd6e-a80b-4063-a542-ff67ef8dad4f": {
+      "name": "Skullwinder",
+      "oracleSha256": "139fb5bff92674db0acb83670bc1be81cb2be70c9cee5533f262c744ca43e2aa",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Deathtouch",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When this creature enters, return target card from your graveyard to your hand, then choose an opponent. That player returns a card from their graveyard to their hand.",
+          "implementation": [
+            "interpreter: enters trigger: a card back to hand, then one for a chosen opponent"
+          ],
+          "engineTestIds": [
+            "cards/skullwinder.test.ts::skullwinder-opponent-too",
+            "batch70.test.ts::skullwinder-opponent-returns"
+          ],
+          "viewerScenarioIds": ["skullwinder-opponent-too"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "32025108-0dba-40bd-88db-5fcc48e3d054": {
+      "name": "Brightmare",
+      "oracleSha256": "32037844012e07bb90195db99fadab2701ca07b493c1f939a50c9b54a3d80a15",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When this creature enters, tap up to one target creature. You gain life equal to that creature's power.",
+          "implementation": [
+            "interpreter: enters trigger: tap up to one creature; life equal to its power"
+          ],
+          "engineTestIds": [
+            "cards/brightmare.test.ts::brightmare-life-for-power",
+            "batch70.test.ts::brightmare-life",
+            "batch70.test.ts::brightmare-none"
+          ],
+          "viewerScenarioIds": ["brightmare-life-for-power"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f17b9356-a329-4f89-b690-afc2eaff4977": {
+      "name": "Sunpearl Kirin",
+      "oracleSha256": "3ee7d74a9ead297a339b05e1554dc968f7b2d269dbc404634bb2ea2b11700982",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flash",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When this creature enters, return up to one other target nonland permanent you control to its owner's hand. If it was a token, draw a card.",
+          "implementation": [
+            "interpreter: enters trigger: return up to one permanent; a token draws"
+          ],
+          "engineTestIds": [
+            "cards/sunpearl-kirin.test.ts::sunpearl-kirin-token-draws",
+            "batch70.test.ts::sunpearl-kirin-token"
+          ],
+          "viewerScenarioIds": ["sunpearl-kirin-token-draws"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "41820f91-27cf-41c0-bb5e-9adf6845a6a4": {
+      "name": "Phyrexian Obliterator",
+      "oracleSha256": "1fdcef4a17200af0a9159e44b984afbdcd65a9f2e6d2b55f13ddc9c69a886ddb",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Trample",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever a source deals damage to this creature, that source's controller sacrifices that many permanents of their choice.",
+          "implementation": [
+            "interpreter: damaged trigger: the source's controller sacrifices that many"
+          ],
+          "engineTestIds": [
+            "cards/phyrexian-obliterator.test.ts::phyrexian-obliterator-source-controller-pays",
+            "batch70.test.ts::phyrexian-obliterator-sacrifices"
+          ],
+          "viewerScenarioIds": ["phyrexian-obliterator-source-controller-pays"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "96ccad44-7912-4fdb-bb2d-9d16cc3cd68a": {
+      "name": "Toxin Sliver",
+      "oracleSha256": "8dec2b5f8dbe33edcdbd338804d879953a6319e9fde8739b31bd69450c16206e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever a Sliver deals combat damage to a creature, destroy that creature. It can't be regenerated.",
+          "implementation": ["interpreter: combat damage trigger: destroy the damaged creature"],
+          "engineTestIds": [
+            "cards/toxin-sliver.test.ts::toxin-sliver-damaged-creature",
+            "batch70.test.ts::toxin-sliver-destroys"
+          ],
+          "viewerScenarioIds": ["toxin-sliver-damaged-creature"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "7971a2a6-f89f-46a5-9008-96cfa49de41a": {
+      "name": "Curse of Stalked Prey",
+      "oracleSha256": "cec4470d9b4128f8477947a3050cf577e5b97f898accb094e88ca510ec072aaa",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Enchant player",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever a creature deals combat damage to enchanted player, put a +1/+1 counter on that creature.",
+          "implementation": ["interpreter: combat damage to the enchanted player: a +1/+1 counter"],
+          "engineTestIds": [
+            "cards/curse-of-stalked-prey.test.ts::curse-of-stalked-prey-enchanted-player",
+            "batch70.test.ts::curse-of-stalked-prey-player"
+          ],
+          "viewerScenarioIds": ["curse-of-stalked-prey-enchanted-player"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "5bf5739a-6322-4e6e-b41e-e7bdbb11b1ce": {
+      "name": "Treetop Sentries",
+      "oracleSha256": "673566b681c80d8db6d7184c71e1d2a11c495bff980e79a9cf60cbdf89cefde1",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Reach",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When this creature enters, you may forage. If you do, draw a card. (To forage, exile three cards from your graveyard or sacrifice a Food.)",
+          "implementation": ["interpreter: enters trigger: forage, then draw"],
+          "engineTestIds": [
+            "cards/treetop-sentries.test.ts::treetop-sentries-forage",
+            "batch70.test.ts::treetop-sentries-forage",
+            "batch70.test.ts::treetop-sentries-cannot"
+          ],
+          "viewerScenarioIds": ["treetop-sentries-forage"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a7c6f07c-3cc3-4271-bbc7-9f7d5bbed3e8": {
+      "name": "Wheel and Deal",
+      "oracleSha256": "02c07fa03b0a0085293ab0b4610d6e65f93a53cce6bd53b25590344bc89923d8",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Any number of target opponents each discard their hands, then draw seven cards.",
+          "implementation": [
+            "interpreter: chosen opponents discard their hands and draw seven; you draw"
+          ],
+          "engineTestIds": [
+            "cards/wheel-and-deal.test.ts::wheel-and-deal-chosen-opponents",
+            "batch70.test.ts::wheel-and-deal-chosen"
+          ],
+          "viewerScenarioIds": ["wheel-and-deal-chosen-opponents"]
+        },
+        {
+          "oracleText": "Draw a card.",
+          "implementation": [
+            "interpreter: chosen opponents discard their hands and draw seven; you draw"
+          ],
+          "engineTestIds": [
+            "cards/wheel-and-deal.test.ts::wheel-and-deal-chosen-opponents",
+            "batch70.test.ts::wheel-and-deal-chosen"
+          ],
+          "viewerScenarioIds": ["wheel-and-deal-chosen-opponents"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "9ade7c7b-7d28-4d79-94b8-20c9c5b8369a": {
+      "name": "Ferropede",
+      "oracleSha256": "fffdf7c543bc9bb3ef7e457ca07d71b60c0e4e253ac02d06c17fc4e36c2b6d3b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This creature can't be blocked.",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever this creature deals combat damage to a player, you may remove a counter from target permanent.",
+          "implementation": [
+            "interpreter: combat damage trigger: remove one counter of a chosen kind"
+          ],
+          "engineTestIds": [
+            "cards/ferropede.test.ts::ferropede-one-counter",
+            "batch70.test.ts::ferropede-removes"
+          ],
+          "viewerScenarioIds": ["ferropede-one-counter"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "47148b5d-3850-4614-822e-6ef2755996f8": {
+      "name": "Phyresis Outbreak",
+      "oracleSha256": "e73983fa6dec61013b46aa5beed1fc8cdaccdd832edfdab5c3d9ac52141950bc",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each opponent gets a poison counter. Then each creature your opponents control gets -1/-1 until end of turn for each poison counter its controller has.",
+          "implementation": [
+            "interpreter: poison for opponents; -1/-1 for each of the controller's poison counters"
+          ],
+          "engineTestIds": [
+            "cards/phyresis-outbreak.test.ts::phyresis-outbreak-poison-shrinks",
+            "batch70.test.ts::phyresis-outbreak-poison"
+          ],
+          "viewerScenarioIds": ["phyresis-outbreak-poison-shrinks"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "2cce7250-f8f9-4c0a-87b1-ba3c5b8ed6b3": {
+      "name": "Paradoxical Outcome",
+      "oracleSha256": "9e41b6ddf10cee4c130bd970307c2168f122b91edfdd053f0d9c1379330ff4ff",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Return any number of target nonland, nontoken permanents you control to their owners' hands. Draw a card for each card returned to your hand this way.",
+          "implementation": [
+            "interpreter: return any number of permanents; a card for each one to your hand"
+          ],
+          "engineTestIds": [
+            "cards/paradoxical-outcome.test.ts::paradoxical-outcome-draw-for-each",
+            "batch70.test.ts::paradoxical-outcome-yours"
+          ],
+          "viewerScenarioIds": ["paradoxical-outcome-draw-for-each"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "bd940cab-d23a-44bf-ab96-8aa1dcd3f0ff": {
+      "name": "Scion of Darkness",
+      "oracleSha256": "6f8f3c57169f12b8bbf8b472da07ebb48c26b6ceac3e1da6b878f4398cd8dfd7",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Trample",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever this creature deals combat damage to a player, you may put target creature card from that player's graveyard onto the battlefield under your control.",
+          "implementation": [
+            "interpreter: combat damage trigger: a creature card from that player's graveyard"
+          ],
+          "engineTestIds": [
+            "cards/scion-of-darkness.test.ts::scion-of-darkness-their-graveyard",
+            "batch70.test.ts::scion-of-darkness-their-graveyard"
+          ],
+          "viewerScenarioIds": ["scion-of-darkness-their-graveyard"]
+        },
+        {
+          "oracleText": "Cycling {3} ({3}, Discard this card: Draw a card.)",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a5236bf7-c84f-4c64-bf6b-3a89c05e161a": {
+      "name": "Cephalid Constable",
+      "oracleSha256": "c73553a53d52694e5cdeaa1ac4b324b598759702c9268da42d965a65676d3aa7",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever this creature deals combat damage to a player, return up to that many target permanents that player controls to their owner's hand.",
+          "implementation": [
+            "interpreter: combat damage trigger: return up to that many permanents"
+          ],
+          "engineTestIds": [
+            "cards/cephalid-constable.test.ts::cephalid-constable-that-many",
+            "batch70.test.ts::cephalid-constable-that-many"
+          ],
+          "viewerScenarioIds": ["cephalid-constable-that-many"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "5f9dd005-1648-451e-b888-69ef81331c95": {
+      "name": "Leadership Vacuum",
+      "oracleSha256": "b4d24cedaee3ab520a029ccac8e923fe61b485706cb14ea95c0767ccf6ff5b6b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Target player returns each commander they control from the battlefield to the command zone.",
+          "implementation": ["interpreter: commanders to the command zone; draw a card"],
+          "engineTestIds": [
+            "cards/leadership-vacuum.test.ts::leadership-vacuum-commanders-leave",
+            "batch70.test.ts::leadership-vacuum-commanders"
+          ],
+          "viewerScenarioIds": ["leadership-vacuum-commanders-leave"]
+        },
+        {
+          "oracleText": "Draw a card.",
+          "implementation": ["interpreter: commanders to the command zone; draw a card"],
+          "engineTestIds": [
+            "cards/leadership-vacuum.test.ts::leadership-vacuum-commanders-leave",
+            "batch70.test.ts::leadership-vacuum-commanders"
+          ],
+          "viewerScenarioIds": ["leadership-vacuum-commanders-leave"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "6fb45c80-0b6a-4283-a8e6-185b8e4bc756": {
+      "name": "Boldwyr Heavyweights",
+      "oracleSha256": "a8736e46bcd4e85780872fb977e20d1ba359398e326d42aea4a3fba2c55a1af6",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Trample",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When this creature enters, each opponent may search their library for a creature card and put it onto the battlefield. Then each player who searched their library this way shuffles.",
+          "implementation": [
+            "interpreter: enters trigger: each opponent may search for a creature"
+          ],
+          "engineTestIds": [
+            "cards/boldwyr-heavyweights.test.ts::boldwyr-heavyweights-opponents-search",
+            "batch70.test.ts::boldwyr-heavyweights-opponents"
+          ],
+          "viewerScenarioIds": ["boldwyr-heavyweights-opponents-search"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

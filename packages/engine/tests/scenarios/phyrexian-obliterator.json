@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "card": "Phyrexian Obliterator",
+  "supportCards": [
+    {
+      "name": "Scenario Bolt",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Scenario Bolt deals 3 damage to any target."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "phyrexian-obliterator-source-controller-pays",
+      "title": "Phyrexian Obliterator: the damage counts the sacrifices",
+      "clauses": [2],
+      "instructions": [
+        "Cast Scenario Bolt on P2's Phyrexian Obliterator, then sacrifice Mountain, Island and Plains."
+      ],
+      "expectedOutcome": "P1 sacrifices three permanents, one for each damage. Swamp stays.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Bolt"],
+          "battlefield": ["Mountain", "Island", "Plains", "Swamp"]
+        },
+        "P2": {
+          "battlefield": ["Phyrexian Obliterator"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bolt/",
+          "targets": ["Phyrexian Obliterator"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Mountain/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Island/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Plains/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Mountain", "Island", "Plains"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Swamp"]
+          }
+        }
+      ]
+    }
+  ]
+}

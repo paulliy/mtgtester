@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "card": "Toxin Sliver",
+  "supportCards": [
+    {
+      "name": "Scenario Sliver",
+      "typeLine": "Creature — Sliver",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Wall",
+      "typeLine": "Creature — Wall",
+      "manaCost": "{1}",
+      "power": "5",
+      "toughness": "5",
+      "oracleText": "Defender"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "toxin-sliver-damaged-creature",
+      "title": "Toxin Sliver: the creature a Sliver damaged",
+      "clauses": [1],
+      "instructions": ["Attack P2 with Scenario Sliver. P2 blocks with Scenario Wall."],
+      "expectedOutcome": "Scenario Sliver deals only 2 damage, but Scenario Wall is destroyed.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Toxin Sliver", "Scenario Sliver"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Wall"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__", "P2"]
+        },
+        {
+          "player": "P2",
+          "choose": "Declare blockers",
+          "targets": ["Scenario Sliver"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Wall"]
+          }
+        }
+      ]
+    }
+  ]
+}

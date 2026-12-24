@@ -4232,6 +4232,8 @@ export interface TriggerEventSubject {
   counterCounts?: Readonly<Record<string, { before: number; after: number }>>;
   /** `becomesTapped`: it was tapped to activate a mana ability. */
   forMana?: true;
+  /** `dealsCombatDamageToCreature`: the creature that was dealt the damage. */
+  damaged?: EnginePermanent;
   /** `dealtDamage`: the damage was noncombat damage. */
   noncombat?: true;
   /** A "deals damage" event: this object dealt combat damage to a player in it. */
@@ -5063,6 +5065,11 @@ function queueObjectEventTriggers(
           return false;
         if ('toOpponent' in spec && spec.toOpponent === true && s.playerId === source.controllerId)
           return false;
+        if ('toEnchantedPlayer' in spec && spec.toEnchantedPlayer === true) {
+          const enchanted = source.attachedTo;
+          if (enchanted === null || (s.playerId as string | undefined) !== (enchanted as string))
+            return false;
+        }
         if ('forMana' in spec && spec.forMana === true && s.forMana !== true) return false;
         if ('noncombat' in spec && spec.noncombat === true && s.noncombat !== true) return false;
         if (
@@ -5158,6 +5165,15 @@ function queueObjectEventTriggers(
           typedCopies + additionalObjectEventCopies(ctx, source, when, group, missing);
         for (let copy = 0; copy <= additional; copy++) {
           const first = group[0] as TriggerEventSubject;
+          // The object the ability's "that creature" names.
+          const eventObject =
+            'objectIsDamaged' in spec &&
+            spec.objectIsDamaged === true &&
+            first.damaged !== undefined
+              ? first.damaged
+              : spec.subject.kind === 'self'
+                ? undefined
+                : first.permanent;
           const eventPlayerId =
             'defendingPlayerIsEventPlayer' in spec &&
             spec.defendingPlayerIsEventPlayer === true &&
@@ -5216,7 +5232,7 @@ function queueObjectEventTriggers(
             ...(first.blockedObjectId !== undefined
               ? { blockedObjectId: first.blockedObjectId }
               : {}),
-            ...(spec.subject.kind !== 'self' ? eventObjectScope(ctx, first.permanent) : {}),
+            ...(eventObject === undefined ? {} : eventObjectScope(ctx, eventObject)),
             // "…the player or planeswalker that creature is attacking" (Raid Bombardment): fixed
             // as the ability triggers, so it holds after the attacker leaves (card ruling).
             ...(when === 'attacks' &&
@@ -5263,10 +5279,8 @@ function queueObjectEventTriggers(
             sourceName: source.name,
             ...(source.lastKnownFacts === undefined ? {} : { sourceFacts: source.lastKnownFacts }),
             ability: bindTriggeringStackObject(ability, first.targetingStackId),
-            // Only meaningful when the subject is something other than the source itself.
-            ...(spec.subject.kind === 'self'
-              ? {}
-              : { triggerObjectCardId: first.permanent.cardId }),
+            // Only meaningful when the event's object is something other than the source itself.
+            ...(eventObject === undefined ? {} : { triggerObjectCardId: eventObject.cardId }),
             ...(Object.keys(scope).length > 0 ? { scope } : {}),
           });
           debug(ctx, 'stack', `trigger queued: ${source.name} — ${ability.description ?? ''}`);

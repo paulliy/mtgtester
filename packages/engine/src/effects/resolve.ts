@@ -35,6 +35,15 @@ import {
   pilesFromTop,
   splitTopCards,
 } from './library-splits';
+import {
+  chosenOpponentReturnsCard,
+  eachPlayerDiscardsHandForTokens,
+  eachPlayerLosesFraction,
+  forage,
+  graveyardCardsUnderYourControl,
+  mayReturnAnotherCard,
+  returnDestroyedCard,
+} from './per-player';
 import { exileTopThenUse, millThen, millThenTake, searchOpponentLibrary } from './library-takes';
 import { lookAtLibraryAndCast } from './library-cast';
 import {
@@ -903,6 +912,11 @@ export function* dealDamageToCreature(
   else
     queueTriggersForEvent(ctx, 'dealtDamage', [
       { permanent: target, amount, ...(opts.combat ? {} : { noncombat: true as const }) },
+    ]);
+  // A combat step queues its own hits, one for each source, once they have all been dealt.
+  if (!opts.combat)
+    queueTriggersForEvent(ctx, 'dealtDamageBySource', [
+      { permanent: target, amount, playerId: source.controllerId },
     ]);
   if (!opts.combat) noteNoncombatDamageDealt(ctx, source, amount);
   emit(ctx, 'damage', {
@@ -3549,6 +3563,8 @@ function* executeAbilityEffects(
     };
     scope.exiledThisWay = removedThisWay.objects;
   };
+  /** The permanents this ability's mass destruction destroyed, by object. */
+  const destroyedIds = new Set<ObjectId>(extraScope?.destroyedIds);
   /** The cards that effect put into exile, for "return those cards"; a token is not one. */
   let exiledCardIds: string[] = [];
   const noteExiledCards = (moved: readonly (EngineObject | null)[]): void => {
@@ -4230,6 +4246,28 @@ function* executeAbilityEffects(
         );
         const power = amountOf(effect.power);
         const toughness = amountOf(effect.toughness);
+        if (effect.timesControllerPoison === true) {
+          // Each player's creatures get their own amount, all fixed now (CR 611.2c).
+          for (const player of playersInApnapOrder(ctx)) {
+            const theirs = affected.filter((perm) => perm.controllerId === player.id);
+            const times = player.poisonCounters;
+            if (theirs.length === 0 || times === 0) continue;
+            ctx.state.effects.push({
+              id: `eff-${ctx.state.nextObjectNum++}`,
+              sourceId: source.cardId,
+              description: describeMassEffect(
+                theirs,
+                `get ${signed(power * times)}/${signed(toughness * times)}`,
+              ),
+              targetCardIds: theirs.map((perm) => perm.cardId),
+              kind: 'ptDelta',
+              power: power * times,
+              toughness: toughness * times,
+              timestamp: ctx.state.nextTimestamp++,
+            });
+          }
+          break;
+        }
         const clause = `get ${signed(power)}/${signed(toughness)}`;
         if (affected.length > 0) {
           ctx.state.effects.push({
@@ -5300,7 +5338,15 @@ function* executeAbilityEffects(
           emit(ctx, 'returnToHand', { target: perm.name, source: source.name });
           returned.push(perm);
         }
-        yield* movePermanentsTogether(ctx, returned, { zone: 'hand' });
+        const hadToken = returned.some((perm) => perm.isToken);
+        const moved = yield* movePermanentsTogether(ctx, returned, { zone: 'hand' });
+        if (effect.ifToken !== undefined && hadToken) yield* runWith(effect.ifToken);
+        if (effect.drawForYours === true) {
+          const yours = moved.filter(
+            (card) => card?.zone === 'hand' && card.ownerId === controller.id,
+          ).length;
+          if (yours > 0) yield* drawCards(ctx, controller, yours);
+        }
         break;
       }
       case 'dealDamageDivided': {
@@ -5513,6 +5559,7 @@ function* executeAbilityEffects(
           .filter((fact) => !ctx.state.battlefield.some((perm) => perm.id === fact.id))
           .map(({ controllerId, token, creature }) => ({ controllerId, token, creature }));
         removedThisWay = { how: 'destroyed', objects: scope.destroyedThisWay };
+        for (const fact of facts) destroyedIds.add(fact.id);
         break;
       }
       case 'destroyAllButChosen': {
@@ -8654,6 +8701,14 @@ function* executeAbilityEffects(
           if (!selected.some((perm) => perm.controllerId === player.id)) unable.push(player);
         }
         yield* movePermanentsToGraveyard(ctx, selected, 'sacrifice');
+        if (effect.youMayReturn !== undefined) {
+          const yours = selected.filter(
+            (perm) =>
+              perm.controllerId === controller.id && findPermanent(ctx, perm.id) === undefined,
+          );
+          if (yours.length > 0)
+            yield* mayReturnAnotherCard(ctx, source, controller, effect.youMayReturn, yours);
+        }
         if (effect.unableDiscard === true) {
           // Those who couldn't choose in the same order, then discard together (CR 101.4).
           const discards: { player: EnginePlayerState; card: EngineCardObject }[] = [];
@@ -8707,6 +8762,53 @@ function* executeAbilityEffects(
         yield* moveObjects(ctx, returning, { zone: 'battlefield' });
         break;
       }
+      case 'eachPlayerLosesFraction':
+        yield* eachPlayerLosesFraction(ctx, source, effect);
+        break;
+      case 'eachPlayerDiscardsHandForTokens':
+        createdThisResolutionEvent.push(...(yield* eachPlayerDiscardsHandForTokens(ctx, effect)));
+        break;
+      case 'graveyardCardsUnderYourControl':
+        yield* graveyardCardsUnderYourControl(ctx, source, effect);
+        break;
+      case 'returnDestroyedCard':
+        yield* returnDestroyedCard(ctx, source, effect, destroyedIds);
+        break;
+      case 'forageThen':
+        if (yield* forage(ctx, source, controller)) yield* runWith(effect.then);
+        break;
+      case 'chosenOpponentReturnsCard':
+        yield* chosenOpponentReturnsCard(ctx, source);
+        break;
+      case 'forEachChosen':
+        for (const permanent of legalChosenPermanents(effect.targetSlot))
+          yield* executeAbility(
+            ctx,
+            source,
+            { ...ability, effects: effect.then },
+            targets,
+            permanent.cardId,
+            { ...extraScope, ...eventObjectScope(ctx, permanent), triggerObjectId: permanent.id },
+            countTargets,
+            divisionAmounts,
+          );
+        break;
+      case 'commandersToCommandZone': {
+        const id = ref(effect.target);
+        const commanders = ctx.state.battlefield.filter(
+          (perm) => perm.isCommander && perm.controllerId === (id as unknown as PlayerId),
+        );
+        yield* movePermanentsTogether(ctx, commanders, { zone: 'command' });
+        break;
+      }
+      case 'chosenPlayersDiscardHandsThenDraw': {
+        const chosen = new Set(chosenReferents(effect.targetSlot));
+        const players = playersInApnapOrder(ctx).filter((player) => chosen.has(player.id));
+        const count = Math.max(0, amountOf(effect.count));
+        for (const player of players) yield* discardCards(ctx, player, player.hand.length);
+        for (const player of players) if (!player.hasLost) yield* drawCards(ctx, player, count);
+        break;
+      }
       case 'eventPlayerSacrificesPermanents': {
         const player =
           scope.eventPlayerId === undefined ? undefined : playerById(ctx, scope.eventPlayerId);
@@ -8739,6 +8841,7 @@ function* executeAbilityEffects(
       case 'playersSearchLibrary': {
         let searchers: EnginePlayerState[];
         if (effect.players === 'each') searchers = playersInApnapOrder(ctx);
+        else if (effect.players === 'eachOpponent') searchers = opponentsOf(ctx, controller.id);
         else if (effect.players === 'removedControllers') {
           const owners = new Set(removalTargets?.map((removed) => removed.controllerId));
           searchers = playersInApnapOrder(ctx).filter((player) => owners.has(player.id));
@@ -9137,6 +9240,37 @@ function* executeAbilityEffects(
         if (effect.counter === 'time') queueVanishingSacrifice(ctx, from, present);
         emit(ctx, 'removeCounter', { target: from.name, counter: effect.counter, count: moved });
         yield* addCounters(ctx, source, to, effect.counter, moved);
+        break;
+      }
+      case 'removeCounterOfAnyKind': {
+        const id = ref(effect.target);
+        const from = id === null ? undefined : findPermanent(ctx, id);
+        const kinds = Object.keys(from?.counters ?? {}).filter(
+          (kind) => (from?.counters[kind] ?? 0) > 0,
+        );
+        if (from === undefined || kinds.length === 0) {
+          noop(ctx, 'removeCounterOfAnyKind', 'nothingQualifies');
+          break;
+        }
+        const picked =
+          kinds.length === 1
+            ? { index: 0 }
+            : yield {
+                decisionType: 'general',
+                player: controller.id,
+                prompt: `${source.name}: choose a counter to remove from ${from.name}.`,
+                options: kinds.map((kind) => ({
+                  type: 'removeCounter',
+                  description: `Remove a ${kind} counter from ${from.name}`,
+                })),
+              };
+        const counter = kinds[picked.index] as string;
+        const present = from.counters[counter] ?? 0;
+        if (present === 1) delete from.counters[counter];
+        else setCounterCount(from.counters, counter, present - 1);
+        expireCounterBoundAttackRestrictions(from);
+        if (counter === 'time') queueVanishingSacrifice(ctx, from, present);
+        emit(ctx, 'removeCounter', { target: from.name, counter, count: 1 });
         break;
       }
       case 'moveCounterOfAnyKind': {
@@ -13884,6 +14018,8 @@ function* executeAbilityEffects(
           ? yield* resolveCondition(ctx, effect.condition, conditionSource, source.name)
           : evaluateCondition(ctx, effect.condition, conditionSource);
         const chosen = holds ? effect.then : effect.else;
+        const branchScope =
+          destroyedIds.size === 0 ? extraScope : { ...extraScope, destroyedIds: [...destroyedIds] };
         if (chosen.length > 0) {
           yield* executeAbility(
             ctx,
@@ -13893,16 +14029,16 @@ function* executeAbilityEffects(
             effectiveTriggerObjectCardId,
             effect.checkTarget === undefined
               ? createdThisResolutionEvent.length === 0
-                ? extraScope
+                ? branchScope
                 : {
-                    ...extraScope,
+                    ...branchScope,
                     createdThisWay: [
                       ...(scope.createdThisWay ?? []),
                       ...createdThisResolutionEvent.map((token) => token.id),
                     ],
                   }
               : {
-                  ...extraScope,
+                  ...branchScope,
                   eventObjectId: checkTargetId ?? '',
                   triggerObjectId: checkTargetId ?? '',
                 },

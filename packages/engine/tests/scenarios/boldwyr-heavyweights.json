@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "card": "Boldwyr Heavyweights",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "boldwyr-heavyweights-opponents-search",
+      "title": "Boldwyr Heavyweights: each opponent may search",
+      "clauses": [2],
+      "instructions": ["Cast Boldwyr Heavyweights. P2 searches for Scenario Bear."],
+      "expectedOutcome": "Scenario Bear enters under P2's control.",
+      "seats": {
+        "P1": {
+          "hand": ["Boldwyr Heavyweights"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain"]
+        },
+        "P2": {
+          "libraryTop": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Boldwyr Heavyweights/"
+        },
+        {
+          "player": "P2",
+          "choose": "Search your library"
+        },
+        {
+          "player": "P3",
+          "choose": "Do not search"
+        },
+        {
+          "player": "P4",
+          "choose": "Do not search"
+        },
+        {
+          "player": "P2",
+          "choose": "/Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}
