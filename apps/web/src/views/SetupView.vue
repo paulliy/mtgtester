@@ -28,8 +28,9 @@ import type {
   SeatSource,
   SetupPreview,
 } from '@mtg/shared';
+import ConfirmDialog from '../components/ConfirmDialog.vue';
 import ManaPips from '../components/ManaPips.vue';
-import { useRouter } from 'vue-router';
+import { RouterLink, useRouter } from 'vue-router';
 import ModeCompass from '../components/setup/ModeCompass.vue';
 import { useConfirmedStart } from '../composables/useConfirmedStart';
 import { requestKnownDecks, requestSetupPreview } from '../lib/api';
@@ -603,7 +604,16 @@ function saveLocalSeats(matchup: SetupPreview): void {
   loadLocalSaved();
 }
 
+/** Starting ends the game in progress, so it asks first, as Leave game does on the board. */
+const confirmingReplace = ref(false);
+
+function requestStart(): void {
+  if (store.isRunning) confirmingReplace.value = true;
+  else start();
+}
+
 function start(): void {
+  confirmingReplace.value = false;
   const matchup = current.value;
   if (!matchup || matchup.blockers.length > 0) return;
   // The start redeems this preview, so it must not be offered again. A refused start brings a
@@ -1321,7 +1331,16 @@ const pickingRow = computed(() =>
       </div>
 
       <div class="summary-foot">
-        <button type="button" class="dt-btn-primary wide" :disabled="!canStart" @click="start">
+        <p v-if="store.isRunning && !starting" class="in-progress">
+          <span>A game is still in progress.</span>
+          <RouterLink to="/game" class="dt-btn small">Return to game</RouterLink>
+        </p>
+        <button
+          type="button"
+          class="dt-btn-primary wide"
+          :disabled="!canStart"
+          @click="requestStart"
+        >
           <span :key="gameMode" class="verb">{{
             starting ? 'Starting…' : gameMode === 'singlePlayer' ? 'Start game' : 'Start watching'
           }}</span
@@ -1329,6 +1348,15 @@ const pickingRow = computed(() =>
         </button>
       </div>
     </aside>
+
+    <ConfirmDialog
+      v-if="confirmingReplace"
+      title="Start a new game?"
+      message="This ends the game in progress. You can't come back to it."
+      confirm-label="Start new game"
+      @cancel="confirmingReplace = false"
+      @confirm="start"
+    />
   </div>
 </template>
 
@@ -2101,6 +2129,14 @@ p {
   padding: 1rem 1.75rem;
   border-top: 1px solid var(--ink);
   background: var(--paper-2);
+}
+.in-progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.75rem;
 }
 .verb {
   animation: dtFade 0.5s var(--ease) both;
