@@ -128,3 +128,30 @@ describe('runDeckPipeline — archetype precedence', () => {
     expect(result.archetypeTag).toBeNull();
   });
 });
+
+describe('runDeckPipeline — a list that marks no commander', () => {
+  const deck = (forests: number): string =>
+    [...Array.from({ length: 30 }, (_, i) => `1 Elf ${i}`), `${forests} Forest`].join('\n');
+
+  it.each([
+    ['on the first line', `1 Test General\n${deck(69)}`],
+    ['as the MTGO sideboard', `${deck(69)}\n\nSIDEBOARD:\n1 Test General`],
+  ])('finds it %s', async (_where, list) => {
+    const result = await runDeckPipeline(list, { index, banned });
+    expect(result.issues).toEqual([]);
+    expect(result).toMatchObject({
+      status: 'valid',
+      commanderNames: ['Test General'],
+      cardCount: 100,
+    });
+  });
+
+  it.each([
+    ['starts with a card that cannot lead a deck', deck(70)],
+    ['only has a real sideboard', `${deck(70)}\n\nSideboard\n1 Test General`],
+  ])('still says that none was named when the list %s', async (_why, list) => {
+    const result = await runDeckPipeline(list, { index, banned });
+    expect(result.commanderNames).toEqual([]);
+    expect(result.issues.map((issue) => issue.message)).toContain('No commander was designated.');
+  });
+});
