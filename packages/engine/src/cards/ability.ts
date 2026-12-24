@@ -254,6 +254,8 @@ export interface ActivatedAbility {
    * copies of Beledros each get their own activation.
    */
   oncePerTurn?: boolean;
+  /** "Any player may activate this ability" (Feral Hydra), CR 602.2. Its activator controls it. */
+  anyPlayer?: true;
   /** "X can't be 0" (Katara, Water Tribe's Hope): the least X that may be announced. */
   minX?: number;
   /** Zone from which the ability is activated (default: battlefield). */

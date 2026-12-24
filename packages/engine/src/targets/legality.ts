@@ -24,6 +24,7 @@ import {
   hostCantBeTargetedBy,
   hasProtectionFrom,
   playersInApnapOrder,
+  hexproofIgnored,
 } from '../state/queries';
 import type {
   EngineCardObject,
@@ -350,7 +351,8 @@ export function targetIsLegal(
         context.targeting !== false &&
         player.id !== controllerId &&
         (ctx.state.playerHexproofTurn?.[player.id] === ctx.state.turnNumber ||
-          playerHasHexproofStatic(ctx, player.id))
+          playerHasHexproofStatic(ctx, player.id)) &&
+        !hexproofIgnored(ctx, controllerId, { player: player.id })
       ) &&
       matchesController(player.id) &&
       (filter === undefined || playerFilterAlwaysTrue(filter))
@@ -368,7 +370,11 @@ export function targetIsLegal(
     return false;
   if (context.targeting !== false) {
     if (hasKeyword(ctx, permanent, 'shroud')) return false;
-    if (permanent.controllerId !== controllerId && hasKeyword(ctx, permanent, 'hexproof'))
+    if (
+      permanent.controllerId !== controllerId &&
+      hasKeyword(ctx, permanent, 'hexproof') &&
+      !hexproofIgnored(ctx, controllerId, { player: permanent.controllerId, permanent })
+    )
       return false;
     if (hostCantBeTargetedBy(ctx, permanent, controllerId)) return false;
     // An unknown targeting object might be an ability, so it is refused (CR 115.1).

@@ -905,6 +905,49 @@ export function hostCantBeTargetedBy(
   );
 }
 
+/**
+ * Does hexproof of `target` not stop a spell or ability `controllerId` controls (Nowhere to Run,
+ * Detection Tower)? `target` is a creature an opponent of the static's controller controls, or,
+ * given only a player, that player themselves.
+ */
+export function hexproofIgnored(
+  ctx: GameContext,
+  controllerId: PlayerId,
+  target: { player: PlayerId; permanent?: EnginePermanent },
+): boolean {
+  return gatherRuleStatics(ctx).some(
+    ({ static: rule, controllerId: holder }) =>
+      rule.kind === 'ignoresHexproof' &&
+      holder !== target.player &&
+      (rule.by === 'anyone' || holder === controllerId) &&
+      (target.permanent === undefined
+        ? rule.of === 'opponentsAndCreatures'
+        : computeCharacteristics(ctx, target.permanent).types.includes('Creature')),
+  );
+}
+
+/** "Ward abilities of [creatures your opponents control] don't trigger" (Nowhere to Run). */
+export function wardIsSilenced(ctx: GameContext, permanent: EnginePermanent): boolean {
+  return (
+    gatherRuleStatics(ctx).some(
+      (entry) =>
+        entry.static.kind === 'opponentsWardDoesntTrigger' &&
+        entry.controllerId !== permanent.controllerId,
+    ) && computeCharacteristics(ctx, permanent).types.includes('Creature')
+  );
+}
+
+/** Does a rule static of this kind apply to `playerId`, its controller? */
+export function hasOwnRuleStatic(
+  ctx: GameContext,
+  playerId: PlayerId,
+  kind: 'loyaltyTwiceEachTurn' | 'equipAtInstantSpeed',
+): boolean {
+  return gatherRuleStatics(ctx).some(
+    (entry) => entry.static.kind === kind && entry.controllerId === playerId,
+  );
+}
+
 /** "You have hexproof" (Aegis of the Gods): a rule static of a permanent this player controls. */
 export function playerHasHexproofStatic(ctx: GameContext, playerId: PlayerId): boolean {
   // Cheap printed pre-check: targeting legality runs often, and almost no card has this static.

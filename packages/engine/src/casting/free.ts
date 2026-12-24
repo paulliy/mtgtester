@@ -12,6 +12,7 @@ import {
   additionalCostChoiceCosts,
   selectedModeTargetSlots,
   targetLifeTaxFor,
+  targetingCostIncreaseFor,
 } from '../actions/legal';
 import type { AbilityCost } from '../cards/ability';
 import type { GameGen } from '../decisions';
@@ -175,16 +176,23 @@ function legalFreeCastSelections(
             costs.push({ kind: 'mana', cost: optional!.cost });
           const commanderTax =
             card.zone === 'command' ? 2 * (previewPlayer.commanderCastCount[card.cardId] ?? 0) : 0;
-          let mana = addGeneric(
-            manaPortionOf(costs),
-            commanderTax +
-              spellCostIncreaseFor(preview, controllerId, card.zone, {
-                def: definition,
-                cardId: card.cardId,
-              }),
-          );
-          if (reduction.colored !== undefined) mana = subtractColored(mana, reduction.colored);
-          mana = subtractGeneric(mana, reduction.generic);
+          const manaAt = (chosen: readonly ObjectId[]): ParsedManaCost => {
+            const total = addGeneric(
+              manaPortionOf(costs),
+              commanderTax +
+                spellCostIncreaseFor(preview, controllerId, card.zone, {
+                  def: definition,
+                  cardId: card.cardId,
+                }) +
+                targetingCostIncreaseFor(preview, controllerId, chosen),
+            );
+            return subtractGeneric(
+              reduction.colored === undefined
+                ? total
+                : subtractColored(total, reduction.colored),
+              reduction.generic,
+            );
+          };
           for (const targets of targetAssignments) {
             const ordinary: ObjectId[] = [];
             for (const [slot, id] of targets) ordinary[slot] = id;
@@ -205,7 +213,7 @@ function legalFreeCastSelections(
                 active,
                 (counted) =>
                   planSpellPayment(preview, previewPlayer, {
-                    mana,
+                    mana: manaAt([...targets.values(), ...Object.values(counted).flat()]),
                     costs,
                     sourceCardId: card.cardId,
                     sourceOracleId: card.oracleId,

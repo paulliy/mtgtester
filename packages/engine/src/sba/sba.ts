@@ -50,6 +50,7 @@ import {
   retainAttackDefender,
   returnExiledUntilLeaves,
   applyAttachedControl,
+  equipmentAllowsPower,
 } from '../state/objects';
 import { removeFinishedDungeons, takeInitiative } from '../state/dungeons';
 import {
@@ -631,7 +632,12 @@ function findBattlefieldSba(ctx: GameContext): BattlefieldSba | undefined {
       const host = s.battlefield.find((p) => p.id === perm.attachedTo);
       // So does an Equipment that is itself a creature (CR 301.5c, 704.5p): one animated while it
       // is attached.
-      if (host === undefined || !isCreaturePermanent(ctx, host) || chars.types.includes('Creature'))
+      if (
+        host === undefined ||
+        !isCreaturePermanent(ctx, host) ||
+        chars.types.includes('Creature') ||
+        !equipmentAllowsPower(ctx, perm, host)
+      )
         return { kind: 'equipmentUnattached', perm };
     }
 

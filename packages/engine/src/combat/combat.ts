@@ -275,11 +275,34 @@ function hasCombatRule(
   );
 }
 
+function isSummoningSick(ctx: GameContext, perm: EnginePermanent): boolean {
+  return perm.summoningSick && !hasKeyword(ctx, perm, 'haste');
+}
+
+/**
+ * The players every creature `attackerId` controls may attack as though it had haste (Frenzied
+ * Saddlebrute): the opponents of each such permanent's controller. Null when nothing says so.
+ */
+function attackableAsThoughHaste(ctx: GameContext, attackerId: PlayerId): Set<PlayerId> | null {
+  const holders = gatherRuleStatics(ctx).filter(
+    (entry) => entry.static.kind === 'attackYourOpponentsAsThoughHaste',
+  );
+  if (holders.length === 0) return null;
+  const open = new Set(
+    ctx.state.players
+      .map((player) => player.id)
+      .filter((id) => id !== attackerId && holders.some((entry) => entry.controllerId !== id)),
+  );
+  return open.size === 0 ? null : open;
+}
+
 function canAttack(ctx: GameContext, perm: EnginePermanent): boolean {
   if (perm.tapped) return false;
   if (hasKeyword(ctx, perm, 'defender') && !hasCombatRule(ctx, perm, 'ignoreDefender'))
     return false;
-  if (perm.summoningSick && !hasKeyword(ctx, perm, 'haste')) return false;
+  // As though it had haste, against some players only: `attackTargetsFor` leaves out the others.
+  if (isSummoningSick(ctx, perm) && attackableAsThoughHaste(ctx, perm.controllerId) === null)
+    return false;
   if (restrictedUnless(ctx, perm, 'attack')) return false;
   if (
     gatherRuleStatics(ctx).some(
@@ -581,6 +604,11 @@ function attackRestrictionAllows(
   target: AttackTarget,
 ): boolean {
   if (
+    isSummoningSick(ctx, creature) &&
+    attackableAsThoughHaste(ctx, creature.controllerId)?.has(target.player.id) !== true
+  )
+    return false;
+  if (
     (creature.cantAttackPlayerWhileCounter ?? []).some(
       (restriction) =>
         restriction.playerId === target.player.id &&
@@ -766,6 +794,15 @@ function* payAttackCosts(
 }
 
 /** Evasion check: may `blocker` block `attacker`? (flying/reach, protection — CR 509.1b.) */
+/** "Tapped creatures you control can block as though they were untapped" (Masako). */
+function tappedMayBlock(ctx: GameContext, blocker: EnginePermanent): boolean {
+  return gatherRuleStatics(ctx).some(
+    (entry) =>
+      entry.static.kind === 'tappedMayBlock' &&
+      matchesSelector(ctx, blocker, entry.static.creatures, ruleStaticView(ctx, entry)),
+  );
+}
+
 export function canBlock(
   ctx: GameContext,
   blocker: EnginePermanent,
@@ -775,7 +812,8 @@ export function canBlock(
   // (Turn to Frog; CR 613.1f). Restrictions other effects impose are read separately below.
   const keepsAbilities = (permanent: EnginePermanent): boolean =>
     computeCharacteristics(ctx, permanent).loseAbilities !== true;
-  if (blocker.tapped || (blocker.cantBlock === true && keepsAbilities(blocker))) return false;
+  if (blocker.tapped && !tappedMayBlock(ctx, blocker)) return false;
+  if (blocker.cantBlock === true && keepsAbilities(blocker)) return false;
   if (computeCharacteristics(ctx, blocker).keywords.includes('decayed')) return false;
   if (attacker.cantBeBlocked === true && keepsAbilities(attacker)) return false;
   if (restrictedUnless(ctx, blocker, 'block')) return false;
@@ -1953,7 +1991,7 @@ function blockCandidatesFor(
   return withReadScope(ctx, () => {
     const able = creaturesOf(ctx, defenderId)
       .map((blocker) => ({ blocker, blockable: incoming.filter((a) => canBlock(ctx, blocker, a)) }))
-      .filter(({ blocker, blockable }) => !blocker.tapped && blockable.length > 0);
+      .filter(({ blockable }) => blockable.length > 0);
     const lures = new Map(
       incoming.flatMap((attacker) => {
         const requirements = lureRequirements(ctx, attacker);
@@ -2600,6 +2638,39 @@ function combatDamageAmount(ctx: GameContext, perm: EnginePermanent): number {
 }
 
 /**
+ * "You may have that creature assign its combat damage as though it weren't blocked" (Siege
+ * Behemoth, Indomitable Might): its controller decides as its damage is assigned (CR 510.1).
+ */
+function* assignsAsThoughUnblocked(
+  ctx: GameContext,
+  attacker: EnginePermanent,
+  power: number,
+  recipient: NonNullable<ReturnType<typeof combatRecipientOf>>,
+): GameGen<boolean> {
+  const allowed = gatherRuleStatics(ctx).some(
+    (entry) =>
+      entry.static.kind === 'mayAssignAsThoughUnblocked' &&
+      matchesSelector(ctx, attacker, entry.static.creatures, ruleStaticView(ctx, entry)) &&
+      (entry.static.whileAttacking !== true ||
+        ctx.state.battlefield.some(
+          (perm) => perm.cardId === entry.sourceCardId && perm.attacking !== null,
+        )),
+  );
+  if (!allowed) return false;
+  const name = recipient.kind === 'player' ? recipient.id : recipient.permanent.name;
+  const outcome = yield {
+    decisionType: 'general',
+    player: attacker.controllerId,
+    prompt: `${attacker.name} is blocked. Assign its combat damage as though it weren't blocked?`,
+    options: [
+      { type: 'assignUnblocked', description: `Deal ${power} damage to ${name}` },
+      { type: 'assignBlocked', description: 'Deal damage to its blockers' },
+    ],
+  };
+  return outcome.index === 0;
+}
+
+/**
  * Where the attacking player divides an attacker's combat damage among its 2+ live blockers (and,
  * with trample, the defending player) — CR 510.1c-d's actual freedom, an arbitrary split chosen
  * all at once, not the pre-2018 "damage assignment order" mechanic (obsolete — see the ADR's
@@ -2626,6 +2697,14 @@ function* assignDamageDivisions(
     const liveBlockers = liveBlockersOf(ctx, attacker);
     const trample = hasKeyword(ctx, attacker, 'trample');
     const recipient = combatRecipientOf(ctx, attacker);
+    if (
+      recipient !== null &&
+      attacker.blockedByOrdered.length > 0 &&
+      (yield* assignsAsThoughUnblocked(ctx, attacker, power, recipient))
+    ) {
+      divisions.set(attacker.id, new Map([[recipientKey(recipient), power]]));
+      continue;
+    }
     if (liveBlockers.length === 0) continue;
     if (liveBlockers.length === 1) {
       const lethal = lethalDamageFor(ctx, attacker, liveBlockers[0]!);

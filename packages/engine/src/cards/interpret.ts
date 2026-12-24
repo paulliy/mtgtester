@@ -144,6 +144,7 @@ import type { Condition } from './condition';
 import { countPermanents } from './condition';
 import { CREATURE_TYPE_BY_LOWER, CREATURE_TYPES, LAND_TYPES } from './creature-types';
 import { parseCharacteristicPredicates } from './grammar/characteristics';
+import { parsePermissionStatic } from './grammar/permission-statics';
 import { parseStaticSentence } from './grammar/static-sentence';
 import type { ContinuousOp, ProtectionQuality, StaticEffect } from './continuous-types';
 import type { RuleStatic } from './rule-statics';
@@ -1632,7 +1633,23 @@ function parseLandForLandEffect(
   return [...removal.effects, ...after];
 }
 
+/**
+ * "[Cost]: [Effect]. Any player may activate this ability." (Feral Hydra) is the ability without
+ * that sentence, open to everyone. Only costs of mana: another cost names its payer's own things.
+ */
 function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | null {
+  const open = line.match(/^([^\n]+)\. any player may activate this ability\.?$/i);
+  if (open === null) return parseActivatedLineForController(line, card);
+  const ability = parseActivatedLineForController(`${open[1] as string}.`, card);
+  if (ability === null || !ability.costs.every((cost) => cost.kind === 'mana')) return null;
+  return {
+    ...ability,
+    anyPlayer: true,
+    ability: { ...ability.ability, description: line },
+  };
+}
+
+function parseActivatedLineForController(line: string, card: OracleCard): ActivatedAbility | null {
   // A modal activation arrives as its header line plus the bullet lines. Its "Activate only …"
   // restrictions trail the header ("{4}, {T}: Choose one. Activate only as a sorcery." —
   // Aetheric Amplifier), so they are stripped from that first line; the bullets rejoin after.
@@ -3966,6 +3983,10 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
       parseGrantedSpellKeyword(lower, card) ??
       parseZoneGrant(lower, card) ??
       parseHandSizeReduction(lower) ??
+      parsePermissionStatic(lower, card, (sentence) => {
+        const phrase = sentence.match(/^create an? (.+ token)$/)?.[1];
+        return phrase === undefined ? null : parseTokenFace(phrase, card);
+      }) ??
       parseDamageByToughness(lower, card) ??
       parseLure(lower, card);
     if (parsed !== null) return parsed;
@@ -5571,6 +5592,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
   let doesntUntapDuringUntapStep = false;
   let asTurnedFaceUpCounters: Record<string, number> | undefined;
   let shuffleIntoLibraryInsteadOfGraveyard = false;
+  let opponentDiscardToBattlefield = false;
   let exileInsteadOfDying = false;
   let handManaAbility: { units: ManaUnit[] } | undefined;
   let entersAsCopy: CardDefinition['entersAsCopy'];
@@ -7384,6 +7406,13 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     //      "opponents can't cast spells", casting from a non-hand zone. Tried after the
     //      permanent-shaped statics above: none of these patterns overlap, but the ordering
     //      keeps the "which category owns this line" story linear.
+    if (
+      lower ===
+      'if a spell or ability an opponent controls causes you to discard this card, put it onto the battlefield instead of putting it into your graveyard'
+    ) {
+      opponentDiscardToBattlefield = true;
+      continue;
+    }
     {
       const rule = parseRuleStaticLine(lower, card);
       if (rule !== null) {
@@ -8497,6 +8526,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       ...(faceDownVariant !== undefined && morphCost !== undefined ? { faceDownVariant } : {}),
       ...(asTurnedFaceUpCounters !== undefined ? { asTurnedFaceUpCounters } : {}),
       ...(exileInsteadOfDying ? { exileInsteadOfDying: true as const } : {}),
+      ...(opponentDiscardToBattlefield ? { opponentDiscardToBattlefield: true as const } : {}),
       ...(shuffleIntoLibraryInsteadOfGraveyard
         ? { shuffleIntoLibraryInsteadOfGraveyard: true as const }
         : {}),
