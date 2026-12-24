@@ -112,6 +112,7 @@ function* untapStep(ctx: GameContext, skipped: boolean): GameGen<void> {
   for (const player of ctx.state.players) {
     player.landsPlayedThisTurn = 0;
     player.cardsDrawnThisTurn = 0;
+    delete player.drawEventsThisTurn;
     delete player.manaSpentThisTurn;
     player.cardsDrawnThisDrawStep = 0;
     player.spellsCastThisTurn = 0;

@@ -332,6 +332,8 @@ const OPS_OUTSIDE_PAYMENT = [
   'addWard',
   'addToxic',
   'addRoomAbilityTrigger',
+  // Only the kinds in `GRANTABLE_RULE_STATICS` are granted, and no payment reads one of those.
+  'addRuleStatic',
   'addProtection',
   'addProtectionFromChosenColor',
   'addProtectionOutsideCommanderIdentity',

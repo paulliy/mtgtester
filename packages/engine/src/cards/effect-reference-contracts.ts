@@ -264,6 +264,7 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   counterAndCreateTokenForController: { target: stack },
   sacrifice: { target: permanent },
   sacrificeOneThen: {},
+  pumpSharingCreatureTypeUntilEot: {},
   chooseCreatureTypeThen: {},
   doThen: {},
   mayPayXThen: {},

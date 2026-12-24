@@ -13,6 +13,7 @@ import type {
   WardCost,
 } from './ability';
 import type { Condition } from './condition';
+import type { RuleStatic } from './rule-statics';
 import type { Selector } from './selector';
 import type { Value } from './value';
 
@@ -117,6 +118,16 @@ export type ContinuousOp =
    * time'" (Dungeon Delver): read from the creature as its controller ventures.
    */
   | { layer: 6; addRoomAbilityTrigger: true }
+  /**
+   * "Commander creatures you own have 'The first Dragon spell you cast each turn costs {2} less to
+   * cast'" (Acolyte of Bahamut): a rule the creature then has, for its own controller.
+   */
+  | { layer: 6; addRuleStatic: RuleStatic }
+  /**
+   * "Commander creatures you own have 'Creature tokens you control get +2/+2'" (Inspiring Leader):
+   * a static ability whose own effect applies later, in layer 7d, with the creature as its source.
+   */
+  | { layer: 6; addStaticEffect: GrantedStaticEffect }
   /** "Protection from white and from black" (CR 702.16). */
   | { layer: 6; addProtection: ProtectionQuality[] }
   /**
@@ -163,6 +174,12 @@ export interface ActivatedAbilitySource {
 }
 
 /** A continuous effect a card contributes while it is a permanent (static ability or CDA). */
+/** A static ability another effect gives a permanent: it changes power and toughness (7d). */
+export interface GrantedStaticEffect {
+  affects: Selector;
+  op: Extract<ContinuousOp, { layer: 7; sublayer: 'd' }>;
+}
+
 export interface StaticEffect {
   /** Which permanents it affects (its own permanent for a CDA / self-buff). */
   affects: Selector;
@@ -202,6 +219,10 @@ export interface Characteristics {
   toxic?: number;
   /** How many times this has "Room abilities of dungeons you own trigger an additional time". */
   additionalRoomTriggers?: number;
+  /** Rules other effects gave this permanent, for its controller (`addRuleStatic`). */
+  grantedRuleStatics?: RuleStatic[];
+  /** Static abilities other effects gave this permanent, applied in layer 7d. */
+  grantedStaticEffects?: GrantedStaticEffect[];
   /** Qualities this permanent has protection from (CR 702.16). */
   protectionFrom: ProtectionQuality[];
   /** Computed evasion from a layer-6 effect, separate from printed characteristics. */

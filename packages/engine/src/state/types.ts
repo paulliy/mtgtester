@@ -897,6 +897,12 @@ export interface EnginePlayerState extends PlayerState {
    * only the one taken in that player's own draw step.
    */
   cardsDrawnThisDrawStep: number;
+  /**
+   * Draws this turn that happened or were replaced, for "the first time you would draw a card each
+   * turn" (Scion of Halaster), and those of them that weren't the first card of this player's own
+   * draw step (Reed Richards). Absent for none.
+   */
+  drawEventsThisTurn?: { all: number; afterDrawStepFirst: number };
   /** Number of spells this player has cast during the current turn. */
   spellsCastThisTurn: number;
   /** Of those, the ones that were not creature spells ("you've cast a noncreature spell"). */
@@ -1399,6 +1405,8 @@ export interface GameContext {
    * A hidden-zone destination ends tracking, represented by null.
    */
   resolutionObjectMoves?: Map<ObjectId, ObjectId | null>;
+  /** While a draw is being replaced: the replacements already applied to it (CR 614.5). */
+  drawReplacementsApplied?: ReadonlySet<string>;
   /**
    * Name of the spell, ability or permanent being resolved right now, so an event it causes (a
    * draw) can say where it came from. Set by `resolveTop` for the length of one resolution; a
@@ -1599,6 +1607,8 @@ export interface TurnHistory {
   assassinOrCommanderDamagedPlayer?: Record<PlayerId, true>;
   /** The players each permanent has dealt damage to, by the permanent's object id. */
   damagedPlayers?: Record<ObjectId, PlayerId[]>;
+  /** The damage each source has dealt, under the player who controlled it then (Dragon Cultist). */
+  damageBySource?: Record<PlayerId, Record<string, number>>;
   /** Players dealt combat damage by a legendary creature (Blitzball). */
   combatDamagedByLegendaryCreature?: Record<PlayerId, true>;
   /** Players a permanent was put into the hand of from the battlefield (by owner). */
