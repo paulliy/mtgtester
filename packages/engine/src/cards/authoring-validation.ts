@@ -431,6 +431,7 @@ function validateCost(cost: AbilityCost, path: string, issues: AuthoringIssue[])
   switch (cost.kind) {
     case 'payLife':
     case 'payEnergy':
+    case 'opponentGainsLife':
       amount = cost.amount;
       break;
     case 'discardCard':
@@ -474,6 +475,7 @@ function validateCost(cost: AbilityCost, path: string, issues: AuthoringIssue[])
     case 'exertSelf':
     case 'returnPermanentToHand':
     case 'exilePermanent':
+    case 'revealCardFromHand':
       break;
     case 'mana':
       validateManaCost(cost.cost, `${path}.cost`, issues);

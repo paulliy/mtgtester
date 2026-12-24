@@ -288,6 +288,7 @@ const valueShapes = {
   manaValueOfTarget: { target: reference },
   commanderCastCount: { player: optional(oneOf('you')) },
   commanderIdentityColorCount: {},
+  greatestCommanderManaValue: {},
   lifeTotal: { scope: optional(oneOf('you', 'eventPlayer')) },
   countOpponentsWithFewerCreatures: {},
   creaturesDiedThisTurn: {},

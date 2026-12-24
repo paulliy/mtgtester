@@ -150,6 +150,11 @@ import { parseCharacteristicPredicates } from './grammar/characteristics';
 import { parsePermissionStatic } from './grammar/permission-statics';
 import { parseStaticSentence } from './grammar/static-sentence';
 import { parseTableRule } from './grammar/table-rules';
+import {
+  isTapCreaturesDiscount,
+  parseConditionalFlash,
+  splitFlashbackDiscount,
+} from './grammar/casting-options';
 import type { ContinuousOp, ProtectionQuality, StaticEffect } from './continuous-types';
 import type { RuleStatic } from './rule-statics';
 import type { Selector } from './selector';
@@ -3959,6 +3964,12 @@ function parseGrantedSpellKeyword(lower: string, card: OracleCard): RuleStatic[]
       },
     ];
   }
+  // "You can spend mana of any type to cast creature spells" (Vizier of the Menagerie).
+  const anyType = lower.match(/^you can spend mana of any type to cast (.*?spells)$/);
+  if (anyType !== null) {
+    const filter = parseSpellFilter(anyType[1] as string, card);
+    return filter === null ? null : [{ kind: 'spendAnyTypeToCast', filter }];
+  }
   // "Instant and sorcery spells you control have split second" (Samut): read while it's on the stack.
   const controlled = lower.match(/^(.*?spells) you control have split second$/);
   if (controlled !== null) {
@@ -5588,6 +5599,11 @@ function buildPathwayLand(card: OracleCard): {
   };
 }
 
+/** `filter`, and a commander besides (Timely Ward cast "if it targets a commander"). */
+function withCommander(filter: Selector | undefined): Selector {
+  return filter === undefined ? { kind: 'isCommander' } : allOf(filter, { kind: 'isCommander' });
+}
+
 /** "Warp {2}{U}", "Mayhem {1}{R}", "Freerunning {1}{B}", "Web-slinging {W}", "Sneak {B}". */
 function parseKeywordAlternative(lower: string): AlternativeCast | null {
   const m = lower.match(/^(warp|mayhem|freerunning|web-slinging|sneak) ((?:\{[^}]+\})+)$/);
@@ -5595,7 +5611,7 @@ function parseKeywordAlternative(lower: string): AlternativeCast | null {
   const text = m[2]!.toUpperCase();
   const cost = parseManaCost(text as never);
   if (cost.cost === null || cost.unsupportedSymbols.length > 0) return null;
-  const mechanic = m[1] as NonNullable<AlternativeCast['mechanic']>;
+  const mechanic = m[1] as Exclude<NonNullable<AlternativeCast['mechanic']>, 'flash'>;
   const base = { kind: 'nonMana' as const, manaCost: cost.cost, mechanic };
   switch (mechanic) {
     case 'warp':
@@ -5838,6 +5854,8 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
   let exileInsteadOfDying = false;
   let handManaAbility: { units: ManaUnit[] } | undefined;
   let entersAsCopy: CardDefinition['entersAsCopy'];
+  /** The way to cast it that needs a commander as its target (Timely Ward). */
+  let flashTargetsCommander: AlternativeCast | undefined;
   let alternativeCasts: import('./ability').AlternativeCast[] | undefined =
     mdfcLandFace === null ? undefined : [mdfcLandFace];
 
@@ -6269,8 +6287,17 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         continue;
       }
     }
+    if (costResult.cost !== null && flashTargetsCommander === undefined) {
+      const flash = parseConditionalFlash(lower, card);
+      if (flash !== null) {
+        (alternativeCasts ??= []).push(flash.cast);
+        if (flash.targetsCommander === true) flashTargetsCommander = flash.cast;
+        continue;
+      }
+    }
     {
-      const graveyardAlternative = lower.match(
+      const discounted = splitFlashbackDiscount(lower, card);
+      const graveyardAlternative = (discounted?.line ?? lower).match(
         /^(flashback|escape)(?:\s+|[\u2014\u2013-])((?:\{[^}]+\})+)(?:,\s*(.+))?$/,
       );
       if (graveyardAlternative !== null) {
@@ -6285,6 +6312,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
             graveyardAlternativeCost(graveyardAlternative[1] as 'flashback' | 'escape', cost.cost, {
               description: line,
               ...(additionalCosts.length > 0 ? { costs: additionalCosts } : {}),
+              ...(discounted === null ? {} : { discount: discounted.discount }),
             }),
           );
           continue;
@@ -6293,7 +6321,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     }
     // "As an additional cost to cast this spell, sacrifice …" on a permanent spell (Dusk Rose
     // Reliquary): one cost only, since a choice of costs is kept on a spell's own ability.
-    if (!isSpell && parseSpellAdditionalCostChoices(lower) === null) {
+    if (!isSpell && parseSpellAdditionalCostChoices(lower, card) === null) {
       const additionalCosts = parseSpellAdditionalCost(lower);
       if (additionalCosts?.every((cost) => cost.kind === 'sacrificeOther') === true) {
         spellAdditionalCosts.push(...additionalCosts);
@@ -6301,7 +6329,11 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       }
     }
     if (isSpell) {
-      const costChoices = parseSpellAdditionalCostChoices(lower);
+      if (isTapCreaturesDiscount(lower)) {
+        ruleStatics.push({ kind: 'tapCreaturesDiscount' });
+        continue;
+      }
+      const costChoices = parseSpellAdditionalCostChoices(lower, card);
       if (costChoices !== null && spellAdditionalCostChoices === undefined) {
         spellAdditionalCostChoices = costChoices;
         continue;
@@ -6319,7 +6351,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         }
         continue;
       }
-      const alternativeCosts = parseNonManaAlternativeCost(lower, card);
+      const alternativeCosts = parseNonManaAlternativeCost(stripAbilityWord(lower), card);
       if (alternativeCosts !== null) {
         if (alternativeCasts === undefined) alternativeCasts = [];
         alternativeCasts.push({
@@ -8787,7 +8819,24 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       triggers: withPrintedDescriptions(triggers, printedFragments),
       staticEffects,
       ruleStatics,
-      ...(alternativeCasts ? { alternativeCasts } : {}),
+      ...(alternativeCasts
+        ? {
+            alternativeCasts: alternativeCasts.map((cast) =>
+              cast === flashTargetsCommander
+                ? {
+                    ...cast,
+                    ability: {
+                      kind: 'spell' as const,
+                      targets: spellTargets.map((target, slot) =>
+                        slot === 0 ? { ...target, filter: withCommander(target.filter) } : target,
+                      ),
+                      effects: spellEffects,
+                    },
+                  }
+                : cast,
+            ),
+          }
+        : {}),
       ...(cantBlock ? { cantBlock: true } : {}),
       ...(graveyardStatics.length === 0 ? {} : { graveyardStatics }),
       ...(castFromGraveyard ? { castFromGraveyard: true as const } : {}),

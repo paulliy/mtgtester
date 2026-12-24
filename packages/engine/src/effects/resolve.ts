@@ -110,6 +110,7 @@ import {
   spellDefinitionOf,
   lifeBudget,
   lossFactor,
+  opponentsWhoCanGainLife,
 } from '../state/queries';
 import type { ProtectionSource } from '../state/queries';
 import { chooseCounterReplacementOrder } from './counter-replacement-order';
@@ -2265,6 +2266,35 @@ function* paySpellAdditionalCostsNow(
         if (returned === undefined) throw new Error('engine bug: return cost became unpayable');
         emit(ctx, 'returnToHand', { target: returned.name });
         yield* moveObject(ctx, returned, { zone: 'hand' });
+        break;
+      }
+      case 'opponentGainsLife': {
+        const able = opponentsWhoCanGainLife(ctx, player.id);
+        const picked =
+          able.length <= 1
+            ? 0
+            : (yield {
+                decisionType: 'general',
+                player: player.id,
+                prompt: `${player.id}: choose an opponent to gain ${cost.amount} life as a spell cost.`,
+                options: able.map((opponent) =>
+                  playerOption(opponent.id, opponent.id, {
+                    type: 'choosePlayer',
+                    description: `${opponent.id} gains ${cost.amount} life`,
+                    verb: 'Choose',
+                  }),
+                ),
+              }).index;
+        const gains = able[picked];
+        if (gains === undefined) throw new Error('engine bug: life-gain cost became unpayable');
+        yield* gainLife(ctx, gains, cost.amount);
+        break;
+      }
+      case 'revealCardFromHand': {
+        const shown = player.hand.find((card) => assigned(card.id, costIndex));
+        if (preparedChoices === undefined || shown === undefined)
+          throw new Error('engine bug: a reveal cost was paid without assignments');
+        revealCard(ctx, player.id, shown);
         break;
       }
 
@@ -19499,7 +19529,9 @@ function* payAbilityCostsNow(
         break;
       }
       case 'exileCardFromHand':
-        throw new Error('engine bug: exileCardFromHand is only supported for spell costs');
+      case 'opponentGainsLife':
+      case 'revealCardFromHand':
+        throw new Error(`engine bug: ${cost.kind} is only supported for spell costs`);
       case 'discardSelf':
       case 'exileSelfFromGraveyard':
       case 'exileOtherCardsFromGraveyard':

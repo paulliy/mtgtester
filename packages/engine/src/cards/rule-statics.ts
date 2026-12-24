@@ -789,6 +789,10 @@ export type RuleStatic =
   | { kind: 'targetLifeTax'; amount: number }
   | { kind: 'convoke' }
   | { kind: 'improvise' }
+  /** "You may tap any number of untapped creatures you control. … costs {1} less … for each" (Explosive Singularity). */
+  | { kind: 'tapCreaturesDiscount' }
+  /** "You can spend mana of any type to cast creature spells" (Vizier of the Menagerie). */
+  | { kind: 'spendAnyTypeToCast'; filter: Selector }
   /**
    * "Artifact spells you cast have convoke" (Chief Engineer), "nonartifact spells you cast have
    * improvise" (Inspiring Statuary): the controller's matching spells may be paid for that way.

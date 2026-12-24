@@ -350,6 +350,8 @@ const RULES_IN_PAYMENT: ReadonlySet<string> = new Set([
   'cantActivateAbilities',
   'convoke',
   'improvise',
+  'tapCreaturesDiscount',
+  'spendAnyTypeToCast',
   'spellsHavePaymentAid',
 ]);
 
@@ -648,6 +650,8 @@ const RULES_IRRELEVANT_TO_PRODUCTION: ReadonlySet<string> = new Set([
   'additionalVote',
   'rollsExtraDie',
   'lethalDamageByPower',
+  'tapCreaturesDiscount',
+  'spendAnyTypeToCast',
   // Convoke or improvise for a matching spell: ending one only takes payment away.
   'spellsHavePaymentAid',
   'gameOutcomeRestriction',

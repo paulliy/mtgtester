@@ -471,6 +471,11 @@ export function parseDynamicCountValue(
 
 /** Counted phrases tried once the readings above fail. */
 function parseMoreCounts(text: string, card: OracleCard): Value | null {
+  if (
+    text ===
+    'the greatest mana value of a commander you own on the battlefield or in the command zone'
+  )
+    return { kind: 'greatestCommanderManaValue' };
   const more = text.match(/^the number of opponents who control more (.+) than you$/);
   if (more !== null) {
     const selector = parseSubject(more[1] as string, card);

@@ -17,6 +17,7 @@ import { assertNever } from '../utils/assert-never';
 import { withReadScope } from '../effects/layer-cache';
 import { castingPreviewContext } from '../casting/preview';
 import {
+  alternativeManaCost,
   castsItselfFromExile,
   castsItselfFromGraveyard,
   discardedThisTurn,
@@ -129,6 +130,7 @@ import {
   lifeBudget,
   castMatchingSpellThisTurn,
   hasOwnRuleStatic,
+  spendsAnyTypeToCast,
 } from '../state/queries';
 import { spellManaValue, faceDownSpellOracleId } from '../state/objects';
 import type {
@@ -1118,9 +1120,10 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
     ) =>
       planSpellPayment(paymentCtx, paymentPlayer, {
         mana:
-          fromExile &&
-          obj.playableUntilEotBy === player.id &&
-          obj.spendAsAnyTypeWhileExiled === true
+          (fromExile &&
+            obj.playableUntilEotBy === player.id &&
+            obj.spendAsAnyTypeWhileExiled === true) ||
+          spendsAnyTypeToCast(ctx, player.id, { def: paymentDefinition, cardId: obj.cardId })
             ? anyTypeCost(mana)
             : fromExile &&
                 obj.playableUntilEotBy === player.id &&
@@ -1410,6 +1413,8 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
     // One configuration/target/payment loop for each permitted mana-cost alternative.
     // Alternative costs replace only the printed mana cost, never modes or additional costs.
     // A spell with an "<A> or <B>" additional cost is offered once per choice (CR 601.2b).
+    /** The highest X the way of casting being offered allows (Silver Scrutiny). */
+    let maximumX: number | undefined;
     const offerCast = (
       baseCost: ParsedManaCost,
       spellAdditionalCosts: readonly AbilityCost[],
@@ -1634,7 +1639,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
             xChoices.push(x);
           }
         } else {
-          for (let x = 0; ; x++) {
+          for (let x = 0; maximumX === undefined || x <= maximumX; x++) {
             if (
               !jointlyPayable(
                 reduceBest(addManaCosts(costWithX(x), additionalManaCost), x),
@@ -2216,10 +2221,13 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
           offerStaticAlternatives(selectedSpellDefinition(def, alt), index);
         switch (alt.kind) {
           case 'nonMana':
+            // Casting it "as though it had flash" is worth offering only when it can't be cast now.
+            if (alt.mechanic === 'flash' && (instantSpeed || sorcerySpeed)) break;
+            maximumX = alt.maxX;
             offerCast(
-              alt.manaCost,
+              alternativeManaCost(ctx, player.id, obj.cardId, alt),
               [...spellAdditionalCosts, ...(alt.costs ?? [])],
-              def,
+              selectedSpellDefinition(def, alt),
               { alternativeCast: alt.kind, altIndex: index },
               alt.dashed === true
                 ? ' (dash)'
@@ -2231,6 +2239,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
               0,
               instantSpeed || alt.instantTiming === true,
             );
+            maximumX = undefined;
             break;
           case 'overload':
             if (alt.ability === undefined)
