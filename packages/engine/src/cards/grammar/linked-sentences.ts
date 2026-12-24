@@ -19,6 +19,7 @@ import {
   type SlotAllocator,
 } from './subject';
 import { mergePairedForms } from './paired-forms';
+import { mergeGroupForms } from './group-forms';
 import { mergePileForms } from './pile-forms';
 import { mergeTemporary } from './temporary';
 import { mergeVotes } from './votes';
@@ -372,6 +373,7 @@ export function mergeLinkedSentences(text: string, fragments: Fragments): string
     mergeVotes,
     mergePairedForms,
     mergePileForms,
+    mergeGroupForms,
   ];
   return mergeInsteadParagraph(text, fragments)
     .split('\n')

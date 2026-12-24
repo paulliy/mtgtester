@@ -11,10 +11,12 @@ import { constant } from '../value';
 import { ANY_SPELL, parseSpellFilter, parseSubject } from './subject';
 
 const THIS_TURN_RE = /^whenever ([^.]+?) this turn, (.+)$/is;
+/** "Until end of turn, whenever …" (Benefactor's Draught) says the same. */
+const UNTIL_EOT_RE = /^until end of turn, whenever ([^.,]+), (.+)$/is;
 
 /** Whether a sentence starts such an ability: the sentences after it are the ability's own. */
 export function startsThisTurnTrigger(sentence: string): boolean {
-  return THIS_TURN_RE.test(sentence);
+  return THIS_TURN_RE.test(sentence) || UNTIL_EOT_RE.test(sentence);
 }
 
 /**
@@ -50,7 +52,7 @@ function watchedAnywhere(trigger: TriggerSpec): boolean {
 }
 
 export function parseThisTurnTrigger(sentence: string, card: OracleCard): Effect[] | null {
-  const m = sentence.match(THIS_TURN_RE);
+  const m = sentence.match(THIS_TURN_RE) ?? sentence.match(UNTIL_EOT_RE);
   if (m === null) return null;
   const abilities = parseTriggerLine(`Whenever ${m[1] as string}, ${m[2] as string}.`, card);
   if (

@@ -10,5 +10,12 @@ import { evaluateValueIn } from './values';
 export function bindTargetsX(ctx: GameContext, ability: Ability, scope: ValueScope): Ability {
   if (ability.targetsX === undefined) return ability;
   const x = evaluateValueIn(ctx, ability.targetsX, scope);
-  return { ...ability, targets: ability.targets.map((target) => bindAnnouncedX(target, x)) };
+  const targets = ability.targets.map((target) => {
+    const { xTargets, ...spec } = bindAnnouncedX(target, x);
+    // "Up to X target Zombie cards, where X is the number of opponents you have" (Rot Hulk).
+    return xTargets === undefined
+      ? spec
+      : { ...spec, count: { min: xTargets === 'exactly' ? x : 0, max: x } };
+  });
+  return { ...ability, targets };
 }

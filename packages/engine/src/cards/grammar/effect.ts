@@ -120,6 +120,7 @@ import {
   parseEventCardsToBattlefield,
   parsePairedSentence,
 } from './paired-forms';
+import { parseGroupSentence } from './group-forms';
 import { markSpellX, parsePileSentence } from './pile-forms';
 import { bindX, parseForEachCount, rewriteEqualTo, scaleByCount } from './amount-forms';
 import {
@@ -7268,6 +7269,10 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     allocCount,
     ...(reflexiveThen === undefined ? {} : { reflexiveThen }),
     ...(paidX === null ? {} : { xBound: true }),
+    // Its X counts targets, not an announced number, and nothing else in the body reads it.
+    ...(/\bup to x (?:other )?targets?\b/.test(bounded.body) && bounded.targetsX !== undefined
+      ? { announcesX: true as const }
+      : {}),
     // What "that many" refers back to. A combat-damage head makes it the damage; an aggregate
     // head makes it the number of objects. See `parseCountPhrase`.
     // A life-gain or life-loss head carries its amount the same way ("that much life").
@@ -7589,6 +7594,20 @@ export function parseEffectSentence(
       : [{ op: 'reflexiveTrigger', then: args[3].reflexiveThen }];
   const xTargets = parseXTargetsSentence(...args);
   if (xTargets !== undefined) return xTargets;
+  // Read whole and first: a general reading would take part of one of these and leave a slot behind.
+  const grouped = parseGroupSentence(
+    args[0].toLowerCase().replace(/’/g, "'").replace(/\.$/, ''),
+    args[1],
+    args[2],
+    args[3] ?? {},
+    (text, more) =>
+      parseEffectSentence(text, args[1], args[2], {
+        ...args[3],
+        ...more,
+        ...(more?.lastTarget === undefined ? {} : { lastTargetHere: true }),
+      }),
+  );
+  if (grouped !== null) return grouped;
   const lower = args[0].toLowerCase().replace(/’/g, "'");
   // "Its controller investigates" (Fateful Absence): that player creates a Clue (CR 701.16a).
   if (/^its controller investigates\.?$/.test(lower))

@@ -131,6 +131,12 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
         : 0;
     case 'times':
       return evaluateValueIn(ctx, value.of, scope) * value.n;
+    case 'sum':
+      return evaluateValueIn(ctx, value.of, scope) + evaluateValueIn(ctx, value.addend, scope);
+    case 'cardsDiscardedThisTurn':
+      return (
+        ctx.state.players.find((p) => p.id === scope.controllerId)?.discardedCardsThisTurn ?? 0
+      );
     case 'half':
       return halfOf(evaluateValueIn(ctx, value.of, scope), value.round, value.by);
     case 'cardTypesInAllGraveyards':

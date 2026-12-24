@@ -190,7 +190,6 @@ function validateTargets(
       spec.differentFromSlots !== undefined &&
       (!Array.isArray(spec.differentFromSlots) ||
         spec.differentFromSlots.length === 0 ||
-        spec.count !== undefined ||
         spec.differentFromSlots.some(
           (other) => !integer(other) || other >= slot || targets[other]?.count !== undefined,
         ))
@@ -660,7 +659,12 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
       return;
     }
     const targets = record['targets'] as TargetSpec[];
-    validateTargets(targets, `${path}.targets`, issues, record['kind'] !== 'triggered');
+    validateTargets(
+      targets,
+      `${path}.targets`,
+      issues,
+      record['kind'] !== 'triggered' || record['targetsX'] !== undefined,
+    );
     // Only a triggered ability expands a per-player target, as it goes on the stack (CR 603.3d).
     if (record['kind'] !== 'triggered' && targets.some((spec) => spec?.perPlayer !== undefined))
       issues.push({

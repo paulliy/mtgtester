@@ -226,6 +226,8 @@ export type Condition =
    * target as it was when this began to resolve, before the previous sentence moved it (CR 608.2h).
    */
   | { kind: 'targetWas'; target: number; selector: Selector }
+  /** "If a player is dealt damage this way" (Play with Fire): the chosen target is a player. */
+  | { kind: 'targetIsPlayer'; target: number }
   /**
    * "if the amount of mana you spent is greater than this creature's power or toughness"
    * (Increment): two numeric values compared in the trigger's scope, so a cast trigger's mana
@@ -540,6 +542,7 @@ export function isChoiceCondition(condition: Condition): boolean {
     case 'costObjectMatches':
     case 'sourceMatches':
     case 'targetWas':
+    case 'targetIsPlayer':
     case 'compareValues':
     case 'chosenOptionIs':
     case 'controlsYourCommander':
@@ -993,6 +996,10 @@ export function evaluateCondition(
     case 'sourceMatches': {
       const facts = sourceObjectFacts(ctx, scope);
       return facts !== undefined && selectMatches(facts.candidate, condition.selector, source);
+    }
+    case 'targetIsPlayer': {
+      const chosen = (scope as ValueScope).targets?.[condition.target];
+      return ctx.state.players.some((player) => player.id === chosen);
     }
     case 'targetWas': {
       const candidate = (scope as ValueScope).targetCandidates?.[condition.target];

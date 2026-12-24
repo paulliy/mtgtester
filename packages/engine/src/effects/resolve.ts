@@ -3109,6 +3109,11 @@ function* executeAbilityEffects(
       countTargets,
       divisionAmounts,
     );
+  /** How many of the cards an instruction milled are in a graveyard and match. */
+  const milledMatching = (cards: readonly EngineCardObject[], filter: Selector): number =>
+    cards.filter((card) =>
+      selectMatches(cardZoneCandidate(ctx, card, card.ownerId), filter, source),
+    ).length;
   // Tokens this resolution created, for "attach it to the token" later in the same ability.
   const createdThisResolution: EnginePermanent[] = [];
   /**
@@ -3542,6 +3547,8 @@ function* executeAbilityEffects(
     const bounds: Selector[] = [];
     if (group.maxManaValue !== undefined)
       bounds.push(manaValueAtMost(amountOf(group.maxManaValue)));
+    if (group.minManaValue !== undefined)
+      bounds.push(manaValueAtLeast(amountOf(group.minManaValue)));
     if (group.maxToughness !== undefined)
       bounds.push({ kind: 'toughnessAtMost', n: amountOf(group.maxToughness) });
     if (group.powerAbove !== undefined)
@@ -4449,8 +4456,10 @@ function* executeAbilityEffects(
       }
       case 'dealDamageEachChosen': {
         const amount = amountOf(effect.amount);
+        const dealer = effect.source === undefined ? source : damageSourceOf(effect.source);
+        if (dealer === undefined) break;
         for (const id of chosenReferents(effect.targetSlot)) {
-          yield* dealDamageToObject(ctx, source, id, amount);
+          yield* dealDamageToObject(ctx, dealer, id, amount);
         }
         break;
       }
@@ -4552,7 +4561,14 @@ function* executeAbilityEffects(
         }
         noteExiled(exiled);
         noteRemovalTargets(exiled);
+        const powers = exiled.map((perm) => ({
+          controllerId: perm.controllerId,
+          power: effectivePT(ctx, perm).power,
+        }));
         noteExiledCards(yield* movePermanentsTogether(ctx, exiled, { zone: 'exile' }));
+        if (effect.controllersGainPower === true)
+          for (const { controllerId, power } of powers)
+            yield* gainLife(ctx, playerById(ctx, controllerId), Math.max(0, power));
         break;
       }
       case 'destroyEachChosen': {
@@ -5053,6 +5069,84 @@ function* executeAbilityEffects(
         }
         break;
       }
+      case 'targetIntoOwnersLibrary': {
+        const id = ref(effect.target);
+        const perm = id === null ? undefined : findPermanent(ctx, id);
+        if (perm === undefined) break;
+        const words = {
+          second: 'second from the top',
+          fourth: 'fourth from the top',
+          bottom: 'on the bottom',
+        };
+        let place = effect.places[0] ?? 'bottom';
+        if (effect.places.length > 1) {
+          const outcome = yield {
+            decisionType: 'general' as const,
+            player: perm.ownerId,
+            prompt: `${source.name}: where does ${perm.name} go in your library?`,
+            options: effect.places.map((each) =>
+              plainOption({
+                type: 'libraryPlace',
+                description: `Put ${perm.name} ${words[each]}`,
+                verb: `Put it ${words[each]}`,
+              }),
+            ),
+          };
+          place = effect.places[outcome.index] ?? place;
+        }
+        const owner = playerById(ctx, perm.ownerId);
+        const moved = yield* moveObject(ctx, perm, {
+          zone: 'library',
+          libraryPosition: place === 'bottom' ? 'bottom' : 'top',
+        });
+        // With fewer cards than that above it, it goes to the bottom (CR 401.7).
+        const at = place === 'second' ? 1 : place === 'fourth' ? 3 : 0;
+        const index = owner.library.findIndex((card) => card.id === moved?.id);
+        if (at > 0 && index === 0) owner.library.splice(at, 0, ...owner.library.splice(0, 1));
+        break;
+      }
+      case 'creaturesDealPowerDamage': {
+        const recipient = ref(effect.target);
+        if (recipient === null) break;
+        const firstId = effect.first === undefined ? null : ref(effect.first);
+        const first = firstId === null ? undefined : findPermanent(ctx, firstId);
+        const dealers = [
+          ...(first === undefined ? [] : [first]),
+          ...(effect.targetSlot === undefined ? [] : legalChosenPermanents(effect.targetSlot)),
+          ...(effect.selector === undefined ? [] : affectedBy(ctx, source, effect.selector)),
+        ].map((permanent) => ({
+          source: permanentSource(permanent),
+          amount: Math.max(0, effectivePT(ctx, permanent).power),
+        }));
+        for (const dealer of dealers)
+          yield* dealDamageToObject(ctx, dealer.source, recipient, dealer.amount);
+        break;
+      }
+      case 'eachOpponentExilesTop': {
+        const cards = opponentsOf(ctx, controller.id).flatMap((player) =>
+          player.library.slice(0, effect.count),
+        );
+        yield* moveObjects(ctx, cards, { zone: 'exile' });
+        break;
+      }
+      case 'millHalfLibraryEachChosen': {
+        const chosen = new Set(chosenReferents(effect.targetSlot));
+        for (const player of playersInApnapOrder(ctx)) {
+          if (player.hasLost || !chosen.has(player.id)) continue;
+          const half = player.library.length / 2;
+          const count = effect.round === 'up' ? Math.ceil(half) : Math.floor(half);
+          for (const top of millBatch(ctx, player, count)) {
+            yield* moveObject(ctx, top, { zone: 'graveyard' });
+            emit(
+              ctx,
+              'mill',
+              { player: player.id, cardId: top.cardId, name: top.name },
+              controller.id,
+            );
+          }
+        }
+        break;
+      }
       case 'targetToLibraryBottom': {
         const id = ref(effect.target);
         const perm = id === null ? undefined : findPermanent(ctx, id);
@@ -5321,6 +5415,13 @@ function* executeAbilityEffects(
         const perm = findPermanent(ctx, t);
         if (perm === undefined) break;
         emit(ctx, 'exile', { target: perm.name, source: source.name });
+        if (effect.sameNameTokens === true) {
+          const tokens = sameNameGroup(ctx, perm, 'permanents').filter(
+            (other) => other !== perm && other.isToken && other.controllerId === perm.controllerId,
+          );
+          yield* movePermanentsTogether(ctx, [perm, ...tokens], { zone: 'exile' });
+          break;
+        }
         const exiled = yield* moveObject(ctx, perm, { zone: 'exile' });
         if (effect.warp === true && exiled !== null && exiled.zone === 'exile')
           (exiled as EngineCardObject).warpedTurn = ctx.state.turnNumber;
@@ -6629,11 +6730,13 @@ function* executeAbilityEffects(
       }
       case 'millEachPlayer': {
         const count = Math.max(0, Math.floor(amountOf(effect.count)));
+        const buried: EngineCardObject[] = [];
         for (const player of playersInApnapOrder(ctx)) {
           if (player.hasLost || (effect.scope === 'opponents' && player.id === controller.id))
             continue;
           for (const top of millBatch(ctx, player, count)) {
-            yield* moveObject(ctx, top, { zone: 'graveyard' });
+            const moved = yield* moveObject(ctx, top, { zone: 'graveyard' });
+            if (moved?.zone === 'graveyard') buried.push(moved as EngineCardObject);
             emit(
               ctx,
               'mill',
@@ -6642,6 +6745,8 @@ function* executeAbilityEffects(
             );
           }
         }
+        if (effect.milledX !== undefined)
+          yield* runWith(effect.milledX.then, { x: milledMatching(buried, effect.milledX.filter) });
         break;
       }
       case 'discardChosenPlayers': {
@@ -9186,10 +9291,12 @@ function* executeAbilityEffects(
             : effect.round === 'up'
               ? Math.ceil(target.library.length / 2)
               : Math.floor(target.library.length / 2);
+        const buried: EngineCardObject[] = [];
         for (;;) {
           const milled = millBatch(ctx, target, count);
           for (const top of milled) {
-            yield* moveObject(ctx, top, { zone: 'graveyard' });
+            const moved = yield* moveObject(ctx, top, { zone: 'graveyard' });
+            if (moved?.zone === 'graveyard') buried.push(moved as EngineCardObject);
             emit(
               ctx,
               'mill',
@@ -9208,6 +9315,8 @@ function* executeAbilityEffects(
           )
             break;
         }
+        if (effect.op === 'millTargetPlayer' && effect.milledX !== undefined)
+          yield* runWith(effect.milledX.then, { x: milledMatching(buried, effect.milledX.filter) });
         break;
       }
       case 'millAndChooseArtifact': {
@@ -9775,6 +9884,7 @@ function* executeAbilityEffects(
         const affected = affectedBy(ctx, source, effect.selector).filter(
           (permanent) =>
             (effect.exceptSource !== true || permanent.cardId !== damageSource.cardId) &&
+            (effect.exceptTarget === undefined || permanent.id !== ref(effect.exceptTarget)) &&
             (controlledBy === undefined || permanent.controllerId === controlledBy),
         );
         const amount = amountOf(effect.amount);
@@ -10914,7 +11024,15 @@ function* executeAbilityEffects(
           (effect.includeYou === true
             ? playersInApnapOrder(ctx).filter((player) => !player.hasLost)
             : opponentsOf(ctx, controller.id)
-          ).map((player) => player.id),
+          )
+            .filter(
+              ({ id }) =>
+                effect.whoControls === undefined ||
+                affectedBy(ctx, source, effect.whoControls).some(
+                  (permanent) => permanent.controllerId === id,
+                ),
+            )
+            .map((player) => player.id),
         );
         break;
       }
@@ -11731,6 +11849,13 @@ function* executeAbilityEffects(
         const cardObj = findCardInAnyGraveyard(ctx, t);
         if (cardObj === undefined) break;
         emit(ctx, 'graveyardToHand', { target: cardObj.name, source: source.name });
+        if (effect.sameNameCards === true) {
+          const others = playerById(ctx, cardObj.ownerId).graveyard.filter(
+            (card) => card !== cardObj && card.name === cardObj.name,
+          );
+          yield* moveObjects(ctx, [cardObj, ...others], { zone: 'hand' });
+          break;
+        }
         yield* moveObject(ctx, cardObj, { zone: 'hand' });
         break;
       }
@@ -12333,6 +12458,7 @@ function* executeAbilityEffects(
         const owner = playerById(ctx, target.ownerId);
         yield* moveObject(ctx, target, { zone: 'library', libraryPosition: 'top' });
         shuffleLibrary(ctx, owner);
+        if (effect.ownerDraws !== undefined) yield* drawCards(ctx, owner, effect.ownerDraws);
         break;
       }
       case 'eventPlayerMayDraw': {
@@ -17335,7 +17461,7 @@ function* scry(
     player.id,
   );
   // CR 701.22b: only scry 0 is no event; a short library still scries.
-  if (count > 0) queuePlayerTriggersForEvent(ctx, 'scries', player.id);
+  if (count > 0) queuePlayerTriggersForEvent(ctx, 'scries', player.id, looked.length);
 }
 
 /** Surveil N (CR 701.25): keep cards on top or put them into the graveyard. */
@@ -18742,12 +18868,17 @@ function* searchLibraryAnyNumber(
         ? 'on top of your library'
         : `into your ${destination.zone}`;
   const chosen: EngineCardObject[] = [];
+  const manaValueOf = (card: EngineCardObject): number =>
+    spellManaValue(getDefByOracleId(ctx, card.oracleId, card.name), undefined);
   while (chosen.length < max) {
     const matches = player.library
       .filter(
         (card) =>
           !chosen.includes(card) &&
-          selectMatches(cardZoneCandidate(ctx, card, player.id), effect.filter, selectorSource),
+          selectMatches(cardZoneCandidate(ctx, card, player.id), effect.filter, selectorSource) &&
+          (effect.maxTotalManaValue === undefined ||
+            manaValueOf(card) + chosen.reduce((sum, each) => sum + manaValueOf(each), 0) <=
+              effect.maxTotalManaValue),
       )
       .sort((a, b) => a.name.localeCompare(b.name) || a.cardId.localeCompare(b.cardId));
     if (matches.length === 0) break;

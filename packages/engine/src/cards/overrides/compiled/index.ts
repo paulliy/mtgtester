@@ -24309,65 +24309,6 @@ const BATCH_CHUNK_012: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '217e76ca-ea94-417c-b5b0-82e2302eeee8',
-    name: 'Return to the Light Realms',
-    handledLines: ['Return all nonland permanent cards from your graveyard to the battlefield.'],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [],
-        effects: [
-          {
-            op: 'graveyardToBattlefieldEach',
-            filter: {
-              kind: 'allOf',
-              of: [
-                {
-                  kind: 'not',
-                  of: {
-                    kind: 'type',
-                    value: 'Land',
-                  },
-                },
-                {
-                  kind: 'anyOf',
-                  of: [
-                    {
-                      kind: 'type',
-                      value: 'Creature',
-                    },
-                    {
-                      kind: 'type',
-                      value: 'Artifact',
-                    },
-                    {
-                      kind: 'type',
-                      value: 'Enchantment',
-                    },
-                    {
-                      kind: 'type',
-                      value: 'Planeswalker',
-                    },
-                    {
-                      kind: 'type',
-                      value: 'Battle',
-                    },
-                  ],
-                },
-              ],
-            },
-          },
-        ],
-        description: 'Return all nonland permanent cards from your graveyard to the battlefield.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-012',
-    patchSha256: 'bd0e5d730fad163da5cc3fd91c5a5b852bcdd4eb9748282211308e7622a0da1c',
-    behaviorSha256: '78649b59706fe2a665e51cbf8368a49bb12fbefc2ef2fe59b267c04409579a20',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '2efea460-c3e1-4578-a587-134e13bdf264',
     name: "Runechanter's Pike",
     handledLines: [

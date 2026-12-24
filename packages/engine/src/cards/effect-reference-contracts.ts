@@ -28,6 +28,7 @@ type ReferenceField =
   | 'ownedBy'
   | 'relativeToPlayer'
   | 'damageTarget'
+  | 'exceptTarget'
   | 'forPlayer';
 type EffectContracts = {
   [Op in Effect['op']]: Record<
@@ -379,7 +380,11 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   gainLifeEqualToLifeLostThisWay: {},
   eachOpponentDamage: { source: optionalRef(permanent) },
   damageController: {},
-  damageEach: { source: optionalRef(permanent), controlledBy: optionalRef(player) },
+  damageEach: {
+    source: optionalRef(permanent),
+    controlledBy: optionalRef(player),
+    exceptTarget: optionalRef(permanent),
+  },
   damageEachPlayer: { source: optionalRef(permanent) },
   searchLibrary: {},
   searchLibraryGroup: {},
@@ -435,7 +440,7 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   handToBattlefield: {},
   lookAtTopN: {},
   destroyEach: massLimits,
-  dealDamageEachChosen: { targetSlot: many(damage) },
+  dealDamageEachChosen: { targetSlot: many(damage), source: optionalRef(permanent) },
   returnToHandEachChosen: { targetSlot: many(permanent) },
   transformSelf: {},
   becomePrepared: { target: optionalRef(permanent) },
@@ -482,6 +487,14 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   untapAttackingPlayerNonlandPermanents: {},
   dealDamageDivided: { targetSlot: many(damage) },
   targetToLibraryBottom: { target: permanent },
+  targetIntoOwnersLibrary: { target: permanent },
+  creaturesDealPowerDamage: {
+    target: damage,
+    first: optionalRef(permanent),
+    targetSlot: optionalRef(many(permanent)),
+  },
+  eachOpponentExilesTop: {},
+  millHalfLibraryEachChosen: { targetSlot: many(player) },
   putCountersDivided: { targetSlot: many(permanent) },
   anyOpponentMaySacrifice: {},
   playersPutFromHand: { player: optionalRef(player) },
@@ -642,6 +655,7 @@ const REFERENCE_FIELDS: ReadonlySet<string> = new Set<ReferenceField>([
   'ownedBy',
   'relativeToPlayer',
   'damageTarget',
+  'exceptTarget',
   'forPlayer',
 ]);
 
