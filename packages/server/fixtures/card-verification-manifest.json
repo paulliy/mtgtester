@@ -41048,6 +41048,36 @@
       ],
       "gameplayAiScenarioIds": []
     },
+    "d71bda4c-3dee-4398-8fd0-f77d8743b887": {
+      "name": "Gloomlake Verge",
+      "oracleSha256": "c9b945493d9da00b87d8ca57ebaa089a41fe662a6ed471b1a3b022b7a65a4238",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {U}.",
+          "implementation": ["interpreter: mana ability (existing grammar)"],
+          "engineTestIds": ["cards/gloomlake-verge.test.ts::gloomlake-verge-makes-blue"],
+          "viewerScenarioIds": ["gloomlake-verge-makes-blue"]
+        },
+        {
+          "oracleText": "{T}: Add {B}. Activate only if you control an Island or a Swamp.",
+          "implementation": [
+            "interpreter: mana ability gated on controlling either land type (parseActivationCondition, \"an Island or a Swamp\")"
+          ],
+          "engineTestIds": [
+            "cards/gloomlake-verge.test.ts::gloomlake-verge-black-with-island",
+            "cards/gloomlake-verge.test.ts::gloomlake-verge-black-with-swamp",
+            "cards/gloomlake-verge.test.ts::gloomlake-verge-no-black-with-forest"
+          ],
+          "viewerScenarioIds": [
+            "gloomlake-verge-black-with-island",
+            "gloomlake-verge-black-with-swamp",
+            "gloomlake-verge-no-black-with-forest"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
     "fb3defc0-c93a-4423-9ff9-c399f8a8ef1f": {
       "name": "Jadar, Ghoulcaller of Nephalia",
       "oracleSha256": "039d3d7ae2ffdc90b3beb4ae6b98fe1ae39374ffcd95009fe6fcab563fe6b195",

@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "card": "Gloomlake Verge",
+  "supportCards": [
+    {
+      "name": "Scenario Blue Gem",
+      "typeLine": "Artifact",
+      "manaCost": "{U}",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Dimir Gem",
+      "typeLine": "Artifact",
+      "manaCost": "{U}{B}",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Black Gem",
+      "typeLine": "Artifact",
+      "manaCost": "{B}{B}",
+      "oracleText": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "gloomlake-verge-makes-blue",
+      "title": "Gloomlake Verge: its {U} needs no other land",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Blue Gem with Gloomlake Verge as the only land."],
+      "expectedOutcome": "Gloomlake Verge is tapped for {U} and Scenario Blue Gem enters.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Blue Gem"],
+          "battlefield": ["Gloomlake Verge"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Blue Gem/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Gloomlake Verge", "Scenario Blue Gem"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gloomlake-verge-black-with-island",
+      "title": "Gloomlake Verge: an Island lets it make {B}",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Dimir Gem with an Island and Gloomlake Verge."],
+      "expectedOutcome": "The Island makes {U}, Gloomlake Verge makes {B}, and Scenario Dimir Gem enters.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Dimir Gem"],
+          "battlefield": ["Gloomlake Verge", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Dimir Gem/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Gloomlake Verge", "Island", "Scenario Dimir Gem"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gloomlake-verge-black-with-swamp",
+      "title": "Gloomlake Verge: a Swamp lets it make {B} too",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Black Gem with a Swamp and Gloomlake Verge."],
+      "expectedOutcome": "Both lands make {B}, and Scenario Black Gem enters.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Black Gem"],
+          "battlefield": ["Gloomlake Verge", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Black Gem/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Gloomlake Verge", "Swamp", "Scenario Black Gem"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gloomlake-verge-no-black-with-forest",
+      "title": "Gloomlake Verge: with neither an Island nor a Swamp it makes no {B}",
+      "clauses": [2],
+      "instructions": [
+        "Try to cast Scenario Black Gem with a Forest and two copies of Gloomlake Verge."
+      ],
+      "expectedOutcome": "Scenario Black Gem stays in hand: neither Gloomlake Verge can make {B}.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Black Gem"],
+          "battlefield": ["Gloomlake Verge", "Gloomlake Verge", "Forest"]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Black Gem"]
+          }
+        }
+      ]
+    }
+  ]
+}

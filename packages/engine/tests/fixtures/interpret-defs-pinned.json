@@ -30544,7 +30544,7 @@
           "n": 1,
           "scope": "you",
           "selector": {
-            "kind": "subtype",
+            "kind": "type",
             "value": "Artifact"
           }
         },
@@ -83335,8 +83335,17 @@
           "n": 1,
           "scope": "you",
           "selector": {
-            "kind": "subtype",
-            "value": "Mountain or a forest"
+            "kind": "anyOf",
+            "of": [
+              {
+                "kind": "subtype",
+                "value": "Mountain"
+              },
+              {
+                "kind": "subtype",
+                "value": "Forest"
+              }
+            ]
           }
         },
         "units": [

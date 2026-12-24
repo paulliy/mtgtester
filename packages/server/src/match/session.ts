@@ -1737,6 +1737,21 @@ export class MatchSession {
   }
 
   /**
+   * The turn a seek lands on. A turn that surfaced no decision has no board (see
+   * `nextPresentableTurn`), so a seek to one carries on the way the viewer was already moving.
+   * Refusing it instead left "back one turn" stuck on the turn after the gap. A turn that has
+   * not been computed yet is returned as asked: that request is what lets the runner go further.
+   */
+  private seekableTurn(turn: number, sequence: number | undefined): number {
+    if (this.runner.stateAt(turn, sequence) !== null) return turn;
+    const shown = this.runner.getSnapshotTurns();
+    const later = shown.find((candidate) => candidate > turn);
+    if (later === undefined) return turn;
+    const earlier = shown.findLast((candidate) => candidate < turn);
+    return turn < this.runner.getViewTurn() ? (earlier ?? turn) : later;
+  }
+
+  /**
    * Move the viewer and send them that board. Backward is always allowed; forward past the
    * frontier unparks compute up to lookahead turns ahead (brief §10.1).
    */
@@ -1763,7 +1778,7 @@ export class MatchSession {
       default:
         assertNever(this.gameMode, 'timeline seeking');
     }
-    const turn = Math.max(0, requestedTurn);
+    const turn = this.seekableTurn(Math.max(0, requestedTurn), requestedSequence);
     this.runner.setViewTurn(turn);
     // A seek during live playback rewinds the presentation rather than being overwritten by it
     // on the next tick. (The client also drops to manual on a deliberate seek.)
