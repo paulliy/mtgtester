@@ -2831,13 +2831,18 @@ function* assignDamageDivisions(
     }
     const targets: ObjectId[] = liveBlockers.map((b) => b.id);
     if (trample && recipient !== null) targets.push(recipientKey(recipient));
+    const recipientName =
+      recipient?.kind === 'planeswalker' ? recipient.permanent.name : 'the defending player';
 
     const outcome = yield {
       decisionType: 'assignCombatDamage',
       player: attacker.controllerId,
       prompt:
-        `${attacker.name} (${power} power) is blocked by ${liveBlockers.length} creatures: ` +
-        `divide its combat damage among them${trample && recipient !== null ? `, or ${recipient.kind === 'player' ? 'the defending player' : recipient.permanent.name} once every blocker has lethal (trample)` : ''}.`,
+        liveBlockers.length === 1
+          ? `${attacker.name} (${power} power) is blocked by ${liveBlockers[0]!.name}: divide its ` +
+            `combat damage between the blocker and ${recipientName}, once the blocker has lethal (trample).`
+          : `${attacker.name} (${power} power) is blocked by ${liveBlockers.length} creatures: ` +
+            `divide its combat damage among them${trample && recipient !== null ? `, or ${recipientName} once every blocker has lethal (trample)` : ''}.`,
       options: targets.map((id) => ({
         type: 'assignDamage',
         description: `All ${power} damage to ${damageTargetName(ctx, id)}`,

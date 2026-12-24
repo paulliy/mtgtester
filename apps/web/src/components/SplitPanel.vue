@@ -2,7 +2,7 @@
 /**
  * Divides combat damage among blockers (and past them, with trample) or mana among colors, for a
  * request that carries `combatDamageSplit` or `manaSplit`. Each recipient has a stepper; "All"
- * answers at once.
+ * answers at once. A single mana or point of damage has nothing to divide, so it is one button each.
  */
 import { computed, ref, watch } from 'vue';
 import { splitKindOf, splitProblem } from '@mtg/shared';
@@ -38,7 +38,9 @@ const left = computed(
 const prompt = computed(() =>
   damage.value !== undefined
     ? promptOf(props.request)
-    : `Add ${amount.value} mana in any mix of these colors.`,
+    : amount.value === 1
+      ? 'Add one mana of which color?'
+      : `Add ${amount.value} mana in any mix of these colors.`,
 );
 
 function answerWith(choice: Split): Answer {
@@ -88,7 +90,19 @@ function confirm(): void {
 <template>
   <section v-if="splitKindOf(request) !== null" class="decision-panel split-panel">
     <p class="split-prompt">{{ prompt }}</p>
-    <ul>
+    <div v-if="amount === 1" class="split-one">
+      <template v-for="row in rows" :key="row.id">
+        <button
+          v-if="row.all"
+          type="button"
+          :aria-label="row.all.action.description"
+          @click="emit('split', row.all.action.id, answerWith(row.all.split))"
+        >
+          {{ row.name }}
+        </button>
+      </template>
+    </div>
+    <ul v-if="amount > 1">
       <li v-for="row in rows" :key="row.id">
         <span class="split-name">
           {{ row.name }}
@@ -124,7 +138,7 @@ function confirm(): void {
         </button>
       </li>
     </ul>
-    <div class="split-confirm">
+    <div v-if="amount > 1" class="split-confirm">
       <button type="button" :disabled="problem !== null" @click="confirm">Confirm split</button>
       <span role="status">{{ problem ?? '' }}</span>
     </div>
@@ -165,6 +179,14 @@ li {
 .split-name small {
   margin-left: 0.35rem;
   color: var(--muted);
+}
+.split-one {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.split-one button {
+  padding-inline: 0.9rem;
 }
 .split-stepper {
   display: flex;

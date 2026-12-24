@@ -2077,6 +2077,9 @@ const scenarioFlows: Record<string, (page: Page) => Promise<void>> = {
     await playLand(page, 'Forest');
     const white = page.getByRole('button', { name: /^Distribute 1 mana \(allowed: \{W\}/ });
     await passStackUntil(page, white);
+    // One mana has nothing to divide: a button per color, and no Confirm.
+    await expect(white).toHaveText('White');
+    await expect(page.getByRole('button', { name: 'Confirm split' })).toHaveCount(0);
     await white.click();
     await castWith(page, hand(page, 'Scenario Squire'), {
       resolves: /Scenario Squire[^]*resolves/,
