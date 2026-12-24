@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "card": "Cache Grab",
+  "supportCards": [
+    {
+      "name": "Scenario Squirrel",
+      "typeLine": "Creature — Squirrel",
+      "manaCost": "{1}",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Imp",
+      "typeLine": "Creature — Imp",
+      "manaCost": "{3}",
+      "power": "2",
+      "toughness": "2",
+      "oracleText": "Flying"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "cache-grab-squirrel-returned",
+      "title": "Cache Grab: a Squirrel card returned",
+      "clauses": [1],
+      "instructions": ["Cast Cache Grab and take Scenario Squirrel."],
+      "expectedOutcome": "Scenario Squirrel goes to P1's hand, and P1 creates a Food.",
+      "seats": {
+        "P1": {
+          "hand": ["Cache Grab"],
+          "battlefield": ["Forest", "Forest"],
+          "libraryTop": ["Scenario Squirrel", "Scenario Bear", "Scenario Ogre", "Scenario Imp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Cache Grab/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Squirrel/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Squirrel"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Food"]
+          }
+        }
+      ]
+    }
+  ]
+}

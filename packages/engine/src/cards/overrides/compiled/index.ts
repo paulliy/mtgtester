@@ -18012,42 +18012,6 @@ const BATCH_CHUNK_009: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '427f8ef9-12b3-4fa0-b303-28153566b6dc',
-    name: 'Sokka, Lateral Strategist',
-    handledLines: ['Whenever ~ and at least one other creature attack, draw a card.'],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'attacks',
-            subject: {
-              kind: 'self',
-            },
-            withOtherAttackers: 1,
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'draw',
-              count: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-          ],
-          description: 'Whenever Sokka and at least one other creature attack, draw a card.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-009',
-    patchSha256: 'ed28669ad2d093fe6e8578d008f41cbf98b3d6dc72e7f7df5fa11f100dc0f63a',
-    behaviorSha256: '474306ae2b8d8c5c9bfed478661f9d17471f1979f20b1127be9bbe4e78c8cddc',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '5f725d51-e133-488c-9ca9-1c7b0523b5bd',
     name: 'Split Decision',
     handledLines: [
@@ -24306,65 +24270,6 @@ const BATCH_CHUNK_012: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-012',
     patchSha256: '6baaab95c244a951c3e7973e29b7252b983c395e7eb04da41f59462c6c3fdc35',
     behaviorSha256: '23e6c544655f74a158abd26c2eb1646e30d95486f9bbe5d23c458cd601fcc5b8',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '217e76ca-ea94-417c-b5b0-82e2302eeee8',
-    name: 'Return to the Light Realms',
-    handledLines: ['Return all nonland permanent cards from your graveyard to the battlefield.'],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [],
-        effects: [
-          {
-            op: 'graveyardToBattlefieldEach',
-            filter: {
-              kind: 'allOf',
-              of: [
-                {
-                  kind: 'not',
-                  of: {
-                    kind: 'type',
-                    value: 'Land',
-                  },
-                },
-                {
-                  kind: 'anyOf',
-                  of: [
-                    {
-                      kind: 'type',
-                      value: 'Creature',
-                    },
-                    {
-                      kind: 'type',
-                      value: 'Artifact',
-                    },
-                    {
-                      kind: 'type',
-                      value: 'Enchantment',
-                    },
-                    {
-                      kind: 'type',
-                      value: 'Planeswalker',
-                    },
-                    {
-                      kind: 'type',
-                      value: 'Battle',
-                    },
-                  ],
-                },
-              ],
-            },
-          },
-        ],
-        description: 'Return all nonland permanent cards from your graveyard to the battlefield.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-012',
-    patchSha256: 'bd0e5d730fad163da5cc3fd91c5a5b852bcdd4eb9748282211308e7622a0da1c',
-    behaviorSha256: '78649b59706fe2a665e51cbf8368a49bb12fbefc2ef2fe59b267c04409579a20',
     acceptedBy: 'main-thread',
   },
   {

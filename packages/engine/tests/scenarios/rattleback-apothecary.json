@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "card": "Rattleback Apothecary",
+  "supportCards": [
+    {
+      "name": "Scenario Bolt",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Scenario Bolt deals 3 damage to any target."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "rattleback-apothecary-menace-or-lifelink",
+      "title": "Rattleback Apothecary: a keyword of your choice",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Bolt on P2, then choose lifelink."],
+      "expectedOutcome": "Rattleback Apothecary gains lifelink and not menace.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Bolt"],
+          "battlefield": ["Mountain", "Rattleback Apothecary"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bolt/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "It gains lifelink"
+        }
+      ],
+      "expect": [
+        {
+          "keywords": {
+            "card": "Rattleback Apothecary",
+            "player": "P1",
+            "has": ["lifelink"],
+            "lacks": ["menace"]
+          }
+        }
+      ]
+    }
+  ]
+}

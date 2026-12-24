@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "card": "Echoing Return",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "echoing-return-all-copies",
+      "title": "Echoing Return: every card with that name",
+      "clauses": [1],
+      "instructions": ["Cast Echoing Return on one of the two Scenario Bears in the graveyard."],
+      "expectedOutcome": "Both Scenario Bears return to P1's hand. Scenario Ogre stays.",
+      "seats": {
+        "P1": {
+          "hand": ["Echoing Return"],
+          "battlefield": ["Swamp"],
+          "graveyard": ["Scenario Bear", "Scenario Bear", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Echoing Return/",
+          "targets": ["Scenario Bear#1"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Bear", "Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

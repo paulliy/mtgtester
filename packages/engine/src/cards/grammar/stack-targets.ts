@@ -36,6 +36,24 @@ export function parseStackTargetSentence(
       },
     ];
 
+  // Neither a creature nor another permanent spell (Sister of Silence).
+  if (
+    s === 'counter target instant spell, sorcery spell, activated ability, or triggered ability'
+  ) {
+    const orSpell = parseSpellFilter('instant or sorcery spell', card);
+    return orSpell === null
+      ? null
+      : [
+          {
+            op: 'counter',
+            target: alloc('stackObject', undefined, undefined, undefined, {
+              stackKind: 'ability',
+              orSpell,
+            }),
+          },
+        ];
+  }
+
   // Every spell and ability on the stack (Disallow, Deny the Witch).
   if (s === 'counter target spell, activated ability, or triggered ability')
     return [{ op: 'counter', target: alloc('stackObject') }];
