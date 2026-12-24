@@ -155,9 +155,18 @@ test('a seeded player game plays a land, casts a spell, and abandons cleanly', a
   await playBasic.click();
   await expect(page.locator('.log .line', { hasText: `plays ${basic}` }).last()).toBeVisible();
   let currentRequestId = await waitForNewPlayerAction(requestBeforeLand);
-  // On a common laptop size your land tiles are whole, not cut off by the hand below them.
-  await page.setViewportSize({ width: 1366, height: 768 });
-  await expect(page.locator('#player-lands .object').first()).toBeInViewport({ ratio: 0.99 });
+  // On common laptop sizes your land tiles are whole, not cut off by the hand pinned below them.
+  const land = page.locator('#player-lands .object').first();
+  for (const viewport of [
+    { width: 1366, height: 768 },
+    { width: 1280, height: 720 },
+  ]) {
+    await page.setViewportSize(viewport);
+    await expect(land).toBeInViewport({ ratio: 0.99 });
+    const handTop = (await page.locator('.hand-band').boundingBox())!.y;
+    const tile = (await land.boundingBox())!;
+    expect(tile.y + tile.height, `lands at ${viewport.width} wide`).toBeLessThanOrEqual(handTop);
+  }
   await page.setViewportSize(desktop);
 
   const castButton = playable.getByRole('button', { name: /^Cast / }).first();
