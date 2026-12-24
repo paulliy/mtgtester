@@ -76,6 +76,8 @@ export type AbilityCost =
       kind: 'sacrificeOther';
       selector: Selector;
       count?: number;
+      /** "Sacrifice X Treasures" (Grim Hireling): X announced as the ability is activated. */
+      countIsX?: true;
       allowSelf?: boolean;
       onlyCardId?: string;
     }

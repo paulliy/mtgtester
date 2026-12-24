@@ -135,6 +135,7 @@ const PAYMENT_STATE_KINDS: ReadonlySet<string> = new Set([
   'countTappedPermanents',
   'tappedCreaturesControlledByTarget',
   'lifeTotal',
+  'lifeBelowStarting',
   'opponentsLostLifeThisTurn',
   'mostLifeLostThisTurn',
   'lifeGainedThisTurn',
@@ -148,6 +149,7 @@ const PAYMENT_STATE_KINDS: ReadonlySet<string> = new Set([
 /** The `PAYMENT_STATE_KINDS` only a life payment, a life gain or damage changes. */
 const LIFE_STATE_KINDS: ReadonlySet<string> = new Set([
   'lifeTotal',
+  'lifeBelowStarting',
   'opponentsLostLifeThisTurn',
   'mostLifeLostThisTurn',
   'lifeGainedThisTurn',

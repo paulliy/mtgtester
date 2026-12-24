@@ -453,7 +453,7 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   playersPutFromHand: { player: optionalRef(player) },
   conditionalEffect: { checkTarget: optionalRef(anyReference) },
   byResolutionCountThisTurn: {},
-  counterUnlessControllerPays: { target: spell },
+  counterUnlessControllerPays: { target: stack },
   unlessPays: { target: optionalRef(permanent) },
   addMana: {},
   registerDelayedTrigger: {

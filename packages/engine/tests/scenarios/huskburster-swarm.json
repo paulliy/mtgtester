@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "card": "Huskburster Swarm",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Cub",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Gizmo",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Colossus",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{4}{G}",
+      "oracleText": "",
+      "power": "5",
+      "toughness": "5"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "huskburster-swarm-discount",
+      "title": "Huskburster Swarm: creature cards away",
+      "clauses": [1, 2],
+      "instructions": [
+        "With four copies of Scenario Bear, two of Scenario Cub and one Scenario Gizmo in the graveyard, cast Huskburster Swarm, which costs {1}{B}, with two Swamps."
+      ],
+      "expectedOutcome": "Huskburster Swarm is on the battlefield with menace and deathtouch.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Swamp", "Swamp"],
+          "hand": ["Huskburster Swarm"],
+          "graveyard": [
+            "Scenario Bear",
+            "Scenario Bear",
+            "Scenario Bear",
+            "Scenario Bear",
+            "Scenario Cub",
+            "Scenario Cub",
+            "Scenario Gizmo"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Huskburster Swarm/"
+        }
+      ],
+      "expect": [
+        {
+          "keywords": {
+            "card": "Huskburster Swarm",
+            "player": "P1",
+            "has": ["menace", "deathtouch"]
+          }
+        }
+      ]
+    }
+  ]
+}

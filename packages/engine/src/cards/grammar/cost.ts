@@ -32,6 +32,7 @@ import {
   ofSubtype,
   ofSupertype,
   ofType,
+  readsAnnouncedX,
 } from '../selector';
 import { noteSlotFailure } from './diagnostics';
 
@@ -71,6 +72,42 @@ function sacrificeNoun(phrase: string, card: OracleCard): Selector | null {
   return first === null || second === null ? null : anyOf(first, second);
 }
 
+/**
+ * A sacrifice that announces X: "X Treasures" (Grim Hireling), "an artifact with mana value X"
+ * (Scrap Welder) and "a creature you control with mana value X other than ~" (Sidisi).
+ */
+function sacrificeAnnouncingX(phrase: string, card: OracleCard): AbilityCost | null {
+  const counted = phrase.match(/^x ([a-z]+)$/);
+  if (counted !== null) {
+    const noun = permanentNoun((counted[1] as string).replace(/s$/, ''), card);
+    return noun === null
+      ? null
+      : {
+          kind: 'sacrificeOther',
+          selector: allOf(YOURS, noun),
+          countIsX: true,
+          allowSelf: true,
+        };
+  }
+  const valued = phrase.match(
+    /^an? ([a-z]+)(?: you control)? with mana value x( other than (?:~|this [a-z]+))?$/,
+  );
+  if (valued === null) return null;
+  const noun = permanentNoun(valued[1] as string, card);
+  return noun === null
+    ? null
+    : {
+        kind: 'sacrificeOther',
+        selector: allOf(YOURS, noun, { kind: 'manaValueIsX' }),
+        ...(valued[2] === undefined ? { allowSelf: true } : {}),
+      };
+}
+
+/** Whether only an activated ability of a permanent can pay a cost, because it announces X. */
+const announcesXItself = (cost: AbilityCost): boolean =>
+  cost.kind === 'tapXOthers' ||
+  (cost.kind === 'sacrificeOther' && (cost.countIsX === true || readsAnnouncedX(cost)));
+
 /** Costs only a permanent's activated ability can pay; no spell, flashback or mana path pays them. */
 const PERMANENT_ONLY_COSTS: ReadonlySet<AbilityCost['kind']> = new Set([
   'removeAnyCounterFromAmong',
@@ -80,7 +117,7 @@ const PERMANENT_ONLY_COSTS: ReadonlySet<AbilityCost['kind']> = new Set([
 ]);
 
 export function hasPermanentOnlyCost(costs: readonly AbilityCost[]): boolean {
-  return costs.some((cost) => PERMANENT_ONLY_COSTS.has(cost.kind));
+  return costs.some((cost) => PERMANENT_ONLY_COSTS.has(cost.kind) || announcesXItself(cost));
 }
 
 /** `costs` for a spell or a graveyard cast, or null when one of them only a permanent can pay. */
@@ -156,8 +193,12 @@ function parseActivationCostsUntraced(costText: string, card?: OracleCard): Abil
     }
     // "Tap X untapped artifacts you control" (Secluded Starforge): X is announced as the ability is
     // activated. With {T} in the same cost the source is already tapped, so it can't be one of them.
-    if (part === 'tap x untapped artifacts you control' && /\{t\}/.test(costText)) {
-      costs.push({ kind: 'tapXOthers', selector: allOf(ofType('Artifact'), YOURS) });
+    // "… X untapped Knights …" (Aryel) names a creature type instead.
+    const tapX = part.match(/^tap x untapped ([a-z]+) you control$/);
+    if (tapX !== null) {
+      const noun = card === undefined ? null : permanentNoun(tapX[1]!.replace(/s$/, ''), card);
+      if (noun === null || !/\{t\}/.test(costText)) return null;
+      costs.push({ kind: 'tapXOthers', selector: allOf(noun, YOURS) });
       continue;
     }
     // "Tap two untapped artifacts and/or creatures you control" (Sunshot Militia).
@@ -300,6 +341,11 @@ function parseActivationCostsUntraced(costText: string, card?: OracleCard): Abil
       const phrase = sacrifice[1] as string;
       if (SELF_OBJECT_RE.test(phrase)) {
         costs.push({ kind: 'sacrificeSelf' });
+        continue;
+      }
+      const announced = card === undefined ? null : sacrificeAnnouncingX(phrase, card);
+      if (announced !== null) {
+        costs.push(announced);
         continue;
       }
       // The count word runs the full number vocabulary, not just one-to-three: Westvale Abbey

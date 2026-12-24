@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "card": "Aryel, Knight of Windgrace",
+  "supportCards": [
+    {
+      "name": "Scenario Squire",
+      "typeLine": "Creature — Human Knight",
+      "manaCost": "{W}",
+      "oracleText": "",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Cub",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{4}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "aryel-knight-of-windgrace-destroys",
+      "title": "Aryel, Knight of Windgrace: two Knights",
+      "clauses": [3],
+      "instructions": [
+        "Tap two copies of Scenario Squire. Scenario Cub, a 2/2, can be destroyed, and Scenario Ogre, a 4/4, can't be targeted."
+      ],
+      "expectedOutcome": "Scenario Cub is destroyed.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Aryel, Knight of Windgrace",
+            "Scenario Squire",
+            "Scenario Squire",
+            "Swamp"
+          ]
+        },
+        "P2": {
+          "battlefield": ["Scenario Cub", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Aryel.*X=2/",
+          "targets": ["Scenario Cub"]
+        },
+        {
+          "player": "P1",
+          "choose": "Tap Scenario Squire"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Cub"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Aryel, Knight of Windgrace",
+            "equals": true,
+            "player": "P1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "aryel-knight-of-windgrace-token",
+      "title": "Aryel, Knight of Windgrace: a Knight",
+      "clauses": [1, 2],
+      "instructions": ["Activate the first ability with three Plains."],
+      "expectedOutcome": "P1 controls a Knight token.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Aryel, Knight of Windgrace", "Plains", "Plains", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Aryel.*[Cc]reate/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Knight"]
+          }
+        },
+        {
+          "keywords": {
+            "card": "Aryel, Knight of Windgrace",
+            "player": "P1",
+            "has": ["vigilance"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -7,7 +7,7 @@
 
 import type { Color, OracleCard } from '@mtg/shared';
 import type { Effect, EffectRef } from '../ability';
-import { allOf, anyOf, IS_TOKEN, NONLAND, ofType, OPPONENTS, OTHER } from '../selector';
+import { allOf, anyOf, IS_TOKEN, named, NONLAND, ofType, OPPONENTS, OTHER } from '../selector';
 import { constant, type Value } from '../value';
 
 import { parseDynamicCountValue } from './amount';
@@ -249,6 +249,11 @@ function parsePlayers(
   }
   const holders = s.match(/^each player who controls (an? .+?) draws a card$/);
   if (holders !== null) {
+    // "… a permanent named Bonder's Ornament": the card's own name, whichever copy asks.
+    if (holders[1] === 'a permanent named ~')
+      return [
+        { op: 'eachPlayerDraws', scope: 'all', count: constant(1), controlling: named(card.name) },
+      ];
     const controlling = parseMassSubject((holders[1] as string).replace(/^an? /, 'each '), card);
     return controlling === null
       ? null

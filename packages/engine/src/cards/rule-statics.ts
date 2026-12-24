@@ -247,6 +247,14 @@ export type RuleStatic =
        * has cast no spell matching `filter` this turn.
        */
       firstMatchingSpellOfTurn?: true;
+      /**
+       * "… for each card with the same name as that spell in your graveyard" (Locket of
+       * Yesterdays): `amount` is multiplied by how many cards in the reduction's controller's
+       * graveyard share the spell's name. The spell itself is not one of them.
+       */
+      perSameNameInGraveyard?: true;
+      /** "This effect can't reduce the amount of mana this spell costs by more than {5}". */
+      maximum?: number;
       /** Eminence (CR 702.114): active from the command zone too, not just the battlefield. */
       alsoFromCommandZone?: boolean;
       /** Affinity-style reduction printed on the spell itself, not granted from the battlefield. */

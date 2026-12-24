@@ -57,6 +57,8 @@ function parseTurnHistoryClause(text: string, card: OracleCard): Condition | nul
     return { kind: 'turnHistoryHappened', event: 'permanentLeftBattlefield' };
   if (text === 'a creature card was put into your graveyard from anywhere this turn')
     return { kind: 'turnHistoryHappened', event: 'creatureCardToGraveyard' };
+  if (text === 'an opponent was dealt combat damage by a legendary creature this turn')
+    return { kind: 'opponentCombatDamagedByLegendaryThisTurn' };
   if (text === 'you descended this turn')
     return { kind: 'turnHistoryHappened', event: 'descended' };
   if (text === 'a card left your graveyard this turn')

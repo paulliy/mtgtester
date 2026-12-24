@@ -20,8 +20,8 @@ import { counterCount } from '../state/counters';
 
 import { assertNever } from '../utils/assert-never';
 import type { Color, ObjectId, PlayerId } from '@mtg/shared';
-import type { GameContext } from '../state/types';
-import type { Condition } from './condition';
+import type { EngineCardObject, EnginePlayerState, GameContext } from '../state/types';
+import { STARTING_LIFE, type Condition } from './condition';
 import type { Selector, SelectorCandidate } from './selector';
 import { gameStateRead } from './selector';
 import type { ObjectFacts, SourceCastState } from './source-identity';
@@ -266,7 +266,8 @@ export type Value =
    */
   | {
       kind: 'countCardsInZone';
-      zone: 'graveyard' | 'hand' | 'library';
+      /** `exileAndGraveyard`: "cards you own in exile and in your graveyard" (Huskburster Swarm). */
+      zone: CountedZone;
       selector: Selector;
       /** `eventPlayer`: "that player … the number of cards in their hand" (Viseling). */
       owner: 'you' | 'opponents' | 'all' | 'eventPlayer';
@@ -293,6 +294,10 @@ export type Value =
   | { kind: 'greatestToughnessAmong'; selector: Selector; scope: 'you' | 'opponents' | 'all' }
   /** "the greatest power among creatures you control". */
   | { kind: 'greatestPowerAmong'; selector: Selector; scope: 'you' | 'opponents' | 'all' }
+  /** "The greatest power among creature cards in your graveyard" (Carrion Grub); 0 with none. */
+  | { kind: 'greatestPowerInYourGraveyard'; selector: Selector }
+  /** How far your life total is below your starting life total, never less than 0 (CR 103.4). */
+  | { kind: 'lifeBelowStarting' }
   /**
    * "three or more creatures with different powers" (coven, Redemption Choir) / "seven or more
    * lands with different names" (Field of the Dead): how many distinct powers or names the group
@@ -300,7 +305,7 @@ export type Value =
    */
   | {
       kind: 'differentAmong';
-      by: 'power' | 'name' | 'manaValue';
+      by: 'power' | 'name' | 'manaValue' | 'creatureType';
       selector: Selector;
       scope: 'you' | 'opponents' | 'all';
     }
@@ -335,6 +340,12 @@ export type Value =
   | { kind: 'totalPowerAmong'; selector: Selector; scope: 'you' | 'opponents' | 'all' }
   /** The X announced for this spell (CR 601.2b). */
   | { kind: 'xValue' }
+  /** "three minus X" (Slumbering Trudge), never less than 0 (CR 107.1b). */
+  | { kind: 'minusX'; n: number }
+  /** "each creature that convoked it" (Ancient Imperiosaur), as the cast spell enters. */
+  | { kind: 'creaturesThatConvoked' }
+  /** "the greatest number of creatures a player controls" (Investigator's Journal). */
+  | { kind: 'mostOnePlayerControls'; selector: Selector }
   /** Number of times an optional additional cost was paid for the resolving/entering spell. */
   | {
       kind: 'optionalCostCount';
@@ -478,6 +489,31 @@ export type Value =
   | { kind: 'partySize' }
   | { kind: 'countersOnTriggerObject'; counter: string };
 
+/** The zones `countCardsInZone` counts, one player's cards at a time. */
+export type CountedZone = 'graveyard' | 'hand' | 'library' | 'exileAndGraveyard';
+
+/**
+ * The cards `player` has in a counted zone. A card exiled face down has no characteristics a
+ * player may read (CR 406.3), so it matches nothing and is left out.
+ */
+export function cardsInCountedZone(
+  ctx: GameContext,
+  player: EnginePlayerState,
+  zone: CountedZone,
+): readonly EngineCardObject[] {
+  if (zone !== 'exileAndGraveyard') return player[zone];
+  const exiled = ctx.state.exile.filter(
+    (card) => card.ownerId === player.id && card.exiledFaceDown !== true,
+  );
+  return [...exiled, ...player.graveyard];
+}
+
+/** How far a player's life total is below their starting life total, 0 when it isn't. */
+export function lifeBelowStarting(ctx: GameContext, playerId: PlayerId): number {
+  const life = ctx.state.players.find((player) => player.id === playerId)?.life ?? STARTING_LIFE;
+  return Math.max(0, STARTING_LIFE - life);
+}
+
 export const constant = (n: number): Value => ({ kind: 'const', n });
 
 export const halfOf = (n: number, round: 'up' | 'down'): number =>
@@ -518,6 +554,8 @@ export function isDynamicValue(value: Value): boolean {
     case 'cardTypesInYourGraveyard':
     case 'manaValuesInYourGraveyard':
     case 'cardTypesInOpponentsGraveyards':
+    case 'greatestPowerInYourGraveyard':
+    case 'lifeBelowStarting':
     case 'greatestNoncreatureManaValueYouControlOrInGraveyard':
     case 'countPermanents':
     case 'countTappedPermanents':
@@ -540,6 +578,9 @@ export function isDynamicValue(value: Value): boolean {
     case 'totalPowerOfAttackers':
     case 'totalPowerAmong':
     case 'xValue':
+    case 'minusX':
+    case 'creaturesThatConvoked':
+    case 'mostOnePlayerControls':
     case 'optionalCostCount':
     case 'damageDealt':
     case 'triggerCount':
@@ -626,6 +667,8 @@ export function layerEvaluable(value: Value): boolean {
     case 'manaValuesInYourGraveyard':
     case 'greatestNoncreatureManaValueYouControlOrInGraveyard':
     case 'cardTypesInOpponentsGraveyards':
+    case 'greatestPowerInYourGraveyard':
+    case 'lifeBelowStarting':
     case 'timesAttackedThisTurn':
     case 'othersSharingCreatureType':
     case 'colorsOfAffected':
@@ -709,6 +752,8 @@ export function needsScope(value: Value): boolean {
     case 'cardTypesInYourGraveyard':
     case 'manaValuesInYourGraveyard':
     case 'cardTypesInOpponentsGraveyards':
+    case 'greatestPowerInYourGraveyard':
+    case 'lifeBelowStarting':
     case 'greatestNoncreatureManaValueYouControlOrInGraveyard':
     case 'countPermanents':
     case 'countTappedPermanents':
@@ -731,6 +776,9 @@ export function needsScope(value: Value): boolean {
     case 'totalPowerOfAttackers':
     case 'totalPowerAmong':
     case 'xValue':
+    case 'minusX':
+    case 'creaturesThatConvoked':
+    case 'mostOnePlayerControls':
     case 'optionalCostCount':
     case 'damageDealt':
     case 'triggerCount':
@@ -882,11 +930,13 @@ export type LayerValueScope = Pick<ValueScope, 'controllerId' | 'countPermanents
   greatestManaValueAmong?: (selector: Selector, scope: 'you' | 'opponents' | 'all') => number;
   countAurasYouControlAttachedToCreatures?: () => number;
   countCardsInZone?: (
-    zone: 'graveyard' | 'hand' | 'library',
+    zone: CountedZone,
     selector: Selector,
     owner: 'you' | 'opponents' | 'all' | 'eventPlayer',
   ) => number;
   countAurasAttachedToSource?: (value: Extract<Value, { kind: 'aurasAttachedToSource' }>) => number;
+  /** Carrion Grub: cards in the graveyard, which no layer changes. */
+  greatestPowerInYourGraveyard?: (selector: Selector) => number;
   /** Dragon Man: noncreature permanents read as the layers have them so far (CR 613.8a). */
   greatestNoncreatureManaValue?: () => number;
 };
@@ -985,6 +1035,14 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
       if (!player) return 0;
       return Object.values(player.commanderCastCount).reduce((sum, n) => sum + n, 0);
     }
+    case 'greatestPowerInYourGraveyard':
+      if (scope?.greatestPowerInYourGraveyard === undefined)
+        throw new Error('engine bug: greatest graveyard power needs a layer evaluation scope');
+      return scope.greatestPowerInYourGraveyard(value.selector);
+    case 'lifeBelowStarting':
+      if (scope?.controllerId === undefined)
+        throw new Error("engine bug: a layer life total needs the static effect's controller");
+      return lifeBelowStarting(ctx, scope.controllerId);
     case 'lifeTotal': {
       // "where X is your life total" (Death's Shadow): the static's controller's life, read by
       // the layer engine like any other board fact (CR 613's "you" is its controller).
@@ -1025,6 +1083,9 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
     case 'totalPowerOfAttackers':
     case 'totalPowerAmong':
     case 'xValue':
+    case 'minusX':
+    case 'creaturesThatConvoked':
+    case 'mostOnePlayerControls':
     case 'optionalCostCount':
     case 'damageDealt':
     case 'triggerCount':

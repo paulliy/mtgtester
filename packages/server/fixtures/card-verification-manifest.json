@@ -39798,6 +39798,487 @@
       ],
       "gameplayAiScenarioIds": []
     },
+    "8c220dbd-6572-4715-aae6-dd09a4252d68": {
+      "name": "Banner of Kinship",
+      "oracleSha256": "32c8a4edbf92fe3a9bd5cf3f9704b21495577211eb1ef0a28538388bed232c29",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "As this artifact enters, choose a creature type. This artifact enters with a fellowship counter on it for each creature you control of the chosen type.",
+          "implementation": [
+            "interpreter: a creature type chosen as it enters, then a fellowship counter for each creature you control of that type (CR 614.12)"
+          ],
+          "engineTestIds": ["cards/banner-of-kinship.test.ts::banner-of-kinship-bears"],
+          "viewerScenarioIds": ["banner-of-kinship-bears"]
+        },
+        {
+          "oracleText": "Creatures you control of the chosen type get +1/+1 for each fellowship counter on this artifact.",
+          "implementation": [
+            "interpreter: +1/+1 per fellowship counter for creatures of the chosen type"
+          ],
+          "engineTestIds": ["cards/banner-of-kinship.test.ts::banner-of-kinship-bears"],
+          "viewerScenarioIds": ["banner-of-kinship-bears"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "89738595-dafb-400a-bfba-91a53a37e717": {
+      "name": "Grim Hireling",
+      "oracleSha256": "7b9775494e64f79e5c433a62270b465c9fb16b29f9d391108fa25cc1b7ac7bce",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever one or more creatures you control deal combat damage to a player, create two Treasure tokens.",
+          "implementation": [
+            "interpreter: two Treasures whenever your creatures deal combat damage to a player"
+          ],
+          "engineTestIds": ["cards/grim-hireling.test.ts::grim-hireling-combat"],
+          "viewerScenarioIds": ["grim-hireling-combat"]
+        },
+        {
+          "oracleText": "{B}, Sacrifice X Treasures: Target creature gets -X/-X until end of turn. Activate only as a sorcery.",
+          "implementation": ["interpreter: sacrifice X Treasures as a cost, and -X/-X (CR 107.3a)"],
+          "engineTestIds": ["cards/grim-hireling.test.ts::grim-hireling-two-treasures"],
+          "viewerScenarioIds": ["grim-hireling-two-treasures"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "45378874-aa51-4bb6-a161-be336c164778": {
+      "name": "Shadow of Mortality",
+      "oracleSha256": "1fccc26e81b0793a296aaba4349e37cdfa016693081915b55319f4fac32c4923",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "If your life total is less than your starting life total, this spell costs {X} less to cast, where X is the difference.",
+          "implementation": [
+            "interpreter: costs {X} less, X being how far you are below your starting life total (CR 601.2f)"
+          ],
+          "engineTestIds": ["cards/shadow-of-mortality.test.ts::shadow-of-mortality-discount"],
+          "viewerScenarioIds": ["shadow-of-mortality-discount"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "fd66aa66-75a2-41b6-8d57-dc4b9c221ccb": {
+      "name": "Spear of Heliod",
+      "oracleSha256": "fc89b34d731c0a1ff73c54367bd49d9bca8bc894d72de4aee7ff3287bdb61872",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Creatures you control get +1/+1.",
+          "implementation": ["interpreter: +1/+1 for your creatures"],
+          "engineTestIds": ["cards/spear-of-heliod.test.ts::spear-of-heliod-anthem"],
+          "viewerScenarioIds": ["spear-of-heliod-anthem"]
+        },
+        {
+          "oracleText": "{1}{W}{W}, {T}: Destroy target creature that dealt damage to you this turn.",
+          "implementation": ["interpreter: destroy a creature that dealt damage to you this turn"],
+          "engineTestIds": ["cards/spear-of-heliod.test.ts::spear-of-heliod-answers"],
+          "viewerScenarioIds": ["spear-of-heliod-answers"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "72074972-418d-4dce-83cf-ce8cf310fc42": {
+      "name": "Sidisi, Regent of the Mire",
+      "oracleSha256": "364c4fccfe6589e9059435fdb5f05afe978dfff88e659acf856834daf5f4edb6",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}, Sacrifice a creature you control with mana value X other than Sidisi: Return target creature card with mana value X plus 1 from your graveyard to the battlefield. Activate only as a sorcery.",
+          "implementation": [
+            "interpreter: sacrifice another creature with mana value X, and return a creature card with mana value X plus 1 (CR 107.3a)"
+          ],
+          "engineTestIds": [
+            "cards/sidisi-regent-of-the-mire.test.ts::sidisi-regent-of-the-mire-upgrade"
+          ],
+          "viewerScenarioIds": ["sidisi-regent-of-the-mire-upgrade"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b6b91ea7-a22c-4835-8c62-3360b0fd3a8b": {
+      "name": "Medomai the Ageless",
+      "oracleSha256": "f91c7af3bc20321cbc1f4f75e5033697811af51e6e10fef362e20835cd198e77",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: flying"],
+          "engineTestIds": ["cards/medomai-the-ageless.test.ts::medomai-the-ageless-extra-turn"],
+          "viewerScenarioIds": ["medomai-the-ageless-extra-turn"]
+        },
+        {
+          "oracleText": "Whenever Medomai deals combat damage to a player, take an extra turn after this one.",
+          "implementation": [
+            "interpreter: an extra turn after combat damage to a player (CR 500.7)"
+          ],
+          "engineTestIds": ["cards/medomai-the-ageless.test.ts::medomai-the-ageless-extra-turn"],
+          "viewerScenarioIds": ["medomai-the-ageless-extra-turn"]
+        },
+        {
+          "oracleText": "Medomai can't attack during extra turns.",
+          "implementation": ["interpreter: can't attack during extra turns (CR 508.1c)"],
+          "engineTestIds": ["cards/medomai-the-ageless.test.ts::medomai-the-ageless-extra-turn"],
+          "viewerScenarioIds": ["medomai-the-ageless-extra-turn"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ea168acc-22a1-4ba5-affd-fb813b93535a": {
+      "name": "Oath of Gideon",
+      "oracleSha256": "14011bf48c65f589e79cc776b2244300901711f456874d7fda4f1b3a55ab8c9c",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When Oath of Gideon enters, create two 1/1 white Kor Ally creature tokens.",
+          "implementation": ["interpreter: two Kor Ally tokens as it enters"],
+          "engineTestIds": ["cards/oath-of-gideon.test.ts::oath-of-gideon-tokens"],
+          "viewerScenarioIds": ["oath-of-gideon-tokens"]
+        },
+        {
+          "oracleText": "Each planeswalker you control enters with an additional loyalty counter on it.",
+          "implementation": [
+            "interpreter: planeswalkers you control enter with an additional loyalty counter (CR 614.1c)"
+          ],
+          "engineTestIds": ["cards/oath-of-gideon.test.ts::oath-of-gideon-loyalty"],
+          "viewerScenarioIds": ["oath-of-gideon-loyalty"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "faefb352-575c-49f7-9f7a-96f2279a077b": {
+      "name": "Huskburster Swarm",
+      "oracleSha256": "9fb7163a0fa9188bc1d8107ba00e1c4ffda0233ebb8bb6ce200b88c7fdff96e0",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This spell costs {1} less to cast for each creature card you own in exile and in your graveyard.",
+          "implementation": [
+            "interpreter: {1} less for each creature card you own in exile and in your graveyard"
+          ],
+          "engineTestIds": ["cards/huskburster-swarm.test.ts::huskburster-swarm-discount"],
+          "viewerScenarioIds": ["huskburster-swarm-discount"]
+        },
+        {
+          "oracleText": "Menace, deathtouch",
+          "implementation": ["interpreter: menace and deathtouch"],
+          "engineTestIds": ["cards/huskburster-swarm.test.ts::huskburster-swarm-discount"],
+          "viewerScenarioIds": ["huskburster-swarm-discount"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "bfbfa8c1-5b03-40bb-8a4c-aedb768cb023": {
+      "name": "Locket of Yesterdays",
+      "oracleSha256": "067e1c318134284708b6cdac3b815ec2fa21330e01e181aab0670cd6b04b223e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Spells you cast cost {1} less to cast for each card with the same name as that spell in your graveyard.",
+          "implementation": [
+            "interpreter: spells cost {1} less for each card with the same name in your graveyard (CR 601.2f)"
+          ],
+          "engineTestIds": ["cards/locket-of-yesterdays.test.ts::locket-of-yesterdays-two-copies"],
+          "viewerScenarioIds": ["locket-of-yesterdays-two-copies"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "3fe95820-cd7f-4f28-82bf-eb4350ea4179": {
+      "name": "Ancient Imperiosaur",
+      "oracleSha256": "f6546d6542b236ae8f09ba3b60676aba7f25918d28c275374d9ed792923f4ea2",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)",
+          "implementation": ["interpreter: convoke"],
+          "engineTestIds": ["cards/ancient-imperiosaur.test.ts::ancient-imperiosaur-convoked"],
+          "viewerScenarioIds": ["ancient-imperiosaur-convoked"]
+        },
+        {
+          "oracleText": "Trample, ward {2}",
+          "implementation": ["interpreter: trample and ward {2}"],
+          "engineTestIds": ["cards/ancient-imperiosaur.test.ts::ancient-imperiosaur-convoked"],
+          "viewerScenarioIds": ["ancient-imperiosaur-convoked"]
+        },
+        {
+          "oracleText": "This creature enters with two +1/+1 counters on it for each creature that convoked it.",
+          "implementation": [
+            "interpreter: two +1/+1 counters for each creature that convoked it (CR 702.51)"
+          ],
+          "engineTestIds": ["cards/ancient-imperiosaur.test.ts::ancient-imperiosaur-convoked"],
+          "viewerScenarioIds": ["ancient-imperiosaur-convoked"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "9956f9b7-0140-484c-b606-3685690b84cc": {
+      "name": "Aryel, Knight of Windgrace",
+      "oracleSha256": "25cca28de00c86a82c9702ae1623618c624d8f45593cd3bf89eb8183b1f49665",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Vigilance",
+          "implementation": ["interpreter: vigilance"],
+          "engineTestIds": [
+            "cards/aryel-knight-of-windgrace.test.ts::aryel-knight-of-windgrace-token"
+          ],
+          "viewerScenarioIds": ["aryel-knight-of-windgrace-token"]
+        },
+        {
+          "oracleText": "{2}{W}, {T}: Create a 2/2 white Knight creature token with vigilance.",
+          "implementation": ["interpreter: create a 2/2 Knight token with vigilance"],
+          "engineTestIds": [
+            "cards/aryel-knight-of-windgrace.test.ts::aryel-knight-of-windgrace-token"
+          ],
+          "viewerScenarioIds": ["aryel-knight-of-windgrace-token"]
+        },
+        {
+          "oracleText": "{B}, {T}, Tap X untapped Knights you control: Destroy target creature with power X or less.",
+          "implementation": [
+            "interpreter: tap X untapped Knights, and destroy a creature with power X or less (CR 107.3a)"
+          ],
+          "engineTestIds": [
+            "cards/aryel-knight-of-windgrace.test.ts::aryel-knight-of-windgrace-destroys"
+          ],
+          "viewerScenarioIds": ["aryel-knight-of-windgrace-destroys"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "634a61a1-47a4-4a23-b138-fb487e6a7cba": {
+      "name": "Bonder's Ornament",
+      "oracleSha256": "3da75d447d431759122c29600fe83a407f918fbaba7249053a60257fa2a89838",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add one mana of any color.",
+          "implementation": ["interpreter: one mana of any color"],
+          "engineTestIds": ["cards/bonders-ornament.test.ts::bonders-ornament-mana"],
+          "viewerScenarioIds": ["bonders-ornament-mana"]
+        },
+        {
+          "oracleText": "{4}, {T}: Each player who controls a permanent named Bonder's Ornament draws a card.",
+          "implementation": [
+            "interpreter: each player who controls a permanent named Bonder's Ornament draws a card"
+          ],
+          "engineTestIds": ["cards/bonders-ornament.test.ts::bonders-ornament-draws"],
+          "viewerScenarioIds": ["bonders-ornament-draws"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d04bce9a-822b-4a52-8826-b503ef5f5b2e": {
+      "name": "Slumbering Trudge",
+      "oracleSha256": "a4153ce9e64055a3bcf14fd5a3e8155e10eeb9699dafff48a78d6e84c3f9cfc9",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This creature enters with a number of stun counters on it equal to three minus X. If X is 2 or less, it enters tapped. (If a permanent with a stun counter would become untapped, remove one from it instead.)",
+          "implementation": [
+            "interpreter: enters with three minus X stun counters, and tapped if X is 2 or less (CR 614.1c)"
+          ],
+          "engineTestIds": ["cards/slumbering-trudge.test.ts::slumbering-trudge-x-one"],
+          "viewerScenarioIds": ["slumbering-trudge-x-one"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "4ebce651-ef95-4a96-b720-a23757d641c8": {
+      "name": "Scrap Welder",
+      "oracleSha256": "5368af4990eea66a60ba1221df19fa207e3ff906f5fb0e0bd7ef004855aca1fb",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}, Sacrifice an artifact with mana value X: Return target artifact card with mana value less than X from your graveyard to the battlefield. It gains haste until end of turn.",
+          "implementation": [
+            "interpreter: sacrifice an artifact with mana value X, return a cheaper artifact card and give it haste (CR 107.3a)"
+          ],
+          "engineTestIds": ["cards/scrap-welder.test.ts::scrap-welder-trades-down"],
+          "viewerScenarioIds": ["scrap-welder-trades-down"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "dfd8e6c2-e425-41fa-af55-985271f771b3": {
+      "name": "Balthor the Defiled",
+      "oracleSha256": "7493284258159e64543e8318125f7026091e77ef6bfba8584ded9347f3edc0e9",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Minion creatures get +1/+1.",
+          "implementation": ["interpreter: +1/+1 for Minions"],
+          "engineTestIds": [
+            "cards/balthor-the-defiled.test.ts::balthor-the-defiled-returns",
+            "cards/balthor-the-defiled.test.ts::balthor-the-defiled-minions"
+          ],
+          "viewerScenarioIds": ["balthor-the-defiled-returns", "balthor-the-defiled-minions"]
+        },
+        {
+          "oracleText": "{B}{B}{B}, Exile Balthor: Each player returns all black and all red creature cards from their graveyard to the battlefield.",
+          "implementation": [
+            "interpreter: each player returns their black creature cards and their red ones"
+          ],
+          "engineTestIds": ["cards/balthor-the-defiled.test.ts::balthor-the-defiled-returns"],
+          "viewerScenarioIds": ["balthor-the-defiled-returns"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "edb7bd88-971a-4fcc-9d76-d73f21a4926a": {
+      "name": "Throatseeker",
+      "oracleSha256": "1a6bfdda7a0f761b9ddb68e4c10013c0101d748d4280a5e0cebd95b8744f7b4b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Unblocked attacking Ninjas you control have lifelink.",
+          "implementation": [
+            "interpreter: lifelink for your unblocked attacking Ninjas (CR 509.1h)"
+          ],
+          "engineTestIds": ["cards/throatseeker.test.ts::throatseeker-unblocked"],
+          "viewerScenarioIds": ["throatseeker-unblocked"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "65d9b8b6-5215-4037-8e50-e0ca80c5dc9e": {
+      "name": "Valiant Changeling",
+      "oracleSha256": "dea248b565797a54d912ce5592e2c42f925d2e76117eb1dbc0db2e2593bfcb59",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This spell costs {1} less to cast for each creature type among creatures you control. This effect can't reduce the amount of mana this spell costs by more than {5}.",
+          "implementation": [
+            "interpreter: {1} less for each creature type among your creatures, up to {5}"
+          ],
+          "engineTestIds": ["cards/valiant-changeling.test.ts::valiant-changeling-types"],
+          "viewerScenarioIds": ["valiant-changeling-types"]
+        },
+        {
+          "oracleText": "Changeling (This card is every creature type.)",
+          "implementation": ["interpreter: changeling"],
+          "engineTestIds": ["cards/valiant-changeling.test.ts::valiant-changeling-types"],
+          "viewerScenarioIds": ["valiant-changeling-types"]
+        },
+        {
+          "oracleText": "Double strike",
+          "implementation": ["interpreter: double strike"],
+          "engineTestIds": ["cards/valiant-changeling.test.ts::valiant-changeling-types"],
+          "viewerScenarioIds": ["valiant-changeling-types"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c54b375d-a456-4886-96f2-8dc7a0024a5b": {
+      "name": "Carrion Grub",
+      "oracleSha256": "cd7005f8962bc306794abe1880ed9fa81502dd06dd8cee23fd178aa5b680757b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This creature gets +X/+0, where X is the greatest power among creature cards in your graveyard.",
+          "implementation": [
+            "interpreter: +X/+0, X being the greatest power among creature cards in your graveyard"
+          ],
+          "engineTestIds": ["cards/carrion-grub.test.ts::carrion-grub-mills"],
+          "viewerScenarioIds": ["carrion-grub-mills"]
+        },
+        {
+          "oracleText": "When this creature enters, mill four cards. (Put the top four cards of your library into your graveyard.)",
+          "implementation": ["interpreter: mill four as it enters"],
+          "engineTestIds": ["cards/carrion-grub.test.ts::carrion-grub-mills"],
+          "viewerScenarioIds": ["carrion-grub-mills"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b91b65b3-b35c-460e-a49b-333000a9a519": {
+      "name": "Serra Avenger",
+      "oracleSha256": "40e99942f41f8dbaeaf6e042fafe1a04b7788219d1759f1b48f9c4cfc3ab4823",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "You can't cast Serra Avenger during your first, second, or third turns of the game.",
+          "implementation": ["interpreter: can't be cast during your first three turns (CR 601.3)"],
+          "engineTestIds": ["cards/serra-avenger.test.ts::serra-avenger-fourth-turn"],
+          "viewerScenarioIds": ["serra-avenger-fourth-turn"]
+        },
+        {
+          "oracleText": "Flying, vigilance",
+          "implementation": ["interpreter: flying and vigilance"],
+          "engineTestIds": ["cards/serra-avenger.test.ts::serra-avenger-fourth-turn"],
+          "viewerScenarioIds": ["serra-avenger-fourth-turn"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "dbf7d799-98c9-4dc6-a58c-258bd9c19425": {
+      "name": "Wand of Vertebrae",
+      "oracleSha256": "ed98e59fe1f8b3ac8e77b27b41e323c3ec1cba48afac59376065f955ff521596",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Mill a card.",
+          "implementation": ["interpreter: mill a card"],
+          "engineTestIds": ["cards/wand-of-vertebrae.test.ts::wand-of-vertebrae-mills"],
+          "viewerScenarioIds": ["wand-of-vertebrae-mills"]
+        },
+        {
+          "oracleText": "{2}, {T}, Exile this artifact: Shuffle up to five target cards from your graveyard into your library.",
+          "implementation": [
+            "interpreter: exile it and shuffle up to five graveyard cards into your library"
+          ],
+          "engineTestIds": ["cards/wand-of-vertebrae.test.ts::wand-of-vertebrae-shuffles"],
+          "viewerScenarioIds": ["wand-of-vertebrae-shuffles"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "75719f87-ce1a-40d6-ac5a-5ebf0c936c84": {
+      "name": "Blitzball",
+      "oracleSha256": "1a9403783a9135c0345fab911df426d03dda449ba937063120ebfc19f4e57ece",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add one mana of any color.",
+          "implementation": ["interpreter: one mana of any color"],
+          "engineTestIds": ["cards/blitzball.test.ts::blitzball-mana"],
+          "viewerScenarioIds": ["blitzball-mana"]
+        },
+        {
+          "oracleText": "GOOOOAAAALLL! — {T}, Sacrifice this artifact: Draw two cards. Activate only if an opponent was dealt combat damage by a legendary creature this turn.",
+          "implementation": [
+            "interpreter: draw two cards, only after a legendary creature dealt combat damage to an opponent this turn (CR 602.5b)"
+          ],
+          "engineTestIds": ["cards/blitzball.test.ts::blitzball-goal"],
+          "viewerScenarioIds": ["blitzball-goal"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "cd727e02-5064-4b89-9398-e3cc4463ba56": {
+      "name": "Mirrorshell Crab",
+      "oracleSha256": "e273498d2be7cbb97176ed7ee89008b51a7d35250851f41afd8e6052e21e13cf",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Ward {3} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {3}.)",
+          "implementation": ["interpreter: ward {3}"],
+          "engineTestIds": ["cards/mirrorshell-crab.test.ts::mirrorshell-crab-ward"],
+          "viewerScenarioIds": ["mirrorshell-crab-ward"]
+        },
+        {
+          "oracleText": "Channel — {2}{U}, Discard this card: Counter target spell or ability unless its controller pays {3}.",
+          "implementation": [
+            "interpreter: channel, counter a spell or ability unless its controller pays {3} (CR 115.1, 118.12)"
+          ],
+          "engineTestIds": ["cards/mirrorshell-crab.test.ts::mirrorshell-crab-counters-an-ability"],
+          "viewerScenarioIds": ["mirrorshell-crab-counters-an-ability"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
     "cfb8cdde-11f6-441a-942b-32d8c191fc90": {
       "name": "Nyx Lotus",
       "oracleSha256": "d7765fda4c58e3b368450152ae7791d8a3195c81b140994bba66eb97f9234127",

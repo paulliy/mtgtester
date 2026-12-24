@@ -59,6 +59,7 @@ import {
   parseSubject,
   parseTargetClause,
   parseTriggerSubject,
+  splitAnnouncedManaValue,
 } from './subject';
 import type { CountSlotAllocator, SlotAllocator } from './subject';
 import { parseCountPhrase, parseDamageAmount, parseDynamicCountValue } from './amount';
@@ -3818,15 +3819,18 @@ function parseEffectSentenceUntraced(
         /^put any number of target (?:(.+?) )?cards from your graveyard on top of your library$/,
       ) ??
       s.match(
-        /^shuffle any number of target (?:(.+?) )?cards from your graveyard into your library$/,
+        /^shuffle (?:any number of|up to (?<max>\w+)) target (?:(?<type>.+?) )?cards from your graveyard into your library$/,
       );
     if (m !== null && opts.allocCount !== undefined) {
-      const typePhrase = m[1];
+      // "Shuffle up to five target cards from your graveyard into your library" (Wand of Vertebrae).
+      const most = m.groups?.['max'];
+      const max = most === undefined ? Infinity : parseAmount(most);
+      const typePhrase = m.groups === undefined ? m[1] : m.groups['type'];
       const filter = typePhrase === undefined ? null : parseCardFilterPhrase(typePhrase, card);
-      if (typePhrase === undefined || filter !== null) {
+      if (max !== null && (typePhrase === undefined || filter !== null)) {
         const targetSlot = opts.allocCount(
           'cardInGraveyard',
-          { min: 0, max: Infinity },
+          { min: 0, max },
           undefined,
           filter ?? undefined,
         );
@@ -4752,7 +4756,16 @@ function parseEffectSentenceUntraced(
     // (CR 608.2h) and the affected set with it (CR 611.2c).
     // "creatures you control gain trample and get +X/+X until end of turn, where X is the number
     // of creatures you control" (Craterhoof Behemoth): the keywords ride on the same set.
-    const where = s.match(
+    // "Until end of turn, other Elves you control gain vigilance and get +1/+1 for each +1/+1
+    // counter on ~" (Haldir): the same counted bonus, worded per counter.
+    const perEach = s.match(
+      /^(.+?) gain ([a-z ,]+?) and get \+1\/\+1 for each (.+) until end of turn$/,
+    );
+    const where = (
+      perEach === null
+        ? s
+        : `${perEach[1]} gain ${perEach[2]} and get +x/+x until end of turn, where x is the number of ${(perEach[3] as string).replace(/ counter on /, ' counters on ')}`
+    ).match(
       /^(.+?) (?:gains? ([a-z ,]+?) and )?gets? \+x\/\+x(?: and gains? ([a-z ,]+?))? until end of turn, where x is (.+)$/,
     );
     if (where !== null) {
@@ -5035,12 +5048,16 @@ function parseEffectSentenceUntraced(
   // a modal bullet.
   {
     const m = s.match(
-      /^counter target (noncreature )?spell unless its controller pays (\{[^}]+\})$/,
+      /^counter target (noncreature )?spell( or ability)? unless its controller pays (\{[^}]+\})$/,
     );
     if (m !== null) {
-      const parsedCost = parseManaCost((m[2] as string).toUpperCase() as never);
-      if (parsedCost.cost !== null) {
-        const target = alloc(m[1] === undefined ? 'spell' : 'noncreatureSpell');
+      const parsedCost = parseManaCost((m[3] as string).toUpperCase() as never);
+      if (parsedCost.cost !== null && (m[1] === undefined || m[2] === undefined)) {
+        // "Counter target spell or ability" (Mirrorshell Crab): anything on the stack, which a
+        // mana ability never is (CR 605.3a).
+        const target = alloc(
+          m[2] !== undefined ? 'stackObject' : m[1] === undefined ? 'spell' : 'noncreatureSpell',
+        );
         return [{ op: 'counterUnlessControllerPays', target, cost: parsedCost.cost }];
       }
     }
@@ -5373,7 +5390,9 @@ function parseEffectSentenceUntraced(
     // an unrestricted `cardInGraveyard` slot (any card, CR 608.2b), not "any permanent card".
     // "… with mana value less than or equal to ~'s power" (Carmen): the source's power.
     const underPower = s.replace(/ with mana value less than or equal to (?:~'s|its) power /, ' ');
-    const m = underPower.match(
+    // "… with mana value less than X" (Scrap Welder), X announced for the ability.
+    const announced = splitAnnouncedManaValue(underPower);
+    const m = (announced?.text ?? underPower).match(
       /^return (?:up to (\w+) )?(other |another )?target(?: (.+?))? (?:card|cards)(?: with mana value (\d+) or (less|greater))? from (your|a) graveyard to (the battlefield|your hand)( tapped)?(?: with an? ([+-]\d+\/[+-]\d+|[a-z]+) counter on it)?$/,
     );
     // "… to the battlefield tapped" (Undergrowth Recon, Helping Hand).
@@ -5391,7 +5410,7 @@ function parseEffectSentenceUntraced(
       const bound: Selector | undefined =
         m[4] === undefined
           ? underPower === s
-            ? undefined
+            ? announced?.bound
             : { kind: 'manaValueAtMostSourcePower' }
           : m[5] === 'less'
             ? manaValueAtMost(Number(m[4]))
@@ -5442,6 +5461,30 @@ function parseEffectSentenceUntraced(
     }
     // "Return all artifact and enchantment cards from all graveyards to the battlefield under their
     // owners' control." (Open the Vaults)
+    // "Each player returns all black and all red creature cards from their graveyard to the
+    // battlefield" (Balthor the Defiled) is the same return.
+    const eachReturns = s.match(
+      /^each player returns all (.+? cards) from their graveyard to the battlefield$/,
+    );
+    if (eachReturns !== null) {
+      const colors = (eachReturns[1] as string).match(/^(\w+) and all (\w+) (.+)$/);
+      const phrases =
+        colors === null
+          ? [eachReturns[1] as string]
+          : [`${colors[1]} ${colors[3]}`, `${colors[2]} ${colors[3]}`];
+      const kinds = phrases.map((phrase) =>
+        parseCardFilterPhrase(phrase.replace(/ cards$/, ' card'), card),
+      );
+      if (kinds.some((kind) => kind === null)) return null;
+      return [
+        {
+          op: 'graveyardToBattlefieldEach',
+          filter: kinds.length === 1 ? (kinds[0] as Selector) : anyOf(...(kinds as Selector[])),
+          scope: 'all',
+          under: 'owner',
+        },
+      ];
+    }
     const vaults = s.match(
       /^return all (.+?) cards from all graveyards to the battlefield( tapped)? under their owners' control$/,
     );

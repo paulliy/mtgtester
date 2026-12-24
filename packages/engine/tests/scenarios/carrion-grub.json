@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "card": "Carrion Grub",
+  "supportCards": [
+    {
+      "name": "Scenario Colossus",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{4}{G}",
+      "oracleText": "",
+      "power": "5",
+      "toughness": "5"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "carrion-grub-mills",
+      "title": "Carrion Grub: mill four",
+      "clauses": [1, 2],
+      "instructions": ["Cast Carrion Grub with Scenario Colossus, a 5/5, on top of the library."],
+      "expectedOutcome": "Scenario Colossus is milled and Carrion Grub is 5/5.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Swamp"],
+          "hand": ["Carrion Grub"],
+          "libraryTop": ["Scenario Colossus", "Island", "Island", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Carrion Grub/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Colossus", "Island"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Carrion Grub",
+            "power": 5,
+            "toughness": 5
+          }
+        }
+      ]
+    }
+  ]
+}
