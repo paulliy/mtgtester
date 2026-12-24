@@ -511,6 +511,7 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
     case 'timesAttackedThisTurn':
     case 'othersSharingCreatureType':
     case 'colorsOfAffected':
+    case 'manaValueOfAffected':
       throw new Error(`engine bug: "${value.kind}" is read per affected object in a layer`);
     case 'cardsDrawnThisTurn':
       return ctx.state.players.find((p) => p.id === scope.controllerId)?.cardsDrawnThisTurn ?? 0;

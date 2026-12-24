@@ -6,7 +6,9 @@
 import type { OracleCard } from '@mtg/shared';
 import type { Effect, TriggerSpec } from '../ability';
 import { parseTriggerLine } from './effect';
-import { ANY_SPELL, parseSpellFilter } from './subject';
+import type { RuleStatic } from '../rule-statics';
+import { constant } from '../value';
+import { ANY_SPELL, parseSpellFilter, parseSubject } from './subject';
 
 const THIS_TURN_RE = /^whenever ([^.]+?) this turn, (.+)$/is;
 
@@ -97,4 +99,35 @@ export function parseFlashThisTurn(s: string, card: OracleCard): Effect[] | null
       ],
     },
   ];
+}
+
+/**
+ * A rule for the turn: "Creature spells you cast this turn can't be countered" (Domri, Anarch of
+ * Bolas), "This turn, each creature you control enters with an additional +1/+1 counter on it"
+ * (Zameck Guildmage).
+ */
+export function parseRuleThisTurn(s: string, card: OracleCard): Effect[] | null {
+  const rule = (ruleStatic: RuleStatic): Effect[] => [
+    { op: 'thisTurnAbility', abilities: [], ruleStatics: [ruleStatic] },
+  ];
+  const uncounterable = s.match(/^(.+ spells) you cast this turn can't be countered$/);
+  if (uncounterable !== null) {
+    const filter = parseSpellFilter(uncounterable[1] as string, card);
+    return filter === null || filter === ANY_SPELL
+      ? null
+      : rule({ kind: 'cantBeCountered', filter });
+  }
+  const counters = s.match(
+    /^this turn, each (.+) enters with an additional ([+-]\d+\/[+-]\d+) counter on it$/,
+  );
+  if (counters === null) return null;
+  const affects = parseSubject(`${counters[1] as string}`, card);
+  return affects === null
+    ? null
+    : rule({
+        kind: 'additionalCountersOnEntry',
+        affects,
+        counter: counters[2] as string,
+        count: constant(1),
+      });
 }

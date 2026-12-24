@@ -16,6 +16,7 @@ import { assertNever } from '../utils/assert-never';
 import { withReadScope } from '../effects/layer-cache';
 import { castingPreviewContext } from '../casting/preview';
 import {
+  castsItselfFromExile,
   castsItselfFromGraveyard,
   discardedThisTurn,
   mayCastCommanderFromCommand,
@@ -97,6 +98,7 @@ import {
   playFromZonePermission,
   zoneBudgetLabel,
   castFromLibraryTopCandidates,
+  libraryTopCastCosts,
   castingSpellsBlockedFor,
   graveyardAbilitiesBlocked,
   splitSecondOnStack,
@@ -171,6 +173,8 @@ export type PriorityActionPayload =
       optionalCostCount?: number;
       /** Which of `spellAdditionalCostChoices` the caster pays (CR 601.2b). */
       additionalCostChoice?: number;
+      /** The permanent whose costly permission a library-top cast uses (`libraryTopCastCosts`). */
+      libraryTopPermission?: string;
       alternativeCast?:
         | 'mdfc'
         | 'overload'
@@ -1288,6 +1292,30 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
       familyInstantSpeed = instantSpeed,
       castName = obj.name,
     ): void => {
+      // "By sacrificing a nonland permanent in addition to paying their other costs" (Into the
+      // Pit): once for each permission, when every one of them asks for something more.
+      const permissions =
+        fromLibraryTop &&
+        variant.alternativeCast !== 'libraryTopLife' &&
+        variant.libraryTopPermission === undefined
+          ? libraryTopCastCosts(ctx, player.id, castingDef)
+          : [];
+      if (permissions.length > 0) {
+        for (const { sourceCardId, costs } of permissions) {
+          const giver = ctx.state.battlefield.find((perm) => perm.cardId === sourceCardId);
+          offerCast(
+            baseCost,
+            [...spellAdditionalCosts, ...costs],
+            castingDef,
+            { ...variant, libraryTopPermission: sourceCardId },
+            `${variantLabel} (${giver?.name ?? 'permission'})`,
+            energyCost,
+            familyInstantSpeed,
+            castName,
+          );
+        }
+        return;
+      }
       const choices = castingDef.spellAdditionalCostChoices;
       if (choices === undefined) {
         offerCastWith(
@@ -2196,6 +2224,8 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
       mayCastWarped(ctx, obj, player.id) ||
       // A prepared permanent's prepare-spell copy (CR 722.3c).
       preparedCopyHolder(ctx, obj)?.controllerId === player.id ||
+      (obj.ownerId === player.id &&
+        castsItselfFromExile(obj, getDefByOracleId(ctx, obj.oracleId, obj.name))) ||
       // Foretold: castable after the turn it was foretold (CR 702.143a).
       (obj.ownerId === player.id &&
         obj.foretold !== undefined &&

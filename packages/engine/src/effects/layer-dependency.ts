@@ -149,7 +149,7 @@ interface ReadableEffect {
 export function readsOf(effect: ReadableEffect): number {
   const op = effect.op;
   const opReads =
-    op.layer === 7 && !('setToughness' in op) && !('setPower' in op)
+    op.layer === 7 && op.sublayer !== 'e' && !('setToughness' in op) && !('setPower' in op)
       ? valueReads(op.power) | valueReads(op.toughness)
       : 'addActivatedAbilitiesOf' in op
         ? // It copies abilities other layer-6 effects may still add or remove.

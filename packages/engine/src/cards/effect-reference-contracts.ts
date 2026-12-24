@@ -119,7 +119,7 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   grantKeywordEachUntilEot: {},
   grantAbilityEachUntilEot: {},
   denyKeywordsEachUntilEot: {},
-  loseKeywordsEachUntilEot: {},
+  loseKeywordsEachUntilEot: { target: optionalRef(permanent) },
   rewriteUntilEot: { target: optionalRef(permanent), controlledBy: optionalRef(player) },
   grantKeywordToAttackGroupUntilEot: {},
   putCountersOnCreatureOfChoice: {},
@@ -540,6 +540,7 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   becomeCreatureUntilEot: { target: permanent },
   changeCharacteristics: {
     target: optionalRef(permanent),
+    targetSlot: optionalRef(many(permanent)),
     controlledBy: optionalRef(player),
   },
   discardHand: {},

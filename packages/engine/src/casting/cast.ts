@@ -21,6 +21,7 @@ import type { Ability, AbilityCost, CardDefinition } from '../cards/definition';
 import type { DecisionOutcome, GameGen } from '../decisions';
 import { payLife, payManaCost, paySpellAdditionalCosts } from '../effects/resolve';
 import {
+  castsItselfFromExile,
   castsItselfFromGraveyard,
   discardedThisTurn,
   mayCastCommanderFromCommand,
@@ -54,6 +55,7 @@ import {
 } from '../state/objects';
 import {
   castFromLibraryTopCandidates,
+  libraryTopCastCosts,
   castingSpellsBlockedFor,
   convokeSourcesFor,
   manaSourcesFor,
@@ -821,6 +823,18 @@ function* proposeCast(
       throw new Error('cast from library top is not legal');
     }
   }
+  const costlyPermissions =
+    resolutionPermission === undefined && payload.fromLibraryTop === true && !lifeFromLibraryTop
+      ? libraryTopCastCosts(ctx, player.id, permissionSpell)
+      : [];
+  const costlyPermission = costlyPermissions.find(
+    ({ sourceCardId }) => sourceCardId === payload.libraryTopPermission,
+  );
+  if (
+    costlyPermission === undefined &&
+    (costlyPermissions.length > 0 || payload.libraryTopPermission !== undefined)
+  )
+    throw new Error('missing or unknown library-top permission');
   if (payload.zoneBudgetType !== undefined && consumeZonePermission === undefined) {
     throw new Error('unexpected permanent-type budget choice');
   }
@@ -832,6 +846,7 @@ function* proposeCast(
     printedSpellDef.castFromGraveyard === true
       ? (printedSpellDef.castFromGraveyardCosts ?? [])
       : []),
+    ...(costlyPermission?.costs ?? []),
     // Life paid rather than the mana cost (Anrakyr) is paid with the other costs (CR 601.2h).
     ...((resolutionPermission?.lifeCost ?? 0) > 0
       ? [{ kind: 'payLife' as const, amount: resolutionPermission!.lifeCost! }]
@@ -860,6 +875,7 @@ function* proposeCast(
     !plotCast &&
     !airbendCast &&
     !mayCastWarped(ctx, obj, player.id) &&
+    !(obj.ownerId === player.id && castsItselfFromExile(obj, def)) &&
     foretold === null
   ) {
     throw new Error('exile cast permission is not legal');
@@ -1340,7 +1356,7 @@ function* proposeCast(
     spellDefinition: printedSpellDef,
     sourceColors: [...printedSpellDef.colors],
     sourceDamageKeywords: printedSpellDef.keywords.filter((keyword): keyword is DamageKeyword =>
-      ['infect', 'lifelink', 'deathtouch'].includes(keyword),
+      ['infect', 'wither', 'lifelink', 'deathtouch'].includes(keyword),
     ),
     targets,
     ...(Object.keys(counted.countTargets).length > 0 ? { countTargets: counted.countTargets } : {}),

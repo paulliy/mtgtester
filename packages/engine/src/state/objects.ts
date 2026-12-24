@@ -730,6 +730,70 @@ function addCountersFromOthers(
       );
     }
   }
+  // "This turn, each creature you control enters with an additional +1/+1 counter" (Zameck
+  // Guildmage).
+  for (const { static: rule, sourceCardId, controllerId } of gatherRuleStatics(ctx)) {
+    if (rule.kind !== 'additionalCountersOnEntry') continue;
+    if (!matches(rule.affects, { cardId: sourceCardId, controllerId })) continue;
+    const amount = evaluateValueIn(ctx, rule.count, { ...valueScope, controllerId, sourceCardId });
+    setCounterCount(counters, rule.counter, counterCount(counters, rule.counter) + amount);
+  }
+}
+
+/**
+ * What each permanent on the battlefield makes an entering one enter as (`othersEnterAs`), one at
+ * a time: the caller applies a result before asking for the next, because being a creature now may
+ * bring in another ("each other creature you control enters … as a Mutant", CR 616.1f).
+ */
+function* othersMakeItEnterAs(
+  ctx: GameContext,
+  enteringCardId: CardId,
+  matches: (selector: Selector, source: SelectorSource) => boolean,
+): Generator<CharacteristicChange[]> {
+  const waiting = ctx.state.battlefield.flatMap((source) => {
+    if (
+      source.faceDown ||
+      source.cardId === enteringCardId ||
+      ctx.enteringTogether?.has(source.cardId) === true
+    )
+      return [];
+    const def = selectedPermanentDefinition(
+      getDefByOracleId(ctx, source.oracleId, source.name),
+      source.face,
+      source.unlockedDoors,
+    );
+    if (
+      def.othersEnterAs === undefined ||
+      computeCharacteristics(ctx, source).loseAbilities === true
+    )
+      return [];
+    return def.othersEnterAs.map((replacement) => ({ source, replacement }));
+  });
+  for (;;) {
+    const next = waiting.findIndex(({ source, replacement }) =>
+      matches(replacement.affects, { cardId: source.cardId, controllerId: source.controllerId }),
+    );
+    if (next < 0) return;
+    yield waiting.splice(next, 1)[0]!.replacement.becomes;
+  }
+}
+
+/** Apply `othersEnterAs` to a permanent just put onto the battlefield, before it's seen to enter. */
+export function enterAsOthersMakeIt(ctx: GameContext, perm: EnginePermanent): void {
+  for (const changes of othersMakeItEnterAs(ctx, perm.cardId, (selector, source) =>
+    matchesSelector(ctx, perm, selector, source),
+  ))
+    ctx.state.effects.push({
+      id: `eff-${ctx.state.nextObjectNum++}`,
+      sourceId: perm.cardId,
+      description: `${perm.name} has changed characteristics`,
+      targetCardIds: [perm.cardId],
+      targetObjectIds: [perm.id],
+      kind: 'changeCharacteristics',
+      changes,
+      duration: 'permanent',
+      timestamp: ctx.state.nextTimestamp++,
+    });
 }
 
 /** Whether two or more printed counter replacements are on the battlefield. */
@@ -894,13 +958,20 @@ export function makePermanent(
       toughness: 2,
       manaValue: 0,
     });
-  for (const { op } of counterChoice?.becomes ?? []) {
-    if (op.layer === 4 && 'addTypes' in op) incoming.types = union(incoming.types, op.addTypes);
-    if (op.layer === 4 && 'addSubtypes' in op)
-      incoming.subtypes = union(incoming.subtypes, op.addSubtypes);
-    if (op.layer === 5)
-      incoming.colors = op.add === true ? union(incoming.colors, op.setColors) : op.setColors;
-  }
+  const enterAs = (changes: readonly CharacteristicChange[]): void => {
+    for (const { op } of changes) {
+      if (op.layer === 4 && 'addTypes' in op) incoming.types = union(incoming.types, op.addTypes);
+      if (op.layer === 4 && 'addSubtypes' in op)
+        incoming.subtypes = union(incoming.subtypes, op.addSubtypes);
+      if (op.layer === 5)
+        incoming.colors = op.add === true ? union(incoming.colors, op.setColors) : op.setColors;
+    }
+  };
+  enterAs(counterChoice?.becomes ?? []);
+  for (const changes of othersMakeItEnterAs(ctx, obj.cardId, (selector, source) =>
+    selectMatches(incoming, selector, source),
+  ))
+    enterAs(changes);
   addCountersFromOthers(
     ctx,
     counters,
@@ -1558,7 +1629,13 @@ function diesAsExile(ctx: GameContext, obj: EngineObject): boolean {
   if (obj.zone !== 'battlefield') return false;
   // Any permanent put into a graveyard from the battlefield dies (CR 700.4): a battle too, and a
   // creature that has stopped being one since.
-  return (obj as EnginePermanent).exileIfWouldDieTurn === ctx.state.turnNumber;
+  const perm = obj as EnginePermanent;
+  if (perm.exileIfWouldDieTurn === ctx.state.turnNumber) return true;
+  // "If this creature would die, exile it instead" (Gloomshrieker): only a creature dies (CR 700.4).
+  if (perm.faceDown === true || copiableDefinition(ctx, perm).exileInsteadOfDying !== true)
+    return false;
+  const chars = computeCharacteristics(ctx, perm);
+  return chars.loseAbilities !== true && chars.types.includes('Creature');
 }
 
 /** CR 122.1h: a permanent with a finality counter that would go to a graveyard is exiled instead. */
@@ -2021,6 +2098,7 @@ export function* moveObject(
       else applyCopy(ctx, perm, copyTarget as EnginePermanent, config);
       entryDef = copiableDefinition(ctx, perm);
     }
+    enterAsOthersMakeIt(ctx, perm);
     if (mayEnterAsCopy) {
       const { types, loseAbilities } = computeCharacteristics(ctx, perm);
       const devoured =
@@ -2404,7 +2482,7 @@ export function* devoursAsItEnters(
 /** `counters` with `more` added, as the counters one effect has a permanent enter with. */
 function withMoreCounters(
   counters: Readonly<Record<string, number>> | undefined,
-  more: Readonly<Record<string, number>>,
+  more: Readonly<Record<string, number>> = {},
 ): Record<string, number> {
   const total = { ...counters };
   for (const [counter, count] of Object.entries(more))
@@ -2761,13 +2839,14 @@ export function createToken(
     controllerId,
     entersTapped ? true : undefined,
     undefined,
-    withCounters,
+    withMoreCounters(withCounters, copySpec.entryCounters),
     counterTotals === undefined ? undefined : { totals: counterTotals },
   );
   perm.oracleId = oracleId;
   perm.transformed = copySpec.startsTransformed === true;
   if (copySpec.imageFace !== undefined) perm.copyImageFace = copySpec.imageFace;
   ctx.state.battlefield.push(perm);
+  enterAsOthersMakeIt(ctx, perm);
   // "If you created a token this turn" — set by token creation, not by any permanent entering.
   if (ctx.state.createdTokenThisTurn) ctx.state.createdTokenThisTurn[controllerId] = true;
   recordEnteredHistory(ctx, perm);
@@ -3520,7 +3599,15 @@ function* choosePlannedCounterTotals(
       const { nextObjectNum } = ctx.state;
       const { stub } = tokenObject(ctx, spec, controllerId);
       ctx.state.nextObjectNum = nextObjectNum;
-      totals.push(yield* chooseEnteringCounterTotals(ctx, stub, controllerId, false, withCounters));
+      totals.push(
+        yield* chooseEnteringCounterTotals(
+          ctx,
+          stub,
+          controllerId,
+          false,
+          withMoreCounters(withCounters, (spec as CopyTokenSpec).entryCounters),
+        ),
+      );
     }
   return totals;
 }
@@ -3835,6 +3922,8 @@ export interface CopyTokenSpec extends TokenSpec {
   startsTransformed?: boolean;
   removeSupertypes?: string[];
   imageFace?: 'front' | 'back';
+  /** "Except it enters with an additional +1/+1 counter on it" (Littjara Mirrorlake). */
+  entryCounters?: Record<string, number>;
 }
 
 /** The printing image follows the copied face, rather than the copying card's physical face. */

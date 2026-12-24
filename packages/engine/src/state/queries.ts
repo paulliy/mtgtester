@@ -217,7 +217,9 @@ export function sagaFinalChapter(ctx: GameContext, perm: EnginePermanent): numbe
 }
 
 export function damageKeywordsOf(ctx: GameContext, perm: EnginePermanent): DamageKeyword[] {
-  return (['deathtouch', 'lifelink', 'infect'] as const).filter((kw) => hasKeyword(ctx, perm, kw));
+  return (['deathtouch', 'lifelink', 'infect', 'wither'] as const).filter((kw) =>
+    hasKeyword(ctx, perm, kw),
+  );
 }
 
 export function hasKeyword(ctx: GameContext, perm: EnginePermanent, kw: KeywordAbility): boolean {
@@ -2927,15 +2929,49 @@ export function castFromLibraryTopCandidates(
   /** Permissions to pay the mana cost, or those that pay life instead (Bolas's Citadel). */
   payment: 'mana' | 'life' = 'mana',
 ): EngineCardObject[] {
-  const player = ctx.state.players.find((p) => p.id === playerId);
-  const top = player?.library[0];
-  if (player === undefined || top === undefined) return [];
+  const top = ctx.state.players.find((p) => p.id === playerId)?.library[0];
+  return top !== undefined &&
+    libraryTopPermissions(ctx, playerId, spellDefinition, payment).length > 0
+    ? [top]
+    : [];
+}
+
+/**
+ * The additional costs each permission to cast the top card brings (Falco Spara, Into the Pit),
+ * by the permanent that gives it. Empty when some permission asks for nothing more.
+ */
+export function libraryTopCastCosts(
+  ctx: GameContext,
+  playerId: PlayerId,
+  spellDefinition: CardDefinition,
+): { sourceCardId: string; costs: readonly AbilityCost[] }[] {
+  const top = ctx.state.players.find((p) => p.id === playerId)?.library[0];
+  if (top === undefined) return [];
+  const permissions = libraryTopPermissions(ctx, playerId, spellDefinition, 'mana');
+  if (
+    permissions.some(({ costs }) => costs.length === 0) ||
+    playFromZonePermission(ctx, playerId, top, 'libraryTop', spellDefinition) !== null
+  )
+    return [];
+  return permissions;
+}
+
+/** The `castFromZone` statics that let `playerId` cast the top card of their library. */
+function libraryTopPermissions(
+  ctx: GameContext,
+  playerId: PlayerId,
+  spellDefinition: CardDefinition | undefined,
+  payment: 'mana' | 'life',
+): { sourceCardId: string; costs: readonly AbilityCost[] }[] {
+  const top = ctx.state.players.find((p) => p.id === playerId)?.library[0];
+  if (top === undefined) return [];
   const candidate = spellZoneCandidate(ctx, top, playerId, spellDefinition);
-  const eligible = gatherRuleStatics(ctx).some((entry) => {
-    if (entry.static.kind !== 'castFromZone' || entry.static.zone !== 'libraryTop') return false;
-    if (entry.controllerId !== playerId) return false;
-    if ((entry.static.lifeInsteadOfMana === true) !== (payment === 'life')) return false;
-    if (entry.static.filter === undefined) return true;
+  return gatherRuleStatics(ctx).flatMap((entry) => {
+    if (entry.static.kind !== 'castFromZone' || entry.static.zone !== 'libraryTop') return [];
+    const permission = [{ sourceCardId: entry.sourceCardId, costs: entry.static.extraCosts ?? [] }];
+    if (entry.controllerId !== playerId) return [];
+    if ((entry.static.lifeInsteadOfMana === true) !== (payment === 'life')) return [];
+    if (entry.static.filter === undefined) return permission;
     // "Creature spells of the chosen type" (Realmwalker) reads the permission's source's
     // as-enters choice.
     const chosen = ctx.state.battlefield.find(
@@ -2946,9 +2982,8 @@ export function castFromLibraryTopCandidates(
       controllerId: playerId,
       ...(chosen !== undefined ? { chosenOption: chosen } : {}),
     };
-    return selectMatches(candidate, entry.static.filter, source);
+    return selectMatches(candidate, entry.static.filter, source) ? permission : [];
   });
-  return eligible ? [top] : [];
 }
 
 /**
