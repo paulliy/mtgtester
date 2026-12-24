@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "card": "Grove of the Guardian",
+  "supportCards": [
+    {
+      "name": "Scenario Altar",
+      "typeLine": "Artifact",
+      "manaCost": "{3}",
+      "oracleText": "Sacrifice a creature: Add one mana of any color."
+    },
+    {
+      "name": "Scenario Gem",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}{G}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "grove-of-the-guardian-makes-colorless",
+      "title": "Grove of the Guardian: its {C} pays for an artifact",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Gem with Grove of the Guardian as the only land."],
+      "expectedOutcome": "Grove of the Guardian is tapped for {C} and Scenario Gem enters.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Gem"],
+          "battlefield": ["Grove of the Guardian"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Gem/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Grove of the Guardian", "Scenario Gem"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "grove-of-the-guardian-beside-a-sacrifice",
+      "title": "Grove of the Guardian: a third creature is sacrificed for mana and two are tapped",
+      "clauses": [2],
+      "instructions": [
+        "Activate Grove of the Guardian with four other lands, so Scenario Altar has to make the fifth mana."
+      ],
+      "expectedOutcome": "One Scenario Bear is sacrificed for mana, the other two are tapped, Grove of the Guardian is sacrificed, and an 8/8 Elemental enters.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Grove of the Guardian",
+            "Scenario Altar",
+            "Scenario Bear",
+            "Scenario Bear",
+            "Scenario Bear",
+            "Forest",
+            "Forest",
+            "Plains",
+            "Plains"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Grove of the Guardian: /"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Tap Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Grove of the Guardian", "Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Altar", "Scenario Bear", "Scenario Bear", "Elemental"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Elemental",
+            "power": 8,
+            "toughness": 8,
+            "player": "P1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "grove-of-the-guardian-cannot-sacrifice-what-it-taps",
+      "title": "Grove of the Guardian: a creature it has to tap can't be sacrificed for its mana",
+      "clauses": [2],
+      "instructions": [
+        "Try to activate Grove of the Guardian with four other lands, Scenario Altar and only two creatures."
+      ],
+      "expectedOutcome": "The ability can't be activated: both creatures are needed for the tap cost, so there is no fifth mana. Everything stays on the battlefield.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Grove of the Guardian",
+            "Scenario Altar",
+            "Scenario Bear",
+            "Scenario Bear",
+            "Forest",
+            "Forest",
+            "Plains",
+            "Plains"
+          ]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Grove of the Guardian", "Scenario Altar", "Scenario Bear", "Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

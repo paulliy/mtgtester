@@ -4370,6 +4370,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'grove-of-the-guardian.json',
+    file: scenarioFile(
+      'grove-of-the-guardian.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/grove-of-the-guardian.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'growth-curve.json',
     file: scenarioFile(
       'growth-curve.json',
@@ -6466,6 +6479,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'null-rod.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/null-rod.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'nyx-lotus.json',
+    file: scenarioFile(
+      'nyx-lotus.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/nyx-lotus.json', import.meta.url),
         'utf8',
       ),
     ),
