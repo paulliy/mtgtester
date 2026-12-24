@@ -22,6 +22,7 @@ import type {
   Ability,
   ActivatedAbility,
   Effect,
+  KeywordAbility,
   TargetSpec,
   TokenSpec,
 } from '../../src/cards/ability';
@@ -2054,6 +2055,8 @@ function emptyDraft(): Draft {
 
 /** What an Equipment or Aura does for the creature it is on, if the generator can say it all. */
 function attachedBonus(definition: CardDefinition): Draft['attachedBonus'] {
+  // A rule of its own can limit what it attaches to ("only … with power 3 or greater").
+  if ((definition.ruleStatics ?? []).length > 0) return undefined;
   const bonus = { power: 0, toughness: 0, keywords: [] as KeywordAbility[] };
   for (const { affects, op, condition } of definition.staticEffects) {
     const change = op as Record<string, unknown>;
@@ -3243,10 +3246,13 @@ export function scaffoldCard(card: OracleCard, resolve: CardResolver): ScaffoldR
       start: 'cast',
     });
   });
+  // "Equip {2}" is an ability with no colon (CR 702.6a).
+  const equipLines = lines.flatMap((line, index) => (/^equip\b/i.test(line) ? [index + 1] : []));
   definition.activatedAbilities.forEach((activated, index) => {
+    const equips = /^equip\b/i.test(activated.ability.description ?? '');
     parts.push({
       part: `activatedAbilities[${index}]`,
-      clause: bestLine(activated.ability.description, activatedLines, lines),
+      clause: bestLine(activated.ability.description, equips ? equipLines : activatedLines, lines),
       ability: activated.ability,
       start: 'activate',
       activated,
