@@ -9,8 +9,10 @@
  * here is a claim that the card met the completion standard
  * (`docs/guides/card-modeling-and-testing.md`).
  *
- * `index.ts` is generated and holds every batch. Change it with `promote` and `retire`, never by
- * hand: a hand edit breaks the link between the reviewed patch bytes and what the engine runs.
+ * `index.ts` and `provenance.ts` are generated and hold every batch. Change them with `promote` and
+ * `retire`, never by hand: a hand edit breaks the link between the reviewed patch bytes and what the
+ * engine runs. The engine loads `index.ts` alone: the browser build ships the cards, not where each
+ * patch came from, which only the compiler's commands read.
  */
 import type { CardDefinition } from '../../definition';
 
@@ -21,6 +23,10 @@ export interface CompiledCard {
   handledLines: string[];
   /** The patch, merged over the interpreted definition as an `extendCard` override is. */
   def: Partial<CardDefinition>;
+}
+
+/** Where a compiled card's patch came from and who accepted it. */
+export interface CompiledProvenance {
   /** Where the patch came from, e.g. `compiler@claude-haiku-5-5` or `xmage@31ede542`. */
   source: string;
   /** The trial directory that holds the patch file and its check results. */
@@ -37,7 +43,7 @@ export interface CompiledCard {
   acceptedBy: string;
 }
 
-export interface CompiledBatch {
+export interface CompiledBatch<Card extends CompiledCard = CompiledCard> {
   id: string;
-  cards: readonly CompiledCard[];
+  cards: readonly Card[];
 }
