@@ -85,6 +85,8 @@ export interface ValueScope {
   manaSpent?: number;
   /** Mana produced by Treasure permanents that was spent to cast the entering spell. */
   treasureManaSpent?: number;
+  /** Mana from snow permanents that was spent to cast this spell ("for each {S} spent"). */
+  snowManaSpent?: number;
   /** Life paid to activate the ability that fired an `activatesAbility` trigger (Verrak). */
   lifePaid?: number;
   /** Energy paid by a preceding variable-payment effect in this same resolution. */
@@ -197,6 +199,7 @@ export type TriggerScope = Pick<
   | 'spellColorCount'
   | 'manaSpent'
   | 'treasureManaSpent'
+  | 'snowManaSpent'
   | 'eventPlayerId'
   | 'attackGroupIds'
   | 'eventGroupIds'
@@ -393,6 +396,8 @@ export type Value =
   | { kind: 'manaValueOfOtherSpellsCastThisTurn' }
   | { kind: 'manaSpent' }
   | { kind: 'treasureManaSpent' }
+  /** "The amount of {S} spent to cast this spell" (Graven Lore), CR 107.4h. */
+  | { kind: 'snowManaSpent' }
   | { kind: 'energyPaid' }
   /** "Equal to the result": the die a `rollDie` earlier in this resolution rolled (CR 706). */
   | { kind: 'dieRolled' }
@@ -624,6 +629,7 @@ export function isDynamicValue(value: Value): boolean {
     case 'spellColorCount':
     case 'manaSpent':
     case 'treasureManaSpent':
+    case 'snowManaSpent':
     case 'energyPaid':
     case 'dieRolled':
     case 'damageDealtThisWay':
@@ -835,6 +841,7 @@ export function needsScope(value: Value): boolean {
     case 'spellColorCount':
     case 'manaSpent':
     case 'treasureManaSpent':
+    case 'snowManaSpent':
     case 'energyPaid':
     case 'dieRolled':
     case 'damageDealtThisWay':
@@ -1157,6 +1164,7 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
     case 'spellColorCount':
     case 'manaSpent':
     case 'treasureManaSpent':
+    case 'snowManaSpent':
     case 'energyPaid':
     case 'dieRolled':
     case 'damageDealtThisWay':

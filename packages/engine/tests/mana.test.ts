@@ -35,8 +35,8 @@ describe('mana cost parsing', () => {
     expect(parseManaCost('').cost?.generic).toBe(0);
   });
 
-  it('reports generic-hybrid and snow symbols as unsupported', () => {
-    for (const costStr of ['{2/W}', '{S}']) {
+  it('reports generic-hybrid symbols as unsupported', () => {
+    for (const costStr of ['{2/W}', '{2/U}']) {
       const result = parseManaCost(costStr);
       expect(result.cost).toBeNull();
       expect(result.unsupportedSymbols.length).toBeGreaterThan(0);

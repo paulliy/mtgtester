@@ -47,6 +47,7 @@ import {
 import { computeCharacteristics, matchesSelector } from '../effects/continuous';
 import { withReadScope } from '../effects/layer-cache';
 import { evaluateValueIn } from '../effects/values';
+import { chooseCard } from '../effects/choose';
 import { payLife, payManaCost } from '../effects/resolve';
 import { canPay, emptyCost, totalPips } from '../mana/cost';
 import type { ManaSource, ParsedManaCost } from '../mana/cost';
@@ -62,6 +63,8 @@ import {
   exertPermanent,
   queueTriggersForObject,
   retainAttackDefender,
+  blockedAttackers,
+  stopBlocking,
 } from '../state/objects';
 import {
   attackedPlaneswalker,
@@ -2242,20 +2245,124 @@ function validateBlockDeclaration(
   return violations;
 }
 
+/** The further attackers each blocker blocks, beside the one in the declaration itself. */
+type ExtraBlocks = ReadonlyMap<ObjectId, readonly ObjectId[]>;
+
+/** How many creatures beyond the first `blocker` can block (CR 509.1b). Effects add up. */
+function additionalBlocksOf(ctx: GameContext, blocker: EnginePermanent): number {
+  if (blocker.blocksAnyNumberTurn === ctx.state.turnNumber) return Infinity;
+  let additional = 0;
+  for (const entry of gatherRuleStatics(ctx)) {
+    if (entry.static.kind !== 'blocksAdditional') continue;
+    if (!matchesSelector(ctx, blocker, entry.static.creatures, ruleStaticView(ctx, entry)))
+      continue;
+    const more = entry.static.additional;
+    additional += more === 'any' ? Infinity : more;
+  }
+  return additional;
+}
+
+/**
+ * The rest of the declaration for creatures that can block additional creatures: each one that
+ * blocks is asked for its further attackers before any block is committed, so every block is
+ * still declared at once (CR 509.1). An attacker's limits count the whole group: a pick that could
+ * no longer reach "two or more blockers" isn't offered, and picks whose group ends up too small
+ * are dropped. A lured blocker has no choice about an attacker it can legally add (CR 509.1c).
+ */
+function* chooseExtraBlocks(
+  ctx: GameContext,
+  { candidates }: BlockCandidates,
+  incoming: readonly EnginePermanent[],
+  assignment: ReadonlyMap<ObjectId, ObjectId | null>,
+  chooserId: PlayerId,
+): GameGen<ExtraBlocks> {
+  const extra = new Map<ObjectId, ObjectId[]>();
+  if (incoming.length < 2) return extra;
+  const left = new Map<ObjectId, number>();
+  for (const { blocker } of candidates) {
+    const additional =
+      (assignment.get(blocker.id) ?? null) === null ? 0 : additionalBlocksOf(ctx, blocker);
+    if (additional > 0) left.set(blocker.id, additional);
+  }
+  if (left.size === 0) return extra;
+  const blocks = (blocker: EnginePermanent, attackerId: ObjectId): boolean =>
+    assignment.get(blocker.id) === attackerId ||
+    extra.get(blocker.id)?.includes(attackerId) === true;
+  const groupSize = (attackerId: ObjectId): number =>
+    candidates.filter(({ blocker }) => blocks(blocker, attackerId)).length;
+  const multi = candidates.map(({ blocker }) => blocker).filter(({ id }) => left.has(id));
+  const bounds = new Map(incoming.map((attacker) => [attacker.id, groupBounds(ctx, attacker)]));
+
+  for (const [index, blocker] of multi.entries()) {
+    const later = multi.slice(index + 1);
+    while ((left.get(blocker.id) ?? 0) > 0) {
+      const open = incoming.filter((attacker) => {
+        if (blocks(blocker, attacker.id) || !canBlock(ctx, blocker, attacker)) return false;
+        const { min, max } = bounds.get(attacker.id)!;
+        const size = groupSize(attacker.id) + 1;
+        if (max !== null && size > max) return false;
+        const couldJoin = later.filter(
+          (other) => !blocks(other, attacker.id) && canBlock(ctx, other, attacker),
+        ).length;
+        return size + couldJoin >= min;
+      });
+      const lured = open.filter(
+        (attacker) =>
+          lureRequirements(ctx, attacker) > 0 &&
+          groupSize(attacker.id) + 1 >= bounds.get(attacker.id)!.min,
+      );
+      const picked: EnginePermanent | null =
+        lured.length === 1
+          ? lured[0]!
+          : yield* chooseCard(ctx, {
+              player: chooserId,
+              prompt: `${blocker.name} can block another creature. Which one?`,
+              cards: lured.length > 0 ? lured : open,
+              type: 'blockAnother',
+              verb: 'Block',
+              describe: (attacker) => `${blocker.name} also blocks ${attacker.name}`,
+              ...(lured.length > 0
+                ? {}
+                : { decline: { type: 'decline', description: 'Block no more', verb: 'Done' } }),
+            });
+      if (picked === null) break;
+      extra.set(blocker.id, [...(extra.get(blocker.id) ?? []), picked.id]);
+      left.set(blocker.id, left.get(blocker.id)! - 1);
+    }
+  }
+  for (const [attackerId, { min }] of bounds) {
+    if (groupSize(attackerId) >= min) continue;
+    for (const [id, attackerIds] of extra)
+      extra.set(
+        id,
+        attackerIds.filter((other) => other !== attackerId),
+      );
+  }
+  return extra;
+}
+
 /** Commit the whole validated block set (CR 509.1c). */
 function applyBlockDeclaration(
   ctx: GameContext,
   defenderId: PlayerId,
   candidates: readonly BlockCandidate[],
   assignment: ReadonlyMap<ObjectId, ObjectId | null>,
+  extra: ExtraBlocks,
 ): void {
   const byAttacker = groupByAttacker(candidates, assignment);
+  for (const { blocker } of candidates)
+    for (const attackerId of extra.get(blocker.id) ?? [])
+      byAttacker.set(attackerId, [...(byAttacker.get(attackerId) ?? []), blocker]);
   for (const [attackerId, blockers] of byAttacker) {
     const attacker = findPermanent(ctx, attackerId);
     if (attacker === undefined) continue; // left the battlefield between propose and apply — can't happen mid-decision, defensive only
     for (const blocker of blockers) {
-      blocker.blocking = attacker.id;
-      blocker.statuses.push('blocking');
+      const additional = assignment.get(blocker.id) !== attacker.id;
+      if (additional) (blocker.alsoBlocking ??= []).push(attacker.id);
+      else {
+        blocker.blocking = attacker.id;
+        blocker.statuses.push('blocking');
+      }
       attacker.blockedByOrdered.push(blocker.id);
       emit(
         ctx,
@@ -2264,7 +2371,13 @@ function applyBlockDeclaration(
         defenderId,
       );
       debug(ctx, 'combat', `${blocker.name} blocks ${attacker.name}`);
-      queueTriggersForEvent(ctx, 'blocks', [{ permanent: blocker, blockedObjectId: attacker.id }]);
+      queueTriggersForEvent(ctx, 'blocks', [
+        {
+          permanent: blocker,
+          blockedObjectId: attacker.id,
+          ...(additional ? { additionalBlock: true as const } : {}),
+        },
+      ]);
     }
     // Bushido and similar abilities trigger once when an attacker becomes blocked, regardless
     // of how many creatures block it (CR 509.1h).
@@ -2488,11 +2601,12 @@ function* declareBlockers(ctx: GameContext): GameGen<void> {
     // Master Warcraft: someone else chooses this defending player's blocks.
     const chooserId = combatChooserId(ctx);
     const chosenFor = chooserId !== null && chooserId !== defenderId;
+    const chooser = chosenFor ? chooserId : defenderId;
     for (let attempt = 1; attempt <= MAX_PROPOSALS; attempt++) {
       const subjects = buildBlockSubjects(ctx, candidates);
       const outcome = yield {
         decisionType: 'declareBlockers',
-        player: chosenFor ? chooserId : defenderId,
+        player: chooser,
         prompt:
           attempt === 1
             ? `Declare blockers${chosenFor ? ` for ${defenderId}` : ''}: ${candidates.length} eligible creature${candidates.length === 1 ? '' : 's'}`
@@ -2515,7 +2629,8 @@ function* declareBlockers(ctx: GameContext): GameGen<void> {
       }
       const violations = validateBlockDeclaration(ctx, block, lastAssignment);
       if (violations.length === 0) {
-        applyBlockDeclaration(ctx, defenderId, candidates, lastAssignment);
+        const extra = yield* chooseExtraBlocks(ctx, block, incoming, lastAssignment, chooser);
+        applyBlockDeclaration(ctx, defenderId, candidates, lastAssignment, extra);
         applied = true;
         break;
       }
@@ -2524,7 +2639,8 @@ function* declareBlockers(ctx: GameContext): GameGen<void> {
 
     if (!applied) {
       const repaired = repairBlockDeclaration(ctx, block, lastAssignment);
-      applyBlockDeclaration(ctx, defenderId, candidates, repaired);
+      const extra = yield* chooseExtraBlocks(ctx, block, incoming, repaired, chooser);
+      applyBlockDeclaration(ctx, defenderId, candidates, repaired, extra);
       emit(
         ctx,
         'blockDeclarationRepaired',
@@ -2602,7 +2718,10 @@ function resolveDamageDivision(
   recipientId: ObjectId | null,
   outcome: DecisionOutcome,
 ): Map<ObjectId, number> {
-  const raw = outcome.combatDamageSplit ?? {};
+  // No division was sent: the option picked names who gets all of it.
+  const picked = targets[outcome.index];
+  const raw: Readonly<Record<ObjectId, number>> =
+    outcome.combatDamageSplit ?? (picked === undefined ? {} : { [picked]: power });
   const lethalFor = (b: EnginePermanent): number => lethalDamageFor(ctx, attacker, b);
   const wellFormed =
     Object.keys(raw).every((id) => targets.includes(id)) &&
@@ -2759,7 +2878,58 @@ function* assignDamageDivisions(
       attacker.controllerId,
     );
   }
+  yield* assignBlockerDivisions(ctx, step, divisions);
   return divisions;
+}
+
+/**
+ * A creature blocking two or more attackers divides its combat damage among them as its
+ * controller chooses (CR 510.1d), after the attacking player's assignments (CR 510.1).
+ */
+function* assignBlockerDivisions(
+  ctx: GameContext,
+  step: 'first' | 'regular',
+  divisions: Map<ObjectId, ReadonlyMap<ObjectId, number>>,
+): GameGen<void> {
+  for (const blocker of blockersInCombat(ctx)) {
+    if (blocker.alsoBlocking === undefined || !dealsInStep(ctx, blocker, step)) continue;
+    const blocked = liveAttackersBlockedBy(ctx, blocker);
+    const power = combatDamageAmount(ctx, blocker);
+    if (power <= 0 || blocked.length < 2) continue;
+    const targets = blocked.map((a) => a.id);
+    const outcome = yield {
+      decisionType: 'assignCombatDamage',
+      player: blocker.controllerId,
+      prompt:
+        `${blocker.name} (${power} power) blocks ${blocked.length} creatures: ` +
+        `divide its combat damage among them.`,
+      options: targets.map((id) => ({
+        type: 'assignDamage',
+        description: `All ${power} damage to ${damageTargetName(ctx, id)}`,
+        interaction: { kind: 'choice' as const },
+      })),
+      combatDamageSplit: {
+        amount: power,
+        targets,
+        lethal: Object.fromEntries(blocked.map((a) => [a.id, lethalDamageFor(ctx, blocker, a)])),
+      },
+    };
+    const division = resolveDamageDivision(ctx, blocker, blocked, power, targets, null, outcome);
+    divisions.set(blocker.id, division);
+    emit(
+      ctx,
+      'damageAssignmentDivision',
+      {
+        attacker: blocker.name,
+        step,
+        split: Object.fromEntries(division),
+        assignments: [...division]
+          .filter(([, amount]) => amount > 0)
+          .map(([id, amount]) => ({ target: damageTargetName(ctx, id), amount })),
+      },
+      blocker.controllerId,
+    );
+  }
 }
 
 /**
@@ -2771,7 +2941,16 @@ function* assignDamageDivisions(
 function liveBlockersOf(ctx: GameContext, attacker: EnginePermanent): EnginePermanent[] {
   return attacker.blockedByOrdered
     .map((id) => findPermanent(ctx, id))
-    .filter((b): b is EnginePermanent => b !== undefined && b.blocking === attacker.id);
+    .filter(
+      (b): b is EnginePermanent => b !== undefined && blockedAttackers(b).includes(attacker.id),
+    );
+}
+
+/** The attackers `blocker` is blocking that are still attacking, the mirror of `liveBlockersOf`. */
+function liveAttackersBlockedBy(ctx: GameContext, blocker: EnginePermanent): EnginePermanent[] {
+  return blockedAttackers(blocker)
+    .map((id) => findPermanent(ctx, id))
+    .filter((a): a is EnginePermanent => a !== undefined && a.attacking !== null);
 }
 
 /** A combat-damage division target's display name: a blocker's card name, or a player id. */
@@ -2926,15 +3105,20 @@ function* dealCombatDamage(
     if (!dealsInStep(ctx, blocker, step)) continue;
     const power = combatDamageAmount(ctx, blocker);
     if (power <= 0) continue;
-    const target = blocker.blocking === null ? undefined : findPermanent(ctx, blocker.blocking);
-    if (target === undefined) continue; // its attacker already left combat/battlefield
-    assignments.push({
-      source: blocker,
-      targetCreature: target,
-      targetPlayer: null,
-      targetPlaneswalker: null,
-      amount: power,
-    });
+    // Its attackers may all have left combat or the battlefield. Two or more share its damage as
+    // its controller chose (CR 510.1d).
+    const division = divisions.get(blocker.id);
+    for (const target of liveAttackersBlockedBy(ctx, blocker)) {
+      const amount = division === undefined ? power : (division.get(target.id) ?? 0);
+      if (amount > 0)
+        assignments.push({
+          source: blocker,
+          targetCreature: target,
+          targetPlayer: null,
+          targetPlaneswalker: null,
+          amount,
+        });
+    }
   }
 
   // All combat damage in a step is dealt simultaneously (CR 510.2).
@@ -3106,7 +3290,7 @@ export function endCombatCleanup(ctx: GameContext): void {
     perm.attacking = null;
     perm.attackingPlaneswalker = null;
     perm.attackedPlaneswalkerRemoved = false;
-    perm.blocking = null;
+    stopBlocking(perm);
     perm.blockedByOrdered = [];
     perm.dealtFirstStrikeDamage = false;
     perm.statuses = perm.statuses.filter((st) => st !== 'attacking' && st !== 'blocking');

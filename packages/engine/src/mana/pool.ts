@@ -100,8 +100,10 @@ export function selectEntriesToSpend(
     colorless: number;
     hybrid?: Color[][];
     spendAsAnyColor?: true;
+    snow?: number;
   },
 ): ManaEntry[] | null {
+  if ((cost.snow ?? 0) > 0) return selectWithSnow(entries, cost);
   if (cost.spendAsAnyColor === true) {
     const available = [...entries].sort(sortRestrictedFirst);
     // Convoke is payment, not mana: a red creature can pay a red or generic pip,
@@ -193,6 +195,43 @@ export function selectEntriesToSpend(
     generic -= taken.length - before;
   }
   return generic === 0 ? taken : null;
+}
+
+/**
+ * Pay the {S} pips with snow mana first (CR 107.4h), trying each kind of it for each pip until the
+ * rest can still be paid. Convoke isn't mana, so it never pays {S}.
+ */
+function selectWithSnow(
+  entries: readonly ManaEntry[],
+  cost: Parameters<typeof selectEntriesToSpend>[1],
+): ManaEntry[] | null {
+  const { snow = 0, ...rest } = cost;
+  const candidates = entries
+    .filter((entry) => entry.snow === true && entry.convoked !== true)
+    .sort(sortRestrictedFirst);
+  const aside: ManaEntry[] = [];
+  const choose = (from: number): ManaEntry[] | null => {
+    if (aside.length === snow) {
+      const others = selectEntriesToSpend(
+        entries.filter((entry) => !aside.includes(entry)),
+        rest,
+      );
+      return others === null ? null : [...aside, ...others];
+    }
+    const passed = new Set<string>();
+    for (let i = from; i < candidates.length; i++) {
+      const candidate = candidates[i]!;
+      const kind = JSON.stringify(candidate);
+      if (passed.has(kind)) continue;
+      passed.add(kind);
+      aside.push(candidate);
+      const spent = choose(i + 1);
+      if (spent !== null) return spent;
+      aside.pop();
+    }
+    return null;
+  };
+  return choose(0);
 }
 
 /** Restricted mana sorts before unrestricted; otherwise the pool's existing order is kept. */

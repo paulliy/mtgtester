@@ -311,6 +311,7 @@ function addManaCosts(a: ParsedManaCost, b: ParsedManaCost): ParsedManaCost {
     ...((a.x ?? 0) + (b.x ?? 0) > 0 ? { x: (a.x ?? 0) + (b.x ?? 0) } : {}),
     ...(hybrid.length > 0 ? { hybrid } : {}),
     ...(phyrexian.length > 0 ? { phyrexian } : {}),
+    ...((a.snow ?? 0) + (b.snow ?? 0) > 0 ? { snow: (a.snow ?? 0) + (b.snow ?? 0) } : {}),
   };
 }
 
@@ -437,6 +438,7 @@ export function manaPortionOf(costs: readonly AbilityCost[]): ParsedManaCost {
     total.colorless += cost.cost.colorless;
     for (const c of ['W', 'U', 'B', 'R', 'G'] as const) total.colored[c] += cost.cost.colored[c];
     if (cost.cost.x !== undefined) total.x = (total.x ?? 0) + cost.cost.x;
+    if (cost.cost.snow !== undefined) total.snow = (total.snow ?? 0) + cost.cost.snow;
     if (cost.cost.hybrid !== undefined) {
       total.hybrid = [...(total.hybrid ?? []), ...cost.cost.hybrid];
     }

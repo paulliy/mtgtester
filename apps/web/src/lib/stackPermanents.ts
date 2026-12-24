@@ -23,6 +23,7 @@ export function stackKey(p: SpectatorPermanent): string {
     p.attacking ?? 'none',
     p.attackingPlaneswalker ?? 'none',
     p.blocking ?? 'none',
+    (p.alsoBlocking ?? []).join(','),
     p.damageMarked,
     p.power ?? '-',
     p.toughness ?? '-',

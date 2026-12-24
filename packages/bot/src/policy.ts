@@ -1661,6 +1661,12 @@ export function choiceValue(action: LegalAction, ctx: PolicyContext): number | n
     return manaValueOfCost(card.manaCost);
   }
   if (action.type === 'acceptTrigger') return P.acceptOptional;
+  // A creature that already blocks and can block another: the biggest attacker's damage first.
+  if (action.type === 'blockAnother') {
+    const id = presentedCardOf(action, ctx)?.objectId;
+    const attacker = ctx.view.battlefield.find((perm) => perm.id === id);
+    return P.acceptOptional + Math.max(0, attacker?.power ?? 0);
+  }
   if (DECLINES.has(action.type)) return 0;
   if (action.type === 'promiseGift') return -1;
   // A tap cost offers "stop" only once it is paid (crew): every further tap buys nothing.

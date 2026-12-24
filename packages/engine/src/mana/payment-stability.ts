@@ -144,6 +144,7 @@ const PAYMENT_STATE_KINDS: ReadonlySet<string> = new Set([
   'energyAvailable',
   'manaSpent',
   'treasureManaSpent',
+  'snowManaSpent',
 ]);
 
 /** The `PAYMENT_STATE_KINDS` only a life payment, a life gain or damage changes. */
@@ -618,6 +619,7 @@ const RULES_IRRELEVANT_TO_PRODUCTION: ReadonlySet<string> = new Set([
   'doesntUntapMatching',
   'untapLimit',
   'mustBeBlockedByAll',
+  'blocksAdditional',
   'cantCastSpells',
   'additionalCountersOnEntry',
   'castAsThoughFlash',

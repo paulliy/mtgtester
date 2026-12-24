@@ -362,6 +362,8 @@ export interface EnginePermanent extends PermanentState, EngineObject, CastRecor
   prepared?: true;
   /** Attacker this creature is blocking, while in combat. */
   blocking: ObjectId | null;
+  /** The further attackers it blocks when it "can block an additional creature" (CR 509.1b). */
+  alsoBlocking?: ObjectId[];
   /** For attackers: blockers in damage-assignment order (CR 509.2). */
   blockedByOrdered: ObjectId[];
   /** The turn this object was last dealt damage ("was dealt damage this turn"); a new object has none. */
@@ -401,6 +403,8 @@ export interface EnginePermanent extends PermanentState, EngineObject, CastRecor
   mustAttackThisTurn?: boolean;
   /** A temporary requirement for this creature to block if able. */
   mustBlockThisTurn?: boolean;
+  /** The turn it "can block any number of creatures" (Valor Made Real). */
+  blocksAnyNumberTurn?: number;
   /**
    * "That creature doesn't untap during its controller's next untap step" (Abominable Treefolk):
    * the next untap step of whoever controls it then skips untapping it, and clears this.

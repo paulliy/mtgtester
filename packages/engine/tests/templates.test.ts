@@ -133,7 +133,7 @@ describe('mana cost helpers', () => {
   it('throws on an unparseable cost rather than silently producing a null cost', () => {
     // The old `parseManaCost(s).cost!` spelling turned an unsupported symbol into `null`, which
     // the payment solver accepts as "free".
-    expect(() => mana('{S}')).toThrow(/unparseable mana cost/);
+    expect(() => mana('{Q}')).toThrow(/unparseable mana cost/);
   });
 });
 

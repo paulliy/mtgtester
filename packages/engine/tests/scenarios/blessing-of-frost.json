@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "card": "Blessing of Frost",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Raider",
+      "typeLine": "Creature — Orc",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "blessing-of-frost-share",
+      "title": "Blessing of Frost: share four counters",
+      "clauses": [1],
+      "instructions": [
+        "Cast Blessing of Frost with four snow lands. Put two counters on Scenario Bear and two on Scenario Raider."
+      ],
+      "expectedOutcome": "Scenario Bear is 4/4 and Scenario Raider is 5/5, so you drew two cards.",
+      "seats": {
+        "P1": {
+          "hand": ["Blessing of Frost"],
+          "battlefield": [
+            "Scenario Bear",
+            "Scenario Raider",
+            "Snow-Covered Forest",
+            "Snow-Covered Forest",
+            "Snow-Covered Forest",
+            "Snow-Covered Forest"
+          ],
+          "libraryTop": ["Swamp", "Mountain", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Blessing of Frost/"
+        },
+        {
+          "player": "P1",
+          "choose": "/on Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/on Scenario Raider/"
+        },
+        {
+          "player": "P1",
+          "choose": "/on Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/on Scenario Raider/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 4,
+            "toughness": 4
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Raider",
+            "power": 5,
+            "toughness": 5
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Swamp", "Mountain"],
+            "lacks": ["Plains"]
+          }
+        }
+      ]
+    }
+  ]
+}

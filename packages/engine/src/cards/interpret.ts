@@ -3972,6 +3972,35 @@ function parseLure(lower: string, card: OracleCard): RuleStatic[] | null {
   ];
 }
 
+/**
+ * "Each creature you control can block an additional creature each combat." (Brave the Sands),
+ * "Enchanted creature can block any number of creatures." (Entangler).
+ */
+function parseAdditionalBlocks(lower: string, card: OracleCard): RuleStatic[] | null {
+  const m = lower.match(
+    /^(.+?) can block (?:an additional (?:([a-z]+) )?creatures?|(any number of) creatures)(?: each combat)?$/,
+  );
+  if (m === null) return null;
+  const subject = m[1] as string;
+  const attached = subject.match(/^(enchanted|equipped) creature$/)?.[1];
+  if (
+    attached !== undefined &&
+    !card.subtypes.includes(attached === 'enchanted' ? 'Aura' : 'Equipment')
+  )
+    return null;
+  const creatures: Selector | null = /^(?:~|this creature)$/.test(subject)
+    ? SELF
+    : attached !== undefined
+      ? { kind: 'attachedToSource' }
+      : subject === 'each creature you control' || subject === 'creatures you control'
+        ? allOf(ofType('Creature'), YOURS)
+        : null;
+  const additional = m[3] !== undefined ? 'any' : m[2] === undefined ? 1 : NUMBER_WORDS[m[2]];
+  return creatures === null || additional === undefined
+    ? null
+    : [{ kind: 'blocksAdditional', creatures, additional }];
+}
+
 /** "Each opponent's maximum hand size is reduced by one." (Gnat Miser). */
 function parseHandSizeReduction(lower: string): RuleStatic[] | null {
   const m = lower.match(/^each opponent's maximum hand size is reduced by ([a-z]+)$/);
@@ -4136,7 +4165,8 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
         return phrase === undefined ? null : parseTokenFace(phrase, card);
       }) ??
       parseDamageByToughness(lower, card) ??
-      parseLure(lower, card);
+      parseLure(lower, card) ??
+      parseAdditionalBlocks(lower, card);
     if (parsed !== null) return parsed;
   }
   if (

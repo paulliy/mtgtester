@@ -108,6 +108,7 @@ function permanentView(ctx: GameContext, perm: EnginePermanent): SpectatorPerman
     attacking: perm.attacking,
     attackingPlaneswalker: perm.attackedPlaneswalkerRemoved ? null : perm.attackingPlaneswalker,
     blocking: perm.blocking,
+    ...(perm.alsoBlocking === undefined ? {} : { alsoBlocking: [...perm.alsoBlocking] }),
     blockedBy: [...perm.blockedByOrdered],
     keywords: [
       ...new Set([
@@ -376,6 +377,7 @@ const FACE_DOWN_PERMANENT_FIELDS = {
   attacking: 'keep',
   attackingPlaneswalker: 'keep',
   blocking: 'keep',
+  alsoBlocking: 'keep',
   blockedBy: 'keep',
   keywords: 'keep',
   isToken: 'redact',

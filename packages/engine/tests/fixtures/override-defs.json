@@ -34380,41 +34380,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "ad7b9db0-e061-4360-9b81-0408d18d971d",
-    "name": "Ugin's Insight",
-    "handledLines": [
-      "Scry X, where X is the greatest mana value among permanents you control, then draw three cards."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Scry X, where X is the greatest mana value among permanents you control, then draw three cards.",
-        "effects": [
-          {
-            "count": {
-              "kind": "greatestManaValueAmong",
-              "scope": "you",
-              "selector": {
-                "kind": "controller",
-                "who": "you"
-              }
-            },
-            "op": "scry"
-          },
-          {
-            "count": {
-              "kind": "const",
-              "n": 3
-            },
-            "op": "draw"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "ad9d969e-def5-45a3-b65b-0c776f62ef0e",
     "name": "Into the Time Vortex",
     "handledLines": [
@@ -44396,50 +44361,6 @@
         "targets": []
       }
     }
-  },
-  {
-    "oracleId": "dc92b420-8ac7-4478-a287-3d897357be08",
-    "name": "Oath of Jace",
-    "handledLines": [
-      "At the beginning of your upkeep, scry X, where X is the number of planeswalkers you control."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "At the beginning of your upkeep, scry X, where X is the number of planeswalkers you control.",
-          "effects": [
-            {
-              "count": {
-                "kind": "countPermanents",
-                "scope": "you",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "controller",
-                      "who": "you"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Planeswalker"
-                    }
-                  ]
-                }
-              },
-              "op": "scry"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "player": "you",
-            "when": "upkeep"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "dca51281-fb21-45b6-beb4-1f13397caee2",
@@ -83566,50 +83487,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-oath-of-jace",
-    "name": "Oath of Jace",
-    "handledLines": [
-      "At the beginning of your upkeep, scry X, where X is the number of planeswalkers you control."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "At the beginning of your upkeep, scry X, where X is the number of planeswalkers you control.",
-          "effects": [
-            {
-              "count": {
-                "kind": "countPermanents",
-                "scope": "you",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "controller",
-                      "who": "you"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Planeswalker"
-                    }
-                  ]
-                }
-              },
-              "op": "scry"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "player": "you",
-            "when": "upkeep"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-ob-nixilis-the-fallen",
     "name": "Ob Nixilis, the Fallen",
     "handledLines": [
@@ -99802,41 +99679,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "oracle-ugin-s-insight",
-    "name": "Ugin's Insight",
-    "handledLines": [
-      "Scry X, where X is the greatest mana value among permanents you control, then draw three cards."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Scry X, where X is the greatest mana value among permanents you control, then draw three cards.",
-        "effects": [
-          {
-            "count": {
-              "kind": "greatestManaValueAmong",
-              "scope": "you",
-              "selector": {
-                "kind": "controller",
-                "who": "you"
-              }
-            },
-            "op": "scry"
-          },
-          {
-            "count": {
-              "kind": "const",
-              "n": 3
-            },
-            "op": "draw"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-ugl-k-of-the-white-hand",

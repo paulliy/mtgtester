@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "card": "Mouth of Ronom",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "mouth-of-ronom-damage",
+      "title": "Mouth of Ronom: 4 damage",
+      "clauses": [2],
+      "instructions": [
+        "Activate Mouth of Ronom, aiming at Scenario Ogre. You have one snow land and four plain ones."
+      ],
+      "expectedOutcome": "Scenario Ogre and Mouth of Ronom are in their owners’ graveyards.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Mouth of Ronom",
+            "Snow-Covered Forest",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp"
+          ]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Mouth of Ronom/",
+          "targets": ["Scenario Ogre"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Mouth of Ronom"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

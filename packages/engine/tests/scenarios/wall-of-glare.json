@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "card": "Wall of Glare",
+  "supportCards": [
+    {
+      "name": "Scenario Raider",
+      "typeLine": "Creature — Orc",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Scout",
+      "typeLine": "Creature — Orc",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "wall-of-glare-three",
+      "title": "Wall of Glare: block all three attackers",
+      "clauses": [2],
+      "instructions": [
+        "P2 attacks you with three creatures. Block all of them with Wall of Glare."
+      ],
+      "expectedOutcome": "You still have 40 life, and Wall of Glare died.",
+      "turn": {
+        "player": "P2",
+        "number": 5
+      },
+      "seats": {
+        "P2": {
+          "battlefield": ["Scenario Raider", "Scenario Scout", "Scenario Bear"]
+        },
+        "P1": {
+          "battlefield": ["Wall of Glare"]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "Declare attackers",
+          "targets": ["P1", "P1", "P1"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare blockers",
+          "targets": ["Scenario Raider"]
+        },
+        {
+          "player": "P1",
+          "choose": "/also blocks Scenario Scout/"
+        },
+        {
+          "player": "P1",
+          "choose": "/also blocks Scenario Bear/"
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Wall of Glare"]
+          }
+        }
+      ]
+    }
+  ]
+}
