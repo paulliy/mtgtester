@@ -1219,6 +1219,8 @@ export interface EngineState extends GameState {
    * effect, so the layer cache does not digest it. Reset at the start of each turn.
    */
   attackedThisTurnPlayers?: Record<PlayerId, true>;
+  /** The creatures each player declared as attackers this turn, one entry per object. */
+  attackersThisTurn?: Record<PlayerId, ObjectId[]>;
   /** What happened this turn for the "this turn" conditions (`turnHistory*`). Cleared at the start of each turn. */
   turnHistory?: TurnHistory;
   /**
@@ -1367,6 +1369,8 @@ export interface EngineState extends GameState {
    * (Snapcaster Mage). Cleared at cleanup and when the card leaves the graveyard (CR 400.7).
    */
   temporaryFlashback?: Record<CardId, true>;
+  /** Graveyard cards their owner may cast this turn (Emry). Cleared as `temporaryFlashback` is. */
+  graveyardCastThisTurn?: Record<CardId, true>;
 }
 
 /** Everything the engine's flow code operates on. `defs` is immutable per game. */

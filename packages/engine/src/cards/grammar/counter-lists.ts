@@ -17,7 +17,7 @@ interface CounterGroup {
 }
 
 /** "a +1/+1 counter and a lifelink counter": only counters whose rules the engine knows. */
-function parseCounterList(text: string): CounterGroup[] | null {
+export function parseCounterList(text: string): CounterGroup[] | null {
   const groups: CounterGroup[] = [];
   for (const part of text.split(/,? and |, /)) {
     const m = part.match(/^(\w+) (?:additional )?([+-]\d+\/[+-]\d+|[a-z ]+) counters?$/);

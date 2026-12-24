@@ -537,11 +537,14 @@ export function costReductionFor(
     )
       continue;
     if (
-      entry.static.firstMatchingSpellOfTurn === true &&
-      castMatchingSpellThisTurn(ctx, casterId, entry.static.filter, {
-        cardId: entry.sourceCardId,
-        controllerId: entry.controllerId,
-      })
+      (entry.static.firstMatchingSpellOfTurn === true || entry.static.nextMatchingSpell === true) &&
+      castMatchingSpellThisTurn(
+        ctx,
+        casterId,
+        entry.static.filter,
+        { cardId: entry.sourceCardId, controllerId: entry.controllerId },
+        entry.static.afterSpells,
+      )
     )
       continue;
     if (entry.static.excludesSelf === true && entry.sourceCardId === castCardId) continue;
@@ -685,11 +688,14 @@ export function targetedCostReductionFor(
     )
       continue;
     if (
-      entry.static.firstMatchingSpellOfTurn === true &&
-      castMatchingSpellThisTurn(ctx, casterId, entry.static.filter, {
-        cardId: entry.sourceCardId,
-        controllerId: entry.controllerId,
-      })
+      (entry.static.firstMatchingSpellOfTurn === true || entry.static.nextMatchingSpell === true) &&
+      castMatchingSpellThisTurn(
+        ctx,
+        casterId,
+        entry.static.filter,
+        { cardId: entry.sourceCardId, controllerId: entry.controllerId },
+        entry.static.afterSpells,
+      )
     )
       continue;
     const source: SelectorSource = { cardId: entry.sourceCardId, controllerId: entry.controllerId };
