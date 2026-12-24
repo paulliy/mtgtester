@@ -309,7 +309,7 @@ function onLeave(): void {
         <span
           v-if="artTag"
           class="art-tag"
-          :class="{ 'above-counters': counterPips.length > 0 }"
+          :class="{ 'above-corner': counterPips.length > 0 || ptText !== null }"
           aria-hidden="true"
           >{{ artTag }}</span
         >
@@ -657,8 +657,8 @@ function onLeave(): void {
   .type-line {
     display: none;
   }
-  /* With no type line under the art, the corner's counters reach across to the tag. */
-  .art-tag.above-counters {
+  /* With no type line under the art, the corner's counters and P/T box reach across to the tag. */
+  .art-tag.above-corner {
     bottom: calc(max(1.05rem, 13cqw) + 8%);
   }
 }

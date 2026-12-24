@@ -10542,6 +10542,19 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await expect(logLine(page, /P2[^]*loses the game/)).toBeVisible();
     },
     'kona-rescue-beastie-survival': async (page) => {
+      // On a crowded board's small tiles, the P/T box stays clear of the "Legendary" tag.
+      const kona = page.locator('.human-zone .object', { hasText: 'Kona' });
+      for (const width of [74, 82, 90]) {
+        const clear = await kona.evaluate((tile: HTMLElement, chipWidth) => {
+          const before = tile.style.getPropertyValue('--chip-w');
+          tile.style.setProperty('--chip-w', `${chipWidth}px`);
+          const tag = tile.querySelector('.art-tag')!.getBoundingClientRect();
+          const corner = tile.querySelector('.corner')!.getBoundingClientRect();
+          tile.style.setProperty('--chip-w', before);
+          return tag.width > 0 && (tag.bottom <= corner.top || tag.right <= corner.left);
+        }, width);
+        expect(clear, `at ${width}px`).toBe(true);
+      }
       await attack(page, [['Kona, Rescue Beastie', 'P2']]);
       await decide(page, 'Yes');
       const bear = hand(page, 'Scenario Bear').and(actionable(page));
