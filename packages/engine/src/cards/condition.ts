@@ -855,9 +855,9 @@ export function evaluateCondition(
         (player) => (player.discardedCardsThisTurn ?? 0) > 0,
       );
     case 'sourceYouControlledDealtDamageThisTurn':
-      return Object.values(
-        ctx.state.turnHistory?.damageBySource?.[source.controllerId] ?? {},
-      ).some((amount) => amount >= condition.minDamage);
+      return Object.values(ctx.state.turnHistory?.damageBySource?.[source.controllerId] ?? {}).some(
+        (amount) => amount >= condition.minDamage,
+      );
     case 'opponentDealtDamageThisTurn': {
       const opponentIds = new Set(opponentsOf(ctx, source.controllerId).map((p) => p.id));
       return Object.entries(ctx.state.damageDealtToPlayersThisTurn).some(

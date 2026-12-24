@@ -25,9 +25,7 @@ export function parseCreatureGiftBody(
       text,
     )
   )
-    return [
-      { op: 'exileTopNPlayableUntilEot', count: constant(1), pumpSourceByManaValue: true },
-    ];
+    return [{ op: 'exileTopNPlayableUntilEot', count: constant(1), pumpSourceByManaValue: true }];
   // Haunted One.
   const shared = text.match(
     /^it and other creatures you control that share a creature type with it each get \+(\d+)\/\+(\d+) and gain undying until end of turn$/,
