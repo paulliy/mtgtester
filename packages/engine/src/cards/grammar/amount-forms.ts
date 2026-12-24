@@ -102,6 +102,11 @@ export function parseForEachCount(noun: string, card: OracleCard): Value | null 
   // "for each card in your hand / graveyard" (Countervailing Winds): the plural count.
   if (/^card in your (?:hand|graveyard)$/.test(text))
     return parseDynamicCountValue(`the number of cards ${text.slice('card '.length)}`, card);
+  if (text === 'instant and sorcery card in your graveyard')
+    return parseDynamicCountValue(
+      'the number of instant and sorcery cards in your graveyard',
+      card,
+    );
   // "For each time you've cast a commander from the command zone this game" (Font of Magic).
   if (/^time you've cast (?:a|your) commander from the command zone this game$/.test(text))
     return { kind: 'commanderCastCount' };

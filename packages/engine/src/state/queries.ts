@@ -54,6 +54,7 @@ import type {
   ProductionStep,
 } from '../mana/cost';
 import {
+  anyTypeCost,
   describeManaCost,
   emptyCost,
   manaCostComponent,
@@ -264,6 +265,11 @@ export function hasProtectionFrom(
     if (quality === 'colorless') return source.colors.length === 0;
     const type = protectedCardType(quality);
     if (type !== undefined) return source.types.includes(type);
+    if (quality.startsWith('creature:'))
+      return (
+        source.types.includes('Creature') &&
+        source.subtypes.includes(quality.slice('creature:'.length))
+      );
     if (quality.startsWith('subtype:'))
       return source.subtypes.includes(quality.slice('subtype:'.length));
     return source.colors.includes(quality as Color);
@@ -1816,6 +1822,9 @@ function manaSources(
         ...(chars.supertypes.includes('Snow') && (first.productionSpec?.riders ?? []).length === 0
           ? { snow: true as const }
           : {}),
+        ...(chars.types.includes('Creature') && (first.productionSpec?.riders ?? []).length === 0
+          ? { creature: true as const }
+          : {}),
         ...(first.manualOnly === true || first.onlyAsInstant === true
           ? { handOnly: true as const }
           : {}),
@@ -2484,6 +2493,21 @@ function gameOutcomeRestricted(
   );
 }
 
+/** "Instant and sorcery spells you control have lifelink" (Heartflame Duelist), copies included. */
+export function spellHasLifelink(ctx: GameContext, entry: EngineStackObject): boolean {
+  if (entry.kind !== 'spell') return false;
+  return gatherRuleStatics(ctx).some(
+    ({ static: rule, controllerId, sourceCardId }) =>
+      rule.kind === 'spellsHaveLifelink' &&
+      controllerId === entry.controllerId &&
+      selectMatches(
+        spellCandidate(ctx, entry.controllerId, spellDefinitionOf(ctx, entry), entry.sourceCardId),
+        rule.filter,
+        { cardId: sourceCardId, controllerId },
+      ),
+  );
+}
+
 /** "Instant and sorcery spells you control have split second" (Samut, Tyrant of Naktamun). */
 function splitSecondGranted(
   ctx: GameContext,
@@ -2941,6 +2965,14 @@ export function spellHasConvoke(
   );
 }
 
+/** "Your opponents play with their hands revealed" (Telepathy): everyone sees `playerId`'s hand. */
+export function playsWithHandRevealed(ctx: GameContext, playerId: PlayerId): boolean {
+  return gatherRuleStatics(ctx).some(
+    ({ static: rule, controllerId }) =>
+      rule.kind === 'opponentsRevealHands' && controllerId !== playerId,
+  );
+}
+
 /** The opponents of `playerId` whom an effect could still have gain life. */
 export function opponentsWhoCanGainLife(ctx: GameContext, playerId: PlayerId): EnginePlayerState[] {
   return ctx.state.players.filter(
@@ -2953,11 +2985,7 @@ export function opponentsWhoCanGainLife(ctx: GameContext, playerId: PlayerId): E
 }
 
 /** "You can spend mana of any type to cast creature spells" (Vizier of the Menagerie). */
-export function spendsAnyTypeToCast(
-  ctx: GameContext,
-  playerId: PlayerId,
-  spell: SpellBeingCast,
-): boolean {
+function spendsAnyTypeToCast(ctx: GameContext, playerId: PlayerId, spell: SpellBeingCast): boolean {
   return gatherRuleStatics(ctx).some(
     ({ static: rule, controllerId, sourceCardId }) =>
       rule.kind === 'spendAnyTypeToCast' &&
@@ -2967,6 +2995,22 @@ export function spendsAnyTypeToCast(
         controllerId,
       }),
   );
+}
+
+/**
+ * `cost` with what the rules say about the mana paying it: any type of mana (Vizier of the
+ * Menagerie), or only mana creatures made (Myr Superion).
+ */
+export function spellCostAsSpent(
+  ctx: GameContext,
+  playerId: PlayerId,
+  spell: SpellBeingCast,
+  cost: ParsedManaCost,
+): ParsedManaCost {
+  const spent = spendsAnyTypeToCast(ctx, playerId, spell) ? anyTypeCost(cost) : cost;
+  return spell.def.ruleStatics.some((rule) => rule.kind === 'onlyCreatureMana')
+    ? { ...spent, onlyCreatureMana: true }
+    : spent;
 }
 
 /** Does "artifact spells you cast have convoke" (Chief Engineer) or its improvise twin apply? */
@@ -3411,5 +3455,11 @@ export function lifeBudget(ctx: GameContext, player: EnginePlayerState, reserved
     life: playerLifeLocked(ctx, player.id) ? 0 : player.life - reserved,
     factor: lossFactor(ctx, player.id, 'loseLife'),
     moreToPay: reserved > 0,
+    ...(gatherRuleStatics(ctx).some(
+      ({ static: rule, controllerId }) =>
+        rule.kind === 'payLifeForBlackMana' && controllerId === player.id,
+    )
+      ? { blackForLife: true as const }
+      : {}),
   };
 }

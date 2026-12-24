@@ -14,6 +14,7 @@ import { CREATURE_TYPES } from '../cards/creature-types';
 import {
   selectMatches,
   selectorReadsSourceIdentity,
+  selectorReadsSourceBlocks,
   selectorReadsSourcePower,
 } from '../cards/selector';
 import { candidateOf, computeCharacteristics, matchesSelector } from '../effects/continuous';
@@ -32,6 +33,7 @@ import {
   playersInApnapOrder,
   hexproofIgnored,
 } from '../state/queries';
+import { blockedCardIds } from '../cards/source-identity';
 import type {
   EngineCardObject,
   EnginePermanent,
@@ -100,6 +102,19 @@ function sourcePowerFor(ctx: GameContext, context: TargetContext): { sourcePower
   return permanent === undefined
     ? {}
     : { sourcePower: computeCharacteristics(ctx, permanent).power };
+}
+
+/** What the source blocks, or last blocked once it has left the battlefield (Tinder Wall). */
+function sourceBlocksFor(
+  ctx: GameContext,
+  context: TargetContext,
+): { sourceBlocks?: readonly string[] } {
+  if (context.sourceFacts !== undefined)
+    return { sourceBlocks: context.sourceFacts.blockedCardIds ?? [] };
+  const permanent = ctx.state.battlefield.find(
+    (candidate) => candidate.cardId === context.sourceCardId,
+  );
+  return permanent === undefined ? {} : { sourceBlocks: blockedCardIds(ctx, permanent) };
 }
 
 /**
@@ -191,6 +206,9 @@ export function targetIsLegal(
     controllerId,
     ...(filter !== undefined && selectorReadsSourcePower(filter)
       ? sourcePowerFor(ctx, context)
+      : {}),
+    ...(filter !== undefined && selectorReadsSourceBlocks(filter)
+      ? sourceBlocksFor(ctx, context)
       : {}),
     ...(filter !== undefined && selectorReadsSourceIdentity(filter)
       ? sourceIdentityFor(ctx, context)

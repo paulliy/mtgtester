@@ -15,6 +15,7 @@ import type { ScopeField } from '../cards/scope-contracts';
 import { evaluateCondition } from '../cards/condition';
 import {
   cardsInCountedZone,
+  combined,
   halfOf,
   lifeBelowStarting,
   type Value,
@@ -104,7 +105,10 @@ function scopedPermanents(
  */
 function scopeFact(
   scope: ValueScope,
-  field: Exclude<ScopeField, 'destroyedThisWay' | 'exiledThisWay' | 'costObject'>,
+  field: Exclude<
+    ScopeField,
+    'destroyedThisWay' | 'exiledThisWay' | 'discardedThisWay' | 'costObject'
+  >,
 ): number {
   const fact = scope[field];
   if (fact === undefined)
@@ -113,6 +117,25 @@ function scopeFact(
       `the ${field} value was read from a scope that does not carry it`,
     );
   return fact;
+}
+
+/** The mana values of the commanders in `cardIds` that are neither permanents nor in a command zone. */
+function commanderManaValuesElsewhere(ctx: GameContext, cardIds: ReadonlySet<string>): number[] {
+  const cards = [
+    ...ctx.state.players.flatMap((player) => [
+      ...player.hand,
+      ...player.library,
+      ...player.graveyard,
+    ]),
+    ...ctx.state.exile,
+  ].filter((card) => cardIds.has(card.cardId));
+  const spells = ctx.state.stack.filter(
+    (entry) => entry.kind === 'spell' && cardIds.has(entry.sourceCardId),
+  );
+  return [
+    ...cards.map((card) => cardZoneCandidate(ctx, card, card.ownerId).manaValue ?? 0),
+    ...spells.map((spell) => spellManaValue(spellDefinitionOf(ctx, spell), spell.announcedX)),
+  ];
 }
 
 /** Evaluate any `Value` in the context of a resolving spell or ability. */
@@ -138,7 +161,32 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
     case 'times':
       return evaluateValueIn(ctx, value.of, scope) * value.n;
     case 'sum':
-      return evaluateValueIn(ctx, value.of, scope) + evaluateValueIn(ctx, value.addend, scope);
+      return combined(
+        evaluateValueIn(ctx, value.of, scope),
+        evaluateValueIn(ctx, value.addend, scope),
+        value.how,
+      );
+    case 'opponentsWithLife': {
+      const life = ctx.state.players.find((p) => p.id === scope.controllerId)?.life ?? 0;
+      return opponentsOf(ctx, scope.controllerId).filter((player) =>
+        value.than === 'more' ? player.life > life : player.life < life,
+      ).length;
+    }
+    case 'eventPlayerCounters':
+      return (
+        ctx.state.players.find((p) => p.id === scope.eventPlayerId)?.counters?.[value.counter] ?? 0
+      );
+    case 'discardedThisWay': {
+      const discarded = scope.discardedThisWay;
+      if (discarded === undefined)
+        throw new EngineInvariantError(
+          'values.discardedThisWay',
+          'the discardedThisWay value was read from a scope that does not carry it',
+        );
+      return value.measure === 'cardTypes'
+        ? new Set(discarded.flatMap((fact) => fact.types)).size
+        : Math.max(0, ...discarded.map((fact) => fact.manaValue));
+    }
     case 'cardsDiscardedThisTurn':
       return (
         ctx.state.players.find((p) => p.id === scope.controllerId)?.discardedCardsThisTurn ?? 0
@@ -396,6 +444,8 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
       return scopeFact(scope, 'treasureManaSpent');
     case 'snowManaSpent':
       return scopeFact(scope, 'snowManaSpent');
+    case 'colorsOfManaSpent':
+      return scopeFact(scope, 'colorsOfManaSpent');
     case 'energyPaid':
       return scopeFact(scope, 'energyPaid');
     case 'dieRolled':
@@ -513,6 +563,7 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
         ...(player?.commandZone ?? [])
           .filter((card) => owned.has(card.cardId))
           .map((card) => cardZoneCandidate(ctx, card, scope.controllerId).manaValue ?? 0),
+        ...(value.anyZone === true ? commanderManaValuesElsewhere(ctx, owned) : []),
       );
     }
     case 'lifeTotal': {

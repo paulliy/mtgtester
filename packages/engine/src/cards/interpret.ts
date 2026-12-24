@@ -2248,6 +2248,7 @@ const GRANTABLE_RULE_STATICS: ReadonlySet<RuleStatic['kind']> = new Set([
   'drawReplacement',
   'lookTopLibrary',
   'noMaximumHandSize',
+  'preventDamage',
 ]);
 
 /** A quoted static ability: "Creature tokens you control get +2/+2" (Inspiring Leader). */
@@ -3448,6 +3449,9 @@ function parseDamageReplacement(lower: string, card: OracleCard): RuleStatic[] |
  * Mindskinner, Panther Habit, Ironscale Hydra.
  */
 function parseDamagePrevention(lower: string, card: OracleCard): RuleStatic[] | null {
+  // "Prevent all damage that would be dealt to this creature" (Cho-Manno, Caduceus's grant).
+  if (/^prevent all damage that would be dealt to (?:~|this creature)$/.test(lower))
+    return [{ kind: 'preventDamage', recipientFilter: SELF }];
   const both = lower.match(
     /^prevent all (combat |noncombat )?damage that would be dealt to you and (creatures|permanents) you control$/,
   );
@@ -3964,6 +3968,17 @@ function parseGrantedSpellKeyword(lower: string, card: OracleCard): RuleStatic[]
       },
     ];
   }
+  if (lower === 'spend only mana produced by creatures to cast this spell')
+    return [{ kind: 'onlyCreatureMana' }];
+  if (lower === 'your opponents play with their hands revealed')
+    return [{ kind: 'opponentsRevealHands' }];
+  const lifelink = lower.match(/^(.*?spells) you control have lifelink$/);
+  if (lifelink !== null) {
+    const filter = parseSpellFilter(lifelink[1] as string, card);
+    return filter === null ? null : [{ kind: 'spellsHaveLifelink', filter }];
+  }
+  if (lower === 'for each {b} in a cost, you may pay 2 life rather than pay that mana')
+    return [{ kind: 'payLifeForBlackMana' }];
   // "You can spend mana of any type to cast creature spells" (Vizier of the Menagerie).
   const anyType = lower.match(/^you can spend mana of any type to cast (.*?spells)$/);
   if (anyType !== null) {
@@ -5599,6 +5614,9 @@ function buildPathwayLand(card: OracleCard): {
   };
 }
 
+const MENTOR_TEXT =
+  'Whenever this creature attacks, put a +1/+1 counter on target attacking creature with lesser power.';
+
 /** `filter`, and a commander besides (Timely Ward cast "if it targets a commander"). */
 function withCommander(filter: Selector | undefined): Selector {
   return filter === undefined ? { kind: 'isCommander' } : allOf(filter, { kind: 'isCommander' });
@@ -6321,6 +6339,14 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     }
     // "As an additional cost to cast this spell, sacrifice …" on a permanent spell (Dusk Rose
     // Reliquary): one cost only, since a choice of costs is kept on a spell's own ability.
+    if (!isSpell) {
+      // "… reveal a Merfolk card from your hand or pay {3}" (Silvergill Adept).
+      const costChoices = parseSpellAdditionalCostChoices(lower, card);
+      if (costChoices !== null && spellAdditionalCostChoices === undefined) {
+        spellAdditionalCostChoices = costChoices;
+        continue;
+      }
+    }
     if (!isSpell && parseSpellAdditionalCostChoices(lower, card) === null) {
       const additionalCosts = parseSpellAdditionalCost(lower);
       if (additionalCosts?.every((cost) => cost.kind === 'sacrificeOther') === true) {
@@ -6605,6 +6631,23 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         }),
       );
       continue;
+    }
+    // Mentor (CR 702.134a), read as the trigger its rule spells out.
+    if (lower === 'mentor') {
+      const [mentor] = parseTriggerLine(MENTOR_TEXT, card) ?? [];
+      if (mentor !== undefined) {
+        triggers.push({ ...mentor, description: 'Mentor' });
+        continue;
+      }
+    }
+    // Sunburst (CR 702.44a): a +1/+1 counter for each color of mana spent if it enters as a
+    // creature, a charge counter if it doesn't.
+    if (lower === 'sunburst') {
+      const counter = card.types.includes('Creature') ? '+1/+1' : 'charge';
+      if (entersWithCounters[counter] === undefined) {
+        entersWithCounters[counter] = { kind: 'colorsOfManaSpent' };
+        continue;
+      }
     }
     // Persist and undying (CR 702.79a, 702.93a): each is a dies trigger with an intervening-if
     // read from the permanent's last-known counters, returning the card it became.
@@ -7335,6 +7378,21 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     if (chosenCreatureType && lower === '~ is the chosen type in addition to its other types') {
       staticEffects.push({ affects: SELF, op: { layer: 4, addChosenSubtype: true } });
       continue;
+    }
+    // "Human creatures you control have protection from creatures of the chosen type" (Riders of
+    // Gavony): the type is read off the permanent where the layers gather its effects.
+    const guarded = chosenCreatureType
+      ? lower.match(/^(.+?) have protection from creatures of the chosen type$/)
+      : null;
+    if (guarded !== null) {
+      const affects = parseSubject(guarded[1] as string, card);
+      if (affects !== null) {
+        staticEffects.push({
+          affects,
+          op: { layer: 6, addProtectionFromChosenCreatureType: true },
+        });
+        continue;
+      }
     }
     {
       const everywhere = parseTypesInEveryZone(lower, chosenCreatureType);

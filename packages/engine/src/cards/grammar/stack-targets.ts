@@ -54,6 +54,15 @@ export function parseStackTargetSentence(
         ];
   }
 
+  // Spellskite, whose own object is the new target: a permanent's ability only.
+  if (
+    /^change a target of target spell or ability to (?:~|this (?:creature|artifact|permanent))$/.test(
+      s,
+    ) &&
+    !card.types.some((type) => type === 'Instant' || type === 'Sorcery')
+  )
+    return [{ op: 'changeTargetToSource', target: alloc('stackObject') }];
+
   // Every spell and ability on the stack (Disallow, Deny the Witch).
   if (s === 'counter target spell, activated ability, or triggered ability')
     return [{ op: 'counter', target: alloc('stackObject') }];

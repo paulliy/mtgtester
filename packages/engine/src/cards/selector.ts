@@ -170,6 +170,8 @@ export interface SelectorSource {
   chosenOption?: string;
   /** The source's power, or its last-known power once it has left, for `powerAtMostSource`. */
   sourcePower?: number;
+  /** The attackers the source blocks, or last blocked, by card, for `blockedBySource`. */
+  sourceBlocks?: readonly string[];
   /** The source permanent's current name, for `sameNameAsSource`. */
   sourceName?: string;
 }
@@ -242,6 +244,8 @@ export type Selector =
    * unknown source power matches nothing.
    */
   | { kind: 'powerAtMostSource'; /** "with power less than ~'s power" (Lena) */ strict?: true }
+  /** "Target creature it's blocking" (Tinder Wall): the source, or as it last was once it has left. */
+  | { kind: 'blockedBySource' }
   /** "with mana value less than or equal to ~'s power" (Carmen): last known once it has left. */
   | { kind: 'manaValueAtMostSourcePower' }
   /** "with mana value 4 or less" (Sunforger) — not event-only: mana value is a printed
@@ -627,6 +631,7 @@ export function selectorIsEventOnly(selector: Selector): boolean {
     case 'enchantedByAnotherAura':
     case 'attachedToPermanentYouControl':
     case 'isEquipped':
+    case 'blockedBySource':
       return false;
     default:
       assertNever(selector, 'selector classification');
@@ -723,6 +728,11 @@ export function selectMatches(
       return candidate.sharesNameWithAnother === true;
     case 'powerEqualsToughness':
       return candidate.power !== undefined && candidate.power === candidate.toughness;
+    case 'blockedBySource':
+      return (
+        candidate.combatRole === 'attacking' &&
+        source.sourceBlocks?.includes(candidate.cardId) === true
+      );
     case 'manaValueAtMostSourcePower':
       return (
         source.sourcePower !== undefined &&
@@ -864,6 +874,21 @@ export function selectorReadsSourceIdentity(selector: Selector): boolean {
       return selector.of.some(selectorReadsSourceIdentity);
     case 'not':
       return selectorReadsSourceIdentity(selector.of);
+    default:
+      return false;
+  }
+}
+
+/** Does `selector` ask what its source is blocking (so the caller must supply it)? */
+export function selectorReadsSourceBlocks(selector: Selector): boolean {
+  switch (selector.kind) {
+    case 'blockedBySource':
+      return true;
+    case 'allOf':
+    case 'anyOf':
+      return selector.of.some(selectorReadsSourceBlocks);
+    case 'not':
+      return selectorReadsSourceBlocks(selector.of);
     default:
       return false;
   }

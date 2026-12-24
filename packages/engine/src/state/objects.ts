@@ -11,6 +11,7 @@ import { assertTriggerEventFamily } from '../cards/trigger-contracts';
 import {
   attackedPlaneswalker,
   keptCastChoices,
+  playsWithHandRevealed,
   spellDefinitionOf,
   canBeSacrificed,
   isModified,
@@ -241,8 +242,10 @@ export function knownHandOf(
   viewer: EnginePlayerState,
   owner: EnginePlayerState,
 ): EngineCardObject[] {
+  if (viewer.hasLost || owner.id === viewer.id) return [];
+  if (playsWithHandRevealed(ctx, owner.id)) return [...owner.hand];
   const entries = viewer.knownHandCards;
-  if (entries === undefined || viewer.hasLost || owner.id === viewer.id) return [];
+  if (entries === undefined) return [];
   const ids = new Set(entries.filter((entry) => entry.owner === owner.id).map((e) => e.objectId));
   return owner.hand.filter((card) => ids.has(card.id));
 }
@@ -918,6 +921,7 @@ export function makePermanent(
       : {}),
     // Mana from a Treasure spent to cast it: none when it was not cast, or cast without any.
     treasureManaSpent: (obj as EngineCardObject).treasureManaSpentToCast ?? 0,
+    colorsOfManaSpent: (obj as EngineCardObject).colorsOfManaSpentToCast ?? 0,
     // How the spell that becomes it was cast (impending's time counters, CR 702.176a): the spell
     // has left the stack, and the permanent isn't on the battlefield yet.
     sourceCastState: enteringCastState(obj),

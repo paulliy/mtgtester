@@ -17,6 +17,7 @@ export type ScopeField =
   | 'manaSpent'
   | 'treasureManaSpent'
   | 'snowManaSpent'
+  | 'colorsOfManaSpent'
   | 'energyPaid'
   | 'dieRolled'
   | 'damageDealtThisWay'
@@ -24,6 +25,7 @@ export type ScopeField =
   | 'revealedManaValue'
   | 'destroyedThisWay'
   | 'exiledThisWay'
+  | 'discardedThisWay'
   | 'stationPower'
   | 'sacrificedPower'
   | 'sacrificedToughness'
@@ -83,12 +85,14 @@ export const VALUE_SCOPE_NEEDS: Record<Value['kind'], ScopeField | null> = {
   manaSpent: 'manaSpent',
   treasureManaSpent: 'treasureManaSpent',
   snowManaSpent: 'snowManaSpent',
+  colorsOfManaSpent: 'colorsOfManaSpent',
   energyPaid: 'energyPaid',
   dieRolled: 'dieRolled',
   damageDealtThisWay: 'damageDealtThisWay',
   excessDamageDealtThisWay: 'excessDamageDealtThisWay',
   destroyedThisWay: 'destroyedThisWay',
   exiledThisWay: 'exiledThisWay',
+  discardedThisWay: 'discardedThisWay',
   turnHistoryCount: null,
   energyAvailable: null,
   stationPower: 'stationPower',
@@ -130,6 +134,8 @@ export const VALUE_SCOPE_NEEDS: Record<Value['kind'], ScopeField | null> = {
   cardsDrawnThisTurnByTarget: null,
   opponentsControllingMore: null,
   opponentsThisTurn: null,
+  opponentsWithLife: null,
+  eventPlayerCounters: null,
   colorsOfTarget: null,
   cursesOnEventPlayer: null,
   revealedManaValue: 'revealedManaValue',

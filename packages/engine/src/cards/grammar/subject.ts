@@ -588,7 +588,9 @@ function parseTriggerSubjectUntraced(phrase: string, card: OracleCard): Selector
   {
     const m = noun.match(/^non(land|creature|artifact|enchantment) (.+)$/);
     const type = m === null ? undefined : CARD_TYPE_SINGULARS[m[1] as string];
-    if (m !== null && type !== undefined && !/^permanents?\b/.test(m[2] as string)) {
+    // "A nonartifact permanent you control" (Cloudstone Curio); nonland permanents are read below.
+    const permanent = m !== null && m[1] !== 'land' && /^permanent\b/.test(m[2] as string);
+    if (m !== null && type !== undefined && (permanent || !/^permanents?\b/.test(m[2] as string))) {
       parts.push(not(ofType(type)));
       noun = m[2] as string;
     }
@@ -1434,6 +1436,19 @@ function parseTargetClauseUntraced(
     const same: Selector =
       relative[2] === undefined ? CHOSEN_SUBTYPE : { kind: 'sameNameAsSource' };
     return { ...rest, filter: rest.filter === undefined ? same : allOf(rest.filter, same) };
+  }
+  // "attacking creature with lesser power" (mentor), "creature it's blocking" (Tinder Wall).
+  const toSource = cleaned.match(
+    /^(.+?) (?:(with lesser power)|(?:it's|~ is|this creature is) blocking)$/,
+  );
+  if (toSource !== null) {
+    const rest = parseTargetClauseUntraced(toSource[1] as string);
+    if (rest === null || rest.kind !== 'creature') return null;
+    const which: Selector =
+      toSource[2] === undefined
+        ? { kind: 'blockedBySource' }
+        : { kind: 'powerAtMostSource', strict: true };
+    return { ...rest, filter: rest.filter === undefined ? which : allOf(rest.filter, which) };
   }
   // "creature you control without flying" (Salvation Swan).
   const lacking = cleaned.match(/^(.+ you control) without ([a-z ]+)$/);

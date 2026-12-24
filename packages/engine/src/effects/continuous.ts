@@ -45,6 +45,7 @@ import type {
   ActivatedAbilitySource,
   Characteristics,
   ContinuousOp,
+  ProtectionQuality,
   StaticEffect,
 } from '../cards/continuous-types';
 import type { Selector, SelectorCandidate, SelectorSource } from '../cards/selector';
@@ -350,10 +351,14 @@ function gatherEffects(ctx: GameContext): LayerEffect[] {
       // permanent, not the static op, so resolve it here — the one place both are in scope.
       if (
         'addProtectionFromChosenColor' in s.op ||
+        'addProtectionFromChosenCreatureType' in s.op ||
         'addProtectionOutsideCommanderIdentity' in s.op
       ) {
-        let from: Color[];
-        if ('addProtectionFromChosenColor' in s.op) {
+        let from: ProtectionQuality[];
+        if ('addProtectionFromChosenCreatureType' in s.op) {
+          if (source.chosenOption === undefined) continue;
+          from = [`creature:${source.chosenOption}`];
+        } else if ('addProtectionFromChosenColor' in s.op) {
           if (source.chosenOption === undefined) continue;
           from = [source.chosenOption as Color];
         } else {

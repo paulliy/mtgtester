@@ -57,6 +57,7 @@ export function queueSpellCopy(
             manaSpent: 0,
             treasureManaSpent: 0,
             snowManaSpent: 0,
+            colorsOfManaSpent: 0,
           },
         }),
     id,

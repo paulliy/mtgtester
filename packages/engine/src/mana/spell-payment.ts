@@ -18,7 +18,7 @@ import {
   opponentsWhoCanGainLife,
 } from '../state/queries';
 import type { EnginePlayerState, GameContext } from '../state/types';
-import { planPayment, planWithMostSnow } from './cost';
+import { planPayment, planWithMostColors, planWithMostSnow } from './cost';
 import type { ManaSource, ParsedManaCost, PaymentPlan } from './cost';
 import { needsStatefulManaPayment, planStatefulManaPayment } from './stateful-payment';
 import { countWork } from '../work-counters';
@@ -336,6 +336,12 @@ export function planSpellPayment(
       const countsSnowMana =
         request.spellDefinition?.spellAbility !== undefined &&
         JSON.stringify(request.spellDefinition.spellAbility).includes('"snowManaSpent"');
+      const countsColors =
+        request.spellDefinition !== undefined &&
+        JSON.stringify([
+          request.spellDefinition.spellAbility,
+          request.spellDefinition.entersWithCounters,
+        ]).includes('"colorsOfManaSpent"');
       const planWithout = (left: ReadonlySet<string>, tappers: ReadonlyMap<string, string>) =>
         statefulMana
           ? planStatefulManaPayment(
@@ -370,7 +376,7 @@ export function planSpellPayment(
               lifeNeeded,
               request.energyAlternativeCost ?? 0,
             )
-          : (countsSnowMana ? planWithMostSnow : planPayment)(
+          : (countsSnowMana ? planWithMostSnow : countsColors ? planWithMostColors : planPayment)(
               request.mana,
               player.manaEntries,
               usableFrom(player, sources, left, tappers),

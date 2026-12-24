@@ -73,7 +73,7 @@ import {
   preparedCopyHolder,
   spellDefinitionOf,
   wardIsSilenced,
-  spendsAnyTypeToCast,
+  spellCostAsSpent,
 } from '../state/queries';
 import type {
   DamageKeyword,
@@ -1197,9 +1197,7 @@ function* proposeCast(
     obj.playableUntilEotBy === player.id &&
     obj.spendAsAnyTypeWhileExiled === true
       ? anyTypeCost(total)
-      : spendsAnyTypeToCast(ctx, player.id, { def: printedSpellDef, cardId: obj.cardId })
-        ? anyTypeCost(total)
-        : total;
+      : spellCostAsSpent(ctx, player.id, { def: printedSpellDef, cardId: obj.cardId }, total);
   // Payment preview narrows targeting continuations before anything is paid.
   const beforeTargetReduction = (chosen: readonly ObjectId[]): ParsedManaCost =>
     applyRed(
@@ -1375,6 +1373,9 @@ function* proposeCast(
           },
         }
       : {}),
+    ...(manaPayment.colorsOfManaSpent > 0
+      ? { colorsOfManaSpentToCast: manaPayment.colorsOfManaSpent }
+      : {}),
     ...(manaPayment.treasureManaSpent > 0
       ? { treasureManaSpentToCast: manaPayment.treasureManaSpent }
       : {}),
@@ -1440,6 +1441,7 @@ function* proposeCast(
       manaSpent: manaPayment.manaSpent,
       treasureManaSpent: manaPayment.treasureManaSpent,
       snowManaSpent: manaPayment.snowManaSpent,
+      colorsOfManaSpent: manaPayment.colorsOfManaSpent,
       ...costFacts,
     },
   });

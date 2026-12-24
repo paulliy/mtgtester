@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "card": "Pentad Prism",
+  "supportCards": [
+    {
+      "name": "Scenario Sprout",
+      "typeLine": "Sorcery",
+      "manaCost": "{G}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "pentad-prism-sunburst",
+      "title": "Pentad Prism: two colors, two counters",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Pentad Prism with an Island and a Mountain, then cast Scenario Sprout with its green mana."
+      ],
+      "expectedOutcome": "Pentad Prism has one charge counter left, and you’re at 43 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Pentad Prism", "Scenario Sprout"],
+          "battlefield": ["Island", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Pentad Prism/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Sprout/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "counters": {
+            "card": "Pentad Prism",
+            "counter": "charge",
+            "equals": 1
+          }
+        }
+      ]
+    }
+  ]
+}

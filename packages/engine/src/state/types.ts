@@ -582,6 +582,8 @@ export interface EngineCardObject extends EngineObject, CastRecord {
   >;
   /** Mana from Treasure permanents spent to cast this card, retained until it enters. */
   treasureManaSpentToCast?: number;
+  /** How many colors of mana were spent to cast it (sunburst, CR 702.44a). */
+  colorsOfManaSpentToCast?: number;
   /** Creatures tapped for convoke to cast this card, retained until it enters. */
   creaturesConvokedToCast?: number;
   /** When this card arrived in the graveyard, for a static ability that works there (Anger). */
