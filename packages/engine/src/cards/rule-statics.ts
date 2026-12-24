@@ -20,7 +20,13 @@ import type { Value } from './value';
 /** The additional effect of a prevention static (CR 615.5); see `preventDamage`. */
 export type PreventionFollowUp =
   | { do: 'mill'; who: 'you' | 'eachOpponent'; times: number }
-  | { do: 'plusOneCounters'; count: 1 | 'prevented' };
+  | { do: 'plusOneCounters'; count: 1 | 'prevented' }
+  /**
+   * "… and remove a +1/+1 counter from it" (Undergrowth Champion), or that many (Ugin's Conjurant).
+   */
+  | { do: 'removePlusOneCounters'; count: 1 | 'prevented' }
+  /** "When damage is prevented this way, this creature deals that much damage to any other target." */
+  | { do: 'triggerPreventedDamage' };
 
 /**
  * An event an extra-trigger static can name. `castsOrCopiesSpell` is its controller casting or
@@ -222,7 +228,60 @@ export type RuleStatic =
       basis: 'owner' | 'controller';
       includeTokens: boolean;
       creatureFromBattlefieldOnly?: true;
+      /** "When you do, create a … token" (Nemata): a reflexive trigger of the source's controller. */
+      thenCreate?: TokenSpec;
     }
+  /**
+   * "If a spell or ability an opponent controls causes you to discard a card, you may reveal that
+   * card and put it on top of your library instead" (Nephalia Academy), CR 614.1a.
+   */
+  | { kind: 'opponentDiscardMayGoToLibraryTop' }
+  /**
+   * "Spells your opponents cast that target a creature or planeswalker you control cost {2} more to
+   * cast" (Kasmina): a cost increase that depends on the targets (CR 601.2f). It applies once to a
+   * spell, or with `perTarget` once for each matching permanent the spell targets, each of which
+   * has the ability itself (Jubilant Skybonder). `taxed` is read from this permanent's view.
+   */
+  | { kind: 'targetingCostIncrease'; amount: number; taxed: Selector; perTarget?: true }
+  /**
+   * "… can be the targets of spells and abilities as though they didn't have hexproof": hexproof of
+   * the controller's opponents' creatures stops nobody (`anyone`, Nowhere to Run), or that and the
+   * opponents' own hexproof don't stop the controller (`you`, Detection Tower).
+   */
+  | {
+      kind: 'ignoresHexproof';
+      by: 'anyone' | 'you';
+      of: 'opponentsCreatures' | 'opponentsAndCreatures';
+    }
+  /** "Ward abilities of [creatures your opponents control] don't trigger" (Nowhere to Run). */
+  | { kind: 'opponentsWardDoesntTrigger' }
+  /** "… activate the loyalty abilities of planeswalkers you control twice each turn" (CR 606.3). */
+  | { kind: 'loyaltyTwiceEachTurn' }
+  /** "You may activate equip abilities any time you could cast an instant" (Leonin Shikari). */
+  | { kind: 'equipAtInstantSpeed' }
+  /** "Unlock costs you pay cost {1} less" (Inquisitive Glimmer), CR 709.5e. */
+  | { kind: 'unlockCostReduction'; amount: number }
+  /**
+   * "If a nontoken creature would enter and it wasn't cast, exile it instead" (Containment Priest),
+   * CR 614.1a. A creature entering at the same time as the source is not affected.
+   */
+  | { kind: 'uncastCreaturesEnterExiled' }
+  /**
+   * "All creatures can attack your opponents and planeswalkers your opponents control as though
+   * those creatures had haste" (Frenzied Saddlebrute): summoning sickness still stops an attack on
+   * the source's controller.
+   */
+  | { kind: 'attackYourOpponentsAsThoughHaste' }
+  /**
+   * "You may have that creature assign its combat damage as though it weren't blocked" (Siege
+   * Behemoth, Indomitable Might): the creature's controller chooses as damage is assigned (CR
+   * 510.1c). `whileAttacking`: only while the source itself is attacking.
+   */
+  | { kind: 'mayAssignAsThoughUnblocked'; creatures: Selector; whileAttacking?: true }
+  /** "Tapped creatures you control can block as though they were untapped" (Masako). */
+  | { kind: 'tappedMayBlock'; creatures: Selector }
+  /** "~ can be attached only to a creature with power 3 or greater" (O-Naginata), CR 301.5c. */
+  | { kind: 'attachesOnlyToPower'; atLeast: number }
   /** "Spells you cast cost {1} less to cast" (Temur Battlecrier) / Eminence (The Ur-Dragon). */
   | {
       kind: 'costReduction';
@@ -566,6 +625,11 @@ export type RuleStatic =
       toYou?: true;
       toOpponentsFromYourSources?: true;
       prevents?: { only: number } | { allBut: number };
+      /**
+       * Only while the permanent has a counter of this kind ("while it has a +1/+1 counter on it").
+       * Damage dealt at the same time is one event: it is all prevented if the counter was there.
+       */
+      whileCounter?: string;
       andThen?: PreventionFollowUp;
     }
   /** "If an effect would create one or more tokens under your control, it creates twice that many instead." */
@@ -752,6 +816,18 @@ export type RuleStatic =
    * mirror (Abyssal Persecutor), read by `playerCantLose` and `playerCantWin` (CR 104.3a).
    * `who` is relative to the source's controller.
    */
+  /** "Your life total can't change" (Platinum Emperion): no gain, loss or payment (CR 119.7-119.8). */
+  | { kind: 'lifeTotalCantChange' }
+  /**
+   * "If you control a creature, damage that would reduce your life total to less than 1 reduces it
+   * to 1 instead" (Worship): the damage is still dealt; only the life lost to it stops at 1.
+   */
+  | { kind: 'damageLifeFloor'; whileYouControl: Selector }
+  /**
+   * "If you would lose the game, instead exile this and your life total becomes N" (Exquisite
+   * Archangel, The Golden Throne), CR 614.1a.
+   */
+  | { kind: 'loseGameReplacement'; life: number | 'startingLife' }
   | { kind: 'gameOutcomeRestriction'; who: 'you' | 'opponents'; cant: 'win' | 'lose' }
   /**
    * Harmonic Prodigy: triggered abilities of Shamans and other Wizards its controller controls

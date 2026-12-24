@@ -71,6 +71,7 @@ import type {
 import type { Selector, SelectorCandidate, SelectorSource } from '../cards/selector';
 import type { RuleStatic } from '../cards/rule-statics';
 import { bindAnnouncedX, bindSpellX, selectMatches } from '../cards/selector';
+import { bindActivationTargets } from '../effects/targets-x';
 import { costsAnnounceX, costsAtX, costsBeforeX, costsMatchX } from '../cards/x-costs';
 import type { EngineActionOption } from '../decisions';
 import { computeCharacteristics, matchesSelector } from '../effects/continuous';
@@ -125,6 +126,7 @@ import {
   unblockedAttackersOf,
   lifeBudget,
   castMatchingSpellThisTurn,
+  hasOwnRuleStatic,
 } from '../state/queries';
 import { spellManaValue, faceDownSpellOracleId } from '../state/objects';
 import type {
@@ -198,6 +200,8 @@ export type PriorityActionPayload =
       targetReductionSlot?: number;
       /** Exact target-dependent discount locked by the offered option, including counted slots. */
       targetReductionAmount?: number;
+      /** What its targets add to the cost (Kasmina), when some legal targets add anything. */
+      targetingIncrease?: number;
     }
   /** Activate `index` of the source permanent's `activatedAbilities` (CR 602). */
   | {
@@ -227,6 +231,23 @@ export type PriorityActionPayload =
   /** Paying a locked Room door's mana cost to unlock it (CR 709.5e). */
   | { kind: 'unlockDoor'; objectId: ObjectId; door: RoomDoor };
 
+/** An equip ability (CR 702.6a), whichever creatures it may be attached to. */
+function isEquip(activated: ActivatedAbility): boolean {
+  return (
+    /(?:^|— )equip\b/i.test(activated.ability.description ?? '') &&
+    activated.ability.effects.some((effect) => effect.op === 'attachSelfTo')
+  );
+}
+
+/** Cheap printed check for an ability any player may activate, before its characteristics are read. */
+function mayHaveOpenAbility(ctx: GameContext, perm: EnginePermanent): boolean {
+  return (
+    ctx.defs
+      .get(perm.oracleId)
+      ?.activatedAbilities.some((ability) => ability.anyPlayer === true) === true
+  );
+}
+
 /**
  * The locked doors of a Room permanent and their unlock costs (CR 709.5e): each door's own mana
  * cost, with {X} as 0 (CR 107.3). A door with no mana cost can't be unlocked this way.
@@ -237,11 +258,19 @@ export function roomUnlockCosts(
 ): { door: RoomDoor; name: string; cost: ParsedManaCost }[] {
   const doors = getDefByOracleId(ctx, perm.oracleId, perm.name).roomDoors;
   if (doors === undefined || perm.faceDown === true) return [];
+  // "Unlock costs you pay cost {1} less" (Inquisitive Glimmer).
+  const less = gatherRuleStatics(ctx).reduce(
+    (total, entry) =>
+      entry.static.kind === 'unlockCostReduction' && entry.controllerId === perm.controllerId
+        ? total + entry.static.amount
+        : total,
+    0,
+  );
   return (['left', 'right'] as const).flatMap((door, index) => {
     const face = doors[index]!;
     return perm.unlockedDoors?.includes(door) === true || face.manaCost === null
       ? []
-      : [{ door, name: face.name, cost: { ...face.manaCost, x: 0 } }];
+      : [{ door, name: face.name, cost: subtractGeneric({ ...face.manaCost, x: 0 }, less) }];
   });
 }
 
@@ -885,6 +914,60 @@ export function computeTargetOptions(
   });
 }
 
+/**
+ * What "spells your opponents cast that target … cost {N} more" adds to a spell `casterId` casts
+ * at `targets` (Kasmina, Jubilant Skybonder), CR 601.2f.
+ */
+export function targetingCostIncreaseFor(
+  ctx: GameContext,
+  casterId: PlayerId,
+  targets: readonly ObjectId[],
+): number {
+  let total = 0;
+  for (const entry of gatherRuleStatics(ctx)) {
+    const rule = entry.static;
+    if (rule.kind !== 'targetingCostIncrease' || entry.controllerId === casterId) continue;
+    const hit = taxedPermanents(ctx, entry).filter((perm) => targets.includes(perm.id)).length;
+    total += rule.amount * (rule.perTarget === true ? hit : Math.min(hit, 1));
+  }
+  return total;
+}
+
+function taxedPermanents(
+  ctx: GameContext,
+  entry: ReturnType<typeof gatherRuleStatics>[number],
+): EnginePermanent[] {
+  const rule = entry.static;
+  if (rule.kind !== 'targetingCostIncrease') return [];
+  const source: SelectorSource = { cardId: entry.sourceCardId, controllerId: entry.controllerId };
+  return ctx.state.battlefield.filter((perm) => matchesSelector(ctx, perm, rule.taxed, source));
+}
+
+/** One price a spell may be cast for, by what its targets take off and add. */
+interface CostVariant {
+  slot: number | undefined;
+  discount: number;
+  increase: number;
+  selectionCost: ParsedManaCost;
+}
+
+/** Every increase a spell's targets could earn from those statics, lowest first; always with 0. */
+function achievableTargetingIncreases(ctx: GameContext, casterId: PlayerId): number[] {
+  let sums = new Set<number>([0]);
+  for (const entry of gatherRuleStatics(ctx)) {
+    const rule = entry.static;
+    if (rule.kind !== 'targetingCostIncrease' || entry.controllerId === casterId) continue;
+    const taxed = taxedPermanents(ctx, entry).length;
+    const most = rule.perTarget === true ? taxed : Math.min(taxed, 1);
+    sums = new Set(
+      [...sums].flatMap((sum) =>
+        Array.from({ length: most + 1 }, (_, times) => sum + times * rule.amount),
+      ),
+    );
+  }
+  return [...sums].sort((a, b) => a - b);
+}
+
 /** Life owed by an opposing spell for targeting permanents with a target-life-tax static. */
 export function targetLifeTaxFor(
   ctx: GameContext,
@@ -1421,6 +1504,12 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
           (castingDef.spellAbility?.targets.length ?? 0) > 0
             ? targetedCostReductionFor(castCtx, player.id, { def: castingDef, cardId: obj.cardId })
             : [];
+        // "Spells your opponents cast that target a creature you control cost {2} more" (Kasmina):
+        // likewise a price for each set of targets. The pre-checks use the lowest, no increase.
+        const increases =
+          (castingDef.spellAbility?.targets.length ?? 0) > 0
+            ? achievableTargetingIncreases(castCtx, player.id)
+            : [0];
         const bestTargeted = targeted.reduce((sum, entry) => sum + entry.generic, 0);
         const reduceBest = (c: ParsedManaCost, x: number): ParsedManaCost =>
           subtractGeneric(reduce(c, x), bestTargeted);
@@ -1580,12 +1669,18 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
                 }
               }
               const additionalCosts = [...spellAdditionalCosts, ...modeCosts, ...optionalCosts];
-              const fullCost = reduce(addManaCosts(cost, manaPortionOf(additionalCosts)), x);
+              const fullCostAt = (increase: number): ParsedManaCost =>
+                reduce(addGeneric(addManaCosts(cost, manaPortionOf(additionalCosts)), increase), x);
               const taxesTargets = gatherRuleStatics(castCtx).some(
                 (entry) =>
                   entry.static.kind === 'targetLifeTax' && entry.controllerId !== player.id,
               );
-              const menusAt = (price: ParsedManaCost, discount: number, requiredSlot?: number) =>
+              const menusAt = (
+                price: ParsedManaCost,
+                discount: number,
+                increase: number,
+                requiredSlot?: number,
+              ) =>
                 legalTargetMenus(
                   castCtx,
                   bindSpellX(castingDef, x).spellAbility ?? {
@@ -1605,6 +1700,11 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
                   (ordinary, counted) => {
                     const all = [...ordinary, ...Object.values(counted).flat()];
                     if (targetedReductionAmount(castCtx, targeted, all) !== discount) return false;
+                    if (
+                      increases.length > 1 &&
+                      targetingCostIncreaseFor(castCtx, player.id, all) !== increase
+                    )
+                      return false;
                     if (
                       requiredSlot !== undefined &&
                       requiredSlot >= 0 &&
@@ -1628,43 +1728,40 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
                   },
                 );
               // Lock the target-dependent price across ordinary AND counted target slots.
-              const priced: {
-                slot: number | undefined;
-                discount: number;
-                selectionCost: ParsedManaCost;
+              const priced: (CostVariant & {
                 payment: NonNullable<ReturnType<typeof jointPayment>>;
                 payableTargets: TargetMenu[];
-              }[] = [];
+              })[] = [];
               const activeSlots = selectedModeTargetSlots(castingDef, selectedModes);
               // Every discount the targets could earn, not just all-or-nothing: an untapped
               // creature earns Killian's {2} but not Luminous Rebuke's own {3} (CR 601.2f).
               const discounts = achievableDiscounts(targeted);
-              const variants: {
-                slot: number | undefined;
-                discount: number;
-                selectionCost: ParsedManaCost;
-              }[] =
-                targeted.length === 0
-                  ? [{ slot: undefined, discount: 0, selectionCost: fullCost }]
+              const variants: CostVariant[] = increases.flatMap((increase): CostVariant[] => {
+                const fullCost = fullCostAt(increase);
+                return targeted.length === 0
+                  ? [{ slot: undefined, discount: 0, increase, selectionCost: fullCost }]
                   : [
-                      { slot: -1, discount: 0, selectionCost: fullCost },
+                      { slot: -1, discount: 0, increase, selectionCost: fullCost },
                       ...(castingDef.spellAbility?.targets ?? []).flatMap((_spec, slot) =>
                         activeSlots !== undefined && !activeSlots.includes(slot)
                           ? []
                           : discounts.map((discount) => ({
                               slot,
                               discount,
+                              increase,
                               selectionCost: subtractGeneric(fullCost, discount),
                             })),
                       ),
                     ];
-              for (const { slot, discount, selectionCost } of variants) {
+              });
+              for (const { slot, discount, increase, selectionCost } of variants) {
                 const payment = jointPayment(selectionCost, additionalCosts, x, 0, energyCost);
                 if (payment === null) continue;
-                for (const menu of menusAt(selectionCost, discount, slot)) {
+                for (const menu of menusAt(selectionCost, discount, increase, slot)) {
                   priced.push({
                     slot,
                     discount,
+                    increase,
                     selectionCost,
                     payment,
                     payableTargets: menu,
@@ -1674,6 +1771,7 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
               for (const {
                 slot: reductionSlot,
                 discount,
+                increase,
                 selectionCost,
                 payment,
                 payableTargets,
@@ -1698,7 +1796,8 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
                     (reboundCast ? ' without paying its mana cost' : '') +
                     (reductionSlot !== undefined && reductionSlot >= 0
                       ? ` — reduced for target slot ${reductionSlot + 1}`
-                      : ''),
+                      : '') +
+                    (increase > 0 ? ` — {${increase}} more for its targets` : ''),
                   payload: {
                     kind: 'castSpell',
                     objectId: obj.id,
@@ -1721,12 +1820,14 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
                     ...(optionalCostCount > 0 ? { optionalCostCount } : {}),
                     ...(reductionSlot !== undefined ? { targetReductionSlot: reductionSlot } : {}),
                     ...(targeted.length > 0 ? { targetReductionAmount: discount } : {}),
+                    ...(increases.length > 1 ? { targetingIncrease: increase } : {}),
                   },
                   data: {
                     instantSpeed: plotCast ? false : familyInstantSpeed,
                     ...(reductionSlot !== undefined && reductionSlot >= 0
                       ? { targetReductionSlot: reductionSlot }
                       : {}),
+                    ...(increases.length > 1 ? { targetingIncrease: increase } : {}),
                     ...(variant.alternativeCast === undefined
                       ? {}
                       : {
@@ -2301,13 +2402,17 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
 
   // Activated abilities of permanents this player controls (CR 602).
   const ruleStatics = gatherRuleStatics(ctx);
+  const equipsAnytime = !sorcerySpeed && hasOwnRuleStatic(ctx, player.id, 'equipAtInstantSpeed');
   for (const perm of ctx.state.battlefield) {
-    if (perm.controllerId !== player.id) continue;
+    const own = perm.controllerId === player.id;
+    // "Any player may activate this ability" (Feral Hydra): the only ones of others' permanents.
+    if (!own && !mayHaveOpenAbility(ctx, perm)) continue;
     if (activatingAbilitiesBlockedFor(ctx, player.id, perm, ruleStatics)) continue;
     const def = getDefByOracleId(ctx, perm.oracleId, perm.name);
     const activatedAbilities =
       computeCharacteristics(ctx, perm).activatedAbilities ?? def.activatedAbilities;
     for (const [index, activated] of activatedAbilities.entries()) {
+      if (!own && activated.anyPlayer !== true) continue;
       // An ability that functions from another zone is NOT activatable from the battlefield
       // (CR 112.6). Without this the loop offered a creature its own cycling ability while it
       // was on the battlefield — and the `discardSelf` cost would then have been paid by a
@@ -2322,10 +2427,17 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
       ) {
         continue;
       }
-      if (activated.timing === 'sorcery' && !sorcerySpeed) continue;
+      if (activated.timing === 'sorcery' && !sorcerySpeed && !(equipsAnytime && isEquip(activated)))
+        continue;
       if (activated.timing === 'yourTurn' && !isActive) continue;
       // CR 602.5f — "activate only once each turn", tracked on the permanent.
-      if (activated.oncePerTurn === true && perm.activationsThisTurn.includes(index)) continue;
+      const usesLoyalty = activated.costs.some((c) => c.kind === 'loyalty');
+      if (
+        activated.oncePerTurn === true &&
+        !usesLoyalty &&
+        perm.activationsThisTurn.includes(index)
+      )
+        continue;
       // CR 702.177: an exhaust ability can be activated only once for this object, ever.
       if (activated.exhaust === true && perm.exhaustedAbilities?.includes(index) === true) continue;
       // CR 606.3 — a loyalty ability (one with a loyalty cost) may be activated only if no
@@ -2333,7 +2445,11 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
       // is on the *permanent*, not the specific ability, so any prior activation this turn
       // (including a different loyalty ability) blocks all of them — unlike the oncePerTurn
       // check above, which only blocks that ability from repeating.
-      if (activated.costs.some((c) => c.kind === 'loyalty') && perm.activationsThisTurn.length > 0)
+      if (
+        usesLoyalty &&
+        perm.activationsThisTurn.length >=
+          (hasOwnRuleStatic(ctx, player.id, 'loyaltyTwiceEachTurn') ? 2 : 1)
+      )
         continue;
       // Boast (CR 702.146a): "activate only if this creature attacked this turn."
       if (activated.requiresAttackedThisTurn === true && perm.attackedThisTurn !== true) continue;
@@ -2387,7 +2503,10 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
 
       for (const x of xChoices) {
         // "With mana value X" reads the X announced here (CR 107.3a), so each X has its own targets.
-        const ability = bindAnnouncedX(activated.ability, x);
+        const ability = bindActivationTargets(ctx, activated.ability, x, {
+          controllerId: player.id,
+          sourceCardId: perm.cardId,
+        });
         const manaCost = reducedWithX(x);
         if (!canPay(manaCost, player.manaEntries, usable, allows, lifeBudget(ctx, player)))
           continue;

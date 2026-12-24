@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "card": "Dark Sphere",
+  "supportCards": [
+    {
+      "name": "Scenario Burn",
+      "typeLine": "Sorcery",
+      "manaCost": "{R}",
+      "oracleText": "Scenario Burn deals 5 damage to any target."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "dark-sphere-half",
+      "title": "Dark Sphere: half the damage",
+      "clauses": [1],
+      "instructions": [
+        "Cast Scenario Burn, 5 damage, at yourself. With it on the stack, sacrifice Dark Sphere and choose Scenario Burn."
+      ],
+      "expectedOutcome": "2 damage is prevented and P1 has 37 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Burn"],
+          "battlefield": ["Dark Sphere", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Burn/",
+          "targets": ["P1"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Dark Sphere/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Burn/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 37
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Dark Sphere"]
+          }
+        }
+      ]
+    }
+  ]
+}

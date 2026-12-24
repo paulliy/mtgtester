@@ -323,9 +323,8 @@ describe('activation costs', () => {
     ).toThrow(/unused step/);
   });
 
-  it('costs-refused-elsewhere — Wall of Roots and Night Soil stay unread, as do these costs on spells', () => {
+  it('costs-refused-elsewhere — Wall of Roots stays unread, as do these costs on spells', () => {
     expect(interpretCard(pinned('Wall of Roots')).modeled).toBe(false);
-    expect(interpretCard(pinned('Night Soil')).modeled).toBe(false);
     expect(probe('{T}, Exile a card from your graveyard: Add {G}.').modeled).toBe(false);
     for (const cost of [
       "return a land you control to its owner's hand",

@@ -71,6 +71,7 @@ import {
   targetingFromDefinition,
   preparedCopyHolder,
   spellDefinitionOf,
+  wardIsSilenced,
 } from '../state/queries';
 import type {
   DamageKeyword,
@@ -91,6 +92,7 @@ import {
   additionalCostChoiceCosts,
   selectedModeTargetSlots,
   targetLifeTaxFor,
+  targetingCostIncreaseFor,
   targetMatchesReduction,
   targetedCostReductionFor,
   targetedReductionAmount,
@@ -162,7 +164,7 @@ export function queueWardTriggers(
     // "an opponent controls" — a permanent's own controller never triggers its ward.
     if (perm.controllerId === controllerId) continue;
     const cost = wardCostOf(ctx, perm);
-    if (cost === null) continue;
+    if (cost === null || wardIsSilenced(ctx, perm)) continue;
     const costDescription = describeWardCost(cost);
 
     const copies = 1 + additionalTypedTriggerCopies(ctx, perm);
@@ -1192,7 +1194,13 @@ function* proposeCast(
       ? anyTypeCost(total)
       : total;
   // Payment preview narrows targeting continuations before anything is paid.
-  const beforeTargetReduction = applyRed(addManaCosts(cost, manaPortionOf(castingAdditionalCosts)));
+  const beforeTargetReduction = (chosen: readonly ObjectId[]): ParsedManaCost =>
+    applyRed(
+      addGeneric(
+        addManaCosts(cost, manaPortionOf(castingAdditionalCosts)),
+        targetingCostIncreaseFor(ctx, player.id, chosen),
+      ),
+    );
   // Convoke (CR 702.51): untapped creatures may help pay for this spell.
   const convokeSources = spellHasConvoke(ctx, player.id, printedSpellDef)
     ? {
@@ -1208,6 +1216,11 @@ function* proposeCast(
     if (payload.targetReductionAmount !== undefined && discount !== payload.targetReductionAmount)
       return false;
     if (
+      payload.targetingIncrease !== undefined &&
+      targetingCostIncreaseFor(ctx, player.id, all) !== payload.targetingIncrease
+    )
+      return false;
+    if (
       slot !== undefined &&
       slot >= 0 &&
       ![targets[slot], ...(chosen[slot] ?? [])].some(
@@ -1219,7 +1232,7 @@ function* proposeCast(
     return (
       planSpellPayment(ctx, player, {
         ...convokeSources,
-        mana: asSpent(subtractGeneric(beforeTargetReduction, discount)),
+        mana: asSpent(subtractGeneric(beforeTargetReduction(all), discount)),
         costs: castingAdditionalCosts,
         sourceCardId: obj.cardId,
         sourceOracleId: obj.oracleId,
@@ -1266,7 +1279,7 @@ function* proposeCast(
   // additional cost — exactly as `computePriorityOptions` priced the offered action.
   cost = asSpent(
     subtractGeneric(
-      applyRed(addManaCosts(cost, manaPortionOf(castingAdditionalCosts))),
+      beforeTargetReduction(allTargets),
       targetedReductionAmount(ctx, targeted, allTargets),
     ),
   );

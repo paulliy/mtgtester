@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "card": "Head of the Hunt",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Zap",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "head-of-the-hunt-wolf",
+      "title": "Head of the Hunt: a Wolf for the pack",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Zap to destroy P2’s Scenario Bear."],
+      "expectedOutcome": "Scenario Bear is exiled and P1 has a Wolf token.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Zap"],
+          "battlefield": ["Head of the Hunt", "Wastes"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Zap/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "exile",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Wolf"]
+          }
+        }
+      ]
+    }
+  ]
+}

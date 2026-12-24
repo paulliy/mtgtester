@@ -174,6 +174,11 @@ export interface CardDefinition {
    * needs the permanent to still have the ability (not face down, not losing abilities).
    */
   shuffleIntoLibraryInsteadOfGraveyard?: true;
+  /**
+   * "If a spell or ability an opponent controls causes you to discard this card, put it onto the
+   * battlefield instead of putting it into your graveyard" (Wilt-Leaf Liege).
+   */
+  opponentDiscardToBattlefield?: true;
   /** "If this creature would die, exile it instead." (Gloomshrieker): its own replacement. */
   exileInsteadOfDying?: true;
   /**

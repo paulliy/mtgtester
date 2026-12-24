@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "card": "Wilt-Leaf Liege",
+  "supportCards": [
+    {
+      "name": "Scenario Rot",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Target player discards a card."
+    },
+    {
+      "name": "Scenario Cub",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "oracleText": "",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Knight",
+      "typeLine": "Creature — Human Knight",
+      "manaCost": "{W}",
+      "oracleText": "",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "wilt-leaf-liege-discard",
+      "title": "Wilt-Leaf Liege: a free Liege",
+      "clauses": [1, 2, 3, 4],
+      "instructions": [
+        "P2 casts Scenario Rot, targeting you, and Wilt-Leaf Liege is your only card in hand."
+      ],
+      "expectedOutcome": "Wilt-Leaf Liege enters, and Scenario Cub and Scenario Knight are 2/2.",
+      "turn": {
+        "player": "P2"
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Wilt-Leaf Liege"],
+          "battlefield": ["Scenario Cub", "Scenario Knight"]
+        },
+        "P2": {
+          "hand": ["Scenario Rot"],
+          "battlefield": ["Wastes"]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "/^Cast Scenario Rot/",
+          "targets": ["P1"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Wilt-Leaf Liege"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Cub",
+            "power": 2,
+            "toughness": 2
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Knight",
+            "power": 2,
+            "toughness": 2
+          }
+        }
+      ]
+    }
+  ]
+}

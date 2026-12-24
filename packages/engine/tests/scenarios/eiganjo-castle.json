@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "card": "Eiganjo Castle",
+  "supportCards": [
+    {
+      "name": "Scenario Captain",
+      "typeLine": "Legendary Creature — Human Soldier",
+      "manaCost": "{W}",
+      "oracleText": "",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Flare",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Scenario Flare deals 3 damage to any target."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "eiganjo-castle-guard",
+      "title": "Eiganjo Castle: guard a legend",
+      "clauses": [2],
+      "instructions": [
+        "Tap Eiganjo Castle and pay {W} from Plains, targeting Scenario Captain, a 3/3. Then cast Scenario Flare, 3 damage, at it."
+      ],
+      "expectedOutcome": "2 of the damage is prevented and Scenario Captain survives.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Flare"],
+          "battlefield": ["Eiganjo Castle", "Plains", "Mountain", "Scenario Captain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Eiganjo Castle/",
+          "targets": ["Scenario Captain"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Flare/",
+          "targets": ["Scenario Captain"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Captain"]
+          }
+        }
+      ]
+    }
+  ]
+}

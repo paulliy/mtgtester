@@ -80,7 +80,11 @@ function planActivation(
   // hand mana source (Simian Spirit Guide) could be that card or leave too few to pay it. Fail
   // closed: such an activation is priced and paid from the board alone.
   const takesFromHand = costs.some(
-    (c) => c.kind === 'discardCard' || c.kind === 'discardHand' || c.kind === 'exileCardFromHand',
+    (c) =>
+      c.kind === 'discardCard' ||
+      c.kind === 'discardHand' ||
+      c.kind === 'exileCardFromHand' ||
+      c.kind === 'handCardToLibraryTop',
   );
   const sources = [
     ...manaSourcesFor(ctx, player.id),

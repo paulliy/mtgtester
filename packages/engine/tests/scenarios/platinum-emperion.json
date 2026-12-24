@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "card": "Platinum Emperion",
+  "supportCards": [
+    {
+      "name": "Scenario Toll",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You lose 5 life."
+    },
+    {
+      "name": "Scenario Mend",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    },
+    {
+      "name": "Scenario Blast",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Scenario Blast deals 7 damage to any target."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "platinum-emperion-fixed",
+      "title": "Platinum Emperion: nothing changes",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Toll, Scenario Mend, then Scenario Blast at yourself."],
+      "expectedOutcome": "P1 still has 40 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Toll", "Scenario Mend", "Scenario Blast"],
+          "battlefield": ["Platinum Emperion", "Mountain", "Mountain", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Toll/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Mend/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Blast/",
+          "targets": ["P1"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}

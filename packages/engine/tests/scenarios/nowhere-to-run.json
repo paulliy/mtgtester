@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "card": "Nowhere to Run",
+  "supportCards": [
+    {
+      "name": "Scenario Warden",
+      "typeLine": "Creature — Spirit",
+      "manaCost": "{1}",
+      "oracleText": "Hexproof\nWard {3}",
+      "power": "5",
+      "toughness": "5"
+    },
+    {
+      "name": "Scenario Flare",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Scenario Flare deals 3 damage to any target."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "nowhere-to-run-warden",
+      "title": "Nowhere to Run: no hexproof, no ward",
+      "clauses": [2, 3],
+      "instructions": [
+        "Cast Nowhere to Run, so Scenario Warden, a 5/5 with hexproof and ward {3}, gets -3/-3. Then cast Scenario Flare at it."
+      ],
+      "expectedOutcome": "No ward trigger: Scenario Warden dies.",
+      "seats": {
+        "P1": {
+          "hand": ["Nowhere to Run", "Scenario Flare"],
+          "battlefield": ["Swamp", "Swamp", "Wastes"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Warden"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Nowhere to Run/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Flare/",
+          "targets": ["Scenario Warden"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Warden"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "card": "Oath of Teferi",
+  "supportCards": [
+    {
+      "name": "Scenario Walker",
+      "typeLine": "Legendary Planeswalker — Scenario",
+      "manaCost": "{3}",
+      "oracleText": "+1: You gain 2 life.",
+      "loyalty": "3"
+    },
+    {
+      "name": "Scenario Shrine",
+      "typeLine": "Enchantment",
+      "manaCost": "{1}",
+      "oracleText": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "oath-of-teferi-twice",
+      "title": "Oath of Teferi: the same loyalty ability twice",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Oath of Teferi and exile Scenario Shrine. Then use the +1 of Scenario Walker twice."
+      ],
+      "expectedOutcome": "Scenario Shrine is in exile, P1 has 44 life and Scenario Walker has 5 loyalty.",
+      "seats": {
+        "P1": {
+          "hand": ["Oath of Teferi"],
+          "battlefield": [
+            "Scenario Walker",
+            "Scenario Shrine",
+            "Plains",
+            "Plains",
+            "Island",
+            "Island",
+            "Island"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Oath of Teferi/"
+        },
+        {
+          "player": "P1",
+          "choose": "Targets for Oath of Teferi",
+          "targets": ["Scenario Shrine"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Scenario Walker: /"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Scenario Walker: /"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 44
+          }
+        },
+        {
+          "counters": {
+            "card": "Scenario Walker",
+            "counter": "loyalty",
+            "equals": 5
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Shrine"]
+          }
+        }
+      ]
+    }
+  ]
+}

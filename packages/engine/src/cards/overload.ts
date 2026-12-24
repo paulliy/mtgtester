@@ -26,6 +26,7 @@ const targetFields = {
   filter: 'unsupported',
   count: 'unsupported',
   xTargets: 'unsupported',
+  atMost: 'unsupported',
   totalManaValueAtMost: 'unsupported',
   shareCreatureType: 'unsupported',
   differentControllers: 'unsupported',

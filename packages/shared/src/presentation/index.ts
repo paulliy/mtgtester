@@ -19,5 +19,6 @@ export {
   paymentSourceNames,
   paymentSourceSummary,
   pendingSummary,
+  priceFamily,
   xFamily,
 } from './actions';

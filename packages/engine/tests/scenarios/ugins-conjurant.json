@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "card": "Ugin's Conjurant",
+  "supportCards": [
+    {
+      "name": "Scenario Flare",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Scenario Flare deals 3 damage to any target."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "ugins-conjurant-shed",
+      "title": "Ugin’s Conjurant: counters for damage",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Ugin’s Conjurant with X = 5 for five Wastes, then cast Scenario Flare, 3 damage, at it with the last one."
+      ],
+      "expectedOutcome": "The damage is prevented and three counters are removed, so it is a 2/2.",
+      "seats": {
+        "P1": {
+          "hand": ["Ugin's Conjurant", "Scenario Flare"],
+          "battlefield": ["Wastes", "Wastes", "Wastes", "Wastes", "Wastes", "Wastes"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Ugin's Conjurant.*X ?= ?5/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Flare/",
+          "targets": ["Ugin's Conjurant"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Ugin's Conjurant",
+            "power": 2,
+            "toughness": 2
+          }
+        }
+      ]
+    }
+  ]
+}
