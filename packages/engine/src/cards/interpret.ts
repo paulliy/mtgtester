@@ -1187,10 +1187,12 @@ function parseManaProduction(effectText: string, card: OracleCard): ManaAbilityS
   // "â€¦ Activate only if you control a Dragon." â€” a restriction on an otherwise normal ability.
   {
     const m = effectText.match(MANA_ACTIVATE_ONLY_IF_RE);
-    if (m) {
+    // Only a listed subtype: "an artifact", "an Island or a Swamp" (Gloomlake Verge) and "a creature
+    // with power 4 or greater" (Fanatic of Rhonas) are read by the general form below.
+    const subtype = m === null ? null : resolveSubtype(m[2] as string, card);
+    if (m !== null && subtype !== null) {
       const base = parseManaProduction(m[1] as string, card);
       if (base === null) return null;
-      const subtype = resolveSubtype(m[2] as string, card) ?? titleCase(m[2] as string);
       return { ...base, condition: countPermanents(ofSubtype(subtype), 'you', '>=', 1) };
     }
   }

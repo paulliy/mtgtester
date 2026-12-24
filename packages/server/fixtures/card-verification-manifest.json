@@ -41046,6 +41046,36 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "d71bda4c-3dee-4398-8fd0-f77d8743b887": {
+      "name": "Gloomlake Verge",
+      "oracleSha256": "c9b945493d9da00b87d8ca57ebaa089a41fe662a6ed471b1a3b022b7a65a4238",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {U}.",
+          "implementation": ["interpreter: mana ability (existing grammar)"],
+          "engineTestIds": ["cards/gloomlake-verge.test.ts::gloomlake-verge-makes-blue"],
+          "viewerScenarioIds": ["gloomlake-verge-makes-blue"]
+        },
+        {
+          "oracleText": "{T}: Add {B}. Activate only if you control an Island or a Swamp.",
+          "implementation": [
+            "interpreter: mana ability gated on controlling either land type (parseActivationCondition, \"an Island or a Swamp\")"
+          ],
+          "engineTestIds": [
+            "cards/gloomlake-verge.test.ts::gloomlake-verge-black-with-island",
+            "cards/gloomlake-verge.test.ts::gloomlake-verge-black-with-swamp",
+            "cards/gloomlake-verge.test.ts::gloomlake-verge-no-black-with-forest"
+          ],
+          "viewerScenarioIds": [
+            "gloomlake-verge-black-with-island",
+            "gloomlake-verge-black-with-swamp",
+            "gloomlake-verge-no-black-with-forest"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

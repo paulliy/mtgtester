@@ -239,3 +239,41 @@ describe('mana abilities that cost mana', () => {
     });
   });
 });
+
+describe('"Activate only if you control ..." on a mana ability reads any noun', () => {
+  const rock = (gate: string) =>
+    oracle({
+      name: 'Test Rock',
+      typeLine: 'Land',
+      manaCost: null,
+      power: null,
+      toughness: null,
+      oracleText: `{T}: Add {R}. Activate only if you control ${gate}.`,
+    });
+  const big = () =>
+    oracle({ name: 'Big Beast', typeLine: 'Creature — Beast', power: '4', toughness: '4' });
+  const gem = () =>
+    oracle({ name: 'Gem', typeLine: 'Artifact', oracleText: '', power: null, toughness: null });
+
+  // Each was read as one creature type of that whole name, so the gate never opened (Fanatic of
+  // Rhonas, Spire of Industry, Gloomlake Verge).
+  it.each([
+    ['a creature with power 4 or greater', big, bear],
+    ['an artifact', gem, bear],
+    ['an Island or a Swamp', island, forest],
+    ['a Bear', bear, forest],
+  ])('%s', (gate, opens, doesNot) => {
+    expect(interpretCard(rock(gate)).modeled).toBe(true);
+    for (const [other, count] of [
+      [opens, 1],
+      [doesNot, 0],
+    ] as const) {
+      const ctx = createGame(gameConfig([0, 1].map(() => ({ cards: copies(8, forest) }))));
+      const source = spawn(ctx, 'P1', rock(gate));
+      spawn(ctx, 'P1', other());
+      expect(
+        manaSourcesFor(ctx, 'P1', true).filter((one) => one.cardId === source.cardId),
+      ).toHaveLength(count);
+    }
+  });
+});
