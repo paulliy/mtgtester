@@ -46,7 +46,7 @@ import type {
 } from './ability';
 import { transformDefinition } from '../testing/definition-transform';
 import { cachedDefinition } from './definition-cache';
-import { SELF_SUBJECT } from './ability';
+import { DECAYED_TRIGGER, SELF_SUBJECT } from './ability';
 import type { Ability, Effect, KeywordAbility, TargetSpec } from './ability';
 import {
   linkExiledAbilities,
@@ -270,6 +270,7 @@ const ABILITY_WORDS = [
   'undergrowth',
   'valiant',
   'will of the council',
+  "council's dilemma",
   'command protocols',
   'guardian protocols',
 ];
@@ -2084,7 +2085,7 @@ function parseSelfStaticBody(body: string, card: OracleCard): StaticEffect[] | n
  * in its printed casing so it reads as printed on the board. The self name inside the quotes is
  * the granting card, not the creature that has the ability (CR 201.5a), so such text is refused.
  */
-function parseQuotedGrant(
+export function parseQuotedGrant(
   quoted: string,
   card: OracleCard,
   selfName: string,
@@ -6255,6 +6256,12 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
           continue;
         }
       }
+    }
+    // Decayed (CR 702.147a): the keyword stops blocks, and its other half is a trigger.
+    if (lower === 'decayed' && card.types.includes('Creature')) {
+      if (!keywords.includes('decayed')) keywords.push('decayed');
+      triggers.push(DECAYED_TRIGGER);
+      continue;
     }
     // Squad [cost] (CR 702.157a): an optional additional cost paid any number of times, and an
     // enters trigger making a token copy of the creature for each time it was paid.

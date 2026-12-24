@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "card": "Vorpal Sword",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "vorpal-sword-loses-the-game",
+      "title": "Vorpal Sword: combat damage to a player",
+      "clauses": [2],
+      "instructions": [
+        "Activate Vorpal Sword's eight mana ability, then attack P2 with the equipped Scenario Bear."
+      ],
+      "expectedOutcome": "P2 is dealt 4 damage and loses the game.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Scenario Bear",
+            {
+              "card": "Vorpal Sword",
+              "attachedTo": {
+                "player": "P1",
+                "card": "Scenario Bear"
+              }
+            },
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Vorpal Sword: .*Until end of turn/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        },
+        {
+          "event": {
+            "type": "loseGame"
+          }
+        }
+      ]
+    }
+  ]
+}

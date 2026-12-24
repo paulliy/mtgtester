@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "card": "Monstrous Rage",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "monstrous-rage-monster-role",
+      "title": "Monstrous Rage: a Role token on the target",
+      "clauses": [1],
+      "instructions": ["Cast Monstrous Rage on Scenario Bear."],
+      "expectedOutcome": "Scenario Bear is 5/3 this turn and has trample.",
+      "seats": {
+        "P1": {
+          "hand": ["Monstrous Rage"],
+          "battlefield": ["Scenario Bear", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Monstrous Rage/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 5,
+            "toughness": 3,
+            "player": "P1"
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Bear",
+            "player": "P1",
+            "has": ["trample"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Monster"]
+          }
+        }
+      ]
+    }
+  ]
+}

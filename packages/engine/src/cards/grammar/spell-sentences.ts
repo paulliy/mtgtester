@@ -150,6 +150,8 @@ function parseReturnToHand(s: string, card: OracleCard): Effect[] | null {
   // CR 402.2: the hand size rule, not a one-turn effect (Praetor's Counsel).
   if (s === 'you have no maximum hand size for the rest of the game')
     return [{ op: 'noMaximumHandSizeForRestOfGame' }];
+  if (s === 'return a card from your graveyard to your hand')
+    return [{ op: 'returnCardFromGraveyardToHand', filter: allOf() }];
   const random = s.match(/^return (an? .+? card) at random from your graveyard to your hand$/);
   if (random !== null) {
     const filter = parseSearchFilter(random[1] as string, card);

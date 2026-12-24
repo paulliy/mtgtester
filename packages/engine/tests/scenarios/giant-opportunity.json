@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "card": "Giant Opportunity",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "giant-opportunity-otherwise-food",
+      "title": "Giant Opportunity: no Foods to sacrifice",
+      "clauses": [1],
+      "instructions": ["Cast Giant Opportunity without two Foods."],
+      "expectedOutcome": "P1 creates three Food tokens instead of the Giant.",
+      "seats": {
+        "P1": {
+          "hand": ["Giant Opportunity"],
+          "battlefield": ["Forest", "Forest", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Giant Opportunity/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Food", "Food", "Food"],
+            "lacks": ["Giant"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "card": "Dire Fleet Ravager",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "dire-fleet-ravager-a-third",
+      "title": "Dire Fleet Ravager: each player loses a third, rounded up",
+      "clauses": [2],
+      "instructions": ["Cast Dire Fleet Ravager with everyone at 40 life."],
+      "expectedOutcome": "Each player loses 14 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Dire Fleet Ravager"],
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Swamp", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Dire Fleet Ravager/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 26
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 26
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 26
+          }
+        },
+        {
+          "life": {
+            "player": "P4",
+            "equals": 26
+          }
+        }
+      ]
+    }
+  ]
+}

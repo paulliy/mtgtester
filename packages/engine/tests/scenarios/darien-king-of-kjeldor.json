@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "card": "Darien, King of Kjeldor",
+  "supportCards": [
+    {
+      "name": "Scenario Bolt",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Scenario Bolt deals 3 damage to any target."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "darien-king-of-kjeldor-that-many",
+      "title": "Darien, King of Kjeldor: one Soldier for each damage",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Bolt on yourself and accept."],
+      "expectedOutcome": "P1 is dealt 3 damage and creates three Soldiers.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Bolt"],
+          "battlefield": ["Darien, King of Kjeldor", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bolt/",
+          "targets": ["P1"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Accept)/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 37
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Soldier", "Soldier", "Soldier"]
+          }
+        }
+      ]
+    }
+  ]
+}

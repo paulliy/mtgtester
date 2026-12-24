@@ -38,6 +38,7 @@ import { selectedPermanentDefinition } from '../cards/spell-faces';
 import { counterCount, KEYWORD_COUNTERS } from '../state/counters';
 import { boardConditionOf, compare, evaluateCondition } from '../cards/condition';
 import type { BoardCondition } from '../cards/condition';
+import { DECAYED_TRIGGER } from '../cards/ability';
 import type { ActivatedAbility, ManaAbilitySpec, WardCost } from '../cards/ability';
 import type {
   ActivatedAbilitySource,
@@ -1171,6 +1172,7 @@ function applyOpTo(
       } else if ('addKeyword' in op) {
         if (!chars.keywords.includes(op.addKeyword)) {
           chars.keywords.push(op.addKeyword);
+          if (op.addKeyword === 'decayed') chars.triggers.push(DECAYED_TRIGGER);
         }
       } else if ('addToxic' in op) {
         // Instances of toxic add up (CR 702.164b).

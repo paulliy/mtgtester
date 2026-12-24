@@ -7,7 +7,7 @@
 
 import { CREATURE_TYPE_BY_LOWER } from '../creature-types';
 import type { Color, OracleCard } from '@mtg/shared';
-import type { TargetKind, TargetSpec } from '../ability';
+import type { KeywordAbility, TargetKind, TargetSpec } from '../ability';
 import {
   CARD_TYPE_PLURALS,
   CARD_TYPE_SINGULARS,
@@ -1391,6 +1391,15 @@ function parseTargetClauseUntraced(
       relative[2] === undefined ? CHOSEN_SUBTYPE : { kind: 'sameNameAsSource' };
     return { ...rest, filter: rest.filter === undefined ? same : allOf(rest.filter, same) };
   }
+  // "creature you control without flying" (Salvation Swan).
+  const lacking = cleaned.match(/^(.+ you control) without ([a-z ]+)$/);
+  if (lacking !== null) {
+    const rest = parseTargetClauseUntraced(lacking[1] as string);
+    const keyword = lacking[2] as KeywordAbility;
+    if (rest === null || rest.kind !== 'creature' || !KEYWORD_SET.has(keyword)) return null;
+    const without = not({ kind: 'hasKeyword', keyword });
+    return { ...rest, filter: rest.filter === undefined ? without : allOf(rest.filter, without) };
+  }
   // "creature that has an activated ability with {T} in its cost" (Magewright's Stone).
   const tapper = cleaned.match(/^(.+?) that has an activated ability with \{t\} in its cost$/);
   if (tapper !== null) {
@@ -1812,6 +1821,25 @@ export function parseTriggerSubject(
     const rest =
       m === null ? null : parseTriggerSubjectUntraced(`${m[1] ?? ''}${m[2] as string}`, args[1]);
     if (rest !== null) result = allOf(ofSupertype('Legendary'), rest);
+  }
+  if (result === null) {
+    // "a creature you control that's enchanted or equipped" (Reyav), "a creature you control with
+    // mana value 5 or greater" (Doc Ock's Tentacles).
+    const m = args[0].match(
+      /^(.+?)(?: (that's enchanted or equipped)| with mana value (\d+) or (greater|less))$/,
+    );
+    const base = m === null ? null : parseTriggerSubjectUntraced(m[1] as string, args[1]);
+    if (m !== null && base !== null) {
+      const n = Number(m[3]);
+      result = allOf(
+        base,
+        m[2] !== undefined
+          ? anyOf({ kind: 'isEnchanted' }, { kind: 'isEquipped' })
+          : m[4] === 'less'
+            ? manaValueAtMost(n)
+            : manaValueAtLeast(n),
+      );
+    }
   }
   if (result === null) noteSlotFailure('subject', args[0]);
   return result;

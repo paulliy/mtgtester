@@ -66,24 +66,32 @@ export function parseEachPlayerSentence(
   }
 
   // "Sacrifice two lands." (Lotus Field): your own choices, all sacrificed together.
-  const yours = s.match(/^sacrifice (two|three|four|five) ([a-z ]+)$/);
+  const yours = s.match(/^sacrifice (two|three|four|five|that many) ([a-z ]+)$/);
   if (yours !== null) {
-    const count = parseAmount(yours[1] as string);
-    const filter = parseMassSubject(yours[2] as string, card);
+    const count =
+      yours[1] === 'that many' ? (opts.thatMany ?? null) : parseAmount(yours[1] as string);
+    const filter = yours[2] === 'permanents' ? 'any' : parseMassSubject(yours[2] as string, card);
     return count === null || filter === null
       ? null
       : [{ op: 'sacrificeEachPlayer', scope: 'you', count, filter }];
   }
 
-  const sacrifice = s.match(/^each player sacrifices (\w+) ([a-z ]+?) of their choice$/);
+  const sacrifice = s.match(/^each (player|opponent) sacrifices (\w+) ([a-z ]+?) of their choice$/);
   if (sacrifice !== null) {
-    const word = sacrifice[1] as string;
+    const word = sacrifice[2] as string;
     const count =
       word === 'x' ? (knowsX(card, opts) ? { kind: 'xValue' as const } : null) : parseAmount(word);
-    const filter = parseMassSubject(sacrifice[2] as string, card);
+    const filter = parseMassSubject(sacrifice[3] as string, card);
     return count === null || filter === null
       ? null
-      : [{ op: 'sacrificeEachPlayer', count, filter }];
+      : [
+          {
+            op: 'sacrificeEachPlayer',
+            ...(sacrifice[1] === 'opponent' ? { scope: 'opponents' as const } : {}),
+            count,
+            filter,
+          },
+        ];
   }
 
   // A list of verbs shares its subject. Each is finished by every player before the next begins.

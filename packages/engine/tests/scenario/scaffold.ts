@@ -814,13 +814,31 @@ function addEffect(
       );
       return null;
     }
+    case 'grantKeywordEachUntilEot': {
+      if (!placeTeamAlly(draft, e['selector'] as Selector | undefined, ability))
+        return 'a keyword for a selection';
+      const keyword = e['keyword'] as string;
+      draft.expect.push({ keywords: { card: ALLY, has: [keyword], player: 'P1' } });
+      draft.outcome.push(`each creature P1 controls gains ${keywordText(keyword)}`);
+      return null;
+    }
     case 'putCountersEach': {
       // "Put a quest counter on Sierra" (Sierra, Nuka's Biggest Fan): the source alone, the same
       // check `putCounters` on the source makes.
-      if ((e['selector'] as Selector | undefined)?.kind !== 'self')
+      const own = (e['selector'] as Selector | undefined)?.kind === 'self';
+      if (!own && !placeTeamAlly(draft, e['selector'] as Selector | undefined, ability))
         return 'counters on a selection';
       const n = amountOf(e['count'] as Value);
       if (n === null) return 'counters of a non-constant count';
+      if (!own) {
+        draft.expect.push({
+          counters: { card: ALLY, counter: e['counter'] as string, equals: n, player: 'P1' },
+        });
+        draft.outcome.push(
+          `each creature P1 controls gets ${n} ${e['counter'] as string} counter(s)`,
+        );
+        return null;
+      }
       draft.expect.push({
         counters: { card: sourceName, counter: e['counter'] as string, equals: n, player: 'P1' },
       });
@@ -1724,6 +1742,24 @@ function selectorMatchesOwnCreature(selector: Selector | undefined, card: Oracle
     }
   };
   return leaf(selector);
+}
+
+/**
+ * Put a 1/1 Ally on P1's battlefield for an effect on "(each) creature(s) you control", once per
+ * draft. False when the selector says anything else, or when the extra creature would change the
+ * attack the ability needs.
+ */
+function placeTeamAlly(draft: Draft, selector: Selector | undefined, ability: Ability): boolean {
+  if (selector?.kind !== 'allOf') return false;
+  const leaves = selector.of.filter((leaf) => leaf.kind !== 'other');
+  const yours = leaves.some((leaf) => leaf.kind === 'controller' && leaf.who === 'you');
+  const creatures = leaves.some((leaf) => leaf.kind === 'type' && leaf.value === 'Creature');
+  if (leaves.length !== 2 || !yours || !creatures) return false;
+  if (ability.trigger !== undefined && ability.trigger.when !== 'enters') return false;
+  if (draft.support.has(ALLY)) return draft.seats.P1.battlefield?.includes(ALLY) === true;
+  draft.support.set(ALLY, creatureSpec(ALLY, 1));
+  (draft.seats.P1.battlefield ??= []).push(ALLY);
+  return true;
 }
 
 /** Turn-structure triggers the generator drafts, by `trigger.when` and its player or subject. */

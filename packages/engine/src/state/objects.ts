@@ -4074,6 +4074,33 @@ export interface TriggerEventSubject {
   attackers?: readonly EnginePermanent[];
 }
 
+/**
+ * "One or more" cards discarded, or put into a graveyard, by one instruction are one event (CR
+ * 603.2c), though the engine moves them one at a time. When this ability already triggered on an
+ * earlier card of the same instruction, count the new ones there instead of triggering again.
+ */
+function coalesceTrigger(
+  ctx: GameContext,
+  source: EnginePermanent,
+  ability: Ability,
+  count: number,
+  eventPlayerId?: PlayerId,
+): boolean {
+  const earlier = ctx.state.pendingTriggers.filter(
+    (pending) =>
+      pending.sourceObjectId === source.id &&
+      pending.ability === ability &&
+      pending.instructionNum === (ctx.state.instructionNum ?? 0) &&
+      (eventPlayerId === undefined || pending.scope?.eventPlayerId === eventPlayerId),
+  );
+  for (const pending of earlier)
+    pending.scope = {
+      ...pending.scope,
+      triggerCount: (pending.scope?.triggerCount ?? 0) + count,
+    };
+  return earlier.length > 0;
+}
+
 /** Discard is an action, including when a replacement changes the card's destination. */
 export function* discardCard(
   ctx: GameContext,
@@ -4145,6 +4172,7 @@ export function* discardCard(
         !evaluateCondition(ctx, spec.condition, { ...from, eventPlayerId: playerId })
       )
         continue;
+      if (spec.aggregate === true && coalesceTrigger(ctx, source, ability, 1, playerId)) continue;
       for (let copy = 0; copy <= additionalTypedTriggerCopies(ctx, source); copy++) {
         ctx.state.pendingTriggers.push({
           controllerId: source.controllerId,
@@ -4154,7 +4182,12 @@ export function* discardCard(
           sourceName: source.name,
           ability,
           triggerObjectCardId: card.cardId,
-          scope: { eventPlayerId: playerId, eventObjectId: card.id },
+          scope: {
+            eventPlayerId: playerId,
+            eventObjectId: card.id,
+            ...(spec.aggregate === true ? { triggerCount: 1 } : {}),
+          },
+          ...(spec.aggregate === true ? { instructionNum: ctx.state.instructionNum ?? 0 } : {}),
         });
       }
     }
@@ -4426,6 +4459,28 @@ function harmonicCopies(ctx: GameContext, source: EnginePermanent): number {
 }
 
 /**
+ * "When ~ is put into a graveyard from anywhere, …" (Worldspine Wurm): the card's own ability, which
+ * triggers from the graveyard it went to (CR 113.6k), under its owner's control. A token is no
+ * card, and what the permanent was on the battlefield doesn't matter.
+ */
+function queueOwnGraveyardEntry(ctx: GameContext, cards: readonly EngineCardObject[]): void {
+  for (const card of cards)
+    for (const ability of ctx.defs.get(card.oracleId)?.triggers ?? []) {
+      const spec = ability.trigger;
+      if (spec?.when !== 'putIntoGraveyardFromAnywhere' || spec.subject.kind !== 'self') continue;
+      if (spec.fromAnyOrigin !== true) continue;
+      ctx.state.pendingTriggers.push({
+        controllerId: card.ownerId,
+        sourceCardId: card.cardId,
+        sourceObjectId: card.id,
+        sourceOracleId: card.oracleId,
+        sourceName: card.name,
+        ability,
+      });
+    }
+}
+
+/**
  * Queue the narrow non-battlefield card-transition events used by Syr Konrad. These are card
  * events rather than permanent events, so they match printed card characteristics directly and
  * intentionally scan only battlefield sources.
@@ -4446,6 +4501,7 @@ function queueCardZoneTriggers(
   // A read scope: the scan only queues triggers, so it digests the board once, not per source.
   withReadScope(ctx, () => {
     const sources = ctx.state.battlefield.filter((source) => !enteredIds.includes(source.id));
+    if (when === 'putIntoGraveyardFromAnywhere') queueOwnGraveyardEntry(ctx, cards);
     const hasWatcher = sources.some((source) =>
       triggersOf(ctx, source).some((ability) => ability.trigger?.when === when),
     );
@@ -4499,6 +4555,9 @@ function queueCardZoneTriggers(
         const firings = spec.aggregate === true ? [matched] : matched.map((card) => [card]);
         for (const firing of firings) {
           const first = firing[0] as EngineCardObject;
+          // The engine moves the cards of one mill one at a time; they are put there at once.
+          const joins = spec.aggregate === true && when === 'putIntoGraveyardFromAnywhere';
+          if (joins && coalesceTrigger(ctx, source, ability, firing.length)) continue;
           if (
             [spec.eventCondition, spec.condition].some(
               (condition) =>
@@ -4540,6 +4599,7 @@ function queueCardZoneTriggers(
                 ...(spec.subject.kind === 'self' ? {} : { eventObjectId: first.id }),
                 ...(spec.aggregate === true ? { triggerCount: firing.length } : {}),
               },
+              ...(joins ? { instructionNum: ctx.state.instructionNum ?? 0 } : {}),
             });
             debug(ctx, 'stack', `${when} trigger queued: ${source.name}`);
           }
@@ -4701,6 +4761,10 @@ function queueObjectEventTriggers(
         // "Of the chosen type" (Kindred Discovery, Vanquisher's Banner): the watcher's own choice.
         ...(source.chosenOption !== undefined ? { chosenOption: source.chosenOption } : {}),
         sourceName: source.name,
+        // "Whenever a creature enchanted player controls dies" (a Curse).
+        ...(ctx.state.players.some((player) => player.id === source.attachedTo)
+          ? { enchantedPlayerId: source.attachedTo as string }
+          : {}),
         // "When enchanted creature dies" looks back (CR 603.10a): the dying permanent has left
         // the battlefield, but the Aura is still attached to it until state-based actions run.
         attachedToCardId:

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "card": "War Effort",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "war-effort-brief-warrior",
+      "title": "War Effort: an attacking Warrior for one turn",
+      "clauses": [1, 2],
+      "instructions": ["Attack P2 with Scenario Bear. The Warrior attacks P2 as well."],
+      "expectedOutcome": "The 3/2 Bear and the 2/1 Warrior deal 5 damage. The Warrior is sacrificed at the next end step.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["War Effort", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/P2/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 35
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"],
+            "lacks": ["Warrior"]
+          }
+        }
+      ]
+    }
+  ]
+}

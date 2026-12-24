@@ -544,6 +544,9 @@ export const IMPLEMENTED_KEYWORDS = [
   // Umbra armor (CR 702.89a): an Aura's destruction replacement for the permanent it enchants,
   // applied in `replaceDestruction` and the state-based lethal-damage check.
   'umbra armor',
+  // Decayed (CR 702.147a): it can't block (`canBlock`), and when it attacks it is sacrificed at end
+  // of combat (`DECAYED_TRIGGER`, which comes with the keyword wherever it is granted).
+  'decayed',
 ] as const;
 export type KeywordAbility = (typeof IMPLEMENTED_KEYWORDS)[number];
 
@@ -872,7 +875,7 @@ export interface TemporaryStay {
    * "Exile it" / "Sacrifice it at the beginning of the next end step": a delayed trigger
    * (CR 603.7), for the first end step to begin after this resolves, whoever's turn it is.
    */
-  atNextEndStep?: 'exile' | 'sacrifice';
+  atNextEndStep?: 'exile' | 'sacrifice' | 'returnToHand';
   /** "If it would leave the battlefield, exile it instead of putting it anywhere else." */
   exileIfLeaves?: true;
 }
@@ -1370,7 +1373,8 @@ export type Effect =
     }
   | {
       op: 'sacrificeEachPlayer';
-      /** `you`: "sacrifice two lands" (Lotus Field). */ scope?: 'you';
+      /** `you`: "sacrifice two lands" (Lotus Field). `opponents`: Capital Punishment. */
+      scope?: 'you' | 'opponents';
       count: Value | number;
       filter: 'creature' | 'any' | Selector;
       /** "Each player who can't discards a card" (Plaguecrafter), once every sacrifice is made. */
@@ -1457,6 +1461,8 @@ export type Effect =
   | {
       op: 'exileLibraryTop';
       player: 'you' | 'eventPlayer' | 'each';
+      /** "Exile all cards from your library" (Leveler): with `you`, nothing cast. */
+      all?: true;
       castFree?: true;
       grantCastUntilEot?: true;
       spendAsAnyColor?: true;
@@ -1941,6 +1947,11 @@ export type Effect =
    */
   | { op: 'fabricate'; count: number }
   /**
+   * "It endures N" (CR 701.63a): the permanent's controller puts N +1/+1 counters on it or creates
+   * an N/N white Spirit creature token. Enduring 0 does nothing (CR 701.63b).
+   */
+  | { op: 'endure'; target: EffectRef; count: Value }
+  /**
    * Vanishing's upkeep trigger (CR 702.63a): remove a time counter from this permanent. Removing
    * the last one triggers its "sacrifice it" ability (`queueVanishingSacrifice`).
    */
@@ -1957,15 +1968,19 @@ export type Effect =
    * battlefield as the same objects, all at once. A sacrifice skips any member its controller no
    * longer controls (CR 701.21a). Engine-built only.
    */
-  | { op: 'removeCreatedObjects'; objectIds: string[]; how: 'sacrifice' | 'exile' }
+  | {
+      op: 'removeCreatedObjects';
+      objectIds: string[];
+      how: 'sacrifice' | 'exile' | 'returnToHand';
+    }
   /**
    * "[Exile any number of target creatures you control.] Return those cards to the battlefield under
    * their owner's control at the beginning of the next end step" (Eerie Interlude, Ghostway): one
    * delayed trigger (CR 603.7) for every card the previous effect of this resolution exiled.
    */
-  | { op: 'returnExiledThisWayAtNextEndStep'; tapped?: true }
+  | { op: 'returnExiledThisWayAtNextEndStep'; tapped?: true; withCounter?: string }
   /** Its delayed half: those same cards still in exile return together. Engine-built only. */
-  | { op: 'returnExiledCards'; objectIds: string[]; tapped?: true }
+  | { op: 'returnExiledCards'; objectIds: string[]; tapped?: true; withCounter?: string }
   /**
    * Suspend's last-counter trigger (CR 702.62a): "if it's exiled, you may play it without paying
    * its mana cost if able"; a creature spell cast this way gains haste.
@@ -2075,6 +2090,8 @@ export type Effect =
       atRandom?: true;
       drawForDiscarded?: true;
       opponentsUnableLoseLife?: Value;
+      /** "For each opponent who can't, you draw a card" (Refurbished Familiar). */
+      opponentsUnableDraw?: true;
       nonlandMaySatisfyCount?: true;
     }
   | { op: 'mill'; count: Value } // controller mills
@@ -2290,6 +2307,36 @@ export type Effect =
       otherwise: Effect[];
     }
   /**
+   * Council's dilemma: the same vote, but every vote counts (Capital Punishment). Once all players
+   * have voted, `perVote[0]` and then `perVote[1]` runs with X as the number of votes for that
+   * choice; a choice without votes does nothing.
+   */
+  | { op: 'tallyVote'; choices: [string, string]; perVote: [Effect[], Effect[]] }
+  /**
+   * "[Player] faces a villainous choice — [A], or [B]" (CR 701.55): each opponent in turn order
+   * when `target` is absent, one at a time, only those who lost at least `lostLifeAtLeast` life
+   * this turn when given. That player picks an option, possible or not, and it is all done.
+   */
+  | {
+      op: 'villainousChoice';
+      target?: EffectRef;
+      lostLifeAtLeast?: number;
+      options: [VillainousOption, VillainousOption];
+    }
+  /**
+   * "You may sacrifice two Foods. If you do, …. Otherwise, …" (Giant Opportunity): the controller
+   * sacrifices `count` of the matching permanents they control, all at once, or none.
+   */
+  | {
+      op: 'maySacrificeElse';
+      selector: Selector;
+      count: number;
+      then: Effect[];
+      otherwise: Effect[];
+    }
+  /** Follow `then` X times, each finished before the next begins (Travel Through Caradhras). */
+  | { op: 'repeatX'; then: Effect[] }
+  /**
    * "Search your library and/or graveyard for a creature card with mana value X or less and put
    * it onto the battlefield. If you search your library this way, shuffle." (Finale of
    * Devastation): the controller chooses which of the two zones to search, may find nothing
@@ -2415,8 +2462,18 @@ export type Effect =
       /** "Sacrifice them at the beginning of the next end step" (mobilize, CR 702.181a). */
       sacrificeAt?: 'endStep';
     }
-  /** Create one token already attached to an announced permanent target. */
-  | { op: 'createAttachedToken'; spec: TokenSpec; target: EffectRef }
+  /**
+   * Create one token already attached to an announced permanent target, to each one chosen for
+   * `targetSlot`, or to `each` permanent ("for each Rat you control, create a Wicked Role token
+   * attached to that Rat", Twisted Sewer-Witch): all at once.
+   */
+  | {
+      op: 'createAttachedToken';
+      spec: TokenSpec;
+      target?: EffectRef;
+      targetSlot?: number;
+      each?: Selector;
+    }
   /** Create one token for each opponent, optionally attacking that opponent. */
   | {
       op: 'createTokenForEachOpponent';
@@ -2459,6 +2516,8 @@ export type Effect =
   | {
       op: 'createTokenCopiesOfEach';
       selector: Selector;
+      /** "For each of those creatures" (Hate Mirage): the chosen ones that also match. */
+      targetSlot?: number;
       creator: 'you' | 'controller';
       exceptNonLegendary?: true;
       addTypes?: string[];
@@ -2627,6 +2686,8 @@ export type Effect =
       stay?: TemporaryStay;
       /** "… to the battlefield tapped" (Undergrowth Recon). */
       tapped?: true;
+      /** "… tapped and attacking" (Alesha), whoever its controller chooses (CR 508.4). */
+      attacking?: true;
       /** "… with a finality counter on it" (From the Rubble): it enters with that counter. */
       withCounter?: string;
       /** "… with a hexproof counter and an indestructible counter on it" (Perennation). */
@@ -2699,6 +2760,8 @@ export type Effect =
       op: 'millThenReturnMilledCard';
       count: number;
       filter: Selector;
+      /** "… from among them onto the battlefield" (Mole Module) rather than into your hand. */
+      to?: 'battlefield';
       /** "You may put … from among them": the pick may be declined. */
       optional?: true;
       /**
@@ -2717,6 +2780,10 @@ export type Effect =
       count: 'one' | 'any';
       /** "…onto the battlefield tapped" (Lessons from Life). */
       tapped?: true;
+      /** "… tapped and attacking" (Preeminent Captain), whoever its controller chooses. */
+      attacking?: true;
+      /** "… and attach this Equipment to it" (Deathrender): the source to the card put there. */
+      attachSource?: true;
       /** What the rest of the ability says about each card it put there (Sneak Attack). */
       stay?: TemporaryStay;
     }
@@ -3204,7 +3271,13 @@ export type Effect =
   | { op: 'forceAttackEach'; selector: Selector }
   | { op: 'doublePower'; selector: Selector }
   /** `times`: "double target creature's power X times" (Exponential Growth). */
-  | { op: 'doublePowerTarget'; target: EffectRef; times?: Value }
+  | {
+      op: 'doublePowerTarget';
+      target: EffectRef;
+      times?: Value;
+      /** "Double target creature's power and toughness" (Nylea's Colossus). */
+      toughness?: true;
+    }
   | { op: 'drawUpTo'; count: number }
   /** The routed player chooses an integer from zero through count, then draws that many cards. */
   | { op: 'drawUpToN'; count: number; player?: 'controller' | 'eventPlayer' }
@@ -3573,6 +3646,8 @@ export type Effect =
       counter?: string;
       /** "Return it to the battlefield **tapped** under its owner's control" (Malakir Rebirth). */
       tapped?: true;
+      /** "… then create a Wicked Role token attached to it" (Not Dead After All). */
+      attachToken?: TokenSpec;
     }
   /**
    * "Put it into its owner's library third from the top" (God-Eternal Rhonas), after the source
@@ -3960,6 +4035,11 @@ export type TriggerHead =
        * `self` filter the card's own trigger fires from the zone it was discarded to.
        */
       cycled?: true;
+      /**
+       * "Whenever you discard one or more cards" (Marauding Mako): one trigger for all the cards one
+       * instruction makes a player discard, counting them as `triggerCount` (CR 603.2c).
+       */
+      aggregate?: true;
     }
   | {
       when: ObjectTriggerWhen;
@@ -4285,6 +4365,16 @@ export const SELF_SUBJECT: TriggerSubject = { kind: 'self' };
  * triggered line is a `triggered` ability. Mana abilities are represented separately
  * (`ManaAbilitySpec`) because they never use the stack.
  */
+/**
+ * One option of a villainous choice. `by: 'them'`: the player facing the choice follows it as
+ * their own instruction; otherwise the ability's controller does, with that player as "that player".
+ */
+export interface VillainousOption {
+  description: string;
+  by?: 'them';
+  effects: Effect[];
+}
+
 export interface Ability {
   kind: 'spell' | 'triggered' | 'activated';
   /** Triggered abilities only: the event that puts this on the stack. */
@@ -4349,4 +4439,35 @@ export interface Ability {
    * nothing.
    */
   doOnceEachTurn?: true;
+  /**
+   * What X is in a target's "mana value X or less": "counter target spell with mana value X or
+   * less, where X is the number of Faeries you control" (Spellstutter Sprite), or a stat below the
+   * trigger object's ("target creature card with lesser mana value"). Read as the target is chosen
+   * and again as the ability resolves (`bindTargetsX`).
+   */
+  targetsX?: Value;
 }
+
+/** The triggered half of decayed (CR 702.147a). */
+export const DECAYED_TRIGGER: Ability = {
+  kind: 'triggered',
+  trigger: { when: 'attacks', subject: { kind: 'self' } },
+  optional: false,
+  targets: [],
+  effects: [
+    {
+      op: 'registerDelayedTrigger',
+      when: 'endOfCombat',
+      expiry: 'onFire',
+      target: 'source',
+      sameObject: true,
+      ability: {
+        kind: 'triggered',
+        targets: [],
+        effects: [{ op: 'sacrifice', target: 'triggerObject' }],
+        description: 'Sacrifice it (decayed)',
+      },
+    },
+  ],
+  description: 'Decayed',
+};

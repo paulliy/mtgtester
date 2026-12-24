@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "card": "Deathrender",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Titan",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{4}{G}",
+      "power": "5",
+      "toughness": "5"
+    },
+    {
+      "name": "Scenario Doom",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "deathrender-rearms",
+      "title": "Deathrender: attached to the creature put onto the battlefield",
+      "clauses": [1, 2],
+      "instructions": [
+        "Destroy the equipped Scenario Bear, then put Scenario Titan onto the battlefield."
+      ],
+      "expectedOutcome": "Deathrender is attached to Scenario Titan, which is 7/7.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Doom", "Scenario Titan"],
+          "battlefield": [
+            "Scenario Bear",
+            {
+              "card": "Deathrender",
+              "attachedTo": {
+                "player": "P1",
+                "card": "Scenario Bear"
+              }
+            },
+            "Swamp"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Doom/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Accept)/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Put Scenario Titan/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Titan",
+            "power": 7,
+            "toughness": 7,
+            "player": "P1"
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -14,7 +14,7 @@ import { playerFilterAlwaysTrue } from '../effect-reference-contracts';
 import { allOf, anyOf, not, ofType, YOURS, type Selector } from '../selector';
 import type { Value } from '../value';
 import { parseCountPhrase } from './amount';
-import type { SlotAllocator } from './subject';
+import type { CountSlotAllocator, SlotAllocator } from './subject';
 import { parseTargetClause, parseTriggerSubject } from './subject';
 import { knowsX } from './player-verb';
 
@@ -27,6 +27,7 @@ export interface DamageOptions {
   xBound?: boolean;
   lastPlayerTarget?: number;
   lastTarget?: number;
+  allocCount?: CountSlotAllocator;
 }
 
 const isSpell = (card: OracleCard): boolean =>
@@ -63,8 +64,30 @@ export function parseDamageSentence(
   // "{T}: This creature deals damage equal to its power to target creature with flying"
   // (Jagged-Scar Archers): on a permanent, "its power" is the source's own, as the ability
   // resolves or as the source last existed (CR 608.2h).
-  const ownPower = s.match(/^(~|this creature) deals damage equal to its power to (.+)$/);
-  if (ownPower !== null && !isSpell(card)) {
+  // "Whenever this creature attacks, it deals …": "it" is the source there too.
+  const ownPower = s.match(/^(~|this creature|it) deals damage equal to its power to (.+)$/);
+  if (
+    ownPower !== null &&
+    !isSpell(card) &&
+    (ownPower[1] !== 'it' || (opts.selfSubject === true && opts.triggerObject !== true))
+  ) {
+    const upToOne = (ownPower[2] as string).match(/^up to one target (.+)$/);
+    const clause = upToOne === null ? null : parseTargetClause(upToOne[1] as string);
+    if (upToOne !== null)
+      return clause === null || opts.allocCount === undefined
+        ? null
+        : [
+            {
+              op: 'dealDamageEachChosen',
+              targetSlot: opts.allocCount(
+                clause.kind,
+                { min: 0, max: 1 },
+                clause.controller,
+                clause.filter,
+              ),
+              amount: { kind: 'powerOfSource' },
+            },
+          ];
     const parsed = parseDamageSentence(
       `~ deals 1 damage to ${ownPower[2] as string}`,
       alloc,

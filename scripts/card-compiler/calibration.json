@@ -830,112 +830,6 @@
       }
     },
     {
-      "id": "reyav-master-smith",
-      "name": "Reyav, Master Smith",
-      "expected": "same",
-      "origin": "pilot chunk audit: correct",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "attacks",
-              "subject": {
-                "kind": "permanent",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "controller",
-                      "who": "you"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Creature"
-                    },
-                    {
-                      "kind": "anyOf",
-                      "of": [
-                        {
-                          "kind": "isEnchanted"
-                        },
-                        {
-                          "kind": "isEquipped"
-                        }
-                      ]
-                    }
-                  ]
-                }
-              }
-            },
-            "optional": false,
-            "targets": [],
-            "effects": [
-              {
-                "op": "grantKeywordUntilEot",
-                "target": "triggerObject",
-                "keyword": "double strike"
-              }
-            ],
-            "description": "Whenever a creature you control that's enchanted or equipped attacks, that creature gains double strike until end of turn."
-          }
-        ]
-      }
-    },
-    {
-      "id": "reyav-master-smith~flip-optional-to-true",
-      "name": "Reyav, Master Smith",
-      "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: flip optional to true",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "attacks",
-              "subject": {
-                "kind": "permanent",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "controller",
-                      "who": "you"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Creature"
-                    },
-                    {
-                      "kind": "anyOf",
-                      "of": [
-                        {
-                          "kind": "isEnchanted"
-                        },
-                        {
-                          "kind": "isEquipped"
-                        }
-                      ]
-                    }
-                  ]
-                }
-              }
-            },
-            "optional": true,
-            "targets": [],
-            "effects": [
-              {
-                "op": "grantKeywordUntilEot",
-                "target": "triggerObject",
-                "keyword": "double strike"
-              }
-            ],
-            "description": "Whenever a creature you control that's enchanted or equipped attacks, that creature gains double strike until end of turn."
-          }
-        ]
-      }
-    },
-    {
       "id": "mary-read-and-anne-bonny",
       "name": "Mary Read and Anne Bonny",
       "expected": "same",
@@ -1205,97 +1099,6 @@
       }
     },
     {
-      "id": "doc-ock-s-tentacles",
-      "name": "Doc Ock's Tentacles",
-      "expected": "same",
-      "origin": "pilot chunk audit: correct",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "enters",
-              "subject": {
-                "kind": "permanent",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "manaValueAtLeast",
-                      "n": 5
-                    },
-                    {
-                      "kind": "controller",
-                      "who": "you"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Creature"
-                    }
-                  ]
-                }
-              }
-            },
-            "optional": true,
-            "targets": [],
-            "effects": [
-              {
-                "op": "attach",
-                "what": "source",
-                "to": "triggerObject"
-              }
-            ],
-            "description": "Whenever a creature you control with mana value 5 or greater enters, you may attach this Equipment to it."
-          }
-        ]
-      }
-    },
-    {
-      "id": "doc-ock-s-tentacles~flip-optional-to-false",
-      "name": "Doc Ock's Tentacles",
-      "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: flip optional to false",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "enters",
-              "subject": {
-                "kind": "permanent",
-                "selector": {
-                  "kind": "allOf",
-                  "of": [
-                    {
-                      "kind": "manaValueAtLeast",
-                      "n": 5
-                    },
-                    {
-                      "kind": "controller",
-                      "who": "you"
-                    },
-                    {
-                      "kind": "type",
-                      "value": "Creature"
-                    }
-                  ]
-                }
-              }
-            },
-            "targets": [],
-            "effects": [
-              {
-                "op": "attach",
-                "what": "source",
-                "to": "triggerObject"
-              }
-            ],
-            "description": "Whenever a creature you control with mana value 5 or greater enters, you may attach this Equipment to it."
-          }
-        ]
-      }
-    },
-    {
       "id": "gatewatch-beacon",
       "name": "Gatewatch Beacon",
       "expected": "same",
@@ -1346,10 +1149,10 @@
       }
     },
     {
-      "id": "gatewatch-beacon~drop-trigger-condition",
+      "id": "gatewatch-beacon~flip-optional-to-false",
       "name": "Gatewatch Beacon",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: drop trigger condition",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: flip optional to false",
       "def": {
         "triggers": [
           {
@@ -1371,9 +1174,14 @@
                     }
                   ]
                 }
+              },
+              "condition": {
+                "kind": "sourceHasCounters",
+                "counter": "loyalty",
+                "cmp": ">=",
+                "n": 1
               }
             },
-            "optional": true,
             "targets": [],
             "effects": [
               {
@@ -1459,10 +1267,10 @@
       }
     },
     {
-      "id": "prompto-argentum~const-n-n",
+      "id": "prompto-argentum~drop-trigger-condition",
       "name": "Prompto Argentum",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0].trigger.condition.right: const 4 - 1",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: drop trigger condition",
       "def": {
         "triggers": [
           {
@@ -1475,17 +1283,6 @@
                 "of": {
                   "kind": "type",
                   "value": "Creature"
-                }
-              },
-              "condition": {
-                "kind": "compareValues",
-                "left": {
-                  "kind": "manaSpent"
-                },
-                "cmp": ">=",
-                "right": {
-                  "kind": "const",
-                  "n": 3
                 }
               }
             },
@@ -1582,10 +1379,10 @@
       }
     },
     {
-      "id": "termination-facilitator~widen-trigger-subject-drop-condition-n-",
+      "id": "termination-facilitator~flip-optional-to-true",
       "name": "Termination Facilitator",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: widen trigger subject (drop condition 0)",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: flip optional to true",
       "def": {
         "triggers": [
           {
@@ -1597,6 +1394,10 @@
                 "selector": {
                   "kind": "allOf",
                   "of": [
+                    {
+                      "kind": "controller",
+                      "who": "opponents"
+                    },
                     {
                       "kind": "anyOf",
                       "of": [
@@ -1618,7 +1419,7 @@
                 }
               }
             },
-            "optional": false,
+            "optional": true,
             "targets": [],
             "effects": [
               {
@@ -1743,10 +1544,10 @@
       }
     },
     {
-      "id": "goblin-kaboomist~widen-target-n-to-its-kind-drop-filter-",
+      "id": "goblin-kaboomist~const-n-n",
       "name": "Goblin Kaboomist",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0].effects[0].spec.activatedAbilities[0].ability: widen target 0 to its kind (drop filter)",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0].effects[0].count: const 1 - 1",
       "def": {
         "triggers": [
           {
@@ -1762,7 +1563,7 @@
                 "op": "createToken",
                 "count": {
                   "kind": "const",
-                  "n": 1
+                  "n": 0
                 },
                 "spec": {
                   "name": "Land Mine",
@@ -1798,7 +1599,23 @@
                         "kind": "activated",
                         "targets": [
                           {
-                            "kind": "creature"
+                            "kind": "creature",
+                            "filter": {
+                              "kind": "allOf",
+                              "of": [
+                                {
+                                  "kind": "combatRole",
+                                  "role": "attacking"
+                                },
+                                {
+                                  "kind": "not",
+                                  "of": {
+                                    "kind": "hasKeyword",
+                                    "keyword": "flying"
+                                  }
+                                }
+                              ]
+                            }
                           }
                         ],
                         "effects": [
@@ -1833,72 +1650,6 @@
               }
             ],
             "description": "At the beginning of your upkeep, create a colorless artifact token named Land Mine with \"{R}, Sacrifice this token: This token deals 2 damage to target attacking creature without flying.\" Then flip a coin. If you lose the flip, this creature deals 2 damage to itself."
-          }
-        ]
-      }
-    },
-    {
-      "id": "eumidian-hatchery",
-      "name": "Eumidian Hatchery",
-      "expected": "same",
-      "origin": "pilot chunk audit: correct",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "leavesBattlefield",
-              "subject": {
-                "kind": "self"
-              },
-              "leavesTo": ["graveyard"]
-            },
-            "optional": false,
-            "targets": [],
-            "effects": [
-              {
-                "op": "createToken",
-                "spec": {
-                  "name": "Insect",
-                  "typeLine": "Token Creature — Insect",
-                  "types": ["Creature"],
-                  "subtypes": ["Insect"],
-                  "colors": ["B"],
-                  "power": 1,
-                  "toughness": 1,
-                  "keywords": ["flying"]
-                },
-                "count": {
-                  "kind": "countersOnSelf",
-                  "counter": "hatchling"
-                }
-              }
-            ],
-            "description": "When this land is put into a graveyard from the battlefield, for each hatchling counter on it, create a 1/1 black Insect creature token with flying."
-          }
-        ]
-      }
-    },
-    {
-      "id": "eumidian-hatchery~drop-effect-n",
-      "name": "Eumidian Hatchery",
-      "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: drop effect 0",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "leavesBattlefield",
-              "subject": {
-                "kind": "self"
-              },
-              "leavesTo": ["graveyard"]
-            },
-            "optional": false,
-            "targets": [],
-            "effects": [],
-            "description": "When this land is put into a graveyard from the battlefield, for each hatchling counter on it, create a 1/1 black Insect creature token with flying."
           }
         ]
       }
@@ -2781,10 +2532,10 @@
       }
     },
     {
-      "id": "aether-membrane~flip-optional-to-true",
+      "id": "aether-membrane~drop-effect-n",
       "name": "Aether Membrane",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: flip optional to true",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: drop effect 0",
       "def": {
         "triggers": [
           {
@@ -2795,13 +2546,9 @@
                 "kind": "self"
               }
             },
-            "optional": true,
+            "optional": false,
             "targets": [],
-            "effects": [
-              {
-                "op": "returnBlockedCreatureAtEndOfCombat"
-              }
-            ],
+            "effects": [],
             "description": "Whenever this creature blocks a creature, return that creature to its owner's hand at end of combat."
           }
         ]
@@ -2853,79 +2600,6 @@
             ],
             "exileOnResolution": true,
             "description": "Flashback—Tap three untapped white creatures you control."
-          }
-        ]
-      }
-    },
-    {
-      "id": "darien-king-of-kjeldor",
-      "name": "Darien, King of Kjeldor",
-      "expected": "same",
-      "origin": "pilot chunk audit: correct",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "playerDealtDamage",
-              "player": "you"
-            },
-            "optional": true,
-            "targets": [],
-            "effects": [
-              {
-                "op": "createToken",
-                "spec": {
-                  "name": "Soldier",
-                  "typeLine": "Token Creature — Soldier",
-                  "types": ["Creature"],
-                  "subtypes": ["Soldier"],
-                  "colors": ["W"],
-                  "power": 1,
-                  "toughness": 1
-                },
-                "count": {
-                  "kind": "damageDealt"
-                }
-              }
-            ],
-            "description": "Whenever you're dealt damage, you may create that many 1/1 white Soldier creature tokens."
-          }
-        ]
-      }
-    },
-    {
-      "id": "darien-king-of-kjeldor~flip-optional-to-false",
-      "name": "Darien, King of Kjeldor",
-      "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: flip optional to false",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "playerDealtDamage",
-              "player": "you"
-            },
-            "targets": [],
-            "effects": [
-              {
-                "op": "createToken",
-                "spec": {
-                  "name": "Soldier",
-                  "typeLine": "Token Creature — Soldier",
-                  "types": ["Creature"],
-                  "subtypes": ["Soldier"],
-                  "colors": ["W"],
-                  "power": 1,
-                  "toughness": 1
-                },
-                "count": {
-                  "kind": "damageDealt"
-                }
-              }
-            ],
-            "description": "Whenever you're dealt damage, you may create that many 1/1 white Soldier creature tokens."
           }
         ]
       }
@@ -3127,6 +2801,348 @@
               }
             ],
             "description": "Whenever you put one or more +1/+1 counters on one or more other Heroes you control, you may create a 0/4 colorless Wall creature token with defender."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dragon-egg",
+      "name": "Dragon Egg",
+      "expected": "same",
+      "origin": "pilot chunk audit: correct",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "dies",
+              "subject": {
+                "kind": "self"
+              }
+            },
+            "optional": false,
+            "targets": [],
+            "effects": [
+              {
+                "op": "createToken",
+                "spec": {
+                  "name": "Dragon",
+                  "typeLine": "Token Creature — Dragon",
+                  "types": ["Creature"],
+                  "subtypes": ["Dragon"],
+                  "colors": ["R"],
+                  "power": 2,
+                  "toughness": 2,
+                  "keywords": ["flying"],
+                  "activatedAbilities": [
+                    {
+                      "costs": [
+                        {
+                          "kind": "mana",
+                          "cost": {
+                            "generic": 0,
+                            "colored": {
+                              "W": 0,
+                              "U": 0,
+                              "B": 0,
+                              "R": 1,
+                              "G": 0
+                            },
+                            "colorless": 0
+                          }
+                        }
+                      ],
+                      "timing": "any",
+                      "ability": {
+                        "kind": "activated",
+                        "targets": [],
+                        "effects": [
+                          {
+                            "op": "pumpEachUntilEot",
+                            "selector": {
+                              "kind": "self"
+                            },
+                            "power": 1,
+                            "toughness": 0
+                          }
+                        ],
+                        "description": "{R}: This token gets +1/+0 until end of turn."
+                      }
+                    }
+                  ]
+                },
+                "count": {
+                  "kind": "const",
+                  "n": 1
+                }
+              }
+            ],
+            "description": "When this creature dies, create a 2/2 red Dragon creature token with flying and \"{R}: This token gets +1/+0 until end of turn.\""
+          }
+        ]
+      }
+    },
+    {
+      "id": "dragon-egg~flip-optional-to-true",
+      "name": "Dragon Egg",
+      "expected": "different",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: flip optional to true",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "dies",
+              "subject": {
+                "kind": "self"
+              }
+            },
+            "optional": true,
+            "targets": [],
+            "effects": [
+              {
+                "op": "createToken",
+                "spec": {
+                  "name": "Dragon",
+                  "typeLine": "Token Creature — Dragon",
+                  "types": ["Creature"],
+                  "subtypes": ["Dragon"],
+                  "colors": ["R"],
+                  "power": 2,
+                  "toughness": 2,
+                  "keywords": ["flying"],
+                  "activatedAbilities": [
+                    {
+                      "costs": [
+                        {
+                          "kind": "mana",
+                          "cost": {
+                            "generic": 0,
+                            "colored": {
+                              "W": 0,
+                              "U": 0,
+                              "B": 0,
+                              "R": 1,
+                              "G": 0
+                            },
+                            "colorless": 0
+                          }
+                        }
+                      ],
+                      "timing": "any",
+                      "ability": {
+                        "kind": "activated",
+                        "targets": [],
+                        "effects": [
+                          {
+                            "op": "pumpEachUntilEot",
+                            "selector": {
+                              "kind": "self"
+                            },
+                            "power": 1,
+                            "toughness": 0
+                          }
+                        ],
+                        "description": "{R}: This token gets +1/+0 until end of turn."
+                      }
+                    }
+                  ]
+                },
+                "count": {
+                  "kind": "const",
+                  "n": 1
+                }
+              }
+            ],
+            "description": "When this creature dies, create a 2/2 red Dragon creature token with flying and \"{R}: This token gets +1/+0 until end of turn.\""
+          }
+        ]
+      }
+    },
+    {
+      "id": "koth-the-geomancer",
+      "name": "Koth, the Geomancer",
+      "expected": "same",
+      "origin": "pilot chunk audit: correct",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "enters",
+              "subject": {
+                "kind": "permanent",
+                "selector": {
+                  "kind": "allOf",
+                  "of": [
+                    {
+                      "kind": "type",
+                      "value": "Land"
+                    },
+                    {
+                      "kind": "controller",
+                      "who": "you"
+                    }
+                  ]
+                }
+              }
+            },
+            "optional": false,
+            "targets": [],
+            "effects": [
+              {
+                "op": "eachOpponentDamage",
+                "amount": 1
+              },
+              {
+                "op": "conditionalEffect",
+                "condition": {
+                  "kind": "triggerObjectMatches",
+                  "selector": {
+                    "kind": "subtype",
+                    "value": "Mountain"
+                  }
+                },
+                "then": [
+                  {
+                    "op": "addMana",
+                    "amount": {
+                      "kind": "const",
+                      "n": 1
+                    },
+                    "colors": ["R"]
+                  }
+                ],
+                "else": []
+              }
+            ],
+            "description": "Whenever a land you control enters, Koth deals 1 damage to each opponent. If that land is a Mountain, add {R}."
+          }
+        ]
+      }
+    },
+    {
+      "id": "koth-the-geomancer~widen-trigger-subject-drop-condition-n-",
+      "name": "Koth, the Geomancer",
+      "expected": "different",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: widen trigger subject (drop condition 0)",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "enters",
+              "subject": {
+                "kind": "permanent",
+                "selector": {
+                  "kind": "allOf",
+                  "of": [
+                    {
+                      "kind": "controller",
+                      "who": "you"
+                    }
+                  ]
+                }
+              }
+            },
+            "optional": false,
+            "targets": [],
+            "effects": [
+              {
+                "op": "eachOpponentDamage",
+                "amount": 1
+              },
+              {
+                "op": "conditionalEffect",
+                "condition": {
+                  "kind": "triggerObjectMatches",
+                  "selector": {
+                    "kind": "subtype",
+                    "value": "Mountain"
+                  }
+                },
+                "then": [
+                  {
+                    "op": "addMana",
+                    "amount": {
+                      "kind": "const",
+                      "n": 1
+                    },
+                    "colors": ["R"]
+                  }
+                ],
+                "else": []
+              }
+            ],
+            "description": "Whenever a land you control enters, Koth deals 1 damage to each opponent. If that land is a Mountain, add {R}."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sergeant-john-benton",
+      "name": "Sergeant John Benton",
+      "expected": "same",
+      "origin": "pilot chunk audit: correct",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "dealsCombatDamageToPlayer",
+              "subject": {
+                "kind": "self"
+              }
+            },
+            "optional": false,
+            "targets": [],
+            "effects": [
+              {
+                "op": "draw",
+                "count": {
+                  "kind": "damageDealt"
+                }
+              },
+              {
+                "op": "draw",
+                "count": {
+                  "kind": "damageDealt"
+                },
+                "player": "eventPlayer"
+              }
+            ],
+            "description": "Share Intelligence — Whenever Sergeant John Benton deals combat damage to a player, you and that player each draw that many cards."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sergeant-john-benton~drop-effect-n",
+      "name": "Sergeant John Benton",
+      "expected": "different",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: drop effect 0",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "dealsCombatDamageToPlayer",
+              "subject": {
+                "kind": "self"
+              }
+            },
+            "optional": false,
+            "targets": [],
+            "effects": [
+              {
+                "op": "draw",
+                "count": {
+                  "kind": "damageDealt"
+                },
+                "player": "eventPlayer"
+              }
+            ],
+            "description": "Share Intelligence — Whenever Sergeant John Benton deals combat damage to a player, you and that player each draw that many cards."
           }
         ]
       }

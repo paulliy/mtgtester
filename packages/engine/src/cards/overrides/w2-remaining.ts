@@ -171,7 +171,8 @@ export function registerW2RemainingOverrides(): void {
   defineCard(
     '9bdc1e63-1cf9-4ddb-a7d5-f2a2eb91bdfd',
     'Pearl-Ear, Imperial Advisor',
-    ['Whenever you cast an Aura spell that targets a modified permanent you control, draw a card.'],
+    // The interpreter reads this trigger since batch 65; the reviewed one below stays.
+    [],
     {
       triggers: [
         {

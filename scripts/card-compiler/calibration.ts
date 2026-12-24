@@ -202,6 +202,9 @@ const CAMPAIGN_AUDITED: { slug: string; trial: string }[] = [
     { slug: 'darien-king-of-kjeldor', chunk: '006' },
     { slug: 'geosurge', chunk: '007' },
     { slug: 'invisible-woman-sue-storm', chunk: '015' },
+    { slug: 'dragon-egg', chunk: '015' },
+    { slug: 'koth-the-geomancer', chunk: '015' },
+    { slug: 'sergeant-john-benton', chunk: '014' },
   ].map(({ slug, chunk }) => ({
     slug,
     trial: `docs/reviews/card-compiler-trial-chunk-${chunk}`,
