@@ -822,6 +822,10 @@ export class TableSocketHub {
             revision: pending.engineRevision,
             actionId: payload.actionId,
             ...(payload.targets === undefined ? {} : { targets: payload.targets }),
+            ...(payload.manaSplit === undefined ? {} : { manaSplit: payload.manaSplit }),
+            ...(payload.combatDamageSplit === undefined
+              ? {}
+              : { combatDamageSplit: payload.combatDamageSplit }),
           },
         });
         return;

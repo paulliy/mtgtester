@@ -32,6 +32,7 @@ export {
 export { ATTACKS_TARGET, NO_ATTACK_TARGET, NO_BLOCK_TARGET, PLAY_STYLES } from './engine';
 export { parseStrictJson, STRICT_JSON_MAX_DEPTH } from './json';
 export { assertNever } from './assert-never';
+export { splitKindOf, splitProblem } from './split-decision';
 
 // --- LegalAction.data key registry (ADR 0032) ---
 export {

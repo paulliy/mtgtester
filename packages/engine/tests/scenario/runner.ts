@@ -16,6 +16,7 @@ import {
   parseCardScenarioFile,
   scenarioAction,
   scenarioPattern,
+  scenarioSplit,
   scenarioTargets,
   type CardResolver,
   type CardScenario,
@@ -159,6 +160,7 @@ export function runScenario(
         ...(action.targets !== undefined || step!.targets !== undefined
           ? { targets: scenarioTargets(engine.getState(), request, action, step!) ?? [] }
           : {}),
+        ...scenarioSplit(engine.getState(), request, step!),
       });
       answered.push({ request, step: step! });
       next += 1;
