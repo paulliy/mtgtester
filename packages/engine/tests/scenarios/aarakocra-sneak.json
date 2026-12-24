@@ -15,28 +15,14 @@
     {
       "id": "aarakocra-sneak-enters",
       "title": "Aarakocra Sneak: take the initiative",
-      "clauses": [
-        1,
-        2
-      ],
-      "instructions": [
-        "Cast Aarakocra Sneak. In Secret Entrance, find Island."
-      ],
+      "clauses": [1, 2],
+      "instructions": ["Cast Aarakocra Sneak. In Secret Entrance, find Island."],
       "expectedOutcome": "Island is in hand.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Island",
-            "Island",
-            "Island",
-            "Island"
-          ],
-          "hand": [
-            "Aarakocra Sneak"
-          ],
-          "libraryTop": [
-            "Island"
-          ]
+          "battlefield": ["Island", "Island", "Island", "Island"],
+          "hand": ["Aarakocra Sneak"],
+          "libraryTop": ["Island"]
         }
       },
       "script": [
@@ -54,18 +40,14 @@
           "zone": {
             "player": "P1",
             "zone": "hand",
-            "has": [
-              "Island"
-            ]
+            "has": ["Island"]
           }
         },
         {
           "keywords": {
             "card": "Aarakocra Sneak",
             "player": "P1",
-            "has": [
-              "flying"
-            ]
+            "has": ["flying"]
           }
         }
       ]
@@ -73,27 +55,16 @@
     {
       "id": "aarakocra-sneak-upkeep",
       "title": "Aarakocra Sneak: your next upkeep",
-      "clauses": [
-        2
-      ],
+      "clauses": [2],
       "instructions": [
         "Cast Aarakocra Sneak and find Island. At the beginning of your next upkeep, move on to Forge and put the counters on Aarakocra Sneak."
       ],
       "expectedOutcome": "Aarakocra Sneak is a 3/6 with two +1/+1 counters.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Island",
-            "Island",
-            "Island",
-            "Island"
-          ],
-          "hand": [
-            "Aarakocra Sneak"
-          ],
-          "libraryTop": [
-            "Island"
-          ]
+          "battlefield": ["Island", "Island", "Island", "Island"],
+          "hand": ["Aarakocra Sneak"],
+          "libraryTop": ["Island"]
         }
       },
       "script": [

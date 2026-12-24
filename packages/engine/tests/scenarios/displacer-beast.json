@@ -5,23 +5,13 @@
     {
       "id": "displacer-beast-enters",
       "title": "Displacer Beast: enters",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Cast Displacer Beast and enter Tomb of Annihilation."
-      ],
+      "clauses": [1],
+      "instructions": ["Cast Displacer Beast and enter Tomb of Annihilation."],
       "expectedOutcome": "Each player loses 1 life.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Island",
-            "Island",
-            "Island"
-          ],
-          "hand": [
-            "Displacer Beast"
-          ]
+          "battlefield": ["Island", "Island", "Island"],
+          "hand": ["Displacer Beast"]
         }
       },
       "script": [
@@ -63,9 +53,7 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Displacer Beast"
-            ]
+            "has": ["Displacer Beast"]
           }
         }
       ]
@@ -73,22 +61,12 @@
     {
       "id": "displacer-beast-displacement",
       "title": "Displacer Beast: Displacement",
-      "clauses": [
-        2
-      ],
-      "instructions": [
-        "Activate Displacement with four Islands."
-      ],
+      "clauses": [2],
+      "instructions": ["Activate Displacement with four Islands."],
       "expectedOutcome": "Displacer Beast is in hand.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Displacer Beast",
-            "Island",
-            "Island",
-            "Island",
-            "Island"
-          ]
+          "battlefield": ["Displacer Beast", "Island", "Island", "Island", "Island"]
         }
       },
       "script": [
@@ -102,9 +80,7 @@
           "zone": {
             "player": "P1",
             "zone": "hand",
-            "has": [
-              "Displacer Beast"
-            ]
+            "has": ["Displacer Beast"]
           }
         }
       ]

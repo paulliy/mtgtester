@@ -23,38 +23,25 @@
     {
       "id": "kick-in-the-door-wall",
       "title": "Kick in the Door: past a Wall",
-      "clauses": [
-        1
-      ],
+      "clauses": [1],
       "instructions": [
         "Cast Kick in the Door on Scenario Bear, enter Tomb of Annihilation, then attack P2, who has Scenario Wall."
       ],
       "expectedOutcome": "Scenario Wall can’t block, so P2 loses 3 life from the damage and 1 from Trapped Entry.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Scenario Bear",
-            "Mountain",
-            "Mountain",
-            "Mountain"
-          ],
-          "hand": [
-            "Kick in the Door"
-          ]
+          "battlefield": ["Scenario Bear", "Mountain", "Mountain", "Mountain"],
+          "hand": ["Kick in the Door"]
         },
         "P2": {
-          "battlefield": [
-            "Scenario Wall"
-          ]
+          "battlefield": ["Scenario Wall"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "/^Cast Kick in the Door/",
-          "targets": [
-            "Scenario Bear"
-          ]
+          "targets": ["Scenario Bear"]
         },
         {
           "player": "P1",
@@ -63,9 +50,7 @@
         {
           "player": "P1",
           "choose": "Declare attackers",
-          "targets": [
-            "P2"
-          ]
+          "targets": ["P2"]
         }
       ],
       "continue": {

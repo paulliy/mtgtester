@@ -5,21 +5,12 @@
     {
       "id": "dungeon-map-enter",
       "title": "Dungeon Map: enter a dungeon",
-      "clauses": [
-        2
-      ],
-      "instructions": [
-        "Activate Dungeon Map with three Wastes and enter Tomb of Annihilation."
-      ],
+      "clauses": [2],
+      "instructions": ["Activate Dungeon Map with three Wastes and enter Tomb of Annihilation."],
       "expectedOutcome": "Trapped Entry makes each player lose 1 life.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Dungeon Map",
-            "Wastes",
-            "Wastes",
-            "Wastes"
-          ]
+          "battlefield": ["Dungeon Map", "Wastes", "Wastes", "Wastes"]
         }
       },
       "script": [
@@ -69,9 +60,7 @@
     {
       "id": "dungeon-map-second-room",
       "title": "Dungeon Map: the next room",
-      "clauses": [
-        2
-      ],
+      "clauses": [2],
       "instructions": [
         "Activate two copies of Dungeon Map. Enter Lost Mine of Phandelver, keep the card on top, then move on to Mine Tunnels."
       ],
@@ -88,9 +77,7 @@
             "Wastes",
             "Wastes"
           ],
-          "libraryTop": [
-            "Island"
-          ]
+          "libraryTop": ["Island"]
         }
       },
       "script": [
@@ -120,9 +107,7 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Treasure"
-            ]
+            "has": ["Treasure"]
           }
         }
       ]

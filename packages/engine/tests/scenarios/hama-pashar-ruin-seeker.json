@@ -5,22 +5,14 @@
     {
       "id": "hama-pashar-ruin-seeker-twice",
       "title": "Hama Pashar, Ruin Seeker: twice",
-      "clauses": [
-        1
-      ],
+      "clauses": [1],
       "instructions": [
         "Activate Dungeon Map with three Wastes and enter Tomb of Annihilation. Put the two triggers on the stack."
       ],
       "expectedOutcome": "Trapped Entry triggers twice, so each player loses 2 life.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Hama Pashar, Ruin Seeker",
-            "Dungeon Map",
-            "Wastes",
-            "Wastes",
-            "Wastes"
-          ]
+          "battlefield": ["Hama Pashar, Ruin Seeker", "Dungeon Map", "Wastes", "Wastes", "Wastes"]
         }
       },
       "script": [

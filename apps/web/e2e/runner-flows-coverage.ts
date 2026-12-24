@@ -213,8 +213,9 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
 
   /** Activate the ability of the P1 permanent `name` whose button matches `label`. */
   async function activateNamed(page: Page, name: string, label: RegExp): Promise<void> {
-    const source = permanent(page, 'P1', name).first();
-    await passUntil(page, source.and(actionable(page)));
+    // With two copies on the battlefield, the first may already be tapped.
+    const source = permanent(page, 'P1', name).and(actionable(page)).first();
+    await passUntil(page, source);
     await source.click();
     const button = page.locator('.source-actions').getByRole('button', { name: label }).first();
     if (await visibleSoon(button)) await button.click();
@@ -10583,12 +10584,15 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
     },
     'explore-the-underdark-lands': async (page) => {
       await castOnly(page, 'Explore the Underdark');
-      await passStackUntil(page, cardChoice(page, 'Island', 'Put onto the battlefield'));
-      await cardChoice(page, 'Island', 'Put onto the battlefield').click();
-      await passStackUntil(page, cardChoice(page, 'Swamp', 'Put onto the battlefield'));
-      await cardChoice(page, 'Swamp', 'Put onto the battlefield').click();
-      await passStackUntil(page, cardChoice(page, 'Plains', 'Put into your hand'));
-      await cardChoice(page, 'Plains', 'Put into your hand').click();
+      await passStackUntil(page, cardChoice(page, 'Island', 'Put onto the battlefield tapped'));
+      await cardChoice(page, 'Island', 'Put onto the battlefield tapped').click();
+      await passStackUntil(
+        page,
+        cardChoice(page, 'Swamp', 'Put onto the battlefield tapped').first(),
+      );
+      await cardChoice(page, 'Swamp', 'Put onto the battlefield tapped').first().click();
+      await passStackUntil(page, cardChoice(page, 'Plains', 'Put into your hand').first());
+      await cardChoice(page, 'Plains', 'Put into your hand').first().click();
       await passStackUntil(page, permanent(page, 'P1', 'Swamp'));
       await passStackUntil(page, hand(page, 'Plains'));
     },
@@ -10633,6 +10637,14 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
         .getByRole('button', { name: /Tomb of Annihilation/ })
         .first()
         .click();
+      await passStackUntil(
+        page,
+        page.getByRole('button', { name: /Trapped Entry: Each player/ }).first(),
+      );
+      await page
+        .getByRole('button', { name: /Trapped Entry: Each player/ })
+        .first()
+        .click();
       await passStackUntil(page, life(page, 'P1').filter({ hasText: '38' }));
       await passStackUntil(page, life(page, 'P2').filter({ hasText: '38' }));
       await passStackUntil(page, life(page, 'P3').filter({ hasText: '38' }));
@@ -10646,6 +10658,14 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       );
       await page
         .getByRole('button', { name: /Tomb of Annihilation/ })
+        .first()
+        .click();
+      await passStackUntil(
+        page,
+        page.getByRole('button', { name: /Trapped Entry: Each player/ }).first(),
+      );
+      await page
+        .getByRole('button', { name: /Trapped Entry: Each player/ })
         .first()
         .click();
       await passStackUntil(page, life(page, 'P1').filter({ hasText: '38' }));

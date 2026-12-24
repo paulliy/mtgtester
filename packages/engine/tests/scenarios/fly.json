@@ -15,10 +15,7 @@
     {
       "id": "fly-connects",
       "title": "Fly: combat damage",
-      "clauses": [
-        1,
-        2
-      ],
+      "clauses": [1, 2],
       "instructions": [
         "Attack P2 with Scenario Bear, enchanted with Fly, and enter Tomb of Annihilation."
       ],
@@ -41,9 +38,7 @@
         {
           "player": "P1",
           "choose": "Declare attackers",
-          "targets": [
-            "P2"
-          ]
+          "targets": ["P2"]
         },
         {
           "player": "P1",
@@ -77,9 +72,7 @@
           "keywords": {
             "card": "Scenario Bear",
             "player": "P1",
-            "has": [
-              "flying"
-            ]
+            "has": ["flying"]
           }
         }
       ]

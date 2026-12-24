@@ -15,31 +15,19 @@
     {
       "id": "bar-the-gate-creature",
       "title": "Bar the Gate: a creature spell",
-      "clauses": [
-        1
-      ],
+      "clauses": [1],
       "instructions": [
         "Cast Scenario Bear. P2 counters it with Bar the Gate and enters Tomb of Annihilation."
       ],
       "expectedOutcome": "Scenario Bear is in the graveyard and each player loses 1 life.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Wastes"
-          ],
-          "hand": [
-            "Scenario Bear"
-          ]
+          "battlefield": ["Wastes"],
+          "hand": ["Scenario Bear"]
         },
         "P2": {
-          "battlefield": [
-            "Island",
-            "Island",
-            "Island"
-          ],
-          "hand": [
-            "Bar the Gate"
-          ]
+          "battlefield": ["Island", "Island", "Island"],
+          "hand": ["Bar the Gate"]
         }
       },
       "script": [
@@ -50,9 +38,7 @@
         {
           "player": "P2",
           "choose": "/^Cast Bar the Gate/",
-          "targets": [
-            "Scenario Bear"
-          ]
+          "targets": ["Scenario Bear"]
         },
         {
           "player": "P2",
@@ -64,9 +50,7 @@
           "zone": {
             "player": "P1",
             "zone": "graveyard",
-            "has": [
-              "Scenario Bear"
-            ]
+            "has": ["Scenario Bear"]
           }
         },
         {

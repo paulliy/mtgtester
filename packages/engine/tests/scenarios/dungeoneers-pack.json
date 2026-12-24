@@ -5,24 +5,15 @@
     {
       "id": "dungeoneers-pack-open",
       "title": "Dungeoneer's Pack: open it",
-      "clauses": [
-        2
-      ],
+      "clauses": [2],
       "instructions": [
         "Activate Dungeoneer's Pack with two Wastes. The top two cards are Swamp and Island. Find Island in Secret Entrance."
       ],
       "expectedOutcome": "P1 has 43 life, Swamp and Island in hand, and a Treasure.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Dungeoneer's Pack",
-            "Wastes",
-            "Wastes"
-          ],
-          "libraryTop": [
-            "Swamp",
-            "Island"
-          ]
+          "battlefield": ["Dungeoneer's Pack", "Wastes", "Wastes"],
+          "libraryTop": ["Swamp", "Island"]
         }
       },
       "script": [
@@ -46,19 +37,14 @@
           "zone": {
             "player": "P1",
             "zone": "hand",
-            "has": [
-              "Swamp",
-              "Island"
-            ]
+            "has": ["Swamp", "Island"]
           }
         },
         {
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Treasure"
-            ]
+            "has": ["Treasure"]
           }
         }
       ]

@@ -15,9 +15,7 @@
     {
       "id": "dungeon-descent-venture",
       "title": "Dungeon Descent: tap a legend",
-      "clauses": [
-        3
-      ],
+      "clauses": [3],
       "instructions": [
         "Activate Dungeon Descent with four Wastes, tapping Scenario Captain, and enter Tomb of Annihilation."
       ],

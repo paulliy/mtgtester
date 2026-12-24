@@ -15,17 +15,13 @@
     {
       "id": "dungeon-delver-commander",
       "title": "Dungeon Delver: your commander",
-      "clauses": [
-        1
-      ],
+      "clauses": [1],
       "instructions": [
         "With your commander, Scenario Captain, on the battlefield, activate Dungeon Map and enter Tomb of Annihilation."
       ],
       "expectedOutcome": "Trapped Entry triggers twice, so each player loses 2 life.",
       "commanders": {
-        "P1": [
-          "Scenario Captain"
-        ]
+        "P1": ["Scenario Captain"]
       },
       "seats": {
         "P1": {

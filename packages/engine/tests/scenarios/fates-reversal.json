@@ -15,25 +15,16 @@
     {
       "id": "fates-reversal-return",
       "title": "Fates' Reversal: a creature card",
-      "clauses": [
-        1
-      ],
+      "clauses": [1],
       "instructions": [
         "Cast Fates' Reversal on Scenario Bear in the graveyard and enter Tomb of Annihilation."
       ],
       "expectedOutcome": "Scenario Bear is in hand and each player loses 1 life.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Swamp",
-            "Swamp"
-          ],
-          "graveyard": [
-            "Scenario Bear"
-          ],
-          "hand": [
-            "Fates' Reversal"
-          ]
+          "battlefield": ["Swamp", "Swamp"],
+          "graveyard": ["Scenario Bear"],
+          "hand": ["Fates' Reversal"]
         }
       },
       "script": [
@@ -55,9 +46,7 @@
           "zone": {
             "player": "P1",
             "zone": "hand",
-            "has": [
-              "Scenario Bear"
-            ]
+            "has": ["Scenario Bear"]
           }
         },
         {
