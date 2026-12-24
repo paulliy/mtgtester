@@ -85,7 +85,7 @@ const p1 = (choose: string, targets?: string[]) => ({
 
 const MODELED = fixture.cards
   .map(({ card }) => card.name)
-  .filter((name) => !['Wall of Roots', 'Night Soil'].includes(name));
+  .filter((name) => name !== 'Night Soil');
 
 describe('activation costs', () => {
   it.each(MODELED)('%s parses with no unread line', (name) => {
@@ -323,9 +323,7 @@ describe('activation costs', () => {
     ).toThrow(/unused step/);
   });
 
-  it('costs-refused-elsewhere — Wall of Roots stays unread, as do these costs on spells', () => {
-    expect(interpretCard(pinned('Wall of Roots')).modeled).toBe(false);
-    expect(probe('{T}, Exile a card from your graveyard: Add {G}.').modeled).toBe(false);
+  it('costs-refused-elsewhere — these costs stay unread on spells', () => {
     for (const cost of [
       "return a land you control to its owner's hand",
       'exile a creature card from your graveyard',
