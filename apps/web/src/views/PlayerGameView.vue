@@ -1195,12 +1195,10 @@ const hasKeyboardFocus = (id: ObjectId): boolean =>
   keyboardFocusedId.value === id && permanentUsable(id);
 
 /** Tab and Enter on a permanent, while clicking it would do something. */
-function permanentKeys(
-  group: { permanent: { id: ObjectId; name: string } },
-  act: () => void,
-): BoardKeyAttrs {
-  const { id, name } = group.permanent;
-  return boardKeys(permanentUsable(id), name, act, (focused) => {
+function permanentKeys(group: { permanent: { id: ObjectId } }, act: () => void): BoardKeyAttrs {
+  const { id } = group.permanent;
+  // The tile's own text says more than a name would: power, toughness, tapped, counters.
+  return boardKeys(permanentUsable(id), null, act, (focused) => {
     keyboardFocusedId.value = focused ? id : null;
   });
 }

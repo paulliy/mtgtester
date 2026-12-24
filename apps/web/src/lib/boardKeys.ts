@@ -4,6 +4,8 @@
  * `v-bind`; it is empty while a click would do nothing, so Tab only stops where there is something
  * to do.
  *
+ * `label` is null where the element's own text already names it.
+ *
  * Enter and Space act only when the keyboard put the focus there. A mouse click focuses the
  * element too, and after one those keys must still confirm the choice or pass priority.
  */
@@ -25,7 +27,7 @@ export function focusedByKeyboard(event: FocusEvent): boolean {
 
 export function boardKeys(
   usable: boolean,
-  label: string,
+  label: string | null,
   act: () => void,
   onKeyboardFocus?: (focused: boolean) => void,
 ): BoardKeyAttrs {
@@ -33,7 +35,7 @@ export function boardKeys(
   return {
     role: 'button',
     tabindex: 0,
-    'aria-label': label,
+    ...(label === null ? {} : { 'aria-label': label }),
     onFocus: (event) => {
       keyboardFocused = focusedByKeyboard(event) ? event.currentTarget : null;
       onKeyboardFocus?.(keyboardFocused !== null);

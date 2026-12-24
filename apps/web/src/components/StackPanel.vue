@@ -66,11 +66,7 @@ const nameOf = computed(() => {
         <!-- The keyboard's way in sits on the text, so the entry stays a list item. -->
         <span
           class="desc"
-          v-bind="
-            boardKeys(isLegalTarget?.(obj.id) === true, obj.description, () =>
-              emit('select', obj.id),
-            )
-          "
+          v-bind="boardKeys(isLegalTarget?.(obj.id) === true, null, () => emit('select', obj.id))"
           >{{ obj.description }}</span
         >
         <span v-if="obj.targets.length > 0" class="targets">
