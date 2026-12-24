@@ -217,6 +217,7 @@ const roundLabel = computed(() => {
   </aside>
   <PlayerGameView v-if="store.gameMode === 'singlePlayer' && !store.gameOver" />
   <div v-else class="game">
+    <h1 class="dt-sr">Watched game</h1>
     <!-- Game status lives in the app's top bar, so the board keeps the height of a second bar. -->
     <Teleport to="#top-bar-status" defer>
       <span v-if="state" class="phase-badge">{{ roundLabel }}</span>
@@ -290,7 +291,7 @@ const roundLabel = computed(() => {
       <p v-for="(error, index) in store.errors" :key="index">{{ error }}</p>
     </div>
 
-    <main v-if="state" class="layout" :class="{ 'info-open': infoOpen }">
+    <div v-if="state" class="layout" :class="{ 'info-open': infoOpen }">
       <StackPanel :state="state" class="stack-strip" />
       <CombatLane
         v-if="!laneHidden && combatLane !== null"
@@ -354,7 +355,7 @@ const roundLabel = computed(() => {
           "
         />
       </aside>
-    </main>
+    </div>
 
     <p v-else class="waiting-board">Waiting for the first board state…</p>
 
