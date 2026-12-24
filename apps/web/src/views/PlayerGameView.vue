@@ -5576,12 +5576,24 @@ button.selected,
   .opponents {
     grid-template-columns: minmax(0, 1fr) !important;
   }
-  /* Stacked seats get fixed heights, so their tiles have a zone to size to. */
-  .opponent {
-    height: 14rem;
+  /* The page scrolls, so a board grows with its rows instead of hiding them in a scroller of its
+     own. Its tiles are sized to the zone's minimum height (`useZoneSizes`). */
+  .opponent > .permanents,
+  .me-zone > .permanents,
+  .land-area .permanents.lands {
+    flex: none;
+    overflow-y: hidden;
+  }
+  .opponent > .permanents {
+    min-height: 7rem;
+  }
+  .me-zone > .permanents {
+    min-height: 9.25rem;
+  }
+  .land-area .permanents.lands {
+    min-height: 5.5rem;
   }
   .opponent.out {
-    height: auto;
     min-height: 5rem;
   }
   .opponent + .opponent {
@@ -5590,15 +5602,15 @@ button.selected,
   }
   .human-zone {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto 22rem 8rem auto auto auto;
+    grid-template-rows: auto auto minmax(8rem, auto) auto auto auto;
     grid-template-areas: 'head' 'cols' 'lands' 'rail' 'zones' 'hand';
   }
   .human-zone.no-hand {
-    grid-template-rows: auto 22rem 8rem auto auto auto;
+    grid-template-rows: auto auto minmax(8rem, auto) auto auto auto;
   }
   .me-cols {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto;
     gap: 0.5rem;
   }
   .me-rail {
@@ -5771,6 +5783,18 @@ button.selected,
   }
   .opponent > header .seat-sub > .deck-colors {
     margin-right: 0.4em;
+  }
+  /* A player who is out keeps only a sliver, so their name takes a whole line under the rest. */
+  .opponent.out > header .seat-name {
+    grid-area: 2 / 1 / 3 / -1;
+    overflow-wrap: anywhere;
+  }
+  .opponent.out > header .seat-sub {
+    grid-area: 1 / 2 / 2 / 6;
+  }
+  .opponent.out > header > .id-badge,
+  .opponent.out > header > .life-badge {
+    grid-row: 1;
   }
 }
 

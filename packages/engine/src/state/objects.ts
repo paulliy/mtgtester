@@ -5800,6 +5800,12 @@ export function queueCastTriggers(ctx: GameContext, spell: EngineStackObject): v
 
   queueSpellWatcherTriggers(ctx, spell, candidate, manaValue, ordinalMatches);
 
+  // "When that mana is spent to cast a red instant or sorcery spell, copy that spell" (Pyromancer's
+  // Goggles) was queued by the payment, before the spell was complete enough to be copied.
+  for (const pending of ctx.state.pendingTriggers)
+    if (pending.controllerId === spell.controllerId && pending.sourceCardId.startsWith('mana:'))
+      pending.ability = bindCastSpell(ctx, pending.ability, spell);
+
   // "When you cast this spell" (Desolation Twin): the spell's own ability triggers from the stack
   // (CR 603.2, 112.6) under its caster's control, before the spell resolves.
   for (const ability of def.triggers) {
