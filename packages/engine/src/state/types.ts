@@ -568,6 +568,8 @@ export interface EngineCardObject extends EngineObject, CastRecord {
   >;
   /** Mana from Treasure permanents spent to cast this card, retained until it enters. */
   treasureManaSpentToCast?: number;
+  /** Creatures tapped for convoke to cast this card, retained until it enters. */
+  creaturesConvokedToCast?: number;
   /** When this card arrived in the graveyard, for a static ability that works there (Anger). */
   graveyardTimestamp?: number;
   /** The turn this card was put into the graveyard it is in, and whether from the battlefield. */
@@ -1548,6 +1550,10 @@ export interface TurnHistory {
    * player (freerunning, CR 702.173a).
    */
   assassinOrCommanderDamagedPlayer?: Record<PlayerId, true>;
+  /** The players each permanent has dealt damage to, by the permanent's object id. */
+  damagedPlayers?: Record<ObjectId, PlayerId[]>;
+  /** Players dealt combat damage by a legendary creature (Blitzball). */
+  combatDamagedByLegendaryCreature?: Record<PlayerId, true>;
   /** Players a permanent was put into the hand of from the battlefield (by owner). */
   permanentToHand?: Record<PlayerId, true>;
   /** Players who committed a crime (CR 700.13). */

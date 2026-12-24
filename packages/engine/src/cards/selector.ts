@@ -101,6 +101,8 @@ export interface SelectorCandidate {
   combatRole?: 'attacking' | 'blocking' | null;
   /** An attacker that was blocked this combat, even if the blocker has left (CR 509.1h). */
   blocked?: boolean;
+  /** An attacker no creature was declared to block, once blockers were declared (CR 509.1h). */
+  unblocked?: boolean;
   /** The player this permanent is attacking, when it attacks a player (not a planeswalker). */
   attackingDefenderId?: string | null;
   attackingDefendingPlayerId?: string;
@@ -108,6 +110,8 @@ export interface SelectorCandidate {
   attackedThisTurn?: boolean;
   /** Was dealt damage this turn (CR 120.3; -1/-1 counters from infect count, 702.90e). */
   dealtDamageThisTurn?: boolean;
+  /** EVENT-ONLY: the players this object has dealt damage to this turn. */
+  damagedPlayersThisTurn?: readonly string[];
   /** Not summoning sick: controlled continuously since its controller's turn began (CR 302.6). */
   controlledSinceTurnStart?: boolean;
   /**
@@ -241,8 +245,10 @@ export type Selector =
    * announced for the ability (CR 107.3a). `bindAnnouncedX` turns it into a number as the ability
    * is activated; unbound it matches nothing.
    */
-  | { kind: 'manaValueIsX' }
-  | { kind: 'manaValueAtMostX' }
+  | { kind: 'manaValueIsX'; /** "mana value X plus 1" (Sidisi) */ plus?: number }
+  | { kind: 'manaValueAtMostX'; /** "mana value less than X" (Scrap Welder) is -1 */ plus?: number }
+  /** "with power X or less" (Aryel), X announced for the ability like the two above. */
+  | { kind: 'powerAtMostX' }
   /**
    * "with mana cost {0} or {1}" (Urza's Saga): the printed mana cost itself, not its mana value,
    * so {X} or no mana cost at all never matches. Not event-only, as for the mana value.
@@ -300,7 +306,7 @@ export type Selector =
   /** "a creature spell that has an Adventure" (Edgewall Innkeeper, CR 715.2): the spell's card. */
   | { kind: 'hasAdventure' }
   | { kind: 'inCombat' }
-  | { kind: 'combatRole'; role: 'attacking' | 'blocking' | 'blocked' }
+  | { kind: 'combatRole'; role: 'attacking' | 'blocking' | 'blocked' | 'unblocked' }
   /** A resolving attack trigger's "that player": compare against the event's defender. */
   | { kind: 'attackingEventPlayer' }
   /**
@@ -322,6 +328,8 @@ export type Selector =
   | { kind: 'attackedThisTurn' }
   /** EVENT-ONLY: "that was dealt damage this turn" (You Are Already Dead), infect damage included. */
   | { kind: 'dealtDamageThisTurn' }
+  /** "… that dealt damage to you this turn" (Spear of Heliod): to the ability's controller. */
+  | { kind: 'dealtDamageToYouThisTurn' }
   /**
    * EVENT-ONLY: its controller has controlled it continuously since their turn began (CR 302.6),
    * read during that controller's own turn — "each creature they didn't control continuously
@@ -411,8 +419,17 @@ export function bindChosenOption(selector: Selector, chosen: string | undefined)
   }
 }
 
-/** Whether an ability has a "mana value X" in it: asked for every activation offered. */
-const readsAnnouncedX = new WeakMap<object, boolean>();
+const announcedXReaders = new WeakMap<object, boolean>();
+
+/** Whether an ability or cost has a "mana value X" in it: asked for every activation offered. */
+export function readsAnnouncedX(value: object): boolean {
+  let reads = announcedXReaders.get(value);
+  if (reads === undefined) {
+    reads = JSON.stringify(value).match(/"(manaValue(IsX|AtMostX)|powerAtMostX)"/) !== null;
+    announcedXReaders.set(value, reads);
+  }
+  return reads;
+}
 
 /**
  * `value` (an ability, a cost, a target spec) with every "mana value X" in it fixed at the
@@ -420,18 +437,15 @@ const readsAnnouncedX = new WeakMap<object, boolean>();
  * (CR 707.10).
  */
 export function bindAnnouncedX<T extends object>(value: T, x: number): T {
-  let reads = readsAnnouncedX.get(value);
-  if (reads === undefined) {
-    reads = JSON.stringify(value).match(/"manaValue(IsX|AtMostX)"/) !== null;
-    readsAnnouncedX.set(value, reads);
-  }
-  if (!reads) return value;
+  if (!readsAnnouncedX(value)) return value;
   const bind = (node: unknown): unknown => {
     if (Array.isArray(node)) return node.map(bind);
     if (node === null || typeof node !== 'object') return node;
     const record = node as Record<string, unknown>;
-    if (record['kind'] === 'manaValueAtMostX') return manaValueAtMost(x);
-    if (record['kind'] === 'manaValueIsX') return allOf(manaValueAtMost(x), manaValueAtLeast(x));
+    const n = x + ((record['plus'] as number | undefined) ?? 0);
+    if (record['kind'] === 'powerAtMostX') return powerAtMost(x);
+    if (record['kind'] === 'manaValueAtMostX') return manaValueAtMost(n);
+    if (record['kind'] === 'manaValueIsX') return allOf(manaValueAtMost(n), manaValueAtLeast(n));
     return Object.fromEntries(Object.entries(record).map(([key, each]) => [key, bind(each)]));
   };
   return bind(value) as T;
@@ -500,6 +514,7 @@ export function selectorIsEventOnly(selector: Selector): boolean {
     case 'powerAtLeast':
     case 'powerAtMost':
     case 'powerAtMostSource':
+    case 'powerAtMostX':
     case 'manaValueAtMostSourcePower':
     case 'isModified':
     case 'powerEqualsToughness':
@@ -514,6 +529,7 @@ export function selectorIsEventOnly(selector: Selector): boolean {
     case 'attackingEventPlayer':
     case 'attackingYouOrYourPlaneswalker':
     case 'dealtDamageThisTurn':
+    case 'dealtDamageToYouThisTurn':
     case 'attackedThisTurn':
     case 'controlledSinceTurnStart':
       return true;
@@ -627,6 +643,8 @@ export function selectMatches(
     case 'dealtDamageThisTurn':
       gameStateRead();
       return candidate.dealtDamageThisTurn === true;
+    case 'dealtDamageToYouThisTurn':
+      return candidate.damagedPlayersThisTurn?.includes(source.controllerId) === true;
     case 'controlledSinceTurnStart':
       gameStateRead();
       return candidate.controlledSinceTurnStart === true;
@@ -686,6 +704,7 @@ export function selectMatches(
       return candidate.manaValue !== undefined && candidate.manaValue >= selector.n;
     case 'manaValueIsX':
     case 'manaValueAtMostX':
+    case 'powerAtMostX':
       return false;
     case 'manaCostIs':
       return (
@@ -729,6 +748,11 @@ export function selectMatches(
     case 'inCombat':
       return candidate.inCombat === true;
     case 'combatRole':
+      if (selector.role === 'unblocked') {
+        // An attacker becomes unblocked as the step changes, with nothing else about it changed.
+        gameStateRead();
+        return candidate.unblocked === true;
+      }
       return selector.role === 'blocked'
         ? candidate.blocked === true
         : candidate.combatRole === selector.role;

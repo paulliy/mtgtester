@@ -59,6 +59,7 @@ import {
   unearthAbility,
 } from './grammar/zone-grants';
 import { parseScalingCostReduction } from './grammar/scaling-costs';
+import { costsAnnounceX } from './x-costs';
 import { parseCrewPower } from './grammar/crew';
 import { knowsX } from './grammar/player-verb';
 import {
@@ -81,6 +82,7 @@ import {
   parseTargetClause,
   parseTriggerSubject,
   ANNOUNCED_X,
+  markAnnouncedX,
 } from './grammar/subject';
 import type { CountSlotAllocator, SlotAllocator } from './grammar/subject';
 import { parseCountPhrase, parseDynamicCountValue } from './grammar/amount';
@@ -1702,15 +1704,8 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
   // "Destroy target noncreature artifact with mana value X" (Gorilla Shaman): the X in the cost.
   // A search has its own reading of it (Fiend Artisan).
   const split =
-    costs.some((c) => c.kind === 'mana' && (c.cost.x ?? 0) > 0) &&
-    !/\bsearch your library\b/.test(printedSplit.effectText)
-      ? {
-          ...printedSplit,
-          effectText: printedSplit.effectText.replace(
-            /\bwith mana value x\b(?!.*\bwhere x\b)/g,
-            `with mana value ${ANNOUNCED_X}`,
-          ),
-        }
+    costsAnnounceX(costs) && !/\bsearch your library\b/.test(printedSplit.effectText)
+      ? { ...printedSplit, effectText: markAnnouncedX(printedSplit.effectText) }
       : printedSplit;
   if (costs.some((c) => c.kind === 'loyalty') || card.types.includes('Planeswalker')) {
     timing = 'sorcery';
@@ -1835,9 +1830,7 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
   if (effects.length === 0) {
     let lastTarget: number | undefined;
     let lastPlayerTarget: number | undefined;
-    const announcesX = costs.some(
-      (c) => c.kind === 'tapXOthers' || (c.kind === 'mana' && (c.cost.x ?? 0) > 0),
-    );
+    const announcesX = costsAnnounceX(costs);
     for (const printed of splitSentences(split.effectText)) {
       // "Put a +1/+1 counter on this creature. It gains vigilance until end of turn." (Mushroom
       // Watchdogs): after sentences that acted only on the source, "it" is the source.
@@ -5328,6 +5321,8 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
   const ruleStatics: RuleStatic[] = [];
   const entersWithCounters: Record<string, number | Value> = {};
   let entersWithCounterOfChoice: CardDefinition['entersWithCounterOfChoice'];
+  let entersWithCountersAfterChoice: CardDefinition['entersWithCountersAfterChoice'];
+  let castRestriction: Condition | undefined;
   let entersUnlessDiscard: CardDefinition['entersUnlessDiscard'];
   let cantBlock = false;
   const graveyardStatics: StaticEffect[] = [];
@@ -6710,7 +6705,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     // Static replacement effects that add counters to other permanents as they enter.
     {
       const fixedAdditional = lower.match(
-        /^each (.+) enters with an additional ([+-][0-9]+[/][+-][0-9]+) counter on (?:it|them)$/,
+        /^each (.+) enters with an additional ([+-][0-9]+[/][+-][0-9]+|loyalty) counter on (?:it|them)$/,
       );
       if (fixedAdditional !== null) {
         const affects = parseSubject(fixedAdditional[1] as string, card);
@@ -6798,6 +6793,49 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
           continue;
         }
       }
+      // "~ escapes with two +1/+1 counters on it" (Woe Strider, CR 702.138c): only when the spell
+      // that became it was cast for its escape cost.
+      const escapes = lower.match(/^~ escapes with (\w+) ([+-]\d+\/[+-]\d+) counters? on it$/);
+      if (escapes !== null && entersWithCounters[escapes[2] as string] === undefined) {
+        const count = parseCountPhrase(escapes[1] as string);
+        if (count !== null) {
+          entersWithCounters[escapes[2] as string] = {
+            kind: 'ifCondition',
+            condition: { kind: 'escaped' },
+            of: count,
+          };
+          continue;
+        }
+      }
+      // "~ enters with a number of stun counters on it equal to three minus X. If X is 2 or less,
+      // it enters tapped." (Slumbering Trudge), X announced as it was cast.
+      const minusX = lower.match(
+        /^~ enters with a number of ([a-z]+) counters on it equal to (\w+) minus x\. if x is (\d+) or less, it enters tapped$/,
+      );
+      if (minusX !== null && entersTappedUnless === undefined && !entersTapped) {
+        const from = parseAmount(minusX[2] as string);
+        if (from !== null && entersWithCounters[minusX[1] as string] === undefined) {
+          entersWithCounters[minusX[1] as string] = { kind: 'minusX', n: from };
+          entersTappedUnless = { kind: 'announcedXAtLeast', n: Number(minusX[3]) + 1 };
+          continue;
+        }
+      }
+      // "As this artifact enters, choose a creature type. ~ enters with a fellowship counter on it
+      // for each creature you control of the chosen type." (Banner of Kinship).
+      const chosenKinship = lower.match(
+        /^as (?:~|this [a-z]+) enters, choose a creature type\. ~ enters with an? ([a-z]+) counter on it for each creature you control of the chosen type$/,
+      );
+      if (chosenKinship !== null) {
+        chosenCreatureType = true;
+        entersWithCountersAfterChoice = {
+          [chosenKinship[1] as string]: {
+            kind: 'countPermanents',
+            selector: allOf(ofType('Creature'), CHOSEN_SUBTYPE),
+            scope: 'you',
+          },
+        };
+        continue;
+      }
       // "~ enters with a +1/+1 counter on it for each creature that died this turn" (Sautekh
       // Immortal): the same replacement, counted as it enters.
       const forEach = lower.match(
@@ -6810,7 +6848,9 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         const count: Value | null =
           forEach[3] === 'creature that died this turn'
             ? { kind: 'creaturesDiedThisTurn' }
-            : parseDynamicCountValue('the number of ' + (forEach[3] as string), card);
+            : forEach[3] === 'creature that convoked it'
+              ? { kind: 'creaturesThatConvoked' }
+              : parseDynamicCountValue('the number of ' + (forEach[3] as string), card);
         if (per !== null && per.kind === 'const' && count !== null) {
           entersWithCounters[forEach[2] as string] =
             per.n === 1 ? count : { kind: 'times', of: count, n: per.n };
@@ -6855,7 +6895,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         }
       }
       const dynamic = lower.match(
-        /^~ enters (?:the battlefield )?with (?:a number of )?([+-][0-9]+[/][+-][0-9]+) counters? on it equal to (.+)$/,
+        /^~ enters (?:the battlefield )?with (?:a number of )?([+-][0-9]+[/][+-][0-9]+|[a-z]+) counters? on it equal to (.+)$/,
       );
       if (dynamic !== null) {
         const count = parseDynamicCountValue(dynamic[2] as string, card);
@@ -6961,9 +7001,24 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         }
       }
     }
+    // "~ can't attack during extra turns" (Medomai the Ageless).
+    if (lower === "~ can't attack during extra turns") {
+      ruleStatics.push({
+        kind: 'cantAttackOrBlockUnless',
+        attack: true,
+        block: false,
+        unless: { kind: 'not', of: { kind: 'extraTurn' } },
+      });
+      continue;
+    }
     // "~ can't attack or block unless you control seven or more lands" (Topiary Stomper). A
     // condition about the defending player ("unless defending player controls an Island") is a
     // different rule (it depends on whom it attacks), so it stays unparsed.
+    // "You can't cast ~ during your first, second, or third turns of the game" (Serra Avenger).
+    if (lower === "you can't cast ~ during your first, second, or third turns of the game") {
+      castRestriction = { kind: 'not', of: { kind: 'yourEarlyTurn', n: 3 } };
+      continue;
+    }
     {
       const m = lower.match(/^~ can't (attack or block|attack|block) unless (.+)$/);
       if (m !== null && !/defending player/.test(m[2] as string)) {
@@ -7542,7 +7597,13 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       }
       if (discount !== null) {
         const noun = (discount[3] as string).toLowerCase();
-        const selector = parseSubject(noun, card);
+        // "for each legendary creature and planeswalker you control" (Mobilized District): each
+        // legendary permanent of either type.
+        const eitherLegendary = noun.match(/^legendary (creature) and (planeswalker) you control$/);
+        const selector =
+          eitherLegendary !== null
+            ? allOf(ofSupertype('Legendary'), anyOf(ofType('Creature'), ofType('Planeswalker')))
+            : parseSubject(noun, card);
         const count: Value | null =
           selector !== null
             ? { kind: 'countPermanents', selector, scope: 'you' }
@@ -8076,6 +8137,8 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       ...(entersTappedUnless !== undefined ? { entersTappedUnless } : {}),
       ...(Object.keys(entersWithCounters).length > 0 ? { entersWithCounters } : {}),
       ...(entersWithCounterOfChoice === undefined ? {} : { entersWithCounterOfChoice }),
+      ...(entersWithCountersAfterChoice === undefined ? {} : { entersWithCountersAfterChoice }),
+      ...(castRestriction === undefined ? {} : { castRestriction }),
       ...(entersUnlessDiscard === undefined ? {} : { entersUnlessDiscard }),
       ...(additionalCountersOnEntry.length > 0 ? { additionalCountersOnEntry } : {}),
       ...(pathwayLand !== null

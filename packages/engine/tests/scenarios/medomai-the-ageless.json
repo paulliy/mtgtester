@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "card": "Medomai the Ageless",
+  "scenarios": [
+    {
+      "id": "medomai-the-ageless-extra-turn",
+      "title": "Medomai the Ageless: extra turn",
+      "clauses": [1, 2, 3],
+      "instructions": [
+        "Attack P2 with Medomai. Then go through P1's extra turn, where Medomai can't attack."
+      ],
+      "expectedOutcome": "P2 has 36 life after both turns.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Medomai the Ageless"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true,
+        "throughNextTurn": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        },
+        {
+          "keywords": {
+            "card": "Medomai the Ageless",
+            "player": "P1",
+            "has": ["flying"]
+          }
+        }
+      ]
+    }
+  ]
+}

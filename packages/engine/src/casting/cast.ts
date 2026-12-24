@@ -1323,6 +1323,9 @@ function* proposeCast(
     ...(manaPayment.treasureManaSpent > 0
       ? { treasureManaSpentToCast: manaPayment.treasureManaSpent }
       : {}),
+    ...(manaPayment.creaturesConvoked > 0
+      ? { creaturesConvokedToCast: manaPayment.creaturesConvoked }
+      : {}),
     ...(escaped ? { escaped: true } : {}),
     ...(evoked ? { evoked: true } : {}),
     ...(impended ? { impended: true } : {}),

@@ -878,6 +878,17 @@ export function* dealDamageToPlayer(
       ctx.state.combatDamagePlayersBySource[source.cardId] = [...bySource, target.id];
     }
   }
+  if (source.id !== undefined) {
+    const byObject = ((ctx.state.turnHistory ??= {}).damagedPlayers ??= {});
+    if (byObject[source.id]?.includes(target.id) !== true)
+      byObject[source.id] = [...(byObject[source.id] ?? []), target.id];
+  }
+  if (opts.combat) {
+    const dealer = ctx.state.battlefield.find((permanent) => permanent.id === source.id);
+    const facts = dealer === undefined ? undefined : computeCharacteristics(ctx, dealer);
+    if (facts?.types.includes('Creature') && facts.supertypes.includes('Legendary'))
+      ((ctx.state.turnHistory ??= {}).combatDamagedByLegendaryCreature ??= {})[target.id] = true;
+  }
   // Freerunning (CR 702.173a) reads the source as it dealt the damage.
   if (opts.combat) {
     const dealer = ctx.state.battlefield.find((permanent) => permanent.id === source.id);
@@ -16382,6 +16393,8 @@ export function* payManaCost(
   spellHaste?: true | 'permanent';
   treasureManaSpent: number;
   manaSpent: number;
+  /** Creatures tapped for convoke: each paid one mana of the cost (CR 702.51a). */
+  creaturesConvoked: number;
 }> {
   const excluded = new Set(excludedSourceCardIds);
   const allows = allowanceFor(ctx, player.id, purpose);
@@ -16704,6 +16717,7 @@ export function* payManaCost(
         ? spent.filter((entry) => entry.fromTreasure === true).length
         : 0,
     manaSpent,
+    creaturesConvoked: spent.filter((entry) => entry.convoked === true).length,
   };
 }
 
@@ -16891,7 +16905,7 @@ function* payAbilityCostsNow(
           const outcome = yield {
             decisionType: 'general',
             player: player.id,
-            prompt: `${perm.name}: choose artifact ${i + 1} of ${announcedX} to tap as an activation cost.`,
+            prompt: `${perm.name}: choose permanent ${i + 1} of ${announcedX} to tap as an activation cost.`,
             options: options.map((candidate) => ({
               type: 'tapCost',
               description: `Tap ${candidate.name}`,

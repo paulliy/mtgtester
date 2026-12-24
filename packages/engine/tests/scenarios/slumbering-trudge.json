@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "card": "Slumbering Trudge",
+  "scenarios": [
+    {
+      "id": "slumbering-trudge-x-one",
+      "title": "Slumbering Trudge: X is 1",
+      "clauses": [1],
+      "instructions": ["Cast Slumbering Trudge with X=1, using two Forests."],
+      "expectedOutcome": "It is tapped with two stun counters.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Forest", "Forest"],
+          "hand": ["Slumbering Trudge"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Slumbering Trudge.*X=1/"
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Slumbering Trudge",
+            "equals": true,
+            "player": "P1"
+          }
+        },
+        {
+          "counters": {
+            "card": "Slumbering Trudge",
+            "counter": "stun",
+            "equals": 2
+          }
+        }
+      ]
+    }
+  ]
+}

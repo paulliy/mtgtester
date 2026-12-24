@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "card": "Valiant Changeling",
+  "supportCards": [
+    {
+      "name": "Scenario Cub",
+      "typeLine": "Creature — Bear Warrior",
+      "manaCost": "{G}",
+      "oracleText": "",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Knight",
+      "typeLine": "Creature — Human Warrior",
+      "manaCost": "{W}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "valiant-changeling-types",
+      "title": "Valiant Changeling: four creature types",
+      "clauses": [1, 2, 3],
+      "instructions": [
+        "With Scenario Cub, a Bear Warrior, and Scenario Knight, a Human Warrior, cast Valiant Changeling with four Plains."
+      ],
+      "expectedOutcome": "It costs {2}{W}{W} and is on the battlefield with double strike.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Scenario Cub",
+            "Scenario Knight",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains"
+          ],
+          "hand": ["Valiant Changeling"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Valiant Changeling/"
+        }
+      ],
+      "expect": [
+        {
+          "keywords": {
+            "card": "Valiant Changeling",
+            "player": "P1",
+            "has": ["double strike"]
+          }
+        }
+      ]
+    }
+  ]
+}

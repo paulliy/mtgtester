@@ -53,12 +53,19 @@ import {
   tapReadCount,
 } from '../cards/selector';
 import { CREATURE_TYPES, LAND_TYPES } from '../cards/creature-types';
-import { evaluateValue, isCountedAttachment, isDynamicValue } from '../cards/value';
+import {
+  cardsInCountedZone,
+  evaluateValue,
+  isCountedAttachment,
+  isDynamicValue,
+  layerEvaluable,
+} from '../cards/value';
+import { greatestPowerInGraveyard } from './values';
 import type { LayerValueScope, Value } from '../cards/value';
 import type { ManaUnit } from '../mana/cost';
 import { manaValueOf, parseManaCost, type ParsedManaCost } from '../mana/cost';
 import type { EnginePermanent, GameContext } from '../state/types';
-import { cardZoneCandidate } from '../state/queries';
+import { blockersWereDeclared, cardZoneCandidate } from '../state/queries';
 import {
   battlefieldHasCard,
   getCached,
@@ -796,11 +803,18 @@ export function candidateOf(
     isEquipped,
     inCombat: perm.attacking !== null || perm.blocking !== null,
     blocked: perm.attacking !== null && perm.blockedByOrdered.length > 0,
+    unblocked:
+      perm.attacking !== null &&
+      perm.blockedByOrdered.length === 0 &&
+      blockersWereDeclared(ctx.state.step),
     combatRole: perm.attacking !== null ? 'attacking' : perm.blocking !== null ? 'blocking' : null,
     // The player attacked itself: null when it attacks a planeswalker, so "attacking you / an
     // opponent / that player" selectors don't match an attack on their planeswalker.
     attackedThisTurn: perm.attackedThisTurn === true,
     dealtDamageThisTurn: perm.dealtDamageTurn === ctx.state.turnNumber,
+    ...(ctx.state.turnHistory?.damagedPlayers?.[perm.id] === undefined
+      ? {}
+      : { damagedPlayersThisTurn: ctx.state.turnHistory.damagedPlayers[perm.id] }),
     controlledSinceTurnStart: !perm.summoningSick,
     attackingDefenderId: perm.attackingPlaneswalker === null ? perm.attacking : null,
     ...(defendingPlayer === undefined ? {} : { attackingDefendingPlayerId: defendingPlayer }),
@@ -991,11 +1005,29 @@ function scopeOf(
         if (player.hasLost) continue;
         if (owner === 'you' && player.id !== source.controllerId) continue;
         if (owner === 'opponents' && player.id === source.controllerId) continue;
-        for (const card of player[zone])
+        for (const card of cardsInCountedZone(ctx, player, zone))
           if (selectMatches(cardZoneCandidate(ctx, card, player.id), selector, source)) count += 1;
       }
       return count;
     },
+    greatestPowerInYourGraveyard: (selector) =>
+      greatestPowerInGraveyard(ctx, selector, source, (power, card) =>
+        // A graveyard card's own "*" counts what the layers have so far, like this static does.
+        layerEvaluable(power)
+          ? evaluateValue(
+              ctx,
+              power,
+              scopeOf(ctx, work, {
+                ...effect,
+                applies: {
+                  kind: 'selector',
+                  selector: { kind: 'self' },
+                  source: { cardId: card.cardId, controllerId: source.controllerId },
+                },
+              }),
+            )
+          : 0,
+      ),
     // "The greatest mana value among other artifacts you control" (Emissary Escort).
     greatestManaValueAmong: (selector, who) => {
       let greatest = 0;
