@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "card": "Kid Loki",
+  "supportCards": [
+    {
+      "name": "Scenario Study",
+      "typeLine": "Sorcery",
+      "manaCost": "{U}",
+      "oracleText": "Draw two cards."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "kid-loki-second-draw",
+      "title": "Kid Loki: a counter and hexproof",
+      "clauses": [1, 2],
+      "instructions": ["Cast Scenario Study to draw two cards."],
+      "expectedOutcome": "Kid Loki is a 2/2 with hexproof, and Scenario Bear doesn’t have hexproof.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Study"],
+          "battlefield": ["Kid Loki", "Scenario Bear", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Study/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Kid Loki",
+            "power": 2,
+            "toughness": 2
+          }
+        },
+        {
+          "keywords": {
+            "card": "Kid Loki",
+            "has": ["hexproof"]
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Bear",
+            "lacks": ["hexproof"]
+          }
+        }
+      ]
+    }
+  ]
+}

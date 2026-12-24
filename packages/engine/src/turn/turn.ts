@@ -151,6 +151,7 @@ function* untapStep(ctx: GameContext, skipped: boolean): GameGen<void> {
     if (perm.triggeredOnceThisTurn !== undefined) delete perm.triggeredOnceThisTurn;
     if (perm.attackedThisTurn === true) perm.attackedThisTurn = false;
     if (perm.timesAttackedThisTurn !== undefined) delete perm.timesAttackedThisTurn;
+    if (perm.plusCountersPutByThisTurn !== undefined) delete perm.plusCountersPutByThisTurn;
     if (perm.exertedThisTurn !== undefined) delete perm.exertedThisTurn;
     if (perm.damagedByThisTurn !== undefined) delete perm.damagedByThisTurn;
     if (perm.targetedByControllerThisTurn !== undefined) delete perm.targetedByControllerThisTurn;

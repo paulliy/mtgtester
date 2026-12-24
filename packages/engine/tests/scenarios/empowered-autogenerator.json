@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "card": "Empowered Autogenerator",
+  "supportCards": [
+    {
+      "name": "Scenario Growth",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}{G}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "empowered-autogenerator-enters",
+      "title": "Empowered Autogenerator: enters tapped",
+      "clauses": [1],
+      "instructions": ["Cast Empowered Autogenerator with your four lands."],
+      "expectedOutcome": "Empowered Autogenerator is on the battlefield, tapped.",
+      "seats": {
+        "P1": {
+          "hand": ["Empowered Autogenerator"],
+          "battlefield": ["Forest", "Forest", "Forest", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Empowered Autogenerator/"
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Empowered Autogenerator",
+            "equals": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "empowered-autogenerator-second",
+      "title": "Empowered Autogenerator: the second counter",
+      "clauses": [2],
+      "instructions": [
+        "Cast Scenario Growth. Empowered Autogenerator, with one charge counter, is your only mana."
+      ],
+      "expectedOutcome": "You have 43 life, and Empowered Autogenerator has two charge counters.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Growth"],
+          "battlefield": [
+            {
+              "card": "Empowered Autogenerator",
+              "counters": {
+                "charge": 1
+              }
+            }
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Growth/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "counters": {
+            "card": "Empowered Autogenerator",
+            "counter": "charge",
+            "equals": 2
+          }
+        }
+      ]
+    }
+  ]
+}

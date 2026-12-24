@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "card": "Metalworker",
+  "supportCards": [
+    {
+      "name": "Scenario Golem",
+      "typeLine": "Artifact Creature — Golem",
+      "manaCost": "{4}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Trinket",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "metalworker-two-artifacts",
+      "title": "Metalworker: reveal two artifacts",
+      "clauses": [1],
+      "instructions": [
+        "Tap Metalworker, reveal both artifact cards, and cast Scenario Golem with the four mana."
+      ],
+      "expectedOutcome": "Scenario Golem is on the battlefield and Scenario Trinket is still in your hand.",
+      "manualMana": ["P1"],
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Golem", "Scenario Trinket"],
+          "battlefield": ["Metalworker"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Metalworker/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Reveal Scenario Golem|Scenario Golem/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Trinket/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Golem/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Golem"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Trinket"]
+          }
+        }
+      ]
+    }
+  ]
+}

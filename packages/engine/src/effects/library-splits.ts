@@ -15,7 +15,7 @@ import {
   queuePlayerTriggersForEvent,
   spellManaValue,
 } from '../state/objects';
-import { getDefByOracleId, playersInApnapOrder } from '../state/queries';
+import { gatherRuleStatics, getDefByOracleId, playersInApnapOrder } from '../state/queries';
 import type { EngineCardObject, EnginePlayerState, GameContext } from '../state/types';
 import { offBattlefieldCandidate } from '../targets/legality';
 import { chooseCard } from './choose';
@@ -260,6 +260,73 @@ export function* splitTopCards(
 }
 
 /** Any number of the player's hand cards, in the order chosen. */
+/**
+ * One coin flip (CR 705.2), and whether it was won. Each "If you would flip a coin, instead flip two
+ * coins and ignore one" (Krark's Thumb) doubles the coins, and the player ignores all but one.
+ */
+export function* flipCoin(
+  ctx: GameContext,
+  source: EffectSource,
+  player: EnginePlayerState,
+): GameGen<boolean> {
+  const doublings = gatherRuleStatics(ctx).filter(
+    (entry) => entry.static.kind === 'flipsTwoCoins' && entry.controllerId === player.id,
+  ).length;
+  const flips = Array.from({ length: 2 ** doublings }, () => ctx.rng.nextInt(2) === 0);
+  const wins = flips.filter((won) => won).length;
+  if (wins === flips.length || wins === 0) return wins > 0;
+  const outcome = yield {
+    decisionType: 'general',
+    player: player.id,
+    prompt: `${source.name}: ${wins} of ${flips.length} coin flips won. Choose the one that counts.`,
+    options: [
+      plainOption({
+        type: 'keepFlip',
+        description: 'Keep a flip you won',
+        verb: 'Win the flip',
+        role: 'affirm',
+      }),
+      plainOption({
+        type: 'keepFlip',
+        description: 'Keep a flip you lost',
+        verb: 'Lose the flip',
+        role: 'decline',
+      }),
+    ],
+  };
+  return outcome.index === 0;
+}
+
+/** "Reveal any number of artifact cards in your hand" (Metalworker): how many were revealed. */
+export function* revealAnyFromHand(
+  ctx: GameContext,
+  source: EffectSource,
+  player: EnginePlayerState,
+  filter: Selector,
+): GameGen<number> {
+  const matching = player.hand.filter((card) =>
+    selectMatches(offBattlefieldCandidate(ctx, card, player.id), filter, {
+      cardId: source.cardId,
+      controllerId: player.id,
+    }),
+  );
+  const shown: EngineCardObject[] = [];
+  while (shown.length < matching.length) {
+    const card = yield* chooseCard(ctx, {
+      player: player.id,
+      prompt: `${source.name}: reveal any number of cards (${shown.length} chosen).`,
+      cards: matching.filter((candidate) => !shown.includes(candidate)),
+      type: 'reveal',
+      verb: 'Reveal',
+      decline: { type: 'done', description: 'Reveal no more cards', verb: 'Done' },
+    });
+    if (card === null) break;
+    shown.push(card);
+  }
+  for (const card of shown) revealCard(ctx, player.id, card);
+  return shown.length;
+}
+
 export function* chooseAnyFromHand(
   ctx: GameContext,
   source: EffectSource,
