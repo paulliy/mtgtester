@@ -112,9 +112,6 @@ const offered = (name: string, scenario: Record<string, unknown>): boolean => {
 const stats = (name: string, power: number, toughness: number) => ({
   stats: { card: name, power, toughness },
 });
-const tapped = (name: string, equals: boolean, player = 'P1') => ({
-  tapped: { card: name, equals, player },
-});
 
 describe('the pinned pool', () => {
   it.each(fixture.cards.map(({ card: pin }) => [pin.name, pin] as const))(

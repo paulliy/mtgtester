@@ -14,22 +14,14 @@
     {
       "id": "dalkovan-encampment-warriors",
       "title": "Dalkovan Encampment: attack",
-      "clauses": [
-        3
-      ],
+      "clauses": [3],
       "instructions": [
         "Activate the last ability with three Plains, then attack P2 with Scenario Bear, a 2/2. The two Warriors attack P2 too."
       ],
       "expectedOutcome": "P2 has 36 life.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Dalkovan Encampment",
-            "Plains",
-            "Plains",
-            "Plains",
-            "Scenario Bear"
-          ]
+          "battlefield": ["Dalkovan Encampment", "Plains", "Plains", "Plains", "Scenario Bear"]
         }
       },
       "script": [
@@ -40,9 +32,7 @@
         {
           "player": "P1",
           "choose": "Declare attackers",
-          "targets": [
-            "P2"
-          ]
+          "targets": ["P2"]
         },
         {
           "player": "P1",
@@ -68,9 +58,7 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Warrior"
-            ]
+            "has": ["Warrior"]
           }
         }
       ]
@@ -78,22 +66,13 @@
     {
       "id": "dalkovan-encampment-enters",
       "title": "Dalkovan Encampment: with a Swamp",
-      "clauses": [
-        1,
-        2
-      ],
-      "instructions": [
-        "Play Dalkovan Encampment while controlling a Swamp."
-      ],
+      "clauses": [1, 2],
+      "instructions": ["Play Dalkovan Encampment while controlling a Swamp."],
       "expectedOutcome": "It is untapped.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Swamp"
-          ],
-          "hand": [
-            "Dalkovan Encampment"
-          ]
+          "battlefield": ["Swamp"],
+          "hand": ["Dalkovan Encampment"]
         }
       },
       "script": [

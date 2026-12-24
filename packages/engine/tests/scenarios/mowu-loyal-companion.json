@@ -13,32 +13,20 @@
     {
       "id": "mowu-loyal-companion-three",
       "title": "Mowu, Loyal Companion: two become three",
-      "clauses": [
-        1,
-        2
-      ],
-      "instructions": [
-        "Cast Scenario Growth, which puts two +1/+1 counters, on Mowu."
-      ],
+      "clauses": [1, 2],
+      "instructions": ["Cast Scenario Growth, which puts two +1/+1 counters, on Mowu."],
       "expectedOutcome": "Mowu has three +1/+1 counters and is 6/6.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Mowu, Loyal Companion",
-            "Wastes"
-          ],
-          "hand": [
-            "Scenario Growth"
-          ]
+          "battlefield": ["Mowu, Loyal Companion", "Wastes"],
+          "hand": ["Scenario Growth"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "/^Cast Scenario Growth/",
-          "targets": [
-            "Mowu, Loyal Companion"
-          ]
+          "targets": ["Mowu, Loyal Companion"]
         }
       ],
       "expect": [
@@ -60,10 +48,7 @@
           "keywords": {
             "card": "Mowu, Loyal Companion",
             "player": "P1",
-            "has": [
-              "vigilance",
-              "trample"
-            ]
+            "has": ["vigilance", "trample"]
           }
         }
       ]

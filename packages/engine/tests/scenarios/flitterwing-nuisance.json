@@ -21,10 +21,7 @@
     {
       "id": "flitterwing-nuisance-draws",
       "title": "Flitterwing Nuisance: two creatures connect",
-      "clauses": [
-        2,
-        3
-      ],
+      "clauses": [2, 3],
       "instructions": [
         "Remove its counter with three Islands. Attack P2 with Scenario Bear and Scenario Cub."
       ],
@@ -44,10 +41,7 @@
             "Island",
             "Island"
           ],
-          "libraryTop": [
-            "Mountain",
-            "Swamp"
-          ]
+          "libraryTop": ["Mountain", "Swamp"]
         }
       },
       "script": [
@@ -58,11 +52,7 @@
         {
           "player": "P1",
           "choose": "Declare attackers",
-          "targets": [
-            "__no_attack__",
-            "P2",
-            "P2"
-          ]
+          "targets": ["__no_attack__", "P2", "P2"]
         },
         {
           "player": "P1",
@@ -84,10 +74,7 @@
           "zone": {
             "player": "P1",
             "zone": "hand",
-            "has": [
-              "Mountain",
-              "Swamp"
-            ]
+            "has": ["Mountain", "Swamp"]
           }
         },
         {
@@ -102,22 +89,13 @@
     {
       "id": "flitterwing-nuisance-enters",
       "title": "Flitterwing Nuisance: enters",
-      "clauses": [
-        1,
-        2
-      ],
-      "instructions": [
-        "Cast Flitterwing Nuisance."
-      ],
+      "clauses": [1, 2],
+      "instructions": ["Cast Flitterwing Nuisance."],
       "expectedOutcome": "It is a 1/1 with flying.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Island"
-          ],
-          "hand": [
-            "Flitterwing Nuisance"
-          ]
+          "battlefield": ["Island"],
+          "hand": ["Flitterwing Nuisance"]
         }
       },
       "script": [
@@ -138,9 +116,7 @@
           "keywords": {
             "card": "Flitterwing Nuisance",
             "player": "P1",
-            "has": [
-              "flying"
-            ]
+            "has": ["flying"]
           }
         }
       ]

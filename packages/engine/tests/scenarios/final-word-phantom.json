@@ -13,23 +13,13 @@
     {
       "id": "final-word-phantom-end-step",
       "title": "Final-Word Phantom: P2's end step",
-      "clauses": [
-        2,
-        3
-      ],
-      "instructions": [
-        "In P2's end step, cast Scenario Lore, a sorcery."
-      ],
+      "clauses": [2, 3],
+      "instructions": ["In P2's end step, cast Scenario Lore, a sorcery."],
       "expectedOutcome": "P1 has 45 life.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Final-Word Phantom",
-            "Wastes"
-          ],
-          "hand": [
-            "Scenario Lore"
-          ]
+          "battlefield": ["Final-Word Phantom", "Wastes"],
+          "hand": ["Scenario Lore"]
         }
       },
       "turn": {
@@ -57,10 +47,7 @@
           "keywords": {
             "card": "Final-Word Phantom",
             "player": "P1",
-            "has": [
-              "flying",
-              "flash"
-            ]
+            "has": ["flying", "flash"]
           }
         }
       ]

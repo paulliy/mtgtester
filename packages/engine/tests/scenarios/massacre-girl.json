@@ -30,33 +30,18 @@
     {
       "id": "massacre-girl-chain",
       "title": "Massacre Girl: a chain",
-      "clauses": [
-        1,
-        2
-      ],
+      "clauses": [1, 2],
       "instructions": [
         "Cast Massacre Girl. P2 controls Scenario Whelp, a 1/1, Scenario Cub, a 2/2, and Scenario Ogre, a 4/4."
       ],
       "expectedOutcome": "Scenario Whelp dies, then Scenario Cub dies. Scenario Ogre has -1/-1 three times and is 1/1. Massacre Girl is still 4/4.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Swamp",
-            "Swamp",
-            "Swamp",
-            "Swamp",
-            "Swamp"
-          ],
-          "hand": [
-            "Massacre Girl"
-          ]
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Swamp", "Swamp"],
+          "hand": ["Massacre Girl"]
         },
         "P2": {
-          "battlefield": [
-            "Scenario Whelp",
-            "Scenario Cub",
-            "Scenario Ogre"
-          ]
+          "battlefield": ["Scenario Whelp", "Scenario Cub", "Scenario Ogre"]
         }
       },
       "script": [
@@ -70,10 +55,7 @@
           "zone": {
             "player": "P2",
             "zone": "graveyard",
-            "has": [
-              "Scenario Whelp",
-              "Scenario Cub"
-            ]
+            "has": ["Scenario Whelp", "Scenario Cub"]
           }
         },
         {
@@ -95,9 +77,7 @@
           "keywords": {
             "card": "Massacre Girl",
             "player": "P1",
-            "has": [
-              "menace"
-            ]
+            "has": ["menace"]
           }
         }
       ]

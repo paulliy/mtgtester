@@ -27,36 +27,20 @@
     {
       "id": "gorma-the-gullet-one-died",
       "title": "Gorma, the Gullet: one died",
-      "clauses": [
-        1,
-        2,
-        3
-      ],
-      "instructions": [
-        "Destroy Scenario Cub with Scenario Smite, then cast Scenario Bear, a 2/2."
-      ],
+      "clauses": [1, 2, 3],
+      "instructions": ["Destroy Scenario Cub with Scenario Smite, then cast Scenario Bear, a 2/2."],
       "expectedOutcome": "Gorma is 2/2 and Scenario Bear enters as a 3/3.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Gorma, the Gullet",
-            "Scenario Cub",
-            "Forest",
-            "Forest"
-          ],
-          "hand": [
-            "Scenario Smite",
-            "Scenario Bear"
-          ]
+          "battlefield": ["Gorma, the Gullet", "Scenario Cub", "Forest", "Forest"],
+          "hand": ["Scenario Smite", "Scenario Bear"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "/^Cast Scenario Smite/",
-          "targets": [
-            "Scenario Cub"
-          ]
+          "targets": ["Scenario Cub"]
         },
         {
           "player": "P1",
@@ -82,9 +66,7 @@
           "keywords": {
             "card": "Gorma, the Gullet",
             "player": "P1",
-            "has": [
-              "lifelink"
-            ]
+            "has": ["lifelink"]
           }
         }
       ]

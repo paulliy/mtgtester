@@ -30,9 +30,7 @@
     {
       "id": "grimoire-of-the-dead-all",
       "title": "Grimoire of the Dead: every graveyard",
-      "clauses": [
-        2
-      ],
+      "clauses": [2],
       "instructions": [
         "With three study counters, activate the last ability. P1's graveyard holds Scenario Priest and P2's holds Scenario Bear. Scenario Lich sees two Zombies enter."
       ],
@@ -48,14 +46,10 @@
             },
             "Scenario Lich"
           ],
-          "graveyard": [
-            "Scenario Priest"
-          ]
+          "graveyard": ["Scenario Priest"]
         },
         "P2": {
-          "graveyard": [
-            "Scenario Bear"
-          ]
+          "graveyard": ["Scenario Bear"]
         }
       },
       "script": [
@@ -83,19 +77,14 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Scenario Priest",
-              "Scenario Bear"
-            ]
+            "has": ["Scenario Priest", "Scenario Bear"]
           }
         },
         {
           "zone": {
             "player": "P1",
             "zone": "graveyard",
-            "has": [
-              "Grimoire of the Dead"
-            ]
+            "has": ["Grimoire of the Dead"]
           }
         }
       ]
@@ -103,22 +92,13 @@
     {
       "id": "grimoire-of-the-dead-studies",
       "title": "Grimoire of the Dead: study",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Activate the first ability with a Swamp, discarding Island."
-      ],
+      "clauses": [1],
+      "instructions": ["Activate the first ability with a Swamp, discarding Island."],
       "expectedOutcome": "It has one study counter.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Grimoire of the Dead",
-            "Swamp"
-          ],
-          "hand": [
-            "Island"
-          ]
+          "battlefield": ["Grimoire of the Dead", "Swamp"],
+          "hand": ["Island"]
         }
       },
       "script": [
@@ -139,9 +119,7 @@
           "zone": {
             "player": "P1",
             "zone": "graveyard",
-            "has": [
-              "Island"
-            ]
+            "has": ["Island"]
           }
         }
       ]

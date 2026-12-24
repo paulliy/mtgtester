@@ -21,25 +21,15 @@
     {
       "id": "vizkopa-guildmage-drains",
       "title": "Vizkopa Guildmage: life gained this turn",
-      "clauses": [
-        2
-      ],
+      "clauses": [2],
       "instructions": [
         "Activate the second ability with three Swamps, then gain 5 life with Scenario Lore."
       ],
       "expectedOutcome": "P1 has 45 life and each opponent has 35.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Vizkopa Guildmage",
-            "Plains",
-            "Swamp",
-            "Swamp",
-            "Swamp"
-          ],
-          "hand": [
-            "Scenario Lore"
-          ]
+          "battlefield": ["Vizkopa Guildmage", "Plains", "Swamp", "Swamp", "Swamp"],
+          "hand": ["Scenario Lore"]
         }
       },
       "script": [
@@ -76,39 +66,24 @@
     {
       "id": "vizkopa-guildmage-lifelink",
       "title": "Vizkopa Guildmage: lifelink",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Give Scenario Ogre, a 4/4, lifelink and attack P2 with it."
-      ],
+      "clauses": [1],
+      "instructions": ["Give Scenario Ogre, a 4/4, lifelink and attack P2 with it."],
       "expectedOutcome": "P1 has 44 life and P2 has 36.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Vizkopa Guildmage",
-            "Scenario Ogre",
-            "Plains",
-            "Swamp",
-            "Swamp"
-          ]
+          "battlefield": ["Vizkopa Guildmage", "Scenario Ogre", "Plains", "Swamp", "Swamp"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "/Vizkopa Guildmage.*lifelink/",
-          "targets": [
-            "Scenario Ogre"
-          ]
+          "targets": ["Scenario Ogre"]
         },
         {
           "player": "P1",
           "choose": "Declare attackers",
-          "targets": [
-            "__no_attack__",
-            "P2"
-          ]
+          "targets": ["__no_attack__", "P2"]
         }
       ],
       "continue": {

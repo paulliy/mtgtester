@@ -14,32 +14,16 @@
     {
       "id": "fated-return-opponents-turn",
       "title": "Fated Return: P2's graveyard",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "On P2's turn, cast Fated Return on Scenario Bear in P2's graveyard."
-      ],
+      "clauses": [1],
+      "instructions": ["On P2's turn, cast Fated Return on Scenario Bear in P2's graveyard."],
       "expectedOutcome": "P1 controls Scenario Bear, which has indestructible. There is no scry.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Swamp",
-            "Swamp",
-            "Swamp",
-            "Swamp",
-            "Swamp",
-            "Swamp",
-            "Swamp"
-          ],
-          "hand": [
-            "Fated Return"
-          ]
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Swamp", "Swamp", "Swamp", "Swamp"],
+          "hand": ["Fated Return"]
         },
         "P2": {
-          "graveyard": [
-            "Scenario Bear"
-          ]
+          "graveyard": ["Scenario Bear"]
         }
       },
       "turn": {
@@ -49,9 +33,7 @@
         {
           "player": "P1",
           "choose": "/^Cast Fated Return/",
-          "targets": [
-            "Scenario Bear"
-          ]
+          "targets": ["Scenario Bear"]
         }
       ],
       "expect": [
@@ -59,9 +41,7 @@
           "keywords": {
             "card": "Scenario Bear",
             "player": "P1",
-            "has": [
-              "indestructible"
-            ]
+            "has": ["indestructible"]
           }
         }
       ]

@@ -28,32 +28,20 @@
     {
       "id": "valkyries-call-returns",
       "title": "Valkyrie's Call: a Bear",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Destroy Scenario Bear, a 2/2, with Scenario Smite."
-      ],
+      "clauses": [1],
+      "instructions": ["Destroy Scenario Bear, a 2/2, with Scenario Smite."],
       "expectedOutcome": "Scenario Bear returns as a 3/3 with flying.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Valkyrie's Call",
-            "Scenario Bear",
-            "Wastes"
-          ],
-          "hand": [
-            "Scenario Smite"
-          ]
+          "battlefield": ["Valkyrie's Call", "Scenario Bear", "Wastes"],
+          "hand": ["Scenario Smite"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "/^Cast Scenario Smite/",
-          "targets": [
-            "Scenario Bear"
-          ]
+          "targets": ["Scenario Bear"]
         }
       ],
       "expect": [
@@ -68,9 +56,7 @@
           "keywords": {
             "card": "Scenario Bear",
             "player": "P1",
-            "has": [
-              "flying"
-            ]
+            "has": ["flying"]
           }
         }
       ]
@@ -78,32 +64,20 @@
     {
       "id": "valkyries-call-angel",
       "title": "Valkyrie's Call: an Angel",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Destroy Scenario Seraph, an Angel."
-      ],
+      "clauses": [1],
+      "instructions": ["Destroy Scenario Seraph, an Angel."],
       "expectedOutcome": "It stays in the graveyard.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Valkyrie's Call",
-            "Scenario Seraph",
-            "Wastes"
-          ],
-          "hand": [
-            "Scenario Smite"
-          ]
+          "battlefield": ["Valkyrie's Call", "Scenario Seraph", "Wastes"],
+          "hand": ["Scenario Smite"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "/^Cast Scenario Smite/",
-          "targets": [
-            "Scenario Seraph"
-          ]
+          "targets": ["Scenario Seraph"]
         }
       ],
       "expect": [
@@ -111,9 +85,7 @@
           "zone": {
             "player": "P1",
             "zone": "graveyard",
-            "has": [
-              "Scenario Seraph"
-            ]
+            "has": ["Scenario Seraph"]
           }
         }
       ]

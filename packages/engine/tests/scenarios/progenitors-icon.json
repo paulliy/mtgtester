@@ -28,37 +28,20 @@
     {
       "id": "progenitors-icon-next-beast",
       "title": "Progenitor's Icon: the next Beast",
-      "clauses": [
-        1,
-        3
-      ],
+      "clauses": [1, 3],
       "instructions": [
         "Cast Progenitor's Icon and choose Beast. On P2's turn, while Scenario Lore is on the stack, activate it and cast Scenario Beast."
       ],
       "expectedOutcome": "Scenario Beast is on the battlefield.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Wastes",
-            "Wastes",
-            "Wastes",
-            "Wastes"
-          ],
-          "hand": [
-            "Progenitor's Icon",
-            "Scenario Beast"
-          ],
-          "graveyard": [
-            "Scenario Bear"
-          ]
+          "battlefield": ["Wastes", "Wastes", "Wastes", "Wastes"],
+          "hand": ["Progenitor's Icon", "Scenario Beast"],
+          "graveyard": ["Scenario Bear"]
         },
         "P2": {
-          "battlefield": [
-            "Wastes"
-          ],
-          "hand": [
-            "Scenario Lore"
-          ]
+          "battlefield": ["Wastes"],
+          "hand": ["Scenario Lore"]
         }
       },
       "script": [
@@ -91,9 +74,7 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Scenario Beast"
-            ]
+            "has": ["Scenario Beast"]
           }
         },
         {
@@ -108,21 +89,13 @@
     {
       "id": "progenitors-icon-mana",
       "title": "Progenitor's Icon: mana",
-      "clauses": [
-        2
-      ],
-      "instructions": [
-        "Cast Scenario Bear for {G} with Progenitor's Icon."
-      ],
+      "clauses": [2],
+      "instructions": ["Cast Scenario Bear for {G} with Progenitor's Icon."],
       "expectedOutcome": "Scenario Bear is on the battlefield.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Progenitor's Icon"
-          ],
-          "hand": [
-            "Scenario Bear"
-          ]
+          "battlefield": ["Progenitor's Icon"],
+          "hand": ["Scenario Bear"]
         }
       },
       "script": [
@@ -136,9 +109,7 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Scenario Bear"
-            ]
+            "has": ["Scenario Bear"]
           }
         }
       ]

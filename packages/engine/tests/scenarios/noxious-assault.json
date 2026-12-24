@@ -22,31 +22,18 @@
     {
       "id": "noxious-assault-blocked",
       "title": "Noxious Assault: a block",
-      "clauses": [
-        1
-      ],
+      "clauses": [1],
       "instructions": [
         "Cast Noxious Assault, then attack P2 with Scenario Bear, a 2/2. P2 blocks with Scenario Guard."
       ],
       "expectedOutcome": "P2 has one poison counter and Scenario Bear is 4/4.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Forest",
-            "Forest",
-            "Forest",
-            "Forest",
-            "Forest",
-            "Scenario Bear"
-          ],
-          "hand": [
-            "Noxious Assault"
-          ]
+          "battlefield": ["Forest", "Forest", "Forest", "Forest", "Forest", "Scenario Bear"],
+          "hand": ["Noxious Assault"]
         },
         "P2": {
-          "battlefield": [
-            "Scenario Guard"
-          ]
+          "battlefield": ["Scenario Guard"]
         }
       },
       "script": [
@@ -57,16 +44,12 @@
         {
           "player": "P1",
           "choose": "Declare attackers",
-          "targets": [
-            "P2"
-          ]
+          "targets": ["P2"]
         },
         {
           "player": "P2",
           "choose": "Declare blockers",
-          "targets": [
-            "Scenario Bear"
-          ]
+          "targets": ["Scenario Bear"]
         }
       ],
       "continue": {

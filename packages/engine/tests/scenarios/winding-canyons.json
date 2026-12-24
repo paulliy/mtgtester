@@ -20,24 +20,15 @@
     {
       "id": "winding-canyons-opponents-turn",
       "title": "Winding Canyons: on P2's turn",
-      "clauses": [
-        2
-      ],
+      "clauses": [2],
       "instructions": [
         "On P2's turn, activate Winding Canyons with two Forests, then cast Scenario Bear with a third."
       ],
       "expectedOutcome": "Scenario Bear is on the battlefield.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Winding Canyons",
-            "Forest",
-            "Forest",
-            "Forest"
-          ],
-          "hand": [
-            "Scenario Bear"
-          ]
+          "battlefield": ["Winding Canyons", "Forest", "Forest", "Forest"],
+          "hand": ["Scenario Bear"]
         }
       },
       "turn": {
@@ -58,9 +49,7 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Scenario Bear"
-            ]
+            "has": ["Scenario Bear"]
           }
         },
         {
@@ -75,21 +64,13 @@
     {
       "id": "winding-canyons-mana",
       "title": "Winding Canyons: mana",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Cast Scenario Trinket for {1} with Winding Canyons."
-      ],
+      "clauses": [1],
+      "instructions": ["Cast Scenario Trinket for {1} with Winding Canyons."],
       "expectedOutcome": "Scenario Trinket is on the battlefield.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Winding Canyons"
-          ],
-          "hand": [
-            "Scenario Trinket"
-          ]
+          "battlefield": ["Winding Canyons"],
+          "hand": ["Scenario Trinket"]
         }
       },
       "script": [
@@ -103,9 +84,7 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Scenario Trinket"
-            ]
+            "has": ["Scenario Trinket"]
           }
         }
       ]
