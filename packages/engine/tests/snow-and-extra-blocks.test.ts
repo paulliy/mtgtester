@@ -12,7 +12,7 @@ import { describe, expect, it } from 'vitest';
 import { interpretCard } from '../src/cards/interpret';
 import { canPay, manaValueOf, parseManaCost } from '../src/mana/cost';
 import { createGame } from '../src/state/game';
-import { removeFromCombat } from '../src/state/objects';
+import { blockedAttackers, removeFromCombat } from '../src/state/objects';
 import type { EnginePermanent, GameContext } from '../src/state/types';
 import { parseCardScenarioFile, type CardScenario } from '../src/testing/card-scenario';
 import { runCombatAndExtraCombats } from '../src/turn/turn';
@@ -64,7 +64,7 @@ describe('{S}', () => {
   it('reads as a pip worth one mana that a cost without snow mana can’t be paid with', () => {
     const parsed = parseManaCost('{1}{S}{S}');
     expect(parsed.cost).toMatchObject({ generic: 1, snow: 2 });
-    expect(manaValueOf('{1}{S}{S}')).toBe(3);
+    expect(manaValueOf(parsed.cost)).toBe(3);
     const source = (cardId: string, snow: boolean) => ({
       cardId,
       units: [['G' as const]],
@@ -99,7 +99,12 @@ const support = [
   bear('Lab Ogre', '4'),
   bear('Lab Guard', '4', '9'),
   { ...bear('Lab Captain', '2'), typeLine: 'Legendary Creature — Human' },
-  { name: 'Lab Tale', typeLine: 'Enchantment — Saga', oracleText: 'I — You gain 1 life.' },
+  {
+    name: 'Lab Tale',
+    typeLine: 'Enchantment — Saga',
+    manaCost: '{1}',
+    oracleText: 'I, II — You gain 1 life.',
+  },
   { name: 'Lab Frost', typeLine: 'Snow Sorcery', manaCost: '{1}', oracleText: 'You gain 1 life.' },
 ];
 
@@ -241,13 +246,11 @@ function combat(
     /** The option to pick for each further block, in order; anything left over is declined. */
     also?: RegExp[];
     split?: Record<string, number>;
-    beforeDamage?: () => void;
   },
 ): { offers: string[][]; splits: number } {
   const also = [...(plan.also ?? [])];
   const offers: string[][] = [];
   let splits = 0;
-  let before = plan.beforeDamage;
   pump(
     runCombatAndExtraCombats(ctx),
     (decision) => {
@@ -262,10 +265,6 @@ function combat(
       if (decision.combatDamageSplit !== undefined) {
         splits++;
         return splitDamage(plan.split ?? {});
-      }
-      if (ctx.state.step === 'declareBlockers' && before !== undefined) {
-        before();
-        before = undefined;
       }
       const pass = decision.options.findIndex((option) => option.type === 'pass');
       return { index: Math.max(pass, 0), targets: new Map() };
@@ -343,17 +342,30 @@ describe('blocking more than one creature', () => {
     expect(guard.alsoBlocking).toBeUndefined();
   });
 
-  it('blocked-attacker-leaves — the rest of the blocks stay and take all the damage', () => {
+  it('blocked-attacker-leaves — an attacker that dies first leaves all the damage to the other', () => {
     const { ctx, attackers, guard } = board(['', ''], 'Brave the Sands');
     const [first, second] = attackers as [EnginePermanent, EnginePermanent];
+    const quick = spawn(ctx, 'P2', body('Quick Guard', 3, 3, 'First strike'));
     const { splits } = combat(ctx, attackers, {
-      blocks: { [guard.id]: first.id },
+      blocks: { [guard.id]: first.id, [quick.id]: first.id },
       also: [/Raider 2/],
-      beforeDamage: () => removeFromCombat(ctx, first),
     });
     expect(splits).toBe(0);
-    expect([alive(ctx, first), alive(ctx, second)]).toEqual([true, false]);
-    expect([first.damageMarked, guard.damageMarked]).toEqual([0, 2]);
+    expect([alive(ctx, first), alive(ctx, second)]).toEqual([false, false]);
+    expect(guard.damageMarked).toBe(2);
+  });
+
+  it('attacker-removed-from-combat — the creature goes on blocking the other attackers', () => {
+    const { ctx, attackers, guard } = board(['', '', '']);
+    const [first, second, third] = attackers as [EnginePermanent, EnginePermanent, EnginePermanent];
+    guard.blocking = first.id;
+    guard.alsoBlocking = [second.id, third.id];
+    removeFromCombat(ctx, first);
+    expect(blockedAttackers(guard)).toEqual([second.id, third.id]);
+    removeFromCombat(ctx, third);
+    expect(blockedAttackers(guard)).toEqual([second.id]);
+    removeFromCombat(ctx, second);
+    expect(blockedAttackers(guard)).toEqual([]);
   });
 
   it('extra-block-limits — evasion, menace and blocker limits hold for the extra blocks', () => {

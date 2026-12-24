@@ -46,7 +46,7 @@
         },
         {
           "player": "P1",
-          "choose": "/current order/"
+          "choose": "/Keep the current/"
         }
       ],
       "expect": [
