@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "card": "Molt Tender",
+  "supportCards": [
+    {
+      "name": "Scenario Growth",
+      "typeLine": "Sorcery",
+      "manaCost": "{G}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "molt-tender-mill",
+      "title": "Molt Tender: mill a card",
+      "clauses": [1],
+      "instructions": ["Activate the mill ability. The top card of your library is Island."],
+      "expectedOutcome": "Island is in your graveyard.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Molt Tender"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Molt Tender/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Island"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "molt-tender-mana",
+      "title": "Molt Tender: mana from your graveyard",
+      "clauses": [2],
+      "instructions": [
+        "Tap Molt Tender for {G}, exiling Island from your graveyard, and cast Scenario Growth."
+      ],
+      "expectedOutcome": "You have 43 life, and Island is in exile.",
+      "manualMana": ["P1"],
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Growth"],
+          "graveyard": ["Island"],
+          "battlefield": ["Molt Tender"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Molt Tender: add .G./"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Growth/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Island"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Molt Tender",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}

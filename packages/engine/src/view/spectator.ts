@@ -661,6 +661,9 @@ export function formatSpectatorLine(event: GameEvent): SpectatorLogLine | null {
     case 'crime':
       return { ...base, text: 'commits a crime' };
 
+    case 'turnEndedEarly':
+      return { ...base, text: `ends the turn (${str(p, 'source') ?? 'an effect'})` };
+
     // Time Warp: the log names who gets the turn, which may not be the caster.
     case 'extraTurn':
       return {

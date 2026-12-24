@@ -250,9 +250,16 @@ export function hasProtectionFrom(
   ctx: GameContext,
   perm: EnginePermanent,
   source: ProtectionSource,
+  /** The source is an Aura already attached: "this effect doesn't remove Auras" spares it. */
+  attachedAura = false,
 ): boolean {
-  const from = computeCharacteristics(ctx, perm).protectionFrom;
+  const { protectionFrom: from, protectionSparingAuras: sparing } = computeCharacteristics(
+    ctx,
+    perm,
+  );
   return from.some((quality) => {
+    if (attachedAura && sparing?.includes(quality) === true) return false;
+    if (quality === 'everything') return true;
     if (quality === 'multicolored') return new Set(source.colors).size >= 2;
     if (quality === 'colorless') return source.colors.length === 0;
     const type = protectedCardType(quality);
@@ -539,6 +546,7 @@ export function manaRestrictionAllows(
       ? (purpose.spellDefinition ?? ctx.defs.get(oracleId))
       : ctx.defs.get(oracleId);
   if (def === undefined) return false;
+  if (restriction.withoutXInCost === true && (def.manaCost?.x ?? 0) > 0) return false;
 
   // Matched on PRINTED characteristics: a spell is on the stack and an ability's source is
   // named by oracle id, so in neither case is there a layered permanent to read.
@@ -1626,7 +1634,15 @@ function manaSources(
           : a,
       )
       // "Activate only as an instant" (Lion's Eye Diamond): never while paying for something.
-      .filter((a) => order === 'board' || a.onlyAsInstant !== true)
+      .filter((a) => order === 'board' || (a.onlyAsInstant !== true && a.manualOnly !== true))
+      .filter((a) => a.oncePerTurn !== true || perm.onceManaUsedThisTurn !== true)
+      .filter(
+        (a) =>
+          a.sorceryOnly !== true ||
+          (ctx.state.currentTurnPlayer === playerId &&
+            ctx.state.stack.length === 0 &&
+            (ctx.state.phase === 'precombatMain' || ctx.state.phase === 'postcombatMain')),
+      )
       // "Activate only if you control a Dragon" — an unavailable source is not a source.
       .filter(
         (a) =>
@@ -1787,6 +1803,10 @@ function manaSources(
           : { uncounterableWhen: first.uncounterableWhen }),
         ...(first.hasteWhen === undefined ? {} : { hasteWhen: first.hasteWhen }),
         ...(first.persistent === true ? { persistent: true } : {}),
+        ...(first.oncePerTurn === true ? { oncePerTurn: true as const } : {}),
+        ...(first.manualOnly === true || first.onlyAsInstant === true
+          ? { handOnly: true as const }
+          : {}),
         ...(first.linked === true ? { linked: true as const } : {}),
         ...(first.amountFromCountersRemoved === true
           ? { countersRemovedForMana: true as const }
@@ -2062,24 +2082,40 @@ function sameCommandZones(ctx: GameContext, zones: [readonly unknown[], number][
   return true;
 }
 
+/** Does a static of `def` give permanents a rule (`addRuleStatic`)? One answer per definition. */
+const GRANTS_RULE_STATIC = new WeakMap<CardDefinition, boolean>();
+function grantsRuleStatic(def: CardDefinition): boolean {
+  let answer = GRANTS_RULE_STATIC.get(def);
+  if (answer === undefined) {
+    answer = def.staticEffects.some(({ op }) => op.layer === 6 && 'addRuleStatic' in op);
+    GRANTS_RULE_STATIC.set(def, answer);
+  }
+  return answer;
+}
+
 function gatherRuleStaticsNow(ctx: GameContext): RuleStaticEntry[] {
   const out: RuleStaticEntry[] = [];
   let all: Map<string, Characteristics> | undefined;
+  const granting = ctx.state.battlefield.some((perm) => {
+    const def = ctx.defs.get(perm.oracleId);
+    return def !== undefined && grantsRuleStatic(def);
+  });
   for (const perm of ctx.state.battlefield) {
-    if (perm.faceDown) continue;
+    if (perm.faceDown && !granting) continue;
     const printed = ctx.defs.get(perm.oracleId);
     if (printed === undefined) continue;
     const def = selectedPermanentDefinition(printed, perm.face, perm.unlockedDoors);
     const printedRuleStatics =
       perm.transformed && def.backFace !== undefined ? def.backFace.ruleStatics : def.ruleStatics;
-    if (printedRuleStatics.length === 0) continue;
+    if (printedRuleStatics.length === 0 && !granting) continue;
     // One lookup for the whole board: `computeCharacteristics` per permanent digests the whole
     // board each time, which made this quadratic and `manaSourcesFor` cubic on a big board.
     all ??= computeAllCharacteristics(ctx);
     const chars = all.get(perm.cardId);
     if (chars === undefined) throw new Error(`engine bug: no characteristics for ${perm.name}`);
-    if (chars.loseAbilities) continue;
-    for (const rs of printedRuleStatics) {
+    // A rule another effect gave it outlasts the loss of its own (CR 613.7): layer 6 settled that.
+    const printedNow = chars.loseAbilities || perm.faceDown ? [] : printedRuleStatics;
+    for (const rs of [...printedNow, ...(chars.grantedRuleStatics ?? [])]) {
       if (rs.kind === 'costReduction' && rs.selfOnly === true) continue;
       out.push({
         static: rs,

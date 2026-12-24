@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "card": "Pili-Pala",
+  "supportCards": [
+    {
+      "name": "Scenario Growth",
+      "typeLine": "Sorcery",
+      "manaCost": "{G}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "pili-pala-mana",
+      "title": "Pili-Pala: untap for a color",
+      "clauses": [2],
+      "instructions": [
+        "Tap Wastes and Swamp for mana. Spend it on tapped Pili-Pala for {G}, and cast Scenario Growth."
+      ],
+      "expectedOutcome": "You have 43 life, and Pili-Pala is untapped.",
+      "manualMana": ["P1"],
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Growth"],
+          "battlefield": [
+            {
+              "card": "Pili-Pala",
+              "tapped": true
+            },
+            "Wastes",
+            "Swamp"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Wastes/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Swamp/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Pili-Pala: add .G./"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Growth/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "tapped": {
+            "card": "Pili-Pala",
+            "equals": false
+          }
+        }
+      ]
+    }
+  ]
+}

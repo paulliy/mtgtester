@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "card": "Tavern Brawler",
+  "supportCards": [
+    {
+      "name": "Scenario Captain",
+      "typeLine": "Legendary Creature — Human Knight",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ghoul",
+      "typeLine": "Creature — Zombie",
+      "manaCost": "{3}",
+      "oracleText": "",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "tavern-brawler-upkeep",
+      "title": "Tavern Brawler: a card with mana value 3",
+      "clauses": [1],
+      "instructions": [
+        "Play to your next upkeep. Your commander exiles Scenario Ghoul, which has mana value 3."
+      ],
+      "expectedOutcome": "Scenario Ghoul is in exile, and Scenario Captain is 5/2.",
+      "commanders": {
+        "P1": ["Scenario Captain"]
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Tavern Brawler",
+            {
+              "card": "Scenario Captain",
+              "tapped": true
+            }
+          ],
+          "libraryTop": ["Scenario Ghoul"]
+        }
+      },
+      "script": [],
+      "continue": {
+        "throughUpkeeps": 4
+      },
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Captain",
+            "power": 5,
+            "toughness": 2
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Ghoul"]
+          }
+        }
+      ]
+    }
+  ]
+}

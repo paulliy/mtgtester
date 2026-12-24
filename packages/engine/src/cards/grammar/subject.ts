@@ -179,6 +179,8 @@ function parseSubjectUntraced(phrase: string, card: OracleCard): Selector | null
   // commander you took gains it.
   if (noun === 'commander creatures you control')
     return allOf({ kind: 'isCommander' }, ofType('Creature'), YOURS);
+  // "Commanders you control" (Vexilus Praetor): a planeswalker commander counts too.
+  if (noun === 'commanders you control') return allOf({ kind: 'isCommander' }, YOURS);
   // "creatures that are enchanted by an Aura you control" (Killian, Decisive Mentor).
   const enchantedByYours = noun.match(/^(.+) that are enchanted by (?:an aura|auras) you control$/);
   if (enchantedByYours !== null) {

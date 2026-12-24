@@ -13,16 +13,17 @@ import type {
   WardCost,
 } from './ability';
 import type { Condition } from './condition';
+import type { RuleStatic } from './rule-statics';
 import type { Selector } from './selector';
 import type { Value } from './value';
 
 /**
  * What a permanent can have protection from (CR 702.16a): a color, multicolored (two or more
- * colors, CR 105.4), colorless (no color), a card type ("protection from creatures" — the source is a creature) or a
+ * colors, CR 105.4), colorless (no color), everything (CR 702.16j), a card type ("protection from creatures" — the source is a creature) or a
  * subtype ("protection from Demons").
  */
 export type ProtectionQuality =
-  Color | 'multicolored' | 'colorless' | ProtectedCardType | `subtype:${string}`;
+  Color | 'multicolored' | 'colorless' | 'everything' | ProtectedCardType | `subtype:${string}`;
 
 /** The card types a card gives protection from, as printed, and the type each one names. */
 export const PROTECTED_CARD_TYPES = {
@@ -117,8 +118,23 @@ export type ContinuousOp =
    * time'" (Dungeon Delver): read from the creature as its controller ventures.
    */
   | { layer: 6; addRoomAbilityTrigger: true }
+  /**
+   * "Commander creatures you own have 'The first Dragon spell you cast each turn costs {2} less to
+   * cast'" (Acolyte of Bahamut): a rule the creature then has, for its own controller.
+   */
+  | { layer: 6; addRuleStatic: RuleStatic }
+  /**
+   * "Commander creatures you own have 'Creature tokens you control get +2/+2'" (Inspiring Leader):
+   * a static ability whose own effect applies later, in layer 7d, with the creature as its source.
+   */
+  | { layer: 6; addStaticEffect: GrantedStaticEffect }
   /** "Protection from white and from black" (CR 702.16). */
-  | { layer: 6; addProtection: ProtectionQuality[] }
+  | {
+      layer: 6;
+      addProtection: ProtectionQuality[];
+      /** "This effect doesn't remove Auras" (Spectra Ward), CR 702.16n: ones already attached stay. */
+      sparesAuras?: true;
+    }
   /**
    * "Protection from the chosen color" (Flickering Ward) — the color is per-permanent state
    * (`EnginePermanent.chosenOption`), not fixed, so `gatherEffects` resolves this into a
@@ -162,6 +178,12 @@ export interface ActivatedAbilitySource {
   filter: Selector;
 }
 
+/** A static ability another effect gives a permanent: it changes power and toughness (7d). */
+export interface GrantedStaticEffect {
+  affects: Selector;
+  op: Extract<ContinuousOp, { layer: 7; sublayer: 'd' }>;
+}
+
 /** A continuous effect a card contributes while it is a permanent (static ability or CDA). */
 export interface StaticEffect {
   /** Which permanents it affects (its own permanent for a CDA / self-buff). */
@@ -202,8 +224,14 @@ export interface Characteristics {
   toxic?: number;
   /** How many times this has "Room abilities of dungeons you own trigger an additional time". */
   additionalRoomTriggers?: number;
+  /** Rules other effects gave this permanent, for its controller (`addRuleStatic`). */
+  grantedRuleStatics?: RuleStatic[];
+  /** Static abilities other effects gave this permanent, applied in layer 7d. */
+  grantedStaticEffects?: GrantedStaticEffect[];
   /** Qualities this permanent has protection from (CR 702.16). */
   protectionFrom: ProtectionQuality[];
+  /** The qualities in `protectionFrom` that only effects sparing Auras gave (CR 702.16n). */
+  protectionSparingAuras?: ProtectionQuality[];
   /** Computed evasion from a layer-6 effect, separate from printed characteristics. */
   cantBeBlocked: boolean;
   /** `cantBeBlocked` came from a continuous effect, so losing its own abilities keeps it. */

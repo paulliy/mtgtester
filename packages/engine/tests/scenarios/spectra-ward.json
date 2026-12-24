@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "card": "Spectra Ward",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Mark",
+      "typeLine": "Enchantment — Aura",
+      "manaCost": "{G}",
+      "oracleText": "Enchant creature\nEnchanted creature gets +1/+1."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "spectra-ward-keeps-auras",
+      "title": "Spectra Ward: other Auras stay",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Spectra Ward on Scenario Bear, which has the green Aura Scenario Mark."
+      ],
+      "expectedOutcome": "Scenario Mark stays on, so Scenario Bear is 5/5.",
+      "seats": {
+        "P1": {
+          "hand": ["Spectra Ward"],
+          "battlefield": [
+            "Scenario Bear",
+            {
+              "card": "Scenario Mark",
+              "attachedTo": {
+                "player": "P1",
+                "card": "Scenario Bear"
+              }
+            },
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Spectra Ward/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 5,
+            "toughness": 5
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Mark", "Spectra Ward"]
+          }
+        }
+      ]
+    }
+  ]
+}

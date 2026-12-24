@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "card": "Sundial of the Infinite",
+  "supportCards": [
+    {
+      "name": "Scenario Tithe",
+      "typeLine": "Enchantment",
+      "manaCost": "{1}",
+      "oracleText": "At the beginning of your end step, you lose 5 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "sundial-of-the-infinite-end",
+      "title": "Sundial of the Infinite: skip your end step",
+      "clauses": [1],
+      "instructions": ["Activate Sundial of the Infinite in your main phase."],
+      "expectedOutcome": "The turn is over. Scenario Tithe never triggered, so you still have 40 life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Sundial of the Infinite", "Scenario Tithe", "Wastes"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Sundial of the Infinite/"
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "event": {
+            "type": "turnEndedEarly",
+            "count": 1
+          }
+        }
+      ]
+    }
+  ]
+}

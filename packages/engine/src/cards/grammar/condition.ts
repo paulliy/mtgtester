@@ -59,6 +59,14 @@ function parseTurnHistoryClause(text: string, card: OracleCard): Condition | nul
     return { kind: 'turnHistoryHappened', event: 'creatureCardToGraveyard' };
   if (text === 'an opponent was dealt combat damage by a legendary creature this turn')
     return { kind: 'opponentCombatDamagedByLegendaryThisTurn' };
+  // Dragon Cultist: the damage of one source, as it was controlled when it dealt it.
+  const dealt = text.match(/^a source you controlled dealt (\w+) or more damage this turn$/);
+  if (dealt !== null) {
+    const minDamage = parseAmount(dealt[1] as string);
+    return minDamage === null
+      ? null
+      : { kind: 'sourceYouControlledDealtDamageThisTurn', minDamage };
+  }
   if (text === 'you descended this turn')
     return { kind: 'turnHistoryHappened', event: 'descended' };
   if (text === 'a card left your graveyard this turn')

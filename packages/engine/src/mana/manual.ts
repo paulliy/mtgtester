@@ -15,6 +15,7 @@
  */
 
 import type { Color, PlayerId } from '@mtg/shared';
+import type { ManaEntry } from '../cards/ability';
 import type { EngineActionOption } from '../decisions';
 import { manaSourcesFor } from '../state/queries';
 import type { EnginePlayerState, GameContext } from '../state/types';
@@ -98,6 +99,23 @@ function activatable(ctx: GameContext, player: EnginePlayerState, source: ManaSo
 
 function describeSymbols(symbols: readonly (Color | 'C')[]): string {
   return symbols.map((symbol) => `{${symbol}}`).join('');
+}
+
+/**
+ * All the mana `player`'s hand-only sources could add, every alternative at once: an upper bound,
+ * for asking whether that mana would let them do anything automatic payment can't.
+ */
+export function handOnlyMana(ctx: GameContext, player: EnginePlayerState): ManaEntry[] {
+  return manaSourcesFor(ctx, player.id, false, 'board')
+    .filter((source) => source.handOnly === true)
+    .flatMap((source) =>
+      source.units.flatMap((unit) =>
+        unit.map((symbol) => ({
+          symbol,
+          ...(source.restriction === undefined ? {} : { restriction: source.restriction }),
+        })),
+      ),
+    );
 }
 
 /** The manual mana activations `player` may choose at this priority window. */
