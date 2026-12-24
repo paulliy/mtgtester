@@ -5,22 +5,13 @@
     {
       "id": "frost-augur-take",
       "title": "Frost Augur: take a snow card",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Activate Frost Augur and put Snow-Covered Swamp into your hand."
-      ],
+      "clauses": [1],
+      "instructions": ["Activate Frost Augur and put Snow-Covered Swamp into your hand."],
       "expectedOutcome": "Snow-Covered Swamp is in your hand.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Frost Augur",
-            "Snow-Covered Island"
-          ],
-          "libraryTop": [
-            "Snow-Covered Swamp"
-          ]
+          "battlefield": ["Frost Augur", "Snow-Covered Island"],
+          "libraryTop": ["Snow-Covered Swamp"]
         }
       },
       "script": [
@@ -38,9 +29,7 @@
           "zone": {
             "player": "P1",
             "zone": "hand",
-            "has": [
-              "Snow-Covered Swamp"
-            ]
+            "has": ["Snow-Covered Swamp"]
           }
         }
       ]

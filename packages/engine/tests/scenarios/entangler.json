@@ -31,10 +31,7 @@
     {
       "id": "entangler-two",
       "title": "Entangler: the enchanted creature blocks both",
-      "clauses": [
-        1,
-        2
-      ],
+      "clauses": [1, 2],
       "instructions": [
         "P2 attacks you with two creatures. Block both with Scenario Guard, which wears Entangler."
       ],
@@ -45,10 +42,7 @@
       },
       "seats": {
         "P2": {
-          "battlefield": [
-            "Scenario Raider",
-            "Scenario Scout"
-          ]
+          "battlefield": ["Scenario Raider", "Scenario Scout"]
         },
         "P1": {
           "battlefield": [
@@ -67,17 +61,12 @@
         {
           "player": "P2",
           "choose": "Declare attackers",
-          "targets": [
-            "P1",
-            "P1"
-          ]
+          "targets": ["P1", "P1"]
         },
         {
           "player": "P1",
           "choose": "Declare blockers",
-          "targets": [
-            "Scenario Raider"
-          ]
+          "targets": ["Scenario Raider"]
         },
         {
           "player": "P1",

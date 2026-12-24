@@ -31,12 +31,8 @@
     {
       "id": "brave-the-sands-two",
       "title": "Brave the Sands: block two attackers",
-      "clauses": [
-        2
-      ],
-      "instructions": [
-        "P2 attacks you with two creatures. Block both with Scenario Guard."
-      ],
+      "clauses": [2],
+      "instructions": ["P2 attacks you with two creatures. Block both with Scenario Guard."],
       "expectedOutcome": "You still have 40 life, and Scenario Guard survived 5 damage.",
       "turn": {
         "player": "P2",
@@ -44,33 +40,22 @@
       },
       "seats": {
         "P2": {
-          "battlefield": [
-            "Scenario Raider",
-            "Scenario Scout"
-          ]
+          "battlefield": ["Scenario Raider", "Scenario Scout"]
         },
         "P1": {
-          "battlefield": [
-            "Brave the Sands",
-            "Scenario Guard"
-          ]
+          "battlefield": ["Brave the Sands", "Scenario Guard"]
         }
       },
       "script": [
         {
           "player": "P2",
           "choose": "Declare attackers",
-          "targets": [
-            "P1",
-            "P1"
-          ]
+          "targets": ["P1", "P1"]
         },
         {
           "player": "P1",
           "choose": "Declare blockers",
-          "targets": [
-            "Scenario Raider"
-          ]
+          "targets": ["Scenario Raider"]
         },
         {
           "player": "P1",
@@ -96,9 +81,7 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Scenario Guard"
-            ]
+            "has": ["Scenario Guard"]
           }
         }
       ]
@@ -106,28 +89,19 @@
     {
       "id": "brave-the-sands-vigilance",
       "title": "Brave the Sands: vigilance",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Attack P2 with Scenario Guard."
-      ],
+      "clauses": [1],
+      "instructions": ["Attack P2 with Scenario Guard."],
       "expectedOutcome": "P2 is at 39 life, and Scenario Guard is untapped.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Brave the Sands",
-            "Scenario Guard"
-          ]
+          "battlefield": ["Brave the Sands", "Scenario Guard"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "Declare attackers",
-          "targets": [
-            "P2"
-          ]
+          "targets": ["P2"]
         }
       ],
       "continue": {

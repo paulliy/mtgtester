@@ -23,18 +23,14 @@
     {
       "id": "blessing-of-frost-share",
       "title": "Blessing of Frost: share four counters",
-      "clauses": [
-        1
-      ],
+      "clauses": [1],
       "instructions": [
         "Cast Blessing of Frost with four snow lands. Put two counters on Scenario Bear and two on Scenario Raider."
       ],
       "expectedOutcome": "Scenario Bear is 4/4 and Scenario Raider is 5/5, so you drew two cards.",
       "seats": {
         "P1": {
-          "hand": [
-            "Blessing of Frost"
-          ],
+          "hand": ["Blessing of Frost"],
           "battlefield": [
             "Scenario Bear",
             "Scenario Raider",
@@ -43,11 +39,7 @@
             "Snow-Covered Forest",
             "Snow-Covered Forest"
           ],
-          "libraryTop": [
-            "Swamp",
-            "Mountain",
-            "Plains"
-          ]
+          "libraryTop": ["Swamp", "Mountain", "Plains"]
         }
       },
       "script": [
@@ -91,13 +83,8 @@
           "zone": {
             "player": "P1",
             "zone": "hand",
-            "has": [
-              "Swamp",
-              "Mountain"
-            ],
-            "lacks": [
-              "Plains"
-            ]
+            "has": ["Swamp", "Mountain"],
+            "lacks": ["Plains"]
           }
         }
       ]

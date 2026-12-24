@@ -13,18 +13,14 @@
     {
       "id": "thermopod-haste",
       "title": "Thermopod: haste for {S}",
-      "clauses": [
-        1
-      ],
+      "clauses": [1],
       "instructions": [
         "Cast Thermopod with Mountain and four snow lands, give it haste with the last snow land, and attack P2."
       ],
       "expectedOutcome": "P2 is at 36 life.",
       "seats": {
         "P1": {
-          "hand": [
-            "Thermopod"
-          ],
+          "hand": ["Thermopod"],
           "battlefield": [
             "Mountain",
             "Snow-Covered Forest",
@@ -47,9 +43,7 @@
         {
           "player": "P1",
           "choose": "Declare attackers",
-          "targets": [
-            "P2"
-          ]
+          "targets": ["P2"]
         }
       ],
       "continue": {

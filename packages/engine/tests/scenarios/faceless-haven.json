@@ -6,13 +6,8 @@
     {
       "id": "faceless-haven-animate",
       "title": "Faceless Haven: three snow mana",
-      "clauses": [
-        1,
-        2
-      ],
-      "instructions": [
-        "Animate Faceless Haven with your three snow lands."
-      ],
+      "clauses": [1, 2],
+      "instructions": ["Animate Faceless Haven with your three snow lands."],
       "expectedOutcome": "Faceless Haven is a 4/3 creature, and your plain Forest is still untapped.",
       "seats": {
         "P1": {

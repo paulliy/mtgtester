@@ -31,9 +31,7 @@
     {
       "id": "valor-made-real-two",
       "title": "Valor Made Real: block both attackers",
-      "clauses": [
-        1
-      ],
+      "clauses": [1],
       "instructions": [
         "P2 attacks you with two creatures. Cast Valor Made Real on Scenario Guard, then block both."
       ],
@@ -44,43 +42,28 @@
       },
       "seats": {
         "P2": {
-          "battlefield": [
-            "Scenario Raider",
-            "Scenario Scout"
-          ]
+          "battlefield": ["Scenario Raider", "Scenario Scout"]
         },
         "P1": {
-          "battlefield": [
-            "Scenario Guard",
-            "Plains"
-          ],
-          "hand": [
-            "Valor Made Real"
-          ]
+          "battlefield": ["Scenario Guard", "Plains"],
+          "hand": ["Valor Made Real"]
         }
       },
       "script": [
         {
           "player": "P2",
           "choose": "Declare attackers",
-          "targets": [
-            "P1",
-            "P1"
-          ]
+          "targets": ["P1", "P1"]
         },
         {
           "player": "P1",
           "choose": "/^Cast Valor Made Real/",
-          "targets": [
-            "Scenario Guard"
-          ]
+          "targets": ["Scenario Guard"]
         },
         {
           "player": "P1",
           "choose": "Declare blockers",
-          "targets": [
-            "Scenario Raider"
-          ]
+          "targets": ["Scenario Raider"]
         },
         {
           "player": "P1",

@@ -5,23 +5,13 @@
     {
       "id": "scrying-sheets-take",
       "title": "Scrying Sheets: take a snow card",
-      "clauses": [
-        2
-      ],
-      "instructions": [
-        "Activate Scrying Sheets and put Snow-Covered Swamp into your hand."
-      ],
+      "clauses": [2],
+      "instructions": ["Activate Scrying Sheets and put Snow-Covered Swamp into your hand."],
       "expectedOutcome": "Snow-Covered Swamp is in your hand.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Scrying Sheets",
-            "Forest",
-            "Snow-Covered Forest"
-          ],
-          "libraryTop": [
-            "Snow-Covered Swamp"
-          ]
+          "battlefield": ["Scrying Sheets", "Forest", "Snow-Covered Forest"],
+          "libraryTop": ["Snow-Covered Swamp"]
         }
       },
       "script": [
@@ -39,9 +29,7 @@
           "zone": {
             "player": "P1",
             "zone": "hand",
-            "has": [
-              "Snow-Covered Swamp"
-            ]
+            "has": ["Snow-Covered Swamp"]
           }
         }
       ]
