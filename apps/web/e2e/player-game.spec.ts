@@ -193,6 +193,11 @@ test('a seeded player game plays a land, casts a spell, and abandons cleanly', a
   await page.setViewportSize(desktop);
   const confirmCast = page.locator('.tray-actions').getByRole('button', { name: 'Confirm' });
   await staysOnScreen(confirmCast);
+  const turnOf = async () =>
+    Number(/Turn (\d+)/.exec(await page.locator('.turn-badge').innerText())?.[1] ?? 0);
+  // Read before the cast: with nothing left to do the game runs straight on, and a slow machine can
+  // be back at your next turn by the time the spell is seen to resolve.
+  const castTurn = await turnOf();
   await confirmCast.click();
   await expect(page.locator('.log .line', { hasText: `${castName} resolves` })).toBeVisible({
     timeout: 30_000,
@@ -200,9 +205,6 @@ test('a seeded player game plays a land, casts a spell, and abandons cleanly', a
 
   // Pass the rest of this turn; the bots take theirs, and the summary reports what they did
   // since your spell resolved.
-  const turnOf = async () =>
-    Number(/Turn (\d+)/.exec(await page.locator('.turn-badge').innerText())?.[1] ?? 0);
-  const castTurn = await turnOf();
   // The cast answered `currentRequestId`. The next request may not come this turn: the engine
   // auto-passes a player whose only options are passes (brief §7.4), so with every land tapped
   // for the spell the game can run straight on to the bots and back to your next upkeep. Each

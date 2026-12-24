@@ -440,6 +440,35 @@ function fixedOnHost(effect: CardDefinition['staticEffects'][number]): boolean {
   );
 }
 
+/** Selectors over what a permanent is, which only a type- or name-changing effect can move. */
+const IDENTITY_SELECTOR_KINDS: ReadonlySet<Selector['kind']> = new Set<Selector['kind']>([
+  'self',
+  'other',
+  'type',
+  'subtype',
+  'supertype',
+  'name',
+  'isToken',
+]);
+
+function identitySelector(selector: Selector): boolean {
+  if (selector.kind === 'allOf' || selector.kind === 'anyOf')
+    return selector.of.every(identitySelector);
+  if (selector.kind === 'not') return identitySelector(selector.of);
+  return IDENTITY_SELECTOR_KINDS.has(selector.kind);
+}
+
+/** "All Swamps are ... black creatures" (Kormus Bell): the color it sets, with no condition. */
+function fixedColorSetting(effect: CardDefinition['staticEffects'][number]): boolean {
+  const { affects, condition, op } = effect;
+  return op.layer === 5 && condition === undefined && identitySelector(affects);
+}
+
+/** An effect in a layer that settles whose a permanent is, or its name, types or text. */
+function changesIdentity(effect: CardDefinition['staticEffects'][number]): boolean {
+  return effect.op.layer < 5;
+}
+
 /** A definition without the statics `kept` refuses, one object per answer so the caches below hold. */
 const withoutStatics = new WeakMap<CardDefinition, Map<string, CardDefinition>>();
 function keepStatics(
@@ -474,19 +503,35 @@ function keepStatics(
  *   sacrifice it, so it goes on taking the host's abilities away; if the host is sacrificed, nothing
  *   is left to get them back. The payer's own keeps its static: sacrificing it frees the host.
  *   (League b22-8.)
+ * - The color another player's permanent sets by what a permanent is (Kormus Bell: "all Swamps are
+ *   1/1 black creatures"). It stays in play too, and it goes on reaching the same permanents while
+ *   no departure changes what any of them is: the payer has no static that does, and nobody has
+ *   one under a condition. (Random deck 19.)
  */
 export function definitionsDeparturesCanMove(
   ctx: GameContext,
   payerId: PlayerId,
   isCreature: (permanent: EnginePermanent) => boolean,
 ): CardDefinition[] {
+  const identitiesStay = ctx.state.battlefield.every((permanent) =>
+    definitionsOf(ctx, permanent).every((definition) =>
+      definition.staticEffects.every(
+        (effect) =>
+          !changesIdentity(effect) ||
+          (permanent.controllerId !== payerId && effect.condition === undefined),
+      ),
+    ),
+  );
   return ctx.state.battlefield.flatMap((permanent) =>
     definitionsOf(ctx, permanent).map((definition) =>
       keepStatics(
         definition,
         (effect) =>
           !(sleepsOnDevotion(effect) && !isCreature(permanent)) &&
-          !(permanent.controllerId !== payerId && fixedOnHost(effect)),
+          !(
+            permanent.controllerId !== payerId &&
+            (fixedOnHost(effect) || (identitiesStay && fixedColorSetting(effect)))
+          ),
       ),
     ),
   );
