@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "card": "Lord of the Void",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "lord-of-the-void-takes-a-creature",
+      "title": "Lord of the Void: a creature from the exiled cards",
+      "clauses": [2],
+      "instructions": ["Attack P2 with Lord of the Void and take Scenario Ogre."],
+      "expectedOutcome": "P1 controls Scenario Ogre. The other cards stay exiled.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Lord of the Void"]
+        },
+        "P2": {
+          "libraryTop": ["Island", "Scenario Bear", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Ogre/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "exile",
+            "has": ["Island", "Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

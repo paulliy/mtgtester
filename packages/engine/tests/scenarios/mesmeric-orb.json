@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "card": "Mesmeric Orb",
+  "supportCards": [
+    {
+      "name": "Scenario Untap",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Untap target permanent."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "mesmeric-orb-untap-mills",
+      "title": "Mesmeric Orb: the permanent’s controller mills",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Untap on P2's tapped Scenario Bear."],
+      "expectedOutcome": "P2 mills one card.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Untap"],
+          "battlefield": ["Island", "Mesmeric Orb"]
+        },
+        "P2": {
+          "battlefield": [
+            {
+              "card": "Scenario Bear",
+              "tapped": true
+            }
+          ],
+          "libraryTop": ["Island", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Untap/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Island"],
+            "lacks": ["Plains"]
+          }
+        }
+      ]
+    }
+  ]
+}

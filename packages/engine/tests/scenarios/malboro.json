@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "card": "Malboro",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "malboro-bad-breath",
+      "title": "Malboro: three things for each opponent",
+      "clauses": [1],
+      "instructions": ["Cast Malboro."],
+      "expectedOutcome": "Each opponent loses 2 life and exiles three cards. P2 discards Island.",
+      "seats": {
+        "P1": {
+          "hand": ["Malboro"],
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Swamp", "Swamp", "Swamp"]
+        },
+        "P2": {
+          "hand": ["Island"],
+          "libraryTop": ["Forest", "Plains", "Swamp", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Malboro/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 38
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Island"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "exile",
+            "has": ["Forest", "Plains", "Swamp"],
+            "lacks": ["Mountain"]
+          }
+        }
+      ]
+    }
+  ]
+}

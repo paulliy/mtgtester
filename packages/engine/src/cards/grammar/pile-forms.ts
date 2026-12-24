@@ -49,7 +49,12 @@ const FORMS: readonly RegExp[] = [
 
 /** Sentences of these forms that only mean something read together, as one sentence. */
 export function mergePileForms(line: string, fragments: Fragments): string {
-  return FORMS.reduce(
+  return mergeForms(FORMS, line, fragments);
+}
+
+/** Each match of `forms` in `line` as one sentence, its captured parts joined with "; ". */
+export function mergeForms(forms: readonly RegExp[], line: string, fragments: Fragments): string {
+  return forms.reduce(
     (text, form) =>
       text.replace(form, (...match: unknown[]) => {
         const whole = match[0] as string;

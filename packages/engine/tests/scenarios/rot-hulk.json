@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "card": "Rot Hulk",
+  "supportCards": [
+    {
+      "name": "Scenario Zombie",
+      "typeLine": "Creature — Zombie",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "rot-hulk-up-to-opponents",
+      "title": "Rot Hulk: a Zombie for each opponent",
+      "clauses": [2],
+      "instructions": ["Cast Rot Hulk and target both Scenario Zombies."],
+      "expectedOutcome": "Both Zombies return to the battlefield. Scenario Bear can't be chosen.",
+      "seats": {
+        "P1": {
+          "hand": ["Rot Hulk"],
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Swamp", "Swamp", "Swamp", "Swamp"],
+          "graveyard": ["Scenario Zombie", "Scenario Zombie", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Rot Hulk/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target Scenario Zombie/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Target Scenario Zombie/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Rot Hulk", "Scenario Zombie", "Scenario Zombie"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -61,7 +61,10 @@ export type SlotAllocator = (
   controller?: TargetSpec['controller'],
   graveyardOwnerScope?: TargetSpec['graveyardOwnerScope'],
   /** What else a stack target must be ("target activated or triggered ability"). */
-  extra?: Pick<TargetSpec, 'stackKind' | 'orSpell' | 'spellTargets' | 'stackSource'>,
+  extra?: Pick<
+    TargetSpec,
+    'stackKind' | 'orSpell' | 'spellTargets' | 'stackSource' | 'differentFromSlots'
+  >,
 ) => number;
 
 /**
@@ -77,7 +80,10 @@ export type CountSlotAllocator = (
   controller?: TargetSpec['controller'],
   filter?: Selector,
   /** "For each opponent, … up to one target … that player controls": a `perPlayer` slot. */
-  extra?: Pick<TargetSpec, 'perPlayer' | 'xTargets' | 'shareCreatureType' | 'differentControllers'>,
+  extra?: Pick<
+    TargetSpec,
+    'perPlayer' | 'xTargets' | 'shareCreatureType' | 'differentControllers' | 'differentFromSlots'
+  >,
 ) => number;
 
 /**
@@ -981,6 +987,11 @@ function parseCardFilterPhraseUntraced(phrase: string, card: OracleCard): Select
   // "legendary creature card" combines a supertype with the ordinary card filter. Keep this
   // here rather than teaching trigger subjects about card-zone-only wording.
   if (noun === 'legendary') return ofSupertype('Legendary');
+  // "Up to two target nonland permanent cards" (Pull Through the Weft).
+  if (noun === 'nonland permanent') {
+    const rest = parseCardFilterPhrase('permanent card', card);
+    return rest === null ? null : allOf(not(ofType('Land')), rest);
+  }
   // "Target historic card from your graveyard" (Samwise Gamgee), "a historic permanent card".
   const historic = noun.match(/^historic(?: (.+))?$/);
   if (historic !== null) {
@@ -1113,6 +1124,8 @@ function parseSearchFilterUntraced(phrase: string, card: OracleCard): Selector |
   // list holds), so it matches any card in the library without a dedicated "match anything"
   // selector kind.
   if (noun === 'card' || noun === 'cards') return allOf();
+  // "a colorless card" (Ancient Stirrings).
+  if (noun === 'colorless' || noun === 'colorless card') return { kind: 'isColorless' };
 
   // "basic land" — a supertype plus a type, not a subtype.
   if (noun === 'basic land') return allOf(ofSupertype('Basic'), ofType('Land'));
@@ -1375,6 +1388,9 @@ function parseTargetClauseUntraced(
   text: string,
 ): { kind: TargetKind; filter?: Selector; controller?: TargetSpec['controller'] } | null {
   let cleaned = text.trim();
+  // "Target nonland historic permanent" (Lost to Legend, CR 700.6).
+  if (cleaned === 'nonland historic permanent')
+    return { kind: 'nonlandPermanent', filter: HISTORIC };
   // Relative to the ability's source: "creature with the same name as this creature" (Evil Twin),
   // "creature you control of the chosen type" (Mirror of the Forebears).
   const relative = cleaned.match(

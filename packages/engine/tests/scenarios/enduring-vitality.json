@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "card": "Enduring Vitality",
+  "supportCards": [
+    {
+      "name": "Scenario Doom",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "enduring-vitality-returns-enchantment",
+      "title": "Enduring Vitality: it is no longer a creature",
+      "clauses": [3],
+      "instructions": ["Destroy Enduring Vitality with Scenario Doom."],
+      "expectedOutcome": "It returns to the battlefield as an enchantment that isn't a creature.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Doom"],
+          "battlefield": ["Swamp", "Enduring Vitality"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Doom/",
+          "targets": ["Enduring Vitality"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Enduring Vitality"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "lacks": ["Enduring Vitality"]
+          }
+        }
+      ]
+    }
+  ]
+}

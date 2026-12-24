@@ -209,6 +209,7 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
     head['when'] === 'leavesGraveyard' ||
     head['when'] === 'gainsLife' ||
     head['when'] === 'losesLife' ||
+    head['when'] === 'sacrificed' ||
     head['when'] === 'putIntoGraveyardFromAnywhere'
       ? ['eventCondition']
       : []),
@@ -448,7 +449,9 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
     if (
       head['subjectControllerIsEventPlayer'] !== undefined &&
       (head['subjectControllerIsEventPlayer'] !== true ||
-        !['dies', 'enters', 'leavesBattlefield', 'dealtDamage'].includes(head['when'] as string) ||
+        !['dies', 'enters', 'leavesBattlefield', 'dealtDamage', 'becomesUntapped'].includes(
+          head['when'] as string,
+        ) ||
         (head['subject'] as { kind?: string } | undefined)?.kind !== 'permanent' ||
         head['aggregate'] !== undefined)
     )

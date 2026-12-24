@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "card": "Vexing Bauble",
+  "supportCards": [
+    {
+      "name": "Scenario Free",
+      "typeLine": "Instant",
+      "manaCost": "{0}",
+      "oracleText": "You gain 2 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "vexing-bauble-free-spell",
+      "title": "Vexing Bauble: a spell no mana was spent on",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Free, which costs {0}."],
+      "expectedOutcome": "It is countered, so P1 gains no life.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Free"],
+          "battlefield": ["Vexing Bauble"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Free/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Free"]
+          }
+        }
+      ]
+    }
+  ]
+}

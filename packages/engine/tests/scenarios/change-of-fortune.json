@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "card": "Change of Fortune",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "change-of-fortune-counts-discards",
+      "title": "Change of Fortune: cards discarded this turn",
+      "clauses": [1],
+      "instructions": ["Cast Change of Fortune with two cards left in hand."],
+      "expectedOutcome": "P1 discards two cards and draws two.",
+      "seats": {
+        "P1": {
+          "hand": ["Change of Fortune", "Island", "Plains"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain"],
+          "libraryTop": ["Forest", "Swamp", "Wastes"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Change of Fortune/"
+        },
+        {
+          "player": "P1",
+          "choose": "Discard Island"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Forest", "Swamp"],
+            "lacks": ["Wastes"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Island", "Plains"]
+          }
+        }
+      ]
+    }
+  ]
+}

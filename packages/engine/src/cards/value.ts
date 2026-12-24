@@ -234,6 +234,10 @@ export type Value =
   | { kind: 'negate'; of: Value }
   /** `of` multiplied — Thrakkus's "double the power of each Dragon". */
   | { kind: 'times'; of: Value; n: number }
+  /** "The number of creatures you control plus the number of Foods you control" (Hobbit's Sting). */
+  | { kind: 'sum'; of: Value; addend: Value }
+  /** "For each card you've discarded this turn" (Change of Fortune). */
+  | { kind: 'cardsDiscardedThisTurn' }
   /** "Half the number of Zombies you control, rounded down" (Endless Ranks of the Dead). */
   | {
       kind: 'half';
@@ -574,6 +578,8 @@ export function isDynamicValue(value: Value): boolean {
     case 'times':
     case 'half':
       return isDynamicValue(value.of);
+    case 'sum':
+      return isDynamicValue(value.of) || isDynamicValue(value.addend);
     case 'cardTypesInAllGraveyards':
     case 'cardTypesInYourGraveyard':
     case 'manaValuesInYourGraveyard':
@@ -640,6 +646,7 @@ export function isDynamicValue(value: Value): boolean {
     case 'colorsOfAffected':
     case 'manaValueOfAffected':
     case 'cardsDrawnThisTurn':
+    case 'cardsDiscardedThisTurn':
     case 'ifCondition':
     case 'powerOfSource':
     case 'toughnessOfSource':
@@ -686,6 +693,8 @@ export function layerEvaluable(value: Value): boolean {
     case 'times':
     case 'half':
       return layerEvaluable(value.of);
+    case 'sum':
+      return layerEvaluable(value.of) && layerEvaluable(value.addend);
     case 'lifeTotal':
       return value.scope !== 'eventPlayer';
     case 'const':
@@ -701,6 +710,7 @@ export function layerEvaluable(value: Value): boolean {
     case 'colorsOfAffected':
     case 'manaValueOfAffected':
     case 'cardsDrawnThisTurn':
+    case 'cardsDiscardedThisTurn':
     case 'countersOnSelf':
     case 'allCountersOnSelf':
     case 'greatestManaValueAmong':
@@ -743,6 +753,8 @@ export function manaAmountEvaluable(value: Value): boolean {
     case 'times':
     case 'half':
       return manaAmountEvaluable(value.of);
+    case 'sum':
+      return manaAmountEvaluable(value.of) && manaAmountEvaluable(value.addend);
     case 'lifeTotal':
       return value.scope !== 'eventPlayer';
     // "Add {B} for each black creature card in your graveyard" (Crypt of Agadeem).
@@ -777,6 +789,8 @@ export function needsScope(value: Value): boolean {
     case 'times':
     case 'half':
       return needsScope(value.of);
+    case 'sum':
+      return needsScope(value.of) || needsScope(value.addend);
     case 'cardTypesInYourGraveyard':
     case 'manaValuesInYourGraveyard':
     case 'cardTypesInOpponentsGraveyards':
@@ -842,6 +856,7 @@ export function needsScope(value: Value): boolean {
     case 'colorsOfAffected':
     case 'manaValueOfAffected':
     case 'cardsDrawnThisTurn':
+    case 'cardsDiscardedThisTurn':
     case 'ifCondition':
     case 'powerOfSource':
     case 'toughnessOfSource':
@@ -989,6 +1004,12 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
       return evaluateValue(ctx, value.of, scope) * value.n;
     case 'half':
       return halfOf(evaluateValue(ctx, value.of, scope), value.round, value.by);
+    case 'sum':
+      return evaluateValue(ctx, value.of, scope) + evaluateValue(ctx, value.addend, scope);
+    case 'cardsDiscardedThisTurn':
+      return (
+        ctx.state.players.find((p) => p.id === scope?.controllerId)?.discardedCardsThisTurn ?? 0
+      );
     case 'cardTypesInAllGraveyards':
       return cardTypesInAllGraveyards(ctx);
     case 'cardTypesInYourGraveyard':

@@ -21,6 +21,7 @@
     "Hand-size rule changes",
     "Incubate",
     "Mana production variants",
+    "Put onto battlefield tapped and attacking or attached",
     "Sacrificed cost object's power/mana value",
     "Selector predicates in targets and statics",
     "Static permission to cast spells with flash",
@@ -716,26 +717,6 @@
     },
     {
       "rank": 24,
-      "feature": "Put onto battlefield tapped and attacking or attached",
-      "description": "Add ops to put a card onto the battlefield tapped and attacking, or attached to a chosen creature.",
-      "cards": 1,
-      "weightedCards": 1,
-      "weightedDecks": 19069,
-      "slotShare": 0.00002268,
-      "xmageKnown": 0,
-      "members": [
-        {
-          "name": "Winota, Joiner of Forces",
-          "rank": 7482,
-          "decks": 19069,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema cannot put a card onto the battlefield tapped and attacking from a look at the top cards, or grant indestructible to that specific card."
-        }
-      ]
-    },
-    {
-      "rank": 25,
       "feature": "Modern keyword actions (venture, ring tempts, suspect, crime)",
       "description": "Add venture, the Ring tempts you, suspect state and commit-a-crime trigger.",
       "cards": 2,
@@ -763,7 +744,7 @@
       ]
     },
     {
-      "rank": 26,
+      "rank": 25,
       "feature": "Conditional spell cost modification",
       "description": "Extend costReduction/tax with conditions: spell cast from graveyard, target is tapped, spells targeting this creature, spells the drawing player casts.",
       "cards": 2,
@@ -792,7 +773,7 @@
       ]
     },
     {
-      "rank": 27,
+      "rank": 26,
       "feature": "Select-by-target-player scope",
       "description": "Let selectors/ops scope to a targeted player's permanents (tap all, destroy all, return each commander).",
       "cards": 1,
@@ -812,7 +793,7 @@
       ]
     },
     {
-      "rank": 28,
+      "rank": 27,
       "feature": "Counters read from events and other permanents",
       "description": "Add Values for number/kind of counters placed in the triggering event and counters on another permanent (token P/T).",
       "cards": 2,
@@ -840,7 +821,7 @@
       ]
     },
     {
-      "rank": 29,
+      "rank": 28,
       "feature": "Counterspell riders",
       "description": "Add counter variants: counter then put on battlefield under your control, counter unless pay X with tap-lands penalty, lose life per creature for countered object's controller.",
       "cards": 1,
@@ -860,7 +841,7 @@
       ]
     },
     {
-      "rank": 30,
+      "rank": 29,
       "feature": "Unless-you-do non-mana payments",
       "description": "Support 'unless you return a land / tap two creatures' as a choice with sacrifice-or-draw fallback.",
       "cards": 1,
@@ -880,7 +861,7 @@
       ]
     },
     {
-      "rank": 31,
+      "rank": 30,
       "feature": "Damage-would-kill replacement: exile instead",
       "description": "Add a this-turn replacement exiling creatures damaged by the effect that would die.",
       "cards": 1,
@@ -900,7 +881,7 @@
       ]
     },
     {
-      "rank": 32,
+      "rank": 31,
       "feature": "Ability cost forms",
       "description": "Add AbilityCost forms: exert this permanent, return a land you control to hand, exile a creature card from graveyard.",
       "cards": 1,
@@ -969,22 +950,6 @@
       "xmageBucket": "xmage-known-classes",
       "trial": "docs/reviews/card-compiler-trial-02",
       "reason": "The second half needs the returned card's power after it has left the graveyard, and no value reads a targeted graveyard card's last-known power after it moves to hand."
-    },
-    {
-      "name": "Waltz of Rage",
-      "rank": 6547,
-      "decks": 22992,
-      "xmageBucket": "xmage-custom-classes",
-      "trial": "docs/reviews/card-compiler-trial-02",
-      "reason": "The schema cannot exclude the targeted creature from 'each other creature' damage, and has no delayed exile-and-play effect for your creatures that die this turn."
-    },
-    {
-      "name": "Town Greeter",
-      "rank": 7397,
-      "decks": 19356,
-      "xmageBucket": "xmage-custom-classes",
-      "trial": "docs/reviews/card-compiler-trial-02",
-      "reason": "The mill-then-put-a-land step is mandatory when a land is milled and cannot be made optional, and the 2-life gain conditioned on putting a Town card has no condition over the card put into hand."
     },
     {
       "name": "Dream Cache",
@@ -1586,6 +1551,10 @@
       "by": "modeled"
     },
     {
+      "name": "Town Greeter",
+      "by": "modeled"
+    },
+    {
       "name": "Tri-Sentinel, Act of Vengeance",
       "by": "modeled"
     },
@@ -1618,7 +1587,15 @@
       "by": "modeled"
     },
     {
+      "name": "Waltz of Rage",
+      "by": "modeled"
+    },
+    {
       "name": "Weaver of Harmony",
+      "by": "modeled"
+    },
+    {
+      "name": "Winota, Joiner of Forces",
       "by": "modeled"
     },
     {

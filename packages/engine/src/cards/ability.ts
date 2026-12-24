@@ -777,6 +777,8 @@ export interface MassLimits {
   controlledBy?: EffectRef;
   ownedBy?: EffectRef;
   maxManaValue?: Value;
+  /** With `maxManaValue`, "with the same mana value as that permanent" (Mists of Lórien). */
+  minManaValue?: Value;
   maxToughness?: Value;
   /** "With power greater than target creature's power" (Fell the Mighty). */
   powerAbove?: Value;
@@ -926,6 +928,10 @@ export interface TemporaryStay {
   atNextEndStep?: 'exile' | 'sacrifice' | 'returnToHand';
   /** "If it would leave the battlefield, exile it instead of putting it anywhere else." */
   exileIfLeaves?: true;
+  /** "It gains indestructible until end of turn" (Winota). */
+  keyword?: KeywordAbility;
+  /** "Return that creature to its owner's hand at end of combat" (Arthur, Marigold Knight). */
+  returnAtEndOfCombat?: true;
 }
 
 /** One way out of a `playersMayAvoid` penalty. */
@@ -937,7 +943,9 @@ export type AvoidWay =
       count?: number;
     }
   | { how: 'discard' }
-  | { how: 'payLife'; amount: number };
+  | { how: 'payLife'; amount: number }
+  /** "They may tap that permanent" (Charismatic Conqueror): the one that entered. */
+  | { how: 'tapEventObject' };
 
 /** Where the two halves of an `opponentSplitsSearch` go; `library`: they stay for the shuffle. */
 export type SplitSearchPlace = 'hand' | 'graveyard' | 'battlefieldTapped' | 'library';
@@ -987,6 +995,8 @@ export type Effect =
   | {
       op: 'searchLibraryAnyNumber';
       filter: Selector;
+      /** "With total mana value 6 or less" (Protean Hulk). */
+      maxTotalManaValue?: number;
       destination: SearchDestination;
       /** "for up to three creature cards" (Congregation at Dawn): read as the search begins. */
       max?: Value;
@@ -1512,6 +1522,8 @@ export type Effect =
   | {
       op: 'millTargetPlayer';
       target: EffectRef;
+      /** What follows, with X the matching cards put into a graveyard this way. */
+      milledX?: { filter: Selector; then: Effect[] };
       count: number | Value;
       /** "If two cards that share a color were milled this way, repeat this process" (Grindstone). */
       repeatIfShareColor?: true;
@@ -1558,8 +1570,9 @@ export type Effect =
       destination: SearchDestination;
       /** "May search": a player who declines neither searches nor shuffles. */
       optional?: true;
-      /** "Up to two basic land cards" (Veteran Explorer); one when absent. */
-      count?: number;
+      /** "Up to two basic land cards" (Veteran Explorer); one when absent. A `Value` for "that
+       * many" (Settle the Wreckage). */
+      count?: number | Value;
       /** "… onto the battlefield tapped with a stun counter on it" (Magmatic Hellkite). */
       withCounter?: string;
     }
@@ -1819,7 +1832,13 @@ export type Effect =
   | { op: 'kambal' }
   | { op: 'destroyAndCreateTokensEqualToManaValue'; target: EffectRef; spec: TokenSpec }
   /** `warp`: exiled by its warp ability, so its owner may cast it on a later turn (CR 702.185a). */
-  | { op: 'exile'; target: EffectRef; warp?: true }
+  | {
+      op: 'exile';
+      target: EffectRef;
+      warp?: true;
+      /** "And all tokens that player controls with the same name" (Legions to Ashes). */
+      sameNameTokens?: true;
+    }
   | { op: 'exileCard'; target: EffectRef }
   /**
    * "Exile target creature and put N time counters on it. If it doesn't have suspend, it gains
@@ -2135,6 +2154,33 @@ export type Effect =
   | { op: 'exileAllGraveyards' }
   /** "Put target creature on the bottom of its owner's library" (Condemn). */
   | { op: 'targetToLibraryBottom'; target: EffectRef }
+  /**
+   * "The owner of target nonland permanent puts it into their library second from the top or on the
+   * bottom" (Temporal Cleansing), "put target … into its owner's library fourth from the top" (Lost
+   * to Legend). With two places its owner chooses.
+   */
+  | {
+      op: 'targetIntoOwnersLibrary';
+      target: EffectRef;
+      places: ('second' | 'fourth' | 'bottom')[];
+    }
+  /**
+   * "Up to two target creatures you control each deal damage equal to their power to another target
+   * creature" (Band Together), "each modified creature you control deals damage …" (Signature Slam):
+   * every power is read before any of the damage is dealt.
+   */
+  | {
+      op: 'creaturesDealPowerDamage';
+      target: EffectRef;
+      /** One creature among them in an ordinary slot. */
+      first?: EffectRef;
+      targetSlot?: number;
+      selector?: Selector;
+    }
+  /** "Each opponent exiles the top three cards of their library" (Malboro). */
+  | { op: 'eachOpponentExilesTop'; count: number }
+  /** "Any number of target players each mill half their library, rounded down". */
+  | { op: 'millHalfLibraryEachChosen'; targetSlot: number; round: 'up' | 'down' }
   /** Put the currently resolving spell card on the bottom of its owner's library. */
   | { op: 'resolvingSpellToLibraryBottom' }
   /**
@@ -2322,7 +2368,13 @@ export type Effect =
   | { op: 'discardTarget'; target: EffectRef; count: Value; atRandom?: true }
   /** The affected player may discard a card; otherwise they lose the specified life. */
   | { op: 'discardOrLoseLife'; target: EffectRef; amount: Value }
-  | { op: 'millEachPlayer'; scope: 'all' | 'opponents'; count: Value }
+  | {
+      op: 'millEachPlayer';
+      scope: 'all' | 'opponents';
+      count: Value;
+      /** What follows, with X the matching cards put into a graveyard this way (Dread Summons). */
+      milledX?: { filter: Selector; then: Effect[] };
+    }
   /**
    * "Each player draws a card" (Faerie Mastermind), "Each opponent draws two cards": every
    * player in scope who has not lost draws, in APNAP order (CR 101.4).
@@ -2386,6 +2438,37 @@ export type Effect =
       nonlandMaySatisfyCount?: true;
     }
   | { op: 'mill'; count: Value } // controller mills
+  /**
+   * "Mill a card. If a land card is milled this way, …" (Old Rutstein): mill `count`, then follow
+   * each branch that a milled card matches.
+   */
+  | { op: 'millThen'; count: Value; branches: { filter: Selector; effects: Effect[] }[] }
+  /**
+   * "Exile the top X cards of their library. You may cast any number of spells with mana value X or
+   * less from among them without paying their mana costs" (Kotis), "… then put a creature card from
+   * among them onto the battlefield under your control" (Lord of the Void).
+   */
+  | {
+      op: 'exileTopThenUse';
+      /** Omitted: your library. */
+      library?: EffectRef;
+      count: Value;
+      use: 'castFree' | 'battlefield';
+      filter: Selector;
+      maxManaValue?: Value;
+      /** "Then put all cards exiled this way that weren't cast into your graveyard" (Epic Experiment). */
+      restToGraveyard?: true;
+    }
+  /** "Search target opponent's library for a creature card and put that card onto the battlefield
+   * under your control. Then that player shuffles." (Bribery) */
+  | { op: 'searchOpponentLibraryToBattlefield'; target: EffectRef; filter: Selector }
+  /** "Target player draws cards equal to half the number of cards in their library", rounded up. */
+  | { op: 'drawHalfLibrary'; target: EffectRef }
+  /**
+   * "Whenever another nontoken creature you control dies, you may exile it. If you do, …"
+   * (Nightmare Shepherd): `then` runs only if the card that creature became was exiled.
+   */
+  | { op: 'exileDiedTriggerObjectThen'; then: Effect[] }
   | { op: 'gainEnergy'; amount: Value }
   /** Create a player-owned emblem containing abilities but no targetable characteristics. */
   | {
@@ -2478,6 +2561,8 @@ export type Effect =
       amount: Value;
       source?: EffectRef;
       exceptSource?: true;
+      /** "Each other creature with the same controller" as a target dealt its own damage. */
+      exceptTarget?: EffectRef;
       /**
        * "… to each other creature and each opponent" (Chandra's Ignition): the same damage, at
        * the amount read once, is also dealt to each opponent of the controller.
@@ -2646,7 +2731,10 @@ export type Effect =
   | {
       op: 'searchLibraryAndOrGraveyardToBattlefield';
       filter: Selector;
-      maxManaValue: Value;
+      /** Omitted: no bound. */
+      maxManaValue?: Value;
+      /** "… reveal it, and put it into your hand" (Tower Winder). */
+      to?: 'hand';
     }
   /**
    * Choose a set of cards in one private-library decision, then validate the set as a whole.
@@ -2687,7 +2775,8 @@ export type Effect =
    * "Counter that spell [or ability]" (Kira, Jace, Unraveler of Secrets): the object whose cast or
    * targeting caused the trigger. Bound to `counterStackObject` as the trigger is queued.
    */
-  | { op: 'counterTriggeringObject' }
+  /** `unlessPays`: "… unless its controller pays {2}" (Diffusion Sliver). */
+  | { op: 'counterTriggeringObject'; unlessPays?: ParsedManaCost }
   | { op: 'counterStackObject'; stackObjectId: string }
   /** Equip (CR 702.6): attach the ability's source to the target permanent. */
   | { op: 'attachSelfTo'; target: EffectRef }
@@ -2849,7 +2938,14 @@ export type Effect =
   | { op: 'createTokenForEachPlayerExceptTarget'; target: EffectRef; spec: TokenSpec; count: Value }
   /** Each living opponent creates these tokens under their own control. */
   /** With `includeYou`, "each player creates a Treasure token" (Marching Duodrone). */
-  | { op: 'eachOpponentCreatesTokens'; spec: TokenSpec; count: Value; includeYou?: true }
+  | {
+      op: 'eachOpponentCreatesTokens';
+      spec: TokenSpec;
+      count: Value;
+      includeYou?: true;
+      /** "Each player who controls an artifact or enchantment" (Fade from History). */
+      whoControls?: Selector;
+    }
   /**
    * "That player returns a land they control to its owner's hand" (Mana Breach), "each opponent
    * exiles a card from their hand" (Yarok's Fenlurker): each named player chooses `count` of their
@@ -3021,7 +3117,12 @@ export type Effect =
    */
   | { op: 'reanimateAndLoseLife'; target: EffectRef }
   /** "Return target Dragon creature card from your graveyard to your hand" (Haven). */
-  | { op: 'graveyardToHand'; target: EffectRef }
+  | {
+      op: 'graveyardToHand';
+      target: EffectRef;
+      /** "And all other cards with the same name as that card" (Echoing Return). */
+      sameNameCards?: true;
+    }
   /** Put target card from your graveyard on top of your library. */
   | { op: 'graveyardToLibraryTop'; target: EffectRef }
   /**
@@ -3072,7 +3173,7 @@ export type Effect =
    */
   | {
       op: 'millThenReturnMilledCard';
-      count: number;
+      count: number | Value;
       filter: Selector;
       /** "… from among them onto the battlefield" (Mole Module) rather than into your hand. */
       to?: 'battlefield';
@@ -3083,6 +3184,12 @@ export type Effect =
        * was put into the hand, declined or with none to pick.
        */
       otherwise?: Effect[];
+      /** "Any number of … cards from among them" (Nashi), or every one of them (Gleam of Death). */
+      pick?: 'any' | 'all';
+      /** "A Saga card and/or a land card" (Eivor): at most one card for each. */
+      oneEach?: Selector[];
+      /** "If you put a Town card into your hand this way, …" (Town Greeter); `else` when not. */
+      ifPut?: { filter: Selector; then: Effect[]; else?: Effect[] };
     }
   | {
       op: 'handToBattlefield';
@@ -3130,8 +3237,14 @@ export type Effect =
          * `any`: any number of matching cards, chosen and then moved together (Genesis Wave).
          * `all`: every matching card, with no choice (Mulch, Goblin Ringleader).
          */
-        pick?: 'any' | 'all';
+        pick?: 'any' | 'all' | 'oneEach';
         /** "with mana value X or less": an upper bound read as the effect resolves. */
+        /** "… tapped and attacking" (Jet, Rebel Leader), whoever its controller chooses. */
+        attacking?: true;
+        /** What else is said about a card put onto the battlefield (Winota, Arthur). */
+        stay?: TemporaryStay;
+        /** "An Angel card, a Demon card, and/or a Dragon card" (Kaalia): at most one for each. */
+        oneEach?: Selector[];
         maxManaValue?: Value;
       };
       /**
@@ -3157,6 +3270,8 @@ export type Effect =
       revealAll?: true;
       /** "If you don't, put a card from among them into your hand" (Planar Genesis). */
       elseOneToHand?: true;
+      /** "If you didn't put a card into your hand this way, …" (Contagious Vorrac). */
+      ifNonePut?: Effect[];
       /** After replacing the looked-at cards, offer to shuffle the whole library. */
       mayShuffle?: true;
     }
@@ -3175,7 +3290,13 @@ export type Effect =
    * Distinct from `dealDamageDivided`: here each chosen target gets the full `amount`, not a
    * share of a total.
    */
-  | { op: 'dealDamageEachChosen'; targetSlot: number; amount: Value }
+  | {
+      op: 'dealDamageEachChosen';
+      targetSlot: number;
+      amount: Value;
+      /** The creature that deals it, when that isn't this source (Spinning Wheel Kick). */
+      source?: EffectRef;
+    }
   /**
    * "Return up to two other target nonland permanents to their owners' hands" (Marang River
    * Regent) — the return-to-hand analog of `dealDamageEachChosen`: every object chosen in a
@@ -3220,7 +3341,12 @@ export type Effect =
   /** `exceptBy`: "… except by creatures with haste" (Agility Bobblehead). */
   | { op: 'cantBeBlockedEachChosen'; targetSlot: number; exceptBy?: Selector }
   | { op: 'untapUpTo'; selector: Selector; max: number }
-  | { op: 'exileEachChosen'; targetSlot: number }
+  | {
+      op: 'exileEachChosen';
+      targetSlot: number;
+      /** "And that player gains life equal to its power" (Luminate Primordial). */
+      controllersGainPower?: true;
+    }
   /**
    * "Destroy up to N target …" — destroy each object chosen for a variable-count target slot
    * (possibly none), skipping any that became illegal (CR 608.2b).
@@ -3533,7 +3659,12 @@ export type Effect =
   /** "Target player exiles a card from their graveyard" (Scrabbling Claws): that player chooses. */
   | { op: 'targetPlayerExilesFromGraveyard'; target: EffectRef }
   /** "Target creature's owner shuffles it into their library" (Ominous Cemetery). */
-  | { op: 'shuffleTargetIntoLibrary'; target: EffectRef }
+  | {
+      op: 'shuffleTargetIntoLibrary';
+      target: EffectRef;
+      /** "Then draws two cards" (Oblation): the permanent's owner. */
+      ownerDraws?: number;
+    }
   /**
    * Partner with (CR 702.124j): "target player may search their library for a card named
    * [name], reveal it, put it into their hand, then shuffle."
@@ -3993,6 +4124,8 @@ export type Effect =
       counter?: string;
       /** "Return it to the battlefield **tapped** under its owner's control" (Malakir Rebirth). */
       tapped?: true;
+      /** "It's an enchantment. (It's not a creature.)" (Enduring Vitality): as it enters. */
+      becomes?: CharacteristicChange[];
       /** "… then create a Wicked Role token attached to it" (Not Dead After All). */
       attachToken?: TokenSpec;
     }
@@ -4201,6 +4334,8 @@ export type Effect =
       pumpSourceByManaValue?: true;
       /** "You may play them", with no end: for as long as they remain exiled (Runestone Caverns). */
       whileExiled?: true;
+      /** "You may spend mana as though it were mana of any color to cast it" (Cunning Rhetoric). */
+      spendAsAnyColor?: true;
       /**
        * "Exile the top card of that player's library" (Ragavan): the event player's library, not
        * the controller's. The controller may still cast the card; its owner keeps it.

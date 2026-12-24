@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "card": "Infested Thrinax",
+  "supportCards": [
+    {
+      "name": "Scenario Doom",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target creature."
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "infested-thrinax-watches-this-turn",
+      "title": "Infested Thrinax: a creature that dies this turn",
+      "clauses": [2],
+      "instructions": [
+        "Cast Infested Thrinax and let its ability resolve, then destroy Scenario Ogre with Scenario Doom."
+      ],
+      "expectedOutcome": "P1 creates three Saprolings, as many as Scenario Ogre's power.",
+      "seats": {
+        "P1": {
+          "hand": ["Infested Thrinax", "Scenario Doom"],
+          "battlefield": ["Forest", "Forest", "Forest", "Swamp", "Swamp", "Swamp", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Infested Thrinax/"
+        },
+        {
+          "player": "P1",
+          "choose": "Pass priority"
+        },
+        {
+          "player": "P1",
+          "choose": "Pass priority"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Doom/",
+          "targets": ["Scenario Ogre"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Saproling", "Saproling", "Saproling"]
+          }
+        }
+      ]
+    }
+  ]
+}

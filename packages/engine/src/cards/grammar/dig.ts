@@ -4,12 +4,12 @@
  * this way", and "with mana value X or less". Everything becomes one `lookAtTopN`.
  */
 import type { OracleCard } from '@mtg/shared';
-import type { Effect, SearchDestination } from '../ability';
-import { allOf, CHOSEN_SUBTYPE, manaValueAtMost, NONLAND, type Selector } from '../selector';
+import type { Effect, KeywordAbility, SearchDestination } from '../ability';
+import { allOf, anyOf, CHOSEN_SUBTYPE, manaValueAtMost, NONLAND, type Selector } from '../selector';
 import type { Value } from '../value';
 import { parseDynamicCountValue } from './amount';
 import { parseSearchFilter } from './subject';
-import { parseAmount } from './words';
+import { KEYWORD_SET, parseAmount } from './words';
 
 type Dig = Extract<Effect, { op: 'lookAtTopN' }>;
 type MayPut = NonNullable<Dig['mayPut']>;
@@ -17,12 +17,24 @@ type MayPut = NonNullable<Dig['mayPut']>;
 const HEAD =
   /^(look at|reveal) the top (\w+) cards of your library(?:, where x is (.+?))?(?:\. |, then |, )(.+)$/;
 const TAKE_MAY =
-  /^(?:then )?(?:you may )?(put|reveal) (an?|any number of|up to \w+) (.+?)(?: cards?)?( with mana value x or less)? from among (?:them|those cards)(?: and put (?:it|them|that card|those cards) (into your hand)| (onto the battlefield)( tapped)?| (into your hand))?(?:\. | and |, )(?:put )?(?:then )?(.+)$/;
+  /^(?:then )?(?:you may )?(put|reveal) (an?|any number of|up to \w+) (.+?)(?: cards?)?( with mana value x or less)? from among (?:them|those cards)(?: and put (?:it|them|that card|those cards|the revealed cards) (into your hand)| (onto the battlefield)( tapped)?( and attacking)?| (into your hand))?(?:\. it gains ([a-z ]+) until end of turn)?(?:\. | and |, )(?:put )?(?:then )?(.+)$/;
 const TAKE_ALL =
   /^put all (.+?) cards revealed this way into your hand and (?:put )?(the rest .+)$/;
 const TAKE_COUNT = /^put (\w+) of (?:them|those cards) into your hand and (the rest .+)$/;
 
-function parseRest(text: string): Dig['rest'] | null {
+const TAKE_ONE_EACH =
+  /^you may reveal (an? [^.]+? card and\/or an? [^.]+? card|an? [^.]+? card, [^.]+?,? and\/or an? [^.]+? card) from among them and put (?:them|those cards) into your hand\. (.+)$/;
+
+/** "An Angel card, a Demon card, and/or a Dragon card": a filter for each kind of card. */
+export function parseOneEach(text: string, card: OracleCard): Selector[] | null {
+  const kinds = text
+    .split(/,? and\/or |, /)
+    .map((kind) => (/^an? .+ card$/.test(kind) ? parseSearchFilter(kind, card) : null));
+  return kinds.length < 2 || kinds.some((kind) => kind === null) ? null : (kinds as Selector[]);
+}
+
+function parseRest(printed: string): Dig['rest'] | null {
+  const text = printed.replace(/^((?:put )?the rest) of the(?:se|m| cards)\b/, '$1');
   if (/^(?:put )?the rest on the bottom of your library in a random order$/.test(text))
     return 'bottomRandom';
   if (/^(?:put )?the rest on the bottom of your library in any order$/.test(text))
@@ -91,6 +103,23 @@ export function parseDig(
     return [{ op: 'lookAtTopN', count, mayPut, rest, ...revealAll }];
   }
 
+  // "You may reveal an Angel card, a Demon card, and/or a Dragon card from among them and put them
+  // into your hand." (Kaalia, Zenith Seeker).
+  const each = body.match(TAKE_ONE_EACH);
+  if (each !== null) {
+    const oneEach = parseOneEach(each[1] as string, card);
+    const rest = parseRest(each[2] as string);
+    if (oneEach === null || rest === null) return null;
+    const mayPut: MayPut = {
+      filter: anyOf(...oneEach),
+      destination: { zone: 'hand' },
+      reveal: true,
+      pick: 'oneEach',
+      oneEach,
+    };
+    return [{ op: 'lookAtTopN', count, mayPut, rest, ...revealAll }];
+  }
+
   const may = body.match(TAKE_MAY);
   if (may === null) return null;
   const amount = may[2] as string;
@@ -104,9 +133,14 @@ export function parseDig(
       : parseSearchFilter(`${bounded === null ? may[3] : bounded[1]} card`, card);
   const filter =
     kind === null || bounded === null ? kind : allOf(kind, manaValueAtMost(Number(bounded[2])));
-  const rest = parseRest(may[9] as string);
+  const rest = parseRest(may[11] as string);
   if (filter === null || rest === null) return null;
-  const toHand = may[5] !== undefined || may[8] !== undefined;
+  const toHand = may[5] !== undefined || may[9] !== undefined;
+  // Attacking is only ever tapped, and what a card gains needs a permanent.
+  if (may[8] !== undefined && may[7] === undefined) return null;
+  const gains = may[10];
+  if (gains !== undefined && (toHand || !KEYWORD_SET.has(gains) || !/^an?$/.test(may[2] as string)))
+    return null;
   if (toHand === (may[6] !== undefined)) return null;
   // "You may put" and "put any number / up to" can take nothing; a bare "put a …" can not.
   const optional = body.replace(/^then /, '').startsWith('you may ');
@@ -115,8 +149,14 @@ export function parseDig(
   if ((may[1] === 'reveal') !== (may[5] !== undefined)) return null;
   const upTo = amount.startsWith('up to ') ? parseAmount(amount.slice('up to '.length)) : undefined;
   if (upTo === null) return null;
-  // "Mana value X" is the announced X, not a "where X is" of the count.
-  if (may[4] !== undefined && !(card.manaCost ?? '').includes('{X}')) return null;
+  // "Mana value X" is the count's own X (Hatchery Spider), or the announced one.
+  const bound: Value | null =
+    head[3] !== undefined && typeof count !== 'number'
+      ? count
+      : (card.manaCost ?? '').includes('{X}')
+        ? { kind: 'xValue' }
+        : null;
+  if (may[4] !== undefined && bound === null) return null;
   const destination: SearchDestination = toHand
     ? { zone: 'hand' }
     : { zone: 'battlefield', ...(may[7] === undefined ? {} : { tapped: true }) };
@@ -124,9 +164,11 @@ export function parseDig(
     filter,
     destination,
     ...(may[1] === 'reveal' ? { reveal: true as const } : {}),
-    ...(may[4] === undefined ? {} : { maxManaValue: { kind: 'xValue' as const } }),
+    ...(may[4] === undefined ? {} : { maxManaValue: bound as Value }),
     ...(/^an?$/.test(amount) ? {} : { pick: 'any' as const }),
     ...(upTo === undefined ? {} : { count: upTo }),
+    ...(may[8] === undefined ? {} : { attacking: true as const }),
+    ...(gains === undefined ? {} : { stay: { keyword: gains as KeywordAbility } }),
   };
   return [{ op: 'lookAtTopN', count, mayPut, rest, ...revealAll }];
 }
