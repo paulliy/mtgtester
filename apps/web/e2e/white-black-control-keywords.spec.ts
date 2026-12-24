@@ -72,6 +72,16 @@ test('an attack is declared and confirmed from the bottom of a phone screen', as
   const leave = page.getByRole('button', { name: 'Leave game', exact: true });
   await expect(confirm).toBeInViewport({ ratio: 1 });
 
+  // On its side, there is still room for a creature's row above Confirm.
+  await page.setViewportSize({ width: 844, height: 390 });
+  await expect(async () => {
+    const row = (await page.locator('.combat-assignment-row').first().boundingBox())!;
+    const answer = (await confirm.boundingBox())!;
+    expect(row.y + 44).toBeLessThanOrEqual(answer.y);
+  }).toPass({ timeout: 5_000 });
+  await page.screenshot({ path: test.info().outputPath('phone-side.png') });
+  await page.setViewportSize({ width: 390, height: 844 });
+
   // Hiding the lane adds a "Combat" link to the bar, which still holds Leave game.
   await page.getByRole('button', { name: 'Hide the combat lane' }).click();
   await expect(page.getByRole('button', { name: 'Combat', exact: true })).toBeInViewport({

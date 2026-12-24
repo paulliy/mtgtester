@@ -5667,6 +5667,10 @@ button.selected,
 /* A phone on its side has no height to spare: the bar stays on one line, with the current phase by
    name instead of the whole ruler, and the general hint gives its lines to the board. */
 @media (max-width: 900px) and (max-height: 480px) {
+  /* On a phone on its side the usual height has no room for a row between the title and Confirm. */
+  .decision:has(.combat-assignment-row) {
+    max-height: 62vh;
+  }
   .turn-ruler {
     align-self: center;
     margin: 0;
