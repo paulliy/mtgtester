@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "card": "Icebind Pillar",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "icebind-pillar-tap",
+      "title": "Icebind Pillar: tap a creature",
+      "clauses": [1],
+      "instructions": ["Activate Icebind Pillar, aiming at Scenario Ogre."],
+      "expectedOutcome": "Scenario Ogre is tapped, and your plain Island is still untapped.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Icebind Pillar", "Snow-Covered Island", "Island"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Icebind Pillar/",
+          "targets": ["Scenario Ogre"]
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Scenario Ogre",
+            "equals": true
+          }
+        },
+        {
+          "tapped": {
+            "card": "Island",
+            "equals": false
+          }
+        }
+      ]
+    }
+  ]
+}

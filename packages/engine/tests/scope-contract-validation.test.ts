@@ -111,6 +111,7 @@ describe('scope contracts (ADR 0034 decision 2)', () => {
       ...Object.values(TRIGGER_SCOPE_FIELDS).flat(),
       'triggerCount',
       'manaSpent',
+      'snowManaSpent',
       'treasureManaSpent',
       'energyPaid',
       'stationPower',

@@ -1129,6 +1129,17 @@ function parseSearchFilterUntraced(phrase: string, card: OracleCard): Selector |
 
   // "basic land" — a supertype plus a type, not a subtype.
   if (noun === 'basic land') return allOf(ofSupertype('Basic'), ofType('Land'));
+  // "a snow card" (Scrying Sheets).
+  if (noun === 'snow') return ofSupertype('Snow');
+  if (noun === 'legendary') return ofSupertype('Legendary');
+  // "a snow permanent card, a legendary card, or a Saga card" (Search for Glory): whole filters,
+  // each with its own article and noun.
+  if (/ card, (?:an? .+ card, )*or an? /.test(noun)) {
+    const filters = noun
+      .split(/, (?:or )?/)
+      .map((part) => parseSearchFilter(part.replace(/^an? /, ''), card));
+    return filters.some((filter) => filter === null) ? null : anyOf(...(filters as Selector[]));
+  }
   // "a snow land card" (Into the North): the supertype beside the rest of the filter.
   if (/^snow [a-z ]+$/.test(noun)) {
     const rest = parseSearchFilter(`${noun.slice('snow '.length)} card`, card);

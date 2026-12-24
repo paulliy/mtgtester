@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "card": "Thermopod",
+  "supportCards": [
+    {
+      "name": "Scenario Spark",
+      "typeLine": "Sorcery",
+      "manaCost": "{R}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "thermopod-haste",
+      "title": "Thermopod: haste for {S}",
+      "clauses": [1],
+      "instructions": [
+        "Cast Thermopod with Mountain and four snow lands, give it haste with the last snow land, and attack P2."
+      ],
+      "expectedOutcome": "P2 is at 36 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Thermopod"],
+          "battlefield": [
+            "Mountain",
+            "Snow-Covered Forest",
+            "Snow-Covered Forest",
+            "Snow-Covered Forest",
+            "Snow-Covered Forest",
+            "Snow-Covered Forest"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Thermopod/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Thermopod/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        }
+      ]
+    }
+  ]
+}

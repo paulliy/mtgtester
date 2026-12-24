@@ -47480,6 +47480,280 @@
       ],
       "gameplayAiScenarioIds": []
     },
+    "f74107d5-fb4a-464b-9251-42b84d91775d": {
+      "name": "Faceless Haven",
+      "oracleSha256": "9592bfbe22a1125042a6e82e8e936535a3ada050bc52167d0e00720d23d9c428",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {C}.",
+          "implementation": ["native: taps for {C}"],
+          "engineTestIds": ["cards/faceless-haven.test.ts::faceless-haven-animate"],
+          "viewerScenarioIds": ["faceless-haven-animate"]
+        },
+        {
+          "oracleText": "{S}{S}{S}: This land becomes a 4/3 creature with vigilance and all creature types until end of turn. It's still a land. ({S} can be paid with one mana from a snow source.)",
+          "implementation": ["interpreter: animates until end of turn for three snow mana"],
+          "engineTestIds": [
+            "cards/faceless-haven.test.ts::faceless-haven-animate",
+            "snow-and-extra-blocks.test.ts::snow-pips-need-snow — a plain land can’t pay {S}, in any amount"
+          ],
+          "viewerScenarioIds": ["faceless-haven-animate"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "0f98e055-ab61-4314-aae8-9d3c19f66acf": {
+      "name": "Scrying Sheets",
+      "oracleSha256": "f60fc617ec6886f4b71f54082f14fad45e7d335f07f0f464a63e6219b3139740",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {C}.",
+          "implementation": ["native: taps for {C}"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{1}{S}, {T}: Look at the top card of your library. If that card is snow, you may reveal it and put it into your hand. ({S} can be paid with one mana from a snow source.)",
+          "implementation": ["interpreter: looks at the top card and may take a snow card"],
+          "engineTestIds": [
+            "cards/scrying-sheets.test.ts::scrying-sheets-take",
+            "snow-and-extra-blocks.test.ts::snow-card-from-the-top — a card that isn’t snow stays on top"
+          ],
+          "viewerScenarioIds": ["scrying-sheets-take"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c886fa01-bcee-4c73-9c46-2328711fc4f0": {
+      "name": "Thermopod",
+      "oracleSha256": "1f0841fe77a284ca1a3391c2b1ea2b3bda16a75a31ab4d839743c062e807bbb8",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{S}: This creature gains haste until end of turn. ({S} can be paid with one mana from a snow source.)",
+          "implementation": ["interpreter: haste for one snow mana"],
+          "engineTestIds": ["cards/thermopod.test.ts::thermopod-haste"],
+          "viewerScenarioIds": ["thermopod-haste"]
+        },
+        {
+          "oracleText": "Sacrifice a creature: Add {R}.",
+          "implementation": ["interpreter: a mana ability that sacrifices a creature"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "7c05d239-39fc-4d34-a853-e3d591f4a235": {
+      "name": "Mouth of Ronom",
+      "oracleSha256": "e88aa066135f6fb98db8f9370d2a1d7c75cf9dc7ee2ca7ebc8458ccb55c2cf58",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {C}.",
+          "implementation": ["native: taps for {C}"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{4}{S}, {T}, Sacrifice this land: It deals 4 damage to target creature. ({S} can be paid with one mana from a snow source.)",
+          "implementation": ["interpreter: 4 damage to target creature for {4}{S} and the land"],
+          "engineTestIds": ["cards/mouth-of-ronom.test.ts::mouth-of-ronom-damage"],
+          "viewerScenarioIds": ["mouth-of-ronom-damage"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "18050051-63f6-4091-bf67-7a0701a0791d": {
+      "name": "Icebind Pillar",
+      "oracleSha256": "1597a24828494684c8f05d959e8a0ffa63bf609f7fadf5fd6e2d8b7eacb47419",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{S}, {T}: Tap target artifact or creature. ({S} can be paid with one mana from a snow source.)",
+          "implementation": ["interpreter: taps target artifact or creature for one snow mana"],
+          "engineTestIds": ["cards/icebind-pillar.test.ts::icebind-pillar-tap"],
+          "viewerScenarioIds": ["icebind-pillar-tap"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "85aedc9f-df35-49bc-88c8-23efda9a4b1b": {
+      "name": "Frost Augur",
+      "oracleSha256": "1bc04c4b85c23978bc878a5256fa206af69fe1244924498672f22c17adf1f6e7",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{S}, {T}: Look at the top card of your library. If it's a snow card, you may reveal it and put it into your hand. ({S} can be paid with one mana from a snow source.)",
+          "implementation": ["interpreter: looks at the top card and may take a snow card"],
+          "engineTestIds": [
+            "cards/frost-augur.test.ts::frost-augur-take",
+            "snow-and-extra-blocks.test.ts::snow-card-from-the-top — a card that isn’t snow stays on top"
+          ],
+          "viewerScenarioIds": ["frost-augur-take"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "fab29bc7-1f0a-4df4-b8f1-c008ce5583d2": {
+      "name": "Search for Glory",
+      "oracleSha256": "24566b172e62c16c8307f16ac25744d137d3102373b20278741a90cc62089899",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Search your library for a snow permanent card, a legendary card, or a Saga card, reveal it, put it into your hand, then shuffle. You gain 1 life for each {S} spent to cast this spell. ({S} is mana from a snow source.)",
+          "implementation": [
+            "interpreter: finds a snow permanent, legendary or Saga card, then 1 life for each snow mana spent"
+          ],
+          "engineTestIds": [
+            "cards/search-for-glory.test.ts::search-for-glory-legend",
+            "snow-and-extra-blocks.test.ts::three-way-search — snow permanents, legendary cards and Sagas, and nothing else"
+          ],
+          "viewerScenarioIds": ["search-for-glory-legend"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "0d9df234-520c-40aa-a37d-070181cf695c": {
+      "name": "Graven Lore",
+      "oracleSha256": "3e4898dc3a6db13c02fb1717c304906876c60288339baea06e7c98e663e6776d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Scry X, where X is the amount of {S} spent to cast this spell, then draw three cards. ({S} is mana from a snow source.)",
+          "implementation": ["interpreter: scries the snow mana spent, then draws three cards"],
+          "engineTestIds": ["cards/graven-lore.test.ts::graven-lore-scry"],
+          "viewerScenarioIds": ["graven-lore-scry"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "240d650b-97ea-40ad-8c1b-fe1ea52d861f": {
+      "name": "Blessing of Frost",
+      "oracleSha256": "52577978752f1a6afc26ae442c1689ffddd0b8071651f10ddf26192278923290",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Distribute X +1/+1 counters among any number of creatures you control, where X is the amount of {S} spent to cast this spell. Then draw a card for each creature you control with power 4 or greater.",
+          "implementation": [
+            "interpreter: distributes a +1/+1 counter for each snow mana spent, then draws for each creature with power 4 or greater"
+          ],
+          "engineTestIds": [
+            "cards/blessing-of-frost.test.ts::blessing-of-frost-share",
+            "snow-and-extra-blocks.test.ts::distribute-choices — nothing chosen, or every counter placed"
+          ],
+          "viewerScenarioIds": ["blessing-of-frost-share"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "4e89bd75-f59d-4f08-be51-5660fbbba3c2": {
+      "name": "Brave the Sands",
+      "oracleSha256": "9c2e3eebf7549608faa8e1c84a5895025a9266d800fa8a852fe73096d5b73738",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Creatures you control have vigilance.",
+          "implementation": ["interpreter: creatures you control have vigilance"],
+          "engineTestIds": ["cards/brave-the-sands.test.ts::brave-the-sands-vigilance"],
+          "viewerScenarioIds": ["brave-the-sands-vigilance"]
+        },
+        {
+          "oracleText": "Each creature you control can block an additional creature each combat.",
+          "implementation": ["interpreter: each of your creatures can block one more attacker"],
+          "engineTestIds": [
+            "cards/brave-the-sands.test.ts::brave-the-sands-two",
+            "snow-and-extra-blocks.test.ts::blocks-add-together — two Brave the Sands let a creature block three attackers",
+            "snow-and-extra-blocks.test.ts::blocker-divides-damage — its controller splits its damage among the attackers"
+          ],
+          "viewerScenarioIds": ["brave-the-sands-two"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a59897cb-7ead-494a-a1d0-c9baf79bf18b": {
+      "name": "Wall of Glare",
+      "oracleSha256": "c4ab678059d86d5a489cb33417d74fb988c18cc4844a238f4380fc1a667f26f9",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Defender (This creature can't attack.)",
+          "implementation": ["native: defender"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "This creature can block any number of creatures.",
+          "implementation": ["interpreter: can block any number of creatures"],
+          "engineTestIds": ["cards/wall-of-glare.test.ts::wall-of-glare-three"],
+          "viewerScenarioIds": ["wall-of-glare-three"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "285cf707-df0c-4eb9-8f60-5d052ee8eb8c": {
+      "name": "Entangler",
+      "oracleSha256": "f6da2fb6922f7ddb528395a87c77ad73cd64fa1e27631a030faa6c73e91fd5d6",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Enchant creature",
+          "implementation": ["interpreter: enchant creature"],
+          "engineTestIds": ["cards/entangler.test.ts::entangler-two"],
+          "viewerScenarioIds": ["entangler-two"]
+        },
+        {
+          "oracleText": "Enchanted creature can block any number of creatures.",
+          "implementation": [
+            "interpreter: the enchanted creature can block any number of creatures"
+          ],
+          "engineTestIds": ["cards/entangler.test.ts::entangler-two"],
+          "viewerScenarioIds": ["entangler-two"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "232a4128-133e-446d-9f1c-dd3875094473": {
+      "name": "Watcher in the Web",
+      "oracleSha256": "bcbb2d0827dd3e2a5c5e20d6f72df388c987bcd397adf65e98bf3687ca2bfcc9",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Reach (This creature can block creatures with flying.)",
+          "implementation": ["native: reach"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "This creature can block an additional seven creatures each combat.",
+          "implementation": ["interpreter: can block seven more creatures"],
+          "engineTestIds": ["cards/watcher-in-the-web.test.ts::watcher-in-the-web-two"],
+          "viewerScenarioIds": ["watcher-in-the-web-two"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "5bd1348c-51cc-4426-b995-8bb6d4a5bd2e": {
+      "name": "Valor Made Real",
+      "oracleSha256": "a905865ae591eb42809c04b80b005cebf99a42589d346873fc46d76c98f4e62d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Target creature can block any number of creatures this turn.",
+          "implementation": [
+            "interpreter: target creature can block any number of creatures this turn"
+          ],
+          "engineTestIds": [
+            "cards/valor-made-real.test.ts::valor-made-real-two",
+            "snow-and-extra-blocks.test.ts::valor-made-real-one-turn — the permission is gone on a later turn"
+          ],
+          "viewerScenarioIds": ["valor-made-real-two"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
     "539d7c1a-b5e9-4204-9109-ddb2e8dec168": {
       "name": "Pox",
       "oracleSha256": "8c0501e88d90113a7aec7d7d5fa4d48c76b51bfac7c2c4e406d0b6520a991d6f",

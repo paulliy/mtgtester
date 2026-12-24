@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "card": "Faceless Haven",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "faceless-haven-animate",
+      "title": "Faceless Haven: three snow mana",
+      "clauses": [1, 2],
+      "instructions": ["Animate Faceless Haven with your three snow lands."],
+      "expectedOutcome": "Faceless Haven is a 4/3 creature, and your plain Forest is still untapped.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Faceless Haven",
+            "Snow-Covered Forest",
+            "Snow-Covered Plains",
+            "Snow-Covered Island",
+            "Forest"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Faceless Haven/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Faceless Haven",
+            "power": 4,
+            "toughness": 3
+          }
+        },
+        {
+          "tapped": {
+            "card": "Forest",
+            "equals": false
+          }
+        },
+        {
+          "tapped": {
+            "card": "Snow-Covered Forest",
+            "equals": true
+          }
+        },
+        {
+          "tapped": {
+            "card": "Snow-Covered Plains",
+            "equals": true
+          }
+        },
+        {
+          "tapped": {
+            "card": "Snow-Covered Island",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}

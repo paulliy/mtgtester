@@ -75,6 +75,7 @@ const mana: Check = (value, path, issues) => {
   nonnegative(cost['generic'], path + '.generic', issues);
   nonnegative(cost['colorless'], path + '.colorless', issues);
   optional(nonnegative)(cost['x'], path + '.x', issues);
+  optional(nonnegative)(cost['snow'], path + '.snow', issues);
   const colored = cost['colored'];
   if (colored === null || typeof colored !== 'object')
     issue(path + '.colored', issues, 'expected colored components');
@@ -257,6 +258,7 @@ const valueShapes = {
   spellColorCount: {},
   manaSpent: {},
   treasureManaSpent: {},
+  snowManaSpent: {},
   energyPaid: {},
   dieRolled: {},
   damageDealtThisWay: {},
@@ -631,6 +633,7 @@ const effectExpressions = {
   moveAllCounters: {},
   bolster: { count: finite },
   distributeCountersFromSource: { selector: selector },
+  distributeCounters: { total: numberValue, selector: selector },
   mayPayLifeForTriggerPowerAndCounter: {},
   vindictiveLichModes: {},
   returnExiledAttachedCard: {},
@@ -1096,6 +1099,7 @@ const effectExpressions = {
   castForLifeFromZones: { selector: selector },
   castOneFromHandFreeUpTo: { filter: optional(selector) },
   setMustBlockThisTurn: {},
+  setBlocksAnyNumberThisTurn: {},
   extraCombatPhase: {},
   becomeMonarch: {},
   endTheTurn: {},

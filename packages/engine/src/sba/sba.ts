@@ -51,6 +51,7 @@ import {
   returnExiledUntilLeaves,
   applyAttachedControl,
   equipmentAllowsPower,
+  stopBlockingAttacker,
 } from '../state/objects';
 import { removeFinishedDungeons, takeInitiative } from '../state/dungeons';
 import {
@@ -215,7 +216,7 @@ function* processEliminations(ctx: GameContext): GameGen<void> {
         perm.attackingPlaneswalker = null;
         perm.attackedPlaneswalkerRemoved = false;
       }
-      if (perm.blocking !== null && leavingIds.has(perm.blocking)) perm.blocking = null;
+      for (const id of leavingIds) stopBlockingAttacker(perm, id);
     }
 
     // Seating: survivors only (brief §5.2). Keep activePlayerIndex pointing at the same

@@ -21376,55 +21376,6 @@ const BATCH_CHUNK_011: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'dc92b420-8ac7-4478-a287-3d897357be08',
-    name: 'Oath of Jace',
-    handledLines: [
-      'At the beginning of your upkeep, scry X, where X is the number of planeswalkers you control.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'upkeep',
-            player: 'you',
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'scry',
-              count: {
-                kind: 'countPermanents',
-                selector: {
-                  kind: 'allOf',
-                  of: [
-                    {
-                      kind: 'controller',
-                      who: 'you',
-                    },
-                    {
-                      kind: 'type',
-                      value: 'Planeswalker',
-                    },
-                  ],
-                },
-                scope: 'you',
-              },
-            },
-          ],
-          description:
-            'At the beginning of your upkeep, scry X, where X is the number of planeswalkers you control.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-011',
-    patchSha256: '03e793ffac3e3b4ba36a7607dd654ba4dad05059c256a04e78a77f9b0ffe95ab',
-    behaviorSha256: '5426befc4a91be21950ef441f10bdedf62a549edbb32d016b670de50c83d69c4',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'f60b879e-82b4-442d-a544-2349429fe4c9',
     name: 'Orzhov Enforcer',
     handledLines: ['Afterlife 1'],
@@ -22277,46 +22228,6 @@ const BATCH_CHUNK_011: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-011',
     patchSha256: '00a3ca6abe5bf5a93301a7fc3d3984330010e3999c0410504447ba7eb8c0059c',
     behaviorSha256: 'a838dd0d20258e3447813d7c322eb0fe8c6a937326bb77acc34bb6b070c0aa06',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'ad7b9db0-e061-4360-9b81-0408d18d971d',
-    name: "Ugin's Insight",
-    handledLines: [
-      'Scry X, where X is the greatest mana value among permanents you control, then draw three cards.',
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [],
-        effects: [
-          {
-            op: 'scry',
-            count: {
-              kind: 'greatestManaValueAmong',
-              selector: {
-                kind: 'controller',
-                who: 'you',
-              },
-              scope: 'you',
-            },
-          },
-          {
-            op: 'draw',
-            count: {
-              kind: 'const',
-              n: 3,
-            },
-          },
-        ],
-        description:
-          'Scry X, where X is the greatest mana value among permanents you control, then draw three cards.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-011',
-    patchSha256: '8adf7201c41a55bb091ba7e36f287a0c7fdd5715b8b18ab1ac9639a1b3083e7e',
-    behaviorSha256: 'a58513281ecdc2b3d7379d1a8ab3873a50de4b248bb85acf715534150f143ee8',
     acceptedBy: 'main-thread',
   },
   {
