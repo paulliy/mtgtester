@@ -2053,7 +2053,25 @@ export type Effect =
       otherwise?: Effect[];
     }
   /** "Any player may have ~ deal 5 damage to them. If no one does, …" (Browbeat). */
-  | { op: 'anyPlayerMayTakeDamage'; amount: number; otherwise: Effect[] }
+  | {
+      op: 'anyPlayerMayTakeDamage';
+      amount: number;
+      otherwise: Effect[];
+      /** Only this target's controller may (Dwarven Scorcher). */
+      controllerOfTarget?: number;
+    }
+  /**
+   * "Each player reveals the top card of their library. You may put the revealed cards into their
+   * owners' graveyards. If you don't, each player draws a card." (Dakra Mystic).
+   */
+  | { op: 'revealTopsMillOrDraw' }
+  /**
+   * "Choose a player with the most life or tied for most life. Target creature can't be blocked by
+   * creatures that player controls this turn." (The Black Gate).
+   */
+  | { op: 'mostLifePlayerCantBlockTarget'; target: EffectRef }
+  /** "The player to your right gains control of ~" (Bucknard's Everfull Purse). */
+  | { op: 'playerToRightGainsControl' }
   /**
    * "Each player chooses any number of creatures they control with total power 4 or less, then
    * sacrifices all other creatures they control" (Slaughter the Strong).

@@ -65,6 +65,7 @@ import {
   activationCostReductionFor,
   manaSourcesFor,
   colorsOf,
+  gatherRuleStatics,
   getDefByOracleId,
   abilityOfPermanent,
   targetingFromDefinition,
@@ -938,6 +939,23 @@ function* applyPriorityActionBody(
       // "Whenever you fully unlock a Room" (CR 709.5i): the Room had one door and got the other.
       if (hadOneDoor && perm.unlockedDoors?.length === 2)
         queuePlayerTriggersForEvent(ctx, 'fullyUnlocksRoom', player.id);
+      return;
+    }
+
+    case 'paySearchTax': {
+      const perm = s.battlefield.find((candidate) => candidate.id === payload.objectId);
+      const rule = gatherRuleStatics(ctx).find(
+        (entry) => entry.static.kind === 'playersCantSearch' && entry.sourceCardId === perm?.cardId,
+      )?.static;
+      if (
+        perm === undefined ||
+        rule?.kind !== 'playersCantSearch' ||
+        perm.searchTaxPaidByThisTurn?.includes(player.id) === true
+      )
+        throw new Error('illegal action: nothing to pay for');
+      yield* payManaCost(ctx, player, rule.ignoreCost);
+      (perm.searchTaxPaidByThisTurn ??= []).push(player.id);
+      emit(ctx, 'searchTaxPaid', { player: player.id, name: perm.name }, player.id);
       return;
     }
 

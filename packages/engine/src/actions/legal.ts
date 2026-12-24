@@ -218,6 +218,8 @@ export type PriorityActionPayload =
       manaAbility?: true;
     }
   | { kind: 'companionToHand' }
+  /** Pay to ignore a permanent's "players can't search libraries" this turn (CR 116.2d). */
+  | { kind: 'paySearchTax'; objectId: ObjectId }
   /** Activate a mana ability by hand (CR 605.3a, ADR 0030). */
   | ActivateManaAbilityPayload
   /** Foretell (CR 702.143a): pay {2} and exile this hand card face down. */
@@ -3035,6 +3037,25 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
       type: 'companionToHand',
       description: `Pay {3}: put your companion ${player.companion.name} into your hand`,
       payload: { kind: 'companionToHand' },
+    });
+  }
+
+  // "Any player may pay {2} for that player to ignore this effect until end of turn" (Leonin
+  // Arbiter): a special action, any time they have priority (CR 116.2d).
+  for (const { static: rule, sourceCardId } of gatherRuleStatics(ctx)) {
+    if (rule.kind !== 'playersCantSearch') continue;
+    const perm = ctx.state.battlefield.find((candidate) => candidate.cardId === sourceCardId);
+    if (perm === undefined || perm.searchTaxPaidByThisTurn?.includes(player.id) === true) continue;
+    if (!canPay(rule.ignoreCost, player.manaEntries, sources, undefined, lifeBudget(ctx, player)))
+      continue;
+    options.push({
+      type: 'paySearchTax',
+      description: `Pay ${describeManaCost(rule.ignoreCost)}: ignore ${perm.name} until end of turn`,
+      payload: { kind: 'paySearchTax', objectId: perm.id },
+      interaction: { kind: 'source', sourceId: perm.id, sourceCardId: perm.cardId },
+      ...(ctx.state.stack.some((entry) => /\bsearch/i.test(entry.ability?.description ?? ''))
+        ? { unlocksPlay: true as const }
+        : {}),
     });
   }
 

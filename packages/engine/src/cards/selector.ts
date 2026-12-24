@@ -77,6 +77,8 @@ export interface SelectorCandidate {
   readonly hasTapAbility?: boolean;
   /** Whether it has a mana ability (CR 605.1), on the battlefield or as a card (Moonsilver Key). */
   readonly hasManaAbility?: boolean;
+  /** It has no abilities at all, printed or granted. */
+  readonly hasNoAbilities?: boolean;
   /** EVENT-ONLY: whether its controller controls another permanent with the same name. */
   readonly sharesNameWithAnother?: boolean;
   /** Token-ness (CR 111.1). NOT event-only: no layer can change it. */
@@ -319,6 +321,8 @@ export type Selector =
   | { kind: 'hasTapAbility' }
   /** "an artifact card with a mana ability" (Moonsilver Key). */
   | { kind: 'hasManaAbility' }
+  /** "Creatures with no abilities" (Muraganda Petroglyphs), printed or granted. */
+  | { kind: 'hasNoAbilities' }
   /** "that doesn't have the same name as another permanent you control" (Yenna), negated. */
   | { kind: 'sharesNameWithAnother' }
   /** "a creature spell that has an Adventure" (Edgewall Innkeeper, CR 715.2): the spell's card. */
@@ -526,8 +530,12 @@ export const ENTERED_THIS_TURN: Selector = { kind: 'enteredThisTurn' };
  * +1/+1" (Empyrean Eagle) may read them. Every other event-only leaf stays banned.
  */
 export function selectorIsEventOnlyInLayer(selector: Selector, layer: number): boolean {
-  if (layer < 7) return selectorIsEventOnly(selector);
+  // Within layer 6 a keyword is read as the dependency order (CR 613.8) leaves it (Kwende).
+  if (layer === 6 && selector.kind === 'hasKeyword') return false;
+  if (layer < 6) return selectorIsEventOnly(selector);
   switch (selector.kind) {
+    case 'hasNoAbilities':
+      return layer < 7;
     case 'hasKeyword':
       return false;
     case 'allOf':
@@ -551,6 +559,7 @@ export function selectorIsEventOnly(selector: Selector): boolean {
     case 'powerEqualsToughness':
     case 'hasTapAbility':
     case 'hasManaAbility':
+    case 'hasNoAbilities':
     case 'sharesNameWithAnother':
     case 'hasAdventure':
     case 'toughnessAtLeast':
@@ -705,6 +714,8 @@ export function selectMatches(
       return candidate.hasAdventure === true;
     case 'hasTapAbility':
       return candidate.hasTapAbility === true;
+    case 'hasNoAbilities':
+      return candidate.hasNoAbilities === true;
     case 'hasManaAbility':
       return candidate.hasManaAbility === true;
     case 'sharesNameWithAnother':

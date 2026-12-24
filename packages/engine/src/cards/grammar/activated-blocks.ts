@@ -867,6 +867,44 @@ const BLOCKS: readonly (readonly [RegExp, Block])[] = [
     /^put all commanders you own from the command zone and from your graveyard into your hand\. then shuffle your graveyard into your library$/,
     () => [{ op: 'commandZoneToHand', andGraveyard: true }, { op: 'shuffleGraveyardIntoLibrary' }],
   ],
+  // Dakra Mystic.
+  [
+    /^each player reveals the top card of their library\. you may put the revealed cards into their owners' graveyards\. if you don't, each player draws a card$/,
+    () => [{ op: 'revealTopsMillOrDraw' }],
+  ],
+  // The Black Gate.
+  [
+    /^choose a player with the most life or tied for most life\. target creature can't be blocked by creatures that player controls this turn$/,
+    (_m, slot) => [{ op: 'mostLifePlayerCantBlockTarget', target: slot({ kind: 'creature' }) }],
+  ],
+  // Bucknard's Everfull Purse.
+  [
+    new RegExp(
+      `^roll a d(\\d+) and create a number of treasure tokens equal to the result\\. the player to your right gains control of ${SELF}$`,
+    ),
+    (m) => [
+      { op: 'rollDie', sides: Number(m[1]) },
+      { op: 'createToken', spec: TREASURE, count: { kind: 'dieRolled' } },
+      { op: 'playerToRightGainsControl' },
+    ],
+  ],
+  // Dwarven Scorcher.
+  [
+    new RegExp(
+      `^${SELF} deals (\\d+) damage to target creature unless that creature's controller has ${SELF} deal (\\d+) damage to them$`,
+    ),
+    (m, slot) => {
+      const target = slot({ kind: 'creature' });
+      return [
+        {
+          op: 'anyPlayerMayTakeDamage',
+          amount: Number(m[2]),
+          controllerOfTarget: target,
+          otherwise: [{ op: 'dealDamage', target, amount: constant(Number(m[1])) }],
+        },
+      ];
+    },
+  ],
   // Surveyor's Scope. You never control two more lands than yourself, so only opponents count.
   [
     /^search your library for up to x basic land cards, where x is the number of players who control at least (\w+) more lands than you\. put those cards onto the battlefield, then shuffle$/,

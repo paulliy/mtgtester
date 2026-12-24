@@ -643,6 +643,11 @@ const RULES_IRRELEVANT_TO_PRODUCTION: ReadonlySet<string> = new Set([
   'spellsHaveCascade',
   'spellsHaveSplitSecond',
   'flipsTwoCoins',
+  'playersCantSearch',
+  'opponentsSearchTop',
+  'additionalVote',
+  'rollsExtraDie',
+  'lethalDamageByPower',
   // Convoke or improvise for a matching spell: ending one only takes payment away.
   'spellsHavePaymentAid',
   'gameOutcomeRestriction',

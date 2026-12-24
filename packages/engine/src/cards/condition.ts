@@ -85,7 +85,12 @@ export type Condition =
    * "do the three of them have more between them", which is true almost immediately and for
    * almost any threshold. The printed line asks whether ANY SINGLE opponent is ahead of you.
    */
-  | { kind: 'opponentControlsMore'; selector: Selector }
+  | {
+      kind: 'opponentControlsMore';
+      selector: Selector;
+      /** "At least two more lands than you" (Isolated Watchtower); one more when absent. */
+      by?: number;
+    }
   /**
    * "you control three or more lands with the same name" (Endless Atlas, Sceptre of Eternal
    * Glory): some single name is shared by at least `n` lands you control.
@@ -734,7 +739,9 @@ export function evaluateCondition(
       const matched = selectPermanents(ctx, condition.selector, source);
       const yours = matched.filter((perm) => perm.controllerId === source.controllerId).length;
       return opponentsOf(ctx, source.controllerId).some(
-        (opp) => matched.filter((perm) => perm.controllerId === opp.id).length > yours,
+        (opp) =>
+          matched.filter((perm) => perm.controllerId === opp.id).length >=
+          yours + (condition.by ?? 1),
       );
     }
     case 'controlsLandsWithSameName': {

@@ -9,17 +9,13 @@ import { selectMatches, type Selector } from '../cards/selector';
 import type { GameGen } from '../decisions';
 import { emit } from '../log/log';
 import { cardOption, plainOption, presentedSource } from '../present';
-import {
-  moveObjects,
-  playerById,
-  queuePlayerTriggersForEvent,
-  spellManaValue,
-} from '../state/objects';
+import { moveObjects, playerById, spellManaValue } from '../state/objects';
 import { gatherRuleStatics, getDefByOracleId, playersInApnapOrder } from '../state/queries';
 import type { EngineCardObject, EnginePlayerState, GameContext } from '../state/types';
 import { offBattlefieldCandidate } from '../targets/legality';
 import { chooseCard } from './choose';
 import { revealCard } from './library-reveal';
+import { searchedLibrary } from './library-search';
 import { chooseOpponentForSharedEffect, type EffectSource } from './resolve';
 
 const namesOf = (cards: readonly EngineCardObject[]): string =>
@@ -101,7 +97,7 @@ export function* opponentSplitsSearch(
   effect: Extract<Effect, { op: 'opponentSplitsSearch' }>,
   targeted: PlayerId | null,
 ): GameGen<void> {
-  queuePlayerTriggersForEvent(ctx, 'searchesLibrary', player.id);
+  const library = searchedLibrary(ctx, player);
   const facts = (card: EngineCardObject) => offBattlefieldCandidate(ctx, card, player.id);
   const same = (a: EngineCardObject, b: EngineCardObject): boolean =>
     effect.different === 'names'
@@ -114,7 +110,7 @@ export function* opponentSplitsSearch(
     const card = yield* chooseCard(ctx, {
       player: player.id,
       prompt: `${source.name}: search your library for ${effect.exact === true ? '' : 'up to '}${effect.max} cards (${namesOf(found)} so far).`,
-      cards: player.library
+      cards: library
         .filter(
           (candidate) =>
             !found.includes(candidate) &&

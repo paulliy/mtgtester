@@ -443,6 +443,8 @@ export interface EnginePermanent extends PermanentState, EngineObject, CastRecor
   attackedThisTurn?: boolean;
   /** The players who put a +1/+1 counter on it this turn. Cleared as each turn begins. */
   plusCountersPutByThisTurn?: PlayerId[];
+  /** The players who paid to ignore its "players can't search libraries" (Leonin Arbiter). */
+  searchTaxPaidByThisTurn?: PlayerId[];
   /** How many times it was declared as an attacker this turn; tokens put onto the battlefield attacking never count. */
   timesAttackedThisTurn?: number;
   /** A spell or ability its controller controlled targeted it this turn (Valiant). */

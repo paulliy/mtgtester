@@ -149,6 +149,7 @@ import { CREATURE_TYPE_BY_LOWER, CREATURE_TYPES, LAND_TYPES } from './creature-t
 import { parseCharacteristicPredicates } from './grammar/characteristics';
 import { parsePermissionStatic } from './grammar/permission-statics';
 import { parseStaticSentence } from './grammar/static-sentence';
+import { parseTableRule } from './grammar/table-rules';
 import type { ContinuousOp, ProtectionQuality, StaticEffect } from './continuous-types';
 import type { RuleStatic } from './rule-statics';
 import type { Selector } from './selector';
@@ -3967,6 +3968,8 @@ function parseGrantedSpellKeyword(lower: string, card: OracleCard): RuleStatic[]
   }
   if (lower === 'if you would flip a coin, instead flip two coins and ignore one')
     return [{ kind: 'flipsTwoCoins' }];
+  const tableRule = parseTableRule(lower);
+  if (tableRule !== null) return tableRule;
   const m = lower.match(
     /^(.*?spells) you cast( from your hand)?( with mana value \d+ or greater)? have (cascade|"cascade, cascade[.,]?"|convoke|improvise)$/,
   );
@@ -4095,8 +4098,15 @@ function parseGraveyardStaticLine(lower: string, card: OracleCard): StaticEffect
   if (condition === null) return null;
   const effects = parseStaticLine(m[2] as string, card);
   if (effects === null || effects.length === 0) return null;
-  // Only a keyword grant: a graveyard source has no last-known board facts for anything richer.
-  if (effects.some((effect) => effect.condition !== undefined || !('addKeyword' in effect.op)))
+  // Only a keyword or mana ability grant: a graveyard source has no last-known board facts for
+  // anything richer.
+  if (
+    effects.some(
+      (effect) =>
+        effect.condition !== undefined ||
+        !('addKeyword' in effect.op || 'addManaAbility' in effect.op),
+    )
+  )
     return null;
   return effects.map((effect) => ({
     ...effect,
@@ -5785,6 +5795,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
   const entersWithCounters: Record<string, number | Value> = {};
   let entersWithCounterOfChoice: CardDefinition['entersWithCounterOfChoice'];
   let entersWithCountersAfterChoice: CardDefinition['entersWithCountersAfterChoice'];
+  let entersWithDiceTotal: CardDefinition['entersWithDiceTotal'];
   let castRestriction: Condition | undefined;
   let entersUnlessDiscard: CardDefinition['entersUnlessDiscard'];
   let cantBlock = false;
@@ -7367,6 +7378,19 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         };
         continue;
       }
+      // "As this creature enters, roll X d6. It enters with a number of +1/+1 counters on it equal
+      // to the total of those results." (Neverwinter Hydra).
+      const rolled = lower.match(
+        /^as (?:~|this [a-z]+) enters, roll x d(\d+)\. (?:~|it) enters with a number of (\S+) counters on it equal to the total of those results$/,
+      );
+      if (rolled !== null) {
+        entersWithDiceTotal = {
+          counter: rolled[2] as string,
+          dice: { kind: 'xValue' },
+          sides: Number(rolled[1]),
+        };
+        continue;
+      }
       // "~ enters with a +1/+1 counter on it for each creature that died this turn" (Sautekh
       // Immortal): the same replacement, counted as it enters.
       const forEach = lower.match(
@@ -8730,6 +8754,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       ...(Object.keys(entersWithCounters).length > 0 ? { entersWithCounters } : {}),
       ...(entersWithCounterOfChoice === undefined ? {} : { entersWithCounterOfChoice }),
       ...(entersWithCountersAfterChoice === undefined ? {} : { entersWithCountersAfterChoice }),
+      ...(entersWithDiceTotal === undefined ? {} : { entersWithDiceTotal }),
       ...(castRestriction === undefined ? {} : { castRestriction }),
       ...(entersUnlessDiscard === undefined ? {} : { entersUnlessDiscard }),
       ...(additionalCountersOnEntry.length > 0 ? { additionalCountersOnEntry } : {}),
