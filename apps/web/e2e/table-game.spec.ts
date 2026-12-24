@@ -259,6 +259,23 @@ test('two people and two bots play a table game through to the post-game replay'
     await expect(page.locator('.log .line', { hasText: /P2\s*plays / }).first()).toBeVisible();
   }
 
+  // On a small laptop, and on a tablet on its side, the seats bar leaves your lands whole above the
+  // hand, and an opponent's lands, graveyard and exile take two lines at most.
+  const desktop = host.viewportSize()!;
+  for (const viewport of [
+    { width: 1280, height: 720 },
+    { width: 1024, height: 768 },
+  ]) {
+    await host.setViewportSize(viewport);
+    const handTop = (await host.locator('.hand-band').boundingBox())!.y;
+    const land = (await host.locator('#player-lands .object').first().boundingBox())!;
+    expect(land.y + land.height, `lands at ${viewport.width} wide`).toBeLessThanOrEqual(handTop);
+    for (const foot of await host.locator('.opp-foot').all())
+      expect((await foot.boundingBox())!.height).toBeLessThan(70);
+    await host.screenshot({ path: test.info().outputPath(`small-${viewport.width}.png`) });
+  }
+  await host.setViewportSize(desktop);
+
   // The bar names whoever the table waits on and counts their clock down.
   await playUntil(
     [{ page: host, plan: hostPlan }],
