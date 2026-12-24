@@ -136,15 +136,24 @@ test('with a spell on the stack, the answer and whole hand cards stay on screen 
   await expect(page.locator('.stack')).toContainText('Lab Opponent Artifact Creature');
   const pass = page.getByRole('button', { name: 'Pass priority', exact: true });
   const card = page.locator('.hand .hand-card').first();
-  for (const size of [
+  const sizes = [
     { width: 2560, height: 1080 },
     { width: 1920, height: 1080 },
     { width: 1440, height: 900 },
     { width: 1180, height: 640 },
-  ]) {
+  ];
+  for (const size of sizes) {
     await page.setViewportSize(size);
     await expect(pass).toBeInViewport({ ratio: 0.99 });
     await expect(card).toBeInViewport({ ratio: 0.99 });
+  }
+  // Casting in response: Confirm stays on screen however much of the decision the stack takes up.
+  await card.click();
+  const confirm = page.locator('.tray-actions').getByRole('button', { name: 'Confirm' });
+  await page.locator('.stack').evaluate((stack) => (stack.style.minHeight = '20rem'));
+  for (const size of sizes) {
+    await page.setViewportSize(size);
+    await expect(confirm).toBeInViewport({ ratio: 0.99 });
   }
 });
 

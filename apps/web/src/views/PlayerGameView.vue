@@ -5199,23 +5199,10 @@ button.primary {
     white-space: nowrap;
   }
 }
-/* The tray inside the decision: no box of its own, the decision's buttons and lists. */
+/* The tray inside the decision has no box of its own, only its buttons and lists. A box would also
+   hold the pinned answer below its own top edge, off screen when the stack above fills the band. */
 .interaction-tray {
-  position: static;
-  max-height: none;
-  min-height: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  overflow: visible;
-}
-.interaction-tray.targeting {
-  box-shadow: none;
-}
-.interaction-tray:empty {
-  display: none;
+  display: contents;
 }
 .tray-heading {
   font-family: var(--font-body);
@@ -5570,6 +5557,10 @@ button.selected,
     z-index: 1;
     padding-block: 0.4rem 0.75rem;
     background: var(--paper);
+  }
+  /* As tall as the other answers, so a finger can hit a row that has no yield link beside it. */
+  .playable-list button {
+    min-height: 44px;
   }
   .combat-strip :deep(.lane-confirm) {
     display: none;
