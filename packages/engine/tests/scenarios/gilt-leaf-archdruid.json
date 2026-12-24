@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "card": "Gilt-Leaf Archdruid",
+  "supportCards": [
+    {
+      "name": "Scenario Druid",
+      "typeLine": "Creature — Human Druid",
+      "manaCost": "{G}",
+      "oracleText": "",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "gilt-leaf-archdruid-lands",
+      "title": "Gilt-Leaf Archdruid: take the lands",
+      "clauses": [2],
+      "instructions": ["Tap Gilt-Leaf Archdruid and six Scenario Druids, targeting P2."],
+      "expectedOutcome": "P1 controls P2’s Island and Swamp.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Gilt-Leaf Archdruid",
+            "Scenario Druid",
+            "Scenario Druid",
+            "Scenario Druid",
+            "Scenario Druid",
+            "Scenario Druid",
+            "Scenario Druid"
+          ]
+        },
+        "P2": {
+          "battlefield": ["Island", "Swamp", "Scenario Druid"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Gilt-Leaf Archdruid.*Gain/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "Tap Gilt-Leaf Archdruid"
+        },
+        {
+          "player": "P1",
+          "choose": "Tap Scenario Druid"
+        },
+        {
+          "player": "P1",
+          "choose": "Tap Scenario Druid"
+        },
+        {
+          "player": "P1",
+          "choose": "Tap Scenario Druid"
+        },
+        {
+          "player": "P1",
+          "choose": "Tap Scenario Druid"
+        },
+        {
+          "player": "P1",
+          "choose": "Tap Scenario Druid"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Island", "Swamp"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Druid"],
+            "lacks": ["Island", "Swamp"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -212,6 +212,11 @@ export type Condition =
    */
   | { kind: 'triggerObjectMatches'; selector: Selector }
   /**
+   * "If the discarded card was a creature card" (Moria Scavenger): the one object a cost of this
+   * ability took, as it was just before.
+   */
+  | { kind: 'costObjectMatches'; selector: Selector }
+  /**
    * "When this creature dies, if it had counters on it" (Iron Apprentice): the ability's own
    * source against a selector, read from its last-known facts once it has left (CR 603.10a).
    */
@@ -249,6 +254,8 @@ export type Condition =
   | { kind: 'opponentIsMonarch' }
   /** "if you're the monarch" (Regal Sliver, CR 725). */
   | { kind: 'youAreMonarch' }
+  /** "You attacked with three or more creatures this turn" (Windbrisk Heights). */
+  | { kind: 'youAttackedWithThisTurn'; n: number }
   /** A non-your-turn restriction, as on Force of Negation. */
   | { kind: 'notYourTurn' }
   /** "During your turn" — checked against the trigger source's controller. */
@@ -530,6 +537,7 @@ export function isChoiceCondition(condition: Condition): boolean {
     case 'hadToAttackThisCombat':
     case 'triggerObjectHadToAttackThisCombat':
     case 'triggerObjectMatches':
+    case 'costObjectMatches':
     case 'sourceMatches':
     case 'targetWas':
     case 'compareValues':
@@ -538,6 +546,7 @@ export function isChoiceCondition(condition: Condition): boolean {
     case 'controlsACommander':
     case 'opponentIsMonarch':
     case 'youAreMonarch':
+    case 'youAttackedWithThisTurn':
     case 'notYourTurn':
     case 'yourTurn':
     case 'eventPlayersTurn':
@@ -618,6 +627,8 @@ export function evaluateCondition(
   switch (condition.kind) {
     case 'modifiedCreatureDiedUnderYourControlThisTurn':
       return ctx.state.modifiedCreatureDiedThisTurn?.[source.controllerId] === true;
+    case 'youAttackedWithThisTurn':
+      return (ctx.state.attackersThisTurn?.[source.controllerId]?.length ?? 0) >= condition.n;
     case 'youAttackedThisTurn':
       return ctx.state.attackedThisTurnPlayers?.[source.controllerId] === true;
     case 'turnHistoryCount': {
@@ -930,6 +941,10 @@ export function evaluateCondition(
         controllerId: source.controllerId as PlayerId,
       });
       return facts !== undefined && selectMatches(facts.candidate, condition.selector, source);
+    }
+    case 'costObjectMatches': {
+      const taken = (scope as ValueScope).costObject;
+      return taken !== undefined && selectMatches(taken.candidate, condition.selector, source);
     }
     case 'triggerObjectWasNotCast': {
       const entered = eventObjectState(ctx, {

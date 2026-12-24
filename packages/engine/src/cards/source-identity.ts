@@ -1,4 +1,4 @@
-import type { EnginePermanent, GameContext } from '../state/types';
+import type { EngineCardObject, EnginePermanent, GameContext } from '../state/types';
 import type { ValueScope } from './value';
 import type { SelectorCandidate } from './selector';
 import { candidateOf, computeCharacteristics } from '../effects/continuous';
@@ -110,6 +110,44 @@ export type CopiableState = Pick<
     >
   >;
 
+/**
+ * The one object an activation cost took: the permanent sacrificed or returned to a hand, the card
+ * discarded, or the card exiled from a graveyard. Kept as it was just before the cost moved it, for
+ * "the sacrificed creature", "the discarded card" and "the exiled card" (CR 608.2h).
+ */
+export interface CostObject {
+  candidate: SelectorCandidate;
+  /** Its copiable values (CR 707.2), for "a token that's a copy of the exiled card". */
+  copiable: CopiableState;
+}
+
+export function permanentCostObject(ctx: GameContext, permanent: EnginePermanent): CostObject {
+  return {
+    candidate: candidateOf(ctx, permanent, computeCharacteristics(ctx, permanent)),
+    copiable: copiableStateOf(permanent),
+  };
+}
+
+/** A card outside the battlefield copies as its printed front face (CR 712.8a). */
+export function cardCostObject(card: EngineCardObject, candidate: SelectorCandidate): CostObject {
+  return {
+    candidate,
+    copiable: {
+      id: card.id,
+      cardId: card.cardId,
+      ownerId: card.ownerId,
+      controllerId: card.ownerId,
+      oracleId: card.oracleId,
+      name: card.name,
+      typeLine: card.typeLine,
+      oracleText: card.oracleText,
+      manaCost: card.manaCost,
+      transformed: false,
+      isToken: false,
+    },
+  };
+}
+
 function copiableStateOf(permanent: EnginePermanent): CopiableState {
   const state: CopiableState = {
     id: permanent.id,
@@ -154,7 +192,11 @@ export function lastKnownCopiable(
   scope: ValueScope,
 ): EnginePermanent | undefined {
   const copiable = eventObjectFacts(ctx, scope)?.copiable;
-  if (copiable === undefined) return undefined;
+  return copiable === undefined ? undefined : copiedStandIn(copiable);
+}
+
+/** A stand-in permanent with only the copiable fields, which only the copy readers may see. */
+export function copiedStandIn(copiable: CopiableState): EnginePermanent {
   return {
     ...copiable,
     counters: {},
@@ -302,4 +344,17 @@ export function targetObjectFacts(
 ): ObjectFacts | undefined {
   const id = scope.targets?.[slot];
   return id ? factsOf(ctx, informationStateOf(ctx, id)) : undefined;
+}
+
+/** Whether exactly one of an activated ability's costs takes an object, and only one (`CostObject`). */
+export function takesOneObject(costs: unknown): boolean {
+  if (!Array.isArray(costs)) return false;
+  const taking = (
+    costs as ({ kind?: unknown; count?: unknown; countIsX?: unknown } | null)[]
+  ).filter((cost) =>
+    ['sacrificeOther', 'returnPermanentToHand', 'exileCardsFromGraveyard', 'discardCard'].includes(
+      String(cost?.kind),
+    ),
+  );
+  return taking.length === 1 && (taking[0]?.count ?? 1) === 1 && taking[0]?.countIsX !== true;
 }

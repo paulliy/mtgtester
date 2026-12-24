@@ -662,8 +662,31 @@ export function scenarioTargets(
   });
 }
 
-/** The step's single matching action, or null when it does not apply to this decision. */
-export function scenarioAction(request: DecisionRequest, step: ScenarioStep | undefined) {
+/** Whether the action's menus offer every target the step names. */
+function offersTargets(
+  state: GameState,
+  request: DecisionRequest,
+  action: DecisionRequest['legalActions'][number],
+  step: ScenarioStep,
+): boolean {
+  try {
+    scenarioTargets(state, request, action, step);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * The step's single matching action, or null when it does not apply to this decision. With `state`,
+ * an ability offered once per legal set of targets (Goblin Welder) is the one the step's targets
+ * name.
+ */
+export function scenarioAction(
+  request: DecisionRequest,
+  step: ScenarioStep | undefined,
+  state?: GameState,
+) {
   if (step === undefined || step.player !== request.decidingPlayer) return null;
   if (step.prompt !== undefined && !scenarioPattern(step.prompt)(request.prompt)) return null;
   const matches = scenarioPattern(step.choose);
@@ -673,7 +696,11 @@ export function scenarioAction(request: DecisionRequest, step: ScenarioStep | un
     actions.length > 1 &&
     actions.every((action) => action.description === actions[0]!.description)
   )
-    return actions[0]!;
+    return (
+      (state !== undefined && step.targets !== undefined
+        ? actions.find((action) => offersTargets(state, request, action, step))
+        : undefined) ?? actions[0]!
+    );
   if (actions.length > 1)
     throw new Error(
       `step "${step.choose}" matches ${actions.length} actions:\n${describeRequest(request)}`,

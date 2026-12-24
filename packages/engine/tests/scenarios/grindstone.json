@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "card": "Grindstone",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Archer",
+      "typeLine": "Creature — Elf Archer",
+      "manaCost": "{G}",
+      "oracleText": "",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Rat",
+      "typeLine": "Creature — Rat",
+      "manaCost": "{B}",
+      "oracleText": "",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "grindstone-repeat",
+      "title": "Grindstone: repeat",
+      "clauses": [1],
+      "instructions": ["Activate Grindstone with three Wastes, targeting P2."],
+      "expectedOutcome": "P2 mills Scenario Bear and Scenario Archer, both green, then Scenario Rat and Island, and stops.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Grindstone", "Wastes", "Wastes", "Wastes"]
+        },
+        "P2": {
+          "libraryTop": ["Scenario Bear", "Scenario Archer", "Scenario Rat", "Island", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Grindstone/",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Bear", "Scenario Archer", "Scenario Rat", "Island"],
+            "lacks": ["Forest"]
+          }
+        }
+      ]
+    }
+  ]
+}

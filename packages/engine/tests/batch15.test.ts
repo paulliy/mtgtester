@@ -127,7 +127,7 @@ const counters = (ctx: GameContext, id: string): number =>
   ctx.state.battlefield.find((perm) => perm.id === id)?.counters?.['+1/+1'] ?? 0;
 
 describe('batch 15: artifact and enchantment types, land mana riders, "that many" counters', () => {
-  it('batch15-parse — the pinned cards read their new shapes; the lines they cannot read stay out', () => {
+  it('batch15-parse — the pinned cards read their new shapes', () => {
     for (const name of [
       'Mana Flare',
       'Heartbeat of Spring',
@@ -156,14 +156,9 @@ describe('batch 15: artifact and enchantment types, land mana riders, "that many
       'Ruthless Knave',
       'Broodheart Engine',
       'Stimulus Package',
+      'Axgard Armory',
     ]) {
       expect(interpretCard(pinned(name)).unmodeledReasons, name).toEqual([]);
-    }
-    // "an Aura card and/or an Equipment card" finds one of EACH: one either-or search would
-    // find only one card. (Nykthos Paragon's "do this only once each turn" is read since batch
-    // 43 and Treebeard's "target Halfling or Treefolk" since batch 44.)
-    for (const name of ['Axgard Armory']) {
-      expect(interpretCard(pinned(name)).unmodeledReasons, name).not.toEqual([]);
     }
     const flare = interpretCard(pinned('Mana Flare'));
     expect(flare.ruleStatics).toEqual([

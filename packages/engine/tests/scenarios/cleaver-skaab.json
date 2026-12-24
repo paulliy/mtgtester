@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "card": "Cleaver Skaab",
+  "supportCards": [
+    {
+      "name": "Scenario Ghoul",
+      "typeLine": "Creature — Zombie",
+      "manaCost": "{1}{B}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "cleaver-skaab-copies",
+      "title": "Cleaver Skaab: two copies",
+      "clauses": [1],
+      "instructions": ["Activate Cleaver Skaab with three Wastes, sacrificing Scenario Ghoul."],
+      "expectedOutcome": "P1 controls two token copies of Scenario Ghoul.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Cleaver Skaab", "Scenario Ghoul", "Wastes", "Wastes", "Wastes"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Cleaver Skaab/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Ghoul"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Ghoul", "Scenario Ghoul"]
+          }
+        }
+      ]
+    }
+  ]
+}

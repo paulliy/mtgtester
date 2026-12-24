@@ -334,6 +334,7 @@ const OPS_OUTSIDE_PAYMENT = [
   'addRoomAbilityTrigger',
   'addProtection',
   'addProtectionFromChosenColor',
+  'addProtectionOutsideCommanderIdentity',
   'setCantBeBlocked',
   'setMustAttackEachCombat',
   'addGoad',

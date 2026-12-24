@@ -98,7 +98,7 @@ function scopedPermanents(
  */
 function scopeFact(
   scope: ValueScope,
-  field: Exclude<ScopeField, 'destroyedThisWay' | 'exiledThisWay'>,
+  field: Exclude<ScopeField, 'destroyedThisWay' | 'exiledThisWay' | 'costObject'>,
 ): number {
   const fact = scope[field];
   if (fact === undefined)

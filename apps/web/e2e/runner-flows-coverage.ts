@@ -611,6 +611,15 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
     if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
   }
 
+  /** Begin activating a permanent's ability whose targets are then picked one after another. */
+  async function startActivation(page: Page, name: string, label: RegExp): Promise<void> {
+    const source = permanent(page, 'P1', name).first();
+    await passUntil(page, source.and(actionable(page)));
+    await source.click();
+    const button = page.locator('.source-actions').getByRole('button', { name: label }).first();
+    if (await visibleSoon(button)) await button.click();
+  }
+
   /** Cast a hand card with no targets, without waiting for it to resolve. */
   async function castOnly(page: Page, name: string): Promise<void> {
     await startCast(page, name);
@@ -11080,6 +11089,223 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
         .first()
         .click();
       await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Bear', '3/2'));
+    },
+    'commanders-plate-protection': async (page) => {
+      await activateAtPermanent(page, "Commander's Plate", /commander/, ['P1', 'Scenario Captain']);
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Captain', '6/6'));
+    },
+    'nesting-grounds-move': async (page) => {
+      await startActivation(page, 'Nesting Grounds', /Move/);
+      await permanent(page, 'P1', 'Scenario Bear').first().click();
+      await permanent(page, 'P2', 'Forest').first().click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(
+        page,
+        permanent(page, 'P2', 'Forest').locator('.counters').filter({ hasText: 'stun' }),
+      );
+    },
+    'emry-lurker-of-the-loch-cast': async (page) => {
+      await activateAtGraveyard(page, 'Emry, Lurker of the Loch', 'Scenario Gem');
+      await castFromGraveyard(page, 'Scenario Gem');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Gem'));
+    },
+    'windbrisk-heights-enters': async (page) => {
+      await playLand(page, 'Windbrisk Heights');
+      await passStackUntil(page, panelPick(page, 'Plains'));
+      await panelPick(page, 'Plains').click();
+      await expect(tapBadge(page, 'P1', 'Windbrisk Heights')).toHaveCount(1);
+    },
+    'loot-exuberant-explorer-dig': async (page) => {
+      await activateNamed(page, 'Loot, Exuberant Explorer', /Look/);
+      await passStackUntil(page, panelPick(page, 'Scenario Robot'));
+      await panelPick(page, 'Scenario Robot').click();
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Robot'));
+    },
+    'priest-of-forgotten-gods-toll': async (page) => {
+      await activateNamed(page, 'Priest of Forgotten Gods', /Any number/);
+      await passStackUntil(page, page.getByRole('button', { name: /^(Target )?P2|Bot/ }).first());
+      await page
+        .getByRole('button', { name: /^(Target )?P2|Bot/ })
+        .first()
+        .click();
+    },
+    'goblin-welder-swap': async (page) => {
+      await startActivation(page, 'Goblin Welder', /./);
+      await permanent(page, 'P1', 'Scenario Gem').first().click();
+      await inZone(page, 'P1', 'Graveyard', 'Scenario Robot').click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Robot'));
+      await expect(permanent(page, 'P1', 'Scenario Gem')).toHaveCount(0);
+    },
+    'diamond-city-shield': async (page) => {
+      await castOnly(page, 'Scenario Archer');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Archer'));
+      await castOnly(page, 'Scenario Rat');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Rat'));
+      await activateAtPermanent(page, 'Diamond City', /Move/, ['P1', 'Scenario Archer']);
+      await passStackUntil(
+        page,
+        permanent(page, 'P1', 'Scenario Archer').locator('.counters').filter({ hasText: 'shield' }),
+      );
+    },
+    'axgard-armory-search': async (page) => {
+      await activateNamed(page, 'Axgard Armory', /Search/);
+      await passStackUntil(page, panelPick(page, 'Scenario Halo'));
+      await panelPick(page, 'Scenario Halo').click();
+      await passStackUntil(page, panelPick(page, 'Scenario Blade'));
+      await panelPick(page, 'Scenario Blade').click();
+      await passStackUntil(page, hand(page, 'Scenario Halo'));
+      await passStackUntil(page, hand(page, 'Scenario Blade'));
+    },
+    'scavenged-brawler-counters': async (page) => {
+      const thumb = graveyardThumb(page, 'Scavenged Brawler');
+      await passUntil(page, thumb.and(actionable(page)));
+      await thumb.click();
+      await permanent(page, 'P1', 'Scenario Bear').first().click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Bear', '6/6'));
+      await expect(keyword(page, 'P1', 'Scenario Bear', 'lifelink')).toHaveCount(1);
+    },
+    'chaos-wand-cast': async (page) => {
+      await activateAtPlayer(page, 'Chaos Wand', 'P2');
+      await passStackUntil(page, page.getByRole('button', { name: /Cast for free/ }).first());
+      await page
+        .getByRole('button', { name: /Cast for free/ })
+        .first()
+        .click();
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '45' }));
+    },
+    'cleaver-skaab-copies': async (page) => {
+      await activateNamed(page, 'Cleaver Skaab', /Create/);
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Ghoul'));
+      await passStackUntil(page, stackedTokens(page, 'Scenario Ghoul', 2));
+    },
+    'pyre-of-heroes-upgrade': async (page) => {
+      await activateNamed(page, 'Pyre of Heroes', /Search/);
+      await passStackUntil(page, panelPick(page, 'Scenario Elder'));
+      await panelPick(page, 'Scenario Elder').click();
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Elder'));
+    },
+    'oriq-loremage-bury': async (page) => {
+      await activateNamed(page, 'Oriq Loremage', /Search/);
+      await passStackUntil(page, panelPick(page, 'Scenario Tale'));
+      await panelPick(page, 'Scenario Tale').click();
+      await passStackUntil(page, powerToughness(page, 'P1', 'Oriq Loremage', '4/4'));
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Scenario Tale'));
+    },
+    'moria-scavenger-amass': async (page) => {
+      await activateNamed(page, 'Moria Scavenger', /Draw/);
+      await passStackUntil(page, powerToughness(page, 'P1', 'Orc Army', '1/1'));
+      await passStackUntil(page, hand(page, 'Island'));
+    },
+    'grindstone-repeat': async (page) => {
+      await activateAtPlayer(page, 'Grindstone', 'P2');
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Rat'));
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Island'));
+    },
+    'will-scion-of-peace-discount': async (page) => {
+      await castOnly(page, 'Scenario Mend');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '43' }));
+      await activateNamed(page, 'Will, Scion of Peace', /cost/);
+      await castOnly(page, 'Scenario Choir');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '50' }));
+    },
+    'stiltzkin-moogle-merchant-trade': async (page) => {
+      await startActivation(page, 'Stiltzkin, Moogle Merchant', /gains control/);
+      await page.locator('.opponent[data-seat="P2"] > header').click();
+      await permanent(page, 'P1', 'Scenario Gem').first().click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, permanent(page, 'P2', 'Scenario Gem'));
+      await passStackUntil(page, hand(page, 'Island'));
+    },
+    'audacious-reshapers-reshape': async (page) => {
+      await activateNamed(page, 'Audacious Reshapers', /Reveal/);
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Robot'));
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '37' }));
+    },
+    'goblin-charbelcher-mountain': async (page) => {
+      await activateAtPlayer(page, 'Goblin Charbelcher', 'P2');
+      await passStackUntil(
+        page,
+        page.getByRole('button', { name: /Keep the current|Keep current/ }).first(),
+      );
+      await page
+        .getByRole('button', { name: /Keep the current|Keep current/ })
+        .first()
+        .click();
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '36' }));
+    },
+    'kaza-roil-chaser-discount': async (page) => {
+      await activateNamed(page, 'Kaza, Roil Chaser', /next/);
+      await castOnly(page, 'Scenario Spark');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '47' }));
+    },
+    'echo-perceptive-prodigy-copy': async (page) => {
+      await activateNamed(page, 'Scenario Tapper', /gain 3/);
+      await activateAtStack(page, 'Echo, Perceptive Prodigy', /Copy/, /You gain 3 life/);
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '46' }));
+    },
+    'wonderscape-sage-town': async (page) => {
+      await activateNamed(page, 'Wonderscape Sage', /Draw/);
+      await passStackUntil(page, hand(page, 'Island'));
+      await expect(hand(page, 'Scenario Town')).toHaveCount(1);
+    },
+    'sly-instigator-goad': async (page) => {
+      await activateAtPermanent(page, 'Sly Instigator', /Until/, ['P2', 'Scenario Bear']);
+      await passUntil(page, life(page, 'P3').filter({ hasText: '38' }));
+    },
+    'tariel-reckoner-of-souls-reckon': async (page) => {
+      await activateAtPlayer(page, 'Tariel, Reckoner of Souls', 'P2');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Bear'));
+    },
+    'nico-minoru-runaway-witchbreaker': async (page) => {
+      await activateNamed(page, 'Nico Minoru, Runaway', /Exile/);
+      await passStackUntil(page, page.getByRole('button', { name: /Cast for free/ }).first());
+      await page
+        .getByRole('button', { name: /Cast for free/ })
+        .first()
+        .click();
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '45' }));
+      await passStackUntil(page, life(page, 'P2').filter({ hasText: '38' }));
+    },
+    'willowdusk-essence-seer-grow': async (page) => {
+      await castOnly(page, 'Scenario Mend');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '43' }));
+      await activateAtPermanent(page, 'Willowdusk, Essence Seer', /Choose/, [
+        'P1',
+        'Scenario Bear',
+      ]);
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Bear', '5/5'));
+    },
+    'elsewhere-flask-islands': async (page) => {
+      await activateNamed(page, 'Elsewhere Flask', /basic land type/);
+      await passStackUntil(page, page.getByRole('button', { name: /Island/ }).first());
+      await page
+        .getByRole('button', { name: /Island/ })
+        .first()
+        .click();
+      await castOnly(page, 'Scenario Drown');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '47' }));
+    },
+    'gilt-leaf-archdruid-lands': async (page) => {
+      await activateAtPlayer(page, 'Gilt-Leaf Archdruid', 'P2');
+      for (let i = 0; i < 6; i++) {
+        const druid = page
+          .locator('.human-zone .object.targetable, .human-zone .object.actionable')
+          .first();
+        await expect(druid).toBeVisible();
+        await druid.click();
+        if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      }
+      await passStackUntil(page, permanent(page, 'P1', 'Island'));
+      await passStackUntil(page, permanent(page, 'P1', 'Swamp'));
+    },
+    'instrument-of-the-bards-legend': async (page) => {
+      await activateNamed(page, 'Instrument of the Bards', /Search/);
+      await passStackUntil(page, panelPick(page, 'Scenario Captain'));
+      await panelPick(page, 'Scenario Captain').click();
+      await passStackUntil(page, hand(page, 'Scenario Captain'));
+      await passStackUntil(page, permanent(page, 'P1', 'Treasure'));
     },
   };
 }
