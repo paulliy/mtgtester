@@ -2224,24 +2224,26 @@ function abandon(): void {
                 :title="combatSummary.attacked.get(opponent.seat)"
                 >{{ combatSummary.chips.get(opponent.seat) }}</span
               >
-              <span
-                v-if="state.monarchSeat === opponent.seat"
-                class="monarch-badge"
-                title="This player is the monarch"
-                >MONARCH</span
-              >
-              <span
-                v-if="state.initiativeSeat === opponent.seat"
-                class="monarch-badge"
-                title="This player has the initiative"
-                >INITIATIVE</span
-              >
-              <span
-                v-if="opponent.dungeon"
-                class="monarch-badge dungeon-badge"
-                :title="`${opponent.dungeon.name}: ${opponent.dungeon.text}`"
-                >{{ opponent.dungeon.room }}</span
-              >
+              <span class="seat-badges">
+                <span
+                  v-if="state.monarchSeat === opponent.seat"
+                  class="monarch-badge"
+                  title="This player is the monarch"
+                  >MONARCH</span
+                >
+                <span
+                  v-if="state.initiativeSeat === opponent.seat"
+                  class="monarch-badge"
+                  title="This player has the initiative"
+                  >INITIATIVE</span
+                >
+                <span
+                  v-if="opponent.dungeon"
+                  class="monarch-badge dungeon-badge"
+                  :title="`${opponent.dungeon.name}: ${opponent.dungeon.text}`"
+                  >{{ opponent.dungeon.room }}</span
+                >
+              </span>
               <span
                 class="life-badge"
                 :aria-label="`${opponent.life} life`"
@@ -4600,6 +4602,14 @@ button.primary {
   font-weight: 400;
   letter-spacing: 0.08em;
 }
+.seat-badges {
+  display: flex;
+  flex-shrink: 0;
+  gap: 0.35rem;
+}
+.seat-badges:empty {
+  display: none;
+}
 .life-badge {
   flex-shrink: 0;
   padding: 0;
@@ -5693,12 +5703,27 @@ button.selected,
   .opponent > header:has(> .attacked-chip) > .cmdr-peeks {
     display: none;
   }
-  .opponent > header > .monarch-badge {
+  .opponent > header > .seat-badges {
     grid-area: 1 / 5;
   }
   .opponent > header .seat-sub {
     grid-area: 2 / 2 / 3 / 6;
     letter-spacing: 0.04em;
+  }
+}
+/* Two badges, or a dungeon room's name, would leave the player's name no width: they take a line of
+   their own under it. */
+@container seat (max-width: 36rem) {
+  .opponent > header:has(> .seat-badges > :nth-child(2), > .seat-badges > .dungeon-badge) {
+    flex-wrap: wrap;
+    row-gap: 0.3rem;
+    padding-bottom: 0.35rem;
+  }
+  .opponent > header > .seat-badges:has(> :nth-child(2), > .dungeon-badge) {
+    order: 1;
+    flex-basis: 100%;
+    flex-wrap: wrap;
+    grid-area: 3 / 2 / 4 / -1;
   }
 }
 /* Narrower still, the name comes before the commander chip, and the colors take a line of their own
