@@ -331,6 +331,8 @@ export type Selector =
    */
   | { kind: 'attackingOpponent' }
   | { kind: 'attackingYouOrYourPlaneswalker' }
+  /** "Target creature attacking you" (Lulu): the player, not a planeswalker of theirs. */
+  | { kind: 'attackingYou' }
   /**
    * "Attacking the last chosen player" (Triarch Stalker): attacking the player stored in the
    * source's `chosenOption`, not one of that player's planeswalkers. Combat assignment is game
@@ -556,6 +558,7 @@ export function selectorIsEventOnly(selector: Selector): boolean {
     case 'inCombat':
     case 'attackingEventPlayer':
     case 'attackingYouOrYourPlaneswalker':
+    case 'attackingYou':
     case 'dealtDamageThisTurn':
     case 'dealtDamageToYouThisTurn':
     case 'attackedThisTurn':
@@ -812,6 +815,8 @@ export function selectMatches(
     case 'attackingYouOrYourPlaneswalker':
       // The defending player when the attack is on that player, or on a planeswalker still in combat.
       return candidate.attackingDefendingPlayerId === source.controllerId;
+    case 'attackingYou':
+      return candidate.attackingDefenderId === source.controllerId;
     case 'attackingEventPlayer':
       return (
         source.eventPlayerId !== undefined && candidate.attackingDefenderId === source.eventPlayerId

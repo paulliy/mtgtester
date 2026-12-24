@@ -643,15 +643,19 @@ export function scenarioTargets(
   return slots.map((slot, index) => {
     // "P2:Scenario Bear": the permanent of that name P2 controls, when several share the name.
     const qualified = step.targets![index]!.match(/^(P[1-4]):(.+)$/);
-    const want = qualified === null ? step.targets![index]! : (qualified[2] as string);
+    // "Scenario Bear#2": the second of several identical ones (cards in a graveyard, tokens).
+    const [want, copy] = (
+      qualified === null ? step.targets![index]! : (qualified[2] as string)
+    ).split(/#(?=\d+$)/) as [string, string?];
     const controlledBy = (option: string): boolean =>
       qualified === null ||
       state.battlefield.some(
         (permanent) => permanent.id === option && permanent.controllerId === qualified[1],
       );
-    const matching = slot.options.filter(
+    const named = slot.options.filter(
       (option) => (option === want || names.get(option) === want) && controlledBy(option),
     );
+    const matching = copy === undefined ? named : named.slice(Number(copy) - 1, Number(copy));
     if (matching.length !== 1)
       throw new Error(
         `target ${index + 1} of "${step.choose}" names "${want}", which matches ${matching.length} of: ${slot.options

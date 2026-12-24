@@ -164,8 +164,9 @@ describe('Card Test Lab viewer-evidence gate', () => {
     expect(labView).toContain('startCardTestScenario');
     expect(gameServer).toContain('/api/card-test-scenarios');
     expect(gameServer).toContain('listCardTestScenarios');
+    // Building every registered scenario takes seconds, and longer on a busy machine.
     expect(listCardTestScenarios().map((entry) => entry.id)).toEqual([...CARD_TEST_SCENARIO_IDS]);
-  });
+  }, 30_000);
 
   it('requires the unmocked Playwright spec to prove registry coverage at runtime', () => {
     for (const scenarioId of CARD_TEST_SCENARIO_IDS) {

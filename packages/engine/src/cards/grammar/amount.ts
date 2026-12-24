@@ -489,6 +489,19 @@ function parseMoreCounts(text: string, card: OracleCard): Value | null {
       selector: { kind: 'isToken' },
       who: 'yourControl',
     };
+  if (/^the number of cards? you(?:'ve| have) discarded this turn$/.test(text))
+    return { kind: 'cardsDiscardedThisTurn' };
+  // The cards an "up to X target" trigger on scrying counts (Elrond, Master of Healing).
+  if (text === 'the number of cards looked at while scrying this way')
+    return { kind: 'damageDealt' };
+  // "The number of creatures you control plus the number of Foods you control": a permanent that is
+  // both counts for each (Hobbit's Sting).
+  const sum = text.match(/^(the number of .+) plus (the number of .+)$/);
+  if (sum !== null) {
+    const of = parseDynamicCountValue(sum[1] as string, card);
+    const addend = parseDynamicCountValue(sum[2] as string, card);
+    return of === null || addend === null ? null : { kind: 'sum', of, addend };
+  }
   if (/^the number of equipment attached to (?:~|this creature)$/.test(text))
     return { kind: 'aurasAttachedToSource', subtype: 'Equipment' };
   return null;

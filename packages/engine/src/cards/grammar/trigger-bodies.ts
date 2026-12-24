@@ -94,6 +94,12 @@ export function boundedTargetBody(body: string, card: OracleCard, cast: boolean)
   const x = body.match(
     /^([^.]* target [^.]*? with (?:mana value|toughness) )x( or less[^.]*?), where x is ([^.]+)$/,
   );
+  // "Return up to X target Zombie cards …, where X is the number of opponents you have" (Rot Hulk).
+  const upTo = body.match(/^([^.]*?\bup to x (?:other )?targets? [^.]*?), where x is ([^.]+)$/);
+  if (upTo !== null) {
+    const targetsX = parseDynamicCountValue(upTo[2] as string, card);
+    if (targetsX !== null) return { body: upTo[1] as string, targetsX };
+  }
   if (x !== null && !/\bx\b/.test(`${x[1] as string}${x[2] as string}`)) {
     const targetsX = parseDynamicCountValue(x[3] as string, card);
     if (targetsX !== null) return { body: `${x[1] as string}${BOUND}${x[2] as string}`, targetsX };
@@ -104,6 +110,9 @@ export function boundedTargetBody(body: string, card: OracleCard, cast: boolean)
 /** The targets with their numeric stand-in made X; null when the bound is not a target's. */
 export function bindBoundToX(targets: TargetSpec[], effects: Effect[]): TargetSpec[] | null {
   if (JSON.stringify(effects).includes(String(BOUND))) return null;
+  // "Up to X target …": the slot's count is what X bounds, not a filter.
+  if (targets.filter((target) => target.xTargets !== undefined).length === 1)
+    return JSON.stringify(targets).includes(String(BOUND)) ? null : targets;
   let bound = 0;
   const walk = (value: unknown): unknown => {
     if (Array.isArray(value)) return value.map(walk);

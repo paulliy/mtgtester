@@ -176,6 +176,8 @@ export function parseDamageSentence(
     case 'that player':
       if (opts.lastPlayerTarget !== undefined) return one(opts.lastPlayerTarget);
       return opts.eventPlayer === true ? one('eventPlayer') : null;
+    case 'target opponent or planeswalker':
+      return one(alloc('playerOrPlaneswalker', undefined, 'opponent'));
     case 'target opponent':
       return one(alloc('player', undefined, 'opponent'));
     case 'target player':

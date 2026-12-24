@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "card": "Oblation",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "oblation-owner-draws-two",
+      "title": "Oblation: the owner draws after shuffling",
+      "clauses": [1],
+      "instructions": ["Cast Oblation on your own Scenario Bear."],
+      "expectedOutcome": "Scenario Bear is shuffled into P1's library, and P1 draws two cards.",
+      "seats": {
+        "P1": {
+          "hand": ["Oblation"],
+          "battlefield": ["Plains", "Plains", "Plains", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Oblation/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "lacks": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

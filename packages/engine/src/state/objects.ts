@@ -5694,7 +5694,15 @@ function queueSpellWatcherTriggers(
           });
           if (!hasMatchingTarget) continue;
         }
-        if (spec.condition !== undefined && !evaluateCondition(ctx, spec.condition, from)) continue;
+        const { manaSpent } = spell.triggerScope ?? {};
+        if (
+          spec.condition !== undefined &&
+          !evaluateCondition(ctx, spec.condition, {
+            ...from,
+            ...(manaSpent === undefined ? {} : { manaSpent }),
+          })
+        )
+          continue;
 
         const copies =
           1 +
@@ -6032,7 +6040,13 @@ function bindTriggeringStackObject(ability: Ability, stackObjectId: string | und
     ...ability,
     effects: ability.effects.map((effect) =>
       effect.op === 'counterTriggeringObject'
-        ? { op: 'counterStackObject' as const, stackObjectId }
+        ? effect.unlessPays === undefined
+          ? { op: 'counterStackObject' as const, stackObjectId }
+          : {
+              op: 'counterUnlessPays' as const,
+              cost: { kind: 'mana' as const, cost: effect.unlessPays },
+              stackObjectId,
+            }
         : effect,
     ),
   };

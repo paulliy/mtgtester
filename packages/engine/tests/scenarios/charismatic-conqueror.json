@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "card": "Charismatic Conqueror",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "charismatic-conqueror-tap-to-avoid",
+      "title": "Charismatic Conqueror: the player taps what entered",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Bear while P2 controls Charismatic Conqueror, and tap it."],
+      "expectedOutcome": "Scenario Bear is tapped, and P2 creates no Vampire.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Bear"],
+          "battlefield": ["Forest"]
+        },
+        "P2": {
+          "battlefield": ["Charismatic Conqueror"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Tap/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "lacks": ["Vampire"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Bear",
+            "player": "P1",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}

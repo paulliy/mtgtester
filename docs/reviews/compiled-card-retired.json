@@ -3383,6 +3383,13 @@
       "reason": "The grammar reads this line since batch 65."
     },
     {
+      "name": "Return to the Light Realms",
+      "oracleId": "217e76ca-ea94-417c-b5b0-82e2302eeee8",
+      "patchSha256": "bd0e5d730fad163da5cc3fd91c5a5b852bcdd4eb9748282211308e7622a0da1c",
+      "batch": "chunk-012",
+      "reason": "The grammar now reads \"nonland permanent cards\", so the printed line is read without the patch."
+    },
+    {
       "name": "Riders of Rohan",
       "oracleId": "688a559d-249f-4d03-98e6-581843e7ddc3",
       "patchSha256": "d0aed02347954f470fecbff4928b34bba1adf2d5875a06872c6f036d0442bab3",
@@ -3780,6 +3787,13 @@
       "patchSha256": "20fd3a48c1f714ded661621e402d82e4203dffbc9caf0ccc6f5828d2ccdd6e44",
       "batch": "chunk-006",
       "reason": "interpreter now reads 'with power N or less' trigger subjects"
+    },
+    {
+      "name": "Sokka, Lateral Strategist",
+      "oracleId": "427f8ef9-12b3-4fa0-b303-28153566b6dc",
+      "patchSha256": "ed28669ad2d093fe6e8578d008f41cbf98b3d6dc72e7f7df5fa11f100dc0f63a",
+      "batch": "chunk-009",
+      "reason": "The grammar reads the whole card."
     },
     {
       "name": "Song of Creation",

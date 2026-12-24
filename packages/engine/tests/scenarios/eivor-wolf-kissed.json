@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "card": "Eivor, Wolf-Kissed",
+  "supportCards": [
+    {
+      "name": "Scenario Saga",
+      "typeLine": "Enchantment — Saga",
+      "manaCost": "{2}",
+      "oracleText": "I, II — You gain 1 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "eivor-wolf-kissed-saga-and-land",
+      "title": "Eivor, Wolf-Kissed: one Saga and one land",
+      "clauses": [2],
+      "instructions": ["Attack P2 with Eivor. Put Scenario Saga and Island onto the battlefield."],
+      "expectedOutcome": "Both enter the battlefield. Plains was milled too and stays in the graveyard.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Eivor, Wolf-Kissed"],
+          "libraryTop": ["Scenario Saga", "Island", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Saga/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Island/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Saga", "Island"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Plains"]
+          }
+        }
+      ]
+    }
+  ]
+}

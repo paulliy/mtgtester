@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "card": "Contagious Vorrac",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "contagious-vorrac-no-land-proliferates",
+      "title": "Contagious Vorrac: no land taken",
+      "clauses": [1],
+      "instructions": ["Cast Contagious Vorrac, take no land, and proliferate Scenario Ogre."],
+      "expectedOutcome": "Scenario Ogre gets a second +1/+1 counter and is 5/5.",
+      "seats": {
+        "P1": {
+          "hand": ["Contagious Vorrac"],
+          "battlefield": [
+            "Forest",
+            "Forest",
+            "Forest",
+            {
+              "card": "Scenario Ogre",
+              "counters": {
+                "+1/+1": 1
+              }
+            }
+          ],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Contagious Vorrac/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Decline|Don|Put none|Take nothing|No card|Find nothing)/"
+        },
+        {
+          "player": "P1",
+          "choose": "Proliferate Scenario Ogre"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Ogre",
+            "power": 5,
+            "toughness": 5,
+            "player": "P1"
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "library",
+            "has": ["Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

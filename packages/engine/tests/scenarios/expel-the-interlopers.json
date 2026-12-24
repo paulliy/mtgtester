@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "card": "Expel the Interlopers",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Hulk",
+      "typeLine": "Creature — Beast",
+      "manaCost": "{2}{G}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "expel-the-interlopers-chosen-number",
+      "title": "Expel the Interlopers: a number between 0 and 10",
+      "clauses": [1],
+      "instructions": ["Cast Expel the Interlopers and choose 3."],
+      "expectedOutcome": "Scenario Ogre and Scenario Hulk are destroyed. Scenario Bear survives.",
+      "seats": {
+        "P1": {
+          "hand": ["Expel the Interlopers"],
+          "battlefield": ["Plains", "Plains", "Plains", "Plains", "Plains"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear", "Scenario Ogre", "Scenario Hulk"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Expel the Interlopers/"
+        },
+        {
+          "player": "P1",
+          "choose": "3"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre", "Scenario Hulk"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

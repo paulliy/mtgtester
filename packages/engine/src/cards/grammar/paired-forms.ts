@@ -68,6 +68,8 @@ export interface PairedOptions {
   lastPlayerTarget?: number;
   eventPlayer?: boolean;
   triggerObject?: boolean;
+  /** The trigger's own subject is the card itself. */
+  selfSubject?: boolean;
   diedTriggerObject?: boolean;
   subjectController?: boolean;
   castSpellTrigger?: boolean;
@@ -133,6 +135,16 @@ export function parseOnePerPlayer(
             grantHaste: true,
           },
         ];
+  }
+  // Luminate Primordial: each exiled creature's controller gains life equal to its power.
+  if (
+    s ===
+    'for each opponent, exile up to one target creature that player controls and that player gains life equal to its power'
+  ) {
+    const targetSlot = spell ? null : slot('creature');
+    return targetSlot === null
+      ? null
+      : [{ op: 'exileEachChosen', targetSlot, controllersGainPower: true }];
   }
   if (!spell) return null;
   const destroyed = s.match(

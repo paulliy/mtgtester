@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "card": "Delivery Moogle",
+  "supportCards": [
+    {
+      "name": "Scenario Relic",
+      "typeLine": "Artifact",
+      "manaCost": "{3}",
+      "oracleText": "{T}: Add {C}."
+    },
+    {
+      "name": "Scenario Shard",
+      "typeLine": "Artifact",
+      "manaCost": "{2}",
+      "oracleText": "{T}: Add {C}."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "delivery-moogle-from-graveyard",
+      "title": "Delivery Moogle: the graveyard can be searched",
+      "clauses": [2],
+      "instructions": ["Cast Delivery Moogle and search only your graveyard. Take Scenario Shard."],
+      "expectedOutcome": "Scenario Shard goes to P1's hand. Scenario Relic, with mana value 3, can't be found.",
+      "seats": {
+        "P1": {
+          "hand": ["Delivery Moogle"],
+          "battlefield": ["Plains", "Plains", "Plains", "Plains"],
+          "graveyard": ["Scenario Shard", "Scenario Relic"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Delivery Moogle/"
+        },
+        {
+          "player": "P1",
+          "choose": "Search your graveyard"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Shard/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Shard"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Relic"]
+          }
+        }
+      ]
+    }
+  ]
+}

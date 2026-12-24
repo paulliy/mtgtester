@@ -512,6 +512,30 @@ function addEffect(
       );
       return null;
     }
+    case 'eachPlayerDraws': {
+      // Everyone draws; P1's arranged library shows the count.
+      const { op: _op, scope, count, ...rider } = e;
+      if (scope !== 'all' || Object.keys(rider).length > 0) return 'a draw for some players';
+      const n = amountOf(count as Value);
+      if (n === null || n === 0) return `${effect.op} a non-constant count`;
+      if (draft.libraryUsed) return 'two library effects in one ability';
+      const pages = takePages(draft, n);
+      draft.lastLibrary = 'hand';
+      draft.expect.push({ zone: { player: 'P1', zone: 'hand', has: pages } });
+      draft.outcome.push(`each player draws ${n} card${n === 1 ? '' : 's'}`);
+      return null;
+    }
+    case 'discard': {
+      // P1 holds one more card and chooses it, whatever else is in the hand.
+      if (e['count'] !== 1) return 'a discard of several cards';
+      if (draft.support.has(FIND)) return 'two uses of the found card';
+      draft.support.set(FIND, creatureSpec(FIND, 1));
+      (draft.seats.P1.hand ??= []).push(FIND);
+      draft.choices.push(`Discard ${FIND}`);
+      draft.expect.push({ zone: { player: 'P1', zone: 'graveyard', has: [FIND] } });
+      draft.outcome.push(`P1 discards ${FIND}`);
+      return null;
+    }
     case 'scry':
     case 'surveil': {
       if ((e['player'] ?? 'controller') !== 'controller') return `${effect.op} for another player`;

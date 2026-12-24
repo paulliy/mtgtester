@@ -16,10 +16,11 @@ describe('PR08 lab containment', () => {
     const unsupported = new Set(
       pins.filter((pin) => !interpretCard(pin.card).modeled).map((pin) => pin.sha256),
     );
+    // Building every registered scenario takes seconds, and longer on a busy machine.
     const catalog = listCardTestScenarios();
     expect(catalog.length).toBeGreaterThan(0);
     expect(catalog.filter((scenario) => unsupported.has(scenario.oracleSha256))).toEqual([]);
-  });
+  }, 30_000);
 });
 
 describe('Mob Rule Card Test Lab', () => {

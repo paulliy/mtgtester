@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "card": "Kaalia, Zenith Seeker",
+  "supportCards": [
+    {
+      "name": "Scenario Angel",
+      "typeLine": "Creature — Angel",
+      "manaCost": "{2}{W}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Demon",
+      "typeLine": "Creature — Demon",
+      "manaCost": "{1}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Dragon",
+      "typeLine": "Creature — Dragon",
+      "manaCost": "{1}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "kaalia-zenith-seeker-one-of-each",
+      "title": "Kaalia, Zenith Seeker: an Angel, a Demon and a Dragon",
+      "clauses": [2],
+      "instructions": ["Cast Kaalia and take Scenario Angel, Scenario Demon and Scenario Dragon."],
+      "expectedOutcome": "All three go to P1's hand. Scenario Bear goes to the bottom of the library.",
+      "seats": {
+        "P1": {
+          "hand": ["Kaalia, Zenith Seeker"],
+          "battlefield": ["Plains", "Swamp", "Mountain"],
+          "libraryTop": ["Scenario Angel", "Scenario Demon", "Scenario Dragon", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Kaalia, Zenith Seeker/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Angel/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Demon/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Dragon/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Angel", "Scenario Demon", "Scenario Dragon"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "library",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

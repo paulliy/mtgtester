@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "card": "Old Rutstein",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "old-rutstein-land-milled",
+      "title": "Old Rutstein: the card type decides",
+      "clauses": [1],
+      "instructions": ["Cast Old Rutstein and mill Island."],
+      "expectedOutcome": "P1 creates a Treasure, and no Insect or Blood.",
+      "seats": {
+        "P1": {
+          "hand": ["Old Rutstein"],
+          "battlefield": ["Swamp", "Forest", "Forest"],
+          "libraryTop": ["Island", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Old Rutstein/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Island"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Treasure"],
+            "lacks": ["Insect", "Blood"]
+          }
+        }
+      ]
+    }
+  ]
+}
