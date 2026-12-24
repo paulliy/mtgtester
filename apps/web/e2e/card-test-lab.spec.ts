@@ -8210,6 +8210,23 @@ test('Angelic Destiny: a 7/7 flying first-striking Angel attacks past Lab Ox and
   await page.getByRole('button', { name: 'Confirm attacks' }).click();
   await expect(page.getByText(/game over/i).first()).toBeVisible({ timeout: 15_000 });
 
+  // On a tall window the lane names the four steps of this combat, each label clear of the next.
+  const desktop = page.viewportSize()!;
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const steps = page.locator('.lane-beats li');
+  await expect(steps).toHaveText(['Attack', 'Block', 'First strike', 'Damage']);
+  const gaps = await steps.evaluateAll((labels) => {
+    const words = labels.map((label) => {
+      const range = document.createRange();
+      range.selectNodeContents(label);
+      return range.getBoundingClientRect();
+    });
+    return words.slice(1).map((word, i) => word.left - words[i]!.right);
+  });
+  expect(Math.min(...gaps)).toBeGreaterThan(4);
+  await page.locator('.lane-head').screenshot({ path: test.info().outputPath('combat-steps.png') });
+  await page.setViewportSize(desktop);
+
   // Only Lab Titan could block the flier, and first strike killed it before it hit back: the Bear
   // is undamaged, Lab Ox is untouched, and nothing reached P2.
   const final = boards.at(-1)!;

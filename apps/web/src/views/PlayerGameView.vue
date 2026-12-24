@@ -48,6 +48,7 @@ import { clickableObjectIds } from '../lib/clickableObjects';
 import { rowYieldIsUnambiguous, yieldedAbilityCount } from '../lib/sourceYields';
 import { commanderObjectIds } from '../lib/commanderIds';
 import { groupPermanents, stackKey, type GroupedPermanent } from '../lib/stackPermanents';
+import { outNote } from '../lib/outNote';
 import { useCardPreviewStore } from '../stores/cardPreview';
 import { useCombatPlanStore } from '../stores/combatPlan';
 import { useGameStore } from '../stores/game';
@@ -1141,30 +1142,6 @@ function commanderState(seat: { commanders: readonly { zone: string }[] }): stri
   const away = zones.find((zone) => zone !== 'command');
   if (away === undefined) return 'Cmdr in zone';
   return `Cmdr ${ZONE_WORDS[away] ?? `in ${away}`}`;
-}
-
-/** A minus sign, not a hyphen, for numbers below zero. */
-function signed(n: number): string {
-  return n < 0 ? `−${Math.abs(n)}` : String(n);
-}
-/** Why a seat is out, for its folded panel. */
-function outNote(seat: {
-  life: number;
-  poisonCounters: number;
-  lossReason: string | null;
-}): string {
-  switch (seat.lossReason) {
-    case 'lifeZeroOrLess':
-      return `Lost at ${signed(seat.life)} life.`;
-    case 'emptyLibraryDraw':
-      return 'Lost drawing from an empty library.';
-    case 'poisonCounters':
-      return `Lost to ${seat.poisonCounters} poison counters.`;
-    case 'commanderDamage':
-      return 'Lost to 21 commander damage.';
-    default:
-      return 'Out of the game.';
-  }
 }
 
 /** Life at the start of this turn, so the rail can say what the turn has cost. */

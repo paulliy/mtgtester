@@ -23,6 +23,7 @@ import { useLifeFlash } from '../composables/useLifeFlash';
 import { useCardPreviewStore } from '../stores/cardPreview';
 import { commanderObjectIds } from '../lib/commanderIds';
 import { groupPermanents, type GroupedPermanent } from '../lib/stackPermanents';
+import { outNote } from '../lib/outNote';
 
 const props = defineProps<{
   seat: SpectatorSeat;
@@ -282,7 +283,9 @@ onBeforeUnmount(() => unregisterAnchor(props.seat.seat));
           />
         </TransitionGroup>
       </div>
-      <p v-if="permanents.length === 0" class="empty">no permanents on battlefield</p>
+      <p v-if="permanents.length === 0" class="empty">
+        {{ seat.hasLost ? outNote(seat) : 'no permanents on battlefield' }}
+      </p>
     </div>
 
     <!-- The hand is a one-line handle; hovering or focusing it pops the cards up over the board,
