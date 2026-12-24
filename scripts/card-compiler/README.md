@@ -213,11 +213,11 @@ bun run scripts/card-compiler/run.ts retire "<name>" --reason "<why>"
 - `review` records a verdict against the exact patch bytes. `queue` drops it if the patch changes.
 - `promote` (`promote.ts`) writes the accepted entries as a batch of their own into the generated
   module `packages/engine/src/cards/overrides/compiled/index.ts`, which registers them as `'append'`
-  overrides with their source, trial and patch hash. It says why it leaves a card out: its checks
+  overrides, and their source, trial and patch hash into `provenance.ts` beside it. It says why it leaves a card out: its checks
   failed, no smoke game exercised it, the patch changed after review, the exact patch was retired,
   its trial's calibration is unfinished or missed a case, an authored override or a second accepted
   patch claims the card, the interpreter already models it, or the patch no longer validates. The
-  generated module is never edited by hand.
+  generated modules are never edited by hand.
 - `queue` refuses a trial whose calibration cases are not all answered, as it does one that missed
   a case.
 - `verify` is the regression guard. It fails unless the working tree only adds the promoted cards
