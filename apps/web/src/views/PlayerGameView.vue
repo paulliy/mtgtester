@@ -4409,7 +4409,7 @@ button.primary {
   --strip: 0rem;
   /* An opponent's header, a row of tiles and its lands line, then each open strip of cards. */
   --opponents-min: calc(13rem + 7.5rem * var(--opponent-strips, 0));
-  min-height: max(44rem, calc(var(--opponents-min) + var(--strip) + var(--human-min)));
+  min-height: calc(var(--opponents-min) + var(--strip) + var(--human-min));
   grid-template-rows: minmax(var(--opponents-min), 33fr) auto minmax(var(--human-min), 54fr);
   gap: 0;
 }
@@ -4876,6 +4876,17 @@ button.primary {
 }
 .object.makes-mana {
   position: relative;
+}
+/* Several colors reach across the tile, so they sit above a creature's power and toughness. */
+.object.makes-mana:has(.corner) > .mana-taps {
+  bottom: 21%;
+}
+/* All five fit in two rows on the narrowest tile, below its name. */
+.object.makes-mana > .mana-taps:has(> :nth-child(5)) {
+  gap: 1px;
+}
+.object.makes-mana > .mana-taps:has(> :nth-child(5)) > :deep(.mana-tap) {
+  padding: 1px;
 }
 
 /* The rail, kept compact: life on one line, then the zones that are only counts, on paper-2

@@ -124,9 +124,11 @@ function jump(turn: number): void {
             :class="{ winner: row.seat === result.winnerSeat }"
           >
             <td class="place">{{ ordinal(row.position) }}</td>
-            <td class="seat-cell">
-              <span class="seat-badge">{{ row.seat }}</span>
-              {{ seatLabel(row.seat) }}
+            <td>
+              <div class="seat-cell">
+                <span class="seat-badge">{{ row.seat }}</span>
+                {{ seatLabel(row.seat) }}
+              </div>
             </td>
             <td class="archetype">{{ seatArchetype(row.seat) }}</td>
             <td class="outcome">{{ outcomeLabel(row) }}</td>
