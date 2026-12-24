@@ -975,10 +975,10 @@ describe('batch 70', () => {
           expect: [zone('P1', 'battlefield', ['Creepy Doll'])],
         }),
       ).toEqual([]);
-      const flips = lastRun!.engine
-        .getState()
-        .battlefield.some(({ name }) => name === 'Scenario Wall');
-      expect(typeof flips).toBe('boolean');
+      const { battlefield, eventLog } = lastRun!.engine.getState();
+      const flip = eventLog.find(({ type }) => type === 'coinFlip')!;
+      const survived = battlefield.some(({ name }) => name === 'Scenario Wall');
+      expect(flip.payload['won']).toBe(!survived);
     });
     it('curse-of-stalked-prey-player — only damage to the enchanted player', () => {
       expect(

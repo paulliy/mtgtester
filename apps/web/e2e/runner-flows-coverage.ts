@@ -12796,9 +12796,9 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
     },
     'ferropede-one-counter': async (page) => {
       await attack(page, [['Ferropede', 'P2']]);
-      await passUntil(page, permanent(page, 'P2', 'Scenario Bear').and(actionable(page)));
+      await passUntil(page, page.getByText(/Targets for Ferropede/i).first());
       await permanent(page, 'P2', 'Scenario Bear').click();
-      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await confirmButton(page).click();
       const use = page.getByRole('button', { name: /^(Yes|Use)/ }).first();
       await passStackUntil(page, use);
       await use.click();
@@ -12830,7 +12830,7 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await attack(page, [['Cephalid Constable', 'P2']]);
       await passUntil(page, page.getByRole('button', { name: /^Target Scenario Relic/ }).first());
       await chooseUpTo(page, ['Scenario Relic', 'Island'], false);
-      await passUntil(page, logLine(page, /returns? .*Island/i));
+      await passUntil(page, logLine(page, /their owner's hand. resolves/));
       await expect(permanent(page, 'P2', 'Scenario Relic')).toHaveCount(0);
       await expect(permanent(page, 'P2', 'Plains')).toHaveCount(1);
     },
