@@ -4,6 +4,7 @@ import { executeAbility } from '../src/effects/resolve';
 import { createGame } from '../src/state/game';
 import type { EnginePlayerState, GameContext } from '../src/state/types';
 import { conjure, copies, forest, gameConfig, oracle, pump } from './fixtures';
+import { script } from './script';
 
 const nl = String.fromCharCode(10);
 const dash = String.fromCharCode(0x2014);
@@ -81,7 +82,7 @@ describe('Tier 3 modal triggered and activated abilities', () => {
     const modes = def.activatedAbilities[0]?.ability.modes;
     expect(def.modeled, def.unmodeledReasons.join('; ')).toBe(true);
     expect(modes).toMatchObject({ minChoices: 3, maxChoices: 3, repeatable: true });
-    expect(modes?.options[1]?.description).toBe('vitality: you gain 1 life');
+    expect(modes?.options[1]?.description).toBe('Vitality: You gain 1 life');
 
     const ctx = pod('tier3-repeatable-modal');
     const player = p1(ctx);
@@ -98,12 +99,7 @@ describe('Tier 3 modal triggered and activated abilities', () => {
         def.activatedAbilities[0]!.ability,
         [],
       ),
-      (decision) => {
-        const index = decision.options.findIndex(
-          (option) => option.description.split('vitality').length - 1 === 3,
-        );
-        return { index: Math.max(0, index), targets: new Map() };
-      },
+      script([{ prompt: 'choose', choose: /(Vitality.*){3}/ }]),
     );
     expect(player.life).toBe(lifeBefore + 3);
   });

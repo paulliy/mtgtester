@@ -189,7 +189,7 @@ describe('copies with exceptions (CR 707.9)', () => {
     expect(
       play('Sakashima the Impostor', {
         ...base,
-        script: [...base.script, p1('/^Sakashima the Impostor.*: return/')],
+        script: [...base.script, p1('/^Sakashima the Impostor.*: Return/')],
         continue: toEnd,
         expect: [zone('hand', { has: ['Sakashima the Impostor'] })],
       }),

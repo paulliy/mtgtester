@@ -7979,7 +7979,7 @@
       {
         "spendTrigger": {
           "ability": {
-            "description": "you gain 2 life",
+            "description": "You gain 2 life",
             "effects": [
               {
                 "amount": {
@@ -14455,7 +14455,7 @@
             "minChoices": 1,
             "options": [
               {
-                "description": "double the number of each kind of counter on target permanent",
+                "description": "Double the number of each kind of counter on target permanent",
                 "effects": [
                   {
                     "op": "doubleCountersTarget",
@@ -14467,7 +14467,7 @@
                 ]
               },
               {
-                "description": "double the number of each kind of counter you have",
+                "description": "Double the number of each kind of counter you have",
                 "effects": [
                   {
                     "op": "doublePlayerCounters"
@@ -27084,7 +27084,7 @@
         "op": {
           "addActivatedAbility": {
             "ability": {
-              "description": "sacrifice a creature: Fallen Ideal gets +2/+1 until end of turn",
+              "description": "Sacrifice a creature: Fallen Ideal gets +2/+1 until end of turn",
               "effects": [
                 {
                   "op": "pumpEachUntilEot",
@@ -51637,7 +51637,7 @@
               "toughness": 1,
               "triggers": [
                 {
-                  "description": "when this token dies, you gain 1 life.",
+                  "description": "When this token dies, you gain 1 life.",
                   "effects": [
                     {
                       "amount": {
@@ -64596,7 +64596,7 @@
         "dynamic": "commanderIdentity",
         "spendTrigger": {
           "ability": {
-            "description": "scry 1",
+            "description": "Scry 1",
             "effects": [
               {
                 "count": 1,
@@ -75654,7 +75654,7 @@
           "minChoices": 1,
           "options": [
             {
-              "description": "sell contraband: create a treasure token. you lose 1 life",
+              "description": "Sell contraband: Create a treasure token. You lose 1 life",
               "effects": [
                 {
                   "count": {
@@ -75708,7 +75708,7 @@
               "targetSlots": []
             },
             {
-              "description": "buy information: draw a card. you lose 2 life",
+              "description": "Buy information: Draw a card. You lose 2 life",
               "effects": [
                 {
                   "count": {
@@ -75728,7 +75728,7 @@
               "targetSlots": []
             },
             {
-              "description": "hire a mercenary: create a 3/2 colorless shapeshifter creature token with changeling. you lose 3 life",
+              "description": "Hire a mercenary: Create a 3/2 colorless shapeshifter creature token with changeling. You lose 3 life",
               "effects": [
                 {
                   "count": {
