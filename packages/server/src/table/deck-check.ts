@@ -7,10 +7,9 @@
  */
 
 import type { ResolvedDeck, TableDeckProblem } from '@mtg/shared';
-import { TABLE_MAX_DECKLIST_CHARS } from '@mtg/shared';
+import { TABLE_MAX_DECKLIST_CHARS, parsePlaintextDeck } from '@mtg/shared';
 import type { OracleIndex } from '../cards/oracle-index';
 import type { BannedList } from '../decks/banned';
-import { parsePlaintextDeck } from '../decks/plaintext';
 import { resolveDeck } from '../decks/resolve';
 import { validateDeck } from '../decks/validate';
 
