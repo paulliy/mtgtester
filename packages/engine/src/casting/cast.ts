@@ -28,6 +28,7 @@ import {
   mayCastCommanderFromCommand,
   mayCastWarped,
   withGrantedGraveyardCasts,
+  alternativeManaCost,
 } from './permissions';
 
 import { evaluateValueIn } from '../effects/values';
@@ -72,6 +73,7 @@ import {
   preparedCopyHolder,
   spellDefinitionOf,
   wardIsSilenced,
+  spendsAnyTypeToCast,
 } from '../state/queries';
 import type {
   DamageKeyword,
@@ -1056,7 +1058,9 @@ function* proposeCast(
       throw new Error('graveyard alternative cost is not legal from this zone');
     }
     castingAdditionalCosts = [...castingAdditionalCosts, ...(alt.costs ?? [])];
-    cost = alt.manaCost;
+    if (alt.maxX !== undefined && (payload.x ?? 0) > alt.maxX)
+      throw new Error('X is too high for this way of casting');
+    cost = alternativeManaCost(ctx, player.id, obj.cardId, alt);
     exileOnResolution = alt.exileOnResolution === true;
     escaped = alt.escaped === true;
     dashed = alt.dashed === true;
@@ -1193,7 +1197,9 @@ function* proposeCast(
     obj.playableUntilEotBy === player.id &&
     obj.spendAsAnyTypeWhileExiled === true
       ? anyTypeCost(total)
-      : total;
+      : spendsAnyTypeToCast(ctx, player.id, { def: printedSpellDef, cardId: obj.cardId })
+        ? anyTypeCost(total)
+        : total;
   // Payment preview narrows targeting continuations before anything is paid.
   const beforeTargetReduction = (chosen: readonly ObjectId[]): ParsedManaCost =>
     applyRed(

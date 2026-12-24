@@ -44,6 +44,7 @@ import {
   flushDamageReflections,
   permanentSource,
 } from '../effects/resolve';
+import { remainingLethalDamage } from '../effects/lethal-damage';
 import { computeCharacteristics, matchesSelector } from '../effects/continuous';
 import { withReadScope } from '../effects/layer-cache';
 import { evaluateValueIn } from '../effects/values';
@@ -2696,7 +2697,7 @@ function lethalDamageFor(
   blocker: EnginePermanent,
 ): number {
   if (blocker.damagedByDeathtouch) return 0;
-  const remaining = Math.max(0, effectivePT(ctx, blocker).toughness - blocker.damageMarked);
+  const remaining = remainingLethalDamage(ctx, blocker, effectivePT(ctx, blocker));
   return hasKeyword(ctx, attacker, 'deathtouch') ? Math.min(1, remaining) : remaining;
 }
 
@@ -3083,8 +3084,7 @@ function* dealCombatDamage(
     // this is the regular step.
     const [only] = liveBlockers;
     if (only !== undefined) {
-      const bpt = effectivePT(ctx, only);
-      const remaining = Math.max(0, bpt.toughness - only.damageMarked);
+      const remaining = remainingLethalDamage(ctx, only, effectivePT(ctx, only));
       const lethal = only.damagedByDeathtouch ? 0 : deathtouch ? Math.min(1, remaining) : remaining;
       // Without anyone to send trample excess to, all of the damage is assigned to the blocker.
       const toBlocker = trample && recipient !== null ? Math.min(power, lethal) : power;

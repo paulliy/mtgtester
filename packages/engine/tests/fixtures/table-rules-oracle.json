@@ -1,0 +1,513 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-24",
+  "cards": [
+    {
+      "sha256": "dc43df1f0f93020b7504c37a3fd4f355aa6511c68a9809e6478019d2f4b6cfe9",
+      "card": {
+        "oracleId": "d9517c5d-66d0-4178-96fb-a8c04f311ad8",
+        "scryfallId": "d4cf468f-4e9d-4551-a0ed-10bd6a2316ad",
+        "name": "Aven Mindcensor",
+        "manaCost": "{2}{W}",
+        "cmc": 3,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Bird Wizard",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Bird",
+          "Wizard"
+        ],
+        "oracleText": "Flash\nFlying\nIf an opponent would search a library, that player searches the top four cards of that library instead.",
+        "power": "2",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying",
+          "Flash"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "42bd19b0a179f0aa0049865f9228cea3bdf1f7eafc79d51d00bf2c6af62c2b51",
+      "card": {
+        "oracleId": "e8df915f-f509-4c6c-9261-a5a16c3f06c5",
+        "scryfallId": "591e124d-3317-455e-9189-5d76089c1c03",
+        "name": "Ballot Broker",
+        "manaCost": "{2}{W}",
+        "cmc": 3,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Human Advisor",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Advisor"
+        ],
+        "oracleText": "While voting, you may vote an additional time. (The votes can be for different choices or for the same choice.)",
+        "power": "2",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "644420b03b0cea489db0daf5843a312ddafaa332c317e3ad7af4e5c86b79a6ef",
+      "card": {
+        "oracleId": "8877b896-8458-4828-9ff6-9e0ecc180cf7",
+        "scryfallId": "bfa2b59c-eaeb-4946-80e0-f937a206aa0c",
+        "name": "Brago's Representative",
+        "manaCost": "{2}{W}",
+        "cmc": 3,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Human Advisor",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Advisor"
+        ],
+        "oracleText": "While voting, you get an additional vote. (The votes can be for different choices or for the same choice.)",
+        "power": "1",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "dfdb3bb18b6d87cd8e4de1d3d43ae307a871e8662c6b427bd0f441e5c6c043b8",
+      "card": {
+        "oracleId": "f70b9eee-3874-4391-8df8-e10bbd19307e",
+        "scryfallId": "57073533-dcd8-4a86-9aa8-d7205d3799e1",
+        "name": "Bucknard's Everfull Purse",
+        "manaCost": "{2}",
+        "cmc": 2,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "{1}, {T}: Roll a d4 and create a number of Treasure tokens equal to the result. The player to your right gains control of this artifact.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Treasure"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "a78b6f5ea096239a1651abcfae8447297245c59c0cd7c9a4eb604beb3bbba2c1",
+      "card": {
+        "oracleId": "63f05280-74de-4fe3-a507-07fb125685c0",
+        "scryfallId": "8e5f71ca-e7d9-4f9a-adf1-40353693deea",
+        "name": "Dakra Mystic",
+        "manaCost": "{U}",
+        "cmc": 1,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Merfolk Wizard",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Merfolk",
+          "Wizard"
+        ],
+        "oracleText": "{U}, {T}: Each player reveals the top card of their library. You may put the revealed cards into their owners' graveyards. If you don't, each player draws a card.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "fe96c32b0827ce89af576d2d89cea67862daaaf8f231d195fa6b4e5275b5cd02",
+      "card": {
+        "oracleId": "a896cedb-f10a-48ac-82e7-6ae1e8b5a439",
+        "scryfallId": "099873b1-7181-4b9d-8ce1-8ec63c814afe",
+        "name": "Dwarven Scorcher",
+        "manaCost": "{R}",
+        "cmc": 1,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Dwarf",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Dwarf"
+        ],
+        "oracleText": "Sacrifice this creature: This creature deals 1 damage to target creature unless that creature's controller has this creature deal 2 damage to them.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "2b1ddbc7dbfa46bc3ae53e65da66e04ede20f30fa5f03f42562216903b16bd38",
+      "card": {
+        "oracleId": "3893f320-47fd-49ec-a78c-80bfb607a279",
+        "scryfallId": "9ee3c4f0-ec6b-48cd-b1be-4620aea337d6",
+        "name": "Isolated Watchtower",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: Add {C}.\n{2}, {T}: Scry 1, then you may reveal the top card of your library. If a basic land card is revealed this way, put it onto the battlefield tapped. Activate only if an opponent controls at least two more lands than you.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Scry"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "bfa38cf3ec82f667aa8e61b944e2421259f6547991c1101f82102dd941539da7",
+      "card": {
+        "oracleId": "3adebbbf-39fe-4b42-b719-2f8edb009693",
+        "scryfallId": "b4d3b6a8-3e4a-4e2b-900a-9a21fa0ced4c",
+        "name": "Kwende, Pride of Femeref",
+        "manaCost": "{3}{W}",
+        "cmc": 4,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Human Knight",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Knight"
+        ],
+        "oracleText": "Double strike\nCreatures you control with first strike have double strike.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Double strike"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "25b71af49ea83f1253ff52b55c95a0a83f64b981c7187183747cf1682cb8a4ee",
+      "card": {
+        "oracleId": "a33f6070-590c-4be8-9180-b1ac2608cbc4",
+        "scryfallId": "0d0f827b-ebc3-45a4-8d12-c71a14478038",
+        "name": "Leonin Arbiter",
+        "manaCost": "{1}{W}",
+        "cmc": 2,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Cat Cleric",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Cat",
+          "Cleric"
+        ],
+        "oracleText": "Players can't search libraries. Any player may pay {2} for that player to ignore this effect until end of turn.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "3ba917ef7b66ddb3bd82a70ff54a2899a77fffae9c1ca4902ddadaf03b6ff2a6",
+      "card": {
+        "oracleId": "e6eff050-f1f6-49ce-a92e-1d1e13e51084",
+        "scryfallId": "b103cb22-93b2-4206-9f80-5f966155e07e",
+        "name": "Muraganda Petroglyphs",
+        "manaCost": "{3}{G}",
+        "cmc": 4,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Creatures with no abilities get +2/+2.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "1b391e1c816bb2196ce325126c038bd0f15c509271e955f4ae097b61a0ffc58d",
+      "card": {
+        "oracleId": "e71e7a68-d96e-4ebb-8d4f-9c45ff8b8b66",
+        "scryfallId": "e57338ac-e794-41a0-8c3c-61df9c099cfb",
+        "name": "Neverwinter Hydra",
+        "manaCost": "{X}{X}{G}{G}",
+        "cmc": 2,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Hydra",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Hydra"
+        ],
+        "oracleText": "As this creature enters, roll X d6. It enters with a number of +1/+1 counters on it equal to the total of those results.\nTrample\nWard {4} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {4}.)",
+        "power": "0",
+        "toughness": "0",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Trample",
+          "Ward"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "d55b9cd832bf541176cf208ac305d0d80b5d1445b67db2c6f49f1590b6455123",
+      "card": {
+        "oracleId": "b6003419-1a2a-46f3-b32c-47b825324f78",
+        "scryfallId": "c65631b9-ca62-4851-9eca-9c760fb1a177",
+        "name": "Pixie Guide",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Faerie",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Faerie"
+        ],
+        "oracleText": "Flying\nGrant an Advantage — If you would roll one or more dice, instead roll that many dice plus one and ignore the lowest roll.",
+        "power": "1",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f88c9ea857af02bfbd39d96c1aac34a3f62316563d1ed3b53503354a0b333ae8",
+      "card": {
+        "oracleId": "8d7e05ba-5406-4d5e-bb8f-a4a6f3b0eaa7",
+        "scryfallId": "92ece630-e484-4221-911f-e32048894f23",
+        "name": "Riftstone Portal",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [
+          "G",
+          "W"
+        ],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: Add {C}.\nAs long as this card is in your graveyard, lands you control have \"{T}: Add {G} or {W}.\"",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "981d7e5bc4dbbd076679c61037da1e14258d3f0cdf5cd317b797fab8cc23d6aa",
+      "card": {
+        "oracleId": "40eb9904-dea3-47cf-963a-04821f98ba64",
+        "scryfallId": "46418186-c215-47c4-9d0a-d15a1d8ca613",
+        "name": "The Black Gate",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Legendary Land — Gate",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [
+          "Gate"
+        ],
+        "oracleText": "As The Black Gate enters, you may pay 3 life. If you don't, it enters tapped.\n{T}: Add {B}.\n{1}{B}, {T}: Choose a player with the most life or tied for most life. Target creature can't be blocked by creatures that player controls this turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "79e79c7563fed9e484fe6cc5b3fbf355a4ad83679097f73937a8a5a6f15e2732",
+      "card": {
+        "oracleId": "2dba8d8d-891e-482e-8014-879f701d0619",
+        "scryfallId": "84e4e130-df21-4491-97c3-1b643d7e57ef",
+        "name": "Zilortha, Strength Incarnate",
+        "manaCost": "{3}{R}{G}",
+        "cmc": 5,
+        "colors": [
+          "G",
+          "R"
+        ],
+        "colorIdentity": [
+          "G",
+          "R"
+        ],
+        "typeLine": "Legendary Creature — Dinosaur",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Dinosaur"
+        ],
+        "oracleText": "Trample\nLethal damage dealt to creatures you control is determined by their power rather than their toughness.",
+        "power": "7",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Trample"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

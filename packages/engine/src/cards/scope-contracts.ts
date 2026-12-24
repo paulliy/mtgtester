@@ -102,6 +102,7 @@ export const VALUE_SCOPE_NEEDS: Record<Value['kind'], ScopeField | null> = {
   manaValueOfTarget: null,
   commanderCastCount: null,
   commanderIdentityColorCount: null,
+  greatestCommanderManaValue: null,
   lifeTotal: null,
   countOpponentsWithFewerCreatures: null,
   creaturesDiedThisTurn: null,

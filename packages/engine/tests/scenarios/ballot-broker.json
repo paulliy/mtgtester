@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "card": "Ballot Broker",
+  "scenarios": [
+    {
+      "id": "ballot-broker-second-vote",
+      "title": "Ballot Broker: vote twice",
+      "clauses": [1],
+      "instructions": [
+        "Cast Plea for Power and vote for time twice. P2 votes for time, and P3 and P4 for knowledge."
+      ],
+      "expectedOutcome": "Time wins three votes to two, so you take an extra turn.",
+      "seats": {
+        "P1": {
+          "hand": ["Plea for Power"],
+          "battlefield": ["Ballot Broker", "Island", "Island", "Island", "Island"]
+        },
+        "P2": {},
+        "P3": {},
+        "P4": {}
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Plea for Power/"
+        },
+        {
+          "player": "P1",
+          "choose": "Vote for time"
+        },
+        {
+          "player": "P1",
+          "choose": "Vote for time"
+        },
+        {
+          "player": "P2",
+          "choose": "Vote for time"
+        },
+        {
+          "player": "P3",
+          "choose": "Vote for knowledge"
+        },
+        {
+          "player": "P4",
+          "choose": "Vote for knowledge"
+        }
+      ],
+      "expect": [
+        {
+          "event": {
+            "type": "extraTurn",
+            "count": 1
+          }
+        },
+        {
+          "event": {
+            "type": "vote",
+            "count": 5
+          }
+        }
+      ]
+    }
+  ]
+}

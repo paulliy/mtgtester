@@ -789,6 +789,10 @@ export type RuleStatic =
   | { kind: 'targetLifeTax'; amount: number }
   | { kind: 'convoke' }
   | { kind: 'improvise' }
+  /** "You may tap any number of untapped creatures you control. … costs {1} less … for each" (Explosive Singularity). */
+  | { kind: 'tapCreaturesDiscount' }
+  /** "You can spend mana of any type to cast creature spells" (Vizier of the Menagerie). */
+  | { kind: 'spendAnyTypeToCast'; filter: Selector }
   /**
    * "Artifact spells you cast have convoke" (Chief Engineer), "nonartifact spells you cast have
    * improvise" (Inspiring Statuary): the controller's matching spells may be paid for that way.
@@ -814,6 +818,20 @@ export type RuleStatic =
   | { kind: 'spellsHaveSplitSecond'; filter?: Selector }
   /** "If you would flip a coin, instead flip two coins and ignore one" (Krark's Thumb). */
   | { kind: 'flipsTwoCoins' }
+  /**
+   * "Players can't search libraries. Any player may pay {2} for that player to ignore this effect
+   * until end of turn." (Leonin Arbiter): paying is a special action (`paySearchTax`), and the
+   * permanent remembers who paid (`searchTaxPaidByThisTurn`).
+   */
+  | { kind: 'playersCantSearch'; ignoreCost: ParsedManaCost }
+  /** "If an opponent would search a library, that player searches the top four cards" (Mindcensor). */
+  | { kind: 'opponentsSearchTop'; cards: number }
+  /** "While voting, you get an additional vote", or may cast one (`optional`, Ballot Broker). */
+  | { kind: 'additionalVote'; optional?: true }
+  /** "Instead roll that many dice plus one and ignore the lowest roll" (Pixie Guide). */
+  | { kind: 'rollsExtraDie' }
+  /** "Lethal damage dealt to creatures you control is determined by their power" (Zilortha). */
+  | { kind: 'lethalDamageByPower' }
   /** Delve (CR 702.66a): graveyard cards may be exiled to pay this spell's generic mana. */
   | { kind: 'delve' }
   /**

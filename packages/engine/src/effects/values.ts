@@ -502,6 +502,19 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
       const player = ctx.state.players.find((p) => p.id === scope.controllerId);
       return player?.commanderColorIdentity.length ?? 0;
     }
+    case 'greatestCommanderManaValue': {
+      const player = ctx.state.players.find((p) => p.id === scope.controllerId);
+      const owned = new Set(player?.commanderCardIds);
+      return Math.max(
+        0,
+        ...ctx.state.battlefield
+          .filter((perm) => owned.has(perm.cardId))
+          .map((perm) => permanentManaValue(ctx, perm)),
+        ...(player?.commandZone ?? [])
+          .filter((card) => owned.has(card.cardId))
+          .map((card) => cardZoneCandidate(ctx, card, scope.controllerId).manaValue ?? 0),
+      );
+    }
     case 'lifeTotal': {
       if (value.scope === 'eventPlayer' && scope.eventPlayerId === undefined)
         throw new Error('event player life total has no bound event player');

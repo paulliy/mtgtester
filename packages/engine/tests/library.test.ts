@@ -748,7 +748,7 @@ describe('mass damage and event-only keyword selectors', () => {
     expect(ground.damageMarked).toBe(0);
   });
 
-  it('refuses to let a keyword selector be a static ability’s affected set', () => {
+  it('refuses to let a keyword selector be the affected set of an effect before layer 6', () => {
     const ctx = pod();
     const card = oracle({
       name: 'Test Bad Anthem',
@@ -757,17 +757,16 @@ describe('mass damage and event-only keyword selectors', () => {
       toughness: null,
     });
     const perm = spawn(ctx, 'P1', card);
-    // "Creatures with flying have first strike" would let one layer-6 grant change another
-    // layer-6 effect's affected set, a dependency (CR 613.8) the layer engine does not order. A
-    // layer 7 effect may read keywords (layer 6 is done by then: Empyrean Eagle), so only an
-    // effect in layer 6 or earlier is refused. The text grammar refuses these lines; the guard
-    // catches a modeling mistake, not a card.
+    // "Creatures with flying are blue" applies in layer 5, before any keyword is granted or lost, so
+    // it would read printed keywords. Layer 6 orders such a dependency itself (CR 613.8, Kwende),
+    // and by layer 7 the keywords are settled (Empyrean Eagle). The text grammar refuses these
+    // lines; the guard catches a modeling mistake, not a card.
     registerCustomDef(ctx, {
       ...interpretCard(card),
       staticEffects: [
         {
           affects: { kind: 'hasKeyword', keyword: 'flying' },
-          op: { layer: 6, addKeyword: 'first strike' },
+          op: { layer: 5, setColors: ['U'] },
         },
       ],
     });

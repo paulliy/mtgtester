@@ -46,6 +46,14 @@ import {
   mayReturnAnotherCard,
   returnDestroyedCard,
 } from './per-player';
+import { searchableLibrary, searchedLibrary } from './library-search';
+import { remainingLethalDamage } from './lethal-damage';
+import { castVotes } from './votes';
+import {
+  choosePlayerWithMostLife,
+  mayPutTopsIntoGraveyards,
+  playerToRightGainsControl,
+} from './table-choices';
 import { exileTopThenUse, millThen, millThenTake, searchOpponentLibrary } from './library-takes';
 import { lookAtLibraryAndCast } from './library-cast';
 import {
@@ -107,6 +115,7 @@ import {
   spellDefinitionOf,
   lifeBudget,
   lossFactor,
+  opponentsWhoCanGainLife,
 } from '../state/queries';
 import type { ProtectionSource } from '../state/queries';
 import { chooseCounterReplacementOrder } from './counter-replacement-order';
@@ -892,7 +901,7 @@ export function* dealDamageToCreature(
   // Excess damage this turn (Rith, Liberated Primeval) — the amount by which this single hit
   // exceeded what was needed to reduce the target to 0 toughness, accounting for damage already
   // marked. Tracked by the DAMAGED permanent's controller, regardless of who dealt it.
-  const remainingToughness = Math.max(0, effectivePT(ctx, target).toughness - target.damageMarked);
+  const remainingToughness = remainingLethalDamage(ctx, target, effectivePT(ctx, target));
   const neededToKill = target.damagedByDeathtouch
     ? 0
     : opts.sourceHasDeathtouch
@@ -2263,6 +2272,35 @@ function* paySpellAdditionalCostsNow(
         if (returned === undefined) throw new Error('engine bug: return cost became unpayable');
         emit(ctx, 'returnToHand', { target: returned.name });
         yield* moveObject(ctx, returned, { zone: 'hand' });
+        break;
+      }
+      case 'opponentGainsLife': {
+        const able = opponentsWhoCanGainLife(ctx, player.id);
+        const picked =
+          able.length <= 1
+            ? 0
+            : (yield {
+                decisionType: 'general',
+                player: player.id,
+                prompt: `${player.id}: choose an opponent to gain ${cost.amount} life as a spell cost.`,
+                options: able.map((opponent) =>
+                  playerOption(opponent.id, opponent.id, {
+                    type: 'choosePlayer',
+                    description: `${opponent.id} gains ${cost.amount} life`,
+                    verb: 'Choose',
+                  }),
+                ),
+              }).index;
+        const gains = able[picked];
+        if (gains === undefined) throw new Error('engine bug: life-gain cost became unpayable');
+        yield* gainLife(ctx, gains, cost.amount);
+        break;
+      }
+      case 'revealCardFromHand': {
+        const shown = player.hand.find((card) => assigned(card.id, costIndex));
+        if (preparedChoices === undefined || shown === undefined)
+          throw new Error('engine bug: a reveal cost was paid without assignments');
+        revealCard(ctx, player.id, shown);
         break;
       }
 
@@ -5081,9 +5119,9 @@ function* executeAbilityEffects(
         for (const player of playersInApnapOrder(ctx)) {
           if (player.hasLost) continue;
           // Several cards found before one shuffle are one search of that library (CR 701.23h).
-          if ((searches.get(player.id) ?? 0) > 0) noteLibrarySearch(ctx, player);
+          const library = searches.has(player.id) ? searchedLibrary(ctx, player) : [];
           for (let search = 0; search < (searches.get(player.id) ?? 0); search++) {
-            const candidates = player.library.filter((card) => {
+            const candidates = library.filter((card) => {
               const def = getDefByOracleId(ctx, card.oracleId, card.name);
               return (
                 def.types.includes('Land') &&
@@ -5129,8 +5167,7 @@ function* executeAbilityEffects(
           ],
         };
         if (response.index !== 0) break;
-        noteLibrarySearch(ctx, beneficiary);
-        const lands = beneficiary.library.filter((card) => {
+        const lands = searchedLibrary(ctx, beneficiary).filter((card) => {
           const def = getDefByOracleId(ctx, card.oracleId, card.name);
           return (
             def.types.includes('Land') &&
@@ -5164,7 +5201,7 @@ function* executeAbilityEffects(
           emit(ctx, 'exile', { target: perm.name, source: source.name });
           yield* moveObject(ctx, perm, { zone: 'exile' });
         }
-        const basics = beneficiary.library.filter((card) => {
+        const basics = (searchableLibrary(ctx, beneficiary) ?? []).filter((card) => {
           const candidate = getDefByOracleId(ctx, card.oracleId, card.name);
           return candidate.types.includes('Land') && candidate.supertypes.includes('Basic');
         });
@@ -5189,7 +5226,7 @@ function* executeAbilityEffects(
           ],
         };
         if (answer.index > basics.length) break;
-        noteLibrarySearch(ctx, beneficiary);
+        searchedLibrary(ctx, beneficiary);
         const chosen = basics[answer.index] ?? null;
         if (chosen !== null) {
           yield* moveObject(ctx, chosen, {
@@ -7838,18 +7875,18 @@ function* executeAbilityEffects(
         // Unrestricted searches must find a card in a nonempty library. Hidden choices are made
         // in APNAP order; a search never targets or reveals the found card (CR 101.4, 701.19).
         for (const player of searchers) {
-          noteLibrarySearch(ctx, player);
+          const library = searchedLibrary(ctx, player);
           const card =
-            player.library.length === 0
+            library.length === 0
               ? null
               : yield* chooseCard(ctx, {
                   player: player.id,
                   prompt: `${source.name}: choose a card to put on top of your library`,
-                  cards: player.library,
+                  cards: library,
                   type: 'search',
                   verb: 'Choose',
                 });
-          if (player.library.length > 0 && card === null)
+          if (library.length > 0 && card === null)
             throw new Error('engine bug: mandatory library search did not choose a card');
           selections.push({ player, card });
         }
@@ -8322,6 +8359,36 @@ function* executeAbilityEffects(
         if (effect.perLand !== undefined) yield* runWith(effect.perLand, { x: lands });
         if (effect.perNonland !== undefined)
           yield* runWith(effect.perNonland, { x: revealed.length - lands });
+        break;
+      }
+      case 'revealTopsMillOrDraw':
+        if (!(yield* mayPutTopsIntoGraveyards(ctx, source, controller)))
+          yield* runWith([{ op: 'eachPlayerDraws', scope: 'all', count: { kind: 'const', n: 1 } }]);
+        break;
+      case 'mostLifePlayerCantBlockTarget': {
+        const player = yield* choosePlayerWithMostLife(ctx, source, controller);
+        const target = ref(effect.target);
+        const permanent = target === null ? undefined : findPermanent(ctx, target);
+        if (permanent === undefined) break;
+        (ctx.state.blockRestrictions ??= []).push({
+          id: `br-${ctx.state.nextObjectNum++}`,
+          // "Creatures that player controls": the filter is read as that player's.
+          controllerId: player.id,
+          objectIds: [],
+          attackerIds: [permanent.id],
+          onlyBy: { kind: 'not', of: YOURS },
+          sourceCardId: source.cardId,
+          expires: { kind: 'thisTurn', turn: ctx.state.turnNumber },
+        });
+        emit(ctx, 'cantBeBlockedExceptBy', { source: source.name, target: permanent.name });
+        break;
+      }
+      case 'playerToRightGainsControl': {
+        const permanent = ctx.state.battlefield.find(
+          (perm) =>
+            perm.cardId === source.cardId && (source.id === undefined || perm.id === source.id),
+        );
+        if (permanent !== undefined) playerToRightGainsControl(ctx, source, controller, permanent);
         break;
       }
       case 'doubleUnspentMana':
@@ -8931,9 +8998,8 @@ function* executeAbilityEffects(
         const wanted = effect.count === undefined ? 1 : amountOf(effect.count);
         const found: EngineCardObject[] = [];
         for (const player of searchers) {
-          noteLibrarySearch(ctx, player);
           const selectorSource = { cardId: source.cardId, controllerId: player.id };
-          const candidates = player.library.filter((card) =>
+          const candidates = searchedLibrary(ctx, player).filter((card) =>
             selectMatches(
               offBattlefieldCandidate(ctx, card, player.id),
               effect.filter,
@@ -10761,14 +10827,13 @@ function* executeAbilityEffects(
         };
         const searchesLibrary = zoneChoice.index !== 2;
         const searchesGraveyard = zoneChoice.index !== 1;
-        if (searchesLibrary) noteLibrarySearch(ctx, controller);
         const bound =
           effect.maxManaValue === undefined
             ? effect.filter
             : allOf(effect.filter, manaValueAtMost(amountOf(effect.maxManaValue)));
         const selectorSource = { cardId: source.cardId, controllerId: controller.id };
         const matches = [
-          ...(searchesLibrary ? controller.library : []),
+          ...(searchesLibrary ? searchedLibrary(ctx, controller) : []),
           ...(searchesGraveyard ? controller.graveyard : []),
         ].filter((card) =>
           selectMatches(cardZoneCandidate(ctx, card, controller.id), bound, selectorSource),
@@ -10810,13 +10875,13 @@ function* executeAbilityEffects(
         break;
       }
       case 'huntingWilds': {
-        noteLibrarySearch(ctx, controller);
+        const library = searchedLibrary(ctx, controller);
         const selectorSource = { cardId: source.cardId, controllerId: controller.id };
         // Both choices are made first: "put them onto the battlefield" is one event, so the
         // Forests enter together (CR 603.6a) and each one's entry sees the other.
         const chosen: EngineCardObject[] = [];
         for (let i = 0; i < 2; i++) {
-          const matches = controller.library.filter(
+          const matches = library.filter(
             (card) =>
               !chosen.includes(card) &&
               selectMatches(
@@ -13428,7 +13493,9 @@ function* executeAbilityEffects(
           break;
         }
         const candidates =
-          effect.from === 'search' ? [...owner.library] : owner.library.slice(0, effect.from.look);
+          effect.from === 'search'
+            ? searchedLibrary(ctx, controller, owner)
+            : owner.library.slice(0, effect.from.look);
         const chosen = yield* chooseCard(ctx, {
           player: controller.id,
           prompt:
@@ -13808,11 +13875,11 @@ function* executeAbilityEffects(
         ].filter((id) => !playerById(ctx, id).hasLost);
         const tally = new Map<ObjectId, number>();
         for (const playerId of orderedPlayerIds) {
-          const outcome = yield {
-            decisionType: 'general',
-            player: playerId,
-            prompt: `${source.name}: vote for a permanent ${abilityControllerId} doesn't control.`,
-            options: candidates.map((perm) =>
+          const votes = yield* castVotes(
+            ctx,
+            playerId,
+            `${source.name}: vote for a permanent ${abilityControllerId} doesn't control.`,
+            candidates.map((perm) =>
               cardOption(ctx, perm, {
                 viewerId: playerId,
                 type: 'chooseCard',
@@ -13820,18 +13887,19 @@ function* executeAbilityEffects(
                 verb: 'Vote',
               }),
             ),
-          };
-          const picked = candidates[outcome.index];
-          if (picked === undefined) throw new Error('engine bug: vote choice is not a candidate');
-          tally.set(picked.id, (tally.get(picked.id) ?? 0) + 1);
-          // Battlefield permanents are public information, so the vote itself is: source, voter,
-          // and the exact object named. No library or hand identity is involved.
-          emit(
-            ctx,
-            'vote',
-            { source: source.name, voter: playerId, objectId: picked.id, name: picked.name },
-            playerId,
           );
+          for (const vote of votes) {
+            const picked = candidates[vote]!;
+            tally.set(picked.id, (tally.get(picked.id) ?? 0) + 1);
+            // Battlefield permanents are public information, so the vote itself is: source, voter,
+            // and the exact object named. No library or hand identity is involved.
+            emit(
+              ctx,
+              'vote',
+              { source: source.name, voter: playerId, objectId: picked.id, name: picked.name },
+              playerId,
+            );
+          }
         }
         // "each permanent with the most votes or tied for most votes": counted by permanent
         // object, never by card name, so two copies of the same card are two separate candidates.
@@ -14114,26 +14182,28 @@ function* executeAbilityEffects(
         for (const voterId of playersInTurnOrderFrom(ctx, controller.id)) {
           const voter = playerById(ctx, voterId);
           if (voter.hasLost) continue;
-          const outcome = yield {
-            decisionType: 'general' as const,
-            player: voter.id,
-            prompt: `${source.name}: vote for ${effect.choices[0]} or ${effect.choices[1]}.`,
-            options: effect.choices.map((choice) =>
+          const votes = yield* castVotes(
+            ctx,
+            voter.id,
+            `${source.name}: vote for ${effect.choices[0]} or ${effect.choices[1]}.`,
+            effect.choices.map((choice) =>
               plainOption({
                 type: 'vote',
                 description: `Vote for ${choice}`,
                 verb: `Vote for ${choice}`,
               }),
             ),
-          };
-          const index = outcome.index === 1 ? 1 : 0;
-          tally[index] = (tally[index] ?? 0) + 1;
-          emit(
-            ctx,
-            'vote',
-            { source: source.name, voter: voter.id, name: effect.choices[index] },
-            voter.id,
           );
+          for (const vote of votes) {
+            const index = vote === 1 ? 1 : 0;
+            tally[index] = (tally[index] ?? 0) + 1;
+            emit(
+              ctx,
+              'vote',
+              { source: source.name, voter: voter.id, name: effect.choices[index] },
+              voter.id,
+            );
+          }
         }
         if (effect.op === 'tallyVote') {
           for (const [index, effects] of effect.perVote.entries()) {
@@ -16110,9 +16180,14 @@ function* executeAbilityEffects(
       }
       case 'anyPlayerMayTakeDamage': {
         const taking: EnginePlayerState[] = [];
+        const asked =
+          effect.controllerOfTarget === undefined
+            ? undefined
+            : ref({ controllerOf: effect.controllerOfTarget });
         for (const player of playersInApnapOrder(ctx))
           if (
             !player.hasLost &&
+            (asked === undefined || player.id === asked) &&
             (yield* playerAccepts(
               player.id,
               `have it deal ${effect.amount} damage to you?`,
@@ -16200,16 +16275,7 @@ function* executeAbilityEffects(
             'resolve.rollDie',
             `a die needs 2+ sides, got ${effect.sides}`,
           );
-        // CR 706.2: each face equally likely; the result is public.
-        const result = 1 + ctx.rng.nextInt(effect.sides);
-        scope.dieRolled = result;
-        emit(
-          ctx,
-          'dieRolled',
-          { player: controller.id, source: source.name, sides: effect.sides, result },
-          controller.id,
-        );
-        queuePlayerTriggersForEvent(ctx, 'rollsDice', controller.id);
+        scope.dieRolled = rollDice(ctx, controller.id, source.name, 1, effect.sides)[0]!;
         break;
       }
       case 'rollDice': {
@@ -17688,11 +17754,6 @@ function counteredCardZone(entry: EngineStackObject): 'exile' | 'graveyard' {
   return entry.exileOnResolution === true ? 'exile' : 'graveyard';
 }
 
-/** `player` starts searching their own library (CR 701.23a), whatever they then find. */
-function noteLibrarySearch(ctx: GameContext, player: EnginePlayerState): void {
-  queuePlayerTriggersForEvent(ctx, 'searchesLibrary', player.id);
-}
-
 /** A spell was countered by `source`, whose controller's "counters a spell" abilities trigger. */
 function noteSpellCountered(
   ctx: GameContext,
@@ -17730,7 +17791,7 @@ function* searchLibrary(
   cardFilter: (card: EngineCardObject) => boolean = () => true,
   withCounter?: string,
 ): GameGen<string[]> {
-  noteLibrarySearch(ctx, player);
+  const library = searchedLibrary(ctx, player);
   const selectorSource = { cardId: source.cardId, controllerId: player.id };
   const canFindNothing =
     allowFailToFind || differentNames || filter.kind !== 'allOf' || filter.of.length > 0;
@@ -17745,8 +17806,9 @@ function* searchLibrary(
       ...(reveal ? { revealed: true } : {}),
     });
   for (const destination of destinations) {
-    const matches = player.library.filter(
+    const matches = library.filter(
       (card) =>
+        player.library.includes(card) &&
         (!differentNames || !chosenNames.has(card.name)) &&
         cardFilter(card) &&
         selectMatches(offBattlefieldCandidate(ctx, card, player.id), filter, selectorSource) &&
@@ -17872,9 +17934,8 @@ function* searchLibraryGroup(
       'resolving a grouped library search',
     );
   }
-  noteLibrarySearch(ctx, player);
   const selectorSource = { cardId: source.cardId, controllerId: player.id };
-  const matches = player.library
+  const matches = searchedLibrary(ctx, player)
     .filter((card) =>
       selectMatches(cardZoneCandidate(ctx, card, player.id), effect.filter, selectorSource),
     )
@@ -18246,13 +18307,13 @@ function* searchLibraryCastFree(
   player: EnginePlayerState,
   filter: Selector,
 ): GameGen<void> {
-  noteLibrarySearch(ctx, player);
+  const library = searchedLibrary(ctx, player);
   const selectorSource = { cardId: source.cardId, controllerId: player.id };
   // A spell that could not be cast now ("players can't cast spells during combat") is not
   // offered as a find (CR 101.2).
   const matches = castingSpellsBlockedFor(ctx, player.id)
     ? []
-    : player.library.filter(
+    : library.filter(
         (card) =>
           selectMatches(offBattlefieldCandidate(ctx, card, player.id), filter, selectorSource) &&
           !castingSpellsBlockedFor(
@@ -19624,7 +19685,9 @@ function* payAbilityCostsNow(
         break;
       }
       case 'exileCardFromHand':
-        throw new Error('engine bug: exileCardFromHand is only supported for spell costs');
+      case 'opponentGainsLife':
+      case 'revealCardFromHand':
+        throw new Error(`engine bug: ${cost.kind} is only supported for spell costs`);
       case 'discardSelf':
       case 'exileSelfFromGraveyard':
       case 'exileOtherCardsFromGraveyard':
@@ -19854,7 +19917,7 @@ function* searchLibraryAnyNumber(
   effect: Extract<Effect, { op: 'searchLibraryAnyNumber' }>,
   max = Infinity,
 ): GameGen<string[]> {
-  noteLibrarySearch(ctx, player);
+  const library = searchedLibrary(ctx, player);
   const selectorSource = { cardId: source.cardId, controllerId: player.id };
   const destination = effect.destination;
   const where =
@@ -19867,7 +19930,7 @@ function* searchLibraryAnyNumber(
   const manaValueOf = (card: EngineCardObject): number =>
     spellManaValue(getDefByOracleId(ctx, card.oracleId, card.name), undefined);
   while (chosen.length < max) {
-    const matches = player.library
+    const matches = library
       .filter(
         (card) =>
           !chosen.includes(card) &&

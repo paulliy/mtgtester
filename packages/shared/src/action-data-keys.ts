@@ -217,6 +217,11 @@ export const ACTION_DATA_KEYS: Readonly<Record<string, ActionDataKeyInfo>> = {
     types: ['string'],
     consumers: ['none'],
   },
+  ownSearchPending: {
+    meaning: 'Whether a spell or ability of the payer waiting on the stack searches a library.',
+    types: ['boolean'],
+    consumers: ['bot'],
+  },
   pile: {
     meaning: 'Contents of one pile in a pile-separation choice.',
     types: ['string'],

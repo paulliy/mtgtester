@@ -33,6 +33,7 @@
 
 import { isRingBearer } from '../state/ring';
 import { offBattlefieldTypes } from '../state/off-battlefield-types';
+import type { CardDefinition } from '../cards/definition';
 import type { Color, PlayerId } from '@mtg/shared';
 import { selectedPermanentDefinition } from '../cards/spell-faces';
 import { counterCount, KEYWORD_COUNTERS } from '../state/counters';
@@ -850,6 +851,9 @@ export function candidateOf(
     get hasManaAbility() {
       return chars.manaAbilities.length > 0;
     },
+    get hasNoAbilities() {
+      return lacksAbilities(ctx, perm, chars);
+    },
     get sharesNameWithAnother() {
       return (
         perm.faceDown !== true &&
@@ -863,6 +867,65 @@ export function candidateOf(
       );
     },
   };
+}
+
+/** Whether a permanent has no abilities, neither its own nor granted ones (Muraganda Petroglyphs). */
+function lacksAbilities(ctx: GameContext, perm: EnginePermanent, chars: Characteristics): boolean {
+  const granted =
+    chars.keywords.length +
+    chars.triggers.length +
+    chars.manaAbilities.length +
+    chars.protectionFrom.length +
+    (chars.activatedAbilities?.length ?? 0) +
+    (chars.grantedRuleStatics?.length ?? 0) +
+    (chars.grantedStaticEffects?.length ?? 0) +
+    (chars.toxic ?? 0) +
+    (chars.additionalRoomTriggers ?? 0);
+  if (granted > 0 || chars.ward !== null) return false;
+  if (chars.loseAbilities || perm.faceDown) return true;
+  const def = ctx.defs.get(perm.oracleId);
+  return def !== undefined && isBlank(def);
+}
+
+/** Fields of a definition that aren't abilities. */
+const PLAIN_FIELDS: ReadonlySet<string> = new Set([
+  'oracleId',
+  'scryfallId',
+  'name',
+  'typeLine',
+  'supertypes',
+  'types',
+  'subtypes',
+  'colors',
+  'colorIdentity',
+  'manaCost',
+  'hasUnsupportedCost',
+  'power',
+  'toughness',
+  'loyalty',
+  'defense',
+  'modeled',
+  'unmodeledReasons',
+]);
+const BLANK_DEFINITIONS = new WeakMap<CardDefinition, boolean>();
+
+/** A definition with no abilities. A field this file doesn't know counts as one. */
+function isBlank(def: CardDefinition): boolean {
+  let blank = BLANK_DEFINITIONS.get(def);
+  if (blank === undefined) {
+    blank =
+      def.modeled &&
+      Object.entries(def).every(
+        ([field, value]) =>
+          PLAIN_FIELDS.has(field) ||
+          value === undefined ||
+          value === null ||
+          value === false ||
+          (Array.isArray(value) && value.length === 0),
+      );
+    BLANK_DEFINITIONS.set(def, blank);
+  }
+  return blank;
 }
 
 /**

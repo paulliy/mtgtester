@@ -27,6 +27,7 @@ import type { Ability } from '../cards/ability';
 import type { GameGen } from '../decisions';
 import { optionAt } from '../decisions';
 import { battlefieldCharacteristics, matchesSelector } from '../effects/continuous';
+import { hasLethalDamage } from '../effects/lethal-damage';
 import { replaceGameLoss } from '../effects/game-loss';
 import { lastReadScope, withReadScope } from '../effects/layer-cache';
 import { bindTargetsX } from '../effects/targets-x';
@@ -522,7 +523,7 @@ function scanLethal(ctx: GameContext, start: number): LethalScan {
       }
       if (
         perm.damageMarked > 0 &&
-        (perm.damageMarked >= chars.toughness || perm.damagedByDeathtouch) &&
+        (hasLethalDamage(ctx, perm, chars) || perm.damagedByDeathtouch) &&
         !chars.keywords.includes('indestructible')
       ) {
         // A regeneration shield or an Aura with umbra armor (CR 702.89a) replaces this

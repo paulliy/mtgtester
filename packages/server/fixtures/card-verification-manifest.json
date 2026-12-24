@@ -48553,6 +48553,765 @@
       ],
       "gameplayAiScenarioIds": []
     },
+    "a33f6070-590c-4be8-9180-b1ac2608cbc4": {
+      "name": "Leonin Arbiter",
+      "oracleSha256": "25b71af49ea83f1253ff52b55c95a0a83f64b981c7187183747cf1682cb8a4ee",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Players can't search libraries. Any player may pay {2} for that player to ignore this effect until end of turn.",
+          "implementation": [
+            "interpreter: nobody can search a library, but any player may pay {2} to ignore that this turn"
+          ],
+          "engineTestIds": [
+            "cards/leonin-arbiter.test.ts::leonin-arbiter-no-search",
+            "cards/leonin-arbiter.test.ts::leonin-arbiter-pay",
+            "table-rules.test.ts::leonin-arbiter-each-player — Leonin Arbiter: paying lasts for that player and this turn only"
+          ],
+          "viewerScenarioIds": ["leonin-arbiter-no-search", "leonin-arbiter-pay"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d9517c5d-66d0-4178-96fb-a8c04f311ad8": {
+      "name": "Aven Mindcensor",
+      "oracleSha256": "dc43df1f0f93020b7504c37a3fd4f355aa6511c68a9809e6478019d2f4b6cfe9",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flash",
+          "implementation": ["native: flash"],
+          "engineTestIds": ["cards/aven-mindcensor.test.ts::aven-mindcensor-top-four"],
+          "viewerScenarioIds": ["aven-mindcensor-top-four"]
+        },
+        {
+          "oracleText": "Flying",
+          "implementation": ["native: flying"],
+          "engineTestIds": ["cards/aven-mindcensor.test.ts::aven-mindcensor-top-four"],
+          "viewerScenarioIds": ["aven-mindcensor-top-four"]
+        },
+        {
+          "oracleText": "If an opponent would search a library, that player searches the top four cards of that library instead.",
+          "implementation": ["interpreter: an opponent’s search looks only at the top four cards"],
+          "engineTestIds": [
+            "cards/aven-mindcensor.test.ts::aven-mindcensor-top-four",
+            "table-rules.test.ts::aven-mindcensor-opponents — Aven Mindcensor: your own search still sees the whole library"
+          ],
+          "viewerScenarioIds": ["aven-mindcensor-top-four"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "e8df915f-f509-4c6c-9261-a5a16c3f06c5": {
+      "name": "Ballot Broker",
+      "oracleSha256": "42bd19b0a179f0aa0049865f9228cea3bdf1f7eafc79d51d00bf2c6af62c2b51",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "While voting, you may vote an additional time. (The votes can be for different choices or for the same choice.)",
+          "implementation": ["interpreter: its controller may vote one more time"],
+          "engineTestIds": [
+            "cards/ballot-broker.test.ts::ballot-broker-second-vote",
+            "table-rules.test.ts::ballot-broker-optional — Ballot Broker: the extra vote may be declined"
+          ],
+          "viewerScenarioIds": ["ballot-broker-second-vote"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "8877b896-8458-4828-9ff6-9e0ecc180cf7": {
+      "name": "Brago's Representative",
+      "oracleSha256": "644420b03b0cea489db0daf5843a312ddafaa332c317e3ad7af4e5c86b79a6ef",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "While voting, you get an additional vote. (The votes can be for different choices or for the same choice.)",
+          "implementation": ["interpreter: its controller votes one more time"],
+          "engineTestIds": [
+            "cards/bragos-representative.test.ts::bragos-representative-second-vote",
+            "table-rules.test.ts::bragos-representative-split — Brago's Representative: the two votes may differ"
+          ],
+          "viewerScenarioIds": ["bragos-representative-second-vote"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b6003419-1a2a-46f3-b32c-47b825324f78": {
+      "name": "Pixie Guide",
+      "oracleSha256": "d55b9cd832bf541176cf208ac305d0d80b5d1445b67db2c6f49f1590b6455123",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["native: flying"],
+          "engineTestIds": ["cards/pixie-guide.test.ts::pixie-guide-advantage"],
+          "viewerScenarioIds": ["pixie-guide-advantage"]
+        },
+        {
+          "oracleText": "Grant an Advantage — If you would roll one or more dice, instead roll that many dice plus one and ignore the lowest roll.",
+          "implementation": ["interpreter: one more die, and the lowest roll is ignored"],
+          "engineTestIds": [
+            "cards/pixie-guide.test.ts::pixie-guide-advantage",
+            "table-rules.test.ts::pixie-guide-keeps-highest — Pixie Guide: the lowest roll is ignored, and only for its controller"
+          ],
+          "viewerScenarioIds": ["pixie-guide-advantage"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "e71e7a68-d96e-4ebb-8d4f-9c45ff8b8b66": {
+      "name": "Neverwinter Hydra",
+      "oracleSha256": "1b391e1c816bb2196ce325126c038bd0f15c509271e955f4ae097b61a0ffc58d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "As this creature enters, roll X d6. It enters with a number of +1/+1 counters on it equal to the total of those results.",
+          "implementation": ["interpreter: enters with counters for the total of X d6"],
+          "engineTestIds": ["cards/neverwinter-hydra.test.ts::neverwinter-hydra-two-dice"],
+          "viewerScenarioIds": ["neverwinter-hydra-two-dice"]
+        },
+        {
+          "oracleText": "Trample",
+          "implementation": ["native: trample"],
+          "engineTestIds": ["cards/neverwinter-hydra.test.ts::neverwinter-hydra-two-dice"],
+          "viewerScenarioIds": ["neverwinter-hydra-two-dice"]
+        },
+        {
+          "oracleText": "Ward {4} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {4}.)",
+          "implementation": ["native: ward {4}"],
+          "engineTestIds": ["cards/neverwinter-hydra.test.ts::neverwinter-hydra-ward"],
+          "viewerScenarioIds": ["neverwinter-hydra-ward"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f70b9eee-3874-4391-8df8-e10bbd19307e": {
+      "name": "Bucknard's Everfull Purse",
+      "oracleSha256": "dfdb3bb18b6d87cd8e4de1d3d43ae307a871e8662c6b427bd0f441e5c6c043b8",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{1}, {T}: Roll a d4 and create a number of Treasure tokens equal to the result. The player to your right gains control of this artifact.",
+          "implementation": [
+            "interpreter: Treasures for a d4, then the player to the right gains control"
+          ],
+          "engineTestIds": [
+            "cards/bucknards-everfull-purse.test.ts::bucknards-everfull-purse-pass"
+          ],
+          "viewerScenarioIds": ["bucknards-everfull-purse-pass"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "3adebbbf-39fe-4b42-b719-2f8edb009693": {
+      "name": "Kwende, Pride of Femeref",
+      "oracleSha256": "bfa38cf3ec82f667aa8e61b944e2421259f6547991c1101f82102dd941539da7",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Double strike",
+          "implementation": ["native: double strike"],
+          "engineTestIds": [
+            "cards/kwende-pride-of-femeref.test.ts::kwende-pride-of-femeref-lancer"
+          ],
+          "viewerScenarioIds": ["kwende-pride-of-femeref-lancer"]
+        },
+        {
+          "oracleText": "Creatures you control with first strike have double strike.",
+          "implementation": ["interpreter: your creatures with first strike have double strike"],
+          "engineTestIds": [
+            "cards/kwende-pride-of-femeref.test.ts::kwende-pride-of-femeref-lancer",
+            "table-rules.test.ts::kwende-order — Kwende, Pride of Femeref: first strike given by another card counts too"
+          ],
+          "viewerScenarioIds": ["kwende-pride-of-femeref-lancer"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "2dba8d8d-891e-482e-8014-879f701d0619": {
+      "name": "Zilortha, Strength Incarnate",
+      "oracleSha256": "79e79c7563fed9e484fe6cc5b3fbf355a4ad83679097f73937a8a5a6f15e2732",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Trample",
+          "implementation": ["native: trample"],
+          "engineTestIds": [
+            "cards/zilortha-strength-incarnate.test.ts::zilortha-strength-incarnate-survives"
+          ],
+          "viewerScenarioIds": ["zilortha-strength-incarnate-survives"]
+        },
+        {
+          "oracleText": "Lethal damage dealt to creatures you control is determined by their power rather than their toughness.",
+          "implementation": ["interpreter: lethal damage to your creatures goes by their power"],
+          "engineTestIds": [
+            "cards/zilortha-strength-incarnate.test.ts::zilortha-strength-incarnate-survives",
+            "cards/zilortha-strength-incarnate.test.ts::zilortha-strength-incarnate-kills",
+            "table-rules.test.ts::zilortha-by-power — Zilortha, Strength Incarnate: low power dies sooner, and only your creatures count"
+          ],
+          "viewerScenarioIds": [
+            "zilortha-strength-incarnate-survives",
+            "zilortha-strength-incarnate-kills"
+          ]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "e6eff050-f1f6-49ce-a92e-1d1e13e51084": {
+      "name": "Muraganda Petroglyphs",
+      "oracleSha256": "3ba917ef7b66ddb3bd82a70ff54a2899a77fffae9c1ca4902ddadaf03b6ff2a6",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Creatures with no abilities get +2/+2.",
+          "implementation": [
+            "interpreter: +2/+2 for creatures with no abilities, printed or gained"
+          ],
+          "engineTestIds": [
+            "cards/muraganda-petroglyphs.test.ts::muraganda-petroglyphs-enters",
+            "table-rules.test.ts::muraganda-petroglyphs-gained — Muraganda Petroglyphs: a gained ability ends the bonus, and losing all abilities starts it"
+          ],
+          "viewerScenarioIds": ["muraganda-petroglyphs-enters"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "8d7e05ba-5406-4d5e-bb8f-a4a6f3b0eaa7": {
+      "name": "Riftstone Portal",
+      "oracleSha256": "f88c9ea857af02bfbd39d96c1aac34a3f62316563d1ed3b53503354a0b333ae8",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {C}.",
+          "implementation": ["native: taps for {C}"],
+          "engineTestIds": ["cards/riftstone-portal.test.ts::riftstone-portal-colorless"],
+          "viewerScenarioIds": ["riftstone-portal-colorless"]
+        },
+        {
+          "oracleText": "As long as this card is in your graveyard, lands you control have \"{T}: Add {G} or {W}.\"",
+          "implementation": [
+            "interpreter: from your graveyard, your lands gain a {G} or {W} mana ability"
+          ],
+          "engineTestIds": [
+            "cards/riftstone-portal.test.ts::riftstone-portal-graveyard",
+            "table-rules.test.ts::riftstone-portal-graveyard — Riftstone Portal: on the battlefield it gives nothing"
+          ],
+          "viewerScenarioIds": ["riftstone-portal-graveyard"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "63f05280-74de-4fe3-a507-07fb125685c0": {
+      "name": "Dakra Mystic",
+      "oracleSha256": "a78b6f5ea096239a1651abcfae8447297245c59c0cd7c9a4eb604beb3bbba2c1",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{U}, {T}: Each player reveals the top card of their library. You may put the revealed cards into their owners' graveyards. If you don't, each player draws a card.",
+          "implementation": [
+            "interpreter: everyone reveals a card, then all of them go to graveyards or everyone draws"
+          ],
+          "engineTestIds": [
+            "cards/dakra-mystic.test.ts::dakra-mystic-graveyards",
+            "cards/dakra-mystic.test.ts::dakra-mystic-draw"
+          ],
+          "viewerScenarioIds": ["dakra-mystic-graveyards", "dakra-mystic-draw"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "3893f320-47fd-49ec-a78c-80bfb607a279": {
+      "name": "Isolated Watchtower",
+      "oracleSha256": "2b1ddbc7dbfa46bc3ae53e65da66e04ede20f30fa5f03f42562216903b16bd38",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {C}.",
+          "implementation": ["native: taps for {C}"],
+          "engineTestIds": ["cards/isolated-watchtower.test.ts::isolated-watchtower-colorless"],
+          "viewerScenarioIds": ["isolated-watchtower-colorless"]
+        },
+        {
+          "oracleText": "{2}, {T}: Scry 1, then you may reveal the top card of your library. If a basic land card is revealed this way, put it onto the battlefield tapped. Activate only if an opponent controls at least two more lands than you.",
+          "implementation": [
+            "interpreter: scry 1, then a revealed basic land goes onto the battlefield; only while an opponent has two more lands"
+          ],
+          "engineTestIds": [
+            "cards/isolated-watchtower.test.ts::isolated-watchtower-basic",
+            "table-rules.test.ts::isolated-watchtower-two-more — Isolated Watchtower: one more land isn’t enough"
+          ],
+          "viewerScenarioIds": ["isolated-watchtower-basic"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "40eb9904-dea3-47cf-963a-04821f98ba64": {
+      "name": "The Black Gate",
+      "oracleSha256": "981d7e5bc4dbbd076679c61037da1e14258d3f0cdf5cd317b797fab8cc23d6aa",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "As The Black Gate enters, you may pay 3 life. If you don't, it enters tapped.",
+          "implementation": ["interpreter: enters tapped unless you pay 3 life"],
+          "engineTestIds": ["cards/the-black-gate.test.ts::the-black-gate-pay"],
+          "viewerScenarioIds": ["the-black-gate-pay"]
+        },
+        {
+          "oracleText": "{T}: Add {B}.",
+          "implementation": ["native: taps for {B}"],
+          "engineTestIds": ["cards/the-black-gate.test.ts::the-black-gate-pay"],
+          "viewerScenarioIds": ["the-black-gate-pay"]
+        },
+        {
+          "oracleText": "{1}{B}, {T}: Choose a player with the most life or tied for most life. Target creature can't be blocked by creatures that player controls this turn.",
+          "implementation": [
+            "interpreter: a creature that the player with the most life can’t block"
+          ],
+          "engineTestIds": [
+            "cards/the-black-gate.test.ts::the-black-gate-unblockable",
+            "table-rules.test.ts::black-gate-most-life — The Black Gate: only the chosen player's creatures can’t block"
+          ],
+          "viewerScenarioIds": ["the-black-gate-unblockable"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a896cedb-f10a-48ac-82e7-6ae1e8b5a439": {
+      "name": "Dwarven Scorcher",
+      "oracleSha256": "fe96c32b0827ce89af576d2d89cea67862daaaf8f231d195fa6b4e5275b5cd02",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Sacrifice this creature: This creature deals 1 damage to target creature unless that creature's controller has this creature deal 2 damage to them.",
+          "implementation": ["interpreter: 1 damage to a creature unless its controller takes 2"],
+          "engineTestIds": [
+            "cards/dwarven-scorcher.test.ts::dwarven-scorcher-take-two",
+            "cards/dwarven-scorcher.test.ts::dwarven-scorcher-decline"
+          ],
+          "viewerScenarioIds": ["dwarven-scorcher-take-two", "dwarven-scorcher-decline"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "8e589dca-d31e-4d2f-81b1-18e5f9198795": {
+      "name": "Timely Ward",
+      "oracleSha256": "8613d70f65afa876729a569145652905dfa1ecce61bfc13d41e2deec35f37787",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "You may cast this spell as though it had flash if it targets a commander.",
+          "implementation": [
+            "interpreter: castable at instant speed while its target is a commander"
+          ],
+          "engineTestIds": [
+            "cards/timely-ward.test.ts::timely-ward-save-commander",
+            "casting-options.test.ts::timely-ward-only-commander — Timely Ward: on another turn only a commander is a legal target"
+          ],
+          "viewerScenarioIds": ["timely-ward-save-commander"]
+        },
+        {
+          "oracleText": "Enchant creature",
+          "implementation": ["interpreter: enchant creature"],
+          "engineTestIds": ["cards/timely-ward.test.ts::timely-ward-save-commander"],
+          "viewerScenarioIds": ["timely-ward-save-commander"]
+        },
+        {
+          "oracleText": "Enchanted creature has indestructible.",
+          "implementation": ["interpreter: indestructible on the enchanted creature"],
+          "engineTestIds": ["cards/timely-ward.test.ts::timely-ward-save-commander"],
+          "viewerScenarioIds": ["timely-ward-save-commander"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "70486bee-6ee7-41ea-b834-8caf4699302b": {
+      "name": "Daze",
+      "oracleSha256": "7a0e88202b89f377e4b71156c09217f09e88e4a525b9665d7e862e49fba64a26",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "You may return an Island you control to its owner's hand rather than pay this spell's mana cost.",
+          "implementation": ["interpreter: alternative cost, return an Island you control to hand"],
+          "engineTestIds": ["cards/daze.test.ts::daze-return-island"],
+          "viewerScenarioIds": ["daze-return-island"]
+        },
+        {
+          "oracleText": "Counter target spell unless its controller pays {1}.",
+          "implementation": ["interpreter: counter unless its controller pays {1}"],
+          "engineTestIds": [
+            "cards/daze.test.ts::daze-return-island",
+            "casting-options.test.ts::daze-pay-one — Daze: the spell resolves when its controller pays {1}"
+          ],
+          "viewerScenarioIds": ["daze-return-island"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "9264c198-76c7-4ac0-9334-37c691de1b54": {
+      "name": "Invigorate",
+      "oracleSha256": "4b85f8e21ed5f39ff7fc551986f6af2d6ba1c95dd650f150640eadc59ba1db8b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "If you control a Forest, rather than pay this spell's mana cost, you may have an opponent gain 3 life.",
+          "implementation": [
+            "interpreter: alternative cost under a condition, an opponent gains 3 life"
+          ],
+          "engineTestIds": [
+            "cards/invigorate.test.ts::invigorate-give-life",
+            "casting-options.test.ts::invigorate-needs-forest — Invigorate: without a Forest the free way isn’t offered"
+          ],
+          "viewerScenarioIds": ["invigorate-give-life"]
+        },
+        {
+          "oracleText": "Target creature gets +4/+4 until end of turn.",
+          "implementation": ["interpreter: +4/+4 until end of turn"],
+          "engineTestIds": ["cards/invigorate.test.ts::invigorate-give-life"],
+          "viewerScenarioIds": ["invigorate-give-life"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "4f890d42-e4f1-4eed-aa6c-718865de8927": {
+      "name": "Vizier of the Menagerie",
+      "oracleSha256": "18b0eecea21a07fca3bcc2885a972b1144cefd42e14ab282e696e83f17f2e143",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "You may look at the top card of your library any time.",
+          "implementation": [
+            "interpreter: its controller may look at the top card of their library"
+          ],
+          "engineTestIds": [
+            "cards/vizier-of-the-menagerie.test.ts::vizier-of-the-menagerie-top-card"
+          ],
+          "viewerScenarioIds": ["vizier-of-the-menagerie-top-card"]
+        },
+        {
+          "oracleText": "You may cast creature spells from the top of your library.",
+          "implementation": [
+            "interpreter: creature spells may be cast from the top of the library"
+          ],
+          "engineTestIds": [
+            "cards/vizier-of-the-menagerie.test.ts::vizier-of-the-menagerie-top-card"
+          ],
+          "viewerScenarioIds": ["vizier-of-the-menagerie-top-card"]
+        },
+        {
+          "oracleText": "You can spend mana of any type to cast creature spells.",
+          "implementation": ["interpreter: mana of any type pays for creature spells"],
+          "engineTestIds": [
+            "cards/vizier-of-the-menagerie.test.ts::vizier-of-the-menagerie-top-card",
+            "casting-options.test.ts::vizier-creatures-only — Vizier of the Menagerie: other spells still need their own colors"
+          ],
+          "viewerScenarioIds": ["vizier-of-the-menagerie-top-card"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "7dde4eb6-e9d7-4259-abc2-3af738e0f00f": {
+      "name": "Foil",
+      "oracleSha256": "63b7c2acd0ea72d46a529d9294fbf7db3eb70f2d677b12b6cf317523bd005ee4",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "You may discard an Island card and another card rather than pay this spell's mana cost.",
+          "implementation": [
+            "interpreter: alternative cost, discard an Island card and another card"
+          ],
+          "engineTestIds": [
+            "cards/foil.test.ts::foil-discard-two",
+            "casting-options.test.ts::foil-needs-two-cards — Foil: an Island alone isn’t enough"
+          ],
+          "viewerScenarioIds": ["foil-discard-two"]
+        },
+        {
+          "oracleText": "Counter target spell.",
+          "implementation": ["interpreter: counter target spell"],
+          "engineTestIds": ["cards/foil.test.ts::foil-discard-two"],
+          "viewerScenarioIds": ["foil-discard-two"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "69d22037-fbf7-44d2-81a7-7ce8e32f06ec": {
+      "name": "Saproling Symbiosis",
+      "oracleSha256": "2ba771464e38114b80728fff978da091ef3074ac31146fea0da7c1c86f809f6d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "You may cast this spell as though it had flash if you pay {2} more to cast it. (You may cast it any time you could cast an instant.)",
+          "implementation": ["interpreter: castable at instant speed for {2} more"],
+          "engineTestIds": [
+            "cards/saproling-symbiosis.test.ts::saproling-symbiosis-flash",
+            "casting-options.test.ts::saproling-symbiosis-main-phase — Saproling Symbiosis: in your main phase it costs only its mana cost"
+          ],
+          "viewerScenarioIds": ["saproling-symbiosis-flash"]
+        },
+        {
+          "oracleText": "Create a 1/1 green Saproling creature token for each creature you control.",
+          "implementation": ["interpreter: a Saproling for each creature you control"],
+          "engineTestIds": ["cards/saproling-symbiosis.test.ts::saproling-symbiosis-flash"],
+          "viewerScenarioIds": ["saproling-symbiosis-flash"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "006bbd8b-2007-419d-8b84-9ff73f2f95b7": {
+      "name": "Thunderherd Migration",
+      "oracleSha256": "ea1994395b3e83e5dc0dd7edf5ca089d8d8333b0cc037e54517374309f7fdde7",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "As an additional cost to cast this spell, reveal a Dinosaur card from your hand or pay {1}.",
+          "implementation": ["interpreter: additional cost, reveal a Dinosaur card or pay {1}"],
+          "engineTestIds": [
+            "cards/thunderherd-migration.test.ts::thunderherd-migration-reveal",
+            "casting-options.test.ts::thunderherd-migration-no-dinosaur — Thunderherd Migration: with no Dinosaur card it costs {1} more"
+          ],
+          "viewerScenarioIds": ["thunderherd-migration-reveal"]
+        },
+        {
+          "oracleText": "Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+          "implementation": ["interpreter: a basic land onto the battlefield tapped"],
+          "engineTestIds": ["cards/thunderherd-migration.test.ts::thunderherd-migration-reveal"],
+          "viewerScenarioIds": ["thunderherd-migration-reveal"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "15039c85-31e2-4a2b-82f8-2f8270ff9a00": {
+      "name": "Majestic Genesis",
+      "oracleSha256": "549d257aa8746aad45b9220cbcdc0c207ba6665970c85a0f240caa20bdaa2551",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Reveal the top X cards of your library, where X is the greatest mana value of a commander you own on the battlefield or in the command zone. You may put any number of permanent cards from among them onto the battlefield. Put the rest on the bottom of your library in a random order.",
+          "implementation": [
+            "interpreter: reveal cards equal to your commander’s mana value and put permanents onto the battlefield"
+          ],
+          "engineTestIds": [
+            "cards/majestic-genesis.test.ts::majestic-genesis-commander",
+            "casting-options.test.ts::majestic-genesis-command-zone — Majestic Genesis: a commander in the command zone counts"
+          ],
+          "viewerScenarioIds": ["majestic-genesis-commander"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ef47c447-bd7f-43c6-b4db-4a848c39820c": {
+      "name": "Visions of Glory",
+      "oracleSha256": "38c8828dabb7bc9d25b616377b70132cbce97a7fe4680bfdf29d5abf7e95b61e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Create a 1/1 white Human creature token for each creature you control.",
+          "implementation": ["interpreter: a Human for each creature you control"],
+          "engineTestIds": ["cards/visions-of-glory.test.ts::visions-of-glory-flashback"],
+          "viewerScenarioIds": ["visions-of-glory-flashback"]
+        },
+        {
+          "oracleText": "Flashback {8}{W}{W}. This spell costs {X} less to cast this way, where X is the greatest mana value of a commander you own on the battlefield or in the command zone. (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+          "implementation": ["interpreter: flashback, cheaper by your commander’s mana value"],
+          "engineTestIds": [
+            "cards/visions-of-glory.test.ts::visions-of-glory-flashback",
+            "casting-options.test.ts::visions-of-glory-no-commander — Visions of Glory: without a commander the flashback costs its full {8}{W}{W}"
+          ],
+          "viewerScenarioIds": ["visions-of-glory-flashback"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "16d8ee99-8ec8-429f-9ba7-818a74b6f910": {
+      "name": "Gush",
+      "oracleSha256": "ad6f49cb236fcbab7bdab1d6101f31c9eaaa002f370b270f05d3794a4bd5933a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "You may return two Islands you control to their owner's hand rather than pay this spell's mana cost.",
+          "implementation": [
+            "interpreter: alternative cost, return two Islands you control to hand"
+          ],
+          "engineTestIds": [
+            "cards/gush.test.ts::gush-return-islands",
+            "casting-options.test.ts::gush-needs-two-islands — Gush: one Island isn’t enough"
+          ],
+          "viewerScenarioIds": ["gush-return-islands"]
+        },
+        {
+          "oracleText": "Draw two cards.",
+          "implementation": ["interpreter: draw two cards"],
+          "engineTestIds": ["cards/gush.test.ts::gush-return-islands"],
+          "viewerScenarioIds": ["gush-return-islands"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "58ebaaba-7e35-4588-9679-23b22e39789b": {
+      "name": "Tegwyll's Scouring",
+      "oracleSha256": "5a62187ac023ea10092c03e9e41ea2a3fa579cd9db0b5a2824b407a271124abf",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "You may cast this spell as though it had flash by tapping three untapped creatures you control with flying in addition to paying its other costs.",
+          "implementation": [
+            "interpreter: castable at instant speed by also tapping three creatures with flying"
+          ],
+          "engineTestIds": [
+            "cards/tegwylls-scouring.test.ts::tegwylls-scouring-flash",
+            "casting-options.test.ts::tegwylls-scouring-ground — Tegwyll's Scouring: creatures without flying can't be tapped for it"
+          ],
+          "viewerScenarioIds": ["tegwylls-scouring-flash"]
+        },
+        {
+          "oracleText": "Destroy all creatures. Create three 1/1 black Faerie Rogue creature tokens with flying.",
+          "implementation": ["interpreter: destroy all creatures, then three Faerie Rogues"],
+          "engineTestIds": ["cards/tegwylls-scouring.test.ts::tegwylls-scouring-flash"],
+          "viewerScenarioIds": ["tegwylls-scouring-flash"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d69aa624-23d1-406a-b7e0-9140a6f57929": {
+      "name": "Rout",
+      "oracleSha256": "3ed22aec1f2a3932a2b4ac743452bf60be4aea4f11c7cb4ee6cdd6d17f83d6e8",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "You may cast this spell as though it had flash if you pay {2} more to cast it. (You may cast it any time you could cast an instant.)",
+          "implementation": ["interpreter: castable at instant speed for {2} more"],
+          "engineTestIds": [
+            "cards/rout.test.ts::rout-flash",
+            "casting-options.test.ts::rout-five-lands — Rout: five lands aren’t enough on another turn"
+          ],
+          "viewerScenarioIds": ["rout-flash"]
+        },
+        {
+          "oracleText": "Destroy all creatures. They can't be regenerated.",
+          "implementation": ["interpreter: destroy all creatures, with no regeneration"],
+          "engineTestIds": ["cards/rout.test.ts::rout-flash"],
+          "viewerScenarioIds": ["rout-flash"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "2b0b4fc1-9ad6-4259-a0a2-9a14484c246e": {
+      "name": "Silver Scrutiny",
+      "oracleSha256": "5af3491e27baca502035787dbc276493ce8cdd5a2bbdb4ec13816c5867285929",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "You may cast this spell as though it had flash if X is 3 or less.",
+          "implementation": ["interpreter: castable at instant speed while X is 3 or less"],
+          "engineTestIds": [
+            "cards/silver-scrutiny.test.ts::silver-scrutiny-flash",
+            "casting-options.test.ts::silver-scrutiny-x-limit — Silver Scrutiny: X stops at 3 on another turn, and not in your main phase"
+          ],
+          "viewerScenarioIds": ["silver-scrutiny-flash"]
+        },
+        {
+          "oracleText": "Draw X cards.",
+          "implementation": ["interpreter: draw X cards"],
+          "engineTestIds": ["cards/silver-scrutiny.test.ts::silver-scrutiny-flash"],
+          "viewerScenarioIds": ["silver-scrutiny-flash"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "1a33a5c2-5aa1-48e5-95a8-d52cdce980de": {
+      "name": "Rowdy Research",
+      "oracleSha256": "c6d8ba9f35f22baae5885b127c7257fc984c2cf54972e2a978231dee47c38e2d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This spell costs {1} less to cast for each creature that attacked this turn.",
+          "implementation": ["interpreter: {1} less for each creature that attacked this turn"],
+          "engineTestIds": [
+            "cards/rowdy-research.test.ts::rowdy-research-attackers",
+            "casting-options.test.ts::rowdy-research-every-attacker — Rowdy Research: attackers count for every player, even once they are gone"
+          ],
+          "viewerScenarioIds": ["rowdy-research-attackers"]
+        },
+        {
+          "oracleText": "Draw three cards.",
+          "implementation": ["interpreter: draw three cards"],
+          "engineTestIds": ["cards/rowdy-research.test.ts::rowdy-research-attackers"],
+          "viewerScenarioIds": ["rowdy-research-attackers"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "30d79f61-f9d9-441a-b600-83721af8553b": {
+      "name": "Explosive Singularity",
+      "oracleSha256": "012d23e2f3f59bcc85728ffaed9ba808fa23e7116ceb620f791b6dce66944919",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "As an additional cost to cast this spell, you may tap any number of untapped creatures you control. This spell costs {1} less to cast for each creature tapped this way.",
+          "implementation": ["interpreter: creatures tapped as it’s cast take {1} off each"],
+          "engineTestIds": [
+            "cards/explosive-singularity.test.ts::explosive-singularity-tap-creatures",
+            "casting-options.test.ts::explosive-singularity-generic — Explosive Singularity: tapped creatures never pay for {R}"
+          ],
+          "viewerScenarioIds": ["explosive-singularity-tap-creatures"]
+        },
+        {
+          "oracleText": "Explosive Singularity deals 10 damage to any target.",
+          "implementation": ["interpreter: 10 damage to any target"],
+          "engineTestIds": [
+            "cards/explosive-singularity.test.ts::explosive-singularity-tap-creatures"
+          ],
+          "viewerScenarioIds": ["explosive-singularity-tap-creatures"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ae4fe5e0-408d-4398-84d7-a901b836df2a": {
+      "name": "Admiral's Order",
+      "oracleSha256": "571e2071104d7a2dfa5a460d1d533b277fac3a6d4ef6496c613fdd8e5123e38c",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Raid — If you attacked this turn, you may pay {U} rather than pay this spell's mana cost.",
+          "implementation": ["interpreter: raid alternative cost of {U}"],
+          "engineTestIds": [
+            "cards/admirals-order.test.ts::admirals-order-raid",
+            "casting-options.test.ts::admirals-order-raid — Admiral's Order: without an attack it costs its full {1}{U}{U}"
+          ],
+          "viewerScenarioIds": ["admirals-order-raid"]
+        },
+        {
+          "oracleText": "Counter target spell.",
+          "implementation": ["interpreter: counter target spell"],
+          "engineTestIds": ["cards/admirals-order.test.ts::admirals-order-raid"],
+          "viewerScenarioIds": ["admirals-order-raid"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d6d7faa8-ecc9-408b-9c46-a0f62c74f567": {
+      "name": "Abolish",
+      "oracleSha256": "27ec49de88988830e98804258239624975fcf484311b940df9dfdf6c06c9c4ce",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "You may discard a Plains card rather than pay this spell's mana cost.",
+          "implementation": ["interpreter: alternative cost, discard a Plains card"],
+          "engineTestIds": [
+            "cards/abolish.test.ts::abolish-discard-plains",
+            "casting-options.test.ts::abolish-needs-plains — Abolish: another land card isn’t enough"
+          ],
+          "viewerScenarioIds": ["abolish-discard-plains"]
+        },
+        {
+          "oracleText": "Destroy target artifact or enchantment.",
+          "implementation": ["interpreter: destroy target artifact or enchantment"],
+          "engineTestIds": ["cards/abolish.test.ts::abolish-discard-plains"],
+          "viewerScenarioIds": ["abolish-discard-plains"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
     "dd4cf149-2fae-40e5-b50b-639f6bcec65e": {
       "name": "Thousand-Year Storm",
       "oracleSha256": "01fa2733ad96353d367b564f04d088f4b2c8aba991b09bd0e995b4529b2637ad",

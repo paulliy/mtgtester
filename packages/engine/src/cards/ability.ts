@@ -142,6 +142,10 @@ export type AbilityCost =
   | { kind: 'mill'; count: number }
   /** "Pay 10 life" (CR 118.8) — payable only if the controller's life is at least this much. */
   | { kind: 'payLife'; amount: number }
+  /** "You may have an opponent gain 3 life" (Invigorate), paid only as a spell's cost. */
+  | { kind: 'opponentGainsLife'; amount: number }
+  /** "Reveal a Dinosaur card from your hand" (Thunderherd Migration), only as a spell's cost. */
+  | { kind: 'revealCardFromHand'; selector: Selector }
   /** Pay a state-derived amount of life, evaluated when the cost is checked and paid. */
   | { kind: 'payLifeValue'; amount: Value }
   /** Pay energy counters (CR 122.8). */
@@ -213,8 +217,14 @@ export interface AlternativeCast {
    * `sneak` (CR 702.190b): a permanent spell enters tapped and attacking what the returned creature
    * attacked. `freerunning` (CR 702.173a) and `web-slinging` (CR 702.188a) are wholly their
    * condition and their cost, and are named so the player sees which way to cast it is offered.
+   * `flash` is the spell's own "as though it had flash" for a price or under a condition (Rout),
+   * offered only when it couldn't be cast at this time otherwise.
    */
-  mechanic?: 'warp' | 'mayhem' | 'freerunning' | 'web-slinging' | 'sneak';
+  mechanic?: 'warp' | 'mayhem' | 'freerunning' | 'web-slinging' | 'sneak' | 'flash';
+  /** The spell can be cast this way only with X this high or lower (Silver Scrutiny). */
+  maxX?: number;
+  /** "This spell costs {X} less to cast this way" (Visions of Glory): generic mana taken off. */
+  discount?: Value;
 }
 
 export interface MdfcLandFace {
@@ -2088,7 +2098,25 @@ export type Effect =
       otherwise?: Effect[];
     }
   /** "Any player may have ~ deal 5 damage to them. If no one does, …" (Browbeat). */
-  | { op: 'anyPlayerMayTakeDamage'; amount: number; otherwise: Effect[] }
+  | {
+      op: 'anyPlayerMayTakeDamage';
+      amount: number;
+      otherwise: Effect[];
+      /** Only this target's controller may (Dwarven Scorcher). */
+      controllerOfTarget?: number;
+    }
+  /**
+   * "Each player reveals the top card of their library. You may put the revealed cards into their
+   * owners' graveyards. If you don't, each player draws a card." (Dakra Mystic).
+   */
+  | { op: 'revealTopsMillOrDraw' }
+  /**
+   * "Choose a player with the most life or tied for most life. Target creature can't be blocked by
+   * creatures that player controls this turn." (The Black Gate).
+   */
+  | { op: 'mostLifePlayerCantBlockTarget'; target: EffectRef }
+  /** "The player to your right gains control of ~" (Bucknard's Everfull Purse). */
+  | { op: 'playerToRightGainsControl' }
   /**
    * "Each player chooses any number of creatures they control with total power 4 or less, then
    * sacrifices all other creatures they control" (Slaughter the Strong).

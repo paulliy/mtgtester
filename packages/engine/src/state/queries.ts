@@ -1495,6 +1495,8 @@ export function canPayNonManaCosts(
         // Supported only by the spell-cost path, not battlefield activations.
         return false;
       case 'exileCardFromHand':
+      case 'opponentGainsLife':
+      case 'revealCardFromHand':
         return false;
       case 'discardSelf':
       case 'exileSelfFromGraveyard':
@@ -2928,10 +2930,42 @@ export function spellHasConvoke(
 ): boolean {
   return (
     def.ruleStatics.some(
-      (rule) => rule.kind === 'convoke' || rule.kind === 'delve' || rule.kind === 'improvise',
+      (rule) =>
+        rule.kind === 'convoke' ||
+        rule.kind === 'delve' ||
+        rule.kind === 'improvise' ||
+        rule.kind === 'tapCreaturesDiscount',
     ) ||
     spellIsGranted(ctx, playerId, def, 'convoke') ||
     spellIsGranted(ctx, playerId, def, 'improvise')
+  );
+}
+
+/** The opponents of `playerId` whom an effect could still have gain life. */
+export function opponentsWhoCanGainLife(ctx: GameContext, playerId: PlayerId): EnginePlayerState[] {
+  return ctx.state.players.filter(
+    (player) =>
+      player.id !== playerId &&
+      !player.hasLost &&
+      !playerLifeLocked(ctx, player.id) &&
+      !lifeGainProhibited(ctx, player.id),
+  );
+}
+
+/** "You can spend mana of any type to cast creature spells" (Vizier of the Menagerie). */
+export function spendsAnyTypeToCast(
+  ctx: GameContext,
+  playerId: PlayerId,
+  spell: SpellBeingCast,
+): boolean {
+  return gatherRuleStatics(ctx).some(
+    ({ static: rule, controllerId, sourceCardId }) =>
+      rule.kind === 'spendAnyTypeToCast' &&
+      controllerId === playerId &&
+      selectMatches(spellCandidate(ctx, playerId, spell.def, spell.cardId), rule.filter, {
+        cardId: sourceCardId,
+        controllerId,
+      }),
   );
 }
 
@@ -3008,7 +3042,16 @@ export function convokeSourcesFor(
           return [{ cardId: perm.cardId, units: [['C']], costs: [{ kind: 'tap' }], convoke: true }];
         })
       : [];
-  return [...convoke, ...improvise, ...delve];
+  // Explosive Singularity: each creature tapped takes {1} off, which is generic mana it pays.
+  const discount =
+    def !== undefined && def.ruleStatics.some((rule) => rule.kind === 'tapCreaturesDiscount')
+      ? convokeCreatureSources(ctx, playerId).flatMap((source): ManaSource[] =>
+          [...convoke, ...improvise].some((other) => other.cardId === source.cardId)
+            ? []
+            : [{ ...source, units: [['C']] }],
+        )
+      : [];
+  return [...convoke, ...improvise, ...discount, ...delve];
 }
 
 /** The aid a cost's mana component allows, if any. */

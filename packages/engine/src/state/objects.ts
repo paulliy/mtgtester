@@ -56,6 +56,7 @@ import { optionAt } from '../decisions';
 import { plainOption } from '../present';
 import { chooseCard } from '../effects/choose';
 import { chooseCounterReplacementOrder } from '../effects/counter-replacement-order';
+import { rollDice } from '../effects/dice';
 import { evaluateValueIn } from '../effects/values';
 import {
   candidateOf,
@@ -3739,12 +3740,22 @@ function* chooseAsItEnters(
   // "Enters with a fellowship counter on it for each creature you control of the chosen type"
   // (Banner of Kinship): part of the same entry, counted once the type is known.
   const byChoice = chars.loseAbilities ? undefined : def?.entersWithCountersAfterChoice;
-  for (const [counter, value] of Object.entries(byChoice ?? {})) {
-    const amount = evaluateValueIn(ctx, value, {
-      controllerId: perm.controllerId,
-      sourceCardId: perm.cardId,
-      notYetEntered: new Set([...(ctx.enteringTogether ?? []), perm.cardId]),
-    });
+  const scope = {
+    controllerId: perm.controllerId,
+    sourceCardId: perm.cardId,
+    notYetEntered: new Set([...(ctx.enteringTogether ?? []), perm.cardId]),
+  };
+  const chosenTotals = Object.entries(byChoice ?? {}).map(
+    ([counter, value]) => [counter, evaluateValueIn(ctx, value, scope)] as const,
+  );
+  // "As this creature enters, roll X d6" (Neverwinter Hydra).
+  const dice = chars.loseAbilities ? undefined : def?.entersWithDiceTotal;
+  if (dice !== undefined) {
+    const count = evaluateValueIn(ctx, dice.dice, { ...scope, x: perm.announcedX ?? 0 });
+    const rolls = rollDice(ctx, perm.controllerId, perm.name, count, dice.sides);
+    chosenTotals.push([dice.counter, rolls.reduce((sum, roll) => sum + roll, 0)]);
+  }
+  for (const [counter, amount] of chosenTotals) {
     if (amount <= 0) continue;
     const count = yield* chooseCounterReplacementOrder(
       ctx,

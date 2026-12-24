@@ -364,8 +364,8 @@ function parseSubjectUntraced(phrase: string, card: OracleCard): Selector | null
   }
 
   // "Other creatures you control with flying get +1/+1" (Empyrean Eagle, Alela): a keyword the
-  // creature has. Only a layer 7 effect may use it as its affected set (`selectorIsEventOnlyInLayer`);
-  // a keyword grant reading it is refused by authoring validation.
+  // creature has. Only an effect in layer 6 or 7 may use it as its affected set
+  // (`selectorIsEventOnlyInLayer`).
   const keywordClause = noun.match(/^(.+) with(out)? ([a-z ]+)$/);
   if (keywordClause !== null && KEYWORD_SET.has(keywordClause[3] as string)) {
     const leaf = withKeyword(keywordClause[3] as string);
@@ -381,6 +381,14 @@ function parseSubjectUntraced(phrase: string, card: OracleCard): Selector | null
         break;
       }
     }
+  }
+
+  // "Creatures with no abilities get +2/+2" (Muraganda Petroglyphs). Like a keyword, only a layer 7
+  // effect may use it as its affected set.
+  const abilityless = noun.match(/^(creatures) with no abilities$/);
+  if (abilityless !== null) {
+    parts.push({ kind: 'hasNoAbilities' });
+    noun = abilityless[1] as string;
   }
 
   // "creature tokens" is an intersection too: the token status is not a subtype. Keep it in

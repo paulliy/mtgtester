@@ -600,7 +600,13 @@ export function formatSpectatorLine(event: GameEvent): SpectatorLogLine | null {
     case 'dieRolled':
       return {
         ...base,
-        text: `${str(p, 'source') ?? 'An ability'}: rolls a d${num(p, 'sides') ?? '?'} and gets ${num(p, 'result') ?? '?'}`,
+        text: `${str(p, 'source') ?? 'An ability'}: rolls a d${num(p, 'sides') ?? '?'} and gets ${num(p, 'result') ?? '?'}${p['ignored'] === true ? ' (ignored)' : ''}`,
+      };
+
+    case 'searchTaxPaid':
+      return {
+        ...base,
+        text: `${str(p, 'player') ?? 'A player'} pays to search despite ${str(p, 'name') ?? 'a permanent'} this turn`,
       };
 
     case 'noMaximumHandSize':

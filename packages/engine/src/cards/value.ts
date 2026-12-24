@@ -450,6 +450,8 @@ export type Value =
   | { kind: 'commanderCastCount'; player?: 'you' }
   /** Number of distinct colors in the controller's commanders' color identity. */
   | { kind: 'commanderIdentityColorCount' }
+  /** Among the commanders the player owns on the battlefield or in the command zone (Visions of Glory). */
+  | { kind: 'greatestCommanderManaValue' }
   | { kind: 'lifeTotal'; scope?: 'you' | 'eventPlayer' }
   | { kind: 'countOpponentsWithFewerCreatures' }
   /** "The number of opponents who control more lands than you" (Priest of the Blessed Graf). */
@@ -654,6 +656,7 @@ export function isDynamicValue(value: Value): boolean {
     case 'manaValueOfTarget':
     case 'commanderCastCount':
     case 'commanderIdentityColorCount':
+    case 'greatestCommanderManaValue':
     case 'lifeTotal':
     case 'countOpponentsWithFewerCreatures':
     case 'creaturesDiedThisTurn':
@@ -867,6 +870,7 @@ export function needsScope(value: Value): boolean {
     case 'manaValueOfTarget':
     case 'commanderCastCount':
     case 'commanderIdentityColorCount':
+    case 'greatestCommanderManaValue':
     case 'lifeTotal':
     case 'countOpponentsWithFewerCreatures':
     case 'creaturesDiedThisTurn':
@@ -1216,6 +1220,7 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
     case 'partySize':
     case 'manaValueOfOtherSpellsCastThisTurn':
     case 'countersOnTriggerObject':
+    case 'greatestCommanderManaValue':
       throw new Error(
         `engine bug: value "${value.kind}" needs a resolving ability's scope — use evaluateValueIn`,
       );

@@ -824,14 +824,6 @@
   ],
   "oneOff": [
     {
-      "name": "Bucknard's Everfull Purse",
-      "rank": 3733,
-      "decks": 43983,
-      "xmageBucket": "xmage-custom-classes",
-      "trial": "docs/reviews/card-compiler-trial-02",
-      "reason": "No effect rolls a die, and no effect makes the player to your right gain control of this artifact."
-    },
-    {
       "name": "Contest of Claws",
       "rank": 4860,
       "decks": 32587,
@@ -1000,6 +992,10 @@
     },
     {
       "name": "Broadside Bombardiers",
+      "by": "modeled"
+    },
+    {
+      "name": "Bucknard's Everfull Purse",
       "by": "modeled"
     },
     {

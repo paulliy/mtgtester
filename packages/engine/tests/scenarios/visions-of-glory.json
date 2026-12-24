@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "card": "Visions of Glory",
+  "supportCards": [
+    {
+      "name": "Scenario Leader",
+      "typeLine": "Legendary Creature — Human",
+      "manaCost": "{3}{G}{W}",
+      "oracleText": "",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "visions-of-glory-flashback",
+      "title": "Visions of Glory: a cheaper flashback",
+      "clauses": [1, 2],
+      "instructions": [
+        "Your commander, Scenario Leader, has mana value 5. Cast Visions of Glory from your graveyard with five Plains."
+      ],
+      "expectedOutcome": "You have two Human tokens, and Visions of Glory is exiled.",
+      "commanders": {
+        "P1": ["Scenario Leader"]
+      },
+      "seats": {
+        "P1": {
+          "graveyard": ["Visions of Glory"],
+          "battlefield": [
+            "Scenario Leader",
+            "Scenario Bear",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Plains"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Visions of Glory/"
+        }
+      ],
+      "expect": [
+        {
+          "event": {
+            "type": "tokenCreated",
+            "count": 2
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Visions of Glory"]
+          }
+        }
+      ]
+    }
+  ]
+}

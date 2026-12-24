@@ -317,10 +317,14 @@ function parseActivationConditionUntraced(text: string, card: OracleCard): Condi
     const n = parseAmount(sameName[1] as string);
     return n === null ? null : { kind: 'controlsLandsWithSameName', n };
   }
-  const opponentMore = text.match(/^an opponent controls more (.+) than you$/);
+  // "At least two more lands than you" (Isolated Watchtower).
+  const opponentMore = text.match(/^an opponent controls (?:at least (\w+) )?more (.+) than you$/);
   if (opponentMore !== null) {
-    const selector = parseSubject(opponentMore[1] as string, card);
-    return selector === null ? null : { kind: 'opponentControlsMore', selector };
+    const selector = parseSubject(opponentMore[2] as string, card);
+    const by = opponentMore[1] === undefined ? 1 : parseAmount(opponentMore[1]);
+    return selector === null || by === null
+      ? null
+      : { kind: 'opponentControlsMore', selector, ...(by === 1 ? {} : { by }) };
   }
   if (text === 'you created a token this turn') return { kind: 'createdTokenThisTurn' };
   // Bonecache Overseer.
