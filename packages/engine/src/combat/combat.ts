@@ -775,6 +775,7 @@ export function canBlock(
   const keepsAbilities = (permanent: EnginePermanent): boolean =>
     computeCharacteristics(ctx, permanent).loseAbilities !== true;
   if (blocker.tapped || (blocker.cantBlock === true && keepsAbilities(blocker))) return false;
+  if (computeCharacteristics(ctx, blocker).keywords.includes('decayed')) return false;
   if (attacker.cantBeBlocked === true && keepsAbilities(attacker)) return false;
   if (restrictedUnless(ctx, blocker, 'block')) return false;
   if (computeCharacteristics(ctx, attacker).cantBeBlocked) return false;

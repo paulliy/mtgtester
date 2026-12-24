@@ -543,6 +543,9 @@ export const IMPLEMENTED_KEYWORDS = [
   // Umbra armor (CR 702.89a): an Aura's destruction replacement for the permanent it enchants,
   // applied in `replaceDestruction` and the state-based lethal-damage check.
   'umbra armor',
+  // Decayed (CR 702.147a): it can't block (`canBlock`), and when it attacks it is sacrificed at end
+  // of combat (`DECAYED_TRIGGER`, which comes with the keyword wherever it is granted).
+  'decayed',
 ] as const;
 export type KeywordAbility = (typeof IMPLEMENTED_KEYWORDS)[number];
 
@@ -1450,6 +1453,8 @@ export type Effect =
   | {
       op: 'exileLibraryTop';
       player: 'you' | 'eventPlayer' | 'each';
+      /** "Exile all cards from your library" (Leveler): with `you`, nothing cast. */
+      all?: true;
       castFree?: true;
       grantCastUntilEot?: true;
       spendAsAnyColor?: true;
@@ -1932,6 +1937,11 @@ export type Effect =
    */
   | { op: 'fabricate'; count: number }
   /**
+   * "It endures N" (CR 701.63a): the permanent's controller puts N +1/+1 counters on it or creates
+   * an N/N white Spirit creature token. Enduring 0 does nothing (CR 701.63b).
+   */
+  | { op: 'endure'; target: EffectRef; count: Value }
+  /**
    * Vanishing's upkeep trigger (CR 702.63a): remove a time counter from this permanent. Removing
    * the last one triggers its "sacrifice it" ability (`queueVanishingSacrifice`).
    */
@@ -2066,6 +2076,8 @@ export type Effect =
       atRandom?: true;
       drawForDiscarded?: true;
       opponentsUnableLoseLife?: Value;
+      /** "For each opponent who can't, you draw a card" (Refurbished Familiar). */
+      opponentsUnableDraw?: true;
       nonlandMaySatisfyCount?: true;
     }
   | { op: 'mill'; count: Value } // controller mills
@@ -2616,6 +2628,8 @@ export type Effect =
       stay?: TemporaryStay;
       /** "… to the battlefield tapped" (Undergrowth Recon). */
       tapped?: true;
+      /** "… tapped and attacking" (Alesha), whoever its controller chooses (CR 508.4). */
+      attacking?: true;
       /** "… with a finality counter on it" (From the Rubble): it enters with that counter. */
       withCounter?: string;
       /** "… with a hexproof counter and an indestructible counter on it" (Perennation). */
@@ -2706,6 +2720,10 @@ export type Effect =
       count: 'one' | 'any';
       /** "…onto the battlefield tapped" (Lessons from Life). */
       tapped?: true;
+      /** "… tapped and attacking" (Preeminent Captain), whoever its controller chooses. */
+      attacking?: true;
+      /** "… and attach this Equipment to it" (Deathrender): the source to the card put there. */
+      attachSource?: true;
       /** What the rest of the ability says about each card it put there (Sneak Attack). */
       stay?: TemporaryStay;
     }
@@ -3190,7 +3208,13 @@ export type Effect =
   | { op: 'forceAttackEach'; selector: Selector }
   | { op: 'doublePower'; selector: Selector }
   /** `times`: "double target creature's power X times" (Exponential Growth). */
-  | { op: 'doublePowerTarget'; target: EffectRef; times?: Value }
+  | {
+      op: 'doublePowerTarget';
+      target: EffectRef;
+      times?: Value;
+      /** "Double target creature's power and toughness" (Nylea's Colossus). */
+      toughness?: true;
+    }
   | { op: 'drawUpTo'; count: number }
   /** The routed player chooses an integer from zero through count, then draws that many cards. */
   | { op: 'drawUpToN'; count: number; player?: 'controller' | 'eventPlayer' }
@@ -3908,6 +3932,11 @@ export type TriggerHead =
        * `self` filter the card's own trigger fires from the zone it was discarded to.
        */
       cycled?: true;
+      /**
+       * "Whenever you discard one or more cards" (Marauding Mako): one trigger for all the cards one
+       * instruction makes a player discard, counting them as `triggerCount` (CR 603.2c).
+       */
+      aggregate?: true;
     }
   | {
       when: ObjectTriggerWhen;
@@ -4297,4 +4326,35 @@ export interface Ability {
    * nothing.
    */
   doOnceEachTurn?: true;
+  /**
+   * What X is in a target's "mana value X or less": "counter target spell with mana value X or
+   * less, where X is the number of Faeries you control" (Spellstutter Sprite), or a stat below the
+   * trigger object's ("target creature card with lesser mana value"). Read as the target is chosen
+   * and again as the ability resolves (`bindTargetsX`).
+   */
+  targetsX?: Value;
 }
+
+/** The triggered half of decayed (CR 702.147a). */
+export const DECAYED_TRIGGER: Ability = {
+  kind: 'triggered',
+  trigger: { when: 'attacks', subject: { kind: 'self' } },
+  optional: false,
+  targets: [],
+  effects: [
+    {
+      op: 'registerDelayedTrigger',
+      when: 'endOfCombat',
+      expiry: 'onFire',
+      target: 'source',
+      sameObject: true,
+      ability: {
+        kind: 'triggered',
+        targets: [],
+        effects: [{ op: 'sacrifice', target: 'triggerObject' }],
+        description: 'Sacrifice it (decayed)',
+      },
+    },
+  ],
+  description: 'Decayed',
+};

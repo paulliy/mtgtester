@@ -20649,69 +20649,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "63394e24-a456-4cc6-9885-8c62447b050a",
-    "name": "Tyrant's Familiar",
-    "handledLines": [
-      "As long as you control your commander, this creature gets +2/+2 and has \"Whenever this creature attacks, it deals 7 damage to target creature defending player controls.\""
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "self"
-          },
-          "condition": {
-            "kind": "controlsYourCommander"
-          },
-          "op": {
-            "layer": 7,
-            "power": 2,
-            "sublayer": "d",
-            "toughness": 2
-          }
-        },
-        {
-          "affects": {
-            "kind": "self"
-          },
-          "condition": {
-            "kind": "controlsYourCommander"
-          },
-          "op": {
-            "addTrigger": {
-              "description": "Whenever this creature attacks, it deals 7 damage to target creature defending player controls",
-              "effects": [
-                {
-                  "amount": {
-                    "kind": "const",
-                    "n": 7
-                  },
-                  "op": "dealDamage",
-                  "target": 0
-                }
-              ],
-              "kind": "triggered",
-              "targets": [
-                {
-                  "controller": "eventPlayer",
-                  "kind": "creature"
-                }
-              ],
-              "trigger": {
-                "defendingPlayerIsEventPlayer": true,
-                "subject": {
-                  "kind": "self"
-                },
-                "when": "attacks"
-              }
-            },
-            "layer": 6
-          }
-        }
-      ]
-    }
-  },
-  {
     "oracleId": "6397c046-4c59-4f0b-9b44-2a804eb95edf",
     "name": "Wight of Precinct Six",
     "handledLines": [
@@ -28417,8 +28354,7 @@
     "oracleId": "8b21062e-97b0-4967-96df-30e8309f4fba",
     "name": "Kogla, the Titan Ape",
     "handledLines": [
-      "When ~ enters, it fights up to one target creature you don't control.",
-      "Whenever ~ attacks, destroy target artifact or enchantment defending player controls."
+      "When ~ enters, it fights up to one target creature you don't control."
     ],
     "def": {
       "triggers": [
@@ -30408,78 +30344,6 @@
           "timing": "any"
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "9627ed9a-5ade-412d-bf8d-f0705b1c9405",
-    "name": "Moogles' Valor",
-    "handledLines": [
-      "For each creature you control, create a 1/2 white Moogle creature token with lifelink. Then creatures you control gain indestructible until end of turn."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "For each creature you control, create a 1/2 white Moogle creature token with lifelink. Then creatures you control gain indestructible until end of turn.",
-        "effects": [
-          {
-            "count": {
-              "kind": "countPermanents",
-              "scope": "you",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            },
-            "op": "createToken",
-            "spec": {
-              "colors": [
-                "W"
-              ],
-              "keywords": [
-                "lifelink"
-              ],
-              "name": "Moogle",
-              "power": 1,
-              "subtypes": [
-                "Moogle"
-              ],
-              "toughness": 2,
-              "typeLine": "Creature — Moogle",
-              "types": [
-                "Creature"
-              ]
-            }
-          },
-          {
-            "keyword": "indestructible",
-            "op": "grantKeywordEachUntilEot",
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "controller",
-                  "who": "you"
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                }
-              ]
-            }
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
     },
     "compose": "append"
   },
@@ -48755,54 +48619,6 @@
         "kind": "spell",
         "targets": []
       }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "e6bcd25d-39b6-4619-8a27-9f3d87f4a17b",
-    "name": "Hero's Blade",
-    "handledLines": [
-      "Whenever a legendary creature you control enters, you may attach this Equipment to it."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever a legendary creature you control enters, you may attach this Equipment to it.",
-          "effects": [
-            {
-              "op": "attach",
-              "to": "triggerObject",
-              "what": "source"
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "supertype",
-                    "value": "Legendary"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  }
-                ]
-              }
-            },
-            "when": "enters"
-          }
-        }
-      ]
     },
     "compose": "append"
   },
@@ -74738,54 +74554,6 @@
     }
   },
   {
-    "oracleId": "oracle-hero-s-blade",
-    "name": "Hero's Blade",
-    "handledLines": [
-      "Whenever a legendary creature you control enters, you may attach this Equipment to it."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever a legendary creature you control enters, you may attach this Equipment to it.",
-          "effects": [
-            {
-              "op": "attach",
-              "to": "triggerObject",
-              "what": "source"
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "supertype",
-                    "value": "Legendary"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  }
-                ]
-              }
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-heroes-bane",
     "name": "Heroes' Bane",
     "handledLines": [
@@ -79026,8 +78794,7 @@
     "oracleId": "oracle-kogla-the-titan-ape",
     "name": "Kogla, the Titan Ape",
     "handledLines": [
-      "When ~ enters, it fights up to one target creature you don't control.",
-      "Whenever ~ attacks, destroy target artifact or enchantment defending player controls."
+      "When ~ enters, it fights up to one target creature you don't control."
     ],
     "def": {
       "triggers": [
@@ -83617,78 +83384,6 @@
           "timing": "any"
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-moogles-valor",
-    "name": "Moogles' Valor",
-    "handledLines": [
-      "For each creature you control, create a 1/2 white Moogle creature token with lifelink. Then creatures you control gain indestructible until end of turn."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "For each creature you control, create a 1/2 white Moogle creature token with lifelink. Then creatures you control gain indestructible until end of turn.",
-        "effects": [
-          {
-            "count": {
-              "kind": "countPermanents",
-              "scope": "you",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            },
-            "op": "createToken",
-            "spec": {
-              "colors": [
-                "W"
-              ],
-              "keywords": [
-                "lifelink"
-              ],
-              "name": "Moogle",
-              "power": 1,
-              "subtypes": [
-                "Moogle"
-              ],
-              "toughness": 2,
-              "typeLine": "Creature — Moogle",
-              "types": [
-                "Creature"
-              ]
-            }
-          },
-          {
-            "keyword": "indestructible",
-            "op": "grantKeywordEachUntilEot",
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "controller",
-                  "who": "you"
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                }
-              ]
-            }
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
     },
     "compose": "append"
   },
@@ -102718,69 +102413,6 @@
               "G"
             ]
           ]
-        }
-      ]
-    }
-  },
-  {
-    "oracleId": "oracle-tyrant-s-familiar",
-    "name": "Tyrant's Familiar",
-    "handledLines": [
-      "As long as you control your commander, this creature gets +2/+2 and has \"Whenever this creature attacks, it deals 7 damage to target creature defending player controls.\""
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "self"
-          },
-          "condition": {
-            "kind": "controlsYourCommander"
-          },
-          "op": {
-            "layer": 7,
-            "power": 2,
-            "sublayer": "d",
-            "toughness": 2
-          }
-        },
-        {
-          "affects": {
-            "kind": "self"
-          },
-          "condition": {
-            "kind": "controlsYourCommander"
-          },
-          "op": {
-            "addTrigger": {
-              "description": "Whenever this creature attacks, it deals 7 damage to target creature defending player controls",
-              "effects": [
-                {
-                  "amount": {
-                    "kind": "const",
-                    "n": 7
-                  },
-                  "op": "dealDamage",
-                  "target": 0
-                }
-              ],
-              "kind": "triggered",
-              "targets": [
-                {
-                  "controller": "eventPlayer",
-                  "kind": "creature"
-                }
-              ],
-              "trigger": {
-                "defendingPlayerIsEventPlayer": true,
-                "subject": {
-                  "kind": "self"
-                },
-                "when": "attacks"
-              }
-            },
-            "layer": 6
-          }
         }
       ]
     }

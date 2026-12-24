@@ -9759,6 +9759,139 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await attack(page, [['Scenario Pest', 'P2']]);
       await passUntil(page, life(page, 'P2').filter({ hasText: '38' }));
     },
+    'jadar-ghoulcaller-of-nephalia-decayed-zombie': async (page) => {
+      await passUntil(page, keyword(page, 'P1', 'Zombie', 'decayed'));
+      await expect(powerToughness(page, 'P1', 'Zombie', '2/2')).toBeVisible();
+    },
+    'marauding-mako-two-cards': async (page) => {
+      await castOnly(page, 'Scenario Purge');
+      const discarded = cardChoice(page, 'Island', 'Discard');
+      await passStackUntil(page, discarded);
+      await discarded.click();
+      await passStackUntil(page, powerToughness(page, 'P1', 'Marauding Mako', '3/3'));
+    },
+    'sidisi-brood-tyrant-one-zombie': async (page) => {
+      await castOnly(page, 'Sidisi, Brood Tyrant');
+      await passStackUntil(page, permanent(page, 'P1', 'Zombie'));
+      await expect(permanent(page, 'P1', 'Zombie')).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Zombie').locator('.stack-count-badge')).toHaveCount(0);
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Ogre')).toHaveCount(1);
+    },
+    'warden-of-the-grove-endures': async (page) => {
+      await castOnly(page, 'Scenario Bear');
+      await decide(page, 'Create a 2/2 white Spirit creature token');
+      await passStackUntil(page, powerToughness(page, 'P1', 'Spirit', '2/2'));
+      await expect(powerToughness(page, 'P1', 'Scenario Bear', '2/2')).toBeVisible();
+    },
+    'spellstutter-sprite-counters-small-spell': async (page) => {
+      await passUntil(page, page.locator('.stack li', { hasText: 'Scenario Study' }).first());
+      await castOnly(page, 'Spellstutter Sprite');
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Study'));
+      await expect(permanent(page, 'P1', 'Spellstutter Sprite')).toBeVisible();
+      await expect(logLine(page, /counter/)).toBeVisible();
+    },
+    'scrap-trawler-lesser-mana-value': async (page) => {
+      await castTargeting(page, 'Scenario Crush', ['P1', 'Scenario Relic']);
+      await passStackUntil(page, hand(page, 'Scenario Trinket'));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Relic')).toHaveCount(1);
+    },
+    'trespassers-curse-enchanted-player': async (page) => {
+      await castAtSeat(page, "Trespasser's Curse", 'P2');
+      await passUntil(page, life(page, 'P2').filter({ hasText: '39' }));
+      await expect(life(page, 'P1')).toHaveText('41');
+      await expect(permanent(page, 'P2', 'Scenario Sprite')).toBeVisible();
+    },
+    'alesha-who-smiles-at-death-returns-attacking': async (page) => {
+      await attack(page, [['Alesha, Who Smiles at Death', 'P2']]);
+      await decide(page, 'Pay {W/B}{W/B}');
+      const defender = cardChoice(page, 'P2', 'Attack');
+      await passStackUntil(page, defender);
+      await defender.click();
+      await passUntil(page, life(page, 'P2').filter({ hasText: '35' }));
+      await expect(permanent(page, 'P1', 'Scenario Bear')).toBeVisible();
+    },
+    'war-effort-brief-warrior': async (page) => {
+      await attack(page, [['Scenario Bear', 'P2']]);
+      const defender = cardChoice(page, 'P2', 'Attack');
+      await passStackUntil(page, defender);
+      await expect(permanent(page, 'P1', 'Warrior')).toBeVisible();
+      await defender.click();
+      await passUntil(page, life(page, 'P2').filter({ hasText: '35' }));
+      await passUntil(page, gameOver(page));
+      await expect(permanent(page, 'P1', 'Warrior')).toHaveCount(0);
+    },
+    'worldspine-wurm-dies-and-shuffles': async (page) => {
+      await castTargeting(page, 'Scenario Crush', ['P1', 'Worldspine Wurm']);
+      await orderTriggers(page, 'Worldspine Wurm');
+      await passStackUntil(page, stackedTokens(page, 'Wurm', 3));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Worldspine Wurm')).toHaveCount(0);
+      await expect(permanent(page, 'P1', 'Worldspine Wurm')).toHaveCount(0);
+    },
+    'refurbished-familiar-one-cannot': async (page) => {
+      await castOnly(page, 'Refurbished Familiar');
+      await passStackUntil(page, hand(page, 'Plains'));
+      await expect(hand(page, 'Forest')).toBeVisible();
+      await expect(inZone(page, 'P2', 'Graveyard', 'Island')).toHaveCount(1);
+    },
+    'voracious-fell-beast-two-food': async (page) => {
+      await castOnly(page, 'Voracious Fell Beast');
+      await passStackUntil(page, stackedTokens(page, 'Food', 2));
+      await expect(inZone(page, 'P2', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
+      await expect(inZone(page, 'P3', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
+    },
+    'monstrosity-of-the-lake-taps-and-stuns': async (page) => {
+      await castOnly(page, 'Monstrosity of the Lake');
+      await decide(page, 'Pay {5}');
+      await passStackUntil(page, tapBadge(page, 'P2', 'Scenario Bear'));
+      await expect(permanent(page, 'P2', 'Scenario Bear').locator('.counters')).toContainText(
+        'stun',
+      );
+      await expect(tapBadge(page, 'P1', 'Scenario Bear')).toHaveCount(0);
+    },
+    'darien-king-of-kjeldor-that-many': async (page) => {
+      await castAtSeat(page, 'Scenario Bolt', 'P1');
+      await decide(page, 'Yes');
+      await passStackUntil(page, stackedTokens(page, 'Soldier', 3));
+      await expect(life(page, 'P1')).toHaveText('37');
+    },
+    'pain-distributor-each-players-treasure': async (page) => {
+      await passUntil(page, permanent(page, 'P2', 'Treasure'));
+      await expect(permanent(page, 'P1', 'Treasure')).toHaveCount(0);
+    },
+    'dire-fleet-ravager-a-third': async (page) => {
+      await castOnly(page, 'Dire Fleet Ravager');
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '26' }));
+      for (const seat of ['P2', 'P3', 'P4']) await expect(life(page, seat)).toHaveText('26');
+    },
+    'celestial-mantle-doubles-life': async (page) => {
+      await attack(page, [['Scenario Bear', 'P2']]);
+      await passUntil(page, life(page, 'P1').filter({ hasText: '80' }));
+      await expect(life(page, 'P2')).toHaveText('35');
+    },
+    'deathrender-rearms': async (page) => {
+      await castTargeting(page, 'Scenario Doom', ['P1', 'Scenario Bear']);
+      await decide(page, 'Yes');
+      const titan = hand(page, 'Scenario Titan').and(actionable(page));
+      await passStackUntil(page, titan);
+      await titan.click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Titan', '7/7'));
+      await expect(inZone(page, 'P1', 'Graveyard', 'Scenario Bear')).toHaveCount(1);
+    },
+    'leveler-empties-the-library': async (page) => {
+      await castOnly(page, 'Leveler');
+      await passStackUntil(page, inZone(page, 'P1', 'Exile', 'Swamp').first());
+      await expect(inZone(page, 'P1', 'Exile', 'Plains').first()).toBeAttached();
+      await expect(permanent(page, 'P1', 'Leveler')).toBeVisible();
+    },
+    'nyleas-colossus-doubles': async (page) => {
+      await castOnly(page, "Nylea's Colossus");
+      const bear = permanent(page, 'P1', 'Scenario Bear').first();
+      await passStackUntil(page, bear.and(page.locator('.targetable')));
+      await bear.click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Bear', '4/4'));
+    },
     'banner-of-kinship-bears': async (page) => {
       await castOnly(page, 'Banner of Kinship');
       await decide(page, 'Bear');

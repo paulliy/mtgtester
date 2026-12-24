@@ -28,7 +28,9 @@ import type { GameGen } from '../decisions';
 import { optionAt } from '../decisions';
 import { battlefieldCharacteristics, matchesSelector } from '../effects/continuous';
 import { lastReadScope, withReadScope } from '../effects/layer-cache';
+import { bindTargetsX } from '../effects/targets-x';
 import { evaluateValueIn } from '../effects/values';
+import type { ValueScope } from '../cards/value';
 import { debug, emit } from '../log/log';
 import { GameOverSignal } from '../signals';
 import { legalTargetMenus, type TargetMenu } from '../targets/announcement';
@@ -776,7 +778,18 @@ function* pushTriggerOnStack(ctx: GameContext, trigger: PendingTrigger): GameGen
     }),
     kind: 'ability',
   };
-  let ability: Ability = trigger.ability;
+  const valueScope: ValueScope = {
+    ...trigger.scope,
+    controllerId: trigger.controllerId,
+    sourceCardId: trigger.sourceCardId,
+    ...(trigger.sourceObjectId === undefined ? {} : { sourceObjectId: trigger.sourceObjectId }),
+    // "X is the number of +1/+1 counters on this creature" as it died (Quirion Beastcaller).
+    ...(trigger.sourceFacts === undefined ? {} : { sourceFacts: trigger.sourceFacts }),
+    ...(trigger.triggerObjectCardId === undefined
+      ? {}
+      : { triggerObjectCardId: trigger.triggerObjectCardId }),
+  };
+  let ability: Ability = bindTargetsX(ctx, trigger.ability, valueScope);
   let activeSlots: number[] | undefined;
   let modeLabel: string | undefined;
   const modes = trigger.ability.modes;
@@ -1009,18 +1022,7 @@ function* pushTriggerOnStack(ctx: GameContext, trigger: PendingTrigger): GameGen
     // on which targets get chosen, only on the board.
     const divided = dividedOver(ability, i);
     const total =
-      divided === undefined
-        ? undefined
-        : evaluateValueIn(ctx, divided.total, {
-            ...trigger.scope,
-            controllerId: trigger.controllerId,
-            sourceCardId: trigger.sourceCardId,
-            ...(trigger.sourceObjectId === undefined
-              ? {}
-              : { sourceObjectId: trigger.sourceObjectId }),
-            // "X is the number of +1/+1 counters on this creature" as it died (Quirion Beastcaller).
-            ...(trigger.sourceFacts === undefined ? {} : { sourceFacts: trigger.sourceFacts }),
-          });
+      divided === undefined ? undefined : evaluateValueIn(ctx, divided.total, valueScope);
     const effectiveMax = total === undefined ? count.max : Math.min(count.max, total);
 
     const picked: ObjectId[] = [];
@@ -1137,6 +1139,7 @@ function* pushTriggerOnStack(ctx: GameContext, trigger: PendingTrigger): GameGen
     targets: chosen,
     card: null,
     ability,
+    ...(trigger.ability.targetsX === undefined ? {} : { unboundAbility: trigger.ability }),
     sourceColors: [...source.traits.colors],
     sourceOracleId: trigger.sourceOracleId,
     sourceCardId: trigger.sourceCardId,

@@ -12,6 +12,7 @@
     "Ability and spell copying with source filters",
     "Blocker restriction by creature selector",
     "Count of distinct names/powers",
+    "Count of objects affected by the previous effect",
     "Devour",
     "Global alternative cost for spells",
     "Grant retrace and umbra armor",
@@ -862,26 +863,6 @@
     },
     {
       "rank": 27,
-      "feature": "Count of objects affected by the previous effect",
-      "description": "Add a Value for 'for each creature destroyed/sacrificed this way' counting results of the preceding effect.",
-      "cards": 1,
-      "weightedCards": 1,
-      "weightedDecks": 22163,
-      "slotShare": 0.00002636,
-      "xmageKnown": 0,
-      "members": [
-        {
-          "name": "Voracious Fell Beast",
-          "rank": 6730,
-          "decks": 22163,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema has no value for the number of creatures sacrificed this way, so one Food token per sacrificed creature cannot be stated."
-        }
-      ]
-    },
-    {
-      "rank": 28,
       "feature": "Mana production variants",
       "description": "Add single-shared-color X mana and optional addMana.",
       "cards": 1,
@@ -901,7 +882,7 @@
       ]
     },
     {
-      "rank": 29,
+      "rank": 28,
       "feature": "Put onto battlefield tapped and attacking or attached",
       "description": "Add ops to put a card onto the battlefield tapped and attacking, or attached to a chosen creature.",
       "cards": 1,
@@ -921,7 +902,7 @@
       ]
     },
     {
-      "rank": 30,
+      "rank": 29,
       "feature": "Enter-with-counters rider on blink, reanimation and copy",
       "description": "Let blink/graveyardToBattlefield/copy-as-enters ops place (variable) +1/+1 counters on the returned object.",
       "cards": 1,
@@ -941,7 +922,7 @@
       ]
     },
     {
-      "rank": 31,
+      "rank": 30,
       "feature": "Select-by-target-player scope",
       "description": "Let selectors/ops scope to a targeted player's permanents (tap all, destroy all, return each commander).",
       "cards": 1,
@@ -961,7 +942,7 @@
       ]
     },
     {
-      "rank": 32,
+      "rank": 31,
       "feature": "Counters read from events and other permanents",
       "description": "Add Values for number/kind of counters placed in the triggering event and counters on another permanent (token P/T).",
       "cards": 2,
@@ -989,7 +970,7 @@
       ]
     },
     {
-      "rank": 33,
+      "rank": 32,
       "feature": "Counterspell riders",
       "description": "Add counter variants: counter then put on battlefield under your control, counter unless pay X with tap-lands penalty, lose life per creature for countered object's controller.",
       "cards": 1,
@@ -1009,7 +990,7 @@
       ]
     },
     {
-      "rank": 34,
+      "rank": 33,
       "feature": "Unless-you-do non-mana payments",
       "description": "Support 'unless you return a land / tap two creatures' as a choice with sacrifice-or-draw fallback.",
       "cards": 1,
@@ -1029,7 +1010,7 @@
       ]
     },
     {
-      "rank": 35,
+      "rank": 34,
       "feature": "Damage-would-kill replacement: exile instead",
       "description": "Add a this-turn replacement exiling creatures damaged by the effect that would die.",
       "cards": 1,
@@ -1049,7 +1030,7 @@
       ]
     },
     {
-      "rank": 36,
+      "rank": 35,
       "feature": "Ability cost forms",
       "description": "Add AbilityCost forms: exert this permanent, return a land you control to hand, exile a creature card from graveyard.",
       "cards": 1,
@@ -1728,6 +1709,10 @@
     },
     {
       "name": "Vexing Shusher",
+      "by": "modeled"
+    },
+    {
+      "name": "Voracious Fell Beast",
       "by": "modeled"
     },
     {

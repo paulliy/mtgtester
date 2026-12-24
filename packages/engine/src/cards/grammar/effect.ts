@@ -25,7 +25,7 @@ import type { Color, OracleCard } from '@mtg/shared';
 import { emptyCost, parseManaCost } from '../../mana/cost';
 import type { ManaUnit, ParsedManaCost } from '../../mana/cost';
 import type { ManaRestriction, SearchDestination } from '../ability';
-import { IMPLEMENTED_KEYWORDS, SELF_SUBJECT } from '../ability';
+import { DECAYED_TRIGGER, IMPLEMENTED_KEYWORDS, SELF_SUBJECT } from '../ability';
 import type {
   Ability,
   ActivatedAbility,
@@ -88,6 +88,7 @@ import {
   manaValueAtLeast,
   manaValueAtMost,
   ofType,
+  powerAtMost,
   selectorIsEventOnlyInLayer,
 } from '../selector';
 import type { Value } from '../value';
@@ -116,6 +117,12 @@ import {
 import { parseCounterListSentence } from './counter-lists';
 import { parseEachPlayerSentence } from './each-player';
 import { parseChoiceSentence, parseTemptingOffer } from './choices';
+import {
+  bindBoundToX,
+  boundedTargetBody,
+  joinedTriggerBody,
+  parseTriggerBodySentence,
+} from './trigger-bodies';
 import { parseInstruction } from './instructions';
 import { parseSharedChoice } from './shared-choices';
 import { parseMassEffect } from './mass';
@@ -997,7 +1004,11 @@ export function parseCreateTokenSentence(
     return [
       {
         op: 'createToken',
-        spec: canonicalizeToken({ ...spec, keywords: parsed.keywords }),
+        spec: canonicalizeToken({
+          ...spec,
+          keywords: parsed.keywords,
+          ...(parsed.keywords.includes('decayed') ? { triggers: [DECAYED_TRIGGER] } : {}),
+        }),
         count,
         ...(tapped ? { tapped: true } : {}),
       },
@@ -2438,7 +2449,11 @@ export function parseDepartedSourceToLibraryBlock(
   body: string,
   heads: readonly TriggerHead[],
 ): Effect[] | null {
-  const text = body.trim().replace(/\.$/, '');
+  const text = body
+    .trim()
+    .replace(/\.$/, '')
+    // "Its owner shuffles it into their library" (Lembas).
+    .replace(/^its owner shuffles it into their library$/, "shuffle it into its owner's library");
   const m = text.match(
     /^put (?:it|~) into its owner's library (second|third|fourth|fifth) from the top$/,
   );
@@ -2461,6 +2476,15 @@ export function parseDepartedSourceToLibraryBlock(
       'subject' in head &&
       head.subject.kind === 'self',
   );
+  // "When ~ is put into a graveyard from anywhere, shuffle it into …" (Worldspine Wurm): the card
+  // in the graveyard it triggered from.
+  if (
+    other?.[2] === 'shuffle' &&
+    heads.every(
+      (head) => head.when === 'putIntoGraveyardFromAnywhere' && head.subject.kind === 'self',
+    )
+  )
+    return [{ op: 'shuffleSourceFromGraveyardIntoLibrary' }];
   if (!sourceLeaves) return null;
   if (m === null)
     return [
@@ -5418,7 +5442,13 @@ function parseEffectSentenceUntraced(
     // between "target" and "card" at all — the filter group is optional, and its absence means
     // an unrestricted `cardInGraveyard` slot (any card, CR 608.2b), not "any permanent card".
     // "… with mana value less than or equal to ~'s power" (Carmen): the source's power.
-    const underPower = s.replace(/ with mana value less than or equal to (?:~'s|its) power /, ' ');
+    // "… with power 2 or less from your graveyard" (Alesha), "… with toughness …" (Colfenor).
+    const sized = s.match(/ (cards?) with (power|toughness) (\d+) or less(?= from )/);
+    const unsized = sized === null ? s : s.replace(sized[0], ` ${sized[1] as string}`);
+    const underPower = unsized.replace(
+      / with mana value less than or equal to (?:~'s|its) power /,
+      ' ',
+    );
     // "… with mana value less than X" (Scrap Welder), X announced for the ability.
     const announced = splitAnnouncedManaValue(underPower);
     const m = (announced?.text ?? underPower).match(
@@ -5427,6 +5457,8 @@ function parseEffectSentenceUntraced(
     // "… to the battlefield tapped" (Undergrowth Recon, Helping Hand).
     if (
       m &&
+      // One bound on the card, not two.
+      (sized === null || (m[4] === undefined && underPower === unsized && announced === null)) &&
       (m[8] === undefined || m[7] === 'the battlefield') &&
       (m[9] === undefined || m[7] === 'the battlefield')
     ) {
@@ -5437,13 +5469,17 @@ function parseEffectSentenceUntraced(
       const typeFilter = typePhrase === undefined ? null : parseCardFilterPhrase(typePhrase, card);
       // "with mana value 3 or less" (Sun Titan): a bound on the same graveyard card.
       const bound: Selector | undefined =
-        m[4] === undefined
-          ? underPower === s
-            ? announced?.bound
-            : { kind: 'manaValueAtMostSourcePower' }
-          : m[5] === 'less'
-            ? manaValueAtMost(Number(m[4]))
-            : manaValueAtLeast(Number(m[4]));
+        sized !== null
+          ? sized[2] === 'power'
+            ? powerAtMost(Number(sized[3]))
+            : { kind: 'toughnessAtMost', n: Number(sized[3]) }
+          : m[4] === undefined
+            ? underPower === s
+              ? announced?.bound
+              : { kind: 'manaValueAtMostSourcePower' }
+            : m[5] === 'less'
+              ? manaValueAtMost(Number(m[4]))
+              : manaValueAtLeast(Number(m[4]));
       if (typePhrase === undefined || typeFilter !== null) {
         const typed =
           bound === undefined ? typeFilter : typeFilter === null ? bound : allOf(typeFilter, bound);
@@ -6641,11 +6677,7 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
   if (
     / defending player controls\b/.test(body) &&
     heads.every(
-      (head) =>
-        head.when === 'attacks' &&
-        'subject' in head &&
-        head.subject.kind === 'permanent' &&
-        head.aggregate === undefined,
+      (head) => head.when === 'attacks' && 'subject' in head && head.aggregate === undefined,
     )
   ) {
     heads = heads.map((head) => ({ ...head, defendingPlayerIsEventPlayer: true as const }));
@@ -6885,6 +6917,23 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     const exileThen = body.match(/^(exile target [^.]+)\. if you do, (create [^.]+)\.?$/);
     if (exileThen !== null) body = `${exileThen[1]}. ${exileThen[2]}`;
   }
+  body = joinedTriggerBody(body);
+  const bounded = boundedTargetBody(
+    body.replace(/\.$/, ''),
+    card,
+    heads.every((head) => head.when === 'castsSpell'),
+  );
+  if (bounded.targetsX !== undefined) {
+    body = bounded.body;
+    // "Whenever this creature dies …, … with lesser mana value" (Scrap Trawler): its own facts are
+    // the event object's, so the head names it as one.
+    if (bounded.targetsX.kind === 'plus')
+      heads = heads.map((head) =>
+        'subject' in head && head.subject.kind === 'self'
+          ? ({ ...head, subject: { kind: 'permanent', selector: SELF } } as TriggerHead)
+          : head,
+      );
+  }
   const modalBlock = parseModalSpellBlock(body, card);
 
   // A trigger may declare targets: its controller chooses them as the ability goes on the
@@ -7118,6 +7167,9 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
   )
     return null;
 
+  const boundTargets = bounded.targetsX === undefined ? targets : bindBoundToX(targets, effects);
+  if (boundTargets === null || (bounded.targetsX !== undefined && modalBlock !== null)) return null;
+
   return heads.map((head) => ({
     kind: 'triggered' as const,
     trigger: {
@@ -7126,7 +7178,8 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
       ...(eventCondition !== undefined ? { eventCondition } : {}),
     } as TriggerSpec,
     optional,
-    targets,
+    targets: boundTargets,
+    ...(bounded.targetsX === undefined ? {} : { targetsX: bounded.targetsX }),
     effects,
     ...(modalBlock !== null ? { modes: withPrintedModes(modalBlock.modes, line) } : {}),
     ...(triggersOncePerTurn ? { triggersOncePerTurn: true as const } : {}),
@@ -7589,6 +7642,9 @@ export function parseEffectSentence(
       args[3] ?? {},
       (text) => parseEffectSentence(text, args[1], args[2], args[3]),
       (clause) => parseConditionClause(clause, args[2]),
+    ) ??
+    parseTriggerBodySentence(plainLower, args[1], args[2], args[3] ?? {}, (text) =>
+      parseEffectSentence(text, args[1], args[2], args[3]),
     ) ??
     parseCharacteristicSentence(...args) ??
     parseBecomesCopySentence(...args) ??

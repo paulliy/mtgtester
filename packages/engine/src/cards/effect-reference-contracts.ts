@@ -306,6 +306,7 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   suspendPlay: {},
   madnessCast: {},
   fabricate: {},
+  endure: { target: permanent },
   vanishingRemoveTimeCounter: {},
   miracleCast: {},
   grantUnearthToArtifactCreaturesInGraveyard: {},

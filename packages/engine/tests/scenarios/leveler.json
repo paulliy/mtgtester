@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "card": "Leveler",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "leveler-empties-the-library",
+      "title": "Leveler: the whole library is exiled",
+      "clauses": [1],
+      "instructions": ["Cast Leveler."],
+      "expectedOutcome": "Every card in P1's library is exiled.",
+      "seats": {
+        "P1": {
+          "hand": ["Leveler"],
+          "battlefield": ["Island", "Island", "Island", "Island", "Island"],
+          "libraryTop": ["Swamp", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Leveler/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Swamp", "Plains"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "library",
+            "lacks": ["Swamp", "Plains"]
+          }
+        }
+      ]
+    }
+  ]
+}

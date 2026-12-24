@@ -1899,6 +1899,13 @@
       "reason": "The grammar reads this line (batch 48)"
     },
     {
+      "name": "Hero's Blade",
+      "oracleId": "e6bcd25d-39b6-4619-8a27-9f3d87f4a17b",
+      "patchSha256": "ef042f290a8165df60e638b8ab43297b63d17e65c41d672dd211ce0600326b0a",
+      "batch": "chunk-002",
+      "reason": "The interpreter reads the printed line since coverage batch 64."
+    },
+    {
       "name": "Hero's Heirloom",
       "oracleId": "f707dfb5-dfa9-471b-ac29-5435c30069cc",
       "patchSha256": "7ee304551163a864835d9d95fe4a70d76414ab20138df1c4770baefd66981937",
@@ -2688,6 +2695,13 @@
       "patchSha256": "3be2d924a86e8842be6482e976d54f1d95aaf91010592c97918f1a1b3d04b189",
       "batch": "chunk-016",
       "reason": "Owner review on PR #72, 2026-11-17: token creation is gated on the self-sacrifice and counts entrants wrongly."
+    },
+    {
+      "name": "Moogles' Valor",
+      "oracleId": "9627ed9a-5ade-412d-bf8d-f0705b1c9405",
+      "patchSha256": "4ccf28b03457d88bcebab5f89c8b38ceb65e421838ad1470944f645935f54aa6",
+      "batch": "chunk-005",
+      "reason": "The interpreter reads the printed line since coverage batch 64."
     },
     {
       "name": "Moonstone Eulogist",

@@ -40367,10 +40367,11 @@
       "clauses": [
         {
           "oracleText": "Whenever you cast a creature spell this turn, draw a card.",
-          "implementation": [
-            "interpreter: a card for each creature spell you cast this turn (CR 603.7b)"
+          "implementation": ["interpreter: a triggered ability for one turn"],
+          "engineTestIds": [
+            "cards/glimpse-of-nature.test.ts::glimpse-of-nature-creature-spell",
+            "batch64.test.ts::glimpse-of-nature-ends"
           ],
-          "engineTestIds": ["cards/glimpse-of-nature.test.ts::glimpse-of-nature-creature-spell"],
           "viewerScenarioIds": ["glimpse-of-nature-creature-spell"]
         }
       ],
@@ -41043,6 +41044,454 @@
             "batch63.test.ts::enter-the-infinite-limit"
           ],
           "viewerScenarioIds": ["enter-the-infinite-no-maximum"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "fb3defc0-c93a-4423-9ff9-c399f8a8ef1f": {
+      "name": "Jadar, Ghoulcaller of Nephalia",
+      "oracleSha256": "039d3d7ae2ffdc90b3beb4ae6b98fe1ae39374ffcd95009fe6fcab563fe6b195",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of your end step, if you control no creatures with decayed, create a 2/2 black Zombie creature token with decayed. (It can't block. When it attacks, sacrifice it at end of combat.)",
+          "implementation": [
+            "interpreter: end step, no creature with decayed: createToken with decayed"
+          ],
+          "engineTestIds": [
+            "cards/jadar-ghoulcaller-of-nephalia.test.ts::jadar-ghoulcaller-of-nephalia-decayed-zombie",
+            "batch64.test.ts::jadar-has-one"
+          ],
+          "viewerScenarioIds": ["jadar-ghoulcaller-of-nephalia-decayed-zombie"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "e349be42-5f14-44a9-9608-281985c10e2d": {
+      "name": "Marauding Mako",
+      "oracleSha256": "b58e780b92bd860ff2c6015c9b58d5b4f3d973a7eaf2a3dac856f60da1c857a3",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever you discard one or more cards, put that many +1/+1 counters on this creature.",
+          "implementation": ["interpreter: discardsCard aggregate; triggerCount counters"],
+          "engineTestIds": ["cards/marauding-mako.test.ts::marauding-mako-two-cards"],
+          "viewerScenarioIds": ["marauding-mako-two-cards"]
+        },
+        {
+          "oracleText": "Cycling {2} ({2}, Discard this card: Draw a card.)",
+          "implementation": ["cycling"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "3fad7072-21e3-446e-a28f-615038c8bfea": {
+      "name": "Sidisi, Brood Tyrant",
+      "oracleSha256": "f53eb63544e658df5e1d84fa200709228a91cc2f33e90dda5089dffaa841d3b9",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever Sidisi enters or attacks, mill three cards.",
+          "implementation": ["interpreter: enters or attacks, mill three"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever one or more creature cards are put into your graveyard from your library, create a 2/2 black Zombie creature token.",
+          "implementation": [
+            "interpreter: aggregate creature cards from the library to your graveyard"
+          ],
+          "engineTestIds": [
+            "cards/sidisi-brood-tyrant.test.ts::sidisi-brood-tyrant-one-zombie",
+            "batch64.test.ts::sidisi-no-creatures"
+          ],
+          "viewerScenarioIds": ["sidisi-brood-tyrant-one-zombie"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "13bf8103-3db3-4ee6-a6bb-441aabfd9e41": {
+      "name": "Warden of the Grove",
+      "oracleSha256": "c7e882c5fac599cb97cefe30e217cc358fbb5f5dd1e20ea6e75356efafadf6d8",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of your end step, put a +1/+1 counter on this creature.",
+          "implementation": ["interpreter: end step counter"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever another nontoken creature you control enters, it endures X, where X is the number of counters on this creature. (Put X +1/+1 counters on the creature that entered or create an X/X white Spirit creature token.)",
+          "implementation": ["interpreter: endure triggerObject by the counters on itself"],
+          "engineTestIds": [
+            "cards/warden-of-the-grove.test.ts::warden-of-the-grove-endures",
+            "batch64.test.ts::warden-no-counters"
+          ],
+          "viewerScenarioIds": ["warden-of-the-grove-endures"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "32e60fb4-e841-4f82-9c83-5e63766e8e6f": {
+      "name": "Spellstutter Sprite",
+      "oracleSha256": "1106886a042983fad82a186cf902a21864fd417b6a568f99ca80ae33105823ac",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flash",
+          "implementation": ["static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Flying",
+          "implementation": ["static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When this creature enters, counter target spell with mana value X or less, where X is the number of Faeries you control.",
+          "implementation": ["interpreter: counter a spell with mana value at most targetsX"],
+          "engineTestIds": [
+            "cards/spellstutter-sprite.test.ts::spellstutter-sprite-counters-small-spell",
+            "batch64.test.ts::spellstutter-too-big",
+            "batch64.test.ts::spellstutter-shrinks"
+          ],
+          "viewerScenarioIds": ["spellstutter-sprite-counters-small-spell"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "164f3f85-21fc-40b7-9871-4f303ba98428": {
+      "name": "Scrap Trawler",
+      "oracleSha256": "43b95189358f195e3de8f5abae15a044c1a5ebeaa95a315f56cd1386c3ca3ef3",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever this creature dies or another artifact you control is put into a graveyard from the battlefield, return to your hand target artifact card in your graveyard with lesser mana value.",
+          "implementation": [
+            "interpreter: dies or an artifact is put into a graveyard; targetsX one less than its mana value"
+          ],
+          "engineTestIds": ["cards/scrap-trawler.test.ts::scrap-trawler-lesser-mana-value"],
+          "viewerScenarioIds": ["scrap-trawler-lesser-mana-value"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "2769751d-ca67-4d6e-93c9-9587367ae8ab": {
+      "name": "Trespasser's Curse",
+      "oracleSha256": "cac374195b937cb7fca4c623851ea09e9e87f0274d03baaeb43e964d7016c390",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Enchant player",
+          "implementation": ["enchant player"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever a creature enchanted player controls enters, that player loses 1 life and you gain 1 life.",
+          "implementation": ["interpreter: enters under the enchanted player"],
+          "engineTestIds": ["cards/trespassers-curse.test.ts::trespassers-curse-enchanted-player"],
+          "viewerScenarioIds": ["trespassers-curse-enchanted-player"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "6969a7e2-6866-4001-a139-24b3be13deae": {
+      "name": "Alesha, Who Smiles at Death",
+      "oracleSha256": "478c5cca08c4df721e136d9ab2804b84fe43ee8bd07f15619943576fe236ef1c",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "First strike",
+          "implementation": ["static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever Alesha attacks, you may pay {W/B}{W/B}. If you do, return target creature card with power 2 or less from your graveyard to the battlefield tapped and attacking.",
+          "implementation": ["interpreter: pay, then graveyardToBattlefield tapped and attacking"],
+          "engineTestIds": [
+            "cards/alesha-who-smiles-at-death.test.ts::alesha-who-smiles-at-death-returns-attacking"
+          ],
+          "viewerScenarioIds": ["alesha-who-smiles-at-death-returns-attacking"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d9bc6841-9f71-46af-ac1f-a01caee290c1": {
+      "name": "War Effort",
+      "oracleSha256": "ed9186ae443ac037005a76262df939e26818a15649f8e18a79ad8f545905fa0a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Creatures you control get +1/+0.",
+          "implementation": ["interpreter: static +1/+0"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever you attack, create a 1/1 red Warrior creature token that's tapped and attacking. Sacrifice it at the beginning of the next end step.",
+          "implementation": ["interpreter: createTokenAttacking, sacrificed at the next end step"],
+          "engineTestIds": ["cards/war-effort.test.ts::war-effort-brief-warrior"],
+          "viewerScenarioIds": ["war-effort-brief-warrior"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "254f87cc-e0c2-484d-b5e8-1ea8c366990c": {
+      "name": "Worldspine Wurm",
+      "oracleSha256": "9ed149b2dc119a2e87e94311a6c1d5e4c550fbcc154357fdce20c269f54e6d2f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Trample",
+          "implementation": ["static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When this creature dies, create three 5/5 green Wurm creature tokens with trample.",
+          "implementation": ["interpreter: three Wurm tokens"],
+          "engineTestIds": ["cards/worldspine-wurm.test.ts::worldspine-wurm-dies-and-shuffles"],
+          "viewerScenarioIds": ["worldspine-wurm-dies-and-shuffles"]
+        },
+        {
+          "oracleText": "When Worldspine Wurm is put into a graveyard from anywhere, shuffle it into its owner's library.",
+          "implementation": [
+            "interpreter: put into a graveyard from anywhere: shuffled into its owner's library"
+          ],
+          "engineTestIds": [
+            "cards/worldspine-wurm.test.ts::worldspine-wurm-dies-and-shuffles",
+            "batch64.test.ts::worldspine-wurm-discarded"
+          ],
+          "viewerScenarioIds": ["worldspine-wurm-dies-and-shuffles"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "009e1638-9055-4872-93e1-85841bce4648": {
+      "name": "Refurbished Familiar",
+      "oracleSha256": "0fdd7c3f131e21d387748ff39e5d4f42e265f4d0ae1c6a05fc385ec956409103",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)",
+          "implementation": ["affinity"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Flying",
+          "implementation": ["static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When this creature enters, each opponent discards a card. For each opponent who can't, you draw a card.",
+          "implementation": [
+            "interpreter: discardEachPlayer opponents; a card for each who could not"
+          ],
+          "engineTestIds": [
+            "cards/refurbished-familiar.test.ts::refurbished-familiar-one-cannot",
+            "batch64.test.ts::refurbished-familiar-all"
+          ],
+          "viewerScenarioIds": ["refurbished-familiar-one-cannot"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "2e037c5e-3e07-4ffc-a388-7976459f6ff7": {
+      "name": "Voracious Fell Beast",
+      "oracleSha256": "f32e395269c4061c1ca4491b4ee4929a92ef31f66ed397e941703d4103d0a1c6",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When this creature enters, each opponent sacrifices a creature of their choice. Create a Food token for each creature sacrificed this way. (It's an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")",
+          "implementation": ["interpreter: each opponent sacrifices; a Food for each"],
+          "engineTestIds": ["cards/voracious-fell-beast.test.ts::voracious-fell-beast-two-food"],
+          "viewerScenarioIds": ["voracious-fell-beast-two-food"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c5f52c7f-5dba-4d4c-8acc-068732964031": {
+      "name": "Monstrosity of the Lake",
+      "oracleSha256": "493f63a1a19c690b98ba24e386bade7b2279f24c2a65a721242da24f2c05fffa",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When Monstrosity of the Lake enters, you may pay {5}. If you do, tap all creatures your opponents control, then put a stun counter on each of those creatures. (If a permanent with a stun counter would become untapped, remove one from it instead.)",
+          "implementation": ["interpreter: pay; tapEach and a stun counter on each"],
+          "engineTestIds": [
+            "cards/monstrosity-of-the-lake.test.ts::monstrosity-of-the-lake-taps-and-stuns"
+          ],
+          "viewerScenarioIds": ["monstrosity-of-the-lake-taps-and-stuns"]
+        },
+        {
+          "oracleText": "Islandcycling {2} ({2}, Discard this card: Search your library for an Island card, reveal it, put it into your hand, then shuffle.)",
+          "implementation": ["islandcycling"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d05336cb-6157-47e7-942f-43becd67a5bf": {
+      "name": "Darien, King of Kjeldor",
+      "oracleSha256": "5792ef55ebb569f6ddb4b18367d4e5660bb70afa7e7f9054d3baaac6d2c31333",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever you're dealt damage, you may create that many 1/1 white Soldier creature tokens.",
+          "implementation": ["interpreter: dealt damage; a Soldier for each point"],
+          "engineTestIds": [
+            "cards/darien-king-of-kjeldor.test.ts::darien-king-of-kjeldor-that-many"
+          ],
+          "viewerScenarioIds": ["darien-king-of-kjeldor-that-many"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "435df16b-3dd4-446e-a643-f9478aaa47c0": {
+      "name": "Pain Distributor",
+      "oracleSha256": "4008d4cf4468767849e962d697ec90157fdd9c65d3733bdc34d30efc8ef21204",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Menace",
+          "implementation": ["static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever a player casts their first spell each turn, they create a Treasure token.",
+          "implementation": ["interpreter: the player who cast creates a Treasure"],
+          "engineTestIds": [
+            "cards/pain-distributor.test.ts::pain-distributor-each-players-treasure"
+          ],
+          "viewerScenarioIds": ["pain-distributor-each-players-treasure"]
+        },
+        {
+          "oracleText": "Whenever an artifact an opponent controls is put into a graveyard from the battlefield, this creature deals 1 damage to that player.",
+          "implementation": ["interpreter: 1 damage to the controller of the artifact"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b83080af-9616-4dc3-bc47-6ef84b9ccc1b": {
+      "name": "Dire Fleet Ravager",
+      "oracleSha256": "3f0021d08c4ceddfcad12fb2877c85c7ec74b3ae9f083ee7ffdc47d137408e6b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Menace, deathtouch",
+          "implementation": ["static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When this creature enters, each player loses a third of their life, rounded up.",
+          "implementation": [
+            "interpreter: eachPlayerLosesLife a third of their own life, rounded up"
+          ],
+          "engineTestIds": ["cards/dire-fleet-ravager.test.ts::dire-fleet-ravager-a-third"],
+          "viewerScenarioIds": ["dire-fleet-ravager-a-third"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "7417bc73-a75a-4c3a-88d2-17b43e225c2c": {
+      "name": "Celestial Mantle",
+      "oracleSha256": "5c7edad7d67a9769635f00b385ddca00970397b863bf8775126182838852f857",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Enchant creature",
+          "implementation": ["enchant creature"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Enchanted creature gets +3/+3.",
+          "implementation": ["interpreter: static +3/+3"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever enchanted creature deals combat damage to a player, double its controller's life total.",
+          "implementation": ["interpreter: doubleLifeTotal of its controller"],
+          "engineTestIds": ["cards/celestial-mantle.test.ts::celestial-mantle-doubles-life"],
+          "viewerScenarioIds": ["celestial-mantle-doubles-life"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "05ac6e5c-b773-45ed-9c74-3cd4b05bc287": {
+      "name": "Deathrender",
+      "oracleSha256": "2765f9eb80bac40ad5389d9426dd9b510d1796010e7d178ff99960bdcfb4ba3c",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Equipped creature gets +2/+2.",
+          "implementation": ["interpreter: static +2/+2"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever equipped creature dies, you may put a creature card from your hand onto the battlefield and attach this Equipment to it.",
+          "implementation": ["interpreter: handToBattlefield with attachSource"],
+          "engineTestIds": [
+            "cards/deathrender.test.ts::deathrender-rearms",
+            "batch64.test.ts::deathrender-declined"
+          ],
+          "viewerScenarioIds": ["deathrender-rearms"]
+        },
+        {
+          "oracleText": "Equip {2}",
+          "implementation": ["equip"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ba1d34ab-7529-4f47-a5e7-7d8f66d7b901": {
+      "name": "Leveler",
+      "oracleSha256": "56cb5adb94477660f7e0afd7a6cf37e78036132a50aa2615cc7954a16572c917",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When this creature enters, exile all cards from your library.",
+          "implementation": ["interpreter: exileLibraryTop all"],
+          "engineTestIds": ["cards/leveler.test.ts::leveler-empties-the-library"],
+          "viewerScenarioIds": ["leveler-empties-the-library"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "3d73dfd6-fd74-453f-b323-6505825caf4c": {
+      "name": "Nylea's Colossus",
+      "oracleSha256": "960872495be83a76b896867d9718b5c3831381a3bd0fc81e75b7db417f06d8a7",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Constellation — Whenever this creature or another enchantment you control enters, double target creature's power and toughness until end of turn.",
+          "implementation": ["interpreter: doublePowerTarget with toughness"],
+          "engineTestIds": ["cards/nyleas-colossus.test.ts::nyleas-colossus-doubles"],
+          "viewerScenarioIds": ["nyleas-colossus-doubles"]
         }
       ],
       "gameplayAiScenarioIds": []

@@ -8,6 +8,7 @@ import type { Condition } from '../condition';
 import { SELF_SUBJECT, type TriggerHead, type TriggerSubject } from '../ability';
 import { allOf, anyOf, ofSupertype, ofType, SELF, type Selector } from '../selector';
 import { parseTriggerSubject } from './subject';
+import { enchantedPlayerHeads } from './trigger-bodies';
 import { parseAmount } from './words';
 
 export interface EventHead {
@@ -41,6 +42,8 @@ export function parseEventHead(
 ): EventHead | null {
   return (
     parsePlayerEvent(line) ??
+    parseEnchantedPlayers(line, parseHead) ??
+    parseSelfFromAnywhere(line) ??
     parsePlayed(line, parseHead) ??
     parseCompound(line, parseHead) ??
     parseLeavesAlive(line, parseHead) ??
@@ -289,6 +292,10 @@ function parsePlayerEvent(line: string): EventHead | null {
   const dice = line.match(/^whenever you roll one or more dice, (.*)$/);
   if (dice !== null)
     return { heads: [{ when: 'rollsDice', player: 'you' }], body: dice[1] as string };
+  // "Whenever you're dealt damage, … that many …" (Darien): the amount of each event.
+  const dealt = line.match(/^whenever you(?:'re| are) dealt damage, (.*)$/);
+  if (dealt !== null && /\bthat (?:many|much)\b/.test(dealt[1] as string))
+    return { heads: [{ when: 'playerDealtDamage', player: 'you' }], body: dealt[1] as string };
   // "Whenever an opponent is dealt noncombat damage" (Chandra's Spitfire): any source's. The event
   // player of this head is the source's controller, so a body about "that player" is not read.
   const burned = line.match(
@@ -321,9 +328,49 @@ function parsePlayerEvent(line: string): EventHead | null {
       ...(change[1] === undefined ? {} : { eventCondition: { kind: 'yourTurn' } }),
     };
   const discard = line.match(/^whenever you discard one or more cards, (.*)$/);
-  if (discard !== null && ONCE_EACH_TURN.test(discard[1] as string))
-    return { heads: [{ when: 'discardsCard', player: 'you' }], body: discard[1] as string };
+  if (discard !== null)
+    return {
+      heads: [
+        {
+          when: 'discardsCard',
+          player: 'you',
+          ...(ONCE_EACH_TURN.test(discard[1] as string) ? {} : { aggregate: true as const }),
+        },
+      ],
+      body: discard[1] as string,
+    };
   return null;
+}
+
+/** "Whenever a creature enchanted player controls enters" (Trespasser's Curse), on a Curse. */
+function parseEnchantedPlayers(line: string, parseHead: ParseHead): EventHead | null {
+  const phrase = ' enchanted player controls ';
+  const [first, rest, ...more] = line.split(phrase);
+  if (first === undefined || rest === undefined || more.length > 0 || first.includes(','))
+    return null;
+  const parsed = parseHead(`${first} an opponent controls ${rest}`);
+  if (parsed === null || !isPlain(parsed)) return null;
+  const heads = enchantedPlayerHeads(parsed.heads);
+  return heads === null ? null : { heads, body: parsed.body };
+}
+
+/** "When ~ is put into a graveyard from anywhere" (Worldspine Wurm): the card's own ability. */
+function parseSelfFromAnywhere(line: string): EventHead | null {
+  const m = line.match(
+    /^when(?:ever)? (?:~|this card) is put into a graveyard from anywhere, (.*)$/,
+  );
+  return m === null
+    ? null
+    : {
+        heads: [
+          {
+            when: 'putIntoGraveyardFromAnywhere',
+            subject: { kind: 'self' },
+            fromAnyOrigin: true,
+          },
+        ],
+        body: m[1] as string,
+      };
 }
 
 /**
@@ -375,6 +422,17 @@ function parseCompound(line: string, parseHead: ParseHead): EventHead | null {
   // "When you cast this spell and whenever this creature attacks" (Cityscape Leveler).
   const two = line.match(/^(when(?:ever)? [^,]+?) and (when(?:ever)? [^,]+), (.*)$/);
   if (two !== null) return both(two[1] as string, two[2] as string, two[3] as string);
+  // "Whenever this creature dies or another artifact you control is put into a graveyard from the
+  // battlefield" (Scrap Trawler): never the same object, so never one event twice.
+  const dies = line.match(
+    /^whenever (~|this creature) dies or (another [^,]+? is put into a graveyard from the battlefield), (.*)$/,
+  );
+  if (dies !== null)
+    return both(
+      `whenever ${dies[1] as string} dies`,
+      `whenever ${dies[2] as string}`,
+      dies[3] as string,
+    );
   // "Whenever this creature or a commander you control attacks alone" (Ironsoul Enforcer): one
   // event with two ways to match, so a source that is also a commander triggers once.
   const alone = line.match(/^whenever (?:~|this creature) or (an? [^,]+?) attacks alone, (.*)$/);
@@ -412,16 +470,26 @@ function parseLeavesAlive(line: string, parseHead: ParseHead): EventHead | null 
  */
 function parseCardsIntoGraveyard(line: string, parseHead: ParseHead): EventHead | null {
   const m = line.match(
-    /^whenever one or more ((?:[a-z]+ )?card)s are put into your graveyard from anywhere( during your turn)?, (.*)$/,
+    /^whenever one or more ((?:[a-z]+ )?card)s are put into your graveyard from (anywhere|your library)( during your turn)?, (.*)$/,
   );
-  if (m === null || !ONCE_EACH_TURN.test(m[3] as string)) return null;
+  if (m === null) return null;
+  const body = m[4] as string;
   const single = parseHead(
-    `whenever a ${m[1] as string} is put into your graveyard from anywhere, ${m[3] as string}`,
+    `whenever a ${m[1] as string} is put into your graveyard from anywhere, ${body}`,
   );
   if (single === null || !isPlain(single)) return null;
+  const heads: TriggerHead[] = [];
+  for (const head of single.heads) {
+    if (head.when !== 'putIntoGraveyardFromAnywhere') return null;
+    heads.push({
+      ...head,
+      ...(m[2] === 'your library' ? { cardFrom: 'library' as const } : {}),
+      ...(ONCE_EACH_TURN.test(body) ? {} : { aggregate: true as const }),
+    });
+  }
   return {
-    heads: single.heads,
+    heads,
     body: single.body,
-    ...(m[2] === undefined ? {} : { eventCondition: { kind: 'yourTurn' } }),
+    ...(m[3] === undefined ? {} : { eventCondition: { kind: 'yourTurn' } }),
   };
 }

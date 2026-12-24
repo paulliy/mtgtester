@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "card": "Worldspine Wurm",
+  "supportCards": [
+    {
+      "name": "Scenario Crush",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target permanent."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "worldspine-wurm-dies-and-shuffles",
+      "title": "Worldspine Wurm: both abilities when it dies",
+      "clauses": [2, 3],
+      "instructions": ["Destroy Worldspine Wurm with Scenario Crush."],
+      "expectedOutcome": "P1 creates three 5/5 Wurms, and Worldspine Wurm is shuffled into its owner's library.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Crush"],
+          "battlefield": ["Worldspine Wurm", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Crush/",
+          "targets": ["Worldspine Wurm"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Worldspine Wurm: When this creature dies/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Wurm", "Wurm", "Wurm"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "library",
+            "has": ["Worldspine Wurm"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "lacks": ["Worldspine Wurm"]
+          }
+        }
+      ]
+    }
+  ]
+}

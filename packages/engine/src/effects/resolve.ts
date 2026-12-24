@@ -308,6 +308,25 @@ function* enterExtrasAttacking(
 }
 
 /**
+ * A card put onto the battlefield attacking (Alesha, Preeminent Captain): it attacks a player or
+ * planeswalker its controller chooses, though it was never declared as an attacker (CR 508.4). If
+ * its controller isn't the attacking player, or combat is over, it just enters (CR 508.4a, 506.3b).
+ */
+function* entersAttacking(
+  ctx: GameContext,
+  controller: EnginePlayerState,
+  sourceName: string,
+  entered: EngineObject | null,
+): GameGen<void> {
+  const perm = entered === null ? undefined : findPermanent(ctx, entered.id);
+  if (perm === undefined || controller.id !== ctx.state.currentTurnPlayer) return;
+  const defenders = opponentsOf(ctx, controller.id)
+    .filter((player) => !player.hasLost)
+    .map((player) => player.id);
+  yield* enterExtrasAttacking(ctx, controller, sourceName, [perm], defenders, false);
+}
+
+/**
  * One delayed trigger that sacrifices or exiles a group of tokens one effect created (mobilize's
  * "Sacrifice them at the beginning of the next end step", myriad's "exile the tokens at end of
  * combat"): a single stack object for the group, as printed.
@@ -3577,6 +3596,7 @@ function* executeAbilityEffects(
       }
     } else yield* closeLifelinkBatch();
     enterOp(ctx, source.name, effect.op);
+    ctx.state.instructionNum = (ctx.state.instructionNum ?? 0) + 1;
     switch (effect.op) {
       case 'transformSelf': {
         const current = sourcePermanent();
@@ -6664,6 +6684,14 @@ function* executeAbilityEffects(
             unableLife > 0
           )
             loseLife(ctx, selection.player, unableLife);
+        if (effect.opponentsUnableDraw === true)
+          yield* drawCards(
+            ctx,
+            controller,
+            selections.filter(
+              (selection) => selection.player.id !== controller.id && selection.cards.length === 0,
+            ).length,
+          );
         break;
       }
       case 'gainLife':
@@ -8757,6 +8785,10 @@ function* executeAbilityEffects(
         break;
       }
       case 'exileLibraryTop': {
+        if (effect.all === true) {
+          yield* moveObjects(ctx, [...controller.library], { zone: 'exile' });
+          break;
+        }
         if (effect.player === 'each') {
           if (effect.grantCastUntilEot === true)
             throw new Error('exileLibraryTop for each player grants no cast permission');
@@ -9260,6 +9292,53 @@ function* executeAbilityEffects(
         else
           createdThisResolution.push(
             ...createTokens(ctx, SERVO_1_1, effect.count, controller.id, false),
+          );
+        break;
+      }
+      case 'endure': {
+        const count = amountOf(effect.count);
+        if (count <= 0) break;
+        // Gone or not, its controller may still create the token; counters then go nowhere.
+        const targetId = ref(effect.target);
+        const perm = targetId === null ? undefined : findPermanent(ctx, targetId);
+        const player = perm === undefined ? controller : playerById(ctx, perm.controllerId);
+        const outcome = yield {
+          decisionType: 'general' as const,
+          player: player.id,
+          prompt: `${source.name}: endure ${count}.`,
+          presentationSource: presentedSource(ctx, source),
+          options: [
+            ...(perm === undefined
+              ? []
+              : [
+                  {
+                    type: 'endureCounters',
+                    description: `Put ${count} +1/+1 counter${count === 1 ? '' : 's'} on ${perm.name}`,
+                  },
+                ]),
+            {
+              type: 'endureSpirit',
+              description: `Create a ${count}/${count} white Spirit creature token`,
+            },
+          ],
+        };
+        if (perm !== undefined && outcome.index === 0)
+          yield* addCounters(ctx, source, perm, '+1/+1', count);
+        else
+          createdThisResolution.push(
+            ...createTokens(
+              ctx,
+              creatureToken({
+                name: 'Spirit',
+                subtypes: ['Spirit'],
+                colors: ['W'],
+                power: count,
+                toughness: count,
+              }),
+              1,
+              player.id,
+              false,
+            ),
           );
         break;
       }
@@ -10851,6 +10930,8 @@ function* executeAbilityEffects(
           }),
           ...(effect.becomes === undefined ? {} : { becomes: effect.becomes }),
         });
+        if (effect.attacking === true)
+          yield* entersAttacking(ctx, controller, source.name, entered);
         if (effect.gainsHaste === true && entered !== null && entered.zone === 'battlefield')
           ctx.state.effects.push({
             id: `eff-${ctx.state.nextObjectNum++}`,
@@ -11114,6 +11195,8 @@ function* executeAbilityEffects(
           effect.count,
           effect.tapped === true,
           effect.stay,
+          effect.attacking === true,
+          effect.attachSource === true,
         );
         break;
       }
@@ -11449,7 +11532,8 @@ function* executeAbilityEffects(
         if (perm !== undefined) {
           // Doubling N times adds the power 2^N - 1 times over (CR 701.10b).
           const times = effect.times === undefined ? 1 : Math.max(0, amountOf(effect.times));
-          const currentPower = computeCharacteristics(ctx, perm).power * (2 ** times - 1);
+          const now = computeCharacteristics(ctx, perm);
+          const currentPower = now.power * (2 ** times - 1);
           ctx.state.effects.push({
             id: `eff-${ctx.state.nextObjectNum++}`,
             sourceId: source.cardId,
@@ -11457,7 +11541,7 @@ function* executeAbilityEffects(
             targetCardIds: [perm.cardId],
             kind: 'ptDelta',
             power: currentPower,
-            toughness: 0,
+            toughness: effect.toughness === true ? now.toughness : 0,
             timestamp: ctx.state.nextTimestamp++,
           });
         }
@@ -15117,6 +15201,8 @@ function* handToBattlefield(
   count: 'one' | 'any',
   tapped = false,
   stay?: TemporaryStay,
+  attacking = false,
+  attachSource = false,
 ): GameGen<void> {
   for (;;) {
     const eligible = handToBattlefieldCandidates(ctx, source, player, filter, manaValue);
@@ -15144,6 +15230,15 @@ function* handToBattlefield(
       controllerId: player.id,
       ...(tapped ? { entersTapped: true } : {}),
     });
+    if (attacking) yield* entersAttacking(ctx, player, source.name, entered);
+    if (attachSource && entered !== null) {
+      const equipment = ctx.state.battlefield.find(
+        (perm) =>
+          perm.cardId === source.cardId && (source.id === undefined || perm.id === source.id),
+      );
+      const host = findPermanent(ctx, entered.id);
+      if (equipment !== undefined && host !== undefined) attachPermanent(ctx, equipment, host);
+    }
     if (stay !== undefined && entered !== null) applyTemporaryStay(ctx, source, entered, stay);
     if (count === 'one') break;
   }

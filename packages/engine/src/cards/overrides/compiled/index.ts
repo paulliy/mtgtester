@@ -2687,59 +2687,6 @@ const BATCH_CHUNK_002: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: 'e6bcd25d-39b6-4619-8a27-9f3d87f4a17b',
-    name: "Hero's Blade",
-    handledLines: [
-      'Whenever a legendary creature you control enters, you may attach this Equipment to it.',
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'permanent',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'supertype',
-                    value: 'Legendary',
-                  },
-                  {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                ],
-              },
-            },
-          },
-          optional: true,
-          targets: [],
-          effects: [
-            {
-              op: 'attach',
-              what: 'source',
-              to: 'triggerObject',
-            },
-          ],
-          description:
-            'Whenever a legendary creature you control enters, you may attach this Equipment to it.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-002',
-    patchSha256: 'ef042f290a8165df60e638b8ab43297b63d17e65c41d672dd211ce0600326b0a',
-    behaviorSha256: '02cea572e0b2b249fc6d873fda221c687eb6bacd29d17cb56ec19510ac9b1f8f',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'a6899b94-427d-4851-a474-4087e0a0918a',
     name: "In Garruk's Wake",
     handledLines: [
@@ -8893,75 +8840,6 @@ const BATCH_CHUNK_005: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-005',
     patchSha256: 'd638b90562751400419fabcc631bf88bf2eac018eb4ea73d6a8b5d9d29719e64',
     behaviorSha256: '0617e1626242fa51e834a74ad3acc364f7e92766b8f7b55d32352e15de4a04d6',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: '9627ed9a-5ade-412d-bf8d-f0705b1c9405',
-    name: "Moogles' Valor",
-    handledLines: [
-      'For each creature you control, create a 1/2 white Moogle creature token with lifelink. Then creatures you control gain indestructible until end of turn.',
-    ],
-    def: {
-      spellAbility: {
-        kind: 'spell',
-        targets: [],
-        effects: [
-          {
-            op: 'createToken',
-            spec: {
-              name: 'Moogle',
-              typeLine: 'Creature — Moogle',
-              types: ['Creature'],
-              subtypes: ['Moogle'],
-              colors: ['W'],
-              power: 1,
-              toughness: 2,
-              keywords: ['lifelink'],
-            },
-            count: {
-              kind: 'countPermanents',
-              selector: {
-                kind: 'allOf',
-                of: [
-                  {
-                    kind: 'controller',
-                    who: 'you',
-                  },
-                  {
-                    kind: 'type',
-                    value: 'Creature',
-                  },
-                ],
-              },
-              scope: 'you',
-            },
-          },
-          {
-            op: 'grantKeywordEachUntilEot',
-            selector: {
-              kind: 'allOf',
-              of: [
-                {
-                  kind: 'controller',
-                  who: 'you',
-                },
-                {
-                  kind: 'type',
-                  value: 'Creature',
-                },
-              ],
-            },
-            keyword: 'indestructible',
-          },
-        ],
-        description:
-          'For each creature you control, create a 1/2 white Moogle creature token with lifelink. Then creatures you control gain indestructible until end of turn.',
-      },
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-005',
-    patchSha256: '4ccf28b03457d88bcebab5f89c8b38ceb65e421838ad1470944f645935f54aa6',
-    behaviorSha256: '7baadc65048a768b555ee316770ad7cf499d9641d1864a37c6a64b12e6e2f012',
     acceptedBy: 'main-thread',
   },
   {

@@ -1176,6 +1176,7 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
     [
       'powerOfTriggerObject',
       'toughnessOfTriggerObject',
+      'manaValueOfTriggerObject',
       'countersOnTriggerObject',
       'aurasYouControlledAttachedToTriggerObject',
       'triggerObjectMatches',

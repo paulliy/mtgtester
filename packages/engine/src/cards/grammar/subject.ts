@@ -1792,6 +1792,25 @@ export function parseTriggerSubject(
       m === null ? null : parseTriggerSubjectUntraced(`${m[1] ?? ''}${m[2] as string}`, args[1]);
     if (rest !== null) result = allOf(ofSupertype('Legendary'), rest);
   }
+  if (result === null) {
+    // "a creature you control that's enchanted or equipped" (Reyav), "a creature you control with
+    // mana value 5 or greater" (Doc Ock's Tentacles).
+    const m = args[0].match(
+      /^(.+?)(?: (that's enchanted or equipped)| with mana value (\d+) or (greater|less))$/,
+    );
+    const base = m === null ? null : parseTriggerSubjectUntraced(m[1] as string, args[1]);
+    if (m !== null && base !== null) {
+      const n = Number(m[3]);
+      result = allOf(
+        base,
+        m[2] !== undefined
+          ? anyOf({ kind: 'isEnchanted' }, { kind: 'isEquipped' })
+          : m[4] === 'less'
+            ? manaValueAtMost(n)
+            : manaValueAtLeast(n),
+      );
+    }
+  }
   if (result === null) noteSlotFailure('subject', args[0]);
   return result;
 }

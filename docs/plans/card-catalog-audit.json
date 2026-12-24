@@ -5565,7 +5565,7 @@
     },
     {
       "sourceFile": "packages/engine/src/cards/overrides/draconic-destruction.ts",
-      "uniqueOracleIds": 18,
+      "uniqueOracleIds": 17,
       "reviewedOracleIds": 32,
       "grandfatheredOracleIds": 0,
       "status": "reviewed"
@@ -5774,6 +5774,13 @@
     }
   ],
   "interpreterRestored": [
+    {
+      "oracleId": "63394e24-a456-4cc6-9885-8c62447b050a",
+      "name": "Tyrant's Familiar",
+      "sourceFile": "packages/engine/src/cards/overrides/draconic-destruction.ts",
+      "restoredIn": "coverage-batch64",
+      "note": "Registration deleted: the interpreter reads 'target creature defending player controls' in a creature's own attack trigger as the same target; its tests still pass."
+    },
     {
       "oracleId": "f4310dfd-52eb-4c1f-b1ad-bfbc9b50fe7b",
       "name": "Nova Flame",

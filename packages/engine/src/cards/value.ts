@@ -232,7 +232,13 @@ export type Value =
   /** `of` multiplied — Thrakkus's "double the power of each Dragon". */
   | { kind: 'times'; of: Value; n: number }
   /** "Half the number of Zombies you control, rounded down" (Endless Ranks of the Dead). */
-  | { kind: 'half'; of: Value; round: 'up' | 'down' }
+  | {
+      kind: 'half';
+      of: Value;
+      round: 'up' | 'down';
+      /** "A third of their life" (Dire Fleet Ravager): divided by 3 instead of 2. */
+      by?: 3;
+    }
   /**
    * `of` while the condition holds, else 0: "enters with a +1/+1 counter on it if you control a
    * permanent with mana value 4 or greater" (Ascendant Packleader), read as it enters.
@@ -472,6 +478,8 @@ export type Value =
   | { kind: 'powerOfTriggerObject' }
   /** "that creature's toughness" in a trigger watching another object, as it last existed. */
   | { kind: 'toughnessOfTriggerObject' }
+  /** The mana value of the object whose event triggered this, as it last existed ("lesser …"). */
+  | { kind: 'manaValueOfTriggerObject' }
   | { kind: 'cardsInTargetHand'; target: EffectRef }
   /** "The number of cards in that player's graveyard" (Keening Stone). */
   | { kind: 'cardsInTargetGraveyard'; target: EffectRef }
@@ -521,8 +529,8 @@ export function lifeBelowStarting(ctx: GameContext, playerId: PlayerId): number 
 
 export const constant = (n: number): Value => ({ kind: 'const', n });
 
-export const halfOf = (n: number, round: 'up' | 'down'): number =>
-  round === 'up' ? Math.ceil(n / 2) : Math.floor(n / 2);
+export const halfOf = (n: number, round: 'up' | 'down', by = 2): number =>
+  round === 'up' ? Math.ceil(n / by) : Math.floor(n / by);
 
 /**
  * The card types a card can have, for graveyard-type counting (CR 205.2a). Kindred was named
@@ -631,6 +639,7 @@ export function isDynamicValue(value: Value): boolean {
     case 'youLostLifeThisTurn':
     case 'powerOfTriggerObject':
     case 'toughnessOfTriggerObject':
+    case 'manaValueOfTriggerObject':
     case 'cardsInTargetHand':
     case 'cardsInTargetGraveyard':
     case 'totalLifeLostThisTurn':
@@ -829,6 +838,7 @@ export function needsScope(value: Value): boolean {
     case 'youLostLifeThisTurn':
     case 'powerOfTriggerObject':
     case 'toughnessOfTriggerObject':
+    case 'manaValueOfTriggerObject':
     case 'cardsInTargetHand':
     case 'cardsInTargetGraveyard':
     case 'totalLifeLostThisTurn':
@@ -960,7 +970,7 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
     case 'times':
       return evaluateValue(ctx, value.of, scope) * value.n;
     case 'half':
-      return halfOf(evaluateValue(ctx, value.of, scope), value.round);
+      return halfOf(evaluateValue(ctx, value.of, scope), value.round, value.by);
     case 'cardTypesInAllGraveyards':
       return cardTypesInAllGraveyards(ctx);
     case 'cardTypesInYourGraveyard':
@@ -1126,6 +1136,7 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
     case 'youLostLifeThisTurn':
     case 'powerOfTriggerObject':
     case 'toughnessOfTriggerObject':
+    case 'manaValueOfTriggerObject':
     case 'cardsInTargetHand':
     case 'cardsInTargetGraveyard':
     case 'totalLifeLostThisTurn':
