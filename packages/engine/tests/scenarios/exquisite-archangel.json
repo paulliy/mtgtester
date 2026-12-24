@@ -13,32 +13,21 @@
     {
       "id": "exquisite-archangel-save",
       "title": "Exquisite Archangel: a second life",
-      "clauses": [
-        2
-      ],
-      "instructions": [
-        "At 4 life, cast Scenario Blast, 7 damage, at yourself."
-      ],
+      "clauses": [2],
+      "instructions": ["At 4 life, cast Scenario Blast, 7 damage, at yourself."],
       "expectedOutcome": "Exquisite Archangel is exiled and P1 has 40 life.",
       "seats": {
         "P1": {
           "life": 4,
-          "hand": [
-            "Scenario Blast"
-          ],
-          "battlefield": [
-            "Exquisite Archangel",
-            "Mountain"
-          ]
+          "hand": ["Scenario Blast"],
+          "battlefield": ["Exquisite Archangel", "Mountain"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "/^Cast Scenario Blast/",
-          "targets": [
-            "P1"
-          ]
+          "targets": ["P1"]
         }
       ],
       "expect": [
@@ -52,9 +41,7 @@
           "zone": {
             "player": "P1",
             "zone": "exile",
-            "has": [
-              "Exquisite Archangel"
-            ]
+            "has": ["Exquisite Archangel"]
           }
         }
       ]

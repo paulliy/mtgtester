@@ -5,9 +5,7 @@
     {
       "id": "luck-bobblehead-roll",
       "title": "Luck Bobblehead: roll the dice",
-      "clauses": [
-        2
-      ],
+      "clauses": [2],
       "instructions": [
         "With all four Bobbleheads on the battlefield, activate Luck Bobblehead with one Wastes."
       ],

@@ -19,26 +19,15 @@
     {
       "id": "perception-bobblehead-cast",
       "title": "Perception Bobblehead: a free spell",
-      "clauses": [
-        2
-      ],
+      "clauses": [2],
       "instructions": [
         "With two Bobbleheads, activate Perception Bobblehead with three Wastes. Cast Scenario Charm from the top two cards."
       ],
       "expectedOutcome": "P1 has 45 life and Island is no longer on top.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Perception Bobblehead",
-            "Luck Bobblehead",
-            "Wastes",
-            "Wastes",
-            "Wastes"
-          ],
-          "libraryTop": [
-            "Island",
-            "Scenario Charm"
-          ]
+          "battlefield": ["Perception Bobblehead", "Luck Bobblehead", "Wastes", "Wastes", "Wastes"],
+          "libraryTop": ["Island", "Scenario Charm"]
         }
       },
       "script": [

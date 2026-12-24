@@ -14,21 +14,14 @@
     {
       "id": "hex-parasite-feed",
       "title": "Hex Parasite: feed on counters",
-      "clauses": [
-        1
-      ],
+      "clauses": [1],
       "instructions": [
         "Activate Hex Parasite with X = 2, two Wastes and one Swamp, targeting P2’s Scenario Bear, which has two +1/+1 counters. Remove both."
       ],
       "expectedOutcome": "Scenario Bear is 2/2 and Hex Parasite is 3/1.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Hex Parasite",
-            "Swamp",
-            "Wastes",
-            "Wastes"
-          ]
+          "battlefield": ["Hex Parasite", "Swamp", "Wastes", "Wastes"]
         },
         "P2": {
           "battlefield": [
@@ -45,9 +38,7 @@
         {
           "player": "P1",
           "choose": "/Hex Parasite.*X=2/",
-          "targets": [
-            "Scenario Bear"
-          ]
+          "targets": ["Scenario Bear"]
         },
         {
           "player": "P1",

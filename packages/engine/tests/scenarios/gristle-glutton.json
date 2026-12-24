@@ -14,25 +14,16 @@
     {
       "id": "gristle-glutton-blight",
       "title": "Gristle Glutton: blight",
-      "clauses": [
-        1
-      ],
+      "clauses": [1],
       "instructions": [
         "Tap Gristle Glutton, put the -1/-1 counter on Scenario Bear, then discard Island."
       ],
       "expectedOutcome": "Scenario Bear is 1/1 and P1 draws Swamp.",
       "seats": {
         "P1": {
-          "hand": [
-            "Island"
-          ],
-          "battlefield": [
-            "Gristle Glutton",
-            "Scenario Bear"
-          ],
-          "libraryTop": [
-            "Swamp"
-          ]
+          "hand": ["Island"],
+          "battlefield": ["Gristle Glutton", "Scenario Bear"],
+          "libraryTop": ["Swamp"]
         }
       },
       "script": [
@@ -57,18 +48,14 @@
           "zone": {
             "player": "P1",
             "zone": "hand",
-            "has": [
-              "Swamp"
-            ]
+            "has": ["Swamp"]
           }
         },
         {
           "zone": {
             "player": "P1",
             "zone": "graveyard",
-            "has": [
-              "Island"
-            ]
+            "has": ["Island"]
           }
         }
       ]

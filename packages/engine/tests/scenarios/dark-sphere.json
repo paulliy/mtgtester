@@ -13,31 +13,22 @@
     {
       "id": "dark-sphere-half",
       "title": "Dark Sphere: half the damage",
-      "clauses": [
-        1
-      ],
+      "clauses": [1],
       "instructions": [
         "Cast Scenario Burn, 5 damage, at yourself. With it on the stack, sacrifice Dark Sphere and choose Scenario Burn."
       ],
       "expectedOutcome": "2 damage is prevented and P1 has 37 life.",
       "seats": {
         "P1": {
-          "hand": [
-            "Scenario Burn"
-          ],
-          "battlefield": [
-            "Dark Sphere",
-            "Mountain"
-          ]
+          "hand": ["Scenario Burn"],
+          "battlefield": ["Dark Sphere", "Mountain"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "/^Cast Scenario Burn/",
-          "targets": [
-            "P1"
-          ]
+          "targets": ["P1"]
         },
         {
           "player": "P1",
@@ -59,9 +50,7 @@
           "zone": {
             "player": "P1",
             "zone": "graveyard",
-            "has": [
-              "Dark Sphere"
-            ]
+            "has": ["Dark Sphere"]
           }
         }
       ]

@@ -25,26 +25,13 @@
     {
       "id": "platinum-emperion-fixed",
       "title": "Platinum Emperion: nothing changes",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Cast Scenario Toll, Scenario Mend, then Scenario Blast at yourself."
-      ],
+      "clauses": [1],
+      "instructions": ["Cast Scenario Toll, Scenario Mend, then Scenario Blast at yourself."],
       "expectedOutcome": "P1 still has 40 life.",
       "seats": {
         "P1": {
-          "hand": [
-            "Scenario Toll",
-            "Scenario Mend",
-            "Scenario Blast"
-          ],
-          "battlefield": [
-            "Platinum Emperion",
-            "Mountain",
-            "Mountain",
-            "Mountain"
-          ]
+          "hand": ["Scenario Toll", "Scenario Mend", "Scenario Blast"],
+          "battlefield": ["Platinum Emperion", "Mountain", "Mountain", "Mountain"]
         }
       },
       "script": [
@@ -59,9 +46,7 @@
         {
           "player": "P1",
           "choose": "/^Cast Scenario Blast/",
-          "targets": [
-            "P1"
-          ]
+          "targets": ["P1"]
         }
       ],
       "expect": [

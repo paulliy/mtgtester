@@ -15,35 +15,22 @@
     {
       "id": "horde-of-notions-play",
       "title": "Horde of Notions: play an Elemental",
-      "clauses": [
-        2
-      ],
+      "clauses": [2],
       "instructions": [
         "Activate Horde of Notions with one land of each type, targeting Scenario Cinder, an Elemental card in your graveyard, and cast it."
       ],
       "expectedOutcome": "Scenario Cinder is on the battlefield.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Horde of Notions",
-            "Plains",
-            "Island",
-            "Swamp",
-            "Mountain",
-            "Forest"
-          ],
-          "graveyard": [
-            "Scenario Cinder"
-          ]
+          "battlefield": ["Horde of Notions", "Plains", "Island", "Swamp", "Mountain", "Forest"],
+          "graveyard": ["Scenario Cinder"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "/Horde of Notions/",
-          "targets": [
-            "Scenario Cinder"
-          ]
+          "targets": ["Scenario Cinder"]
         },
         {
           "player": "P1",
@@ -55,9 +42,7 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Scenario Cinder"
-            ]
+            "has": ["Scenario Cinder"]
           }
         }
       ]

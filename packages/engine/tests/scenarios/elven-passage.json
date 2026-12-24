@@ -15,22 +15,15 @@
     {
       "id": "elven-passage-behold",
       "title": "Elven Passage: behold an Elf",
-      "clauses": [
-        1
-      ],
+      "clauses": [1],
       "instructions": [
         "Tap and sacrifice Elven Passage, paying 1 life, and find Forest. You control Scenario Archer, an Elf."
       ],
       "expectedOutcome": "Forest is untapped and P1 has 39 life.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Elven Passage",
-            "Scenario Archer"
-          ],
-          "libraryTop": [
-            "Forest"
-          ]
+          "battlefield": ["Elven Passage", "Scenario Archer"],
+          "libraryTop": ["Forest"]
         }
       },
       "script": [

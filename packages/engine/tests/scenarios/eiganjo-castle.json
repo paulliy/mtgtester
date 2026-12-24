@@ -21,40 +21,27 @@
     {
       "id": "eiganjo-castle-guard",
       "title": "Eiganjo Castle: guard a legend",
-      "clauses": [
-        2
-      ],
+      "clauses": [2],
       "instructions": [
         "Tap Eiganjo Castle and pay {W} from Plains, targeting Scenario Captain, a 3/3. Then cast Scenario Flare, 3 damage, at it."
       ],
       "expectedOutcome": "2 of the damage is prevented and Scenario Captain survives.",
       "seats": {
         "P1": {
-          "hand": [
-            "Scenario Flare"
-          ],
-          "battlefield": [
-            "Eiganjo Castle",
-            "Plains",
-            "Mountain",
-            "Scenario Captain"
-          ]
+          "hand": ["Scenario Flare"],
+          "battlefield": ["Eiganjo Castle", "Plains", "Mountain", "Scenario Captain"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "/Eiganjo Castle/",
-          "targets": [
-            "Scenario Captain"
-          ]
+          "targets": ["Scenario Captain"]
         },
         {
           "player": "P1",
           "choose": "/^Cast Scenario Flare/",
-          "targets": [
-            "Scenario Captain"
-          ]
+          "targets": ["Scenario Captain"]
         }
       ],
       "expect": [
@@ -62,9 +49,7 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Scenario Captain"
-            ]
+            "has": ["Scenario Captain"]
           }
         }
       ]

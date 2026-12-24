@@ -22,25 +22,17 @@
     {
       "id": "night-soil-grow",
       "title": "Night Soil: grow a Saproling",
-      "clauses": [
-        1
-      ],
+      "clauses": [1],
       "instructions": [
         "Activate Night Soil with one Wastes, exiling two creature cards from P2’s graveyard."
       ],
       "expectedOutcome": "P1 has a Saproling and P2’s graveyard is empty.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Night Soil",
-            "Wastes"
-          ]
+          "battlefield": ["Night Soil", "Wastes"]
         },
         "P2": {
-          "graveyard": [
-            "Scenario Bear",
-            "Scenario Imp"
-          ]
+          "graveyard": ["Scenario Bear", "Scenario Imp"]
         }
       },
       "script": [
@@ -58,19 +50,14 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Saproling"
-            ]
+            "has": ["Saproling"]
           }
         },
         {
           "zone": {
             "player": "P2",
             "zone": "exile",
-            "has": [
-              "Scenario Bear",
-              "Scenario Imp"
-            ]
+            "has": ["Scenario Bear", "Scenario Imp"]
           }
         }
       ]

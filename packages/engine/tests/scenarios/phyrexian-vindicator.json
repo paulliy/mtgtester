@@ -13,38 +13,27 @@
     {
       "id": "phyrexian-vindicator-reflect",
       "title": "Phyrexian Vindicator: send it back",
-      "clauses": [
-        2
-      ],
+      "clauses": [2],
       "instructions": [
         "Cast Scenario Ray, 3 damage, at Phyrexian Vindicator and send the damage to P2."
       ],
       "expectedOutcome": "The Vindicator takes no damage and P2 has 37 life.",
       "seats": {
         "P1": {
-          "hand": [
-            "Scenario Ray"
-          ],
-          "battlefield": [
-            "Phyrexian Vindicator",
-            "Mountain"
-          ]
+          "hand": ["Scenario Ray"],
+          "battlefield": ["Phyrexian Vindicator", "Mountain"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "/^Cast Scenario Ray/",
-          "targets": [
-            "Phyrexian Vindicator"
-          ]
+          "targets": ["Phyrexian Vindicator"]
         },
         {
           "player": "P1",
           "choose": "Targets for Phyrexian Vindicator",
-          "targets": [
-            "P2"
-          ]
+          "targets": ["P2"]
         }
       ],
       "expect": [
@@ -58,9 +47,7 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Phyrexian Vindicator"
-            ]
+            "has": ["Phyrexian Vindicator"]
           }
         }
       ]
