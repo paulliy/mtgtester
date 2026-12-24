@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "card": "Brave the Sands",
+  "supportCards": [
+    {
+      "name": "Scenario Guard",
+      "typeLine": "Creature — Soldier",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "1",
+      "toughness": "6"
+    },
+    {
+      "name": "Scenario Raider",
+      "typeLine": "Creature — Orc",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Scout",
+      "typeLine": "Creature — Orc",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "brave-the-sands-two",
+      "title": "Brave the Sands: block two attackers",
+      "clauses": [
+        2
+      ],
+      "instructions": [
+        "P2 attacks you with two creatures. Block both with Scenario Guard."
+      ],
+      "expectedOutcome": "You still have 40 life, and Scenario Guard survived 5 damage.",
+      "turn": {
+        "player": "P2",
+        "number": 5
+      },
+      "seats": {
+        "P2": {
+          "battlefield": [
+            "Scenario Raider",
+            "Scenario Scout"
+          ]
+        },
+        "P1": {
+          "battlefield": [
+            "Brave the Sands",
+            "Scenario Guard"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "Declare attackers",
+          "targets": [
+            "P1",
+            "P1"
+          ]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare blockers",
+          "targets": [
+            "Scenario Raider"
+          ]
+        },
+        {
+          "player": "P1",
+          "choose": "/also blocks Scenario Scout/"
+        },
+        {
+          "player": "P1",
+          "choose": "/All 1 damage to Scenario Raider/"
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": [
+              "Scenario Guard"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "brave-the-sands-vigilance",
+      "title": "Brave the Sands: vigilance",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "Attack P2 with Scenario Guard."
+      ],
+      "expectedOutcome": "P2 is at 39 life, and Scenario Guard is untapped.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Brave the Sands",
+            "Scenario Guard"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": [
+            "P2"
+          ]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 39
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Guard",
+            "equals": false
+          }
+        }
+      ]
+    }
+  ]
+}

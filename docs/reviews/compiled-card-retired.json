@@ -2991,6 +2991,13 @@
       "reason": "The interpreter now reads colored trigger subjects and singular colored permanents (batch 33)."
     },
     {
+      "name": "Oath of Jace",
+      "oracleId": "dc92b420-8ac7-4478-a287-3d897357be08",
+      "patchSha256": "03e793ffac3e3b4ba36a7607dd654ba4dad05059c256a04e78a77f9b0ffe95ab",
+      "batch": "chunk-011",
+      "reason": "The grammar reads this line now"
+    },
+    {
       "name": "Ondu Cleric",
       "oracleId": "f4232466-dd6a-49bf-be6c-95905c3ded17",
       "patchSha256": "e90ecf6985f9e3606dbb43a8977c708e28f577f0a2798667c493050cf0250812",
@@ -4424,6 +4431,13 @@
       "patchSha256": "302b99b0a78877734e263c7fa7c1c90ad29a2a7893c1bf73020dbeba756f786b",
       "batch": "chunk-001",
       "reason": "The interpreter now reads +X/+X and -X/-X target pumps (batch 34)."
+    },
+    {
+      "name": "Ugin's Insight",
+      "oracleId": "ad7b9db0-e061-4360-9b81-0408d18d971d",
+      "patchSha256": "8adf7201c41a55bb091ba7e36f287a0c7fdd5715b8b18ab1ac9639a1b3083e7e",
+      "batch": "chunk-011",
+      "reason": "The grammar reads this line now"
     },
     {
       "name": "Ultimecia, Temporal Threat",

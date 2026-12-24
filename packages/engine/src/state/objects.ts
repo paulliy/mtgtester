@@ -536,7 +536,7 @@ function applyControllerTransition(
   perm.attacking = null;
   perm.attackingPlaneswalker = null;
   perm.attackedPlaneswalkerRemoved = false;
-  perm.blocking = null;
+  stopBlocking(perm);
   perm.statuses = perm.statuses.filter((status) => status !== 'attacking' && status !== 'blocking');
   // A planeswalker that changes controller is removed from combat (CR 506.4): creatures attacking
   // it stay attacking but attack nothing. Marked here, not lazily, so regaining it can't undo that.
@@ -1046,6 +1046,27 @@ export function makePermanent(
   };
 }
 
+/** Every attacker a creature is blocking: one, or more when it can block additional creatures. */
+export function blockedAttackers(perm: EnginePermanent): readonly ObjectId[] {
+  return perm.blocking === null ? [] : [perm.blocking, ...(perm.alsoBlocking ?? [])];
+}
+
+/** The creature blocks nothing any more. */
+export function stopBlocking(perm: EnginePermanent): void {
+  perm.blocking = null;
+  delete perm.alsoBlocking;
+}
+
+/** One attacker left combat: the creature goes on blocking any others it blocks. */
+export function stopBlockingAttacker(perm: EnginePermanent, attackerId: ObjectId): void {
+  const blocked = blockedAttackers(perm);
+  if (!blocked.includes(attackerId)) return;
+  const [first, ...rest] = blocked.filter((id) => id !== attackerId);
+  perm.blocking = first ?? null;
+  if (rest.length > 0) perm.alsoBlocking = rest;
+  else delete perm.alsoBlocking;
+}
+
 /**
  * Remove a permanent from combat (CR 506.4): it stops being an attacking, blocking, blocked or
  * unblocked creature. An attacker it was blocking REMAINS blocked (CR 509.1h), so its id stays in
@@ -1056,11 +1077,11 @@ export function removeFromCombat(ctx: GameContext, perm: EnginePermanent): void 
   perm.attacking = null;
   perm.attackingPlaneswalker = null;
   perm.attackedPlaneswalkerRemoved = false;
-  perm.blocking = null;
+  stopBlocking(perm);
   perm.blockedByOrdered = [];
   perm.statuses = perm.statuses.filter((st) => st !== 'attacking' && st !== 'blocking');
   for (const other of ctx.state.battlefield) {
-    if (other.blocking === perm.id) other.blocking = null;
+    stopBlockingAttacker(other, perm.id);
   }
 }
 
@@ -4224,6 +4245,8 @@ export interface TriggerEventSubject {
   targetingStackId?: ObjectId;
   /** `blocks`: the attacking creature this blocker blocked, by object. */
   blockedObjectId?: ObjectId;
+  /** A `blocks` event for a further creature the same blocker blocks (CR 509.3a, 509.3b). */
+  additionalBlock?: true;
   /** `leavesBattlefield`: the zone this permanent went to. */
   toZone?: Zone;
   /** `countersPut`: the counter kinds this placement put on the permanent. */
@@ -5208,6 +5231,13 @@ function queueObjectEventTriggers(
             debug(ctx, 'stack', `trigger not queued: ${source.name} — condition false at event`);
             continue;
           }
+          // "Whenever ~ blocks" triggers once however many creatures it blocks; only "blocks a
+          // creature" abilities, which use the blocked creature, trigger for each (CR 509.3a-b).
+          if (
+            first.additionalBlock === true &&
+            !ability.effects.some((effect) => effect.op === 'returnBlockedCreatureAtEndOfCombat')
+          )
+            continue;
           // "This ability triggers only once each turn": the object's first firing this turn is
           // the only one, even within one simultaneous event. An effect that makes it trigger
           // additional times only raises how many times it would trigger (CR 603.2d); the
@@ -6226,6 +6256,7 @@ export function spellManaValue(def: CardDefinition, announcedX: number | undefin
     cost.colorless +
     (cost.hybrid?.length ?? 0) +
     (cost.phyrexian?.length ?? 0) +
+    (cost.snow ?? 0) +
     (cost.x ?? 0) * (announcedX ?? 0)
   );
 }

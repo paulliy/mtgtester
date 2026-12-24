@@ -25,7 +25,7 @@ export function queueSpellCopy(
     ...original,
     ...(original.triggerScope === undefined
       ? {}
-      : { triggerScope: { ...original.triggerScope, manaSpent: 0, treasureManaSpent: 0 } }),
+      : { triggerScope: { ...original.triggerScope, manaSpent: 0, treasureManaSpent: 0, snowManaSpent: 0 } }),
     id,
     sourceId: id,
     card: null,

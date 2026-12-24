@@ -117,6 +117,7 @@ function addManaCosts(a: ParsedManaCost, b: ParsedManaCost): ParsedManaCost {
     ...((a.x ?? 0) + (b.x ?? 0) > 0 ? { x: (a.x ?? 0) + (b.x ?? 0) } : {}),
     ...(hybrid.length > 0 ? { hybrid } : {}),
     ...(phyrexian.length > 0 ? { phyrexian } : {}),
+    ...((a.snow ?? 0) + (b.snow ?? 0) > 0 ? { snow: (a.snow ?? 0) + (b.snow ?? 0) } : {}),
   };
 }
 function resolveCastAbility(
@@ -1429,6 +1430,7 @@ function* proposeCast(
     triggerScope: {
       manaSpent: manaPayment.manaSpent,
       treasureManaSpent: manaPayment.treasureManaSpent,
+      snowManaSpent: manaPayment.snowManaSpent,
       ...costFacts,
     },
   });

@@ -1804,6 +1804,10 @@ function manaSources(
         ...(first.hasteWhen === undefined ? {} : { hasteWhen: first.hasteWhen }),
         ...(first.persistent === true ? { persistent: true } : {}),
         ...(first.oncePerTurn === true ? { oncePerTurn: true as const } : {}),
+        // Mana a rider adds comes from the rider's own permanent, so only plain production counts.
+        ...(chars.supertypes.includes('Snow') && (first.productionSpec?.riders ?? []).length === 0
+          ? { snow: true as const }
+          : {}),
         ...(first.manualOnly === true || first.onlyAsInstant === true
           ? { handOnly: true as const }
           : {}),

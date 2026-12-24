@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "card": "Graven Lore",
+  "scenarios": [
+    {
+      "id": "graven-lore-scry",
+      "title": "Graven Lore: scry 2",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "Cast Graven Lore with two snow lands and three plain ones. Keep both cards on top."
+      ],
+      "expectedOutcome": "You scried 2 and drew Swamp, Mountain and Plains.",
+      "seats": {
+        "P1": {
+          "hand": [
+            "Graven Lore"
+          ],
+          "battlefield": [
+            "Snow-Covered Island",
+            "Snow-Covered Forest",
+            "Island",
+            "Island",
+            "Island"
+          ],
+          "libraryTop": [
+            "Swamp",
+            "Mountain",
+            "Plains"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Graven Lore/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Keep Swamp on top/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Keep Mountain on top/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Keep the current/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": [
+              "Swamp",
+              "Mountain",
+              "Plains"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

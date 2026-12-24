@@ -78,7 +78,9 @@ export function smartYieldContexts(state: PlayerBoardState, action?: LegalAction
       (p.blocking !== null &&
         (p.controller === you ||
           state.battlefield.some(
-            (attacker) => attacker.id === p.blocking && attacker.controller === you,
+            (attacker) =>
+              (attacker.id === p.blocking || p.alsoBlocking?.includes(attacker.id) === true) &&
+              attacker.controller === you,
           ))),
   );
   if (participants.length === 0) return contexts;
@@ -107,6 +109,7 @@ export function smartYieldContexts(state: PlayerBoardState, action?: LegalAction
       p.attacking,
       p.attackingPlaneswalker ?? null,
       p.blocking,
+      ...(p.alsoBlocking ?? []),
       p.blockedBy,
       p.damageMarked,
     ])

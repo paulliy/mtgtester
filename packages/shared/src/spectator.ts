@@ -82,6 +82,8 @@ export interface SpectatorPermanent extends SpectatorCard {
   attackingPlaneswalker?: ObjectId | null;
   /** Set while in combat: the attacker this creature is blocking. */
   blocking: ObjectId | null;
+  /** The further attackers it blocks, when it can block more than one. */
+  alsoBlocking?: ObjectId[];
   /** For attackers: blockers in damage-assignment order (CR 509.2). */
   blockedBy: ObjectId[];
   /** Keyword abilities the engine currently grants this permanent. */

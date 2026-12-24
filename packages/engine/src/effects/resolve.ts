@@ -9225,6 +9225,37 @@ function* executeAbilityEffects(
         }
         break;
       }
+      case 'distributeCounters': {
+        const total = amountOf(effect.total);
+        const recipients = ctx.state.battlefield.filter(
+          (perm) =>
+            perm.controllerId === controller.id &&
+            matchesSelector(ctx, perm, effect.selector, source),
+        );
+        const assigned = new Map<string, number>();
+        for (let left = total; left > 0 && recipients.length > 0; left--) {
+          const chosen = yield* chooseCard(ctx, {
+            player: controller.id,
+            prompt: `${source.name}: put a ${effect.counter} counter on a permanent (${left} left)`,
+            cards: recipients,
+            type: 'putCounter',
+            verb: 'Put a counter',
+            describe: (perm) =>
+              `Put a ${effect.counter} counter on ${perm.name} (${(assigned.get(perm.id) ?? 0) + 1})`,
+            ...(left === total
+              ? { decline: { type: 'decline', description: 'Choose nothing', verb: 'Choose none' } }
+              : {}),
+          });
+          if (chosen === null) break;
+          assigned.set(chosen.id, (assigned.get(chosen.id) ?? 0) + 1);
+        }
+        for (const [id, count] of assigned) {
+          const recipient = findPermanent(ctx, id);
+          if (recipient !== undefined)
+            yield* addCounters(ctx, source, recipient, effect.counter, count);
+        }
+        break;
+      }
       case 'moveCounters': {
         const fromId = ref(effect.from);
         const toId = ref(effect.to);
@@ -13372,6 +13403,12 @@ function* executeAbilityEffects(
         const targetId = ref(effect.target);
         const target = targetId === null ? undefined : findPermanent(ctx, targetId);
         if (target !== undefined) target.mustBlockThisTurn = true;
+        break;
+      }
+      case 'setBlocksAnyNumberThisTurn': {
+        const targetId = ref(effect.target);
+        const target = targetId === null ? undefined : findPermanent(ctx, targetId);
+        if (target !== undefined) target.blocksAnyNumberTurn = ctx.state.turnNumber;
         break;
       }
       case 'extraCombatPhase':
@@ -18471,6 +18508,7 @@ export function* payManaCost(
   /** Haste the mana gives the spell it paid for, for a turn or for good. */
   spellHaste?: true | 'permanent';
   treasureManaSpent: number;
+  snowManaSpent: number;
   manaSpent: number;
   /** Creatures tapped for convoke: each paid one mana of the cost (CR 702.51a). */
   creaturesConvoked: number;
@@ -18709,6 +18747,7 @@ export function* payManaCost(
         : { uncounterableWhen: source.uncounterableWhen }),
       ...(source.hasteWhen === undefined ? {} : { hasteWhen: source.hasteWhen }),
       ...(fromTreasure ? { fromTreasure: true as const } : {}),
+      ...(source.snow === true ? { snow: true as const } : {}),
       ...(source.persistent === true ? { persistent: true } : {}),
       ...(source.convoke === true ? { convoked: true as const } : {}),
     }));
@@ -18796,6 +18835,8 @@ export function* payManaCost(
       purpose.kind === 'castSpell'
         ? spent.filter((entry) => entry.fromTreasure === true).length
         : 0,
+    snowManaSpent:
+      purpose.kind === 'castSpell' ? spent.filter((entry) => entry.snow === true).length : 0,
     manaSpent,
     creaturesConvoked: spent.filter((entry) => entry.convoked === true).length,
   };

@@ -124,6 +124,13 @@ const artTag = computed(() => {
   return typeParts.value.supertypes[0] ?? null;
 });
 
+/** Everything a creature blocks: usually one attacker, more when it can block additional ones. */
+function blockedNames(p: SpectatorPermanent): string {
+  return [p.blocking ?? '', ...(p.alsoBlocking ?? [])]
+    .map((id) => props.nameById?.get(id) ?? id)
+    .join(', ');
+}
+
 /**
  * The ink bar across the top in combat, kept short so it fits a tile: "→ P3" for whom it attacks,
  * "Blocks Lab Ox" for what it blocks. The combat lane says the rest.
@@ -137,7 +144,7 @@ const combatTag = computed(() => {
     const label = props.nameById?.get(target) ?? target;
     return `→ ${label}${p.blockedBy.length > 0 ? ' · blocked' : ''}`;
   }
-  if (p.blocking !== null) return `Blocks ${props.nameById?.get(p.blocking) ?? p.blocking}`;
+  if (p.blocking !== null) return `Blocks ${blockedNames(p)}`;
   return null;
 });
 
@@ -152,7 +159,7 @@ const statusLines = computed(() => {
     const target = p.attackingPlaneswalker ?? p.attacking;
     out.push(`Attacking ${props.nameById?.get(target) ?? target}`);
   }
-  if (p.blocking !== null) out.push(`Blocking ${props.nameById?.get(p.blocking) ?? p.blocking}`);
+  if (p.blocking !== null) out.push(`Blocking ${blockedNames(p)}`);
   if (p.ringBearer !== undefined)
     out.push(`Ring-bearer (the Ring has tempted its controller ${p.ringBearer}×)`);
   return out;

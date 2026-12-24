@@ -467,7 +467,8 @@ function manaValueOf(def: CardDefinition): number {
     colored +
     cost.colorless +
     (cost.hybrid?.length ?? 0) +
-    (cost.phyrexian?.length ?? 0)
+    (cost.phyrexian?.length ?? 0) +
+    (cost.snow ?? 0)
   );
 }
 
