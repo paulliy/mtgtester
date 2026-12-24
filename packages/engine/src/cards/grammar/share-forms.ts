@@ -19,6 +19,7 @@ import {
   YOURS,
   type Selector,
 } from '../selector';
+import { ZOMBIE_2_2_BLACK } from '../tokens';
 import { constant, type Value } from '../value';
 
 import { parseDynamicCountValue } from './amount';
@@ -526,15 +527,7 @@ function parseEveryPlayer(s: string, card: OracleCard, opts: EventFormOptions): 
     return [
       {
         op: 'eachPlayerDiscardsHandForTokens',
-        spec: {
-          name: 'Zombie',
-          typeLine: 'Creature — Zombie',
-          types: ['Creature'],
-          subtypes: ['Zombie'],
-          colors: ['B'],
-          power: 2,
-          toughness: 2,
-        },
+        spec: ZOMBIE_2_2_BLACK,
       },
     ];
   if (
