@@ -129,6 +129,25 @@ test('Doorkeeper Thrull normally casts on an opponent turn and suppresses the in
   await expect(page.locator('.log .line').filter({ hasText: 'gains 1 life' })).toHaveCount(0);
 });
 
+test('with a spell on the stack, the answer and whole hand cards stay on screen at any window size', async ({
+  page,
+}) => {
+  await runScenario(page, 'Doorkeeper Thrull: flash in before an opposing creature enters');
+  await expect(page.locator('.stack')).toContainText('Lab Opponent Artifact Creature');
+  const pass = page.getByRole('button', { name: 'Pass priority', exact: true });
+  const card = page.locator('.hand .hand-card').first();
+  for (const size of [
+    { width: 2560, height: 1080 },
+    { width: 1920, height: 1080 },
+    { width: 1440, height: 900 },
+    { width: 1180, height: 640 },
+  ]) {
+    await page.setViewportSize(size);
+    await expect(pass).toBeInViewport({ ratio: 0.99 });
+    await expect(card).toBeInViewport({ ratio: 0.99 });
+  }
+});
+
 test('Hushbringer casts normally, retains flying and lifelink, and suppresses creature entry triggers', async ({
   page,
 }) => {
