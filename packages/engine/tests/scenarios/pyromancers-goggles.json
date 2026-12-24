@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "card": "Pyromancer's Goggles",
+  "supportCards": [
+    {
+      "name": "Scenario Bolt",
+      "typeLine": "Instant",
+      "manaCost": "{R}",
+      "oracleText": "Scenario Bolt deals 3 damage to any target."
+    },
+    {
+      "name": "Scenario Relic",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": "When Scenario Relic enters, you gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "pyromancers-goggles-copies-red-spell",
+      "title": "Pyromancer's Goggles: its mana copies a red instant, and the copy may pick a new target",
+      "clauses": [1],
+      "instructions": [
+        "Cast Scenario Bolt (3 damage to any target) at P2 with the mana from Pyromancer's Goggles. Aim the copy at P3."
+      ],
+      "expectedOutcome": "The original deals 3 to P2 (37) and the copy deals 3 to P3 (37).",
+      "seats": {
+        "P1": {
+          "battlefield": ["Pyromancer's Goggles"],
+          "hand": ["Scenario Bolt"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bolt/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "P3"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 37
+          }
+        },
+        {
+          "event": {
+            "type": "spellCopied",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "pyromancers-goggles-other-spell-not-copied",
+      "title": "Pyromancer's Goggles: a spell that isn't a red instant or sorcery is not copied",
+      "clauses": [1],
+      "instructions": [
+        "Cast Scenario Relic, a colorless artifact, with the mana from Pyromancer's Goggles."
+      ],
+      "expectedOutcome": "One Scenario Relic enters, so P1 gains 3 life once (43).",
+      "seats": {
+        "P1": {
+          "battlefield": ["Pyromancer's Goggles"],
+          "hand": ["Scenario Relic"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Relic/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "event": {
+            "type": "spellCopied",
+            "count": 0
+          }
+        }
+      ]
+    }
+  ]
+}

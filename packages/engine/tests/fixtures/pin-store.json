@@ -1687,6 +1687,7 @@
     "PuPu UFO": "70eeb74d9f4d44d656d76d859149cc5d9d6161619687da6d20db276a9f0f33db",
     "Pyre of Heroes": "8ec5256c69ebd0b5c5600915ad8fae8097a94875e8cf24ea0292f7b63d88a305",
     "Pyrewood Gearhulk": "c5d3b4c3633a4484be503aa18856cdc91b7e830d80b5bdcbda8f97d595fd7aad",
+    "Pyromancer's Goggles": "b18fabae75a7767acf8306f2d50a50bef2b21ea1368ac3e193025679b341677b",
     "Queen Allenal of Ruadach": "0a196282a0213107fdbb59458d7334ed2fc84cc3a8e17a800d50333f8e708e0c",
     "Quest for Renewal": "46172ec320abb5900bf36213035323f1559a255f243f5107b0b06e9ab40fd334",
     "Quickbeam, Upstart Ent": "90af6c192aa624f705e717186c1857fbaa5edbcc1d9495ff0cab068bb54b4235",
@@ -55865,6 +55866,34 @@
       "oracleText": "All creatures able to block this creature do so.",
       "power": "0",
       "toughness": "1",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "b18fabae75a7767acf8306f2d50a50bef2b21ea1368ac3e193025679b341677b": {
+      "oracleId": "f76bcbfe-483f-4e63-8425-76feca1abf3e",
+      "scryfallId": "f340d8a4-196a-4433-807c-b7124e96e44f",
+      "name": "Pyromancer's Goggles",
+      "manaCost": "{5}",
+      "cmc": 5,
+      "colors": [],
+      "colorIdentity": [
+        "R"
+      ],
+      "typeLine": "Legendary Artifact",
+      "supertypes": [
+        "Legendary"
+      ],
+      "types": [
+        "Artifact"
+      ],
+      "subtypes": [],
+      "oracleText": "{T}: Add {R}. When that mana is spent to cast a red instant or sorcery spell, copy that spell and you may choose new targets for the copy.",
+      "power": null,
+      "toughness": null,
       "loyalty": null,
       "defense": null,
       "keywords": [],

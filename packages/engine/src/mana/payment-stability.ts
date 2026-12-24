@@ -313,9 +313,9 @@ export function counterIsInert(
   );
 }
 
-/** A gate that reads power or toughness, so a static that moves only those can open it. */
-export function gateReadsPower(condition: Condition | undefined): boolean {
-  return condition !== undefined && /power|toughness/i.test(JSON.stringify(condition));
+/** A gate or count that reads power or toughness, so a static that moves only those can move it. */
+export function readsPower(value: Condition | Selector | undefined): boolean {
+  return value !== undefined && /power|toughness/i.test(JSON.stringify(value));
 }
 
 /** Definitions are replaced whole, never edited (`ctx.defs.set`), so one answer per object. */
@@ -681,6 +681,15 @@ const RULES_IRRELEVANT_TO_PRODUCTION: ReadonlySet<string> = new Set([
   'opponentDiscardMayGoToLibraryTop',
   'targetingCostIncrease',
   'ignoresHexproof',
+  // Which creatures may block (Vorrac Battlehorns: one of these at the table dropped the bound, and
+  // an unpayable {6}{U} beside a Lotus Blossom took 23 seconds, random deck 2179), a player's
+  // hexproof, combat damage, and land plays and draws, none of which a payment makes.
+  'blockRestriction',
+  'controllerHexproof',
+  'combatDamageCantBePrevented',
+  'cantPlayLands',
+  'drawLimit',
+  'drawReplacement',
   'opponentsWardDoesntTrigger',
   'loyaltyTwiceEachTurn',
   'equipAtInstantSpeed',
