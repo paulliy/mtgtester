@@ -33,6 +33,12 @@
       "power": "1",
       "toughness": "1",
       "oracleText": ""
+    },
+    {
+      "name": "Scenario Balm",
+      "typeLine": "Sorcery",
+      "manaCost": "{G}",
+      "oracleText": "Replicate {1}{G} (When you cast this spell, copy it for each time you paid its replicate cost.)\nYou gain 2 life."
     }
   ],
   "scenarios": [
@@ -135,6 +141,52 @@
             "player": "P2",
             "zone": "exile",
             "has": ["Scenario Elk"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gonti-any-type-pays-replicate",
+      "title": "Gonti, Lord of Luxury: mana of any type also pays the exiled card's replicate cost",
+      "clauses": [2],
+      "instructions": [
+        "Cast Gonti targeting P2; exile Scenario Balm face down.",
+        "Cast Scenario Balm ({G}) and pay its replicate cost ({1}{G}) once, all with three Swamps."
+      ],
+      "expectedOutcome": "The spell and its copy each give you 2 life, for 44.",
+      "seats": {
+        "P1": {
+          "hand": ["Gonti, Lord of Luxury"],
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Swamp", "Swamp", "Swamp", "Swamp"]
+        },
+        "P2": {
+          "libraryTop": ["Scenario Ant", "Scenario Balm", "Scenario Bee", "Scenario Cat"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Gonti/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Targets for Gonti/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "Exile face down Scenario Balm"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Balm.*replicate/i"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 44
           }
         }
       ]
