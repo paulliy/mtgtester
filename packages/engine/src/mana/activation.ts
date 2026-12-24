@@ -49,8 +49,15 @@ export function withoutReserved(
 interface ActivationPlan {
   /** Mana sources the payment may use once the tap and sacrifice costs are assigned. */
   sources: ReturnType<typeof manaSourcesFor>;
-  /** Object ids the ability's own sacrifice costs take; no mana ability may use them. */
-  reservedForSacrifice: ReadonlySet<string>;
+  /** What the ability's own costs keep away from the mana payment. */
+  reservation: ActivationReservation;
+}
+
+export interface ActivationReservation {
+  /** Object ids no mana ability may sacrifice: this cost taps them or takes them away itself. */
+  objectIds: ReadonlySet<string>;
+  /** Card ids this cost still has to tap; no mana ability may tap them either. */
+  tappedCardIds: readonly string[];
 }
 
 /**
@@ -67,6 +74,7 @@ function planActivation(
   mana: ParsedManaCost,
   x: number,
   unavailable: readonly string[],
+  tappedAlready: ReadonlySet<string>,
 ): ActivationPlan | null {
   // A cost that takes cards from the hand (Pack Rat's discard) is paid before the mana here, so a
   // hand mana source (Simian Spirit Guide) could be that card or leave too few to pay it. Fail
@@ -98,11 +106,26 @@ function planActivation(
     sourceOracleId: source.oracleId,
   });
   const scope = costSource(source);
-  const reserved = new Set<string>();
+  // "{1}, Sacrifice this creature" (Nettle Guard): it leaves for this cost, so no other part of it
+  // may take it. Phyrexian Altar did, and the one card reached the graveyard twice.
+  const reserved = new Set<string>(
+    costs.some((c) => c.kind === 'sacrificeSelf' || c.kind === 'exileSelf') ? [source.id] : [],
+  );
+  // "{1}, {T}": mana abilities come before any cost is paid (CR 601.2g), so a source sacrificed for
+  // mana is gone when it has to tap. Its own cost may still sacrifice it once it is tapped.
+  const tapsSource = costs.some((c) => c.kind === 'tap');
+  // The same goes for a permanent another part of the cost taps (The Shire beside Phyrexian Altar).
+  const plannedTaps: EnginePermanent[] = [];
 
   function leaf(): ActivationPlan | null {
     // A mana source's own tap cost (Springleaf Drum) may not tap a permanent the ability's tap
     // costs already take.
+    const objectIds = new Set([
+      ...reserved,
+      ...tappedAlready,
+      ...plannedTaps.map((p) => p.id),
+      ...(tapsSource ? [source.id] : []),
+    ]);
     const usable = withoutReserved(
       ctx,
       sources.flatMap((s) => {
@@ -111,16 +134,19 @@ function planActivation(
         const taps = s.taps.map((group) => group.filter((id) => !excluded.has(id)));
         return taps.some((group) => group.length === 0) ? [] : [{ ...s, taps }];
       }),
-      reserved,
+      objectIds,
     );
     return planPayment(mana, player.manaEntries, usable, allows, lifeBudget(ctx, player)) === null
       ? null
-      : { sources: usable, reservedForSacrifice: new Set(reserved) };
+      : {
+          sources: usable,
+          reservation: { objectIds, tappedCardIds: plannedTaps.map((p) => p.cardId) },
+        };
   }
 
-  // Sacrifices come after taps. A permanent tapped for one cost may still be sacrificed for
-  // another, and `unavailable` (the source and a candidate being tapped) only keeps permanents
-  // away from the mana payment and the tap costs; each sacrifice takes a distinct permanent.
+  // Sacrifices come after taps. A permanent tapped for one part of this cost may still be
+  // sacrificed for another, just not for its mana, so `reserved` leaves the planned taps out;
+  // each sacrifice takes a distinct permanent.
   function visitSacrifice(index: number): ActivationPlan | null {
     const cost = sacrifices[index];
     if (cost === undefined) return leaf();
@@ -173,7 +199,9 @@ function planActivation(
         const value = crew ? Math.max(0, crewPower(ctx, p)) : 1;
         if (value === 0) continue;
         excluded.add(p.cardId);
+        plannedTaps.push(p);
         const result = choose(i + 1, remaining - value);
+        plannedTaps.pop();
         excluded.delete(p.cardId);
         if (result !== null) return result;
       }
@@ -184,7 +212,11 @@ function planActivation(
   return visitTap(0);
 }
 
-/** Reserve distinct permanents for tap costs before asking the mana solver to spend them. */
+/**
+ * Reserve distinct permanents for tap costs before asking the mana solver to spend them.
+ * `unavailable` card ids may not be tapped, for the cost or for mana; `tappedAlready` object ids
+ * were tapped for this same cost, so no mana ability may sacrifice them.
+ */
 export function activationManaSources(
   ctx: GameContext,
   player: EnginePlayerState,
@@ -193,21 +225,24 @@ export function activationManaSources(
   mana: ParsedManaCost,
   x = 0,
   unavailable: readonly string[] = [],
+  tappedAlready: ReadonlySet<string> = new Set(),
 ): ReturnType<typeof manaSourcesFor> | null {
-  return planActivation(ctx, player, source, costs, mana, x, unavailable)?.sources ?? null;
+  return (
+    planActivation(ctx, player, source, costs, mana, x, unavailable, tappedAlready)?.sources ?? null
+  );
 }
 
 /**
- * The permanents to keep away from the mana payment so the ability's own sacrifice cost can
- * still be paid after it — the reservation `activationManaSources` priced the activation with.
+ * The permanents to keep away from the mana payment so the ability's own tap and sacrifice costs
+ * can still be paid after it: the reservation `activationManaSources` priced the activation with.
  */
-export function activationSacrificeReservation(
+export function activationReservation(
   ctx: GameContext,
   player: EnginePlayerState,
   source: EnginePermanent,
   costs: readonly AbilityCost[],
   mana: ParsedManaCost,
   x = 0,
-): ReadonlySet<string> | null {
-  return planActivation(ctx, player, source, costs, mana, x, [])?.reservedForSacrifice ?? null;
+): ActivationReservation | null {
+  return planActivation(ctx, player, source, costs, mana, x, [], new Set())?.reservation ?? null;
 }
