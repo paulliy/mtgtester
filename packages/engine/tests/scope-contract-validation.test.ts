@@ -112,6 +112,7 @@ describe('scope contracts (ADR 0034 decision 2)', () => {
       'triggerCount',
       'manaSpent',
       'snowManaSpent',
+      'colorsOfManaSpent',
       'treasureManaSpent',
       'energyPaid',
       'stationPower',
