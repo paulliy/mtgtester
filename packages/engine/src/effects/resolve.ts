@@ -3220,6 +3220,10 @@ function* executeAbilityEffects(
    * a later "exile them" or "they gain haste" covers it too.
    */
   const createdThisResolutionEvent: EnginePermanent[] = [];
+  const createdThisWayIds = (): ObjectId[] => [
+    ...(scope.createdThisWay ?? []),
+    ...createdThisResolutionEvent.map((token) => token.id),
+  ];
   // Inside a branch ("If this spell was cast from anywhere other than your hand, put a +1/+1
   // counter on that creature", Otterball Antics) the token was made before the branch began.
   const createdSoFar = (): EnginePermanent[] => {
@@ -5259,14 +5263,7 @@ function* executeAbilityEffects(
       case 'destroyEach': {
         // CR 701.7: evaluate indestructibility before any static-granting permanent leaves.
         // Replacements and all death watchers likewise see one simultaneous departure event.
-        const spared = new Set(
-          effect.exceptCreatedThisWay === true
-            ? [
-                ...(scope.createdThisWay ?? []),
-                ...createdThisResolutionEvent.map((token) => token.id),
-              ]
-            : [],
-        );
+        const spared = new Set(effect.exceptCreatedThisWay === true ? createdThisWayIds() : []);
         const affected = massAffected(effect, extraScope?.eventPlayerId).filter(
           (permanent) => !spared.has(permanent.id),
         );
@@ -5297,20 +5294,29 @@ function* executeAbilityEffects(
               ? [controller]
               : playersInApnapOrder(ctx).filter((player) => !player.hasLost);
           for (const chooser of choosers) {
-            const chosen = yield* chooseCard(ctx, {
-              player: chooser.id,
-              prompt: `${source.name}: choose what to keep. The rest are ${effect.how === 'returnToHand' ? 'returned' : 'destroyed'}.`,
-              cards:
-                effect.chooser === 'you'
-                  ? group
-                  : group.filter((perm) => perm.controllerId === chooser.id),
-              type: 'keep',
-              verb: 'Keep',
-              ...(effect.chooser === 'you'
-                ? { decline: { type: 'decline', description: 'Keep none', verb: 'Decline' } }
-                : {}),
-            });
-            if (chosen !== null) spared.add(chosen.id);
+            for (let n = 0; n < (effect.upTo ?? 1); n++) {
+              const chosen = yield* chooseCard(ctx, {
+                player: chooser.id,
+                prompt: `${source.name}: choose what to keep. The rest are ${effect.how === 'returnToHand' ? 'returned' : 'destroyed'}.`,
+                cards:
+                  effect.chooser === 'you'
+                    ? group.filter((perm) => !spared.has(perm.id))
+                    : group.filter((perm) => perm.controllerId === chooser.id),
+                type: 'keep',
+                verb: 'Keep',
+                ...(effect.chooser === 'you'
+                  ? {
+                      decline: {
+                        type: 'decline',
+                        description: n === 0 ? 'Keep none' : 'Keep no more',
+                        verb: 'Decline',
+                      },
+                    }
+                  : {}),
+              });
+              if (chosen === null) break;
+              spared.add(chosen.id);
+            }
           }
         }
         const rest = group.filter((perm) => !spared.has(perm.id));
@@ -6040,7 +6046,7 @@ function* executeAbilityEffects(
           sourceCardId: source.cardId,
           sourceOracleId: source.oracleId as never,
           controllerId: source.controllerId,
-          when: 'endStep',
+          when: effect.at ?? 'endStep',
           ability: {
             kind: 'triggered',
             targets: [],
@@ -6048,6 +6054,7 @@ function* executeAbilityEffects(
               {
                 op: 'returnExiledCards',
                 objectIds: exiledCardIds,
+                ...(effect.haste === true ? { haste: true as const } : {}),
                 ...(effect.tapped === true ? { tapped: true as const } : {}),
                 ...(effect.withCounter === undefined ? {} : { withCounter: effect.withCounter }),
               },
@@ -6061,13 +6068,27 @@ function* executeAbilityEffects(
       case 'returnExiledCards': {
         // A card that left exile meanwhile is a new object and stays where it is (CR 400.7).
         const cards = ctx.state.exile.filter((card) => effect.objectIds.includes(card.id));
-        yield* moveObjects(ctx, cards, {
+        const returned = yield* moveObjects(ctx, cards, {
           zone: 'battlefield',
           ...(effect.tapped === true ? { entersTapped: true } : {}),
           ...(effect.withCounter === undefined
             ? {}
             : { withCounters: { [effect.withCounter]: 1 } }),
         });
+        const hasty = returned.flatMap((card) =>
+          card?.zone === 'battlefield' ? [card as EnginePermanent] : [],
+        );
+        if (effect.haste === true && hasty.length > 0)
+          ctx.state.effects.push({
+            id: `eff-${ctx.state.nextObjectNum++}`,
+            sourceId: source.cardId,
+            description: describeMassEffect(hasty, 'gain haste'),
+            targetCardIds: hasty.map((perm) => perm.cardId),
+            targetObjectIds: hasty.map((perm) => perm.id),
+            kind: 'grantKeyword',
+            keyword: 'haste',
+            timestamp: ctx.state.nextTimestamp++,
+          });
         break;
       }
       case 'removeCreatedObjects': {
@@ -6230,7 +6251,10 @@ function* executeAbilityEffects(
       }
       case 'exileEach': {
         // Same fixed-set rule as `returnToHandEach`/`destroyEach` above it.
-        const affected = massAffected(effect);
+        const affected = massAffected(effect).filter(
+          (permanent) =>
+            effect.exceptCreatedThisWay !== true || !createdThisWayIds().includes(permanent.id),
+        );
         noteExiled(affected);
         noteExiledCards(yield* movePermanentsTogether(ctx, affected, { zone: 'exile' }));
         break;
@@ -6376,7 +6400,8 @@ function* executeAbilityEffects(
         // rather than a lingering 0.
         for (const perm of affectedBy(ctx, source, effect.selector)) {
           const present = counterCount(perm.counters, effect.counter);
-          const removed = Math.min(present, amountOf(effect.count));
+          const removed =
+            effect.count === 'all' ? present : Math.min(present, amountOf(effect.count));
           if (removed <= 0) continue;
           const left = present - removed;
           if (left === 0) delete perm.counters[effect.counter];
@@ -8558,9 +8583,11 @@ function* executeAbilityEffects(
         const players =
           effect.players === 'each'
             ? playersInApnapOrder(ctx)
-            : scope.eventPlayerId === undefined
-              ? []
-              : [playerById(ctx, scope.eventPlayerId)];
+            : effect.players === 'opponents'
+              ? opponentsOf(ctx, controller.id)
+              : scope.eventPlayerId === undefined
+                ? []
+                : [playerById(ctx, scope.eventPlayerId)];
         const doomed: EnginePermanent[] = [];
         // CR 101.4: choices in APNAP order, then everything unchosen is sacrificed at once.
         for (const player of players) {
@@ -8630,6 +8657,11 @@ function* executeAbilityEffects(
         const selected: EnginePermanent[] = [];
         const hits: { player: EnginePlayerState; amount: number }[] = [];
         for (const opponent of opponentsOf(ctx, controller.id)) {
+          if (
+            effect.lostLifeThisTurn === true &&
+            (ctx.state.lifeLostThisTurn[opponent.id] ?? 0) === 0
+          )
+            continue;
           const candidates = ctx.state.battlefield.filter(
             (perm) =>
               perm.controllerId === opponent.id &&
@@ -10986,6 +11018,7 @@ function* executeAbilityEffects(
                     : `Don't put it ${place}`,
               ))
             ) {
+              if (put.reveal === true) revealCard(ctx, player.id, top);
               if (put.to === 'libraryBottom')
                 yield* moveObject(ctx, top, { zone: 'library', libraryPosition: 'bottom' });
               else if (put.to === 'battlefield')
@@ -10996,6 +11029,7 @@ function* executeAbilityEffects(
                 });
               else yield* moveObject(ctx, top, { zone: put.to });
             } else if (put.declined === 'else') pending.push(effect.elseBranch);
+            else if (put.declined === 'nothing') continue;
           }
           if (branch.effects.length > 0)
             yield* executeAbility(
@@ -11270,7 +11304,13 @@ function* executeAbilityEffects(
           // "A copy of target creature card in your graveyard" (Feldon): the card's own copiable
           // values, its printed front face (CR 707.2, 712.8a).
           const graveyardCard =
-            live === undefined && t !== null ? findCardInAnyGraveyard(ctx, t) : undefined;
+            live === undefined && t !== null
+              ? (findCardInAnyGraveyard(ctx, t) ??
+                // The targeted card an earlier instruction here exiled (Abyssal Harvester).
+                (effect.op === 'createTokenCopyOf' && typeof effect.ref === 'number'
+                  ? ctx.state.exile.find((card) => card.id === t)
+                  : undefined))
+              : undefined;
           original =
             live ??
             (graveyardCard === undefined
@@ -14773,6 +14813,7 @@ function* executeAbilityEffects(
           expiry: effect.expiry,
           ...(affectedPlayerId !== undefined ? { affectedPlayerId } : {}),
           ...(effect.player === 'you' ? { player: 'you' as const } : {}),
+          ...(effect.ownedByYou === true ? { ownedByYou: true as const } : {}),
         });
         break;
       }
@@ -14781,10 +14822,15 @@ function* executeAbilityEffects(
         // with partners has two; one already on the battlefield or in a graveyard is not here
         // and is correctly untouched.
         const owner = playerById(ctx, source.controllerId);
-        for (const card of [...owner.commandZone]) {
-          if (!owner.commanderCardIds.includes(card.cardId)) continue;
-          yield* moveObject(ctx, card, { zone: 'hand' });
-        }
+        const from =
+          effect.andGraveyard === true
+            ? [...owner.commandZone, ...owner.graveyard]
+            : owner.commandZone;
+        yield* moveObjects(
+          ctx,
+          from.filter((card) => owner.commanderCardIds.includes(card.cardId)),
+          { zone: 'hand' },
+        );
         break;
       }
       case 'commandZoneToBattlefield': {
@@ -15069,8 +15115,24 @@ function* executeAbilityEffects(
         const self = sourceObjectState(ctx, scope);
         const linked =
           self !== undefined && 'exiledWithIds' in self ? (self.exiledWithIds ?? []) : [];
-        const cards = ctx.state.exile.filter((card) => linked.includes(card.id));
-        yield* moveObjects(ctx, cards, { zone: 'battlefield' });
+        const { filter } = effect;
+        const cards = ctx.state.exile.filter(
+          (card) =>
+            linked.includes(card.id) &&
+            (filter === undefined ||
+              selectMatches(cardZoneCandidate(ctx, card, card.ownerId), filter, {
+                cardId: source.cardId,
+                controllerId: controller.id,
+              })),
+        );
+        yield* moveObjects(ctx, cards, {
+          zone: 'battlefield',
+          ...(effect.under === 'you' ? { controllerId: controller.id } : {}),
+          ...(effect.withCounter === undefined
+            ? {}
+            : { withCounters: { [effect.withCounter]: 1 } }),
+          ...(effect.becomes === undefined ? {} : { becomes: effect.becomes }),
+        });
         break;
       }
       case 'returnRandomExiledWithSourceToHand': {

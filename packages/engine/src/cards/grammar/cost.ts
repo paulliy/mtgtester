@@ -368,6 +368,28 @@ function parseActivationCostsUntraced(costText: string, card?: OracleCard): Abil
       costs.push({ kind: 'exileSelf' });
       continue;
     }
+    // "Remove X time counters from this artifact and exile it" (Hourglass of the Lost).
+    const removedX = part.match(/^remove x ([a-z]+) counters from (.+)$/);
+    if (removedX !== null && SELF_OBJECT_RE.test(removedX[2] as string)) {
+      costs.push({
+        kind: 'removeCounters',
+        counter: removedX[1] as string,
+        count: { kind: 'xValue' },
+      });
+      continue;
+    }
+    // "Sacrifice Mount Doom and a legendary artifact": two different objects.
+    const alsoSacrificed = part.match(/^sacrifice (.+) and a legendary artifact$/);
+    if (alsoSacrificed !== null && SELF_OBJECT_RE.test(alsoSacrificed[1] as string)) {
+      costs.push(
+        {
+          kind: 'sacrificeOther',
+          selector: allOf(YOURS, ofSupertype('Legendary'), ofType('Artifact')),
+        },
+        { kind: 'sacrificeSelf' },
+      );
+      continue;
+    }
     const sacrifice = part.match(/^sacrifice (.+)$/);
     if (sacrifice !== null) {
       // Only "sacrifice THIS": sacrificing something else is a choice, and a cost that asks a

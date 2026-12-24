@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "card": "Eden, Seat of the Sanctum",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "eden-seat-of-the-sanctum-return",
+      "title": "Eden, Seat of the Sanctum: give it up",
+      "clauses": [2],
+      "instructions": [
+        "Use Eden, sacrifice it, and return Scenario Ogre, one of the two milled cards."
+      ],
+      "expectedOutcome": "Scenario Ogre is in your hand.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Eden, Seat of the Sanctum",
+            "Wastes",
+            "Wastes",
+            "Wastes",
+            "Wastes",
+            "Wastes"
+          ],
+          "libraryTop": ["Scenario Ogre", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Eden.*Mill two/i"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Sacrifice Eden/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Targets for/",
+          "targets": ["Scenario Ogre"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Forest", "Eden, Seat of the Sanctum"]
+          }
+        }
+      ]
+    }
+  ]
+}

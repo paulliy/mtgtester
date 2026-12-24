@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "card": "Endless Sands",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "endless-sands-return",
+      "title": "Endless Sands: hide and return",
+      "clauses": [2, 3],
+      "instructions": [
+        "Exile Scenario Bear with Endless Sands. On your next turn, sacrifice Endless Sands to return it."
+      ],
+      "expectedOutcome": "Scenario Bear is on the battlefield.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Endless Sands", "Scenario Bear", "Wastes", "Wastes", "Wastes", "Wastes"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Endless Sands.*Exile target/i",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Endless Sands.*Return each/i"
+        }
+      ],
+      "continue": {
+        "throughPrecombatMains": 4
+      },
+      "end": {
+        "turn": 8
+      },
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"],
+            "lacks": ["Endless Sands"]
+          }
+        }
+      ]
+    }
+  ]
+}

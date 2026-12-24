@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "card": "Yenna, Redtooth Regent",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Garb",
+      "typeLine": "Enchantment — Aura",
+      "manaCost": "{1}",
+      "oracleText": "Enchant creature\nEnchanted creature gets +1/+1."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "yenna-redtooth-regent-garb",
+      "title": "Yenna, Redtooth Regent: a second garb",
+      "clauses": [1],
+      "instructions": [
+        "Use Yenna on Scenario Garb, an Aura on Scenario Bear, and attach the copy to Scenario Bear too. Keep both cards on top."
+      ],
+      "expectedOutcome": "Scenario Bear is 4/4 and Yenna is untapped.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Yenna, Redtooth Regent",
+            "Scenario Bear",
+            {
+              "card": "Scenario Garb",
+              "attachedTo": {
+                "player": "P1",
+                "card": "Scenario Bear"
+              }
+            },
+            "Wastes",
+            "Wastes"
+          ],
+          "libraryTop": ["Forest", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Yenna/",
+          "targets": ["Scenario Garb"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Enchant Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Keep Forest/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Keep Island/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Keep the current/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 4,
+            "toughness": 4
+          }
+        },
+        {
+          "tapped": {
+            "card": "Yenna, Redtooth Regent",
+            "equals": false,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

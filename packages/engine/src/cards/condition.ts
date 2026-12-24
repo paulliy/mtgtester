@@ -384,6 +384,7 @@ export type Condition =
         | 'permanentLeftBattlefield'
         | 'descended'
         | 'cardLeftGraveyard'
+        | 'foodSacrificed'
         | 'enchantmentToGraveyard'
         | 'creatureCardToGraveyard'
         | 'assassinOrCommanderDamagedPlayer'
@@ -395,6 +396,8 @@ export type Condition =
    * came from is still in its owner's graveyard (CR 400.7), checked again on resolution.
    */
   | { kind: 'sourceInGraveyard' }
+  /** "three or more cards left your graveyard this turn" (Bonecache Overseer). */
+  | { kind: 'cardsLeftYourGraveyardThisTurn'; n: number }
   /**
    * "if an opponent controls no basic lands" (Hagra Mauling): SOME single opponent's matching
    * permanents, compared against `n`. Not `countPermanents`' pooled 'opponents' total, which in a
@@ -574,6 +577,7 @@ export function isChoiceCondition(condition: Condition): boolean {
     case 'youAttackedThisTurn':
     case 'turnHistoryCount':
     case 'turnHistoryHappened':
+    case 'cardsLeftYourGraveyardThisTurn':
     case 'sourceInGraveyard':
     case 'controlsLandsWithSameName':
     case 'controlsGreatest':
@@ -642,6 +646,8 @@ export function evaluateCondition(
     }
     case 'turnHistoryHappened':
       return ctx.state.turnHistory?.[condition.event]?.[source.controllerId] === true;
+    case 'cardsLeftYourGraveyardThisTurn':
+      return (ctx.state.turnHistory?.cardsLeftGraveyard?.[source.controllerId] ?? 0) >= condition.n;
     case 'sourceInGraveyard':
       return (
         source.objectId !== undefined &&
