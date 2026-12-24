@@ -581,22 +581,25 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
             head['when'] === 'rollsDice' ||
             head['when'] === 'fullyUnlocksRoom'
           ? ['you']
-          : head['when'] === 'commitsCrime' || head['when'] === 'activatesAbility'
+          : head['when'] === 'commitsCrime'
             ? ['you', 'opponent']
-            : family === 'step' && !['mainPhase', 'precombatMain'].includes(head['when'] as string)
-              ? [
-                  'you',
-                  'each',
-                  'enchanted',
-                  // "At the beginning of each opponent's upkeep / end step / combat".
-                  ...(head['when'] === 'upkeep' ? ['enchantedController'] : []),
-                  ...(head['when'] === 'upkeep' ||
-                  head['when'] === 'endStep' ||
-                  head['when'] === 'beginningOfCombat'
-                    ? ['opponent']
-                    : []),
-                ]
-              : ['you', 'each']
+            : head['when'] === 'activatesAbility'
+              ? ['you', 'opponent', 'each']
+              : family === 'step' &&
+                  !['mainPhase', 'precombatMain'].includes(head['when'] as string)
+                ? [
+                    'you',
+                    'each',
+                    'enchanted',
+                    // "At the beginning of each opponent's upkeep / end step / combat".
+                    ...(head['when'] === 'upkeep' ? ['enchantedController'] : []),
+                    ...(head['when'] === 'upkeep' ||
+                    head['when'] === 'endStep' ||
+                    head['when'] === 'beginningOfCombat'
+                      ? ['opponent']
+                      : []),
+                  ]
+                : ['you', 'each']
     ).includes(head['player'] as string)
   )
     issues.push({ path: `${path}.player`, message: 'trigger requires a supported player scope' });

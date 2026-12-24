@@ -4085,6 +4085,8 @@ function coalesceTrigger(
   ability: Ability,
   count: number,
   eventPlayerId?: PlayerId,
+  /** The new cards, for an ability that acts on the event's cards. */
+  cardIds: readonly ObjectId[] = [],
 ): boolean {
   const earlier = ctx.state.pendingTriggers.filter(
     (pending) =>
@@ -4097,6 +4099,9 @@ function coalesceTrigger(
     pending.scope = {
       ...pending.scope,
       triggerCount: (pending.scope?.triggerCount ?? 0) + count,
+      ...(pending.scope?.eventGroupIds === undefined
+        ? {}
+        : { eventGroupIds: [...pending.scope.eventGroupIds, ...cardIds] }),
     };
   return earlier.length > 0;
 }
@@ -4557,7 +4562,9 @@ function queueCardZoneTriggers(
           const first = firing[0] as EngineCardObject;
           // The engine moves the cards of one mill one at a time; they are put there at once.
           const joins = spec.aggregate === true && when === 'putIntoGraveyardFromAnywhere';
-          if (joins && coalesceTrigger(ctx, source, ability, firing.length)) continue;
+          const cardIds = firing.map((card) => card.id);
+          if (joins && coalesceTrigger(ctx, source, ability, firing.length, undefined, cardIds))
+            continue;
           if (
             [spec.eventCondition, spec.condition].some(
               (condition) =>
@@ -4598,6 +4605,11 @@ function queueCardZoneTriggers(
               scope: {
                 ...(spec.subject.kind === 'self' ? {} : { eventObjectId: first.id }),
                 ...(spec.aggregate === true ? { triggerCount: firing.length } : {}),
+                ...(ability.effects.some(
+                  (effect) => effect.op === 'graveyardEventCardsToBattlefield',
+                )
+                  ? { eventGroupIds: cardIds }
+                  : {}),
               },
               ...(joins ? { instructionNum: ctx.state.instructionNum ?? 0 } : {}),
             });
@@ -5554,6 +5566,8 @@ export function queueCastTriggers(ctx: GameContext, spell: EngineStackObject): v
         spellManaValue: manaValue,
         spellColorCount: candidate.colors.length,
         eventPlayerId: spell.controllerId,
+        // The X announced for this spell is the X of its own ability (CR 107.3i, Genesis Hydra).
+        ...(spell.announcedX === undefined ? {} : { x: spell.announcedX }),
       },
     });
     debug(ctx, 'stack', `self cast trigger queued: ${spell.description}`);
@@ -6449,12 +6463,17 @@ function queueActivationTriggersIn(
     for (const watched of watcher.abilities) {
       const spec = watched.trigger;
       if (spec === undefined || spec.when !== 'activatesAbility') continue;
-      if ((spec.player === 'you') !== (watcher.controllerId === playerId)) continue;
+      if (spec.player !== 'each' && (spec.player === 'you') !== (watcher.controllerId === playerId))
+        continue;
       if (spec.lifePaid === true && lifePaid <= 0) continue;
       const from: SelectorSource = {
         cardId: watcher.sourceCardId,
         controllerId: watcher.controllerId,
         eventPlayerId: playerId,
+        // "An ability of equipped creature" (Illusionist's Bracers).
+        attachedToCardId:
+          ctx.state.battlefield.find((perm) => perm.id === watcher.permanent?.attachedTo)?.cardId ??
+          null,
       };
       if (spec.sourceFilter !== undefined) {
         const candidate = sourceCandidate();
@@ -6494,20 +6513,26 @@ function bindActivatedAbility(
   activated: EngineStackObject,
   lifePaid: number,
 ): Ability {
-  if (!watched.effects.some((effect) => effect.op === 'copyActivatedAbility')) return watched;
+  // "You may pay {2}. If you do, copy that ability" (Rings of Brighthearth) nests the copy.
+  const copies = (effects: readonly Effect[]): boolean =>
+    effects.some(
+      (effect) =>
+        effect.op === 'copyActivatedAbility' ||
+        (effect.op === 'conditionalEffect' && copies(effect.then)),
+    );
+  if (!copies(watched.effects)) return watched;
   const snapshot = stackAbilitySnapshot(activated);
-  return {
-    ...watched,
-    effects: watched.effects.map((effect) =>
-      effect.op === 'copyActivatedAbility'
-        ? {
-            op: 'copyStackAbility' as const,
-            stackAbility: snapshot,
-            ...(effect.mayPayLifeAgain === true ? { lifeCost: lifePaid } : {}),
-          }
-        : effect,
-    ),
-  };
+  const bind = (effects: readonly Effect[]): Effect[] =>
+    effects.map((effect) => {
+      if (effect.op === 'conditionalEffect') return { ...effect, then: bind(effect.then) };
+      if (effect.op !== 'copyActivatedAbility') return effect;
+      return {
+        op: 'copyStackAbility' as const,
+        stackAbility: snapshot,
+        ...(effect.mayPayLifeAgain === true ? { lifeCost: lifePaid } : {}),
+      };
+    });
+  return { ...watched, effects: bind(watched.effects) };
 }
 
 /**

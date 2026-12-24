@@ -4543,9 +4543,12 @@ function* executeAbilityEffects(
       }
       case 'gainControlEachChosen': {
         // The whole set is fixed before anything changes hands (CR 611.2c).
-        for (const permanent of legalChosenPermanents(effect.targetSlot)) {
+        const taken = legalChosenPermanents(effect.targetSlot);
+        const duration = resolveControlChangeDuration(ctx, source, effect.duration);
+        if (duration === null) break;
+        for (const permanent of taken) {
           const change = permanent.controllerId !== source.controllerId;
-          changeController(ctx, permanent, source.controllerId);
+          changeController(ctx, permanent, source.controllerId, duration);
           if (change)
             emit(ctx, 'gainControl', {
               source: source.name,
@@ -4553,6 +4556,19 @@ function* executeAbilityEffects(
               newController: source.controllerId,
             });
         }
+        if (effect.untap === true) for (const permanent of taken) untapPermanent(ctx, permanent);
+        if (effect.grantHaste === true)
+          for (const permanent of taken)
+            ctx.state.effects.push({
+              id: `eff-${ctx.state.nextObjectNum++}`,
+              sourceId: source.cardId,
+              description: `${permanent.name} gains haste until end of turn`,
+              targetCardIds: [permanent.cardId],
+              targetObjectIds: [permanent.id],
+              kind: 'grantKeyword',
+              keyword: 'haste',
+              timestamp: ctx.state.nextTimestamp++,
+            });
         break;
       }
       case 'tapAndGoadEachChosen': {
@@ -5284,6 +5300,36 @@ function* executeAbilityEffects(
           .flatMap((player) => player.graveyard)
           .find((card) => card.id === id);
         if (card !== undefined) yield* moveObject(ctx, card, { zone: 'exile' });
+        break;
+      }
+      case 'graveyardEventCardsToBattlefield': {
+        const cards = controller.graveyard.filter((card) => scope.eventGroupIds?.includes(card.id));
+        const one =
+          effect.pick === 'one'
+            ? yield* chooseCard(ctx, {
+                player: controller.id,
+                prompt: `${source.name}: put one of them onto the battlefield`,
+                cards,
+                type: 'pickCard',
+                verb: 'Put onto the battlefield',
+              })
+            : null;
+        yield* moveObjects(ctx, effect.pick === 'one' ? (one === null ? [] : [one]) : cards, {
+          zone: 'battlefield',
+          controllerId: controller.id,
+          ...(effect.tapped === true ? { entersTapped: true } : {}),
+        });
+        break;
+      }
+      case 'handToLibraryBottomThenDraw': {
+        const id = ref(effect.target);
+        const player = ctx.state.players.find((candidate) => candidate.id === id);
+        if (player === undefined || player.hasLost) break;
+        const cards = [...player.hand];
+        if (cards.length === 0) break;
+        for (const card of yield* orderForLibrary(ctx, source, player, cards, 'bottom'))
+          yield* moveObject(ctx, card, { zone: 'library', libraryPosition: 'bottom' });
+        yield* drawCards(ctx, player, cards.length);
         break;
       }
       case 'capstoneParadigm': {
@@ -6501,6 +6547,7 @@ function* executeAbilityEffects(
         for (const player of drawing) {
           if (player.hasLost || (effect.scope === 'opponents' && player.id === controller.id))
             continue;
+          if (effect.exceptEventPlayer === true && player.id === scope.eventPlayerId) continue;
           yield* drawCards(ctx, player, count);
         }
         break;
@@ -6627,6 +6674,18 @@ function* executeAbilityEffects(
         const chosen = matching.slice(0, effect.count);
         if (chosen.length === 0) {
           noop(ctx, 'returnRandomFromGraveyard', 'nothingQualifies');
+          break;
+        }
+        const { battlefieldIf } = effect;
+        if (battlefieldIf !== undefined) {
+          for (const card of chosen)
+            yield* moveObject(
+              ctx,
+              card,
+              selectMatches(cardZoneCandidate(ctx, card, controller.id), battlefieldIf, from)
+                ? { zone: 'battlefield', controllerId: controller.id }
+                : { zone: 'hand' },
+            );
           break;
         }
         yield* moveObjects(
@@ -7996,12 +8055,41 @@ function* executeAbilityEffects(
       case 'playersSearchLibrary': {
         let searchers: EnginePlayerState[];
         if (effect.players === 'each') searchers = playersInApnapOrder(ctx);
-        else {
+        else if (effect.players === 'removedControllers') {
+          const owners = new Set(removalTargets?.map((removed) => removed.controllerId));
+          searchers = playersInApnapOrder(ctx).filter((player) => owners.has(player.id));
+        } else {
           const id = ref(effect.players);
           const player = id === null ? undefined : ctx.state.players.find((p) => p.id === id);
           searchers = player === undefined ? [] : [player];
         }
         searchers = searchers.filter((player) => !player.hasLost);
+        if (effect.optional === true) {
+          const searching: EnginePlayerState[] = [];
+          for (const player of searchers) {
+            const outcome = yield {
+              decisionType: 'general',
+              player: player.id,
+              prompt: `${source.name}: search your library?`,
+              options: [
+                plainOption({
+                  type: 'search',
+                  description: 'Search your library',
+                  verb: 'Search',
+                  role: 'affirm',
+                }),
+                plainOption({
+                  type: 'decline',
+                  description: 'Do not search',
+                  verb: 'Decline',
+                  role: 'decline',
+                }),
+              ],
+            };
+            if (outcome.index === 0) searching.push(player);
+          }
+          searchers = searching;
+        }
         const found: EngineCardObject[] = [];
         for (const player of searchers) {
           noteLibrarySearch(ctx, player);
@@ -8013,30 +8101,31 @@ function* executeAbilityEffects(
               selectorSource,
             ),
           );
-          const card = yield* chooseCard(ctx, {
-            player: player.id,
-            prompt: `${source.name}: search your library for a card to put ${
-              effect.destination.zone === 'battlefield'
-                ? 'onto the battlefield'
-                : effect.destination.zone === 'libraryTop'
-                  ? 'on top of it'
-                  : `into your ${effect.destination.zone}`
-            }`,
-            cards: candidates,
-            type: 'search',
-            verb: 'Find',
-            // A search for just "a card" states no quality, so it must find one (CR 701.23d).
-            ...(effect.filter.kind === 'allOf' && effect.filter.of.length === 0
-              ? {}
-              : {
-                  decline: {
-                    type: 'findNothing',
-                    description: 'Find nothing',
-                    verb: 'Find nothing',
-                  },
-                }),
-          });
-          if (card !== null) {
+          for (let n = 0; n < (effect.count ?? 1); n++) {
+            const card = yield* chooseCard(ctx, {
+              player: player.id,
+              prompt: `${source.name}: search your library for a card to put ${
+                effect.destination.zone === 'battlefield'
+                  ? 'onto the battlefield'
+                  : effect.destination.zone === 'libraryTop'
+                    ? 'on top of it'
+                    : `into your ${effect.destination.zone}`
+              }`,
+              cards: candidates.filter((candidate) => !found.includes(candidate)),
+              type: 'search',
+              verb: 'Find',
+              // A search for just "a card" states no quality, so it must find one (CR 701.23d).
+              ...(effect.filter.kind === 'allOf' && effect.filter.of.length === 0
+                ? {}
+                : {
+                    decline: {
+                      type: 'findNothing',
+                      description: 'Find nothing',
+                      verb: 'Find nothing',
+                    },
+                  }),
+            });
+            if (card === null) break;
             found.push(card);
             emit(ctx, 'searchFound', {
               player: player.id,
@@ -8050,6 +8139,9 @@ function* executeAbilityEffects(
           yield* moveObjects(ctx, found, {
             zone: 'battlefield',
             ...(effect.destination.tapped === true ? { entersTapped: true } : {}),
+            ...(effect.withCounter === undefined
+              ? {}
+              : { withCounters: { [effect.withCounter]: 1 } }),
           });
         else if (effect.destination.zone === 'libraryTop') {
           // "Then shuffles and puts that card on top" (Varragoth): out of the library while it is
@@ -10314,8 +10406,12 @@ function* executeAbilityEffects(
           effect.targetSlot === undefined
             ? undefined
             : new Set(legalChosenPermanents(effect.targetSlot).map((perm) => perm.id));
+        const controlledBy =
+          effect.controlledBy === undefined ? undefined : ref(effect.controlledBy);
         const originals = affectedBy(ctx, source, effect.selector).filter(
-          (perm) => chosen === undefined || chosen.has(perm.id),
+          (perm) =>
+            (chosen === undefined || chosen.has(perm.id)) &&
+            (controlledBy === undefined || perm.controllerId === controlledBy),
         );
         const creators =
           effect.creator === 'you'
@@ -11774,6 +11870,7 @@ function* executeAbilityEffects(
         const drawers: EnginePlayerState[] = [];
         for (const player of playersInApnapOrder(ctx)) {
           if (player.hasLost) continue;
+          if (effect.exceptEventPlayer === true && player.id === scope.eventPlayerId) continue;
           const outcome = yield {
             decisionType: 'general',
             player: player.id,
@@ -14665,20 +14762,24 @@ function* executeAbilityEffects(
                   canBeSacrificed(ctx, perm) &&
                   matchesSelector(ctx, perm, way.filter, source),
               );
-              return candidates.length === 0
+              const needed = way.count ?? 1;
+              return candidates.length < needed
                 ? []
                 : [
                     {
-                      label: 'Sacrifice a permanent',
+                      label:
+                        needed === 1 ? 'Sacrifice a permanent' : `Sacrifice ${needed} permanents`,
                       take: function* () {
-                        const perm = yield* chooseCard(ctx, {
-                          player: player.id,
-                          prompt: `${source.name}: choose a permanent to sacrifice`,
-                          cards: candidates,
-                          type: 'sacrifice',
-                          verb: 'Sacrifice',
-                        });
-                        if (perm !== null) sacrificed.push(perm);
+                        for (let n = 0; n < needed; n++) {
+                          const perm = yield* chooseCard(ctx, {
+                            player: player.id,
+                            prompt: `${source.name}: choose a permanent to sacrifice`,
+                            cards: candidates.filter((perm) => !sacrificed.includes(perm)),
+                            type: 'sacrifice',
+                            verb: 'Sacrifice',
+                          });
+                          if (perm !== null) sacrificed.push(perm);
+                        }
                       },
                     },
                   ];

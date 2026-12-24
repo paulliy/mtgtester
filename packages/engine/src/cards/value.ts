@@ -484,7 +484,12 @@ export type Value =
   | { kind: 'manaValueOfTriggerObject' }
   | { kind: 'cardsInTargetHand'; target: EffectRef }
   /** "The number of cards in that player's graveyard" (Keening Stone). */
-  | { kind: 'cardsInTargetGraveyard'; target: EffectRef }
+  | { kind: 'cardsInTargetGraveyard'; target: EffectRef; filter?: Selector }
+  /**
+   * "Each other attacking creature that shares a creature type with it" (Shared Animosity): with
+   * the event's object, as this ability resolves.
+   */
+  | { kind: 'attackersSharingTypeWithTriggerObject' }
   /** "The total life lost by all players this turn" (Tainted Sigil). */
   | { kind: 'totalLifeLostThisTurn' }
   /** "The number of cards they've drawn this turn" of a targeted player (Cerebral Vortex). */
@@ -645,6 +650,7 @@ export function isDynamicValue(value: Value): boolean {
     case 'manaValueOfTriggerObject':
     case 'cardsInTargetHand':
     case 'cardsInTargetGraveyard':
+    case 'attackersSharingTypeWithTriggerObject':
     case 'totalLifeLostThisTurn':
     case 'cardsDrawnThisTurnByTarget':
     case 'opponentsControllingMore':
@@ -846,6 +852,7 @@ export function needsScope(value: Value): boolean {
     case 'manaValueOfTriggerObject':
     case 'cardsInTargetHand':
     case 'cardsInTargetGraveyard':
+    case 'attackersSharingTypeWithTriggerObject':
     case 'totalLifeLostThisTurn':
     case 'cardsDrawnThisTurnByTarget':
     case 'opponentsControllingMore':
@@ -1148,6 +1155,7 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
     case 'manaValueOfTriggerObject':
     case 'cardsInTargetHand':
     case 'cardsInTargetGraveyard':
+    case 'attackersSharingTypeWithTriggerObject':
     case 'totalLifeLostThisTurn':
     case 'cardsDrawnThisTurnByTarget':
     case 'opponentsControllingMore':

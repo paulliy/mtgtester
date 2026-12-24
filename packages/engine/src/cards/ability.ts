@@ -693,6 +693,12 @@ export interface TargetSpec {
   /** "Two target creatures you control that share a creature type" (Secret Tunnel), a `count` slot. */
   shareCreatureType?: true;
   /**
+   * "Two target creatures controlled by different players" (Run Away Together), "for each opponent,
+   * up to one target creature that player controls" (Mass Mutiny): no two of this `count` slot's
+   * permanents share a controller.
+   */
+  differentControllers?: true;
+  /**
    * "Target cards from THEIR graveyard" (Loaming Shaman) — for a `cardInGraveyard` slot, the
    * index of an EARLIER ordinary slot holding the player whose graveyard this searches, instead
    * of the ability's own controller. By the same "count slots are allocated after ordinary
@@ -882,7 +888,14 @@ export interface TemporaryStay {
 
 /** One way out of a `playersMayAvoid` penalty. */
 export type AvoidWay =
-  { how: 'sacrifice'; filter: Selector } | { how: 'discard' } | { how: 'payLife'; amount: number };
+  | {
+      how: 'sacrifice';
+      filter: Selector;
+      /** "Sacrifice two … permanents" (Rakdos, Patron of Chaos): all of them, or none. */
+      count?: number;
+    }
+  | { how: 'discard' }
+  | { how: 'payLife'; amount: number };
 
 /**
  * One atomic mechanical primitive. Targeted primitives carry `target`: an `EffectRef` naming
@@ -1164,6 +1177,17 @@ export type Effect =
   /** Exile the exact graveyard incarnation that fired this card-zone trigger. */
   | { op: 'exileGraveyardEventCard' }
   /**
+   * "Whenever one or more creature cards are put into your graveyard from your library, put one of
+   * them onto the battlefield" (Colossal Grave-Reaver) / "… put them onto the battlefield tapped"
+   * (Hedge Shredder): the event's cards still in the graveyard, under the controller's control.
+   */
+  | { op: 'graveyardEventCardsToBattlefield'; pick: 'one' | 'all'; tapped?: true }
+  /**
+   * "That player puts the cards in their hand on the bottom of their library in any order, then
+   * draws that many cards" (Teferi's Puzzle Box).
+   */
+  | { op: 'handToLibraryBottomThenDraw'; target: EffectRef }
+  /**
    * "Target player sacrifices a creature of their choice"; `filter` replaces "creature" ("that
    * player sacrifices an artifact, creature, or land of their choice", Braids, Cabal Minion).
    */
@@ -1394,9 +1418,16 @@ export type Effect =
    */
   | {
       op: 'playersSearchLibrary';
-      players: 'each' | EffectRef;
+      /** `'removedControllers'`: those of the permanents an earlier effect targeted to remove. */
+      players: 'each' | 'removedControllers' | EffectRef;
       filter: Selector;
       destination: SearchDestination;
+      /** "May search": a player who declines neither searches nor shuffles. */
+      optional?: true;
+      /** "Up to two basic land cards" (Veteran Explorer); one when absent. */
+      count?: number;
+      /** "… onto the battlefield tapped with a stun counter on it" (Magmatic Hellkite). */
+      withCounter?: string;
     }
   /**
    * "Each player chooses an artifact, a creature, an enchantment, and a planeswalker from among
@@ -2048,6 +2079,8 @@ export type Effect =
       count: Value;
       /** "Each player who controls a multicolored creature draws a card" (Depopulate). */
       controlling?: Selector;
+      /** "Each other player draws a card" (Zenith Chronicler): all but the event player. */
+      exceptEventPlayer?: true;
     }
   | { op: 'eachPlayerLosesLifeAndDraws'; amount: Value; count: Value }
   | { op: 'discardChosenPlayers'; targetSlot: number; count: Value }
@@ -2074,6 +2107,8 @@ export type Effect =
       filter: Selector;
       count: number;
       to: 'hand' | 'battlefield';
+      /** "If it's a creature card, put it onto the battlefield. Otherwise, …" (Deadbridge Chant). */
+      battlefieldIf?: Selector;
     }
   /** "The next spell you cast this turn has convoke" (Wand of the Worldsoul). */
   | { op: 'nextSpellHasPaymentAid'; aid: 'convoke' | 'improvise' }
@@ -2519,6 +2554,8 @@ export type Effect =
       /** "For each of those creatures" (Hate Mirage): the chosen ones that also match. */
       targetSlot?: number;
       creator: 'you' | 'controller';
+      /** "For each creature target player controls" (Clone Legion). */
+      controlledBy?: EffectRef;
       exceptNonLegendary?: true;
       addTypes?: string[];
       addKeywords?: KeywordAbility[];
@@ -2919,7 +2956,14 @@ export type Effect =
   /** "Untap X target lands" (Candelabra of Tawnos). */
   | { op: 'untapEachChosen'; targetSlot: number }
   /** "Gain control of X target creatures and/or planeswalkers" (Mass Manipulation), for good. */
-  | { op: 'gainControlEachChosen'; targetSlot: number }
+  | {
+      op: 'gainControlEachChosen';
+      targetSlot: number;
+      /** "… until end of turn. Untap those creatures. They gain haste …" (Mass Mutiny). */
+      duration?: 'untilEndOfTurn';
+      untap?: true;
+      grantHaste?: true;
+    }
   | {
       op: 'blinkEachChosen';
       targetSlot: number;
@@ -3193,7 +3237,12 @@ export type Effect =
    * "Each player may draw a card, then each player who drew a card this way gains 1 life" (Kwain):
    * every player chooses in APNAP order, then those cards are drawn, then the life is gained.
    */
-  | { op: 'eachPlayerMayDraw'; drewGainLife?: Value }
+  | {
+      op: 'eachPlayerMayDraw';
+      drewGainLife?: Value;
+      /** "Each of that player's opponents may draw a card" (Heartwood Storyteller). */
+      exceptEventPlayer?: true;
+    }
   /** "Exile any number of target players' graveyards" (Stonespeaker Crystal). */
   | { op: 'exileChosenPlayersGraveyards'; targetSlot: number }
   /** "Target player exiles a card from their graveyard" (Scrabbling Claws): that player chooses. */
@@ -4285,7 +4334,8 @@ export type TriggerHead =
    */
   | {
       when: 'activatesAbility';
-      player: 'you' | 'opponent';
+      /** `'each'`: "an ability of equipped creature is activated", by any player. */
+      player: 'you' | 'opponent' | 'each';
       lifePaid?: true;
       /** "an ability of a creature or land": the permanent whose ability it is (Runic Armasaur). */
       sourceFilter?: Selector;

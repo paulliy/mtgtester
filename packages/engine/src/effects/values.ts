@@ -588,7 +588,27 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
     }
     case 'cardsInTargetGraveyard': {
       const targetId = typeof value.target === 'number' ? scope.targets?.[value.target] : undefined;
-      return ctx.state.players.find((player) => player.id === targetId)?.graveyard.length ?? 0;
+      const owner = ctx.state.players.find((player) => player.id === targetId);
+      if (owner === undefined) return 0;
+      const { filter } = value;
+      if (filter === undefined) return owner.graveyard.length;
+      return owner.graveyard.filter((card) =>
+        selectMatches(cardZoneCandidate(ctx, card, owner.id), filter, {
+          cardId: scope.sourceCardId ?? '',
+          controllerId: scope.controllerId,
+        }),
+      ).length;
+    }
+    case 'attackersSharingTypeWithTriggerObject': {
+      const typesOf = (types: readonly string[]): string[] =>
+        types.filter((type) => CREATURE_TYPES.includes(type));
+      const own = typesOf(eventObjectFacts(ctx, scope)?.candidate.subtypes ?? []);
+      return ctx.state.battlefield.filter(
+        (perm) =>
+          perm.attacking !== null &&
+          perm.id !== scope.eventObjectId &&
+          typesOf(computeCharacteristics(ctx, perm).subtypes).some((type) => own.includes(type)),
+      ).length;
     }
     case 'totalLifeLostThisTurn':
       return Object.values(ctx.state.lifeLostThisTurn).reduce((sum, lost) => sum + lost, 0);

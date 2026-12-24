@@ -375,6 +375,14 @@ function validateTargets(
         spec.kind !== 'creature')
     )
       issues.push({ path: at, message: 'a shared creature type requires counted creatures' });
+    if (
+      spec.differentControllers !== undefined &&
+      ((spec.differentControllers as unknown) !== true ||
+        spec.count === undefined ||
+        !knownDomain ||
+        !targetDomains(spec.kind).every((domain) => domain === 'permanent'))
+    )
+      issues.push({ path: at, message: 'different controllers requires counted permanents' });
     if (spec.graveyardOwnerSlot !== undefined) {
       const dependency = targets[spec.graveyardOwnerSlot];
       if (
