@@ -25,6 +25,7 @@ export type ScopeField =
   | 'revealedManaValue'
   | 'destroyedThisWay'
   | 'exiledThisWay'
+  | 'discardedThisWay'
   | 'stationPower'
   | 'sacrificedPower'
   | 'sacrificedToughness'
@@ -91,6 +92,7 @@ export const VALUE_SCOPE_NEEDS: Record<Value['kind'], ScopeField | null> = {
   excessDamageDealtThisWay: 'excessDamageDealtThisWay',
   destroyedThisWay: 'destroyedThisWay',
   exiledThisWay: 'exiledThisWay',
+  discardedThisWay: 'discardedThisWay',
   turnHistoryCount: null,
   energyAvailable: null,
   stationPower: 'stationPower',
@@ -132,6 +134,8 @@ export const VALUE_SCOPE_NEEDS: Record<Value['kind'], ScopeField | null> = {
   cardsDrawnThisTurnByTarget: null,
   opponentsControllingMore: null,
   opponentsThisTurn: null,
+  opponentsWithLife: null,
+  eventPlayerCounters: null,
   colorsOfTarget: null,
   cursesOnEventPlayer: null,
   revealedManaValue: 'revealedManaValue',

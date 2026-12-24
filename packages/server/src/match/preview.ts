@@ -216,6 +216,7 @@ export async function previewMatchup(
             deckProblemText(`${seat}: Some card names were not recognized.`, unresolvedNames),
           );
         else {
+          summary.commanderNames = resolved.commanders.map((card) => card.name);
           const identity = new Set(resolved.commanders.flatMap((card) => card.colorIdentity));
           summary.colorIdentity = ALL_COLORS.filter((color) => identity.has(color)) as Color[];
           summary.archetypeTag =

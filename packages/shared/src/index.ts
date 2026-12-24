@@ -19,6 +19,7 @@ export {
 export { PERMANENT_STATUSES } from './objects';
 export { COMMANDER_LEGALITIES } from './cards';
 export { DECK_SOURCE_TYPES, VALIDATION_CODES } from './decks';
+export { parsePlaintextDeck } from './plaintext-deck';
 export {
   SERVER_TO_CLIENT_TYPES,
   CLIENT_TO_SERVER_TYPES,

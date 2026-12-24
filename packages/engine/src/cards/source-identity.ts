@@ -18,6 +18,8 @@ export interface SourceCastState {
   castFromGraveyard?: boolean;
   /** Cast, from a zone that is not its owner's hand (Otterball Antics). */
   castFromElsewhereThanHand?: boolean;
+  /** The zone a resolving spell was cast from; a copy wasn't cast. */
+  spellCastFrom?: string;
 }
 
 /** Private rules facts for one incarnation; never exposed by player/spectator projections. */

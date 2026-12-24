@@ -140,7 +140,10 @@ export async function runDeckPipeline(
     resolved.archetypeTag ??
     refined ??
     inferred?.tag ??
-    defaultArchetypeTag(identity, parsed.commanderNames);
+    defaultArchetypeTag(
+      identity,
+      resolved.commanders.map((card) => card.name),
+    );
   const archetypeSource: ArchetypeSource =
     resolved.archetypeTag !== null
       ? 'manual'
@@ -158,6 +161,7 @@ export async function runDeckPipeline(
   const validation = validateDeck(resolved, deps.banned);
   const withValidation: DeckPipelineResult = {
     ...partial,
+    commanderNames: resolved.commanders.map((card) => card.name),
     colorIdentity: identity,
     archetypeTag,
     archetypeSource,

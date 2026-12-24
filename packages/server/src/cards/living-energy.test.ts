@@ -9,7 +9,7 @@ import { executeAbility } from '../../../engine/src/effects/resolve';
 import { copies, forest, gameConfig, oracle, pump, spawn } from '../../../engine/tests/fixtures';
 import { MatchSession } from '../match/session';
 import type { SeatSetup } from '../match/setup';
-import { parsePlaintextDeck } from '../decks/plaintext';
+import { parsePlaintextDeck } from '@mtg/shared';
 import { loadScryfallBulkOrNull } from './scryfall-bulk-fixture';
 import { toOracleCard } from './scryfall';
 import { testerPolicy } from '../match/disclosure';

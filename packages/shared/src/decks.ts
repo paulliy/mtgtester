@@ -46,6 +46,8 @@ export interface ParsedDeck {
   companionName: string | null;
   /** The main deck, excluding commander(s) and companion. */
   cards: ParsedDeckEntry[];
+  /** Sideboard lines, when the source has any. Never part of the deck; see `resolveDeck`. */
+  sideboard?: ParsedDeckEntry[];
   /** Optional user archetype tag (§8.4); `null` means "derive the default". */
   archetypeTag: string | null;
 }

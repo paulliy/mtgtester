@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "card": "Killing Wave",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "killing-wave-pay-or-sacrifice",
+      "title": "Killing Wave: pay life or sacrifice",
+      "clauses": [1],
+      "instructions": [
+        "Cast Killing Wave for X = 3. Keep Scenario Ogre and sacrifice Scenario Bear."
+      ],
+      "expectedOutcome": "P1 loses 3 life. Scenario Bear is put into the graveyard.",
+      "seats": {
+        "P1": {
+          "hand": ["Killing Wave"],
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Swamp", "Scenario Bear", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Killing Wave.*X ?= ?3/"
+        },
+        {
+          "player": "P1",
+          "choose": "Sacrifice Scenario Bear"
+        },
+        {
+          "player": "P1",
+          "choose": "Pay 3 life"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 37
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

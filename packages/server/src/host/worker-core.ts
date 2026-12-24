@@ -10,7 +10,8 @@
  */
 
 import type { ParsedDeck, SeatSource } from '@mtg/shared';
-import { deckCardNames, SiteCards, type FetchText } from '../cards/site-cards';
+import { SiteCards, type FetchText } from '../cards/site-cards';
+import { deckCardNames } from '../decks/resolve';
 import { MemoryDeckStore } from '../db/deck-store';
 import { importDeck } from '../decks/source';
 import { GameHost, type HostConnection, type HostReply } from './game-host';

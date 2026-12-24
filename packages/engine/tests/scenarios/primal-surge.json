@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "card": "Primal Surge",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "primal-surge-until-a-sorcery",
+      "title": "Primal Surge: a sorcery ends it",
+      "clauses": [1],
+      "instructions": ["Cast Primal Surge and put both permanent cards onto the battlefield."],
+      "expectedOutcome": "Scenario Bear and Forest enter. Scenario Salve stays exiled and ends the process.",
+      "seats": {
+        "P1": {
+          "hand": ["Primal Surge"],
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Forest",
+            "Forest"
+          ],
+          "libraryTop": ["Scenario Bear", "Plains", "Scenario Salve", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Primal Surge/"
+        },
+        {
+          "player": "P1",
+          "choose": "Put it onto the battlefield"
+        },
+        {
+          "player": "P1",
+          "choose": "Put it onto the battlefield"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear", "Plains"],
+            "lacks": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Salve"]
+          }
+        }
+      ]
+    }
+  ]
+}

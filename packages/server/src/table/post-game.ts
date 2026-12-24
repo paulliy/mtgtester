@@ -21,7 +21,7 @@ import type {
 } from '@mtg/shared';
 import type { GameRecorder } from '../db/games';
 import type { TableAttemptManifest, TableGameDeck, TableRepository } from '../db/tables';
-import { parsePlaintextDeck } from '../decks/plaintext';
+import { parsePlaintextDeck } from '@mtg/shared';
 import { playerFacingEvents } from '../match/presentation';
 import type { PostGameReader } from './table-ws';
 

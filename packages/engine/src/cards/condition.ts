@@ -1147,6 +1147,11 @@ export function evaluateCondition(
       return count >= condition.n;
     }
     case 'sourceWasCast': {
+      // A resolving spell knows where it was cast from; a copy of it wasn't cast (CR 707.10).
+      if (source.sourceCastState?.spellCastFrom !== undefined) {
+        const from = source.sourceCastState.spellCastFrom;
+        return from !== 'notCast' && (condition.fromZone ?? from) === from;
+      }
       const self = sourceState();
       if (self === undefined) return false;
       if (self.castByPlayerId === undefined || self.castByPlayerId !== source.controllerId)

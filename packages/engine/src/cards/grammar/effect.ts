@@ -123,6 +123,7 @@ import {
 } from './paired-forms';
 import { parseEventFormSentence, parseMillBlock } from './event-forms';
 import { parseCopyForm } from './copy-forms';
+import { ASKS_BY_ITSELF_RE, parseRepeatSentence } from './repeat-forms';
 import { parseGroupTargets, parseMomentSentence, parseTurnabout } from './moment-forms';
 import { parseForageBlock, parseSacrificeForPowerBlock, parseShareSentence } from './share-forms';
 import { parseGroupSentence } from './group-forms';
@@ -7253,6 +7254,7 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     !RUMMAGE_RE.test(body) &&
     // Its "if you don't" also answers for a declined cast (Kellan, the Kid).
     !/^you may cast [^;]+; if you don't, /.test(body) &&
+    !ASKS_BY_ITSELF_RE.test(body) &&
     !body.startsWith('you may move any number of ');
   if (body.startsWith('you may have ')) {
     optional = true;
@@ -7281,6 +7283,12 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     const exileThen = body.match(/^(exile target [^.]+)\. if you do, (create [^.]+)\.?$/);
     if (exileThen !== null) body = `${exileThen[1]}. ${exileThen[2]}`;
   }
+  // "Whenever ~ deals combat damage to a player, put a chorus counter on it" (Malcolm, Alluring
+  // Scoundrel): nothing before "it" could be the creature meant but this one.
+  if (
+    heads.every((head) => head.when === 'dealsCombatDamageToPlayer' && head.subject.kind === 'self')
+  )
+    body = body.replace(/^(put (?:an?|\w+) [a-z]+ counters? on )it(?=[.,])/, '$1~');
   body = otherThanSelf(joinedTriggerBody(body));
   const bounded = boundedTargetBody(
     body.replace(/\.$/, ''),
@@ -7703,6 +7711,14 @@ export function parseEffectSentence(
   ...args: Parameters<typeof parseEffectSentenceUntraced>
 ): ReturnType<typeof parseEffectSentenceUntraced> {
   if (startsThisTurnTrigger(args[0])) return parseThisTurnTrigger(args[0], args[2]);
+  const repeated = parseRepeatSentence(
+    args[0].toLowerCase().replace(/’/g, "'").replace(/\.$/, ''),
+    args[1],
+    args[2],
+    args[3] ?? {},
+    (text, more) => parseEffectSentence(text, args[1], args[2], { ...args[3], ...more }),
+  );
+  if (repeated !== null) return repeated;
   // A merged "A. If C, B instead." is read as that choice or not at all.
   if (/; if [^,]+, instead /i.test(args[0]))
     return parseInsteadSentence(

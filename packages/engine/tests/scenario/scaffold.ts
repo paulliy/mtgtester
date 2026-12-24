@@ -606,6 +606,15 @@ function addEffect(
       );
       return null;
     }
+    case 'playersMayAvoid': {
+      // The opponents have no cards or permanents to avoid it with (Perforating Artist).
+      const n = constant(e['loses'] as Value | undefined);
+      if (n === null || Object.keys(e).some((key) => !['op', 'ways', 'loses'].includes(key)))
+        return `the ${effect.op} effect`;
+      for (const seat of OPPONENTS) draft.lifeDelta[seat] -= n;
+      draft.outcome.push(`each opponent, with nothing to give up, loses ${n} life`);
+      return null;
+    }
     case 'exileTargetPlayerGraveyard': {
       // P2 has one card in the graveyard to lose.
       const target = targetSlot(e['target']);
@@ -1076,12 +1085,14 @@ function addEffect(
       }
       return null;
     }
+    case 'graveyardToHandEachChosen':
     case 'graveyardToHand':
     case 'graveyardToBattlefield': {
       // One card of the kind the target asks for waits in P1's graveyard; the effect returns it.
-      const target = targetSlot(e['target']);
+      // "Up to one target" (True Ancestry) takes it too.
+      const target = targetSlot(e['target'] ?? e['targetSlot']);
       if (target?.spec.kind !== 'cardInGraveyard') return `the ${effect.op} effect`;
-      if (Object.keys(e).some((key) => key !== 'op' && key !== 'target'))
+      if (Object.keys(e).some((key) => !['op', 'target', 'targetSlot'].includes(key)))
         return `a ${effect.op} effect with a rider`;
       const spec = graveyardCard(target.spec.filter);
       if (spec === null) return 'a graveyard card the generator does not make';
@@ -1089,7 +1100,7 @@ function addEffect(
       draft.support.set(spec.name, spec);
       (draft.seats.P1.graveyard ??= []).push(spec.name);
       draft.slotChoice.set(target.slot, spec.name);
-      const zone = effect.op === 'graveyardToHand' ? 'hand' : 'battlefield';
+      const zone = effect.op === 'graveyardToBattlefield' ? 'battlefield' : 'hand';
       draft.expect.push(
         { zone: { player: 'P1', zone, has: [spec.name] } },
         { zone: { player: 'P1', zone: 'graveyard', lacks: [spec.name] } },
@@ -1721,6 +1732,8 @@ interface PhaseStart {
   says: string;
   /** An action before the turn gets there that makes the trigger's intervening-if true. */
   primer?: Primer;
+  /** The intervening-if already holds, or the attack makes it hold. */
+  holds?: boolean;
 }
 
 /**
@@ -1937,16 +1950,27 @@ function phaseStart(trigger: Record<string, unknown>, card?: OracleCard): PhaseS
     case 'endStep': {
       // An intervening-if the draft can make true first ("if a creature died under your control
       // this turn") is primed by a cast in P1's main phase.
-      const primer = primerFor(trigger['condition'] as Condition | undefined);
-      const plain = primer === null ? keys : keys.replace(/^condition,/, '');
+      const condition = trigger['condition'] as Condition | undefined;
+      const primer = primerFor(condition);
+      // Raid ("if you attacked this turn") attacks with the card first. "If you control no
+      // creatures with decayed" (Jadar) already holds.
+      const raid = condition?.kind === 'youAttackedThisTurn';
+      const holds =
+        primer !== null ||
+        raid ||
+        (condition?.kind === 'countPermanents' && condition.cmp === '<=');
+      const plain = holds ? keys.replace(/^condition,/, '') : keys;
       if (plain !== 'player,when' || (trigger['player'] !== 'you' && trigger['player'] !== 'each'))
         return null;
       return {
-        continue: { toEndStep: true },
-        attack: false,
+        continue: raid
+          ? { throughCombat: true, toPostcombatMain: true, toEndStep: true }
+          : { toEndStep: true },
+        attack: raid,
         line: /\bend step\b/i,
-        says: "P1's end step begins",
+        says: raid ? "it attacks P2, unblocked, and P1's end step begins" : "P1's end step begins",
         ...(primer !== null && { primer }),
+        ...(holds && { holds }),
       };
     }
     case 'beginningOfCombat':
@@ -2227,7 +2251,7 @@ function draftPart(
   part: Part,
   resolve: CardResolver,
 ): { scenario?: CardScenario; support?: SupportCardSpec[]; gap?: string; failure?: string } {
-  const gap = envelopeGap(part.ability, part.phase?.primer !== undefined);
+  const gap = envelopeGap(part.ability, part.phase?.holds === true);
   if (gap !== null) return { gap };
   const draft = emptyDraft();
   draft.sourcePower = card.power;

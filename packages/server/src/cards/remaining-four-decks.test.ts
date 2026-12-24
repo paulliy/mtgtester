@@ -6,7 +6,7 @@ import { RandomDecisionProvider } from '@mtg/engine';
 import { interpretCard } from '../../../engine/src/cards/interpret';
 import { MatchSession } from '../match/session';
 import type { SeatSetup } from '../match/setup';
-import { parsePlaintextDeck } from '../decks/plaintext';
+import { parsePlaintextDeck } from '@mtg/shared';
 import { loadScryfallBulkOrNull } from './scryfall-bulk-fixture';
 import { toOracleCard } from './scryfall';
 import { testerPolicy } from '../match/disclosure';

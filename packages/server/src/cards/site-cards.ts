@@ -17,7 +17,7 @@
  * `cli/site-cards.ts`.
  */
 
-import { sha256Hex, type OracleCard, type ParsedDeck } from '@mtg/shared';
+import { sha256Hex, type OracleCard } from '@mtg/shared';
 import {
   buildNameIndex,
   type NameIndex,
@@ -190,15 +190,6 @@ export type FetchText = (path: string) => Promise<string>;
 interface NameStub extends NameIndexEntry {
   readonly entry: number;
   readonly location: number;
-}
-
-/** Every name a deck resolves: commanders, companion, main deck (`resolveDeck`'s order). */
-export function deckCardNames(parsed: ParsedDeck): string[] {
-  return [
-    ...parsed.commanderNames,
-    ...(parsed.companionName ? [parsed.companionName] : []),
-    ...parsed.cards.map((entry) => entry.name),
-  ];
 }
 
 /** The site's card data, read in the browser. Open once; `indexFor` fetches bodies on demand. */

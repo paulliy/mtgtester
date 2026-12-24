@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "card": "Mistbreath Elder",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "mistbreath-elder-return-another",
+      "title": "Mistbreath Elder: return another creature",
+      "clauses": [1],
+      "instructions": ["In P1's upkeep, return Scenario Bear."],
+      "expectedOutcome": "Scenario Bear goes to P1's hand and Mistbreath Elder gets a +1/+1 counter.",
+      "continue": {
+        "throughUpkeeps": 4
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Mistbreath Elder", "Scenario Bear"]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "counters": {
+            "card": "Mistbreath Elder",
+            "counter": "+1/+1",
+            "equals": 1
+          }
+        }
+      ]
+    }
+  ]
+}

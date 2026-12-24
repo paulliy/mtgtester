@@ -11,7 +11,7 @@ export { runDeckPipeline, type DeckPipelineResult, type PipelineDeps } from './d
 export { importDeck, detectSource, DeckImportError } from './decks/source';
 export { resolveDeck } from './decks/resolve';
 export { validateDeck, isLegalSoloCommander } from './decks/validate';
-export { parsePlaintextDeck } from './decks/plaintext';
+export { parsePlaintextDeck } from '@mtg/shared';
 export { parseBannedList, type BannedList } from './decks/banned';
 export { loadBannedList } from './decks/banned-file';
 export { buildOracleIndex, type OracleIndex } from './cards/oracle-index';

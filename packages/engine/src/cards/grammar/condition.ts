@@ -558,6 +558,26 @@ function parseMoreConditions(clause: string, card: OracleCard): Condition | null
         n,
       );
   }
+  // Malcolm, Alluring Scoundrel.
+  {
+    const m = clause.match(/^there are (\w+) or more ([a-z]+) counters on ~$/);
+    const n = m === null ? null : parseAmount(m[1] as string);
+    if (m !== null && n !== null)
+      return { kind: 'sourceHasCounters', counter: m[2] as string, cmp: '>=', n };
+  }
+  // Beza, the Bounding Spring.
+  if (clause === 'an opponent has more life than you')
+    return atLeast({ kind: 'opponentsWithLife', than: 'more' }, 1);
+  if (clause === 'an opponent has more cards in hand than you')
+    return atLeast({ kind: 'opponentsWithCardsInHand' }, 1);
+  if (clause === 'an opponent controls more creatures than you')
+    return { kind: 'opponentControlsMore', selector: ofType('Creature') };
+  // Transpose: how the resolving spell itself was cast.
+  if (
+    clause === 'this spell was cast from your hand' &&
+    (card.types.includes('Instant') || card.types.includes('Sorcery'))
+  )
+    return { kind: 'sourceWasCast', fromZone: 'hand' };
   // "you control no Thopters other than this creature" (Thopter Assembly).
   {
     const m = clause.match(/^you control no (.+) other than (?:~|this creature)$/);

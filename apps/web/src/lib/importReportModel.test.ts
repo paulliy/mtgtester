@@ -127,10 +127,10 @@ describe('parseDeckLines', () => {
     ].join('\n');
     expect(parseDeckLines(text)).toEqual([
       { name: 'Atraxa, Praetors’ Voice', qty: 1 },
+      { name: 'Kenrith, the Returned King', qty: 1 },
       { name: 'Sol Ring', qty: 1 },
       { name: 'Forest', qty: 3 },
       { name: 'Lightning Bolt', qty: 1 },
-      { name: 'Kenrith, the Returned King', qty: 1 },
     ]);
   });
   it('takes a bare name as one copy and keeps split names whole', () => {

@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "card": "Hit the Mother Lode",
+  "supportCards": [
+    {
+      "name": "Scenario Hulk",
+      "typeLine": "Creature — Beast",
+      "manaCost": "{2}{G}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "hit-the-mother-lode-rest-in-treasure",
+      "title": "Hit the Mother Lode: the difference in Treasures",
+      "clauses": [1],
+      "instructions": [
+        "Cast Hit the Mother Lode, discover Scenario Hulk (mana value 3) and put it into your hand."
+      ],
+      "expectedOutcome": "P1 creates seven tapped Treasures.",
+      "seats": {
+        "P1": {
+          "hand": ["Hit the Mother Lode"],
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain"
+          ],
+          "libraryTop": ["Forest", "Scenario Hulk"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Hit the Mother Lode/"
+        },
+        {
+          "player": "P1",
+          "choose": "/hand/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Hulk"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": [
+              "Treasure",
+              "Treasure",
+              "Treasure",
+              "Treasure",
+              "Treasure",
+              "Treasure",
+              "Treasure"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

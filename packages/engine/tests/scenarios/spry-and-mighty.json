@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "card": "Spry and Mighty",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Wall",
+      "typeLine": "Creature — Wall",
+      "manaCost": "{1}",
+      "power": "5",
+      "toughness": "5",
+      "oracleText": "Defender"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "spry-and-mighty-power-difference",
+      "title": "Spry and Mighty: the difference in power",
+      "clauses": [1],
+      "instructions": [
+        "Cast Spry and Mighty and choose Scenario Bear (power 2) and Scenario Wall (power 5)."
+      ],
+      "expectedOutcome": "P1 draws three cards, and both get +3/+3 and trample.",
+      "seats": {
+        "P1": {
+          "hand": ["Spry and Mighty"],
+          "battlefield": [
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Scenario Bear",
+            "Scenario Wall",
+            "Scenario Ogre"
+          ],
+          "libraryTop": ["Plains", "Mountain", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Spry and Mighty/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Wall/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 5,
+            "toughness": 5
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Wall",
+            "power": 8,
+            "toughness": 8
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Ogre",
+            "power": 3,
+            "toughness": 3
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Plains", "Mountain", "Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

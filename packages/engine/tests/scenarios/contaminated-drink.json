@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "card": "Contaminated Drink",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Imp",
+      "typeLine": "Creature — Imp",
+      "manaCost": "{3}",
+      "power": "2",
+      "toughness": "2",
+      "oracleText": "Flying"
+    },
+    {
+      "name": "Scenario Wall",
+      "typeLine": "Creature — Wall",
+      "manaCost": "{1}",
+      "power": "5",
+      "toughness": "5",
+      "oracleText": "Defender"
+    },
+    {
+      "name": "Scenario Glass",
+      "typeLine": "Artifact",
+      "manaCost": "{2}",
+      "oracleText": "{T}: Add {C}."
+    },
+    {
+      "name": "Scenario Hulk",
+      "typeLine": "Creature — Beast",
+      "manaCost": "{2}{G}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "contaminated-drink-rad-counters",
+      "title": "Contaminated Drink: rad counters mill you",
+      "clauses": [1],
+      "instructions": ["On P4's turn, cast Contaminated Drink for X = 4. Then P1's turn begins."],
+      "expectedOutcome": "P1 gets two rad counters. In P1's main phase they mill Forest and Scenario Bear, and P1 loses 1 life.",
+      "turn": {
+        "player": "P4"
+      },
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Contaminated Drink"],
+          "battlefield": ["Island", "Island", "Island", "Swamp", "Swamp", "Swamp"],
+          "libraryTop": [
+            "Scenario Ogre",
+            "Scenario Hulk",
+            "Scenario Imp",
+            "Scenario Wall",
+            "Plains",
+            "Forest",
+            "Scenario Bear",
+            "Scenario Glass"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Contaminated Drink.*X ?= ?4/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 39
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Forest", "Scenario Bear"],
+            "lacks": ["Scenario Glass"]
+          }
+        }
+      ]
+    }
+  ]
+}

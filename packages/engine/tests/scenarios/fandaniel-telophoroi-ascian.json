@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "card": "Fandaniel, Telophoroi Ascian",
+  "supportCards": [
+    {
+      "name": "Scenario Mend",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "You gain 1 life."
+    },
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "fandaniel-telophoroi-ascian-sacrifice-or-life",
+      "title": "Fandaniel, Telophoroi Ascian: sacrifice or lose life",
+      "clauses": [2],
+      "instructions": [
+        "End P1's turn with two instant and sorcery cards in the graveyard. P2 sacrifices Scenario Bear."
+      ],
+      "expectedOutcome": "P2 loses no life. P3 and P4 each lose 4.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Fandaniel, Telophoroi Ascian"],
+          "graveyard": ["Scenario Mend", "Scenario Salve"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__"]
+        },
+        {
+          "player": "P2",
+          "choose": "/Sacrifice/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 36
+          }
+        },
+        {
+          "life": {
+            "player": "P4",
+            "equals": 36
+          }
+        }
+      ]
+    }
+  ]
+}

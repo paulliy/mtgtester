@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "card": "Occult Epiphany",
+  "supportCards": [
+    {
+      "name": "Scenario Robot",
+      "typeLine": "Artifact Creature — Robot",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Mend",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "You gain 1 life."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "occult-epiphany-types-discarded",
+      "title": "Occult Epiphany: card types discarded",
+      "clauses": [1],
+      "instructions": [
+        "Cast Occult Epiphany for X = 2. Discard Scenario Robot, an artifact creature, and Scenario Mend, an instant."
+      ],
+      "expectedOutcome": "P1 creates three Spirits.",
+      "seats": {
+        "P1": {
+          "hand": ["Occult Epiphany", "Scenario Robot", "Scenario Mend"],
+          "battlefield": ["Island", "Island", "Island", "Island"],
+          "libraryTop": ["Scenario Bear", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Occult Epiphany.*X ?= ?2/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Robot/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Mend/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Spirit", "Spirit", "Spirit"]
+          }
+        }
+      ]
+    }
+  ]
+}

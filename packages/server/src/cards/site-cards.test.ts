@@ -3,12 +3,11 @@ import { join, resolve } from 'node:path';
 import { sha256Hex, type OracleCard } from '@mtg/shared';
 import { describe, expect, it } from 'vitest';
 import { importDeck } from '../decks/source';
-import { resolveDeck } from '../decks/resolve';
+import { deckCardNames, resolveDeck } from '../decks/resolve';
 import { buildOracleIndexFromCards } from './oracle-index';
 import { buildSupportedPool } from './pool';
 import {
   buildSiteCards,
-  deckCardNames,
   SITE_CARD_SHARDS,
   SITE_CARDS_MANIFEST,
   SiteCards,

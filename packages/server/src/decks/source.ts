@@ -7,7 +7,7 @@
 import type { DeckSourceType, ParsedDeck } from '@mtg/shared';
 import { importMoxfieldDeck, isMoxfieldUrl } from './moxfield';
 import { importArchidektDeck, isArchidektUrl } from './archidekt';
-import { parsePlaintextDeck } from './plaintext';
+import { parsePlaintextDeck } from '@mtg/shared';
 import { DeckImportError } from './errors';
 
 export { DeckImportError };

@@ -250,9 +250,10 @@ export function* discover(
   source: EffectSource,
   controllerId: PlayerId,
   maximum: number,
-): GameGen<void> {
+): GameGen<number | undefined> {
   const player = playerById(ctx, controllerId);
   const exiled: EngineCardObject[] = [];
+  let hitManaValue: number | undefined;
   let hit: EngineCardObject | undefined;
 
   while (player.library.length > 0) {
@@ -264,6 +265,7 @@ export function* discover(
     const definition = cardDefinition(ctx, moved);
     if (!definition.types.includes('Land') && spellManaValue(definition, 0) <= maximum) {
       hit = moved;
+      hitManaValue = spellManaValue(definition, 0);
       break;
     }
   }
@@ -304,6 +306,7 @@ export function* discover(
     ctx,
     exiled.filter((card) => card !== hit),
   );
+  return hitManaValue;
 }
 
 /**

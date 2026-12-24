@@ -6,7 +6,7 @@ import { makeEngine, RuleBasedProvider, whenChoose } from '../../../engine/tests
 import { loadScryfallBulkOrNull } from './scryfall-bulk-fixture';
 import { toOracleCard } from './scryfall';
 import type { OracleCard } from '@mtg/shared';
-import { parsePlaintextDeck } from '../decks/plaintext';
+import { parsePlaintextDeck } from '@mtg/shared';
 import { registerTOKEN_TRIUMPHOverrides } from '../../../engine/src/cards/overrides/token-triumph';
 import { EXPECTED_UNSUPPORTED_TOKEN_TRIUMPH_CARDS } from './token-triumph-support';
 

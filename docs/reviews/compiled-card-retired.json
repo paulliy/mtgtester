@@ -1094,6 +1094,13 @@
       "reason": "interpreter reads it (coverage batch 27)"
     },
     {
+      "name": "Digsite Engineer",
+      "oracleId": "e57025ed-3de6-4b2f-92bd-5481fd33b7f1",
+      "patchSha256": "2d7ef04e4c12da5047f66959f66ffba1f1106a3b77b33c8ea95ec95acb87ca9d",
+      "batch": "chunk-006",
+      "reason": "The interpreter reads every line since coverage batch 72"
+    },
+    {
       "name": "Dimir Infiltrator",
       "oracleId": "d215127b-5f1d-4d3c-935b-c228c9c7f874",
       "patchSha256": "7a75c93cbbedc9023c7a0599b4cc90fda6c242ce62e7e304daf3df3f297ec313",
@@ -1400,6 +1407,13 @@
       "patchSha256": "6c69361d1da6a0e6d83da6ac3e47da241fdb953e5d970b51a39c43a86a041c8d",
       "batch": "chunk-012",
       "reason": "The grammar reads this line (batch 48)"
+    },
+    {
+      "name": "Fall of the Hammer",
+      "oracleId": "7e3fe8e4-e56a-4109-a314-96c44bbe7d22",
+      "patchSha256": "01ec7a8ff29adc8857550f246460c1d090bfb09173d224e58ae9d6962a3cb208",
+      "batch": "chunk-013",
+      "reason": "The interpreter reads every line since coverage batch 72"
     },
     {
       "name": "Fanatic of Mogis",
@@ -2184,6 +2198,13 @@
       "patchSha256": "6beec56a5d1d93e4e430d8c05b42759a484dd420e75ef5776844ff55434203e3",
       "batch": "chunk-014",
       "reason": "The interpreter now reads 'is dealt damage' triggers with 'that much/that many' (coverage batch 30)."
+    },
+    {
+      "name": "Immolating Gyre",
+      "oracleId": "1888b473-e26a-4882-ae18-5a0a6caee410",
+      "patchSha256": "331c60755bed7729a41b969e449c427bb68b1d1b245290416357c77b45242166",
+      "batch": "chunk-015",
+      "reason": "The interpreter reads every line since coverage batch 72"
     },
     {
       "name": "Impending Disaster",
@@ -3425,6 +3446,13 @@
       "reason": "Its condition selects attachedToSource, which never matches in a condition (chunk 011)."
     },
     {
+      "name": "Rise from the Tides",
+      "oracleId": "390b862a-2a85-44bd-832c-f5bbd3eb4ea0",
+      "patchSha256": "09db6bebb15c33631f475544930714d2496fa5b137a89792b838ab17a7801363",
+      "batch": "chunk-009",
+      "reason": "The interpreter reads every line since coverage batch 72"
+    },
+    {
       "name": "Rise of the Dark Realms",
       "oracleId": "e5223a09-f732-4747-8914-e6546ab0ef4c",
       "patchSha256": "c91c7a6fea8925186a4e55e1c6c49704c361418058e2397d568c8af7128c6408",
@@ -3465,6 +3493,13 @@
       "patchSha256": "a199f65a5099c9ffc1e71b98c313f060a6ea5b126cedc3f3e57c31e4d836521f",
       "batch": "chunk-008",
       "reason": "The interpreter now reads this card's own line (\"target attacking creature gets\")."
+    },
+    {
+      "name": "Runechanter's Pike",
+      "oracleId": "2efea460-c3e1-4578-a587-134e13bdf264",
+      "patchSha256": "7056181affb2f5d496284399f8a563b30330639fa718665320a4655bebbcc5ae",
+      "batch": "chunk-012",
+      "reason": "The interpreter reads every line since coverage batch 72"
     },
     {
       "name": "Sadistic Glee",
@@ -4340,6 +4375,13 @@
       "patchSha256": "e635c85d6b2919e0f0b99539ee5732557e8388f84927a1b154bec44a991ab606",
       "batch": "chunk-012",
       "reason": "The interpreter now reads 'tap or untap target' (batch 21)"
+    },
+    {
+      "name": "Tolarian Terror",
+      "oracleId": "b9d0f2e1-62c2-44fd-ad38-471daf17bb0a",
+      "patchSha256": "e08114e660d20c1ea02b2aface9d1f2969b46a96009bfe467721cd86975a69f2",
+      "batch": "chunk-013",
+      "reason": "The interpreter reads every line since coverage batch 72"
     },
     {
       "name": "Tormod's Crypt",
