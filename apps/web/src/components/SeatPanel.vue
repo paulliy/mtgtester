@@ -541,6 +541,12 @@ header {
   /* Room for a stack's ×N badge, which sits over the top corner of its tile. */
   padding-top: 6px;
 }
+/* On a phone the board fits two tiles across, instead of one with half a tile of empty space. */
+@media (max-width: 480px) {
+  .nonlands-col .chips-grid {
+    --chip-w: calc((100% - 0.3rem) / 2);
+  }
+}
 /* Token creation / death-and-zone-change feedback (§9.8.2): brief scale-in/fade-out rather than
    an instant appear/disappear. The reduced-motion global override collapses these to ~0s. */
 .chip-enter-active,
