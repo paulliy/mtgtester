@@ -27,6 +27,7 @@ import type { Ability } from '../cards/ability';
 import type { GameGen } from '../decisions';
 import { optionAt } from '../decisions';
 import { battlefieldCharacteristics, matchesSelector } from '../effects/continuous';
+import { replaceGameLoss } from '../effects/game-loss';
 import { lastReadScope, withReadScope } from '../effects/layer-cache';
 import { bindTargetsX } from '../effects/targets-x';
 import { evaluateValueIn } from '../effects/values';
@@ -309,21 +310,26 @@ function* sbaPass(ctx: GameContext, resume?: object): GameGen<boolean> {
       player.attemptedDrawFromEmptyLibrary = false;
       continue;
     }
-    if (player.life <= 0) {
-      markLoss(ctx, player, 'lifeZeroOrLess');
-      acted = true;
-    } else if (player.attemptedDrawFromEmptyLibrary) {
-      markLoss(ctx, player, 'emptyLibraryDraw');
-      acted = true;
-    } else if (player.poisonCounters >= 10) {
-      markLoss(ctx, player, 'poisonCounters');
-      acted = true;
-    } else if (
-      Object.values(player.commanderDamageTaken).some((dmg) => dmg >= COMMANDER_DAMAGE_LETHAL)
-    ) {
-      markLoss(ctx, player, 'commanderDamage');
-      acted = true;
+    const reason: LossReason | null =
+      player.life <= 0
+        ? 'lifeZeroOrLess'
+        : player.attemptedDrawFromEmptyLibrary
+          ? 'emptyLibraryDraw'
+          : player.poisonCounters >= 10
+            ? 'poisonCounters'
+            : Object.values(player.commanderDamageTaken).some(
+                  (dmg) => dmg >= COMMANDER_DAMAGE_LETHAL,
+                )
+              ? 'commanderDamage'
+              : null;
+    if (reason === null) continue;
+    acted = true;
+    if (yield* replaceGameLoss(ctx, player)) {
+      // CR 704.5b looks only at draws since the last check: this one is spent.
+      player.attemptedDrawFromEmptyLibrary = false;
+      continue;
     }
+    markLoss(ctx, player, reason);
   }
   if (acted) {
     // Simultaneous losses processed together; may end the game via GameOverSignal.

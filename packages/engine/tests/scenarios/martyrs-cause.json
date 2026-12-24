@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "card": "Martyr's Cause",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Pinger",
+      "typeLine": "Creature — Goblin",
+      "manaCost": "{R}",
+      "oracleText": "{T}: Scenario Pinger deals 1 damage to any target.",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "martyrs-cause-shield",
+      "title": "Martyr’s Cause: stop a source",
+      "clauses": [1],
+      "instructions": [
+        "Sacrifice Scenario Bear, target yourself and choose Scenario Pinger. Then tap Scenario Pinger, targeting yourself."
+      ],
+      "expectedOutcome": "The damage is prevented and P1 has 40 life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Martyr's Cause", "Scenario Bear", "Scenario Pinger"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Martyr's Cause/",
+          "targets": ["P1"]
+        },
+        {
+          "player": "P1",
+          "choose": "/acrifice Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Scenario Pinger$/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Scenario Pinger/",
+          "targets": ["P1"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

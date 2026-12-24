@@ -59,10 +59,10 @@ describe('whether smoke exercised a patch', () => {
 
 describe('the baseline card', () => {
   it('is the card without its unparsed line, modeled by the interpreter alone', () => {
-    const target = targetOf('Perception Bobblehead');
+    const target = targetOf('Trenzalore Clocktower');
     const baseline = baselineCard(target)!;
-    expect(baseline.oracleText).not.toContain('Bobbleheads');
-    expect(baseline.oracleText).toContain('{T}: Add one mana of any color.');
+    expect(baseline.oracleText).not.toContain('Time Lord');
+    expect(baseline.oracleText).toContain('{T}: Add {U}.');
     expect(baseline.oracleId).toBe(target.card.oracleId);
     expect(interpretCard(baseline).modeled).toBe(true);
   });
@@ -76,8 +76,8 @@ describe('the baseline card', () => {
 
 describe('smoke games for a patch', () => {
   it('pass, show the patch changed the game, and are reproducible', () => {
-    const target = targetOf('Perception Bobblehead');
-    const { def } = patchOf('perception-bobblehead', '02');
+    const target = targetOf('Trenzalore Clocktower');
+    const { def } = patchOf('trenzalore-clocktower', 'chunk-005');
     const runs = smokeTest(target, def);
     expect(runs.map((result) => result.scenario)).toEqual([
       'from-hand',
@@ -197,6 +197,6 @@ describe('what the judge is shown', () => {
     const minas = reminderTextFor(targetOf('Minas Morgul, Dark Fortress'));
     expect(minas).toHaveLength(1);
     expect(minas[0]).toContain('shadow');
-    expect(reminderTextFor(targetOf('Perception Bobblehead'))).toEqual([]);
+    expect(reminderTextFor(targetOf('Trenzalore Clocktower'))).toEqual([]);
   });
 });

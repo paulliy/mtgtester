@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "card": "Hex Parasite",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "hex-parasite-feed",
+      "title": "Hex Parasite: feed on counters",
+      "clauses": [1],
+      "instructions": [
+        "Activate Hex Parasite with X = 2, two Wastes and one Swamp, targeting P2’s Scenario Bear, which has two +1/+1 counters. Remove both."
+      ],
+      "expectedOutcome": "Scenario Bear is 2/2 and Hex Parasite is 3/1.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Hex Parasite", "Swamp", "Wastes", "Wastes"]
+        },
+        "P2": {
+          "battlefield": [
+            {
+              "card": "Scenario Bear",
+              "counters": {
+                "+1/+1": 2
+              }
+            }
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Hex Parasite.*X=2/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Remove a/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Remove a/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Hex Parasite",
+            "power": 3,
+            "toughness": 1
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 2,
+            "toughness": 2,
+            "player": "P2"
+          }
+        }
+      ]
+    }
+  ]
+}

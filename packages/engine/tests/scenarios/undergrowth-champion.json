@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "card": "Undergrowth Champion",
+  "supportCards": [
+    {
+      "name": "Scenario Flare",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Scenario Flare deals 3 damage to any target."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "undergrowth-champion-shield",
+      "title": "Undergrowth Champion: a counter stops the damage",
+      "clauses": [1, 2],
+      "instructions": [
+        "Play Forest, so Undergrowth Champion gets a +1/+1 counter. Then cast Scenario Flare, 3 damage, at it."
+      ],
+      "expectedOutcome": "The damage is prevented, the counter is removed and it is a 2/2.",
+      "seats": {
+        "P1": {
+          "hand": ["Forest", "Scenario Flare"],
+          "battlefield": ["Undergrowth Champion", "Wastes"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Play Forest/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Flare/",
+          "targets": ["Undergrowth Champion"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Undergrowth Champion",
+            "power": 2,
+            "toughness": 2
+          }
+        }
+      ]
+    }
+  ]
+}

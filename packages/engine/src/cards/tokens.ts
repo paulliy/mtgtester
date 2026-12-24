@@ -470,6 +470,15 @@ export const CAT_BEAST_2_2_WHITE: TokenSpec = creatureToken({
   toughness: 2,
 });
 
+export const FAERIE_ROGUE_1_1: TokenSpec = creatureToken({
+  name: 'Faerie Rogue',
+  subtypes: ['Faerie', 'Rogue'],
+  colors: ['U', 'B'],
+  power: 1,
+  toughness: 1,
+  keywords: ['flying'],
+});
+
 export const SAPROLING_1_1_GREEN: TokenSpec = creatureToken({
   name: 'Saproling',
   subtypes: ['Saproling'],
@@ -887,6 +896,7 @@ export const ALL_TOKENS: TokenSpec[] = [
   CONSTRUCT_4_4,
   ELDRAZI_CONSTRUCT_10_10,
   CAT_BEAST_2_2_WHITE,
+  FAERIE_ROGUE_1_1,
   SAPROLING_1_1_GREEN,
   ELEPHANT_3_3_GREEN,
   HUMAN_1_1_WHITE,

@@ -233,7 +233,7 @@ export type Selector =
    * current power, or its last-known power once it has left the battlefield (CR 608.2h). An
    * unknown source power matches nothing.
    */
-  | { kind: 'powerAtMostSource' }
+  | { kind: 'powerAtMostSource'; /** "with power less than ~'s power" (Lena) */ strict?: true }
   /** "with mana value less than or equal to ~'s power" (Carmen): last known once it has left. */
   | { kind: 'manaValueAtMostSourcePower' }
   /** "with mana value 4 or less" (Sunforger) — not event-only: mana value is a printed
@@ -696,7 +696,9 @@ export function selectMatches(
       return (
         source.sourcePower !== undefined &&
         candidate.powerUnknown !== true &&
-        candidate.power <= source.sourcePower
+        (selector.strict === true
+          ? candidate.power < source.sourcePower
+          : candidate.power <= source.sourcePower)
       );
     case 'hasAnyCounter':
       return candidate.hasAnyCounter === true;

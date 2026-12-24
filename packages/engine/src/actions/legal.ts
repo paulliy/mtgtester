@@ -71,6 +71,7 @@ import type {
 import type { Selector, SelectorCandidate, SelectorSource } from '../cards/selector';
 import type { RuleStatic } from '../cards/rule-statics';
 import { bindAnnouncedX, bindSpellX, selectMatches } from '../cards/selector';
+import { bindActivationTargets } from '../effects/targets-x';
 import { costsAnnounceX, costsAtX, costsBeforeX, costsMatchX } from '../cards/x-costs';
 import type { EngineActionOption } from '../decisions';
 import { computeCharacteristics, matchesSelector } from '../effects/continuous';
@@ -2387,7 +2388,10 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
 
       for (const x of xChoices) {
         // "With mana value X" reads the X announced here (CR 107.3a), so each X has its own targets.
-        const ability = bindAnnouncedX(activated.ability, x);
+        const ability = bindActivationTargets(ctx, activated.ability, x, {
+          controllerId: player.id,
+          sourceCardId: perm.cardId,
+        });
         const manaCost = reducedWithX(x);
         if (!canPay(manaCost, player.manaEntries, usable, allows, lifeBudget(ctx, player)))
           continue;

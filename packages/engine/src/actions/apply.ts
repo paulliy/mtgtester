@@ -1,6 +1,7 @@
 import { paymentAidOf } from '../state/queries';
 import { zoneActivatedAbilities } from '../state/zone-grants';
 import { bindAnnouncedX } from '../cards/selector';
+import { bindActivationTargets } from '../effects/targets-x';
 import { costsAtX } from '../cards/x-costs';
 import {
   castSpell,
@@ -614,7 +615,10 @@ function* applyPriorityActionBody(
         def.activatedAbilities)[payload.index];
       if (activated === undefined) throw new Error('engine bug: activated ability index invalid');
       // "With mana value X" is fixed at the announced X from here on (CR 107.3a).
-      const ability = bindAnnouncedX(activated.ability, payload.x ?? 0);
+      const ability = bindActivationTargets(ctx, activated.ability, payload.x ?? 0, {
+        controllerId: player.id,
+        sourceCardId: perm.cardId,
+      });
       if (
         activated.condition !== undefined &&
         !evaluateCondition(ctx, activated.condition, {
@@ -720,6 +724,9 @@ function* applyPriorityActionBody(
           : {}),
         card: null,
         ability: announced,
+        ...(announced.targetsX === undefined
+          ? {}
+          : { unboundAbility: { ...announced, targets: activated.ability.targets } }),
         sourceColors: colorsOf(ctx, perm),
         sourceOracleId: perm.oracleId,
         sourceCardId: perm.cardId,

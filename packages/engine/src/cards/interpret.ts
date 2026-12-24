@@ -1830,7 +1830,9 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
     );
     return targets.length - 1;
   };
+  const block = parseActivatedBlock(split.effectText, card, costs, targets);
   const effects: Effect[] =
+    block?.effects ??
     parseHerdHeirloomEffect(split.effectText, alloc, card) ??
     parseLandForLandEffect(split.effectText, alloc, card) ??
     parseGraveyardExileCreatureRider(split.effectText, alloc) ??
@@ -1845,7 +1847,6 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
     parseExileTopPlayableBlock(split.effectText.toLowerCase()) ??
     parseRummageBlock(split.effectText.toLowerCase()) ??
     parseDoThenBlock(split.effectText.toLowerCase(), alloc, card, { allocCount }) ??
-    parseActivatedBlock(split.effectText, card, costs, targets) ??
     [];
   if (effects.length === 0) {
     let lastTarget: number | undefined;
@@ -1931,7 +1932,13 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
     // (CR 112.6a) — channel lands, Boseiju and Otawara. Without the zone the battlefield loop
     // would offer it and `canPayNonManaCosts` would refuse the cost, making it dead either way.
     ...(costs.some((c) => c.kind === 'discardSelf') ? { zone: 'hand' as const } : {}),
-    ability: { kind: 'activated', targets, effects, description: line },
+    ability: {
+      kind: 'activated',
+      targets,
+      effects,
+      ...(block?.targetsX === undefined ? {} : { targetsX: block.targetsX }),
+      description: line,
+    },
   };
 }
 
@@ -3390,7 +3397,49 @@ function parseDamagePrevention(lower: string, card: OracleCard): RuleStatic[] | 
         andThen: { do: 'plusOneCounters', count: 1 },
       },
     ];
+  // Undergrowth Champion and Ugin's Conjurant.
+  const shed = lower.match(
+    /^if damage would be dealt to (?:~|this creature) while it has a \+1\/\+1 counter on it, prevent that damage and remove (a|that many) \+1\/\+1 counters? from (?:~|this creature|it)$/,
+  );
+  if (shed !== null)
+    return [
+      {
+        kind: 'preventDamage',
+        recipientFilter: SELF,
+        whileCounter: '+1/+1',
+        andThen: { do: 'removePlusOneCounters', count: shed[1] === 'a' ? 1 : 'prevented' },
+      },
+    ];
+  // Phyrexian Vindicator.
+  if (
+    /^if damage would be dealt to (?:~|this creature), prevent that damage\. when damage is prevented this way, (?:~|this creature|it) deals that much damage to any other target$/.test(
+      lower,
+    )
+  )
+    return [
+      { kind: 'preventDamage', recipientFilter: SELF, andThen: { do: 'triggerPreventedDamage' } },
+    ];
   return null;
+}
+
+/** Statics about a player's life total and about losing the game (Worship, Platinum Emperion). */
+function parseLifeTotalStatic(lower: string): RuleStatic[] | null {
+  if (lower === "your life total can't change") return [{ kind: 'lifeTotalCantChange' }];
+  if (
+    lower ===
+    'if you control a creature, damage that would reduce your life total to less than 1 reduces it to 1 instead'
+  )
+    return [{ kind: 'damageLifeFloor', whileYouControl: ofType('Creature') }];
+  const replaced = lower.match(
+    /^if you would lose the game, instead exile (?:~|this (?:creature|artifact|enchantment)) and your life total becomes (?:(\d+)|equal to your starting life total)$/,
+  );
+  if (replaced === null) return null;
+  return [
+    {
+      kind: 'loseGameReplacement',
+      life: replaced[1] === undefined ? 'startingLife' : Number(replaced[1]),
+    },
+  ];
 }
 
 function damageReplacementAmount(
@@ -3934,7 +3983,7 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
     return [{ kind: 'preventDamage', recipientFilter: SELF, sourceFilter: SELF, combatOnly: true }];
   }
   {
-    const parsed = parseDamagePrevention(lower, card);
+    const parsed = parseDamagePrevention(lower, card) ?? parseLifeTotalStatic(lower);
     if (parsed !== null) return parsed;
   }
   // "Prevent all combat damage that would be dealt to attacking creatures you control" (Dolmen

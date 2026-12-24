@@ -1120,6 +1120,12 @@ export interface DamageShield {
   sourceObjectId?: ObjectId;
   /** "The next time ... would deal damage": removed as soon as it prevents damage. */
   oneShot?: true;
+  /** "Prevent the next N damage": how much of it this shield can still prevent. */
+  remaining?: number;
+  /** "Prevent half that damage, rounded down" (Dark Sphere). */
+  half?: true;
+  /** Only damage from a source of one of these colors as the damage would be dealt. */
+  sourceColors?: Color[];
   /** Also covers damage to planeswalkers its player controls, checked as the damage would be dealt. */
   andPlaneswalkersTheyControl?: true;
   /** Only damage from sources that this player does not control, checked as it would be dealt. */
