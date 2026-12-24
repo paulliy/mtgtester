@@ -664,6 +664,23 @@ export function urdragonFlows(h: Helpers): Record<string, Flow> {
       );
       await expectKeywords(page, 'P1', 'Scenario Golem', [], all);
       await expectKeywords(page, 'P1', 'Scion of Draco', ['flying'], all);
+      // On a phone your board grows with its rows, so no tile is cut off. Copies of the eight tiles
+      // stand in for a board with more rows than its usual height holds.
+      const desktop = page.viewportSize()!;
+      await page.setViewportSize({ width: 390, height: 844 });
+      const creatures = page.locator('.human-zone .me-zone').first().locator('.permanents');
+      const cutTiles = await creatures.evaluate((zone) => {
+        const copies = [...zone.querySelectorAll('.object')].map((tile) => tile.cloneNode(true));
+        zone.append(...copies);
+        const bottom = zone.getBoundingClientRect().bottom;
+        const cut = [...zone.querySelectorAll('.object')].filter(
+          (tile) => tile.getBoundingClientRect().bottom > bottom,
+        ).length;
+        for (const copy of copies) zone.removeChild(copy);
+        return cut;
+      });
+      expect(cutTiles).toBe(0);
+      await page.setViewportSize(desktop);
     },
     'draco-opponent-creatures': async (page) => {
       await expectKeywords(page, 'P2', 'Scenario Red Goblin', [], ['first strike']);
