@@ -2808,6 +2808,34 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await expect(permanent(page, 'P2', "Dollmaker's Shop // Porcelain Gallery")).toHaveCount(1);
       await expect(permanent(page, 'P1', 'Gremlin')).toHaveCount(0);
     },
+    'grove-of-the-guardian-makes-colorless': async (page) => {
+      await startCast(page, 'Scenario Gem');
+      await confirmButton(page).click();
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Gem'));
+      expect(await tappedCopies(page, 'P1', 'Grove of the Guardian')).toBe(1);
+    },
+    'grove-of-the-guardian-beside-a-sacrifice': async (page) => {
+      const grove = permanent(page, 'P1', 'Grove of the Guardian');
+      await passUntil(page, grove.and(actionable(page)));
+      await grove.click();
+      await confirmButton(page).click();
+      await expect(page.getByText(/to tap as an activation cost/).first()).toBeVisible();
+      await permanent(page, 'P1', 'Scenario Bear').first().click();
+      await confirmButton(page).click();
+      const elemental = permanent(page, 'P1', 'Elemental');
+      await passStackUntil(page, elemental);
+      await expect(elemental).toContainText('8/8');
+      expect(await tappedCopies(page, 'P1', 'Scenario Bear')).toBe(2);
+      for (const name of ['Grove of the Guardian', 'Scenario Bear'])
+        await expect(inZone(page, 'P1', 'Graveyard', name)).toHaveCount(1);
+    },
+    'grove-of-the-guardian-cannot-sacrifice-what-it-taps': async (page) => {
+      const grove = permanent(page, 'P1', 'Grove of the Guardian');
+      await passUntil(page, permanent(page, 'P1', 'Scenario Altar').first());
+      await expect(grove).toHaveCount(1);
+      await expect(grove).not.toHaveClass(/actionable/);
+      expect(await tappedCopies(page, 'P1', 'Scenario Bear')).toBe(0);
+    },
     'nettle-guard-valiant-first-time-only': async (page) => {
       await castAt(page, 'Scenario Boost', ['P1', 'Nettle Guard'], /Scenario Boost[^]*resolves/);
       await castAt(page, 'Scenario Lift', ['P1', 'Nettle Guard'], /Scenario Lift[^]*resolves/);
@@ -2817,6 +2845,24 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       const guard = permanent(page, 'P1', 'Nettle Guard');
       await passUntil(page, guard.locator('.pt').filter({ hasText: '4/1' }));
       await expect(guard.locator('.pt')).toHaveText('4/1');
+    },
+    'nettle-guard-paid-by-another-sacrifice': async (page) => {
+      const guard = permanent(page, 'P1', 'Nettle Guard');
+      await passUntil(page, guard.and(actionable(page)));
+      await guard.click();
+      await permanent(page, 'P2', 'Scenario Gem').click();
+      await confirmButton(page).click();
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Gem'));
+      for (const name of ['Nettle Guard', 'Scenario Bear'])
+        await expect(inZone(page, 'P1', 'Graveyard', name)).toHaveCount(1);
+      await expect(permanent(page, 'P1', 'Scenario Altar')).toHaveCount(1);
+    },
+    'nettle-guard-cannot-pay-with-itself': async (page) => {
+      // The only creature to sacrifice for the {1} is the Guard itself.
+      await passUntil(page, permanent(page, 'P1', 'Scenario Altar').first());
+      const guard = permanent(page, 'P1', 'Nettle Guard');
+      await expect(guard).toHaveCount(1);
+      await expect(guard).not.toHaveClass(/actionable/);
     },
     'akki-ronin-attacks-alone-rummages': async (page) => {
       await attack(page, [['Akki Ronin', 'P2']]);
@@ -8400,6 +8446,25 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await expect(hand(page, 'Scenario Titan')).toHaveCount(1);
       await expect(hand(page, 'Scenario Titan')).not.toHaveClass(/actionable/);
       expect(await tappedCopies(page, 'P1', 'Scenario Elf')).toBe(0);
+    },
+    'nyx-lotus-enters-tapped': async (page) => {
+      await startCast(page, 'Nyx Lotus');
+      await confirmButton(page).click();
+      await passStackUntil(page, permanent(page, 'P1', 'Nyx Lotus'));
+      expect(await tappedCopies(page, 'P1', 'Nyx Lotus')).toBe(1);
+    },
+    'nyx-lotus-pays-beside-a-sacrifice': async (page) => {
+      await startCast(page, 'Scenario Ogre');
+      await confirmButton(page).click();
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Ogre'));
+      await expect(permanent(page, 'P1', 'Scenario Zealot')).toHaveCount(0);
+      expect(await tappedCopies(page, 'P1', 'Nyx Lotus')).toBe(1);
+    },
+    'nyx-lotus-cannot-pay-four': async (page) => {
+      await expect(hand(page, 'Scenario Giant')).toHaveCount(1);
+      await expect(hand(page, 'Scenario Giant')).not.toHaveClass(/actionable/);
+      await expect(permanent(page, 'P1', 'Scenario Zealot')).toHaveCount(1);
+      expect(await tappedCopies(page, 'P1', 'Nyx Lotus')).toBe(0);
     },
     'pernicious-deed-x-two': async (page) => {
       await activateWithX(page, 'Pernicious Deed', 2);

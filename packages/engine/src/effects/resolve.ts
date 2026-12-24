@@ -16706,9 +16706,13 @@ export function* payManaCost(
         : paymentAidSources(ctx, player.id, purpose.aid);
   const sources = withoutReserved(
     ctx,
-    [...manaSourcesFor(ctx, player.id), ...convoke].filter(
-      (source) => !excluded.has(source.cardId),
-    ),
+    [...manaSourcesFor(ctx, player.id), ...convoke].flatMap((source) => {
+      if (excluded.has(source.cardId)) return [];
+      if (source.taps === undefined || excluded.size === 0) return [source];
+      // An excluded permanent may not be tapped for another source's cost either (Springleaf Drum).
+      const taps = source.taps.map((group) => group.filter((id) => !excluded.has(id)));
+      return taps.some((group) => group.length === 0) ? [] : [{ ...source, taps }];
+    }),
     reservedObjectIds,
   );
   const plan =

@@ -10,7 +10,7 @@ import {
 } from '../casting/cast';
 
 export { queueWardTriggers, queueBecomesTargetedTriggers } from '../casting/cast';
-import { activationManaSources, activationSacrificeReservation } from '../mana/activation';
+import { activationManaSources, activationReservation } from '../mana/activation';
 
 /**
  * Applying a chosen priority action: playing a land, casting a spell (with auto-payment),
@@ -129,17 +129,24 @@ function* payActivationCosts(
       // A land may be tapped for mana and then returned to hand for the same activation.
       cost.kind === 'returnPermanentToHand',
   );
+  // Mana abilities are activated before any cost is paid (CR 601.2g), so what this cost taps is
+  // still there afterwards: no mana ability may have sacrificed it.
+  const untappedBefore = new Set(ctx.state.battlefield.filter((p) => !p.tapped).map((p) => p.id));
+  const tappedForCost = (): ReadonlySet<string> =>
+    new Set(
+      ctx.state.battlefield.filter((p) => p.tapped && untappedBefore.has(p.id)).map((p) => p.id),
+    );
+  const spendsSource = costs.some(
+    (cost) => cost.kind === 'tap' || cost.kind === 'sacrificeSelf' || cost.kind === 'exileSelf',
+  );
   const payMana = function* (): GameGen<void> {
     if (totalPips(mana) > 0) {
       // The purpose must match the one `computePriorityOptions` used to decide affordability, or
       // restricted mana that made the ability appear payable would not be spendable here.
-      const spendsSource = costs.some(
-        (cost) => cost.kind === 'tap' || cost.kind === 'sacrificeSelf' || cost.kind === 'exileSelf',
-      );
-      // Mana is paid before the ability's own sacrifice, so keep what that sacrifice needs away
-      // from mana abilities that sacrifice (Illuminor Szeras), as legality priced it.
+      // Mana is paid before the ability's own sacrifice, so keep what its tap and sacrifice costs
+      // need away from mana abilities (Illuminor Szeras), as legality priced it.
       const reserved = paysManaBeforeSacrifice
-        ? activationSacrificeReservation(ctx, player, perm, costs, mana, announcedX)
+        ? activationReservation(ctx, player, perm, costs, mana, announcedX)
         : null;
       // A mana source whose own ability is being paid for (Mutavault's "{1}: This land becomes a
       // 2/2 creature") is tapped only when nothing else can pay: tapped, it couldn't attack.
@@ -156,8 +163,9 @@ function* payActivationCosts(
           sourceOracleId: perm.oracleId,
           ...(aid === undefined ? {} : { aid }),
         },
-        spendsSource || spareSource ? [perm.cardId] : [],
-        reserved ?? new Set(),
+        [...(spendsSource || spareSource ? [perm.cardId] : []), ...(reserved?.tappedCardIds ?? [])],
+        // The source itself too, when this cost taps it or takes it off the battlefield.
+        new Set([...(reserved?.objectIds ?? tappedForCost()), ...(spendsSource ? [perm.id] : [])]),
       );
     }
   };
@@ -177,7 +185,8 @@ function* payActivationCosts(
         remaining,
         paysManaBeforeSacrifice ? emptyCost() : mana,
         announcedX,
-        [perm.cardId, candidate.cardId],
+        [...(spendsSource ? [perm.cardId] : []), candidate.cardId],
+        new Set([...tappedForCost(), candidate.id]),
       ) !== null,
   );
   if (!paysManaBeforeSacrifice) {

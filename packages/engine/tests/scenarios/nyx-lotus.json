@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "card": "Nyx Lotus",
+  "supportCards": [
+    {
+      "name": "Scenario Altar",
+      "typeLine": "Artifact",
+      "manaCost": "{3}",
+      "oracleText": "Sacrifice a creature: Add one mana of any color."
+    },
+    {
+      "name": "Scenario Bell",
+      "typeLine": "Artifact",
+      "manaCost": "{4}",
+      "oracleText": "All Swamps are 1/1 black creatures that are still lands."
+    },
+    {
+      "name": "Scenario Zealot",
+      "typeLine": "Creature — Human Warrior",
+      "manaCost": "{1}{R}{R}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "oracleText": "",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Giant",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{3}{R}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "nyx-lotus-enters-tapped",
+      "title": "Nyx Lotus: enters tapped",
+      "clauses": [1],
+      "instructions": ["Cast Nyx Lotus with four Mountains."],
+      "expectedOutcome": "Nyx Lotus enters the battlefield tapped.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain"],
+          "hand": ["Nyx Lotus"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Nyx Lotus/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Nyx Lotus"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Nyx Lotus",
+            "equals": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "nyx-lotus-pays-beside-a-sacrifice",
+      "title": "Nyx Lotus: devotion and one sacrifice pay for a three-mana spell",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Ogre with Nyx Lotus and Scenario Altar."],
+      "expectedOutcome": "Scenario Zealot gives a devotion to red of two, so Nyx Lotus adds {R}{R}. Sacrificing the Zealot adds the third mana, and Scenario Ogre enters.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Nyx Lotus", "Scenario Altar", "Scenario Zealot"],
+          "hand": ["Scenario Ogre"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bell"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Ogre/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Zealot"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Nyx Lotus",
+            "equals": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "nyx-lotus-cannot-pay-four",
+      "title": "Nyx Lotus: devotion and one sacrifice cannot pay for a four-mana spell",
+      "clauses": [2],
+      "instructions": ["Try to cast Scenario Giant with Nyx Lotus and Scenario Altar."],
+      "expectedOutcome": "Nyx Lotus and the one sacrifice make three mana, so Scenario Giant can't be cast and stays in hand. The game goes on.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Nyx Lotus", "Scenario Altar", "Scenario Zealot"],
+          "hand": ["Scenario Giant"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bell"]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Giant"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Zealot"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Nyx Lotus",
+            "equals": false
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -26653,10 +26653,17 @@
         {
           "oracleText": "{1}, Sacrifice this creature: Destroy target artifact or enchantment.",
           "implementation": [
-            "interpreter: activated {1}, sacrifice self: destroy target artifact or enchantment (existing grammar; not exercised by these scenarios)"
+            "interpreter: activated {1}, sacrifice self: destroy target artifact or enchantment (existing grammar)",
+            "mana/activation.ts: a source its own cost sacrifices is never sacrificed for that cost's mana"
           ],
-          "engineTestIds": [],
-          "viewerScenarioIds": []
+          "engineTestIds": [
+            "cards/nettle-guard.test.ts::nettle-guard-paid-by-another-sacrifice",
+            "cards/nettle-guard.test.ts::nettle-guard-cannot-pay-with-itself"
+          ],
+          "viewerScenarioIds": [
+            "nettle-guard-paid-by-another-sacrifice",
+            "nettle-guard-cannot-pay-with-itself"
+          ]
         }
       ],
       "gameplayAiScenarioIds": []
@@ -39787,6 +39794,60 @@
           ],
           "engineTestIds": ["cards/feral-appetite.test.ts::feral-appetite-creature-card"],
           "viewerScenarioIds": ["feral-appetite-creature-card"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "cfb8cdde-11f6-441a-942b-32d8c191fc90": {
+      "name": "Nyx Lotus",
+      "oracleSha256": "d7765fda4c58e3b368450152ae7791d8a3195c81b140994bba66eb97f9234127",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Nyx Lotus enters tapped.",
+          "implementation": ["interpreter: entersTapped"],
+          "engineTestIds": ["cards/nyx-lotus.test.ts::nyx-lotus-enters-tapped"],
+          "viewerScenarioIds": ["nyx-lotus-enters-tapped"]
+        },
+        {
+          "oracleText": "{T}: Choose a color. Add an amount of mana of that color equal to your devotion to that color. (Your devotion to a color is the number of mana symbols of that color in the mana costs of permanents you control.)",
+          "implementation": ["interpreter: one mana ability per color with a devotionTo amount"],
+          "engineTestIds": [
+            "cards/nyx-lotus.test.ts::nyx-lotus-pays-beside-a-sacrifice",
+            "cards/nyx-lotus.test.ts::nyx-lotus-cannot-pay-four"
+          ],
+          "viewerScenarioIds": ["nyx-lotus-pays-beside-a-sacrifice", "nyx-lotus-cannot-pay-four"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f746612a-fbed-44ca-b2cc-5928e10cf4bb": {
+      "name": "Grove of the Guardian",
+      "oracleSha256": "505842e99251ea66ff1ed4966233d56188162558a3effba22b5d756ea0fe49e1",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {C}.",
+          "implementation": ["interpreter: mana ability (existing grammar)"],
+          "engineTestIds": [
+            "cards/grove-of-the-guardian.test.ts::grove-of-the-guardian-makes-colorless"
+          ],
+          "viewerScenarioIds": ["grove-of-the-guardian-makes-colorless"]
+        },
+        {
+          "oracleText": "{3}{G}{W}, {T}, Tap two untapped creatures you control, Sacrifice this land: Create an 8/8 green and white Elemental creature token with vigilance.",
+          "implementation": [
+            "interpreter: activated mana, tap, tapOthers 2 creatures, sacrifice self: create token (existing grammar)",
+            "mana/activation.ts: a creature its own cost taps is never sacrificed or tapped for that cost's mana"
+          ],
+          "engineTestIds": [
+            "cards/grove-of-the-guardian.test.ts::grove-of-the-guardian-beside-a-sacrifice",
+            "cards/grove-of-the-guardian.test.ts::grove-of-the-guardian-cannot-sacrifice-what-it-taps"
+          ],
+          "viewerScenarioIds": [
+            "grove-of-the-guardian-beside-a-sacrifice",
+            "grove-of-the-guardian-cannot-sacrifice-what-it-taps"
+          ]
         }
       ],
       "gameplayAiScenarioIds": []
