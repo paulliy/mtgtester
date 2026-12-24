@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "card": "Phantom Train",
+  "supportCards": [
+    {
+      "name": "Scenario Rat",
+      "typeLine": "Creature — Rat",
+      "manaCost": "{B}",
+      "oracleText": "",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "phantom-train-haunt",
+      "title": "Phantom Train: haunt it",
+      "clauses": [1, 2],
+      "instructions": ["Sacrifice Scenario Rat to Phantom Train, then attack P2 with it."],
+      "expectedOutcome": "Phantom Train is a 5/5 artifact creature with trample and P2 has 35 life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Phantom Train", "Scenario Rat"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Phantom Train.*counter/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 35
+          }
+        },
+        {
+          "stats": {
+            "card": "Phantom Train",
+            "power": 5,
+            "toughness": 5
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Rat"]
+          }
+        }
+      ]
+    }
+  ]
+}

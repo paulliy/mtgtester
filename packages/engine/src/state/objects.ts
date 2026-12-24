@@ -4053,6 +4053,10 @@ export interface TriggerEventSubject {
   targetingInstantOrSorcery?: true;
   /** `becomesTargeted`: its controller's first targeting of it this turn (Valiant). */
   firstTargetingByControllerThisTurn?: true;
+  /** `becomesTargeted`: anyone's first targeting of it this turn (Kira, Great Glass-Spinner). */
+  firstTargetingThisTurn?: true;
+  /** `becomesTargeted`: the spell or ability on the stack that targets it. */
+  targetingStackId?: ObjectId;
   /** `blocks`: the attacking creature this blocker blocked, by object. */
   blockedObjectId?: ObjectId;
   /** `leavesBattlefield`: the zone this permanent went to. */
@@ -4715,6 +4719,9 @@ function queueObjectEventTriggers(
 ): void {
   assertTriggerEventFamily(when, 'object');
   if (subjects.length === 0) return;
+  if (when === 'becomesTapped')
+    for (const { permanent } of subjects)
+      permanent.timesTappedThisTurn = (permanent.timesTappedThisTurn ?? 0) + 1;
 
   // A dying permanent is gone from the battlefield but is still an ability source for its own
   // "when this dies" trigger, so it has to be added back as a candidate source.
@@ -4792,6 +4799,8 @@ function queueObjectEventTriggers(
             if (!yours || s.targetingKind !== 'spell') return false;
           } else if (by === 'opponentSpell') {
             if (yours || s.targetingKind !== 'spell') return false;
+          } else if (by === 'anyFirstTimeEachTurn') {
+            if (s.firstTargetingThisTurn !== true) return false;
           } else if ('targetedBy' in spec && spec.targetedBy === 'yoursFirstTimeEachTurn') {
             if (s.sourceControllerId !== source.controllerId) return false;
             if (s.firstTargetingByControllerThisTurn !== true) return false;
@@ -4837,6 +4846,15 @@ function queueObjectEventTriggers(
           'firstAttackThisTurn' in spec &&
           spec.firstAttackThisTurn === true &&
           (s.permanent.timesAttackedThisTurn ?? 0) !== 1
+        )
+          return false;
+        // "Becomes tapped for the first time during each of your turns" (Tale of Katara and Toph):
+        // this tap is already counted, and "your" is the controller of the creature that has it.
+        if (
+          'firstTapOnYourTurn' in spec &&
+          spec.firstTapOnYourTurn === true &&
+          (s.permanent.timesTappedThisTurn !== 1 ||
+            ctx.state.currentTurnPlayer !== source.controllerId)
         )
           return false;
         // "Attacks a player" (Guild Artisan): not one of their planeswalkers.
@@ -5011,7 +5029,7 @@ function queueObjectEventTriggers(
             sourceOracleId: source.oracleId,
             sourceName: source.name,
             ...(source.lastKnownFacts === undefined ? {} : { sourceFacts: source.lastKnownFacts }),
-            ability,
+            ability: bindTriggeringStackObject(ability, first.targetingStackId),
             // Only meaningful when the subject is something other than the source itself.
             ...(spec.subject.kind === 'self'
               ? {}
@@ -5420,6 +5438,13 @@ function queueSpellWatcherTriggers(
         if (spec.filter !== undefined && !selectMatches(candidate, spec.filter, from)) continue;
         if (ordinalMatches === null ? spec.orCopies !== true : !ordinalMatches(spec, from))
           continue;
+        if (
+          spec.sharesCreatureType === true &&
+          !computeCharacteristics(ctx, source).subtypes.some(
+            (subtype) => CREATURE_TYPES.includes(subtype) && candidate.subtypes.includes(subtype),
+          )
+        )
+          continue;
         if (spec.targetFilter !== undefined) {
           // Every announced target, "up to N" slots included (CR 601.2c).
           const announced = [...spell.targets, ...Object.values(spell.countTargets ?? {}).flat()];
@@ -5662,7 +5687,7 @@ export function queueCastTriggers(ctx: GameContext, spell: EngineStackObject): v
           controllerId: emblem.controllerId,
           ...emblemSource(emblem),
           sourceName: emblem.name,
-          ability,
+          ability: bindTriggeringStackObject(ability, spell.id),
           scope: {
             spellManaValue: manaValue,
             spellColorCount: candidate.colors.length,
@@ -5756,8 +5781,29 @@ export function stackAbilitySnapshot(entry: EngineStackObject): StackAbilitySnap
   };
 }
 
+/**
+ * Bind "counter that spell or ability" to the object on the stack whose cast or targeting caused
+ * the trigger, so it can only ever counter that one.
+ */
+function bindTriggeringStackObject(ability: Ability, stackObjectId: string | undefined): Ability {
+  if (
+    stackObjectId === undefined ||
+    !ability.effects.some((effect) => effect.op === 'counterTriggeringObject')
+  )
+    return ability;
+  return {
+    ...ability,
+    effects: ability.effects.map((effect) =>
+      effect.op === 'counterTriggeringObject'
+        ? { op: 'counterStackObject' as const, stackObjectId }
+        : effect,
+    ),
+  };
+}
+
 /** Bind a cast trigger's `copyCastSpell` effects to the spell that was cast. */
-function bindCastSpell(ctx: GameContext, ability: Ability, spell: EngineStackObject): Ability {
+function bindCastSpell(ctx: GameContext, unbound: Ability, spell: EngineStackObject): Ability {
+  const ability = bindTriggeringStackObject(unbound, spell.id);
   // "They may pay {2}. If they don't, you may copy that spell" (Wandering Archaic) and "you may
   // pay {3}. If you do, copy that spell" (Mirari) nest the copy.
   const copies = (effect: Effect): boolean =>

@@ -107,6 +107,7 @@ function parseConditionClauseUntraced(clause: string, card: OracleCard): Conditi
   // Read before the generic "you control <subject>" count below, which now also reads "your
   // commander" as a subject: this one names the dedicated condition.
   if (clause === 'you control your commander') return { kind: 'controlsYourCommander' };
+  if (clause === "you're the monarch") return { kind: 'youAreMonarch' };
   const history = parseTurnHistoryClause(clause, card);
   if (history !== null) return history;
   if (clause === 'it was kicked' || clause === 'this spell was kicked') {
@@ -273,6 +274,12 @@ function parseConditionClauseUntraced(clause: string, card: OracleCard): Conditi
       if (n === null) return null;
       return { kind: 'cardsInYourGraveyard', cmp: '>=', n };
     }
+  }
+  // "if you have ten or more cards in hand" (Nerd Rage).
+  {
+    const hand = clause.match(/^you have (\w+) or more cards in hand$/);
+    const n = hand === null ? null : parseAmount(hand[1] as string);
+    if (n !== null) return { kind: 'playerStat', who: 'you', stat: 'cardsInHand', cmp: '>=', n };
   }
   // "if you control a commander" (Biowaste Blob): anyone's commander, as long as you control it.
   if (clause === 'you control a commander')
@@ -642,6 +649,7 @@ function parseMoreConditions(clause: string, card: OracleCard): Condition | null
     };
   if (clause === 'it was cast') return { kind: 'sourceWasCast' };
   if (clause === 'you control your commander') return { kind: 'controlsYourCommander' };
+  if (clause === "you're the monarch") return { kind: 'youAreMonarch' };
   if (/^(?:~|this (?:artifact|creature|enchantment|land|permanent)) is untapped$/.test(clause))
     return { kind: 'isUntapped' };
   // "As long as this creature is modified" (Orochi Merge-Keeper): the source, on the battlefield.

@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "card": "Requiem Monolith",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{4}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "requiem-monolith-draw",
+      "title": "Requiem Monolith: draw",
+      "clauses": [1],
+      "instructions": [
+        "Activate Requiem Monolith, targeting Scenario Ogre, and have it deal 1 damage to it."
+      ],
+      "expectedOutcome": "P1 draws Island and has 39 life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Requiem Monolith", "Scenario Ogre"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Requiem Monolith/",
+          "targets": ["Scenario Ogre"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Have it deal/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 39
+          }
+        }
+      ]
+    }
+  ]
+}

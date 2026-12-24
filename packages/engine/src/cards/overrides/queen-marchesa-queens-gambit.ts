@@ -183,7 +183,6 @@ export function registerQUEEN_MARCHESA_QUEENS_GAMBITOverrides(): void {
     'd7ac4be1-dcca-49b6-8ddb-d1b0e6cf2dcf',
     'Queen Marchesa',
     [
-      'unrecognized rules text: "When ~ enters, you become the monarch."',
       'unrecognized rules text: "At the beginning of your upkeep, if an opponent is the monarch, create a 1/1 black Assassin creature token with deathtouch and haste."',
     ],
     QUEEN_MARCHESA,

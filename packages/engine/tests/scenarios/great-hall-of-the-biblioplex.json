@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "card": "Great Hall of the Biblioplex",
+  "supportCards": [
+    {
+      "name": "Scenario Tale",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 5 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "great-hall-of-the-biblioplex-wizard",
+      "title": "Great Hall of the Biblioplex: animate",
+      "clauses": [3],
+      "instructions": [
+        "Animate Great Hall of the Biblioplex with five Wastes, then cast Scenario Tale with the sixth."
+      ],
+      "expectedOutcome": "Great Hall of the Biblioplex is a 3/4 creature and P1 has 45 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Tale"],
+          "battlefield": [
+            "Great Hall of the Biblioplex",
+            "Wastes",
+            "Wastes",
+            "Wastes",
+            "Wastes",
+            "Wastes",
+            "Wastes"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Great Hall of the Biblioplex.*becomes/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Tale/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 45
+          }
+        },
+        {
+          "stats": {
+            "card": "Great Hall of the Biblioplex",
+            "power": 3,
+            "toughness": 4
+          }
+        }
+      ]
+    }
+  ]
+}

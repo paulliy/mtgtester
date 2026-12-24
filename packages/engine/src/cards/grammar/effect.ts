@@ -311,6 +311,8 @@ function plainSentences(line: string): string[] {
     line
       // A sentence that ends inside its quotation: `… with "~ can't block." Creatures you control …`.
       .replace(/("(?:~|this token) can't block)\."(?=\s|$)/gi, '$1".')
+      // … and `target creature gains "Whenever …." That creature's controller may …`.
+      .replace(/( gains? "[^".]+)\."(?=\s+that )/gi, '$1".')
       .replace(ENTERS_AS_RE, '$1; ')
       // "Choose any number of target creatures. Each of those creatures gains persist …" (Cauldron
       // of Souls) is one instruction to the creatures chosen.
@@ -2622,6 +2624,8 @@ function parseEffectSentenceUntraced(
     sourceInGraveyard?: boolean;
     /** Every head is a spell being cast: "it" / "that spell" is the spell (CR 603.2). */
     castSpellTrigger?: boolean;
+    /** Every head is a spell or ability targeting something: what "counter that spell or ability" counters. */
+    targetedTrigger?: boolean;
     /** Every head is this Aura's enchanted player being attacked; the event player attacks. */
     enchantedPlayerAttacked?: boolean;
     thatMany?: Value;
@@ -3347,6 +3351,13 @@ function parseEffectSentenceUntraced(
       ? [{ op: 'grantKeywordUntilEot', target: 'triggerObject', keyword: 'haste' }]
       : [{ op: 'grantHasteToResolvingSpell' }];
   }
+  // Kira, Great Glass-Spinner; Jace, Unraveler of Secrets. A trigger on a spell alone could say
+  // "that spell"; one on either says "that spell or ability".
+  if (
+    (s === 'counter that spell' && opts.castSpellTrigger === true) ||
+    (s === 'counter that spell or ability' && opts.targetedTrigger === true)
+  )
+    return [{ op: 'counterTriggeringObject' }];
   if (s === 'that spell gains haste until end of turn') {
     return [{ op: 'grantHasteToResolvingSpell' }];
   }
@@ -3581,6 +3592,63 @@ function parseEffectSentenceUntraced(
         },
       ];
     }
+  }
+  if (s === 'you become the monarch') return [{ op: 'becomeMonarch' }];
+  // "Slivers you control get +1/+1 until end of turn if you're the monarch. Otherwise, you become
+  // the monarch" (Regal Sliver): one check, made as the ability resolves.
+  {
+    const m = s.match(/^(.+) if you're the monarch; otherwise, (.+)$/);
+    const then = m === null ? null : parseEffectSentence(m[1] as string, alloc, card, opts);
+    const otherwise = m === null ? null : parseEffectSentence(m[2] as string, alloc, card, opts);
+    if (then !== null && otherwise !== null)
+      return [
+        {
+          op: 'conditionalEffect',
+          condition: { kind: 'youAreMonarch' },
+          then,
+          else: otherwise,
+        },
+      ];
+  }
+  // "{5}: If this land isn't a creature, it becomes a 2/4 Wizard creature …" (Great Hall of the
+  // Biblioplex): checked as the ability resolves.
+  {
+    const m = s.match(/^if (this land|this artifact) isn't a creature, it (becomes .+)$/);
+    const then =
+      m === null
+        ? null
+        : parseEffectSentence(`${m[1] as string} ${m[2] as string}`, alloc, card, opts);
+    if (then !== null)
+      return [
+        {
+          op: 'conditionalEffect',
+          condition: { kind: 'sourceMatches', selector: not(ofType('Creature')) },
+          then,
+          else: [],
+        },
+      ];
+  }
+  // "That creature's controller may have this artifact deal 1 damage to it" (Requiem Monolith):
+  // the choice belongs to whoever controls the targeted creature as the ability resolves.
+  {
+    const m = s.match(
+      /^that creature's controller may have (?:~|this (?:artifact|creature|enchantment)) deal (\d+) damage to it$/,
+    );
+    const target = opts?.lastTarget;
+    if (m !== null && typeof target === 'number')
+      return [
+        {
+          op: 'chooseOne',
+          chooser: { controllerOf: target },
+          options: [
+            {
+              description: `Have it deal ${m[1] as string} damage to that creature`,
+              effects: [{ op: 'dealDamage', target, amount: constant(Number(m[1])) }],
+            },
+            { description: "Don't have it deal damage", effects: [] },
+          ],
+        },
+      ];
   }
   // "that creature's controller may draw a card" (Fecundity): their choice as it resolves.
   if (s === "that creature's controller may draw a card" && opts?.triggerObject === true)
@@ -5947,6 +6015,29 @@ function parseEffectSentenceUntraced(
   }
   // "put a gold counter on this artifact" — a named counter on the ability's own source. Not a
   // target: the one-element `Selector` case, which `putCountersEach` already covers.
+  // "Put a +0/+1 counter or a +1/+0 counter on target creature" (Dwarven Armorer): one target,
+  // and which counter is chosen as the ability resolves (CR 608.2d).
+  {
+    const m = s.match(
+      /^put (a [+-]\d+\/[+-]\d+ counter) or (a [+-]\d+\/[+-]\d+ counter) on (target [^,.]+)$/,
+    );
+    const first =
+      m === null
+        ? null
+        : parseEffectSentence(`put ${m[1] as string} on ${m[3] as string}`, alloc, card, opts);
+    if (m !== null && first?.length === 1 && first[0]?.op === 'putCounters') {
+      const put = first[0];
+      return [
+        {
+          op: 'chooseOne',
+          options: [m[1] as string, m[2] as string].map((phrase) => ({
+            description: `Put ${phrase} on it`,
+            effects: [{ ...put, counter: phrase.split(' ')[1] as string }],
+          })),
+        },
+      ];
+    }
+  }
   // "put a charge counter on target artifact" / "put two oil counters on target permanent".
   // This comes after the +1/+1-specific form so its counter spelling remains canonical.
   {
@@ -7128,6 +7219,7 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     ),
     enchantedPlayerAttacked: heads.every((head) => head.when === 'enchantedPlayerAttacked'),
     castSpellTrigger: heads.every((head) => head.when === 'castsSpell'),
+    targetedTrigger: heads.every((head) => head.when === 'becomesTargeted'),
     subjectController: heads.every(
       (head) =>
         'subjectControllerIsEventPlayer' in head && head.subjectControllerIsEventPlayer === true,
@@ -8342,7 +8434,9 @@ function parseCharacteristicSentence(
   const on = (target: EffectRef): Effect[] => [
     { op: 'changeCharacteristics', target, changes, ...lasting },
   ];
-  if (/^(?:~|this (?:land|artifact|creature|enchantment|vehicle|permanent))$/.test(subject))
+  if (
+    /^(?:~|this (?:land|artifact|creature|enchantment|equipment|vehicle|permanent))$/.test(subject)
+  )
     return isSpell ? null : on('source');
   if (subject === 'it' || subject === 'that creature') {
     if (opts.lastTarget === undefined || opts.lastTargetHere !== true) return null;

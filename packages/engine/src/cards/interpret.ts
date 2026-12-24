@@ -18,6 +18,7 @@ import {
   parseCumulativeUpkeep,
   parseEcho,
   parseFirebending,
+  parseMobilize,
 } from './grammar/set-mechanics';
 import {
   mergeLinkedSentences,
@@ -189,7 +190,7 @@ import {
   reconfigureAbilities,
   vanishingUpkeepTrigger,
 } from './templates';
-import { TREASURE, WARRIOR_1_1_RED } from './tokens';
+import { TREASURE } from './tokens';
 // Use the explicit module path so the registry imported by authored override modules and the
 // interpreter share one module instance under Bun/TypeScript path resolution.
 import { applyOverride, getOverride } from './overrides/index';
@@ -1224,6 +1225,14 @@ function parseManaProduction(effectText: string, card: OracleCard): ManaAbilityS
       const selector = parseSubject(m[3] as string, card);
       if (base === null || count === null || selector === null) return null;
       return { ...base, condition: countPermanents(selector, 'you', '>=', count) };
+    }
+  }
+  // "Add three mana of any one color. Activate only as an instant." (Lion's Eye Diamond)
+  {
+    const m = effectText.match(/^(add [^.]+)\. activate only as an instant$/);
+    if (m !== null) {
+      const base = parseManaProduction(m[1] as string, card);
+      return base === null ? null : { ...base, onlyAsInstant: true };
     }
   }
   // "â€¦ Spend this mana only to cast a Dragon creature spell." (CR 106.6) â€” rides on the mana.
@@ -2635,6 +2644,28 @@ function parseStaticLineShapes(lower: string, card: OracleCard): StaticEffect[] 
       const pump = parseStaticLineShapes(`${m[1] as string} creature gets ${m[2] as string}`, card);
       const grant = parseStaticLineShapes(`${m[1] as string} creature has ${m[3] as string}`, card);
       if (pump !== null && grant !== null) return [...pump, ...grant];
+    }
+  }
+  // "Equipped creature has menace and mobilize X, where X is its power" (Infantry Shield).
+  {
+    const m = lower.match(
+      /^(?:enchanted|equipped) creature has (?:([a-z ,]+?) and )?(mobilize (?:\d+|x, where x is .+))$/,
+    );
+    const keywords = m?.[1] === undefined ? [] : parseKeywordLine(m[1])?.keywords;
+    const mobilize =
+      m === null
+        ? null
+        : parseMobilize((m[2] as string).replace(/\bits power$/, "this creature's power"), card);
+    if (
+      mobilize !== null &&
+      keywords !== undefined &&
+      (m?.[1] === undefined || keywords.length > 0)
+    ) {
+      const affects: Selector = { kind: 'attachedToSource' };
+      return [
+        ...keywords.map((keyword) => ({ affects, op: { layer: 6 as const, addKeyword: keyword } })),
+        { affects, op: { layer: 6, addTrigger: mobilize } },
+      ];
     }
   }
   // Granted abilities: "Equipped creature has \"{T}: ...\""
@@ -5713,7 +5744,19 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     )
     // "This land becomes a 3/4 Elemental creature until end of turn. It's still a land.": the
     // second sentence only says the first one's object keeps its land type (CR 205.1b).
-    .replace(STILL_A_LAND_RE, " that's still a land$1");
+    .replace(STILL_A_LAND_RE, " that's still a land$1")
+    // "{3}, {T} or {U}, {T}: …" (Crystal Shard): either cost activates the ability, which is the
+    // same as an ability with each cost.
+    .replace(/^((?:\{[^}\n]+\})+, \{T\}) or ((?:\{[^}\n]+\})+, \{T\}): (.+)$/gm, '$1: $3\n$2: $3')
+    // "All Sliver creatures have poisonous 1" (CR 702.70a): the triggered ability it stands for.
+    .replace(
+      /^(All [A-Z][a-z]+ creatures have) poisonous 1\.?[ \t]*$/gm,
+      '$1 "Whenever this creature deals combat damage to a player, that player gets a poison counter."',
+    )
+    // "… if you're the monarch. Otherwise, you become the monarch." (Regal Sliver): one check.
+    .replace(/( if you're the monarch)\. Otherwise, (?=you become the monarch)/g, '$1; otherwise, ')
+    // "Put a +1/+1 counter on this Vehicle. It becomes …" (Phantom Train): "it" is that Vehicle.
+    .replace(/( on this (?:Vehicle|creature|artifact)\. )It (becomes an? )/g, '$1~ $2');
 
   // Whole-card block patterns that only mean something read together: a modal spell's mode
   // choice (CR 601.2b) and Stubborn Denial's Ferocious clause, which shares line 1's target
@@ -6601,32 +6644,9 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     // 1/1 red Warrior creature tokens. Sacrifice them at the beginning of the next end step."
     // Each token's controller chooses what it attacks as it enters (CR 508.4).
     {
-      const m = lower.match(/^mobilize (?:x, where x is (.+?)|(\w+))(?:\s*\(.*\))?\.?$/);
-      const fixed = m === null || m[2] === undefined ? null : parseAmount(m[2]);
-      const count: Value | null =
-        m === null
-          ? null
-          : m[1] !== undefined
-            ? parseDynamicCountValue(m[1], card)
-            : fixed !== null && fixed > 0
-              ? constant(fixed)
-              : null;
-      if (m !== null && count !== null && card.types.includes('Creature')) {
-        triggers.push({
-          kind: 'triggered',
-          trigger: { when: 'attacks', subject: { kind: 'self' } },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'createTokenAttacking',
-              spec: WARRIOR_1_1_RED,
-              count,
-              sacrificeAt: 'endStep',
-            },
-          ],
-          description: line,
-        });
+      const mobilize = card.types.includes('Creature') ? parseMobilize(line, card) : null;
+      if (mobilize !== null) {
+        triggers.push(mobilize);
         continue;
       }
     }
@@ -6747,10 +6767,17 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         wardOther = { kind: 'mana', cost, aid: 'waterbend' };
         continue;
       }
-      const m = lower.match(/^ward[\u2014\u2013-]\s*(?:sacrifice (an? (.+))|(discard a card))$/);
+      const m = lower.match(
+        /^ward[\u2014\u2013-]\s*(?:sacrifice (an? (.+?)(?: with mana value (\d+) or greater)?)|(discard a card))$/,
+      );
       if (m !== null && ward === undefined && wardLife === undefined && wardOther === undefined) {
-        const filter = m[2] === undefined ? null : parseCardFilterPhrase(m[2], card);
-        if (m[3] !== undefined) wardOther = { kind: 'discard' };
+        const kind = m[2] === undefined ? null : parseCardFilterPhrase(m[2], card);
+        // "Ward—Sacrifice a permanent with mana value 1 or greater" (Ulamog's Dreadsire).
+        const filter: Selector | null =
+          kind === null || m[3] === undefined
+            ? kind
+            : allOf(kind, { kind: 'manaValueAtLeast', n: Number(m[3]) });
+        if (m[4] !== undefined) wardOther = { kind: 'discard' };
         else if (filter !== null) wardOther = { kind: 'sacrifice', filter, noun: m[1] as string };
         if (wardOther !== undefined) continue;
       }

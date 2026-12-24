@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "card": "Virulent Sliver",
+  "supportCards": [
+    {
+      "name": "Scenario Sliver",
+      "typeLine": "Creature — Sliver",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "virulent-sliver-poison",
+      "title": "Virulent Sliver: poison",
+      "clauses": [1],
+      "instructions": ["Attack P2 with Virulent Sliver and Scenario Sliver."],
+      "expectedOutcome": "P2 has two poison counters and 37 life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Virulent Sliver", "Scenario Sliver"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Virulent Sliver: whenever/"
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "poison": {
+            "player": "P2",
+            "equals": 2
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        }
+      ]
+    }
+  ]
+}
