@@ -41561,6 +41561,266 @@
       ],
       "gameplayAiScenarioIds": []
     },
+    "20f1bba5-d398-4d6e-a76a-75e29df42aec": {
+      "name": "Dungeon Map",
+      "oracleSha256": "601bf017e11ea66f847513a8f4e5ac044d5e0a33f88e6ed29d84b576ce14cdd7",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {C}.",
+          "implementation": ["interpreter: {C}"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{3}, {T}: Venture into the dungeon. Activate only as a sorcery. (Enter the first room or advance to the next room.)",
+          "implementation": ["interpreter: venture into the dungeon (CR 309, 701.49)"],
+          "engineTestIds": [
+            "cards/dungeon-map.test.ts::dungeon-map-enter",
+            "cards/dungeon-map.test.ts::dungeon-map-second-room"
+          ],
+          "viewerScenarioIds": ["dungeon-map-enter", "dungeon-map-second-room"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f086a63c-0c62-4674-bd27-82e7aed12b1a": {
+      "name": "Dungeon Descent",
+      "oracleSha256": "b3861f12ae30cc16b90a47aec8adac80432d3f96e5d59c19176c84b45dec30c2",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This land enters tapped.",
+          "implementation": ["interpreter: enters tapped"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{T}: Add {C}.",
+          "implementation": ["interpreter: {C}"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{4}, {T}, Tap an untapped legendary creature you control: Venture into the dungeon. Activate only as a sorcery. (Enter the first room or advance to the next room.)",
+          "implementation": ["interpreter: venture into the dungeon, tapping a legendary creature"],
+          "engineTestIds": ["cards/dungeon-descent.test.ts::dungeon-descent-venture"],
+          "viewerScenarioIds": ["dungeon-descent-venture"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "7f24c0b7-1d39-48b6-969f-ee97fdf99305": {
+      "name": "Displacer Beast",
+      "oracleSha256": "274d08421840238fe22958bdc3a1e6feff96fe882516bed5ab879e0bcdc27d14",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When this creature enters, venture into the dungeon. (Enter the first room or advance to the next room.)",
+          "implementation": ["interpreter: venture into the dungeon"],
+          "engineTestIds": ["cards/displacer-beast.test.ts::displacer-beast-enters"],
+          "viewerScenarioIds": ["displacer-beast-enters"]
+        },
+        {
+          "oracleText": "Displacement — {3}{U}: Return this creature to its owner's hand.",
+          "implementation": ["interpreter: return it to its owner’s hand"],
+          "engineTestIds": ["cards/displacer-beast.test.ts::displacer-beast-displacement"],
+          "viewerScenarioIds": ["displacer-beast-displacement"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "da1b633f-82b5-4f3e-884c-58c2fe4fcb0f": {
+      "name": "Fly",
+      "oracleSha256": "0569dbdd097275b24f632169259562c489ba3d3768ca04a4d65e7dbcfb0b96eb",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Enchant creature",
+          "implementation": ["interpreter: enchant creature"],
+          "engineTestIds": ["cards/fly.test.ts::fly-connects"],
+          "viewerScenarioIds": ["fly-connects"]
+        },
+        {
+          "oracleText": "Enchanted creature has flying and \"Whenever this creature deals combat damage to a player, venture into the dungeon.\" (Enter the first room or advance to the next room.)",
+          "implementation": [
+            "interpreter: flying, and venture into the dungeon on combat damage to a player"
+          ],
+          "engineTestIds": ["cards/fly.test.ts::fly-connects"],
+          "viewerScenarioIds": ["fly-connects"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "11f55ec5-b9a3-4670-8afb-31d29478fb59": {
+      "name": "Bar the Gate",
+      "oracleSha256": "12318b5cb24e03da01394a33f49834473c65f95e376f23f8e8eaee99f4fa5dad",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Counter target creature or planeswalker spell. Venture into the dungeon. (Enter the first room or advance to the next room.)",
+          "implementation": [
+            "interpreter: counter a creature or planeswalker spell, then venture into the dungeon"
+          ],
+          "engineTestIds": ["cards/bar-the-gate.test.ts::bar-the-gate-creature"],
+          "viewerScenarioIds": ["bar-the-gate-creature"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "8cd88e87-6585-437a-bcad-b494fffc0544": {
+      "name": "Fates' Reversal",
+      "oracleSha256": "cc9a15fa549a3af8372ab97f95d8f9c9ace7493da6209d9c675b3d7dcb5736df",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Return up to one target creature card from your graveyard to your hand. Venture into the dungeon. (Enter the first room or advance to the next room.)",
+          "implementation": [
+            "interpreter: up to one creature card to hand, then venture into the dungeon"
+          ],
+          "engineTestIds": ["cards/fates-reversal.test.ts::fates-reversal-return"],
+          "viewerScenarioIds": ["fates-reversal-return"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d3278ddb-c198-450d-946e-8547e5c96dd1": {
+      "name": "Kick in the Door",
+      "oracleSha256": "685e6e2242f2b91b323c344ec4eac62bb37ade804b62e08a44fb6e9770dac095",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Put a +1/+1 counter on target creature. That creature gains haste until end of turn and can't be blocked by Walls this turn. Venture into the dungeon. (Enter the first room or advance to the next room.)",
+          "implementation": [
+            "interpreter: a +1/+1 counter, haste, can't be blocked by Walls this turn, then venture into the dungeon"
+          ],
+          "engineTestIds": ["cards/kick-in-the-door.test.ts::kick-in-the-door-wall"],
+          "viewerScenarioIds": ["kick-in-the-door-wall"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c1882cb4-f69e-441e-8871-743ed636cad0": {
+      "name": "Aarakocra Sneak",
+      "oracleSha256": "d37a0ce8f1c6a3e756a088b7ef23dd5b924762dbbeb5ff34c04d03b20c90cec7",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: flying"],
+          "engineTestIds": ["cards/aarakocra-sneak.test.ts::aarakocra-sneak-enters"],
+          "viewerScenarioIds": ["aarakocra-sneak-enters"]
+        },
+        {
+          "oracleText": "When this creature enters, you take the initiative.",
+          "implementation": ["interpreter: take the initiative (CR 726)"],
+          "engineTestIds": [
+            "cards/aarakocra-sneak.test.ts::aarakocra-sneak-enters",
+            "cards/aarakocra-sneak.test.ts::aarakocra-sneak-upkeep"
+          ],
+          "viewerScenarioIds": ["aarakocra-sneak-enters", "aarakocra-sneak-upkeep"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "13bad22a-6ba3-4197-8658-e47049a1cf1f": {
+      "name": "Explore the Underdark",
+      "oracleSha256": "a65a1f12593c91ed307a32c4363899cd5bb8b1a18aac14cee9a23a7821b65ca0",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Search your library for up to two basic land cards and/or Gate cards, put them onto the battlefield tapped, then shuffle.",
+          "implementation": [
+            "interpreter: up to two basic land and/or Gate cards onto the battlefield tapped"
+          ],
+          "engineTestIds": ["cards/explore-the-underdark.test.ts::explore-the-underdark-lands"],
+          "viewerScenarioIds": ["explore-the-underdark-lands"]
+        },
+        {
+          "oracleText": "You take the initiative.",
+          "implementation": ["interpreter: take the initiative"],
+          "engineTestIds": ["cards/explore-the-underdark.test.ts::explore-the-underdark-lands"],
+          "viewerScenarioIds": ["explore-the-underdark-lands"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "cc21b29f-2d1a-4769-9b65-f92bd2ca1cc8": {
+      "name": "From the Catacombs",
+      "oracleSha256": "cef8cd7aaea20f1716336510c67e83648e483bad4a9c2b997fd2febdfa5a9449",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Put target creature card from a graveyard onto the battlefield under your control with a corpse counter on it. You take the initiative. If that creature would leave the battlefield, exile it instead of putting it anywhere else.",
+          "implementation": [
+            "interpreter: a creature card from any graveyard, with a corpse counter, exiled if it would leave; take the initiative"
+          ],
+          "engineTestIds": ["cards/from-the-catacombs.test.ts::from-the-catacombs-leaves"],
+          "viewerScenarioIds": ["from-the-catacombs-leaves"]
+        },
+        {
+          "oracleText": "Escape—{3}{B}{B}, Exile five other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)",
+          "implementation": ["interpreter: escape (CR 702.138)"],
+          "engineTestIds": ["cards/from-the-catacombs.test.ts::from-the-catacombs-escape"],
+          "viewerScenarioIds": ["from-the-catacombs-escape"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c66976d3-57f1-4c48-ada0-d74081f1699a": {
+      "name": "Dungeoneer's Pack",
+      "oracleSha256": "2e85e2535af82797341960d70e3a28fedcecc998ccf16130ac45455ae32ee973",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This artifact enters tapped.",
+          "implementation": ["interpreter: enters tapped"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{2}, {T}, Sacrifice this artifact: You take the initiative, gain 3 life, draw a card, and create a Treasure token. Activate only as a sorcery. (A Treasure token is an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+          "implementation": [
+            "interpreter: take the initiative, gain 3 life, draw a card, and create a Treasure"
+          ],
+          "engineTestIds": ["cards/dungeoneers-pack.test.ts::dungeoneers-pack-open"],
+          "viewerScenarioIds": ["dungeoneers-pack-open"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c7371040-160c-4502-b7f9-77b7f54cc020": {
+      "name": "Hama Pashar, Ruin Seeker",
+      "oracleSha256": "864c25f1dcafc56202c06e7389643b987d337240ec0e799a8df86ca5995717bd",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Room abilities of dungeons you own trigger an additional time.",
+          "implementation": [
+            "interpreter: room abilities of your dungeons trigger an additional time"
+          ],
+          "engineTestIds": ["cards/hama-pashar-ruin-seeker.test.ts::hama-pashar-ruin-seeker-twice"],
+          "viewerScenarioIds": ["hama-pashar-ruin-seeker-twice"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "0073d731-e60d-433a-ac35-a22af855da20": {
+      "name": "Dungeon Delver",
+      "oracleSha256": "48e0f4b25ef27c0d3d7cce51252dfa85792897b92c14b764170e94f04a7ea6fd",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Commander creatures you own have \"Room abilities of dungeons you own trigger an additional time.\"",
+          "implementation": [
+            "interpreter: commander creatures you own have the room ability doubler"
+          ],
+          "engineTestIds": ["cards/dungeon-delver.test.ts::dungeon-delver-commander"],
+          "viewerScenarioIds": ["dungeon-delver-commander"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
     "d71bda4c-3dee-4398-8fd0-f77d8743b887": {
       "name": "Gloomlake Verge",
       "oracleSha256": "c9b945493d9da00b87d8ca57ebaa089a41fe662a6ed471b1a3b022b7a65a4238",

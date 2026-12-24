@@ -799,42 +799,6 @@
     },
     {
       "rank": 25,
-      "feature": "Modern keyword actions (venture, ring tempts, suspect, crime)",
-      "description": "Add venture, the Ring tempts you, suspect state and commit-a-crime trigger.",
-      "cards": 3,
-      "weightedCards": 3,
-      "weightedDecks": 26813,
-      "slotShare": 0.00003189,
-      "xmageKnown": 1,
-      "members": [
-        {
-          "name": "Fates' Reversal",
-          "rank": 11749,
-          "decks": 9149,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema has no Venture into the dungeon effect (no venture op exists), so the second sentence cannot be expressed."
-        },
-        {
-          "name": "Breaking of the Fellowship",
-          "rank": 11781,
-          "decks": 9095,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "'The Ring tempts you' has no schema form, and 'another target creature that player controls' cannot tie a second target slot to the first target's controller."
-        },
-        {
-          "name": "Agrus Kos, Spirit of Justice",
-          "rank": 12145,
-          "decks": 8569,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema has no suspected or suspect state, so 'If it's suspected, exile it. Otherwise, suspect it' cannot be said."
-        }
-      ]
-    },
-    {
-      "rank": 26,
       "feature": "Count of objects affected by the previous effect",
       "description": "Add a Value for 'for each creature destroyed/sacrificed this way' counting results of the preceding effect.",
       "cards": 1,
@@ -854,7 +818,7 @@
       ]
     },
     {
-      "rank": 27,
+      "rank": 26,
       "feature": "Mana production variants",
       "description": "Add single-shared-color X mana and optional addMana.",
       "cards": 1,
@@ -874,7 +838,7 @@
       ]
     },
     {
-      "rank": 28,
+      "rank": 27,
       "feature": "Put onto battlefield tapped and attacking or attached",
       "description": "Add ops to put a card onto the battlefield tapped and attacking, or attached to a chosen creature.",
       "cards": 1,
@@ -894,7 +858,7 @@
       ]
     },
     {
-      "rank": 29,
+      "rank": 28,
       "feature": "Enter-with-counters rider on blink, reanimation and copy",
       "description": "Let blink/graveyardToBattlefield/copy-as-enters ops place (variable) +1/+1 counters on the returned object.",
       "cards": 1,
@@ -910,6 +874,34 @@
           "xmageBucket": "xmage-custom-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
           "reason": "The extra +1/+1 counter on a creature that enters this way has no form: graveyardToBattlefield cannot place counters, and no later effect can refer to the returned object."
+        }
+      ]
+    },
+    {
+      "rank": 29,
+      "feature": "Modern keyword actions (venture, ring tempts, suspect, crime)",
+      "description": "Add venture, the Ring tempts you, suspect state and commit-a-crime trigger.",
+      "cards": 2,
+      "weightedCards": 2,
+      "weightedDecks": 17664,
+      "slotShare": 0.00002101,
+      "xmageKnown": 0,
+      "members": [
+        {
+          "name": "Breaking of the Fellowship",
+          "rank": 11781,
+          "decks": 9095,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "'The Ring tempts you' has no schema form, and 'another target creature that player controls' cannot tie a second target slot to the first target's controller."
+        },
+        {
+          "name": "Agrus Kos, Spirit of Justice",
+          "rank": 12145,
+          "decks": 8569,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The schema has no suspected or suspect state, so 'If it's suspected, exile it. Otherwise, suspect it' cannot be said."
         }
       ]
     },
@@ -1381,6 +1373,10 @@
     },
     {
       "name": "Essence of Orthodoxy",
+      "by": "modeled"
+    },
+    {
+      "name": "Fates' Reversal",
       "by": "modeled"
     },
     {

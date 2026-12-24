@@ -330,6 +330,7 @@ const fixedByDefinitionWithoutLife = new WeakMap<object, boolean>();
 const OPS_OUTSIDE_PAYMENT = [
   'addWard',
   'addToxic',
+  'addRoomAbilityTrigger',
   'addProtection',
   'addProtectionFromChosenColor',
   'setCantBeBlocked',
@@ -677,6 +678,7 @@ const RULES_IRRELEVANT_TO_PRODUCTION: ReadonlySet<string> = new Set([
   'triggerAdditionalForShamanOrOtherWizard',
   'triggerAdditionalTime',
   'triggerAdditionalOnEvent',
+  'roomAbilitiesTriggerAdditionalTime',
 ]);
 
 const present = (op: Record<string, unknown>, key: string): boolean =>

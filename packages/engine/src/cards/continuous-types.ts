@@ -112,6 +112,11 @@ export type ContinuousOp =
   | { layer: 6; addWard: WardCost }
   /** "Has toxic 1" (Prosthetic Injector): adds to the total toxic value (CR 702.164b). */
   | { layer: 6; addToxic: number }
+  /**
+   * "Commander creatures you own have 'Room abilities of dungeons you own trigger an additional
+   * time'" (Dungeon Delver): read from the creature as its controller ventures.
+   */
+  | { layer: 6; addRoomAbilityTrigger: true }
   /** "Protection from white and from black" (CR 702.16). */
   | { layer: 6; addProtection: ProtectionQuality[] }
   /**
@@ -193,6 +198,8 @@ export interface Characteristics {
   ward: WardCost | null;
   /** Total toxic value (CR 702.164b); absent or 0 for none. */
   toxic?: number;
+  /** How many times this has "Room abilities of dungeons you own trigger an additional time". */
+  additionalRoomTriggers?: number;
   /** Qualities this permanent has protection from (CR 702.16). */
   protectionFrom: ProtectionQuality[];
   /** Computed evasion from a layer-6 effect, separate from printed characteristics. */

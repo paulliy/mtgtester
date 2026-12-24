@@ -57,6 +57,19 @@ const scenarioFile = (name: string, text: string): CardScenarioFile =>
  */
 export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScenarioFile }> = [
   {
+    name: 'aarakocra-sneak.json',
+    file: scenarioFile(
+      'aarakocra-sneak.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/aarakocra-sneak.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'abandoned-air-temple.json',
     file: scenarioFile(
       'abandoned-air-temple.json',
@@ -964,6 +977,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/banner-of-kinship.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'bar-the-gate.json',
+    file: scenarioFile(
+      'bar-the-gate.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/bar-the-gate.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -2791,6 +2814,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'displacer-beast.json',
+    file: scenarioFile(
+      'displacer-beast.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/displacer-beast.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'dissipate.json',
     file: scenarioFile(
       'dissipate.json',
@@ -3179,6 +3215,52 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'duneblast.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/duneblast.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'dungeon-delver.json',
+    file: scenarioFile(
+      'dungeon-delver.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/dungeon-delver.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'dungeon-descent.json',
+    file: scenarioFile(
+      'dungeon-descent.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/dungeon-descent.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'dungeon-map.json',
+    file: scenarioFile(
+      'dungeon-map.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/dungeon-map.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'dungeoneers-pack.json',
+    file: scenarioFile(
+      'dungeoneers-pack.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/dungeoneers-pack.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),
@@ -3678,6 +3760,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'explore-the-underdark.json',
+    file: scenarioFile(
+      'explore-the-underdark.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/explore-the-underdark.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'exponential-growth.json',
     file: scenarioFile(
       'exponential-growth.json',
@@ -3800,6 +3895,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'fated-return.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/fated-return.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'fates-reversal.json',
+    file: scenarioFile(
+      'fates-reversal.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/fates-reversal.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -4081,6 +4186,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'fly.json',
+    file: scenarioFile(
+      'fly.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/fly.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'fog.json',
     file: scenarioFile(
       'fog.json',
@@ -4182,6 +4297,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/friendly-neighborhood.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'from-the-catacombs.json',
+    file: scenarioFile(
+      'from-the-catacombs.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/from-the-catacombs.json',
           import.meta.url,
         ),
         'utf8',
@@ -4908,6 +5036,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'hama-pashar-ruin-seeker.json',
+    file: scenarioFile(
+      'hama-pashar-ruin-seeker.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/hama-pashar-ruin-seeker.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'hammerheim.json',
     file: scenarioFile(
       'hammerheim.json',
@@ -5570,6 +5711,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'kher-keep.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/kher-keep.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'kick-in-the-door.json',
+    file: scenarioFile(
+      'kick-in-the-door.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/kick-in-the-door.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),

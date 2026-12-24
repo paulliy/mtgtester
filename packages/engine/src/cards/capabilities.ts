@@ -218,6 +218,10 @@ const shapes = {
     x: { node: 'Value' },
     description: leaf,
     unableLosesLife: leaf,
+    everyone: leaf,
+    dungeon: leaf,
+    keywordUntilYourNextTurn: leaf,
+    whileExiled: leaf,
     together: {
       array: {
         object: {
@@ -1176,6 +1180,7 @@ const shapes = {
     addGoad: leaf,
     addWard: { node: 'WardCost' },
     addToxic: leaf,
+    addRoomAbilityTrigger: leaf,
     addProtection: { array: leaf },
     addProtectionFromChosenColor: leaf,
     addChosenSubtype: leaf,
@@ -1732,6 +1737,10 @@ const families = {
       extraCombatPhase: true,
       becomeMonarch: true,
       ringTemptsYou: true,
+      ventureIntoDungeon: true,
+      takeInitiative: true,
+      drawRevealCastOneFree: true,
+      revealTopPutOntoBattlefield: true,
       encore: true,
       druidPurification: true,
       attackingCreaturesToOwnerLibraries: true,
@@ -2235,6 +2244,7 @@ const families = {
       triggerAdditionalForShamanOrOtherWizard: true,
       triggerAdditionalTime: true,
       triggerAdditionalOnEvent: true,
+      roomAbilitiesTriggerAdditionalTime: true,
       legendRuleDoesntApply: true,
       createClueFoodAndTreasure: true,
       grantForetell: true,

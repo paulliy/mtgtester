@@ -828,6 +828,11 @@ export interface EnginePlayerState extends PlayerState {
   /** How many times the Ring has tempted this player (CR 701.54c); absent before the first. */
   ringTemptations?: number;
   /**
+   * The dungeon card this player owns in the command zone (CR 309): its name, the room their
+   * venture marker is on, and the id its room abilities have as their source.
+   */
+  dungeon?: { id: string; name: string; room: string };
+  /**
    * Cards this player saw in another player's hand with "look at target player's hand"
    * (CR 402.3). An entry stays true only while that owner's hand still holds that object id:
    * a card that leaves the hand becomes a new object (CR 400.7), so the knowledge is the hand as
@@ -1347,6 +1352,8 @@ export interface EngineState extends GameState {
   currentCombatId?: string;
   /** The player who is currently the monarch, or null before the mechanic appears. */
   monarchPlayerId: PlayerId | null;
+  /** The player who has the initiative (CR 726); absent before anyone takes it. */
+  initiativePlayerId?: PlayerId;
   /** How many turns each player has begun, for "your first, second, or third turn". */
   turnsBegun?: Partial<Record<PlayerId, number>>;
   /** Until-end-of-turn activated abilities temporarily granted to cards in graveyards. */

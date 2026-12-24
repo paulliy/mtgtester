@@ -23,6 +23,7 @@ import {
   exileEachUntilNonlandAndCast,
   revealCreatureOrBottom,
   bottomCards,
+  revealTopPutOntoBattlefield,
 } from './library-reveal';
 import { lookAtLibraryAndCast } from './library-cast';
 import {
@@ -166,6 +167,7 @@ import type {
   SameNameAlso,
 } from '../cards/ability';
 import { debug, emit } from '../log/log';
+import { takeInitiative, ventureIntoDungeon } from '../state/dungeons';
 import { isRingBearer, THE_RING } from '../state/ring';
 import { cardOption, plainOption, playerOption, presentedSource, valueOption } from '../present';
 import { chooseCard, type ChooseCardSpec } from './choose';
@@ -11298,7 +11300,10 @@ function* executeAbilityEffects(
           requirements,
           ...(effect.cantAttack === 'you'
             ? { restrictions: [{ kind: 'cantAttackPlayer' as const, playerId: controller.id }] }
-            : {}),
+            : effect.cantAttack === 'anyone'
+              ? // Attacking is limited to an empty set of creatures.
+                { restrictions: [{ kind: 'cantAttackExcept' as const, objectIds: [] }] }
+              : {}),
           expires,
         });
         emit(ctx, 'attackRequirement', { source: source.name });
@@ -12126,6 +12131,37 @@ function* executeAbilityEffects(
         break;
       case 'ringTemptsYou':
         yield* ringTemptsPlayer(ctx, controller, source.name);
+        break;
+      case 'ventureIntoDungeon':
+        yield* ventureIntoDungeon(ctx, controller, source.name, effect.dungeon);
+        break;
+      case 'takeInitiative': {
+        const takerId = effect.player === undefined ? controller.id : ref(effect.player);
+        const taker = ctx.state.players.find((player) => player.id === takerId);
+        if (taker !== undefined && !taker.hasLost) takeInitiative(ctx, taker.id);
+        break;
+      }
+      case 'drawRevealCastOneFree': {
+        const held = new Set(controller.hand);
+        yield* drawCards(ctx, controller, effect.count);
+        const drawn = controller.hand.filter(
+          (card) => !held.has(card) && card.drawnOnTurn === ctx.state.turnNumber,
+        );
+        for (const card of drawn) revealCard(ctx, controller.id, card);
+        const chosen = yield* chooseCard(ctx, {
+          player: controller.id,
+          prompt: `${source.name}: cast one of the drawn cards without paying its mana cost, or decline.`,
+          cards: drawn.filter((card) => freeCardIsCastable(ctx, card, controller.id)),
+          type: 'castFree',
+          verb: 'Cast for free',
+          describe: (card) => `Cast ${card.name} without paying its mana cost`,
+          decline: { type: 'decline', description: 'Cast no spell', verb: 'Done' },
+        });
+        if (chosen !== null) yield* resolveFreeCard(ctx, chosen, controller.id);
+        break;
+      }
+      case 'revealTopPutOntoBattlefield':
+        yield* revealTopPutOntoBattlefield(ctx, source, controller.id, effect);
         break;
       case 'rotateSourceAtUpkeep': {
         const permanent = sourcePermanent();
@@ -13701,6 +13737,7 @@ function* executeAbilityEffects(
           if (moved !== null) {
             moved.playableUntilEotBy = controller.id;
             if (effect.castOnly === true) moved.castOnlyUntilEot = true;
+            if (effect.whileExiled === true) moved.playableWhileExiled = true;
             if (effect.throughNextTurn === true)
               moved.playableThroughNextTurn = {
                 playerId: controller.id,
@@ -14360,11 +14397,13 @@ function* executeAbilityEffects(
       }
       case 'playersMayAvoid': {
         const asked =
-          effect.target === undefined
-            ? opponentsOf(ctx, controller.id)
-            : ctx.state.players.filter(
-                (player) => player.id === ref(effect.target as EffectRef) && !player.hasLost,
-              );
+          effect.everyone === true
+            ? playersInApnapOrder(ctx)
+            : effect.target === undefined
+              ? opponentsOf(ctx, controller.id)
+              : ctx.state.players.filter(
+                  (player) => player.id === ref(effect.target as EffectRef) && !player.hasLost,
+                );
         const loses = effect.loses === undefined ? 0 : amountOf(effect.loses);
         const sacrificed: EnginePermanent[] = [];
         const discarded: { player: EnginePlayerState; card: EngineCardObject }[] = [];

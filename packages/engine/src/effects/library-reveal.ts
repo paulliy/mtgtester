@@ -1,7 +1,9 @@
 import type { PlayerId } from '@mtg/shared';
 import { computeTargetOptions } from '../actions/legal';
 import { freeCardIsCastable, resolveFreeCard } from '../casting/free';
+import type { Effect } from '../cards/ability';
 import type { CardDefinition } from '../cards/definition';
+import { selectMatches } from '../cards/selector';
 import type { GameGen } from '../decisions';
 import { cardOption, plainOption } from '../present';
 import { chooseCard } from './choose';
@@ -9,6 +11,7 @@ import { emit } from '../log/log';
 import { moveObject, spellManaValue, playerById } from '../state/objects';
 import { getDefByOracleId, hasProtectionFrom, playersInApnapOrder } from '../state/queries';
 import type { EngineCardObject, GameContext } from '../state/types';
+import { offBattlefieldCandidate } from '../targets/legality';
 import type { EffectSource } from './resolve';
 
 /**
@@ -83,6 +86,57 @@ export function revealFromTopUntil(
     (matches(card) ? hits : rest).push(card);
   }
   return { hits, rest };
+}
+
+/**
+ * "Reveal the top ten cards of your library. Put a creature card from among them onto the
+ * battlefield with three +1/+1 counters on it. It gains hexproof until your next turn"
+ * (Undercity's Throne of the Dead Three). The put isn't optional while a card matches, and the
+ * other cards stay in the library for the shuffle that follows.
+ */
+export function* revealTopPutOntoBattlefield(
+  ctx: GameContext,
+  source: EffectSource,
+  controllerId: PlayerId,
+  effect: Extract<Effect, { op: 'revealTopPutOntoBattlefield' }>,
+): GameGen<void> {
+  const revealed = playerById(ctx, controllerId).library.slice(0, effect.count);
+  for (const card of revealed) revealCard(ctx, controllerId, card);
+  const chosen = yield* chooseCard(ctx, {
+    player: controllerId,
+    prompt: `${source.name}: choose a card to put onto the battlefield.`,
+    cards: revealed.filter((card) =>
+      selectMatches(offBattlefieldCandidate(ctx, card, controllerId), effect.filter, {
+        cardId: source.cardId,
+        controllerId,
+      }),
+    ),
+    type: 'putFromTop',
+    verb: 'Put onto the battlefield',
+  });
+  if (chosen === null) return;
+  const moved = yield* moveObject(ctx, chosen, {
+    zone: 'battlefield',
+    controllerId,
+    ...(effect.withCounters === undefined ? {} : { withCounters: effect.withCounters }),
+  });
+  if (moved?.zone !== 'battlefield' || effect.keywordUntilYourNextTurn === undefined) return;
+  ctx.state.effects.push({
+    id: `eff-${ctx.state.nextObjectNum++}`,
+    sourceId: source.cardId,
+    description: `${moved.name} has ${effect.keywordUntilYourNextTurn} until ${controllerId}'s next turn`,
+    targetCardIds: [moved.cardId],
+    targetObjectIds: [moved.id],
+    kind: 'changeCharacteristics',
+    changes: [{ op: { layer: 6, addKeyword: effect.keywordUntilYourNextTurn } }],
+    duration: 'untilNextTurn',
+    expires: {
+      kind: 'untilNextTurn',
+      playerId: controllerId,
+      setTurn: ctx.state.turnNumber,
+    },
+    timestamp: ctx.state.nextTimestamp++,
+  });
 }
 
 function cardDefinition(ctx: GameContext, card: EngineCardObject): CardDefinition {
