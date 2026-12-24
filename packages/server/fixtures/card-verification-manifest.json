@@ -9188,19 +9188,16 @@
     "6c370299-9803-4cb5-97ba-c17831797b54": {
       "name": "Karvanista, Loyal Lupari // Lupari Shield",
       "oracleSha256": "99ac8436b415aba82ddb34f89b2f6f3422cca4c1db4005d6726481dc91af5eb2",
-      "implementationStatus": "unsupported",
+      "implementationStatus": "implemented-unreviewed",
       "clauses": [
         {
           "oracleText": "Humans you control gain indestructible until your next turn. (Then exile this card. You may cast the creature later from exile.)",
-          "implementation": [
-            "explicit unsupported spell clause: Lupari Shield: unrecognized rules text: \"Humans you control gain indestructible until your next turn.\""
-          ],
-          "engineTestIds": ["face-unparsed-clause-contained"],
+          "implementation": ["interpreter: indestructible for each Human until your next turn"],
+          "engineTestIds": ["batch71.test.ts::lupari-shield-lasts"],
           "viewerScenarioIds": []
         }
       ],
-      "gameplayAiScenarioIds": [],
-      "unsupportedReason": "Lupari Shield: unrecognized rules text: \"Humans you control gain indestructible until your next turn.\""
+      "gameplayAiScenarioIds": []
     },
     "6d611800-5b0e-40ca-82a2-5b294a1ebf6d": {
       "name": "Shepherd of the Flock // Usher to Safety",
