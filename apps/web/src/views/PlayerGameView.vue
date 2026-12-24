@@ -2150,7 +2150,7 @@ function abandon(): void {
       <section
         ref="tableRef"
         class="table"
-        :class="{ 'has-combat': laneShowing }"
+        :class="{ 'has-combat': laneShowing, 'with-seats-bar': store.gameMode === 'table' }"
         :style="{ '--opponent-strips': openOpponentStrips }"
         @dragover="onBoardDragOver"
         @pointermove="onBoardPointerMove"
@@ -4418,7 +4418,7 @@ button.primary {
   --strip: 0rem;
   /* An opponent's header, a row of tiles and its lands line, then each open strip of cards. */
   --opponents-min: calc(13rem + 7.5rem * var(--opponent-strips, 0));
-  min-height: max(44rem, calc(var(--opponents-min) + var(--strip) + var(--human-min)));
+  min-height: calc(var(--opponents-min) + var(--strip) + var(--human-min));
   grid-template-rows: minmax(var(--opponents-min), 33fr) auto minmax(var(--human-min), 54fr);
   gap: 0;
 }
@@ -4432,6 +4432,22 @@ button.primary {
 }
 .table:has(#player-zones > :not(.empty) ~ :not(.empty)) {
   --human-min: 50.5rem;
+}
+
+/* Beside an open log on a small tablet your name and counts take two lines. */
+@media (min-width: 901px) and (max-width: 1180px) {
+  .table {
+    --human-min: 28.5rem;
+  }
+}
+/* At a multiplayer table the seats bar takes a row of a short window: an opponent's tiles and your
+   hand give it back, so your lands still fit above the hand. */
+@media (min-width: 901px) and (max-height: 740px) {
+  .table.with-seats-bar {
+    --human-min: 26.5rem;
+    --opponents-min: calc(12rem + 7.5rem * var(--opponent-strips, 0));
+    --hand-min: 9rem;
+  }
 }
 
 /* Each band keeps its row, whether or not the combat strip is showing. */
@@ -4764,7 +4780,10 @@ button.primary {
   grid-template-columns: minmax(0, 1fr) clamp(7.5rem, 8.5vw, 9rem);
   /* Your board keeps room for a row of tiles; the decision scrolls inside its share instead of
      growing over the board on a short screen. */
-  grid-template-rows: auto minmax(7.5rem, 27fr) minmax(6.75rem, 14fr) auto minmax(10rem, 13fr);
+  grid-template-rows: auto minmax(7.5rem, 27fr) minmax(6.75rem, 14fr) auto minmax(
+      var(--hand-min, 10rem),
+      13fr
+    );
   grid-template-areas:
     'head rail'
     'cols rail'
@@ -4885,6 +4904,18 @@ button.primary {
 }
 .object.makes-mana {
   position: relative;
+}
+/* Several colors reach across the tile, so they sit above a creature's power and toughness. A small
+   land tile keeps them at the bottom: raised, they would take the click on its middle. */
+.object.makes-mana:has(.corner):not(#player-lands .object) > .mana-taps:has(> :nth-child(2)) {
+  bottom: 21%;
+}
+/* All five fit in two rows on the narrowest tile, below its name. */
+.object.makes-mana > .mana-taps:has(> :nth-child(5)) {
+  gap: 1px;
+}
+.object.makes-mana > .mana-taps:has(> :nth-child(5)) > :deep(.mana-tap) {
+  padding: 1px;
 }
 
 /* The rail, kept compact: life on one line, then the zones that are only counts, on paper-2
@@ -5683,6 +5714,16 @@ button.selected,
   container: seat / inline-size;
 }
 @container seat (max-width: 24rem) {
+  /* Graveyard and Exile share a line, which leaves that much more height for the tiles. */
+  .opp-foot {
+    column-gap: 0.5rem;
+  }
+  .zones-toggle {
+    font-size: 0.66rem;
+  }
+  .zones-toggle > [aria-hidden] {
+    display: none;
+  }
   .opponent > header {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) repeat(3, auto) auto;

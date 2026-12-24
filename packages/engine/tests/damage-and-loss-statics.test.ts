@@ -306,7 +306,7 @@ describe('life totals and losing the game', () => {
     expect(losers(run)).toEqual(['P1']);
   });
 
-  it("Platinum Emperion: life can't be paid", () => {
+  it('Platinum Emperion: life can’t be paid', () => {
     expect(() =>
       play('Platinum Emperion', {
         seats: { P1: { battlefield: ['Platinum Emperion', 'Lab Martyr'] } },
