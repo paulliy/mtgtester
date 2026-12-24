@@ -13056,5 +13056,214 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
       await passStackUntil(page, powerToughness(page, 'P1', 'Razorlash Transmogrant', '4/2'));
     },
+    'faceless-haven-animate': async (page) => {
+      // The tile's middle holds its mana buttons, so the click goes to its name.
+      const source = permanent(page, 'P1', 'Faceless Haven').first();
+      await passUntil(page, source.and(actionable(page)));
+      await source.click({ position: { x: 12, y: 6 } });
+      const row = page
+        .locator('.source-actions')
+        .getByRole('button', { name: /becomes/ })
+        .first();
+      if (await visibleSoon(row)) await row.click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, powerToughness(page, 'P1', 'Faceless Haven', '4/3'));
+      await expect(tapBadge(page, 'P1', 'Forest')).toHaveCount(0);
+      await expect(tapBadge(page, 'P1', 'Snow-Covered Forest')).toHaveCount(1);
+    },
+    'scrying-sheets-take': async (page) => {
+      // The tile's middle holds its mana buttons, so the click goes to its name.
+      const source = permanent(page, 'P1', 'Scrying Sheets').first();
+      await passUntil(page, source.and(actionable(page)));
+      await source.click({ position: { x: 12, y: 6 } });
+      const row = page
+        .locator('.source-actions')
+        .getByRole('button', { name: /Look at/ })
+        .first();
+      if (await visibleSoon(row)) await row.click();
+      if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      await passStackUntil(page, cardChoice(page, 'Snow-Covered Swamp', 'Put into your hand'));
+      await cardChoice(page, 'Snow-Covered Swamp', 'Put into your hand').click();
+      await passStackUntil(page, hand(page, 'Snow-Covered Swamp'));
+    },
+    'thermopod-haste': async (page) => {
+      await castOnly(page, 'Thermopod');
+      await activateNamed(page, 'Thermopod', /haste/);
+      await attack(page, [['Thermopod', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '36' }));
+    },
+    'mouth-of-ronom-damage': async (page) => {
+      await activateAtPermanent(page, 'Mouth of Ronom', /4 damage/, ['P2', 'Scenario Ogre']);
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Ogre'));
+      await passStackUntil(page, inZone(page, 'P1', 'Graveyard', 'Mouth of Ronom'));
+    },
+    'icebind-pillar-tap': async (page) => {
+      await activateAtPermanent(page, 'Icebind Pillar', /Tap/, ['P2', 'Scenario Ogre']);
+      await passStackUntil(page, tapBadge(page, 'P2', 'Scenario Ogre'));
+      await expect(tapBadge(page, 'P1', 'Island')).toHaveCount(0);
+    },
+    'frost-augur-take': async (page) => {
+      await activateNamed(page, 'Frost Augur', /Look at/);
+      await passStackUntil(page, cardChoice(page, 'Snow-Covered Swamp', 'Put into your hand'));
+      await cardChoice(page, 'Snow-Covered Swamp', 'Put into your hand').click();
+      await passStackUntil(page, hand(page, 'Snow-Covered Swamp'));
+    },
+    'search-for-glory-legend': async (page) => {
+      await castOnly(page, 'Search for Glory');
+      await passStackUntil(page, cardChoice(page, 'Scenario Captain', 'Put into your hand'));
+      await cardChoice(page, 'Scenario Captain', 'Put into your hand').click();
+      await passStackUntil(page, hand(page, 'Scenario Captain'));
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '42' }));
+    },
+    'graven-lore-scry': async (page) => {
+      await castOnly(page, 'Graven Lore');
+      await passStackUntil(page, page.getByRole('button', { name: /Keep Swamp on top/ }).first());
+      await page
+        .getByRole('button', { name: /Keep Swamp on top/ })
+        .first()
+        .click();
+      await passStackUntil(
+        page,
+        page.getByRole('button', { name: /Keep Mountain on top/ }).first(),
+      );
+      await page
+        .getByRole('button', { name: /Keep Mountain on top/ })
+        .first()
+        .click();
+      await passStackUntil(page, page.getByRole('button', { name: /current/ }).first());
+      await page
+        .getByRole('button', { name: /current/ })
+        .first()
+        .click();
+      await passStackUntil(page, hand(page, 'Plains'));
+    },
+    'blessing-of-frost-share': async (page) => {
+      await castOnly(page, 'Blessing of Frost');
+      await passStackUntil(page, cardChoice(page, 'Scenario Bear', 'Put a counter'));
+      await cardChoice(page, 'Scenario Bear', 'Put a counter').click();
+      await passStackUntil(page, cardChoice(page, 'Scenario Raider', 'Put a counter'));
+      await cardChoice(page, 'Scenario Raider', 'Put a counter').click();
+      await passStackUntil(page, cardChoice(page, 'Scenario Bear', 'Put a counter'));
+      await cardChoice(page, 'Scenario Bear', 'Put a counter').click();
+      await passStackUntil(page, cardChoice(page, 'Scenario Raider', 'Put a counter'));
+      await cardChoice(page, 'Scenario Raider', 'Put a counter').click();
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Bear', '4/4'));
+      await passStackUntil(page, powerToughness(page, 'P1', 'Scenario Raider', '5/5'));
+      await passStackUntil(page, hand(page, 'Mountain'));
+    },
+    'brave-the-sands-two': async (page) => {
+      const blockers = page.getByRole('button', { name: /Declare blockers/ });
+      await passUntil(page, blockers);
+      await blockers.click();
+      await page
+        .locator('.combat-assignment-row')
+        .filter({ hasText: 'Scenario Guard' })
+        .getByRole('button', { name: /Scenario Raider/ })
+        .click();
+      await page.getByRole('button', { name: /Confirm blocks/ }).click();
+      await passStackUntil(page, cardChoice(page, 'Scenario Scout', 'Block'));
+      await cardChoice(page, 'Scenario Scout', 'Block').click();
+      await passUntil(
+        page,
+        page.getByRole('button', { name: /^All . damage to Scenario Raider/ }).first(),
+      );
+      await page
+        .getByRole('button', { name: /^All . damage to Scenario Raider/ })
+        .first()
+        .click();
+      await passUntil(page, life(page, 'P1').filter({ hasText: '40' }));
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Guard'));
+    },
+    'brave-the-sands-vigilance': async (page) => {
+      await attack(page, [['Scenario Guard', 'P2']]);
+      await passUntil(page, life(page, 'P2').filter({ hasText: '39' }));
+      await expect(tapBadge(page, 'P1', 'Scenario Guard')).toHaveCount(0);
+    },
+    'wall-of-glare-three': async (page) => {
+      const blockers = page.getByRole('button', { name: /Declare blockers/ });
+      await passUntil(page, blockers);
+      await blockers.click();
+      await page
+        .locator('.combat-assignment-row')
+        .filter({ hasText: 'Wall of Glare' })
+        .getByRole('button', { name: /Scenario Raider/ })
+        .click();
+      await page.getByRole('button', { name: /Confirm blocks/ }).click();
+      await passStackUntil(page, cardChoice(page, 'Scenario Scout', 'Block'));
+      await cardChoice(page, 'Scenario Scout', 'Block').click();
+      await passStackUntil(page, cardChoice(page, 'Scenario Bear', 'Block'));
+      await cardChoice(page, 'Scenario Bear', 'Block').click();
+      await passUntil(page, inZone(page, 'P1', 'Graveyard', 'Wall of Glare'));
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '40' }));
+    },
+    'entangler-two': async (page) => {
+      const blockers = page.getByRole('button', { name: /Declare blockers/ });
+      await passUntil(page, blockers);
+      await blockers.click();
+      await page
+        .locator('.combat-assignment-row')
+        .filter({ hasText: 'Scenario Guard' })
+        .getByRole('button', { name: /Scenario Raider/ })
+        .click();
+      await page.getByRole('button', { name: /Confirm blocks/ }).click();
+      await passStackUntil(page, cardChoice(page, 'Scenario Scout', 'Block'));
+      await cardChoice(page, 'Scenario Scout', 'Block').click();
+      await passUntil(
+        page,
+        page.getByRole('button', { name: /^All . damage to Scenario Raider/ }).first(),
+      );
+      await page
+        .getByRole('button', { name: /^All . damage to Scenario Raider/ })
+        .first()
+        .click();
+      await passUntil(page, life(page, 'P1').filter({ hasText: '40' }));
+    },
+    'watcher-in-the-web-two': async (page) => {
+      const blockers = page.getByRole('button', { name: /Declare blockers/ });
+      await passUntil(page, blockers);
+      await blockers.click();
+      await page
+        .locator('.combat-assignment-row')
+        .filter({ hasText: 'Watcher in the Web' })
+        .getByRole('button', { name: /Scenario Raider/ })
+        .click();
+      await page.getByRole('button', { name: /Confirm blocks/ }).click();
+      await passStackUntil(page, cardChoice(page, 'Scenario Scout', 'Block'));
+      await cardChoice(page, 'Scenario Scout', 'Block').click();
+      await passUntil(
+        page,
+        page.getByRole('button', { name: /^All . damage to Scenario Scout/ }).first(),
+      );
+      await page
+        .getByRole('button', { name: /^All . damage to Scenario Scout/ })
+        .first()
+        .click();
+      await passUntil(page, inZone(page, 'P1', 'Graveyard', 'Watcher in the Web'));
+      await passStackUntil(page, inZone(page, 'P2', 'Graveyard', 'Scenario Scout'));
+      await passStackUntil(page, life(page, 'P1').filter({ hasText: '40' }));
+    },
+    'valor-made-real-two': async (page) => {
+      await castTargeting(page, 'Valor Made Real', ['P1', 'Scenario Guard']);
+      const blockers = page.getByRole('button', { name: /Declare blockers/ });
+      await passUntil(page, blockers);
+      await blockers.click();
+      await page
+        .locator('.combat-assignment-row')
+        .filter({ hasText: 'Scenario Guard' })
+        .getByRole('button', { name: /Scenario Raider/ })
+        .click();
+      await page.getByRole('button', { name: /Confirm blocks/ }).click();
+      await passStackUntil(page, cardChoice(page, 'Scenario Scout', 'Block'));
+      await cardChoice(page, 'Scenario Scout', 'Block').click();
+      await passUntil(
+        page,
+        page.getByRole('button', { name: /^All . damage to Scenario Raider/ }).first(),
+      );
+      await page
+        .getByRole('button', { name: /^All . damage to Scenario Raider/ })
+        .first()
+        .click();
+      await passUntil(page, life(page, 'P1').filter({ hasText: '40' }));
+    },
   };
 }

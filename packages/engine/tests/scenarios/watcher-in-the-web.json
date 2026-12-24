@@ -23,9 +23,7 @@
     {
       "id": "watcher-in-the-web-two",
       "title": "Watcher in the Web: block both attackers",
-      "clauses": [
-        2
-      ],
+      "clauses": [2],
       "instructions": [
         "P2 attacks you with two creatures. Block both with Watcher in the Web and put its damage on Scenario Scout."
       ],
@@ -36,36 +34,26 @@
       },
       "seats": {
         "P2": {
-          "battlefield": [
-            "Scenario Raider",
-            "Scenario Scout"
-          ]
+          "battlefield": ["Scenario Raider", "Scenario Scout"]
         },
         "P1": {
-          "battlefield": [
-            "Watcher in the Web"
-          ]
+          "battlefield": ["Watcher in the Web"]
         }
       },
       "script": [
         {
           "player": "P2",
           "choose": "Declare attackers",
-          "targets": [
-            "P1",
-            "P1"
-          ]
+          "targets": ["P1", "P1"]
         },
         {
           "player": "P1",
           "choose": "Declare blockers",
-          "targets": [
-            "Scenario Scout"
-          ]
+          "targets": ["Scenario Raider"]
         },
         {
           "player": "P1",
-          "choose": "/also blocks Scenario Raider/"
+          "choose": "/also blocks Scenario Scout/"
         },
         {
           "player": "P1",
@@ -87,18 +75,14 @@
           "zone": {
             "player": "P1",
             "zone": "graveyard",
-            "has": [
-              "Watcher in the Web"
-            ]
+            "has": ["Watcher in the Web"]
           }
         },
         {
           "zone": {
             "player": "P2",
             "zone": "graveyard",
-            "has": [
-              "Scenario Scout"
-            ]
+            "has": ["Scenario Scout"]
           }
         }
       ]

@@ -246,7 +246,8 @@ function combat(
     blocks: Record<string, string>;
     /** The option to pick for each further block, in order; anything left over is declined. */
     also?: RegExp[];
-    split?: Record<string, number>;
+    /** A division, or the index of the "all damage to" option to pick. */
+    split?: Record<string, number> | number;
   },
 ): { offers: string[][]; splits: number } {
   const also = [...(plan.also ?? [])];
@@ -265,7 +266,9 @@ function combat(
       }
       if (decision.combatDamageSplit !== undefined) {
         splits++;
-        return splitDamage(plan.split ?? {});
+        return typeof plan.split === 'number'
+          ? { index: plan.split, targets: new Map() }
+          : splitDamage(plan.split ?? {});
       }
       const pass = decision.options.findIndex((option) => option.type === 'pass');
       return { index: Math.max(pass, 0), targets: new Map() };
@@ -341,6 +344,21 @@ describe('blocking more than one creature', () => {
     expect([first.damageMarked, guard.damageMarked]).toEqual([1, 4]);
     expect(guard.blocking).toBeNull();
     expect(guard.alsoBlocking).toBeUndefined();
+  });
+
+  it('all-damage-to-one — picking "all damage to" a creature without a division sends it there', () => {
+    for (const chosen of [0, 1]) {
+      const { ctx, attackers, guard } = board(['', ''], 'Brave the Sands');
+      combat(ctx, attackers, {
+        blocks: { [guard.id]: attackers[0]!.id },
+        also: [/Raider 2/],
+        split: chosen,
+      });
+      expect(attackers.map((attacker) => alive(ctx, attacker))).toEqual([
+        chosen !== 0,
+        chosen !== 1,
+      ]);
+    }
   });
 
   it('blocked-attacker-leaves — an attacker that dies first leaves all the damage to the other', () => {

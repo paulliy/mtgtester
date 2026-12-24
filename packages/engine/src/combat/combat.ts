@@ -2718,7 +2718,10 @@ function resolveDamageDivision(
   recipientId: ObjectId | null,
   outcome: DecisionOutcome,
 ): Map<ObjectId, number> {
-  const raw = outcome.combatDamageSplit ?? {};
+  // No division was sent: the option picked names who gets all of it.
+  const picked = targets[outcome.index];
+  const raw: Readonly<Record<ObjectId, number>> =
+    outcome.combatDamageSplit ?? (picked === undefined ? {} : { [picked]: power });
   const lethalFor = (b: EnginePermanent): number => lethalDamageFor(ctx, attacker, b);
   const wellFormed =
     Object.keys(raw).every((id) => targets.includes(id)) &&
