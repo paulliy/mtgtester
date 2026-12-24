@@ -173,13 +173,13 @@ export interface ActivatedAbilitySource {
   filter: Selector;
 }
 
-/** A continuous effect a card contributes while it is a permanent (static ability or CDA). */
 /** A static ability another effect gives a permanent: it changes power and toughness (7d). */
 export interface GrantedStaticEffect {
   affects: Selector;
   op: Extract<ContinuousOp, { layer: 7; sublayer: 'd' }>;
 }
 
+/** A continuous effect a card contributes while it is a permanent (static ability or CDA). */
 export interface StaticEffect {
   /** Which permanents it affects (its own permanent for a CDA / self-buff). */
   affects: Selector;

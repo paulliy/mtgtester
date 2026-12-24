@@ -2980,77 +2980,6 @@
       }
     },
     {
-      "id": "mark-of-sakiko",
-      "name": "Mark of Sakiko",
-      "expected": "same",
-      "origin": "pilot chunk audit: correct",
-      "def": {
-        "staticEffects": [
-          {
-            "affects": {
-              "kind": "attachedToSource"
-            },
-            "op": {
-              "layer": 6,
-              "addTrigger": {
-                "kind": "triggered",
-                "trigger": {
-                  "when": "dealsCombatDamageToPlayer",
-                  "subject": {
-                    "kind": "self"
-                  }
-                },
-                "optional": false,
-                "targets": [],
-                "effects": [
-                  {
-                    "op": "addMana",
-                    "amount": {
-                      "kind": "damageDealt"
-                    },
-                    "colors": ["G"],
-                    "persistent": true
-                  }
-                ],
-                "description": "Whenever this creature deals combat damage to a player, add that much {G}. Until end of turn, you don't lose this mana as steps and phases end."
-              }
-            }
-          }
-        ]
-      }
-    },
-    {
-      "id": "mark-of-sakiko~drop-effect-n",
-      "name": "Mark of Sakiko",
-      "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: staticEffects[0].op.addTrigger: drop effect 0",
-      "def": {
-        "staticEffects": [
-          {
-            "affects": {
-              "kind": "attachedToSource"
-            },
-            "op": {
-              "layer": 6,
-              "addTrigger": {
-                "kind": "triggered",
-                "trigger": {
-                  "when": "dealsCombatDamageToPlayer",
-                  "subject": {
-                    "kind": "self"
-                  }
-                },
-                "optional": false,
-                "targets": [],
-                "effects": [],
-                "description": "Whenever this creature deals combat damage to a player, add that much {G}. Until end of turn, you don't lose this mana as steps and phases end."
-              }
-            }
-          }
-        ]
-      }
-    },
-    {
       "id": "oathkeeper-takeno-s-daisho",
       "name": "Oathkeeper, Takeno's Daisho",
       "expected": "same",
@@ -3095,10 +3024,10 @@
       }
     },
     {
-      "id": "oathkeeper-takeno-s-daisho~flip-optional-to-true",
+      "id": "oathkeeper-takeno-s-daisho~drop-effect-n",
       "name": "Oathkeeper, Takeno's Daisho",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: flip optional to true",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: drop effect 0",
       "def": {
         "triggers": [
           {
@@ -3112,27 +3041,9 @@
                 }
               }
             },
-            "optional": true,
+            "optional": false,
             "targets": [],
-            "effects": [
-              {
-                "op": "conditionalEffect",
-                "condition": {
-                  "kind": "triggerObjectMatches",
-                  "selector": {
-                    "kind": "subtype",
-                    "value": "Samurai"
-                  }
-                },
-                "then": [
-                  {
-                    "op": "graveyardToBattlefield",
-                    "target": "triggerObject"
-                  }
-                ],
-                "else": []
-              }
-            ],
+            "effects": [],
             "description": "Whenever equipped creature dies, return that card to the battlefield under your control if it's a Samurai card."
           }
         ]
