@@ -35,6 +35,8 @@ const support = [
   creature('Scenario Whelp', 'Bear', '{1}', ['1', '1']),
   creature('Scenario Ogre', 'Ogre', '{4}', ['4', '4']),
   creature('Scenario Brute', 'Ogre', '{4}', ['5', '1']),
+  creature('Scenario Wisp', 'Spirit', '{U}', ['1', '1']),
+  creature('Scenario Imp', 'Devil', '{R}', ['1', '1']),
   creature('Scenario Rat', 'Rat', '{B}', ['2', '2']),
   creature('Scenario Lancer', 'Human Knight', '{W}', ['1', '4']),
   creature('Scenario Squire', 'Human Knight', '{W}', ['2', '2'], 'First strike'),
@@ -654,6 +656,58 @@ describe('one-off abilities', () => {
         expect: [
           zone('exile', { has: ['Gloomshrieker'], lacks: ['Scenario Bear'] }),
           zone('graveyard', { has: ['Scenario Bear'], lacks: ['Gloomshrieker'] }),
+        ],
+      }),
+    ).toEqual([]);
+  });
+});
+
+describe('the other lines of these cards', () => {
+  it.each([
+    ['Littjara Mirrorlake', 'U'],
+    ['Wandering Fumarole', 'U'],
+    ['Wandering Fumarole', 'R'],
+    ['Hammerheim', 'R'],
+  ])('%s taps for {%s}', (land, color) => {
+    const scenario = (name: string) => ({
+      seats: { P1: { battlefield: [land], hand: [name] } },
+      script: [p1(`/^Cast ${name}/`)],
+    });
+    const spell = color === 'U' ? 'Scenario Wisp' : 'Scenario Imp';
+    expect(offered(land, scenario(spell))).toBe(true);
+    expect(offered(land, scenario('Scenario Rat'))).toBe(false);
+  });
+
+  it('Falco Spara, Pactweaver enters with a shield counter', () => {
+    expect(
+      play('Falco Spara, Pactweaver', {
+        seats: {
+          P1: {
+            battlefield: ['Forest', 'Plains', 'Island', 'Wastes'],
+            hand: ['Falco Spara, Pactweaver'],
+          },
+        },
+        script: [p1('/^Cast Falco Spara/')],
+        expect: [counters('Falco Spara, Pactweaver', 'shield', 1)],
+      }),
+    ).toEqual([]);
+  });
+
+  it('Starfield of Nyx returns an enchantment card at your upkeep', () => {
+    expect(
+      play('Starfield of Nyx', {
+        seats: {
+          P1: {
+            battlefield: ['Starfield of Nyx'],
+            graveyard: ['Scenario Shrine', 'Scenario Bear'],
+          },
+        },
+        turn: { player: 'P4' },
+        script: [p1('Yes')],
+        continue: { throughUpkeeps: 1 },
+        expect: [
+          zone('battlefield', { has: ['Scenario Shrine'] }),
+          zone('graveyard', { has: ['Scenario Bear'] }),
         ],
       }),
     ).toEqual([]);
