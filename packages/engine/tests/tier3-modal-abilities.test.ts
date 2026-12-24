@@ -4,6 +4,7 @@ import { executeAbility } from '../src/effects/resolve';
 import { createGame } from '../src/state/game';
 import type { EnginePlayerState, GameContext } from '../src/state/types';
 import { conjure, copies, forest, gameConfig, oracle, pump } from './fixtures';
+import { script } from './script';
 
 const nl = String.fromCharCode(10);
 const dash = String.fromCharCode(0x2014);
@@ -98,12 +99,7 @@ describe('Tier 3 modal triggered and activated abilities', () => {
         def.activatedAbilities[0]!.ability,
         [],
       ),
-      (decision) => {
-        const index = decision.options.findIndex(
-          (option) => option.description.split('Vitality').length - 1 === 3,
-        );
-        return { index: Math.max(0, index), targets: new Map() };
-      },
+      script([{ prompt: 'choose', choose: /(Vitality.*){3}/ }]),
     );
     expect(player.life).toBe(lifeBefore + 3);
   });
