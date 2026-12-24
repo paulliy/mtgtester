@@ -14073,40 +14073,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "427f8ef9-12b3-4fa0-b303-28153566b6dc",
-    "name": "Sokka, Lateral Strategist",
-    "handledLines": [
-      "Whenever ~ and at least one other creature attack, draw a card."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever Sokka and at least one other creature attack, draw a card.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "draw"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "attacks",
-            "withOtherAttackers": 1
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "42bb7ea9-f6e4-4551-8d93-3b1eae84b865",
     "name": "Clever Concealment",
     "handledLines": [
@@ -93330,40 +93296,6 @@
           ],
           "timing": "any",
           "zone": "hand"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-sokka-lateral-strategist",
-    "name": "Sokka, Lateral Strategist",
-    "handledLines": [
-      "Whenever ~ and at least one other creature attack, draw a card."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever Sokka and at least one other creature attack, draw a card.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "draw"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "attacks",
-            "withOtherAttackers": 1
-          }
         }
       ]
     },

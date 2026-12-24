@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "card": "Bribery",
+  "supportCards": [
+    {
+      "name": "Scenario Colossus",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{5}{G}",
+      "power": "6",
+      "toughness": "6"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "bribery-their-creature",
+      "title": "Bribery: a creature from their library",
+      "clauses": [1],
+      "instructions": ["Cast Bribery on P2 and find Scenario Colossus."],
+      "expectedOutcome": "Scenario Colossus enters under P1's control.",
+      "seats": {
+        "P1": {
+          "hand": ["Bribery"],
+          "battlefield": ["Island", "Island", "Island", "Island", "Island"]
+        },
+        "P2": {
+          "libraryTop": ["Island", "Scenario Colossus"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Bribery/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Colossus/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Colossus"]
+          }
+        }
+      ]
+    }
+  ]
+}

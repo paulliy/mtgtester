@@ -22,6 +22,7 @@ import type {
   Ability,
   ActivatedAbility,
   Effect,
+  KeywordAbility,
   TargetSpec,
   TokenSpec,
 } from '../../src/cards/ability';
@@ -220,6 +221,8 @@ interface Draft {
   eventPlayer?: Seat;
   /** The one token an earlier effect created, for "put a counter on it". */
   createdToken?: string;
+  /** What the card gives the creature it is attached to, when that is all constant. */
+  attachedBonus?: { power: number; toughness: number; keywords: KeywordAbility[] } | undefined;
 }
 
 const BASIC_TYPES: Record<string, string> = {
@@ -625,6 +628,26 @@ function addEffect(
       (draft.seats.P2.graveyard ??= []).push(FIND);
       draft.expect.push({ zone: { player: 'P2', zone: 'exile', has: [FIND] } });
       draft.outcome.push(`the target player (P2) has ${FIND} exiled from the graveyard`);
+      return null;
+    }
+    case 'attachSelfTo': {
+      // Equip: the creature it moves to has its power, toughness and keywords.
+      const target = targetSlot(e['target']);
+      if (target === null) return 'an attachment to a non-target';
+      const bonus = draft.attachedBonus;
+      if (bonus === undefined) return 'an attachment whose bonus is not constant';
+      if (permanentFor(target.spec.kind, false) !== ALLY || draft.support.has(ALLY))
+        return `an attachment to a ${target.spec.kind} slot`;
+      if (Object.keys(target.spec).some((key) => key !== 'kind' && key !== 'controller'))
+        return 'an attachment to a filtered creature';
+      placeTarget(draft, target.slot, ALLY);
+      const { power, toughness, keywords } = bonus;
+      draft.expect.push({
+        stats: { card: ALLY, player: 'P1', power: 1 + power, toughness: 2 + toughness },
+      });
+      if (keywords.length > 0)
+        draft.expect.push({ keywords: { card: ALLY, player: 'P1', has: keywords } });
+      draft.outcome.push(`${sourceName} is attached to ${ALLY}, a ${1 + power}/${2 + toughness}`);
       return null;
     }
     case 'returnSelfFromGraveyardToBattlefield': {
@@ -2054,6 +2077,32 @@ function emptyDraft(): Draft {
   };
 }
 
+/** What an Equipment or Aura does for the creature it is on, if the generator can say it all. */
+function attachedBonus(definition: CardDefinition): Draft['attachedBonus'] {
+  // A rule of its own can limit what it attaches to ("only … with power 3 or greater").
+  if ((definition.ruleStatics ?? []).length > 0) return undefined;
+  const bonus = { power: 0, toughness: 0, keywords: [] as KeywordAbility[] };
+  for (const { affects, op, condition } of definition.staticEffects) {
+    const change = op as Record<string, unknown>;
+    if ((affects as { kind: string }).kind !== 'attachedToSource' || condition !== undefined)
+      return undefined;
+    if (change['layer'] === 6) {
+      if (typeof change['addKeyword'] === 'string')
+        bonus.keywords.push(change['addKeyword'] as KeywordAbility);
+      continue;
+    }
+    if (change['layer'] !== 7 || change['sublayer'] !== 'd') return undefined;
+    const power = constant(change['power'] as Value | number | undefined);
+    const toughness = constant(change['toughness'] as Value | number | undefined);
+    if (power === null || toughness === null) return undefined;
+    bonus.power += power;
+    bonus.toughness += toughness;
+  }
+  // A creature with neither changed numbers nor a keyword would look the same unequipped.
+  const plain = bonus.power === 0 && bonus.toughness === 0 && bonus.keywords.length === 0;
+  return plain || 2 + bonus.toughness <= 0 ? undefined : bonus;
+}
+
 /** Why an ability's envelope is out of the generator's reach, or null. */
 function envelopeGap(ability: Ability, primed = false): string | null {
   const a = ability as Ability & Record<string, unknown>;
@@ -2088,6 +2137,7 @@ function draftPart(
   draft.sourcePower = card.power;
   draft.sourceToughness = card.toughness;
   draft.sourceTypes = definition.types;
+  draft.attachedBonus = attachedBonus(definition);
   // A search must not find a basic the draft pays with, or the expectations could not tell them apart.
   const payCost =
     part.start === 'activate'
@@ -3220,10 +3270,13 @@ export function scaffoldCard(card: OracleCard, resolve: CardResolver): ScaffoldR
       start: 'cast',
     });
   });
+  // "Equip {2}" is an ability with no colon (CR 702.6a).
+  const equipLines = lines.flatMap((line, index) => (/^equip\b/i.test(line) ? [index + 1] : []));
   definition.activatedAbilities.forEach((activated, index) => {
+    const equips = /^equip\b/i.test(activated.ability.description ?? '');
     parts.push({
       part: `activatedAbilities[${index}]`,
-      clause: bestLine(activated.ability.description, activatedLines, lines),
+      clause: bestLine(activated.ability.description, equips ? equipLines : activatedLines, lines),
       ability: activated.ability,
       start: 'activate',
       activated,

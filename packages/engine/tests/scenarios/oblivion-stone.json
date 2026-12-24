@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "card": "Oblivion Stone",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "oblivion-stone-fate",
+      "title": "Oblivion Stone: spare one creature",
+      "clauses": [1, 2],
+      "instructions": ["Scenario Bear has a fate counter. Use the last ability of Oblivion Stone."],
+      "expectedOutcome": "Scenario Bear survives without its counter, and P2’s Scenario Ogre is destroyed.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Oblivion Stone",
+            {
+              "card": "Scenario Bear",
+              "counters": {
+                "fate": 1
+              }
+            },
+            "Wastes",
+            "Wastes",
+            "Wastes",
+            "Wastes",
+            "Wastes"
+          ]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Oblivion Stone.*Destroy each/i"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Scenario Bear",
+            "counter": "fate",
+            "equals": 0
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Oblivion Stone"]
+          }
+        }
+      ]
+    }
+  ]
+}

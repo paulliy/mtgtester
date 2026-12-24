@@ -13,6 +13,8 @@ import type { RuleStatic } from '../rule-statics';
 import {
   allOf,
   anyOf,
+  hasCounter,
+  IS_TOKEN,
   not,
   ofColor,
   ofSubtype,
@@ -28,7 +30,7 @@ import { constant, type Value } from '../value';
 
 import { parseDynamicCountValue } from './amount';
 import { parseCounterList } from './counter-lists';
-import { parseSearchFilter, parseSpellFilter } from './subject';
+import { ANNOUNCED_X, parseSearchFilter, parseSpellFilter } from './subject';
 import { parseAmount } from './words';
 
 const BASIC_LAND_TYPES = ['Plains', 'Island', 'Swamp', 'Mountain', 'Forest'];
@@ -717,6 +719,383 @@ const BLOCKS: readonly (readonly [RegExp, Block])[] = [
           };
     },
   ],
+  // Liliana, Dreadhorde General: one permanent may be kept for several of its types.
+  [
+    /^each opponent chooses a permanent they control of each permanent type and sacrifices the rest$/,
+    () => [
+      {
+        op: 'keepChosenSacrificeRest',
+        players: 'opponents',
+        pool: ANY_CARD,
+        keep: ['Artifact', 'Battle', 'Creature', 'Enchantment', 'Land', 'Planeswalker'].map(ofType),
+      },
+    ],
+  ],
+  // Oblivion Stone.
+  [
+    /^destroy each nonland permanent without an? ([a-z]+) counter on it, then remove all ([a-z]+) counters from all permanents$/,
+    (m) => {
+      const counter = m[1] as string;
+      return m[2] !== counter
+        ? null
+        : [
+            { op: 'destroyEach', selector: allOf(not(ofType('Land')), not(hasCounter(counter))) },
+            { op: 'removeCountersEach', selector: ANY_CARD, counter, count: 'all' },
+          ];
+    },
+  ],
+  // Endless Sands and Ghost Vacuum: linked to the card's other ability (`linkExiledWithSource`).
+  [
+    new RegExp(
+      `^return each creature card exiled with ${SELF} to the battlefield under its owner's control$`,
+    ),
+    () => [{ op: 'returnExiledWithSource', filter: ofType('Creature') }],
+  ],
+  [
+    new RegExp(
+      `^put each creature card exiled with ${SELF} onto the battlefield under your control with a ([a-z]+) counter on it\\. each of them is a (\\d+)/(\\d+) spirit in addition to its other types$`,
+    ),
+    (m) => [
+      {
+        op: 'returnExiledWithSource',
+        filter: ofType('Creature'),
+        under: 'you',
+        withCounter: m[1] as string,
+        becomes: [
+          { op: { layer: 4, addSubtypes: ['Spirit'] } },
+          {
+            op: {
+              layer: 7,
+              sublayer: 'b',
+              power: constant(Number(m[2])),
+              toughness: constant(Number(m[3])),
+            },
+          },
+        ],
+      },
+    ],
+  ],
+  // Papalymo Totolymo.
+  [
+    /^each opponent who lost life this turn sacrifices a creature with the greatest power among creatures they control$/,
+    () => [
+      {
+        op: 'sacrificeGreatestEachOpponent',
+        selector: 'creature',
+        metric: 'power',
+        action: 'sacrifice',
+        lostLifeThisTurn: true,
+      },
+    ],
+  ],
+  // Soulbright Flamekin.
+  [
+    /^target creature gains trample until end of turn\. if this is the third time this ability has resolved this turn, you may add ((?:\{r\})+)$/,
+    (m, slot) => [
+      {
+        op: 'grantKeywordUntilEot',
+        target: slot({ kind: 'creature' }),
+        keyword: 'trample',
+      },
+      {
+        op: 'byResolutionCountThisTurn',
+        key: 'activated',
+        cases: [
+          {
+            n: 3,
+            effects: [
+              {
+                op: 'chooseOne',
+                options: [
+                  {
+                    description: `Add ${(m[1] as string).toUpperCase()}`,
+                    effects: [
+                      {
+                        op: 'addMana',
+                        amount: constant((m[1] as string).length / 3),
+                        colors: ['R'],
+                      },
+                    ],
+                  },
+                  { description: "Don't add mana", effects: [] },
+                ],
+              },
+            ],
+          },
+        ],
+        otherwise: [],
+      },
+    ],
+  ],
+  // Sorin the Mirthless.
+  [
+    /^look at the top card of your library\. you may reveal that card and put it into your hand\. if you do, you lose life equal to its mana value$/,
+    () => [
+      {
+        op: 'revealTopThen',
+        look: true,
+        who: 'you',
+        branches: [
+          {
+            filter: ANY_CARD,
+            put: { to: 'hand', may: true, reveal: true, declined: 'nothing' },
+            effects: [{ op: 'loseLife', amount: { kind: 'revealedManaValue' } }],
+          },
+        ],
+        elseBranch: { effects: [] },
+      },
+    ],
+  ],
+  // Moonsilver Key.
+  [
+    /^search your library for an artifact card with a mana ability or a basic land card, reveal it, put it into your hand, then shuffle$/,
+    () => [
+      {
+        op: 'searchLibrary',
+        filter: anyOf(
+          allOf(ofType('Artifact'), { kind: 'hasManaAbility' }),
+          allOf(ofSupertype('Basic'), ofType('Land')),
+        ),
+        destinations: [{ zone: 'hand' }],
+        reveal: true,
+      },
+      SHUFFLE,
+    ],
+  ],
+  // Campfire.
+  [
+    /^put all commanders you own from the command zone and from your graveyard into your hand\. then shuffle your graveyard into your library$/,
+    () => [{ op: 'commandZoneToHand', andGraveyard: true }, { op: 'shuffleGraveyardIntoLibrary' }],
+  ],
+  // Surveyor's Scope. You never control two more lands than yourself, so only opponents count.
+  [
+    /^search your library for up to x basic land cards, where x is the number of players who control at least (\w+) more lands than you\. put those cards onto the battlefield, then shuffle$/,
+    (m) => {
+      const atLeast = parseAmount(m[1] as string);
+      return atLeast === null
+        ? null
+        : [
+            {
+              op: 'searchLibrary',
+              filter: allOf(ofSupertype('Basic'), ofType('Land')),
+              destinations: [{ zone: 'battlefield' }],
+              count: { kind: 'opponentsControllingMore', selector: ofType('Land'), atLeast },
+            },
+            SHUFFLE,
+          ];
+    },
+  ],
+  // Abyssal Harvester: the token copies the card as it is in exile (CR 707.2).
+  [
+    /^exile target creature card from a graveyard that was put there this turn\. create a token that's a copy of it, except it's a nightmare in addition to its other types\. then exile all other nightmare tokens you control$/,
+    (_m, slot) => {
+      const target = slot({
+        kind: 'cardInGraveyard',
+        graveyardOwnerScope: 'any',
+        filter: allOf(ofType('Creature'), { kind: 'putIntoGraveyardThisTurn', from: 'anywhere' }),
+      });
+      return [
+        { op: 'exileCard', target },
+        {
+          op: 'createTokenCopyOf',
+          ref: target,
+          count: constant(1),
+          addSubtypes: ['Nightmare'],
+        },
+        {
+          op: 'exileEach',
+          selector: allOf(YOURS, IS_TOKEN, ofSubtype('Nightmare')),
+          exceptCreatedThisWay: true,
+        },
+      ];
+    },
+  ],
+  // Yenna, Redtooth Regent. What the copied Aura enchants can hold the copy too, so a token is
+  // always created.
+  [
+    new RegExp(
+      `^choose target enchantment you control that doesn't have the same name as another permanent you control\\. create a token that's a copy of it, except it isn't legendary\\. if the token is an aura, untap ${SELF}, then scry (\\d+)$`,
+    ),
+    (m, slot) => {
+      const target = slot({
+        kind: 'enchantment',
+        controller: 'you',
+        filter: not({ kind: 'sharesNameWithAnother' }),
+      });
+      return [
+        { op: 'createTokenCopyOf', ref: target, count: constant(1), exceptNonLegendary: true },
+        {
+          op: 'conditionalEffect',
+          condition: { kind: 'triggerObjectMatches', selector: ofSubtype('Aura') },
+          checkTarget: target,
+          then: [
+            { op: 'untapTarget', target: 'source' },
+            { op: 'scry', count: constant(Number(m[1])) },
+          ],
+          else: [],
+        },
+      ];
+    },
+  ],
+  // Xu-Ifit, Osteoharmonist: it enters without its abilities (CR 614.12).
+  [
+    /^return target creature card from your graveyard to the battlefield\. it's a skeleton in addition to its other types and has no abilities$/,
+    (_m, slot) => [
+      {
+        op: 'graveyardToBattlefield',
+        target: slot({
+          kind: 'cardInGraveyard',
+          graveyardOwnerScope: 'controller',
+          filter: ofType('Creature'),
+        }),
+        becomes: [
+          { op: { layer: 4, addSubtypes: ['Skeleton'] } },
+          { op: { layer: 6, loseAllAbilities: true } },
+        ],
+      },
+    ],
+  ],
+  // Scuttlemutt: every set of one or more colors.
+  [
+    /^target creature becomes the color or colors of your choice until end of turn$/,
+    (_m, slot) => {
+      const target = slot({ kind: 'creature' });
+      return [
+        {
+          op: 'chooseOne',
+          options: COLOR_SETS.map((names) => ({
+            description: `Make it ${names.join(', ')}`,
+            effects: [
+              {
+                op: 'changeCharacteristics',
+                target,
+                changes: [
+                  {
+                    op: { layer: 5, setColors: names.map((name) => COLOR_LETTERS[name] as Color) },
+                  },
+                ],
+              },
+            ],
+          })),
+        },
+      ];
+    },
+  ],
+  // Hourglass of the Lost: X is the number of counters removed (CR 107.3a).
+  [
+    new RegExp(
+      `^return each nonland permanent card with mana value ${ANNOUNCED_X} from your graveyard to the battlefield$`,
+    ),
+    (_m, _slot, card) => {
+      const permanent = parseSearchFilter('permanent card', card);
+      return permanent === null
+        ? null
+        : [
+            {
+              op: 'graveyardToBattlefieldEach',
+              filter: allOf(permanent, not(ofType('Land'))),
+              minManaValue: { kind: 'xValue' },
+              maxManaValue: { kind: 'xValue' },
+            },
+          ];
+    },
+  ],
+  // Legion's Initiative.
+  [
+    /^exile all creatures you control\. at the beginning of the next combat, return those cards to the battlefield under their owner's control and those creatures gain haste until end of turn$/,
+    () => [
+      { op: 'exileEach', selector: allOf(ofType('Creature'), YOURS) },
+      { op: 'returnExiledThisWayAtNextEndStep', at: 'beginningOfCombat', haste: true },
+    ],
+  ],
+  // Saffi Eriksdotter.
+  [
+    /^when target creature is put into your graveyard this turn, return that card to the battlefield$/,
+    (_m, slot) => [
+      {
+        op: 'registerDelayedTrigger',
+        when: 'dies',
+        target: slot({ kind: 'creature' }),
+        sameObject: true,
+        ownedByYou: true,
+        expiry: 'cleanup',
+        ability: {
+          kind: 'triggered',
+          targets: [],
+          effects: [{ op: 'returnDiedTriggerObject', returnUnder: 'sourceController' }],
+          description: 'Return that card to the battlefield',
+        },
+      },
+    ],
+  ],
+  // Mount Doom.
+  [
+    /^choose up to (\w+) creatures, then destroy the rest$/,
+    (m) => {
+      const upTo = parseAmount(m[1] as string);
+      return upTo === null
+        ? null
+        : [{ op: 'destroyAllButChosen', selector: ofType('Creature'), chooser: 'you', upTo }];
+    },
+  ],
+  // Arcum Dagsson: the search doesn't depend on the sacrifice.
+  [
+    /^target artifact creature's controller sacrifices it\. that player may search their library for a noncreature artifact card, put it onto the battlefield, then shuffle$/,
+    (_m, slot) => {
+      const target = slot({ kind: 'creature', filter: ofType('Artifact') });
+      return [
+        { op: 'sacrifice', target },
+        {
+          op: 'playersSearchLibrary',
+          players: { controllerOf: target },
+          filter: allOf(ofType('Artifact'), not(ofType('Creature'))),
+          destination: { zone: 'battlefield' },
+          optional: true,
+        },
+      ];
+    },
+  ],
+  // Eden, Seat of the Sanctum.
+  [
+    new RegExp(
+      `^mill (\\w+) cards\\. then you may sacrifice ${SELF}\\. when you do, return another target permanent card from your graveyard to your hand$`,
+    ),
+    (m, _slot, card) => {
+      const count = parseAmount(m[1] as string);
+      const permanent = parseSearchFilter('permanent card', card);
+      if (count === null || permanent === null) return null;
+      return [
+        { op: 'mill', count: constant(count) },
+        {
+          op: 'chooseOne',
+          options: [
+            {
+              description: `Sacrifice ${card.name}`,
+              effects: [
+                {
+                  op: 'sacrificeSourceThenReflexive',
+                  then: {
+                    kind: 'triggered',
+                    targets: [
+                      {
+                        kind: 'cardInGraveyard',
+                        graveyardOwnerScope: 'controller',
+                        filter: allOf(OTHER, permanent),
+                      },
+                    ],
+                    effects: [{ op: 'graveyardToHand', target: 0 }],
+                    description:
+                      'Return another target permanent card from your graveyard to your hand',
+                  },
+                },
+              ],
+            },
+            { description: "Don't sacrifice it", effects: [] },
+          ],
+        },
+      ];
+    },
+  ],
 ];
 
 /** "Up to X target creatures you control", X worked out as the ability is activated. */
@@ -731,6 +1110,11 @@ const COLOR_LETTERS: Record<string, Color> = {
   red: 'R',
   green: 'G',
 };
+
+/** Every nonempty set of colors, the fewest colors first. */
+const COLOR_SETS: readonly (readonly string[])[] = Array.from({ length: 31 }, (_, index) =>
+  ['white', 'blue', 'black', 'red', 'green'].filter((_name, bit) => ((index + 1) >> bit) & 1),
+).sort((a, b) => a.length - b.length);
 
 export function parseActivatedBlock(
   text: string,

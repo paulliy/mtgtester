@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "card": "Pugnacious Hammerskull",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "pugnacious-hammerskull-attacks-alone",
+      "title": "Pugnacious Hammerskull: no other Dinosaur",
+      "clauses": [1],
+      "instructions": ["Attack P2 with Pugnacious Hammerskull."],
+      "expectedOutcome": "P1 controls no other Dinosaur, so it gets a stun counter.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Pugnacious Hammerskull"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Pugnacious Hammerskull",
+            "counter": "stun",
+            "equals": 1,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

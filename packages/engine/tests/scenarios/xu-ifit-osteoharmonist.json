@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "card": "Xu-Ifit, Osteoharmonist",
+  "supportCards": [
+    {
+      "name": "Scenario Wisp",
+      "typeLine": "Creature — Spirit",
+      "manaCost": "{1}{U}",
+      "oracleText": "Flying",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "xu-ifit-osteoharmonist-bones",
+      "title": "Xu-Ifit, Osteoharmonist: only the bones",
+      "clauses": [1],
+      "instructions": ["Return Scenario Wisp, a 1/1 with flying, from your graveyard."],
+      "expectedOutcome": "Scenario Wisp is on the battlefield without flying.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Xu-Ifit, Osteoharmonist"],
+          "graveyard": ["Scenario Wisp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Xu-Ifit/",
+          "targets": ["Scenario Wisp"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Wisp",
+            "power": 1,
+            "toughness": 1
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Wisp",
+            "player": "P1",
+            "lacks": ["flying"]
+          }
+        }
+      ]
+    }
+  ]
+}

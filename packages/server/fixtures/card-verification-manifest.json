@@ -45410,6 +45410,516 @@
       ],
       "gameplayAiScenarioIds": []
     },
+    "5e958212-6a5b-4288-8d31-f1572619d7dc": {
+      "name": "Liliana, Dreadhorde General",
+      "oracleSha256": "dcf68938d1531d3295267d43cbc2310eecbd7ba2323d56344a9fa23fa87020f4",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever a creature you control dies, draw a card.",
+          "implementation": ["interpreter: dies trigger draws a card"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "+1: Create a 2/2 black Zombie creature token.",
+          "implementation": ["interpreter: 2/2 Zombie"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "−4: Each player sacrifices two creatures of their choice.",
+          "implementation": ["interpreter: each player sacrifices two creatures"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "−9: Each opponent chooses a permanent they control of each permanent type and sacrifices the rest.",
+          "implementation": [
+            "interpreter: each opponent keeps one permanent of each permanent type and sacrifices the rest"
+          ],
+          "engineTestIds": [
+            "cards/liliana-dreadhorde-general.test.ts::liliana-dreadhorde-general-ultimate",
+            "one-off-activations.test.ts::Liliana, Dreadhorde General: one permanent may be kept for two types",
+            "one-off-activations.test.ts::Liliana, Dreadhorde General: every opponent, and not you"
+          ],
+          "viewerScenarioIds": ["liliana-dreadhorde-general-ultimate"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "2fd61c9f-44d2-48d7-a271-8e4208407cca": {
+      "name": "Oblivion Stone",
+      "oracleSha256": "2cb6fe3086276fe502aaa97085f27c9a41601000913805431deafe74db834c8c",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{4}, {T}: Put a fate counter on target permanent.",
+          "implementation": ["interpreter: a fate counter on target permanent"],
+          "engineTestIds": ["cards/oblivion-stone.test.ts::oblivion-stone-fate"],
+          "viewerScenarioIds": ["oblivion-stone-fate"]
+        },
+        {
+          "oracleText": "{5}, {T}, Sacrifice this artifact: Destroy each nonland permanent without a fate counter on it, then remove all fate counters from all permanents.",
+          "implementation": [
+            "interpreter: destroy each nonland permanent without a fate counter, then remove all of them"
+          ],
+          "engineTestIds": [
+            "cards/oblivion-stone.test.ts::oblivion-stone-fate",
+            "one-off-activations.test.ts::Oblivion Stone: what it spares, and every fate counter goes"
+          ],
+          "viewerScenarioIds": ["oblivion-stone-fate"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "4ef583ab-e0a0-4e4b-bd65-af766038b1fd": {
+      "name": "Ghost Vacuum",
+      "oracleSha256": "db9a487543d273e219bd3d7db45986adb382a641a590d4697b0fc214bcd0a86e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Exile target card from a graveyard.",
+          "implementation": ["interpreter: exile a card from a graveyard, linked to it"],
+          "engineTestIds": ["cards/ghost-vacuum.test.ts::ghost-vacuum-release"],
+          "viewerScenarioIds": ["ghost-vacuum-release"]
+        },
+        {
+          "oracleText": "{6}, {T}, Sacrifice this artifact: Put each creature card exiled with this artifact onto the battlefield under your control with a flying counter on it. Each of them is a 1/1 Spirit in addition to its other types. Activate only as a sorcery.",
+          "implementation": [
+            "interpreter: each creature card it exiled enters under your control as a 1/1 Spirit with a flying counter"
+          ],
+          "engineTestIds": [
+            "cards/ghost-vacuum.test.ts::ghost-vacuum-release",
+            "one-off-activations.test.ts::Ghost Vacuum: only creature cards, and only the ones it exiled"
+          ],
+          "viewerScenarioIds": ["ghost-vacuum-release"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c4033d97-769f-4811-8b11-f85b8817b7a2": {
+      "name": "Endless Sands",
+      "oracleSha256": "5fdc71563e95a40ff3d9d39e25e77f668b228ad97a00ae1066650537ee9540ee",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {C}.",
+          "implementation": ["interpreter: tap for colorless"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{2}, {T}: Exile target creature you control.",
+          "implementation": ["interpreter: exile a creature you control, linked to it"],
+          "engineTestIds": ["cards/endless-sands.test.ts::endless-sands-return"],
+          "viewerScenarioIds": ["endless-sands-return"]
+        },
+        {
+          "oracleText": "{4}, {T}, Sacrifice this land: Return each creature card exiled with this land to the battlefield under its owner's control.",
+          "implementation": [
+            "interpreter: each creature card it exiled returns under its owner’s control"
+          ],
+          "engineTestIds": [
+            "cards/endless-sands.test.ts::endless-sands-return",
+            "one-off-activations.test.ts::Endless Sands: what it exiled comes back, and nothing else"
+          ],
+          "viewerScenarioIds": ["endless-sands-return"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "334e83cd-b513-4bd4-89a2-86875667e6c4": {
+      "name": "Papalymo Totolymo",
+      "oracleSha256": "bf6e927e6f35053d32aa5b37b087dbb682cfd625d68c1b1790e56da050ffe591",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever you cast a noncreature spell, Papalymo Totolymo deals 1 damage to each opponent and you gain 1 life.",
+          "implementation": ["interpreter: noncreature spells ping each opponent and gain life"],
+          "engineTestIds": ["cards/papalymo-totolymo.test.ts::papalymo-totolymo-sacrifice"],
+          "viewerScenarioIds": ["papalymo-totolymo-sacrifice"]
+        },
+        {
+          "oracleText": "{4}, {T}, Sacrifice Papalymo Totolymo: Each opponent who lost life this turn sacrifices a creature with the greatest power among creatures they control.",
+          "implementation": [
+            "interpreter: each opponent who lost life this turn sacrifices a creature with the greatest power"
+          ],
+          "engineTestIds": [
+            "cards/papalymo-totolymo.test.ts::papalymo-totolymo-sacrifice",
+            "one-off-activations.test.ts::Papalymo Totolymo: only an opponent who lost life"
+          ],
+          "viewerScenarioIds": ["papalymo-totolymo-sacrifice"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "7ea8426a-3b66-4fd0-9863-2b68d379671f": {
+      "name": "Soulbright Flamekin",
+      "oracleSha256": "aa922a2c7572e595fcb962b976dbd9bb02043bd8c2d8519a7af93a3efcd6064b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{2}: Target creature gains trample until end of turn. If this is the third time this ability has resolved this turn, you may add {R}{R}{R}{R}{R}{R}{R}{R}.",
+          "implementation": [
+            "interpreter: trample, and {R} eight times on the third resolution this turn"
+          ],
+          "engineTestIds": [
+            "cards/soulbright-flamekin.test.ts::soulbright-flamekin-third",
+            "one-off-activations.test.ts::Soulbright Flamekin: only the third resolution, and only if you want it"
+          ],
+          "viewerScenarioIds": ["soulbright-flamekin-third"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "fbffaf9f-40e7-4113-a037-533b733cebce": {
+      "name": "Sorin the Mirthless",
+      "oracleSha256": "350f75e865d644b47821b584169162617c9312762829fa292ebc5126fe58419b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "+1: Look at the top card of your library. You may reveal that card and put it into your hand. If you do, you lose life equal to its mana value.",
+          "implementation": [
+            "interpreter: look at the top card; reveal it into hand for life equal to its mana value"
+          ],
+          "engineTestIds": [
+            "cards/sorin-the-mirthless.test.ts::sorin-the-mirthless-dig",
+            "one-off-activations.test.ts::Sorin the Mirthless: declining keeps the card and the life"
+          ],
+          "viewerScenarioIds": ["sorin-the-mirthless-dig"]
+        },
+        {
+          "oracleText": "−2: Create a 2/3 black Vampire creature token with flying and lifelink.",
+          "implementation": ["interpreter: 2/3 flying lifelink Vampire"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "−7: Sorin deals 13 damage to any target. You gain 13 life.",
+          "implementation": ["interpreter: 13 damage and 13 life"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "373395b2-f04b-46c9-b9f4-4f6815b71009": {
+      "name": "Moonsilver Key",
+      "oracleSha256": "537396b6d4140617cf36feaa171cfe6adfb65295f4d8527dce32a47b1bb6e3e1",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{1}, {T}, Sacrifice this artifact: Search your library for an artifact card with a mana ability or a basic land card, reveal it, put it into your hand, then shuffle.",
+          "implementation": [
+            "interpreter: search for an artifact card with a mana ability or a basic land card"
+          ],
+          "engineTestIds": [
+            "cards/moonsilver-key.test.ts::moonsilver-key-rock",
+            "one-off-activations.test.ts::Moonsilver Key: an artifact without a mana ability is not found"
+          ],
+          "viewerScenarioIds": ["moonsilver-key-rock"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "011ff7a5-6bce-4784-a19b-e74f7b49b8f1": {
+      "name": "Campfire",
+      "oracleSha256": "674085640fdc3d9f3a786676d7d0a79226aeeaa43d14ca2ec2790c802bba69f8",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{1}, {T}: You gain 2 life.",
+          "implementation": ["interpreter: gain 2 life"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{2}, {T}, Exile this artifact: Put all commanders you own from the command zone and from your graveyard into your hand. Then shuffle your graveyard into your library.",
+          "implementation": [
+            "interpreter: your commanders go to your hand and your graveyard into your library"
+          ],
+          "engineTestIds": [
+            "cards/campfire.test.ts::campfire-gather",
+            "one-off-activations.test.ts::Campfire: commanders from both zones, and the rest shuffled in"
+          ],
+          "viewerScenarioIds": ["campfire-gather"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "9633730d-c41f-4597-b806-55ce2dd848e9": {
+      "name": "Surveyor's Scope",
+      "oracleSha256": "b24bb422e0d3bb7bbc4c48b05401a2a453c762ada53357899556c158b5d98fab",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}, Exile this artifact: Search your library for up to X basic land cards, where X is the number of players who control at least two more lands than you. Put those cards onto the battlefield, then shuffle.",
+          "implementation": [
+            "interpreter: a basic land card for each player with at least two more lands"
+          ],
+          "engineTestIds": [
+            "cards/surveyors-scope.test.ts::surveyors-scope-catch-up",
+            "one-off-activations.test.ts::Surveyor's Scope: one more land is not enough"
+          ],
+          "viewerScenarioIds": ["surveyors-scope-catch-up"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "68cc5065-0514-4adf-885f-da554e1db00a": {
+      "name": "Abyssal Harvester",
+      "oracleSha256": "0c05ec186ab6da0d5998227469557d522fcfd8e2a65434a5e11018dd50bd7e04",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Exile target creature card from a graveyard that was put there this turn. Create a token that's a copy of it, except it's a Nightmare in addition to its other types. Then exile all other Nightmare tokens you control.",
+          "implementation": [
+            "interpreter: exile a creature card put into a graveyard this turn, copy it as a Nightmare and exile your other Nightmare tokens"
+          ],
+          "engineTestIds": [
+            "cards/abyssal-harvester.test.ts::abyssal-harvester-dream",
+            "one-off-activations.test.ts::Abyssal Harvester: only a card put there this turn",
+            "one-off-activations.test.ts::Abyssal Harvester: the earlier Nightmare token goes, a nontoken stays"
+          ],
+          "viewerScenarioIds": ["abyssal-harvester-dream"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "0adede77-5181-4190-8066-4797cefe0189": {
+      "name": "Yenna, Redtooth Regent",
+      "oracleSha256": "0aff39f72908597550f85b1e742fbf4675be1131c66688fda063ef5905f99a0a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{2}, {T}: Choose target enchantment you control that doesn't have the same name as another permanent you control. Create a token that's a copy of it, except it isn't legendary. If the token is an Aura, untap Yenna, then scry 2. Activate only as a sorcery.",
+          "implementation": [
+            "interpreter: copy an enchantment with a unique name, nonlegendary; an Aura copy untaps her and scries 2"
+          ],
+          "engineTestIds": [
+            "cards/yenna-redtooth-regent.test.ts::yenna-redtooth-regent-garb",
+            "one-off-activations.test.ts::Yenna, Redtooth Regent: a second one with that name can’t be chosen",
+            "one-off-activations.test.ts::Yenna, Redtooth Regent: no untap for an enchantment that isn’t an Aura"
+          ],
+          "viewerScenarioIds": ["yenna-redtooth-regent-garb"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "39e32fdf-93bf-4390-8275-0d7d10ad7360": {
+      "name": "Xu-Ifit, Osteoharmonist",
+      "oracleSha256": "d0e28c410374e449d355577bb0a35622d35a586828a2fe3a1cd6901ddf4d6999",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Return target creature card from your graveyard to the battlefield. It's a Skeleton in addition to its other types and has no abilities. Activate only as a sorcery.",
+          "implementation": ["interpreter: return a creature card as a Skeleton with no abilities"],
+          "engineTestIds": [
+            "cards/xu-ifit-osteoharmonist.test.ts::xu-ifit-osteoharmonist-bones",
+            "one-off-activations.test.ts::Xu-Ifit, Osteoharmonist: it enters without its abilities"
+          ],
+          "viewerScenarioIds": ["xu-ifit-osteoharmonist-bones"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "564c785b-c2fb-4857-a5bf-a14ae2cf6c93": {
+      "name": "Scuttlemutt",
+      "oracleSha256": "64d6789d186349ca62ea7c2da0e77851d96e2561a00c7305dd173bce126f87ea",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add one mana of any color.",
+          "implementation": ["interpreter: any color of mana"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{T}: Target creature becomes the color or colors of your choice until end of turn.",
+          "implementation": [
+            "interpreter: target creature becomes any set of colors until end of turn"
+          ],
+          "engineTestIds": [
+            "cards/scuttlemutt.test.ts::scuttlemutt-paint",
+            "one-off-activations.test.ts::Scuttlemutt: one color or several, until end of turn"
+          ],
+          "viewerScenarioIds": ["scuttlemutt-paint"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "bf89bd6d-aa6c-4fd8-9278-151529ab0e62": {
+      "name": "Hourglass of the Lost",
+      "oracleSha256": "9c0d6a06e911cab4d2cec957cab4cbfab51be2e0992af79b1ecb2474f8360684",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {W}. Put a time counter on this artifact.",
+          "implementation": ["interpreter: tap for {W} and a time counter"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{T}, Remove X time counters from this artifact and exile it: Return each nonland permanent card with mana value X from your graveyard to the battlefield. Activate only as a sorcery.",
+          "implementation": [
+            "interpreter: remove X time counters and exile it: each nonland permanent card with mana value X returns"
+          ],
+          "engineTestIds": [
+            "cards/hourglass-of-the-lost.test.ts::hourglass-of-the-lost-turn",
+            "one-off-activations.test.ts::Hourglass of the Lost: exactly X, and no more counters than it has"
+          ],
+          "viewerScenarioIds": ["hourglass-of-the-lost-turn"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "7b23bceb-1b82-4c9c-b7c1-8e8ef4643fb0": {
+      "name": "Legion's Initiative",
+      "oracleSha256": "6af250e0849379b6e9391117b51cc822a6eb700136461895ac945b3115bb016e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Red creatures you control get +1/+0.",
+          "implementation": ["interpreter: red creatures get +1/+0"],
+          "engineTestIds": ["cards/legions-initiative.test.ts::legions-initiative-ambush"],
+          "viewerScenarioIds": ["legions-initiative-ambush"]
+        },
+        {
+          "oracleText": "White creatures you control get +0/+1.",
+          "implementation": ["interpreter: white creatures get +0/+1"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{R}{W}, Exile this enchantment: Exile all creatures you control. At the beginning of the next combat, return those cards to the battlefield under their owner's control and those creatures gain haste until end of turn.",
+          "implementation": [
+            "interpreter: exile your creatures; they return at the next combat with haste"
+          ],
+          "engineTestIds": [
+            "cards/legions-initiative.test.ts::legions-initiative-ambush",
+            "one-off-activations.test.ts::Legion's Initiative: back at the next combat, able to attack"
+          ],
+          "viewerScenarioIds": ["legions-initiative-ambush"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "84ba3e2c-ea96-470b-92c6-b937dc87549b": {
+      "name": "Saffi Eriksdotter",
+      "oracleSha256": "fb6e0bcc3db8c46beaf494bcaa902e9e8bd4cd82d5d6f0260bc76f29ff25f9b5",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Sacrifice Saffi Eriksdotter: When target creature is put into your graveyard this turn, return that card to the battlefield.",
+          "implementation": [
+            "interpreter: a delayed trigger returns the target if it goes to your graveyard this turn"
+          ],
+          "engineTestIds": [
+            "cards/saffi-eriksdotter.test.ts::saffi-eriksdotter-save",
+            "one-off-activations.test.ts::Saffi Eriksdotter: not a creature another player owns",
+            "one-off-activations.test.ts::Saffi Eriksdotter: only this turn"
+          ],
+          "viewerScenarioIds": ["saffi-eriksdotter-save"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "995c8dac-fd27-468a-abd4-02372cf0c850": {
+      "name": "Mount Doom",
+      "oracleSha256": "7ee169fd31c25446eaf9b3267e1dc19de84ed4565a29076bee6d1e0c5947b7c3",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}, Pay 1 life: Add {B} or {R}.",
+          "implementation": ["interpreter: {B} or {R} for 1 life"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{1}{B}{R}, {T}: Mount Doom deals 1 damage to each opponent.",
+          "implementation": ["interpreter: 1 damage to each opponent"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{5}{B}{R}, {T}, Sacrifice Mount Doom and a legendary artifact: Choose up to two creatures, then destroy the rest. Activate only as a sorcery.",
+          "implementation": [
+            "interpreter: sacrifice it and a legendary artifact; keep up to two creatures and destroy the rest"
+          ],
+          "engineTestIds": [
+            "cards/mount-doom.test.ts::mount-doom-cast-it-in",
+            "one-off-activations.test.ts::Mount Doom: up to two are spared, and it needs a legendary artifact"
+          ],
+          "viewerScenarioIds": ["mount-doom-cast-it-in"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "0fdfe986-0216-468b-aac8-bbcf588fd894": {
+      "name": "Arcum Dagsson",
+      "oracleSha256": "8f2205c58a5957545743196e46a88f9fc5665835d89cb7c666c54132197adb97",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Target artifact creature's controller sacrifices it. That player may search their library for a noncreature artifact card, put it onto the battlefield, then shuffle.",
+          "implementation": [
+            "interpreter: an artifact creature’s controller sacrifices it and may search for a noncreature artifact card"
+          ],
+          "engineTestIds": [
+            "cards/arcum-dagsson.test.ts::arcum-dagsson-rebuild",
+            "one-off-activations.test.ts::Arcum Dagsson: the creature's controller searches, or doesn't"
+          ],
+          "viewerScenarioIds": ["arcum-dagsson-rebuild"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "be3c7e4c-81fd-49e7-8fb5-5eb83994dafd": {
+      "name": "Bonecache Overseer",
+      "oracleSha256": "c118e4c896fecdb7a0b3ee365e87ffd888fb3d3cec9bbea998f6bb2aa03c5bbf",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}, Pay 1 life: Draw a card. Activate only if three or more cards left your graveyard this turn or if you've sacrificed a Food this turn.",
+          "implementation": [
+            "interpreter: draw a card for 1 life if three or more cards left your graveyard or you sacrificed a Food this turn"
+          ],
+          "engineTestIds": [
+            "cards/bonecache-overseer.test.ts::bonecache-overseer-dig",
+            "one-off-activations.test.ts::Bonecache Overseer: two cards are not enough",
+            "one-off-activations.test.ts::Bonecache Overseer: a sacrificed Food"
+          ],
+          "viewerScenarioIds": ["bonecache-overseer-dig"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "84856b92-5ce8-47f3-9a1c-78d6a3e26aca": {
+      "name": "Eden, Seat of the Sanctum",
+      "oracleSha256": "f1bb252509275a5605461d2e7bf8f72f516edffb034b6f78931ce7ebf2a4319f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {C}.",
+          "implementation": ["interpreter: tap for colorless"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{5}, {T}: Mill two cards. Then you may sacrifice this land. When you do, return another target permanent card from your graveyard to your hand.",
+          "implementation": [
+            "interpreter: mill two cards; you may sacrifice it, and when you do, return another permanent card"
+          ],
+          "engineTestIds": [
+            "cards/eden-seat-of-the-sanctum.test.ts::eden-seat-of-the-sanctum-return",
+            "one-off-activations.test.ts::Eden, Seat of the Sanctum: keep it, or never return itself"
+          ],
+          "viewerScenarioIds": ["eden-seat-of-the-sanctum-return"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
     "a8631e87-bfc3-463b-bdd1-974ea1d79ae4": {
       "name": "Band Together",
       "oracleSha256": "2a69b4aaada63df83eafcabe722ccdd23347fda123f161bba850aec9c35e5615",
@@ -45842,6 +46352,482 @@
             "batch68.test.ts::sister-of-silence-counters"
           ],
           "viewerScenarioIds": ["sister-of-silence-counters-instant"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "02598a35-1b11-4abe-89cd-fc44c8c36c15": {
+      "name": "Winota, Joiner of Forces",
+      "oracleSha256": "3d6635449956d0a8b01dd81a53dcbbd5106f6a44bf8ad6f04af75b77988664d8",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever a non-Human creature you control attacks, look at the top six cards of your library. You may put a Human creature card from among them onto the battlefield tapped and attacking. It gains indestructible until end of turn. Put the rest of the cards on the bottom of your library in a random order.",
+          "implementation": [
+            "interpreter: attack trigger: look at six; a Human tapped and attacking, indestructible"
+          ],
+          "engineTestIds": [
+            "cards/winota-joiner-of-forces.test.ts::winota-joiner-of-forces-human-joins",
+            "batch69.test.ts::winota-attacking"
+          ],
+          "viewerScenarioIds": ["winota-joiner-of-forces-human-joins"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "8d6ce07f-b21b-42eb-a3d6-df810664e2be": {
+      "name": "Arthur, Marigold Knight",
+      "oracleSha256": "caea83a2f29924b3ae37ec8145e8d8cad582603b6aa3589dc75767c62770d5fc",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Haste",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever Arthur and at least one other creature attack, look at the top six cards of your library. You may put a creature card from among them onto the battlefield tapped and attacking. Put the rest on the bottom of your library in a random order. Return that creature to its owner's hand at end of combat.",
+          "implementation": [
+            "interpreter: attack trigger with another attacker; returned at end of combat"
+          ],
+          "engineTestIds": [
+            "cards/arthur-marigold-knight.test.ts::arthur-marigold-knight-back-to-hand",
+            "batch69.test.ts::arthur-returns",
+            "batch69.test.ts::arthur-alone"
+          ],
+          "viewerScenarioIds": ["arthur-marigold-knight-back-to-hand"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "6307ec34-bef6-4ac6-a363-f9bef0d03b3b": {
+      "name": "Kaalia, Zenith Seeker",
+      "oracleSha256": "d95a060b140e4f0588718e7266b7f0e308130c0c91d2563f6381bef8d56c878c",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying, vigilance",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When Kaalia enters, look at the top six cards of your library. You may reveal an Angel card, a Demon card, and/or a Dragon card from among them and put them into your hand. Put the rest on the bottom of your library in a random order.",
+          "implementation": ["interpreter: enters trigger: one card for each named kind"],
+          "engineTestIds": [
+            "cards/kaalia-zenith-seeker.test.ts::kaalia-zenith-seeker-one-of-each",
+            "batch69.test.ts::kaalia-one-each"
+          ],
+          "viewerScenarioIds": ["kaalia-zenith-seeker-one-of-each"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "1b6da140-0d91-4fae-a3ee-33e6808acf34": {
+      "name": "Contagious Vorrac",
+      "oracleSha256": "35ee5c16c8c45c1bfa2e52a6b03e7743ea6935744069d075e4f91e3cadb3f754",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When this creature enters, look at the top four cards of your library. You may reveal a land card from among them and put it into your hand. Put the rest on the bottom of your library in a random order. If you didn't put a card into your hand this way, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+          "implementation": ["interpreter: enters trigger: a land to hand, or proliferate"],
+          "engineTestIds": [
+            "cards/contagious-vorrac.test.ts::contagious-vorrac-no-land-proliferates",
+            "batch69.test.ts::contagious-vorrac-none",
+            "batch69.test.ts::contagious-vorrac-land"
+          ],
+          "viewerScenarioIds": ["contagious-vorrac-no-land-proliferates"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "cb8289e9-1e59-41f1-a994-6e34d2da2da2": {
+      "name": "Eivor, Wolf-Kissed",
+      "oracleSha256": "300b0e616d05ac38247dbc4872635ff59bbcbfba5f2aa53733cbf12cfabe660f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Trample, haste",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever Eivor deals combat damage to a player, you mill that many cards. You may put a Saga card and/or a land card from among them onto the battlefield.",
+          "implementation": ["interpreter: combat damage trigger: mill, then a Saga and a land"],
+          "engineTestIds": [
+            "cards/eivor-wolf-kissed.test.ts::eivor-wolf-kissed-saga-and-land",
+            "batch69.test.ts::eivor-saga-and-land"
+          ],
+          "viewerScenarioIds": ["eivor-wolf-kissed-saga-and-land"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "06ccec61-27d2-4079-80b5-29ebd3a980ee": {
+      "name": "Cache Grab",
+      "oracleSha256": "792ea1c39668bc7fd7880e95db209e24c3490d0e31da5a6d9e873830fd306cee",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Mill four cards. You may put a permanent card from among the cards milled this way into your hand. If you control a Squirrel or returned a Squirrel card to your hand this way, create a Food token. (To mill four cards, put the top four cards of your library into your graveyard. A Food token is an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")",
+          "implementation": [
+            "interpreter: mill four; a permanent card to hand; a Food for a Squirrel"
+          ],
+          "engineTestIds": [
+            "cards/cache-grab.test.ts::cache-grab-squirrel-returned",
+            "batch69.test.ts::cache-grab-returned",
+            "batch69.test.ts::cache-grab-controlled",
+            "batch69.test.ts::cache-grab-neither"
+          ],
+          "viewerScenarioIds": ["cache-grab-squirrel-returned"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "8f5ffb0b-0585-4a37-8048-eda53990d1dd": {
+      "name": "Old Rutstein",
+      "oracleSha256": "8af754a4f0dc73b180360878433eec1a20312c55bc61443c0610ec0e9f32a746",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When Old Rutstein enters and at the beginning of your upkeep, mill a card. If a land card is milled this way, create a Treasure token. If a creature card is milled this way, create a 1/1 green Insect creature token. If a noncreature, nonland card is milled this way, create a Blood token.",
+          "implementation": [
+            "interpreter: enters and upkeep trigger: a token for the milled card's type"
+          ],
+          "engineTestIds": [
+            "cards/old-rutstein.test.ts::old-rutstein-land-milled",
+            "batch69.test.ts::old-rutstein-land",
+            "batch69.test.ts::old-rutstein-upkeep"
+          ],
+          "viewerScenarioIds": ["old-rutstein-land-milled"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f2fae95d-074b-4c0c-99cd-f9385a424c05": {
+      "name": "Villainous Wealth",
+      "oracleSha256": "0f256866bf4b53a10c0a1cf1f88af21126ad42f2b7375481dfd7e5e48a6267ab",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Target opponent exiles the top X cards of their library. You may cast any number of spells with mana value X or less from among them without paying their mana costs.",
+          "implementation": ["interpreter: exile the top X; cast those with mana value X or less"],
+          "engineTestIds": [
+            "cards/villainous-wealth.test.ts::villainous-wealth-casts-theirs",
+            "batch69.test.ts::villainous-wealth-x"
+          ],
+          "viewerScenarioIds": ["villainous-wealth-casts-theirs"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "626b85f8-8889-46e6-9659-460bac79ae9b": {
+      "name": "Lord of the Void",
+      "oracleSha256": "29935acd8c300d4917c514301e7c9fe66b87c19264755c55725ec33cb3949e57",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever this creature deals combat damage to a player, exile the top seven cards of that player's library, then put a creature card from among them onto the battlefield under your control.",
+          "implementation": [
+            "interpreter: combat damage trigger: exile seven; a creature under your control"
+          ],
+          "engineTestIds": [
+            "cards/lord-of-the-void.test.ts::lord-of-the-void-takes-a-creature",
+            "batch69.test.ts::lord-of-the-void-creature"
+          ],
+          "viewerScenarioIds": ["lord-of-the-void-takes-a-creature"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "6d194882-ca37-49bb-ac9f-a751c53850a8": {
+      "name": "Bribery",
+      "oracleSha256": "ebca915c866dca02929815e0bba9d063a0d7f2419d1e9d5daac3903379a1150b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Search target opponent's library for a creature card and put that card onto the battlefield under your control. Then that player shuffles.",
+          "implementation": ["interpreter: search an opponent's library onto the battlefield"],
+          "engineTestIds": [
+            "cards/bribery.test.ts::bribery-their-creature",
+            "batch69.test.ts::bribery-creature"
+          ],
+          "viewerScenarioIds": ["bribery-their-creature"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "60043b87-6008-4cfa-9d8f-6ee6e3f70766": {
+      "name": "Delivery Moogle",
+      "oracleSha256": "2c7b7f203df79f2dfc8bc80ca208727d247799e0f325eb07369092b7de7718d1",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When this creature enters, search your library and/or graveyard for an artifact card with mana value 2 or less, reveal it, and put it into your hand. If you search your library this way, shuffle.",
+          "implementation": ["interpreter: enters trigger: library and/or graveyard to hand"],
+          "engineTestIds": [
+            "cards/delivery-moogle.test.ts::delivery-moogle-from-graveyard",
+            "batch69.test.ts::delivery-moogle-library"
+          ],
+          "viewerScenarioIds": ["delivery-moogle-from-graveyard"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "03efb4f3-b8e2-4441-824f-886dc40712c4": {
+      "name": "Mesmeric Orb",
+      "oracleSha256": "731092031eed47203c0ef46885a835ca1008d66658572e170469a5f97d05953e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever a permanent becomes untapped, that permanent's controller mills a card.",
+          "implementation": ["interpreter: becomes untapped trigger: its controller mills"],
+          "engineTestIds": [
+            "cards/mesmeric-orb.test.ts::mesmeric-orb-untap-mills",
+            "batch69.test.ts::mesmeric-orb-mills"
+          ],
+          "viewerScenarioIds": ["mesmeric-orb-untap-mills"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "3dcc35f3-74dc-46a8-8aa9-3411189f0547": {
+      "name": "Charismatic Conqueror",
+      "oracleSha256": "3b6e86511ece200fb4040fd38e732d3106236e26736098ae98e257ed11146add",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Vigilance",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever an artifact or creature an opponent controls enters untapped, they may tap that permanent. If they don't, you create a 1/1 white Vampire creature token with lifelink.",
+          "implementation": ["interpreter: enters untapped trigger: tapped, or a Vampire"],
+          "engineTestIds": [
+            "cards/charismatic-conqueror.test.ts::charismatic-conqueror-tap-to-avoid",
+            "batch69.test.ts::charismatic-conqueror-declines",
+            "batch69.test.ts::charismatic-conqueror-taps"
+          ],
+          "viewerScenarioIds": ["charismatic-conqueror-tap-to-avoid"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "da989677-3647-46b8-aa56-b2cfb60f7a2a": {
+      "name": "Pugnacious Hammerskull",
+      "oracleSha256": "7a379b2b3ff7e1c1c77d611b856175b47e2f672537fa76b6973a6be8b752311b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever this creature attacks while you don't control another Dinosaur, put a stun counter on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)",
+          "implementation": ["interpreter: attack trigger with no other Dinosaur: a stun counter"],
+          "engineTestIds": [
+            "cards/pugnacious-hammerskull.test.ts::pugnacious-hammerskull-attacks-alone",
+            "batch69.test.ts::pugnacious-hammerskull-alone",
+            "batch69.test.ts::pugnacious-hammerskull-pack"
+          ],
+          "viewerScenarioIds": ["pugnacious-hammerskull-attacks-alone"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "4514777d-0589-4631-978b-ff244167c176": {
+      "name": "Vexing Bauble",
+      "oracleSha256": "940377b560222476b46198cd9c17abdc86316dcc86fd1c0e87b62538073004b5",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever a player casts a spell, if no mana was spent to cast it, counter that spell.",
+          "implementation": ["interpreter: spell cast trigger: no mana spent, countered"],
+          "engineTestIds": [
+            "cards/vexing-bauble.test.ts::vexing-bauble-free-spell",
+            "batch69.test.ts::vexing-bauble-free",
+            "batch69.test.ts::vexing-bauble-paid"
+          ],
+          "viewerScenarioIds": ["vexing-bauble-free-spell"]
+        },
+        {
+          "oracleText": "{1}, {T}, Sacrifice this artifact: Draw a card.",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "458ca9f4-4622-48e1-9ca1-6a8117188973": {
+      "name": "Diffusion Sliver",
+      "oracleSha256": "7cf135cc51c8a30d5df699c00817223f408439a99837f317258bf340d6078eb8",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever a Sliver creature you control becomes the target of a spell or ability an opponent controls, counter that spell or ability unless its controller pays {2}.",
+          "implementation": ["interpreter: targeted trigger: countered unless its controller pays"],
+          "engineTestIds": [
+            "cards/diffusion-sliver.test.ts::diffusion-sliver-pay-or-counter",
+            "batch69.test.ts::diffusion-sliver-taxes"
+          ],
+          "viewerScenarioIds": ["diffusion-sliver-pay-or-counter"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "4f9e07ae-6341-4b46-9f77-f17ab659d266": {
+      "name": "Guardian Project",
+      "oracleSha256": "81a5583928b68a9b13dd9830b6ec2c5e894df54bd3e324ae61c617984c362efe",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever a nontoken creature you control enters, if it doesn't have the same name as another creature you control or a creature card in your graveyard, draw a card.",
+          "implementation": ["interpreter: enters trigger: only a new name draws"],
+          "engineTestIds": [
+            "cards/guardian-project.test.ts::guardian-project-new-name",
+            "batch69.test.ts::guardian-project-new",
+            "batch69.test.ts::guardian-project-graveyard"
+          ],
+          "viewerScenarioIds": ["guardian-project-new-name"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a77b5be2-f361-4135-ba25-670a74d268ac": {
+      "name": "Noxious Gearhulk",
+      "oracleSha256": "81835914c2a6e6b401cc611897a11d61be2c90438cd19913bd3552bb3b8ed648",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Menace",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When this creature enters, you may destroy another target creature. If a creature is destroyed this way, you gain life equal to its toughness.",
+          "implementation": ["interpreter: enters trigger: destroy; life equal to its toughness"],
+          "engineTestIds": [
+            "cards/noxious-gearhulk.test.ts::noxious-gearhulk-gains-toughness",
+            "batch69.test.ts::noxious-gearhulk-life"
+          ],
+          "viewerScenarioIds": ["noxious-gearhulk-gains-toughness"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b8ee0dfc-f588-43b6-ab96-f3a3c58a8a3d": {
+      "name": "Nightmare Shepherd",
+      "oracleSha256": "d86dff7f74c62b2298f5574df474b4bfd5fa843e499628ce0236e968b822447b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever another nontoken creature you control dies, you may exile it. If you do, create a token that's a copy of that creature, except it's 1/1 and it's a Nightmare in addition to its other types.",
+          "implementation": ["interpreter: dies trigger: exile it; a 1/1 copy"],
+          "engineTestIds": [
+            "cards/nightmare-shepherd.test.ts::nightmare-shepherd-one-one-copy",
+            "batch69.test.ts::nightmare-shepherd-copy"
+          ],
+          "viewerScenarioIds": ["nightmare-shepherd-one-one-copy"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "3577c47e-76d3-4659-b922-31c4b74be3a0": {
+      "name": "Enduring Vitality",
+      "oracleSha256": "9a59f5e938677de333acefa1d9415ab538554fc1de60e7ff9e3a543fd3dd6018",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Vigilance",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Creatures you control have \"{T}: Add one mana of any color.\"",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When Enduring Vitality dies, if it was a creature, return it to the battlefield under its owner's control. It's an enchantment. (It's not a creature.)",
+          "implementation": ["interpreter: dies trigger: returned as a noncreature enchantment"],
+          "engineTestIds": [
+            "cards/enduring-vitality.test.ts::enduring-vitality-returns-enchantment",
+            "batch69.test.ts::enduring-vitality-returns"
+          ],
+          "viewerScenarioIds": ["enduring-vitality-returns-enchantment"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "fe3b4c74-2bf8-464a-8f55-9de401a8c4b9": {
+      "name": "Volcanic Vision",
+      "oracleSha256": "75f873ee67443f37f46aed6239e507a5ff9501ebe54c7b54629ab3cb684e493a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Return target instant or sorcery card from your graveyard to your hand. Volcanic Vision deals damage equal to that card's mana value to each creature your opponents control. Exile Volcanic Vision.",
+          "implementation": ["interpreter: return a card; damage equal to its mana value; exiled"],
+          "engineTestIds": [
+            "cards/volcanic-vision.test.ts::volcanic-vision-returned-card-value",
+            "batch69.test.ts::volcanic-vision-damage"
+          ],
+          "viewerScenarioIds": ["volcanic-vision-returned-card-value"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "2a2ea189-b663-4f4a-bb23-ff7a4af25f71": {
+      "name": "Settle the Wreckage",
+      "oracleSha256": "2c9fee6df6ba26c2bd63f7824720a16224be124d67ff2ba32d2c9959a7bcc408",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Exile all attacking creatures target player controls. That player may search their library for that many basic land cards, put those cards onto the battlefield tapped, then shuffle.",
+          "implementation": ["interpreter: exile the attackers; that many basic lands"],
+          "engineTestIds": [
+            "cards/settle-the-wreckage.test.ts::settle-the-wreckage-lands-for-attackers",
+            "batch69.test.ts::settle-the-wreckage-lands"
+          ],
+          "viewerScenarioIds": ["settle-the-wreckage-lands-for-attackers"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "744b7e93-c893-4770-a3bb-6a45b7f8e4f7": {
+      "name": "Expel the Interlopers",
+      "oracleSha256": "194d86cc025b4296380eb75337bb721c103bb3d27c32e612ef4cadd0ab7034f6",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Choose a number between 0 and 10. Destroy all creatures with power greater than or equal to the chosen number.",
+          "implementation": ["interpreter: choose 0 to 10; destroy by power"],
+          "engineTestIds": [
+            "cards/expel-the-interlopers.test.ts::expel-the-interlopers-chosen-number",
+            "batch69.test.ts::expel-the-interlopers-number"
+          ],
+          "viewerScenarioIds": ["expel-the-interlopers-chosen-number"]
         }
       ],
       "gameplayAiScenarioIds": []

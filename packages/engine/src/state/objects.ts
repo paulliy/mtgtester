@@ -36,6 +36,7 @@ import type {
   Effect,
   ObjectTriggerWhen,
   StackAbilitySnapshot,
+  TargetSpec,
   TokenSpec,
   TriggerSpec,
 } from '../cards/ability';
@@ -1903,47 +1904,17 @@ export function* moveObject(
     if (def.subtypes.includes('Aura')) {
       const enchant = def.spellAbility?.targets[0];
       const controllerId = target.controllerId ?? obj.ownerId;
-      // Chosen without targeting (CR 303.4f), but protection still forbids being enchanted by
-      // an Aura of that color (CR 702.16d).
-      const hosts =
-        enchant === undefined
-          ? []
-          : computeTargetOptions(
-              ctx,
-              enchant,
-              controllerId,
-              undefined,
-              undefined,
-              undefined,
-              obj.cardId,
-              false,
-            ).filter((id) => {
-              const host = ctx.state.battlefield.find((perm) => perm.id === id);
-              // Attachments are chosen as the batch enters (CR 303.4f). Fellow entrants
-              // placed earlier by this implementation were not yet battlefield objects.
-              if (host !== undefined && ctx.enteringTogether?.has(host.cardId) === true)
-                return false;
-              return host === undefined
-                ? !playerProtectedFromEverything(ctx, id)
-                : !hasProtectionFrom(ctx, host, def);
-            });
+      const hosts = enchantableHosts(ctx, def, controllerId, obj.cardId);
       if (target.attachedTo !== undefined) {
         if (!hosts.includes(target.attachedTo)) return null;
       } else {
         // CR 303.4f: putting an Aura onto the battlefield chooses an enchantable
         // permanent without targeting it. With no host it stays in its current zone.
         if (hosts.length === 0) return null;
-        const outcome = yield {
-          decisionType: 'general',
-          player: controllerId,
-          prompt: `${obj.name}: choose ${enchant?.kind === 'player' ? 'a player' : 'a permanent'} to enchant.`,
-          options: hosts.map((id) => ({
-            type: 'attachAura',
-            description: `Enchant ${ctx.state.battlefield.find((p) => p.id === id)?.name ?? id}`,
-            payload: id,
-          })),
+        target = {
+          ...target,
+          attachedTo: yield* chooseEnchantHost(ctx, obj.name, enchant, controllerId, hosts),
         };
-        target = { ...target, attachedTo: hosts[outcome.index]! };
       }
     }
   }
@@ -1989,8 +1960,10 @@ export function* moveObject(
     debug(ctx, 'zoneChange', `token ${obj.name} ceased to exist`);
     if (!target.deferLeaveProcessing) {
       queueLeaveBattlefieldTriggers(ctx, obj, target.zone);
-      if (target.reason === 'sacrifice')
+      if (target.reason === 'sacrifice') {
+        recordSacrifice(ctx, obj as EnginePermanent);
         queueTriggersForObject(ctx, 'sacrificed', obj as EnginePermanent);
+      }
     }
     expireSourceControlEffects(ctx, obj.id);
     releaseFixedEffects(ctx, obj.cardId);
@@ -2337,8 +2310,10 @@ export function* moveObject(
   if (keepForLeaveProcessing) {
     if (!target.deferLeaveProcessing) {
       queueLeaveBattlefieldTriggers(ctx, obj, target.zone);
-      if (target.reason === 'sacrifice')
+      if (target.reason === 'sacrifice') {
+        recordSacrifice(ctx, obj as EnginePermanent);
         queueTriggersForObject(ctx, 'sacrificed', obj as EnginePermanent);
+      }
     }
     expireSourceControlEffects(ctx, obj.id);
   }
@@ -2924,6 +2899,7 @@ export function createToken(
   perm.oracleId = oracleId;
   perm.transformed = copySpec.startsTransformed === true;
   if (copySpec.imageFace !== undefined) perm.copyImageFace = copySpec.imageFace;
+  if (copySpec.attachTo !== undefined) perm.attachedTo = copySpec.attachTo;
   ctx.state.battlefield.push(perm);
   enterAsOthersMakeIt(ctx, perm);
   // "If you created a token this turn" — set by token creation, not by any permanent entering.
@@ -3523,14 +3499,107 @@ export function createTokens(
   return createAsOneEvent(ctx, groups, controllerId, entersTapped);
 }
 
-/** `createTokens` for a token that may have devour: its controller sacrifices as it enters. */
+/**
+ * What an Aura entering under `controllerId` could be attached to, chosen without targeting
+ * (CR 303.4f), though protection still forbids being enchanted by an Aura of that color
+ * (CR 702.16d).
+ */
+function enchantableHosts(
+  ctx: GameContext,
+  def: CardDefinition,
+  controllerId: PlayerId,
+  cardId: CardId,
+): ObjectId[] {
+  const enchant = def.spellAbility?.targets[0];
+  if (enchant === undefined) return [];
+  return computeTargetOptions(
+    ctx,
+    enchant,
+    controllerId,
+    undefined,
+    undefined,
+    undefined,
+    cardId,
+    false,
+  ).filter((id) => {
+    const host = ctx.state.battlefield.find((perm) => perm.id === id);
+    // Attachments are chosen as the batch enters (CR 303.4f). Fellow entrants placed earlier by
+    // this implementation were not yet battlefield objects.
+    if (host !== undefined && ctx.enteringTogether?.has(host.cardId) === true) return false;
+    return host === undefined
+      ? !playerProtectedFromEverything(ctx, id)
+      : !hasProtectionFrom(ctx, host, def);
+  });
+}
+
+function* chooseEnchantHost(
+  ctx: GameContext,
+  name: string,
+  enchant: TargetSpec | undefined,
+  controllerId: PlayerId,
+  hosts: readonly ObjectId[],
+): GameGen<ObjectId> {
+  const outcome = yield {
+    decisionType: 'general',
+    player: controllerId,
+    prompt: `${name}: choose ${enchant?.kind === 'player' ? 'a player' : 'a permanent'} to enchant.`,
+    options: hosts.map((id) => ({
+      type: 'attachAura',
+      description: `Enchant ${ctx.state.battlefield.find((p) => p.id === id)?.name ?? id}`,
+      payload: id,
+    })),
+  };
+  return hosts[outcome.index] as ObjectId;
+}
+
+/**
+ * Token copies of an Aura (Yenna, Redtooth Regent): each is put onto the battlefield attached to
+ * something its controller chooses (CR 303.4f), or isn't created with nothing to enchant
+ * (CR 303.4g).
+ */
+function* attachedTokenGroups(
+  ctx: GameContext,
+  groups: readonly TokenGroup[],
+  controllerId: PlayerId,
+): GameGen<TokenGroup[]> {
+  const out: TokenGroup[] = [];
+  for (const group of groups) {
+    const def = (group.spec as CopyTokenSpec).copyDefinition;
+    if (def === undefined || !group.spec.subtypes.includes('Aura')) {
+      out.push(group);
+      continue;
+    }
+    const hosts = enchantableHosts(ctx, def, controllerId, '' as CardId);
+    if (hosts.length === 0) continue;
+    for (let i = 0; i < group.count; i++) {
+      const spec: CopyTokenSpec = {
+        ...group.spec,
+        attachTo: yield* chooseEnchantHost(
+          ctx,
+          group.spec.name,
+          def.spellAbility?.targets[0],
+          controllerId,
+          hosts,
+        ),
+      };
+      out.push({ ...group, spec, count: 1 });
+    }
+  }
+  return out;
+}
+
+/**
+ * `createTokens` for a token whose controller chooses something as it enters: what it devours, or
+ * what an Aura enchants.
+ */
 export function* createTokensThatMayDevour(
   ...args: Parameters<typeof createTokens>
 ): GameGen<EnginePermanent[]> {
   const [ctx, spec, count, controllerId, entersTapped = false, multiplied = false, order] = args;
   if (count <= 0) return [];
   const planned = plannedTokens(ctx, spec, count, controllerId, multiplied, order);
-  const groups = yield* devouringTokenGroups(ctx, planned, controllerId);
+  const attached = yield* attachedTokenGroups(ctx, planned, controllerId);
+  const groups = yield* devouringTokenGroups(ctx, attached, controllerId);
   return createAsOneEvent(ctx, groups, controllerId, entersTapped);
 }
 
@@ -4020,6 +4089,8 @@ export interface CopyTokenSpec extends TokenSpec {
   imageFace?: 'front' | 'back';
   /** "Except it enters with an additional +1/+1 counter on it" (Littjara Mirrorlake). */
   entryCounters?: Record<string, number>;
+  /** What a token copy of an Aura enters attached to (CR 303.4f). */
+  attachTo?: ObjectId;
 }
 
 /** The printing image follows the copied face, rather than the copying card's physical face. */
@@ -5333,6 +5404,8 @@ function queueObjectEventTriggers(
 
     if (matchingSubject === undefined) continue;
     if (delayed.leavesTo !== undefined && matchingSubject.toZone !== delayed.leavesTo) continue;
+    if (delayed.ownedByYou === true && matchingSubject.permanent.ownerId !== delayed.controllerId)
+      continue;
 
     const scope: TriggerScope = {
       ...eventObjectScope(ctx, matchingSubject.permanent),
@@ -5621,7 +5694,15 @@ function queueSpellWatcherTriggers(
           });
           if (!hasMatchingTarget) continue;
         }
-        if (spec.condition !== undefined && !evaluateCondition(ctx, spec.condition, from)) continue;
+        const { manaSpent } = spell.triggerScope ?? {};
+        if (
+          spec.condition !== undefined &&
+          !evaluateCondition(ctx, spec.condition, {
+            ...from,
+            ...(manaSpent === undefined ? {} : { manaSpent }),
+          })
+        )
+          continue;
 
         const copies =
           1 +
@@ -5959,7 +6040,13 @@ function bindTriggeringStackObject(ability: Ability, stackObjectId: string | und
     ...ability,
     effects: ability.effects.map((effect) =>
       effect.op === 'counterTriggeringObject'
-        ? { op: 'counterStackObject' as const, stackObjectId }
+        ? effect.unlessPays === undefined
+          ? { op: 'counterStackObject' as const, stackObjectId }
+          : {
+              op: 'counterUnlessPays' as const,
+              cost: { kind: 'mana' as const, cost: effect.unlessPays },
+              stackObjectId,
+            }
         : effect,
     ),
   };
@@ -6183,12 +6270,14 @@ export function* movePermanentsTogether(
   // Revolt, for each permanent of the event (`queueLeaveBattlefieldTriggers` does the single moves).
   for (const perm of permanents) recordLeftBattlefield(ctx, perm);
   const pendingStart = ctx.state.pendingTriggers.length;
-  if (reason === 'sacrifice')
+  if (reason === 'sacrifice') {
+    for (const permanent of permanents) recordSacrifice(ctx, permanent);
     queueTriggersForEvent(
       ctx,
       'sacrificed',
       permanents.map((permanent) => ({ permanent })),
     );
+  }
   queueTriggersForEvent(
     ctx,
     'leavesBattlefield',
@@ -6249,6 +6338,12 @@ function queueLeaveBattlefieldTriggers(ctx: GameContext, obj: EngineObject, to: 
   if (to !== 'graveyard') return;
   recordCreatureDeath(ctx, perm);
   queueTriggersForObject(ctx, 'dies', perm);
+}
+
+/** "If you've sacrificed a Food this turn" (Bonecache Overseer), for the player who did. */
+function recordSacrifice(ctx: GameContext, perm: EnginePermanent): void {
+  if (!computeCharacteristics(ctx, perm).subtypes.includes('Food')) return;
+  ((ctx.state.turnHistory ??= {}).foodSacrificed ??= {})[perm.controllerId] = true;
 }
 
 /** Count a dying creature, and whether it died modified (CR 700.9), before it leaves. */
@@ -6352,7 +6447,10 @@ function recordGraveyardHistory(ctx: GameContext, card: EngineObject, from: Zone
  * cast from a graveyard (flashback, escape), which takes the card straight to the stack.
  */
 export function recordCardLeftGraveyard(ctx: GameContext, ownerId: PlayerId): void {
-  ((ctx.state.turnHistory ??= {}).cardLeftGraveyard ??= {})[ownerId] = true;
+  const history = (ctx.state.turnHistory ??= {});
+  (history.cardLeftGraveyard ??= {})[ownerId] = true;
+  const counts = (history.cardsLeftGraveyard ??= {});
+  counts[ownerId] = (counts[ownerId] ?? 0) + 1;
 }
 
 const PERMANENT_CARD_TYPES = [

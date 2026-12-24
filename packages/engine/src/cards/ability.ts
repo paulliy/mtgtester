@@ -894,8 +894,11 @@ export interface RevealedCardMove {
    * A "no" is followed by the else branch: "Otherwise, put that card into your hand" (Matter
    * Reshaper), "Otherwise, you may put that card on the bottom of your library" (Aid from the
    * Cowl). Both cards' rulings say it covers a permanent card kept off the battlefield.
+   * `nothing`: the branch's effects are an "if you do" (Sorin the Mirthless).
    */
-  declined?: 'else';
+  declined?: 'else' | 'nothing';
+  /** "You may reveal that card and put it …", after only looking at it. */
+  reveal?: true;
 }
 
 /**
@@ -913,6 +916,10 @@ export interface TemporaryStay {
   atNextEndStep?: 'exile' | 'sacrifice' | 'returnToHand';
   /** "If it would leave the battlefield, exile it instead of putting it anywhere else." */
   exileIfLeaves?: true;
+  /** "It gains indestructible until end of turn" (Winota). */
+  keyword?: KeywordAbility;
+  /** "Return that creature to its owner's hand at end of combat" (Arthur, Marigold Knight). */
+  returnAtEndOfCombat?: true;
 }
 
 /** One way out of a `playersMayAvoid` penalty. */
@@ -924,7 +931,9 @@ export type AvoidWay =
       count?: number;
     }
   | { how: 'discard' }
-  | { how: 'payLife'; amount: number };
+  | { how: 'payLife'; amount: number }
+  /** "They may tap that permanent" (Charismatic Conqueror): the one that entered. */
+  | { how: 'tapEventObject' };
 
 /** Where the two halves of an `opponentSplitsSearch` go; `library`: they stay for the shuffle. */
 export type SplitSearchPlace = 'hand' | 'graveyard' | 'battlefieldTapped' | 'library';
@@ -1327,6 +1336,8 @@ export type Effect =
       selector: 'creature' | 'creatureOrPlaneswalker';
       metric: 'power' | 'manaValue';
       action: 'sacrifice' | 'exile';
+      /** "Each opponent who lost life this turn" (Papalymo Totolymo). */
+      lostLifeThisTurn?: true;
       /** After exile, deal each player its creature's last-known power if spell mastery holds. */
       damageIfGraveyardSpellsAtLeast?: number;
     }
@@ -1547,8 +1558,9 @@ export type Effect =
       destination: SearchDestination;
       /** "May search": a player who declines neither searches nor shuffles. */
       optional?: true;
-      /** "Up to two basic land cards" (Veteran Explorer); one when absent. */
-      count?: number;
+      /** "Up to two basic land cards" (Veteran Explorer); one when absent. A `Value` for "that
+       * many" (Settle the Wreckage). */
+      count?: number | Value;
       /** "… onto the battlefield tapped with a stun counter on it" (Magmatic Hellkite). */
       withCounter?: string;
     }
@@ -1561,7 +1573,7 @@ export type Effect =
    */
   | {
       op: 'keepChosenSacrificeRest';
-      players: 'each' | 'eventPlayer';
+      players: 'each' | 'opponents' | 'eventPlayer';
       pool: Selector;
       keep: Selector[];
       upTo?: boolean;
@@ -2080,7 +2092,13 @@ export type Effect =
   | { op: 'removeAllCounters'; target: EffectRef }
   /** "Remove all counters from all permanents" (Aether Snap). */
   | { op: 'removeAllCountersEach'; selector: Selector }
-  | { op: 'removeCountersEach'; selector: Selector; counter: string; count: Value | number }
+  /** `count: 'all'`: "remove all fate counters from all permanents" (Oblivion Stone). */
+  | {
+      op: 'removeCountersEach';
+      selector: Selector;
+      counter: string;
+      count: Value | number | 'all';
+    }
   | { op: 'crewVehicle'; minPower: number }
   /**
    * "This Vehicle becomes an artifact creature until end of turn" from an ability other than
@@ -2088,7 +2106,12 @@ export type Effect =
    * Vehicle does not become crewed (CR 702.122e), so "becomes crewed" triggers do not fire.
    */
   | { op: 'becomeArtifactCreature' }
-  | ({ op: 'exileEach'; selector: Selector } & MassLimits)
+  | ({
+      op: 'exileEach';
+      selector: Selector;
+      /** "Exile all other Nightmare tokens" after creating one (Abyssal Harvester). */
+      exceptCreatedThisWay?: true;
+    } & MassLimits)
   | { op: 'exileEachOpponentGraveyard' }
   | { op: 'exileAllGraveyards' }
   /** "Put target creature on the bottom of its owner's library" (Condemn). */
@@ -2229,9 +2252,23 @@ export type Effect =
    * their owner's control at the beginning of the next end step" (Eerie Interlude, Ghostway): one
    * delayed trigger (CR 603.7) for every card the previous effect of this resolution exiled.
    */
-  | { op: 'returnExiledThisWayAtNextEndStep'; tapped?: true; withCounter?: string }
+  /** `at`/`haste`: "at the beginning of the next combat, … gain haste" (Legion's Initiative). */
+  | {
+      op: 'returnExiledThisWayAtNextEndStep';
+      tapped?: true;
+      withCounter?: string;
+      at?: 'beginningOfCombat';
+      haste?: true;
+    }
   /** Its delayed half: those same cards still in exile return together. Engine-built only. */
-  | { op: 'returnExiledCards'; objectIds: string[]; tapped?: true; withCounter?: string }
+  | {
+      op: 'returnExiledCards';
+      objectIds: string[];
+      tapped?: true;
+      withCounter?: string;
+      /** "Those creatures gain haste until end of turn" (Legion's Initiative). */
+      haste?: true;
+    }
   /**
    * Suspend's last-counter trigger (CR 702.62a): "if it's exiled, you may play it without paying
    * its mana cost if able"; a creature spell cast this way gains haste.
@@ -2363,6 +2400,37 @@ export type Effect =
       nonlandMaySatisfyCount?: true;
     }
   | { op: 'mill'; count: Value } // controller mills
+  /**
+   * "Mill a card. If a land card is milled this way, …" (Old Rutstein): mill `count`, then follow
+   * each branch that a milled card matches.
+   */
+  | { op: 'millThen'; count: Value; branches: { filter: Selector; effects: Effect[] }[] }
+  /**
+   * "Exile the top X cards of their library. You may cast any number of spells with mana value X or
+   * less from among them without paying their mana costs" (Kotis), "… then put a creature card from
+   * among them onto the battlefield under your control" (Lord of the Void).
+   */
+  | {
+      op: 'exileTopThenUse';
+      /** Omitted: your library. */
+      library?: EffectRef;
+      count: Value;
+      use: 'castFree' | 'battlefield';
+      filter: Selector;
+      maxManaValue?: Value;
+      /** "Then put all cards exiled this way that weren't cast into your graveyard" (Epic Experiment). */
+      restToGraveyard?: true;
+    }
+  /** "Search target opponent's library for a creature card and put that card onto the battlefield
+   * under your control. Then that player shuffles." (Bribery) */
+  | { op: 'searchOpponentLibraryToBattlefield'; target: EffectRef; filter: Selector }
+  /** "Target player draws cards equal to half the number of cards in their library", rounded up. */
+  | { op: 'drawHalfLibrary'; target: EffectRef }
+  /**
+   * "Whenever another nontoken creature you control dies, you may exile it. If you do, …"
+   * (Nightmare Shepherd): `then` runs only if the card that creature became was exiled.
+   */
+  | { op: 'exileDiedTriggerObjectThen'; then: Effect[] }
   | { op: 'gainEnergy'; amount: Value }
   /** Create a player-owned emblem containing abilities but no targetable characteristics. */
   | {
@@ -2625,7 +2693,10 @@ export type Effect =
   | {
       op: 'searchLibraryAndOrGraveyardToBattlefield';
       filter: Selector;
-      maxManaValue: Value;
+      /** Omitted: no bound. */
+      maxManaValue?: Value;
+      /** "… reveal it, and put it into your hand" (Tower Winder). */
+      to?: 'hand';
     }
   /**
    * Choose a set of cards in one private-library decision, then validate the set as a whole.
@@ -2666,7 +2737,8 @@ export type Effect =
    * "Counter that spell [or ability]" (Kira, Jace, Unraveler of Secrets): the object whose cast or
    * targeting caused the trigger. Bound to `counterStackObject` as the trigger is queued.
    */
-  | { op: 'counterTriggeringObject' }
+  /** `unlessPays`: "… unless its controller pays {2}" (Diffusion Sliver). */
+  | { op: 'counterTriggeringObject'; unlessPays?: ParsedManaCost }
   | { op: 'counterStackObject'; stackObjectId: string }
   /** Equip (CR 702.6): attach the ability's source to the target permanent. */
   | { op: 'attachSelfTo'; target: EffectRef }
@@ -3063,7 +3135,7 @@ export type Effect =
    */
   | {
       op: 'millThenReturnMilledCard';
-      count: number;
+      count: number | Value;
       filter: Selector;
       /** "… from among them onto the battlefield" (Mole Module) rather than into your hand. */
       to?: 'battlefield';
@@ -3074,6 +3146,12 @@ export type Effect =
        * was put into the hand, declined or with none to pick.
        */
       otherwise?: Effect[];
+      /** "Any number of … cards from among them" (Nashi), or every one of them (Gleam of Death). */
+      pick?: 'any' | 'all';
+      /** "A Saga card and/or a land card" (Eivor): at most one card for each. */
+      oneEach?: Selector[];
+      /** "If you put a Town card into your hand this way, …" (Town Greeter); `else` when not. */
+      ifPut?: { filter: Selector; then: Effect[]; else?: Effect[] };
     }
   | {
       op: 'handToBattlefield';
@@ -3121,8 +3199,14 @@ export type Effect =
          * `any`: any number of matching cards, chosen and then moved together (Genesis Wave).
          * `all`: every matching card, with no choice (Mulch, Goblin Ringleader).
          */
-        pick?: 'any' | 'all';
+        pick?: 'any' | 'all' | 'oneEach';
         /** "with mana value X or less": an upper bound read as the effect resolves. */
+        /** "… tapped and attacking" (Jet, Rebel Leader), whoever its controller chooses. */
+        attacking?: true;
+        /** What else is said about a card put onto the battlefield (Winota, Arthur). */
+        stay?: TemporaryStay;
+        /** "An Angel card, a Demon card, and/or a Dragon card" (Kaalia): at most one for each. */
+        oneEach?: Selector[];
         maxManaValue?: Value;
       };
       /**
@@ -3148,6 +3232,8 @@ export type Effect =
       revealAll?: true;
       /** "If you don't, put a card from among them into your hand" (Planar Genesis). */
       elseOneToHand?: true;
+      /** "If you didn't put a card into your hand this way, …" (Contagious Vorrac). */
+      ifNonePut?: Effect[];
       /** After replacing the looked-at cards, offer to shuffle the whole library. */
       mayShuffle?: true;
     }
@@ -3286,6 +3372,8 @@ export type Effect =
       op: 'destroyAllButChosen';
       selector: Selector;
       chooser: 'you' | 'eachPlayer' | 'random';
+      /** "Choose up to two creatures" (Mount Doom); one per chooser when absent. */
+      upTo?: number;
       /** "Return all … not chosen this way to their owners' hands" (Consuming Tide). */
       how?: 'returnToHand';
     }
@@ -3458,6 +3546,8 @@ export type Effect =
        * the delayed ability resolves, it is a new object and the effect does nothing (CR 400.7).
        */
       sameObject?: true;
+      /** "When … is put into your graveyard" (Saffi): only if the controller owns it. */
+      ownedByYou?: true;
       /** "your next upkeep": only the controller's own step fires it (`DelayedTrigger.player`). */
       player?: 'you';
     }
@@ -3467,7 +3557,8 @@ export type Effect =
    * the command zone, and the reason the card exists: it dodges the CR 903.8 commander tax by
    * letting the commander be cast from hand instead.
    */
-  | { op: 'commandZoneToHand' }
+  /** `andGraveyard`: "from the command zone and from your graveyard" (Campfire). */
+  | { op: 'commandZoneToHand'; andGraveyard?: true }
   | { op: 'returnToCommandZone'; target: EffectRef }
   | { op: 'grantAbilityUntilEot'; target: EffectRef; ability: Ability }
   | { op: 'grantHasteToResolvingSpell' }
@@ -3804,7 +3895,15 @@ export type Effect =
    * "Return the exiled card to the battlefield under its owner's control" (Journey to Nowhere):
    * every card the source's linked ability exiled that is still in exile (CR 607.2a).
    */
-  | { op: 'returnExiledWithSource' }
+  | {
+      op: 'returnExiledWithSource';
+      /** "Return each creature card exiled with this land" (Endless Sands). */
+      filter?: Selector;
+      /** "… onto the battlefield under your control" (Ghost Vacuum); otherwise its owner's. */
+      under?: 'you';
+      withCounter?: string;
+      becomes?: CharacteristicChange[];
+    }
   | { op: 'returnRandomExiledWithSourceToHand' }
   | { op: 'exileAndManifestTarget'; target: EffectRef }
   /**
@@ -3982,6 +4081,8 @@ export type Effect =
       counter?: string;
       /** "Return it to the battlefield **tapped** under its owner's control" (Malakir Rebirth). */
       tapped?: true;
+      /** "It's an enchantment. (It's not a creature.)" (Enduring Vitality): as it enters. */
+      becomes?: CharacteristicChange[];
       /** "… then create a Wicked Role token attached to it" (Not Dead After All). */
       attachToken?: TokenSpec;
     }
@@ -4188,6 +4289,8 @@ export type Effect =
       throughNextTurn?: true;
       /** "You may play them", with no end: for as long as they remain exiled (Runestone Caverns). */
       whileExiled?: true;
+      /** "You may spend mana as though it were mana of any color to cast it" (Cunning Rhetoric). */
+      spendAsAnyColor?: true;
       /**
        * "Exile the top card of that player's library" (Ragavan): the event player's library, not
        * the controller's. The controller may still cast the card; its owner keeps it.

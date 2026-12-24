@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "card": "Papalymo Totolymo",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Flare",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Scenario Flare deals 3 damage to any target."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "papalymo-totolymo-sacrifice",
+      "title": "Papalymo Totolymo: the biggest creature",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Scenario Flare at P2, so every opponent loses 1 life. Play Wastes, then sacrifice Papalymo Totolymo."
+      ],
+      "expectedOutcome": "P2 has 36 life and lost Scenario Ogre, not Scenario Bear.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Flare", "Wastes"],
+          "battlefield": ["Papalymo Totolymo", "Wastes", "Wastes", "Wastes", "Wastes"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Flare/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Play Wastes/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Papalymo/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

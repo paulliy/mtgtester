@@ -18012,42 +18012,6 @@ const BATCH_CHUNK_009: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '427f8ef9-12b3-4fa0-b303-28153566b6dc',
-    name: 'Sokka, Lateral Strategist',
-    handledLines: ['Whenever ~ and at least one other creature attack, draw a card.'],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'attacks',
-            subject: {
-              kind: 'self',
-            },
-            withOtherAttackers: 1,
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'draw',
-              count: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-          ],
-          description: 'Whenever Sokka and at least one other creature attack, draw a card.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-009',
-    patchSha256: 'ed28669ad2d093fe6e8578d008f41cbf98b3d6dc72e7f7df5fa11f100dc0f63a',
-    behaviorSha256: '474306ae2b8d8c5c9bfed478661f9d17471f1979f20b1127be9bbe4e78c8cddc',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '5f725d51-e133-488c-9ca9-1c7b0523b5bd',
     name: 'Split Decision',
     handledLines: [

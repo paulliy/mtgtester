@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "card": "Guardian Project",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "guardian-project-new-name",
+      "title": "Guardian Project: a name you do not have yet",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Bear with no other Scenario Bear around."],
+      "expectedOutcome": "P1 draws a card.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Bear"],
+          "battlefield": ["Guardian Project", "Forest"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

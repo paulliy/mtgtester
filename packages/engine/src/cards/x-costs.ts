@@ -8,10 +8,16 @@
 import type { AbilityCost } from './ability';
 import { bindAnnouncedX, readsAnnouncedX } from './selector';
 
-const countIsX = (cost: AbilityCost): boolean =>
-  cost.kind === 'tapXOthers' || (cost.kind === 'sacrificeOther' && cost.countIsX === true);
+/** "Remove X time counters from this artifact" (Hourglass of the Lost). */
+const removesX = (cost: AbilityCost): boolean =>
+  cost.kind === 'removeCounters' && typeof cost.count !== 'number' && cost.count.kind === 'xValue';
 
-/** Whether a cost takes X permanents. */
+const countIsX = (cost: AbilityCost): boolean =>
+  cost.kind === 'tapXOthers' ||
+  (cost.kind === 'sacrificeOther' && cost.countIsX === true) ||
+  removesX(cost);
+
+/** Whether a cost takes X permanents or counters. */
 export function costsCountX(costs: readonly AbilityCost[]): boolean {
   return costs.some(countIsX);
 }
@@ -39,6 +45,7 @@ export function costsBeforeX(costs: readonly AbilityCost[]): readonly AbilityCos
 export function costsAtX(costs: readonly AbilityCost[], x: number): readonly AbilityCost[] {
   if (!costsCountX(costs) && !costsMatchX(costs)) return costs;
   return costs.flatMap((cost): AbilityCost[] => {
+    if (cost.kind === 'removeCounters' && removesX(cost)) return [{ ...cost, count: x }];
     if (cost.kind !== 'sacrificeOther' || cost.countIsX !== true) return [bindAnnouncedX(cost, x)];
     const { countIsX: _announced, ...fixed } = bindAnnouncedX(cost, x);
     return x === 0 ? [] : [{ ...fixed, count: x }];

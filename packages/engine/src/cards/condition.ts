@@ -195,6 +195,11 @@ export type Condition =
    */
   | { kind: 'triggerObjectWasNotCast' }
   /**
+   * "If it doesn't have the same name as another creature you control or a creature card in your
+   * graveyard" (Guardian Project): the creature that entered.
+   */
+  | { kind: 'triggerObjectNameIsNew' }
+  /**
    * "Whenever a creature you control enters, if you cast it" (The Sibsig Ceremony): the permanent
    * that entered, not this ability's source, was a spell this ability's controller cast.
    */
@@ -386,6 +391,7 @@ export type Condition =
         | 'permanentLeftBattlefield'
         | 'descended'
         | 'cardLeftGraveyard'
+        | 'foodSacrificed'
         | 'enchantmentToGraveyard'
         | 'creatureCardToGraveyard'
         | 'assassinOrCommanderDamagedPlayer'
@@ -397,6 +403,8 @@ export type Condition =
    * came from is still in its owner's graveyard (CR 400.7), checked again on resolution.
    */
   | { kind: 'sourceInGraveyard' }
+  /** "three or more cards left your graveyard this turn" (Bonecache Overseer). */
+  | { kind: 'cardsLeftYourGraveyardThisTurn'; n: number }
   /**
    * "if an opponent controls no basic lands" (Hagra Mauling): SOME single opponent's matching
    * permanents, compared against `n`. Not `countPermanents`' pooled 'opponents' total, which in a
@@ -533,6 +541,7 @@ export function isChoiceCondition(condition: Condition): boolean {
     case 'enteredThisTurn':
     case 'putCounterOnCreatureThisTurn':
     case 'triggerObjectWasNotCast':
+    case 'triggerObjectNameIsNew':
     case 'triggerObjectWasCast':
     case 'createdTokenThisTurn':
     case 'exiledWithSourceAtLeast':
@@ -577,6 +586,7 @@ export function isChoiceCondition(condition: Condition): boolean {
     case 'youAttackedThisTurn':
     case 'turnHistoryCount':
     case 'turnHistoryHappened':
+    case 'cardsLeftYourGraveyardThisTurn':
     case 'sourceInGraveyard':
     case 'controlsLandsWithSameName':
     case 'controlsGreatest':
@@ -645,6 +655,8 @@ export function evaluateCondition(
     }
     case 'turnHistoryHappened':
       return ctx.state.turnHistory?.[condition.event]?.[source.controllerId] === true;
+    case 'cardsLeftYourGraveyardThisTurn':
+      return (ctx.state.turnHistory?.cardsLeftGraveyard?.[source.controllerId] ?? 0) >= condition.n;
     case 'sourceInGraveyard':
       return (
         source.objectId !== undefined &&
@@ -948,6 +960,35 @@ export function evaluateCondition(
     case 'costObjectMatches': {
       const taken = (scope as ValueScope).costObject;
       return taken !== undefined && selectMatches(taken.candidate, condition.selector, source);
+    }
+    case 'triggerObjectNameIsNew': {
+      const entered = eventObjectState(ctx, {
+        ...source,
+        controllerId: source.controllerId as PlayerId,
+      });
+      if (entered === undefined) return false;
+      const { triggerObjectId, eventObjectId } = scope as ValueScope;
+      const enteredId = triggerObjectId ?? eventObjectId;
+      const you = source.controllerId;
+      const sameName = (name: string): boolean => name === entered.name;
+      return !(
+        ctx.state.battlefield.some(
+          (perm) =>
+            perm.id !== enteredId &&
+            perm.controllerId === you &&
+            sameName(perm.name) &&
+            computeCharacteristics(ctx, perm).types.includes('Creature'),
+        ) ||
+        ctx.state.players.some(
+          (player) =>
+            player.id === you &&
+            player.graveyard.some(
+              (card) =>
+                sameName(card.name) &&
+                cardZoneCandidate(ctx, card, player.id).types.includes('Creature'),
+            ),
+        )
+      );
     }
     case 'triggerObjectWasNotCast': {
       const entered = eventObjectState(ctx, {

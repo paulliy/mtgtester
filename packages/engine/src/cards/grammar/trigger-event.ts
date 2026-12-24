@@ -34,6 +34,7 @@ import {
   ofType,
 } from '../selector';
 import { noteSlotFailure } from './diagnostics';
+import { parseEventFormHead } from './event-forms';
 import { parseEventHead } from './event-heads';
 
 /**
@@ -1136,9 +1137,13 @@ function parseMoreTriggerHeads(firstLine: string, card: OracleCard): ParsedTrigg
 export function parseTriggerHead(
   ...args: Parameters<typeof parseTriggerHeadUntraced>
 ): ReturnType<typeof parseTriggerHeadUntraced> {
+  const [line, card] = args;
   const result = parseTriggerHeadUntraced(...args);
-  if (result === null) noteSlotFailure('trigger event', args[0]);
-  return result;
+  if (result !== null) return result;
+  const event = parseEventFormHead(line, card, (text) => parseTriggerHead(text, card));
+  if (event !== null) return { implicitCondition: undefined, eventCondition: undefined, ...event };
+  noteSlotFailure('trigger event', line);
+  return null;
 }
 
 /** "An Island, Pirate, or Vehicle card" (Mary Read and Anne Bonny): any of the listed kinds. */

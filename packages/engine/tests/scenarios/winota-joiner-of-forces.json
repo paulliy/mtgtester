@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "card": "Winota, Joiner of Forces",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Saint",
+      "typeLine": "Creature — Human",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "winota-joiner-of-forces-human-joins",
+      "title": "Winota, Joiner of Forces: a Human put onto the battlefield attacking",
+      "clauses": [1],
+      "instructions": [
+        "Attack P2 with Winota and Scenario Bear. Put Scenario Saint onto the battlefield attacking P2."
+      ],
+      "expectedOutcome": "Scenario Saint attacks too, so P2 is dealt 8 damage. It has indestructible.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Winota, Joiner of Forces", "Scenario Bear"],
+          "libraryTop": ["Island", "Scenario Saint", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Saint/"
+        },
+        {
+          "player": "P1",
+          "choose": "Attack P2"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 32
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Saint",
+            "player": "P1",
+            "has": ["indestructible"]
+          }
+        }
+      ]
+    }
+  ]
+}

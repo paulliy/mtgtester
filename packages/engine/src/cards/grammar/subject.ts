@@ -1122,6 +1122,8 @@ function parseSearchFilterUntraced(phrase: string, card: OracleCard): Selector |
   // list holds), so it matches any card in the library without a dedicated "match anything"
   // selector kind.
   if (noun === 'card' || noun === 'cards') return allOf();
+  // "a colorless card" (Ancient Stirrings).
+  if (noun === 'colorless' || noun === 'colorless card') return { kind: 'isColorless' };
 
   // "basic land" — a supertype plus a type, not a subtype.
   if (noun === 'basic land') return allOf(ofSupertype('Basic'), ofType('Land'));

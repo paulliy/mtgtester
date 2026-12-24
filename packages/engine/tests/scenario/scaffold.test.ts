@@ -148,6 +148,20 @@ describe('scaffoldCard', () => {
     });
   });
 
+  it('equips a creature and expects what the Equipment gives it', () => {
+    // It attaches only to a creature with power 3 or greater, which the draft doesn't arrange.
+    expect(scaffoldPool('O-Naginata').units).toContainEqual(
+      expect.objectContaining({ part: 'activatedAbilities[0]', status: 'unsupported' }),
+    );
+    const knife = scaffoldPool('Ceremonial Knife');
+    expect(knife.units).toContainEqual(
+      expect.objectContaining({ part: 'activatedAbilities[0]', status: 'scaffolded' }),
+    );
+    expect(knife.file.scenarios.flatMap((scenario) => scenario.expect)).toContainEqual({
+      stats: { card: 'Scaffold Ally', player: 'P1', power: 2, toughness: 2 },
+    });
+  });
+
   it('reaches an upkeep trigger through the turn structure, from the seat before P1', () => {
     const { file, units } = scaffoldPool('Phyrexian Arena');
     expect(units[0]).toMatchObject({ part: 'triggers[0]', status: 'scaffolded' });

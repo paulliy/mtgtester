@@ -581,7 +581,7 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
           ]),
         };
       // A mass destroy records what it destroyed, for "for each creature destroyed this way".
-      if (effect['op'] === 'destroyEach')
+      if (effect['op'] === 'destroyEach' || effect['op'] === 'destroy')
         currentScope = {
           ...currentScope,
           scopeFields: new Set([...(currentScope.scopeFields ?? []), 'destroyedThisWay']),
@@ -713,6 +713,7 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
             ((trigger.when === 'dies' ||
               trigger.when === 'enters' ||
               trigger.when === 'leavesBattlefield' ||
+              trigger.when === 'becomesUntapped' ||
               trigger.when === 'dealtDamage') &&
               (trigger as { subjectControllerIsEventPlayer?: unknown })
                 .subjectControllerIsEventPlayer === true);
@@ -1295,7 +1296,8 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
       record['target'],
       `${path}.target`,
       {
-        domains: valueKind === 'manaValueOfTarget' ? ['permanent', 'spell'] : ['permanent'],
+        domains:
+          valueKind === 'manaValueOfTarget' ? ['permanent', 'spell', 'graveyard'] : ['permanent'],
         selection: 'ordinary',
       },
       owningScope,
@@ -1850,6 +1852,16 @@ function nestedScope(
     return {
       ...owningScope,
       scopeFields: new Set([...(owningScope.scopeFields ?? []), 'energyPaid']),
+    };
+  if (key === 'then' && record['op'] === 'maySacrificeThenReflexive' && owningScope !== undefined)
+    return {
+      ...owningScope,
+      providedScopeFields: [
+        'sacrificedPower',
+        'sacrificedToughness',
+        'sacrificedManaValue',
+        'sacrificedLegendary',
+      ],
     };
   if (
     key === 'then' &&

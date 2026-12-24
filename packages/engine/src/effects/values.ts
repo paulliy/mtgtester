@@ -474,7 +474,12 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
       // A spell this resolution already countered: its mana value on the stack (CR 608.2h).
       const counteredValue = targetId ? scope.targetSpellManaValues?.[value.target] : undefined;
       if (counteredValue !== undefined) return counteredValue;
-      return targetObjectFacts(ctx, scope, value.target)?.manaValue ?? 0;
+      return (
+        targetObjectFacts(ctx, scope, value.target)?.manaValue ??
+        // A card targeted in a graveyard, wherever this resolution has put it (Volcanic Vision).
+        scope.targetCandidates?.[value.target]?.manaValue ??
+        0
+      );
     }
     case 'commanderCastCount': {
       const player = ctx.state.players.find((p) => p.id === scope.controllerId);
@@ -571,7 +576,7 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
       const held = (playerId: string): number =>
         matching.filter((perm) => perm.controllerId === playerId).length;
       const yours = held(scope.controllerId);
-      const least = value.orAsMany === true ? yours : yours + 1;
+      const least = value.orAsMany === true ? yours : yours + (value.atLeast ?? 1);
       return opponentsOf(ctx, scope.controllerId).filter((player) => held(player.id) >= least)
         .length;
     }

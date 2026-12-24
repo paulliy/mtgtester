@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "card": "Villainous Wealth",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Colossus",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{5}{G}",
+      "power": "6",
+      "toughness": "6"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "villainous-wealth-casts-theirs",
+      "title": "Villainous Wealth: X limits the cards and their mana value",
+      "clauses": [1],
+      "instructions": ["Cast Villainous Wealth with X = 2 on P2, then cast Scenario Bear free."],
+      "expectedOutcome": "P1 controls Scenario Bear. Scenario Colossus stays exiled.",
+      "seats": {
+        "P1": {
+          "hand": ["Villainous Wealth"],
+          "battlefield": ["Swamp", "Forest", "Island", "Swamp", "Swamp"]
+        },
+        "P2": {
+          "libraryTop": ["Scenario Bear", "Scenario Colossus", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Villainous Wealth.*X ?= ?2/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "exile",
+            "has": ["Scenario Colossus"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "library",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

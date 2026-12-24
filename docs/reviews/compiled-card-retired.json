@@ -3789,6 +3789,13 @@
       "reason": "interpreter now reads 'with power N or less' trigger subjects"
     },
     {
+      "name": "Sokka, Lateral Strategist",
+      "oracleId": "427f8ef9-12b3-4fa0-b303-28153566b6dc",
+      "patchSha256": "ed28669ad2d093fe6e8578d008f41cbf98b3d6dc72e7f7df5fa11f100dc0f63a",
+      "batch": "chunk-009",
+      "reason": "The grammar reads the whole card."
+    },
+    {
       "name": "Song of Creation",
       "oracleId": "75b73eb2-dafd-43db-9e96-7e1995d9849f",
       "patchSha256": "8710a33f88a9a6394c6372cca575e4dc1c087493567559aa58602e00f70c4fcc",
