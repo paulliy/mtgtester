@@ -3759,9 +3759,11 @@ function* executeAbilityEffects(
         break;
       }
       case 'chooseOne': {
+        const chooserId = effect.chooser === undefined ? controller.id : ref(effect.chooser);
+        if (chooserId === null) break;
         const outcome = yield {
           decisionType: 'general',
-          player: controller.id,
+          player: chooserId as PlayerId,
           prompt: `${source.name}: choose one.`,
           options: effect.options.map((option) => ({
             type: 'chooseEffect',
@@ -9944,6 +9946,11 @@ function* executeAbilityEffects(
       case 'counterUnlessPays':
         yield* counterUnlessPays(ctx, source, effect.stackObjectId, effect.cost);
         break;
+      case 'counterStackObject':
+        yield* counterStackObject(ctx, source, effect.stackObjectId);
+        break;
+      case 'counterTriggeringObject':
+        throw new Error(`engine bug: ${source.name} counters a spell or ability no trigger bound`);
       case 'unattachSource': {
         const attached = ctx.state.battlefield.find(
           (p) => p.cardId === source.cardId && (source.id === undefined || p.id === source.id),
@@ -16160,15 +16167,32 @@ function* counterUnlessPays(
     }
   }
 
-  if (uncounterable) return false;
+  yield* counterStackObject(ctx, source, stackObjectId, exileIfCountered);
+  return false;
+}
+
+/** Counter a spell or ability on the stack, named by its id. One that already left it is ignored. */
+function* counterStackObject(
+  ctx: GameContext,
+  source: EffectSource,
+  stackObjectId: string,
+  exileIfCountered = false,
+): GameGen<void> {
+  const index = ctx.state.stack.findIndex((s) => s.id === stackObjectId);
+  const entry = ctx.state.stack[index];
+  if (entry === undefined) return;
+  if (protectedFromCounter(ctx, entry)) {
+    debug(ctx, 'stack', `${entry.description} can't be countered — no effect`);
+    emit(ctx, 'counterPrevented', { target: entry.description, source: source.name });
+    return;
+  }
   ctx.state.stack.splice(index, 1);
   noteSpellCountered(ctx, source, entry);
-  debug(ctx, 'stack', `${entry.description} countered by ${source.name} (unpaid)`);
+  debug(ctx, 'stack', `${entry.description} countered by ${source.name}`);
   if (entry.card !== null)
     yield* moveObject(ctx, entry.card, {
       zone: exileIfCountered ? 'exile' : counteredCardZone(entry),
     });
-  return false;
 }
 
 /** Put a countered spell's card where its counterspell says, instead of its graveyard. */
@@ -17638,6 +17662,16 @@ function* payAbilityCostsNow(
           tapEvent === 'tapForMana' ? player.id : undefined,
         );
         emit(ctx, tapEvent, { name: perm.name, cardId: perm.cardId }, player.id);
+        break;
+      case 'untapSelf':
+        // A stun counter is removed instead of untapping it, and the cost is still paid (CR 118.11).
+        if (untapPermanent(ctx, perm))
+          emit(
+            ctx,
+            'untap',
+            { source: perm.name, objects: [{ id: perm.id, name: perm.name }] },
+            player.id,
+          );
         break;
       case 'tapOther': {
         const options = tapCostOptions(

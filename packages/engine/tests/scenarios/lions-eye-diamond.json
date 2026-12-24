@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "card": "Lion's Eye Diamond",
+  "supportCards": [
+    {
+      "name": "Scenario Echoes",
+      "typeLine": "Sorcery",
+      "manaCost": "{4}",
+      "oracleText": "You gain 5 life.\nFlashback {1}{R}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "lions-eye-diamond-flashback",
+      "title": "Lion's Eye Diamond: pay for a flashback",
+      "clauses": [1],
+      "instructions": [
+        "Activate Lion's Eye Diamond for {R}{R}{R}, discarding Forest, then cast Scenario Echoes from the graveyard with it."
+      ],
+      "expectedOutcome": "P1 has 45 life. Lion’s Eye Diamond and Forest are in the graveyard, and Scenario Echoes is in exile.",
+      "manualMana": ["P1"],
+      "seats": {
+        "P1": {
+          "hand": ["Forest"],
+          "battlefield": ["Lion's Eye Diamond"],
+          "graveyard": ["Scenario Echoes"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Lion's Eye Diamond.*add .R..R..R./"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Echoes/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 45
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Lion's Eye Diamond", "Forest"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Echoes"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "lacks": ["Forest"]
+          }
+        }
+      ]
+    }
+  ]
+}

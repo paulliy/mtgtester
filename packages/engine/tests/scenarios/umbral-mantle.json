@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "card": "Umbral Mantle",
+  "supportCards": [
+    {
+      "name": "Scenario Tapper",
+      "typeLine": "Creature — Human",
+      "manaCost": "{W}",
+      "oracleText": "{T}: You gain 3 life.",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "umbral-mantle-untap",
+      "title": "Umbral Mantle: untap to grow",
+      "clauses": [1],
+      "instructions": [
+        "Tap Scenario Tapper for its ability, then activate the ability Umbral Mantle gives it with three Wastes."
+      ],
+      "expectedOutcome": "Scenario Tapper is untapped and 3/3, and P1 has 43 life.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Scenario Tapper",
+            {
+              "card": "Umbral Mantle",
+              "attachedTo": {
+                "player": "P1",
+                "card": "Scenario Tapper"
+              }
+            },
+            "Wastes",
+            "Wastes",
+            "Wastes"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Scenario Tapper.*You gain 3 life/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Tapper.*2/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Tapper",
+            "power": 3,
+            "toughness": 3
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Tapper",
+            "equals": false
+          }
+        }
+      ]
+    }
+  ]
+}

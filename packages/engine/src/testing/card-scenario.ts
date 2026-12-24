@@ -133,6 +133,11 @@ export interface CardScenario {
    * the command zone.
    */
   commanders?: Partial<Record<Seat, string[]>>;
+  /**
+   * The seats offered their mana abilities to activate by hand (ADR 0030), as a human player is:
+   * for a mana ability the payment planner never uses ("Activate only as an instant").
+   */
+  manualMana?: Seat[];
 }
 
 export interface CardScenarioFile {
@@ -302,6 +307,7 @@ const scenarioShape = shaped(
       object(value, path, { turn: int }, ['turn']);
     },
     commanders: shaped(Object.fromEntries(CARD_SCENARIO_SEATS.map((id) => [id, list(str)]))),
+    manualMana: list(seat),
     continue: shaped({
       throughCombat: yes,
       toPostcombatMain: yes,
@@ -515,6 +521,7 @@ export function buildCardScenario(
       id,
       deckId: `scenario-${scenario.id}-${id}`,
       commanders: commanders.map(lookup),
+      ...(scenario.manualMana?.includes(id) === true && { manualMana: true }),
       cards: [
         ...names.map(lookup),
         ...Array.from({ length: FILLER_COUNT }, (_, index) => lookup(FILLER[index % 3]!)),

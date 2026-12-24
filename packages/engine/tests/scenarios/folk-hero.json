@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "card": "Folk Hero",
+  "supportCards": [
+    {
+      "name": "Scenario Captain",
+      "typeLine": "Legendary Creature — Human Soldier",
+      "manaCost": "{W}",
+      "oracleText": "",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Recruit",
+      "typeLine": "Creature — Human",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "folk-hero-draw",
+      "title": "Folk Hero: a fellow Human",
+      "clauses": [1],
+      "instructions": [
+        "With your commander, Scenario Captain, on the battlefield, cast Scenario Recruit, a Human."
+      ],
+      "expectedOutcome": "P1 draws Island.",
+      "commanders": {
+        "P1": ["Scenario Captain"]
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Recruit"],
+          "battlefield": ["Folk Hero", "Scenario Captain", "Wastes"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Recruit/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Recruit"]
+          }
+        }
+      ]
+    }
+  ]
+}

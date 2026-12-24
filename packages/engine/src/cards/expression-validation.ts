@@ -397,6 +397,7 @@ const conditionShapes = {
   controlsYourCommander: {},
   controlsACommander: {},
   opponentIsMonarch: {},
+  youAreMonarch: {},
   notYourTurn: {},
   duringStep: {
     step: oneOf(
@@ -840,6 +841,8 @@ const effectExpressions = {
   surveil: {},
   proliferate: { times: optional(numberValue) },
   counterUnlessPays: {},
+  counterTriggeringObject: {},
+  counterStackObject: {},
   attachSelfTo: {},
   unattachSource: {},
   createToken: {
