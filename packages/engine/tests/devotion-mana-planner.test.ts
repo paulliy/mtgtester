@@ -13,7 +13,17 @@ import { createGame } from '../src/state/game';
 import { playerById } from '../src/state/objects';
 import { allowanceFor, manaSourcesFor } from '../src/state/queries';
 import type { GameContext } from '../src/state/types';
-import { conjure, copies, forest, gameConfig, mountain, oracle, pump, spawn } from './fixtures';
+import {
+  conjure,
+  copies,
+  forest,
+  gameConfig,
+  mountain,
+  oracle,
+  pump,
+  spawn,
+  swamp,
+} from './fixtures';
 
 const BOARDS = Number(process.env['DEVOTION_BOARDS'] ?? 150);
 
@@ -88,22 +98,27 @@ describe('devotion mana beside sacrifices', () => {
       const hasBell = pick(2) > 0;
       const creatures = Array.from({ length: pick(4) }, () => CREATURES[pick(CREATURES.length)]!);
       const cost = { generic: pick(6), red: pick(4), green: pick(3) };
+      const swamps = pick(3);
+      const ownBell = pick(2) > 0;
       const ctx = board((c) => {
         for (let i = 0; i < mountains; i++) spawn(c, 'P1', mountain());
         for (let i = 0; i < treasures; i++) spawn(c, 'P1', treasure());
         spawn(c, 'P1', lotus());
         if (hasAltar) spawn(c, 'P1', altar());
         for (const { name, cost: manaCost } of creatures) spawn(c, 'P1', creature(name, manaCost));
-        if (hasBell) spawn(c, 'P2', kormusBell());
+        for (let i = 0; i < swamps; i++) spawn(c, 'P1', swamp());
+        if (hasBell) spawn(c, ownBell ? 'P1' : 'P2', kormusBell());
       });
       // A departure only lowers devotion, so tapping the Lotus first is never worse. It makes red
       // or green here (no other color has any devotion); the Altar and the Treasures make any.
-      const any = treasures + (hasAltar ? creatures.length : 0);
+      // A Swamp that Kormus Bell makes a creature can be tapped for mana, then sacrificed.
+      const victims = creatures.length + (hasBell ? swamps : 0);
+      const any = treasures + (hasAltar ? victims : 0);
       const red = creatures.reduce((sum, one) => sum + one.red, 0);
       const green = creatures.reduce((sum, one) => sum + one.green, 0);
       const covered = (reds: number, greens: number): boolean =>
         Math.max(0, cost.red - reds) + Math.max(0, cost.green - greens) <= any &&
-        reds + greens + any >= cost.generic + cost.red + cost.green;
+        reds + greens + swamps + any >= cost.generic + cost.red + cost.green;
       const expected = covered(mountains + red, 0) || covered(mountains, green);
       const text = `{${cost.generic}}${'{R}'.repeat(cost.red)}${'{G}'.repeat(cost.green)}`;
       const label = `board ${seed}: ${text} from ${ctx.state.battlefield
