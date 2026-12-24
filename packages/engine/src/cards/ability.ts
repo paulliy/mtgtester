@@ -48,6 +48,8 @@ export type AbilityCost =
   | { kind: 'returnUnblockedAttacker' }
   /** `{T}` — requires untapped, and (for creatures) not summoning-sick without haste. */
   | { kind: 'tap' }
+  /** `{Q}` — requires tapped, and the same freedom from summoning sickness (CR 107.6, 302.6). */
+  | { kind: 'untapSelf' }
   /**
    * Tap an untapped controlled permanent, selected while paying the cost. `allowSelf`: the
    * source itself may be the one tapped ("Tap an untapped creature you control" on a creature);
@@ -2336,6 +2338,12 @@ export type Effect =
    * stack, which ward's own trigger recorded.
    */
   | { op: 'counterUnlessPays'; cost: WardCost; stackObjectId: string }
+  /**
+   * "Counter that spell [or ability]" (Kira, Jace, Unraveler of Secrets): the object whose cast or
+   * targeting caused the trigger. Bound to `counterStackObject` as the trigger is queued.
+   */
+  | { op: 'counterTriggeringObject' }
+  | { op: 'counterStackObject'; stackObjectId: string }
   /** Equip (CR 702.6): attach the ability's source to the target permanent. */
   | { op: 'attachSelfTo'; target: EffectRef }
   /** "Unattach this permanent" (reconfigure, CR 702.151a). */
@@ -3989,6 +3997,7 @@ export type TriggerHead =
        * is what a `becomesTargeted` head without this field means (CR 115.10, 603.2).
        * `yoursFirstTimeEachTurn` (Valiant: "becomes the target of a spell or ability you control
        * for the first time each turn"): only the first such targeting of this object each turn.
+       * `anyFirstTimeEachTurn` (Kira): the same for any player's spell or ability.
        * `anySpellOrAbility` (Horobi: "a spell or ability"), `yourSpellOrAbility` ("a spell or
        * ability you control"), `yourSpell` (Stormchaser Drake: "a spell you control") and
        * `opponentSpell` (Reality Smasher: "a spell an opponent controls") name the targeting
@@ -3999,6 +4008,7 @@ export type TriggerHead =
         | 'anySpell'
         | 'instantOrSorcerySpell'
         | 'yoursFirstTimeEachTurn'
+        | 'anyFirstTimeEachTurn'
         | 'anySpellOrAbility'
         | 'yourSpellOrAbility'
         | 'yourSpell'
@@ -4059,6 +4069,11 @@ export type TriggerHead =
        * subject's first declaration as an attacker this turn, read as part of the event.
        */
       firstAttackThisTurn?: true;
+      /**
+       * `becomesTapped` only: "for the first time during each of your turns" (Tale of Katara and
+       * Toph), "your" being the ability's controller. Taps from before it had the ability count.
+       */
+      firstTapOnYourTurn?: true;
       /** "Whenever ~ attacks a player" (Guild Artisan): not a planeswalker or battle. */
       attacksPlayer?: true;
       /**
@@ -4117,6 +4132,8 @@ export type TriggerHead =
       castFrom?: 'graveyard' | 'notHand' | 'hand' | 'exile' | 'yourGraveyard' | 'yourLibrary';
       /** Magecraft's "cast or copy": also fires once for each copy put on the stack (CR 707.10). */
       orCopies?: true;
+      /** "a spell that shares a creature type with this creature" (Folk Hero): both as they are now. */
+      sharesCreatureType?: true;
     }
   /**
    * "At the beginning of your/each upkeep|end step" — `player` says whose step counts.

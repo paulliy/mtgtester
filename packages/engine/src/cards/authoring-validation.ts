@@ -449,6 +449,7 @@ function validateCost(cost: AbilityCost, path: string, issues: AuthoringIssue[])
     case 'payLifeValue':
     case 'exileSelfFromGraveyard':
     case 'unattachSelf':
+    case 'untapSelf':
     case 'returnUnblockedAttacker':
     case 'removeAnyCounterFromAmong':
     case 'putCounterOnSelf':

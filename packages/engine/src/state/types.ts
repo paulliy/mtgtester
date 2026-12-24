@@ -441,6 +441,10 @@ export interface EnginePermanent extends PermanentState, EngineObject, CastRecor
   timesAttackedThisTurn?: number;
   /** A spell or ability its controller controlled targeted it this turn (Valiant). */
   targetedByControllerThisTurn?: true;
+  /** Any spell or ability targeted it this turn (Kira, Great Glass-Spinner). */
+  targetedThisTurn?: true;
+  /** How many times it became tapped this turn (Tale of Katara and Toph). */
+  timesTappedThisTurn?: number;
   /**
    * Indices into this permanent's `activatedAbilities` used this turn, for "activate only once
    * each turn" (CR 602.5f).

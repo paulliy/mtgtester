@@ -2611,6 +2611,8 @@ function parseEffectSentenceUntraced(
     sourceInGraveyard?: boolean;
     /** Every head is a spell being cast: "it" / "that spell" is the spell (CR 603.2). */
     castSpellTrigger?: boolean;
+    /** Every head is a spell or ability targeting something: what "counter that spell or ability" counters. */
+    targetedTrigger?: boolean;
     /** Every head is this Aura's enchanted player being attacked; the event player attacks. */
     enchantedPlayerAttacked?: boolean;
     thatMany?: Value;
@@ -3336,6 +3338,13 @@ function parseEffectSentenceUntraced(
       ? [{ op: 'grantKeywordUntilEot', target: 'triggerObject', keyword: 'haste' }]
       : [{ op: 'grantHasteToResolvingSpell' }];
   }
+  // Kira, Great Glass-Spinner; Jace, Unraveler of Secrets. A trigger on a spell alone could say
+  // "that spell"; one on either says "that spell or ability".
+  if (
+    (s === 'counter that spell' && opts.castSpellTrigger === true) ||
+    (s === 'counter that spell or ability' && opts.targetedTrigger === true)
+  )
+    return [{ op: 'counterTriggeringObject' }];
   if (s === 'that spell gains haste until end of turn') {
     return [{ op: 'grantHasteToResolvingSpell' }];
   }
@@ -7092,6 +7101,7 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     ),
     enchantedPlayerAttacked: heads.every((head) => head.when === 'enchantedPlayerAttacked'),
     castSpellTrigger: heads.every((head) => head.when === 'castsSpell'),
+    targetedTrigger: heads.every((head) => head.when === 'becomesTargeted'),
     subjectController: heads.every(
       (head) =>
         'subjectControllerIsEventPlayer' in head && head.subjectControllerIsEventPlayer === true,
@@ -8256,21 +8266,33 @@ function parseCharacteristicSentence(
           },
         ];
   }
-  const m = s.match(
-    /^(.+?) ((?:becomes?|loses? all abilities|(?:has|have) base power|gains? all creature types)\b.*)$/,
-  );
+  // "Another target Goblin you control gains flying and "When this creature deals combat damage,
+  // sacrifice it."" (Dropkick Bomber), "this Equipment gains "Whenever equipped creature …""
+  // (Vorpal Sword).
+  const gains =
+    duration === 'permanent' ? null : s.match(/^([^"]+?) gains? (?:([a-z ,]+?),? and )?"([^"]+)"$/);
+  const m =
+    gains ??
+    s.match(
+      /^(.+?) ((?:becomes?|loses? all abilities|(?:has|have) base power|gains? all creature types)\b.*)$/,
+    );
   if (m === null) return null;
-  const changes = parseCharacteristicPredicates(m[2] as string, {
-    xAllowed: knowsX(card, opts),
-    quoted: (text) => parseGainedAbility(text, card, opts),
-  });
+  const changes =
+    gains === null
+      ? parseCharacteristicPredicates(m[2] as string, {
+          xAllowed: knowsX(card, opts),
+          quoted: (text) => parseGainedAbility(text, card, opts),
+        })
+      : parseQuotedGain(gains[2], (gains[3] as string).replace(/\.$/, ''), card, opts);
   if (changes === null) return null;
   const lasting = lastingFor;
   const subject = m[1] as string;
   const on = (target: EffectRef): Effect[] => [
     { op: 'changeCharacteristics', target, changes, ...lasting },
   ];
-  if (/^(?:~|this (?:land|artifact|creature|enchantment|vehicle|permanent))$/.test(subject))
+  if (
+    /^(?:~|this (?:land|artifact|creature|enchantment|equipment|vehicle|permanent))$/.test(subject)
+  )
     return isSpell ? null : on('source');
   if (subject === 'it' || subject === 'that creature') {
     if (opts.lastTarget === undefined || opts.lastTargetHere !== true) return null;
@@ -8434,6 +8456,22 @@ function parseGainedAbility(
   const triggers = parseTriggerLine(text, card);
   if (triggers === null || triggers.length === 0) return null;
   return triggers.map((ability) => ({ op: { layer: 6, addTrigger: ability } }));
+}
+
+/** What "gains <keywords> and "<ability>"" gives: the keywords, then the quoted ability. */
+function parseQuotedGain(
+  keywordText: string | undefined,
+  quoted: string,
+  card: OracleCard,
+  opts: Parameters<typeof parseEffectSentenceUntraced>[3],
+): CharacteristicChange[] | null {
+  const keywords = keywordText === undefined ? [] : parseGrantedKeywordList(keywordText);
+  const ability = parseGainedAbility(quoted, card, opts);
+  if (keywords === null || ability === null) return null;
+  return [
+    ...keywords.map((keyword): CharacteristicChange => ({ op: { layer: 6, addKeyword: keyword } })),
+    ...ability,
+  ];
 }
 
 /**

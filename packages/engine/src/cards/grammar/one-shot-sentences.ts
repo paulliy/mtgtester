@@ -33,7 +33,7 @@ export function parseOneShotSentence(
   s: string,
   alloc: SlotAllocator,
   card: OracleCard,
-  opts: { allocCount?: CountSlotAllocator; lastPlayerTarget?: number },
+  opts: { allocCount?: CountSlotAllocator; lastPlayerTarget?: number; eventPlayer?: boolean },
 ): Effect[] | null {
   const bounced = s.match(
     /^return target (.+?) to its owner's hand unless its controller pays ((?:\{[^}]+\})+)$/,
@@ -129,6 +129,10 @@ export function parseOneShotSentence(
 
   if (s === 'target player exiles a card from their graveyard')
     return [{ op: 'targetPlayerExilesFromGraveyard', target: alloc('player') }];
+
+  // Vorpal Sword: the player dealt damage.
+  if (s === 'that player loses the game' && opts.eventPlayer === true)
+    return [{ op: 'loseGame', target: 'eventPlayer' }];
 
   if (s === 'target player loses the game') return [{ op: 'loseGame', target: alloc('player') }];
 

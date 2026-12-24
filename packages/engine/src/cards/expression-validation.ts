@@ -830,6 +830,8 @@ const effectExpressions = {
   surveil: {},
   proliferate: { times: optional(numberValue) },
   counterUnlessPays: {},
+  counterTriggeringObject: {},
+  counterStackObject: {},
   attachSelfTo: {},
   unattachSource: {},
   createToken: {

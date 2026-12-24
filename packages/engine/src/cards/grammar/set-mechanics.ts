@@ -9,6 +9,7 @@ import { parseManaCost } from '../../mana/cost';
 import type { Ability, CumulativeUpkeepCost, Effect, TargetSpec } from '../ability';
 import type { RuleStatic } from '../rule-statics';
 import { allOf, not, ofType, type Selector } from '../selector';
+import { WARRIOR_1_1_RED } from '../tokens';
 import { constant, type Value } from '../value';
 
 import { parseDynamicCountValue } from './amount';
@@ -357,3 +358,29 @@ export const DECAYED: { triggers: Ability[]; ruleStatics: RuleStatic[] } = {
     },
   ],
 };
+
+/**
+ * Mobilize N (CR 702.181a): "Whenever this creature attacks, create N tapped and attacking 1/1 red
+ * Warrior creature tokens. Sacrifice them at the beginning of the next end step." Each token's
+ * controller chooses what it attacks as it enters (CR 508.4).
+ */
+export function parseMobilize(line: string, card: OracleCard): Ability | null {
+  const m = line.toLowerCase().match(/^mobilize (?:x, where x is (.+?)|(\w+))(?:\s*\(.*\))?\.?$/);
+  if (m === null) return null;
+  const fixed = m[2] === undefined ? null : parseAmount(m[2]);
+  const count =
+    m[1] !== undefined
+      ? parseDynamicCountValue(m[1], card)
+      : fixed !== null && fixed > 0
+        ? constant(fixed)
+        : null;
+  if (count === null) return null;
+  return {
+    kind: 'triggered',
+    trigger: { when: 'attacks', subject: { kind: 'self' } },
+    optional: false,
+    targets: [],
+    effects: [{ op: 'createTokenAttacking', spec: WARRIOR_1_1_RED, count, sacrificeAt: 'endStep' }],
+    description: line,
+  };
+}

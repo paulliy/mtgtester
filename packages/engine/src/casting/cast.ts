@@ -213,6 +213,8 @@ export function queueBecomesTargetedTriggers(
   targetingKind: 'spell' | 'ability',
   /** The targeting spell's card types, for "of an instant or sorcery spell" (Wild Defiance). */
   spellTypes: readonly string[] = [],
+  /** The targeting spell or ability on the stack, for "counter that spell or ability" (Kira). */
+  stackId?: ObjectId,
 ): void {
   const instantOrSorcery = spellTypes.includes('Instant') || spellTypes.includes('Sorcery');
   const subjects = [...new Set(targets)]
@@ -226,6 +228,8 @@ export function queueBecomesTargetedTriggers(
         permanent.targetedByControllerThisTurn !== true;
       if (sourceControllerId === permanent.controllerId)
         permanent.targetedByControllerThisTurn = true;
+      const firstByAnyone = permanent.targetedThisTurn !== true;
+      permanent.targetedThisTurn = true;
       return {
         permanent,
         sourceControllerId,
@@ -233,6 +237,8 @@ export function queueBecomesTargetedTriggers(
         targetingKind,
         ...(instantOrSorcery ? { targetingInstantOrSorcery: true as const } : {}),
         ...(first ? { firstTargetingByControllerThisTurn: true as const } : {}),
+        ...(firstByAnyone ? { firstTargetingThisTurn: true as const } : {}),
+        ...(stackId === undefined ? {} : { targetingStackId: stackId }),
       };
     });
   queueTriggersForEvent(ctx, 'becomesTargeted', subjects);
@@ -1250,6 +1256,7 @@ function* proposeCast(
     allTargets,
     'spell',
     spellDefinitionOf(ctx, spellEntry).types,
+    spellCard.id,
   );
   // CR 601.2f: reductions apply once, to the TOTAL — mana cost with X announced plus every
   // additional cost — exactly as `computePriorityOptions` priced the offered action.

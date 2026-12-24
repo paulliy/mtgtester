@@ -274,6 +274,12 @@ function parseConditionClauseUntraced(clause: string, card: OracleCard): Conditi
       return { kind: 'cardsInYourGraveyard', cmp: '>=', n };
     }
   }
+  // "if you have ten or more cards in hand" (Nerd Rage).
+  {
+    const hand = clause.match(/^you have (\w+) or more cards in hand$/);
+    const n = hand === null ? null : parseAmount(hand[1] as string);
+    if (n !== null) return { kind: 'playerStat', who: 'you', stat: 'cardsInHand', cmp: '>=', n };
+  }
   // "if you control a commander" (Biowaste Blob): anyone's commander, as long as you control it.
   if (clause === 'you control a commander')
     return countPermanents({ kind: 'isCommander' }, 'you', '>=', 1);

@@ -69,6 +69,7 @@ export function* chooseNewStackTargets(
     announced,
     targetingKindOf(entry),
     spellTypesOf(ctx, entry),
+    entry.id,
   );
   if (changed.length === 0) return;
   emit(
@@ -146,6 +147,7 @@ export function* changeSingleStackTarget(
     [chosen],
     targetingKindOf(entry),
     spellTypesOf(ctx, entry),
+    entry.id,
   );
   emit(
     ctx,

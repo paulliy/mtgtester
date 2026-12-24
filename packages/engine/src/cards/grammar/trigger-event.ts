@@ -41,7 +41,7 @@ import { parseEventHead } from './event-heads';
  * they are the same event seen from two vantage points (see `TriggerSubject`).
  */
 export const OBJECT_TRIGGER_HEAD_RE =
-  /^when(?:ever)? (.+?) (enters from (?:a|your) graveyard|enters or leaves the battlefield|enters(?: the battlefield)?(?: or attacks| or transforms into ~)?|transforms into ~|leaves the battlefield|is put into a graveyard from the battlefield or is put into exile from the battlefield|is put into a graveyard from the battlefield|dies or is put into exile from the battlefield|dies|attacks alone|attacks for the first time each turn|attacks a player|attacks|blocks|becomes tapped|becomes untapped|becomes crewed|is turned face up|deals combat damage to a player|deals combat damage to a player or planeswalker|deals combat damage|deals damage to an opponent|deals damage to a player|deals damage|is dealt damage), (.*)$/;
+  /^when(?:ever)? (.+?) (enters from (?:a|your) graveyard|enters or leaves the battlefield|enters(?: the battlefield)?(?: or attacks| or transforms into ~)?|transforms into ~|leaves the battlefield|is put into a graveyard from the battlefield or is put into exile from the battlefield|is put into a graveyard from the battlefield|dies or is put into exile from the battlefield|dies|attacks alone|attacks for the first time each turn|attacks a player|attacks|blocks|becomes blocked|becomes tapped|becomes tapped for the first time during each of your turns|becomes untapped|becomes crewed|is turned face up|deals combat damage to a player|deals combat damage to a player or planeswalker|deals combat damage|deals damage to an opponent|deals damage to a player|deals damage|is dealt damage), (.*)$/;
 
 export const STEP_TRIGGER_HEAD_RE =
   /^at the beginning of (your|each(?: player's)?) (upkeep|end step|combat|first main phase|precombat main phase), (.*)$/;
@@ -258,7 +258,22 @@ function parseTriggerHeadUntraced(firstLine: string, card: OracleCard): ParsedTr
   const heroic = firstLine.match(
     /^whenever you cast a spell that targets (?:~|this creature), (.*)$/,
   );
-  if (heroic !== null) {
+  // Kira, Great Glass-Spinner: the first spell or ability of any player to target it each turn.
+  const firstTargeting = firstLine.match(
+    /^whenever (?:this creature|~) becomes the target of a spell or ability for the first time each turn, (.*)$/,
+  );
+  const sharesType = firstLine.match(
+    /^whenever you cast a spell that shares a creature type with (?:~|this creature), (.*)$/,
+  );
+  if (sharesType !== null) {
+    heads = [{ when: 'castsSpell', caster: 'you', sharesCreatureType: true }];
+    body = sharesType[1] as string;
+  } else if (firstTargeting !== null) {
+    heads = [
+      { when: 'becomesTargeted', subject: SELF_SUBJECT, targetedBy: 'anyFirstTimeEachTurn' },
+    ];
+    body = firstTargeting[1] as string;
+  } else if (heroic !== null) {
     heads = [{ when: 'castsSpell', caster: 'you', targetFilter: { kind: 'self' } }];
     body = heroic[1] as string;
   } else if (valiant !== null) {
@@ -678,40 +693,43 @@ function parseTriggerHeadUntraced(firstLine: string, card: OracleCard): ParsedTr
                 ? // Shield Sphere, Perimeter Captain: once per blocker as blockers are declared
                   // (CR 509.1i, 603.2).
                   ['blocks']
-                : event === 'becomes tapped'
-                  ? // City of Brass. `becomesTapped` is queued from every tap path already, including
-                    // `payAbilityCosts(..., 'tapForMana')` - so tapping the land for mana fires it.
-                    ['becomesTapped']
-                  : event === 'becomes untapped'
-                    ? ['becomesUntapped']
-                    : event === 'is turned face up'
-                      ? // Morph, megamorph, disguise and manifest (CR 708.8); queued by `turnFaceUp`.
-                        ['turnedFaceUp']
-                      : event === 'becomes crewed'
-                        ? // Ghost Ark. Queued only when a crew ability resolves (CR 702.122e), never
-                          // from another "becomes an artifact creature" effect.
-                          ['becomesCrewed']
-                        : event === 'deals combat damage to a player or planeswalker'
-                          ? // Grateful Apparition: players and planeswalkers, one combined event.
-                            ['dealsCombatDamageToPlayerOrPlaneswalker']
-                          : event === 'deals combat damage'
-                            ? // Umezawa's Jitte: any recipient, one event per combat damage step.
-                              ['dealsCombatDamage']
-                            : event === 'deals damage'
-                              ? // Spirit Link: any damage to any recipient (CR 603.2c).
-                                ['dealsDamage']
-                              : event === 'is dealt damage'
-                                ? // Rite of Passage: one event per permanent dealt damage in a
-                                  // damage event, carrying how much (CR 603.2c, 120.3).
-                                  ['dealtDamage']
-                                : event === 'deals damage to an opponent'
-                                  ? ['dealsDamageToOpponent']
-                                  : event === 'deals damage to a player'
-                                    ? ['dealsDamageToPlayer']
-                                    : // "… to a player or battle" (Beamtown Beatstick) stays
-                                      // unsupported until battles can be attacked: the head above
-                                      // does not match it.
-                                      ['dealsCombatDamageToPlayer'];
+                : event === 'becomes blocked'
+                  ? // Stormsurge Kraken: once, however many creatures block it (CR 509.3c).
+                    ['becomesBlocked']
+                  : event.startsWith('becomes tapped')
+                    ? // City of Brass. `becomesTapped` is queued from every tap path already, including
+                      // `payAbilityCosts(..., 'tapForMana')` - so tapping the land for mana fires it.
+                      ['becomesTapped']
+                    : event === 'becomes untapped'
+                      ? ['becomesUntapped']
+                      : event === 'is turned face up'
+                        ? // Morph, megamorph, disguise and manifest (CR 708.8); queued by `turnFaceUp`.
+                          ['turnedFaceUp']
+                        : event === 'becomes crewed'
+                          ? // Ghost Ark. Queued only when a crew ability resolves (CR 702.122e), never
+                            // from another "becomes an artifact creature" effect.
+                            ['becomesCrewed']
+                          : event === 'deals combat damage to a player or planeswalker'
+                            ? // Grateful Apparition: players and planeswalkers, one combined event.
+                              ['dealsCombatDamageToPlayerOrPlaneswalker']
+                            : event === 'deals combat damage'
+                              ? // Umezawa's Jitte: any recipient, one event per combat damage step.
+                                ['dealsCombatDamage']
+                              : event === 'deals damage'
+                                ? // Spirit Link: any damage to any recipient (CR 603.2c).
+                                  ['dealsDamage']
+                                : event === 'is dealt damage'
+                                  ? // Rite of Passage: one event per permanent dealt damage in a
+                                    // damage event, carrying how much (CR 603.2c, 120.3).
+                                    ['dealtDamage']
+                                  : event === 'deals damage to an opponent'
+                                    ? ['dealsDamageToOpponent']
+                                    : event === 'deals damage to a player'
+                                      ? ['dealsDamageToPlayer']
+                                      : // "… to a player or battle" (Beamtown Beatstick) stays
+                                        // unsupported until battles can be attacked: the head above
+                                        // does not match it.
+                                        ['dealsCombatDamageToPlayer'];
     body = m[3] as string;
 
     let subject: TriggerSubject;
@@ -747,6 +765,11 @@ function parseTriggerHeadUntraced(firstLine: string, card: OracleCard): ParsedTr
       heads = [
         { when: 'attacks', subject, attacksPlayer: true, defendingPlayerIsEventPlayer: true },
       ];
+      return { heads, body, implicitCondition, eventCondition };
+    }
+    // Tale of Katara and Toph.
+    if (event === 'becomes tapped for the first time during each of your turns') {
+      heads = [{ when: 'becomesTapped', subject, firstTapOnYourTurn: true }];
       return { heads, body, implicitCondition, eventCondition };
     }
     // "Whenever ~ attacks for the first time each turn" (Aurelia, the Warleader).

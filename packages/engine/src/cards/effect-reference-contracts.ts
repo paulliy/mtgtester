@@ -365,6 +365,8 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   surveil: {},
   proliferate: {},
   counterUnlessPays: {},
+  counterTriggeringObject: {},
+  counterStackObject: {},
   attachSelfTo: { target: permanent },
   unattachSource: {},
   createToken: {},

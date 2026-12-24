@@ -18,6 +18,7 @@ import {
   parseCumulativeUpkeep,
   parseEcho,
   parseFirebending,
+  parseMobilize,
 } from './grammar/set-mechanics';
 import {
   mergeLinkedSentences,
@@ -189,7 +190,7 @@ import {
   reconfigureAbilities,
   vanishingUpkeepTrigger,
 } from './templates';
-import { TREASURE, WARRIOR_1_1_RED } from './tokens';
+import { TREASURE } from './tokens';
 // Use the explicit module path so the registry imported by authored override modules and the
 // interpreter share one module instance under Bun/TypeScript path resolution.
 import { applyOverride, getOverride } from './overrides/index';
@@ -2634,6 +2635,28 @@ function parseStaticLineShapes(lower: string, card: OracleCard): StaticEffect[] 
       const pump = parseStaticLineShapes(`${m[1] as string} creature gets ${m[2] as string}`, card);
       const grant = parseStaticLineShapes(`${m[1] as string} creature has ${m[3] as string}`, card);
       if (pump !== null && grant !== null) return [...pump, ...grant];
+    }
+  }
+  // "Equipped creature has menace and mobilize X, where X is its power" (Infantry Shield).
+  {
+    const m = lower.match(
+      /^(?:enchanted|equipped) creature has (?:([a-z ,]+?) and )?(mobilize (?:\d+|x, where x is .+))$/,
+    );
+    const keywords = m?.[1] === undefined ? [] : parseKeywordLine(m[1])?.keywords;
+    const mobilize =
+      m === null
+        ? null
+        : parseMobilize((m[2] as string).replace(/\bits power$/, "this creature's power"), card);
+    if (
+      mobilize !== null &&
+      keywords !== undefined &&
+      (m?.[1] === undefined || keywords.length > 0)
+    ) {
+      const affects: Selector = { kind: 'attachedToSource' };
+      return [
+        ...keywords.map((keyword) => ({ affects, op: { layer: 6 as const, addKeyword: keyword } })),
+        { affects, op: { layer: 6, addTrigger: mobilize } },
+      ];
     }
   }
   // Granted abilities: "Equipped creature has \"{T}: ...\""
@@ -6594,32 +6617,9 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     // 1/1 red Warrior creature tokens. Sacrifice them at the beginning of the next end step."
     // Each token's controller chooses what it attacks as it enters (CR 508.4).
     {
-      const m = lower.match(/^mobilize (?:x, where x is (.+?)|(\w+))(?:\s*\(.*\))?\.?$/);
-      const fixed = m === null || m[2] === undefined ? null : parseAmount(m[2]);
-      const count: Value | null =
-        m === null
-          ? null
-          : m[1] !== undefined
-            ? parseDynamicCountValue(m[1], card)
-            : fixed !== null && fixed > 0
-              ? constant(fixed)
-              : null;
-      if (m !== null && count !== null && card.types.includes('Creature')) {
-        triggers.push({
-          kind: 'triggered',
-          trigger: { when: 'attacks', subject: { kind: 'self' } },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'createTokenAttacking',
-              spec: WARRIOR_1_1_RED,
-              count,
-              sacrificeAt: 'endStep',
-            },
-          ],
-          description: line,
-        });
+      const mobilize = card.types.includes('Creature') ? parseMobilize(line, card) : null;
+      if (mobilize !== null) {
+        triggers.push(mobilize);
         continue;
       }
     }
