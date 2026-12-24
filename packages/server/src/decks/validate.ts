@@ -114,7 +114,7 @@ function sameVariant(a: OracleCard, b: OracleCard): boolean {
  * Background" with a legendary Background enchantment, and Doctor's companion with a Time Lord
  * Doctor. Every partner-style half must itself be able to be a commander.
  */
-function isLegalPairing(a: OracleCard, b: OracleCard): boolean {
+export function isLegalPairing(a: OracleCard, b: OracleCard): boolean {
   if (a.oracleId === b.oracleId) return false;
   const pair = (x: OracleCard, y: OracleCard): boolean => {
     if (has(x, 'chooseBackground') && isLegendaryCreature(x) && isBackground(y)) return true;

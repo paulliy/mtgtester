@@ -5,10 +5,66 @@
  * user can fix them; we never guess a substitute.
  */
 
-import type { ParsedDeck, ResolutionResult, ResolvedDeck, ResolvedDeckEntry } from '@mtg/shared';
+import type {
+  ParsedDeck,
+  ParsedDeckEntry,
+  ResolutionResult,
+  ResolvedDeck,
+  ResolvedDeckEntry,
+} from '@mtg/shared';
 import type { OracleIndex } from '../cards/oracle-index';
+import { isLegalPairing, isLegalSoloCommander } from './validate';
 
-export function resolveDeck(parsed: ParsedDeck, index: OracleIndex): ResolutionResult {
+/**
+ * Every name `resolveDeck` may look up: commanders, companion, main deck, and the sideboard of a
+ * list that marks no commander, because the commander may be there.
+ */
+export function deckCardNames(parsed: ParsedDeck): string[] {
+  const side = parsed.commanderNames.length === 0 ? (parsed.sideboard ?? []) : [];
+  return [
+    ...parsed.commanderNames,
+    ...(parsed.companionName ? [parsed.companionName] : []),
+    ...[...parsed.cards, ...side].map((entry) => entry.name),
+  ];
+}
+
+/**
+ * The commanders at the head of `entries`: one legal commander, or two that pair. None when the
+ * list doesn't start with one.
+ */
+function leadingCommanders(entries: readonly ParsedDeckEntry[], index: OracleIndex): string[] {
+  const [first, second] = entries;
+  if (first?.quantity !== 1) return [];
+  const card = index.resolve(first.name);
+  if (card === null) return [];
+  const partner = second?.quantity === 1 ? index.resolve(second.name) : null;
+  if (partner !== null && isLegalPairing(card, partner)) return [first.name, second!.name];
+  return isLegalSoloCommander(card) ? [first.name] : [];
+}
+
+/**
+ * A plain list that marks no commander, with its commander found where the deck sites put it: in
+ * the sideboard of an MTGO list (99 cards and one, or 98 and two), or on the first line (Moxfield,
+ * and what the import box asks for). A list with neither is returned unchanged, so validation
+ * still says that it names no commander.
+ */
+export function withFoundCommander(parsed: ParsedDeck, index: OracleIndex): ParsedDeck {
+  if (parsed.sourceType !== 'plaintext' || parsed.commanderNames.length > 0) return parsed;
+  const count = (entries: readonly ParsedDeckEntry[]): number =>
+    entries.reduce((sum, entry) => sum + entry.quantity, 0);
+  const side = parsed.sideboard ?? [];
+  if (side.length <= 2 && count(parsed.cards) + count(side) === 100) {
+    const commanderNames = leadingCommanders(side, index);
+    if (commanderNames.length > 0 && commanderNames.length === side.length)
+      return { ...parsed, commanderNames };
+  }
+  const commanderNames = leadingCommanders(parsed.cards, index);
+  if (commanderNames.length === 0) return parsed;
+  return { ...parsed, commanderNames, cards: parsed.cards.slice(commanderNames.length) };
+}
+
+export function resolveDeck(source: ParsedDeck, index: OracleIndex): ResolutionResult {
+  const parsed = withFoundCommander(source, index);
   const unresolved: string[] = [];
   const seenUnresolved = new Set<string>();
   const noteUnresolved = (name: string): void => {

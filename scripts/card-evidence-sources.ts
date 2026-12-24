@@ -1657,6 +1657,7 @@ export const SOURCE_FILES = [
   'packages/shared/src/json.ts',
   'packages/shared/src/mana.ts',
   'packages/shared/src/objects.ts',
+  'packages/shared/src/plaintext-deck.ts',
   'packages/shared/src/protocol.ts',
   'packages/shared/src/sha256.ts',
   'packages/shared/src/split-decision.ts',
