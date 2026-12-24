@@ -151,7 +151,7 @@ export function runScenario(
         return { engine, stoppedAt: request, result: null, answered, firstSequence };
     }
     const step = scenario.script[next];
-    const action = scenarioAction(request, step);
+    const action = scenarioAction(request, step, engine.getState());
     if (action !== null) {
       engine.submit({
         requestId: request.requestId,

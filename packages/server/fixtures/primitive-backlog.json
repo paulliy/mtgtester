@@ -1170,14 +1170,6 @@
       "reason": "The schema has no way to choose creatures one at a time and give each a bonus equal to the number chosen before it."
     },
     {
-      "name": "Elsewhere Flask",
-      "rank": 11625,
-      "decks": 9338,
-      "xmageBucket": "xmage-custom-classes",
-      "trial": "docs/reviews/card-compiler-trial-02",
-      "reason": "The schema has no effect where the player chooses a basic land type on resolution and then each land you control becomes that type until end of turn."
-    },
-    {
       "name": "Ambitious Dragonborn",
       "rank": 12774,
       "decks": 7761,
@@ -1322,6 +1314,10 @@
     },
     {
       "name": "Eladamri, Lord of Leaves",
+      "by": "modeled"
+    },
+    {
+      "name": "Elsewhere Flask",
       "by": "modeled"
     },
     {

@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "card": "Axgard Armory",
+  "supportCards": [
+    {
+      "name": "Scenario Halo",
+      "typeLine": "Enchantment — Aura",
+      "manaCost": "{W}",
+      "oracleText": "Enchant creature\nEnchanted creature gets +1/+1."
+    },
+    {
+      "name": "Scenario Blade",
+      "typeLine": "Artifact — Equipment",
+      "manaCost": "{2}",
+      "oracleText": "Equipped creature gets +2/+0.\nEquip {2}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "axgard-armory-search",
+      "title": "Axgard Armory: find both",
+      "clauses": [3],
+      "instructions": [
+        "Sacrifice Axgard Armory with four Plateaus. Find Scenario Halo, then Scenario Blade."
+      ],
+      "expectedOutcome": "Both cards are in P1’s hand.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Axgard Armory", "Plateau", "Plateau", "Plateau", "Plateau"],
+          "libraryTop": ["Island", "Scenario Halo", "Scenario Blade"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Axgard Armory.*Search/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Halo/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Blade/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Halo", "Scenario Blade"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Axgard Armory"]
+          }
+        }
+      ]
+    }
+  ]
+}

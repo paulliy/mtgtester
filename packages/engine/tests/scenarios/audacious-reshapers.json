@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "card": "Audacious Reshapers",
+  "supportCards": [
+    {
+      "name": "Scenario Gem",
+      "typeLine": "Artifact",
+      "manaCost": "{2}",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Robot",
+      "typeLine": "Artifact Creature — Construct",
+      "manaCost": "{5}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "audacious-reshapers-reshape",
+      "title": "Audacious Reshapers: reshape",
+      "clauses": [1],
+      "instructions": ["Tap Audacious Reshapers, sacrificing Scenario Gem."],
+      "expectedOutcome": "Three cards are revealed, Scenario Robot enters, and P1 has 37 life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Audacious Reshapers", "Scenario Gem"],
+          "libraryTop": ["Island", "Swamp", "Scenario Robot"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Audacious Reshapers/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 37
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Robot"]
+          }
+        }
+      ]
+    }
+  ]
+}

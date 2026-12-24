@@ -54,6 +54,7 @@ import {
   parseAffinity,
   parseHasAllActivatedAbilities,
 } from './grammar/ability-gifts';
+import { parseActivatedBlock } from './grammar/activated-blocks';
 import { linkExileAndReturn } from './grammar/linked-abilities';
 import { parseEntersAsCopy } from './grammar/copy';
 import {
@@ -1844,6 +1845,7 @@ function parseActivatedLine(line: string, card: OracleCard): ActivatedAbility | 
     parseExileTopPlayableBlock(split.effectText.toLowerCase()) ??
     parseRummageBlock(split.effectText.toLowerCase()) ??
     parseDoThenBlock(split.effectText.toLowerCase(), alloc, card, { allocCount }) ??
+    parseActivatedBlock(split.effectText, card, costs, targets) ??
     [];
   if (effects.length === 0) {
     let lastTarget: number | undefined;
@@ -2571,6 +2573,22 @@ function parseStaticLineShapes(lower: string, card: OracleCard): StaticEffect[] 
             op: { layer: 7, sublayer: 'd', power: Number(m[2]), toughness: Number(m[3]) },
           },
         ];
+    }
+  }
+  // Commander's Plate.
+  {
+    const m = lower.match(
+      /^equipped creature gets \+(\d+)\/\+(\d+) and has protection from each color that's not in your commander's color identity$/,
+    );
+    if (m !== null) {
+      const affects: Selector = { kind: 'attachedToSource' };
+      return [
+        {
+          affects,
+          op: { layer: 7, sublayer: 'd', power: Number(m[1]), toughness: Number(m[2]) },
+        },
+        { affects, op: { layer: 6, addProtectionOutsideCommanderIdentity: true } },
+      ];
     }
   }
   // Dynamic attached buffs: "Equipped creature gets +1/+0 for each land you control"

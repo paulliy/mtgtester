@@ -253,6 +253,9 @@ export type RuleStatic =
        * has cast no spell matching `filter` this turn.
        */
       firstMatchingSpellOfTurn?: true;
+      /** "The next instant or sorcery spell you cast this turn" (Kaza), as `castAsThoughFlash`'s. */
+      nextMatchingSpell?: true;
+      afterSpells?: number;
       /**
        * "… for each card with the same name as that spell in your graveyard" (Locket of
        * Yesterdays): `amount` is multiplied by how many cards in the reduction's controller's

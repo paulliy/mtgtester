@@ -210,7 +210,11 @@ export function targetIsLegal(
   };
   if (kind === 'cardInGraveyard') {
     const ownerSlot = spec.graveyardOwnerSlot;
-    const selectedOwner = ownerSlot === undefined ? undefined : context.chosenTargets?.[ownerSlot];
+    const chosenOwner = ownerSlot === undefined ? undefined : context.chosenTargets?.[ownerSlot];
+    // The earlier slot may hold a permanent: its controller is the player (Goblin Welder).
+    const selectedOwner =
+      ctx.state.battlefield.find((permanent) => permanent.id === chosenOwner)?.controllerId ??
+      chosenOwner;
     if (
       ownerSlot !== undefined &&
       selectedOwner === undefined &&
