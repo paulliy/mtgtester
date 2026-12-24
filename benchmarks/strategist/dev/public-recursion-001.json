@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "caseId": "public-recursion-001",
-  "contentHash": "374fa636d65fcd70628076e8f65289db7fe60f30d1b2de4d541b700dce14dddd",
+  "contentHash": "030f34ae4f9289b6e35f98bf86fef369fc3ae16dbddab01567fb378155451bb1",
   "role": "strategist",
   "categories": ["threat-assessment", "graveyard", "resource-reservation"],
   "sourceGroup": "starter-synthetic-002",
@@ -10,7 +10,7 @@
   "phase": "precombatMain",
   "step": null,
   "eventSequence": 77,
-  "supportedEngineVersion": "38bdfedc2968b791e2be9f3424ba3acfb97627ef2ccd89961d5c010c7c9d39de",
+  "supportedEngineVersion": "378854a7359449fa22f0f6ce76186dd6d1c469d397a5cb03022a92b660c2d290",
   "supportedCardDefinitionHash": "af28c9ae7f5f318779cf31032c0a6887cfaa55cb053921dae7f6ebd10d61f76e",
   "input": {
     "request": {
