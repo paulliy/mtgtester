@@ -2974,6 +2974,8 @@ function* dealCombatDamage(
 
   /** Each creature one source damaged in this step, for "deals combat damage to a creature". */
   const damageToOneCreature: TriggerEventSubject[] = [];
+  /** The same hits from the damaged creature's side, for "a source deals damage to this creature". */
+  const damageBySources: TriggerEventSubject[] = [];
   for (const a of assignments) {
     const traits = combatDamageTraits(ctx, a.source);
     if (a.targetCreature !== null) {
@@ -2987,7 +2989,14 @@ function* dealCombatDamage(
         dealtTotals: damageToCreatures,
       });
       const dealt = (damageToCreatures.get(a.targetCreature) ?? 0) - before;
-      if (dealt > 0) damageToOneCreature.push({ permanent: a.source, amount: dealt });
+      if (dealt > 0) {
+        damageToOneCreature.push({ permanent: a.source, amount: dealt, damaged: a.targetCreature });
+        damageBySources.push({
+          permanent: a.targetCreature,
+          amount: dealt,
+          playerId: a.source.controllerId,
+        });
+      }
       noteLifelink(a.source, traits.lifelink, dealt);
     } else if (a.targetPlaneswalker !== null) {
       // Damage to a planeswalker is not damage to a player: no commander damage, no "deals combat
@@ -3077,6 +3086,7 @@ function* dealCombatDamage(
     queueTriggersForEvent(ctx, 'dealsDamage', dealt);
     queueTriggersForEvent(ctx, 'dealsCombatDamage', dealt);
     queueTriggersForEvent(ctx, 'dealsCombatDamageToCreature', damageToOneCreature);
+    queueTriggersForEvent(ctx, 'dealtDamageBySource', damageBySources);
   });
   queueRingCombatDamageTriggers(ctx, damageToPlayers.keys());
   if (initiativeHolder !== undefined)

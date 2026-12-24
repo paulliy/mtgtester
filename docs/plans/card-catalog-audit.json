@@ -5586,7 +5586,7 @@
     },
     {
       "sourceFile": "packages/engine/src/cards/overrides/necron-dynasties.ts",
-      "uniqueOracleIds": 28,
+      "uniqueOracleIds": 27,
       "reviewedOracleIds": 54,
       "grandfatheredOracleIds": 1,
       "status": "reviewed"
@@ -5774,6 +5774,13 @@
     }
   ],
   "interpreterRestored": [
+    {
+      "oracleId": "698e79ec-c2bc-4973-a095-f3c57b50e39c",
+      "name": "Mutilate",
+      "sourceFile": "packages/engine/src/cards/overrides/necron-dynasties.ts",
+      "restoredIn": "coverage-batch70",
+      "note": "Registration deleted: the interpreter reads 'All creatures get -1/-1 until end of turn for each Swamp you control' as the same mass effect; its tests still pass."
+    },
     {
       "oracleId": "63394e24-a456-4cc6-9885-8c62447b050a",
       "name": "Tyrant's Familiar",

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "card": "Sunpearl Kirin",
+  "supportCards": [
+    {
+      "name": "Scenario Snack",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Create a Food token."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "sunpearl-kirin-token-draws",
+      "title": "Sunpearl Kirin: a returned token",
+      "clauses": [3],
+      "instructions": [
+        "Cast Scenario Snack for a Food, then cast Sunpearl Kirin and return the Food."
+      ],
+      "expectedOutcome": "The Food token is gone, and P1 draws a card.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Snack", "Sunpearl Kirin"],
+          "battlefield": ["Plains", "Plains", "Plains"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Snack/"
+        },
+        {
+          "player": "P1",
+          "choose": "Pass priority"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Sunpearl Kirin/"
+        },
+        {
+          "player": "P1",
+          "choose": "Target Food"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "lacks": ["Food"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -21368,53 +21368,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "698e79ec-c2bc-4973-a095-f3c57b50e39c",
-    "name": "Mutilate",
-    "handledLines": [
-      "All creatures get -1/-1 until end of turn for each Swamp you control."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "All creatures get -1/-1 for each Swamp controlled",
-        "effects": [
-          {
-            "op": "pumpEachUntilEot",
-            "power": {
-              "kind": "times",
-              "n": -1,
-              "of": {
-                "kind": "countPermanents",
-                "scope": "you",
-                "selector": {
-                  "kind": "subtype",
-                  "value": "Swamp"
-                }
-              }
-            },
-            "selector": {
-              "kind": "type",
-              "value": "Creature"
-            },
-            "toughness": {
-              "kind": "times",
-              "n": -1,
-              "of": {
-                "kind": "countPermanents",
-                "scope": "you",
-                "selector": {
-                  "kind": "subtype",
-                  "value": "Swamp"
-                }
-              }
-            }
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    }
-  },
-  {
     "oracleId": "699bc130-2f1f-4bc8-a25f-9329e40efbb1",
     "name": "Bogardan Hellkite",
     "handledLines": [
@@ -81752,53 +81705,6 @@
       }
     },
     "compose": "append"
-  },
-  {
-    "oracleId": "oracle-mutilate",
-    "name": "Mutilate",
-    "handledLines": [
-      "All creatures get -1/-1 until end of turn for each Swamp you control."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "All creatures get -1/-1 for each Swamp controlled",
-        "effects": [
-          {
-            "op": "pumpEachUntilEot",
-            "power": {
-              "kind": "times",
-              "n": -1,
-              "of": {
-                "kind": "countPermanents",
-                "scope": "you",
-                "selector": {
-                  "kind": "subtype",
-                  "value": "Swamp"
-                }
-              }
-            },
-            "selector": {
-              "kind": "type",
-              "value": "Creature"
-            },
-            "toughness": {
-              "kind": "times",
-              "n": -1,
-              "of": {
-                "kind": "countPermanents",
-                "scope": "you",
-                "selector": {
-                  "kind": "subtype",
-                  "value": "Swamp"
-                }
-              }
-            }
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    }
   },
   {
     "oracleId": "oracle-myr-galvanizer",

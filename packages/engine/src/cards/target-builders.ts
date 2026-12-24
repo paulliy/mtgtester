@@ -34,13 +34,13 @@ function options(value: CardTargetOptions, allowed: readonly string[]): void {
 
 /** Explicitly choose an owner. 'controller' preserves the IR's established absent-key default. */
 export function graveyardCardTarget(
-  owner: 'controller' | 'opponent' | 'any' | { playerSlot: number },
+  owner: 'controller' | 'opponent' | 'any' | 'eventPlayer' | { playerSlot: number },
   configuration: CardTargetOptions = {},
 ): TargetSpec {
   options(configuration, ['filter', 'count']);
   let ownership: Partial<TargetSpec>;
   if (typeof owner === 'string') {
-    if (!['controller', 'opponent', 'any'].includes(owner))
+    if (!['controller', 'opponent', 'any', 'eventPlayer'].includes(owner))
       throw new Error('target builder: invalid graveyard owner');
     ownership = owner === 'controller' ? {} : { graveyardOwnerScope: owner };
   } else {

@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "card": "Treetop Sentries",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "treetop-sentries-forage",
+      "title": "Treetop Sentries: three cards from the graveyard",
+      "clauses": [2],
+      "instructions": [
+        "Cast Treetop Sentries and forage by exiling three of the four cards in your graveyard."
+      ],
+      "expectedOutcome": "Island, Plains and Swamp are exiled, and P1 draws a card.",
+      "seats": {
+        "P1": {
+          "hand": ["Treetop Sentries"],
+          "battlefield": ["Forest", "Forest", "Forest", "Forest"],
+          "graveyard": ["Island", "Plains", "Swamp", "Forest"],
+          "libraryTop": ["Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Treetop Sentries/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use)/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Island/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Plains/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Swamp/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Island", "Plains", "Swamp"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Forest"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Mountain"]
+          }
+        }
+      ]
+    }
+  ]
+}
