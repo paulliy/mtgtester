@@ -1185,12 +1185,14 @@ function* proposeCast(
     obj.spendAsAnyColorUntilEot === true
   )
     cost = { ...cost, spendAsAnyColor: true };
-  if (
+  // "Mana of any type can be spent" covers the total cost, replicate and kicker included, so it is
+  // applied last, after every addition and reduction, as `computePriorityOptions` priced it.
+  const asSpent = (total: ParsedManaCost): ParsedManaCost =>
     payload.fromExile === true &&
     obj.playableUntilEotBy === player.id &&
     obj.spendAsAnyTypeWhileExiled === true
-  )
-    cost = anyTypeCost(cost);
+      ? anyTypeCost(total)
+      : total;
   // Payment preview narrows targeting continuations before anything is paid.
   const beforeTargetReduction = (chosen: readonly ObjectId[]): ParsedManaCost =>
     applyRed(
@@ -1230,7 +1232,7 @@ function* proposeCast(
     return (
       planSpellPayment(ctx, player, {
         ...convokeSources,
-        mana: subtractGeneric(beforeTargetReduction(all), discount),
+        mana: asSpent(subtractGeneric(beforeTargetReduction(all), discount)),
         costs: castingAdditionalCosts,
         sourceCardId: obj.cardId,
         sourceOracleId: obj.oracleId,
@@ -1275,9 +1277,11 @@ function* proposeCast(
   );
   // CR 601.2f: reductions apply once, to the TOTAL — mana cost with X announced plus every
   // additional cost — exactly as `computePriorityOptions` priced the offered action.
-  cost = subtractGeneric(
-    beforeTargetReduction(allTargets),
-    targetedReductionAmount(ctx, targeted, allTargets),
+  cost = asSpent(
+    subtractGeneric(
+      beforeTargetReduction(allTargets),
+      targetedReductionAmount(ctx, targeted, allTargets),
+    ),
   );
   const targetLifeTax = targetLifeTaxFor(ctx, player.id, allTargets);
   const payment = yield* chooseSpellPayment(ctx, player, {
