@@ -633,6 +633,8 @@ const RULES_IRRELEVANT_TO_PRODUCTION: ReadonlySet<string> = new Set([
   // Convoke or improvise for a matching spell: ending one only takes payment away.
   'spellsHavePaymentAid',
   'gameOutcomeRestriction',
+  'damageLifeFloor',
+  'loseGameReplacement',
   'opponentNonHandSpellCostIncrease',
   'opponentsAttackWithAll',
   'playFromZone',

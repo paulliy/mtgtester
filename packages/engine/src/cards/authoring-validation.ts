@@ -316,6 +316,14 @@ function validateTargets(
           path: `${at}.xTargets`,
           message: 'X targets need a 0 to Infinity count on a spell or activated ability',
         });
+      if (spec.atMost !== undefined) {
+        validateExpression('value', spec.atMost, `${at}.atMost`, issues);
+        if (spec.count.min !== 0 || spec.count.max !== Infinity || spec.xTargets !== undefined)
+          issues.push({
+            path: `${at}.atMost`,
+            message: 'a bounded slot needs a 0 to Infinity count',
+          });
+      }
     } else if (seenCounted) {
       issues.push({
         path,
@@ -427,6 +435,7 @@ function validateCost(cost: AbilityCost, path: string, issues: AuthoringIssue[])
     case 'exileOtherCardsFromGraveyard':
     case 'exileCardsFromGraveyard':
     case 'mill':
+    case 'blight':
     case 'removeCountersFromAmong':
       amount = cost.count;
       break;
@@ -454,6 +463,7 @@ function validateCost(cost: AbilityCost, path: string, issues: AuthoringIssue[])
     case 'returnUnblockedAttacker':
     case 'removeAnyCounterFromAmong':
     case 'putCounterOnSelf':
+    case 'handCardToLibraryTop':
     case 'exertSelf':
     case 'returnPermanentToHand':
       break;
@@ -1481,7 +1491,7 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
       if (
         issues.length === before &&
         (key === 'condition' || key === 'eventCondition') &&
-        record['op'] !== 'conditionalEffect' &&
+        !['conditionalEffect', 'untapBoundIf'].includes(String(record['op'])) &&
         isChoiceCondition(entry as import('./condition').Condition)
       )
         issues.push({

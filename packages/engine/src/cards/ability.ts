@@ -107,6 +107,10 @@ export type AbilityCost =
   | { kind: 'removeAnyCounterFromAmong'; selector: Selector }
   /** "Put a -1/-1 counter on this creature" (Devoted Druid): one counter, on the source. */
   | { kind: 'putCounterOnSelf'; counter: string }
+  /** "Blight 1" (Gristle Glutton): put that many -1/-1 counters on a creature you control. */
+  | { kind: 'blight'; count: number }
+  /** "Put a card from your hand on top of your library" (Penance). */
+  | { kind: 'handCardToLibraryTop' }
   /**
    * "Exert this creature" (Pride Sovereign, Arena of Glory): it won't untap during its exerter's
    * next untap step (CR 701.43a). A battlefield activation cost only.
@@ -122,7 +126,13 @@ export type AbilityCost =
    * graveyard" (Moorland Haunt). A battlefield activation cost only; the Escape and Flashback
    * casting cost is `exileOtherCardsFromGraveyard`.
    */
-  | { kind: 'exileCardsFromGraveyard'; count: number; selector?: Selector }
+  | {
+      kind: 'exileCardsFromGraveyard';
+      count: number;
+      selector?: Selector;
+      /** "From a single graveyard" (Night Soil): all of them from one graveyard, anyone's. */
+      single?: true;
+    }
   /** "Mill a card" (Millikin): payable only with that many cards in the library (CR 118.3). */
   | { kind: 'mill'; count: number }
   /** "Pay 10 life" (CR 118.8) — payable only if the controller's life is at least this much. */
@@ -694,6 +704,12 @@ export interface TargetSpec {
    */
   xTargets?: 'exactly' | 'upTo';
   /**
+   * "Up to X target creatures you control …, where X is the number of Bobbleheads you control as
+   * you activate this ability" (Agility Bobblehead): the most this `count` slot takes, worked out
+   * once as the activated ability is announced (`bindActivationTargets`).
+   */
+  atMost?: Value;
+  /**
    * "Any number of target nonland permanents with total mana value 6 or less" (Kairi) — a
    * budget on a `count` slot: each further choice must fit what the earlier ones left.
    */
@@ -950,6 +966,34 @@ export type Effect =
    * read as the `dieRolled` Value ("create a number of Treasure tokens equal to the result").
    */
   | { op: 'rollDie'; sides: number }
+  /**
+   * "Roll X six-sided dice. Create a tapped Treasure token for each even result. If you rolled 6
+   * exactly seven times, you win the game." (Luck Bobblehead): the dice are rolled together
+   * (CR 706.4), then the tokens for the even results are made at once.
+   */
+  | {
+      op: 'rollDice';
+      count: Value;
+      sides: number;
+      tokenPerEven: TokenSpec;
+      winIfRolled: { result: number; times: number };
+    }
+  /**
+   * "Look at the top X cards of your library. You may cast a spell with mana value 3 or less from
+   * among them without paying its mana cost. Put the rest on the bottom … in a random order"
+   * (Perception Bobblehead).
+   */
+  | { op: 'lookAtTopCastOneFree'; count: Value; manaValueAtMost: number }
+  /**
+   * "Choose a color. Target opponent exiles the top X cards of their library. For each card of the
+   * chosen color exiled this way, create a … token" (Oona, Queen of the Fae).
+   */
+  | { op: 'exileTopTokenPerChosenColor'; target: EffectRef; count: Value; token: TokenSpec }
+  /**
+   * "Remove up to X counters from target permanent. For each counter removed this way, ~ gets
+   * +1/+0 until end of turn" (Hex Parasite), counters of any kinds.
+   */
+  | { op: 'removeUpToCountersPumpSource'; target: EffectRef; count: Value }
   /**
    * "Amass Orcs 1" (CR 701.47a): if the controller controls no Army creature, they create a 0/0
    * black `subtype` Army creature token; then they choose an Army creature they control, put
@@ -1578,6 +1622,12 @@ export type Effect =
       chosenSource?: true;
       /** "The next time ... would deal damage": the shield ends when it first prevents damage. */
       oneShot?: true;
+      /** "Prevent the next N damage that would be dealt to target …" (Eiganjo Castle). */
+      next?: Value;
+      /** "Prevent half that damage, rounded down" (Dark Sphere). */
+      half?: true;
+      /** "A black or red source of your choice" (Penance), checked again as the damage would be dealt. */
+      sourceColors?: Color[];
       /** "... deals that much damage to that source's controller": dealt as the damage is prevented. */
       reflect?: 'toSourceController' | 'toSourceCreatureElseController';
       /** "... dealt to you and planeswalkers you control": the shield covers those too. */
@@ -2981,7 +3031,8 @@ export type Effect =
   /** "Double the number of each kind of counter on any number of target permanents" (The Thing). */
   | { op: 'doubleCountersEachChosen'; targetSlot: number }
   /** "… and up to one other target creature you control can't be blocked this turn" (Lockjaw). */
-  | { op: 'cantBeBlockedEachChosen'; targetSlot: number }
+  /** `exceptBy`: "… except by creatures with haste" (Agility Bobblehead). */
+  | { op: 'cantBeBlockedEachChosen'; targetSlot: number; exceptBy?: Selector }
   | { op: 'untapUpTo'; selector: Selector; max: number }
   | { op: 'exileEachChosen'; targetSlot: number }
   /**

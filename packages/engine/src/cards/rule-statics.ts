@@ -20,7 +20,13 @@ import type { Value } from './value';
 /** The additional effect of a prevention static (CR 615.5); see `preventDamage`. */
 export type PreventionFollowUp =
   | { do: 'mill'; who: 'you' | 'eachOpponent'; times: number }
-  | { do: 'plusOneCounters'; count: 1 | 'prevented' };
+  | { do: 'plusOneCounters'; count: 1 | 'prevented' }
+  /**
+   * "… and remove a +1/+1 counter from it" (Undergrowth Champion), or that many (Ugin's Conjurant).
+   */
+  | { do: 'removePlusOneCounters'; count: 1 | 'prevented' }
+  /** "When damage is prevented this way, this creature deals that much damage to any other target." */
+  | { do: 'triggerPreventedDamage' };
 
 /**
  * An event an extra-trigger static can name. `castsOrCopiesSpell` is its controller casting or
@@ -566,6 +572,11 @@ export type RuleStatic =
       toYou?: true;
       toOpponentsFromYourSources?: true;
       prevents?: { only: number } | { allBut: number };
+      /**
+       * Only while the permanent has a counter of this kind ("while it has a +1/+1 counter on it").
+       * Damage dealt at the same time is one event: it is all prevented if the counter was there.
+       */
+      whileCounter?: string;
       andThen?: PreventionFollowUp;
     }
   /** "If an effect would create one or more tokens under your control, it creates twice that many instead." */
@@ -752,6 +763,18 @@ export type RuleStatic =
    * mirror (Abyssal Persecutor), read by `playerCantLose` and `playerCantWin` (CR 104.3a).
    * `who` is relative to the source's controller.
    */
+  /** "Your life total can't change" (Platinum Emperion): no gain, loss or payment (CR 119.7-119.8). */
+  | { kind: 'lifeTotalCantChange' }
+  /**
+   * "If you control a creature, damage that would reduce your life total to less than 1 reduces it
+   * to 1 instead" (Worship): the damage is still dealt; only the life lost to it stops at 1.
+   */
+  | { kind: 'damageLifeFloor'; whileYouControl: Selector }
+  /**
+   * "If you would lose the game, instead exile this and your life total becomes N" (Exquisite
+   * Archangel, The Golden Throne), CR 614.1a.
+   */
+  | { kind: 'loseGameReplacement'; life: number | 'startingLife' }
   | { kind: 'gameOutcomeRestriction'; who: 'you' | 'opponents'; cant: 'win' | 'lose' }
   /**
    * Harmonic Prodigy: triggered abilities of Shamans and other Wizards its controller controls
