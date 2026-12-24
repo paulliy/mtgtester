@@ -1272,7 +1272,6 @@ function applyOne(
   // type with it" and "for each of its colors" read the affected object, not the source.
   const op = effect.op;
   const perObject =
-    scope !== undefined &&
     op.layer === 7 &&
     !('setToughness' in op) &&
     !('setPower' in op) &&
@@ -1300,12 +1299,13 @@ function applyOne(
       effect.op,
       perObject
         ? {
-            ...scope,
+            // A resolved effect has no selector scope of its own (Zur, Eternal Schemer).
+            ...(scope ?? { controllerId: entry.perm.controllerId }),
             affectedTimesAttacked: entry.perm.timesAttackedThisTurn ?? 0,
             affectedColors: entry.chars.colors.length,
             affectedManaValue: printedManaValue(ctx, entry.perm) ?? 0,
             affectedSharesCreatureType: (who) =>
-              othersSharingCreatureType(work, entry, who === 'you' ? scope.controllerId : null),
+              othersSharingCreatureType(work, entry, who === 'you' ? scope?.controllerId : null),
           }
         : scope,
     );

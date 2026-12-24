@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "card": "Crawling Barrens",
+  "supportCards": [
+    {
+      "name": "Scenario Lens",
+      "typeLine": "Artifact",
+      "manaCost": "{2}",
+      "oracleText": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "crawling-barrens-animates",
+      "title": "Crawling Barrens: a creature",
+      "clauses": [
+        2
+      ],
+      "instructions": [
+        "Activate it with four Wastes and have it become a creature."
+      ],
+      "expectedOutcome": "It is a 2/2 with two +1/+1 counters.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Crawling Barrens",
+            "Wastes",
+            "Wastes",
+            "Wastes",
+            "Wastes"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Crawling Barrens.*counters/"
+        },
+        {
+          "player": "P1",
+          "choose": "/[Bb]ecome/"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Crawling Barrens",
+            "counter": "+1/+1",
+            "equals": 2
+          }
+        },
+        {
+          "stats": {
+            "card": "Crawling Barrens",
+            "power": 2,
+            "toughness": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "crawling-barrens-mana",
+      "title": "Crawling Barrens: mana",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "Cast Scenario Lens with Crawling Barrens and a Wastes."
+      ],
+      "expectedOutcome": "Scenario Lens is on the battlefield.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Crawling Barrens",
+            "Wastes"
+          ],
+          "hand": [
+            "Scenario Lens"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Lens/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": [
+              "Scenario Lens"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

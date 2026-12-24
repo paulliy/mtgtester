@@ -1944,6 +1944,29 @@ function parsePerAffectedCount(text: string): Value | null {
 }
 
 /**
+ * "Each legendary creature you control gets +1/+1 for each OTHER legendary creature you control"
+ * (Heroes' Podium): "other" is than the creature that gets the bonus, not than the source, so each
+ * one counts the whole group but itself. Read only when the group counted takes in every creature
+ * the buff reaches, which is what makes one fewer right.
+ */
+function parseOthersOfAffectedGroup(
+  text: string,
+  affects: Selector,
+  card: OracleCard,
+): Value | null {
+  const others = text.match(/^other (.+)$/);
+  if (others === null) return null;
+  const count = parseDynamicCountValue(`the number of ${others[1] as string}`, card);
+  if (count?.kind !== 'countPermanents') return null;
+  const parts = (selector: Selector): string[] =>
+    (selector.kind === 'allOf' ? selector.of : [selector]).map((part) => JSON.stringify(part));
+  const reached = parts(affects);
+  return parts(count.selector).every((part) => reached.includes(part))
+    ? { kind: 'minus', of: count, n: 1 }
+    : null;
+}
+
+/**
  * A permanent-shaped static line. A reading whose affected set depends on what another effect in
  * the same or a later layer decides ("creatures you control with first strike have double strike",
  * Kwende: a layer 6 grant gated on layer 6 keywords) needs dependency ordering (CR 613.8) the layer
@@ -2299,7 +2322,12 @@ function parseStaticLineShapes(lower: string, card: OracleCard): StaticEffect[] 
           : (m[1] as string) === '~' && (m[4] as string) === 'aura and equipment attached to it'
             ? { kind: 'aurasAttachedToSource', subtype: 'AuraOrEquipment' }
             : (parsePerAffectedCount(m[4] as string) ??
-              parseDynamicCountValue('the number of ' + (m[4] as string), card));
+              (affects !== null &&
+              affects.kind !== 'self' &&
+              affects.kind !== 'attachedToSource' &&
+              (m[4] as string).startsWith('other ')
+                ? parseOthersOfAffectedGroup(m[4] as string, affects, card)
+                : parseDynamicCountValue('the number of ' + (m[4] as string), card)));
       if (affects !== null && count !== null) {
         // "-X/-X" keeps its sign: the count is negated, never applied as a bonus.
         const signed = (part: string): Value =>

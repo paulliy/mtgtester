@@ -46,6 +46,7 @@ export interface SpellPaymentChoice {
     | 'sacrificeOther'
     | 'returnUnblockedAttacker'
     | 'returnPermanentToHand'
+    | 'removeAnyCounterFromAmong'
     | 'discardCard'
     | 'exileCardFromHand'
     | 'exileOtherCardsFromGraveyard';
@@ -65,7 +66,7 @@ interface ChoiceGroup {
   ordinal: number;
   kind: SpellPaymentChoice['kind'];
   candidates: { id: ObjectId; cardId: string }[];
-  resource: 'tap' | 'consume';
+  resource: 'tap' | 'consume' | 'counter';
 }
 
 /**
@@ -129,6 +130,19 @@ export function planSpellPayment(
             permanent.controllerId === player.id &&
             (cost.kind !== 'tapOther' || !permanent.tapped) &&
             (cost.kind !== 'sacrificeOther' || canBeSacrificedAsCost(ctx, permanent)) &&
+            matchesSelector(ctx, permanent, cost.selector, source),
+        );
+        break;
+      case 'removeAnyCounterFromAmong':
+        // The permanent may also tap for mana or be sacrificed for another part of the cost, but a
+        // mana ability can't sacrifice it: those are activated before costs are paid (CR 601.2g-h).
+        if (request.activation === true) return null;
+        kind = cost.kind;
+        resource = 'counter';
+        candidates = ctx.state.battlefield.filter(
+          (permanent) =>
+            permanent.controllerId === player.id &&
+            Object.values(permanent.counters).some((held) => held > 0) &&
             matchesSelector(ctx, permanent, cost.selector, source),
         );
         break;
@@ -223,6 +237,7 @@ export function planSpellPayment(
   const sources = request.sources ?? manaSourcesFor(ctx, player.id);
   const taps = new Set<string>();
   const consumed = new Set<string>();
+  const uncountered = new Set<string>();
   const choices: SpellPaymentChoice[] = [];
   const allows = allowanceFor(
     ctx,
@@ -243,7 +258,7 @@ export function planSpellPayment(
     if (group === undefined) {
       const reserved = new Set(
         ctx.state.battlefield
-          .filter((p) => consumed.has(p.cardId) || taps.has(p.cardId))
+          .filter((p) => consumed.has(p.cardId) || taps.has(p.cardId) || uncountered.has(p.cardId))
           .map((p) => p.cardId),
       );
       const usableFrom = (
@@ -357,7 +372,7 @@ export function planSpellPayment(
     const fixed = prefix.find(
       (choice) => choice.costIndex === group.costIndex && choice.ordinal === group.ordinal,
     );
-    const used = group.resource === 'tap' ? taps : consumed;
+    const used = { tap: taps, consume: consumed, counter: uncountered }[group.resource];
     for (const candidate of group.candidates) {
       if (used.has(candidate.cardId) || (fixed !== undefined && candidate.id !== fixed.objectId))
         continue;
@@ -475,7 +490,8 @@ export function* chooseSpellPayment(
       kind === 'tapOther' ||
       kind === 'sacrificeOther' ||
       kind === 'returnUnblockedAttacker' ||
-      kind === 'returnPermanentToHand'
+      kind === 'returnPermanentToHand' ||
+      kind === 'removeAnyCounterFromAmong'
         ? ctx.state.battlefield
         : kind === 'exileOtherCardsFromGraveyard'
           ? player.graveyard
@@ -505,9 +521,11 @@ export function* chooseSpellPayment(
           ? 'Sacrifice'
           : kind === 'returnUnblockedAttacker' || kind === 'returnPermanentToHand'
             ? 'Return to hand'
-            : kind === 'discardCard'
-              ? 'Discard'
-              : 'Exile';
+            : kind === 'removeAnyCounterFromAmong'
+              ? 'Remove a counter from'
+              : kind === 'discardCard'
+                ? 'Discard'
+                : 'Exile';
     const chosen = yield* chooseCard(ctx, {
       player: player.id,
       prompt: `${player.id}: choose a card to ${verb.toLowerCase()} as ${request.activation === true ? 'an activation' : 'a spell'} cost.`,

@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "card": "Squee, the Immortal",
+  "supportCards": [
+    {
+      "name": "Scenario Banish",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Exile target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "squee-the-immortal-exile",
+      "title": "Squee, the Immortal: from exile",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "Exile Squee with Scenario Banish, then cast Squee from exile with three Mountains."
+      ],
+      "expectedOutcome": "Squee is on the battlefield.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Squee, the Immortal",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain"
+          ],
+          "hand": [
+            "Scenario Banish"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Banish/",
+          "targets": [
+            "Squee, the Immortal"
+          ]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Squee, the Immortal/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": [
+              "Squee, the Immortal"
+            ]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": [
+              "Scenario Banish"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "squee-the-immortal-graveyard",
+      "title": "Squee, the Immortal: from the graveyard",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "Cast Squee from the graveyard with three Mountains."
+      ],
+      "expectedOutcome": "Squee is on the battlefield.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Mountain"
+          ],
+          "graveyard": [
+            "Squee, the Immortal"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Squee, the Immortal/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": [
+              "Squee, the Immortal"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

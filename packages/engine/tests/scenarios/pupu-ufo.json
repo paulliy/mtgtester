@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "card": "PuPu UFO",
+  "supportCards": [
+    {
+      "name": "Scenario Town",
+      "typeLine": "Land — Town",
+      "oracleText": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "pupu-ufo-towns",
+      "title": "PuPu UFO: two Towns",
+      "clauses": [
+        1,
+        3
+      ],
+      "instructions": [
+        "Activate the last ability with three Wastes while controlling two Towns."
+      ],
+      "expectedOutcome": "PuPu UFO has base power 2 until end of turn.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "PuPu UFO",
+            "Scenario Town",
+            "Scenario Town",
+            "Wastes",
+            "Wastes",
+            "Wastes"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/PuPu UFO.*base power/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "PuPu UFO",
+            "power": 2,
+            "toughness": 4
+          }
+        },
+        {
+          "keywords": {
+            "card": "PuPu UFO",
+            "player": "P1",
+            "has": [
+              "flying"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pupu-ufo-land",
+      "title": "PuPu UFO: a land from hand",
+      "clauses": [
+        2
+      ],
+      "instructions": [
+        "Tap PuPu UFO to put Island from hand onto the battlefield."
+      ],
+      "expectedOutcome": "Island is on the battlefield.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "PuPu UFO"
+          ],
+          "hand": [
+            "Island"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/PuPu UFO.*land card/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Island/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": [
+              "Island"
+            ]
+          }
+        },
+        {
+          "tapped": {
+            "card": "PuPu UFO",
+            "equals": true,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

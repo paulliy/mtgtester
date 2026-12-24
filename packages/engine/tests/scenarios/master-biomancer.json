@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "card": "Master Biomancer",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "master-biomancer-enters",
+      "title": "Master Biomancer: Scenario Bear",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "Cast Scenario Bear, a 2/2, with Master Biomancer, a 2/4, on the battlefield."
+      ],
+      "expectedOutcome": "Scenario Bear enters with two +1/+1 counters and is 4/4.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Master Biomancer",
+            "Forest"
+          ],
+          "hand": [
+            "Scenario Bear"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "counters": {
+            "card": "Scenario Bear",
+            "counter": "+1/+1",
+            "equals": 2
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 4,
+            "toughness": 4
+          }
+        }
+      ]
+    }
+  ]
+}

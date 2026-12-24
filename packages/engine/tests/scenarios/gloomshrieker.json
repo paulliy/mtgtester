@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "card": "Gloomshrieker",
+  "supportCards": [
+    {
+      "name": "Scenario Lens",
+      "typeLine": "Artifact",
+      "manaCost": "{2}",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Smite",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "gloomshrieker-exiled",
+      "title": "Gloomshrieker: destroyed",
+      "clauses": [
+        3
+      ],
+      "instructions": [
+        "Destroy Gloomshrieker with Scenario Smite."
+      ],
+      "expectedOutcome": "It is in exile, not in the graveyard.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Gloomshrieker",
+            "Wastes"
+          ],
+          "hand": [
+            "Scenario Smite"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Smite/",
+          "targets": [
+            "Gloomshrieker"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": [
+              "Gloomshrieker"
+            ]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "lacks": [
+              "Gloomshrieker"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gloomshrieker-enters",
+      "title": "Gloomshrieker: enters",
+      "clauses": [
+        1,
+        2
+      ],
+      "instructions": [
+        "Cast Gloomshrieker with Scenario Lens in the graveyard."
+      ],
+      "expectedOutcome": "Scenario Lens is in hand.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Swamp",
+            "Swamp",
+            "Forest"
+          ],
+          "hand": [
+            "Gloomshrieker"
+          ],
+          "graveyard": [
+            "Scenario Lens"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Gloomshrieker/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": [
+              "Scenario Lens"
+            ]
+          }
+        },
+        {
+          "keywords": {
+            "card": "Gloomshrieker",
+            "player": "P1",
+            "has": [
+              "menace"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

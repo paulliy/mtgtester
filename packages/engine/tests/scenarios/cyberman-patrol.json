@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "card": "Cyberman Patrol",
+  "supportCards": [
+    {
+      "name": "Scenario Robot",
+      "typeLine": "Artifact Creature — Construct",
+      "manaCost": "{5}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Guard",
+      "typeLine": "Creature — Soldier",
+      "manaCost": "{W}",
+      "oracleText": "",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "cyberman-patrol-blocked",
+      "title": "Cyberman Patrol: a block",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "Attack P2 with Scenario Robot, an artifact creature. P2 blocks with Scenario Guard."
+      ],
+      "expectedOutcome": "P2 loses 3 life and has 37.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Cyberman Patrol",
+            "Scenario Robot"
+          ]
+        },
+        "P2": {
+          "battlefield": [
+            "Scenario Guard"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": [
+            "__no_attack__",
+            "P2"
+          ]
+        },
+        {
+          "player": "P2",
+          "choose": "Declare blockers",
+          "targets": [
+            "Scenario Robot"
+          ]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        }
+      ]
+    }
+  ]
+}

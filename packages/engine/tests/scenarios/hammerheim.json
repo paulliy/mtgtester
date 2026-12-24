@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "card": "Hammerheim",
+  "supportCards": [
+    {
+      "name": "Scenario Lurker",
+      "typeLine": "Creature — Beast",
+      "manaCost": "{B}",
+      "oracleText": "Swampwalk",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "hammerheim-landwalk",
+      "title": "Hammerheim: swampwalk",
+      "clauses": [
+        2
+      ],
+      "instructions": [
+        "Tap Hammerheim targeting P2's Scenario Lurker, which has swampwalk."
+      ],
+      "expectedOutcome": "Scenario Lurker has no swampwalk.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Hammerheim"
+          ]
+        },
+        "P2": {
+          "battlefield": [
+            "Scenario Lurker"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Hammerheim.*landwalk/",
+          "targets": [
+            "Scenario Lurker"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "keywords": {
+            "card": "Scenario Lurker",
+            "player": "P2",
+            "lacks": [
+              "swampwalk"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

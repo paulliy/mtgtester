@@ -1903,6 +1903,45 @@ export function attackWhatTheReturnedCreatureAttacked(
     combat.defendingPlayers.push(attacked.defenderId);
 }
 
+/** Pay "remove a counter": `playerId` picks one of `options`, a counter on one permanent. */
+function* removeAnyCounterAsCost(
+  ctx: GameContext,
+  playerId: PlayerId,
+  options: ReturnType<typeof removableCounters>,
+  prompt: string,
+): GameGen<void> {
+  if (options.length === 0) throw new Error('engine bug: counter cost became unpayable');
+  const outcome = yield {
+    decisionType: 'general',
+    player: playerId,
+    prompt,
+    options: options.map(({ permanent, counter }) => ({
+      type: 'removeCounterCost',
+      description: `Remove a ${counter} counter from ${permanent.name}`,
+      payload: permanent.id,
+    })),
+  };
+  const chosen = options[outcome.index];
+  if (chosen === undefined) throw new Error('engine bug: counter cost choice was invalid');
+  const { permanent, counter } = chosen;
+  const before = counterCount(permanent.counters, counter);
+  setCounterCount(permanent.counters, counter, before - 1);
+  expireCounterBoundAttackRestrictions(permanent);
+  if (counter === 'time') queueVanishingSacrifice(ctx, permanent, before);
+  emit(
+    ctx,
+    'counters',
+    {
+      target: permanent.name,
+      targetCardId: permanent.cardId,
+      counter,
+      added: -1,
+      total: before - 1,
+    },
+    playerId,
+  );
+}
+
 /**
  * Pay the non-mana components of a spell's additional casting cost. Mana components are folded
  * into the normal payment plan before this generator is called.
@@ -1939,11 +1978,11 @@ function* paySpellAdditionalCostsNow(
         choice.objectId === objectId,
     );
   const orderedCosts = [...costs.entries()];
-  // CR 601.2h permits costs in any order. Tap a shared permanent before sacrificing it.
-  if (preparedChoices !== undefined)
-    orderedCosts.sort(
-      (a, b) => Number(b[1].kind === 'tapOther') - Number(a[1].kind === 'tapOther'),
-    );
+  // CR 601.2h permits costs in any order. Tap a shared permanent, or take its counter, before
+  // sacrificing it.
+  const early = (cost: AbilityCost): number =>
+    Number(cost.kind === 'tapOther' || cost.kind === 'removeAnyCounterFromAmong');
+  if (preparedChoices !== undefined) orderedCosts.sort((a, b) => early(b[1]) - early(a[1]));
   for (const [costIndex, cost] of orderedCosts) {
     switch (cost.kind) {
       case 'returnUnblockedAttacker': {
@@ -2141,6 +2180,18 @@ function* paySpellAdditionalCostsNow(
           emit(ctx, 'sacrifice', { name: permanent.name, cardId: permanent.cardId }, player.id);
           yield* moveObject(ctx, permanent, { zone: 'graveyard', reason: 'sacrifice' });
         }
+        break;
+      }
+      case 'removeAnyCounterFromAmong': {
+        const holder = ctx.state.battlefield.find((candidate) => assigned(candidate.id, costIndex));
+        if (holder === undefined)
+          throw new Error('engine bug: spell additional counter cost became unpayable');
+        yield* removeAnyCounterAsCost(
+          ctx,
+          player.id,
+          removableCounters(ctx, holder, { kind: 'self' }),
+          `${player.id}: choose a counter to remove as a spell cost.`,
+        );
         break;
       }
       case 'mana':
@@ -17131,36 +17182,11 @@ function* payAbilityCostsNow(
         break;
       }
       case 'removeAnyCounterFromAmong': {
-        const options = removableCounters(ctx, perm, cost.selector);
-        if (options.length === 0) throw new Error('engine bug: counter cost became unpayable');
-        const outcome = yield {
-          decisionType: 'general',
-          player: player.id,
-          prompt: `${perm.name}: choose a counter to remove as an activation cost.`,
-          options: options.map(({ permanent, counter }) => ({
-            type: 'removeCounterCost',
-            description: `Remove a ${counter} counter from ${permanent.name}`,
-            payload: permanent.id,
-          })),
-        };
-        const chosen = options[outcome.index];
-        if (chosen === undefined) throw new Error('engine bug: counter cost choice was invalid');
-        const { permanent, counter } = chosen;
-        const before = counterCount(permanent.counters, counter);
-        setCounterCount(permanent.counters, counter, before - 1);
-        expireCounterBoundAttackRestrictions(permanent);
-        if (counter === 'time') queueVanishingSacrifice(ctx, permanent, before);
-        emit(
+        yield* removeAnyCounterAsCost(
           ctx,
-          'counters',
-          {
-            target: permanent.name,
-            targetCardId: permanent.cardId,
-            counter,
-            added: -1,
-            total: before - 1,
-          },
           player.id,
+          removableCounters(ctx, perm, cost.selector),
+          `${perm.name}: choose a counter to remove as an activation cost.`,
         );
         break;
       }
