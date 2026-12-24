@@ -4093,7 +4093,7 @@ describe('Sunforger', () => {
 describe('Fallen Ideal', () => {
   const { card } = pinned('Fallen Ideal');
   const CREATURE = (name: string) => oracle({ name, typeLine: 'Creature — Secret' });
-  const SACRIFICE = /sacrifice a creature/;
+  const SACRIFICE = /Sacrifice a creature/;
 
   /** P1 controls Fallen Ideal on Lab Host plus Lab Fodder and Lab Spare; P2 controls Lab Enemy. */
   function board(seed: string) {

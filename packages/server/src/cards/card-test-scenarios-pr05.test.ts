@@ -1029,10 +1029,10 @@ describe('Fallen Ideal Card Test Lab scenario', () => {
   it('fallen-ideal-viewer-sacrifice-then-return — the Aura goes on Lab Green Bear, a sacrifice pumps it, then sacrificing the creature itself returns the Aura to hand', () => {
     const steps: Step[] = [
       { action: 'Cast Fallen Ideal', targets: ['Lab Green Bear'] },
-      { action: 'sacrifice a creature' },
+      { action: 'Sacrifice a creature' },
       { action: 'Lab Ox' },
       { action: 'Pass priority' },
-      { action: 'sacrifice a creature' },
+      { action: 'Sacrifice a creature' },
       { action: 'Pass priority' },
     ];
     const { scenario, state, seat, onBattlefield, offered } = run(
@@ -1040,7 +1040,7 @@ describe('Fallen Ideal Card Test Lab scenario', () => {
       steps,
     );
     expect(
-      offered.some((options) => options.some((option) => /sacrifice a creature/.test(option))),
+      offered.some((options) => options.some((option) => /Sacrifice a creature/.test(option))),
     ).toBe(true);
     expect(onBattlefield('Lab Green Bear')).toEqual([]);
     expect(onBattlefield('Lab Ox')).toEqual([]);

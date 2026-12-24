@@ -186,9 +186,9 @@ describe('modal activated abilities choose the mode as part of activation (CR 60
     const { jitteOptions } = jitteBoard('modal-activated-options', true);
     const modeLabels = jitteOptions.map((option) => option.data?.['modeLabel']);
     expect(modeLabels).toEqual([
-      'equipped creature gets +2/+2 until end of turn',
-      'target creature gets -1/-1 until end of turn',
-      'you gain 2 life',
+      'Equipped creature gets +2/+2 until end of turn',
+      'Target creature gets -1/-1 until end of turn',
+      'You gain 2 life',
     ]);
     expect(jitteOptions.map((option) => option.targets?.length ?? 0)).toEqual([0, 1, 0]);
   });
@@ -197,8 +197,8 @@ describe('modal activated abilities choose the mode as part of activation (CR 60
     // Previously every mode's target slot was required, so Jitte could not be activated at all.
     const { jitteOptions } = jitteBoard('modal-activated-no-target', false);
     expect(jitteOptions.map((option) => option.data?.['modeLabel'])).toEqual([
-      'equipped creature gets +2/+2 until end of turn',
-      'you gain 2 life',
+      'Equipped creature gets +2/+2 until end of turn',
+      'You gain 2 life',
     ]);
   });
 
@@ -218,7 +218,7 @@ describe('modal activated abilities choose the mode as part of activation (CR 60
     expect(jitte.counters['charge']).toBe(1);
     const top = ctx.state.stack.at(-1);
     expect(top?.ability?.modes).toBeUndefined();
-    expect(top?.description).toMatch(/\[mode: target creature gets -1\/-1/);
+    expect(top?.description).toMatch(/\[mode: Target creature gets -1\/-1/);
 
     const { decisions } = pump(resolveTopOfStack(ctx));
     expect(decisions.some(isModeChoice)).toBe(false);
@@ -227,7 +227,7 @@ describe('modal activated abilities choose the mode as part of activation (CR 60
 
   it('a lifegain activation carries no target and cannot fizzle', () => {
     const { ctx, player, jitteOptions } = jitteBoard('modal-activated-life', true);
-    const life = jitteOptions.find((option) => option.data?.['modeLabel'] === 'you gain 2 life')!;
+    const life = jitteOptions.find((option) => option.data?.['modeLabel'] === 'You gain 2 life')!;
     const before = player.life;
     pump(
       applyPriorityAction(ctx, player, life.payload as PriorityActionPayload, {

@@ -208,6 +208,7 @@ export const SOURCE_FILES = [
   'packages/engine/src/cards/grammar/paired-forms.ts',
   'packages/engine/src/cards/grammar/pile-forms.ts',
   'packages/engine/src/cards/grammar/group-forms.ts',
+  'packages/engine/src/cards/grammar/sentence-case.ts',
   'packages/engine/src/cards/grammar/share-forms.ts',
   'packages/engine/src/cards/grammar/copy-forms.ts',
   'packages/engine/src/cards/grammar/moment-forms.ts',

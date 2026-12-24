@@ -11298,10 +11298,10 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       ]);
       await passUntil(
         page,
-        page.getByRole('button', { name: /Virulent Sliver: whenever/ }).first(),
+        page.getByRole('button', { name: /Virulent Sliver: Whenever/ }).first(),
       );
       await page
-        .getByRole('button', { name: /Virulent Sliver: whenever/ })
+        .getByRole('button', { name: /Virulent Sliver: Whenever/ })
         .first()
         .click();
       await passUntil(page, life(page, 'P2').filter({ hasText: '37' }));
