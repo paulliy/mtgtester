@@ -1772,6 +1772,9 @@ function parseActivatedLineForController(line: string, card: OracleCard): Activa
   // "X can't be 0" (Katara, Water Tribe's Hope).
   const nonzeroX = lower.match(/^(.+)\. x can't be 0$/);
   if (nonzeroX !== null) lower = nonzeroX[1] as string;
+  // "Spend only black mana on X" (Crypt Rats).
+  const xMana = lower.match(/^(.+)\. spend only (white|blue|black|red|green) mana on x$/);
+  if (xMana !== null) lower = xMana[1] as string;
   // Heirloom Epic: creatures may be tapped for the cost's mana, which is all generic there.
   const tapsCreatures = lower.match(
     /^((?:\{\d+\}).+)\. for each mana in this ability's activation cost, you may tap an untapped creature you control rather than pay that mana$/,
@@ -1800,12 +1803,18 @@ function parseActivatedLineForController(line: string, card: OracleCard): Activa
   if (printedSplit === null) return null;
   const printedCosts = parseActivationCosts(printedSplit.costText, card);
   if (printedCosts === null) return null;
-  const costs =
-    tapsCreatures === null
-      ? printedCosts
-      : printedCosts.map((cost) =>
-          cost.kind === 'mana' ? { ...cost, aid: 'tapCreatures' as const } : cost,
-        );
+  const xColor = xMana === null ? undefined : COLOR_WORDS[xMana[2] as string];
+  const costs = printedCosts.map((cost) =>
+    cost.kind !== 'mana'
+      ? cost
+      : {
+          ...cost,
+          ...(tapsCreatures === null ? {} : { aid: 'tapCreatures' as const }),
+          ...(xColor === undefined ? {} : { cost: { ...cost.cost, xColor } }),
+        },
+  );
+  if (xMana !== null && !costs.some((cost) => cost.kind === 'mana' && (cost.cost.x ?? 0) > 0))
+    return null;
   // Read below only for an ability of a permanent with one unmodal effect.
   if (nonzeroX !== null || costs.some((c) => c.kind === 'mana' && c.aid !== undefined)) {
     const announcesX = costs.some((c) => c.kind === 'mana' && (c.cost.x ?? 0) > 0);
@@ -2015,6 +2024,18 @@ function parseActivatedLineForController(line: string, card: OracleCard): Activa
   )
     return null;
 
+  // "Put this card from your hand onto the battlefield" (Urban Retreat) says the same by its effect.
+  const entersFromHand = effects.some((e) => e.op === 'putSourceFromHandOntoBattlefield');
+  if (
+    entersFromHand &&
+    (functionsElsewhere ||
+      oncePerTurn ||
+      costs.some((c) => c.kind !== 'mana' && c.kind !== 'returnPermanentToHand') ||
+      costs.filter((c) => c.kind === 'returnPermanentToHand').length > 1)
+  )
+    return null;
+  const functionsInHand = entersFromHand || costs.some((c) => c.kind === 'discardSelf');
+
   return {
     costs,
     timing,
@@ -2025,7 +2046,7 @@ function parseActivatedLineForController(line: string, card: OracleCard): Activa
     // "Discard this card" can only be paid from the hand, so the ability functions there
     // (CR 112.6a) — channel lands, Boseiju and Otawara. Without the zone the battlefield loop
     // would offer it and `canPayNonManaCosts` would refuse the cost, making it dead either way.
-    ...(costs.some((c) => c.kind === 'discardSelf') ? { zone: 'hand' as const } : {}),
+    ...(functionsInHand ? { zone: 'hand' as const } : {}),
     ability: {
       kind: 'activated',
       targets,
@@ -4851,6 +4872,20 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
   }
   // "You have hexproof" (Aegis of the Gods, Teyo, the Shieldmage), CR 702.11b.
   if (lower === 'you have hexproof') return [{ kind: 'controllerHexproof' }];
+  if (lower === 'you have protection from each of your opponents')
+    return [{ kind: 'controllerProtectedFromOpponents' }];
+  if (
+    card.subtypes.includes('Aura') &&
+    lower === "all creatures attack enchanted creature's controller each combat if able"
+  )
+    return [{ kind: 'allAttackEnchantedController' }];
+  {
+    const free = lower.match(
+      /^as long as you have (\w+) or more cards in hand, you may pay \{0\} rather than pay cycling costs$/,
+    );
+    const minHand = free === null ? null : parseAmount(free[1] as string);
+    if (minHand !== null) return [{ kind: 'freeCycling', minHand }];
+  }
   if (lower === "combat damage can't be prevented")
     return [{ kind: 'combatDamageCantBePrevented' }];
   // "If a player would gain life, that player gains no life instead" (Sulfuric Vortex): no other
@@ -5616,6 +5651,14 @@ function buildPathwayLand(card: OracleCard): {
 
 const MENTOR_TEXT =
   'Whenever this creature attacks, put a +1/+1 counter on target attacking creature with lesser power.';
+
+/** Keywords that make a creature token and attach the Equipment to it as it enters. */
+const ENTERS_EQUIPPED_TEXT: Readonly<Record<string, string>> = {
+  'for mirrodin!':
+    'When this Equipment enters, create a 2/2 red Rebel creature token, then attach this Equipment to it.',
+  'job select':
+    'When this Equipment enters, create a 1/1 colorless Hero creature token, then attach this Equipment to it.',
+};
 
 /** `filter`, and a commander besides (Timely Ward cast "if it targets a commander"). */
 function withCommander(filter: Selector | undefined): Selector {
@@ -6640,6 +6683,14 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         continue;
       }
     }
+    // For Mirrodin! (CR 702.163a) and job select (CR 702.182a), in the same way.
+    if (card.subtypes.includes('Equipment') && ENTERS_EQUIPPED_TEXT[lower] !== undefined) {
+      const equipped = parseTriggerLine(ENTERS_EQUIPPED_TEXT[lower], card) ?? [];
+      if (equipped.length > 0) {
+        triggers.push(...equipped.map((ability) => ({ ...ability, description: line })));
+        continue;
+      }
+    }
     // Sunburst (CR 702.44a): a +1/+1 counter for each color of mana spent if it enters as a
     // creature, a charge counter if it doesn't.
     if (lower === 'sunburst') {
@@ -7539,9 +7590,13 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
           continue;
         }
       }
-      const dynamic = lower.match(
-        /^~ enters (?:the battlefield )?with (?:a number of )?([+-][0-9]+[/][+-][0-9]+|[a-z]+) counters? on it equal to (.+)$/,
-      );
+      const dynamic =
+        lower.match(
+          /^~ enters (?:the battlefield )?with x ([+-][0-9]+[/][+-][0-9]+|[a-z]+) counters? on it, where x is (the greatest .+)$/,
+        ) ??
+        lower.match(
+          /^~ enters (?:the battlefield )?with (?:a number of )?([+-][0-9]+[/][+-][0-9]+|[a-z]+) counters? on it equal to (.+)$/,
+        );
       if (dynamic !== null) {
         const count = parseDynamicCountValue(dynamic[2] as string, card);
         if (count !== null) {

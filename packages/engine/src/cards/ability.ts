@@ -99,7 +99,14 @@ export type AbilityCost =
    * "Remove a +1/+1 counter from a creature you control" (Sage of Fables): the counters come off
    * one controlled permanent matching `selector`, chosen while paying, which may be the source.
    */
-  | { kind: 'removeCountersFromAmong'; counter: string; count: number; selector: Selector }
+  | {
+      kind: 'removeCountersFromAmong';
+      counter: string;
+      count: number;
+      selector: Selector;
+      /** "… or suspended card you own" (Rift Elemental): a time counter from one in exile. */
+      orSuspended?: true;
+    }
   /**
    * "Remove a counter from a permanent you control" (O'aka, Fain, Soul Diviner): one counter of
    * any kind, off one controlled permanent matching `selector`, both chosen while paying.
@@ -1467,7 +1474,25 @@ export type Effect =
    * replacements apply to the second half. If either object is gone, or they are the same object,
    * nothing moves.
    */
-  | { op: 'moveAllCounters'; from: EffectRef; to: EffectRef }
+  | {
+      op: 'moveAllCounters';
+      from: EffectRef;
+      to: EffectRef;
+      /** Only counters of this kind (Black Panther, Wakandan King). */
+      counter?: string;
+      /** "If one or more counters are moved this way": X is how many were. */
+      ifMoved?: Effect[];
+    }
+  /**
+   * "The next time you would draw a card this turn, … instead" (Words of Waste): each resolution
+   * replaces one draw (CR 614.11), and the drawing player follows `insteadOfDraw`.
+   */
+  | { op: 'replaceNextDraw'; insteadOfDraw: Effect[] }
+  /**
+   * "Put this card from your hand onto the battlefield" (Urban Retreat). `objectId` is the card as
+   * it was when the ability was activated: one that left the hand since is a new object (CR 400.7).
+   */
+  | { op: 'putSourceFromHandOntoBattlefield'; objectId?: string }
   /**
    * "Bolster N" (CR 701.39a): as it resolves, the controller chooses a creature with the least
    * toughness among creatures they control and puts N +1/+1 counters on it. Not a target.

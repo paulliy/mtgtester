@@ -76,6 +76,7 @@ const mana: Check = (value, path, issues) => {
   nonnegative(cost['colorless'], path + '.colorless', issues);
   optional(nonnegative)(cost['x'], path + '.x', issues);
   optional(nonnegative)(cost['snow'], path + '.snow', issues);
+  optional(color)(cost['xColor'], path + '.xColor', issues);
   const colored = cost['colored'];
   if (colored === null || typeof colored !== 'object')
     issue(path + '.colored', issues, 'expected colored components');
@@ -641,6 +642,8 @@ const effectExpressions = {
   grantCastFromGraveyardThisTurn: {},
   chosenPlayersLoseLifeAndSacrifice: { life: numberValue, filter: selector },
   moveAllCounters: {},
+  replaceNextDraw: {},
+  putSourceFromHandOntoBattlefield: {},
   bolster: { count: finite },
   distributeCountersFromSource: { selector: selector },
   distributeCounters: { total: numberValue, selector: selector },

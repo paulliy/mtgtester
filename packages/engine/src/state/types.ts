@@ -31,6 +31,7 @@ import type {
 } from '@mtg/shared';
 import type {
   CharacteristicChange,
+  Effect,
   ManaAbilitySpec,
   ManaEntry,
   TriggerWhen,
@@ -915,6 +916,12 @@ export interface EnginePlayerState extends PlayerState {
    * draw step (Reed Richards). Absent for none.
    */
   drawEventsThisTurn?: { all: number; afterDrawStepFirst: number };
+  /** Replacements of this player's next draws this turn, one draw each (Words of Waste). */
+  nextDrawsReplaced?: {
+    id: string;
+    source: { id: ObjectId; cardId: string; name: string; oracleId: OracleId };
+    instead: Effect[];
+  }[];
   /** Number of spells this player has cast during the current turn. */
   spellsCastThisTurn: number;
   /** Of those, the ones that were not creature spells ("you've cast a noncreature spell"). */

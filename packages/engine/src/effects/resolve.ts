@@ -122,6 +122,7 @@ import {
 } from '../state/objects';
 import {
   costSource,
+  suspendedCardsOf,
   blightable,
   graveyardCostCards,
   removableCounters,
@@ -1696,8 +1697,10 @@ function noteDrawEvent(player: EnginePlayerState, stepFirst: boolean): void {
 interface DrawReplacement {
   /** The static's own permanent and kind, stable while one draw event is being replaced. */
   id: string;
-  permanent: EnginePermanent;
+  permanent: Pick<EnginePermanent, 'id' | 'cardId' | 'name' | 'oracleId'>;
   controllerId: PlayerId;
+  /** "The next time you would draw a card this turn" (Words of Waste): what happens instead. */
+  once?: Effect[];
   /** Absent for Out of the Tombs, which returns a creature card instead of drawing. */
   rule?: Extract<RuleStatic, { kind: 'drawReplacement' }>;
 }
@@ -1742,6 +1745,20 @@ function drawReplacementsFor(
         !applied.has(permanent.id)
       )
         replacements.push({ id: permanent.id, permanent, controllerId: player.id });
+  if (count === 1) {
+    // Activating one twice makes two equal replacements: only the first is worth offering.
+    const offered = new Set<string>();
+    for (const next of player.nextDrawsReplaced ?? []) {
+      if (applied.has(next.id) || offered.has(next.source.id)) continue;
+      offered.add(next.source.id);
+      replacements.push({
+        id: next.id,
+        permanent: next.source,
+        controllerId: player.id,
+        once: next.instead,
+      });
+    }
+  }
   return replacements;
 }
 
@@ -1854,11 +1871,39 @@ function grantProtection(
   });
 }
 
+/** Take a time counter off a suspended card; losing the last one lets its owner play it. */
+function removeSuspendCounter(ctx: GameContext, card: EngineCardObject): void {
+  const ownerId = card.ownerId;
+  card.timeCounters = (card.timeCounters ?? 0) - 1;
+  emit(
+    ctx,
+    'suspendTimeCounterRemoved',
+    { player: ownerId, name: card.name, counters: card.timeCounters },
+    ownerId,
+  );
+  if (card.timeCounters > 0) return;
+  // "When the last time counter is removed from this card" triggers now and goes on the stack the
+  // next time a player would receive priority (CR 603.3).
+  ctx.state.pendingTriggers.push({
+    controllerId: ownerId,
+    sourceCardId: card.cardId,
+    sourceOracleId: card.oracleId,
+    sourceName: card.name,
+    ability: {
+      kind: 'triggered',
+      targets: [],
+      effects: [{ op: 'suspendPlay' }],
+      description: 'Suspend — play it without paying its mana cost',
+    },
+    scope: { triggerObjectId: card.id },
+  });
+}
+
 /** Out of the Tombs: "instead return a creature card … If you can't, you lose the game." */
 function* returnCreatureInsteadOfDrawing(
   ctx: GameContext,
   player: EnginePlayerState,
-  permanent: EnginePermanent,
+  permanent: DrawReplacement['permanent'],
 ): GameGen<void> {
   const creatures = player.graveyard.filter((card) =>
     getDefByOracleId(ctx, card.oracleId, card.name).types.includes('Creature'),
@@ -1884,25 +1929,11 @@ function* applyDrawReplacement(
   replacement: DrawReplacement,
   applied: ReadonlySet<string>,
 ): GameGen<number> {
-  const { rule, permanent } = replacement;
-  if (rule === undefined) {
-    // Out of the Tombs: the card returned to the battlefield is not a draw, so nothing was drawn.
-    yield* returnCreatureInsteadOfDrawing(ctx, player, permanent);
-    return 0;
-  }
+  const { rule, permanent, once } = replacement;
   const next = new Set([...applied, replacement.id]);
-  if (rule.emptyLibraryWins === true) {
-    // The draw is replaced even when the player can't win, so an empty library costs nothing.
-    winTheGame(ctx, player, permanent);
-    return 0;
-  }
-  debug(ctx, 'effect', `${permanent.name} replaces ${player.id}'s draw`);
-  // Read off the player's own tally: a draw can be sent back to them by another replacement (two
-  // opponents who each have Notion Thief).
-  const before = player.cardsDrawnThisTurn;
-  if (rule.instead !== undefined) {
-    // "Look at the top two cards … Then draw a card": the drawing player follows the instructions.
-    yield* executeAbility(
+  // The drawing player follows instructions in place of the draw, as if they were theirs.
+  const follow = (effects: Effect[]) =>
+    executeAbility(
       { ...ctx, drawReplacementsApplied: next },
       {
         id: permanent.id,
@@ -1911,9 +1942,35 @@ function* applyDrawReplacement(
         oracleId: permanent.oracleId,
         controllerId: player.id,
       },
-      { kind: 'activated', targets: [], effects: rule.instead },
+      { kind: 'activated', targets: [], effects },
       [],
     );
+  if (once !== undefined) {
+    debug(ctx, 'effect', `${permanent.name} replaces ${player.id}'s draw`);
+    player.nextDrawsReplaced = (player.nextDrawsReplaced ?? []).filter(
+      (entry) => entry.id !== replacement.id,
+    );
+    const drawnBefore = player.cardsDrawnThisTurn;
+    yield* follow(once);
+    return player.cardsDrawnThisTurn - drawnBefore;
+  }
+  if (rule === undefined) {
+    // Out of the Tombs: the card returned to the battlefield is not a draw, so nothing was drawn.
+    yield* returnCreatureInsteadOfDrawing(ctx, player, permanent);
+    return 0;
+  }
+  if (rule.emptyLibraryWins === true) {
+    // The draw is replaced even when the player can't win, so an empty library costs nothing.
+    winTheGame(ctx, player, { ...permanent, controllerId: replacement.controllerId });
+    return 0;
+  }
+  debug(ctx, 'effect', `${permanent.name} replaces ${player.id}'s draw`);
+  // Read off the player's own tally: a draw can be sent back to them by another replacement (two
+  // opponents who each have Notion Thief).
+  const before = player.cardsDrawnThisTurn;
+  if (rule.instead !== undefined) {
+    // "Look at the top two cards … Then draw a card".
+    yield* follow(rule.instead);
     return player.cardsDrawnThisTurn - before;
   }
   // Players who draw together do so in turn order from the active player (CR 121.2b).
@@ -9676,7 +9733,10 @@ function* executeAbilityEffects(
           noop(ctx, 'moveAllCounters.sameObject', 'nothingQualifies');
           break;
         }
-        const moving = Object.entries(from.counters).filter(([, count]) => count > 0);
+        const moving = Object.entries(from.counters).filter(
+          ([counter, count]) =>
+            count > 0 && (effect.counter === undefined || counter === effect.counter),
+        );
         for (const [counter] of moving) delete from.counters[counter];
         if (moving.length > 0) expireCounterBoundAttackRestrictions(from);
         queueVanishingSacrifice(
@@ -9688,6 +9748,29 @@ function* executeAbilityEffects(
           emit(ctx, 'removeCounter', { target: from.name, counter, count });
           yield* addCounters(ctx, source, to, counter, count);
         }
+        const moved = moving.reduce((sum, [, count]) => sum + count, 0);
+        if (effect.ifMoved !== undefined && moved > 0) yield* runWith(effect.ifMoved, { x: moved });
+        break;
+      }
+      case 'replaceNextDraw':
+        (controller.nextDrawsReplaced ??= []).push({
+          id: `eff-${ctx.state.nextObjectNum++}`,
+          source: {
+            id: (source.id ?? source.cardId) as ObjectId,
+            cardId: source.cardId,
+            name: source.name,
+            oracleId: source.oracleId,
+          },
+          instead: effect.insteadOfDraw,
+        });
+        break;
+      case 'putSourceFromHandOntoBattlefield': {
+        const card = controller.hand.find((candidate) => candidate.id === effect.objectId);
+        if (card === undefined) {
+          noop(ctx, 'putSourceFromHandOntoBattlefield.gone', 'objectGone');
+          break;
+        }
+        yield* moveObject(ctx, card, { zone: 'battlefield', controllerId: controller.id });
         break;
       }
       case 'mayPayLifeForTriggerPowerAndCounter': {
@@ -10772,30 +10855,7 @@ function* executeAbilityEffects(
         // checked again on resolution).
         const card = ctx.state.exile.find((candidate) => candidate.id === scope.triggerObjectId);
         if (card === undefined || (card.timeCounters ?? 0) <= 0) break;
-        card.timeCounters = card.timeCounters! - 1;
-        emit(
-          ctx,
-          'suspendTimeCounterRemoved',
-          { player: controller.id, name: card.name, counters: card.timeCounters },
-          controller.id,
-        );
-        if (card.timeCounters === 0) {
-          // "When the last time counter is removed from this card" triggers now and goes on the
-          // stack the next time a player would receive priority (CR 603.3).
-          ctx.state.pendingTriggers.push({
-            controllerId: controller.id,
-            sourceCardId: card.cardId,
-            sourceOracleId: card.oracleId,
-            sourceName: card.name,
-            ability: {
-              kind: 'triggered',
-              targets: [],
-              effects: [{ op: 'suspendPlay' }],
-              description: 'Suspend — play it without paying its mana cost',
-            },
-            scope: { triggerObjectId: card.id },
-          });
-        }
+        removeSuspendCounter(ctx, card);
         break;
       }
       case 'suspendPlay':
@@ -19676,14 +19736,18 @@ function* payAbilityCostsNow(
         break;
       }
       case 'removeCountersFromAmong': {
-        const options = ctx.state.battlefield.filter(
-          (candidate) =>
-            candidate.controllerId === player.id &&
-            (candidate.counters[cost.counter] ?? 0) >= cost.count &&
-            matchesSelector(ctx, candidate, cost.selector, costSource(perm)),
-        );
-        if (options.length === 0) throw new Error('engine bug: counter cost became unpayable');
-        let chosen = options[0] as EnginePermanent;
+        const options: (EnginePermanent | EngineCardObject)[] = [
+          ...ctx.state.battlefield.filter(
+            (candidate) =>
+              candidate.controllerId === player.id &&
+              (candidate.counters[cost.counter] ?? 0) >= cost.count &&
+              matchesSelector(ctx, candidate, cost.selector, costSource(perm)),
+          ),
+          ...(cost.orSuspended === true ? suspendedCardsOf(ctx, player.id) : []),
+        ];
+        const first = options[0];
+        if (first === undefined) throw new Error('engine bug: counter cost became unpayable');
+        let chosen = first;
         if (options.length > 1) {
           const outcome = yield {
             decisionType: 'general',
@@ -19698,6 +19762,10 @@ function* payAbilityCostsNow(
           const picked = options[outcome.index];
           if (picked === undefined) throw new Error('engine bug: counter cost choice was invalid');
           chosen = picked;
+        }
+        if (!('counters' in chosen)) {
+          removeSuspendCounter(ctx, chosen);
+          break;
         }
         const before = chosen.counters[cost.counter] ?? 0;
         chosen.counters[cost.counter] = before - cost.count;

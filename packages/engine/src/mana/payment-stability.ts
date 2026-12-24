@@ -705,6 +705,9 @@ const RULES_IRRELEVANT_TO_PRODUCTION: ReadonlySet<string> = new Set([
   // hexproof, combat damage, and land plays and draws, none of which a payment makes.
   'blockRestriction',
   'controllerHexproof',
+  'controllerProtectedFromOpponents',
+  'allAttackEnchantedController',
+  'freeCycling',
   'combatDamageCantBePrevented',
   'cantPlayLands',
   'drawLimit',

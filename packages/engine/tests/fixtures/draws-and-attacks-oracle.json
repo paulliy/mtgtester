@@ -1,0 +1,450 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-24",
+  "cards": [
+    {
+      "sha256": "20cc0da31652ebb1607fec0398aa6e51b03223ce04d172aebd4bd30ed0c0c0e5",
+      "card": {
+        "oracleId": "d4fddf20-6b3a-42c3-a245-002dacbb4725",
+        "scryfallId": "aa192912-c9ee-403f-8a46-a338c9edb4b9",
+        "name": "Absolute Virtue",
+        "manaCost": "{6}{W}{U}",
+        "cmc": 8,
+        "colors": [
+          "U",
+          "W"
+        ],
+        "colorIdentity": [
+          "U",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Avatar Warrior",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Avatar",
+          "Warrior"
+        ],
+        "oracleText": "This spell can't be countered.\nFlying\nYou have protection from each of your opponents. (You can't be dealt damage, enchanted, or targeted by anything controlled by your opponents.)",
+        "power": "8",
+        "toughness": "8",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "4d537e219e9e4ef05432425342fe3f6f56f42564827934a3c8369b2c1e0ba2a0",
+      "card": {
+        "oracleId": "934094d6-c897-4ae2-89cd-08d106600d3c",
+        "scryfallId": "5e56a516-d71a-49c4-a929-9a8973125d3c",
+        "name": "Ambitious Dragonborn",
+        "manaCost": "{3}{G}",
+        "cmc": 4,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Dragon Barbarian",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Dragon",
+          "Barbarian"
+        ],
+        "oracleText": "This creature enters with X +1/+1 counters on it, where X is the greatest power among creatures you control and creature cards in your graveyard.",
+        "power": "0",
+        "toughness": "0",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "6f740ce842d1294c8c061c8c0bb1b661de2760f6af095b776ffd3bebcff32c80",
+      "card": {
+        "oracleId": "48deff27-b421-430b-a484-55b4a593010a",
+        "scryfallId": "a1b11ef2-2285-40eb-b11c-223c159e3d1f",
+        "name": "Black Panther, Wakandan King",
+        "manaCost": "{G}{W}",
+        "cmc": 2,
+        "colors": [
+          "G",
+          "W"
+        ],
+        "colorIdentity": [
+          "G",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Human Noble Hero",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Noble",
+          "Hero"
+        ],
+        "oracleText": "First strike\nSurvey the Realm — Whenever Black Panther or another creature you control enters, put a +1/+1 counter on target land you control.\nMine Vibranium — {3}: Move all +1/+1 counters from target land you control onto target creature. If one or more +1/+1 counters are moved this way, you gain that much life and draw a card.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Mine Vibranium",
+          "First strike",
+          "Survey the Realm"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "2dade64fb737c9f756d5d6d6ee7e38f03db042b92040c0b25404e574f1d0715f",
+      "card": {
+        "oracleId": "104095ed-55e3-408e-bf70-4fe06bb16d2f",
+        "scryfallId": "96916db2-5121-4ff1-880c-369744f11ecf",
+        "name": "Crypt Rats",
+        "manaCost": "{2}{B}",
+        "cmc": 3,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Rat",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Rat"
+        ],
+        "oracleText": "{X}: This creature deals X damage to each creature and each player. Spend only black mana on X.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "4df10248cf23e91912028ca8ad4de793f0c8d7a121b3e0e98cd41187ec5566f3",
+      "card": {
+        "oracleId": "4cd4c6da-a84e-4cba-893b-799a7cb5c411",
+        "scryfallId": "5456b036-231e-4a64-b060-0709f5254664",
+        "name": "Dragonwing Glider",
+        "manaCost": "{3}{R}{R}",
+        "cmc": 5,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Artifact — Equipment",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Equipment"
+        ],
+        "oracleText": "For Mirrodin! (When this Equipment enters, create a 2/2 red Rebel creature token, then attach this to it.)\nEquipped creature gets +2/+2 and has flying and haste.\nEquip {3}{R}{R}",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "For Mirrodin!",
+          "Equip"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "462d74b710e94b7d2053315c0add6c869e4e02e0ada58e059c1c75b8c300f02f",
+      "card": {
+        "oracleId": "e1b8a89a-b308-4fc5-ada7-61de6e21b7f9",
+        "scryfallId": "286be1fb-8ed2-4228-9df8-0ea413714778",
+        "name": "New Perspectives",
+        "manaCost": "{5}{U}",
+        "cmc": 6,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "When this enchantment enters, draw three cards.\nAs long as you have seven or more cards in hand, you may pay {0} rather than pay cycling costs.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "79542b7c2c0b70a31680c6bfcbafba20e22c06adf208c2887b43d56930349980",
+      "card": {
+        "oracleId": "c5f360dc-fe4e-4796-b5c1-468cbd0f6d24",
+        "scryfallId": "0e69ba61-8c16-4112-9601-fac978b88667",
+        "name": "Public Enemy",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant creature\nAll creatures attack enchanted creature's controller each combat if able.\nWhen enchanted creature dies, draw a card.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "bd64bf08e6bbb17ac8905e6d974f105a0308c1cd1765db1c0edd985982a7b67d",
+      "card": {
+        "oracleId": "e9602731-2e8e-44ea-96a1-6b38e1efbbd9",
+        "scryfallId": "39dd1bc9-734b-41c6-941f-f9ed5eaa2337",
+        "name": "Rift Elemental",
+        "manaCost": "{R}",
+        "cmc": 1,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Elemental",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elemental"
+        ],
+        "oracleText": "{1}{R}, Remove a time counter from a permanent you control or suspended card you own: This creature gets +2/+0 until end of turn.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f6c1706e1c9e4654ec809106a0ed6bd0dceab03ef1d01242d0e80bea2f05cbf0",
+      "card": {
+        "oracleId": "9b8b5812-73bd-453e-bdff-aad1fafa9226",
+        "scryfallId": "11f1d378-c78c-402a-ac46-2d32598c23e7",
+        "name": "Samurai's Katana",
+        "manaCost": "{2}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Artifact — Equipment",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Equipment"
+        ],
+        "oracleText": "Job select (When this Equipment enters, create a 1/1 colorless Hero creature token, then attach this to it.)\nEquipped creature gets +2/+2, has trample and haste, and is a Samurai in addition to its other types.\nMurasame — Equip {5}",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Murasame",
+          "Job select",
+          "Equip"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "08a131436e625ac6b3bf953b84e17263a353ae6f9fed068411631ab1668a3270",
+      "card": {
+        "oracleId": "6b78e417-44f8-4ab6-9d3c-e71704fc648e",
+        "scryfallId": "11b3f96c-138e-431e-a1d6-5ebae4cb6b2f",
+        "name": "The Great Mound",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: Add {C}.\n{3}, {T}: Create a tapped Vibranium token. (It's an artifact with indestructible and \"{T}: Add {C}. This mana can't be spent to cast a nonartifact spell.\")\n{6}, {T}: Draw a card.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "7cc63c053107775070e71d17de5687f55f520e2c06059f8ea9225b5886c9d286",
+      "card": {
+        "oracleId": "18290c4b-cff6-4ee5-a487-fe0d5706d3de",
+        "scryfallId": "2581f320-8238-413d-ab04-d5535da55630",
+        "name": "Urban Retreat",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [
+          "G",
+          "U",
+          "W"
+        ],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "This land enters tapped.\n{T}: Add {G}, {W}, or {U}.\n{2}, Return a tapped creature you control to its owner's hand: Put this card from your hand onto the battlefield. Activate only as a sorcery.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c78408e091f459d8b179f25e140c9dccfcc02f0d1e8eb1015552e7bf44ab75ee",
+      "card": {
+        "oracleId": "1bea6d02-186e-46d8-b788-d4cc37dbb480",
+        "scryfallId": "2212e15b-5deb-4ab8-9f6f-7991e750e21a",
+        "name": "Vibranium Mining Mech",
+        "manaCost": "{4}",
+        "cmc": 4,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact — Vehicle",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Vehicle"
+        ],
+        "oracleText": "Trample\nWhenever this Vehicle enters or attacks, create a tapped Vibranium token. (It's an artifact with indestructible and \"{T}: Add {C}. This mana can't be spent to cast a nonartifact spell.\")\n{2}: This Vehicle gets +1/+0 until end of turn.\nCrew 2",
+        "power": "6",
+        "toughness": "6",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Crew",
+          "Trample"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "07ad8e579182678233640e9517f9bbd0ae226d5d01a722750dcf6e80aef35630",
+      "card": {
+        "oracleId": "3fe5cfcd-b25f-49d8-9f60-8b4c388a9c68",
+        "scryfallId": "d2dcb8ed-23e7-4cee-9f43-042232c6035a",
+        "name": "Words of Waste",
+        "manaCost": "{2}{B}",
+        "cmc": 3,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "{1}: The next time you would draw a card this turn, each opponent discards a card instead.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

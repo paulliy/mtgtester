@@ -17731,66 +17731,6 @@ const BATCH_CHUNK_009: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '2d0c73da-ed8c-44fc-abd9-7c344b1f890d',
-    name: 'Silklash Spider',
-    handledLines: ['{X}{G}{G}: ~ deals X damage to each creature with flying.'],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 0,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 0,
-                  R: 0,
-                  G: 2,
-                },
-                colorless: 0,
-                x: 1,
-              },
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'damageEach',
-                selector: {
-                  kind: 'allOf',
-                  of: [
-                    {
-                      kind: 'type',
-                      value: 'Creature',
-                    },
-                    {
-                      kind: 'hasKeyword',
-                      keyword: 'flying',
-                    },
-                  ],
-                },
-                amount: {
-                  kind: 'xValue',
-                },
-              },
-            ],
-            description: '{X}{G}{G}: This creature deals X damage to each creature with flying.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-009',
-    patchSha256: '5532dc2ffc6a9af3f2c005ed2821709ea1697138917553ca282a1b8a31a8a6c0',
-    behaviorSha256: '1daef896967158c8d0438818ef383cdc7d42066ec1b1d6c0a6bea0c4b132ad13',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: '1f2d6cf4-b8f4-440f-ac08-ca47ada868ac',
     name: 'Slobad, Goblin Tinkerer',
     handledLines: [
@@ -25849,56 +25789,6 @@ const BATCH_CHUNK_013: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-013',
     patchSha256: '8c0b969ef9eae7513910a0a6344b572120596c6df199f614d34fbbb4e86c5c20',
     behaviorSha256: 'b997a9d66b1d80668abc8d819cd8e19328ed997e51d5535701e4bf1150eeba26',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'bd31c248-8b3f-4fa5-a639-19b0e37b15c3',
-    name: "Kemba's Banner",
-    handledLines: ['For Mirrodin!'],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'createToken',
-              spec: {
-                name: 'Rebel',
-                typeLine: 'Creature — Rebel',
-                types: ['Creature'],
-                subtypes: ['Rebel'],
-                colors: ['R'],
-                power: 2,
-                toughness: 2,
-              },
-              count: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-            {
-              op: 'attach',
-              what: 'source',
-              to: 'createdToken',
-            },
-          ],
-          description:
-            'For Mirrodin! When this Equipment enters, create a 2/2 red Rebel creature token, then attach this to it.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-013',
-    patchSha256: 'cf191e2002b266aca772239c5305c7e9aa043aa24078d61a5172e0d9a5bf2c0b',
-    behaviorSha256: 'a3addad2e2350941bf62bf5b4727372a38e09e8746a6697bcee2ce03717b8062',
     acceptedBy: 'main-thread',
   },
   {

@@ -4,7 +4,7 @@ import { EngineBudgetError } from '../errors';
 import { CLUE, FOOD, TREASURE } from '../cards/tokens';
 import { counterCount, expireCounterBoundAttackRestrictions, setCounterCount } from './counters';
 import { offBattlefieldSubtypes, offBattlefieldTypes } from './off-battlefield-types';
-import { playerProtectedFromEverything } from './phasing';
+import { playerProtectedFromSourceOf } from './phasing';
 import { roomDefinition, selectedPermanentDefinition } from '../cards/spell-faces';
 import type { RoomDoor } from '../cards/spell-faces';
 import { assertTriggerEventFamily } from '../cards/trigger-contracts';
@@ -3554,7 +3554,7 @@ function enchantableHosts(
     // this implementation were not yet battlefield objects.
     if (host !== undefined && ctx.enteringTogether?.has(host.cardId) === true) return false;
     return host === undefined
-      ? !playerProtectedFromEverything(ctx, id)
+      ? !playerProtectedFromSourceOf(ctx, id, controllerId)
       : !hasProtectionFrom(ctx, host, def);
   });
 }

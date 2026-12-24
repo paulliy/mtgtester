@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "card": "Rift Elemental",
+  "supportCards": [
+    {
+      "name": "Scenario Ember",
+      "typeLine": "Sorcery",
+      "manaCost": "{3}{R}",
+      "oracleText": "You gain 3 life.\nSuspend 1—{R}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "rift-elemental-suspended",
+      "title": "Rift Elemental: hurry a suspended spell",
+      "clauses": [1],
+      "instructions": [
+        "Suspend Scenario Ember, then activate Rift Elemental and remove its only time counter."
+      ],
+      "expectedOutcome": "Scenario Ember is cast for free, so you’re at 43 life, and Rift Elemental is 3/1.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Ember"],
+          "battlefield": ["Rift Elemental", "Mountain", "Mountain", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Suspend Scenario Ember/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Rift Elemental/"
+        },
+        {
+          "player": "P1",
+          "choose": "/without paying its mana cost/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "stats": {
+            "card": "Rift Elemental",
+            "power": 3,
+            "toughness": 1
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Ember"]
+          }
+        }
+      ]
+    }
+  ]
+}

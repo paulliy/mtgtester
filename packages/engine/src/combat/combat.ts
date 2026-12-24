@@ -216,6 +216,13 @@ function attackRequirementsFor(ctx: GameContext, creature: EnginePermanent): Att
       attacksOneOf(opponents.filter((opponent) => opponent.life === most).map((p) => p.id)),
     );
   }
+  // "All creatures attack enchanted creature's controller each combat if able" (Public Enemy).
+  for (const entry of gatherRuleStatics(ctx)) {
+    if (entry.static.kind !== 'allAttackEnchantedController') continue;
+    const aura = ctx.state.battlefield.find((perm) => perm.cardId === entry.sourceCardId);
+    const host = ctx.state.battlefield.find((perm) => perm.id === aura?.attachedTo);
+    if (host !== undefined) requirements.push(attacksPlayer(host.controllerId));
+  }
   return requirements;
 }
 

@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "card": "Dragonwing Glider",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "dragonwing-glider-rebel",
+      "title": "Dragonwing Glider: a Rebel that attacks at once",
+      "clauses": [1, 2],
+      "instructions": ["Cast Dragonwing Glider, then attack P2 with the Rebel."],
+      "expectedOutcome": "The Rebel is a 4/4 with flying and haste, and P2 is at 36 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Dragonwing Glider"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Dragonwing Glider/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Rebel",
+            "power": 4,
+            "toughness": 4
+          }
+        },
+        {
+          "keywords": {
+            "card": "Rebel",
+            "has": ["flying", "haste"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      }
+    },
+    {
+      "id": "dragonwing-glider-equip",
+      "title": "Dragonwing Glider: equip another creature",
+      "clauses": [2, 3],
+      "instructions": ["Equip Dragonwing Glider to Scenario Bear."],
+      "expectedOutcome": "Scenario Bear is a 4/4 with flying.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Dragonwing Glider",
+            "Scenario Bear",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Equip/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 4,
+            "toughness": 4
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Bear",
+            "has": ["flying", "haste"]
+          }
+        }
+      ]
+    }
+  ]
+}

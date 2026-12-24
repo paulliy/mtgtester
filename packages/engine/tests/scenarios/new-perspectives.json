@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "card": "New Perspectives",
+  "supportCards": [
+    {
+      "name": "Scenario Beast",
+      "typeLine": "Creature — Beast",
+      "manaCost": "{4}{G}",
+      "oracleText": "Cycling {2}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "new-perspectives-free-cycling",
+      "title": "New Perspectives: cycle for free",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast New Perspectives and draw three cards, then cycle Scenario Beast with no lands left."
+      ],
+      "expectedOutcome": "Scenario Beast is in your graveyard, and you drew a fourth card.",
+      "seats": {
+        "P1": {
+          "hand": ["New Perspectives", "Scenario Beast", "Swamp", "Swamp", "Swamp"],
+          "battlefield": ["Island", "Island", "Island", "Island", "Island", "Island"],
+          "libraryTop": ["Forest", "Mountain", "Plains", "Wastes"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast New Perspectives/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Cycling/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Beast"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Forest", "Mountain", "Plains", "Wastes"]
+          }
+        }
+      ]
+    }
+  ]
+}
