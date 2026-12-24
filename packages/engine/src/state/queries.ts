@@ -499,6 +499,9 @@ export function cardZoneCandidate(
     isCommander: card.isCommander,
     ownerId: card.ownerId,
     name: card.name,
+    get hasManaAbility() {
+      return def.manaAbilities.length > 0;
+    },
     ...(card.zone === 'graveyard' && card.enteredGraveyard?.turn === ctx.state.turnNumber
       ? {
           putIntoGraveyardThisTurn: card.enteredGraveyard.fromBattlefield

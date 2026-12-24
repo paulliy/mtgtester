@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "card": "Bonecache Overseer",
+  "supportCards": [
+    {
+      "name": "Scenario Relic",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": "{1}, Exile this card from your graveyard: You gain 2 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "bonecache-overseer-dig",
+      "title": "Bonecache Overseer: three relics",
+      "clauses": [1],
+      "instructions": [
+        "Exile three Scenario Relics from your graveyard for 2 life each. Then use Bonecache Overseer."
+      ],
+      "expectedOutcome": "You have 45 life and drew Island.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Bonecache Overseer", "Wastes", "Wastes", "Wastes"],
+          "graveyard": ["Scenario Relic", "Scenario Relic", "Scenario Relic"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Scenario Relic/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Scenario Relic/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Scenario Relic/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Bonecache Overseer/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 45
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -315,6 +315,22 @@ function parseActivationConditionUntraced(text: string, card: OracleCard): Condi
     return selector === null ? null : { kind: 'opponentControlsMore', selector };
   }
   if (text === 'you created a token this turn') return { kind: 'createdTokenThisTurn' };
+  // Bonecache Overseer.
+  const leftOrFood = text.match(
+    /^(\w+) or more cards left your graveyard this turn or if you've sacrificed a food this turn$/,
+  );
+  if (leftOrFood !== null) {
+    const n = parseAmount(leftOrFood[1] as string);
+    return n === null
+      ? null
+      : {
+          kind: 'anyOf',
+          of: [
+            { kind: 'cardsLeftYourGraveyardThisTurn', n },
+            { kind: 'turnHistoryHappened', event: 'foodSacrificed' },
+          ],
+        };
+  }
   // "If you played a land this turn" (River of Tears).
   if (text === 'you played a land this turn' || text === "you've played a land this turn")
     return { kind: 'playerStat', who: 'you', stat: 'landsPlayedThisTurn', cmp: '>=', n: 1 };

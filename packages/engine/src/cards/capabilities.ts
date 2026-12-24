@@ -423,14 +423,14 @@ const shapes = {
       array: {
         object: {
           filter: { node: 'Selector' },
-          put: { object: { to: leaf, tapped: leaf, may: leaf, declined: leaf } },
+          put: { object: { to: leaf, tapped: leaf, may: leaf, declined: leaf, reveal: leaf } },
           effects: { array: { node: 'Effect' } },
         } satisfies Fields<Objects<Extract<Effect, { op: 'revealTopThen' }>['branches'][number]>>,
       },
     },
     elseBranch: {
       object: {
-        put: { object: { to: leaf, tapped: leaf, may: leaf, declined: leaf } },
+        put: { object: { to: leaf, tapped: leaf, may: leaf, declined: leaf, reveal: leaf } },
         effects: { array: { node: 'Effect' } },
       } satisfies Fields<Objects<Extract<Effect, { op: 'revealTopThen' }>['elseBranch']>>,
     },
@@ -575,6 +575,11 @@ const shapes = {
     controller: leaf,
     affectedPlayer: leaf,
     sameObject: leaf,
+    ownedByYou: leaf,
+    at: leaf,
+    haste: leaf,
+    lostLifeThisTurn: leaf,
+    andGraveyard: leaf,
     entersHaste: leaf,
     drawCount: leaf,
     millCount: leaf,
@@ -1035,6 +1040,7 @@ const shapes = {
   } satisfies Fields<Objects<Selector>>,
   Value: {
     kind: leaf,
+    atLeast: leaf,
     orAsMany: leaf,
     players: leaf,
     n: leaf,
@@ -2022,6 +2028,8 @@ const families = {
       isModified: true,
       powerEqualsToughness: true,
       hasTapAbility: true,
+      hasManaAbility: true,
+      sharesNameWithAnother: true,
       hasAdventure: true,
       toughnessAtLeast: true,
       toughnessAtMost: true,
@@ -2257,6 +2265,7 @@ const families = {
       youAttackedThisTurn: true,
       turnHistoryCount: true,
       turnHistoryHappened: true,
+      cardsLeftYourGraveyardThisTurn: true,
       sourceInGraveyard: true,
       not: true,
     } satisfies Record<Extract<Condition['kind'], string | number>, true>,

@@ -440,7 +440,8 @@ export type Value =
   | { kind: 'lifeTotal'; scope?: 'you' | 'eventPlayer' }
   | { kind: 'countOpponentsWithFewerCreatures' }
   /** "The number of opponents who control more lands than you" (Priest of the Blessed Graf). */
-  | { kind: 'opponentsControllingMore'; selector: Selector; orAsMany?: true }
+  /** `atLeast`: "at least two more lands than you" (Surveyor's Scope). */
+  | { kind: 'opponentsControllingMore'; selector: Selector; orAsMany?: true; atLeast?: number }
   /** "For each of its colors" about a target, as it last was (Breathe Your Last, CR 608.2h). */
   | { kind: 'colorsOfTarget'; target: EffectRef }
   /** "The number of Curses attached to them" (Curse of Thirst): the trigger's player. */

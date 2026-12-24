@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "card": "Surveyor's Scope",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "surveyors-scope-catch-up",
+      "title": "Surveyor's Scope: catch up",
+      "clauses": [1],
+      "instructions": [
+        "Use Surveyor's Scope with one land while P2 and P3 have three each. Find Forest and Island."
+      ],
+      "expectedOutcome": "Forest and Island are on the battlefield.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Surveyor's Scope", "Plains"],
+          "libraryTop": ["Forest", "Island"]
+        },
+        "P2": {
+          "battlefield": ["Wastes", "Wastes", "Wastes"]
+        },
+        "P3": {
+          "battlefield": ["Wastes", "Wastes", "Wastes"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Surveyor's Scope/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Forest/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Island/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Forest", "Island", "Plains"]
+          }
+        }
+      ]
+    }
+  ]
+}

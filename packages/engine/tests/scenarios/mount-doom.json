@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "card": "Mount Doom",
+  "supportCards": [
+    {
+      "name": "Scenario Crown",
+      "typeLine": "Legendary Artifact",
+      "manaCost": "{2}",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Ghoul",
+      "typeLine": "Creature — Zombie",
+      "manaCost": "{3}",
+      "oracleText": "",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "mount-doom-cast-it-in",
+      "title": "Mount Doom: cast it into the fire",
+      "clauses": [3],
+      "instructions": [
+        "Use the last ability of Mount Doom, sacrificing Scenario Crown. Spare Scenario Bear and Scenario Ghoul."
+      ],
+      "expectedOutcome": "P2’s Scenario Ogre is destroyed.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Mount Doom",
+            "Scenario Crown",
+            "Scenario Bear",
+            "Scenario Ghoul",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain"
+          ]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Mount Doom.*Choose up to two/i"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Ghoul/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear", "Scenario Ghoul"],
+            "lacks": ["Mount Doom", "Scenario Crown"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

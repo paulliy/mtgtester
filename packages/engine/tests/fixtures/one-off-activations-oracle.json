@@ -1,0 +1,688 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-24",
+  "cards": [
+    {
+      "sha256": "0c05ec186ab6da0d5998227469557d522fcfd8e2a65434a5e11018dd50bd7e04",
+      "card": {
+        "oracleId": "68cc5065-0514-4adf-885f-da554e1db00a",
+        "scryfallId": "f2e0f538-5825-47e9-883c-3ec6fd5b25ea",
+        "name": "Abyssal Harvester",
+        "manaCost": "{1}{B}{B}",
+        "cmc": 3,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Demon Warlock",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Demon",
+          "Warlock"
+        ],
+        "oracleText": "{T}: Exile target creature card from a graveyard that was put there this turn. Create a token that's a copy of it, except it's a Nightmare in addition to its other types. Then exile all other Nightmare tokens you control.",
+        "power": "3",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "8f2205c58a5957545743196e46a88f9fc5665835d89cb7c666c54132197adb97",
+      "card": {
+        "oracleId": "0fdfe986-0216-468b-aac8-bbcf588fd894",
+        "scryfallId": "f5ecf811-2efc-4fa6-9af8-ef09f559ec1a",
+        "name": "Arcum Dagsson",
+        "manaCost": "{3}{U}",
+        "cmc": 4,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Legendary Creature — Human Artificer",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Artificer"
+        ],
+        "oracleText": "{T}: Target artifact creature's controller sacrifices it. That player may search their library for a noncreature artifact card, put it onto the battlefield, then shuffle.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c118e4c896fecdb7a0b3ee365e87ffd888fb3d3cec9bbea998f6bb2aa03c5bbf",
+      "card": {
+        "oracleId": "be3c7e4c-81fd-49e7-8fb5-5eb83994dafd",
+        "scryfallId": "82defb87-237f-4b77-9673-5bf00607148f",
+        "name": "Bonecache Overseer",
+        "manaCost": "{B}",
+        "cmc": 1,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Creature — Squirrel Warlock",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Squirrel",
+          "Warlock"
+        ],
+        "oracleText": "{T}, Pay 1 life: Draw a card. Activate only if three or more cards left your graveyard this turn or if you've sacrificed a Food this turn.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "674085640fdc3d9f3a786676d7d0a79226aeeaa43d14ca2ec2790c802bba69f8",
+      "card": {
+        "oracleId": "011ff7a5-6bce-4784-a19b-e74f7b49b8f1",
+        "scryfallId": "34b64d10-c012-4370-b475-755c4025a348",
+        "name": "Campfire",
+        "manaCost": "{1}",
+        "cmc": 1,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "{1}, {T}: You gain 2 life.\n{2}, {T}, Exile this artifact: Put all commanders you own from the command zone and from your graveyard into your hand. Then shuffle your graveyard into your library.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f1bb252509275a5605461d2e7bf8f72f516edffb034b6f78931ce7ebf2a4319f",
+      "card": {
+        "oracleId": "84856b92-5ce8-47f3-9a1c-78d6a3e26aca",
+        "scryfallId": "e28eac1e-adc7-4f8d-b206-bef09ba07d38",
+        "name": "Eden, Seat of the Sanctum",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Land — Town",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [
+          "Town"
+        ],
+        "oracleText": "{T}: Add {C}.\n{5}, {T}: Mill two cards. Then you may sacrifice this land. When you do, return another target permanent card from your graveyard to your hand.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Mill"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "5fdc71563e95a40ff3d9d39e25e77f668b228ad97a00ae1066650537ee9540ee",
+      "card": {
+        "oracleId": "c4033d97-769f-4811-8b11-f85b8817b7a2",
+        "scryfallId": "f436df63-41b9-416d-8e41-035261d4d0cc",
+        "name": "Endless Sands",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Land — Desert",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [
+          "Desert"
+        ],
+        "oracleText": "{T}: Add {C}.\n{2}, {T}: Exile target creature you control.\n{4}, {T}, Sacrifice this land: Return each creature card exiled with this land to the battlefield under its owner's control.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "db9a487543d273e219bd3d7db45986adb382a641a590d4697b0fc214bcd0a86e",
+      "card": {
+        "oracleId": "4ef583ab-e0a0-4e4b-bd65-af766038b1fd",
+        "scryfallId": "8ac39c01-127f-4471-bc74-11a90c48e306",
+        "name": "Ghost Vacuum",
+        "manaCost": "{1}",
+        "cmc": 1,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: Exile target card from a graveyard.\n{6}, {T}, Sacrifice this artifact: Put each creature card exiled with this artifact onto the battlefield under your control with a flying counter on it. Each of them is a 1/1 Spirit in addition to its other types. Activate only as a sorcery.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "9c0d6a06e911cab4d2cec957cab4cbfab51be2e0992af79b1ecb2474f8360684",
+      "card": {
+        "oracleId": "bf89bd6d-aa6c-4fd8-9278-151529ab0e62",
+        "scryfallId": "15a5bb8f-cfc5-4afa-870d-a7a7117929b2",
+        "name": "Hourglass of the Lost",
+        "manaCost": "{2}{W}",
+        "cmc": 3,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: Add {W}. Put a time counter on this artifact.\n{T}, Remove X time counters from this artifact and exile it: Return each nonland permanent card with mana value X from your graveyard to the battlefield. Activate only as a sorcery.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "6af250e0849379b6e9391117b51cc822a6eb700136461895ac945b3115bb016e",
+      "card": {
+        "oracleId": "7b23bceb-1b82-4c9c-b7c1-8e8ef4643fb0",
+        "scryfallId": "e41f950f-b818-4150-af71-b53a502ca0d5",
+        "name": "Legion's Initiative",
+        "manaCost": "{R}{W}",
+        "cmc": 2,
+        "colors": [
+          "R",
+          "W"
+        ],
+        "colorIdentity": [
+          "R",
+          "W"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Red creatures you control get +1/+0.\nWhite creatures you control get +0/+1.\n{R}{W}, Exile this enchantment: Exile all creatures you control. At the beginning of the next combat, return those cards to the battlefield under their owner's control and those creatures gain haste until end of turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "dcf68938d1531d3295267d43cbc2310eecbd7ba2323d56344a9fa23fa87020f4",
+      "card": {
+        "oracleId": "5e958212-6a5b-4288-8d31-f1572619d7dc",
+        "scryfallId": "cb28d217-795e-4320-a032-cd713f7ecc8a",
+        "name": "Liliana, Dreadhorde General",
+        "manaCost": "{4}{B}{B}",
+        "cmc": 6,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Legendary Planeswalker — Liliana",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Planeswalker"
+        ],
+        "subtypes": [
+          "Liliana"
+        ],
+        "oracleText": "Whenever a creature you control dies, draw a card.\n+1: Create a 2/2 black Zombie creature token.\n−4: Each player sacrifices two creatures of their choice.\n−9: Each opponent chooses a permanent they control of each permanent type and sacrifices the rest.",
+        "power": null,
+        "toughness": null,
+        "loyalty": "6",
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "537396b6d4140617cf36feaa171cfe6adfb65295f4d8527dce32a47b1bb6e3e1",
+      "card": {
+        "oracleId": "373395b2-f04b-46c9-b9f4-4f6815b71009",
+        "scryfallId": "87778e37-af92-402e-b037-5fbd6112b682",
+        "name": "Moonsilver Key",
+        "manaCost": "{2}",
+        "cmc": 2,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "{1}, {T}, Sacrifice this artifact: Search your library for an artifact card with a mana ability or a basic land card, reveal it, put it into your hand, then shuffle.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "7ee169fd31c25446eaf9b3267e1dc19de84ed4565a29076bee6d1e0c5947b7c3",
+      "card": {
+        "oracleId": "995c8dac-fd27-468a-abd4-02372cf0c850",
+        "scryfallId": "b5bc71a1-2344-4bc6-aa60-658cec19d0d6",
+        "name": "Mount Doom",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [
+          "B",
+          "R"
+        ],
+        "typeLine": "Legendary Land",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}, Pay 1 life: Add {B} or {R}.\n{1}{B}{R}, {T}: Mount Doom deals 1 damage to each opponent.\n{5}{B}{R}, {T}, Sacrifice Mount Doom and a legendary artifact: Choose up to two creatures, then destroy the rest. Activate only as a sorcery.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "2cb6fe3086276fe502aaa97085f27c9a41601000913805431deafe74db834c8c",
+      "card": {
+        "oracleId": "2fd61c9f-44d2-48d7-a271-8e4208407cca",
+        "scryfallId": "f0cd5548-ce7b-493a-8119-62f000839e4d",
+        "name": "Oblivion Stone",
+        "manaCost": "{3}",
+        "cmc": 3,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "{4}, {T}: Put a fate counter on target permanent.\n{5}, {T}, Sacrifice this artifact: Destroy each nonland permanent without a fate counter on it, then remove all fate counters from all permanents.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "bf6e927e6f35053d32aa5b37b087dbb682cfd625d68c1b1790e56da050ffe591",
+      "card": {
+        "oracleId": "334e83cd-b513-4bd4-89a2-86875667e6c4",
+        "scryfallId": "0b876b1e-fcf4-4e5c-81b0-1080ac8099ed",
+        "name": "Papalymo Totolymo",
+        "manaCost": "{W}{B}",
+        "cmc": 2,
+        "colors": [
+          "B",
+          "W"
+        ],
+        "colorIdentity": [
+          "B",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Dwarf Wizard",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Dwarf",
+          "Wizard"
+        ],
+        "oracleText": "Whenever you cast a noncreature spell, Papalymo Totolymo deals 1 damage to each opponent and you gain 1 life.\n{4}, {T}, Sacrifice Papalymo Totolymo: Each opponent who lost life this turn sacrifices a creature with the greatest power among creatures they control.",
+        "power": "1",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "fb6e0bcc3db8c46beaf494bcaa902e9e8bd4cd82d5d6f0260bc76f29ff25f9b5",
+      "card": {
+        "oracleId": "84ba3e2c-ea96-470b-92c6-b937dc87549b",
+        "scryfallId": "4176dda4-ec5c-4734-bb48-0876304aa219",
+        "name": "Saffi Eriksdotter",
+        "manaCost": "{G}{W}",
+        "cmc": 2,
+        "colors": [
+          "G",
+          "W"
+        ],
+        "colorIdentity": [
+          "G",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Human Scout",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Scout"
+        ],
+        "oracleText": "Sacrifice Saffi Eriksdotter: When target creature is put into your graveyard this turn, return that card to the battlefield.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "64d6789d186349ca62ea7c2da0e77851d96e2561a00c7305dd173bce126f87ea",
+      "card": {
+        "oracleId": "564c785b-c2fb-4857-a5bf-a14ae2cf6c93",
+        "scryfallId": "5fbd8e7c-13cb-4aea-a3cb-c7ed29d43163",
+        "name": "Scuttlemutt",
+        "manaCost": "{3}",
+        "cmc": 3,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact Creature — Scarecrow",
+        "supertypes": [],
+        "types": [
+          "Artifact",
+          "Creature"
+        ],
+        "subtypes": [
+          "Scarecrow"
+        ],
+        "oracleText": "{T}: Add one mana of any color.\n{T}: Target creature becomes the color or colors of your choice until end of turn.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "350f75e865d644b47821b584169162617c9312762829fa292ebc5126fe58419b",
+      "card": {
+        "oracleId": "fbffaf9f-40e7-4113-a037-533b733cebce",
+        "scryfallId": "cc7ff5f4-a7cc-41a1-a22b-8cf67ad18707",
+        "name": "Sorin the Mirthless",
+        "manaCost": "{2}{B}{B}",
+        "cmc": 4,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Legendary Planeswalker — Sorin",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Planeswalker"
+        ],
+        "subtypes": [
+          "Sorin"
+        ],
+        "oracleText": "+1: Look at the top card of your library. You may reveal that card and put it into your hand. If you do, you lose life equal to its mana value.\n−2: Create a 2/3 black Vampire creature token with flying and lifelink.\n−7: Sorin deals 13 damage to any target. You gain 13 life.",
+        "power": null,
+        "toughness": null,
+        "loyalty": "4",
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "aa922a2c7572e595fcb962b976dbd9bb02043bd8c2d8519a7af93a3efcd6064b",
+      "card": {
+        "oracleId": "7ea8426a-3b66-4fd0-9863-2b68d379671f",
+        "scryfallId": "945c52c8-a2c3-4f48-a5c3-2db92011e0cc",
+        "name": "Soulbright Flamekin",
+        "manaCost": "{1}{R}",
+        "cmc": 2,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Elemental Shaman",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elemental",
+          "Shaman"
+        ],
+        "oracleText": "{2}: Target creature gains trample until end of turn. If this is the third time this ability has resolved this turn, you may add {R}{R}{R}{R}{R}{R}{R}{R}.",
+        "power": "2",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b24bb422e0d3bb7bbc4c48b05401a2a453c762ada53357899556c158b5d98fab",
+      "card": {
+        "oracleId": "9633730d-c41f-4597-b806-55ce2dd848e9",
+        "scryfallId": "885aaf8f-648c-4709-ae63-714113ec2c8d",
+        "name": "Surveyor's Scope",
+        "manaCost": "{2}",
+        "cmc": 2,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}, Exile this artifact: Search your library for up to X basic land cards, where X is the number of players who control at least two more lands than you. Put those cards onto the battlefield, then shuffle.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "d0e28c410374e449d355577bb0a35622d35a586828a2fe3a1cd6901ddf4d6999",
+      "card": {
+        "oracleId": "39e32fdf-93bf-4390-8275-0d7d10ad7360",
+        "scryfallId": "c0838f25-2193-4305-b73a-bf0c0bb4981a",
+        "name": "Xu-Ifit, Osteoharmonist",
+        "manaCost": "{1}{B}{B}",
+        "cmc": 3,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Legendary Creature — Human Wizard",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Wizard"
+        ],
+        "oracleText": "{T}: Return target creature card from your graveyard to the battlefield. It's a Skeleton in addition to its other types and has no abilities. Activate only as a sorcery.",
+        "power": "2",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "0aff39f72908597550f85b1e742fbf4675be1131c66688fda063ef5905f99a0a",
+      "card": {
+        "oracleId": "0adede77-5181-4190-8066-4797cefe0189",
+        "scryfallId": "e635d461-254a-434e-8e5d-dea61dd8ca4f",
+        "name": "Yenna, Redtooth Regent",
+        "manaCost": "{2}{G}{W}",
+        "cmc": 4,
+        "colors": [
+          "G",
+          "W"
+        ],
+        "colorIdentity": [
+          "G",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Elf Noble",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elf",
+          "Noble"
+        ],
+        "oracleText": "{2}, {T}: Choose target enchantment you control that doesn't have the same name as another permanent you control. Create a token that's a copy of it, except it isn't legendary. If the token is an Aura, untap Yenna, then scry 2. Activate only as a sorcery.",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Scry"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

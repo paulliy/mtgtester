@@ -844,6 +844,21 @@ export function candidateOf(
         ({ costs }) => costs === undefined || costs.some((cost) => cost.kind === 'tap'),
       );
     },
+    get hasManaAbility() {
+      return chars.manaAbilities.length > 0;
+    },
+    get sharesNameWithAnother() {
+      return (
+        perm.faceDown !== true &&
+        ctx.state.battlefield.some(
+          (other) =>
+            other.id !== perm.id &&
+            other.controllerId === perm.controllerId &&
+            other.faceDown !== true &&
+            other.name === perm.name,
+        )
+      );
+    },
   };
 }
 

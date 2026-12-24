@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "card": "Arcum Dagsson",
+  "supportCards": [
+    {
+      "name": "Scenario Robot",
+      "typeLine": "Artifact Creature — Construct",
+      "manaCost": "{2}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Orb",
+      "typeLine": "Artifact",
+      "manaCost": "{2}",
+      "oracleText": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "arcum-dagsson-rebuild",
+      "title": "Arcum Dagsson: rebuild it",
+      "clauses": [1],
+      "instructions": [
+        "Use Arcum Dagsson on your Scenario Robot. Search for Scenario Orb, a noncreature artifact."
+      ],
+      "expectedOutcome": "Scenario Orb is on the battlefield and Scenario Robot is in the graveyard.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Arcum Dagsson", "Scenario Robot"],
+          "libraryTop": ["Scenario Orb"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Arcum Dagsson/",
+          "targets": ["Scenario Robot"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Search/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Orb/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Orb"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Robot"]
+          }
+        }
+      ]
+    }
+  ]
+}

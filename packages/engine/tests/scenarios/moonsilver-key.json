@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "card": "Moonsilver Key",
+  "supportCards": [
+    {
+      "name": "Scenario Rock",
+      "typeLine": "Artifact",
+      "manaCost": "{2}",
+      "oracleText": "{T}: Add {C}."
+    },
+    {
+      "name": "Scenario Orb",
+      "typeLine": "Artifact",
+      "manaCost": "{2}",
+      "oracleText": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "moonsilver-key-rock",
+      "title": "Moonsilver Key: a mana rock",
+      "clauses": [1],
+      "instructions": [
+        "Use Moonsilver Key with Scenario Rock, which taps for mana, and Scenario Orb, which doesn’t, in your library. Find Scenario Rock."
+      ],
+      "expectedOutcome": "Scenario Rock is in your hand.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Moonsilver Key", "Wastes"],
+          "libraryTop": ["Scenario Orb", "Scenario Rock"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Moonsilver Key/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Rock/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Rock"],
+            "lacks": ["Scenario Orb"]
+          }
+        }
+      ]
+    }
+  ]
+}

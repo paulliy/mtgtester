@@ -565,7 +565,7 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
       const held = (playerId: string): number =>
         matching.filter((perm) => perm.controllerId === playerId).length;
       const yours = held(scope.controllerId);
-      const least = value.orAsMany === true ? yours : yours + 1;
+      const least = value.orAsMany === true ? yours : yours + (value.atLeast ?? 1);
       return opponentsOf(ctx, scope.controllerId).filter((player) => held(player.id) >= least)
         .length;
     }
