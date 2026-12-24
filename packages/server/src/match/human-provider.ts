@@ -1,3 +1,4 @@
+import { splitProblem } from '@mtg/shared';
 import type { AsyncDecisionProvider } from '@mtg/engine';
 import type {
   DecisionRequest,
@@ -139,7 +140,14 @@ export class HumanDecisionProvider implements AsyncDecisionProvider {
       requestId: payload.requestId,
       actionId: payload.actionId,
       ...(suppliedTargets.length > 0 ? { targets: suppliedTargets } : {}),
+      ...(payload.manaSplit !== undefined ? { manaSplit: payload.manaSplit } : {}),
+      ...(payload.combatDamageSplit !== undefined
+        ? { combatDamageSplit: payload.combatDamageSplit }
+        : {}),
     };
+    // The engine replaces a split it can't use rather than refusing it, so it is checked here.
+    const problem = splitProblem(pending.request, response);
+    if (problem !== null) return problem;
     this.pending = null;
     pending.resolve(response);
     return null;

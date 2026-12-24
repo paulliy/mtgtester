@@ -57,6 +57,67 @@ describe('batch 25', () => {
     expect(scenarioFailures(runScenario(file, entry), entry)).toEqual([]);
   });
 
+  it('batch25-rummage-prompt-says-how-many-cards', () => {
+    const base = loadScenarioFile(new URL('./scenarios/akki-ronin.json', import.meta.url));
+    const file = {
+      ...base,
+      supportCards: [
+        ...base.supportCards!,
+        {
+          name: 'Scenario Smelter',
+          typeLine: 'Artifact',
+          manaCost: '{R}',
+          oracleText:
+            'When this artifact enters, you may discard a card. If you do, draw two cards.',
+        },
+      ],
+    };
+    const entry = {
+      ...base.scenarios[0]!,
+      seats: {
+        P1: {
+          hand: ['Scenario Smelter', 'Scenario Study'],
+          libraryTop: ['Scenario Ogre', 'Scenario Bear'],
+          battlefield: ['Mountain'],
+        },
+        P2: {},
+      },
+      script: [
+        { player: 'P1' as const, choose: 'Cast Scenario Smelter' },
+        {
+          player: 'P1' as const,
+          prompt: 'If you do, draw 2 cards.',
+          choose: 'Discard Scenario Study',
+        },
+      ],
+      expect: [
+        {
+          zone: {
+            player: 'P1' as const,
+            zone: 'hand' as const,
+            has: ['Scenario Ogre', 'Scenario Bear'],
+          },
+        },
+      ],
+    };
+    expect(scenarioFailures(runScenario(file, entry), entry)).toEqual([]);
+  });
+
+  it('batch25-trample-prompt-names-a-lone-blocker', () => {
+    const file = loadScenarioFile(new URL('./scenarios/the-reaver-cleaver.json', import.meta.url));
+    const base = file.scenarios.find((s) => s.id === 'reaver-cleaver-tramples-past-a-blocker')!;
+    const entry = {
+      ...base,
+      script: base.script.map((step) =>
+        step.split === undefined
+          ? step
+          : { ...step, prompt: 'is blocked by Scenario Wall: divide' },
+      ),
+    };
+    expect(entry.script.filter((step) => step.prompt !== undefined)).toHaveLength(1);
+    expect(scenarioFailures(runScenario(file, entry), entry)).toEqual([]);
+  });
+
   it('batch25-daydream-only-your-creatures', () => {
     // With only an opponent's creature on the battlefield, Daydream has no legal target, so the
     // cast is never offered.

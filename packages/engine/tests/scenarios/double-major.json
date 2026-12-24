@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "card": "Double Major",
+  "supportCards": [
+    {
+      "name": "Scenario Hero",
+      "typeLine": "Legendary Creature — Human",
+      "manaCost": "{1}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "double-major-not-legendary",
+      "title": "Double Major: the copy isn’t legendary",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Hero, a legendary creature, and copy it with Double Major."],
+      "expectedOutcome": "P1 keeps both, because the token isn't legendary.",
+      "seats": {
+        "P1": {
+          "hand": ["Double Major", "Scenario Hero"],
+          "battlefield": ["Forest", "Forest", "Island", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Hero/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Double Major/",
+          "targets": ["Scenario Hero"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Hero", "Scenario Hero"]
+          }
+        }
+      ]
+    }
+  ]
+}

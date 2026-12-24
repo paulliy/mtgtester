@@ -9540,7 +9540,7 @@ function eldraziConscriptionScenario(gameId: GameId): CardTestScenario {
 /**
  * Eldrazi Conscription's trample is observed by a real block: P2 enchants its own Lab Green Bear and
  * attacks you; annihilator takes two of your Forests, Lab Ox blocks, and only the excess damage
- * tramples over to you. The viewer cannot split an attacker's damage, so P2's seat divides it.
+ * tramples over to you. P2 is the attacker, so P2's seat divides the damage.
  */
 function eldraziConscriptionTrampleScenario(gameId: GameId): CardTestScenario {
   const conscription = pinnedFrom(COVERAGE_PR05, 'Eldrazi Conscription');

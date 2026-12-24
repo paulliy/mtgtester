@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "card": "Fevered Suspicion",
+  "supportCards": [
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Imp",
+      "typeLine": "Creature — Imp",
+      "manaCost": "{3}",
+      "power": "2",
+      "toughness": "2",
+      "oracleText": "Flying"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "fevered-suspicion-opponents-only",
+      "title": "Fevered Suspicion: one card from each opponent",
+      "clauses": [1],
+      "instructions": [
+        "Cast Fevered Suspicion, then cast Scenario Salve and Scenario Ogre for free."
+      ],
+      "expectedOutcome": "P1 gains 3 life and controls Scenario Ogre. Scenario Imp stays in exile, and P1's own library is untouched.",
+      "seats": {
+        "P1": {
+          "hand": ["Fevered Suspicion"],
+          "battlefield": [
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain"
+          ]
+        },
+        "P2": {
+          "libraryTop": ["Island", "Scenario Salve"]
+        },
+        "P3": {
+          "libraryTop": ["Scenario Ogre"]
+        },
+        "P4": {
+          "libraryTop": ["Scenario Imp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Fevered Suspicion/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Cast Scenario Salve/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Cast Scenario Ogre/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Stop/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P4",
+            "zone": "exile",
+            "has": ["Scenario Imp"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "lacks": ["Swamp", "Mountain"]
+          }
+        }
+      ]
+    }
+  ]
+}

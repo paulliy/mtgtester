@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "card": "Geode Golem",
+  "supportCards": [
+    {
+      "name": "Scenario Hero",
+      "typeLine": "Legendary Creature — Human",
+      "manaCost": "{1}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "geode-golem-free-commander",
+      "title": "Geode Golem: the commander for free",
+      "clauses": [2],
+      "instructions": ["Attack P2 with Geode Golem and cast Scenario Hero from the command zone."],
+      "expectedOutcome": "Scenario Hero enters without its mana cost being paid.",
+      "commanders": {
+        "P1": ["Scenario Hero"]
+      },
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Geode Golem"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use)/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Cast Scenario Hero/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 35
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Hero"]
+          }
+        }
+      ]
+    }
+  ]
+}

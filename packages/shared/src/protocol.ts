@@ -684,6 +684,10 @@ export interface SubmitPlayerActionPayload {
   actionId: number;
   revision: number;
   targets?: TargetChoice[];
+  /** Mana per color, answering a request that carries `manaSplit`. */
+  manaSplit?: Record<string, number>;
+  /** Damage per target id, answering a request that carries `combatDamageSplit`. */
+  combatDamageSplit?: Record<ObjectId, number>;
 }
 
 /** Yield an optional activation, or smart-yield a spell, across future turns. */
@@ -769,6 +773,15 @@ function isTargets(value: unknown): boolean {
           (target['slot'] as number) >= 0 &&
           typeof target['choice'] === 'string',
       ))
+  );
+}
+
+/** Whole amounts by key; whether they add up is checked against the request they answer. */
+function isSplit(value: unknown): boolean {
+  return (
+    value === undefined ||
+    (isRecord(value) &&
+      Object.values(value).every((amount) => Number.isInteger(amount) && (amount as number) >= 0))
   );
 }
 
@@ -909,8 +922,17 @@ export function isClientToServerMessage(value: unknown): value is ClientToServer
     case 'submitPlayerAction':
       return (
         Object.keys(payload).every((key) =>
-          ['requestId', 'revision', 'actionId', 'targets'].includes(key),
+          [
+            'requestId',
+            'revision',
+            'actionId',
+            'targets',
+            'manaSplit',
+            'combatDamageSplit',
+          ].includes(key),
         ) &&
+        isSplit(payload['manaSplit']) &&
+        isSplit(payload['combatDamageSplit']) &&
         typeof payload['requestId'] === 'string' &&
         payload['requestId'].length > 0 &&
         Number.isInteger(payload['actionId']) &&
