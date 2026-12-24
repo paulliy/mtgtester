@@ -523,6 +523,7 @@ export const IMPLEMENTED_KEYWORDS = [
   'convoke',
   'improvise',
   'infect',
+  'wither',
   'cascade',
   'storm',
   'rebound',
@@ -1082,7 +1083,13 @@ export type Effect =
    * (Shadowspear): the permanents are fixed as it resolves (CR 611.2c) and lose the keywords in
    * layer 6 at this effect's timestamp, so a later grant restores them (CR 613.7).
    */
-  | { op: 'loseKeywordsEachUntilEot'; selector: Selector; keywords: KeywordAbility[] }
+  | {
+      op: 'loseKeywordsEachUntilEot';
+      /** Exactly one of `selector` and `target` (Hammerheim). */
+      selector?: Selector;
+      target?: EffectRef;
+      keywords: KeywordAbility[];
+    }
   /**
    * "Until end of turn, target creature loses all abilities and becomes a blue Frog with base
    * power and toughness 1/1" (Turn to Frog): one permanent (`target`), or every permanent the
@@ -2519,6 +2526,8 @@ export type Effect =
       /** "Create a tapped and attacking token that's a copy of …": never declared (CR 508.4). */
       attacking?: true;
       sacrificeAt?: 'endStep';
+      /** "Except it enters with an additional +1/+1 counter on it" (Littjara Mirrorlake). */
+      withCounters?: Record<string, number>;
       /** "Create a tapped token that's a copy of …" (Compy Swarm). */
       tapped?: true;
       /**
@@ -3218,7 +3227,17 @@ export type Effect =
    * `withSource`: "shuffle this artifact and your graveyard into their owner's library" (Elixir of
    * Immortality): the source goes too if it is still on the battlefield, to its owner's library.
    */
-  | { op: 'shuffleGraveyardIntoLibrary'; player?: EffectRef; withSource?: true }
+  | {
+      op: 'shuffleGraveyardIntoLibrary';
+      player?: EffectRef;
+      withSource?: true;
+      /**
+       * "Shuffle all nonland cards from your graveyard into your library. You gain life equal to
+       * the number of cards shuffled into your library this way." (Elixir)
+       */
+      filter?: Selector;
+      gainLifePerCard?: true;
+    }
   | { op: 'chaosWarp'; target: EffectRef }
   | { op: 'manifestTop'; player: 'you' | 'eventPlayer' }
   | { op: 'manifestTopForTargetController'; target: EffectRef }
@@ -3429,8 +3448,10 @@ export type Effect =
    */
   | {
       op: 'changeCharacteristics';
-      /** Exactly one of `target` and `selector`. */
+      /** Exactly one of `target`, `targetSlot` and `selector`. */
       target?: EffectRef;
+      /** "Each of any number of target creatures" (Inversion Behemoth): a count slot. */
+      targetSlot?: number;
       selector?: Selector;
       /** "Creatures target player controls" (Sudden Spoiling): limits `selector` to that player. */
       controlledBy?: EffectRef;

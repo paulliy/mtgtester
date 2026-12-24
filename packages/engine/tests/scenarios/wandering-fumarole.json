@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "card": "Wandering Fumarole",
+  "scenarios": [
+    {
+      "id": "wandering-fumarole-switches",
+      "title": "Wandering Fumarole: 4/1",
+      "clauses": [3],
+      "instructions": [
+        "Animate Wandering Fumarole with two Islands and two Mountains, then activate its {0} ability once."
+      ],
+      "expectedOutcome": "It is a 4/1 creature.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Wandering Fumarole", "Island", "Island", "Mountain", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Wandering Fumarole.*becomes/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Wandering Fumarole.*[Ss]witch/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Wandering Fumarole",
+            "power": 4,
+            "toughness": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "wandering-fumarole-enters",
+      "title": "Wandering Fumarole: enters",
+      "clauses": [1],
+      "instructions": ["Play Wandering Fumarole."],
+      "expectedOutcome": "It is tapped.",
+      "seats": {
+        "P1": {
+          "hand": ["Wandering Fumarole"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Wandering Fumarole/"
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Wandering Fumarole",
+            "equals": true,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

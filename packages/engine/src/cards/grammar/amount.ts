@@ -190,6 +190,14 @@ function parseDynamicCountValueUntraced(
       };
     }
   }
+  // "The number of nontoken creatures you control that entered this turn" (Tromell).
+  const enteredYours = text.match(/^the number of (.+ you control) that entered this turn$/);
+  if (enteredYours !== null) {
+    const selector = parseSubject(enteredYours[1] as string, card);
+    return selector === null
+      ? null
+      : { kind: 'countPermanents', selector: allOf(selector, ENTERED_THIS_TURN), scope: 'all' };
+  }
   const entered = text.match(
     /^(?:the )?number of (.+) that entered the battlefield under your control this turn$/,
   );

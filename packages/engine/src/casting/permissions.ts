@@ -39,6 +39,11 @@ export function castsItselfFromGraveyard(
   );
 }
 
+/** Whether the card's own "you may cast this card from exile" (Misthollow Griffin) applies now. */
+export function castsItselfFromExile(card: EngineCardObject, def: CardDefinition): boolean {
+  return card.zone === 'exile' && card.exiledFaceDown !== true && def.castFromExile === true;
+}
+
 /**
  * A graveyard card's definition with the ways to cast it that effects give it there: flashback,
  * then retrace for a card a static gives it to (Deeproot Historian; CR 702.81a).

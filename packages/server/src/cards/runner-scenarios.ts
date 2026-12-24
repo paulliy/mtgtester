@@ -2100,6 +2100,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'corrosive-mentor.json',
+    file: scenarioFile(
+      'corrosive-mentor.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/corrosive-mentor.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'coruscation-mage.json',
     file: scenarioFile(
       'coruscation-mage.json',
@@ -2159,6 +2172,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'crawling-barrens.json',
+    file: scenarioFile(
+      'crawling-barrens.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/crawling-barrens.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'crawling-infestation.json',
     file: scenarioFile(
       'crawling-infestation.json',
@@ -2203,6 +2229,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/croaking-counterpart.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'crowded-crypt.json',
+    file: scenarioFile(
+      'crowded-crypt.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/crowded-crypt.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -2362,6 +2398,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/cyan-vengeful-samurai.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'cyberman-patrol.json',
+    file: scenarioFile(
+      'cyberman-patrol.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/cyberman-patrol.json',
           import.meta.url,
         ),
         'utf8',
@@ -2729,6 +2778,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'displaced-dinosaurs.json',
+    file: scenarioFile(
+      'displaced-dinosaurs.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/displaced-dinosaurs.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'dissipate.json',
     file: scenarioFile(
       'dissipate.json',
@@ -2804,6 +2866,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/dominus-of-fealty.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'domri-anarch-of-bolas.json',
+    file: scenarioFile(
+      'domri-anarch-of-bolas.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/domri-anarch-of-bolas.json',
           import.meta.url,
         ),
         'utf8',
@@ -3289,6 +3364,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'elixir.json',
+    file: scenarioFile(
+      'elixir.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/elixir.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'elspeth-suns-champion.json',
     file: scenarioFile(
       'elspeth-suns-champion.json',
@@ -3664,6 +3749,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/faerie-mastermind.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'falco-spara-pactweaver.json',
+    file: scenarioFile(
+      'falco-spara-pactweaver.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/falco-spara-pactweaver.json',
           import.meta.url,
         ),
         'utf8',
@@ -4370,6 +4468,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'gloomshrieker.json',
+    file: scenarioFile(
+      'gloomshrieker.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/gloomshrieker.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'glory.json',
     file: scenarioFile(
       'glory.json',
@@ -4800,6 +4908,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'hammerheim.json',
+    file: scenarioFile(
+      'hammerheim.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/hammerheim.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'harbinger-of-the-seas.json',
     file: scenarioFile(
       'harbinger-of-the-seas.json',
@@ -4979,6 +5097,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
           '../../../../packages/engine/tests/scenarios/hero-of-precinct-one.json',
           import.meta.url,
         ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'heroes-podium.json',
+    file: scenarioFile(
+      'heroes-podium.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/heroes-podium.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -5245,6 +5373,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'into-the-north.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/into-the-north.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'into-the-pit.json',
+    file: scenarioFile(
+      'into-the-pit.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/into-the-pit.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -5724,6 +5862,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'littjara-mirrorlake.json',
+    file: scenarioFile(
+      'littjara-mirrorlake.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/littjara-mirrorlake.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'lizard-blades.json',
     file: scenarioFile(
       'lizard-blades.json',
@@ -5907,6 +6058,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       readFileSync(
         new URL(
           '../../../../packages/engine/tests/scenarios/maelstrom-pulse.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'magewrights-stone.json',
+    file: scenarioFile(
+      'magewrights-stone.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/magewrights-stone.json',
           import.meta.url,
         ),
         'utf8',
@@ -6136,6 +6300,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'massacre-wurm.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/massacre-wurm.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'master-biomancer.json',
+    file: scenarioFile(
+      'master-biomancer.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/master-biomancer.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),
@@ -7707,6 +7884,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'prowlers-helm.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/prowlers-helm.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'pupu-ufo.json',
+    file: scenarioFile(
+      'pupu-ufo.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/pupu-ufo.json', import.meta.url),
         'utf8',
       ),
     ),
@@ -9308,11 +9495,37 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'squee-the-immortal.json',
+    file: scenarioFile(
+      'squee-the-immortal.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/squee-the-immortal.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'stab-wound.json',
     file: scenarioFile(
       'stab-wound.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/stab-wound.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'starfield-of-nyx.json',
+    file: scenarioFile(
+      'starfield-of-nyx.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/starfield-of-nyx.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),
@@ -10484,6 +10697,16 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'twisted-image.json',
+    file: scenarioFile(
+      'twisted-image.json',
+      readFileSync(
+        new URL('../../../../packages/engine/tests/scenarios/twisted-image.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'umbra-mystic.json',
     file: scenarioFile(
       'umbra-mystic.json',
@@ -11047,6 +11270,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'wandering-fumarole.json',
+    file: scenarioFile(
+      'wandering-fumarole.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/wandering-fumarole.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'wasteland.json',
     file: scenarioFile(
       'wasteland.json',
@@ -11391,6 +11627,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
     ),
   },
   {
+    name: 'zameck-guildmage.json',
+    file: scenarioFile(
+      'zameck-guildmage.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/zameck-guildmage.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ),
+  },
+  {
     name: 'zhur-taa-druid.json',
     file: scenarioFile(
       'zhur-taa-druid.json',
@@ -11406,6 +11655,19 @@ export const RUNNER_SCENARIO_FILES: ReadonlyArray<{ name: string; file: CardScen
       'zodiac-monkey.json',
       readFileSync(
         new URL('../../../../packages/engine/tests/scenarios/zodiac-monkey.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  },
+  {
+    name: 'zur-eternal-schemer.json',
+    file: scenarioFile(
+      'zur-eternal-schemer.json',
+      readFileSync(
+        new URL(
+          '../../../../packages/engine/tests/scenarios/zur-eternal-schemer.json',
+          import.meta.url,
+        ),
         'utf8',
       ),
     ),

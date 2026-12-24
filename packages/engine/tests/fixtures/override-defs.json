@@ -35012,56 +35012,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "ac5c2975-6a56-42c7-97c5-6a0e75c000bb",
-    "name": "Traverse Eternity",
-    "handledLines": [
-      "Draw cards equal to the greatest mana value among historic permanents you control."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Draw cards equal to the greatest mana value among historic permanents you control. (Artifacts, legendaries, and Sagas are historic.)",
-        "effects": [
-          {
-            "count": {
-              "kind": "greatestManaValueAmong",
-              "scope": "you",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "anyOf",
-                    "of": [
-                      {
-                        "kind": "type",
-                        "value": "Artifact"
-                      },
-                      {
-                        "kind": "supertype",
-                        "value": "Legendary"
-                      },
-                      {
-                        "kind": "subtype",
-                        "value": "Saga"
-                      }
-                    ]
-                  }
-                ]
-              }
-            },
-            "op": "draw"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "ac675899-25bb-4f06-9c8c-bf188024495f",
     "name": "Firemane Commando",
     "handledLines": [
@@ -52713,48 +52663,6 @@
         "targets": []
       }
     }
-  },
-  {
-    "oracleId": "fa4afcf7-9cf7-4f67-95b9-1f7fe66bf332",
-    "name": "Grumgully, the Generous",
-    "handledLines": [
-      "Each other non-Human creature you control enters with an additional +1/+1 counter on it."
-    ],
-    "def": {
-      "additionalCountersOnEntry": [
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "other"
-              },
-              {
-                "kind": "controller",
-                "who": "you"
-              },
-              {
-                "kind": "type",
-                "value": "Creature"
-              },
-              {
-                "kind": "not",
-                "of": {
-                  "kind": "subtype",
-                  "value": "Human"
-                }
-              }
-            ]
-          },
-          "count": {
-            "kind": "const",
-            "n": 1
-          },
-          "counter": "+1/+1"
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "fada8f16-85e8-44f1-9d2c-99da1e27851f",
@@ -73729,48 +73637,6 @@
             }
           ],
           "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-grumgully-the-generous",
-    "name": "Grumgully, the Generous",
-    "handledLines": [
-      "Each other non-Human creature you control enters with an additional +1/+1 counter on it."
-    ],
-    "def": {
-      "additionalCountersOnEntry": [
-        {
-          "affects": {
-            "kind": "allOf",
-            "of": [
-              {
-                "kind": "other"
-              },
-              {
-                "kind": "controller",
-                "who": "you"
-              },
-              {
-                "kind": "type",
-                "value": "Creature"
-              },
-              {
-                "kind": "not",
-                "of": {
-                  "kind": "subtype",
-                  "value": "Human"
-                }
-              }
-            ]
-          },
-          "count": {
-            "kind": "const",
-            "n": 1
-          },
-          "counter": "+1/+1"
         }
       ]
     },
@@ -101677,56 +101543,6 @@
           "timing": "sorcery"
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-traverse-eternity",
-    "name": "Traverse Eternity",
-    "handledLines": [
-      "Draw cards equal to the greatest mana value among historic permanents you control."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Draw cards equal to the greatest mana value among historic permanents you control. (Artifacts, legendaries, and Sagas are historic.)",
-        "effects": [
-          {
-            "count": {
-              "kind": "greatestManaValueAmong",
-              "scope": "you",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "anyOf",
-                    "of": [
-                      {
-                        "kind": "type",
-                        "value": "Artifact"
-                      },
-                      {
-                        "kind": "supertype",
-                        "value": "Legendary"
-                      },
-                      {
-                        "kind": "subtype",
-                        "value": "Saga"
-                      }
-                    ]
-                  }
-                ]
-              }
-            },
-            "op": "draw"
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
     },
     "compose": "append"
   },

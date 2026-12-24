@@ -13,7 +13,12 @@ import { assertNever } from '../utils/assert-never';
 import { KEYWORD_COUNTERS } from '../state/counters';
 import { persistAbility } from './grammar/activated-sentences';
 import { createsTokens } from './grammar/follow-ups';
-import { parseCumulativeUpkeep, parseEcho, parseFirebending } from './grammar/set-mechanics';
+import {
+  parseAfflict,
+  parseCumulativeUpkeep,
+  parseEcho,
+  parseFirebending,
+} from './grammar/set-mechanics';
 import {
   mergeLinkedSentences,
   printedWording,
@@ -1942,6 +1947,29 @@ function parsePerAffectedCount(text: string): Value | null {
 }
 
 /**
+ * "Each legendary creature you control gets +1/+1 for each OTHER legendary creature you control"
+ * (Heroes' Podium): "other" is than the creature that gets the bonus, not than the source, so each
+ * one counts the whole group but itself. Read only when the group counted takes in every creature
+ * the buff reaches, which is what makes one fewer right.
+ */
+function parseOthersOfAffectedGroup(
+  text: string,
+  affects: Selector,
+  card: OracleCard,
+): Value | null {
+  const others = text.match(/^other (.+)$/);
+  if (others === null) return null;
+  const count = parseDynamicCountValue(`the number of ${others[1] as string}`, card);
+  if (count?.kind !== 'countPermanents') return null;
+  const parts = (selector: Selector): string[] =>
+    (selector.kind === 'allOf' ? selector.of : [selector]).map((part) => JSON.stringify(part));
+  const reached = parts(affects);
+  return parts(count.selector).every((part) => reached.includes(part))
+    ? { kind: 'minus', of: count, n: 1 }
+    : null;
+}
+
+/**
  * A permanent-shaped static line. A reading whose affected set depends on what another effect in
  * the same or a later layer decides ("creatures you control with first strike have double strike",
  * Kwende: a layer 6 grant gated on layer 6 keywords) needs dependency ordering (CR 613.8) the layer
@@ -2297,7 +2325,12 @@ function parseStaticLineShapes(lower: string, card: OracleCard): StaticEffect[] 
           : (m[1] as string) === '~' && (m[4] as string) === 'aura and equipment attached to it'
             ? { kind: 'aurasAttachedToSource', subtype: 'AuraOrEquipment' }
             : (parsePerAffectedCount(m[4] as string) ??
-              parseDynamicCountValue('the number of ' + (m[4] as string), card));
+              (affects !== null &&
+              affects.kind !== 'self' &&
+              affects.kind !== 'attachedToSource' &&
+              (m[4] as string).startsWith('other ')
+                ? parseOthersOfAffectedGroup(m[4] as string, affects, card)
+                : parseDynamicCountValue('the number of ' + (m[4] as string), card)));
       if (affects !== null && count !== null) {
         // "-X/-X" keeps its sign: the count is negated, never applied as a bonus.
         const signed = (part: string): Value =>
@@ -4711,6 +4744,31 @@ function parseRuleStaticLine(lower: string, card: OracleCard): RuleStatic[] | nu
       ];
     }
   }
+  // "You may cast spells from the top of your library by sacrificing a nonland permanent in addition
+  // to paying their other costs" (Into the Pit), "… by removing a counter from a creature you
+  // control …" (Falco Spara).
+  {
+    const m = lower.match(
+      /^you may cast ((?:.+ )?spells) from the top of your library by (sacrificing|removing) (.+) in addition to paying their other costs$/,
+    );
+    if (m !== null) {
+      const filter = parseSpellFilter(m[1] as string, card);
+      const extraCosts = parseActivationCosts(
+        `${m[2] === 'removing' ? 'remove' : 'sacrifice'} ${m[3] as string}`,
+        card,
+      );
+      return filter === null || extraCosts === null
+        ? null
+        : [
+            {
+              kind: 'castFromZone',
+              zone: 'libraryTop',
+              ...(filter === ANY_SPELL ? {} : { filter }),
+              extraCosts,
+            },
+          ];
+    }
+  }
   // "Creatures can't attack you unless their controller pays {2} for each creature they control
   // that's attacking you." (Ghostly Prison, Propaganda) â€” one fixed per-attacker tax.
   {
@@ -5362,6 +5420,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
   // The station striation ("7+ |") the lines being read belong to.
   let stationTier: number | undefined;
   const staticEffects: StaticEffect[] = [];
+  const othersEnterAs: NonNullable<CardDefinition['othersEnterAs']> = [];
   const additionalCountersOnEntry: { affects: Selector; counter: string; count: Value }[] = [];
   const ruleStatics: RuleStatic[] = [];
   const entersWithCounters: Record<string, number | Value> = {};
@@ -5386,6 +5445,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
   let announcesX = false;
   let ravenous = false;
   let castFromGraveyard = false;
+  let castFromExile = false;
   let mayhemPlay = false;
   let castFromGraveyardCondition: Condition | undefined;
   let optionalAdditionalCost: CardDefinition['optionalAdditionalCost'];
@@ -5404,6 +5464,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
   let doesntUntapDuringUntapStep = false;
   let asTurnedFaceUpCounters: Record<string, number> | undefined;
   let shuffleIntoLibraryInsteadOfGraveyard = false;
+  let exileInsteadOfDying = false;
   let handManaAbility: { units: ManaUnit[] } | undefined;
   let entersAsCopy: CardDefinition['entersAsCopy'];
   let alternativeCasts: import('./ability').AlternativeCast[] | undefined =
@@ -5609,6 +5670,12 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     // Add {C}."": the quoted ability belongs to the tokens just created, so read it as the
     // one-sentence "… tokens with "…"" form the token grammar already handles.
     .replace(/(tokens?)\. (?:It has|They have|They each have) ("[^"\n]+")/g, '$1 with $2')
+    // "… into your library. You gain life equal to the number of cards shuffled into your library
+    // this way." (Elixir): one instruction, which counts what it moved.
+    .replace(
+      /( from your graveyard into your library)\. You gain life equal to the number of cards shuffled into your library this way/g,
+      '$1 and gain that much life',
+    )
     // "Create X … tokens, where X is …. The tokens have "…"" (Cloudspire Coordinator).
     .replace(/( tokens)(, where X is [^."\n]+)\. The tokens have ("[^"\n]+")/g, '$1 with $3$2')
     // "… gains flashback until end of turn. The flashback cost is equal to its mana cost."
@@ -5732,6 +5799,17 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     // permission to be cast from there for its normal costs.
     if (lower === 'you may cast this card from your graveyard' && isSpell) {
       castFromGraveyard = true;
+      continue;
+    }
+    // "You may cast this card from exile" (Misthollow Griffin), "… from your graveyard or from
+    // exile" (Squee, the Immortal).
+    if (
+      /^you may cast this card from (?:exile|your graveyard or from exile)$/.test(lower) &&
+      !card.types.includes('Land') &&
+      !castFromExile
+    ) {
+      castFromExile = true;
+      if (lower.includes('graveyard')) castFromGraveyard = true;
       continue;
     }
     // "… as long as you control a Zombie" (Gravecrawler) / "… if you gained life this turn"
@@ -6494,7 +6572,9 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     // 702.24a).
     {
       const ability =
-        (card.types.includes('Creature') ? parseFirebending(line, card) : null) ??
+        (card.types.includes('Creature')
+          ? (parseFirebending(line, card) ?? parseAfflict(lower))
+          : null) ??
         parseEcho(line) ??
         parseCumulativeUpkeep(line);
       if (ability !== null) {
@@ -6764,13 +6844,33 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
         }
       }
       const arwen = lower.match(
-        /^each (.+) enters with a number of additional ([+-][0-9]+[/][+-][0-9]+) counters? on (?:it|them) equal to (.+)$/,
+        /^each (.+) enters with a number of additional ([+-][0-9]+[/][+-][0-9]+) counters? on (?:it|them) equal to (.+?)(?: and as (.+))?$/,
       );
       if (arwen !== null) {
         const affects = parseSubject(arwen[1] as string, card);
         const count = parseDynamicCountValue(arwen[3] as string, card);
-        if (affects !== null && count !== null) {
+        // "… and as a Mutant in addition to its other types" (Master Biomancer).
+        const becomes =
+          arwen[4] === undefined ? [] : parseCharacteristicPredicates(`becomes ${arwen[4]}`);
+        if (affects !== null && count !== null && becomes !== null) {
           additionalCountersOnEntry.push({ affects, counter: arwen[2] as string, count });
+          if (becomes.length > 0) othersEnterAs.push({ affects, becomes });
+          continue;
+        }
+      }
+      // "As a historic permanent you control enters, it becomes a 7/7 Dinosaur creature in addition
+      // to its other types" (Displaced Dinosaurs).
+      const enterAs = lower.match(
+        /^as an? (.+) enters, it (becomes .+ in addition to its other types)$/,
+      );
+      if (enterAs !== null) {
+        const affects = parseSubject(
+          (enterAs[1] as string).replace(/\bpermanent\b/, 'permanents'),
+          card,
+        );
+        const becomes = parseCharacteristicPredicates(enterAs[2] as string);
+        if (affects !== null && becomes !== null) {
+          othersEnterAs.push({ affects, becomes });
           continue;
         }
       }
@@ -7437,6 +7537,13 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       )
     ) {
       shuffleIntoLibraryInsteadOfGraveyard = true;
+      continue;
+    }
+    if (
+      /^if (?:~|this creature) would die, exile it instead$/.test(lower) &&
+      card.types.includes('Creature')
+    ) {
+      exileInsteadOfDying = true;
       continue;
     }
     // "Exile this card from your hand: Add {R}." (Simian Spirit Guide, CR 605.1a): a mana ability
@@ -8225,6 +8332,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       ...(castRestriction === undefined ? {} : { castRestriction }),
       ...(entersUnlessDiscard === undefined ? {} : { entersUnlessDiscard }),
       ...(additionalCountersOnEntry.length > 0 ? { additionalCountersOnEntry } : {}),
+      ...(othersEnterAs.length > 0 ? { othersEnterAs } : {}),
       ...(pathwayLand !== null
         ? { entersChoosingOption: pathwayLand.entersChoosingOption }
         : chosenCreatureType
@@ -8257,6 +8365,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       ...(cantBlock ? { cantBlock: true } : {}),
       ...(graveyardStatics.length === 0 ? {} : { graveyardStatics }),
       ...(castFromGraveyard ? { castFromGraveyard: true as const } : {}),
+      ...(castFromExile ? { castFromExile: true as const } : {}),
       ...(mayhemPlay ? { mayhemPlay: true as const } : {}),
       ...(castFromGraveyardCondition === undefined ? {} : { castFromGraveyardCondition }),
       ...(announcesX ? { announcesX: true } : {}),
@@ -8276,6 +8385,7 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
       ...(doesntUntapDuringUntapStep ? { doesntUntapDuringUntapStep: true } : {}),
       ...(faceDownVariant !== undefined && morphCost !== undefined ? { faceDownVariant } : {}),
       ...(asTurnedFaceUpCounters !== undefined ? { asTurnedFaceUpCounters } : {}),
+      ...(exileInsteadOfDying ? { exileInsteadOfDying: true as const } : {}),
       ...(shuffleIntoLibraryInsteadOfGraveyard
         ? { shuffleIntoLibraryInsteadOfGraveyard: true as const }
         : {}),

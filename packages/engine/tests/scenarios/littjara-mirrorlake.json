@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "card": "Littjara Mirrorlake",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Smite",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "littjara-mirrorlake-copy",
+      "title": "Littjara Mirrorlake: Scenario Bear",
+      "clauses": [3],
+      "instructions": ["Sacrifice Littjara Mirrorlake to copy Scenario Bear, a 2/2."],
+      "expectedOutcome": "There are two of Scenario Bear, one of them with a +1/+1 counter.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Littjara Mirrorlake",
+            "Scenario Bear",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Island"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Littjara Mirrorlake.*copy/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear", "Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Littjara Mirrorlake"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "littjara-mirrorlake-enters",
+      "title": "Littjara Mirrorlake: enters",
+      "clauses": [1],
+      "instructions": ["Play Littjara Mirrorlake."],
+      "expectedOutcome": "It is tapped.",
+      "seats": {
+        "P1": {
+          "hand": ["Littjara Mirrorlake"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Littjara Mirrorlake/"
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Littjara Mirrorlake",
+            "equals": true,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

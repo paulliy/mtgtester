@@ -27,6 +27,7 @@ import {
   ofType,
   selectorIsEventOnlyInLayer,
 } from '../selector';
+import { parseAfflict } from './set-mechanics';
 import { CARD_TYPE_SINGULARS, COLOR_WORDS, resolveSubtype, titleCase } from './words';
 import { parseConditionClause } from './condition';
 import { parseKeywordLine } from './effect';
@@ -118,6 +119,9 @@ function parseGrant(item: string, readers: StaticSentenceReaders): ContinuousOp[
   // "Has toxic 1" (Prosthetic Injector).
   const toxic = item.match(/^toxic (\d+)$/);
   if (toxic !== null) return [{ layer: 6, addToxic: Number(toxic[1]) }];
+  // "Has afflict 3" (Cyberman Patrol).
+  const afflict = parseAfflict(item);
+  if (afflict !== null) return [{ layer: 6, addTrigger: afflict }];
   const parsed = parseKeywordLine(item);
   if (parsed === null) return null;
   return [

@@ -607,6 +607,7 @@ const RULES_IRRELEVANT_TO_PRODUCTION: ReadonlySet<string> = new Set([
   'untapLimit',
   'mustBeBlockedByAll',
   'cantCastSpells',
+  'additionalCountersOnEntry',
   'castAsThoughFlash',
   'castFromZone',
   'convoke',

@@ -1787,6 +1787,13 @@
       "reason": "interpreter reads populate and discard-if-you-do-draw sentences"
     },
     {
+      "name": "Grumgully, the Generous",
+      "oracleId": "fa4afcf7-9cf7-4f67-95b9-1f7fe66bf332",
+      "patchSha256": "5b9438cb4cfdb5b6a128cb4b74ff05dac5aa98210cfe259793bf3855ac6cbf3e",
+      "batch": "chunk-005",
+      "reason": "The interpreter reads \"each other non-Human creature you control enters with an additional +1/+1 counter\" itself."
+    },
+    {
       "name": "Guardian Idol",
       "oracleId": "829d2e11-192f-4093-99f8-e13767b321a2",
       "patchSha256": "65b2a27c0256cada100e2618131298a2a56b92b908bc686efc78a9ba0c3c8918",
@@ -4172,6 +4179,13 @@
       "patchSha256": "6c925b0c1ed4e77cd27509c2be99813a1963f5c85e737b44c8153a8fe2c2ec56",
       "batch": "chunk-009",
       "reason": "The interpreter reads this line since coverage batch 50."
+    },
+    {
+      "name": "Traverse Eternity",
+      "oracleId": "ac5c2975-6a56-42c7-97c5-6a0e75c000bb",
+      "patchSha256": "844e2e6c1aa29eb7f7b7366872cbc1a12d6e83226f5964529fa98781e93ab60d",
+      "batch": "chunk-010",
+      "reason": "The interpreter reads \"historic permanents you control\" itself."
     },
     {
       "name": "Treetop Village",

@@ -138,6 +138,7 @@ import {
   candidateOf,
   computeCharacteristics,
   matchesSelector,
+  readsAffectedObject,
   selectPermanents,
 } from './continuous';
 import { evaluateValueIn } from './values';
@@ -704,6 +705,17 @@ function flushDamageDealtBatch(
   if (batch.size > 0) queueTriggersForEvent(ctx, 'dealsDamage', [...batch.values()]);
 }
 
+/** Whether the source of damage has wither, or had it as it last existed (CR 702.80c). */
+function sourceHasWither(ctx: GameContext, source: EffectSource): boolean {
+  const permanent = ctx.state.battlefield.find(
+    (entry) =>
+      entry.cardId === source.cardId && (source.id === undefined || entry.id === source.id),
+  );
+  return permanent === undefined
+    ? source.lastKnownDamageKeywords?.includes('wither') === true
+    : hasKeyword(ctx, permanent, 'wither');
+}
+
 /** Deal non-combat or combat damage from `source` to a creature. */
 export function* dealDamageToCreature(
   ctx: GameContext,
@@ -757,7 +769,9 @@ export function* dealDamageToCreature(
   if (!opts.combat) ctx.damagedThisWay?.add(target.id);
   if (source.id !== undefined && target.damagedByThisTurn?.includes(source.id) !== true)
     (target.damagedByThisTurn ??= []).push(source.id);
-  if (opts.sourceHasInfect === true) yield* addCounters(ctx, source, target, '-1/-1', amount);
+  // Infect and wither (CR 702.90c, 702.80a) deal damage to a creature as -1/-1 counters.
+  if (opts.sourceHasInfect === true || sourceHasWither(ctx, source))
+    yield* addCounters(ctx, source, target, '-1/-1', amount);
   else target.damageMarked += amount;
   if (opts.sourceHasDeathtouch) target.damagedByDeathtouch = true;
   if (opts.sourceHasLifelink) yield* gainLifeFromLifelink(ctx, source, amount);
@@ -1897,6 +1911,45 @@ export function attackWhatTheReturnedCreatureAttacked(
     combat.defendingPlayers.push(attacked.defenderId);
 }
 
+/** Pay "remove a counter": `playerId` picks one of `options`, a counter on one permanent. */
+function* removeAnyCounterAsCost(
+  ctx: GameContext,
+  playerId: PlayerId,
+  options: ReturnType<typeof removableCounters>,
+  prompt: string,
+): GameGen<void> {
+  if (options.length === 0) throw new Error('engine bug: counter cost became unpayable');
+  const outcome = yield {
+    decisionType: 'general',
+    player: playerId,
+    prompt,
+    options: options.map(({ permanent, counter }) => ({
+      type: 'removeCounterCost',
+      description: `Remove a ${counter} counter from ${permanent.name}`,
+      payload: permanent.id,
+    })),
+  };
+  const chosen = options[outcome.index];
+  if (chosen === undefined) throw new Error('engine bug: counter cost choice was invalid');
+  const { permanent, counter } = chosen;
+  const before = counterCount(permanent.counters, counter);
+  setCounterCount(permanent.counters, counter, before - 1);
+  expireCounterBoundAttackRestrictions(permanent);
+  if (counter === 'time') queueVanishingSacrifice(ctx, permanent, before);
+  emit(
+    ctx,
+    'counters',
+    {
+      target: permanent.name,
+      targetCardId: permanent.cardId,
+      counter,
+      added: -1,
+      total: before - 1,
+    },
+    playerId,
+  );
+}
+
 /**
  * Pay the non-mana components of a spell's additional casting cost. Mana components are folded
  * into the normal payment plan before this generator is called.
@@ -1933,11 +1986,11 @@ function* paySpellAdditionalCostsNow(
         choice.objectId === objectId,
     );
   const orderedCosts = [...costs.entries()];
-  // CR 601.2h permits costs in any order. Tap a shared permanent before sacrificing it.
-  if (preparedChoices !== undefined)
-    orderedCosts.sort(
-      (a, b) => Number(b[1].kind === 'tapOther') - Number(a[1].kind === 'tapOther'),
-    );
+  // CR 601.2h permits costs in any order. Tap a shared permanent, or take its counter, before
+  // sacrificing it.
+  const early = (cost: AbilityCost): number =>
+    Number(cost.kind === 'tapOther' || cost.kind === 'removeAnyCounterFromAmong');
+  if (preparedChoices !== undefined) orderedCosts.sort((a, b) => early(b[1]) - early(a[1]));
   for (const [costIndex, cost] of orderedCosts) {
     switch (cost.kind) {
       case 'returnUnblockedAttacker': {
@@ -2135,6 +2188,18 @@ function* paySpellAdditionalCostsNow(
           emit(ctx, 'sacrifice', { name: permanent.name, cardId: permanent.cardId }, player.id);
           yield* moveObject(ctx, permanent, { zone: 'graveyard', reason: 'sacrifice' });
         }
+        break;
+      }
+      case 'removeAnyCounterFromAmong': {
+        const holder = ctx.state.battlefield.find((candidate) => assigned(candidate.id, costIndex));
+        if (holder === undefined)
+          throw new Error('engine bug: spell additional counter cost became unpayable');
+        yield* removeAnyCounterAsCost(
+          ctx,
+          player.id,
+          removableCounters(ctx, holder, { kind: 'self' }),
+          `${player.id}: choose a counter to remove as a spell cost.`,
+        );
         break;
       }
       case 'mana':
@@ -3074,8 +3139,8 @@ function* executeAbilityEffects(
       lastKnownFacts: facts,
       lastKnownColors: facts.candidate.colors,
       lastKnownTypes: facts.candidate.types,
-      lastKnownDamageKeywords: (['deathtouch', 'lifelink', 'infect'] as const).filter((keyword) =>
-        facts.candidate.keywords.includes(keyword),
+      lastKnownDamageKeywords: (['deathtouch', 'lifelink', 'infect', 'wither'] as const).filter(
+        (keyword) => facts.candidate.keywords.includes(keyword),
       ),
     };
   };
@@ -3179,6 +3244,7 @@ function* executeAbilityEffects(
           }
         : {}),
       ...copiedSubtypes(baseSpec, options),
+      ...(options.withCounters === undefined ? {} : { entryCounters: options.withCounters }),
     };
   };
   /** What the latest mass or multi-target removal of this ability destroyed or exiled. */
@@ -3915,7 +3981,14 @@ function* executeAbilityEffects(
         break;
       }
       case 'loseKeywordsEachUntilEot': {
-        const affected = affectedBy(ctx, source, effect.selector);
+        const only = effect.target === undefined ? null : ref(effect.target);
+        const chosen = only === null ? undefined : findPermanent(ctx, only);
+        const affected =
+          effect.selector !== undefined
+            ? affectedBy(ctx, source, effect.selector)
+            : chosen === undefined
+              ? []
+              : [chosen];
         const lost = effect.keywords.join(' and ');
         if (affected.length > 0) {
           ctx.state.effects.push({
@@ -11822,12 +11895,36 @@ function* executeAbilityEffects(
           effect.withSource === true
             ? ctx.state.battlefield.find((permanent) => permanent.id === source.id)
             : undefined;
-        yield* moveObjects(ctx, [...(self === undefined ? [] : [self]), ...shuffler.graveyard], {
+        const filter = effect.filter;
+        const cards = shuffler.graveyard.filter(
+          (card) =>
+            filter === undefined ||
+            selectMatches(
+              cardZoneCandidate(
+                ctx,
+                card,
+                shuffler.id,
+                getDefByOracleId(ctx, card.oracleId, card.name),
+              ),
+              filter,
+              { cardId: source.cardId, controllerId: controller.id },
+            ),
+        );
+        yield* moveObjects(ctx, [...(self === undefined ? [] : [self]), ...cards], {
           zone: 'library',
         });
         shuffleLibrary(ctx, shuffler);
         if (self !== undefined && self.ownerId !== shuffler.id)
           shuffleLibrary(ctx, playerById(ctx, self.ownerId));
+        if (effect.gainLifePerCard === true) {
+          // A commander put into the command zone instead was not shuffled into the library.
+          const shuffled = new Set(shuffler.library.map((card) => card.cardId));
+          yield* gainLife(
+            ctx,
+            controller,
+            cards.filter((card) => shuffled.has(card.cardId)).length,
+          );
+        }
         break;
       }
       case 'chaosWarp': {
@@ -12791,10 +12888,12 @@ function* executeAbilityEffects(
                   effect.controlledBy === undefined ||
                   perm.controllerId === ref(effect.controlledBy),
               )
-            : [ref(effect.target ?? 'source')].flatMap((id) => {
-                const perm = id === null ? undefined : findPermanent(ctx, id);
-                return perm === undefined ? [] : [perm];
-              });
+            : effect.targetSlot !== undefined
+              ? legalChosenPermanents(effect.targetSlot)
+              : [ref(effect.target ?? 'source')].flatMap((id) => {
+                  const perm = id === null ? undefined : findPermanent(ctx, id);
+                  return perm === undefined ? [] : [perm];
+                });
         if (affected.length === 0) {
           noop(ctx, 'changeCharacteristics', 'nothingQualifies');
           break;
@@ -12805,7 +12904,17 @@ function* executeAbilityEffects(
         });
         const changes = effect.changes.map((change): CharacteristicChange => {
           const op = change.op;
-          return change.live === true || op.layer !== 7 || 'setToughness' in op || 'setPower' in op
+          if (change.live === true || op.layer !== 7) return change;
+          if ('setPower' in op)
+            return {
+              op: {
+                ...op,
+                setPower: typeof op.setPower === 'number' ? op.setPower : amountOf(op.setPower),
+              },
+            };
+          if ('setToughness' in op || op.sublayer === 'e') return change;
+          // "Equal to its mana value" is asked of each affected object, not once (Zur).
+          return readsAffectedObject(op.power) || readsAffectedObject(op.toughness)
             ? change
             : { op: { ...op, power: fixed(op.power), toughness: fixed(op.toughness) } };
         });
@@ -17383,36 +17492,11 @@ function* payAbilityCostsNow(
         break;
       }
       case 'removeAnyCounterFromAmong': {
-        const options = removableCounters(ctx, perm, cost.selector);
-        if (options.length === 0) throw new Error('engine bug: counter cost became unpayable');
-        const outcome = yield {
-          decisionType: 'general',
-          player: player.id,
-          prompt: `${perm.name}: choose a counter to remove as an activation cost.`,
-          options: options.map(({ permanent, counter }) => ({
-            type: 'removeCounterCost',
-            description: `Remove a ${counter} counter from ${permanent.name}`,
-            payload: permanent.id,
-          })),
-        };
-        const chosen = options[outcome.index];
-        if (chosen === undefined) throw new Error('engine bug: counter cost choice was invalid');
-        const { permanent, counter } = chosen;
-        const before = counterCount(permanent.counters, counter);
-        setCounterCount(permanent.counters, counter, before - 1);
-        expireCounterBoundAttackRestrictions(permanent);
-        if (counter === 'time') queueVanishingSacrifice(ctx, permanent, before);
-        emit(
+        yield* removeAnyCounterAsCost(
           ctx,
-          'counters',
-          {
-            target: permanent.name,
-            targetCardId: permanent.cardId,
-            counter,
-            added: -1,
-            total: before - 1,
-          },
           player.id,
+          removableCounters(ctx, perm, cost.selector),
+          `${perm.name}: choose a counter to remove as an activation cost.`,
         );
         break;
       }

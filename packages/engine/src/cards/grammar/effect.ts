@@ -11,7 +11,12 @@
  * Every parser returns null for text it does not know, and null leaves the card unmodeled.
  */
 
-import { parseFlashThisTurn, parseThisTurnTrigger, startsThisTurnTrigger } from './this-turn';
+import {
+  parseFlashThisTurn,
+  parseRuleThisTurn,
+  parseThisTurnTrigger,
+  startsThisTurnTrigger,
+} from './this-turn';
 import {
   parseCoinFlipSentence,
   parseInsteadSentence,
@@ -120,7 +125,12 @@ import { parseInstruction } from './instructions';
 import { parseSharedChoice } from './shared-choices';
 import { parseMassEffect } from './mass';
 import { knowsX, parsePlayerVerbSentence } from './player-verb';
-import { firebendingAbility, prowessAbility, parseSetMechanicSentence } from './set-mechanics';
+import {
+  DECAYED,
+  firebendingAbility,
+  prowessAbility,
+  parseSetMechanicSentence,
+} from './set-mechanics';
 import { parseActivatedSentence } from './activated-sentences';
 import { parseCombatRuleSentence } from './combat-rules';
 import { parseOneShotSentence } from './one-shot-sentences';
@@ -694,6 +704,14 @@ function parseTokenCopyExceptions(text: string, card: OracleCard): TokenCopyExce
     }
     except = except.replace(sized[0], '').replace(/^(?:,? and |, )/, '');
   }
+  // "It enters with an additional +1/+1 counter on it" (Littjara Mirrorlake): not a copiable value.
+  const counter = except.match(
+    /(?:^|,? and )it enters with an additional ([+-]\d+\/[+-]\d+) counter on it$/,
+  );
+  if (counter !== null) {
+    out.withCounters = { [counter[1] as string]: 1 };
+    except = except.slice(0, counter.index);
+  }
   if (except === '') return out;
   const more = parseCopyExceptions(except.replace(/\bit's not\b/g, "it isn't"), card);
   if (more === null) return null;
@@ -943,6 +961,14 @@ export function parseCreateTokenSentence(
     const only = created?.length === 1 ? created[0] : undefined;
     if (only === undefined || only.op !== 'createToken') return null;
     return [{ ...only, spec: { ...only.spec, devour: Number(devouring[2]) } }];
+  }
+  // "… Zombie creature token with decayed" (Crowded Crypt).
+  const decayed = s.match(/^(create .+? tokens?) with decayed$/);
+  if (decayed !== null) {
+    const created = parseCreateTokenSentence(decayed[1] as string, card, opts);
+    const only = created?.length === 1 ? created[0] : undefined;
+    if (only === undefined || only.op !== 'createToken') return null;
+    return [{ ...only, spec: { ...only.spec, ...DECAYED } }];
   }
   const m = s.match(
     /^create (an|a|two|three|four|five|six|seven|eight|nine|ten|\d+|x|that many|a number of [^,]+ equal to [^,]+)?\s*(tapped )?(?:([a-z\s]+),\s+(?:a|an)\s+)?(.+?)(?: with (?:(?:toxic (\d+) and )?"(.+)"|([a-z]+(?:,\s*[a-z]+)*(?:\s+and\s+[a-z]+)*)))?$/i,
@@ -1663,7 +1689,7 @@ function parseLookAtTopCore(lower: string, card: OracleCard): Effect[] | null {
     /^look at the top (\w+) cards of your library\. you may reveal (?:a|an) (.+?) from among them and put (?:it|that card) into your hand\. put the rest on the bottom of your library in (a random|any) order$/,
   );
   if (reveal !== null) {
-    const count = parseAmount(reveal[1] as string);
+    const count = reveal[1] === 'x' ? X_VALUE : parseAmount(reveal[1] as string);
     const filter = parseSearchFilter(reveal[2] as string, card);
     if (count === null || filter === null) return null;
     return [
@@ -2605,6 +2631,8 @@ function parseEffectSentenceUntraced(
     return [{ op: 'castAsThoughFlashThisTurn' }];
   const flash = parseFlashThisTurn(s, card);
   if (flash !== null) return flash;
+  const rules = parseRuleThisTurn(s, card);
+  if (rules !== null) return rules;
   // "transform this creature" is the modern templating; "transform ~" the older printing that
   // `substituteSelfName` produces. Both name the ability's own source (CR 701.28a).
   if (
@@ -3385,6 +3413,41 @@ function parseEffectSentenceUntraced(
       return [{ op: 'addMana', amount, colors: [symbol] }];
     }
   }
+  // "Target creature loses all landwalk abilities until end of turn" (Hammerheim), "… loses first
+  // strike or swampwalk …" (Urborg): one of the two, chosen as the ability resolves.
+  {
+    const m = s.match(
+      /^target (creature) loses (?:(all landwalk abilities)|(.+)) until end of turn$/,
+    );
+    const lost =
+      m === null
+        ? []
+        : m[2] !== undefined
+          ? [IMPLEMENTED_KEYWORDS.filter((keyword) => keyword.endsWith('walk'))]
+          : (m[3] as string).split(' or ').map((word) => [word as KeywordAbility]);
+    if (
+      lost.length > 0 &&
+      lost.flat().every((word) => (IMPLEMENTED_KEYWORDS as readonly string[]).includes(word))
+    ) {
+      const target = alloc('creature');
+      const lose = (keywords: KeywordAbility[]): Effect => ({
+        op: 'loseKeywordsEachUntilEot',
+        target,
+        keywords,
+      });
+      return lost.length === 1
+        ? [lose(lost[0]!)]
+        : [
+            {
+              op: 'chooseOne',
+              options: lost.map((keywords) => ({
+                effects: [lose(keywords)],
+                description: `It loses ${keywords.join(' and ')}`,
+              })),
+            },
+          ];
+    }
+  }
   // "Permanents your opponents control lose hexproof and indestructible until end of turn"
   // (Shadowspear): a mass layer-6 removal, the permanents fixed as it resolves (CR 611.2c).
   {
@@ -3582,6 +3645,22 @@ function parseEffectSentenceUntraced(
     return [{ op: 'shuffleGraveyardIntoLibrary', player: alloc('player') }];
   if (s === 'shuffle your graveyard into your library')
     return [{ op: 'shuffleGraveyardIntoLibrary' }];
+  // "Shuffle all nonland cards from your graveyard into your library" (Elixir), with the sentence
+  // that counts them merged in.
+  {
+    const m = s.match(
+      /^shuffle all (.+ )?cards from your graveyard into your library( and gain that much life)?$/,
+    );
+    const filter = m?.[1] === undefined ? undefined : parseCardFilterPhrase(m[1].trim(), card);
+    if (m !== null && filter !== null)
+      return [
+        {
+          op: 'shuffleGraveyardIntoLibrary',
+          ...(filter === undefined ? {} : { filter }),
+          ...(m[2] === undefined ? {} : { gainLifePerCard: true as const }),
+        },
+      ];
+  }
   // "Shuffle this artifact and your graveyard into their owner's library" (Elixir of Immortality).
   if (
     /^shuffle (?:~|this (?:artifact|creature|enchantment)) and your graveyard into their owner's library$/.test(
@@ -5832,7 +5911,7 @@ function parseEffectSentenceUntraced(
     }
   }
   {
-    const m = s.match(/^put (that many|\w+) (\w+) counters? on (.+)$/);
+    const m = s.match(/^put (that many|\w+) ([+-]\d+\/[+-]\d+|\w+) counters? on (.+)$/);
     if (m !== null && SELF_OBJECT_RE.test(m[3] as string)) {
       const count = counterCount(m[1] as string, opts, card);
       if (count === null) return null;
@@ -8038,6 +8117,90 @@ function parseCharacteristicSentence(
       s = s.slice(0, at) + s.slice(at + ' until end of turn'.length);
     }
   }
+  // "Then you may have it become a 0/0 Elemental creature until end of turn" (Crawling Barrens):
+  // the choice is made as the ability resolves.
+  const may = s.match(/^(?:then )?you may have it become (.+)$/);
+  if (may !== null) {
+    if (
+      duration !== undefined ||
+      opts.lastTarget !== undefined ||
+      opts.triggerObject === true ||
+      card.types.includes('Instant') ||
+      card.types.includes('Sorcery')
+    )
+      return null;
+    const become = parseCharacteristicSentence(
+      `~ becomes ${may[1] as string} until end of turn`,
+      alloc,
+      card,
+      opts,
+    );
+    return become === null
+      ? null
+      : [
+          {
+            op: 'chooseOne',
+            options: [
+              { effects: become, description: `Have it become ${may[1] as string}` },
+              { effects: [], description: 'Leave it as it is' },
+            ],
+          },
+        ];
+  }
+  const lastingFor = duration === undefined ? {} : { duration };
+  const isSpell = card.types.includes('Instant') || card.types.includes('Sorcery');
+  // "Switch target creature's power and toughness until end of turn" (Twisted Image): layer 7e,
+  // after every other change to them (CR 613.4d).
+  const switched = s.match(
+    /^switch (?:(.+)'s power and toughness|the power and toughness of (each of any number of target creatures))$/,
+  );
+  if (switched !== null) {
+    if (duration !== undefined) return null;
+    const changes: CharacteristicChange[] = [
+      { op: { layer: 7, sublayer: 'e', switchPowerToughness: true } },
+    ];
+    if (switched[2] !== undefined)
+      return opts.allocCount === undefined
+        ? null
+        : [
+            {
+              op: 'changeCharacteristics',
+              targetSlot: opts.allocCount('creature', { min: 0, max: Infinity }),
+              changes,
+            },
+          ];
+    const whose = switched[1] as string;
+    if (/^(?:~|this creature)$/.test(whose))
+      return isSpell ? null : [{ op: 'changeCharacteristics', target: 'source', changes }];
+    const clause = whose.startsWith('target ')
+      ? parseTargetClause(whose.slice('target '.length))
+      : null;
+    return clause?.kind !== 'creature'
+      ? null
+      : [
+          {
+            op: 'changeCharacteristics',
+            target: alloc(clause.kind, clause.filter, clause.controller),
+            changes,
+          },
+        ];
+  }
+  // "This creature's base power becomes equal to the number of Towns you control" (PuPu UFO): the
+  // count is taken once, as the ability resolves (CR 608.2h).
+  const basePower = s.match(/^(?:~|this creature)'s base power becomes equal to (.+)$/);
+  if (basePower !== null) {
+    const power = isSpell ? null : parseDynamicCountValue(basePower[1] as string, card);
+    return power === null
+      ? null
+      : [
+          {
+            op: 'changeCharacteristics',
+            target: 'source',
+            changes: [{ op: { layer: 7, sublayer: 'b', setPower: power } }],
+            ...lastingFor,
+          },
+        ];
+  }
   const m = s.match(
     /^(.+?) ((?:becomes?|loses? all abilities|(?:has|have) base power|gains? all creature types)\b.*)$/,
   );
@@ -8047,13 +8210,13 @@ function parseCharacteristicSentence(
     quoted: (text) => parseGainedAbility(text, card, opts),
   });
   if (changes === null) return null;
-  const lasting = duration === undefined ? {} : { duration };
+  const lasting = lastingFor;
   const subject = m[1] as string;
   const on = (target: EffectRef): Effect[] => [
     { op: 'changeCharacteristics', target, changes, ...lasting },
   ];
   if (/^(?:~|this (?:land|artifact|creature|enchantment|vehicle|permanent))$/.test(subject))
-    return card.types.includes('Instant') || card.types.includes('Sorcery') ? null : on('source');
+    return isSpell ? null : on('source');
   if (subject === 'it' || subject === 'that creature') {
     if (opts.lastTarget === undefined || opts.lastTargetHere !== true) return null;
     return on(opts.lastTarget);

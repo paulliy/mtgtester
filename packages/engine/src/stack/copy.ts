@@ -55,7 +55,7 @@ export function queueSpellCopy(
     sourceDamageKeywords:
       original.sourceDamageKeywords === undefined
         ? definition.keywords.filter((keyword): keyword is DamageKeyword =>
-            ['infect', 'lifelink', 'deathtouch'].includes(keyword),
+            ['infect', 'wither', 'lifelink', 'deathtouch'].includes(keyword),
           )
         : [...original.sourceDamageKeywords],
     targets: [...original.targets],

@@ -73,6 +73,8 @@ export interface SelectorCandidate {
    * candidates carry it; an absent value never matches `manaCostIs`.
    */
   manaCostText?: string | null;
+  /** EVENT-ONLY: whether one of its activated abilities has {T} in its cost (CR 605.1a counts). */
+  hasTapAbility?: () => boolean;
   /** Token-ness (CR 111.1). NOT event-only: no layer can change it. */
   isToken: boolean;
   /** Did this permanent enter the battlefield during the CURRENT turn (Neriv)? */
@@ -307,6 +309,8 @@ export type Selector =
   | { kind: 'isModified' }
   /** "with power equal to its toughness" (Symmetry Matrix). */
   | { kind: 'powerEqualsToughness' }
+  /** "that has an activated ability with {T} in its cost" (Magewright's Stone), mana abilities too. */
+  | { kind: 'hasTapAbility' }
   /** "a creature spell that has an Adventure" (Edgewall Innkeeper, CR 715.2): the spell's card. */
   | { kind: 'hasAdventure' }
   | { kind: 'inCombat' }
@@ -531,6 +535,7 @@ export function selectorIsEventOnly(selector: Selector): boolean {
     case 'manaValueAtMostSourcePower':
     case 'isModified':
     case 'powerEqualsToughness':
+    case 'hasTapAbility':
     case 'hasAdventure':
     case 'toughnessAtLeast':
     case 'toughnessAtMost':
@@ -677,6 +682,8 @@ export function selectMatches(
       );
     case 'hasAdventure':
       return candidate.hasAdventure === true;
+    case 'hasTapAbility':
+      return candidate.hasTapAbility?.() === true;
     case 'powerEqualsToughness':
       return candidate.power !== undefined && candidate.power === candidate.toughness;
     case 'manaValueAtMostSourcePower':
