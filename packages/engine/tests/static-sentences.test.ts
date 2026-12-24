@@ -123,7 +123,7 @@ describe('static sentences: grammar', () => {
       // Nobody checks a condition on this kind of rule, so it can't be dropped.
       "Creatures can't attack you as long as you control three or more artifacts.",
       // A static ability granted in quotes is not read.
-      'Equipped creature has trample and "Creatures you control get +1/+1."',
+      'Equipped creature has trample and "Creatures you control have flying."',
     ])
       expect(reads(line, equipment), line).toBe(false);
   });
