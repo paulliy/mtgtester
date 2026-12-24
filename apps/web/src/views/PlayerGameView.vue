@@ -506,7 +506,8 @@ const opponentLifeFlash = useLifeFlashBySeat();
 const { sizes: zoneSizes, zoneRef } = useZoneSizes();
 function zoneTileWidth(key: string, count: number, min: number, max: number, extra = 0): number {
   const size = zoneSizes.get(key);
-  return fitTileWidth(count, size?.width ?? 0, size?.height ?? 0, { min, max, gap: 6, extra });
+  if (!size) return max;
+  return fitTileWidth(count, size.width, size.height, { min, max, gap: size.gap, extra });
 }
 const humanCreatureWidth = computed(() =>
   zoneTileWidth('human-creatures', humanCreatureGroups.value.length, 50, 168, 4),
