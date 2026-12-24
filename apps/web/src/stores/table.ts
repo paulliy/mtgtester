@@ -10,7 +10,8 @@
  *   the invite link in the same browser resumes the seat. Both are cleared when the table closes.
  * - The socket reconnects with backoff, and resumes the seat on every reconnect. It never
  *   reconnects after `seatTakenOver` (another tab or device holds the seat now), after
- *   `protocolMismatch` (this page is out of date) or after `tableClosed`.
+ *   `protocolMismatch` (this page is out of date), after `tableClosed`, or once the server says
+ *   there is no such table.
  */
 
 import { defineStore } from 'pinia';
@@ -33,7 +34,7 @@ import {
   type TableStatePayload,
 } from '@mtg/shared';
 import type { ServerToClientMessage } from '../lib/protocol';
-import { tableSocketUrl } from '../lib/tableOrigin';
+import { tableHttpUrl, tableSocketUrl } from '../lib/tableOrigin';
 import { useGameStore } from './game';
 
 /** The part of a WebSocket the store uses; tests supply a fake. */
@@ -113,6 +114,24 @@ export interface SeatClock extends ClockStatePayload {
 }
 
 const MAX_BACKOFF_MS = 30_000;
+/** Failed attempts in a row before the page says the table can't be reached. */
+const UNREACHABLE_AFTER = 3;
+
+/**
+ * Whether the server says there is no such table. A refused socket carries no reason, but the same
+ * address answers a plain request with 404 for a table it doesn't have. Any other outcome,
+ * including a request the browser blocks, leaves the question open.
+ */
+async function serverHasNoTable(id: string): Promise<boolean> {
+  try {
+    const response = await fetch(tableHttpUrl(`/tables/${encodeURIComponent(id)}/ws`));
+    if (response.status !== 404) return false;
+    const body = (await response.json()) as { error?: unknown };
+    return body.error === 'No such table.';
+  } catch {
+    return false;
+  }
+}
 
 /**
  * The server's refusal text for a host or seat token it does not accept (`badToken` in
@@ -143,10 +162,16 @@ export const useTableStore = defineStore('table', () => {
   const replayTurn = ref<ReplayTurnStatePayload | null>(null);
   const errors = ref<string[]>([]);
   /** Set when the client must not reconnect, with why. */
-  const stopped = ref<'takenOver' | 'protocolMismatch' | TableClosedReason | null>(null);
+  const stopped = ref<'takenOver' | 'protocolMismatch' | 'noSuchTable' | TableClosedReason | null>(
+    null,
+  );
+  const failedAttempts = ref(0);
+  /** Several attempts in a row never got through; it keeps trying. */
+  const unreachable = computed(() => failedAttempts.value >= UNREACHABLE_AFTER);
 
   let socket: TableSocketLike | null = null;
   let factory: TableSocketFactory = browserSocket;
+  let hasNoTable: (id: string) => Promise<boolean> = serverHasNoTable;
   let backoffMs = 1_000;
   let reconnectTimer: ReturnType<typeof setTimeout> | null = null;
   let now: () => number = () => Date.now();
@@ -175,9 +200,14 @@ export const useTableStore = defineStore('table', () => {
     socket.send(JSON.stringify(message));
   }
 
-  /** Tests: a socket factory and a clock. */
-  function configure(options: { factory?: TableSocketFactory; now?: () => number }): void {
+  /** Tests: a socket factory, a clock, and the server's word on whether a table exists. */
+  function configure(options: {
+    factory?: TableSocketFactory;
+    now?: () => number;
+    hasNoTable?: (id: string) => Promise<boolean>;
+  }): void {
     if (options.factory !== undefined) factory = options.factory;
+    if (options.hasNoTable !== undefined) hasNoTable = options.hasNoTable;
     if (options.now !== undefined) now = options.now;
   }
 
@@ -199,6 +229,7 @@ export const useTableStore = defineStore('table', () => {
       errors.value = [];
       lobbyJoin = null;
       stopped.value = null;
+      failedAttempts.value = 0;
     }
     game.useTableTransport({ send: (message) => sendFrame(message) });
     connectNow();
@@ -212,8 +243,11 @@ export const useTableStore = defineStore('table', () => {
     seatOnSocket = null;
     hostAuthPending = false;
     resumePending = false;
+    let opened = false;
     next.onOpen(() => {
       if (socket !== next) return;
+      opened = true;
+      failedAttempts.value = 0;
       setConnection('open');
       backoffMs = 1_000;
       if (hostToken.value !== null) {
@@ -238,7 +272,20 @@ export const useTableStore = defineStore('table', () => {
       socket = null;
       setConnection('closed');
       scheduleReconnect();
+      if (opened) return;
+      failedAttempts.value += 1;
+      const id = tableId.value;
+      if (id !== null) void stopIfNoTable(id);
     });
+  }
+
+  async function stopIfNoTable(id: string): Promise<void> {
+    if (!(await hasNoTable(id))) return;
+    // The page may have moved to another table, or got through, while the answer was on its way.
+    if (tableId.value !== id || connection.value === 'open' || stopped.value !== null) return;
+    stopped.value = 'noSuchTable';
+    if (reconnectTimer !== null) clearTimeout(reconnectTimer);
+    reconnectTimer = null;
   }
 
   /** The board reads the game store's connection, so it is kept in step with the table's. */
@@ -459,6 +506,7 @@ export const useTableStore = defineStore('table', () => {
     replayTurn,
     errors,
     stopped,
+    unreachable,
     you,
     mySeat,
     isHost,
