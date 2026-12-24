@@ -120,6 +120,7 @@ import {
   parseEventCardsToBattlefield,
   parsePairedSentence,
 } from './paired-forms';
+import { markSpellX, parsePileSentence } from './pile-forms';
 import { bindX, parseForEachCount, rewriteEqualTo, scaleByCount } from './amount-forms';
 import {
   createsTokens,
@@ -2945,7 +2946,10 @@ function parseEffectSentenceUntraced(
   if (
     /^return (?:~|this (?:creature|artifact|enchantment|permanent)) to its owner's hand$/.test(s)
   ) {
-    return [{ op: 'returnToHand', target: 'source' }];
+    // On an instant or sorcery it is the resolving spell (Research the Deep), not a permanent.
+    return /\b(?:Instant|Sorcery)\b/.test(card.typeLine)
+      ? [{ op: 'resolvingSpellToHand' }]
+      : [{ op: 'returnToHand', target: 'source' }];
   }
   // Sensei's Divining Top's second ability. "its owner's library", not "your library" — the
   // distinction matters for a Top someone else has taken control of.
@@ -7943,11 +7947,28 @@ export function parseEffectSentence(
         ...(more?.lastTarget === undefined ? {} : { lastTargetHere: true }),
       }),
     ) ??
+    parseSpellXSentence(plainLower, args) ??
+    parsePileSentence(plainLower, args[1], args[2], args[3] ?? {}, (text, more) =>
+      parseEffectSentence(text, args[1], args[2], {
+        ...args[3],
+        ...more,
+        ...(more?.lastTarget === undefined ? {} : { lastTargetHere: true }),
+      }),
+    ) ??
     parseCharacteristicSentence(...args) ??
     parseBecomesCopySentence(...args) ??
     parseAmountForm(...args);
   if (result === null) noteSlotFailure('effect', args[0]);
   return result;
+}
+
+/** A sentence naming "mana value X", read with that X as the one announced for the spell. */
+function parseSpellXSentence(
+  s: string,
+  args: Parameters<typeof parseEffectSentence>,
+): Effect[] | null {
+  const marked = markSpellX(s, args[2]);
+  return marked === null ? null : parseEffectSentence(marked, args[1], args[2], args[3]);
 }
 
 /** The same reading context without variable-count target slots. */

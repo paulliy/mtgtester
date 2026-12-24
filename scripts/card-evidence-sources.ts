@@ -192,6 +192,7 @@ export const SOURCE_FILES = [
   'packages/engine/src/cards/grammar/this-turn.ts',
   'packages/engine/src/cards/grammar/one-shot-sentences.ts',
   'packages/engine/src/cards/grammar/paired-forms.ts',
+  'packages/engine/src/cards/grammar/pile-forms.ts',
   'packages/engine/src/cards/grammar/counter-totals.ts',
   'packages/engine/src/cards/grammar/combat-rules.ts',
   'packages/engine/src/cards/grammar/scaling-costs.ts',

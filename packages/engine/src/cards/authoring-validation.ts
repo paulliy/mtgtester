@@ -1827,7 +1827,11 @@ function nestedScope(
       ...owningScope,
       scopeFields: new Set([...(owningScope.scopeFields ?? []), 'energyPaid']),
     };
-  if (key === 'then' && record['op'] === 'sacrificeOneThen' && owningScope !== undefined)
+  if (
+    key === 'then' &&
+    ['sacrificeOneThen', 'sacrificeTargetPlayerCreature'].includes(String(record['op'])) &&
+    owningScope !== undefined
+  )
     return {
       ...owningScope,
       scopeFields: new Set([
