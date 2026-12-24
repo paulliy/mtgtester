@@ -10823,13 +10823,8 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
     },
     'nesting-grounds-move': async (page) => {
       await startActivation(page, 'Nesting Grounds', /Move/);
-      await page.screenshot({path:'/tmp/s/n1.png'}); console.log(await page.locator('.source-actions').allInnerTexts(), await page.locator('.decision-panel').allInnerTexts());
       await permanent(page, 'P1', 'Scenario Bear').first().click();
-      await page.waitForTimeout(500);
-      await page.screenshot({path:'/tmp/s/n2.png'});
       await permanent(page, 'P2', 'Forest').first().click();
-      await page.waitForTimeout(500);
-      await page.screenshot({path:'/tmp/s/n3.png'});
       if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
       await passStackUntil(
         page,
@@ -11021,8 +11016,14 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
     },
     'gilt-leaf-archdruid-lands': async (page) => {
       await activateAtPlayer(page, 'Gilt-Leaf Archdruid', 'P2');
-      await chooseOnBoard(page, 'Gilt-Leaf Archdruid');
-      for (let i = 0; i < 6; i++) await chooseOnBoard(page, 'Scenario Druid');
+      for (let i = 0; i < 6; i++) {
+        const druid = page
+          .locator('.human-zone .object.targetable, .human-zone .object.actionable')
+          .first();
+        await expect(druid).toBeVisible();
+        await druid.click();
+        if (await visibleSoon(confirmButton(page))) await confirmButton(page).click();
+      }
       await passStackUntil(page, permanent(page, 'P1', 'Island'));
       await passStackUntil(page, permanent(page, 'P1', 'Swamp'));
     },

@@ -42,6 +42,7 @@ import {
 import { summarizeCombat } from '../lib/combatSummary';
 import { buildCombatLane, combatRecap, withDeparted, type LaneModel } from '../lib/combatLane';
 import { CONNECTION_LABELS } from '../lib/socket';
+import { collapseTargetVariants, openTargetSlots, variantFor } from '../lib/targetVariants';
 import { groupByXFamily, type XActionGroup } from '../lib/xFamilies';
 import { clickableObjectIds } from '../lib/clickableObjects';
 import { rowYieldIsUnambiguous, yieldedAbilityCount } from '../lib/sourceYields';
@@ -673,9 +674,11 @@ const clickableIds = computed(() => clickableObjectIds(state.value));
  * open lands pile, so untapped lands never glow, crowd "Playable now", or hold up a pass.
  */
 const sourceActions = computed(() =>
-  (request.value?.legalActions ?? []).filter(
-    (action) =>
-      !isImmediate(action) && sourceId(action) !== null && action.type !== 'activateManaAbility',
+  collapseTargetVariants(
+    (request.value?.legalActions ?? []).filter(
+      (action) =>
+        !isImmediate(action) && sourceId(action) !== null && action.type !== 'activateManaAbility',
+    ),
   ),
 );
 const selectedSourceActions = computed(() =>
@@ -862,11 +865,9 @@ function sourceNameOf(action: LegalAction): string | null {
 
 function targetSlots(action: LegalAction | null) {
   if (action === null) return [];
-  const interaction = action.interaction ?? { kind: 'choice' as const };
-  if (interaction.kind === 'source' || interaction.kind === 'choice') {
-    return interaction.targetSlots ?? action.targets ?? [];
-  }
-  return action.targets ?? [];
+  // Only the open action's targets have been chosen.
+  const chosen = action.id === selectedActionId.value ? chosenTargets.value : {};
+  return openTargetSlots(action, request.value?.legalActions ?? [], chosen);
 }
 
 const canConfirm = computed(() =>
@@ -1612,7 +1613,8 @@ function confirm(): void {
     slot: Number(slot),
     choice,
   }));
-  store.submitPlayerAction(action.id, targets);
+  const offered = variantFor(action, request.value?.legalActions ?? [], chosenTargets.value);
+  store.submitPlayerAction(offered.id, targets);
 }
 
 function cancel(): void {
