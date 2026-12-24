@@ -845,6 +845,7 @@ export function makePermanent(
   const valueScope = {
     controllerId,
     sourceCardId: obj.cardId,
+    ...(ctx.enteringTogether === undefined ? {} : { notYetEntered: ctx.enteringTogether }),
     ...((obj as EngineCardObject).announcedX !== undefined
       ? { x: (obj as EngineCardObject).announcedX }
       : {}),
@@ -1443,7 +1444,12 @@ function* putEntryCountersAfterCopy(
   const add = (counter: string, count: number) => {
     if (count > 0) setCounterCount(totals, counter, counterCount(totals, counter) + count);
   };
-  const scope = { controllerId: perm.controllerId, sourceCardId: perm.cardId, treasureManaSpent };
+  const scope = {
+    controllerId: perm.controllerId,
+    sourceCardId: perm.cardId,
+    treasureManaSpent,
+    notYetEntered: new Set([...(ctx.enteringTogether ?? []), perm.cardId]),
+  };
   const amountOf = (value: number | Value, x: number): number =>
     typeof value === 'number' ? value : evaluateValueIn(ctx, value, { ...scope, x });
   if (copied !== null) {
@@ -3471,6 +3477,7 @@ function* chooseAsItEnters(
     const amount = evaluateValueIn(ctx, value, {
       controllerId: perm.controllerId,
       sourceCardId: perm.cardId,
+      notYetEntered: new Set([...(ctx.enteringTogether ?? []), perm.cardId]),
     });
     if (amount <= 0) continue;
     const count = yield* chooseCounterReplacementOrder(

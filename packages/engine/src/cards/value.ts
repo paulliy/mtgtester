@@ -56,6 +56,11 @@ export interface ValueScope {
   controllerId: PlayerId;
   /** The source object's card id, for `self`-relative selectors. */
   sourceCardId?: string;
+  /**
+   * Permanents a count leaves out because they enter in the same event as the one whose counters
+   * are being worked out, so they were not on the battlefield before it (CR 614.12).
+   */
+  notYetEntered?: ReadonlySet<string>;
   /** Exact source incarnation and its departure facts for CR 608.2h. */
   sourceObjectId?: string;
   sourceFacts?: ObjectFacts;
