@@ -512,6 +512,17 @@ function addEffect(
       );
       return null;
     }
+    case 'discard': {
+      // P1 holds one more card and chooses it, whatever else is in the hand.
+      if (e['count'] !== 1) return 'a discard of several cards';
+      if (draft.support.has(FIND)) return 'two uses of the found card';
+      draft.support.set(FIND, creatureSpec(FIND, 1));
+      (draft.seats.P1.hand ??= []).push(FIND);
+      draft.choices.push(`Discard ${FIND}`);
+      draft.expect.push({ zone: { player: 'P1', zone: 'graveyard', has: [FIND] } });
+      draft.outcome.push(`P1 discards ${FIND}`);
+      return null;
+    }
     case 'scry':
     case 'surveil': {
       if ((e['player'] ?? 'controller') !== 'controller') return `${effect.op} for another player`;

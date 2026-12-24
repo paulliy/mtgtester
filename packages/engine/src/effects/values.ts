@@ -131,6 +131,12 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
         : 0;
     case 'times':
       return evaluateValueIn(ctx, value.of, scope) * value.n;
+    case 'sum':
+      return evaluateValueIn(ctx, value.of, scope) + evaluateValueIn(ctx, value.addend, scope);
+    case 'cardsDiscardedThisTurn':
+      return (
+        ctx.state.players.find((p) => p.id === scope.controllerId)?.discardedCardsThisTurn ?? 0
+      );
     case 'half':
       return halfOf(evaluateValueIn(ctx, value.of, scope), value.round, value.by);
     case 'cardTypesInAllGraveyards':
@@ -468,7 +474,12 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
       // A spell this resolution already countered: its mana value on the stack (CR 608.2h).
       const counteredValue = targetId ? scope.targetSpellManaValues?.[value.target] : undefined;
       if (counteredValue !== undefined) return counteredValue;
-      return targetObjectFacts(ctx, scope, value.target)?.manaValue ?? 0;
+      return (
+        targetObjectFacts(ctx, scope, value.target)?.manaValue ??
+        // A card targeted in a graveyard, wherever this resolution has put it (Volcanic Vision).
+        scope.targetCandidates?.[value.target]?.manaValue ??
+        0
+      );
     }
     case 'commanderCastCount': {
       const player = ctx.state.players.find((p) => p.id === scope.controllerId);

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "card": "Nightmare Shepherd",
+  "supportCards": [
+    {
+      "name": "Scenario Doom",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target creature."
+    },
+    {
+      "name": "Scenario Hulk",
+      "typeLine": "Creature — Beast",
+      "manaCost": "{2}{G}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "nightmare-shepherd-one-one-copy",
+      "title": "Nightmare Shepherd: the exiled creature comes back as a copy",
+      "clauses": [2],
+      "instructions": ["Destroy Scenario Hulk with Scenario Doom, then exile it."],
+      "expectedOutcome": "P1 creates a 1/1 token copy of Scenario Hulk.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Doom"],
+          "battlefield": ["Swamp", "Nightmare Shepherd", "Scenario Hulk"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Doom/",
+          "targets": ["Scenario Hulk"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Exile)/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Hulk"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Hulk",
+            "power": 1,
+            "toughness": 1,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

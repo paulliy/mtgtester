@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "card": "Arthur, Marigold Knight",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "arthur-marigold-knight-back-to-hand",
+      "title": "Arthur, Marigold Knight: returned at end of combat",
+      "clauses": [2],
+      "instructions": [
+        "Attack P2 with Arthur and Scenario Bear. Put Scenario Ogre onto the battlefield attacking P2."
+      ],
+      "expectedOutcome": "Scenario Ogre deals its damage, then returns to P1's hand at end of combat.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Arthur, Marigold Knight", "Scenario Bear"],
+          "libraryTop": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Ogre/"
+        },
+        {
+          "player": "P1",
+          "choose": "Attack P2"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -120,6 +120,8 @@ import {
   parseEventCardsToBattlefield,
   parsePairedSentence,
 } from './paired-forms';
+import { parseEventFormSentence, parseMillBlock } from './event-forms';
+import { parseGroupSentence } from './group-forms';
 import { markSpellX, parsePileSentence } from './pile-forms';
 import { bindX, parseForEachCount, rewriteEqualTo, scaleByCount } from './amount-forms';
 import {
@@ -1487,13 +1489,50 @@ export function parseLookAtTopBlock(
   card: OracleCard,
   opts: Parameters<typeof parseDig>[2] = {},
 ): Effect[] | null {
-  const whole = parseLookAtTopCore(lower, card) ?? parseDig(lower.replace(/\.$/, ''), card, opts);
+  const follow = (text: string): Effect[] | null => {
+    let targets = false;
+    const effects = parseEffectSentence(
+      text,
+      () => {
+        targets = true;
+        return -1;
+      },
+      card,
+      {},
+    );
+    return targets ? null : effects;
+  };
+  const plain = lower.replace(/\.$/, '');
+  const whole =
+    parseLookAtTopCore(lower, card) ??
+    parseDig(plain, card, opts) ??
+    parseMillBlock(plain, card, opts.thatMany, follow);
   if (whole !== null) return whole;
   // A sentence after the dig that stands on its own ("Create a 0/1 … Eldrazi Spawn creature token
   // …", Malevolent Rumble; "You gain 8 life.").
   const sentences = splitSentences(lower);
   const last = sentences.at(-1);
-  if (sentences.length < 3 || last === undefined || !/^(?:create|you gain) /.test(last))
+  // "Return that creature to its owner's hand at end of combat" (Arthur, Marigold Knight): the one
+  // creature this put onto the battlefield.
+  if (/^return that creature to its owner's hand at end of combat\.?$/.test(last ?? '')) {
+    const [taken, ...more] = parseDig(sentences.slice(0, -1).join('. '), card, opts) ?? [];
+    if (taken?.op !== 'lookAtTopN' || more.length > 0) return null;
+    const { mayPut } = taken;
+    if (mayPut?.destination.zone !== 'battlefield') return null;
+    if (mayPut.pick !== undefined || mayPut.count !== undefined) return null;
+    const stay = { ...mayPut.stay, returnAtEndOfCombat: true as const };
+    return [{ ...taken, mayPut: { ...mayPut, stay } }];
+  }
+  // "If you didn't put a card into your hand this way, create a Food token" (Contagious Vorrac).
+  const none = last?.match(/^if you didn't put a card into your hand this way, (.+)$/);
+  if (none != null) {
+    const [taken, ...more] = parseDig(sentences.slice(0, -1).join('. '), card, opts) ?? [];
+    const ifNonePut = follow((none[1] as string).replace(/\.$/, ''));
+    return taken?.op !== 'lookAtTopN' || more.length > 0 || ifNonePut === null
+      ? null
+      : [{ ...taken, ifNonePut }];
+  }
+  if (sentences.length < 2 || last === undefined || !/^(?:create|you gain) /.test(last))
     return null;
   const dig = parseDig(sentences.slice(0, -1).join('. '), card, opts);
   const tail = dig === null ? null : parseEffectSentence(last, () => -1, card, {});
@@ -6713,7 +6752,7 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     ];
   // Battalion: "Whenever ~ and at least two other creatures attack" is ~'s own attack trigger
   // with an attacker count on the event; the count is put back on the head below.
-  const battalion = lower.match(/^whenever ~ and at least (\w+) other creatures attack, /);
+  const battalion = lower.match(/^whenever ~ and at least (\w+) other creatures? attacks?, /);
   const otherAttackers = battalion === null ? null : parseAmount(battalion[1] as string);
   if (battalion !== null) {
     if (otherAttackers === null || otherAttackers < 1) return null;
@@ -6840,6 +6879,37 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     body = iff[2] as string;
   } else if (iff !== null && /^this (?:card|creature) is in your graveyard$/.test(iff[1]!)) {
     condition = { kind: 'sourceInGraveyard' };
+    body = iff[2] as string;
+  } else if (
+    iff !== null &&
+    iff[1] === 'it was a creature' &&
+    heads.every((head) => head.when === 'dies' && head.subject.kind === 'self')
+  ) {
+    // "When ~ dies, if it was a creature" (the Enduring cycle): as it last was on the battlefield.
+    condition = { kind: 'sourceMatches', selector: ofType('Creature') };
+    body = iff[2] as string;
+  } else if (
+    iff !== null &&
+    iff[1] === 'no mana was spent to cast it' &&
+    heads.every((head) => head.when === 'castsSpell')
+  ) {
+    condition = {
+      kind: 'compareValues',
+      left: { kind: 'manaSpent' },
+      cmp: '<=',
+      right: constant(0),
+    };
+    body = iff[2] as string;
+  } else if (
+    iff !== null &&
+    iff[1] ===
+      "it doesn't have the same name as another creature you control or a creature card in your graveyard" &&
+    heads.every(
+      (head) =>
+        head.when === 'enters' && head.subject.kind === 'permanent' && head.aggregate === undefined,
+    )
+  ) {
+    condition = { kind: 'triggerObjectNameIsNew' };
     body = iff[2] as string;
   } else if (iff !== null && iff[1] === '~ has counters on it') {
     // "if ~ has counters on it" (The Ozolith): any kind of counter on the ability's own source,
@@ -6994,7 +7064,14 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
   let reflexive: Effect[] | null = null;
   let reflexiveThen: Ability | undefined;
   {
-    const m = body.match(/^(.+?)\. when you do, (.+?)\.?$/);
+    const m = body
+      // "You may sacrifice another creature. When you do, ~ deals damage equal to that creature's
+      // power to any target" (Ziatora): the creature sacrificed.
+      .replace(
+        /^(you may sacrifice (?:another|a) creature\. when you do, .*?)\bthat creature's (power|toughness)\b/,
+        "$1the sacrificed creature's $2",
+      )
+      .match(/^(.+?)\. when you do, (.+?)\.?$/);
     const paysX = m !== null && /^you may pay (?:\{[^}]+\})*\{x\}/.test(m[1] as string);
     const then = m === null ? null : parseReflexiveAbility(m[2] as string, card, paysX);
     if (m !== null && then !== null) {
@@ -7219,6 +7296,8 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     eventPlayer: heads.every(
       (head) =>
         triggerProvidesEventPlayer(head.when) ||
+        ('subjectControllerIsEventPlayer' in head &&
+          head.subjectControllerIsEventPlayer === true) ||
         // "Whenever a player taps a land for mana": the player who activated the mana ability.
         (head.when === 'becomesTapped' && 'forMana' in head && head.forMana === true),
     ),
@@ -7269,6 +7348,10 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     allocCount,
     ...(reflexiveThen === undefined ? {} : { reflexiveThen }),
     ...(paidX === null ? {} : { xBound: true }),
+    // Its X counts targets, not an announced number, and nothing else in the body reads it.
+    ...(/\bup to x (?:other )?targets?\b/.test(bounded.body) && bounded.targetsX !== undefined
+      ? { announcesX: true as const }
+      : {}),
     // What "that many" refers back to. A combat-damage head makes it the damage; an aggregate
     // head makes it the number of objects. See `parseCountPhrase`.
     // A life-gain or life-loss head carries its amount the same way ("that much life").
@@ -7591,6 +7674,28 @@ export function parseEffectSentence(
       : [{ op: 'reflexiveTrigger', then: args[3].reflexiveThen }];
   const xTargets = parseXTargetsSentence(...args);
   if (xTargets !== undefined) return xTargets;
+  // Read whole and first: a general reading would take part of one of these and leave a slot behind.
+  const grouped = parseGroupSentence(
+    args[0].toLowerCase().replace(/’/g, "'").replace(/\.$/, ''),
+    args[1],
+    args[2],
+    args[3] ?? {},
+    (text, more) =>
+      parseEffectSentence(text, args[1], args[2], {
+        ...args[3],
+        ...more,
+        ...(more?.lastTarget === undefined ? {} : { lastTargetHere: true }),
+      }),
+  );
+  if (grouped !== null) return grouped;
+  const aboutEvent = parseEventFormSentence(
+    args[0].toLowerCase().replace(/’/g, "'").replace(/\.$/, ''),
+    args[1],
+    args[2],
+    args[3] ?? {},
+    (text, more) => parseEffectSentence(text, args[1], args[2], { ...args[3], ...more }),
+  );
+  if (aboutEvent !== null) return aboutEvent;
   const lower = args[0].toLowerCase().replace(/’/g, "'");
   // "Its controller investigates" (Fateful Absence): that player creates a Clue (CR 701.16a).
   if (/^its controller investigates\.?$/.test(lower))

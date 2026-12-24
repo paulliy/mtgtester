@@ -197,6 +197,11 @@ export type Condition =
    */
   | { kind: 'triggerObjectWasNotCast' }
   /**
+   * "If it doesn't have the same name as another creature you control or a creature card in your
+   * graveyard" (Guardian Project): the creature that entered.
+   */
+  | { kind: 'triggerObjectNameIsNew' }
+  /**
    * "Whenever a creature you control enters, if you cast it" (The Sibsig Ceremony): the permanent
    * that entered, not this ability's source, was a spell this ability's controller cast.
    */
@@ -228,6 +233,8 @@ export type Condition =
    * target as it was when this began to resolve, before the previous sentence moved it (CR 608.2h).
    */
   | { kind: 'targetWas'; target: number; selector: Selector }
+  /** "If a player is dealt damage this way" (Play with Fire): the chosen target is a player. */
+  | { kind: 'targetIsPlayer'; target: number }
   /**
    * "if the amount of mana you spent is greater than this creature's power or toughness"
    * (Increment): two numeric values compared in the trigger's scope, so a cast trigger's mana
@@ -537,6 +544,7 @@ export function isChoiceCondition(condition: Condition): boolean {
     case 'enteredThisTurn':
     case 'putCounterOnCreatureThisTurn':
     case 'triggerObjectWasNotCast':
+    case 'triggerObjectNameIsNew':
     case 'triggerObjectWasCast':
     case 'createdTokenThisTurn':
     case 'exiledWithSourceAtLeast':
@@ -546,6 +554,7 @@ export function isChoiceCondition(condition: Condition): boolean {
     case 'costObjectMatches':
     case 'sourceMatches':
     case 'targetWas':
+    case 'targetIsPlayer':
     case 'compareValues':
     case 'chosenOptionIs':
     case 'controlsYourCommander':
@@ -959,6 +968,35 @@ export function evaluateCondition(
       const taken = (scope as ValueScope).costObject;
       return taken !== undefined && selectMatches(taken.candidate, condition.selector, source);
     }
+    case 'triggerObjectNameIsNew': {
+      const entered = eventObjectState(ctx, {
+        ...source,
+        controllerId: source.controllerId as PlayerId,
+      });
+      if (entered === undefined) return false;
+      const { triggerObjectId, eventObjectId } = scope as ValueScope;
+      const enteredId = triggerObjectId ?? eventObjectId;
+      const you = source.controllerId;
+      const sameName = (name: string): boolean => name === entered.name;
+      return !(
+        ctx.state.battlefield.some(
+          (perm) =>
+            perm.id !== enteredId &&
+            perm.controllerId === you &&
+            sameName(perm.name) &&
+            computeCharacteristics(ctx, perm).types.includes('Creature'),
+        ) ||
+        ctx.state.players.some(
+          (player) =>
+            player.id === you &&
+            player.graveyard.some(
+              (card) =>
+                sameName(card.name) &&
+                cardZoneCandidate(ctx, card, player.id).types.includes('Creature'),
+            ),
+        )
+      );
+    }
     case 'triggerObjectWasNotCast': {
       const entered = eventObjectState(ctx, {
         ...source,
@@ -1006,6 +1044,10 @@ export function evaluateCondition(
     case 'sourceMatches': {
       const facts = sourceObjectFacts(ctx, scope);
       return facts !== undefined && selectMatches(facts.candidate, condition.selector, source);
+    }
+    case 'targetIsPlayer': {
+      const chosen = (scope as ValueScope).targets?.[condition.target];
+      return ctx.state.players.some((player) => player.id === chosen);
     }
     case 'targetWas': {
       const candidate = (scope as ValueScope).targetCandidates?.[condition.target];
