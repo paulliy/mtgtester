@@ -49,6 +49,12 @@
       "typeLine": "Enchantment",
       "manaCost": "{2}{B}",
       "oracleText": "At the beginning of your end step, if a creature died under your control this turn, draw a card."
+    },
+    {
+      "name": "Scenario Colossus",
+      "typeLine": "Artifact",
+      "manaCost": "{6}",
+      "oracleText": ""
     }
   ],
   "scenarios": [
@@ -222,6 +228,68 @@
           "tapped": {
             "card": "Nyx Lotus",
             "equals": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "nyx-lotus-beside-your-own-animated-lands",
+      "title": "Nyx Lotus: pays with a land that is also a creature, and refuses a spell out of reach",
+      "clauses": [2],
+      "instructions": [
+        "You control Scenario Bell, so your Swamp is a creature. Cast Scenario Giant with Nyx Lotus, the Swamp and Scenario Altar. Sacrifice the Swamp, which has already made its mana.",
+        "Scenario Colossus costs one mana more than you can make."
+      ],
+      "expectedOutcome": "Nyx Lotus adds {R}{R}, the Swamp adds {B}, and one sacrifice adds the fourth mana, so Scenario Giant enters. Scenario Colossus stays in hand, and the game goes on.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Nyx Lotus",
+            "Scenario Altar",
+            "Scenario Zealot",
+            "Scenario Bell",
+            "Swamp"
+          ],
+          "hand": ["Scenario Giant", "Scenario Colossus"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Giant/"
+        },
+        {
+          "player": "P1",
+          "prompt": "/to sacrifice/",
+          "choose": "/Sacrifice Swamp/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Giant"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Colossus"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Nyx Lotus",
+            "equals": true
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Swamp"]
           }
         }
       ]

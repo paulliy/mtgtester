@@ -8507,6 +8507,17 @@ export function coverageFlows(h: Helpers): Record<string, Flow> {
       await expect(permanent(page, 'P1', 'Scenario Zealot')).toHaveCount(0);
       expect(await tappedCopies(page, 'P1', 'Nyx Lotus')).toBe(1);
     },
+    'nyx-lotus-beside-your-own-animated-lands': async (page) => {
+      await expect(hand(page, 'Scenario Colossus')).toHaveCount(1);
+      await expect(hand(page, 'Scenario Colossus')).not.toHaveClass(/actionable/);
+      await startCast(page, 'Scenario Giant');
+      await confirmButton(page).click();
+      await expect(page.getByText(/to sacrifice as an activation cost/).first()).toBeVisible();
+      await chooseOnBoard(page, 'Swamp');
+      await passStackUntil(page, permanent(page, 'P1', 'Scenario Giant'));
+      await expect(permanent(page, 'P1', 'Swamp')).toHaveCount(0);
+      expect(await tappedCopies(page, 'P1', 'Nyx Lotus')).toBe(1);
+    },
     'nyx-lotus-cannot-pay-four': async (page) => {
       await expect(hand(page, 'Scenario Giant')).toHaveCount(1);
       await expect(hand(page, 'Scenario Giant')).not.toHaveClass(/actionable/);

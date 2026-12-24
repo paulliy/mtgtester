@@ -1,7 +1,7 @@
 import { copyData } from '../state/copy-data';
 import { getCached, setCached, shareDefinitionIds, withReadScope } from '../effects/layer-cache';
 import { playerLifeLocked } from '../state/phasing';
-import type { EnginePlayerState, GameContext } from '../state/types';
+import type { EnginePermanent, EnginePlayerState, GameContext } from '../state/types';
 import type {
   LifeBudget,
   ManaAllowance,
@@ -35,6 +35,7 @@ import {
   stableSelector,
 } from './payment-stability';
 import type { Condition } from '../cards/condition';
+import type { Selector } from '../cards/selector';
 import { countWork } from '../work-counters';
 
 const bounds = { states: 2048, activations: 32, productions: 256, lifeGainOrders: 64 };
@@ -410,6 +411,23 @@ const BOARD_BLIND_DYNAMIC: ReadonlySet<string> = new Set([
   'exiledWithSourceColors',
 ]);
 
+/** Costs of a permanent's mana ability that leave the permanent itself on the battlefield. */
+const STAYING_COST_KINDS: ReadonlySet<AbilityCost['kind']> = new Set<AbilityCost['kind']>([
+  'tap',
+  'mana',
+  'payLife',
+  'payEnergy',
+  'exertSelf',
+  'tapOther',
+  'sacrificeOther',
+]);
+
+/** A selector that matches nothing but creatures. */
+function requiresCreature(selector: Selector): boolean {
+  if (selector.kind === 'allOf') return selector.of.some(requiresCreature);
+  return selector.kind === 'type' && selector.value === 'Creature';
+}
+
 /** Actual activation replay, including post-cost production, with no strategic cost decisions. */
 export function planStatefulManaPayment(
   ctx: GameContext,
@@ -552,8 +570,25 @@ export function searchPayment(
   // fixed-capacity cost too, once nothing in play can give production back when a permanent leaves.
   // Its victim is the player's choice, so the search never makes it (see `outsideScope` below);
   // the bound only has to know that no sacrifice can make another source produce more.
-  const departing = definitionsDeparturesCanMove(ctx, player.id, (permanent) =>
-    charsOf(permanent).types.includes('Creature'),
+  const isCreature = (permanent: EnginePermanent): boolean =>
+    charsOf(permanent).types.includes('Creature');
+  // Every sacrifice the payer's mana abilities ask for is of a creature (Phyrexian Altar), so what
+  // is not one stays, unless its own mana ability takes it off the battlefield (a Treasure).
+  const onlyCreaturesSacrificed = ownAbilities.every((ability) =>
+    (ability.costs ?? []).every(
+      (cost) => cost.kind !== 'sacrificeOther' || requiresCreature(cost.selector),
+    ),
+  );
+  const departing = definitionsDeparturesCanMove(
+    ctx,
+    player.id,
+    isCreature,
+    (permanent) =>
+      onlyCreaturesSacrificed &&
+      !isCreature(permanent) &&
+      charsOf(permanent).manaAbilities.every((ability) =>
+        (ability.costs ?? []).every((cost) => STAYING_COST_KINDS.has(cost.kind)),
+      ),
   );
   // Mox Opal's "three or more artifacts" reads no power, so an anthem beside it moves no gate.
   const powerGated = ownAbilities.some((ability) => gateReadsPower(ability.condition));

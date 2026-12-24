@@ -518,32 +518,38 @@ function keepStatics(
 
 /**
  * `definitionsInPlay`, without the statics no departure in `payerId`'s payment can move. Every
- * permanent that leaves is one the payer controls and sacrifices.
+ * permanent that leaves is one the payer controls and sacrifices, so a permanent stays when another
+ * player controls it, or when none of the payer's mana abilities can sacrifice it now
+ * (`cannotBeSacrificed`). That answer holds through the payment: only an ability or a type that a
+ * departure gives back could change it, and the statics kept here are what the caller checks for that.
  *
  * - A Theros God that isn't a creature now (Xenagos, God of Revels). A permanent leaving only lowers
  *   its controller's devotion, so the God stays asleep, and the static reaches nothing but the God
  *   itself. A God that is a creature keeps its static here: a departure can put it to sleep, and
  *   then it can no longer be sacrificed. (League b21-20: it halted beside Phyrexian Altar.)
- * - What another player's Aura or Equipment does to its host (Darksteel Mutation). The payer cannot
- *   sacrifice it, so it goes on taking the host's abilities away; if the host is sacrificed, nothing
- *   is left to get them back. The payer's own keeps its static: sacrificing it frees the host.
+ * - What an Aura or Equipment that stays does to its host (another player's Darksteel Mutation). It
+ *   goes on taking the host's abilities away; if the host is sacrificed, nothing is left to get them
+ *   back. One the payer can sacrifice keeps its static: sacrificing it frees the host.
  *   (League b22-8.)
- * - The color another player's permanent sets by what a permanent is (Kormus Bell: "all Swamps are
- *   1/1 black creatures"). It stays in play too, and it goes on reaching the same permanents while
- *   no departure changes what any of them is: the payer has no static that does, and nobody has
- *   one under a condition. (Random deck 19.)
+ * - The color a permanent that stays sets by what a permanent is (Kormus Bell: "all Swamps are 1/1
+ *   black creatures"). It goes on reaching the same permanents while no departure changes what any
+ *   of them is: no permanent that can leave has a static that does, and nobody has one under a
+ *   condition. (Random deck 19; the payer's own Bell beside Phyrexian Altar, which only sacrifices
+ *   creatures.)
  */
 export function definitionsDeparturesCanMove(
   ctx: GameContext,
   payerId: PlayerId,
   isCreature: (permanent: EnginePermanent) => boolean,
+  cannotBeSacrificed: (permanent: EnginePermanent) => boolean,
 ): CardDefinition[] {
+  const stays = (permanent: EnginePermanent): boolean =>
+    permanent.controllerId !== payerId || cannotBeSacrificed(permanent);
   const identitiesStay = ctx.state.battlefield.every((permanent) =>
     definitionsOf(ctx, permanent).every((definition) =>
       definition.staticEffects.every(
         (effect) =>
-          !changesIdentity(effect) ||
-          (permanent.controllerId !== payerId && effect.condition === undefined),
+          !changesIdentity(effect) || (stays(permanent) && effect.condition === undefined),
       ),
     ),
   );
@@ -554,7 +560,7 @@ export function definitionsDeparturesCanMove(
         (effect) =>
           !(sleepsOnDevotion(effect) && !isCreature(permanent)) &&
           !(
-            permanent.controllerId !== payerId &&
+            stays(permanent) &&
             (fixedOnHost(effect) || (identitiesStay && fixedColorSetting(effect)))
           ),
       ),

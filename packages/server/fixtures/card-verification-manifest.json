@@ -40665,12 +40665,14 @@
           "engineTestIds": [
             "cards/nyx-lotus.test.ts::nyx-lotus-pays-beside-a-sacrifice",
             "cards/nyx-lotus.test.ts::nyx-lotus-cannot-pay-four",
-            "cards/nyx-lotus.test.ts::nyx-lotus-pays-after-a-permanent-entered"
+            "cards/nyx-lotus.test.ts::nyx-lotus-pays-after-a-permanent-entered",
+            "cards/nyx-lotus.test.ts::nyx-lotus-beside-your-own-animated-lands"
           ],
           "viewerScenarioIds": [
             "nyx-lotus-pays-beside-a-sacrifice",
             "nyx-lotus-cannot-pay-four",
-            "nyx-lotus-pays-after-a-permanent-entered"
+            "nyx-lotus-pays-after-a-permanent-entered",
+            "nyx-lotus-beside-your-own-animated-lands"
           ]
         }
       ],
