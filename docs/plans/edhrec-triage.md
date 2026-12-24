@@ -6,20 +6,20 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 
 | Failing slot | Cards | Share of slots |
 | ------------ | ----: | -------------: |
-| line | 3197 | 16.71% |
-| subject | 1213 | 5.47% |
-| effect | 959 | 4.12% |
-| cost | 137 | 0.49% |
+| line | 3208 | 16.74% |
+| subject | 1211 | 5.47% |
+| effect | 957 | 4.11% |
+| cost | 131 | 0.48% |
 | target | 127 | 0.51% |
 | trigger event | 109 | 0.40% |
 | condition | 82 | 0.27% |
-| amount | 76 | 0.26% |
+| amount | 75 | 0.26% |
 | card filter | 12 | 0.03% |
 | spell filter | 5 | 0.02% |
 
 `line` means no slot recorded a failure inside the line: the line matched no sentence shape at all.
 
-## line (3197)
+## line (3208)
 
 - 11 × `modular n` (Arcbound Ravager, Arcbound Crusher, Scrapyard Recombiner)
 - 10 × `when this land enters, it deals n damage to target opponent` (Abraded Bluffs, Bristling Backwoods, Jagged Barrens)
@@ -37,10 +37,10 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 5 × `suspend n—{m}` (Search for Tomorrow, Sol Talisman, Ancestral Vision)
 - 5 × `prowess` (Stormcatch Mentor, Queen Brahne, Monastery Swiftspear)
 
-## subject (1213)
+## subject (1211)
 
 - 28 × `target creature you control` (Bridgeworks Battle, Tyvar's Stand, Sylvan Safekeeper)
-- 24 × `~` (Yahenni, Undying Partisan, Paradise Druid, Poison Dart Frog)
+- 25 × `~` (Yahenni, Undying Partisan, Paradise Druid, Poison Dart Frog)
 - 23 × `target creature` (Basilisk Gate, Renegade Tactics, Haste Magic)
 - 11 × `opponent` (Fanatic of Mogis, Zhur-Taa Druid, Goblin Chainwhirler)
 - 10 × `cards in your hand` (Sea Gate Restoration, Castle Locthwain, Alandra, Sky Dreamer)
@@ -55,7 +55,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 6 × `enchanted creature gets +n/+n,` (Vow of Duty, Vow of Lightning, Vow of Malice)
 - 5 × `that creature` (Tragic Slip, Reyav, Master Smith, Ogre Battledriver)
 
-## effect (959)
+## effect (957)
 
 - 18 × `look at the top n cards of your library` (Experimental Augury, Lim-Dûl's Vault, Flow State)
 - 9 × `attacking` (Ilharg, the Raze-Boar, Doors of Durin, Olivia, Crimson Bride)
@@ -73,7 +73,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 4 × `that player adds n mana of any type that land produced` (Mana Flare, Heartbeat of Spring, Dictate of Karametra)
 - 4 × `sacrifice it unless you pay {m}` (Gateway Plaza, Rupture Spire, Transguild Promenade)
 
-## cost (137)
+## cost (131)
 
 - 5 × `enchanted land has "{m}` (Abundant Growth, Squirrel Nest, Gift of Paradise)
 - 4 × `all slivers have "{m}` (Gemhide Sliver, Crypt Sliver, Clot Sliver)
@@ -81,7 +81,6 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 2 × `exile this card from your hand` (Simian Spirit Guide, Elvish Spirit Guide)
 - 2 × `until end of turn, target creature gains "{m}` (Retraction Helix, Banishing Knack)
 - 2 × `blight n or pay {m}` (Bogslither's Embrace, Wild Unraveling)
-- 2 × `{m}, {m}` (Icebind Pillar, Frost Augur)
 - 1 × `you may sacrifice n or more creatures. when you do, copy this spell for each creature sacrificed this way` (Plumb the Forbidden)
 - 1 × `n+ | {m}{m}, {m}` (Adagia, Windswept Bastion)
 - 1 × `at the beginning of your upkeep, if you control thirty or more artifacts, you win the game` (Knuckles the Echidna)
@@ -90,6 +89,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `whenever n or more lands enter under an opponent's control without being played, you may search your library for a plains card, put it onto the battlefield tapped, then shuffle. do this only once each turn` (Deep Gnome Terramancer)
 - 1 × `whenever an enchantment you control enters and whenever you fully unlock a room, draw a card` (Entity Tracker)
 - 1 × `equipped creature has "{m}, {m}` (Umbral Mantle)
+- 1 × `at the beginning of your end step, return target creature card with mana value n or less from your graveyard to the battlefield, where n is the amount of life you gained this turn` (Celestine, the Living Saint)
 
 ## target (127)
 
@@ -145,7 +145,7 @@ Each of the 5917 cards in the [EDHREC ready list](edhrec-ready-list.md) that is 
 - 1 × `your devotion to green is less than n` (Nylea, God of the Hunt)
 - 1 × `it's your main phase` (All-Out Assault)
 
-## amount (76)
+## amount (75)
 
 - 14 × `its power` (Threefold Thunderhulk, Itzquinth, Firstborn of Gishath, Sapling of Colfenor)
 - 6 × `that many` (Elder Brain, Hex Magic, Illuminate History)

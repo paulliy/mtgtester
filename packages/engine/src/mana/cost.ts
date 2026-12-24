@@ -651,6 +651,35 @@ function planPaymentWith(
 }
 
 /**
+ * `planPayment` for a spell that counts the snow mana spent to cast it (Blessing of Frost): as much
+ * of the generic cost as can be is paid with snow mana, exactly as {S} pips would be.
+ */
+export function planWithMostSnow(...args: Parameters<typeof planPayment>): PaymentPlan | null {
+  const [cost, poolEntries, sources, ...limits] = args;
+  const rest = [poolEntries, sources, ...limits] as const;
+  // Colored pips count too, so a payment made of nothing but snow mana is the best there is.
+  const allSnow = planPayment(
+    cost,
+    poolEntries.filter((entry) => entry.snow === true),
+    sources.filter((source) => source.snow === true),
+    ...limits,
+  );
+  if (allSnow !== null) {
+    const paid = allSnow.resolvedCost ?? cost;
+    return {
+      ...allSnow,
+      resolvedCost: { ...paid, generic: 0, snow: (paid.snow ?? 0) + paid.generic },
+    };
+  }
+  for (let snow = cost.generic; snow > 0; snow--) {
+    const asked = { ...cost, generic: cost.generic - snow, snow: (cost.snow ?? 0) + snow };
+    const plan = planPayment(asked, ...rest);
+    if (plan !== null) return { ...plan, resolvedCost: plan.resolvedCost ?? asked };
+  }
+  return planPayment(...args);
+}
+
+/**
  * A payment with {S} pips: set aside one snow mana for each (from the pool first, then from a snow
  * source that makes a single mana for free), and pay the rest with what remains. Every kind of
  * snow mana is tried for each pip, the ones that can pay for the fewest other things first.
@@ -667,7 +696,9 @@ function planWithSnow(
   phyrexianLife: number,
 ): PaymentPlan | null {
   const { snow = 0, ...rest } = cost;
-  const entries = poolEntries.filter((entry) => entry.snow === true && entryIsUsable(entry, allows));
+  const entries = poolEntries.filter(
+    (entry) => entry.snow === true && entryIsUsable(entry, allows),
+  );
   const snowSources = sources
     .filter(
       (source) =>
@@ -695,7 +726,9 @@ function planWithSnow(
   // Candidates are taken in order, and once one of a kind is passed over so are its equals.
   const choose = (from: number): PaymentPlan | null => {
     if (aside.length === snow) {
-      const usedEntries = new Set(aside.flatMap(({ entry }) => (entry === undefined ? [] : [entry])));
+      const usedEntries = new Set(
+        aside.flatMap(({ entry }) => (entry === undefined ? [] : [entry])),
+      );
       const tapped = aside.flatMap(({ source }) => (source === undefined ? [] : [source]));
       const usedIds = new Set(tapped.map((source) => source.cardId));
       const plan = planPaymentWith(

@@ -68,12 +68,13 @@ describe('{S}', () => {
     const source = (cardId: string, snow: boolean) => ({
       cardId,
       units: [['G' as const]],
+      costs: [],
       ...(snow ? { snow: true as const } : {}),
     });
     const pay = (...snow: boolean[]): boolean =>
       canPay(
         parsed.cost!,
-        { W: 0, U: 0, B: 0, R: 0, G: 0, C: 0 },
+        [],
         snow.map((s, i) => source(`land-${i}`, s)),
       );
     expect(pay(true, true, false)).toBe(true);
@@ -99,12 +100,6 @@ const support = [
   bear('Lab Ogre', '4'),
   bear('Lab Guard', '4', '9'),
   { ...bear('Lab Captain', '2'), typeLine: 'Legendary Creature — Human' },
-  {
-    name: 'Lab Tale',
-    typeLine: 'Enchantment — Saga',
-    manaCost: '{1}',
-    oracleText: 'I, II — You gain 1 life.',
-  },
   { name: 'Lab Frost', typeLine: 'Snow Sorcery', manaCost: '{1}', oracleText: 'You gain 1 life.' },
 ];
 
@@ -187,14 +182,20 @@ describe('snow cards in play', () => {
           P1: {
             hand: ['Search for Glory'],
             battlefield: many('Plains', 3),
-            libraryTop: ['Lab Captain', 'Lab Tale', 'Snow-Covered Swamp', 'Lab Bear', 'Lab Frost'],
+            libraryTop: [
+              'Lab Captain',
+              'The War in Heaven',
+              'Snow-Covered Swamp',
+              'Lab Bear',
+              'Lab Frost',
+            ],
           },
         },
         script: [p1('/^Cast Search for Glory/'), p1(`/${name}/`)],
         // No snow mana was spent, so no life.
         expect: [hand({ has: [name] }), life(40)],
       });
-    for (const name of ['Lab Captain', 'Lab Tale', 'Snow-Covered Swamp'])
+    for (const name of ['Lab Captain', 'The War in Heaven', 'Snow-Covered Swamp'])
       expect(find(name), name).not.toThrow();
     for (const name of ['Lab Bear', 'Lab Frost']) expect(find(name), name).toThrow();
   });

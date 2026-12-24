@@ -18343,27 +18343,6 @@ function* answerLifeGainOrders<T>(gen: GameGen<T>, answers: readonly number[]): 
   return step.value;
 }
 
-/** Does this spell do more for each snow mana spent to cast it (Blessing of Frost)? */
-function countsSnowMana(def: CardDefinition): boolean {
-  return JSON.stringify(def.spellAbility ?? null).includes('"snowManaSpent"');
-}
-
-/**
- * Pays as much of the generic part of a cost as it can with snow mana, for a spell that counts it:
- * each generic mana asked to be snow is paid exactly like an {S} pip.
- */
-function planWithMostSnow(
-  cost: ParsedManaCost,
-  planFor: (cost: ParsedManaCost) => PaymentPlan | null,
-): { cost: ParsedManaCost; plan: PaymentPlan } | null {
-  for (let snow = cost.generic; snow > 0; snow--) {
-    const asked = { ...cost, generic: cost.generic - snow, snow: (cost.snow ?? 0) + snow };
-    const plan = planFor(asked);
-    if (plan !== null) return { cost: asked, plan };
-  }
-  return null;
-}
-
 /**
  * Activate sources per plan, add their production to the pool, then spend `cost` from it.
  *
@@ -18423,14 +18402,8 @@ export function* payManaCost(
     }),
     reservedObjectIds,
   );
-  const planFor = (price: ParsedManaCost): PaymentPlan | null =>
-    planPayment(price, player.manaEntries, sources, allows, lifeBudget(ctx, player));
-  const snowPlan =
-    preparedPlan === undefined && castDef !== undefined && countsSnowMana(castDef)
-      ? planWithMostSnow(cost, planFor)
-      : null;
-  if (snowPlan !== null) cost = snowPlan.cost;
-  const plan = preparedPlan ?? snowPlan?.plan ?? planFor(cost);
+  const plan =
+    preparedPlan ?? planPayment(cost, player.manaEntries, sources, allows, lifeBudget(ctx, player));
   if (plan === null) {
     throw new Error(`engine bug: cost for ${player.id} became unpayable at application time`);
   }

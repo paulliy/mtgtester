@@ -2254,7 +2254,8 @@ function additionalBlocksOf(ctx: GameContext, blocker: EnginePermanent): number 
   let additional = 0;
   for (const entry of gatherRuleStatics(ctx)) {
     if (entry.static.kind !== 'blocksAdditional') continue;
-    if (!matchesSelector(ctx, blocker, entry.static.creatures, ruleStaticView(ctx, entry))) continue;
+    if (!matchesSelector(ctx, blocker, entry.static.creatures, ruleStaticView(ctx, entry)))
+      continue;
     const more = entry.static.additional;
     additional += more === 'any' ? Infinity : more;
   }
@@ -2937,7 +2938,9 @@ function* assignBlockerDivisions(
 function liveBlockersOf(ctx: GameContext, attacker: EnginePermanent): EnginePermanent[] {
   return attacker.blockedByOrdered
     .map((id) => findPermanent(ctx, id))
-    .filter((b): b is EnginePermanent => b !== undefined && blockedAttackers(b).includes(attacker.id));
+    .filter(
+      (b): b is EnginePermanent => b !== undefined && blockedAttackers(b).includes(attacker.id),
+    );
 }
 
 /** The attackers `blocker` is blocking that are still attacking, the mirror of `liveBlockersOf`. */

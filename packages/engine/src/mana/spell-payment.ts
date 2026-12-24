@@ -17,7 +17,7 @@ import {
   lossFactor,
 } from '../state/queries';
 import type { EnginePlayerState, GameContext } from '../state/types';
-import { planPayment } from './cost';
+import { planPayment, planWithMostSnow } from './cost';
 import type { ManaSource, ParsedManaCost, PaymentPlan } from './cost';
 import { needsStatefulManaPayment, planStatefulManaPayment } from './stateful-payment';
 import { countWork } from '../work-counters';
@@ -310,6 +310,9 @@ export function planSpellPayment(
       const reservedObjectIds = new Set(
         ctx.state.battlefield.filter((p) => reserved.has(p.cardId)).map((p) => p.id),
       );
+      const countsSnowMana =
+        request.spellDefinition?.spellAbility !== undefined &&
+        JSON.stringify(request.spellDefinition.spellAbility).includes('"snowManaSpent"');
       const planWithout = (left: ReadonlySet<string>, tappers: ReadonlyMap<string, string>) =>
         statefulMana
           ? planStatefulManaPayment(
@@ -344,7 +347,7 @@ export function planSpellPayment(
               lifeNeeded,
               request.energyAlternativeCost ?? 0,
             )
-          : planPayment(
+          : (countsSnowMana ? planWithMostSnow : planPayment)(
               request.mana,
               player.manaEntries,
               usableFrom(player, sources, left, tappers),
