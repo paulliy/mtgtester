@@ -223,12 +223,12 @@ describe('flash permissions', () => {
       { op: 'castAsThoughFlashThisTurn' },
       { op: 'draw', count: { kind: 'const', n: 1 } },
     ]);
-    // "This spell" forms are about one spell, and stay out of this shape.
-    expect(
-      interpretCard(
-        lineCard('You may cast this spell as though it had flash if you control a Wizard.'),
-      ).modeled,
-    ).toBe(false);
+    // "This spell" forms are about one spell: a way to cast it, not a permission for others.
+    const own = interpretCard(
+      lineCard('You may cast this spell as though it had flash if you control a Wizard.'),
+    );
+    expect(own.ruleStatics).toEqual([]);
+    expect(own.alternativeCasts).toMatchObject([{ mechanic: 'flash', instantTiming: true }]);
   });
 
   it('casting-statics-orrery — a sorcery is offered and cast outside its timing only with it', () => {
