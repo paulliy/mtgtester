@@ -18,6 +18,8 @@ import {
   parseTargetClause,
   type SlotAllocator,
 } from './subject';
+import { mergeTemporary } from './temporary';
+import { mergeVotes } from './votes';
 import { COLOR_WORDS, parseAmount } from './words';
 
 const REVEALED_REST =
@@ -364,6 +366,8 @@ export function mergeLinkedSentences(text: string, fragments: Fragments): string
     mergeOtherwise,
     mergeIfOtherwise,
     mergeInstead,
+    mergeTemporary,
+    mergeVotes,
   ];
   return mergeInsteadParagraph(text, fragments)
     .split('\n')

@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "card": "Great Intelligence's Plan",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "great-intelligences-plan-villainous-choice",
+      "title": "Great Intelligence's Plan: the opponent picks the free spell",
+      "clauses": [1],
+      "instructions": [
+        "Cast Great Intelligence's Plan on P2. P2 lets you cast a spell for free. Cast Scenario Bear."
+      ],
+      "expectedOutcome": "P1 draws three cards and casts Scenario Bear without paying. P2 keeps their hand.",
+      "seats": {
+        "P1": {
+          "hand": ["Great Intelligence's Plan", "Scenario Bear"],
+          "battlefield": ["Island", "Island", "Island", "Swamp", "Swamp", "Swamp"],
+          "libraryTop": ["Forest", "Plains", "Mountain"]
+        },
+        "P2": {
+          "hand": ["Island", "Swamp", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Great Intelligence's Plan/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P2",
+          "choose": "/^You may cast a spell/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Forest", "Plains", "Mountain"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "hand",
+            "has": ["Island", "Swamp", "Forest"]
+          }
+        }
+      ]
+    }
+  ]
+}

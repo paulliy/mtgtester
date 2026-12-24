@@ -569,6 +569,9 @@ const roundLabel = computed(() => {
     z-index: 21;
     background: var(--paper);
   }
+  .results-button {
+    min-height: 28px;
+  }
 }
 /* A phone on its side is too short for two rows of seats: they keep a readable height and the
    page scrolls, with the playback controls held at the bottom. */

@@ -21,7 +21,7 @@ const cardPreview = useCardPreviewStore();
 const topFirst = computed(() => [...props.state.stack].reverse());
 
 function onEnter(scryfallId: string | null, name: string, event: MouseEvent): void {
-  cardPreview.show({ scryfallId, name });
+  cardPreview.show({ scryfallId, name }, event.currentTarget);
   cardPreview.updateCursor(event.clientX, event.clientY);
 }
 function onMove(event: MouseEvent): void {

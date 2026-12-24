@@ -675,6 +675,8 @@ export interface AttackedDefender {
 }
 
 export interface EngineStackObject extends StackObject {
+  /** This triggered ability before its targets' X was read (`Ability.targetsX`). */
+  unboundAbility?: Ability;
   giftRecipientId?: PlayerId;
   /** Addendum (Unbreakable Formation): cast during a main phase of its caster's own turn. */
   castDuringOwnMainPhase?: true;
@@ -1030,6 +1032,8 @@ export interface CombatState {
 
 /** A triggered ability that has triggered but is not yet on the stack (CR 603.3b). */
 export interface PendingTrigger {
+  /** The instruction whose event fired an aggregate trigger, so the rest of that event joins it. */
+  instructionNum?: number;
   sourceFacts?: ObjectFacts;
   /** Battlefield incarnation that generated the trigger, retained after it leaves. */
   sourceObjectId?: ObjectId;
@@ -1165,6 +1169,8 @@ export interface EngineState extends GameState {
   nextDecisionNum: number;
   /** Monotonic timestamp for continuous-effect ordering (CR 613.7). */
   nextTimestamp: number;
+  /** Which instruction is being followed: what one of them does happens at once (`coalesceTrigger`). */
+  instructionNum?: number;
   /** Ordinal main phase begun this turn, including extra main phases. */
   mainPhasesStartedThisTurn?: number;
   combat: CombatState | null;

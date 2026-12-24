@@ -13,16 +13,29 @@
     {
       "id": "nico-minoru-runaway-witchbreaker",
       "title": "Nico Minoru, Runaway: cast from exile",
-      "clauses": [1, 2],
+      "clauses": [
+        1,
+        2
+      ],
       "instructions": [
         "Activate Nico Minoru with three Mountains, discarding Forest. Cast Scenario Tale from exile."
       ],
       "expectedOutcome": "P1 has 45 life and each opponent has 38 life.",
       "seats": {
         "P1": {
-          "hand": ["Forest"],
-          "battlefield": ["Nico Minoru, Runaway", "Mountain", "Mountain", "Mountain"],
-          "libraryTop": ["Island", "Scenario Tale"]
+          "hand": [
+            "Forest"
+          ],
+          "battlefield": [
+            "Nico Minoru, Runaway",
+            "Mountain",
+            "Mountain",
+            "Mountain"
+          ],
+          "libraryTop": [
+            "Island",
+            "Scenario Tale"
+          ]
         }
       },
       "script": [
@@ -58,7 +71,9 @@
           "zone": {
             "player": "P1",
             "zone": "exile",
-            "has": ["Island"]
+            "has": [
+              "Island"
+            ]
           }
         }
       ]

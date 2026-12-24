@@ -30,22 +30,39 @@
     {
       "id": "grindstone-repeat",
       "title": "Grindstone: repeat",
-      "clauses": [1],
-      "instructions": ["Activate Grindstone with three Wastes, targeting P2."],
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "Activate Grindstone with three Wastes, targeting P2."
+      ],
       "expectedOutcome": "P2 mills Scenario Bear and Scenario Archer, both green, then Scenario Rat and Island, and stops.",
       "seats": {
         "P1": {
-          "battlefield": ["Grindstone", "Wastes", "Wastes", "Wastes"]
+          "battlefield": [
+            "Grindstone",
+            "Wastes",
+            "Wastes",
+            "Wastes"
+          ]
         },
         "P2": {
-          "libraryTop": ["Scenario Bear", "Scenario Archer", "Scenario Rat", "Island", "Forest"]
+          "libraryTop": [
+            "Scenario Bear",
+            "Scenario Archer",
+            "Scenario Rat",
+            "Island",
+            "Forest"
+          ]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "/Grindstone/",
-          "targets": ["P2"]
+          "targets": [
+            "P2"
+          ]
         }
       ],
       "expect": [
@@ -53,8 +70,15 @@
           "zone": {
             "player": "P2",
             "zone": "graveyard",
-            "has": ["Scenario Bear", "Scenario Archer", "Scenario Rat", "Island"],
-            "lacks": ["Forest"]
+            "has": [
+              "Scenario Bear",
+              "Scenario Archer",
+              "Scenario Rat",
+              "Island"
+            ],
+            "lacks": [
+              "Forest"
+            ]
           }
         }
       ]

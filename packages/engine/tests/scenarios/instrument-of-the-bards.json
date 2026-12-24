@@ -23,7 +23,9 @@
     {
       "id": "instrument-of-the-bards-legend",
       "title": "Instrument of the Bards: find a legend",
-      "clauses": [2],
+      "clauses": [
+        2
+      ],
       "instructions": [
         "With one harmony counter, activate Instrument of the Bards with four Forests and find Scenario Captain, a legendary card."
       ],
@@ -42,7 +44,10 @@
             "Forest",
             "Forest"
           ],
-          "libraryTop": ["Island", "Scenario Captain"]
+          "libraryTop": [
+            "Island",
+            "Scenario Captain"
+          ]
         }
       },
       "script": [
@@ -60,14 +65,18 @@
           "zone": {
             "player": "P1",
             "zone": "hand",
-            "has": ["Scenario Captain"]
+            "has": [
+              "Scenario Captain"
+            ]
           }
         },
         {
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": ["Treasure"]
+            "has": [
+              "Treasure"
+            ]
           }
         }
       ]

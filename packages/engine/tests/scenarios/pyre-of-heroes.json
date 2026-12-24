@@ -38,15 +38,25 @@
     {
       "id": "pyre-of-heroes-upgrade",
       "title": "Pyre of Heroes: upgrade an Elf",
-      "clauses": [1],
+      "clauses": [
+        1
+      ],
       "instructions": [
         "Activate Pyre of Heroes with two Wastes, sacrificing Scenario Archer, an Elf with mana value 1. Find Scenario Elder."
       ],
       "expectedOutcome": "Scenario Elder, an Elf with mana value 2, is on the battlefield.",
       "seats": {
         "P1": {
-          "battlefield": ["Pyre of Heroes", "Scenario Archer", "Wastes", "Wastes"],
-          "libraryTop": ["Island", "Scenario Elder"]
+          "battlefield": [
+            "Pyre of Heroes",
+            "Scenario Archer",
+            "Wastes",
+            "Wastes"
+          ],
+          "libraryTop": [
+            "Island",
+            "Scenario Elder"
+          ]
         }
       },
       "script": [
@@ -64,14 +74,18 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": ["Scenario Elder"]
+            "has": [
+              "Scenario Elder"
+            ]
           }
         },
         {
           "zone": {
             "player": "P1",
             "zone": "graveyard",
-            "has": ["Scenario Archer"]
+            "has": [
+              "Scenario Archer"
+            ]
           }
         }
       ]

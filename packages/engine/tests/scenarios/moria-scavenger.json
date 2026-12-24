@@ -14,14 +14,24 @@
     {
       "id": "moria-scavenger-amass",
       "title": "Moria Scavenger: discard a creature",
-      "clauses": [2],
-      "instructions": ["Tap Moria Scavenger, discarding Scenario Bear."],
+      "clauses": [
+        2
+      ],
+      "instructions": [
+        "Tap Moria Scavenger, discarding Scenario Bear."
+      ],
       "expectedOutcome": "P1 draws Island and has a 1/1 Orc Army token.",
       "seats": {
         "P1": {
-          "hand": ["Scenario Bear"],
-          "battlefield": ["Moria Scavenger"],
-          "libraryTop": ["Island"]
+          "hand": [
+            "Scenario Bear"
+          ],
+          "battlefield": [
+            "Moria Scavenger"
+          ],
+          "libraryTop": [
+            "Island"
+          ]
         }
       },
       "script": [
@@ -35,7 +45,9 @@
           "zone": {
             "player": "P1",
             "zone": "hand",
-            "has": ["Island"]
+            "has": [
+              "Island"
+            ]
           }
         },
         {

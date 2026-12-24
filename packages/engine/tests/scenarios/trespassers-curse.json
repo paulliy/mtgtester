@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "card": "Trespasser's Curse",
+  "supportCards": [
+    {
+      "name": "Scenario Sprite",
+      "typeLine": "Creature — Faerie",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2",
+      "oracleText": "Flash"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "trespassers-curse-enchanted-player",
+      "title": "Trespasser's Curse: a creature enters for the enchanted player",
+      "clauses": [1, 2],
+      "instructions": ["Cast Trespasser's Curse on P2, then let P2 cast Scenario Sprite."],
+      "expectedOutcome": "P2 loses 1 life and P1 gains 1 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Trespasser's Curse"],
+          "battlefield": ["Swamp", "Swamp"]
+        },
+        "P2": {
+          "hand": ["Scenario Sprite"],
+          "battlefield": ["Forest", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Trespasser's Curse/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P2",
+          "choose": "Pass priority"
+        },
+        {
+          "player": "P2",
+          "choose": "/^Cast Scenario Sprite/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 41
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 39
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}

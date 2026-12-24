@@ -13,13 +13,22 @@
     {
       "id": "oriq-loremage-bury",
       "title": "Oriq Loremage: bury a sorcery",
-      "clauses": [1],
-      "instructions": ["Tap Oriq Loremage and find Scenario Tale."],
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "Tap Oriq Loremage and find Scenario Tale."
+      ],
       "expectedOutcome": "Scenario Tale is in the graveyard and Oriq Loremage is 4/4.",
       "seats": {
         "P1": {
-          "battlefield": ["Oriq Loremage"],
-          "libraryTop": ["Island", "Scenario Tale"]
+          "battlefield": [
+            "Oriq Loremage"
+          ],
+          "libraryTop": [
+            "Island",
+            "Scenario Tale"
+          ]
         }
       },
       "script": [
@@ -37,7 +46,9 @@
           "zone": {
             "player": "P1",
             "zone": "graveyard",
-            "has": ["Scenario Tale"]
+            "has": [
+              "Scenario Tale"
+            ]
           }
         },
         {

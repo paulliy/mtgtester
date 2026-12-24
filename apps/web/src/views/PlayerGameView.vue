@@ -317,6 +317,14 @@ function toggleSettings(event: MouseEvent): void {
   if (button) settingsTop.value = Math.round(button.getBoundingClientRect().bottom + 6);
   settingsOpen.value = !settingsOpen.value;
 }
+/** The menu lies over an opponent's board, so pressing anywhere else puts it away. */
+function closeSettingsFromOutside(event: PointerEvent): void {
+  if (!settingsOpen.value || confirmingAbandon.value || !(event.target instanceof Element)) return;
+  if (event.target.closest('#player-settings, [aria-controls="player-settings"]')) return;
+  settingsOpen.value = false;
+}
+onMounted(() => window.addEventListener('pointerdown', closeSettingsFromOutside));
+onUnmounted(() => window.removeEventListener('pointerdown', closeSettingsFromOutside));
 const infoOpen = ref(
   (() => {
     try {
@@ -333,7 +341,12 @@ function toggleInfo(): void {
   } catch {
     // Storage blocked: the toggle still works for this visit.
   }
+  // On a phone the log comes after your hand, below the screen, so opening it goes there.
+  if (infoOpen.value && window.matchMedia('(max-width: 900px)').matches) {
+    void nextTick(() => infoDrawer.value?.scrollIntoView({ block: 'start' }));
+  }
 }
+const infoDrawer = ref<HTMLElement | null>(null);
 
 /**
  * Each opponent's graveyard and exile fold away behind a "zones" button beside their life, and
@@ -1694,6 +1707,11 @@ watch(selectedAction, (action) => {
  */
 function onKeyDown(event: KeyboardEvent): void {
   const target = event.target;
+  if (event.key === 'Escape' && settingsOpen.value && !confirmingAbandon.value) {
+    event.preventDefault();
+    settingsOpen.value = false;
+    return;
+  }
   if (
     target instanceof HTMLElement &&
     (['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName) ||
@@ -1764,7 +1782,7 @@ function showCardPreview(
   card: { scryfallId: string | null; name: string },
   event: MouseEvent,
 ): void {
-  cardPreview.show({ scryfallId: card.scryfallId, name: card.name });
+  cardPreview.show({ scryfallId: card.scryfallId, name: card.name }, event.currentTarget);
   cardPreview.updateCursor(event.clientX, event.clientY);
 }
 
@@ -1782,7 +1800,7 @@ function focusCardPreview(
   event: FocusEvent,
 ): void {
   const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
-  cardPreview.show({ scryfallId: card.scryfallId, name: card.name });
+  cardPreview.show({ scryfallId: card.scryfallId, name: card.name }, event.currentTarget);
   cardPreview.updateCursor(rect.right, rect.bottom);
 }
 
@@ -1906,7 +1924,7 @@ function abandon(): void {
 <template>
   <div class="player-game">
     <YourTurnFlash
-      :active="isYourTurn"
+      :active="isYourTurn && (state?.turnNumber ?? 0) > 0"
       :turn="state?.turnNumber ?? null"
       :reduced-motion="store.reducedMotion"
       :suppressed="openingHand !== null"
@@ -3189,7 +3207,13 @@ function abandon(): void {
       </section>
       <!-- Game log: commander damage, what the others did, yields, deals and the log. Stays mounted
            while hidden, so the log keeps following play and opening it shows the present. -->
-      <aside v-show="infoOpen" id="player-game-info" class="info-drawer" aria-label="Game log">
+      <aside
+        v-show="infoOpen"
+        id="player-game-info"
+        ref="infoDrawer"
+        class="info-drawer"
+        aria-label="Game log"
+      >
         <div class="info-head">
           <h2>Game log</h2>
           <button
@@ -5592,9 +5616,22 @@ button.selected,
     padding-block: 0.4rem 0.75rem;
     background: var(--paper);
   }
+  /* One line of "Yield to this ability (…)": a long ability would cover the stack above it. */
+  .decision .pinned button.secondary:last-child {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
   /* As tall as the other answers, so a finger can hit a row that has no yield link beside it. */
   .playable-list button {
     min-height: 44px;
+  }
+  /* As tall as the zone buttons they sit beside, for a finger. */
+  .cmdr-peek,
+  .foot-label,
+  .pile-close {
+    min-height: 28px;
   }
   .combat-strip :deep(.lane-confirm) {
     display: none;
@@ -5688,6 +5725,10 @@ button.selected,
 /* A phone on its side has no height to spare: the bar stays on one line, with the current phase by
    name instead of the whole ruler, and the general hint gives its lines to the board. */
 @media (max-width: 900px) and (max-height: 480px) {
+  /* On a phone on its side the usual height has no room for a row between the title and Confirm. */
+  .decision:has(.combat-assignment-row) {
+    max-height: 62vh;
+  }
   .turn-ruler {
     align-self: center;
     margin: 0;

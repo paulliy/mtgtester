@@ -11,9 +11,7 @@ import {
   type ScenarioRun,
 } from '../scenario/runner';
 
-const file = loadScenarioFile(
-  new URL('../scenarios/instrument-of-the-bards.json', import.meta.url),
-);
+const file = loadScenarioFile(new URL('../scenarios/instrument-of-the-bards.json', import.meta.url));
 
 describe('Instrument of the Bards', () => {
   it.each(file.scenarios.map((entry) => [entry.id, entry] as const))('%s', (_id, entry) => {

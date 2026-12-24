@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "card": "Phyrexian Negator",
+  "supportCards": [
+    {
+      "name": "Scenario Bolt",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Scenario Bolt deals 3 damage to any target."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "phyrexian-negator-that-many",
+      "title": "Phyrexian Negator: a permanent for each damage",
+      "clauses": [2],
+      "instructions": [
+        "Deal 3 damage to Phyrexian Negator with Scenario Bolt. Sacrifice three Islands."
+      ],
+      "expectedOutcome": "P1 sacrifices three Islands and keeps Phyrexian Negator.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Bolt"],
+          "battlefield": ["Phyrexian Negator", "Mountain", "Island", "Island", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bolt/",
+          "targets": ["Phyrexian Negator"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Sacrifice Island/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Sacrifice Island/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Sacrifice Island/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Island", "Island", "Island"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Phyrexian Negator", "Mountain"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -15,14 +15,20 @@
     {
       "id": "echo-perceptive-prodigy-copy",
       "title": "Echo, Perceptive Prodigy: copy an ability",
-      "clauses": [2],
+      "clauses": [
+        2
+      ],
       "instructions": [
         "Tap Scenario Tapper for its ability, then copy it with Echo and one Wastes."
       ],
       "expectedOutcome": "P1 gains 3 life twice, for 46 life.",
       "seats": {
         "P1": {
-          "battlefield": ["Echo, Perceptive Prodigy", "Scenario Tapper", "Wastes"]
+          "battlefield": [
+            "Echo, Perceptive Prodigy",
+            "Scenario Tapper",
+            "Wastes"
+          ]
         }
       },
       "script": [
@@ -33,7 +39,9 @@
         {
           "player": "P1",
           "choose": "/Echo, Perceptive Prodigy/",
-          "targets": ["Scenario Tapper — {T}: You gain 3 life."]
+          "targets": [
+            "Scenario Tapper — {T}: You gain 3 life."
+          ]
         }
       ],
       "expect": [

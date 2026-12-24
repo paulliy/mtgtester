@@ -771,6 +771,11 @@ export const useGameStore = defineStore('game', () => {
       const exact = log.value.findIndex((line) => line.sequence === activeSequence.value);
       if (exact !== -1) return { index: exact, onLine: true };
     }
+    // Once a game has ended, its last turn is served as it finished, not as it started.
+    const ended = gameOver.value !== null || halt.value !== null;
+    if (ended && viewTurn.value >= frontierTurn.value) {
+      return { index: log.value.length, onLine: false };
+    }
     const firstOfTurn = log.value.findIndex((line) => line.turn >= viewTurn.value);
     return { index: firstOfTurn === -1 ? log.value.length : firstOfTurn, onLine: false };
   }

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "card": "Not Dead After All",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Doom",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "not-dead-after-all-returns-with-role",
+      "title": "Not Dead After All: it dies and comes back",
+      "clauses": [1],
+      "instructions": [
+        "Cast Not Dead After All on Scenario Bear, then destroy it with Scenario Doom."
+      ],
+      "expectedOutcome": "Scenario Bear returns tapped with a Wicked Role attached, so it is 3/3.",
+      "seats": {
+        "P1": {
+          "hand": ["Not Dead After All", "Scenario Doom"],
+          "battlefield": ["Scenario Bear", "Swamp", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Not Dead After All/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "Pass priority"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Doom/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 3,
+            "toughness": 3,
+            "player": "P1"
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Bear",
+            "player": "P1",
+            "equals": true
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Wicked"]
+          }
+        }
+      ]
+    }
+  ]
+}

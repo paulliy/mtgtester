@@ -15,12 +15,22 @@
     {
       "id": "cleaver-skaab-copies",
       "title": "Cleaver Skaab: two copies",
-      "clauses": [1],
-      "instructions": ["Activate Cleaver Skaab with three Wastes, sacrificing Scenario Ghoul."],
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "Activate Cleaver Skaab with three Wastes, sacrificing Scenario Ghoul."
+      ],
       "expectedOutcome": "P1 controls two token copies of Scenario Ghoul.",
       "seats": {
         "P1": {
-          "battlefield": ["Cleaver Skaab", "Scenario Ghoul", "Wastes", "Wastes", "Wastes"]
+          "battlefield": [
+            "Cleaver Skaab",
+            "Scenario Ghoul",
+            "Wastes",
+            "Wastes",
+            "Wastes"
+          ]
         }
       },
       "script": [
@@ -34,14 +44,19 @@
           "zone": {
             "player": "P1",
             "zone": "graveyard",
-            "has": ["Scenario Ghoul"]
+            "has": [
+              "Scenario Ghoul"
+            ]
           }
         },
         {
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": ["Scenario Ghoul", "Scenario Ghoul"]
+            "has": [
+              "Scenario Ghoul",
+              "Scenario Ghoul"
+            ]
           }
         }
       ]

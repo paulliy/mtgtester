@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "card": "Odric, Lunarch Marshal",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Imp",
+      "typeLine": "Creature — Imp",
+      "manaCost": "{3}",
+      "power": "2",
+      "toughness": "2",
+      "oracleText": "Flying"
+    },
+    {
+      "name": "Scenario Knight",
+      "typeLine": "Creature — Knight",
+      "manaCost": "{2}",
+      "power": "2",
+      "toughness": "2",
+      "oracleText": "First strike"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "odric-lunarch-marshal-shares-keywords",
+      "title": "Odric, Lunarch Marshal: keywords your creatures have",
+      "clauses": [1],
+      "instructions": [
+        "Move to combat with Scenario Imp (flying) and Scenario Knight (first strike). Attack P2 with Scenario Bear."
+      ],
+      "expectedOutcome": "Scenario Bear has flying and first strike, and doesn't gain trample.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Odric, Lunarch Marshal",
+            "Scenario Bear",
+            "Scenario Imp",
+            "Scenario Knight"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "__no_attack__", "__no_attack__", "__no_attack__"]
+        }
+      ],
+      "expect": [
+        {
+          "keywords": {
+            "card": "Scenario Bear",
+            "player": "P1",
+            "has": ["flying", "first strike"],
+            "lacks": ["trample"]
+          }
+        }
+      ]
+    }
+  ]
+}

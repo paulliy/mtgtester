@@ -26,15 +26,24 @@
     {
       "id": "willowdusk-essence-seer-grow",
       "title": "Willowdusk, Essence Seer: grow",
-      "clauses": [1],
+      "clauses": [
+        1
+      ],
       "instructions": [
         "Cast Scenario Mend to gain 3 life, then activate Willowdusk with one Plains, targeting Scenario Bear."
       ],
       "expectedOutcome": "Scenario Bear gets three +1/+1 counters and is 5/5.",
       "seats": {
         "P1": {
-          "hand": ["Scenario Mend"],
-          "battlefield": ["Willowdusk, Essence Seer", "Scenario Bear", "Plains", "Plains"]
+          "hand": [
+            "Scenario Mend"
+          ],
+          "battlefield": [
+            "Willowdusk, Essence Seer",
+            "Scenario Bear",
+            "Plains",
+            "Plains"
+          ]
         }
       },
       "script": [
@@ -45,7 +54,9 @@
         {
           "player": "P1",
           "choose": "/Willowdusk/",
-          "targets": ["Scenario Bear"]
+          "targets": [
+            "Scenario Bear"
+          ]
         }
       ],
       "expect": [

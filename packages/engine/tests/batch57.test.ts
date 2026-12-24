@@ -133,9 +133,7 @@ describe('batch 57', () => {
       'Whenever you expend X, draw a card.',
       'Whenever you roll a 6, draw a card.',
       'Whenever you play a land from your hand, draw a card.',
-      'Whenever one or more creature cards are put into your graveyard from anywhere, draw a card.',
       'Whenever this creature leaves the battlefield without attacking, draw a card.',
-      'Whenever you discard one or more cards, draw a card.',
     ])
       expect(probe(line).modeled, line).toBe(false);
   });

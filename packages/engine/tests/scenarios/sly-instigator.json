@@ -14,32 +14,45 @@
     {
       "id": "sly-instigator-goad",
       "title": "Sly Instigator: instigate",
-      "clauses": [1],
+      "clauses": [
+        1
+      ],
       "instructions": [
         "Activate Sly Instigator with one Island, targeting P2’s Scenario Bear. On P2’s turn it must attack P3 or P4."
       ],
       "expectedOutcome": "Scenario Bear attacks P3, who has 38 life.",
       "seats": {
         "P1": {
-          "battlefield": ["Sly Instigator", "Island"]
+          "battlefield": [
+            "Sly Instigator",
+            "Island"
+          ]
         },
         "P2": {
-          "battlefield": ["Scenario Bear"]
+          "battlefield": [
+            "Scenario Bear"
+          ]
         },
         "P3": {
-          "battlefield": ["Forest"]
+          "battlefield": [
+            "Forest"
+          ]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "/Sly Instigator/",
-          "targets": ["Scenario Bear"]
+          "targets": [
+            "Scenario Bear"
+          ]
         },
         {
           "player": "P2",
           "choose": "Declare attackers",
-          "targets": ["P3"]
+          "targets": [
+            "P3"
+          ]
         }
       ],
       "continue": {

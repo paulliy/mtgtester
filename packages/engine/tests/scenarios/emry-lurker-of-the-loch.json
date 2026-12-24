@@ -13,22 +13,32 @@
     {
       "id": "emry-lurker-of-the-loch-cast",
       "title": "Emry, Lurker of the Loch: cast from the graveyard",
-      "clauses": [3],
+      "clauses": [
+        3
+      ],
       "instructions": [
         "Tap Emry, targeting Scenario Gem in your graveyard, then cast it with two Wastes."
       ],
       "expectedOutcome": "Scenario Gem is on the battlefield and both Wastes are tapped.",
       "seats": {
         "P1": {
-          "battlefield": ["Emry, Lurker of the Loch", "Wastes", "Wastes"],
-          "graveyard": ["Scenario Gem"]
+          "battlefield": [
+            "Emry, Lurker of the Loch",
+            "Wastes",
+            "Wastes"
+          ],
+          "graveyard": [
+            "Scenario Gem"
+          ]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "/Emry.*Choose target artifact/",
-          "targets": ["Scenario Gem"]
+          "targets": [
+            "Scenario Gem"
+          ]
         },
         {
           "player": "P1",
@@ -40,14 +50,18 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": ["Scenario Gem"]
+            "has": [
+              "Scenario Gem"
+            ]
           }
         },
         {
           "zone": {
             "player": "P1",
             "zone": "graveyard",
-            "lacks": ["Scenario Gem"]
+            "lacks": [
+              "Scenario Gem"
+            ]
           }
         }
       ]

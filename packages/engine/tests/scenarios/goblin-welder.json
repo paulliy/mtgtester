@@ -21,22 +21,32 @@
     {
       "id": "goblin-welder-swap",
       "title": "Goblin Welder: weld",
-      "clauses": [1],
+      "clauses": [
+        1
+      ],
       "instructions": [
         "Tap Goblin Welder, targeting Scenario Gem and Scenario Robot in your graveyard."
       ],
       "expectedOutcome": "Scenario Robot is on the battlefield and Scenario Gem is in the graveyard.",
       "seats": {
         "P1": {
-          "battlefield": ["Goblin Welder", "Scenario Gem"],
-          "graveyard": ["Scenario Robot"]
+          "battlefield": [
+            "Goblin Welder",
+            "Scenario Gem"
+          ],
+          "graveyard": [
+            "Scenario Robot"
+          ]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "/Goblin Welder/",
-          "targets": ["Scenario Gem", "Scenario Robot"]
+          "targets": [
+            "Scenario Gem",
+            "Scenario Robot"
+          ]
         }
       ],
       "expect": [
@@ -44,15 +54,21 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": ["Scenario Robot"],
-            "lacks": ["Scenario Gem"]
+            "has": [
+              "Scenario Robot"
+            ],
+            "lacks": [
+              "Scenario Gem"
+            ]
           }
         },
         {
           "zone": {
             "player": "P1",
             "zone": "graveyard",
-            "has": ["Scenario Gem"]
+            "has": [
+              "Scenario Gem"
+            ]
           }
         }
       ]

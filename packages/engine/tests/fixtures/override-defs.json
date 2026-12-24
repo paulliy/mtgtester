@@ -4764,53 +4764,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "162bcc9d-6edf-4b3b-83e6-2c933e2a5967",
-    "name": "Demonic Gifts",
-    "handledLines": [
-      "Until end of turn, target creature gets +2/+0 and gains \"When this creature dies, return it to the battlefield under its owner's control.\""
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Until end of turn, target creature gets +2/+0 and gains \"When this creature dies, return it to the battlefield under its owner's control.\"",
-        "effects": [
-          {
-            "op": "pumpUntilEot",
-            "power": 2,
-            "target": 0,
-            "toughness": 0
-          },
-          {
-            "ability": {
-              "description": "When this creature dies, return it to the battlefield under its owner's control.",
-              "effects": [
-                {
-                  "op": "returnDiedSourceToBattlefield"
-                }
-              ],
-              "kind": "triggered",
-              "targets": [],
-              "trigger": {
-                "subject": {
-                  "kind": "self"
-                },
-                "when": "dies"
-              }
-            },
-            "op": "grantAbilityUntilEot",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "creature"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "16629f59-bae8-4c19-bf50-443eb0ed6856",
     "name": "Felidar Retreat",
     "handledLines": [
@@ -13724,50 +13677,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "3f4e300a-ec5c-42f3-a97b-d58e62abe22b",
-    "name": "Season of Growth",
-    "handledLines": [
-      "Whenever you cast a spell that targets a creature you control, draw a card."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever you cast a spell that targets a creature you control, draw a card.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "draw"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "caster": "you",
-            "targetFilter": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "controller",
-                  "who": "you"
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                }
-              ]
-            },
-            "when": "castsSpell"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "405c4a7b-dbb3-48a1-9205-7dbe6e2ad363",
     "name": "Aatchik, Emerald Radian",
     "handledLines": [
@@ -14485,48 +14394,6 @@
             },
             "when": "castsSpell"
           }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "43e0dbaf-3c81-47e2-b0c2-364f7ac7295f",
-    "name": "Grim Poppet",
-    "handledLines": [
-      "Remove a -1/-1 counter from this creature: Put a -1/-1 counter on another target creature."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "Remove a -1/-1 counter from this creature: Put a -1/-1 counter on another target creature.",
-            "effects": [
-              {
-                "count": 1,
-                "counter": "-1/-1",
-                "op": "putCounters",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "filter": {
-                  "kind": "other"
-                },
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "count": 1,
-              "counter": "-1/-1",
-              "kind": "removeCounters"
-            }
-          ],
-          "timing": "any"
         }
       ]
     },
@@ -20447,69 +20314,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "63394e24-a456-4cc6-9885-8c62447b050a",
-    "name": "Tyrant's Familiar",
-    "handledLines": [
-      "As long as you control your commander, this creature gets +2/+2 and has \"Whenever this creature attacks, it deals 7 damage to target creature defending player controls.\""
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "self"
-          },
-          "condition": {
-            "kind": "controlsYourCommander"
-          },
-          "op": {
-            "layer": 7,
-            "power": 2,
-            "sublayer": "d",
-            "toughness": 2
-          }
-        },
-        {
-          "affects": {
-            "kind": "self"
-          },
-          "condition": {
-            "kind": "controlsYourCommander"
-          },
-          "op": {
-            "addTrigger": {
-              "description": "Whenever this creature attacks, it deals 7 damage to target creature defending player controls",
-              "effects": [
-                {
-                  "amount": {
-                    "kind": "const",
-                    "n": 7
-                  },
-                  "op": "dealDamage",
-                  "target": 0
-                }
-              ],
-              "kind": "triggered",
-              "targets": [
-                {
-                  "controller": "eventPlayer",
-                  "kind": "creature"
-                }
-              ],
-              "trigger": {
-                "defendingPlayerIsEventPlayer": true,
-                "subject": {
-                  "kind": "self"
-                },
-                "when": "attacks"
-              }
-            },
-            "layer": 6
-          }
-        }
-      ]
-    }
-  },
-  {
     "oracleId": "6397c046-4c59-4f0b-9b44-2a804eb95edf",
     "name": "Wight of Precinct Six",
     "handledLines": [
@@ -21256,54 +21060,6 @@
     }
   },
   {
-    "oracleId": "65756e6d-9825-4ed6-91c4-79f1e3bd4ae5",
-    "name": "Supernatural Stamina",
-    "handledLines": [
-      "Until end of turn, target creature gets +2/+0 and gains \"When this creature dies, return it to the battlefield tapped under its owner's control.\""
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Until end of turn, target creature gets +2/+0 and gains \"When this creature dies, return it to the battlefield tapped under its owner's control.\"",
-        "effects": [
-          {
-            "op": "pumpUntilEot",
-            "power": 2,
-            "target": 0,
-            "toughness": 0
-          },
-          {
-            "ability": {
-              "description": "When this creature dies, return it to the battlefield tapped under its owner's control.",
-              "effects": [
-                {
-                  "op": "returnDiedSourceToBattlefield",
-                  "tapped": true
-                }
-              ],
-              "kind": "triggered",
-              "targets": [],
-              "trigger": {
-                "subject": {
-                  "kind": "self"
-                },
-                "when": "dies"
-              }
-            },
-            "op": "grantAbilityUntilEot",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "creature"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "65ea7eb1-751b-4ecd-83cb-e9b6015ec194",
     "name": "Soaring Lightbringer",
     "handledLines": [
@@ -21616,60 +21372,6 @@
           }
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "6799217a-030c-4c1b-9de3-99725c6ef4cf",
-    "name": "Infuse with Vitality",
-    "handledLines": [
-      "Until end of turn, target creature gains deathtouch and \"When this creature dies, return it to the battlefield tapped under its owner's control.\""
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Until end of turn, target creature gains deathtouch and \"When this creature dies, return it to the battlefield tapped under its owner's control.\"\nYou gain 2 life.",
-        "effects": [
-          {
-            "keyword": "deathtouch",
-            "op": "grantKeywordUntilEot",
-            "target": 0
-          },
-          {
-            "ability": {
-              "description": "When this creature dies, return it to the battlefield tapped under its owner's control.",
-              "effects": [
-                {
-                  "op": "returnDiedSourceToBattlefield",
-                  "tapped": true
-                }
-              ],
-              "kind": "triggered",
-              "targets": [],
-              "trigger": {
-                "subject": {
-                  "kind": "self"
-                },
-                "when": "dies"
-              }
-            },
-            "op": "grantAbilityUntilEot",
-            "target": 0
-          },
-          {
-            "amount": {
-              "kind": "const",
-              "n": 2
-            },
-            "op": "gainLife"
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "creature"
-          }
-        ]
-      }
     },
     "compose": "append"
   },
@@ -24889,7 +24591,6 @@
     "oracleId": "775617cd-7264-4365-94c4-ffae4eb9ec8b",
     "name": "Aetherflux Conduit",
     "handledLines": [
-      "Whenever you cast a spell, you get an amount of {E} equal to the amount of mana spent to cast that spell.",
       "{T}, Pay fifty {E}: Draw seven cards. You may cast any number of spells from your hand without paying their mana costs."
     ],
     "def": {
@@ -25206,69 +24907,6 @@
           }
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "781d6981-d389-4677-9eaf-9c46c9192ed6",
-    "name": "Dreadmaw's Ire",
-    "handledLines": [
-      "Until end of turn, target attacking creature gets +2/+2 and gains trample and \"Whenever this creature deals combat damage to a player, destroy target artifact that player controls.\""
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Until end of turn, target attacking creature gets +2/+2 and gains trample and \"Whenever this creature deals combat damage to a player, destroy target artifact that player controls.\"",
-        "effects": [
-          {
-            "op": "pumpUntilEot",
-            "power": 2,
-            "target": 0,
-            "toughness": 2
-          },
-          {
-            "keyword": "trample",
-            "op": "grantKeywordUntilEot",
-            "target": 0
-          },
-          {
-            "ability": {
-              "description": "Whenever this creature deals combat damage to a player, destroy target artifact that player controls.",
-              "effects": [
-                {
-                  "op": "destroy",
-                  "target": 0
-                }
-              ],
-              "kind": "triggered",
-              "optional": false,
-              "targets": [
-                {
-                  "controller": "eventPlayer",
-                  "kind": "artifact"
-                }
-              ],
-              "trigger": {
-                "subject": {
-                  "kind": "self"
-                },
-                "when": "dealsCombatDamageToPlayer"
-              }
-            },
-            "op": "grantAbilityUntilEot",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "filter": {
-              "kind": "combatRole",
-              "role": "attacking"
-            },
-            "kind": "creature"
-          }
-        ]
-      }
     },
     "compose": "append"
   },
@@ -28183,8 +27821,7 @@
     "oracleId": "8b21062e-97b0-4967-96df-30e8309f4fba",
     "name": "Kogla, the Titan Ape",
     "handledLines": [
-      "When ~ enters, it fights up to one target creature you don't control.",
-      "Whenever ~ attacks, destroy target artifact or enchantment defending player controls."
+      "When ~ enters, it fights up to one target creature you don't control."
     ],
     "def": {
       "triggers": [
@@ -30178,78 +29815,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "9627ed9a-5ade-412d-bf8d-f0705b1c9405",
-    "name": "Moogles' Valor",
-    "handledLines": [
-      "For each creature you control, create a 1/2 white Moogle creature token with lifelink. Then creatures you control gain indestructible until end of turn."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "For each creature you control, create a 1/2 white Moogle creature token with lifelink. Then creatures you control gain indestructible until end of turn.",
-        "effects": [
-          {
-            "count": {
-              "kind": "countPermanents",
-              "scope": "you",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            },
-            "op": "createToken",
-            "spec": {
-              "colors": [
-                "W"
-              ],
-              "keywords": [
-                "lifelink"
-              ],
-              "name": "Moogle",
-              "power": 1,
-              "subtypes": [
-                "Moogle"
-              ],
-              "toughness": 2,
-              "typeLine": "Creature — Moogle",
-              "types": [
-                "Creature"
-              ]
-            }
-          },
-          {
-            "keyword": "indestructible",
-            "op": "grantKeywordEachUntilEot",
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "controller",
-                  "who": "you"
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                }
-              ]
-            }
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "96312b75-3110-4506-9f95-0c6c17d9da11",
     "name": "Securitron Squadron",
     "handledLines": [],
@@ -31983,9 +31548,7 @@
   {
     "oracleId": "9bdc1e63-1cf9-4ddb-a7d5-f2a2eb91bdfd",
     "name": "Pearl-Ear, Imperial Advisor",
-    "handledLines": [
-      "Whenever you cast an Aura spell that targets a modified permanent you control, draw a card."
-    ],
+    "handledLines": [],
     "def": {
       "triggers": [
         {
@@ -32035,59 +31598,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "9c002b4d-bb6c-45a5-88e1-1df2958dff9f",
-    "name": "Return to Action",
-    "handledLines": [
-      "Until end of turn, target creature gets +1/+0 and gains lifelink and \"When this creature dies, return it to the battlefield tapped under its owner's control.\""
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Until end of turn, target creature gets +1/+0 and gains lifelink and \"When this creature dies, return it to the battlefield tapped under its owner's control.\"",
-        "effects": [
-          {
-            "op": "pumpUntilEot",
-            "power": 1,
-            "target": 0,
-            "toughness": 0
-          },
-          {
-            "keyword": "lifelink",
-            "op": "grantKeywordUntilEot",
-            "target": 0
-          },
-          {
-            "ability": {
-              "description": "When this creature dies, return it to the battlefield tapped under its owner's control.",
-              "effects": [
-                {
-                  "op": "returnDiedSourceToBattlefield",
-                  "tapped": true
-                }
-              ],
-              "kind": "triggered",
-              "targets": [],
-              "trigger": {
-                "subject": {
-                  "kind": "self"
-                },
-                "when": "dies"
-              }
-            },
-            "op": "grantAbilityUntilEot",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "creature"
-          }
-        ]
-      }
-    },
-    "compose": "append"
   },
   {
     "oracleId": "9c2fd3a3-96f2-4e84-85a9-77698c2f83aa",
@@ -33231,43 +32741,6 @@
             }
           ],
           "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "a498bc70-36e7-4454-bc44-906893df38b8",
-    "name": "Murderous Redcap",
-    "handledLines": [
-      "When this creature enters, it deals damage equal to its power to any target."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature enters, it deals damage equal to its power to any target.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "powerOfSource"
-              },
-              "op": "dealDamage",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "kind": "anyTarget"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
         }
       ]
     },
@@ -34972,95 +34445,6 @@
     }
   },
   {
-    "oracleId": "ad01df89-29fe-44c7-a133-91425f8ff09c",
-    "name": "Fake Your Own Death",
-    "handledLines": [
-      "Until end of turn, target creature gets +2/+0 and gains \"When this creature dies, return it to the battlefield tapped under its owner's control and you create a Treasure token.\""
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Until end of turn, target creature gets +2/+0 and gains \"When this creature dies, return it to the battlefield tapped under its owner's control and you create a Treasure token.\"",
-        "effects": [
-          {
-            "op": "pumpUntilEot",
-            "power": 2,
-            "target": 0,
-            "toughness": 0
-          },
-          {
-            "ability": {
-              "description": "When this creature dies, return it to the battlefield tapped under its owner's control and you create a Treasure token.",
-              "effects": [
-                {
-                  "op": "returnDiedSourceToBattlefield",
-                  "tapped": true
-                },
-                {
-                  "count": {
-                    "kind": "const",
-                    "n": 1
-                  },
-                  "op": "createToken",
-                  "spec": {
-                    "colors": [],
-                    "manaAbilities": [
-                      {
-                        "costs": [
-                          {
-                            "kind": "tap"
-                          },
-                          {
-                            "kind": "sacrificeSelf"
-                          }
-                        ],
-                        "units": [
-                          [
-                            "W",
-                            "U",
-                            "B",
-                            "R",
-                            "G"
-                          ]
-                        ]
-                      }
-                    ],
-                    "name": "Treasure",
-                    "power": null,
-                    "subtypes": [
-                      "Treasure"
-                    ],
-                    "toughness": null,
-                    "typeLine": "Artifact — Treasure",
-                    "types": [
-                      "Artifact"
-                    ]
-                  }
-                }
-              ],
-              "kind": "triggered",
-              "targets": [],
-              "trigger": {
-                "subject": {
-                  "kind": "self"
-                },
-                "when": "dies"
-              }
-            },
-            "op": "grantAbilityUntilEot",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "creature"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "ad08952a-bcae-41d6-8093-c18535dad7d5",
     "name": "Necrogenesis",
     "handledLines": [
@@ -36241,51 +35625,6 @@
         "targets": []
       }
     }
-  },
-  {
-    "oracleId": "b347be2d-9aa1-42a9-b652-8fb032832f09",
-    "name": "Halana and Alena, Partners",
-    "handledLines": [
-      "At the beginning of combat on your turn, put X +1/+1 counters on another target creature you control, where X is ~'s power. That creature gains haste until end of turn."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "At the beginning of combat on your turn, put X +1/+1 counters on another target creature you control, where X is Halana and Alena's power. That creature gains haste until end of turn.",
-          "effects": [
-            {
-              "count": {
-                "kind": "powerOfSource"
-              },
-              "counter": "+1/+1",
-              "op": "putCounters",
-              "target": 0
-            },
-            {
-              "keyword": "haste",
-              "op": "grantKeywordUntilEot",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "controller": "you",
-              "filter": {
-                "kind": "other"
-              },
-              "kind": "creature"
-            }
-          ],
-          "trigger": {
-            "player": "you",
-            "when": "beginningOfCombat"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "b3aa5889-0d98-4a8c-a8b1-ada1e9b169e1",
@@ -40076,58 +39415,6 @@
           "generic": 3
         },
         "mechanic": "kicker"
-      }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "c1a7d108-8073-42a5-ade0-a0643d078268",
-    "name": "Ashnod's Intervention",
-    "handledLines": [
-      "Until end of turn, target creature gets +2/+0 and gains \"When this creature dies or is put into exile from the battlefield, return it to its owner's hand.\""
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Until end of turn, target creature gets +2/+0 and gains \"When this creature dies or is put into exile from the battlefield, return it to its owner's hand.\"",
-        "effects": [
-          {
-            "op": "pumpUntilEot",
-            "power": 2,
-            "target": 0,
-            "toughness": 0
-          },
-          {
-            "ability": {
-              "description": "When this creature dies or is put into exile from the battlefield, return it to its owner's hand.",
-              "effects": [
-                {
-                  "op": "returnDepartedSourceToHand"
-                }
-              ],
-              "kind": "triggered",
-              "optional": false,
-              "targets": [],
-              "trigger": {
-                "leavesTo": [
-                  "graveyard",
-                  "exile"
-                ],
-                "subject": {
-                  "kind": "self"
-                },
-                "when": "leavesBattlefield"
-              }
-            },
-            "op": "grantAbilityUntilEot",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "creature"
-          }
-        ]
       }
     },
     "compose": "append"
@@ -46627,9 +45914,7 @@
   {
     "oracleId": "e1a776d2-fb3a-4215-a14e-4b6e9bda95df",
     "name": "Hunter's Prowess",
-    "handledLines": [
-      "Until end of turn, target creature gets +3/+3 and gains trample and \"Whenever this creature deals combat damage to a player, draw that many cards.\""
-    ],
+    "handledLines": [],
     "def": {
       "spellAbility": {
         "description": "Target creature gets +3/+3, trample, and draws on combat damage until end of turn",
@@ -48355,54 +47640,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "e6bcd25d-39b6-4619-8a27-9f3d87f4a17b",
-    "name": "Hero's Blade",
-    "handledLines": [
-      "Whenever a legendary creature you control enters, you may attach this Equipment to it."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever a legendary creature you control enters, you may attach this Equipment to it.",
-          "effects": [
-            {
-              "op": "attach",
-              "to": "triggerObject",
-              "what": "source"
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "supertype",
-                    "value": "Legendary"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  }
-                ]
-              }
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "e6f2ba06-2c92-48b7-a95f-ea6bf35aa0fe",
     "name": "Olórin's Searing Light",
     "handledLines": [
@@ -48837,53 +48074,6 @@
           }
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "e9975888-c75f-471e-a70d-17449e92226d",
-    "name": "Pain 101",
-    "handledLines": [
-      "Until end of turn, target creature gains deathtouch and \"When this creature dies, return it to the battlefield tapped under its owner's control.\""
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Until end of turn, target creature gains deathtouch and \"When this creature dies, return it to the battlefield tapped under its owner's control.\"",
-        "effects": [
-          {
-            "keyword": "deathtouch",
-            "op": "grantKeywordUntilEot",
-            "target": 0
-          },
-          {
-            "ability": {
-              "description": "When this creature dies, return it to the battlefield tapped under its owner's control.",
-              "effects": [
-                {
-                  "op": "returnDiedSourceToBattlefield",
-                  "tapped": true
-                }
-              ],
-              "kind": "triggered",
-              "targets": [],
-              "trigger": {
-                "subject": {
-                  "kind": "self"
-                },
-                "when": "dies"
-              }
-            },
-            "op": "grantAbilityUntilEot",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "creature"
-          }
-        ]
-      }
     },
     "compose": "append"
   },
@@ -49736,54 +48926,6 @@
         "targets": []
       }
     }
-  },
-  {
-    "oracleId": "edbf1b87-2d1e-47e6-a04e-a2b1646af7d9",
-    "name": "Abnormal Endurance",
-    "handledLines": [
-      "Until end of turn, target creature gets +2/+0 and gains \"When this creature dies, return it to the battlefield tapped under its owner's control.\""
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Until end of turn, target creature gets +2/+0 and gains \"When this creature dies, return it to the battlefield tapped under its owner's control.\"",
-        "effects": [
-          {
-            "op": "pumpUntilEot",
-            "power": 2,
-            "target": 0,
-            "toughness": 0
-          },
-          {
-            "ability": {
-              "description": "When this creature dies, return it to the battlefield tapped under its owner's control.",
-              "effects": [
-                {
-                  "op": "returnDiedSourceToBattlefield",
-                  "tapped": true
-                }
-              ],
-              "kind": "triggered",
-              "targets": [],
-              "trigger": {
-                "subject": {
-                  "kind": "self"
-                },
-                "when": "dies"
-              }
-            },
-            "op": "grantAbilityUntilEot",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "creature"
-          }
-        ]
-      }
-    },
-    "compose": "append"
   },
   {
     "oracleId": "edd8d1e8-be43-4c38-bb3a-83081fbaf0b5",
@@ -53640,54 +52782,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-abnormal-endurance",
-    "name": "Abnormal Endurance",
-    "handledLines": [
-      "Until end of turn, target creature gets +2/+0 and gains \"When this creature dies, return it to the battlefield tapped under its owner's control.\""
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Until end of turn, target creature gets +2/+0 and gains \"When this creature dies, return it to the battlefield tapped under its owner's control.\"",
-        "effects": [
-          {
-            "op": "pumpUntilEot",
-            "power": 2,
-            "target": 0,
-            "toughness": 0
-          },
-          {
-            "ability": {
-              "description": "When this creature dies, return it to the battlefield tapped under its owner's control.",
-              "effects": [
-                {
-                  "op": "returnDiedSourceToBattlefield",
-                  "tapped": true
-                }
-              ],
-              "kind": "triggered",
-              "targets": [],
-              "trigger": {
-                "subject": {
-                  "kind": "self"
-                },
-                "when": "dies"
-              }
-            },
-            "op": "grantAbilityUntilEot",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "creature"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-abstract-paintmage",
     "name": "Abstract Paintmage",
     "handledLines": [
@@ -54071,7 +53165,6 @@
     "oracleId": "oracle-aetherflux-conduit",
     "name": "Aetherflux Conduit",
     "handledLines": [
-      "Whenever you cast a spell, you get an amount of {E} equal to the amount of mana spent to cast that spell.",
       "{T}, Pay fifty {E}: Draw seven cards. You may cast any number of spells from your hand without paying their mana costs."
     ],
     "def": {
@@ -56208,58 +55301,6 @@
           }
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-ashnod-s-intervention",
-    "name": "Ashnod's Intervention",
-    "handledLines": [
-      "Until end of turn, target creature gets +2/+0 and gains \"When this creature dies or is put into exile from the battlefield, return it to its owner's hand.\""
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Until end of turn, target creature gets +2/+0 and gains \"When this creature dies or is put into exile from the battlefield, return it to its owner's hand.\"",
-        "effects": [
-          {
-            "op": "pumpUntilEot",
-            "power": 2,
-            "target": 0,
-            "toughness": 0
-          },
-          {
-            "ability": {
-              "description": "When this creature dies or is put into exile from the battlefield, return it to its owner's hand.",
-              "effects": [
-                {
-                  "op": "returnDepartedSourceToHand"
-                }
-              ],
-              "kind": "triggered",
-              "optional": false,
-              "targets": [],
-              "trigger": {
-                "leavesTo": [
-                  "graveyard",
-                  "exile"
-                ],
-                "subject": {
-                  "kind": "self"
-                },
-                "when": "leavesBattlefield"
-              }
-            },
-            "op": "grantAbilityUntilEot",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "creature"
-          }
-        ]
-      }
     },
     "compose": "append"
   },
@@ -64484,53 +63525,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-demonic-gifts",
-    "name": "Demonic Gifts",
-    "handledLines": [
-      "Until end of turn, target creature gets +2/+0 and gains \"When this creature dies, return it to the battlefield under its owner's control.\""
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Until end of turn, target creature gets +2/+0 and gains \"When this creature dies, return it to the battlefield under its owner's control.\"",
-        "effects": [
-          {
-            "op": "pumpUntilEot",
-            "power": 2,
-            "target": 0,
-            "toughness": 0
-          },
-          {
-            "ability": {
-              "description": "When this creature dies, return it to the battlefield under its owner's control.",
-              "effects": [
-                {
-                  "op": "returnDiedSourceToBattlefield"
-                }
-              ],
-              "kind": "triggered",
-              "targets": [],
-              "trigger": {
-                "subject": {
-                  "kind": "self"
-                },
-                "when": "dies"
-              }
-            },
-            "op": "grantAbilityUntilEot",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "creature"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-desert",
     "name": "Desert",
     "handledLines": [
@@ -66047,69 +65041,6 @@
         ],
         "kind": "spell",
         "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-dreadmaw-s-ire",
-    "name": "Dreadmaw's Ire",
-    "handledLines": [
-      "Until end of turn, target attacking creature gets +2/+2 and gains trample and \"Whenever this creature deals combat damage to a player, destroy target artifact that player controls.\""
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Until end of turn, target attacking creature gets +2/+2 and gains trample and \"Whenever this creature deals combat damage to a player, destroy target artifact that player controls.\"",
-        "effects": [
-          {
-            "op": "pumpUntilEot",
-            "power": 2,
-            "target": 0,
-            "toughness": 2
-          },
-          {
-            "keyword": "trample",
-            "op": "grantKeywordUntilEot",
-            "target": 0
-          },
-          {
-            "ability": {
-              "description": "Whenever this creature deals combat damage to a player, destroy target artifact that player controls.",
-              "effects": [
-                {
-                  "op": "destroy",
-                  "target": 0
-                }
-              ],
-              "kind": "triggered",
-              "optional": false,
-              "targets": [
-                {
-                  "controller": "eventPlayer",
-                  "kind": "artifact"
-                }
-              ],
-              "trigger": {
-                "subject": {
-                  "kind": "self"
-                },
-                "when": "dealsCombatDamageToPlayer"
-              }
-            },
-            "op": "grantAbilityUntilEot",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "filter": {
-              "kind": "combatRole",
-              "role": "attacking"
-            },
-            "kind": "creature"
-          }
-        ]
       }
     },
     "compose": "append"
@@ -68380,95 +67311,6 @@
         ],
         "kind": "spell",
         "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-fake-your-own-death",
-    "name": "Fake Your Own Death",
-    "handledLines": [
-      "Until end of turn, target creature gets +2/+0 and gains \"When this creature dies, return it to the battlefield tapped under its owner's control and you create a Treasure token.\""
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Until end of turn, target creature gets +2/+0 and gains \"When this creature dies, return it to the battlefield tapped under its owner's control and you create a Treasure token.\"",
-        "effects": [
-          {
-            "op": "pumpUntilEot",
-            "power": 2,
-            "target": 0,
-            "toughness": 0
-          },
-          {
-            "ability": {
-              "description": "When this creature dies, return it to the battlefield tapped under its owner's control and you create a Treasure token.",
-              "effects": [
-                {
-                  "op": "returnDiedSourceToBattlefield",
-                  "tapped": true
-                },
-                {
-                  "count": {
-                    "kind": "const",
-                    "n": 1
-                  },
-                  "op": "createToken",
-                  "spec": {
-                    "colors": [],
-                    "manaAbilities": [
-                      {
-                        "costs": [
-                          {
-                            "kind": "tap"
-                          },
-                          {
-                            "kind": "sacrificeSelf"
-                          }
-                        ],
-                        "units": [
-                          [
-                            "W",
-                            "U",
-                            "B",
-                            "R",
-                            "G"
-                          ]
-                        ]
-                      }
-                    ],
-                    "name": "Treasure",
-                    "power": null,
-                    "subtypes": [
-                      "Treasure"
-                    ],
-                    "toughness": null,
-                    "typeLine": "Artifact — Treasure",
-                    "types": [
-                      "Artifact"
-                    ]
-                  }
-                }
-              ],
-              "kind": "triggered",
-              "targets": [],
-              "trigger": {
-                "subject": {
-                  "kind": "self"
-                },
-                "when": "dies"
-              }
-            },
-            "op": "grantAbilityUntilEot",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "creature"
-          }
-        ]
       }
     },
     "compose": "append"
@@ -73057,48 +71899,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-grim-poppet",
-    "name": "Grim Poppet",
-    "handledLines": [
-      "Remove a -1/-1 counter from this creature: Put a -1/-1 counter on another target creature."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "Remove a -1/-1 counter from this creature: Put a -1/-1 counter on another target creature.",
-            "effects": [
-              {
-                "count": 1,
-                "counter": "-1/-1",
-                "op": "putCounters",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "filter": {
-                  "kind": "other"
-                },
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "count": 1,
-              "counter": "-1/-1",
-              "kind": "removeCounters"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-gruul-ragebeast",
     "name": "Gruul Ragebeast",
     "handledLines": [
@@ -73337,51 +72137,6 @@
             },
             "when": "attacks",
             "withOtherAttackers": 2
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-halana-and-alena-partners",
-    "name": "Halana and Alena, Partners",
-    "handledLines": [
-      "At the beginning of combat on your turn, put X +1/+1 counters on another target creature you control, where X is ~'s power. That creature gains haste until end of turn."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "At the beginning of combat on your turn, put X +1/+1 counters on another target creature you control, where X is Halana and Alena's power. That creature gains haste until end of turn.",
-          "effects": [
-            {
-              "count": {
-                "kind": "powerOfSource"
-              },
-              "counter": "+1/+1",
-              "op": "putCounters",
-              "target": 0
-            },
-            {
-              "keyword": "haste",
-              "op": "grantKeywordUntilEot",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "controller": "you",
-              "filter": {
-                "kind": "other"
-              },
-              "kind": "creature"
-            }
-          ],
-          "trigger": {
-            "player": "you",
-            "when": "beginningOfCombat"
           }
         }
       ]
@@ -74058,54 +72813,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "oracle-hero-s-blade",
-    "name": "Hero's Blade",
-    "handledLines": [
-      "Whenever a legendary creature you control enters, you may attach this Equipment to it."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever a legendary creature you control enters, you may attach this Equipment to it.",
-          "effects": [
-            {
-              "op": "attach",
-              "to": "triggerObject",
-              "what": "source"
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "supertype",
-                    "value": "Legendary"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  }
-                ]
-              }
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-heroes-bane",
@@ -74994,9 +73701,7 @@
   {
     "oracleId": "oracle-hunter-s-prowess",
     "name": "Hunter's Prowess",
-    "handledLines": [
-      "Until end of turn, target creature gets +3/+3 and gains trample and \"Whenever this creature deals combat damage to a player, draw that many cards.\""
-    ],
+    "handledLines": [],
     "def": {
       "spellAbility": {
         "description": "Target creature gets +3/+3, trample, and draws on combat damage until end of turn",
@@ -75785,60 +74490,6 @@
           }
         }
       ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-infuse-with-vitality",
-    "name": "Infuse with Vitality",
-    "handledLines": [
-      "Until end of turn, target creature gains deathtouch and \"When this creature dies, return it to the battlefield tapped under its owner's control.\""
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Until end of turn, target creature gains deathtouch and \"When this creature dies, return it to the battlefield tapped under its owner's control.\"\nYou gain 2 life.",
-        "effects": [
-          {
-            "keyword": "deathtouch",
-            "op": "grantKeywordUntilEot",
-            "target": 0
-          },
-          {
-            "ability": {
-              "description": "When this creature dies, return it to the battlefield tapped under its owner's control.",
-              "effects": [
-                {
-                  "op": "returnDiedSourceToBattlefield",
-                  "tapped": true
-                }
-              ],
-              "kind": "triggered",
-              "targets": [],
-              "trigger": {
-                "subject": {
-                  "kind": "self"
-                },
-                "when": "dies"
-              }
-            },
-            "op": "grantAbilityUntilEot",
-            "target": 0
-          },
-          {
-            "amount": {
-              "kind": "const",
-              "n": 2
-            },
-            "op": "gainLife"
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "creature"
-          }
-        ]
-      }
     },
     "compose": "append"
   },
@@ -78316,8 +76967,7 @@
     "oracleId": "oracle-kogla-the-titan-ape",
     "name": "Kogla, the Titan Ape",
     "handledLines": [
-      "When ~ enters, it fights up to one target creature you don't control.",
-      "Whenever ~ attacks, destroy target artifact or enchantment defending player controls."
+      "When ~ enters, it fights up to one target creature you don't control."
     ],
     "def": {
       "triggers": [
@@ -82911,78 +81561,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-moogles-valor",
-    "name": "Moogles' Valor",
-    "handledLines": [
-      "For each creature you control, create a 1/2 white Moogle creature token with lifelink. Then creatures you control gain indestructible until end of turn."
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "For each creature you control, create a 1/2 white Moogle creature token with lifelink. Then creatures you control gain indestructible until end of turn.",
-        "effects": [
-          {
-            "count": {
-              "kind": "countPermanents",
-              "scope": "you",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            },
-            "op": "createToken",
-            "spec": {
-              "colors": [
-                "W"
-              ],
-              "keywords": [
-                "lifelink"
-              ],
-              "name": "Moogle",
-              "power": 1,
-              "subtypes": [
-                "Moogle"
-              ],
-              "toughness": 2,
-              "typeLine": "Creature — Moogle",
-              "types": [
-                "Creature"
-              ]
-            }
-          },
-          {
-            "keyword": "indestructible",
-            "op": "grantKeywordEachUntilEot",
-            "selector": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "controller",
-                  "who": "you"
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                }
-              ]
-            }
-          }
-        ],
-        "kind": "spell",
-        "targets": []
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-moraug-fury-of-akoum",
     "name": "Moraug, Fury of Akoum",
     "handledLines": [
@@ -83172,43 +81750,6 @@
           "trigger": {
             "caster": "you",
             "when": "castsSpell"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-murderous-redcap",
-    "name": "Murderous Redcap",
-    "handledLines": [
-      "When this creature enters, it deals damage equal to its power to any target."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature enters, it deals damage equal to its power to any target.",
-          "effects": [
-            {
-              "amount": {
-                "kind": "powerOfSource"
-              },
-              "op": "dealDamage",
-              "target": 0
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [
-            {
-              "kind": "anyTarget"
-            }
-          ],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
           }
         }
       ]
@@ -86395,53 +84936,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-pain-101",
-    "name": "Pain 101",
-    "handledLines": [
-      "Until end of turn, target creature gains deathtouch and \"When this creature dies, return it to the battlefield tapped under its owner's control.\""
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Until end of turn, target creature gains deathtouch and \"When this creature dies, return it to the battlefield tapped under its owner's control.\"",
-        "effects": [
-          {
-            "keyword": "deathtouch",
-            "op": "grantKeywordUntilEot",
-            "target": 0
-          },
-          {
-            "ability": {
-              "description": "When this creature dies, return it to the battlefield tapped under its owner's control.",
-              "effects": [
-                {
-                  "op": "returnDiedSourceToBattlefield",
-                  "tapped": true
-                }
-              ],
-              "kind": "triggered",
-              "targets": [],
-              "trigger": {
-                "subject": {
-                  "kind": "self"
-                },
-                "when": "dies"
-              }
-            },
-            "op": "grantAbilityUntilEot",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "creature"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-painful-quandary",
     "name": "Painful Quandary",
     "handledLines": [
@@ -86632,9 +85126,7 @@
   {
     "oracleId": "oracle-pearl-ear-imperial-advisor",
     "name": "Pearl-Ear, Imperial Advisor",
-    "handledLines": [
-      "Whenever you cast an Aura spell that targets a modified permanent you control, draw a card."
-    ],
+    "handledLines": [],
     "def": {
       "triggers": [
         {
@@ -89785,59 +88277,6 @@
     }
   },
   {
-    "oracleId": "oracle-return-to-action",
-    "name": "Return to Action",
-    "handledLines": [
-      "Until end of turn, target creature gets +1/+0 and gains lifelink and \"When this creature dies, return it to the battlefield tapped under its owner's control.\""
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Until end of turn, target creature gets +1/+0 and gains lifelink and \"When this creature dies, return it to the battlefield tapped under its owner's control.\"",
-        "effects": [
-          {
-            "op": "pumpUntilEot",
-            "power": 1,
-            "target": 0,
-            "toughness": 0
-          },
-          {
-            "keyword": "lifelink",
-            "op": "grantKeywordUntilEot",
-            "target": 0
-          },
-          {
-            "ability": {
-              "description": "When this creature dies, return it to the battlefield tapped under its owner's control.",
-              "effects": [
-                {
-                  "op": "returnDiedSourceToBattlefield",
-                  "tapped": true
-                }
-              ],
-              "kind": "triggered",
-              "targets": [],
-              "trigger": {
-                "subject": {
-                  "kind": "self"
-                },
-                "when": "dies"
-              }
-            },
-            "op": "grantAbilityUntilEot",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "creature"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-return-to-the-light-realms",
     "name": "Return to the Light Realms",
     "handledLines": [
@@ -92440,50 +90879,6 @@
               }
             },
             "when": "attacks"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-season-of-growth",
-    "name": "Season of Growth",
-    "handledLines": [
-      "Whenever you cast a spell that targets a creature you control, draw a card."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever you cast a spell that targets a creature you control, draw a card.",
-          "effects": [
-            {
-              "count": {
-                "kind": "const",
-                "n": 1
-              },
-              "op": "draw"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "caster": "you",
-            "targetFilter": {
-              "kind": "allOf",
-              "of": [
-                {
-                  "kind": "controller",
-                  "who": "you"
-                },
-                {
-                  "kind": "type",
-                  "value": "Creature"
-                }
-              ]
-            },
-            "when": "castsSpell"
           }
         }
       ]
@@ -96718,54 +95113,6 @@
         "targets": [
           {
             "kind": "artifactOrEnchantment"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-supernatural-stamina",
-    "name": "Supernatural Stamina",
-    "handledLines": [
-      "Until end of turn, target creature gets +2/+0 and gains \"When this creature dies, return it to the battlefield tapped under its owner's control.\""
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Until end of turn, target creature gets +2/+0 and gains \"When this creature dies, return it to the battlefield tapped under its owner's control.\"",
-        "effects": [
-          {
-            "op": "pumpUntilEot",
-            "power": 2,
-            "target": 0,
-            "toughness": 0
-          },
-          {
-            "ability": {
-              "description": "When this creature dies, return it to the battlefield tapped under its owner's control.",
-              "effects": [
-                {
-                  "op": "returnDiedSourceToBattlefield",
-                  "tapped": true
-                }
-              ],
-              "kind": "triggered",
-              "targets": [],
-              "trigger": {
-                "subject": {
-                  "kind": "self"
-                },
-                "when": "dies"
-              }
-            },
-            "op": "grantAbilityUntilEot",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "kind": "creature"
           }
         ]
       }
@@ -101826,69 +100173,6 @@
               "G"
             ]
           ]
-        }
-      ]
-    }
-  },
-  {
-    "oracleId": "oracle-tyrant-s-familiar",
-    "name": "Tyrant's Familiar",
-    "handledLines": [
-      "As long as you control your commander, this creature gets +2/+2 and has \"Whenever this creature attacks, it deals 7 damage to target creature defending player controls.\""
-    ],
-    "def": {
-      "staticEffects": [
-        {
-          "affects": {
-            "kind": "self"
-          },
-          "condition": {
-            "kind": "controlsYourCommander"
-          },
-          "op": {
-            "layer": 7,
-            "power": 2,
-            "sublayer": "d",
-            "toughness": 2
-          }
-        },
-        {
-          "affects": {
-            "kind": "self"
-          },
-          "condition": {
-            "kind": "controlsYourCommander"
-          },
-          "op": {
-            "addTrigger": {
-              "description": "Whenever this creature attacks, it deals 7 damage to target creature defending player controls",
-              "effects": [
-                {
-                  "amount": {
-                    "kind": "const",
-                    "n": 7
-                  },
-                  "op": "dealDamage",
-                  "target": 0
-                }
-              ],
-              "kind": "triggered",
-              "targets": [
-                {
-                  "controller": "eventPlayer",
-                  "kind": "creature"
-                }
-              ],
-              "trigger": {
-                "defendingPlayerIsEventPlayer": true,
-                "subject": {
-                  "kind": "self"
-                },
-                "when": "attacks"
-              }
-            },
-            "layer": 6
-          }
         }
       ]
     }

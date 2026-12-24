@@ -72,6 +72,16 @@ test('an attack is declared and confirmed from the bottom of a phone screen', as
   const leave = page.getByRole('button', { name: 'Leave game', exact: true });
   await expect(confirm).toBeInViewport({ ratio: 1 });
 
+  // On its side, there is still room for a creature's row above Confirm.
+  await page.setViewportSize({ width: 844, height: 390 });
+  await expect(async () => {
+    const row = (await page.locator('.combat-assignment-row').first().boundingBox())!;
+    const answer = (await confirm.boundingBox())!;
+    expect(row.y + 44).toBeLessThanOrEqual(answer.y);
+  }).toPass({ timeout: 5_000 });
+  await page.screenshot({ path: test.info().outputPath('phone-side.png') });
+  await page.setViewportSize({ width: 390, height: 844 });
+
   // Hiding the lane adds a "Combat" link to the bar, which still holds Leave game.
   await page.getByRole('button', { name: 'Hide the combat lane' }).click();
   await expect(page.getByRole('button', { name: 'Combat', exact: true })).toBeInViewport({
@@ -91,6 +101,28 @@ test('an attack is declared and confirmed from the bottom of a phone screen', as
   await confirm.click();
   await passUntil(page, page.getByText(/game over/i).first());
   await expect(life(page, 'P2')).toHaveText('39');
+});
+
+test('on a phone, a long ability name leaves the stack above it readable', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await runScenario(page, 'Agitator Ant: accepting counters goads the chosen creatures');
+  await page.locator('.hand .hand-card', { hasText: 'Agitator Ant' }).click();
+  await page.locator('.tray-actions').getByRole('button', { name: 'Confirm' }).click();
+  const yieldTo = page.getByRole('button', { name: /^Yield to this ability/ });
+  await passUntil(page, yieldTo);
+  // The button names the whole ability; one line of it is enough beside the stack.
+  await expect(yieldTo).toBeInViewport({ ratio: 1 });
+  expect((await yieldTo.boundingBox())!.height).toBeLessThan(50);
+  const label = page.locator('.decision .stack li .who');
+  await expect(label).toHaveCount(1);
+  const uncovered = await label.evaluate((element) => {
+    const box = element.getBoundingClientRect();
+    return element.contains(
+      document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2),
+    );
+  });
+  expect(uncovered).toBe(true);
+  await page.screenshot({ path: test.info().outputPath('phone-stack.png') });
 });
 
 test('Breena: flying connects, while equal opponent life prevents her attack trigger', async ({

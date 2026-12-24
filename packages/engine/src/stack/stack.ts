@@ -14,6 +14,7 @@ import {
   optionalAbilityHasNothingToDo,
 } from '../effects/resolve';
 import { TREASURE } from '../cards/tokens';
+import { bindTargetsX } from '../effects/targets-x';
 import { captureResolutionTargets } from '../targets/resolution';
 import { emit, debug } from '../log/log';
 import {
@@ -92,6 +93,17 @@ function* resolveTop(ctx: GameContext): GameGen<void> {
   // indexed by slot, so an unchosen mode's slot is empty: a hole, or an explicit `undefined` once
   // a copy has spread the array (`copyTargetSpell`). Neither is a target, so neither can make an
   // otherwise targetless mode fizzle.
+  if (top.unboundAbility !== undefined)
+    top.ability = bindTargetsX(ctx, top.unboundAbility, {
+      ...top.triggerScope,
+      controllerId: top.controllerId,
+      sourceCardId: top.sourceCardId,
+      ...(top.sourceId === undefined ? {} : { sourceObjectId: top.sourceId }),
+      ...(top.sourceFacts === undefined ? {} : { sourceFacts: top.sourceFacts }),
+      ...(top.triggerObjectCardId === undefined
+        ? {}
+        : { triggerObjectCardId: top.triggerObjectCardId }),
+    });
   const specs = top.ability?.targets ?? [];
   // Protection gained in response makes a target illegal too (CR 702.16b, 608.2b).
   const sourceTraits = stackSourceTraits(ctx, top);

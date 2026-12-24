@@ -12,13 +12,22 @@
     {
       "id": "wonderscape-sage-town",
       "title": "Wonderscape Sage: return a Town",
-      "clauses": [2],
-      "instructions": ["Tap Wonderscape Sage and return Scenario Town, a Town, to your hand."],
+      "clauses": [
+        2
+      ],
+      "instructions": [
+        "Tap Wonderscape Sage and return Scenario Town, a Town, to your hand."
+      ],
       "expectedOutcome": "P1 draws Island and discards nothing.",
       "seats": {
         "P1": {
-          "battlefield": ["Wonderscape Sage", "Scenario Town"],
-          "libraryTop": ["Island"]
+          "battlefield": [
+            "Wonderscape Sage",
+            "Scenario Town"
+          ],
+          "libraryTop": [
+            "Island"
+          ]
         }
       },
       "script": [
@@ -32,7 +41,10 @@
           "zone": {
             "player": "P1",
             "zone": "hand",
-            "has": ["Island", "Scenario Town"]
+            "has": [
+              "Island",
+              "Scenario Town"
+            ]
           }
         }
       ]

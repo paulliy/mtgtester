@@ -11,9 +11,7 @@ import {
   type ScenarioRun,
 } from '../scenario/runner';
 
-const file = loadScenarioFile(
-  new URL('../scenarios/echo-perceptive-prodigy.json', import.meta.url),
-);
+const file = loadScenarioFile(new URL('../scenarios/echo-perceptive-prodigy.json', import.meta.url));
 
 describe('Echo, Perceptive Prodigy', () => {
   it.each(file.scenarios.map((entry) => [entry.id, entry] as const))('%s', (_id, entry) => {

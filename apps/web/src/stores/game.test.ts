@@ -169,6 +169,21 @@ describe('spectator store — where am I in the action log', () => {
     expect(store.canStepAction(-1)).toBe(true);
   });
 
+  it('steps back through the last turn from the board the game ended on', () => {
+    // The last turn's snapshot is retaken when the game ends, so it sits after every line. Read
+    // as the turn's start, one step back skipped the whole final turn.
+    seed(store, 3, null);
+    store.gameOver = {} as never;
+    expect(store.canStepAction(1)).toBe(false);
+    store.stepAction(-1);
+    expect(jumps().at(-1)).toEqual({ turn: 3, sequence: LOG.at(-1)!.sequence });
+
+    // An earlier turn is still shown as it started.
+    seed(store, 2, null);
+    store.stepAction(1);
+    expect(jumps().at(-1)).toEqual({ turn: 2, sequence: 18 });
+  });
+
   it('leaves live mode when the user seeks, instead of being overridden by it', () => {
     seed(store, 1, 12);
     store.playbackMode = 'live';

@@ -3,32 +3,34 @@
   "card": "Vorpal Sword",
   "supportCards": [
     {
-      "name": "Scenario Ogre",
-      "typeLine": "Creature — Ogre",
-      "manaCost": "{4}",
-      "oracleText": "",
-      "power": "4",
-      "toughness": "4"
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
     }
   ],
   "scenarios": [
     {
-      "id": "vorpal-sword-strike",
-      "title": "Vorpal Sword: strike",
-      "clauses": [1, 2],
+      "id": "vorpal-sword-loses-the-game",
+      "title": "Vorpal Sword: combat damage to a player",
+      "clauses": [2],
       "instructions": [
-        "Activate Vorpal Sword with eight Swamps, then attack P2 with the equipped Scenario Ogre."
+        "Activate Vorpal Sword's eight mana ability, then attack P2 with the equipped Scenario Bear."
       ],
-      "expectedOutcome": "Scenario Ogre deals 6 combat damage to P2, and P2 loses the game with 34 life.",
+      "expectedOutcome": "P2 is dealt 4 damage and loses the game.",
+      "continue": {
+        "throughCombat": true
+      },
       "seats": {
         "P1": {
           "battlefield": [
-            "Scenario Ogre",
+            "Scenario Bear",
             {
               "card": "Vorpal Sword",
               "attachedTo": {
                 "player": "P1",
-                "card": "Scenario Ogre"
+                "card": "Scenario Bear"
               }
             },
             "Swamp",
@@ -45,7 +47,7 @@
       "script": [
         {
           "player": "P1",
-          "choose": "/Vorpal Sword.*Until end of turn/"
+          "choose": "/^Vorpal Sword: .*Until end of turn/"
         },
         {
           "player": "P1",
@@ -53,21 +55,16 @@
           "targets": ["P2"]
         }
       ],
-      "continue": {
-        "throughCombat": true,
-        "toPostcombatMain": true
-      },
       "expect": [
         {
-          "event": {
-            "type": "playerEliminated",
-            "payload": "P2"
+          "life": {
+            "player": "P2",
+            "equals": 36
           }
         },
         {
-          "life": {
-            "player": "P3",
-            "equals": 40
+          "event": {
+            "type": "loseGame"
           }
         }
       ]

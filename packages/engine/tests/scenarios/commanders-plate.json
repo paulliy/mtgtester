@@ -21,24 +21,37 @@
     {
       "id": "commanders-plate-protection",
       "title": "Commander's Plate: equip your commander",
-      "clauses": [1, 2],
+      "clauses": [
+        1,
+        2
+      ],
       "instructions": [
         "With Scenario Captain, a white commander, on the battlefield, equip it for {3}."
       ],
       "expectedOutcome": "Scenario Captain is 6/6 and has protection from blue, black, red, and green.",
       "commanders": {
-        "P1": ["Scenario Captain"]
+        "P1": [
+          "Scenario Captain"
+        ]
       },
       "seats": {
         "P1": {
-          "battlefield": ["Commander's Plate", "Scenario Captain", "Wastes", "Wastes", "Wastes"]
+          "battlefield": [
+            "Commander's Plate",
+            "Scenario Captain",
+            "Wastes",
+            "Wastes",
+            "Wastes"
+          ]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "/Commander's Plate.*Equip commander/",
-          "targets": ["Scenario Captain"]
+          "targets": [
+            "Scenario Captain"
+          ]
         }
       ],
       "expect": [

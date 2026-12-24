@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "card": "Rain of Filth",
+  "supportCards": [
+    {
+      "name": "Scenario Treatise",
+      "typeLine": "Sorcery",
+      "manaCost": "{3}",
+      "oracleText": "Draw a card."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "rain-of-filth-sacrifice-lands",
+      "title": "Rain of Filth: lands gain a mana ability",
+      "clauses": [1],
+      "instructions": [
+        "Cast Rain of Filth with your only untapped Swamp, then pay for Scenario Treatise by sacrificing lands."
+      ],
+      "expectedOutcome": "Three lands are sacrificed for {B}{B}{B}, and P1 draws a card.",
+      "seats": {
+        "P1": {
+          "hand": ["Rain of Filth", "Scenario Treatise"],
+          "battlefield": [
+            "Swamp",
+            {
+              "card": "Island",
+              "tapped": true
+            },
+            {
+              "card": "Island",
+              "tapped": true
+            }
+          ],
+          "libraryTop": ["Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Rain of Filth/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Treatise/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Swamp", "Island", "Island", "Scenario Treatise"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Plains"]
+          }
+        }
+      ]
+    }
+  ]
+}

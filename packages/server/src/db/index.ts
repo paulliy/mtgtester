@@ -73,6 +73,17 @@ export class GameStore {
     this.db.close();
   }
 
+  /**
+   * Close the games a stopped server left behind, which would otherwise be listed as running for
+   * good. Called once after the server has its port, so a failed second launch closes nothing.
+   */
+  recoverInterruptedGames(): void {
+    this.batches().recoverInterrupted();
+    this.db
+      .query(`UPDATE games SET status = 'abandoned', ended_at = ? WHERE status = 'running'`)
+      .run(new Date().toISOString());
+  }
+
   /** Persist resolved cards into the card cache (§3). Idempotent — re-imports refresh the row. */
   cacheCards(cards: OracleCard[]): void {
     const stmt = this.db.query(
