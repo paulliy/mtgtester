@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "card": "Riddles in the Dark",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "riddles-in-the-dark-face-down-pile",
+      "title": "Riddles in the Dark: one pile stays hidden from the opponent",
+      "clauses": [1],
+      "instructions": [
+        "Cast Riddles in the Dark and choose P2. Put Island and Forest face down. P2 chooses the face-down pile."
+      ],
+      "expectedOutcome": "Island and Forest go to P1's hand. Plains and Swamp go to the graveyard.",
+      "seats": {
+        "P1": {
+          "hand": ["Riddles in the Dark"],
+          "battlefield": ["Island", "Island", "Island"],
+          "libraryTop": ["Island", "Forest", "Plains", "Swamp", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Riddles in the Dark/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^P2/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Island/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Forest/"
+        },
+        {
+          "player": "P1",
+          "choose": "Finish the piles"
+        },
+        {
+          "player": "P2",
+          "choose": "Choose the face-down pile: 2 cards"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island", "Forest"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Plains", "Swamp"]
+          }
+        }
+      ]
+    }
+  ]
+}

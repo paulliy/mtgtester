@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "card": "Bontu's Last Reckoning",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "bontus-last-reckoning-lands-stay-tapped",
+      "title": "Bontu's Last Reckoning: your next untap step",
+      "clauses": [1],
+      "instructions": ["Cast Bontu's Last Reckoning, then pass to your next turn."],
+      "expectedOutcome": "P2's Scenario Bear is destroyed. P1's Swamps are still tapped on P1's next turn.",
+      "continue": {
+        "throughPrecombatMains": 4
+      },
+      "end": {
+        "turn": 8
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Bontu's Last Reckoning"],
+          "battlefield": ["Swamp", "Mountain", "Swamp"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Bontu's Last Reckoning/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Mountain",
+            "player": "P1",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}

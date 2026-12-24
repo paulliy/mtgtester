@@ -1613,6 +1613,7 @@
     "Rhet-Tomb Mystic": "e0427bf4762b934c9053077c0413e923b052318f22ed9f1d704eec56eb83715c",
     "Rhonas the Indomitable": "28d095b9f0c19da3fb5dbac97afbefffbc823f8514385388d008f9a84360e699",
     "Rhys the Redeemed": "c0c275f748194c1963f87d2925852cc0d604780524bc8d270ce4fa4b194c6c3f",
+    "Riddles in the Dark": "6693d8dafb995d2597d5514f34c801ae38d9707644e662f29f60dae410ce4e23",
     "Riders of Rohan": "489e62a52cba90982b8c94c997028ab4330ac7711a03eb90d01ac55dd84362af",
     "Rile": "6830e17893a41c69429117e0cc2bd63b1e78603b2a7ef799d25095e6bf761a9d",
     "Rings of Brighthearth": "e7892919ffe373585ed133320d846ad480adf47bf3969ff937bb36b6fd98598e",
@@ -30490,6 +30491,34 @@
       "oracleText": "{T}: Attach target Equipment you control to target creature you control.",
       "power": "1",
       "toughness": "3",
+      "loyalty": null,
+      "defense": null,
+      "keywords": [],
+      "layout": "normal",
+      "commanderLegality": "legal",
+      "isBasicLand": false
+    },
+    "6693d8dafb995d2597d5514f34c801ae38d9707644e662f29f60dae410ce4e23": {
+      "oracleId": "78bed291-0ec7-466f-bc7a-9dae7d0b56ae",
+      "scryfallId": "a6129286-7437-4ba4-be55-586a22cd67ca",
+      "name": "Riddles in the Dark",
+      "manaCost": "{2}{U}",
+      "cmc": 3,
+      "colors": [
+        "U"
+      ],
+      "colorIdentity": [
+        "U"
+      ],
+      "typeLine": "Instant",
+      "supertypes": [],
+      "types": [
+        "Instant"
+      ],
+      "subtypes": [],
+      "oracleText": "Look at the top four cards of your library and separate them into a face-down pile and a face-up pile. An opponent chooses one of the piles. Put that pile into your hand and the other into your graveyard.",
+      "power": null,
+      "toughness": null,
       "loyalty": null,
       "defense": null,
       "keywords": [],
