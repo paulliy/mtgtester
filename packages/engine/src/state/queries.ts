@@ -537,6 +537,11 @@ export function manaRestrictionAllows(
   if (restriction.limitsSpellsOnly === true && purpose.kind !== 'castSpell') return true;
   if (purpose.kind === 'other') return false;
   if (!restriction.purposes.includes(purpose.kind)) return false;
+  if (
+    restriction.notFromHand === true &&
+    (purpose.kind !== 'castSpell' || (purpose.zone ?? 'hand') === 'hand')
+  )
+    return false;
 
   const oracleId = (
     purpose.kind === 'castSpell' ? purpose.oracleId : purpose.sourceOracleId
@@ -1396,6 +1401,7 @@ export function canPayNonManaCosts(
         break;
       case 'exertSelf':
         break;
+      case 'exilePermanent':
       case 'returnPermanentToHand': {
         const payable = ctx.state.battlefield.some(
           (candidate) =>
@@ -2476,6 +2482,25 @@ function gameOutcomeRestricted(
   );
 }
 
+/** "Instant and sorcery spells you control have split second" (Samut, Tyrant of Naktamun). */
+function splitSecondGranted(
+  ctx: GameContext,
+  spell: EngineStackObject,
+  def: CardDefinition,
+): boolean {
+  return gatherRuleStatics(ctx).some(
+    ({ static: rule, controllerId, sourceCardId }) =>
+      rule.kind === 'spellsHaveSplitSecond' &&
+      controllerId === spell.controllerId &&
+      (rule.filter === undefined ||
+        selectMatches(
+          spellCandidate(ctx, spell.controllerId, def, spell.sourceCardId),
+          rule.filter,
+          { cardId: sourceCardId, controllerId },
+        )),
+  );
+}
+
 /**
  * CR 702.61a: while a spell with split second is on the stack, no player can cast spells or
  * activate abilities that aren't mana abilities. Triggers and special actions are unaffected.
@@ -2484,7 +2509,8 @@ export function splitSecondOnStack(ctx: GameContext): boolean {
   return ctx.state.stack.some((entry) => {
     if (entry.kind !== 'spell') return false;
     const def = entry.spellDefinition ?? ctx.defs.get(entry.sourceOracleId as OracleId);
-    return def?.keywords.includes('split second') === true;
+    if (def === undefined) return false;
+    return def.keywords.includes('split second') || splitSecondGranted(ctx, entry, def);
   });
 }
 

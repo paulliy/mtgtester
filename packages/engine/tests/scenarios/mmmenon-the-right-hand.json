@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "card": "Mm'menon, the Right Hand",
+  "supportCards": [
+    {
+      "name": "Scenario Trinket",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Gear",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "mmmenon-the-right-hand-top",
+      "title": "Mm’menon: cast from your library",
+      "clauses": [1, 2, 3, 4],
+      "instructions": [
+        "Cast Scenario Gear from the top of your library with Scenario Trinket’s mana. You have no lands."
+      ],
+      "expectedOutcome": "Scenario Gear is on the battlefield and Scenario Trinket is tapped.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Mm'menon, the Right Hand", "Scenario Trinket"],
+          "libraryTop": ["Scenario Gear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Gear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Gear"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Trinket",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}

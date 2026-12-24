@@ -116,6 +116,7 @@ const PERMANENT_ONLY_COSTS: ReadonlySet<AbilityCost['kind']> = new Set([
   'blight',
   'handCardToLibraryTop',
   'returnPermanentToHand',
+  'exilePermanent',
   'exileCardsFromGraveyard',
   'untapSelf',
 ]);
@@ -234,6 +235,14 @@ function parseActivationCostsUntraced(costText: string, card?: OracleCard): Abil
       const noun = card === undefined ? null : permanentNoun(returned[1] as string, card);
       if (noun === null) return null;
       costs.push({ kind: 'returnPermanentToHand', selector: allOf(noun, YOURS) });
+      continue;
+    }
+    // "Exile a creature you control" (Food Chain).
+    const exiledPermanent = part.match(/^exile an? ([a-z]+(?: [a-z]+)?) you control$/);
+    if (exiledPermanent !== null) {
+      const noun = card === undefined ? null : permanentNoun(exiledPermanent[1] as string, card);
+      if (noun === null) return null;
+      costs.push({ kind: 'exilePermanent', selector: allOf(noun, YOURS) });
       continue;
     }
     // "Return this land to its owner's hand" (Maze's End): the permanent that can pay is the source.

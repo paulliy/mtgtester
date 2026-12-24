@@ -48,6 +48,7 @@ import { emit, debug } from '../log/log';
 import { chooseSpellPayment } from '../mana/spell-payment';
 import { emptyCost, subtractGeneric, totalPips, withX } from '../mana/cost';
 import { manualManaPlan } from '../mana/manual';
+import { resolveTopOfStack } from '../stack/stack';
 import {
   noteCrime,
   discardCard,
@@ -129,7 +130,8 @@ function* payActivationCosts(
       cost.kind === 'sacrificeSelf' ||
       cost.kind === 'exileSelf' ||
       // A land may be tapped for mana and then returned to hand for the same activation.
-      cost.kind === 'returnPermanentToHand',
+      cost.kind === 'returnPermanentToHand' ||
+      cost.kind === 'exilePermanent',
   );
   // Mana abilities are activated before any cost is paid (CR 601.2g), so what this cost taps is
   // still there afterwards: no mana ability may have sacrificed it.
@@ -774,6 +776,13 @@ function* applyPriorityActionBody(
       }
       if (activated.exhaust === true) {
         perm.exhaustedAbilities = [...(perm.exhaustedAbilities ?? []), payload.index];
+      }
+      // A mana ability doesn't use the stack and can't be responded to (CR 605.3b).
+      if (activated.manaAbility === true) {
+        emit(ctx, 'manaAbilityActivated', { name: perm.name, description }, player.id);
+        s.stack.push(stackEntry);
+        yield* resolveTopOfStack(ctx);
+        return;
       }
       s.stack.push(stackEntry);
       breakYieldsForStop(ctx, stackEntry);

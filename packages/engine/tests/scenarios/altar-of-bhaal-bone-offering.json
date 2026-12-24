@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "card": "Altar of Bhaal // Bone Offering",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "altar-of-bhaal-return",
+      "title": "Altar of Bhaal: trade a creature for another",
+      "clauses": [1],
+      "instructions": ["Activate Altar of Bhaal. Exile Scenario Bear and return Scenario Brute."],
+      "expectedOutcome": "Scenario Bear is in exile and Scenario Brute is on the battlefield.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Altar of Bhaal // Bone Offering",
+            "Scenario Bear",
+            "Swamp",
+            "Swamp",
+            "Swamp"
+          ],
+          "graveyard": ["Scenario Brute"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Altar of Bhaal/",
+          "targets": ["Scenario Brute"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Brute"],
+            "lacks": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

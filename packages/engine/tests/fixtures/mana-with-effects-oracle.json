@@ -1,0 +1,500 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-24",
+  "cards": [
+    {
+      "sha256": "572083d0af1ffd170e084bc2e3a2c5dddfbe4d010e16c3c0e66eaf36e0edf098",
+      "card": {
+        "oracleId": "0a364b66-95df-480b-a733-e90f6d5c4d2b",
+        "scryfallId": "37bd2e21-b292-4c86-bd01-010d4a1af7b2",
+        "name": "Altar of Bhaal // Bone Offering",
+        "manaCost": "{1}{B}",
+        "cmc": 2,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "{2}{B}, {T}, Exile a creature you control: Return target creature card from your graveyard to the battlefield. Activate only as a sorcery.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "adventure",
+        "commanderLegality": "legal",
+        "isBasicLand": false,
+        "backFace": {
+          "name": "Bone Offering",
+          "typeLine": "Sorcery — Adventure",
+          "oracleText": "Create a tapped 4/1 black Skeleton creature token with menace. (Then exile this card. You may cast the artifact later from exile.)",
+          "manaCost": "{2}{B}",
+          "colors": [
+            "B"
+          ],
+          "power": null,
+          "toughness": null,
+          "loyalty": null,
+          "defense": null
+        }
+      }
+    },
+    {
+      "sha256": "9a47c066870557d7255ad696eda67253a11e4005f11992475e6030b4df2ceb44",
+      "card": {
+        "oracleId": "9afd8f12-0796-4500-aaa3-10b4a46ef6ec",
+        "scryfallId": "3d946df5-f206-4241-bb55-97db67dc793c",
+        "name": "Doubling Cube",
+        "manaCost": "{2}",
+        "cmc": 2,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "{3}, {T}: Double the amount of each type of unspent mana you have.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Double"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "42dfedcd84eae8b21ab410f508dc02d8d2e88c2b1ccf86c8bca01ac81e63fc4d",
+      "card": {
+        "oracleId": "dca7102e-c020-4fdc-9b59-f186e3e615a5",
+        "scryfallId": "a5f231ef-4167-4b0a-b54c-a098b2eb2f6f",
+        "name": "Dusk Rose Reliquary",
+        "manaCost": "{W}",
+        "cmc": 1,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "As an additional cost to cast this spell, sacrifice an artifact or creature.\nWard {2}\nWhen this artifact enters, exile target artifact or creature an opponent controls until this artifact leaves the battlefield.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Ward"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "3cbfc37860169ae8e495dd3afb97e63df88171db2cb18e88ec57b70cd0c323a7",
+      "card": {
+        "oracleId": "6832f9e2-294a-44a2-8af9-eb16ccfdfc36",
+        "scryfallId": "1b6abe5b-9bd3-43a0-b1bb-e6ebb64b443c",
+        "name": "Empowered Autogenerator",
+        "manaCost": "{4}",
+        "cmc": 4,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "This artifact enters tapped.\n{T}: Put a charge counter on this artifact. Add X mana of any one color, where X is the number of charge counters on this artifact.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "132a33a20ae1a5696b2339b02be818c0aeeede597d800c0f0621c9d6dd1123f3",
+      "card": {
+        "oracleId": "5c8e5092-962e-49ef-ab82-8434e475e4e7",
+        "scryfallId": "eb912458-e016-4ea2-a2ea-40ac1a57f8fb",
+        "name": "Food Chain",
+        "manaCost": "{2}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Exile a creature you control: Add X mana of any one color, where X is 1 plus the exiled creature's mana value. Spend this mana only to cast creature spells.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "87f7397c401b03c0e88978eaa1f70a3af325ec7d27c4636191dc19923b7156b3",
+      "card": {
+        "oracleId": "19ef0329-08de-4835-8079-2e791e19f3a6",
+        "scryfallId": "5c9ff69e-6489-49f3-b401-64856f0b7c11",
+        "name": "Kid Loki",
+        "manaCost": "{U}",
+        "cmc": 1,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Legendary Creature — God Hero Villain",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "God",
+          "Hero",
+          "Villain"
+        ],
+        "oracleText": "Each creature you control that you've put one or more +1/+1 counters on this turn has hexproof.\nWhenever you draw your second card each turn, put a +1/+1 counter on Kid Loki.",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e8858d9f6c15ed11be370c0b2eedfdebdc2c705bde18e30d19710b86c9874f13",
+      "card": {
+        "oracleId": "a97c8482-775c-4f11-9872-25b4f9bfcb1a",
+        "scryfallId": "78a5d49a-747e-4ec8-a20a-ca917c315774",
+        "name": "Krark's Thumb",
+        "manaCost": "{2}",
+        "cmc": 2,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Legendary Artifact",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "If you would flip a coin, instead flip two coins and ignore one.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "064ebfb5f866526c2876ed5032556ece2d8495c7669d97240c6156a342f17e78",
+      "card": {
+        "oracleId": "9ed9accb-9f0c-40fa-aeea-2d1e1c9d1bd1",
+        "scryfallId": "2050d414-71c7-4c42-a1ff-4c04068ba7f2",
+        "name": "Metalworker",
+        "manaCost": "{3}",
+        "cmc": 3,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact Creature — Construct",
+        "supertypes": [],
+        "types": [
+          "Artifact",
+          "Creature"
+        ],
+        "subtypes": [
+          "Construct"
+        ],
+        "oracleText": "{T}: Reveal any number of artifact cards in your hand. Add {C}{C} for each card revealed this way.",
+        "power": "1",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f7518b8978d231581473c8915ed2f43371c4b5d0c8980ae56452aa25209e102f",
+      "card": {
+        "oracleId": "de58fa4b-eeeb-4dc8-aab9-6521b15678cc",
+        "scryfallId": "82add0a0-e402-4b31-b101-81c0bf332015",
+        "name": "Mm'menon, the Right Hand",
+        "manaCost": "{3}{U}{U}",
+        "cmc": 5,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Legendary Creature — Jellyfish Advisor",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Jellyfish",
+          "Advisor"
+        ],
+        "oracleText": "Flying\nYou may look at the top card of your library any time.\nYou may cast artifact spells from the top of your library.\nArtifacts you control have \"{T}: Add {U}. Spend this mana only to cast a spell from anywhere other than your hand.\"",
+        "power": "3",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c71ac9f3dc127356e520359592492996ae6eac1f3f1250aaf77e95adf4f37ef2",
+      "card": {
+        "oracleId": "a275f7ac-7dae-4422-875a-f34f24b6f28a",
+        "scryfallId": "6d7d8fa7-ce69-4a8c-9af0-55571393a244",
+        "name": "Samut, Tyrant of Naktamun",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Legendary Creature — Human Wizard",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Wizard"
+        ],
+        "oracleText": "Instant and sorcery spells you control have split second. (As long as a spell with split second is on the stack, players can't cast spells or activate abilities that aren't mana abilities.)",
+        "power": "2",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "661be59b2c3388971a0bd533fd989c77a9570625d4c8e0154e74274226b85b2e",
+      "card": {
+        "oracleId": "c15c13d2-8db9-4801-a1f0-f087f2551c92",
+        "scryfallId": "476d509f-efc0-4138-8dce-23fa6321279c",
+        "name": "Scroll of Fate",
+        "manaCost": "{3}",
+        "cmc": 3,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: Manifest a card from your hand. (Put that card onto the battlefield face down as a 2/2 creature. Turn it face up any time for its mana cost if it's a creature card.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Manifest"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "af58e23b70ada8db8e726f5e53f786e37f06fdb10df04a1fcc0c6805c6d018aa",
+      "card": {
+        "oracleId": "b628a39b-c923-473d-900a-1617f47ecb76",
+        "scryfallId": "28c1b84a-a21b-4df1-9fc9-5b387fb56810",
+        "name": "Selvala, Explorer Returned",
+        "manaCost": "{1}{G}{W}",
+        "cmc": 3,
+        "colors": [
+          "G",
+          "W"
+        ],
+        "colorIdentity": [
+          "G",
+          "W"
+        ],
+        "typeLine": "Legendary Creature — Elf Scout",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Elf",
+          "Scout"
+        ],
+        "oracleText": "Parley — {T}: Each player reveals the top card of their library. For each nonland card revealed this way, add {G} and you gain 1 life. Then each player draws a card. (Activate only as an instant.)",
+        "power": "2",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Parley"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "6fed2b0065fb3de6b3c2c3a544ce83766cfc15e6a30249612db569a578154dd4",
+      "card": {
+        "oracleId": "511b1174-8ef7-4d17-93de-01b9b81bda6a",
+        "scryfallId": "542eed4a-8a15-4829-8bc3-5637574e1398",
+        "name": "Spectral Searchlight",
+        "manaCost": "{3}",
+        "cmc": 3,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: Choose a player. That player adds one mana of any color they choose.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e5632325f2c1fe588bfa4abac2af8cb8d009f26cefff3759deda9d049c34cc32",
+      "card": {
+        "oracleId": "7b18cfad-a1cf-46c2-bcdd-7762c13d50e5",
+        "scryfallId": "8c2d6b02-a453-40f9-992a-5c5542987cfb",
+        "name": "Thornvault Forager",
+        "manaCost": "{1}{G}",
+        "cmc": 2,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Squirrel Ranger",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Squirrel",
+          "Ranger"
+        ],
+        "oracleText": "{T}: Add {G}.\n{T}, Forage: Add two mana in any combination of colors. (To forage, exile three cards from your graveyard or sacrifice a Food.)\n{3}{G}, {T}: Search your library for a Squirrel card, reveal it, put it into your hand, then shuffle.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Forage"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "eba48139a4fba8661d706fcc3a072b17361b9846a1d5fa81e8894cae22772569",
+      "card": {
+        "oracleId": "be8b36ce-52c1-4ca0-9141-4c9a80dca3ea",
+        "scryfallId": "9cb27fb1-41b1-49b8-bb3b-2c8a011ae7a9",
+        "name": "Victory Chimes",
+        "manaCost": "{3}",
+        "cmc": 3,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "Untap this artifact during each other player's untap step.\n{T}: A player of your choice adds {C}.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

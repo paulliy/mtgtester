@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "card": "Krark's Thumb",
+  "scenarios": [
+    {
+      "id": "krarks-thumb-choose",
+      "title": "Krark’s Thumb: keep the winning flip",
+      "clauses": [1],
+      "instructions": [
+        "Flip a coin with The Gold Saucer. One of the two flips is a win, so keep that one."
+      ],
+      "expectedOutcome": "You have a Treasure token.",
+      "seed": "krarks-thumb-2",
+      "seats": {
+        "P1": {
+          "battlefield": ["Krark's Thumb", "The Gold Saucer", "Forest", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^The Gold Saucer: \\{2\\}/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Keep a flip you won/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Treasure"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -30,6 +30,8 @@ import {
 } from './library-reveal';
 import {
   chooseAnyFromHand,
+  flipCoin,
+  revealAnyFromHand,
   clash,
   opponentSplitsSearch,
   pilesFromTop,
@@ -8292,6 +8294,25 @@ function* executeAbilityEffects(
           yield* runWith(effect.perNonland, { x: revealed.length - lands });
         break;
       }
+      case 'doubleUnspentMana':
+        // The same types of mana, without what the first mana carried (its restrictions, its riders).
+        addMana(
+          controller,
+          controller.manaEntries.map(({ symbol }) => ({ symbol })),
+        );
+        emit(ctx, 'manaAdded', {
+          source: source.name,
+          player: controller.id,
+          symbols: controller.manaEntries
+            .slice(controller.manaEntries.length / 2)
+            .map((entry) => entry.symbol),
+        });
+        break;
+      case 'revealAnyNumberFromHandThen': {
+        const shown = yield* revealAnyFromHand(ctx, source, controller, effect.filter);
+        yield* runWith(effect.then, { x: shown });
+        break;
+      }
       case 'discardAnyNumberThenDraw': {
         // Each player chooses in turn order, then all of them discard, then all draw (CR 101.4).
         const picks: { player: EnginePlayerState; cards: EngineCardObject[] }[] = [];
@@ -12483,10 +12504,13 @@ function* executeAbilityEffects(
         break;
       }
       case 'addMana': {
-        const recipient =
+        const recipientId =
           effect.player === 'eventPlayer'
-            ? ctx.state.players.find((player) => player.id === scope.eventPlayerId)
-            : controller;
+            ? scope.eventPlayerId
+            : effect.player === 'chosenOpponent'
+              ? yield* chooseOpponentForSharedEffect(ctx, source, controller.id, 'to add mana')
+              : controller.id;
+        const recipient = ctx.state.players.find((player) => player.id === recipientId);
         if (recipient === undefined || recipient.hasLost) break;
         yield* addManaFromAbility(ctx, source, recipient, effect, amountOf(effect.amount));
         break;
@@ -13252,6 +13276,23 @@ function* executeAbilityEffects(
             yield* moveObject(ctx, revealed, { zone: 'battlefield', controllerId: owner.id });
           }
         }
+        break;
+      }
+      case 'manifestFromHand': {
+        const card = yield* chooseCard(ctx, {
+          player: controller.id,
+          prompt: `${source.name}: choose a card from your hand to manifest.`,
+          cards: controller.hand,
+          type: 'manifest',
+          verb: 'Manifest',
+        });
+        if (card === null) break;
+        yield* moveObject(ctx, card, {
+          zone: 'battlefield',
+          controllerId: controller.id,
+          faceDown: true,
+          manifested: true,
+        });
         break;
       }
       case 'manifestTop': {
@@ -15591,7 +15632,7 @@ function* executeAbilityEffects(
       }
       case 'flipCoin': {
         // CR 705.2: the flip is random; the game PRNG keeps replays deterministic.
-        const won = ctx.rng.nextInt(2) === 0;
+        const won = yield* flipCoin(ctx, source, controller);
         emit(ctx, 'coinFlip', { player: controller.id, source: source.name, won }, controller.id);
         const branch = won ? effect.onWin : effect.onLose;
         if (branch.length > 0)
@@ -16468,6 +16509,21 @@ function* addManaFromAbility(
       player: controller.id,
       symbols: produced.map((entry) => entry.symbol),
     });
+    return;
+  }
+
+  if (effect.oneColor === true) {
+    const outcome = yield {
+      decisionType: 'general',
+      player: controller.id,
+      prompt: `${source.name}: choose the color of all ${amount} mana.`,
+      options: palette.map((sym) => ({
+        type: 'addMana',
+        description: `Add ${amount} {${sym}}`,
+      })),
+    };
+    const symbol = optionAt(palette, outcome, 'resolve.addManaFromAbility');
+    yield* addManaFromAbility(ctx, source, controller, { ...effect, colors: [symbol] }, amount);
     return;
   }
 
@@ -19255,6 +19311,27 @@ function* payAbilityCostsNow(
         costObject = permanentCostObject(ctx, chosen);
         emit(ctx, 'returnToHand', { target: chosen.name, source: perm.name });
         yield* moveObject(ctx, chosen, { zone: 'hand' });
+        break;
+      }
+      case 'exilePermanent': {
+        const chosen = yield* chooseCard(ctx, {
+          player: player.id,
+          prompt: `${perm.name}: choose a permanent to exile as an activation cost.`,
+          cards: ctx.state.battlefield.filter(
+            (candidate) =>
+              candidate.controllerId === player.id &&
+              matchesSelector(ctx, candidate, cost.selector, costSource(perm)) &&
+              (canSacrifice?.(candidate, costs.slice(costIndex + 1)) ?? true),
+          ),
+          type: 'exile',
+          verb: 'Exile',
+        });
+        if (chosen === null) throw new Error('engine bug: exile cost became unpayable');
+        // "The exiled creature's mana value" is read as a sacrificed one's is.
+        sacrificed = sacrificedFactsOf(ctx, chosen);
+        costObject = permanentCostObject(ctx, chosen);
+        emit(ctx, 'exile', { target: chosen.name, source: perm.name });
+        yield* moveObject(ctx, chosen, { zone: 'exile' });
         break;
       }
       case 'exileCardsFromGraveyard': {

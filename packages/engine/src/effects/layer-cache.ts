@@ -454,6 +454,11 @@ export function digestOf(
       feed(perm.copyAddTriggers.length);
       for (const tr of perm.copyAddTriggers) feedString(tr.description ?? '');
     }
+    // "That you've put one or more +1/+1 counters on this turn" (Kid Loki) also ends with the turn.
+    if (perm.plusCountersPutByThisTurn !== undefined) {
+      feed(perm.plusCountersPutByThisTurn.length);
+      for (const id of perm.plusCountersPutByThisTurn) feedString(id);
+    }
     // Duplicant reads which linked cards are still in exile (CR 607.2a).
     if (perm.exiledWithIds !== undefined) feed(perm.exiledWithIds.length);
     if (perm.exiledWithIds !== undefined)

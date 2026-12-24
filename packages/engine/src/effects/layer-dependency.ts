@@ -56,6 +56,7 @@ export function selectorReads(selector: Selector): number {
     case 'combatRole':
     case 'attackingOpponent':
     case 'attackingChosenPlayer':
+    case 'youPutPlusCounterThisTurn':
       return 0;
     case 'type':
     case 'chosenType':

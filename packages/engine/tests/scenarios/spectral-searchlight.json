@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "card": "Spectral Searchlight",
+  "supportCards": [
+    {
+      "name": "Scenario Jolt",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "spectral-searchlight-give",
+      "title": "Spectral Searchlight: mana for P2",
+      "clauses": [1],
+      "instructions": [
+        "Tap Spectral Searchlight for P2, who has no lands. P2 casts Scenario Jolt with the mana."
+      ],
+      "expectedOutcome": "P2 is at 43 life.",
+      "manualMana": ["P1"],
+      "seats": {
+        "P1": {
+          "battlefield": ["Spectral Searchlight"]
+        },
+        "P2": {
+          "hand": ["Scenario Jolt"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Choose a player/"
+        },
+        {
+          "player": "P1",
+          "choose": "/P2/"
+        },
+        {
+          "player": "P2",
+          "choose": "/G/"
+        },
+        {
+          "player": "P2",
+          "choose": "/^Cast Scenario Jolt/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 43
+          }
+        }
+      ]
+    }
+  ]
+}

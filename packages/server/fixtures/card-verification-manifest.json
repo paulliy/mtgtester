@@ -48222,6 +48222,336 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "5c8e5092-962e-49ef-ab82-8434e475e4e7": {
+      "name": "Food Chain",
+      "oracleSha256": "132a33a20ae1a5696b2339b02be818c0aeeede597d800c0f0621c9d6dd1123f3",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Exile a creature you control: Add X mana of any one color, where X is 1 plus the exiled creature's mana value. Spend this mana only to cast creature spells.",
+          "implementation": [
+            "interpreter: a mana ability that exiles a creature you control for 1 plus its mana value in one color, for creature spells"
+          ],
+          "engineTestIds": [
+            "cards/food-chain.test.ts::food-chain-exile",
+            "mana-with-effects.test.ts::food-chain-creatures-only — Food Chain: the mana can’t pay for a noncreature spell"
+          ],
+          "viewerScenarioIds": ["food-chain-exile"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "9ed9accb-9f0c-40fa-aeea-2d1e1c9d1bd1": {
+      "name": "Metalworker",
+      "oracleSha256": "064ebfb5f866526c2876ed5032556ece2d8495c7669d97240c6156a342f17e78",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Reveal any number of artifact cards in your hand. Add {C}{C} for each card revealed this way.",
+          "implementation": [
+            "interpreter: a mana ability that reveals any number of artifact cards for {C}{C} each"
+          ],
+          "engineTestIds": [
+            "cards/metalworker.test.ts::metalworker-two-artifacts",
+            "mana-with-effects.test.ts::metalworker-reveals — Metalworker: nothing revealed makes nothing"
+          ],
+          "viewerScenarioIds": ["metalworker-two-artifacts"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "6832f9e2-294a-44a2-8af9-eb16ccfdfc36": {
+      "name": "Empowered Autogenerator",
+      "oracleSha256": "3cbfc37860169ae8e495dd3afb97e63df88171db2cb18e88ec57b70cd0c323a7",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This artifact enters tapped.",
+          "implementation": ["native: enters tapped"],
+          "engineTestIds": [
+            "cards/empowered-autogenerator.test.ts::empowered-autogenerator-enters"
+          ],
+          "viewerScenarioIds": ["empowered-autogenerator-enters"]
+        },
+        {
+          "oracleText": "{T}: Put a charge counter on this artifact. Add X mana of any one color, where X is the number of charge counters on this artifact.",
+          "implementation": [
+            "interpreter: puts a charge counter on itself and makes that many mana"
+          ],
+          "engineTestIds": [
+            "cards/empowered-autogenerator.test.ts::empowered-autogenerator-second"
+          ],
+          "viewerScenarioIds": ["empowered-autogenerator-second"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "be8b36ce-52c1-4ca0-9141-4c9a80dca3ea": {
+      "name": "Victory Chimes",
+      "oracleSha256": "eba48139a4fba8661d706fcc3a072b17361b9846a1d5fa81e8894cae22772569",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Untap this artifact during each other player's untap step.",
+          "implementation": ["interpreter: untaps during each other player’s untap step"],
+          "engineTestIds": ["cards/victory-chimes.test.ts::victory-chimes-untap"],
+          "viewerScenarioIds": ["victory-chimes-untap"]
+        },
+        {
+          "oracleText": "{T}: A player of your choice adds {C}.",
+          "implementation": ["interpreter: its controller adds {C}, or gives it to an opponent"],
+          "engineTestIds": ["cards/victory-chimes.test.ts::victory-chimes-give"],
+          "viewerScenarioIds": ["victory-chimes-give"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "511b1174-8ef7-4d17-93de-01b9b81bda6a": {
+      "name": "Spectral Searchlight",
+      "oracleSha256": "6fed2b0065fb3de6b3c2c3a544ce83766cfc15e6a30249612db569a578154dd4",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Choose a player. That player adds one mana of any color they choose.",
+          "implementation": [
+            "interpreter: its controller adds one mana of any color, or gives it to an opponent"
+          ],
+          "engineTestIds": ["cards/spectral-searchlight.test.ts::spectral-searchlight-give"],
+          "viewerScenarioIds": ["spectral-searchlight-give"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "9afd8f12-0796-4500-aaa3-10b4a46ef6ec": {
+      "name": "Doubling Cube",
+      "oracleSha256": "9a47c066870557d7255ad696eda67253a11e4005f11992475e6030b4df2ceb44",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{3}, {T}: Double the amount of each type of unspent mana you have.",
+          "implementation": [
+            "interpreter: a mana ability that adds as much of each type as is unspent"
+          ],
+          "engineTestIds": [
+            "cards/doubling-cube.test.ts::doubling-cube-double",
+            "mana-with-effects.test.ts::doubling-cube-restrictions — Doubling Cube: the new mana carries no restriction"
+          ],
+          "viewerScenarioIds": ["doubling-cube-double"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b628a39b-c923-473d-900a-1617f47ecb76": {
+      "name": "Selvala, Explorer Returned",
+      "oracleSha256": "af58e23b70ada8db8e726f5e53f786e37f06fdb10df04a1fcc0c6805c6d018aa",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Parley — {T}: Each player reveals the top card of their library. For each nonland card revealed this way, add {G} and you gain 1 life. Then each player draws a card. (Activate only as an instant.)",
+          "implementation": [
+            "interpreter: each player reveals a card, then {G} and 1 life for each nonland one, then each player draws"
+          ],
+          "engineTestIds": [
+            "cards/selvala-explorer-returned.test.ts::selvala-explorer-returned-parley"
+          ],
+          "viewerScenarioIds": ["selvala-explorer-returned-parley"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "7b18cfad-a1cf-46c2-bcdd-7762c13d50e5": {
+      "name": "Thornvault Forager",
+      "oracleSha256": "e5632325f2c1fe588bfa4abac2af8cb8d009f26cefff3759deda9d049c34cc32",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {G}.",
+          "implementation": ["native: taps for {G}"],
+          "engineTestIds": ["cards/thornvault-forager.test.ts::thornvault-forager-search"],
+          "viewerScenarioIds": ["thornvault-forager-search"]
+        },
+        {
+          "oracleText": "{T}, Forage: Add two mana in any combination of colors. (To forage, exile three cards from your graveyard or sacrifice a Food.)",
+          "implementation": [
+            "interpreter: two mana of any colors for foraging, one mana ability for each way"
+          ],
+          "engineTestIds": [
+            "cards/thornvault-forager.test.ts::thornvault-forager-food",
+            "cards/thornvault-forager.test.ts::thornvault-forager-graveyard"
+          ],
+          "viewerScenarioIds": ["thornvault-forager-food", "thornvault-forager-graveyard"]
+        },
+        {
+          "oracleText": "{3}{G}, {T}: Search your library for a Squirrel card, reveal it, put it into your hand, then shuffle.",
+          "implementation": ["interpreter: finds a Squirrel card"],
+          "engineTestIds": ["cards/thornvault-forager.test.ts::thornvault-forager-search"],
+          "viewerScenarioIds": ["thornvault-forager-search"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "0a364b66-95df-480b-a733-e90f6d5c4d2b": {
+      "name": "Altar of Bhaal // Bone Offering",
+      "oracleSha256": "572083d0af1ffd170e084bc2e3a2c5dddfbe4d010e16c3c0e66eaf36e0edf098",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{2}{B}, {T}, Exile a creature you control: Return target creature card from your graveyard to the battlefield. Activate only as a sorcery.",
+          "implementation": [
+            "interpreter: exiles a creature you control to return target creature card from your graveyard"
+          ],
+          "engineTestIds": ["cards/altar-of-bhaal-bone-offering.test.ts::altar-of-bhaal-return"],
+          "viewerScenarioIds": ["altar-of-bhaal-return"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "dca7102e-c020-4fdc-9b59-f186e3e615a5": {
+      "name": "Dusk Rose Reliquary",
+      "oracleSha256": "42dfedcd84eae8b21ab410f508dc02d8d2e88c2b1ccf86c8bca01ac81e63fc4d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "As an additional cost to cast this spell, sacrifice an artifact or creature.",
+          "implementation": [
+            "interpreter: an additional cost, sacrificing an artifact or creature"
+          ],
+          "engineTestIds": ["cards/dusk-rose-reliquary.test.ts::dusk-rose-reliquary-exile"],
+          "viewerScenarioIds": ["dusk-rose-reliquary-exile"]
+        },
+        {
+          "oracleText": "Ward {2}",
+          "implementation": ["native: ward {2}"],
+          "engineTestIds": ["cards/dusk-rose-reliquary.test.ts::dusk-rose-reliquary-ward"],
+          "viewerScenarioIds": ["dusk-rose-reliquary-ward"]
+        },
+        {
+          "oracleText": "When this artifact enters, exile target artifact or creature an opponent controls until this artifact leaves the battlefield.",
+          "implementation": [
+            "interpreter: exiles an opponent’s artifact or creature until it leaves"
+          ],
+          "engineTestIds": ["cards/dusk-rose-reliquary.test.ts::dusk-rose-reliquary-exile"],
+          "viewerScenarioIds": ["dusk-rose-reliquary-exile"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a275f7ac-7dae-4422-875a-f34f24b6f28a": {
+      "name": "Samut, Tyrant of Naktamun",
+      "oracleSha256": "c71ac9f3dc127356e520359592492996ae6eac1f3f1250aaf77e95adf4f37ef2",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Instant and sorcery spells you control have split second. (As long as a spell with split second is on the stack, players can't cast spells or activate abilities that aren't mana abilities.)",
+          "implementation": [
+            "interpreter: your instant and sorcery spells on the stack have split second"
+          ],
+          "engineTestIds": [
+            "cards/samut-tyrant-of-naktamun.test.ts::samut-tyrant-of-naktamun-spell",
+            "mana-with-effects.test.ts::samut-split-second — Samut, Tyrant of Naktamun: no response to an instant or sorcery, but one to a creature spell"
+          ],
+          "viewerScenarioIds": ["samut-tyrant-of-naktamun-spell"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a97c8482-775c-4f11-9872-25b4f9bfcb1a": {
+      "name": "Krark's Thumb",
+      "oracleSha256": "e8858d9f6c15ed11be370c0b2eedfdebdc2c705bde18e30d19710b86c9874f13",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "If you would flip a coin, instead flip two coins and ignore one.",
+          "implementation": [
+            "interpreter: each coin flip becomes two, and its player picks the one that counts"
+          ],
+          "engineTestIds": [
+            "cards/krarks-thumb.test.ts::krarks-thumb-choose",
+            "mana-with-effects.test.ts::krarks-thumb-flips — Krark's Thumb: two alike leave nothing to pick, and the player may keep a loss"
+          ],
+          "viewerScenarioIds": ["krarks-thumb-choose"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c15c13d2-8db9-4801-a1f0-f087f2551c92": {
+      "name": "Scroll of Fate",
+      "oracleSha256": "661be59b2c3388971a0bd533fd989c77a9570625d4c8e0154e74274226b85b2e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Manifest a card from your hand. (Put that card onto the battlefield face down as a 2/2 creature. Turn it face up any time for its mana cost if it's a creature card.)",
+          "implementation": ["interpreter: manifests a card from hand"],
+          "engineTestIds": ["cards/scroll-of-fate.test.ts::scroll-of-fate-manifest"],
+          "viewerScenarioIds": ["scroll-of-fate-manifest"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "de58fa4b-eeeb-4dc8-aab9-6521b15678cc": {
+      "name": "Mm'menon, the Right Hand",
+      "oracleSha256": "f7518b8978d231581473c8915ed2f43371c4b5d0c8980ae56452aa25209e102f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["native: flying"],
+          "engineTestIds": ["cards/mmmenon-the-right-hand.test.ts::mmmenon-the-right-hand-top"],
+          "viewerScenarioIds": ["mmmenon-the-right-hand-top"]
+        },
+        {
+          "oracleText": "You may look at the top card of your library any time.",
+          "implementation": ["interpreter: you may look at the top card of your library"],
+          "engineTestIds": ["cards/mmmenon-the-right-hand.test.ts::mmmenon-the-right-hand-top"],
+          "viewerScenarioIds": ["mmmenon-the-right-hand-top"]
+        },
+        {
+          "oracleText": "You may cast artifact spells from the top of your library.",
+          "implementation": [
+            "interpreter: you may cast artifact spells from the top of your library"
+          ],
+          "engineTestIds": ["cards/mmmenon-the-right-hand.test.ts::mmmenon-the-right-hand-top"],
+          "viewerScenarioIds": ["mmmenon-the-right-hand-top"]
+        },
+        {
+          "oracleText": "Artifacts you control have \"{T}: Add {U}. Spend this mana only to cast a spell from anywhere other than your hand.\"",
+          "implementation": [
+            "interpreter: your artifacts tap for {U}, for spells from anywhere but your hand"
+          ],
+          "engineTestIds": [
+            "cards/mmmenon-the-right-hand.test.ts::mmmenon-the-right-hand-top",
+            "mana-with-effects.test.ts::mmmenon-not-from-hand — Mm'menon, the Right Hand: the mana can’t pay for a spell cast from hand"
+          ],
+          "viewerScenarioIds": ["mmmenon-the-right-hand-top"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "19ef0329-08de-4835-8079-2e791e19f3a6": {
+      "name": "Kid Loki",
+      "oracleSha256": "87f7397c401b03c0e88978eaa1f70a3af325ec7d27c4636191dc19923b7156b3",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each creature you control that you've put one or more +1/+1 counters on this turn has hexproof.",
+          "implementation": [
+            "interpreter: hexproof for each creature you’ve put +1/+1 counters on this turn"
+          ],
+          "engineTestIds": [
+            "cards/kid-loki.test.ts::kid-loki-second-draw",
+            "mana-with-effects.test.ts::kid-loki-hexproof — Kid Loki: only your own counters, and only this turn"
+          ],
+          "viewerScenarioIds": ["kid-loki-second-draw"]
+        },
+        {
+          "oracleText": "Whenever you draw your second card each turn, put a +1/+1 counter on Kid Loki.",
+          "implementation": ["interpreter: a +1/+1 counter as you draw your second card each turn"],
+          "engineTestIds": ["cards/kid-loki.test.ts::kid-loki-second-draw"],
+          "viewerScenarioIds": ["kid-loki-second-draw"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

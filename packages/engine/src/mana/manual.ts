@@ -11,7 +11,7 @@
  * restrictions and triggers, because applying one runs `payManaCost` with a one-source plan. A
  * source is left out when its production is only known after its costs are paid (it has a
  * `productionSpec` or state-dependent production), or when it can make more than
- * `MAX_OUTCOMES` different sets of mana; auto-pay still uses those.
+ * `MAX_OUTCOMES` different sets of mana (`MAX_HAND_ONLY_OUTCOMES` for a source auto-pay can't use); auto-pay still uses those.
  */
 
 import type { Color, PlayerId } from '@mtg/shared';
@@ -24,6 +24,11 @@ import { emptyPool, selectEntriesToSpend } from './pool';
 
 /** A choice set larger than this ("two mana in any combination of colors") is not offered. */
 const MAX_OUTCOMES = 10;
+/**
+ * The same for a source that automatic payment never uses: enough for two mana in any combination
+ * of colors (Thornvault Forager).
+ */
+const MAX_HAND_ONLY_OUTCOMES = 15;
 
 /** One manual activation: which source, which of its abilities, and the mana it makes. */
 export interface ActivateManaAbilityPayload {
@@ -53,6 +58,7 @@ function numberedSources(
 
 /** Each distinct set of mana `source` can make, in a stable order; null when too many. */
 function outcomesFor(source: ManaSource): (Color | 'C')[][] | null {
+  const limit = source.handOnly === true ? MAX_HAND_ONLY_OUTCOMES : MAX_OUTCOMES;
   const seen = new Set<string>();
   const outcomes: (Color | 'C')[][] = [];
   const walk = (index: number, chosen: (Color | 'C')[]): boolean => {
@@ -62,7 +68,7 @@ function outcomesFor(source: ManaSource): (Color | 'C')[][] | null {
       if (seen.has(key)) return true;
       seen.add(key);
       outcomes.push([...chosen]);
-      return outcomes.length <= MAX_OUTCOMES;
+      return outcomes.length <= limit;
     }
     for (const symbol of source.units[index]!) {
       if (!walk(index + 1, [...chosen, symbol])) return false;

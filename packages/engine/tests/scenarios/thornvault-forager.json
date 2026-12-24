@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "card": "Thornvault Forager",
+  "supportCards": [
+    {
+      "name": "Scenario Growth",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}{G}",
+      "oracleText": "You gain 3 life."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Squirrel",
+      "typeLine": "Creature — Squirrel",
+      "manaCost": "{G}",
+      "oracleText": "",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Snack",
+      "typeLine": "Artifact — Food",
+      "manaCost": "{1}",
+      "oracleText": ""
+    },
+    {
+      "name": "Scenario Sprout",
+      "typeLine": "Sorcery",
+      "manaCost": "{G}",
+      "oracleText": "You gain 1 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "thornvault-forager-food",
+      "title": "Thornvault Forager: forage with a Food",
+      "clauses": [2],
+      "instructions": [
+        "Cast Scenario Growth with Thornvault Forager. Your graveyard is empty, so sacrifice Scenario Snack."
+      ],
+      "expectedOutcome": "You have 43 life, and Scenario Snack is in your graveyard.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Growth"],
+          "battlefield": ["Thornvault Forager", "Scenario Snack"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Growth/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Snack"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "thornvault-forager-graveyard",
+      "title": "Thornvault Forager: forage with three cards",
+      "clauses": [2],
+      "instructions": [
+        "You have no Food. Tap Thornvault Forager for two mana, exiling the three cards in your graveyard, and cast Scenario Growth."
+      ],
+      "expectedOutcome": "You have 43 life, and the three cards are in exile.",
+      "manualMana": ["P1"],
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Growth"],
+          "battlefield": ["Thornvault Forager"],
+          "graveyard": ["Island", "Swamp", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Thornvault Forager: add .G..G./"
+        },
+        {
+          "player": "P1",
+          "choose": "/Island/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Swamp/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Growth/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Island", "Swamp", "Plains"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "thornvault-forager-search",
+      "title": "Thornvault Forager: find a Squirrel",
+      "clauses": [1, 3],
+      "instructions": ["Pay {3}{G}, tap Thornvault Forager, and find Scenario Squirrel."],
+      "expectedOutcome": "Scenario Squirrel is in your hand.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Thornvault Forager", "Forest", "Forest", "Forest", "Forest"],
+          "libraryTop": ["Scenario Bear", "Scenario Squirrel"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Thornvault Forager/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Squirrel/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Squirrel"]
+          }
+        }
+      ]
+    }
+  ]
+}

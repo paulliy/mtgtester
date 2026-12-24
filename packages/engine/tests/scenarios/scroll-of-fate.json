@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "card": "Scroll of Fate",
+  "supportCards": [
+    {
+      "name": "Scenario Brute",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "scroll-of-fate-manifest",
+      "title": "Scroll of Fate: manifest and turn up",
+      "clauses": [1],
+      "instructions": ["Tap Scroll of Fate and manifest Scenario Brute. Turn it face up for {3}."],
+      "expectedOutcome": "Scenario Brute is a 4/4 on the battlefield.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Brute"],
+          "battlefield": ["Scroll of Fate", "Forest", "Forest", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Scroll of Fate/"
+        },
+        {
+          "player": "P1",
+          "choose": "/[Tt]urn .*face up/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Brute",
+            "power": 4,
+            "toughness": 4
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "lacks": ["Scenario Brute"]
+          }
+        }
+      ]
+    }
+  ]
+}
