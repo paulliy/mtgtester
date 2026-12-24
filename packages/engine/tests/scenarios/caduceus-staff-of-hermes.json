@@ -23,51 +23,34 @@
     {
       "id": "caduceus-high-life",
       "title": "Caduceus: a 7/7 that takes no damage",
-      "clauses": [
-        1,
-        2,
-        3
-      ],
+      "clauses": [1, 2, 3],
       "instructions": [
         "Equip Caduceus to Scenario Bear, then attack P2. P2 blocks with Scenario Ogre."
       ],
       "expectedOutcome": "Scenario Ogre dies, Scenario Bear is 7/7, and you’re at 47 life.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Caduceus, Staff of Hermes",
-            "Scenario Bear",
-            "Plains",
-            "Plains"
-          ]
+          "battlefield": ["Caduceus, Staff of Hermes", "Scenario Bear", "Plains", "Plains"]
         },
         "P2": {
-          "battlefield": [
-            "Scenario Ogre"
-          ]
+          "battlefield": ["Scenario Ogre"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "/Equip/",
-          "targets": [
-            "Scenario Bear"
-          ]
+          "targets": ["Scenario Bear"]
         },
         {
           "player": "P1",
           "choose": "Declare attackers",
-          "targets": [
-            "P2"
-          ]
+          "targets": ["P2"]
         },
         {
           "player": "P2",
           "choose": "Declare blockers",
-          "targets": [
-            "Scenario Bear"
-          ]
+          "targets": ["Scenario Bear"]
         }
       ],
       "expect": [
@@ -87,19 +70,14 @@
         {
           "keywords": {
             "card": "Scenario Bear",
-            "has": [
-              "indestructible",
-              "lifelink"
-            ]
+            "has": ["indestructible", "lifelink"]
           }
         },
         {
           "zone": {
             "player": "P2",
             "zone": "graveyard",
-            "has": [
-              "Scenario Ogre"
-            ]
+            "has": ["Scenario Ogre"]
           }
         }
       ],

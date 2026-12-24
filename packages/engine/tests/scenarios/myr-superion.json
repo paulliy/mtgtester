@@ -15,22 +15,13 @@
     {
       "id": "myr-superion-creature-mana",
       "title": "Myr Superion: mana from creatures only",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Cast Myr Superion with Scenario Druid’s mana."
-      ],
+      "clauses": [1],
+      "instructions": ["Cast Myr Superion with Scenario Druid’s mana."],
       "expectedOutcome": "Scenario Druid is tapped, and your Island isn’t.",
       "seats": {
         "P1": {
-          "hand": [
-            "Myr Superion"
-          ],
-          "battlefield": [
-            "Island",
-            "Scenario Druid"
-          ]
+          "hand": ["Myr Superion"],
+          "battlefield": ["Island", "Scenario Druid"]
         }
       },
       "script": [
@@ -44,9 +35,7 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Myr Superion"
-            ]
+            "has": ["Myr Superion"]
           }
         },
         {

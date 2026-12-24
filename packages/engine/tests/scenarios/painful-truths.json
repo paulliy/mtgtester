@@ -5,29 +5,14 @@
     {
       "id": "painful-truths-three-colors",
       "title": "Painful Truths: three colors of mana",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Cast Painful Truths with a Swamp, an Island and a Plains."
-      ],
+      "clauses": [1],
+      "instructions": ["Cast Painful Truths with a Swamp, an Island and a Plains."],
       "expectedOutcome": "You drew three cards and lost 3 life.",
       "seats": {
         "P1": {
-          "hand": [
-            "Painful Truths"
-          ],
-          "battlefield": [
-            "Swamp",
-            "Island",
-            "Plains"
-          ],
-          "libraryTop": [
-            "Forest",
-            "Mountain",
-            "Plains",
-            "Swamp"
-          ]
+          "hand": ["Painful Truths"],
+          "battlefield": ["Swamp", "Island", "Plains"],
+          "libraryTop": ["Forest", "Mountain", "Plains", "Swamp"]
         }
       },
       "script": [
@@ -47,14 +32,8 @@
           "zone": {
             "player": "P1",
             "zone": "hand",
-            "has": [
-              "Forest",
-              "Mountain",
-              "Plains"
-            ],
-            "lacks": [
-              "Swamp"
-            ]
+            "has": ["Forest", "Mountain", "Plains"],
+            "lacks": ["Swamp"]
           }
         }
       ]

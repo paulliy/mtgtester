@@ -13,31 +13,20 @@
     {
       "id": "heartflame-duelist-lifelink",
       "title": "Heartflame Duelist: gain life from a burn spell",
-      "clauses": [
-        1
-      ],
-      "instructions": [
-        "Cast Scenario Spark at P2."
-      ],
+      "clauses": [1],
+      "instructions": ["Cast Scenario Spark at P2."],
       "expectedOutcome": "P2 is at 37 life, and you’re at 43.",
       "seats": {
         "P1": {
-          "hand": [
-            "Scenario Spark"
-          ],
-          "battlefield": [
-            "Heartflame Duelist // Heartflame Slash",
-            "Mountain"
-          ]
+          "hand": ["Scenario Spark"],
+          "battlefield": ["Heartflame Duelist // Heartflame Slash", "Mountain"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "/^Cast Scenario Spark/",
-          "targets": [
-            "P2"
-          ]
+          "targets": ["P2"]
         }
       ],
       "expect": [

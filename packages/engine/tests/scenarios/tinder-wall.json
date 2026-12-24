@@ -29,39 +29,27 @@
     {
       "id": "tinder-wall-mana",
       "title": "Tinder Wall: sacrifice it for two red mana",
-      "clauses": [
-        1,
-        2
-      ],
+      "clauses": [1, 2],
       "instructions": [
         "Attack P2 with Scenario Bear. Then sacrifice Tinder Wall for mana and cast Scenario Blaze at P2."
       ],
       "expectedOutcome": "P2 is at 35 life, and Tinder Wall is in your graveyard.",
       "seats": {
         "P1": {
-          "hand": [
-            "Scenario Blaze"
-          ],
-          "battlefield": [
-            "Tinder Wall",
-            "Scenario Bear"
-          ]
+          "hand": ["Scenario Blaze"],
+          "battlefield": ["Tinder Wall", "Scenario Bear"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "Declare attackers",
-          "targets": [
-            "P2"
-          ]
+          "targets": ["P2"]
         },
         {
           "player": "P1",
           "choose": "/^Cast Scenario Blaze/",
-          "targets": [
-            "P2"
-          ]
+          "targets": ["P2"]
         }
       ],
       "expect": [
@@ -75,10 +63,7 @@
           "zone": {
             "player": "P1",
             "zone": "graveyard",
-            "has": [
-              "Tinder Wall",
-              "Scenario Blaze"
-            ]
+            "has": ["Tinder Wall", "Scenario Blaze"]
           }
         }
       ],
@@ -90,9 +75,7 @@
     {
       "id": "tinder-wall-block",
       "title": "Tinder Wall: burn the creature it blocks",
-      "clauses": [
-        3
-      ],
+      "clauses": [3],
       "instructions": [
         "P2 attacks with Scenario Scout. Block it with Tinder Wall, then activate Tinder Wall’s last ability."
       ],
@@ -103,38 +86,27 @@
       },
       "seats": {
         "P1": {
-          "battlefield": [
-            "Tinder Wall",
-            "Mountain"
-          ]
+          "battlefield": ["Tinder Wall", "Mountain"]
         },
         "P2": {
-          "battlefield": [
-            "Scenario Scout"
-          ]
+          "battlefield": ["Scenario Scout"]
         }
       },
       "script": [
         {
           "player": "P2",
           "choose": "Declare attackers",
-          "targets": [
-            "P1"
-          ]
+          "targets": ["P1"]
         },
         {
           "player": "P1",
           "choose": "Declare blockers",
-          "targets": [
-            "Scenario Scout"
-          ]
+          "targets": ["Scenario Scout"]
         },
         {
           "player": "P1",
           "choose": "/^Tinder Wall/",
-          "targets": [
-            "Scenario Scout"
-          ]
+          "targets": ["Scenario Scout"]
         }
       ],
       "expect": [
@@ -148,18 +120,14 @@
           "zone": {
             "player": "P2",
             "zone": "graveyard",
-            "has": [
-              "Scenario Scout"
-            ]
+            "has": ["Scenario Scout"]
           }
         },
         {
           "zone": {
             "player": "P1",
             "zone": "graveyard",
-            "has": [
-              "Tinder Wall"
-            ]
+            "has": ["Tinder Wall"]
           }
         }
       ],

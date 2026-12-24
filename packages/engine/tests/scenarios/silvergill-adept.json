@@ -15,27 +15,14 @@
     {
       "id": "silvergill-adept-reveal",
       "title": "Silvergill Adept: reveal another Merfolk",
-      "clauses": [
-        1,
-        2
-      ],
-      "instructions": [
-        "Cast Silvergill Adept with two Islands by revealing Scenario Merfolk."
-      ],
+      "clauses": [1, 2],
+      "instructions": ["Cast Silvergill Adept with two Islands by revealing Scenario Merfolk."],
       "expectedOutcome": "You drew a card, and Scenario Merfolk is still in your hand.",
       "seats": {
         "P1": {
-          "hand": [
-            "Silvergill Adept",
-            "Scenario Merfolk"
-          ],
-          "battlefield": [
-            "Island",
-            "Island"
-          ],
-          "libraryTop": [
-            "Forest"
-          ]
+          "hand": ["Silvergill Adept", "Scenario Merfolk"],
+          "battlefield": ["Island", "Island"],
+          "libraryTop": ["Forest"]
         }
       },
       "script": [
@@ -49,19 +36,14 @@
           "zone": {
             "player": "P1",
             "zone": "battlefield",
-            "has": [
-              "Silvergill Adept"
-            ]
+            "has": ["Silvergill Adept"]
           }
         },
         {
           "zone": {
             "player": "P1",
             "zone": "hand",
-            "has": [
-              "Scenario Merfolk",
-              "Forest"
-            ]
+            "has": ["Scenario Merfolk", "Forest"]
           }
         }
       ]

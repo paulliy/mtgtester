@@ -23,45 +23,30 @@
     {
       "id": "tributary-instructor-mentor",
       "title": "Tributary Instructor: mentor a smaller attacker",
-      "clauses": [
-        1,
-        2
-      ],
+      "clauses": [1, 2],
       "instructions": [
         "Attack P2 with Tributary Instructor and Scenario Bear. P2 blocks Scenario Bear with Scenario Giant."
       ],
       "expectedOutcome": "Scenario Bear got a +1/+1 counter, so you drew a card when it died.",
       "seats": {
         "P1": {
-          "battlefield": [
-            "Tributary Instructor",
-            "Scenario Bear"
-          ],
-          "libraryTop": [
-            "Forest"
-          ]
+          "battlefield": ["Tributary Instructor", "Scenario Bear"],
+          "libraryTop": ["Forest"]
         },
         "P2": {
-          "battlefield": [
-            "Scenario Giant"
-          ]
+          "battlefield": ["Scenario Giant"]
         }
       },
       "script": [
         {
           "player": "P1",
           "choose": "Declare attackers",
-          "targets": [
-            "P2",
-            "P2"
-          ]
+          "targets": ["P2", "P2"]
         },
         {
           "player": "P2",
           "choose": "Declare blockers",
-          "targets": [
-            "Scenario Bear"
-          ]
+          "targets": ["Scenario Bear"]
         }
       ],
       "expect": [
@@ -75,18 +60,14 @@
           "zone": {
             "player": "P1",
             "zone": "graveyard",
-            "has": [
-              "Scenario Bear"
-            ]
+            "has": ["Scenario Bear"]
           }
         },
         {
           "zone": {
             "player": "P1",
             "zone": "hand",
-            "has": [
-              "Forest"
-            ]
+            "has": ["Forest"]
           }
         }
       ],
