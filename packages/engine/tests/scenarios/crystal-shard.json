@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "card": "Crystal Shard",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "crystal-shard-blue",
+      "title": "Crystal Shard: pay blue",
+      "clauses": [1],
+      "instructions": ["Activate Crystal Shard with one Island, targeting P2’s Scenario Bear."],
+      "expectedOutcome": "P2 has no mana, so Scenario Bear returns to P2’s hand.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Crystal Shard", "Island"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Crystal Shard.*Return/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "hand",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Crystal Shard",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}

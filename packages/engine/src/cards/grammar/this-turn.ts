@@ -24,9 +24,10 @@ export function startsThisTurnTrigger(sentence: string): boolean {
 function watchedAnywhere(trigger: TriggerSpec): boolean {
   switch (trigger.when) {
     case 'gainsLife':
-    case 'castsSpell':
     case 'attackDeclared':
       return true;
+    case 'castsSpell':
+      return trigger.sharesCreatureType === undefined;
     case 'enters':
     case 'dies':
     case 'attacks':

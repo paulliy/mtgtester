@@ -1,0 +1,628 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-24",
+  "cards": [
+    {
+      "sha256": "2a0e750d91bf06a82627a7bc81e8f14c8f12e806d23354950199382ba397205c",
+      "card": {
+        "oracleId": "cd8ccb10-a2c8-4a84-aa41-6ce6018f9bb7",
+        "scryfallId": "b1c1d05b-92be-40d7-859f-75293a531a84",
+        "name": "Crystal Shard",
+        "manaCost": "{3}",
+        "cmc": 3,
+        "colors": [],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "{3}, {T} or {U}, {T}: Return target creature to its owner's hand unless its controller pays {1}.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "ed8590d2aa291a9d25f9fec95549458bdf3b12884abe63c102b88c1d6515272f",
+      "card": {
+        "oracleId": "7ea9bb3b-76e9-4150-9e4f-1cd3abfe8ad7",
+        "scryfallId": "317a8ed5-1ec2-4a5d-a606-8c6ba781c8a3",
+        "name": "Diamond Lion",
+        "manaCost": "{2}",
+        "cmc": 2,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact Creature — Cat",
+        "supertypes": [],
+        "types": [
+          "Artifact",
+          "Creature"
+        ],
+        "subtypes": [
+          "Cat"
+        ],
+        "oracleText": "{T}, Discard your hand, Sacrifice this creature: Add three mana of any one color. Activate only as an instant.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "7dc922aa2b7a474e0d6aaa0359fc7167d70da1ae9f1fe97330680b1d631d7d93",
+      "card": {
+        "oracleId": "c394d4b6-cfb8-4639-90cb-a322a25c0a2f",
+        "scryfallId": "b44f758e-716a-408e-96d4-b58403591c2a",
+        "name": "Dropkick Bomber",
+        "manaCost": "{2}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Goblin Warrior",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Goblin",
+          "Warrior"
+        ],
+        "oracleText": "Other Goblins you control get +1/+1.\n{R}: Until end of turn, another target Goblin you control gains flying and \"When this creature deals combat damage, sacrifice it.\"",
+        "power": "2",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "0f12334e1ccd96aa93f7a3fdd27afadf4687588b9f76f35369f15f29ef8a08fc",
+      "card": {
+        "oracleId": "5bbd27b1-0afd-4d98-a73c-c348c8f08625",
+        "scryfallId": "1d50bf06-97ab-4874-a484-9289f41dc98e",
+        "name": "Dwarven Armorer",
+        "manaCost": "{R}",
+        "cmc": 1,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Creature — Dwarf",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Dwarf"
+        ],
+        "oracleText": "{R}, {T}, Discard a card: Put a +0/+1 counter or a +1/+0 counter on target creature.",
+        "power": "0",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "6b69a95aec2339ccbf94793dd8b57db53a00a0e115e3df51dff94ed44ed1a7fc",
+      "card": {
+        "oracleId": "c5126d6e-969c-4034-98e3-f8653163346f",
+        "scryfallId": "85bf7c95-4534-435b-bb25-f39340ecf9be",
+        "name": "Folk Hero",
+        "manaCost": "{1}{W}",
+        "cmc": 2,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Legendary Enchantment — Background",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Background"
+        ],
+        "oracleText": "Commander creatures you own have \"Whenever you cast a spell that shares a creature type with this creature, draw a card. This ability triggers only once each turn.\"",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b3495f9f732f938907a058575be9af8fe61b881484d9765d57de4261025ba409",
+      "card": {
+        "oracleId": "a8c70dab-1e27-4a9c-bd2d-910d5720d02d",
+        "scryfallId": "42d92674-2664-411c-b9c5-b04da7c845f4",
+        "name": "Great Hall of the Biblioplex",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Land",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: Add {C}.\n{T}, Pay 1 life: Add one mana of any color. Spend this mana only to cast an instant or sorcery spell.\n{5}: If this land isn't a creature, it becomes a 2/4 Wizard creature with \"Whenever you cast an instant or sorcery spell, this creature gets +1/+0 until end of turn.\" It's still a land.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "16ca18e61eba34c2e364c44a20f90ee05a7e2696fa7b0bde3634668ddefd903b",
+      "card": {
+        "oracleId": "71c68002-1489-4858-a8fb-1f575641983e",
+        "scryfallId": "37332798-462e-49d3-b197-72411ccf67e5",
+        "name": "Infantry Shield",
+        "manaCost": "{2}{R}",
+        "cmc": 3,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Artifact — Equipment",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Equipment"
+        ],
+        "oracleText": "Equipped creature has menace and mobilize X, where X is its power. (Whenever it attacks, create X tapped and attacking 1/1 red Warrior creature tokens. Sacrifice them at the beginning of the next end step.)\nEquip {2}",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Equip"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "81fb24b00192edb543a8878dd524df0c49121a754e72f47e543b5b829eadbd21",
+      "card": {
+        "oracleId": "ac29873e-28c3-4933-b427-61d34ff0afcd",
+        "scryfallId": "3d9c8217-013d-4e75-bdd1-9c46c8467edb",
+        "name": "Jace, Unraveler of Secrets",
+        "manaCost": "{3}{U}{U}",
+        "cmc": 5,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Legendary Planeswalker — Jace",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Planeswalker"
+        ],
+        "subtypes": [
+          "Jace"
+        ],
+        "oracleText": "+1: Scry 1, then draw a card.\n−2: Return target creature to its owner's hand.\n−8: You get an emblem with \"Whenever an opponent casts their first spell each turn, counter that spell.\"",
+        "power": null,
+        "toughness": null,
+        "loyalty": "5",
+        "defense": null,
+        "keywords": [
+          "Scry"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e39f6af134cd6c0a1846d52a8ff113728dd32749535d250025063ef59a255c7d",
+      "card": {
+        "oracleId": "60808c8f-5257-451b-a9b6-389ba51598d5",
+        "scryfallId": "437ded6e-4e53-49fa-a5ca-fd76b9165a47",
+        "name": "Kira, Great Glass-Spinner",
+        "manaCost": "{1}{U}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Legendary Creature — Spirit",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Spirit"
+        ],
+        "oracleText": "Flying\nCreatures you control have \"Whenever this creature becomes the target of a spell or ability for the first time each turn, counter that spell or ability.\"",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Flying"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "90029baba5020e700764c86fe7e039b6c98c18adf806ac3f2af7215806af7e72",
+      "card": {
+        "oracleId": "ee6099b0-fb1f-42f1-b862-7708c6e36d05",
+        "scryfallId": "758f95f8-bcb0-43ae-b474-56ebd855951e",
+        "name": "Lion's Eye Diamond",
+        "manaCost": "{0}",
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "Discard your hand, Sacrifice this artifact: Add three mana of any one color. Activate only as an instant.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b8fffde750a4ed0b090779132244a6b4b847f01c5b586369a11043ce66393d81",
+      "card": {
+        "oracleId": "a0c4eb78-bee0-42c6-ab1e-64bacde87960",
+        "scryfallId": "7a50d2ac-101d-41e1-b400-18fa7d2d7125",
+        "name": "Phantom Train",
+        "manaCost": "{3}{B}",
+        "cmc": 4,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Artifact — Vehicle",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Vehicle"
+        ],
+        "oracleText": "Trample\nSacrifice another artifact or creature: Put a +1/+1 counter on this Vehicle. It becomes a Spirit artifact creature in addition to its other types until end of turn.",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Trample"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "40bad4356dab6e8db3c58fc277661120455f26f9960166735f84536a6bd694cd",
+      "card": {
+        "oracleId": "3a68915d-3e8b-4ede-bdd9-6c138ca63220",
+        "scryfallId": "9b081723-41a1-4139-88ee-01c0238e50c3",
+        "name": "Regal Sliver",
+        "manaCost": "{3}{W}",
+        "cmc": 4,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Sliver",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Sliver"
+        ],
+        "oracleText": "Sliver creatures you control have \"When this creature enters, Slivers you control get +1/+1 until end of turn if you're the monarch. Otherwise, you become the monarch.\"",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "57bcef85e75c108cf2fd8110de9f70abb75b9c23d6a418528f2fb0e44a473af8",
+      "card": {
+        "oracleId": "13a8b19b-23bd-4e45-81ff-23371665e4fc",
+        "scryfallId": "837d710a-652f-4c60-a52d-d786231160a4",
+        "name": "Requiem Monolith",
+        "manaCost": "{2}{B}",
+        "cmc": 3,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: Until end of turn, target creature gains \"Whenever this creature is dealt damage, you draw that many cards and lose that much life.\" That creature's controller may have this artifact deal 1 damage to it. Activate only as a sorcery.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "b2737e28d45704d124e55f6d66bf65ad85f9cee910a3d7448499f85775c663d0",
+      "card": {
+        "oracleId": "72bdc7ba-2906-436d-8405-6a8a3335fdae",
+        "scryfallId": "525d742f-dadb-4a59-b70d-3b328bf99cca",
+        "name": "Stormsurge Kraken",
+        "manaCost": "{3}{U}{U}",
+        "cmc": 5,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Kraken",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Kraken"
+        ],
+        "oracleText": "Hexproof\nLieutenant — As long as you control your commander, this creature gets +2/+2 and has \"Whenever this creature becomes blocked, you may draw two cards.\"",
+        "power": "5",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Hexproof",
+          "Lieutenant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "5d63b727daa858828f9552ec9802c194762f0f9ec00cbd48b1ee4ce5bc8d4226",
+      "card": {
+        "oracleId": "7c376ea9-d50a-4cc3-ae40-7bac3a926f20",
+        "scryfallId": "8fe2bd89-a7cc-4e8e-98b4-69f196bd1024",
+        "name": "Tale of Katara and Toph",
+        "manaCost": "{2}{G}",
+        "cmc": 3,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Creatures you control have \"Whenever this creature becomes tapped for the first time during each of your turns, put a +1/+1 counter on it.\"",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "2cd77017e03ba72ad7cbb0811533a28da1019e534006cd12133628db0c4bf61c",
+      "card": {
+        "oracleId": "2afefaab-c614-4fca-afba-d8d206d9a8b9",
+        "scryfallId": "b5821c21-8133-40f7-a28d-addf64b1e35f",
+        "name": "Ulamog's Dreadsire",
+        "manaCost": "{10}",
+        "cmc": 10,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Creature — Eldrazi",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Eldrazi"
+        ],
+        "oracleText": "Vigilance\nWard—Sacrifice a permanent with mana value 1 or greater.\n{T}: Create a 10/10 colorless Eldrazi creature token.",
+        "power": "10",
+        "toughness": "10",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Vigilance",
+          "Ward"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "28f2ed1eca429695770c352ab105c631f328eb618727bc3b7d63a693d53805df",
+      "card": {
+        "oracleId": "44f3241f-af82-4f2e-b15d-7f279bf6e816",
+        "scryfallId": "10e35711-aec9-4024-a2a6-9efff8c71df2",
+        "name": "Umbral Mantle",
+        "manaCost": "{3}",
+        "cmc": 3,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact — Equipment",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Equipment"
+        ],
+        "oracleText": "Equipped creature has \"{3}, {Q}: This creature gets +2/+2 until end of turn.\" ({Q} is the untap symbol.)\nEquip {0}",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Equip"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "36dbef86a87de842cf443b122b2d619994ce7c1e8270400f16cf7011e8a7b51c",
+      "card": {
+        "oracleId": "767c896d-4ff6-4cd4-b3a4-80179e84e1cd",
+        "scryfallId": "d5082a2a-e8b1-4799-ad29-a632d95ae1da",
+        "name": "Virulent Sliver",
+        "manaCost": "{G}",
+        "cmc": 1,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Sliver",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Sliver"
+        ],
+        "oracleText": "All Sliver creatures have poisonous 1. (Whenever a Sliver deals combat damage to a player, that player gets a poison counter. A player with ten or more poison counters loses the game.)",
+        "power": "1",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "122baa109b2c565b72e24159e2b7130ca6806aefc5921d95fd2013cba4ab9bd6",
+      "card": {
+        "oracleId": "61bfab3f-d8f0-4ff5-9ddf-3fd605070c8f",
+        "scryfallId": "7adbe69f-326d-4b4f-850f-c57a1860d17c",
+        "name": "Vorpal Sword",
+        "manaCost": "{B}",
+        "cmc": 1,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Artifact — Equipment",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Equipment"
+        ],
+        "oracleText": "Equipped creature gets +2/+0 and has deathtouch.\n{5}{B}{B}{B}: Until end of turn, this Equipment gains \"Whenever equipped creature deals combat damage to a player, that player loses the game.\"\nEquip {B}{B}",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Equip"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

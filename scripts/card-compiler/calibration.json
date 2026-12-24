@@ -1726,117 +1726,6 @@
       }
     },
     {
-      "id": "stormsurge-kraken",
-      "name": "Stormsurge Kraken",
-      "expected": "same",
-      "origin": "pilot chunk audit: correct",
-      "def": {
-        "staticEffects": [
-          {
-            "affects": {
-              "kind": "self"
-            },
-            "op": {
-              "layer": 7,
-              "sublayer": "d",
-              "power": 2,
-              "toughness": 2
-            },
-            "condition": {
-              "kind": "controlsYourCommander"
-            }
-          },
-          {
-            "affects": {
-              "kind": "self"
-            },
-            "op": {
-              "layer": 6,
-              "addTrigger": {
-                "kind": "triggered",
-                "trigger": {
-                  "when": "becomesBlocked",
-                  "subject": {
-                    "kind": "self"
-                  }
-                },
-                "optional": true,
-                "targets": [],
-                "effects": [
-                  {
-                    "op": "draw",
-                    "count": {
-                      "kind": "const",
-                      "n": 2
-                    }
-                  }
-                ],
-                "description": "Whenever this creature becomes blocked, you may draw two cards."
-              }
-            },
-            "condition": {
-              "kind": "controlsYourCommander"
-            }
-          }
-        ]
-      }
-    },
-    {
-      "id": "stormsurge-kraken~flip-optional-to-false",
-      "name": "Stormsurge Kraken",
-      "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: staticEffects[1].op.addTrigger: flip optional to false",
-      "def": {
-        "staticEffects": [
-          {
-            "affects": {
-              "kind": "self"
-            },
-            "op": {
-              "layer": 7,
-              "sublayer": "d",
-              "power": 2,
-              "toughness": 2
-            },
-            "condition": {
-              "kind": "controlsYourCommander"
-            }
-          },
-          {
-            "affects": {
-              "kind": "self"
-            },
-            "op": {
-              "layer": 6,
-              "addTrigger": {
-                "kind": "triggered",
-                "trigger": {
-                  "when": "becomesBlocked",
-                  "subject": {
-                    "kind": "self"
-                  }
-                },
-                "targets": [],
-                "effects": [
-                  {
-                    "op": "draw",
-                    "count": {
-                      "kind": "const",
-                      "n": 2
-                    }
-                  }
-                ],
-                "description": "Whenever this creature becomes blocked, you may draw two cards."
-              }
-            },
-            "condition": {
-              "kind": "controlsYourCommander"
-            }
-          }
-        ]
-      }
-    },
-    {
       "id": "bello-bard-of-the-brambles",
       "name": "Bello, Bard of the Brambles",
       "expected": "same",
@@ -3143,6 +3032,581 @@
               }
             ],
             "description": "Share Intelligence — Whenever Sergeant John Benton deals combat damage to a player, you and that player each draw that many cards."
+          }
+        ]
+      }
+    },
+    {
+      "id": "curator-s-ward",
+      "name": "Curator's Ward",
+      "expected": "same",
+      "origin": "pilot chunk audit: correct",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "leavesBattlefield",
+              "subject": {
+                "kind": "permanent",
+                "selector": {
+                  "kind": "attachedToSource"
+                }
+              },
+              "condition": {
+                "kind": "triggerObjectMatches",
+                "selector": {
+                  "kind": "anyOf",
+                  "of": [
+                    {
+                      "kind": "type",
+                      "value": "Artifact"
+                    },
+                    {
+                      "kind": "supertype",
+                      "value": "Legendary"
+                    },
+                    {
+                      "kind": "subtype",
+                      "value": "Saga"
+                    }
+                  ]
+                }
+              }
+            },
+            "optional": false,
+            "targets": [],
+            "effects": [
+              {
+                "op": "draw",
+                "count": {
+                  "kind": "const",
+                  "n": 2
+                }
+              }
+            ],
+            "description": "When enchanted permanent leaves the battlefield, if it was historic, draw two cards."
+          }
+        ]
+      }
+    },
+    {
+      "id": "curator-s-ward~drop-trigger-condition",
+      "name": "Curator's Ward",
+      "expected": "different",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: drop trigger condition",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "leavesBattlefield",
+              "subject": {
+                "kind": "permanent",
+                "selector": {
+                  "kind": "attachedToSource"
+                }
+              }
+            },
+            "optional": false,
+            "targets": [],
+            "effects": [
+              {
+                "op": "draw",
+                "count": {
+                  "kind": "const",
+                  "n": 2
+                }
+              }
+            ],
+            "description": "When enchanted permanent leaves the battlefield, if it was historic, draw two cards."
+          }
+        ]
+      }
+    },
+    {
+      "id": "enigma-sphinx",
+      "name": "Enigma Sphinx",
+      "expected": "same",
+      "origin": "pilot chunk audit: correct",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "leavesBattlefield",
+              "subject": {
+                "kind": "self"
+              },
+              "leavesTo": ["graveyard"]
+            },
+            "optional": false,
+            "targets": [],
+            "effects": [
+              {
+                "op": "putDepartedSourceIntoLibrary",
+                "fromTop": 3
+              }
+            ],
+            "description": "When this creature is put into your graveyard from the battlefield, put it into your library third from the top."
+          }
+        ]
+      }
+    },
+    {
+      "id": "enigma-sphinx~flip-optional-to-true",
+      "name": "Enigma Sphinx",
+      "expected": "different",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: flip optional to true",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "leavesBattlefield",
+              "subject": {
+                "kind": "self"
+              },
+              "leavesTo": ["graveyard"]
+            },
+            "optional": true,
+            "targets": [],
+            "effects": [
+              {
+                "op": "putDepartedSourceIntoLibrary",
+                "fromTop": 3
+              }
+            ],
+            "description": "When this creature is put into your graveyard from the battlefield, put it into your library third from the top."
+          }
+        ]
+      }
+    },
+    {
+      "id": "mark-of-sakiko",
+      "name": "Mark of Sakiko",
+      "expected": "same",
+      "origin": "pilot chunk audit: correct",
+      "def": {
+        "staticEffects": [
+          {
+            "affects": {
+              "kind": "attachedToSource"
+            },
+            "op": {
+              "layer": 6,
+              "addTrigger": {
+                "kind": "triggered",
+                "trigger": {
+                  "when": "dealsCombatDamageToPlayer",
+                  "subject": {
+                    "kind": "self"
+                  }
+                },
+                "optional": false,
+                "targets": [],
+                "effects": [
+                  {
+                    "op": "addMana",
+                    "amount": {
+                      "kind": "damageDealt"
+                    },
+                    "colors": ["G"],
+                    "persistent": true
+                  }
+                ],
+                "description": "Whenever this creature deals combat damage to a player, add that much {G}. Until end of turn, you don't lose this mana as steps and phases end."
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "mark-of-sakiko~drop-effect-n",
+      "name": "Mark of Sakiko",
+      "expected": "different",
+      "origin": "broken variant of the pilot chunk audit's correct patch: staticEffects[0].op.addTrigger: drop effect 0",
+      "def": {
+        "staticEffects": [
+          {
+            "affects": {
+              "kind": "attachedToSource"
+            },
+            "op": {
+              "layer": 6,
+              "addTrigger": {
+                "kind": "triggered",
+                "trigger": {
+                  "when": "dealsCombatDamageToPlayer",
+                  "subject": {
+                    "kind": "self"
+                  }
+                },
+                "optional": false,
+                "targets": [],
+                "effects": [],
+                "description": "Whenever this creature deals combat damage to a player, add that much {G}. Until end of turn, you don't lose this mana as steps and phases end."
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "oathkeeper-takeno-s-daisho",
+      "name": "Oathkeeper, Takeno's Daisho",
+      "expected": "same",
+      "origin": "pilot chunk audit: correct",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "dies",
+              "subject": {
+                "kind": "permanent",
+                "selector": {
+                  "kind": "attachedToSource"
+                }
+              }
+            },
+            "optional": false,
+            "targets": [],
+            "effects": [
+              {
+                "op": "conditionalEffect",
+                "condition": {
+                  "kind": "triggerObjectMatches",
+                  "selector": {
+                    "kind": "subtype",
+                    "value": "Samurai"
+                  }
+                },
+                "then": [
+                  {
+                    "op": "graveyardToBattlefield",
+                    "target": "triggerObject"
+                  }
+                ],
+                "else": []
+              }
+            ],
+            "description": "Whenever equipped creature dies, return that card to the battlefield under your control if it's a Samurai card."
+          }
+        ]
+      }
+    },
+    {
+      "id": "oathkeeper-takeno-s-daisho~flip-optional-to-true",
+      "name": "Oathkeeper, Takeno's Daisho",
+      "expected": "different",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: flip optional to true",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "dies",
+              "subject": {
+                "kind": "permanent",
+                "selector": {
+                  "kind": "attachedToSource"
+                }
+              }
+            },
+            "optional": true,
+            "targets": [],
+            "effects": [
+              {
+                "op": "conditionalEffect",
+                "condition": {
+                  "kind": "triggerObjectMatches",
+                  "selector": {
+                    "kind": "subtype",
+                    "value": "Samurai"
+                  }
+                },
+                "then": [
+                  {
+                    "op": "graveyardToBattlefield",
+                    "target": "triggerObject"
+                  }
+                ],
+                "else": []
+              }
+            ],
+            "description": "Whenever equipped creature dies, return that card to the battlefield under your control if it's a Samurai card."
+          }
+        ]
+      }
+    },
+    {
+      "id": "rekindling-phoenix",
+      "name": "Rekindling Phoenix",
+      "expected": "same",
+      "origin": "pilot chunk audit: correct",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "dies",
+              "subject": {
+                "kind": "self"
+              }
+            },
+            "optional": false,
+            "targets": [],
+            "effects": [
+              {
+                "op": "createToken",
+                "spec": {
+                  "name": "Elemental",
+                  "typeLine": "Creature — Elemental",
+                  "types": ["Creature"],
+                  "subtypes": ["Elemental"],
+                  "colors": ["R"],
+                  "power": 0,
+                  "toughness": 1,
+                  "triggers": [
+                    {
+                      "kind": "triggered",
+                      "trigger": {
+                        "when": "upkeep",
+                        "player": "you"
+                      },
+                      "optional": false,
+                      "targets": [
+                        {
+                          "kind": "cardInGraveyard",
+                          "filter": {
+                            "kind": "name",
+                            "value": "Rekindling Phoenix"
+                          }
+                        }
+                      ],
+                      "effects": [
+                        {
+                          "op": "sacrifice",
+                          "target": "source"
+                        },
+                        {
+                          "op": "graveyardToBattlefield",
+                          "target": 0,
+                          "gainsHaste": true
+                        }
+                      ],
+                      "description": "At the beginning of your upkeep, sacrifice this token and return target card named Rekindling Phoenix from your graveyard to the battlefield. It gains haste until end of turn."
+                    }
+                  ]
+                },
+                "count": {
+                  "kind": "const",
+                  "n": 1
+                }
+              }
+            ],
+            "description": "When this creature dies, create a 0/1 red Elemental creature token with \"At the beginning of your upkeep, sacrifice this token and return target card named Rekindling Phoenix from your graveyard to the battlefield. It gains haste until end of turn.\""
+          }
+        ]
+      }
+    },
+    {
+      "id": "rekindling-phoenix~widen-target-n-to-its-kind-drop-filter-",
+      "name": "Rekindling Phoenix",
+      "expected": "different",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0].effects[0].spec.triggers[0]: widen target 0 to its kind (drop filter)",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "dies",
+              "subject": {
+                "kind": "self"
+              }
+            },
+            "optional": false,
+            "targets": [],
+            "effects": [
+              {
+                "op": "createToken",
+                "spec": {
+                  "name": "Elemental",
+                  "typeLine": "Creature — Elemental",
+                  "types": ["Creature"],
+                  "subtypes": ["Elemental"],
+                  "colors": ["R"],
+                  "power": 0,
+                  "toughness": 1,
+                  "triggers": [
+                    {
+                      "kind": "triggered",
+                      "trigger": {
+                        "when": "upkeep",
+                        "player": "you"
+                      },
+                      "optional": false,
+                      "targets": [
+                        {
+                          "kind": "cardInGraveyard"
+                        }
+                      ],
+                      "effects": [
+                        {
+                          "op": "sacrifice",
+                          "target": "source"
+                        },
+                        {
+                          "op": "graveyardToBattlefield",
+                          "target": 0,
+                          "gainsHaste": true
+                        }
+                      ],
+                      "description": "At the beginning of your upkeep, sacrifice this token and return target card named Rekindling Phoenix from your graveyard to the battlefield. It gains haste until end of turn."
+                    }
+                  ]
+                },
+                "count": {
+                  "kind": "const",
+                  "n": 1
+                }
+              }
+            ],
+            "description": "When this creature dies, create a 0/1 red Elemental creature token with \"At the beginning of your upkeep, sacrifice this token and return target card named Rekindling Phoenix from your graveyard to the battlefield. It gains haste until end of turn.\""
+          }
+        ]
+      }
+    },
+    {
+      "id": "sword-of-hearth-and-home",
+      "name": "Sword of Hearth and Home",
+      "expected": "same",
+      "origin": "pilot chunk audit: correct",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "dealsCombatDamageToPlayer",
+              "subject": {
+                "kind": "permanent",
+                "selector": {
+                  "kind": "attachedToSource"
+                }
+              }
+            },
+            "optional": false,
+            "targets": [
+              {
+                "kind": "creature",
+                "filter": {
+                  "kind": "owner",
+                  "who": "you"
+                },
+                "count": {
+                  "min": 0,
+                  "max": 1
+                }
+              }
+            ],
+            "effects": [
+              {
+                "op": "blinkEachChosen",
+                "targetSlot": 0,
+                "returnUnder": "sourceController"
+              },
+              {
+                "op": "searchLibrary",
+                "filter": {
+                  "kind": "allOf",
+                  "of": [
+                    {
+                      "kind": "supertype",
+                      "value": "Basic"
+                    },
+                    {
+                      "kind": "type",
+                      "value": "Land"
+                    }
+                  ]
+                },
+                "destinations": [
+                  {
+                    "zone": "battlefield"
+                  }
+                ]
+              },
+              {
+                "op": "shuffle"
+              }
+            ],
+            "description": "Whenever equipped creature deals combat damage to a player, exile up to one target creature you own, then search your library for a basic land card. Put both cards onto the battlefield under your control, then shuffle."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sword-of-hearth-and-home~widen-target-n-to-its-kind-drop-filter-",
+      "name": "Sword of Hearth and Home",
+      "expected": "different",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: widen target 0 to its kind (drop filter)",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "dealsCombatDamageToPlayer",
+              "subject": {
+                "kind": "permanent",
+                "selector": {
+                  "kind": "attachedToSource"
+                }
+              }
+            },
+            "optional": false,
+            "targets": [
+              {
+                "kind": "creature",
+                "count": {
+                  "min": 0,
+                  "max": 1
+                }
+              }
+            ],
+            "effects": [
+              {
+                "op": "blinkEachChosen",
+                "targetSlot": 0,
+                "returnUnder": "sourceController"
+              },
+              {
+                "op": "searchLibrary",
+                "filter": {
+                  "kind": "allOf",
+                  "of": [
+                    {
+                      "kind": "supertype",
+                      "value": "Basic"
+                    },
+                    {
+                      "kind": "type",
+                      "value": "Land"
+                    }
+                  ]
+                },
+                "destinations": [
+                  {
+                    "zone": "battlefield"
+                  }
+                ]
+              },
+              {
+                "op": "shuffle"
+              }
+            ],
+            "description": "Whenever equipped creature deals combat damage to a player, exile up to one target creature you own, then search your library for a basic land card. Put both cards onto the battlefield under your control, then shuffle."
           }
         ]
       }

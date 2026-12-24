@@ -884,6 +884,13 @@
       "reason": "The interpreter now reads tribe tap costs (batch 39)."
     },
     {
+      "name": "Cunning Evasion",
+      "oracleId": "3e56606d-562e-4c77-9769-213997fea28e",
+      "patchSha256": "c2ef897df05b415e5804d2f24d641eefdde65bf2e24a3d1a8267ca09c94de6d3",
+      "batch": "chunk-009",
+      "reason": "the interpreter now reads this line the same way"
+    },
+    {
       "name": "Cunning Maneuver",
       "oracleId": "96335212-ec57-4beb-bab1-11c8eaa62119",
       "patchSha256": "bd5563e638aa61c6fedae80ec1199b87f4625b572558c37cb5662a13f52361e2",
@@ -1780,6 +1787,13 @@
       "reason": "The interpreter now parses this damage-doubling line (casting-statics PR #93, damageReplacement); the compiled patch double-claims it."
     },
     {
+      "name": "Grazilaxx, Illithid Scholar",
+      "oracleId": "d22ff377-d282-4a28-9dce-96f25913dc96",
+      "patchSha256": "5f2d6c414806b25fb5032c87195731d4c9b2a2bba3952aa9f3b991d764511197",
+      "batch": "chunk-002",
+      "reason": "the interpreter now reads this line the same way"
+    },
+    {
       "name": "Grim Flayer",
       "oracleId": "21254bdb-7b1f-4ac6-8fdd-f0ac2c35f47d",
       "patchSha256": "27679d757b254a980d2eb66a5d617826b92c2ecf7cf38e96b82e3eed271d29e4",
@@ -2128,6 +2142,13 @@
       "patchSha256": "22b0e853adbe5a569bb14ac8a6eb018fefb25a00ee11692eab8cb4fc7315f61b",
       "batch": "chunk-016",
       "reason": "The card grammar now reads this card's text (coverage batch 61)."
+    },
+    {
+      "name": "Ichorclaw Myr",
+      "oracleId": "8462a2fa-944b-4fff-a161-10345690b56f",
+      "patchSha256": "392dcda16abf2d71bd210fd86da4e910b86f4a40d94be858e1aea7ac77c0aa2e",
+      "batch": "chunk-005",
+      "reason": "the interpreter now reads this line the same way"
     },
     {
       "name": "Idolized",
@@ -4216,6 +4237,13 @@
       "reason": "The grammar reads \"this creature fights up to one target creature you don't control\" itself (batch 58)."
     },
     {
+      "name": "Thorn of the Black Rose",
+      "oracleId": "a7894a81-8c0a-4015-8bc1-2698cf5306d1",
+      "patchSha256": "2419bdbdff44213a56bcddcbf36593933671fbe3aa0e4f7d718ac2b81c257682",
+      "batch": "chunk-012",
+      "reason": "the interpreter now reads this line the same way"
+    },
+    {
       "name": "Thousand Winds",
       "oracleId": "81b50d34-d778-4606-80de-0e0780610d1f",
       "patchSha256": "960d2cea68ef99dbaa241c7d657fb5d21e2cb15453762723550002f24f6d8cb3",
@@ -4235,6 +4263,13 @@
       "patchSha256": "d19906b0bbcc59d035718ead3767dbf461b08af146780ac865ef66b9a74fe1e3",
       "batch": "chunk-012",
       "reason": "coverage batch 15: the interpreter now reads the line this patch claimed (artifact and enchantment types as subjects, CR 205.3g/h)"
+    },
+    {
+      "name": "Throne of the High City",
+      "oracleId": "9684447a-5955-4bc7-8ad0-8bb8b316873b",
+      "patchSha256": "a45126c7256146804065035b97bb6da1e89b9b8e3b99262663986a5fa966bda0",
+      "batch": "chunk-005",
+      "reason": "the interpreter now reads this line the same way"
     },
     {
       "name": "Timberwatch Elf",

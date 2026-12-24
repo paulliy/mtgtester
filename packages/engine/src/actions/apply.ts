@@ -449,7 +449,7 @@ function* applyPriorityActionBody(
           player.id,
         );
         queueWardTriggers(ctx, player.id, id, allTargets);
-        queueBecomesTargetedTriggers(ctx, player.id, allTargets, 'ability');
+        queueBecomesTargetedTriggers(ctx, player.id, allTargets, 'ability', [], id);
         noteCrime(ctx, player.id, allTargets);
         queueActivationTriggers(ctx, stackEntry, lifePaid);
         debug(ctx, 'stack', `${player.id} activates ${card.name} (hand) — ${description}`);
@@ -597,7 +597,7 @@ function* applyPriorityActionBody(
           player.id,
         );
         queueWardTriggers(ctx, player.id, id, allTargets);
-        queueBecomesTargetedTriggers(ctx, player.id, allTargets, 'ability');
+        queueBecomesTargetedTriggers(ctx, player.id, allTargets, 'ability', [], id);
         noteCrime(ctx, player.id, allTargets);
         queueActivationTriggers(ctx, stackEntry, lifePaid);
         debug(ctx, 'stack', `${player.id} activates ${card.name} (graveyard) — ${description}`);
@@ -784,7 +784,7 @@ function* applyPriorityActionBody(
       );
       debug(ctx, 'stack', `${player.id} activates ${perm.name} — ${description}`);
       queueWardTriggers(ctx, player.id, id, allTargets);
-      queueBecomesTargetedTriggers(ctx, player.id, allTargets, 'ability');
+      queueBecomesTargetedTriggers(ctx, player.id, allTargets, 'ability', [], id);
       noteCrime(ctx, player.id, allTargets);
       queueActivationTriggers(ctx, stackEntry, lifePaid, perm);
       return;
