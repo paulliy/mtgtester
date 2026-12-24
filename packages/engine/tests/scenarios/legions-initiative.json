@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "card": "Legion's Initiative",
+  "supportCards": [
+    {
+      "name": "Scenario Imp",
+      "typeLine": "Creature — Devil",
+      "manaCost": "{R}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Knight",
+      "typeLine": "Creature — Human Knight",
+      "manaCost": "{W}",
+      "oracleText": "",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "legions-initiative-ambush",
+      "title": "Legion's Initiative: regroup",
+      "clauses": [1, 3],
+      "instructions": [
+        "Exile Legion's Initiative to exile Scenario Imp. It returns at the beginning of combat with haste, so attack P2 with it."
+      ],
+      "expectedOutcome": "P2 has 38 life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Legion's Initiative", "Scenario Imp", "Mountain", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Legion's Initiative/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Legion's Initiative"]
+          }
+        }
+      ]
+    }
+  ]
+}

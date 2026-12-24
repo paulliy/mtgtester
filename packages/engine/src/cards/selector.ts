@@ -75,6 +75,10 @@ export interface SelectorCandidate {
   manaCostText?: string | null;
   /** EVENT-ONLY: whether one of its activated abilities has {T} in its cost (CR 605.1a counts). */
   readonly hasTapAbility?: boolean;
+  /** Whether it has a mana ability (CR 605.1), on the battlefield or as a card (Moonsilver Key). */
+  readonly hasManaAbility?: boolean;
+  /** EVENT-ONLY: whether its controller controls another permanent with the same name. */
+  readonly sharesNameWithAnother?: boolean;
   /** Token-ness (CR 111.1). NOT event-only: no layer can change it. */
   isToken: boolean;
   /** Did this permanent enter the battlefield during the CURRENT turn (Neriv)? */
@@ -311,6 +315,10 @@ export type Selector =
   | { kind: 'powerEqualsToughness' }
   /** "that has an activated ability with {T} in its cost" (Magewright's Stone), mana abilities too. */
   | { kind: 'hasTapAbility' }
+  /** "an artifact card with a mana ability" (Moonsilver Key). */
+  | { kind: 'hasManaAbility' }
+  /** "that doesn't have the same name as another permanent you control" (Yenna), negated. */
+  | { kind: 'sharesNameWithAnother' }
   /** "a creature spell that has an Adventure" (Edgewall Innkeeper, CR 715.2): the spell's card. */
   | { kind: 'hasAdventure' }
   | { kind: 'inCombat' }
@@ -536,6 +544,8 @@ export function selectorIsEventOnly(selector: Selector): boolean {
     case 'isModified':
     case 'powerEqualsToughness':
     case 'hasTapAbility':
+    case 'hasManaAbility':
+    case 'sharesNameWithAnother':
     case 'hasAdventure':
     case 'toughnessAtLeast':
     case 'toughnessAtMost':
@@ -684,6 +694,10 @@ export function selectMatches(
       return candidate.hasAdventure === true;
     case 'hasTapAbility':
       return candidate.hasTapAbility === true;
+    case 'hasManaAbility':
+      return candidate.hasManaAbility === true;
+    case 'sharesNameWithAnother':
+      return candidate.sharesNameWithAnother === true;
     case 'powerEqualsToughness':
       return candidate.power !== undefined && candidate.power === candidate.toughness;
     case 'manaValueAtMostSourcePower':

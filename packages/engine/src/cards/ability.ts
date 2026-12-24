@@ -892,8 +892,11 @@ export interface RevealedCardMove {
    * A "no" is followed by the else branch: "Otherwise, put that card into your hand" (Matter
    * Reshaper), "Otherwise, you may put that card on the bottom of your library" (Aid from the
    * Cowl). Both cards' rulings say it covers a permanent card kept off the battlefield.
+   * `nothing`: the branch's effects are an "if you do" (Sorin the Mirthless).
    */
-  declined?: 'else';
+  declined?: 'else' | 'nothing';
+  /** "You may reveal that card and put it …", after only looking at it. */
+  reveal?: true;
 }
 
 /**
@@ -1323,6 +1326,8 @@ export type Effect =
       selector: 'creature' | 'creatureOrPlaneswalker';
       metric: 'power' | 'manaValue';
       action: 'sacrifice' | 'exile';
+      /** "Each opponent who lost life this turn" (Papalymo Totolymo). */
+      lostLifeThisTurn?: true;
       /** After exile, deal each player its creature's last-known power if spell mastery holds. */
       damageIfGraveyardSpellsAtLeast?: number;
     }
@@ -1555,7 +1560,7 @@ export type Effect =
    */
   | {
       op: 'keepChosenSacrificeRest';
-      players: 'each' | 'eventPlayer';
+      players: 'each' | 'opponents' | 'eventPlayer';
       pool: Selector;
       keep: Selector[];
       upTo?: boolean;
@@ -2068,7 +2073,13 @@ export type Effect =
   | { op: 'removeAllCounters'; target: EffectRef }
   /** "Remove all counters from all permanents" (Aether Snap). */
   | { op: 'removeAllCountersEach'; selector: Selector }
-  | { op: 'removeCountersEach'; selector: Selector; counter: string; count: Value | number }
+  /** `count: 'all'`: "remove all fate counters from all permanents" (Oblivion Stone). */
+  | {
+      op: 'removeCountersEach';
+      selector: Selector;
+      counter: string;
+      count: Value | number | 'all';
+    }
   | { op: 'crewVehicle'; minPower: number }
   /**
    * "This Vehicle becomes an artifact creature until end of turn" from an ability other than
@@ -2076,7 +2087,12 @@ export type Effect =
    * Vehicle does not become crewed (CR 702.122e), so "becomes crewed" triggers do not fire.
    */
   | { op: 'becomeArtifactCreature' }
-  | ({ op: 'exileEach'; selector: Selector } & MassLimits)
+  | ({
+      op: 'exileEach';
+      selector: Selector;
+      /** "Exile all other Nightmare tokens" after creating one (Abyssal Harvester). */
+      exceptCreatedThisWay?: true;
+    } & MassLimits)
   | { op: 'exileEachOpponentGraveyard' }
   | { op: 'exileAllGraveyards' }
   /** "Put target creature on the bottom of its owner's library" (Condemn). */
@@ -2190,9 +2206,23 @@ export type Effect =
    * their owner's control at the beginning of the next end step" (Eerie Interlude, Ghostway): one
    * delayed trigger (CR 603.7) for every card the previous effect of this resolution exiled.
    */
-  | { op: 'returnExiledThisWayAtNextEndStep'; tapped?: true; withCounter?: string }
+  /** `at`/`haste`: "at the beginning of the next combat, … gain haste" (Legion's Initiative). */
+  | {
+      op: 'returnExiledThisWayAtNextEndStep';
+      tapped?: true;
+      withCounter?: string;
+      at?: 'beginningOfCombat';
+      haste?: true;
+    }
   /** Its delayed half: those same cards still in exile return together. Engine-built only. */
-  | { op: 'returnExiledCards'; objectIds: string[]; tapped?: true; withCounter?: string }
+  | {
+      op: 'returnExiledCards';
+      objectIds: string[];
+      tapped?: true;
+      withCounter?: string;
+      /** "Those creatures gain haste until end of turn" (Legion's Initiative). */
+      haste?: true;
+    }
   /**
    * Suspend's last-counter trigger (CR 702.62a): "if it's exiled, you may play it without paying
    * its mana cost if able"; a creature spell cast this way gains haste.
@@ -3216,6 +3246,8 @@ export type Effect =
       op: 'destroyAllButChosen';
       selector: Selector;
       chooser: 'you' | 'eachPlayer' | 'random';
+      /** "Choose up to two creatures" (Mount Doom); one per chooser when absent. */
+      upTo?: number;
       /** "Return all … not chosen this way to their owners' hands" (Consuming Tide). */
       how?: 'returnToHand';
     }
@@ -3388,6 +3420,8 @@ export type Effect =
        * the delayed ability resolves, it is a new object and the effect does nothing (CR 400.7).
        */
       sameObject?: true;
+      /** "When … is put into your graveyard" (Saffi): only if the controller owns it. */
+      ownedByYou?: true;
       /** "your next upkeep": only the controller's own step fires it (`DelayedTrigger.player`). */
       player?: 'you';
     }
@@ -3397,7 +3431,8 @@ export type Effect =
    * the command zone, and the reason the card exists: it dodges the CR 903.8 commander tax by
    * letting the commander be cast from hand instead.
    */
-  | { op: 'commandZoneToHand' }
+  /** `andGraveyard`: "from the command zone and from your graveyard" (Campfire). */
+  | { op: 'commandZoneToHand'; andGraveyard?: true }
   | { op: 'returnToCommandZone'; target: EffectRef }
   | { op: 'grantAbilityUntilEot'; target: EffectRef; ability: Ability }
   | { op: 'grantHasteToResolvingSpell' }
@@ -3729,7 +3764,15 @@ export type Effect =
    * "Return the exiled card to the battlefield under its owner's control" (Journey to Nowhere):
    * every card the source's linked ability exiled that is still in exile (CR 607.2a).
    */
-  | { op: 'returnExiledWithSource' }
+  | {
+      op: 'returnExiledWithSource';
+      /** "Return each creature card exiled with this land" (Endless Sands). */
+      filter?: Selector;
+      /** "… onto the battlefield under your control" (Ghost Vacuum); otherwise its owner's. */
+      under?: 'you';
+      withCounter?: string;
+      becomes?: CharacteristicChange[];
+    }
   | { op: 'returnRandomExiledWithSourceToHand' }
   | { op: 'exileAndManifestTarget'; target: EffectRef }
   /**

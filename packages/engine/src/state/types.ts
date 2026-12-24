@@ -1081,6 +1081,8 @@ export interface DelayedTrigger {
    * (Rebound's "at the beginning of your next upkeep") needs.
    */
   expiry: 'endStep' | 'cleanup' | 'onFire' | 'permanent';
+  /** Only a permanent the trigger's controller owns: "put into your graveyard" (Saffi). */
+  ownedByYou?: true;
   /** A `leavesBattlefield` trigger: only a permanent that went to this zone. */
   leavesTo?: 'exile';
   /** Player affected by/deciding the delayed effect, independent of controller and step owner. */
@@ -1582,6 +1584,10 @@ export interface TurnHistory {
   descended?: Record<PlayerId, true>;
   /** Players a card left the graveyard of. */
   cardLeftGraveyard?: Record<PlayerId, true>;
+  /** How many cards left each player's graveyard (Bonecache Overseer). */
+  cardsLeftGraveyard?: Record<PlayerId, number>;
+  /** Players who sacrificed a Food. */
+  foodSacrificed?: Record<PlayerId, true>;
   /** Players an enchantment was put into the graveyard of from the battlefield (by owner). */
   enchantmentToGraveyard?: Record<PlayerId, true>;
   /** Players whose graveyard a creature card was put into from anywhere (Cloakwood Hermit). */

@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "card": "Soulbright Flamekin",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Blaze",
+      "typeLine": "Sorcery",
+      "manaCost": "{7}{R}",
+      "oracleText": "Scenario Blaze deals 8 damage to any target."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "soulbright-flamekin-third",
+      "title": "Soulbright Flamekin: the third time",
+      "clauses": [1],
+      "instructions": [
+        "Activate Soulbright Flamekin three times, targeting Scenario Bear. Add the mana and cast Scenario Blaze at P2."
+      ],
+      "expectedOutcome": "Scenario Bear has trample and P2 has 32 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Blaze"],
+          "battlefield": [
+            "Soulbright Flamekin",
+            "Scenario Bear",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Soulbright Flamekin/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Soulbright Flamekin/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Soulbright Flamekin/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Add \\{R\\}/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Blaze/",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "keywords": {
+            "card": "Scenario Bear",
+            "player": "P1",
+            "has": ["trample"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 32
+          }
+        }
+      ]
+    }
+  ]
+}

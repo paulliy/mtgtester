@@ -55,7 +55,7 @@ import {
   parseHasAllActivatedAbilities,
 } from './grammar/ability-gifts';
 import { parseActivatedBlock } from './grammar/activated-blocks';
-import { linkExileAndReturn } from './grammar/linked-abilities';
+import { linkExileAndReturn, linkExiledWithSource } from './grammar/linked-abilities';
 import { parseEntersAsCopy } from './grammar/copy';
 import {
   cyclingAbility,
@@ -8428,7 +8428,10 @@ function interpretOracleCard(card: OracleCard): CardDefinition {
     });
   if (!linkExileAndReturn(triggers))
     reasons.push('unrecognized rules text: "return the exiled card" (no single linked exile)');
-  if (!linkExiledAbilities(staticEffects, activatedAbilities))
+  if (
+    !linkExiledAbilities(staticEffects, activatedAbilities) ||
+    !linkExiledWithSource(activatedAbilities)
+  )
     reasons.push('unrecognized rules text: "cards exiled with it" (nothing it does exiles them)');
   // An authored override may implement lines the grammar cannot read (ADR 0010). It clears
   // only the specific reasons it names, so an errata'd card re-opens loudly rather than

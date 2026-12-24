@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "card": "Scuttlemutt",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Doom",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target white creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "scuttlemutt-paint",
+      "title": "Scuttlemutt: paint it white and blue",
+      "clauses": [2],
+      "instructions": [
+        "Make P2’s Scenario Bear white and blue with Scuttlemutt. Then cast Scenario Doom, which destroys a white creature."
+      ],
+      "expectedOutcome": "Scenario Bear is destroyed.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Doom"],
+          "battlefield": ["Scuttlemutt", "Wastes"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Scuttlemutt.*becomes/i",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Make it white, blue$/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Doom/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

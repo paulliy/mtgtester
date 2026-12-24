@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "card": "Ghost Vacuum",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "ghost-vacuum-release",
+      "title": "Ghost Vacuum: a borrowed ghost",
+      "clauses": [1, 2],
+      "instructions": [
+        "Exile Scenario Ogre from P2’s graveyard with Ghost Vacuum. On your next turn, use its last ability."
+      ],
+      "expectedOutcome": "You control Scenario Ogre, a 1/1 with flying.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Ghost Vacuum",
+            "Wastes",
+            "Wastes",
+            "Wastes",
+            "Wastes",
+            "Wastes",
+            "Wastes"
+          ]
+        },
+        "P2": {
+          "graveyard": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Ghost Vacuum.*Exile target/i",
+          "targets": ["Scenario Ogre"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Ghost Vacuum.*Put each/i"
+        }
+      ],
+      "continue": {
+        "throughPrecombatMains": 4
+      },
+      "end": {
+        "turn": 8
+      },
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Ogre",
+            "power": 1,
+            "toughness": 1
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Ogre",
+            "player": "P1",
+            "has": ["flying"]
+          }
+        }
+      ]
+    }
+  ]
+}

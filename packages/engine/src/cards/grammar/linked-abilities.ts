@@ -4,7 +4,7 @@
  * to the battlefield under its owner's control." (Journey to Nowhere).
  */
 
-import type { Ability } from '../ability';
+import type { Ability, ActivatedAbility, Effect } from '../ability';
 
 /**
  * Make the ability that exiles remember what it exiled, so the return finds exactly those cards
@@ -29,3 +29,29 @@ export function linkExileAndReturn(triggers: Ability[]): boolean {
   };
   return true;
 }
+
+/**
+ * The same for activated abilities: "Exile target creature you control." beside "Return each
+ * creature card exiled with this land" (Endless Sands), or a card from a graveyard (Ghost Vacuum).
+ */
+export function linkExiledWithSource(activated: ActivatedAbility[]): boolean {
+  if (!activated.some(({ ability }) => ability.effects.some(returnsExiled))) return true;
+  let linked = false;
+  for (const [index, entry] of activated.entries()) {
+    const effects = entry.ability.effects.map((effect): Effect => {
+      if (effect.op === 'exile' && effect.warp !== true) {
+        linked = true;
+        return { op: 'exileTargetWithSource', target: effect.target };
+      }
+      if (effect.op === 'exileCard') {
+        linked = true;
+        return { op: 'exileGraveyardCardWithSource', target: effect.target };
+      }
+      return effect;
+    });
+    activated[index] = { ...entry, ability: { ...entry.ability, effects } };
+  }
+  return linked;
+}
+
+const returnsExiled = (effect: Effect): boolean => effect.op === 'returnExiledWithSource';
