@@ -33,6 +33,7 @@ import {
   island,
   oracle,
   pump,
+  pumpStrict,
   spawn,
 } from './fixtures';
 
@@ -110,11 +111,11 @@ function answers(steps: Step[], asked: string[] = []) {
 function settle(ctx: GameContext, gen: ReturnType<typeof ventureIntoDungeon>, steps: Step[] = []) {
   const asked: string[] = [];
   const { answer, done } = answers(steps, asked);
-  pump(gen, answer);
-  pump(priorityCheckpoint(ctx), answer);
+  pump(gen, answer, { strict: true });
+  pump(priorityCheckpoint(ctx), answer, { strict: true });
   while (ctx.state.stack.length > 0) {
-    pump(resolveTopOfStack(ctx), answer);
-    pump(priorityCheckpoint(ctx), answer);
+    pump(resolveTopOfStack(ctx), answer, { strict: true });
+    pump(priorityCheckpoint(ctx), answer, { strict: true });
   }
   done();
   return asked;
@@ -136,14 +137,18 @@ const lives = (ctx: GameContext) => ctx.state.players.map((player) => player.lif
 
 function combat(ctx: GameContext, attackers: readonly EnginePermanent[], defender: string) {
   Object.assign(ctx.state, { phase: 'combat', step: 'beginCombat', combat: null });
-  pump(runCombatAndExtraCombats(ctx), (decision) => {
-    if (decision.presentationAttackDeclaration !== undefined)
-      return declareAttacks(decision, (id) =>
-        attackers.some((attacker) => attacker.id === id) ? defender : null,
-      );
-    const pass = decision.options.findIndex((option) => option.type === 'pass');
-    return { index: Math.max(pass, 0), targets: new Map() };
-  });
+  pump(
+    runCombatAndExtraCombats(ctx),
+    (decision) => {
+      if (decision.presentationAttackDeclaration !== undefined)
+        return declareAttacks(decision, (id) =>
+          attackers.some((attacker) => attacker.id === id) ? defender : null,
+        );
+      const pass = decision.options.findIndex((option) => option.type === 'pass');
+      return { index: Math.max(pass, 0), targets: new Map() };
+    },
+    { strict: true },
+  );
 }
 
 describe('the dungeon cards', () => {
@@ -212,20 +217,20 @@ describe('venturing into the dungeon', () => {
   it('keeps a finished dungeon while its last room ability is on the stack', () => {
     const ctx = pod('finish');
     stand(ctx, 'Lost Mine of Phandelver', 'Dark Pool');
-    pump(ventureIntoDungeon(ctx, p(ctx, 'P1'), 'Test'));
-    pump(priorityCheckpoint(ctx));
+    pumpStrict(ventureIntoDungeon(ctx, p(ctx, 'P1'), 'Test'));
+    pumpStrict(priorityCheckpoint(ctx));
     expect(ctx.state.stack).toHaveLength(1);
     expect(at(ctx)).toBe('Temple of Dumathoin');
-    pump(resolveTopOfStack(ctx));
-    pump(priorityCheckpoint(ctx));
+    pumpStrict(resolveTopOfStack(ctx));
+    pumpStrict(priorityCheckpoint(ctx));
     expect(p(ctx, 'P1').dungeon).toBeUndefined();
   });
 
   it('starts a new dungeon from the last room, and the old room ability still resolves', () => {
     const ctx = pod('again');
     stand(ctx, 'Lost Mine of Phandelver', 'Dark Pool');
-    pump(ventureIntoDungeon(ctx, p(ctx, 'P1'), 'Test'));
-    pump(priorityCheckpoint(ctx));
+    pumpStrict(ventureIntoDungeon(ctx, p(ctx, 'P1'), 'Test'));
+    pumpStrict(priorityCheckpoint(ctx));
     venture(ctx, ['Tomb of Annihilation']);
     expect(p(ctx, 'P1').dungeon).toMatchObject({
       name: 'Tomb of Annihilation',
@@ -287,16 +292,20 @@ describe('room abilities', () => {
     venture(ctx, ['Twisted Caverns', { target: target.id }]);
     const offered: string[] = [];
     Object.assign(ctx.state, { phase: 'combat', step: 'beginCombat', combat: null });
-    pump(runCombatAndExtraCombats(ctx), (decision) => {
-      const declaration = decision.presentationAttackDeclaration;
-      if (declaration === undefined) return undefined;
-      offered.push(
-        ...declaration.subjects
-          .filter((subject) => subject.defenders.length > 0)
-          .map((subject) => subject.subjectId),
-      );
-      return declareAttacks(decision, () => null);
-    });
+    pump(
+      runCombatAndExtraCombats(ctx),
+      (decision) => {
+        const declaration = decision.presentationAttackDeclaration;
+        if (declaration === undefined) return undefined;
+        offered.push(
+          ...declaration.subjects
+            .filter((subject) => subject.defenders.length > 0)
+            .map((subject) => subject.subjectId),
+        );
+        return declareAttacks(decision, () => null);
+      },
+      { strict: true },
+    );
     expect(offered).toEqual([other.id]);
   });
 
