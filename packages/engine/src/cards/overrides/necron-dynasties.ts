@@ -212,35 +212,6 @@ export function registerNECRON_DYNASTIESOverrides(): void {
   ]);
 
   defineCard(
-    '698e79ec-c2bc-4973-a095-f3c57b50e39c',
-    'Mutilate',
-    ['All creatures get -1/-1 until end of turn for each Swamp you control.'],
-    {
-      spellAbility: {
-        kind: 'spell',
-        targets: [],
-        effects: [
-          {
-            op: 'pumpEachUntilEot',
-            selector: ofType('Creature'),
-            power: {
-              kind: 'times',
-              of: { kind: 'countPermanents', selector: ofSubtype('Swamp'), scope: 'you' },
-              n: -1,
-            },
-            toughness: {
-              kind: 'times',
-              of: { kind: 'countPermanents', selector: ofSubtype('Swamp'), scope: 'you' },
-              n: -1,
-            },
-          },
-        ],
-        description: 'All creatures get -1/-1 for each Swamp controlled',
-      },
-    },
-  );
-
-  defineCard(
     '2549bc57-9ffb-4053-9f10-f2a5f792b845',
     'Myriad Landscape',
     MYRIAD_LANDSCAPE_HANDLED_LINES,

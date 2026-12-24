@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "card": "Awaken the Erstwhile",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "awaken-the-erstwhile-zombie-for-each",
+      "title": "Awaken the Erstwhile: a Zombie for each card discarded",
+      "clauses": [1],
+      "instructions": ["Cast Awaken the Erstwhile with one other card in hand. P2 has two cards."],
+      "expectedOutcome": "P1 creates one Zombie and P2 creates two.",
+      "seats": {
+        "P1": {
+          "hand": ["Awaken the Erstwhile", "Island"],
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Swamp", "Swamp", "Swamp"]
+        },
+        "P2": {
+          "hand": ["Plains", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Awaken the Erstwhile/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Island"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Zombie"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Zombie", "Zombie"]
+          }
+        }
+      ]
+    }
+  ]
+}

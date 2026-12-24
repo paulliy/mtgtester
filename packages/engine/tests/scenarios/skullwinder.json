@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "card": "Skullwinder",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "skullwinder-opponent-too",
+      "title": "Skullwinder: an opponent you choose returns a card",
+      "clauses": [2],
+      "instructions": ["Cast Skullwinder, return Scenario Bear, and choose P2."],
+      "expectedOutcome": "Scenario Bear returns to P1's hand and Scenario Ogre to P2's.",
+      "seats": {
+        "P1": {
+          "hand": ["Skullwinder"],
+          "battlefield": ["Forest", "Forest", "Forest"],
+          "graveyard": ["Scenario Bear"]
+        },
+        "P2": {
+          "graveyard": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Skullwinder/"
+        },
+        {
+          "player": "P1",
+          "choose": "P2"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "hand",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

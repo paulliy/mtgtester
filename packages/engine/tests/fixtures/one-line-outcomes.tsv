@@ -223,7 +223,7 @@ rank	outcome	definition
 853	blocked	1558b8697eefdfc3
 857	modeled	9854c917cd742199
 859	modeled	4ab0a43f8370f9e4
-860	blocked	0ecd7707ac3fce4f
+860	modeled	741db323d43ba31e
 861	["instant/sorcery with no interpretable effect"]	47368fa976016efe
 864	modeled	22beae503ce12f13
 867	modeled	98c3e669635f2d98
@@ -608,7 +608,7 @@ rank	outcome	definition
 1859	["instant/sorcery with no interpretable effect"]	f38e4ace0ca58d80
 1860	["instant/sorcery with no interpretable effect"]	295f0a378eed6a32
 1861	modeled	a46129222fbad870
-1863	blocked	d22a2bc0ffbb352d
+1863	modeled	6c34b715e957c993
 1864	modeled	9ff7edca3f2f43d5
 1867	modeled	5515cdac0fc3263f
 1878	modeled	90fa6f195fb0c0b7
@@ -653,7 +653,7 @@ rank	outcome	definition
 1968	modeled	728dabf3366e8654
 1970	modeled	ad34d9fc47decf44
 1971	blocked	b71b07faa2c84df1
-1973	blocked	fb3cd925110d2e4d
+1973	modeled	baf8181e9f4aa10c
 1978	blocked	2283efa2d773e80e
 1979	modeled	c612c39f1967f24f
 1984	modeled	d8537da1aae59da5
@@ -1205,7 +1205,7 @@ rank	outcome	definition
 3200	["unrecognized rules text: \"cards exiled with it\" (nothing it does exiles them)"]	7070afb135725cb6
 3202	modeled	1352c5d328d39f28
 3203	modeled	ae480eeced08c4de
-3205	blocked	c68366303eb1fae6
+3205	modeled	af151532d2e10e80
 3208	blocked	a035e71b9a50c256
 3209	modeled	8a096cd9febd6ee7
 3210	modeled	6ee4f542135c5e0a
@@ -1302,7 +1302,7 @@ rank	outcome	definition
 3402	blocked	c08d4b9534dfa934
 3405	modeled	3110f57850a2b8d5
 3408	modeled	bf58248e8f30f36c
-3410	blocked	d2f8700e01ea49e4
+3410	modeled	0453e373977588a9
 3412	blocked	9137725b829a3409
 3413	blocked	903d833e17215077
 3414	blocked	f12bc8bf32637371
@@ -1403,7 +1403,7 @@ rank	outcome	definition
 3633	modeled	8f5f50ac254f4f79
 3635	blocked	86529b82a1a1545a
 3636	modeled	0fa1db86d509bbe7
-3637	blocked	41a9375e68087d92
+3637	modeled	8a91c56d9f60498b
 3639	modeled	5c7409d8bb0e43ea
 3640	modeled	ec4c3c1f15f73d28
 3641	blocked	135eb0035e4924f8
@@ -1413,7 +1413,7 @@ rank	outcome	definition
 3648	modeled	d27de8b39819f615
 3650	blocked	eb7069b670a615e2
 3654	modeled	d1a3b39113225264
-3657	blocked	e57cbe67d46c0d48
+3657	modeled	647ff408ef650e55
 3659	blocked	4824369fc5eed8d3
 3660	blocked	5e9a768d1c26e7e6
 3661	["instant/sorcery with no interpretable effect"]	dc6b6a93b0c7de45
@@ -1426,7 +1426,7 @@ rank	outcome	definition
 3676	modeled	ebde34d1495b10f6
 3677	modeled	62052786e285f140
 3678	blocked	949839e12e514975
-3681	blocked	064762b262b8ee44
+3681	modeled	46bf93f6b848e066
 3683	blocked	8ecb705e564f1b63
 3690	modeled	e1e17ced6aef191d
 3693	blocked	02efea303551459e
@@ -1858,7 +1858,7 @@ rank	outcome	definition
 4607	blocked	07b9bbb55b769cf6
 4610	modeled	2081e83f4f059968
 4614	blocked	791898ab92df846c
-4618	blocked	06e579adea5ee310
+4618	modeled	c1f5b0b344cdfa7c
 4620	modeled	0d1799b30f175aa8
 4623	modeled	fbb75a6e6431e580
 4624	["instant/sorcery with no interpretable effect"]	c727ba54ec4924a3
@@ -2432,7 +2432,7 @@ rank	outcome	definition
 5775	blocked	1cb8b300185f6525
 5777	modeled	968403f86443150f
 5780	modeled	10a024b40c70716e
-5781	blocked	442fd1f9d32f0bad
+5781	modeled	bd64d83664b4cbc6
 5784	modeled	7d121bf809be7c69
 5792	blocked	d026efdba6ac5b77
 5794	blocked	00bcf09660b82745
@@ -2614,7 +2614,7 @@ rank	outcome	definition
 6142	blocked	f74fd775a54b54f6
 6146	modeled	5624285893ab06ef
 6151	blocked	68ff617a5f3b873a
-6153	blocked	d07b9743ad690d03
+6153	modeled	1d3dd9d762e064df
 6156	modeled	9b577462fd21c3ee
 6158	blocked	18dc0f512d5001be
 6159	["instant/sorcery with no interpretable effect"]	138f2cd1051ed47c
@@ -2947,7 +2947,7 @@ rank	outcome	definition
 6862	modeled	4f9a2dabd58511b0
 6863	blocked	35d92bdfc01fabbd
 6864	modeled	bde5ca70677f6e53
-6865	blocked	b60df974c71ad193
+6865	modeled	5e141d82687ec3d0
 6866	blocked	a634a7b2ccc6cec8
 6869	blocked	cef7742156ebaa20
 6870	blocked	b1fe94a494308101
@@ -2968,7 +2968,7 @@ rank	outcome	definition
 6892	blocked	31a0dd2dd38e112c
 6893	modeled	b39d651bb78c0d44
 6895	blocked	e236ff223fe9e711
-6896	blocked	e145999d9bfd2d50
+6896	modeled	e61e940bfdbe8440
 6899	modeled	ca95bd1f9c144428
 6900	modeled	922ef9b4d9bf304f
 6902	blocked	4dd6955d11e598d9
@@ -3252,7 +3252,7 @@ rank	outcome	definition
 7496	modeled	1a5186e66bf6bd83
 7497	modeled	0e18db95761d7c5d
 7498	modeled	b3c1cda9cd70accc
-7500	blocked	bfc68ba5b7dede8d
+7500	modeled	58598f3db83c6477
 7502	modeled	2a3fbdfbaf62a5a8
 7503	blocked	3a29d32be7ac7ab7
 7505	modeled	29a434d792b0749f
@@ -3331,7 +3331,7 @@ rank	outcome	definition
 7655	["instant/sorcery with no interpretable effect"]	9befe72d05a9a16f
 7656	modeled	704f358a43e843c4
 7660	blocked	69fc0c57be5703c6
-7661	blocked	1c14c9ab2be9ed6c
+7661	modeled	1a067cc4cff4df7f
 7664	blocked	1a45be154795fe28
 7665	blocked	4cb365e43a4d9446
 7667	modeled	596b05e2b830dc1b
@@ -3513,7 +3513,7 @@ rank	outcome	definition
 8019	modeled	32f747349b3a1de5
 8020	blocked	adfa421696b82bc2
 8021	blocked	6821c31a01e8755b
-8022	blocked	33457beae04558f7
+8022	modeled	845f8792be103ebd
 8023	blocked	46344ed2287c330f
 8024	blocked	024d9f4e00fa9105
 8026	modeled	5ce23bb03f7222a6
@@ -3659,7 +3659,7 @@ rank	outcome	definition
 8313	blocked	266f1fd12ed872ab
 8314	modeled	20472cfa3f07760f
 8315	blocked	eaf9e982b70ae17c
-8317	blocked	a13556beee6c55aa
+8317	modeled	551b585da7e5a9dd
 8319	modeled	931ed025018407ff
 8320	modeled	a39ecde1fe8eb994
 8323	modeled	3f1c4017a18b843a
@@ -3709,7 +3709,7 @@ rank	outcome	definition
 8422	blocked	1522e384a19bff43
 8424	modeled	923125a3e4afed6d
 8426	blocked	c8f7f53e841c84d6
-8429	blocked	ec58082511ce8323
+8429	modeled	62eadedef80c914b
 8430	blocked	111f328d80a7d2c5
 8436	modeled	4fe05cc5ca714924
 8437	modeled	5f53f0258ff0c565
@@ -3841,7 +3841,7 @@ rank	outcome	definition
 8693	["unrecognized rules text: \"return the exiled card\" (no single linked exile)"]	2482efed45657656
 8694	modeled	23cd88d2661f3d7f
 8695	modeled	786722abaaae15f0
-8696	blocked	66916ff11f3baa19
+8696	modeled	ffd3fbedde5b7e4c
 8700	modeled	cf11c2515fc42c9d
 8701	blocked	7159922ba5794522
 8706	blocked	df0558da95c6f793
@@ -3901,9 +3901,9 @@ rank	outcome	definition
 8808	modeled	a326c50b8b191229
 8810	modeled	067ee3a88184aa5a
 8811	blocked	189b7c5572df29f9
-8816	blocked	ffc896496be31b31
+8816	modeled	8af0f33c4cc3f9ae
 8818	blocked	d1c9ec3cefa9572a
-8820	blocked	efc1b61e80cd6851
+8820	modeled	b0fb465b9722045f
 8821	blocked	1db952f01a24b242
 8822	blocked	1af68608d87b1154
 8823	modeled	ea4ecc98567f4038
@@ -3962,7 +3962,7 @@ rank	outcome	definition
 8946	blocked	42ce46357b14df45
 8955	modeled	ee7aefc77ed862dd
 8956	modeled	e0d7e6227d3e97e5
-8959	blocked	e311ffd39cbbaae4
+8959	modeled	6a2d11ed63ffc3c0
 8963	modeled	8356d6317967a6f2
 8964	blocked	db38727ab7eaf628
 8965	modeled	dac00a29760e4fc2
@@ -4042,7 +4042,7 @@ rank	outcome	definition
 9099	modeled	d0f976677bbea3fc
 9100	["instant/sorcery with no interpretable effect"]	9cd5e77b4aeea408
 9101	modeled	f8689616feabba23
-9102	blocked	62177f5c6eb070d7
+9102	modeled	50964233b08637d0
 9103	blocked	2624e9715f2f3a95
 9107	modeled	e0687721afe9a35f
 9111	blocked	6eb02eb0f06704f5
@@ -4127,7 +4127,7 @@ rank	outcome	definition
 9279	blocked	0f8f3ac56cfe3ebc
 9280	modeled	a41c7b55292491d6
 9281	["instant/sorcery with no interpretable effect"]	77473aab4bf6a0b1
-9283	blocked	d61c74caa4c451b9
+9283	modeled	951eb7e00359af14
 9284	["instant/sorcery with no interpretable effect"]	3c199dde131a5641
 9285	blocked	f021cf2b4633ab61
 9286	modeled	e3ea10bf8f455b1f
@@ -4289,7 +4289,7 @@ rank	outcome	definition
 9600	modeled	a1c8b75ee6448ce7
 9602	modeled	d5ba776387088b2b
 9604	modeled	3f8943db4e7b47c4
-9605	blocked	cb0676639ff1b66b
+9605	modeled	02727471ba5bbdfe
 9607	modeled	3140801e73cbe01c
 9608	blocked	fe0ef91084d731c8
 9609	modeled	b391f9a9465a68d3
@@ -4306,7 +4306,7 @@ rank	outcome	definition
 9629	blocked	592de525611a31d4
 9630	modeled	fdbd0c792df7c012
 9631	blocked	641a7f9158d0b78a
-9632	blocked	e2fdf6f65b8e7541
+9632	modeled	4d064ae7b683b8b4
 9634	modeled	96cfd36c28ef1f22
 9635	modeled	1b07e40b8aa52e5e
 9638	modeled	9e268d2df0cad9bf
@@ -4657,7 +4657,7 @@ rank	outcome	definition
 10331	blocked	0ef43e67a4f38e14
 10340	modeled	83913f36b2a73ce3
 10341	blocked	891b2136b84a4d87
-10342	blocked	c29ba786d405e0c7
+10342	modeled	03daef7930dbd33b
 10344	modeled	96d358e9aa303ae5
 10347	blocked	c6e8ff42cd312eaf
 10348	modeled	5699644c075a087b
@@ -4793,7 +4793,7 @@ rank	outcome	definition
 10603	blocked	331c90ca513abc07
 10604	modeled	c652a3740f5a3106
 10606	modeled	0f1f5617b0fd95b1
-10607	blocked	4fca17b29b02e6f9
+10607	modeled	6fe10410da8b6592
 10608	modeled	688babc3a3faa1ea
 10609	modeled	1e7222aa9361b5c7
 10610	modeled	a1837c08d13d2e12
@@ -4863,7 +4863,7 @@ rank	outcome	definition
 10727	blocked	57e384297ecd2423
 10731	modeled	6b6c8f566a9cad04
 10732	blocked	434488b87361c51f
-10733	blocked	fa0ccdc543568621
+10733	modeled	2b0b53169bdaa931
 10734	modeled	2b0ead5fa9fae4be
 10735	modeled	c69eb857b1886258
 10737	blocked	ada2e8d543cee1c4
@@ -4881,7 +4881,7 @@ rank	outcome	definition
 10754	modeled	97cec8cf04f61f8c
 10759	modeled	adf5a0b9d1294dd8
 10760	blocked	45d2cf2b0ff0c87b
-10761	blocked	bb91cb0373b2aa82
+10761	modeled	97990f7261ac51f6
 10762	modeled	c845e7d3ad49b7b2
 10763	modeled	ca882bd11f091212
 10764	blocked	3971a37e8848f524
@@ -4986,7 +4986,7 @@ rank	outcome	definition
 10975	modeled	8c97c9dec7639ead
 10976	["instant/sorcery with no interpretable effect"]	9f1e4230bc0819ea
 10978	modeled	aac12a57ea9ac297
-10981	blocked	ffc3e140f359aef6
+10981	modeled	8f4e21db1e3a0fea
 10983	blocked	71b678704e75b4fa
 10984	modeled	161f98b1918148a5
 10985	blocked	58f5f3b6d4abff77
@@ -5257,7 +5257,7 @@ rank	outcome	definition
 11562	blocked	ff1d0a1fd7002ece
 11565	blocked	27475770be9f8393
 11566	blocked	f8bdb16768b8656d
-11567	blocked	79d07ee4f2a20f06
+11567	modeled	9587e2f946e3baa9
 11568	modeled	62f75693af8cc066
 11569	modeled	90c3f99b29c058b8
 11570	blocked	ff3724de6618ca4e
@@ -5389,7 +5389,7 @@ rank	outcome	definition
 11814	modeled	34dfcaf4aa915d46
 11815	modeled	5fb3274f1853625a
 11816	modeled	2815de224194f3bd
-11817	blocked	a62c6da080a4fea5
+11817	modeled	97017bbcdfbfb2eb
 11820	blocked	950b39ef7e88d5df
 11821	blocked	cd35cda6c0696313
 11822	modeled	e4f8afc12b531a3c
@@ -5430,7 +5430,7 @@ rank	outcome	definition
 11885	modeled	eb3c777a669f5856
 11888	blocked	51180a9912f4d577
 11891	blocked	80b9f6f31d617250
-11892	blocked	9a7a84f05f63366a
+11892	modeled	2a38117ffacec3bd
 11893	modeled	b00989c6008804bf
 11894	modeled	18fe175d8a96ceac
 11895	blocked	d5972766537014f4
@@ -5452,7 +5452,7 @@ rank	outcome	definition
 11932	blocked	d1436d9b8905842c
 11933	modeled	13cdf6c2323b3659
 11934	["instant/sorcery with no interpretable effect"]	3105ad7fce4013fb
-11935	blocked	ca31331199abefe7
+11935	modeled	e1cd26c671318c09
 11936	blocked	bdc87a5bd5f24127
 11937	blocked	95874dd8beab9c82
 11938	blocked	1eb754c2bfd1ed9d
@@ -5543,7 +5543,7 @@ rank	outcome	definition
 12112	modeled	628c36b4a803837b
 12113	modeled	b72b9988ccf69cdb
 12116	blocked	7349b0b02c076a23
-12117	blocked	a5cb1d5653118c50
+12117	modeled	4542241848152486
 12120	modeled	a21c25899b4647a8
 12121	blocked	9916977cc0a4c7ef
 12122	["instant/sorcery with no interpretable effect"]	f45bd21f87f760b0
@@ -5565,11 +5565,11 @@ rank	outcome	definition
 12152	modeled	ed4aa248913ab45f
 12153	blocked	e9ca5bd621ac40e5
 12154	modeled	048e3a024d566c15
-12160	blocked	af637c483be49333
+12160	modeled	053cdb8f14eb38e4
 12161	blocked	f7d5dc4a7937a58e
 12165	modeled	aa726404a1bc5b32
 12166	modeled	79cc4c2657356670
-12167	blocked	2770581af3b1bc03
+12167	modeled	fc0f89f0b1a149d7
 12168	modeled	3051199bd29c89b0
 12176	modeled	521e4d8db27cb587
 12177	modeled	dbbe4712afe98685
@@ -5604,12 +5604,12 @@ rank	outcome	definition
 12225	modeled	5fe97b502e093868
 12227	modeled	5fdbe0d14103bb18
 12228	blocked	f16277404a231909
-12232	blocked	9834c09f63d91ad3
+12232	modeled	6731f5483b3033a1
 12236	blocked	74ad322ab093d599
-12240	blocked	6fdff491811f108f
+12240	modeled	69e552a5aded1144
 12241	modeled	7f9bf73cfc142fa5
 12243	blocked	d167bda43d99221f
-12244	blocked	c09ede63eef20beb
+12244	modeled	82faa2448132ab13
 12247	modeled	6a6b4a5971382347
 12248	modeled	4b42a56fc58980d8
 12249	blocked	d19a5ab86d8ec310
@@ -5630,7 +5630,7 @@ rank	outcome	definition
 12277	blocked	c8a5fd26afc60222
 12279	blocked	1502df0a659be36f
 12280	blocked	7cfc05fbd7c1c858
-12282	blocked	5e24caf0f5fcaea4
+12282	modeled	d57f5793d00c55ff
 12284	modeled	7b651627ed5dbeb8
 12285	blocked	f7934a634526e14d
 12288	modeled	23b62d34e9318510
@@ -5749,7 +5749,7 @@ rank	outcome	definition
 12502	modeled	6d0c13dce6e3aab1
 12504	modeled	8fde44f2c76d9892
 12505	blocked	eb8fc55055a31ccc
-12507	blocked	94145495ea30c1f6
+12507	modeled	cec93e16b6335897
 12509	modeled	8634cdb32f657ccb
 12511	modeled	4335cd69b8e7e1a6
 12512	blocked	1e167d10729e1def
@@ -5788,7 +5788,7 @@ rank	outcome	definition
 12575	blocked	40ce1d1c9f7fa314
 12579	blocked	4eb380fc2e60361b
 12580	modeled	c9f13177b4737946
-12581	blocked	82718d676102b096
+12581	modeled	63f169e565988cf1
 12584	modeled	bc6a85f8233a7d60
 12586	modeled	1f00cfeb6aa683e8
 12587	modeled	91251c5f05d1a9cb

@@ -55,7 +55,21 @@ export interface BoundedBody {
  * than or equal to that spell's mana value" (Hammerhead Tyrant), "counter target spell with mana
  * value X or less, where X is …" (Spellstutter Sprite): the body as if the bound were a number.
  */
-export function boundedTargetBody(body: string, card: OracleCard, cast: boolean): BoundedBody {
+export function boundedTargetBody(
+  body: string,
+  card: OracleCard,
+  cast: boolean,
+  damage = false,
+): BoundedBody {
+  // "Return up to that many target permanents that player controls to their owner's hand"
+  // (Cephalid Constable): as many as the damage dealt.
+  if (damage && /\bup to that many target /.test(body) && !/\bx\b/.test(body))
+    return {
+      body: body
+        .replace('up to that many target', 'up to x target')
+        .replace(/ to their owner's hand$/, " to their owners' hands"),
+      targetsX: { kind: 'damageDealt' },
+    };
   const lesser = body.match(/ target [^.]*?( with lesser (mana value|toughness))\b/);
   if (lesser !== null) {
     const kind =

@@ -306,6 +306,10 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
         (total, opponent) => total + opponent.poisonCounters,
         0,
       );
+    case 'poisonCountersOfEventPlayer':
+      return (
+        ctx.state.players.find((player) => player.id === scope.eventPlayerId)?.poisonCounters ?? 0
+      );
     case 'opponentsWithCardsInHand': {
       const yours = ctx.state.players.find((player) => player.id === scope.controllerId)?.hand;
       const least = value.n ?? (yours?.length ?? 0) + 1;

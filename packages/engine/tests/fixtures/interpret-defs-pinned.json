@@ -37292,19 +37292,26 @@
     "ruleStatics": [],
     "scryfallId": "04587192-e5a6-46f6-98b5-3b349d618880",
     "spellAbility": {
-      "description": "All creatures get -1/-1 for each Swamp controlled",
       "effects": [
         {
           "op": "pumpEachUntilEot",
           "power": {
-            "kind": "times",
-            "n": -1,
+            "kind": "negate",
             "of": {
               "kind": "countPermanents",
               "scope": "you",
               "selector": {
-                "kind": "subtype",
-                "value": "Swamp"
+                "kind": "allOf",
+                "of": [
+                  {
+                    "kind": "controller",
+                    "who": "you"
+                  },
+                  {
+                    "kind": "subtype",
+                    "value": "Swamp"
+                  }
+                ]
               }
             }
           },
@@ -37313,14 +37320,22 @@
             "value": "Creature"
           },
           "toughness": {
-            "kind": "times",
-            "n": -1,
+            "kind": "negate",
             "of": {
               "kind": "countPermanents",
               "scope": "you",
               "selector": {
-                "kind": "subtype",
-                "value": "Swamp"
+                "kind": "allOf",
+                "of": [
+                  {
+                    "kind": "controller",
+                    "who": "you"
+                  },
+                  {
+                    "kind": "subtype",
+                    "value": "Swamp"
+                  }
+                ]
               }
             }
           }

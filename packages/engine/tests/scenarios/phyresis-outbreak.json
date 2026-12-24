@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "card": "Phyresis Outbreak",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "phyresis-outbreak-poison-shrinks",
+      "title": "Phyresis Outbreak: creatures shrink by their controller’s poison",
+      "clauses": [1],
+      "instructions": ["Cast Phyresis Outbreak."],
+      "expectedOutcome": "Each opponent gets a poison counter, and P2's Scenario Ogre is 2/2. P1's Scenario Bear is unchanged.",
+      "seats": {
+        "P1": {
+          "hand": ["Phyresis Outbreak"],
+          "battlefield": ["Swamp", "Swamp", "Swamp", "Scenario Bear"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Phyresis Outbreak/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Ogre",
+            "power": 2,
+            "toughness": 2,
+            "player": "P2"
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 2,
+            "toughness": 2,
+            "player": "P1"
+          }
+        },
+        {
+          "poison": {
+            "player": "P2",
+            "equals": 1
+          }
+        }
+      ]
+    }
+  ]
+}

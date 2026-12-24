@@ -448,11 +448,6 @@
     },
     {
       "file": "packages/engine/src/cards/overrides/necron-dynasties.ts",
-      "sha256": "53d6f7d8fba60584d14895fb6309e4c9f046c7befbcdd8dff3b74cd24a8b4069",
-      "description": "Mutilate"
-    },
-    {
-      "file": "packages/engine/src/cards/overrides/necron-dynasties.ts",
       "sha256": "724567a003b80e254e1f912dfb9b3cc383bf5d9160bf1757f4c244906c29f534",
       "description": "Night Scythe"
     },

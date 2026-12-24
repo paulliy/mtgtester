@@ -733,7 +733,8 @@ export interface TargetSpec {
    * player's graveyard" (Goblin Welder) is in its controller's.
    */
   graveyardOwnerSlot?: number;
-  graveyardOwnerScope?: 'controller' | 'opponent' | 'any';
+  /** `eventPlayer`: "from that player's graveyard" (Scion of Darkness). */
+  graveyardOwnerScope?: 'controller' | 'opponent' | 'any' | 'eventPlayer';
   /**
    * "For each player, … up to one target creature that player controls" (Nils, Discipline
    * Enforcer): when the triggered ability is put on the stack this one spec becomes one optional
@@ -1173,6 +1174,8 @@ export type Effect =
       toughness: Value | number;
       /** "each other creature" beside a trigger's subject (Martial Impetus): not that object. */
       exceptTriggerObject?: true;
+      /** "… for each poison counter its controller has" (Phyresis Outbreak). */
+      timesControllerPoison?: true;
     }
   /** Snapshot each matching creature's current P/T and add that much again until end of turn. */
   | { op: 'doublePowerAndToughnessEachUntilEot'; selector: Selector }
@@ -1535,6 +1538,11 @@ export type Effect =
       scope?: 'you' | 'opponents';
       count: Value | number;
       filter: 'creature' | 'any' | Selector;
+      /**
+       * "If you sacrificed a creature this way, you may return another permanent card from your
+       * graveyard to the battlefield" (Rise of the Witch-king).
+       */
+      youMayReturn?: { zone: 'hand' | 'battlefield'; filter: Selector };
       /** "Each player who can't discards a card" (Plaguecrafter), once every sacrifice is made. */
       unableDiscard?: true;
     }
@@ -1553,7 +1561,7 @@ export type Effect =
   | {
       op: 'playersSearchLibrary';
       /** `'removedControllers'`: those of the permanents an earlier effect targeted to remove. */
-      players: 'each' | 'removedControllers' | EffectRef;
+      players: 'each' | 'eachOpponent' | 'removedControllers' | EffectRef;
       filter: Selector;
       destination: SearchDestination;
       /** "May search": a player who declines neither searches nor shuffles. */
@@ -3264,7 +3272,14 @@ export type Effect =
    * Regent) — the return-to-hand analog of `dealDamageEachChosen`: every object chosen in a
    * variable-count slot is returned independently, no shared total to divide.
    */
-  | { op: 'returnToHandEachChosen'; targetSlot: number }
+  | {
+      op: 'returnToHandEachChosen';
+      targetSlot: number;
+      /** "Draw a card for each card returned to your hand this way" (Paradoxical Outcome). */
+      drawForYours?: true;
+      /** "If it was a token, draw a card" (Sunpearl Kirin). */
+      ifToken?: Effect[];
+    }
   /** Toggle this transforming permanent between its front and back faces. */
   | { op: 'transformSelf' }
   /** "This creature becomes prepared" (CR 722.3a, 722.3c). */
@@ -4013,6 +4028,53 @@ export type Effect =
    * who has one.
    */
   | { op: 'eachPlayerReanimatesOne'; filter: Selector }
+  /**
+   * "Each player loses a third of their life, then discards a third of the cards in their hand,
+   * then sacrifices a third of the creatures they control …" (Pox): every player follows one part
+   * before the next begins, and each share is read as its part begins. A `Selector` part is
+   * sacrificed.
+   */
+  | {
+      op: 'eachPlayerLosesFraction';
+      divisor: 2 | 3;
+      round: 'up' | 'down';
+      parts: ('life' | 'hand' | Selector)[];
+    }
+  /** "Each player discards all the cards in their hand, then creates that many …" (Awaken the Erstwhile). */
+  | { op: 'eachPlayerDiscardsHandForTokens'; spec: TokenSpec }
+  /**
+   * "For each player, choose a creature card in that player's graveyard. Put those cards onto the
+   * battlefield under your control" (Ghouls' Night Out): one card from each graveyard `whose`
+   * names, picked by you or by its owner (Dredge the Mire); one among them all for `any`.
+   */
+  | {
+      op: 'graveyardCardsUnderYourControl';
+      whose: 'each' | 'opponents' | 'any';
+      chooser: 'you' | 'owner';
+      filter: Selector;
+      becomes?: CharacteristicChange[];
+    }
+  /**
+   * "Return a creature card put into a graveyard this way to the battlefield under your control"
+   * (Necromantic Selection): one of the cards an earlier `destroyEach` of this ability destroyed.
+   */
+  | { op: 'returnDestroyedCard'; filter: Selector; becomes?: CharacteristicChange[] }
+  /** "Forage" (CR 701.61a): exile three cards from your graveyard or sacrifice a Food. */
+  | { op: 'forageThen'; then: Effect[] }
+  /** "Then choose an opponent. That player returns a card from their graveyard to their hand." */
+  | { op: 'chosenOpponentReturnsCard' }
+  /**
+   * Run `then` for each legal permanent chosen in a count slot, as its trigger object: "tap up to
+   * one target creature. You gain life equal to that creature's power" (Brightmare). With nothing
+   * chosen, nothing in it happens.
+   */
+  | { op: 'forEachChosen'; targetSlot: number; then: Effect[] }
+  /** "Remove a counter from target permanent" (Ferropede): the controller picks the kind. */
+  | { op: 'removeCounterOfAnyKind'; target: EffectRef }
+  /** "Target player returns each commander they control from the battlefield to the command zone." */
+  | { op: 'commandersToCommandZone'; target: EffectRef }
+  /** "Any number of target opponents each discard their hands, then draw seven cards." */
+  | { op: 'chosenPlayersDiscardHandsThenDraw'; targetSlot: number; count: Value }
   | { op: 'discardHand'; thenDraw?: { plus: number } }
   /** "Each player discards their hand, then draws seven cards" (Dragon Mage, Runehorn Hellkite). */
   | {
@@ -4412,6 +4474,11 @@ export type ObjectTriggerWhen =
   | 'connives'
   /** "Deals combat damage to a creature": once for each creature it damages in a damage step. */
   | 'dealsCombatDamageToCreature'
+  /**
+   * "Whenever a source deals damage to this creature" (Phyrexian Obliterator): once for each source
+   * in a damage event, combat or not. The event player is that source's controller.
+   */
+  | 'dealtDamageBySource'
   | 'dealsCombatDamageToPlayer'
   /**
    * "Whenever this creature deals combat damage to a player or planeswalker" (Grateful
@@ -4570,6 +4637,13 @@ export type TriggerHead =
        * controls enters, that player loses 1 life") it is the entering permanent's controller.
        */
       subjectControllerIsEventPlayer?: true;
+      /**
+       * `dealsCombatDamageToCreature`: "that creature" is the one that was dealt the damage (Toxin
+       * Sliver), so the event object is it rather than the creature that dealt it.
+       */
+      objectIsDamaged?: true;
+      /** `dealsCombatDamageToPlayer`: only damage to the player this Aura enchants (a Curse). */
+      toEnchantedPlayer?: true;
       /**
        * Battalion: "whenever ~ and at least two other creatures attack" — part of the attack
        * event, counted among the attackers declared with it, not an intervening-if (CR 603.4).
