@@ -603,6 +603,19 @@ function addEffect(
       draft.outcome.push(`the target player (P2) has ${FIND} exiled from the graveyard`);
       return null;
     }
+    case 'returnSelfFromGraveyardToBattlefield': {
+      const { op: _op, tapped, ...rider } = e;
+      if (Object.keys(rider).length > 0) return 'a return to the battlefield with a rider';
+      draft.expect.push(
+        { zone: { player: 'P1', zone: 'battlefield', has: [sourceName] } },
+        { zone: { player: 'P1', zone: 'graveyard', lacks: [sourceName] } },
+        { tapped: { card: sourceName, equals: tapped === true, player: 'P1' } },
+      );
+      draft.outcome.push(
+        `${sourceName} returns to the battlefield${tapped === true ? ' tapped' : ''}`,
+      );
+      return null;
+    }
     case 'shuffleGraveyardIntoLibrary': {
       // One card waits in the graveyard of P1, or of the targeted P2, and leaves it.
       const player = e['player'];
@@ -2246,7 +2259,7 @@ function draftPart(
       (cost) => cost !== loyalty && cost !== offering && !allowed.has(cost.kind),
     );
     if (extra !== undefined) return { gap: `the ${extra.kind} cost` };
-    if (zone !== 'battlefield' && zone !== 'hand')
+    if (zone !== 'battlefield' && zone !== 'hand' && zone !== 'graveyard')
       return { gap: `an ability activated from the ${zone}` };
     const a = activated as ActivatedAbility & Record<string, unknown>;
     for (const flag of ['condition', 'requiresAttackedThisTurn', 'exhaust', 'loyalty'])
@@ -2258,6 +2271,9 @@ function draftPart(
       return { gap: 'an activation mana cost with X, hybrid or Phyrexian symbols' };
     if (zone === 'hand') {
       p1.hand = [card.name, ...(p1.hand ?? [])];
+      p1.battlefield = [...lands, ...(p1.battlefield ?? [])];
+    } else if (zone === 'graveyard') {
+      p1.graveyard = [card.name, ...(p1.graveyard ?? [])];
       p1.battlefield = [...lands, ...(p1.battlefield ?? [])];
     } else if (loyalty !== undefined) {
       const before = Math.max(definition.loyalty ?? 1, 1 - loyalty.delta);
@@ -2272,13 +2288,14 @@ function draftPart(
     } else p1.battlefield = [card.name, ...lands, ...(p1.battlefield ?? [])];
     const index = definition.activatedAbilities.indexOf(activated);
     const description = part.ability.description;
+    const named = zone === 'graveyard' ? `${card.name} (graveyard)` : card.name;
     intent = {
       match: (text, type) =>
         type === 'activateAbility' &&
-        text.startsWith(`${card.name}: `) &&
+        text.startsWith(`${named}: `) &&
         (description === undefined
           ? definition.activatedAbilities.length === 1
-          : text === `${card.name}: ${description}`),
+          : text === `${named}: ${description}`),
     };
     instructions.push(
       `Activate ${card.name}'s ability${index > 0 ? ` #${index + 1}` : ''}${draft.slotChoice.size > 0 ? ` targeting ${[...draft.slotChoice.values()].join(' and ')}` : ''}, and let it resolve.`,
