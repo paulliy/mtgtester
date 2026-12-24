@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "card": "Rakdos, Patron of Chaos",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "rakdos-patron-of-chaos-they-sacrifice",
+      "title": "Rakdos, Patron of Chaos: the opponent sacrifices two",
+      "clauses": [2],
+      "instructions": [
+        "Move to your end step and target P2. P2 sacrifices Scenario Bear and Scenario Ogre."
+      ],
+      "expectedOutcome": "P2 loses both creatures and P1 draws nothing.",
+      "continue": {
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Rakdos, Patron of Chaos"],
+          "libraryTop": ["Plains", "Island"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear", "Scenario Ogre", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Targets for/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P2",
+          "choose": "Sacrifice 2 permanents"
+        },
+        {
+          "player": "P2",
+          "choose": "/Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Bear", "Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "library",
+            "has": ["Plains", "Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

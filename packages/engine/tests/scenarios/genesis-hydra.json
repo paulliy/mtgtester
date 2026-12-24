@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "card": "Genesis Hydra",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "genesis-hydra-cast-trigger-x",
+      "title": "Genesis Hydra: the X announced for the spell",
+      "clauses": [1, 2],
+      "instructions": ["Cast Genesis Hydra with X equal to 3 and take Scenario Ogre."],
+      "expectedOutcome": "Scenario Ogre enters. Genesis Hydra then enters as a 3/3.",
+      "seats": {
+        "P1": {
+          "hand": ["Genesis Hydra"],
+          "battlefield": ["Forest", "Forest", "Forest", "Forest", "Forest"],
+          "libraryTop": ["Island", "Scenario Ogre", "Plains", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Genesis Hydra.*X ?= ?3/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Ogre/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Ogre"],
+            "lacks": ["Scenario Bear"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Genesis Hydra",
+            "power": 3,
+            "toughness": 3,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

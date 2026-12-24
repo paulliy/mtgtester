@@ -18,6 +18,8 @@ import {
   parseTargetClause,
   type SlotAllocator,
 } from './subject';
+import { mergePairedForms } from './paired-forms';
+import { mergePileForms } from './pile-forms';
 import { mergeTemporary } from './temporary';
 import { mergeVotes } from './votes';
 import { COLOR_WORDS, parseAmount } from './words';
@@ -368,6 +370,8 @@ export function mergeLinkedSentences(text: string, fragments: Fragments): string
     mergeInstead,
     mergeTemporary,
     mergeVotes,
+    mergePairedForms,
+    mergePileForms,
   ];
   return mergeInsteadParagraph(text, fragments)
     .split('\n')

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "card": "Essence Flux",
+  "supportCards": [
+    {
+      "name": "Scenario Spirit",
+      "typeLine": "Creature — Spirit",
+      "manaCost": "{1}",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "essence-flux-spirit-counter",
+      "title": "Essence Flux: the returned card is a Spirit",
+      "clauses": [1],
+      "instructions": ["Cast Essence Flux on Scenario Spirit."],
+      "expectedOutcome": "Scenario Spirit returns with a +1/+1 counter, so it is 2/2.",
+      "seats": {
+        "P1": {
+          "hand": ["Essence Flux"],
+          "battlefield": ["Scenario Spirit", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Essence Flux/",
+          "targets": ["Scenario Spirit"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Spirit",
+            "power": 2,
+            "toughness": 2,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

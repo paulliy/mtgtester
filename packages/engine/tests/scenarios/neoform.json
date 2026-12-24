@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "card": "Neoform",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Hulk",
+      "typeLine": "Creature — Beast",
+      "manaCost": "{2}{G}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Guard",
+      "typeLine": "Creature — Human Soldier",
+      "manaCost": "{2}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "neoform-one-more",
+      "title": "Neoform: exactly one more than the sacrificed creature",
+      "clauses": [2],
+      "instructions": ["Cast Neoform, sacrificing Scenario Bear, and find Scenario Guard."],
+      "expectedOutcome": "Scenario Guard, with mana value 2, enters with a +1/+1 counter, so it is 3/3.",
+      "seats": {
+        "P1": {
+          "hand": ["Neoform"],
+          "battlefield": ["Forest", "Island", "Scenario Bear"],
+          "libraryTop": ["Scenario Guard", "Scenario Hulk"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Neoform/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Guard/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Guard",
+            "power": 3,
+            "toughness": 3,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

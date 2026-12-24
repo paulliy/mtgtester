@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "card": "Planar Genesis",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Imp",
+      "typeLine": "Creature — Imp",
+      "manaCost": "{3}",
+      "power": "2",
+      "toughness": "2",
+      "oracleText": "Flying"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "planar-genesis-card-to-hand",
+      "title": "Planar Genesis: no land put onto the battlefield",
+      "clauses": [1],
+      "instructions": [
+        "Cast Planar Genesis. Don't put Plains onto the battlefield, and take Scenario Ogre."
+      ],
+      "expectedOutcome": "Scenario Ogre goes to P1's hand. The other three cards go to the bottom of the library.",
+      "seats": {
+        "P1": {
+          "hand": ["Planar Genesis"],
+          "battlefield": ["Forest", "Island"],
+          "libraryTop": ["Plains", "Scenario Bear", "Scenario Ogre", "Scenario Imp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Planar Genesis/"
+        },
+        {
+          "player": "P1",
+          "choose": "Put none of them"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Ogre/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "library",
+            "has": ["Plains", "Scenario Bear", "Scenario Imp"]
+          }
+        }
+      ]
+    }
+  ]
+}

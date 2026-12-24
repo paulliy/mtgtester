@@ -73,12 +73,12 @@ describe('known engine gap detectors', () => {
   );
 
   it('make the compiler refuse a patch that uses an open gap, and pass a clean one', () => {
-    // Planar Engineering was retired for its one-at-a-time "sacrifice two", an open gap; it is
-    // unmodeled, so it is a compile target.
-    const target = compileTarget(pinned.get('Planar Engineering')!)!;
-    const issues = knownGapIssues(target, patches.get('Planar Engineering')!.def);
+    // Bounty of the Luxa was retired for a reward after a counter removal that may not have
+    // happened, an open gap; it is unmodeled, so it is a compile target.
+    const target = compileTarget(pinned.get('Bounty of the Luxa')!)!;
+    const issues = knownGapIssues(target, patches.get('Bounty of the Luxa')!.def);
     expect(issues).toHaveLength(1);
-    expect(issues[0]).toMatch(/^known engine gap sequential-group-move: /);
+    expect(issues[0]).toMatch(/^known engine gap reward-after-unpaid-removal: /);
 
     // A patch that uses no gap shape passes the gate (the gate judges shape, not meaning).
     const clean: Partial<CardDefinition> = {

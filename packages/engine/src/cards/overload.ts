@@ -29,6 +29,7 @@ const targetFields = {
   atMost: 'unsupported',
   totalManaValueAtMost: 'unsupported',
   shareCreatureType: 'unsupported',
+  differentControllers: 'unsupported',
   graveyardOwnerSlot: 'unsupported',
   graveyardOwnerScope: 'unsupported',
   tapState: 'unsupported',

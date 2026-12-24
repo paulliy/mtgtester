@@ -7,13 +7,14 @@
     "docs/reviews/card-compiler-trial-01",
     "docs/reviews/card-compiler-trial-02"
   ],
-  "multiFeatureCards": 4,
+  "multiFeatureCards": 3,
   "clearedFeatures": [
     "Ability and spell copying with source filters",
     "Blocker restriction by creature selector",
     "Count of distinct names/powers",
     "Count of objects affected by the previous effect",
     "Devour",
+    "Enter-with-counters rider on blink, reanimation and copy",
     "Global alternative cost for spells",
     "Grant landwalk, horsemanship and afflict keywords",
     "Grant retrace and umbra armor",
@@ -27,50 +28,6 @@
   "features": [
     {
       "rank": 1,
-      "feature": "Another player's optional choice on resolution",
-      "description": "Add an effect where another player decides on resolution (opponent may sacrifice, each player may discard, defending player may let you draw) with a fallback branch.",
-      "cards": 4,
-      "weightedCards": 4,
-      "weightedDecks": 164469,
-      "slotShare": 0.00019563,
-      "xmageKnown": 1,
-      "members": [
-        {
-          "name": "Rakdos, Patron of Chaos",
-          "rank": 2787,
-          "decks": 59644,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No effect lets a target opponent choose to sacrifice two nonland nontoken permanents with 'if they don't, you draw two cards' as the alternative; the sacrifice ops act on the controller or on every player, not on a chosen opponent."
-        },
-        {
-          "name": "Orzhov Advokist",
-          "rank": 3271,
-          "decks": 50438,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema cannot say that only the players who put counters are then barred from attacking you until your next turn; eachPlayerMayPutCountersAndGoad would add an unwanted goad, and no restriction op is conditioned on that choice."
-        },
-        {
-          "name": "Ruin Grinder",
-          "rank": 4954,
-          "decks": 31948,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "eachPlayerDiscardHandThenDraw is mandatory for every player, and no schema form lets each player choose whether to discard their hand and draw seven."
-        },
-        {
-          "name": "Shakedown Heavy",
-          "rank": 6677,
-          "decks": 22439,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The defending player's choice to let the controller draw (and the untap and removal from combat that follow) has no schema form; eventPlayerMayDraw lets the player draw for themselves, not choose whether the controller draws."
-        }
-      ]
-    },
-    {
-      "rank": 2,
       "feature": "Cast a card from other zones with a rider",
       "description": "Add cast-from-opponent-graveyard and reveal-top-then-cast-if-equal-mana-value ops.",
       "cards": 4,
@@ -115,51 +72,7 @@
       ]
     },
     {
-      "rank": 3,
-      "feature": "Dynamic mana-value comparand in selectors",
-      "description": "Let manaValueAtMost/AtLeast/equals take a Value (announced X, count of Shrines, graveyard permanent count, dead target's mana value) instead of a fixed number.",
-      "cards": 4,
-      "weightedCards": 4,
-      "weightedDecks": 110249,
-      "slotShare": 0.00013113,
-      "xmageKnown": 3,
-      "members": [
-        {
-          "name": "Blue Sun's Twilight",
-          "rank": 4254,
-          "decks": 37975,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The target filter manaValueAtMost takes a fixed number, so 'mana value X or less' cannot use the announced X."
-        },
-        {
-          "name": "Go-Shintai of Hidden Cruelty",
-          "rank": 5467,
-          "decks": 28667,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "Target selection needs toughness at most a dynamic count of Shrines, but the selector only has toughnessAtLeast with a fixed n, so 'toughness X or less' cannot be said."
-        },
-        {
-          "name": "Squirming Emergence",
-          "rank": 5548,
-          "decks": 28141,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The target's mana value bound is the dynamic count of permanent cards in your graveyard, but manaValueAtMost takes only a fixed number and no graveyard return effect accepts a dynamic bound."
-        },
-        {
-          "name": "Rushed Rebirth",
-          "rank": 8620,
-          "decks": 15466,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The search filter 'creature card with lesser mana value' compares against the dead target's mana value, and manaValueAtMost takes only a fixed number, not a value taken from another object."
-        }
-      ]
-    },
-    {
-      "rank": 4,
+      "rank": 2,
       "feature": "Alternative-cost keyword mechanics",
       "description": "Model evoke (sacrifice on entry), ninjutsu-style return, mayhem, buyback, encore and paradigm as alternative casts with their rider ops.",
       "cards": 2,
@@ -187,7 +100,7 @@
       ]
     },
     {
-      "rank": 5,
+      "rank": 3,
       "feature": "Per-player scope and chooser on effects",
       "description": "Add player-scope/chooser fields so each player (or the event player/chosen opponent) performs hand-shuffle, sacrifice choice, return-to-hand, draw, mana and graveyard returns.",
       "cards": 4,
@@ -231,7 +144,7 @@
       ]
     },
     {
-      "rank": 6,
+      "rank": 4,
       "feature": "Voting generalization",
       "description": "Add per-vote effects for council's dilemma and a players-finish-voting trigger.",
       "cards": 2,
@@ -259,7 +172,7 @@
       ]
     },
     {
-      "rank": 7,
+      "rank": 5,
       "feature": "Exile-and-return with delayed riders",
       "description": "Add exile with a delayed return including optional immediate return, attached Auras and returning all cards exiled by the source.",
       "cards": 3,
@@ -295,13 +208,41 @@
       ]
     },
     {
-      "rank": 8,
+      "rank": 6,
+      "feature": "Another player's optional choice on resolution",
+      "description": "Add an effect where another player decides on resolution (opponent may sacrifice, each player may discard, defending player may let you draw) with a fallback branch.",
+      "cards": 2,
+      "weightedCards": 2,
+      "weightedDecks": 72877,
+      "slotShare": 0.00008668,
+      "xmageKnown": 0,
+      "members": [
+        {
+          "name": "Orzhov Advokist",
+          "rank": 3271,
+          "decks": 50438,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The schema cannot say that only the players who put counters are then barred from attacking you until your next turn; eachPlayerMayPutCountersAndGoad would add an unwanted goad, and no restriction op is conditioned on that choice."
+        },
+        {
+          "name": "Shakedown Heavy",
+          "rank": 6677,
+          "decks": 22439,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The defending player's choice to let the controller draw (and the untap and removal from combat that follow) has no schema form; eventPlayerMayDraw lets the player draw for themselves, not choose whether the controller draws."
+        }
+      ]
+    },
+    {
+      "rank": 7,
       "feature": "Conditions on the triggering object or event player",
       "description": "Add conditions on the trigger object/event player: power equals toughness, 'other than the entering permanent', event player's own turn, defending player poisoned, cast from hand.",
-      "cards": 2,
-      "weightedCards": 1.5,
-      "weightedDecks": 70558,
-      "slotShare": 0.00008392,
+      "cards": 1,
+      "weightedCards": 1,
+      "weightedDecks": 64578,
+      "slotShare": 0.00007681,
       "xmageKnown": 1,
       "members": [
         {
@@ -311,20 +252,11 @@
           "xmageBucket": "xmage-known-classes",
           "trial": "docs/reviews/card-compiler-trial-01",
           "reason": "No Condition can test whether the spell was cast from the hand (only sourceWasCast exists), and a rebound cast from exile would wrongly create the Wizard token if the condition were approximated."
-        },
-        {
-          "name": "Breaching Leviathan",
-          "rank": 10143,
-          "decks": 11959,
-          "weight": 0.5,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No condition tests that the creature was cast from your hand, and no effect makes the tapped creatures skip their controllers' next untap steps."
         }
       ]
     },
     {
-      "rank": 9,
+      "rank": 8,
       "feature": "Reveal/exile/mill-until loops with leftovers handling",
       "description": "Add a repeat-until-predicate reveal/exile/mill op (until creature/land/instant card or N cards) with rest to bottom/graveyard and optional cast or hand.",
       "cards": 4,
@@ -369,7 +301,7 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 9,
       "feature": "Mana spend restrictions by spell/cost predicate",
       "description": "Extend ManaRestriction with predicates: costs containing X, colored spells without X, nonartifact spells only (abilities/artifact spells allowed).",
       "cards": 4,
@@ -414,7 +346,7 @@
       ]
     },
     {
-      "rank": 11,
+      "rank": 10,
       "feature": "Damage prevention variants",
       "description": "Add permanent prevent combat damage dealt by self and colored-source damage shields.",
       "cards": 1,
@@ -434,7 +366,7 @@
       ]
     },
     {
-      "rank": 12,
+      "rank": 11,
       "feature": "Shares-a-creature-type selector",
       "description": "Add a selector for cards sharing a creature type with the source or dying creature.",
       "cards": 2,
@@ -462,7 +394,7 @@
       ]
     },
     {
-      "rank": 13,
+      "rank": 12,
       "feature": "Turn-history conditions",
       "description": "Add conditions for this-turn history: attacked, descended, any player (incl. you) lost N life, nonland permanent left battlefield / spell warped, Pirates dealt combat damage, creatures died under your control.",
       "cards": 3,
@@ -498,7 +430,7 @@
       ]
     },
     {
-      "rank": 14,
+      "rank": 13,
       "feature": "Random selection of permanent, player or card",
       "description": "Add random-choice ops: random one of chosen permanents, random player per permanent with control change, random card from hand to reveal/cast.",
       "cards": 3,
@@ -534,7 +466,7 @@
       ]
     },
     {
-      "rank": 15,
+      "rank": 14,
       "feature": "Variable-count target slots and chosen-count value",
       "description": "Support 'any number of target' slots, distributing counters among them, and a Value counting the cards/targets chosen.",
       "cards": 3,
@@ -570,7 +502,7 @@
       ]
     },
     {
-      "rank": 16,
+      "rank": 15,
       "feature": "Temporary or permanent characteristic-setting effects",
       "description": "Add set-base-P/T, add/lose types and abilities, set color, and become-copy effects with durations (EOT, until next turn, permanent) and X-valued P/T.",
       "cards": 3,
@@ -602,6 +534,34 @@
           "xmageBucket": "xmage-custom-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
           "reason": "'Until end of turn, it becomes a copy of up to one other target creature' needs an optional second target that is a copy source, and the schema has no copy effect that takes an 'up to one' target slot (becomeCopyOfTarget takes a single ref)."
+        }
+      ]
+    },
+    {
+      "rank": 16,
+      "feature": "Dynamic mana-value comparand in selectors",
+      "description": "Let manaValueAtMost/AtLeast/equals take a Value (announced X, count of Shrines, graveyard permanent count, dead target's mana value) instead of a fixed number.",
+      "cards": 2,
+      "weightedCards": 2,
+      "weightedDecks": 43607,
+      "slotShare": 0.00005187,
+      "xmageKnown": 1,
+      "members": [
+        {
+          "name": "Squirming Emergence",
+          "rank": 5548,
+          "decks": 28141,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The target's mana value bound is the dynamic count of permanent cards in your graveyard, but manaValueAtMost takes only a fixed number and no graveyard return effect accepts a dynamic bound."
+        },
+        {
+          "name": "Rushed Rebirth",
+          "rank": 8620,
+          "decks": 15466,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The search filter 'creature card with lesser mana value' compares against the dead target's mana value, and manaValueAtMost takes only a fixed number, not a value taken from another object."
         }
       ]
     },
@@ -715,34 +675,6 @@
     },
     {
       "rank": 22,
-      "feature": "Face-down pile split with opponent choice",
-      "description": "Add two-pile split where an opponent chooses which pile goes to hand.",
-      "cards": 2,
-      "weightedCards": 2,
-      "weightedDecks": 35515,
-      "slotShare": 0.00004224,
-      "xmageKnown": 0,
-      "members": [
-        {
-          "name": "Hostile Negotiations",
-          "rank": 6504,
-          "decks": 23185,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema has no face-down exile pile effect in which an opponent chooses one pile for hand and the other goes to the graveyard."
-        },
-        {
-          "name": "Curator of Destinies",
-          "rank": 9950,
-          "decks": 12330,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema has no way to split the top five cards into two piles for an opponent to choose between."
-        }
-      ]
-    },
-    {
-      "rank": 23,
       "feature": "Token creation replacement generalization",
       "description": "Generalize tokenCreationReplacement to any token type (Food, Treasure, Clue), add-extra-token and choose-between-token-specs variants.",
       "cards": 1,
@@ -758,6 +690,26 @@
           "xmageBucket": "xmage-custom-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
           "reason": "tokenCreationReplacement only adds a fixed 1/1 token, and the schema cannot offer a choice between 2/2 green Cats with haste and 3/1 green Dogs with vigilance."
+        }
+      ]
+    },
+    {
+      "rank": 23,
+      "feature": "Face-down pile split with opponent choice",
+      "description": "Add two-pile split where an opponent chooses which pile goes to hand.",
+      "cards": 1,
+      "weightedCards": 1,
+      "weightedDecks": 23185,
+      "slotShare": 0.00002758,
+      "xmageKnown": 0,
+      "members": [
+        {
+          "name": "Hostile Negotiations",
+          "rank": 6504,
+          "decks": 23185,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The schema has no face-down exile pile effect in which an opponent chooses one pile for hand and the other goes to the graveyard."
         }
       ]
     },
@@ -803,26 +755,6 @@
     },
     {
       "rank": 26,
-      "feature": "Enter-with-counters rider on blink, reanimation and copy",
-      "description": "Let blink/graveyardToBattlefield/copy-as-enters ops place (variable) +1/+1 counters on the returned object.",
-      "cards": 1,
-      "weightedCards": 1,
-      "weightedDecks": 18528,
-      "slotShare": 0.00002204,
-      "xmageKnown": 0,
-      "members": [
-        {
-          "name": "Recommission",
-          "rank": 7633,
-          "decks": 18528,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The extra +1/+1 counter on a creature that enters this way has no form: graveyardToBattlefield cannot place counters, and no later effect can refer to the returned object."
-        }
-      ]
-    },
-    {
-      "rank": 27,
       "feature": "Modern keyword actions (venture, ring tempts, suspect, crime)",
       "description": "Add venture, the Ring tempts you, suspect state and commit-a-crime trigger.",
       "cards": 2,
@@ -850,7 +782,7 @@
       ]
     },
     {
-      "rank": 28,
+      "rank": 27,
       "feature": "Conditional spell cost modification",
       "description": "Extend costReduction/tax with conditions: spell cast from graveyard, target is tapped, spells targeting this creature, spells the drawing player casts.",
       "cards": 2,
@@ -879,7 +811,7 @@
       ]
     },
     {
-      "rank": 29,
+      "rank": 28,
       "feature": "Select-by-target-player scope",
       "description": "Let selectors/ops scope to a targeted player's permanents (tap all, destroy all, return each commander).",
       "cards": 1,
@@ -899,7 +831,7 @@
       ]
     },
     {
-      "rank": 30,
+      "rank": 29,
       "feature": "Counters read from events and other permanents",
       "description": "Add Values for number/kind of counters placed in the triggering event and counters on another permanent (token P/T).",
       "cards": 2,
@@ -927,7 +859,7 @@
       ]
     },
     {
-      "rank": 31,
+      "rank": 30,
       "feature": "Counterspell riders",
       "description": "Add counter variants: counter then put on battlefield under your control, counter unless pay X with tap-lands penalty, lose life per creature for countered object's controller.",
       "cards": 1,
@@ -947,7 +879,7 @@
       ]
     },
     {
-      "rank": 32,
+      "rank": 31,
       "feature": "Unless-you-do non-mana payments",
       "description": "Support 'unless you return a land / tap two creatures' as a choice with sacrifice-or-draw fallback.",
       "cards": 1,
@@ -967,7 +899,7 @@
       ]
     },
     {
-      "rank": 33,
+      "rank": 32,
       "feature": "Damage-would-kill replacement: exile instead",
       "description": "Add a this-turn replacement exiling creatures damaged by the effect that would die.",
       "cards": 1,
@@ -987,7 +919,7 @@
       ]
     },
     {
-      "rank": 34,
+      "rank": 33,
       "feature": "Ability cost forms",
       "description": "Add AbilityCost forms: exert this permanent, return a land you control to hand, exile a creature card from graveyard.",
       "cards": 1,
@@ -1080,14 +1012,6 @@
       "xmageBucket": "xmage-custom-classes",
       "trial": "docs/reviews/card-compiler-trial-02",
       "reason": "The mill-then-put-a-land step is mandatory when a land is milled and cannot be made optional, and the 2-life gain conditioned on putting a Town card has no condition over the card put into hand."
-    },
-    {
-      "name": "Congregation at Dawn",
-      "rank": 7945,
-      "decks": 17450,
-      "xmageBucket": "xmage-custom-classes",
-      "trial": "docs/reviews/card-compiler-trial-02",
-      "reason": "The schema can put searched cards on top of the library but cannot shuffle the library before placing them, so it cannot say shuffle then put the found cards on top in any order."
     },
     {
       "name": "Dream Cache",
@@ -1221,6 +1145,14 @@
       "by": "modeled"
     },
     {
+      "name": "Blue Sun's Twilight",
+      "by": "modeled"
+    },
+    {
+      "name": "Breaching Leviathan",
+      "by": "modeled"
+    },
+    {
       "name": "Break Through the Line",
       "by": "modeled"
     },
@@ -1249,7 +1181,15 @@
       "by": "modeled"
     },
     {
+      "name": "Congregation at Dawn",
+      "by": "modeled"
+    },
+    {
       "name": "Crosis's Catacombs",
+      "by": "modeled"
+    },
+    {
+      "name": "Curator of Destinies",
       "by": "modeled"
     },
     {
@@ -1370,6 +1310,10 @@
     },
     {
       "name": "Ganax, Astral Hunter",
+      "by": "modeled"
+    },
+    {
+      "name": "Go-Shintai of Hidden Cruelty",
       "by": "modeled"
     },
     {
@@ -1529,7 +1473,15 @@
       "by": "modeled"
     },
     {
+      "name": "Rakdos, Patron of Chaos",
+      "by": "modeled"
+    },
+    {
       "name": "Rat Colony",
+      "by": "modeled"
+    },
+    {
+      "name": "Recommission",
       "by": "modeled"
     },
     {
@@ -1538,6 +1490,10 @@
     },
     {
       "name": "Roiling Canopy",
+      "by": "modeled"
+    },
+    {
+      "name": "Ruin Grinder",
       "by": "modeled"
     },
     {

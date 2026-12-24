@@ -236,84 +236,6 @@
       }
     },
     {
-      "id": "planar-engineering",
-      "name": "Planar Engineering",
-      "expected": "different",
-      "origin": "PR #72 review: sacrifices one land, then another, where the card sacrifices two at once",
-      "def": {
-        "spellAbility": {
-          "kind": "spell",
-          "targets": [],
-          "effects": [
-            {
-              "op": "sacrificeOneThen",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Land"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  }
-                ]
-              },
-              "then": []
-            },
-            {
-              "op": "sacrificeOneThen",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "type",
-                    "value": "Land"
-                  },
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  }
-                ]
-              },
-              "then": []
-            },
-            {
-              "op": "searchLibrary",
-              "filter": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "supertype",
-                    "value": "Basic"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Land"
-                  }
-                ]
-              },
-              "destinations": [
-                {
-                  "zone": "battlefield",
-                  "tapped": true
-                }
-              ],
-              "count": {
-                "kind": "const",
-                "n": 4
-              }
-            },
-            {
-              "op": "shuffle"
-            }
-          ],
-          "description": "Sacrifice two lands. Search your library for four basic land cards, put them onto the battlefield tapped, then shuffle."
-        }
-      }
-    },
-    {
       "id": "curse-of-opulence",
       "name": "Curse of Opulence",
       "expected": "same",
@@ -825,142 +747,6 @@
             "targets": [],
             "effects": [],
             "description": "Whenever you draw your fifth card each turn, Alandra and Drakes you control each get +X/+X until end of turn, where X is the number of cards in your hand."
-          }
-        ]
-      }
-    },
-    {
-      "id": "mary-read-and-anne-bonny",
-      "name": "Mary Read and Anne Bonny",
-      "expected": "same",
-      "origin": "pilot chunk audit: correct",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "discardsCard",
-              "player": "you",
-              "filter": {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "subtype",
-                    "value": "Island"
-                  },
-                  {
-                    "kind": "subtype",
-                    "value": "Pirate"
-                  },
-                  {
-                    "kind": "subtype",
-                    "value": "Vehicle"
-                  }
-                ]
-              }
-            },
-            "targets": [],
-            "effects": [
-              {
-                "op": "createToken",
-                "spec": {
-                  "name": "Treasure",
-                  "typeLine": "Artifact — Treasure",
-                  "types": ["Artifact"],
-                  "subtypes": ["Treasure"],
-                  "colors": [],
-                  "power": null,
-                  "toughness": null,
-                  "manaAbilities": [
-                    {
-                      "units": [["W", "U", "B", "R", "G"]],
-                      "costs": [
-                        {
-                          "kind": "tap"
-                        },
-                        {
-                          "kind": "sacrificeSelf"
-                        }
-                      ]
-                    }
-                  ]
-                },
-                "count": {
-                  "kind": "const",
-                  "n": 1
-                },
-                "tapped": true
-              }
-            ],
-            "description": "Whenever you discard an Island, Pirate, or Vehicle card, create a tapped Treasure token."
-          }
-        ]
-      }
-    },
-    {
-      "id": "mary-read-and-anne-bonny~const-n-n",
-      "name": "Mary Read and Anne Bonny",
-      "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0].effects[0].count: const 1 + 1",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "discardsCard",
-              "player": "you",
-              "filter": {
-                "kind": "anyOf",
-                "of": [
-                  {
-                    "kind": "subtype",
-                    "value": "Island"
-                  },
-                  {
-                    "kind": "subtype",
-                    "value": "Pirate"
-                  },
-                  {
-                    "kind": "subtype",
-                    "value": "Vehicle"
-                  }
-                ]
-              }
-            },
-            "targets": [],
-            "effects": [
-              {
-                "op": "createToken",
-                "spec": {
-                  "name": "Treasure",
-                  "typeLine": "Artifact — Treasure",
-                  "types": ["Artifact"],
-                  "subtypes": ["Treasure"],
-                  "colors": [],
-                  "power": null,
-                  "toughness": null,
-                  "manaAbilities": [
-                    {
-                      "units": [["W", "U", "B", "R", "G"]],
-                      "costs": [
-                        {
-                          "kind": "tap"
-                        },
-                        {
-                          "kind": "sacrificeSelf"
-                        }
-                      ]
-                    }
-                  ]
-                },
-                "count": {
-                  "kind": "const",
-                  "n": 2
-                },
-                "tapped": true
-              }
-            ],
-            "description": "Whenever you discard an Island, Pirate, or Vehicle card, create a tapped Treasure token."
           }
         ]
       }
@@ -1547,7 +1333,7 @@
       "id": "goblin-kaboomist~const-n-n",
       "name": "Goblin Kaboomist",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0].effects[0].count: const 1 - 1",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0].effects[0].count: const 1 + 1",
       "def": {
         "triggers": [
           {
@@ -1563,7 +1349,7 @@
                 "op": "createToken",
                 "count": {
                   "kind": "const",
-                  "n": 0
+                  "n": 2
                 },
                 "spec": {
                   "name": "Land Mine",
@@ -1696,10 +1482,10 @@
       }
     },
     {
-      "id": "vincent-vengeful-atoner~drop-trigger-condition",
+      "id": "vincent-vengeful-atoner~const-n-n",
       "name": "Vincent, Vengeful Atoner",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: drop trigger condition",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0].trigger.condition.right: const 7 - 1",
       "def": {
         "triggers": [
           {
@@ -1708,6 +1494,17 @@
               "when": "dealsCombatDamageToPlayer",
               "subject": {
                 "kind": "self"
+              },
+              "condition": {
+                "kind": "compareValues",
+                "left": {
+                  "kind": "powerOfSource"
+                },
+                "cmp": ">=",
+                "right": {
+                  "kind": "const",
+                  "n": 6
+                }
               }
             },
             "optional": false,
@@ -3607,6 +3404,310 @@
               }
             ],
             "description": "Whenever equipped creature deals combat damage to a player, exile up to one target creature you own, then search your library for a basic land card. Put both cards onto the battlefield under your control, then shuffle."
+          }
+        ]
+      }
+    },
+    {
+      "id": "crawling-sensation",
+      "name": "Crawling Sensation",
+      "expected": "same",
+      "origin": "pilot chunk audit: correct",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "putIntoGraveyardFromAnywhere",
+              "subject": {
+                "kind": "permanent",
+                "selector": {
+                  "kind": "allOf",
+                  "of": [
+                    {
+                      "kind": "type",
+                      "value": "Land"
+                    },
+                    {
+                      "kind": "owner",
+                      "who": "you"
+                    }
+                  ]
+                }
+              },
+              "aggregate": true,
+              "oncePerTurn": true,
+              "fromAnyOrigin": true
+            },
+            "optional": false,
+            "targets": [],
+            "effects": [
+              {
+                "op": "createToken",
+                "spec": {
+                  "name": "Insect",
+                  "typeLine": "Token Creature — Insect",
+                  "types": ["Creature"],
+                  "subtypes": ["Insect"],
+                  "colors": ["G"],
+                  "power": 1,
+                  "toughness": 1
+                },
+                "count": {
+                  "kind": "const",
+                  "n": 1
+                }
+              }
+            ],
+            "description": "Whenever one or more land cards are put into your graveyard from anywhere for the first time each turn, create a 1/1 green Insect creature token."
+          }
+        ]
+      }
+    },
+    {
+      "id": "crawling-sensation~drop-trigger-onceperturn",
+      "name": "Crawling Sensation",
+      "expected": "different",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: drop trigger oncePerTurn",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "putIntoGraveyardFromAnywhere",
+              "subject": {
+                "kind": "permanent",
+                "selector": {
+                  "kind": "allOf",
+                  "of": [
+                    {
+                      "kind": "type",
+                      "value": "Land"
+                    },
+                    {
+                      "kind": "owner",
+                      "who": "you"
+                    }
+                  ]
+                }
+              },
+              "aggregate": true,
+              "fromAnyOrigin": true
+            },
+            "optional": false,
+            "targets": [],
+            "effects": [
+              {
+                "op": "createToken",
+                "spec": {
+                  "name": "Insect",
+                  "typeLine": "Token Creature — Insect",
+                  "types": ["Creature"],
+                  "subtypes": ["Insect"],
+                  "colors": ["G"],
+                  "power": 1,
+                  "toughness": 1
+                },
+                "count": {
+                  "kind": "const",
+                  "n": 1
+                }
+              }
+            ],
+            "description": "Whenever one or more land cards are put into your graveyard from anywhere for the first time each turn, create a 1/1 green Insect creature token."
+          }
+        ]
+      }
+    },
+    {
+      "id": "szarel-genesis-shepherd",
+      "name": "Szarel, Genesis Shepherd",
+      "expected": "same",
+      "origin": "pilot chunk audit: correct",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "sacrificed",
+              "subject": {
+                "kind": "permanent",
+                "selector": {
+                  "kind": "allOf",
+                  "of": [
+                    {
+                      "kind": "other"
+                    },
+                    {
+                      "kind": "controller",
+                      "who": "you"
+                    },
+                    {
+                      "kind": "not",
+                      "of": {
+                        "kind": "isToken"
+                      }
+                    }
+                  ]
+                }
+              },
+              "condition": {
+                "kind": "yourTurn"
+              }
+            },
+            "optional": false,
+            "targets": [
+              {
+                "kind": "creature",
+                "count": {
+                  "min": 0,
+                  "max": 1
+                },
+                "filter": {
+                  "kind": "other"
+                }
+              }
+            ],
+            "effects": [
+              {
+                "op": "putCountersEachChosen",
+                "targetSlot": 0,
+                "counter": "+1/+1",
+                "count": {
+                  "kind": "powerOfSource"
+                }
+              }
+            ],
+            "description": "Whenever you sacrifice another nontoken permanent during your turn, put a number of +1/+1 counters equal to Szarel's power on up to one other target creature."
+          }
+        ]
+      }
+    },
+    {
+      "id": "szarel-genesis-shepherd~widen-target-n-to-its-kind-drop-filter-",
+      "name": "Szarel, Genesis Shepherd",
+      "expected": "different",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: widen target 0 to its kind (drop filter)",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "sacrificed",
+              "subject": {
+                "kind": "permanent",
+                "selector": {
+                  "kind": "allOf",
+                  "of": [
+                    {
+                      "kind": "other"
+                    },
+                    {
+                      "kind": "controller",
+                      "who": "you"
+                    },
+                    {
+                      "kind": "not",
+                      "of": {
+                        "kind": "isToken"
+                      }
+                    }
+                  ]
+                }
+              },
+              "condition": {
+                "kind": "yourTurn"
+              }
+            },
+            "optional": false,
+            "targets": [
+              {
+                "kind": "creature",
+                "count": {
+                  "min": 0,
+                  "max": 1
+                }
+              }
+            ],
+            "effects": [
+              {
+                "op": "putCountersEachChosen",
+                "targetSlot": 0,
+                "counter": "+1/+1",
+                "count": {
+                  "kind": "powerOfSource"
+                }
+              }
+            ],
+            "description": "Whenever you sacrifice another nontoken permanent during your turn, put a number of +1/+1 counters equal to Szarel's power on up to one other target creature."
+          }
+        ]
+      }
+    },
+    {
+      "id": "su-chi-cave-guard",
+      "name": "Su-Chi Cave Guard",
+      "expected": "same",
+      "origin": "pilot chunk audit: correct",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "dies",
+              "subject": {
+                "kind": "self"
+              }
+            },
+            "optional": false,
+            "targets": [],
+            "effects": [
+              {
+                "op": "addMana",
+                "amount": {
+                  "kind": "const",
+                  "n": 8
+                },
+                "colors": [],
+                "fixedSymbols": ["C", "C", "C", "C", "C", "C", "C", "C"],
+                "persistent": true
+              }
+            ],
+            "description": "When this creature dies, add eight {C}. Until end of turn, you don't lose this mana as steps and phases end."
+          }
+        ]
+      }
+    },
+    {
+      "id": "su-chi-cave-guard~const-n-n",
+      "name": "Su-Chi Cave Guard",
+      "expected": "different",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0].effects[0].amount: const 8 + 1",
+      "def": {
+        "triggers": [
+          {
+            "kind": "triggered",
+            "trigger": {
+              "when": "dies",
+              "subject": {
+                "kind": "self"
+              }
+            },
+            "optional": false,
+            "targets": [],
+            "effects": [
+              {
+                "op": "addMana",
+                "amount": {
+                  "kind": "const",
+                  "n": 9
+                },
+                "colors": [],
+                "fixedSymbols": ["C", "C", "C", "C", "C", "C", "C", "C"],
+                "persistent": true
+              }
+            ],
+            "description": "When this creature dies, add eight {C}. Until end of turn, you don't lose this mana as steps and phases end."
           }
         ]
       }

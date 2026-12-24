@@ -503,8 +503,9 @@ export function spellMatchesSelector(
 /**
  * A count slot's remaining candidates under what the slot asks of its targets together: each must
  * fit within what the already-picked permanents leave of its `totalManaValueAtMost` budget (Kairi),
- * and share a creature type with all of them under `shareCreatureType` (Secret Tunnel). Without
- * either, `candidates` is returned unchanged.
+ * share a creature type with all of them under `shareCreatureType` (Secret Tunnel), and have a
+ * controller of its own under `differentControllers` (Run Away Together). Without any,
+ * `candidates` is returned unchanged.
  */
 export function withinGroupLimits(
   ctx: GameContext,
@@ -514,6 +515,8 @@ export function withinGroupLimits(
 ): ObjectId[] {
   if (spec.shareCreatureType === true)
     return candidates.filter((id) => shareACreatureType(ctx, [...picked, id]));
+  if (spec.differentControllers === true)
+    return candidates.filter((id) => haveDifferentControllers(ctx, [...picked, id]));
   const budget = spec.totalManaValueAtMost;
   if (budget === undefined) return candidates;
   const manaValue = (id: ObjectId): number => targetManaValue(ctx, id);
@@ -533,6 +536,10 @@ export function completingGroup(
   candidates: readonly ObjectId[],
 ): ObjectId[] {
   const minimum = spec.count?.min ?? 1;
+  if (spec.differentControllers === true) {
+    const controllers = new Set(candidates.map((id) => controllerOfPermanent(ctx, id)));
+    return picked.length + controllers.size >= minimum ? [...candidates] : [];
+  }
   if (spec.shareCreatureType !== true || minimum <= 1) return [...candidates];
   const typesOf = new Map(
     [...picked, ...candidates].map((id) => [id, new Set(creatureTypesOf(ctx, id))]),
@@ -553,6 +560,15 @@ function creatureTypesOf(ctx: GameContext, id: ObjectId): string[] {
   return computeCharacteristics(ctx, permanent).subtypes.filter((type) =>
     CREATURE_TYPES.includes(type),
   );
+}
+
+function controllerOfPermanent(ctx: GameContext, id: ObjectId): PlayerId | undefined {
+  return ctx.state.battlefield.find((candidate) => candidate.id === id)?.controllerId;
+}
+
+/** Whether no two of these permanents have the same controller. */
+export function haveDifferentControllers(ctx: GameContext, ids: readonly ObjectId[]): boolean {
+  return new Set(ids.map((id) => controllerOfPermanent(ctx, id))).size === ids.length;
 }
 
 /** Whether one creature type is on every one of these permanents (CR 205.3m, 702.73a). */

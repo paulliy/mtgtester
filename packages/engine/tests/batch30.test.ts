@@ -59,14 +59,6 @@ describe('batch 30', () => {
   });
 
   it('batch30-refusals', () => {
-    // A spell never expands per-player slots, so it stays unparsed.
-    expect(
-      probe(
-        'For each opponent, destroy up to one target creature that player controls.',
-        'Sorcery',
-        ['Sorcery'],
-      ).modeled,
-    ).toBe(false);
     // "That player" a second time would need the slot's player, which the reading can't bind.
     expect(
       probe(

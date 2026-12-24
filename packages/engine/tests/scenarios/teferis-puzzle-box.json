@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "card": "Teferi's Puzzle Box",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "teferis-puzzle-box-replaces-hand",
+      "title": "Teferi's Puzzle Box: the draw step of another player",
+      "clauses": [1],
+      "instructions": ["Pass to P2's draw step. P2 keeps the bottom order."],
+      "expectedOutcome": "P2's hand of Scenario Bear and Island is replaced with Swamp and Plains.",
+      "continue": {
+        "throughPrecombatMains": 2
+      },
+      "end": {
+        "turn": 5
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Teferi's Puzzle Box"]
+        },
+        "P2": {
+          "hand": ["Scenario Bear"],
+          "libraryTop": ["Island", "Swamp", "Plains", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "Keep the current bottom order"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "hand",
+            "has": ["Swamp", "Plains"],
+            "lacks": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1059,7 +1059,7 @@ function parseMoreTriggerHeads(firstLine: string, card: OracleCard): ParsedTrigg
       /^whenever (you|a player|an opponent) discards? (?:an?|(another)) (?:(.+?) )?card, (.*)$/,
     );
   if (discard !== null) {
-    const typed = discard[3] === undefined ? undefined : parseCardFilterPhrase(discard[3], card);
+    const typed = discard[3] === undefined ? undefined : parseDiscardedKind(discard[3], card);
     if (discard[3] !== undefined && typed === null) return null;
     const other = discard[2] === undefined ? undefined : { kind: 'other' as const };
     const filter =
@@ -1139,4 +1139,13 @@ export function parseTriggerHead(
   const result = parseTriggerHeadUntraced(...args);
   if (result === null) noteSlotFailure('trigger event', args[0]);
   return result;
+}
+
+/** "An Island, Pirate, or Vehicle card" (Mary Read and Anne Bonny): any of the listed kinds. */
+function parseDiscardedKind(phrase: string, card: OracleCard): Selector | null {
+  const whole = parseCardFilterPhrase(phrase, card);
+  const parts = phrase.split(/, or |, /);
+  if (whole !== null || parts.length < 2) return whole;
+  const kinds = parts.map((part) => parseCardFilterPhrase(part, card));
+  return kinds.some((kind) => kind === null) ? null : anyOf(...(kinds as Selector[]));
 }
