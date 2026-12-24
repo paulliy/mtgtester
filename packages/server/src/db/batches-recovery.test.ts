@@ -36,3 +36,29 @@ it('recovers interrupted batches in SQLite without changing completed history', 
     second: 0,
   });
 });
+
+it('closes a game the last server left running, and leaves finished games alone', () => {
+  const result = execFileSync(
+    'bun',
+    [
+      '-e',
+      `
+    import { GameStore } from './packages/server/src/db/index.ts';
+    const store = new GameStore(':memory:');
+    const db = store.db;
+    const add = db.query("INSERT INTO games (id, seed, started_at, ended_at, status) VALUES (?, 's', 't0', ?, ?)");
+    add.run('left-running', null, 'running');
+    add.run('finished', 't1', 'finished');
+    store.recoverInterruptedGames();
+    const rows = db.query('SELECT id, status, ended_at IS NOT NULL AS ended, ended_at = \\'t1\\' AS untouched FROM games ORDER BY id').all();
+    console.log(JSON.stringify(rows));
+    store.close();
+  `,
+    ],
+    { encoding: 'utf8' },
+  );
+  expect(JSON.parse(result)).toEqual([
+    { id: 'finished', status: 'finished', ended: 1, untouched: 1 },
+    { id: 'left-running', status: 'abandoned', ended: 1, untouched: 0 },
+  ]);
+});

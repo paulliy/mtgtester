@@ -34,18 +34,23 @@ export interface PreviewCard {
 
 export const useCardPreviewStore = defineStore('cardPreview', () => {
   const hovered = shallowRef<PreviewCard | null>(null);
+  /** What the pointer or the focus is on. The preview closes with it (see CardPreviewOverlay). */
+  const owner = shallowRef<Element | null>(null);
   const altHeld = ref(false);
   const cursorX = ref(0);
   const cursorY = ref(0);
 
   const previewSize = computed(() => (altHeld.value ? 'large' : 'normal'));
 
-  function show(card: PreviewCard): void {
+  /** `on` is the listening element: `event.currentTarget`. */
+  function show(card: PreviewCard, on: EventTarget | null): void {
     hovered.value = card;
+    owner.value = on instanceof Element ? on : null;
   }
 
   function hide(): void {
     hovered.value = null;
+    owner.value = null;
   }
 
   function updateCursor(x: number, y: number): void {
@@ -57,5 +62,16 @@ export const useCardPreviewStore = defineStore('cardPreview', () => {
     altHeld.value = value;
   }
 
-  return { hovered, altHeld, cursorX, cursorY, previewSize, show, hide, updateCursor, setAltHeld };
+  return {
+    hovered,
+    owner,
+    altHeld,
+    cursorX,
+    cursorY,
+    previewSize,
+    show,
+    hide,
+    updateCursor,
+    setAltHeld,
+  };
 });

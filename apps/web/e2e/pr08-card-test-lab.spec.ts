@@ -1493,7 +1493,7 @@ const ANT = 'Agitator Ant';
 const ANT_WITNESS = 'Lab Ant Priority Witness';
 const ANT_P2_BEAR = 'Lab Ant Bear';
 const ANT_P3_CUB = 'Lab Ant Cub';
-const ANT_ASK = 'put 2 +1/+1 counters on a creature you control, or put none.';
+const ANT_ASK = 'Put 2 +1/+1 counters on a creature you control, or put none.';
 
 /** The arranged board, asserted before anything is cast. */
 async function expectAntArrangement(page: Page): Promise<void> {

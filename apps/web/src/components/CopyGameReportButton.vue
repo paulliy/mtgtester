@@ -97,6 +97,12 @@ async function copyReport(): Promise<void> {
   font-size: 0.68rem;
   padding: 0.1rem 0.45rem;
 }
+/* Tall enough for a finger. */
+@media (max-width: 760px) {
+  .copy-report > button {
+    min-height: 28px;
+  }
+}
 .copy-status {
   font-size: 0.72rem;
 }

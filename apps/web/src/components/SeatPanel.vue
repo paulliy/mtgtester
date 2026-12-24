@@ -65,7 +65,7 @@ function previewCommander(
   commander: { scryfallId: string | null; name: string },
   event: MouseEvent,
 ): void {
-  cardPreview.show({ scryfallId: commander.scryfallId, name: commander.name });
+  cardPreview.show({ scryfallId: commander.scryfallId, name: commander.name }, event.currentTarget);
   cardPreview.updateCursor(event.clientX, event.clientY);
 }
 function moveCommanderPreview(event: MouseEvent): void {
@@ -466,6 +466,12 @@ header {
   padding: 0.05rem 0.4rem;
   color: var(--muted);
   background: var(--surface-2);
+}
+/* Tall enough for a finger. */
+@media (max-width: 760px) {
+  .zones-toggle {
+    min-height: 28px;
+  }
 }
 .battlefield-grid {
   flex: 1;

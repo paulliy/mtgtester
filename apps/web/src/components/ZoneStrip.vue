@@ -55,7 +55,7 @@ const overflowCount = computed(() => Math.max(0, props.cards.length - props.max)
 const cardPreview = useCardPreviewStore();
 
 function onCardEnter(card: SpectatorCard, event: MouseEvent): void {
-  cardPreview.show({ scryfallId: card.scryfallId, name: card.name });
+  cardPreview.show({ scryfallId: card.scryfallId, name: card.name }, event.currentTarget);
   cardPreview.updateCursor(event.clientX, event.clientY);
 }
 function onCardMove(event: MouseEvent): void {

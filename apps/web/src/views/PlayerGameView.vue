@@ -1762,7 +1762,7 @@ function showCardPreview(
   card: { scryfallId: string | null; name: string },
   event: MouseEvent,
 ): void {
-  cardPreview.show({ scryfallId: card.scryfallId, name: card.name });
+  cardPreview.show({ scryfallId: card.scryfallId, name: card.name }, event.currentTarget);
   cardPreview.updateCursor(event.clientX, event.clientY);
 }
 
@@ -1780,7 +1780,7 @@ function focusCardPreview(
   event: FocusEvent,
 ): void {
   const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
-  cardPreview.show({ scryfallId: card.scryfallId, name: card.name });
+  cardPreview.show({ scryfallId: card.scryfallId, name: card.name }, event.currentTarget);
   cardPreview.updateCursor(rect.right, rect.bottom);
 }
 
@@ -1904,7 +1904,7 @@ function abandon(): void {
 <template>
   <div class="player-game">
     <YourTurnFlash
-      :active="isYourTurn"
+      :active="isYourTurn && (state?.turnNumber ?? 0) > 0"
       :turn="state?.turnNumber ?? null"
       :reduced-motion="store.reducedMotion"
       :suppressed="openingHand !== null"
@@ -5558,9 +5558,22 @@ button.selected,
     padding-block: 0.4rem 0.75rem;
     background: var(--paper);
   }
+  /* One line of "Yield to this ability (…)": a long ability would cover the stack above it. */
+  .decision .pinned button.secondary:last-child {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
   /* As tall as the other answers, so a finger can hit a row that has no yield link beside it. */
   .playable-list button {
     min-height: 44px;
+  }
+  /* As tall as the zone buttons they sit beside, for a finger. */
+  .cmdr-peek,
+  .foot-label,
+  .pile-close {
+    min-height: 28px;
   }
   .combat-strip :deep(.lane-confirm) {
     display: none;

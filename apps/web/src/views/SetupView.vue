@@ -2135,6 +2135,11 @@ p {
     flex: 0 0 auto;
     height: 31rem;
   }
+  /* This page scrolls, so a long line can wrap rather than lose its end. */
+  .plate-v {
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
 }
 @media (max-width: 760px) {
   .stage {

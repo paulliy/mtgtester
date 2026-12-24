@@ -7,7 +7,7 @@
  * card lives: the printed card image plus its live state, or a text frame for a token, which has
  * no printing to show.
  */
-import { computed } from 'vue';
+import { computed, watch } from 'vue';
 import CardImage from './CardImage.vue';
 import { useCardPreviewStore } from '../stores/cardPreview';
 
@@ -31,6 +31,23 @@ const PHONE_WIDTH = 900;
 const DECISION_SHARE = 0.42;
 
 const card = computed(() => store.hovered);
+
+/**
+ * A card that is played, dies or leaves the stack takes its element with it, and the browser sends
+ * no `mouseleave` for a removed element. Without this the preview would stay over the board until
+ * the pointer crossed another card, which on a phone means until another card is tapped.
+ */
+watch(
+  () => store.owner,
+  (owner, _previous, onCleanup) => {
+    if (owner === null) return;
+    const observer = new MutationObserver(() => {
+      if (!owner.isConnected) store.hide();
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+    onCleanup(() => observer.disconnect());
+  },
+);
 
 /**
  * A card with no printing — a token made from the catalog, a face-down permanent — gets a text
