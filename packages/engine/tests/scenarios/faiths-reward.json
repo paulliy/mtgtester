@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "card": "Faith's Reward",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Wipe",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Destroy all creatures."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "faiths-reward-this-turn-only",
+      "title": "Faith's Reward: only what died this turn",
+      "clauses": [1],
+      "instructions": ["Destroy your Scenario Bear with Scenario Wipe, then cast Faith's Reward."],
+      "expectedOutcome": "Scenario Bear returns. Scenario Ogre was already in the graveyard, so it stays.",
+      "seats": {
+        "P1": {
+          "hand": ["Faith's Reward", "Scenario Wipe"],
+          "battlefield": ["Scenario Bear", "Plains", "Plains", "Plains", "Plains", "Plains"],
+          "graveyard": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Wipe/"
+        },
+        {
+          "player": "P1",
+          "choose": "Pass priority"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Faith's Reward/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"],
+            "lacks": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

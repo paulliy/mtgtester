@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "card": "Dominating Vampire",
+  "supportCards": [
+    {
+      "name": "Scenario Vampire",
+      "typeLine": "Creature — Vampire",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Hulk",
+      "typeLine": "Creature — Beast",
+      "manaCost": "{2}{G}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "dominating-vampire-counts-vampires",
+      "title": "Dominating Vampire: the bound is two Vampires",
+      "clauses": [1],
+      "instructions": [
+        "Cast Dominating Vampire with another Vampire and take P2's tapped Scenario Bear."
+      ],
+      "expectedOutcome": "P1 controls Scenario Bear, untapped and with haste. Scenario Hulk, with mana value 3, can't be chosen.",
+      "seats": {
+        "P1": {
+          "hand": ["Dominating Vampire"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Scenario Vampire"]
+        },
+        "P2": {
+          "battlefield": [
+            "Scenario Hulk",
+            {
+              "card": "Scenario Bear",
+              "tapped": true
+            },
+            "Scenario Ogre"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Dominating Vampire/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Targets for/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Bear",
+            "player": "P1",
+            "equals": false
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Bear",
+            "player": "P1",
+            "has": ["haste"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -40665,12 +40665,14 @@
           "engineTestIds": [
             "cards/nyx-lotus.test.ts::nyx-lotus-pays-beside-a-sacrifice",
             "cards/nyx-lotus.test.ts::nyx-lotus-cannot-pay-four",
-            "cards/nyx-lotus.test.ts::nyx-lotus-pays-after-a-permanent-entered"
+            "cards/nyx-lotus.test.ts::nyx-lotus-pays-after-a-permanent-entered",
+            "cards/nyx-lotus.test.ts::nyx-lotus-beside-your-own-animated-lands"
           ],
           "viewerScenarioIds": [
             "nyx-lotus-pays-beside-a-sacrifice",
             "nyx-lotus-cannot-pay-four",
-            "nyx-lotus-pays-after-a-permanent-entered"
+            "nyx-lotus-pays-after-a-permanent-entered",
+            "nyx-lotus-beside-your-own-animated-lands"
           ]
         }
       ],
@@ -44185,6 +44187,1225 @@
             "damage-and-loss-statics.test.ts::Beguiler of Wills: the bound is checked again on resolution"
           ],
           "viewerScenarioIds": ["beguiler-of-wills-beguile"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ee00a42d-6ee4-4e46-92d6-62e8e5910880": {
+      "name": "Oath of Teferi",
+      "oracleSha256": "4aa9e9f031db199fcc67d82cc81062743f0aa64ce5fde1450ebadcf1a1baed32",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When Oath of Teferi enters, exile another target permanent you control. Return it to the battlefield under its owner's control at the beginning of the next end step.",
+          "implementation": [
+            "interpreter: exile another target permanent you control until the next end step"
+          ],
+          "engineTestIds": ["cards/oath-of-teferi.test.ts::oath-of-teferi-twice"],
+          "viewerScenarioIds": ["oath-of-teferi-twice"]
+        },
+        {
+          "oracleText": "You may activate the loyalty abilities of planeswalkers you control twice each turn rather than only once.",
+          "implementation": ["interpreter: loyalty abilities twice each turn"],
+          "engineTestIds": [
+            "cards/oath-of-teferi.test.ts::oath-of-teferi-twice",
+            "permission-statics.test.ts::Oath of Teferi: any two loyalty abilities, and no third",
+            "permission-statics.test.ts::Oath of Teferi: another player's Oath doesn't help"
+          ],
+          "viewerScenarioIds": ["oath-of-teferi-twice"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "4abb227a-534e-4300-9009-065a10f10e8a": {
+      "name": "Inquisitive Glimmer",
+      "oracleSha256": "89090024d9c557ccf168645fa54a29880d166c69d69c8b0b47f51a39af811301",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Enchantment spells you cast cost {1} less to cast.",
+          "implementation": ["interpreter: enchantment spells you cast cost {1} less"],
+          "engineTestIds": ["cards/inquisitive-glimmer.test.ts::inquisitive-glimmer-room"],
+          "viewerScenarioIds": ["inquisitive-glimmer-room"]
+        },
+        {
+          "oracleText": "Unlock costs you pay cost {1} less.",
+          "implementation": ["interpreter: unlock costs you pay cost {1} less"],
+          "engineTestIds": [
+            "cards/inquisitive-glimmer.test.ts::inquisitive-glimmer-room",
+            "permission-statics.test.ts::Inquisitive Glimmer: unlocking a door costs {1} less, for its controller only"
+          ],
+          "viewerScenarioIds": ["inquisitive-glimmer-room"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "da82ca96-a613-4d00-9e6b-1fece4fc23d0": {
+      "name": "Nowhere to Run",
+      "oracleSha256": "a871a993741ce9b5e5eb0b6eb6764b34dfd52eefd8a841b216f87625febee65a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flash",
+          "implementation": ["interpreter: flash"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When this enchantment enters, target creature an opponent controls gets -3/-3 until end of turn.",
+          "implementation": ["interpreter: target creature an opponent controls gets -3/-3"],
+          "engineTestIds": ["cards/nowhere-to-run.test.ts::nowhere-to-run-warden"],
+          "viewerScenarioIds": ["nowhere-to-run-warden"]
+        },
+        {
+          "oracleText": "Creatures your opponents control can be the targets of spells and abilities as though they didn't have hexproof. Ward abilities of those creatures don't trigger.",
+          "implementation": [
+            "interpreter: hexproof is ignored and ward doesn’t trigger for opponents’ creatures"
+          ],
+          "engineTestIds": [
+            "cards/nowhere-to-run.test.ts::nowhere-to-run-warden",
+            "permission-statics.test.ts::Nowhere to Run: hexproof is ignored and ward doesn't trigger"
+          ],
+          "viewerScenarioIds": ["nowhere-to-run-warden"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "93695c16-c441-492d-af12-b57df9739846": {
+      "name": "Detection Tower",
+      "oracleSha256": "3d212ffd3e612c7f7cd504879830f79c25f3e5fdf7ddb79af3cb966f541a13ad",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {C}.",
+          "implementation": ["interpreter: tap for colorless"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{1}, {T}: Until end of turn, your opponents and creatures your opponents control with hexproof can be the targets of spells and abilities you control as though they didn't have hexproof.",
+          "implementation": [
+            "interpreter: opponents and their creatures can be targeted despite hexproof this turn"
+          ],
+          "engineTestIds": [
+            "cards/detection-tower.test.ts::detection-tower-reveal",
+            "permission-statics.test.ts::Detection Tower: players and creatures lose the shield for your spells only"
+          ],
+          "viewerScenarioIds": ["detection-tower-reveal"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "069c3c87-81a8-4d2a-ad2f-8d3243d0e3db": {
+      "name": "Indomitable Might",
+      "oracleSha256": "d1bdf335a809a2c9c371bea078f377a1f0be6716875e6454373f1a06ec699c5f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flash",
+          "implementation": ["interpreter: flash"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Enchant creature",
+          "implementation": ["interpreter: enchant creature"],
+          "engineTestIds": ["cards/indomitable-might.test.ts::indomitable-might-through"],
+          "viewerScenarioIds": ["indomitable-might-through"]
+        },
+        {
+          "oracleText": "Enchanted creature gets +3/+3.",
+          "implementation": ["interpreter: +3/+3"],
+          "engineTestIds": ["cards/indomitable-might.test.ts::indomitable-might-through"],
+          "viewerScenarioIds": ["indomitable-might-through"]
+        },
+        {
+          "oracleText": "Enchanted creature's controller may have it assign its combat damage as though it weren't blocked.",
+          "implementation": [
+            "interpreter: its controller may assign its combat damage as though it weren’t blocked"
+          ],
+          "engineTestIds": [
+            "cards/indomitable-might.test.ts::indomitable-might-through",
+            "permission-statics.test.ts::Indomitable Might: the creature's controller chooses, blocked or not"
+          ],
+          "viewerScenarioIds": ["indomitable-might-through"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "8a76a9b9-3127-45fe-b20f-a8f643276281": {
+      "name": "Containment Priest",
+      "oracleSha256": "a1330c9afcccb97795642188da6a1ee6044f9c64a1e458b99b3efd50725492fc",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flash",
+          "implementation": ["interpreter: flash"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "If a nontoken creature would enter and it wasn't cast, exile it instead.",
+          "implementation": [
+            "interpreter: a nontoken creature that wasn’t cast is exiled instead of entering"
+          ],
+          "engineTestIds": [
+            "cards/containment-priest.test.ts::containment-priest-reanimate",
+            "permission-statics.test.ts::Containment Priest: reanimated, blinked and searched creatures are exiled",
+            "permission-statics.test.ts::Containment Priest: tokens and cast creatures enter"
+          ],
+          "viewerScenarioIds": ["containment-priest-reanimate"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f72558f5-ac5c-4efa-b01b-439bc0bbf18d": {
+      "name": "Nemata, Primeval Warden",
+      "oracleSha256": "45a07ca58a8169621d359b1a42eeb0ac74e8336d309e679f02c75b215ddc3411",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Reach",
+          "implementation": ["interpreter: reach"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "If a creature an opponent controls would die, exile it instead. When you do, create a 1/1 green Saproling creature token.",
+          "implementation": [
+            "interpreter: opponents’ dying creatures are exiled; a reflexive trigger creates a Saproling"
+          ],
+          "engineTestIds": [
+            "cards/nemata-primeval-warden.test.ts::nemata-primeval-warden-grow",
+            "cards/nemata-primeval-warden.test.ts::nemata-primeval-warden-draw",
+            "permission-statics.test.ts::Nemata, Primeval Warden: a token for each creature an opponent loses",
+            "permission-statics.test.ts::Nemata, Primeval Warden: an opponent's token counts too",
+            "permission-statics.test.ts::Nemata, Primeval Warden: the dying creature's controller picks one of several effects"
+          ],
+          "viewerScenarioIds": ["nemata-primeval-warden-grow", "nemata-primeval-warden-draw"]
+        },
+        {
+          "oracleText": "{G}, Sacrifice a Saproling: Nemata gets +2/+2 until end of turn.",
+          "implementation": ["interpreter: sacrifice a Saproling for +2/+2"],
+          "engineTestIds": ["cards/nemata-primeval-warden.test.ts::nemata-primeval-warden-grow"],
+          "viewerScenarioIds": ["nemata-primeval-warden-grow"]
+        },
+        {
+          "oracleText": "{1}{B}, Sacrifice two Saprolings: Draw a card.",
+          "implementation": ["interpreter: sacrifice two Saprolings to draw a card"],
+          "engineTestIds": ["cards/nemata-primeval-warden.test.ts::nemata-primeval-warden-draw"],
+          "viewerScenarioIds": ["nemata-primeval-warden-draw"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "aab55af7-8084-47b6-910f-75a75a6313a4": {
+      "name": "Jubilant Skybonder",
+      "oracleSha256": "093f80461afc2685262613f2defc6940855384e856eb8a051ad42827bac9250e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: flying"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Creatures you control with flying have \"Spells your opponents cast that target this creature cost {2} more to cast.\"",
+          "implementation": [
+            "interpreter: opponents’ spells cost {2} more for each creature with flying they target"
+          ],
+          "engineTestIds": [
+            "cards/jubilant-skybonder.test.ts::jubilant-skybonder-tax",
+            "permission-statics.test.ts::Jubilant Skybonder: {2} more for each creature with flying"
+          ],
+          "viewerScenarioIds": ["jubilant-skybonder-tax"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "df561b38-fe2a-4db9-a9d4-ec25b1c7572a": {
+      "name": "Kasmina, Enigmatic Mentor",
+      "oracleSha256": "67cc92b09debdcd52123111960cd4eb7267a892e6c770173fd47c7572be4cb7e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Spells your opponents cast that target a creature or planeswalker you control cost {2} more to cast.",
+          "implementation": [
+            "interpreter: opponents’ spells that target a creature or planeswalker cost {2} more"
+          ],
+          "engineTestIds": [
+            "cards/kasmina-enigmatic-mentor.test.ts::kasmina-enigmatic-mentor-tax",
+            "permission-statics.test.ts::Kasmina, Enigmatic Mentor: {2} more once, however many it targets",
+            "permission-statics.test.ts::Kasmina, Enigmatic Mentor: planeswalkers count, players and your own spells do not"
+          ],
+          "viewerScenarioIds": ["kasmina-enigmatic-mentor-tax"]
+        },
+        {
+          "oracleText": "−2: Create a 2/2 blue Wizard creature token. Draw a card, then discard a card.",
+          "implementation": ["interpreter: a 2/2 Wizard token, then draw and discard"],
+          "engineTestIds": [
+            "cards/kasmina-enigmatic-mentor.test.ts::kasmina-enigmatic-mentor-wizard"
+          ],
+          "viewerScenarioIds": ["kasmina-enigmatic-mentor-wizard"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "857d94f7-113c-45a4-a88a-5d087347d57f": {
+      "name": "Leonin Shikari",
+      "oracleSha256": "fa0f7dccfba5a70ed12e4f5e0920a2ba07c81f1d838b9f38801fbd3eca3fc2a0",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "You may activate equip abilities any time you could cast an instant.",
+          "implementation": ["interpreter: equip abilities at instant speed"],
+          "engineTestIds": [
+            "cards/leonin-shikari.test.ts::leonin-shikari-ambush",
+            "permission-statics.test.ts::Leonin Shikari: equip on an opponent's turn, and nobody else's equipment"
+          ],
+          "viewerScenarioIds": ["leonin-shikari-ambush"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "5641c831-5254-4ef2-ba48-328d86007479": {
+      "name": "O-Naginata",
+      "oracleSha256": "d8af1315a904212d14ea5223bb92ad1c14b60aa3d7e4b43fccd2f2f1e3b7c3ad",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This Equipment can be attached only to a creature with power 3 or greater.",
+          "implementation": ["interpreter: attached only to a creature with power 3 or greater"],
+          "engineTestIds": [
+            "cards/o-naginata.test.ts::o-naginata-falls-off",
+            "permission-statics.test.ts::O-Naginata: it needs 3 power to stay on, its own bonus included"
+          ],
+          "viewerScenarioIds": ["o-naginata-falls-off"]
+        },
+        {
+          "oracleText": "Equipped creature gets +3/+0 and has trample.",
+          "implementation": ["interpreter: +3/+0 and trample"],
+          "engineTestIds": ["cards/o-naginata.test.ts::o-naginata-falls-off"],
+          "viewerScenarioIds": ["o-naginata-falls-off"]
+        },
+        {
+          "oracleText": "Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+          "implementation": ["interpreter: equip {2}"],
+          "engineTestIds": ["cards/o-naginata.test.ts::o-naginata-falls-off"],
+          "viewerScenarioIds": ["o-naginata-falls-off"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f9d72bd4-8b4c-47bb-9361-a8cb5e5f64cb": {
+      "name": "Frenzied Saddlebrute",
+      "oracleSha256": "eeec9add3174b7d3cd0abdbab8c158ffab795402b9e4bd24299a7bde554330ee",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Haste",
+          "implementation": ["interpreter: haste"],
+          "engineTestIds": ["cards/frenzied-saddlebrute.test.ts::frenzied-saddlebrute-rush"],
+          "viewerScenarioIds": ["frenzied-saddlebrute-rush"]
+        },
+        {
+          "oracleText": "All creatures can attack your opponents and planeswalkers your opponents control as though those creatures had haste.",
+          "implementation": [
+            "interpreter: all creatures can attack its controller’s opponents as though they had haste"
+          ],
+          "engineTestIds": [
+            "cards/frenzied-saddlebrute.test.ts::frenzied-saddlebrute-rush",
+            "permission-statics.test.ts::Frenzied Saddlebrute: new creatures may attack its controller's opponents, not its controller"
+          ],
+          "viewerScenarioIds": ["frenzied-saddlebrute-rush"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "cadf7be1-4a74-4163-bb2f-6bfbbb557973": {
+      "name": "Siege Behemoth",
+      "oracleSha256": "bd7d9a5c0e6d16df32a3a47d2335724557cd5f076a43e8080ad25a11d89aa3cc",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Hexproof",
+          "implementation": ["interpreter: hexproof"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "As long as this creature is attacking, for each creature you control, you may have that creature assign its combat damage as though it weren't blocked.",
+          "implementation": [
+            "interpreter: while it attacks, your creatures may assign combat damage as though they weren’t blocked"
+          ],
+          "engineTestIds": [
+            "cards/siege-behemoth.test.ts::siege-behemoth-stampede",
+            "permission-statics.test.ts::Siege Behemoth: every creature you control, only while it attacks"
+          ],
+          "viewerScenarioIds": ["siege-behemoth-stampede"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b5d5dd1f-2d31-4849-8cb9-08354dd48d31": {
+      "name": "Feral Hydra",
+      "oracleSha256": "d0f9e5aaa9babdaa9e0f6e2fb91fa7e9b2a122d120f173ada839c317c72dba84",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This creature enters with X +1/+1 counters on it.",
+          "implementation": ["interpreter: enters with X +1/+1 counters"],
+          "engineTestIds": ["cards/feral-hydra.test.ts::feral-hydra-feed"],
+          "viewerScenarioIds": ["feral-hydra-feed"]
+        },
+        {
+          "oracleText": "{3}: Put a +1/+1 counter on this creature. Any player may activate this ability.",
+          "implementation": ["interpreter: any player may pay {3} for a +1/+1 counter"],
+          "engineTestIds": [
+            "cards/feral-hydra.test.ts::feral-hydra-feed",
+            "permission-statics.test.ts::Feral Hydra: an opponent may pay for the counter"
+          ],
+          "viewerScenarioIds": ["feral-hydra-feed"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "3b7e7a11-bf59-413d-8796-640d17c2c1c6": {
+      "name": "Nephalia Academy",
+      "oracleSha256": "71e096b8ca0277c387fdf2d64e82703d582bb6c71f356a421cacaa93cc502942",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "If a spell or ability an opponent controls causes you to discard a card, you may reveal that card and put it on top of your library instead of putting it anywhere else.",
+          "implementation": [
+            "interpreter: a card an opponent makes you discard may go on top of your library"
+          ],
+          "engineTestIds": [
+            "cards/nephalia-academy.test.ts::nephalia-academy-keep",
+            "permission-statics.test.ts::Nephalia Academy: reveal it and keep it on top, or not",
+            "permission-statics.test.ts::Nephalia Academy: your own discard goes to the graveyard"
+          ],
+          "viewerScenarioIds": ["nephalia-academy-keep"]
+        },
+        {
+          "oracleText": "{T}: Add {C}.",
+          "implementation": ["interpreter: tap for colorless"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "2441696b-a9ba-4813-ba2e-e71f85281d05": {
+      "name": "Wilt-Leaf Liege",
+      "oracleSha256": "ed0fc43efa8736b7abca28e780da869a28786045bf3216a0896e028ae032b10d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "({G/W} can be paid with either {G} or {W}.)",
+          "implementation": ["interpreter: reminder text"],
+          "engineTestIds": ["cards/wilt-leaf-liege.test.ts::wilt-leaf-liege-discard"],
+          "viewerScenarioIds": ["wilt-leaf-liege-discard"]
+        },
+        {
+          "oracleText": "Other green creatures you control get +1/+1.",
+          "implementation": ["interpreter: other green creatures you control get +1/+1"],
+          "engineTestIds": ["cards/wilt-leaf-liege.test.ts::wilt-leaf-liege-discard"],
+          "viewerScenarioIds": ["wilt-leaf-liege-discard"]
+        },
+        {
+          "oracleText": "Other white creatures you control get +1/+1.",
+          "implementation": ["interpreter: other white creatures you control get +1/+1"],
+          "engineTestIds": ["cards/wilt-leaf-liege.test.ts::wilt-leaf-liege-discard"],
+          "viewerScenarioIds": ["wilt-leaf-liege-discard"]
+        },
+        {
+          "oracleText": "If a spell or ability an opponent controls causes you to discard this card, put it onto the battlefield instead of putting it into your graveyard.",
+          "implementation": [
+            "interpreter: enters instead of going to the graveyard when an opponent makes you discard it"
+          ],
+          "engineTestIds": [
+            "cards/wilt-leaf-liege.test.ts::wilt-leaf-liege-discard",
+            "permission-statics.test.ts::Wilt-Leaf Liege: onto the battlefield for an opponent's discard only"
+          ],
+          "viewerScenarioIds": ["wilt-leaf-liege-discard"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "bb9e77c0-eb94-4bba-9b71-1935be280b75": {
+      "name": "Masako the Humorless",
+      "oracleSha256": "6469cf524a3bec95afc82b62223d8c34452dd6fc9231a11b357067f9408b6306",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flash",
+          "implementation": ["interpreter: flash"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Tapped creatures you control can block as though they were untapped.",
+          "implementation": ["interpreter: tapped creatures you control can block"],
+          "engineTestIds": [
+            "cards/masako-the-humorless.test.ts::masako-the-humorless-block",
+            "permission-statics.test.ts::Masako the Humorless: tapped creatures you control block"
+          ],
+          "viewerScenarioIds": ["masako-the-humorless-block"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "0523e271-5e0b-4e4b-9eac-86f915d18952": {
+      "name": "Head of the Hunt",
+      "oracleSha256": "cf0a703d8a43995dc4a38fd0a89725a0973e966e80a8cc877bd4d4e1d04d1535",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flash",
+          "implementation": ["interpreter: flash"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "If a creature an opponent controls would die, exile it instead. When you do, create a 2/2 green Wolf creature token.",
+          "implementation": [
+            "interpreter: opponents’ dying creatures are exiled; a reflexive trigger creates a Wolf"
+          ],
+          "engineTestIds": [
+            "cards/head-of-the-hunt.test.ts::head-of-the-hunt-wolf",
+            "permission-statics.test.ts::Head of the Hunt: a token for each creature an opponent loses"
+          ],
+          "viewerScenarioIds": ["head-of-the-hunt-wolf"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d96763a0-6a6e-4520-899a-468b4bb307c8": {
+      "name": "Mass Mutiny",
+      "oracleSha256": "004869033b47cb75e4ab0e2eb686899ac1a9de0e913d09241c633133ade24655",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "For each opponent, gain control of up to one target creature that player controls until end of turn. Untap those creatures. They gain haste until end of turn.",
+          "implementation": [
+            "interpreter: one optional target per opponent; gainControlEachChosen with untap and haste"
+          ],
+          "engineTestIds": [
+            "cards/mass-mutiny.test.ts::mass-mutiny-one-each",
+            "batch66.test.ts::mass-mutiny-each",
+            "batch66.test.ts::mass-mutiny-returns"
+          ],
+          "viewerScenarioIds": ["mass-mutiny-one-each"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "290faa28-450e-4797-9a8f-642d8af3f82a": {
+      "name": "Run Away Together",
+      "oracleSha256": "806822f76ac42e0ff4ebf6b7fddaf807994ed9226ad100b7d4d46e1a87036b3c",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Choose two target creatures controlled by different players. Return those creatures to their owners' hands.",
+          "implementation": ["interpreter: two targets with different controllers; returnToHand"],
+          "engineTestIds": [
+            "cards/run-away-together.test.ts::run-away-together-two-players",
+            "batch66.test.ts::run-away-together-pair",
+            "batch66.test.ts::run-away-together-stolen"
+          ],
+          "viewerScenarioIds": ["run-away-together-two-players"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "64824ae5-efab-4b55-9d3c-b9c690bad857": {
+      "name": "Essence Flux",
+      "oracleSha256": "4628d8059cdebbd932d04207481937898a72dfef72c4edf3cd64f6fe47b108b0",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Exile target creature you control, then return that card to the battlefield under its owner's control. If it's a Spirit, put a +1/+1 counter on it.",
+          "implementation": [
+            "interpreter: blinkTarget; a counter if the returned permanent matches"
+          ],
+          "engineTestIds": [
+            "cards/essence-flux.test.ts::essence-flux-spirit-counter",
+            "batch66.test.ts::essence-flux-spirit",
+            "batch66.test.ts::essence-flux-other"
+          ],
+          "viewerScenarioIds": ["essence-flux-spirit-counter"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "bbf9494c-c4bb-4d36-98fe-8387846b342e": {
+      "name": "Rings of Brighthearth",
+      "oracleSha256": "e7892919ffe373585ed133320d846ad480adf47bf3969ff937bb36b6fd98598e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever you activate an ability, if it isn't a mana ability, you may pay {2}. If you do, copy that ability. You may choose new targets for the copy.",
+          "implementation": ["interpreter: activatesAbility trigger; pay {2} to copy the ability"],
+          "engineTestIds": [
+            "cards/rings-of-brighthearth.test.ts::rings-of-brighthearth-copies-ability",
+            "batch66.test.ts::rings-of-brighthearth-copy",
+            "batch66.test.ts::rings-of-brighthearth-decline"
+          ],
+          "viewerScenarioIds": ["rings-of-brighthearth-copies-ability"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "fa9677d2-1535-4c57-baa8-c0408e15da47": {
+      "name": "Veteran Explorer",
+      "oracleSha256": "78fdfdd0d7f4af8b0fcf011b46d6ec97bdce52dd043b2154d2f847be0257e2e8",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When this creature dies, each player may search their library for up to two basic land cards, put them onto the battlefield, then shuffle.",
+          "implementation": [
+            "interpreter: dies trigger; playersSearchLibrary, optional, up to two"
+          ],
+          "engineTestIds": [
+            "cards/veteran-explorer.test.ts::veteran-explorer-each-may-search",
+            "batch66.test.ts::veteran-explorer-two"
+          ],
+          "viewerScenarioIds": ["veteran-explorer-each-may-search"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "82e6da87-f8a4-4897-bf0f-c0f2cd06b8b1": {
+      "name": "Heartwood Storyteller",
+      "oracleSha256": "d841030a346bb7c77af8448e0c50e4a3c80e2d5cb14f9e2496ed5ca835eda4be",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever a player casts a noncreature spell, each of that player's opponents may draw a card.",
+          "implementation": ["interpreter: eachPlayerMayDraw except the caster"],
+          "engineTestIds": [
+            "cards/heartwood-storyteller.test.ts::heartwood-storyteller-opponents-may-draw",
+            "batch66.test.ts::heartwood-storyteller-opponents"
+          ],
+          "viewerScenarioIds": ["heartwood-storyteller-opponents-may-draw"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f22665cd-4710-48df-83c1-3c9081097cb5": {
+      "name": "Hedge Shredder",
+      "oracleSha256": "2608ae1888b7d193a0c10c0d98dff4522067a83d63a2c57805ce2e4bc060de01",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever this Vehicle attacks, you may mill two cards.",
+          "implementation": ["interpreter: attack trigger; may mill two"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever one or more land cards are put into your graveyard from your library, put them onto the battlefield tapped.",
+          "implementation": ["interpreter: graveyardEventCardsToBattlefield, tapped"],
+          "engineTestIds": [
+            "cards/hedge-shredder.test.ts::hedge-shredder-milled-lands",
+            "batch66.test.ts::hedge-shredder-lands"
+          ],
+          "viewerScenarioIds": ["hedge-shredder-milled-lands"]
+        },
+        {
+          "oracleText": "Crew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)",
+          "implementation": ["crew"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "2fbb6703-3517-4117-9ca4-45e90a6216ce": {
+      "name": "Faith's Reward",
+      "oracleSha256": "f2530c7cfe1034d60e5c9905b184dfa303e461ab009bbe1e6bdb2d2fd680268b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Return to the battlefield all permanent cards in your graveyard that were put there from the battlefield this turn.",
+          "implementation": [
+            "interpreter: return every permanent card put into the graveyard from the battlefield this turn"
+          ],
+          "engineTestIds": [
+            "cards/faiths-reward.test.ts::faiths-reward-this-turn-only",
+            "batch66.test.ts::faiths-reward-returns"
+          ],
+          "viewerScenarioIds": ["faiths-reward-this-turn-only"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "37abcc92-9466-47ea-9e0b-5eda2eb62c8e": {
+      "name": "Teferi's Puzzle Box",
+      "oracleSha256": "911a09eff2cc7a5213c582710eefcfd23a288772a561e19f620cc61f63182c03",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of each player's draw step, that player puts the cards in their hand on the bottom of their library in any order, then draws that many cards.",
+          "implementation": ["interpreter: draw step trigger; handToLibraryBottomThenDraw"],
+          "engineTestIds": [
+            "cards/teferis-puzzle-box.test.ts::teferis-puzzle-box-replaces-hand",
+            "batch66.test.ts::teferis-puzzle-box-cycle"
+          ],
+          "viewerScenarioIds": ["teferis-puzzle-box-replaces-hand"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "690bd111-5b32-4156-b650-9afad3d6ef3d": {
+      "name": "Clone Legion",
+      "oracleSha256": "3b76f1f47a8e5a6883b37b189c06e9966d5324c7d8a25813a256dfeca9599322",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "For each creature target player controls, create a token that's a copy of that creature.",
+          "implementation": [
+            "interpreter: createTokenCopiesOfEach controlled by the target player"
+          ],
+          "engineTestIds": [
+            "cards/clone-legion.test.ts::clone-legion-copies-each",
+            "batch66.test.ts::clone-legion-copies"
+          ],
+          "viewerScenarioIds": ["clone-legion-copies-each"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a27445db-33f2-4571-98b5-83206b797484": {
+      "name": "Shared Animosity",
+      "oracleSha256": "211fc058d72ab41a03bd2c6589cab2bbfe245e35fad2eeb416bd2c3d9cec873a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever a creature you control attacks, it gets +1/+0 until end of turn for each other attacking creature that shares a creature type with it.",
+          "implementation": [
+            "interpreter: attack trigger; +1/+0 for each other attacker that shares a type"
+          ],
+          "engineTestIds": [
+            "cards/shared-animosity.test.ts::shared-animosity-shares-type",
+            "batch66.test.ts::shared-animosity-count"
+          ],
+          "viewerScenarioIds": ["shared-animosity-shares-type"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d08ce18a-0fd9-47ac-ad2f-6934b60070f1": {
+      "name": "Rakdos, Patron of Chaos",
+      "oracleSha256": "4c860e081c053101906f89a99dfc65e7bf9c617f9051b15a2f53fe4ef681bbdf",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying, trample",
+          "implementation": ["static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "At the beginning of your end step, target opponent may sacrifice two nonland, nontoken permanents of their choice. If they don't, you draw two cards.",
+          "implementation": [
+            "interpreter: the target opponent may sacrifice two; otherwise draw two"
+          ],
+          "engineTestIds": [
+            "cards/rakdos-patron-of-chaos.test.ts::rakdos-patron-of-chaos-they-sacrifice",
+            "batch66.test.ts::rakdos-patron-of-chaos-sacrifice",
+            "batch66.test.ts::rakdos-patron-of-chaos-draw"
+          ],
+          "viewerScenarioIds": ["rakdos-patron-of-chaos-they-sacrifice"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ff8cf669-a38a-44ae-baff-420f59492371": {
+      "name": "Go-Shintai of Hidden Cruelty",
+      "oracleSha256": "4c472f96f1217f18aea7718220824f9532fd06eec3ee8203d73ae2d3396eea5f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Deathtouch",
+          "implementation": ["static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "At the beginning of your end step, you may pay {1}. When you do, destroy target creature with toughness X or less, where X is the number of Shrines you control.",
+          "implementation": [
+            "interpreter: pay {1}; a reflexive destroy with toughness at most the number of Shrines"
+          ],
+          "engineTestIds": [
+            "cards/go-shintai-of-hidden-cruelty.test.ts::go-shintai-of-hidden-cruelty-toughness-bound",
+            "batch66.test.ts::go-shintai-bound"
+          ],
+          "viewerScenarioIds": ["go-shintai-of-hidden-cruelty-toughness-bound"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a311daab-40dc-4433-9ed8-feab7c558bbf": {
+      "name": "Gishath, Sun's Avatar",
+      "oracleSha256": "5cfe4542acaad067db23cf5ee1d7d324d97e96fbff96d37bd37ef037623fdfeb",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Vigilance, trample, haste",
+          "implementation": ["static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever Gishath deals combat damage to a player, reveal that many cards from the top of your library. Put any number of Dinosaur creature cards from among them onto the battlefield and the rest on the bottom of your library in a random order.",
+          "implementation": [
+            "interpreter: combat damage trigger; reveal that many; any number of Dinosaurs enter"
+          ],
+          "engineTestIds": [
+            "cards/gishath-suns-avatar.test.ts::gishath-suns-avatar-reveals-that-many",
+            "batch66.test.ts::gishath-dinosaurs"
+          ],
+          "viewerScenarioIds": ["gishath-suns-avatar-reveals-that-many"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ce19b337-9266-471d-bec3-49eb7f0e62ac": {
+      "name": "Selfless Safewright",
+      "oracleSha256": "0f68cde134e8cca6f4f6f535838e4abc1f3d9c99703bb792271c069e7d056f2b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flash",
+          "implementation": ["static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)",
+          "implementation": ["static keyword"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When this creature enters, choose a creature type. Other permanents you control of that type gain hexproof and indestructible until end of turn.",
+          "implementation": [
+            "interpreter: choose a creature type; others of it gain hexproof and indestructible"
+          ],
+          "engineTestIds": [
+            "cards/selfless-safewright.test.ts::selfless-safewright-chosen-type",
+            "batch66.test.ts::selfless-safewright-type"
+          ],
+          "viewerScenarioIds": ["selfless-safewright-chosen-type"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "2088e791-9ce5-4e97-a4ce-f51adaa3f42b": {
+      "name": "Cyclone Summoner",
+      "oracleSha256": "4996f25510733a24b724d69aac1bdbef56717a29732cac555bda87a0bd013814",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When this creature enters, if you cast it from your hand, return all permanents to their owners' hands except for Giants, Wizards, and lands.",
+          "implementation": [
+            "interpreter: enters trigger if cast from hand; mass return with exceptions"
+          ],
+          "engineTestIds": [
+            "cards/cyclone-summoner.test.ts::cyclone-summoner-spares-wizards",
+            "batch66.test.ts::cyclone-summoner-spares"
+          ],
+          "viewerScenarioIds": ["cyclone-summoner-spares-wizards"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "4345c359-b9d6-43c8-997f-e00746e6e318": {
+      "name": "Genesis Hydra",
+      "oracleSha256": "f2f950abb8f6d6afb6d2bb6f18545b72b074fcb2ef9a2ba2a2f4b514b2703ed2",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When you cast this spell, reveal the top X cards of your library. You may put a nonland permanent card with mana value X or less from among them onto the battlefield. Then shuffle the rest into your library.",
+          "implementation": [
+            "interpreter: self cast trigger that keeps the announced X; reveal X, put one onto the battlefield, shuffle"
+          ],
+          "engineTestIds": [
+            "cards/genesis-hydra.test.ts::genesis-hydra-cast-trigger-x",
+            "batch66.test.ts::genesis-hydra-x"
+          ],
+          "viewerScenarioIds": ["genesis-hydra-cast-trigger-x"]
+        },
+        {
+          "oracleText": "This creature enters with X +1/+1 counters on it.",
+          "implementation": ["interpreter: enters with X +1/+1 counters"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "437b2dab-15e0-4b9a-a204-58622d37a3b3": {
+      "name": "Fact or Fiction",
+      "oracleSha256": "02460d9a9865fc73f710a805c6bbca2f5b592b13e4cc5512d0d5d0cc5b705ffe",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Reveal the top five cards of your library. An opponent separates those cards into two piles. Put one pile into your hand and the other into your graveyard.",
+          "implementation": ["interpreter: pilesFromTop, separated by an opponent"],
+          "engineTestIds": [
+            "cards/fact-or-fiction.test.ts::fact-or-fiction-two-piles",
+            "batch67.test.ts::fact-or-fiction-piles",
+            "batch67.test.ts::fact-or-fiction-empty"
+          ],
+          "viewerScenarioIds": ["fact-or-fiction-two-piles"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "78bed291-0ec7-466f-bc7a-9dae7d0b56ae": {
+      "name": "Riddles in the Dark",
+      "oracleSha256": "6693d8dafb995d2597d5514f34c801ae38d9707644e662f29f60dae410ce4e23",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Look at the top four cards of your library and separate them into a face-down pile and a face-up pile. An opponent chooses one of the piles. Put that pile into your hand and the other into your graveyard.",
+          "implementation": [
+            "interpreter: pilesFromTop with a face-down pile, chosen by an opponent"
+          ],
+          "engineTestIds": [
+            "cards/riddles-in-the-dark.test.ts::riddles-in-the-dark-face-down-pile"
+          ],
+          "viewerScenarioIds": ["riddles-in-the-dark-face-down-pile"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "58aec411-167d-4709-8560-793eaaed62c5": {
+      "name": "Gifts Ungiven",
+      "oracleSha256": "6397ded3bb2d3fc42b6d02ed82b8afc9d15326170e85e8bf0e1473200b7c0fd4",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Search your library for up to four cards with different names and reveal them. Target opponent chooses two of those cards. Put the chosen cards into your graveyard and the rest into your hand. Then shuffle.",
+          "implementation": ["interpreter: opponentSplitsSearch, different names; shuffle"],
+          "engineTestIds": [
+            "cards/gifts-ungiven.test.ts::gifts-ungiven-opponent-buries-two",
+            "batch67.test.ts::gifts-ungiven-four",
+            "batch67.test.ts::gifts-ungiven-two"
+          ],
+          "viewerScenarioIds": ["gifts-ungiven-opponent-buries-two"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "02f35851-c1be-4162-a6f8-7897325555a7": {
+      "name": "Research the Deep",
+      "oracleSha256": "7b794f92edf5c5b099d7d2b92552b75fca557e37dd1e55ee80c860dbfffd0552",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Draw a card. Clash with an opponent. If you win, return Research the Deep to its owner's hand. (Each clashing player reveals the top card of their library, then puts that card on their choice of the top or bottom. A player wins if their card had a greater mana value.)",
+          "implementation": ["interpreter: draw; clash; a win returns the resolving spell"],
+          "engineTestIds": [
+            "cards/research-the-deep.test.ts::research-the-deep-clash-won",
+            "batch67.test.ts::research-the-deep-win",
+            "batch67.test.ts::research-the-deep-tie"
+          ],
+          "viewerScenarioIds": ["research-the-deep-clash-won"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "70697ad7-d4bb-4b63-b895-bbb69e9d04e1": {
+      "name": "Phabine, Boss's Confidant",
+      "oracleSha256": "b1fcfa8e88147598b4509aec426ec54803ac484621089225cf4e28c12f27d029",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Creature tokens you control have haste.",
+          "implementation": ["interpreter: haste for creature tokens"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Parley — At the beginning of combat on your turn, each player reveals the top card of their library. For each land card revealed this way, you create a 1/1 green and white Citizen creature token. Then creatures you control get +1/+1 until end of turn for each nonland card revealed this way. Then each player draws a card.",
+          "implementation": [
+            "interpreter: parley: Citizens for lands, a pump for the rest; each player draws"
+          ],
+          "engineTestIds": [
+            "cards/phabine-bosss-confidant.test.ts::phabine-bosss-confidant-parley",
+            "batch67.test.ts::phabine-parley"
+          ],
+          "viewerScenarioIds": ["phabine-bosss-confidant-parley"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c235015e-a7a9-4f8d-bf4a-cf68b3847f83": {
+      "name": "Scapeshift",
+      "oracleSha256": "9551212490e78098f3cba61626150ef52c673f20afe8fd490cf56f3f0d36e941",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Sacrifice any number of lands. Search your library for up to that many land cards, put them onto the battlefield tapped, then shuffle.",
+          "implementation": [
+            "interpreter: sacrificeAnyNumberThen; search for up to that many lands"
+          ],
+          "engineTestIds": [
+            "cards/scapeshift.test.ts::scapeshift-two-for-two",
+            "batch67.test.ts::scapeshift-lands"
+          ],
+          "viewerScenarioIds": ["scapeshift-two-for-two"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ab94985c-5a3e-42c7-be10-29c5b638346b": {
+      "name": "Snort",
+      "oracleSha256": "4ea2851d79600e3eff53cba09afa22039f3a3e8b5dbd877667646e95e79778ec",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each player may discard their hand and draw five cards. Then Snort deals 5 damage to each opponent who discarded their hand this way.",
+          "implementation": [
+            "interpreter: eachPlayerMayDiscardHandThenDraw; damage to the opponents who did"
+          ],
+          "engineTestIds": [
+            "cards/snort.test.ts::snort-who-discarded",
+            "batch67.test.ts::snort-damage"
+          ],
+          "viewerScenarioIds": ["snort-who-discarded"]
+        },
+        {
+          "oracleText": "Flashback {5}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+          "implementation": ["interpreter: flashback"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b8cff5f1-6871-49d2-89a7-24870308aadb": {
+      "name": "Flux",
+      "oracleSha256": "73df7512814f9c983309ab01fad75ff6af63ea29cd188b914ab64a8780654533",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each player discards any number of cards, then draws that many cards.",
+          "implementation": ["interpreter: discardAnyNumberThenDraw for each player"],
+          "engineTestIds": ["cards/flux.test.ts::flux-each-player", "batch67.test.ts::flux-each"],
+          "viewerScenarioIds": ["flux-each-player"]
+        },
+        {
+          "oracleText": "Draw a card.",
+          "implementation": ["interpreter: draw a card"],
+          "engineTestIds": ["cards/flux.test.ts::flux-each-player", "batch67.test.ts::flux-each"],
+          "viewerScenarioIds": ["flux-each-player"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b1f2b26c-91b2-4f3c-9f48-6429ec3fde48": {
+      "name": "Repeal",
+      "oracleSha256": "a4e6fe26e8bfaec41f5eb6eaf9a2897e41fd19a3434366756ee90c5c4c4656b5",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Return target nonland permanent with mana value X to its owner's hand.",
+          "implementation": ["interpreter: target with mana value equal to the announced X"],
+          "engineTestIds": ["cards/repeal.test.ts::repeal-exactly-x", "batch67.test.ts::repeal-x"],
+          "viewerScenarioIds": ["repeal-exactly-x"]
+        },
+        {
+          "oracleText": "Draw a card.",
+          "implementation": ["interpreter: draw a card"],
+          "engineTestIds": ["cards/repeal.test.ts::repeal-exactly-x", "batch67.test.ts::repeal-x"],
+          "viewerScenarioIds": ["repeal-exactly-x"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "145ef633-a2e0-4bd9-a866-5767821eb44f": {
+      "name": "Dominating Vampire",
+      "oracleSha256": "9b7f6d70da0e282a961cfac949931d4af5ffcbdaf025847b545941ba7336e159",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When this creature enters, gain control of target creature with mana value less than or equal to the number of Vampires you control until end of turn. Untap that creature. It gains haste until end of turn.",
+          "implementation": [
+            "interpreter: enters trigger; the target bound counts Vampires; untap and haste"
+          ],
+          "engineTestIds": [
+            "cards/dominating-vampire.test.ts::dominating-vampire-counts-vampires",
+            "batch67.test.ts::dominating-vampire-count"
+          ],
+          "viewerScenarioIds": ["dominating-vampire-counts-vampires"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "dbf9c3e8-35dd-4b80-bd23-f43e21cfd991": {
+      "name": "Defy Death",
+      "oracleSha256": "2f53c21a5c8ac5ca99a5ba14c866808b13c9bdf73c141584f0a041d5d580d0bd",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Return target creature card from your graveyard to the battlefield. If it's an Angel, put two +1/+1 counters on it.",
+          "implementation": ["interpreter: graveyardToBattlefield; two counters if it is an Angel"],
+          "engineTestIds": [
+            "cards/defy-death.test.ts::defy-death-angel-counters",
+            "batch67.test.ts::defy-death-angel",
+            "batch67.test.ts::defy-death-bear"
+          ],
+          "viewerScenarioIds": ["defy-death-angel-counters"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b63dad39-4dd5-4340-953e-b05df1a3c776": {
+      "name": "Congregation at Dawn",
+      "oracleSha256": "ed1d96aedd03c9d1474cc6e8a6a488d92f6ae56bc55c66643bda93158aafb7bb",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Search your library for up to three creature cards, reveal them, then shuffle and put those cards on top in any order.",
+          "implementation": [
+            "interpreter: searchLibraryAnyNumber, up to three, on top in the order chosen"
+          ],
+          "engineTestIds": [
+            "cards/congregation-at-dawn.test.ts::congregation-at-dawn-three-on-top",
+            "batch67.test.ts::congregation-at-dawn-three"
+          ],
+          "viewerScenarioIds": ["congregation-at-dawn-three-on-top"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b368121b-9984-4a01-8d35-d1e4a8a87539": {
+      "name": "Planar Genesis",
+      "oracleSha256": "94255beace801d927749466e73772a71c78e46107fad14fd21251b86961346e8",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Look at the top four cards of your library. You may put a land card from among them onto the battlefield tapped. If you don't, put a card from among them into your hand. Put the rest on the bottom of your library in a random order.",
+          "implementation": [
+            "interpreter: lookAtTopN: a land onto the battlefield, else a card to hand"
+          ],
+          "engineTestIds": [
+            "cards/planar-genesis.test.ts::planar-genesis-card-to-hand",
+            "batch67.test.ts::planar-genesis-land",
+            "batch67.test.ts::planar-genesis-hand"
+          ],
+          "viewerScenarioIds": ["planar-genesis-card-to-hand"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "10426070-2e6f-47a5-bc8d-16dcfb058b26": {
+      "name": "Volcanic Spite",
+      "oracleSha256": "676b7eb3005fac26aad277dae6356f5b26ca8ce0af156b0932d85c3573a4ac6b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Volcanic Spite deals 3 damage to target creature, planeswalker, or battle. You may put a card from your hand on the bottom of your library. If you do, draw a card.",
+          "implementation": [
+            "interpreter: damage; at most one hand card on the bottom, then a draw"
+          ],
+          "engineTestIds": [
+            "cards/volcanic-spite.test.ts::volcanic-spite-swap-a-card",
+            "batch67.test.ts::volcanic-spite-swap",
+            "batch67.test.ts::volcanic-spite-keep"
+          ],
+          "viewerScenarioIds": ["volcanic-spite-swap-a-card"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "df9cdc11-cb92-46ce-a83d-eb26e3cd004a": {
+      "name": "Another Chance",
+      "oracleSha256": "ff2e9705c2f93973854871dae63f96cdf5fa2ed798dabec63f8b26aea42e7535",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "You may mill two cards. Then return up to two creature cards from your graveyard to your hand. (To mill two cards, put the top two cards of your library into your graveyard.)",
+          "implementation": ["interpreter: mayMill; return up to two creature cards"],
+          "engineTestIds": [
+            "cards/another-chance.test.ts::another-chance-mills-first",
+            "batch67.test.ts::another-chance-mill"
+          ],
+          "viewerScenarioIds": ["another-chance-mills-first"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a10ce333-48d7-499b-9355-f381f2395497": {
+      "name": "Consuming Vapors",
+      "oracleSha256": "2a6f5d6e2e159f93dff54d92e035c616b8401270befb97d6f4e90937abc87d6e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Target player sacrifices a creature of their choice. You gain life equal to that creature's toughness.",
+          "implementation": [
+            "interpreter: sacrifice by the target player; life for the toughness it last had"
+          ],
+          "engineTestIds": [
+            "cards/consuming-vapors.test.ts::consuming-vapors-gains-toughness",
+            "batch67.test.ts::consuming-vapors-toughness",
+            "batch67.test.ts::consuming-vapors-nothing"
+          ],
+          "viewerScenarioIds": ["consuming-vapors-gains-toughness"]
+        },
+        {
+          "oracleText": "Rebound (If you cast this spell from your hand, exile it as it resolves. At the beginning of your next upkeep, you may cast this card from exile without paying its mana cost.)",
+          "implementation": ["interpreter: rebound"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "420c6dcf-966d-4a4c-a0ef-23037ab8b325": {
+      "name": "Neoform",
+      "oracleSha256": "e948392f34f90a4ba88ff694f84b5f0bebaa0bd7dabf62f98b1fac6f7dcc68ab",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "As an additional cost to cast this spell, sacrifice a creature.",
+          "implementation": ["interpreter: sacrifice as an additional cost"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Search your library for a creature card with mana value equal to 1 plus the sacrificed creature's mana value, put that card onto the battlefield with an additional +1/+1 counter on it, then shuffle.",
+          "implementation": [
+            "interpreter: search for exactly one more mana value; enters with a counter"
+          ],
+          "engineTestIds": [
+            "cards/neoform.test.ts::neoform-one-more",
+            "batch67.test.ts::neoform-exact"
+          ],
+          "viewerScenarioIds": ["neoform-one-more"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c010d833-1873-4132-b4ff-8d78b3d7c2d7": {
+      "name": "Bontu's Last Reckoning",
+      "oracleSha256": "d5c2317be2b605bb2a393262c5e3ca98edb04d64c4fba8ed0f4c4cba4d1f1119",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Destroy all creatures. Lands you control don't untap during your next untap step.",
+          "implementation": ["interpreter: destroyEach; skipNextUntapEach on your lands"],
+          "engineTestIds": [
+            "cards/bontus-last-reckoning.test.ts::bontus-last-reckoning-lands-stay-tapped",
+            "batch67.test.ts::bontus-last-reckoning-lands"
+          ],
+          "viewerScenarioIds": ["bontus-last-reckoning-lands-stay-tapped"]
         }
       ],
       "gameplayAiScenarioIds": []

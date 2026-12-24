@@ -210,6 +210,9 @@ const CAMPAIGN_AUDITED: { slug: string; trial: string }[] = [
     { slug: 'oathkeeper-takeno-s-daisho', chunk: '013' },
     { slug: 'rekindling-phoenix', chunk: '015' },
     { slug: 'sword-of-hearth-and-home', chunk: '001' },
+    { slug: 'crawling-sensation', chunk: '003' },
+    { slug: 'szarel-genesis-shepherd', chunk: '006' },
+    { slug: 'su-chi-cave-guard', chunk: '012' },
   ].map(({ slug, chunk }) => ({
     slug,
     trial: `docs/reviews/card-compiler-trial-chunk-${chunk}`,

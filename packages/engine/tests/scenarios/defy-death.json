@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "card": "Defy Death",
+  "supportCards": [
+    {
+      "name": "Scenario Angel",
+      "typeLine": "Creature — Angel",
+      "manaCost": "{2}{W}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "defy-death-angel-counters",
+      "title": "Defy Death: the returned creature is an Angel",
+      "clauses": [1],
+      "instructions": ["Cast Defy Death on Scenario Angel."],
+      "expectedOutcome": "Scenario Angel returns with two +1/+1 counters, so it is 4/4.",
+      "seats": {
+        "P1": {
+          "hand": ["Defy Death"],
+          "battlefield": ["Plains", "Plains", "Plains", "Plains", "Plains"],
+          "graveyard": ["Scenario Angel"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Defy Death/",
+          "targets": ["Scenario Angel"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Angel",
+            "power": 4,
+            "toughness": 4,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

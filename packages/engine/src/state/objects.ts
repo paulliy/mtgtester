@@ -1645,10 +1645,13 @@ function finalityApplies(obj: EngineObject): boolean {
   );
 }
 
-/** Rest in Peace and its kin: a card that would go to a graveyard is exiled instead. */
-function graveyardToExileApplies(ctx: GameContext, obj: EngineObject): boolean {
-  for (const { controllerId, static: rule } of gatherRuleStatics(ctx)) {
-    if (rule.kind !== 'graveyardToExile' || (!rule.includeTokens && obj.isToken)) continue;
+/** Rest in Peace and its kin: the statics that exile a card that would go to a graveyard. */
+function graveyardToExileStatics(
+  ctx: GameContext,
+  obj: EngineObject,
+): ReturnType<typeof gatherRuleStatics>[number][] {
+  return gatherRuleStatics(ctx).filter(({ controllerId, static: rule }) => {
+    if (rule.kind !== 'graveyardToExile' || (!rule.includeTokens && obj.isToken)) return false;
     const subjectPlayer =
       rule.basis === 'controller' && obj.zone === 'battlefield'
         ? (obj as EnginePermanent).controllerId
@@ -1657,16 +1660,39 @@ function graveyardToExileApplies(ctx: GameContext, obj: EngineObject): boolean {
       rule.scope === 'opponents' &&
       !opponentsOf(ctx, controllerId).some((player) => player.id === subjectPlayer)
     )
-      continue;
-    if (
-      rule.creatureFromBattlefieldOnly === true &&
-      (obj.zone !== 'battlefield' ||
-        !computeCharacteristics(ctx, obj as EnginePermanent).types.includes('Creature'))
-    )
-      continue;
-    return true;
-  }
-  return false;
+      return false;
+    return (
+      rule.creatureFromBattlefieldOnly !== true ||
+      (obj.zone === 'battlefield' &&
+        computeCharacteristics(ctx, obj as EnginePermanent).types.includes('Creature'))
+    );
+  });
+}
+
+/** "When you do, create a 1/1 green Saproling creature token" (Nemata): a reflexive trigger. */
+function queueExiledInsteadTrigger(
+  ctx: GameContext,
+  entry: ReturnType<typeof gatherRuleStatics>[number],
+): void {
+  const rule = entry.static;
+  const source = ctx.state.battlefield.find((perm) => perm.cardId === entry.sourceCardId);
+  if (rule.kind !== 'graveyardToExile' || rule.thenCreate === undefined || source === undefined)
+    return;
+  const ability: Ability = {
+    kind: 'triggered',
+    targets: [],
+    effects: [{ op: 'createToken', spec: rule.thenCreate, count: { kind: 'const', n: 1 } }],
+    description: `When you do, create a ${rule.thenCreate.name} token.`,
+  };
+  for (let copy = 0; copy <= additionalTypedTriggerCopies(ctx, source); copy++)
+    ctx.state.pendingTriggers.push({
+      controllerId: entry.controllerId,
+      sourceCardId: source.cardId,
+      sourceObjectId: source.id,
+      sourceOracleId: source.oracleId,
+      sourceName: source.name,
+      ability,
+    });
 }
 
 /**
@@ -1729,7 +1755,12 @@ function* graveyardDestination(
   zone: Zone,
 ): GameGen<GraveyardReplacement> {
   if (zone !== 'graveyard') return { zone };
-  const exile = graveyardToExileApplies(ctx, obj) || finalityApplies(obj) || diesAsExile(ctx, obj);
+  const statics = graveyardToExileStatics(ctx, obj);
+  const paying = statics.filter(
+    ({ static: rule }) => rule.kind === 'graveyardToExile' && rule.thenCreate !== undefined,
+  );
+  const plain = statics.length > paying.length || finalityApplies(obj) || diesAsExile(ctx, obj);
+  const exile = statics.length > 0 || plain;
   const shuffle = shufflesInsteadOfGraveyard(ctx, obj);
   if (exile && shuffle) {
     const outcome = yield {
@@ -1741,11 +1772,53 @@ function* graveyardDestination(
         { type: 'chooseOption', description: `Exile ${obj.name}` },
       ],
     };
-    return outcome.index === 0 ? { zone: 'library', shuffle: true } : { zone: 'exile' };
+    if (outcome.index === 0) return { zone: 'library', shuffle: true };
+  } else if (shuffle) return { zone: 'library', shuffle: true };
+  if (exile) {
+    // Only one of several exiling effects applies, and it matters which: Nemata's makes a token.
+    let applied = plain ? undefined : paying[0];
+    if (paying.length > 0 && paying.length + (plain ? 1 : 0) > 1) {
+      const outcome = yield {
+        decisionType: 'general',
+        player: replacementChooser(ctx, obj),
+        prompt: `${obj.name} would be put into a graveyard. Choose which effect exiles it.`,
+        options: [
+          ...(plain ? [{ type: 'chooseOption', description: `Exile ${obj.name}` }] : []),
+          ...paying.map((entry) => ({
+            type: 'chooseOption',
+            description: `Exile ${obj.name} with ${ctx.defs.get(entry.sourceOracleId)?.name ?? 'the other effect'}`,
+          })),
+        ],
+      };
+      applied = [...(plain ? [undefined] : []), ...paying][outcome.index];
+    }
+    if (applied !== undefined) queueExiledInsteadTrigger(ctx, applied);
+    return { zone: 'exile' };
   }
-  if (shuffle) return { zone: 'library', shuffle: true };
-  if (exile) return { zone: 'exile' };
   return { zone };
+}
+
+/**
+ * "If a nontoken creature would enter and it wasn't cast, exile it instead" (Containment Priest).
+ * A spell that resolves was cast; anything else that enters wasn't. A Priest entering in the same
+ * event isn't there yet to replace it (CR 614.12).
+ */
+function entersExiledUncast(ctx: GameContext, obj: EngineObject, target: MoveDestination): boolean {
+  if (target.zone !== 'battlefield' || obj.zone === 'stack' || obj.isToken) return false;
+  if (
+    !gatherRuleStatics(ctx).some(
+      (entry) =>
+        entry.static.kind === 'uncastCreaturesEnterExiled' &&
+        ctx.enteringTogether?.has(entry.sourceCardId as CardId) !== true,
+    )
+  )
+    return false;
+  if (target.faceDown === true || target.addTypes?.includes('Creature') === true) return true;
+  const printed = getDefByOracleId(ctx, obj.oracleId, obj.name);
+  const face = target.face ?? obj.face;
+  if (face === 'back' && printed.alternativeCasts?.some((alt) => alt.landFace !== undefined))
+    return false;
+  return selectedPermanentDefinition(printed, face, undefined).types.includes('Creature');
 }
 
 export function* moveObject(
@@ -1887,6 +1960,8 @@ export function* moveObject(
       };
     }
   }
+
+  if (from !== 'battlefield' && entersExiledUncast(ctx, obj, target)) target = { zone: 'exile' };
 
   // Its fixed effects stay until leave processing has read its last known characteristics: an
   // animated land that dies is a creature dying (CR 113.7a, 603.10a).
@@ -3301,8 +3376,25 @@ export function canAttach(
   if (hasProtectionFrom(ctx, host, chars)) return false;
   if (chars.subtypes.includes('Aura')) return enchantAllows(ctx, attachment, host) === true;
   if (chars.subtypes.includes('Equipment'))
-    return computeCharacteristics(ctx, host).types.includes('Creature');
+    return (
+      computeCharacteristics(ctx, host).types.includes('Creature') &&
+      equipmentAllowsPower(ctx, attachment, host)
+    );
   return false;
+}
+
+/** "~ can be attached only to a creature with power N or greater" (O-Naginata), CR 704.5n. */
+export function equipmentAllowsPower(
+  ctx: GameContext,
+  equipment: EnginePermanent,
+  host: EnginePermanent,
+): boolean {
+  return gatherRuleStatics(ctx).every(
+    (entry) =>
+      entry.static.kind !== 'attachesOnlyToPower' ||
+      entry.sourceCardId !== equipment.cardId ||
+      (computeCharacteristics(ctx, host).power ?? 0) >= entry.static.atLeast,
+  );
 }
 
 /**
@@ -4091,6 +4183,8 @@ function coalesceTrigger(
   ability: Ability,
   count: number,
   eventPlayerId?: PlayerId,
+  /** The new cards, for an ability that acts on the event's cards. */
+  cardIds: readonly ObjectId[] = [],
 ): boolean {
   const earlier = ctx.state.pendingTriggers.filter(
     (pending) =>
@@ -4103,8 +4197,25 @@ function coalesceTrigger(
     pending.scope = {
       ...pending.scope,
       triggerCount: (pending.scope?.triggerCount ?? 0) + count,
+      ...(pending.scope?.eventGroupIds === undefined
+        ? {}
+        : { eventGroupIds: [...pending.scope.eventGroupIds, ...cardIds] }),
     };
   return earlier.length > 0;
+}
+
+/** Madness and "put it onto the battlefield instead" both apply: its owner chooses (CR 616.1). */
+function* choosesToEnter(card: EngineCardObject, playerId: PlayerId): GameGen<boolean> {
+  const outcome = yield {
+    decisionType: 'general',
+    player: playerId,
+    prompt: `${card.name} is discarded. Choose which replacement to apply.`,
+    options: [
+      { type: 'chooseOption', description: `Put ${card.name} onto the battlefield` },
+      { type: 'chooseOption', description: `Exile ${card.name} (madness)` },
+    ],
+  };
+  return outcome.index === 0;
 }
 
 /** Discard is an action, including when a replacement changes the card's destination. */
@@ -4119,6 +4230,8 @@ export function* discardCard(
   if (!ctx.state.players.find((player) => player.id === playerId)?.hand.includes(card))
     throw new Error("discard requires a card in that player's hand");
   let hidden = false;
+  /** Nephalia Academy: it goes to the library revealed, so its characteristics are known. */
+  let revealedToTop = false;
   if (
     cause === 'effect' &&
     gatherRuleStatics(ctx).some(
@@ -4136,6 +4249,36 @@ export function* discardCard(
       ],
     };
     hidden = choice.index === 0;
+  }
+  const causingPlayer = ctx.resolvingControllerId;
+  const opponentCaused =
+    cause === 'effect' && causingPlayer !== undefined && causingPlayer !== playerId;
+  if (
+    !hidden &&
+    opponentCaused &&
+    gatherRuleStatics(ctx).some(
+      (entry) =>
+        entry.controllerId === playerId && entry.static.kind === 'opponentDiscardMayGoToLibraryTop',
+    )
+  ) {
+    const choice = yield {
+      decisionType: 'general',
+      player: playerId,
+      prompt: `${card.name}: reveal it and put it on top of your library instead?`,
+      options: [
+        { type: 'discardToLibrary', description: `Reveal ${card.name} and put it on top` },
+        { type: 'discardNormally', description: 'Discard it normally' },
+      ],
+    };
+    if (choice.index === 0) {
+      revealedToTop = true;
+      emit(
+        ctx,
+        'revealCard',
+        { player: playerId, name: card.name, source: card.name, reason: 'put on top of library' },
+        playerId,
+      );
+    }
   }
   emit(
     ctx,
@@ -4200,15 +4343,25 @@ export function* discardCard(
   }
   // Madness (CR 702.35a): "If a player would discard this card, that player discards it, but
   // exiles it instead of putting it into their graveyard." It is still a discard.
-  const madness = hidden ? undefined : ctx.defs.get(card.oracleId)?.madness;
+  const toLibrary = hidden || revealedToTop;
+  const madness = toLibrary ? undefined : ctx.defs.get(card.oracleId)?.madness;
+  // "If a spell or ability an opponent controls causes you to discard this card, put it onto the
+  // battlefield instead" (Wilt-Leaf Liege).
+  const enters =
+    !toLibrary &&
+    opponentCaused &&
+    ctx.defs.get(card.oracleId)?.opponentDiscardToBattlefield === true &&
+    (madness === undefined || (yield* choosesToEnter(card, playerId)));
   const discarded = yield* moveObject(
     ctx,
     card,
-    hidden
-      ? { zone: 'library', libraryPosition: 'top' }
-      : madness !== undefined
-        ? { zone: 'exile' }
-        : { zone: 'graveyard' },
+    enters
+      ? { zone: 'battlefield', controllerId: playerId }
+      : toLibrary
+        ? { zone: 'library', libraryPosition: 'top' }
+        : madness !== undefined
+          ? { zone: 'exile' }
+          : { zone: 'graveyard' },
   );
   if (discarded !== null && discarded.zone === 'graveyard')
     (discarded as EngineCardObject).discardedTurn = ctx.state.turnNumber;
@@ -4563,7 +4716,9 @@ function queueCardZoneTriggers(
           const first = firing[0] as EngineCardObject;
           // The engine moves the cards of one mill one at a time; they are put there at once.
           const joins = spec.aggregate === true && when === 'putIntoGraveyardFromAnywhere';
-          if (joins && coalesceTrigger(ctx, source, ability, firing.length)) continue;
+          const cardIds = firing.map((card) => card.id);
+          if (joins && coalesceTrigger(ctx, source, ability, firing.length, undefined, cardIds))
+            continue;
           if (
             [spec.eventCondition, spec.condition].some(
               (condition) =>
@@ -4604,6 +4759,11 @@ function queueCardZoneTriggers(
               scope: {
                 ...(spec.subject.kind === 'self' ? {} : { eventObjectId: first.id }),
                 ...(spec.aggregate === true ? { triggerCount: firing.length } : {}),
+                ...(ability.effects.some(
+                  (effect) => effect.op === 'graveyardEventCardsToBattlefield',
+                )
+                  ? { eventGroupIds: cardIds }
+                  : {}),
               },
               ...(joins ? { instructionNum: ctx.state.instructionNum ?? 0 } : {}),
             });
@@ -5581,6 +5741,8 @@ export function queueCastTriggers(ctx: GameContext, spell: EngineStackObject): v
         spellManaValue: manaValue,
         spellColorCount: candidate.colors.length,
         eventPlayerId: spell.controllerId,
+        // The X announced for this spell is the X of its own ability (CR 107.3i, Genesis Hydra).
+        ...(spell.announcedX === undefined ? {} : { x: spell.announcedX }),
       },
     });
     debug(ctx, 'stack', `self cast trigger queued: ${spell.description}`);
@@ -6497,12 +6659,17 @@ function queueActivationTriggersIn(
     for (const watched of watcher.abilities) {
       const spec = watched.trigger;
       if (spec === undefined || spec.when !== 'activatesAbility') continue;
-      if ((spec.player === 'you') !== (watcher.controllerId === playerId)) continue;
+      if (spec.player !== 'each' && (spec.player === 'you') !== (watcher.controllerId === playerId))
+        continue;
       if (spec.lifePaid === true && lifePaid <= 0) continue;
       const from: SelectorSource = {
         cardId: watcher.sourceCardId,
         controllerId: watcher.controllerId,
         eventPlayerId: playerId,
+        // "An ability of equipped creature" (Illusionist's Bracers).
+        attachedToCardId:
+          ctx.state.battlefield.find((perm) => perm.id === watcher.permanent?.attachedTo)?.cardId ??
+          null,
       };
       if (spec.sourceFilter !== undefined) {
         const candidate = sourceCandidate();
@@ -6542,20 +6709,26 @@ function bindActivatedAbility(
   activated: EngineStackObject,
   lifePaid: number,
 ): Ability {
-  if (!watched.effects.some((effect) => effect.op === 'copyActivatedAbility')) return watched;
+  // "You may pay {2}. If you do, copy that ability" (Rings of Brighthearth) nests the copy.
+  const copies = (effects: readonly Effect[]): boolean =>
+    effects.some(
+      (effect) =>
+        effect.op === 'copyActivatedAbility' ||
+        (effect.op === 'conditionalEffect' && copies(effect.then)),
+    );
+  if (!copies(watched.effects)) return watched;
   const snapshot = stackAbilitySnapshot(activated);
-  return {
-    ...watched,
-    effects: watched.effects.map((effect) =>
-      effect.op === 'copyActivatedAbility'
-        ? {
-            op: 'copyStackAbility' as const,
-            stackAbility: snapshot,
-            ...(effect.mayPayLifeAgain === true ? { lifeCost: lifePaid } : {}),
-          }
-        : effect,
-    ),
-  };
+  const bind = (effects: readonly Effect[]): Effect[] =>
+    effects.map((effect) => {
+      if (effect.op === 'conditionalEffect') return { ...effect, then: bind(effect.then) };
+      if (effect.op !== 'copyActivatedAbility') return effect;
+      return {
+        op: 'copyStackAbility' as const,
+        stackAbility: snapshot,
+        ...(effect.mayPayLifeAgain === true ? { lifeCost: lifePaid } : {}),
+      };
+    });
+  return { ...watched, effects: bind(watched.effects) };
 }
 
 /**

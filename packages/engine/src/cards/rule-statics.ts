@@ -228,7 +228,60 @@ export type RuleStatic =
       basis: 'owner' | 'controller';
       includeTokens: boolean;
       creatureFromBattlefieldOnly?: true;
+      /** "When you do, create a … token" (Nemata): a reflexive trigger of the source's controller. */
+      thenCreate?: TokenSpec;
     }
+  /**
+   * "If a spell or ability an opponent controls causes you to discard a card, you may reveal that
+   * card and put it on top of your library instead" (Nephalia Academy), CR 614.1a.
+   */
+  | { kind: 'opponentDiscardMayGoToLibraryTop' }
+  /**
+   * "Spells your opponents cast that target a creature or planeswalker you control cost {2} more to
+   * cast" (Kasmina): a cost increase that depends on the targets (CR 601.2f). It applies once to a
+   * spell, or with `perTarget` once for each matching permanent the spell targets, each of which
+   * has the ability itself (Jubilant Skybonder). `taxed` is read from this permanent's view.
+   */
+  | { kind: 'targetingCostIncrease'; amount: number; taxed: Selector; perTarget?: true }
+  /**
+   * "… can be the targets of spells and abilities as though they didn't have hexproof": hexproof of
+   * the controller's opponents' creatures stops nobody (`anyone`, Nowhere to Run), or that and the
+   * opponents' own hexproof don't stop the controller (`you`, Detection Tower).
+   */
+  | {
+      kind: 'ignoresHexproof';
+      by: 'anyone' | 'you';
+      of: 'opponentsCreatures' | 'opponentsAndCreatures';
+    }
+  /** "Ward abilities of [creatures your opponents control] don't trigger" (Nowhere to Run). */
+  | { kind: 'opponentsWardDoesntTrigger' }
+  /** "… activate the loyalty abilities of planeswalkers you control twice each turn" (CR 606.3). */
+  | { kind: 'loyaltyTwiceEachTurn' }
+  /** "You may activate equip abilities any time you could cast an instant" (Leonin Shikari). */
+  | { kind: 'equipAtInstantSpeed' }
+  /** "Unlock costs you pay cost {1} less" (Inquisitive Glimmer), CR 709.5e. */
+  | { kind: 'unlockCostReduction'; amount: number }
+  /**
+   * "If a nontoken creature would enter and it wasn't cast, exile it instead" (Containment Priest),
+   * CR 614.1a. A creature entering at the same time as the source is not affected.
+   */
+  | { kind: 'uncastCreaturesEnterExiled' }
+  /**
+   * "All creatures can attack your opponents and planeswalkers your opponents control as though
+   * those creatures had haste" (Frenzied Saddlebrute): summoning sickness still stops an attack on
+   * the source's controller.
+   */
+  | { kind: 'attackYourOpponentsAsThoughHaste' }
+  /**
+   * "You may have that creature assign its combat damage as though it weren't blocked" (Siege
+   * Behemoth, Indomitable Might): the creature's controller chooses as damage is assigned (CR
+   * 510.1c). `whileAttacking`: only while the source itself is attacking.
+   */
+  | { kind: 'mayAssignAsThoughUnblocked'; creatures: Selector; whileAttacking?: true }
+  /** "Tapped creatures you control can block as though they were untapped" (Masako). */
+  | { kind: 'tappedMayBlock'; creatures: Selector }
+  /** "~ can be attached only to a creature with power 3 or greater" (O-Naginata), CR 301.5c. */
+  | { kind: 'attachesOnlyToPower'; atLeast: number }
   /** "Spells you cast cost {1} less to cast" (Temur Battlecrier) / Eminence (The Ur-Dragon). */
   | {
       kind: 'costReduction';

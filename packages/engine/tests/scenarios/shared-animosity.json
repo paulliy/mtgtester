@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "card": "Shared Animosity",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "shared-animosity-shares-type",
+      "title": "Shared Animosity: two Bears and an Ogre attack",
+      "clauses": [1],
+      "instructions": ["Attack P2 with two Scenario Bears and Scenario Ogre."],
+      "expectedOutcome": "Each Bear gets +1/+0 and Scenario Ogre gets nothing, so P2 takes 9 damage.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Shared Animosity", "Scenario Bear", "Scenario Bear", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "P2", "P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Shared Animosity/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Shared Animosity/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 31
+          }
+        }
+      ]
+    }
+  ]
+}

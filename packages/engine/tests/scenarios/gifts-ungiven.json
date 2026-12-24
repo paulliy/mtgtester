@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "card": "Gifts Ungiven",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "gifts-ungiven-opponent-buries-two",
+      "title": "Gifts Ungiven: four cards with different names",
+      "clauses": [1],
+      "instructions": [
+        "Cast Gifts Ungiven on P2 and find Forest, Plains, Swamp and Mountain. P2 chooses Swamp and Mountain."
+      ],
+      "expectedOutcome": "Swamp and Mountain go to the graveyard. Forest and Plains go to P1's hand.",
+      "seats": {
+        "P1": {
+          "hand": ["Gifts Ungiven"],
+          "battlefield": ["Island", "Island", "Island", "Island"],
+          "libraryTop": ["Island", "Forest", "Plains", "Swamp", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Gifts Ungiven/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Forest/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Plains/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Swamp/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Mountain/"
+        },
+        {
+          "player": "P2",
+          "choose": "/Swamp/"
+        },
+        {
+          "player": "P2",
+          "choose": "/Mountain/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Swamp", "Mountain"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Forest", "Plains"]
+          }
+        }
+      ]
+    }
+  ]
+}

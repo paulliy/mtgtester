@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "card": "Feral Hydra",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "feral-hydra-feed",
+      "title": "Feral Hydra: anyone may feed it",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Feral Hydra with X = 2 and pay {3} for a counter. P2 then pays {3} for another."
+      ],
+      "expectedOutcome": "Feral Hydra is 4/4.",
+      "seats": {
+        "P1": {
+          "hand": ["Feral Hydra"],
+          "battlefield": ["Forest", "Forest", "Forest", "Forest", "Forest", "Forest"]
+        },
+        "P2": {
+          "battlefield": ["Wastes", "Wastes", "Wastes"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Feral Hydra.*X ?= ?2/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Feral Hydra/"
+        },
+        {
+          "player": "P2",
+          "choose": "/^Feral Hydra/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Feral Hydra",
+            "power": 4,
+            "toughness": 4
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -5,7 +5,7 @@
  */
 import type { OracleCard } from '@mtg/shared';
 import type { Effect, SearchDestination } from '../ability';
-import { allOf, CHOSEN_SUBTYPE, manaValueAtMost } from '../selector';
+import { allOf, CHOSEN_SUBTYPE, manaValueAtMost, NONLAND, type Selector } from '../selector';
 import type { Value } from '../value';
 import { parseDynamicCountValue } from './amount';
 import { parseSearchFilter } from './subject';
@@ -37,12 +37,23 @@ function parseRest(text: string): Dig['rest'] | null {
   return null;
 }
 
+/** "A nonland permanent card" (Genesis Hydra). */
+function nonlandPermanentCard(card: OracleCard): Selector | null {
+  const permanent = parseSearchFilter('a permanent card', card);
+  return permanent === null ? null : allOf(NONLAND, permanent);
+}
+
 export function parseDig(
   normalized: string,
   card: OracleCard,
-  opts: Parameters<typeof parseDynamicCountValue>[2] = {},
+  opts: Parameters<typeof parseDynamicCountValue>[2] & { thatMany?: Value } = {},
 ): Effect[] | null {
-  const head = normalized.match(HEAD);
+  // "Reveal that many cards from the top of your library" (Gishath): the head's own amount.
+  const thatMany = normalized.replace(
+    /^(look at|reveal) that many cards from the top of your library(?=\.|,)/,
+    '$1 the top thatmany cards of your library',
+  );
+  const head = thatMany.match(HEAD);
   if (head === null) return null;
   let count: number | Value | null;
   if (head[2] === 'x') {
@@ -50,7 +61,8 @@ export function parseDig(
     if (head[3] !== undefined) count = parseDynamicCountValue(head[3], card, opts);
     else if ((card.manaCost ?? '').includes('{X}')) count = { kind: 'xValue' };
     else return null;
-  } else count = head[3] === undefined ? parseAmount(head[2] as string) : null;
+  } else if (head[2] === 'thatmany') count = opts.thatMany ?? null;
+  else count = head[3] === undefined ? parseAmount(head[2] as string) : null;
   if (count === null) return null;
   const revealAll = head[1] === 'reveal' ? { revealAll: true as const } : {};
   const body = head[4] as string;
@@ -87,7 +99,9 @@ export function parseDig(
   // "Any number of cards of the chosen type" (For the Ancestors).
   const kind = /^cards? of the chosen type$/.test(may[3] as string)
     ? CHOSEN_SUBTYPE
-    : parseSearchFilter(`${bounded === null ? may[3] : bounded[1]} card`, card);
+    : may[3] === 'nonland permanent'
+      ? nonlandPermanentCard(card)
+      : parseSearchFilter(`${bounded === null ? may[3] : bounded[1]} card`, card);
   const filter =
     kind === null || bounded === null ? kind : allOf(kind, manaValueAtMost(Number(bounded[2])));
   const rest = parseRest(may[9] as string);

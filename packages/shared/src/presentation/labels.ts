@@ -109,12 +109,16 @@ function primaryActionLabel(action: LegalAction): string {
   return action.description;
 }
 
-/** "reduced for target slot 2": the cost of this option depends on its target. */
+/** "reduced for target slot 2", "{2} more for its targets": the cost depends on its targets. */
 export function targetHint(action: LegalAction): string | null {
+  if (action.type !== 'castSpell') return null;
   const slot = data(action, 'targetReductionSlot');
-  return action.type === 'castSpell' && typeof slot === 'number' && slot >= 0
-    ? `reduced for target slot ${slot + 1}`
-    : null;
+  const more = data(action, 'targetingIncrease');
+  const hints = [
+    ...(typeof slot === 'number' && slot >= 0 ? [`reduced for target slot ${slot + 1}`] : []),
+    ...(typeof more === 'number' && more > 0 ? [`{${more}} more for its targets`] : []),
+  ];
+  return hints.length === 0 ? null : hints.join(', ');
 }
 
 /**

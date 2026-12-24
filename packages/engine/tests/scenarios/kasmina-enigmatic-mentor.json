@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "card": "Kasmina, Enigmatic Mentor",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Flare",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Scenario Flare deals 3 damage to any target."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "kasmina-enigmatic-mentor-tax",
+      "title": "Kasmina, Enigmatic Mentor: pay to target a creature",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Flare, which costs {1}, at P2’s Scenario Bear for {3}."],
+      "expectedOutcome": "All three Wastes are tapped and Scenario Bear dies.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Flare"],
+          "battlefield": ["Wastes", "Wastes", "Wastes"]
+        },
+        "P2": {
+          "battlefield": ["Kasmina, Enigmatic Mentor", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Flare.*more/",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "event": {
+            "type": "tapForMana",
+            "count": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "kasmina-enigmatic-mentor-wizard",
+      "title": "Kasmina, Enigmatic Mentor: a Wizard and a new card",
+      "clauses": [2],
+      "instructions": [
+        "Use the −2 with Island as your only card in hand after the draw, so it is the one discarded."
+      ],
+      "expectedOutcome": "P1 has a Wizard token, and Island was drawn and discarded.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Kasmina, Enigmatic Mentor"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Kasmina, Enigmatic Mentor/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Wizard"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Island"]
+          }
+        },
+        {
+          "counters": {
+            "card": "Kasmina, Enigmatic Mentor",
+            "counter": "loyalty",
+            "equals": 3
+          }
+        }
+      ]
+    }
+  ]
+}

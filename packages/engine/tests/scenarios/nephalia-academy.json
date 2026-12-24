@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "card": "Nephalia Academy",
+  "supportCards": [
+    {
+      "name": "Scenario Rot",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Target player discards a card."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "nephalia-academy-keep",
+      "title": "Nephalia Academy: keep the card",
+      "clauses": [1],
+      "instructions": [
+        "P2 casts Scenario Rot and you discard Island. Reveal it and put it on top of your library."
+      ],
+      "expectedOutcome": "Island is in the library, not the graveyard.",
+      "turn": {
+        "player": "P2"
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Island"],
+          "battlefield": ["Nephalia Academy"]
+        },
+        "P2": {
+          "hand": ["Scenario Rot"],
+          "battlefield": ["Wastes"]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "/^Cast Scenario Rot/",
+          "targets": ["P1"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Reveal Island/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "library",
+            "has": ["Island"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "lacks": ["Island"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "lacks": ["Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

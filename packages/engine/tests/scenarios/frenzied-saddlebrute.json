@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "card": "Frenzied Saddlebrute",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "frenzied-saddlebrute-rush",
+      "title": "Frenzied Saddlebrute: attack right away",
+      "clauses": [1, 2],
+      "instructions": ["Cast Frenzied Saddlebrute and Scenario Bear, then attack P2 with both."],
+      "expectedOutcome": "P2 has 33 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Frenzied Saddlebrute", "Scenario Bear"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Mountain", "Mountain", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Frenzied Saddlebrute/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "P2"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 33
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Bear",
+            "player": "P1",
+            "lacks": ["haste"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -64,6 +64,24 @@ export function parseEventHead(
  * or graveyard don't count.
  */
 function parseActivates(line: string): EventHead | null {
+  // "Whenever you activate an ability, if it isn't a mana ability" (Rings of Brighthearth) and
+  // "whenever an ability of equipped creature is activated, …" (Illusionist's Bracers), by anyone.
+  const plain = line.match(
+    /^whenever (?:(you activate an ability)|an ability of equipped creature is activated), if it isn't a mana ability, (.*)$/,
+  );
+  if (plain !== null)
+    return {
+      heads: [
+        plain[1] !== undefined
+          ? { when: 'activatesAbility', player: 'you' }
+          : {
+              when: 'activatesAbility',
+              player: 'each',
+              sourceFilter: { kind: 'attachedToSource' },
+            },
+      ],
+      body: plain[2] as string,
+    };
   const m = line.match(
     /^whenever (you|an opponent) activates? an ability of an? ([a-z, ]+?)(?: that isn't a mana ability| on the battlefield, if it isn't a mana ability), (.*)$/,
   );

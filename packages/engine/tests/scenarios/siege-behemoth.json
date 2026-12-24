@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "card": "Siege Behemoth",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "siege-behemoth-stampede",
+      "title": "Siege Behemoth: past the blockers",
+      "clauses": [2],
+      "instructions": [
+        "Attack P2 with Siege Behemoth and Scenario Bear. P2 blocks Scenario Bear with Scenario Ogre. Assign its damage to P2."
+      ],
+      "expectedOutcome": "P2 has 31 life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Siege Behemoth", "Scenario Bear"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "P2"]
+        },
+        {
+          "player": "P2",
+          "choose": "Declare blockers",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Deal 2 damage to P2/"
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 31
+          }
+        }
+      ]
+    }
+  ]
+}

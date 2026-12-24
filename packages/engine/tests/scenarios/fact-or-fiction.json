@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "card": "Fact or Fiction",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "fact-or-fiction-two-piles",
+      "title": "Fact or Fiction: an opponent makes two piles",
+      "clauses": [1],
+      "instructions": [
+        "Cast Fact or Fiction and choose P2. P2 puts Island and Forest in pile 1. Take pile 2."
+      ],
+      "expectedOutcome": "Plains, Swamp and Mountain go to P1's hand. Island and Forest go to the graveyard.",
+      "seats": {
+        "P1": {
+          "hand": ["Fact or Fiction"],
+          "battlefield": ["Island", "Island", "Island", "Island"],
+          "libraryTop": ["Island", "Forest", "Plains", "Swamp", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Fact or Fiction/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^P2/"
+        },
+        {
+          "player": "P2",
+          "choose": "/Island/"
+        },
+        {
+          "player": "P2",
+          "choose": "/Forest/"
+        },
+        {
+          "player": "P2",
+          "choose": "Finish the piles"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Choose pile 2/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Plains", "Swamp", "Mountain"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Island", "Forest"]
+          }
+        }
+      ]
+    }
+  ]
+}

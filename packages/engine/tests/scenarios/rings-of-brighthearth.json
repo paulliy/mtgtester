@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "card": "Rings of Brighthearth",
+  "supportCards": [
+    {
+      "name": "Scenario Pinger",
+      "typeLine": "Creature — Wizard",
+      "manaCost": "{1}",
+      "power": "1",
+      "toughness": "1",
+      "oracleText": "{T}: This creature deals 1 damage to any target."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "rings-of-brighthearth-copies-ability",
+      "title": "Rings of Brighthearth: an activated ability copied with a new target",
+      "clauses": [1],
+      "instructions": [
+        "Activate Scenario Pinger targeting P2. Pay {2} and choose P3 for the copy."
+      ],
+      "expectedOutcome": "P2 and P3 each lose 1 life.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Rings of Brighthearth", "Scenario Pinger", "Island", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Scenario Pinger: /",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Pay /"
+        },
+        {
+          "player": "P1",
+          "choose": "/P3/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 39
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 39
+          }
+        }
+      ]
+    }
+  ]
+}

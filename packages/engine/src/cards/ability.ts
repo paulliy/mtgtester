@@ -254,6 +254,8 @@ export interface ActivatedAbility {
    * copies of Beledros each get their own activation.
    */
   oncePerTurn?: boolean;
+  /** "Any player may activate this ability" (Feral Hydra), CR 602.2. Its activator controls it. */
+  anyPlayer?: true;
   /** "X can't be 0" (Katara, Water Tribe's Hope): the least X that may be announced. */
   minX?: number;
   /** Zone from which the ability is activated (default: battlefield). */
@@ -717,6 +719,12 @@ export interface TargetSpec {
   /** "Two target creatures you control that share a creature type" (Secret Tunnel), a `count` slot. */
   shareCreatureType?: true;
   /**
+   * "Two target creatures controlled by different players" (Run Away Together), "for each opponent,
+   * up to one target creature that player controls" (Mass Mutiny): no two of this `count` slot's
+   * permanents share a controller.
+   */
+  differentControllers?: true;
+  /**
    * "Target cards from THEIR graveyard" (Loaming Shaman) — for a `cardInGraveyard` slot, the
    * index of an EARLIER ordinary slot holding the player whose graveyard this searches, instead
    * of the ability's own controller. By the same "count slots are allocated after ordinary
@@ -907,7 +915,17 @@ export interface TemporaryStay {
 
 /** One way out of a `playersMayAvoid` penalty. */
 export type AvoidWay =
-  { how: 'sacrifice'; filter: Selector } | { how: 'discard' } | { how: 'payLife'; amount: number };
+  | {
+      how: 'sacrifice';
+      filter: Selector;
+      /** "Sacrifice two … permanents" (Rakdos, Patron of Chaos): all of them, or none. */
+      count?: number;
+    }
+  | { how: 'discard' }
+  | { how: 'payLife'; amount: number };
+
+/** Where the two halves of an `opponentSplitsSearch` go; `library`: they stay for the shuffle. */
+export type SplitSearchPlace = 'hand' | 'graveyard' | 'battlefieldTapped' | 'library';
 
 /**
  * One atomic mechanical primitive. Targeted primitives carry `target`: an `EffectRef` naming
@@ -951,7 +969,17 @@ export type Effect =
    * Every found card then moves to `destination` together, as one event (CR 603.6a, so each one's
    * entry sees the others). Does not shuffle: pair it with a `shuffle` op, as the card does.
    */
-  | { op: 'searchLibraryAnyNumber'; filter: Selector; destination: SearchDestination }
+  | {
+      op: 'searchLibraryAnyNumber';
+      filter: Selector;
+      destination: SearchDestination;
+      /** "for up to three creature cards" (Congregation at Dawn): read as the search begins. */
+      max?: Value;
+      /** Each found card is shown to every player (CR 701.16a). */
+      reveal?: true;
+      /** "for a card, then shuffle and put that card third from the top" (Long-Term Plans). */
+      onePutAt?: number;
+    }
   /**
    * "You have no maximum hand size for the rest of the game" (Ancient Silver Dragon, CR 402.2,
    * 514.1): a one-shot effect that changes a rule for its controller for good. It is not an
@@ -1227,6 +1255,17 @@ export type Effect =
   /** Exile the exact graveyard incarnation that fired this card-zone trigger. */
   | { op: 'exileGraveyardEventCard' }
   /**
+   * "Whenever one or more creature cards are put into your graveyard from your library, put one of
+   * them onto the battlefield" (Colossal Grave-Reaver) / "… put them onto the battlefield tapped"
+   * (Hedge Shredder): the event's cards still in the graveyard, under the controller's control.
+   */
+  | { op: 'graveyardEventCardsToBattlefield'; pick: 'one' | 'all'; tapped?: true }
+  /**
+   * "That player puts the cards in their hand on the bottom of their library in any order, then
+   * draws that many cards" (Teferi's Puzzle Box).
+   */
+  | { op: 'handToLibraryBottomThenDraw'; target: EffectRef }
+  /**
    * "Target player sacrifices a creature of their choice"; `filter` replaces "creature" ("that
    * player sacrifices an artifact, creature, or land of their choice", Braids, Cabal Minion).
    */
@@ -1236,6 +1275,8 @@ export type Effect =
       filter?: Selector;
       /** "If the player can't, they lose 5 life" (Cruel Reality). */
       unableLosesLife?: number;
+      /** "You gain life equal to that creature's toughness" (Consuming Vapors), if one was. */
+      then?: Effect[];
     }
   | { op: 'eachPlayerKeepsCreatureWithVow' }
   | { op: 'separatePermanentsIntoPilesThenSacrifice'; target: EffectRef }
@@ -1494,9 +1535,16 @@ export type Effect =
    */
   | {
       op: 'playersSearchLibrary';
-      players: 'each' | EffectRef;
+      /** `'removedControllers'`: those of the permanents an earlier effect targeted to remove. */
+      players: 'each' | 'removedControllers' | EffectRef;
       filter: Selector;
       destination: SearchDestination;
+      /** "May search": a player who declines neither searches nor shuffles. */
+      optional?: true;
+      /** "Up to two basic land cards" (Veteran Explorer); one when absent. */
+      count?: number;
+      /** "… onto the battlefield tapped with a stun counter on it" (Magmatic Hellkite). */
+      withCounter?: string;
     }
   /**
    * "Each player chooses an artifact, a creature, an enchantment, and a planeswalker from among
@@ -1833,6 +1881,55 @@ export type Effect =
    */
   | { op: 'lockXThen'; x: Value; then: Effect[] }
   /**
+   * The top `count` cards in two piles, one for your hand and the other for your graveyard (Fact or
+   * Fiction, CR 700.3): `separator` makes the piles and the other player chooses. `faceDown`: the
+   * cards aren't revealed, and the chooser sees only one pile (Riddles in the Dark).
+   */
+  | { op: 'pilesFromTop'; count: Value; separator: 'you' | 'opponent'; faceDown?: true }
+  /**
+   * "Search your library for up to four cards with different names and reveal them. Target opponent
+   * chooses two of those cards. Put the chosen cards into your graveyard and the rest into your
+   * hand." (Gifts Ungiven). Without `target` you choose the opponent. The shuffle is separate.
+   */
+  | {
+      op: 'opponentSplitsSearch';
+      filter: Selector;
+      max: number;
+      /** "for three cards" (Intuition): all of them must be found (CR 701.23d). */
+      exact?: true;
+      different?: 'names' | 'powers';
+      target?: EffectRef;
+      /** How many of the found cards the opponent chooses. */
+      opponentChooses: number;
+      chosen: SplitSearchPlace;
+      others: SplitSearchPlace;
+    }
+  /**
+   * "Clash with an opponent. If you win, …" (CR 701.30). `process` comes before the clash, and the
+   * two repeat for as long as you win: "If you win, repeat this process" (Hoarder's Greed).
+   */
+  | { op: 'clash'; win: Effect[]; process?: Effect[] }
+  /**
+   * Parley: "each player reveals the top card of their library. For each nonland card revealed this
+   * way, …" (Cutthroat Negotiator). Each list reads the number of such cards as X.
+   */
+  | { op: 'parley'; perLand?: Effect[]; perNonland?: Effect[] }
+  /** "Discard any number of cards, then draw that many cards" (Flux: `each` player at once). */
+  | { op: 'discardAnyNumberThenDraw'; who: 'you' | 'each' }
+  /** "Sacrifice any number of lands. Search … for up to that many …" (Scapeshift): X in `then`. */
+  | { op: 'sacrificeAnyNumberThen'; selector: Selector; then: Effect[] }
+  /**
+   * "Each player may discard their hand and draw five cards. Then Snort deals 5 damage to each
+   * opponent who discarded their hand this way." An empty hand can be discarded too.
+   */
+  | { op: 'eachPlayerMayDiscardHandThenDraw'; count: number; damageToOpponents?: number }
+  /** "Put one of those cards into your hand, one on top …, and one on the bottom" (Telling Time). */
+  | { op: 'splitTopCards'; places: ('hand' | 'graveyard' | 'libraryTop' | 'libraryBottom')[] }
+  /** "Lands you control don't untap during your next untap step" (Bontu's Last Reckoning). */
+  | { op: 'skipNextUntapEach'; selector: Selector }
+  /** "You may mill two cards" (Another Chance), asked as the spell resolves. */
+  | { op: 'mayMill'; count: number }
+  /**
    * A tempting offer: "Each opponent may [offer]. For each opponent who does, [reward]." (Tempt
    * with Vengeance, Tempting Contract). Opponents answer in turn order (CR 101.4), those who
    * accepted follow `offer` as its "you", then the controller follows `reward` once with its
@@ -1992,6 +2089,8 @@ export type Effect =
    * reaches this instruction (CR 608.2b) and goes to the graveyard as usual.
    */
   | { op: 'resolvingSpellExile' }
+  /** "Return Research the Deep to its owner's hand": the resolving spell, as it finishes. */
+  | { op: 'resolvingSpellToHand' }
   /**
    * "Shuffle this card into your library from your graveyard" (Kogla and Yidaro): the ability's
    * source card, if it is still in its owner's graveyard, goes into that library, which is then
@@ -2143,7 +2242,12 @@ export type Effect =
    * cards plus one" (Valakut Awakening): the controller picks any subset of their hand, orders it
    * on the bottom (CR 401.4), then draws the number actually put there plus `extra`.
    */
-  | { op: 'putAnyFromHandOnBottomThenDraw'; extra: number }
+  | {
+      op: 'putAnyFromHandOnBottomThenDraw';
+      extra: number;
+      /** "You may put a card from your hand on the bottom … If you do, draw a card": at most one. */
+      max?: number;
+    }
   /** Discard cards using the game PRNG rather than a player choice. */
   | { op: 'discardAtRandom'; count: Value }
   /** A specified player discards; random selection uses only the seeded game PRNG. */
@@ -2161,6 +2265,8 @@ export type Effect =
       count: Value;
       /** "Each player who controls a multicolored creature draws a card" (Depopulate). */
       controlling?: Selector;
+      /** "Each other player draws a card" (Zenith Chronicler): all but the event player. */
+      exceptEventPlayer?: true;
     }
   | { op: 'eachPlayerLosesLifeAndDraws'; amount: Value; count: Value }
   | { op: 'discardChosenPlayers'; targetSlot: number; count: Value }
@@ -2187,6 +2293,8 @@ export type Effect =
       filter: Selector;
       count: number;
       to: 'hand' | 'battlefield';
+      /** "If it's a creature card, put it onto the battlefield. Otherwise, …" (Deadbridge Chant). */
+      battlefieldIf?: Selector;
       /** "At random from target opponent's graveyard … under your control" (Tariel). */
       target?: EffectRef;
     }
@@ -2361,6 +2469,8 @@ export type Effect =
        * an exact mana value read as the ability resolves.
        */
       exactManaValue?: Value;
+      /** "put that card onto the battlefield with an additional +1/+1 counter on it" (Neoform). */
+      withCounter?: string;
       /** "That shares a creature type with the sacrificed creature" (Pyre of Heroes, CR 205.3m). */
       sharesCreatureTypeWithCostObject?: true;
       /**
@@ -2647,6 +2757,8 @@ export type Effect =
       /** "For each of those creatures" (Hate Mirage): the chosen ones that also match. */
       targetSlot?: number;
       creator: 'you' | 'controller';
+      /** "For each creature target player controls" (Clone Legion). */
+      controlledBy?: EffectRef;
       exceptNonLegendary?: true;
       addTypes?: string[];
       addKeywords?: KeywordAbility[];
@@ -2822,6 +2934,10 @@ export type Effect =
       withCounter?: string;
       /** "… with a hexproof counter and an indestructible counter on it" (Perennation). */
       entersWith?: { counter: string; count: number }[];
+      /** "If a creature enters this way, it enters with an additional +1/+1 counter" (Recommission). */
+      counterIfCreature?: true;
+      /** "If it's an Angel, put two +1/+1 counters on it" (Defy Death), once it is there. */
+      thenCounters?: { counter: string; count: number; matching?: Selector };
       /** What each becomes as it enters: "It's a black Zombie in addition to its other … types". */
       becomes?: CharacteristicChange[];
     }
@@ -2971,6 +3087,8 @@ export type Effect =
         | 'shuffle';
       /** "Reveal the top card" rather than look: every looked-at card is shown (CR 701.16). */
       revealAll?: true;
+      /** "If you don't, put a card from among them into your hand" (Planar Genesis). */
+      elseOneToHand?: true;
       /** After replacing the looked-at cards, offer to shuffle the whole library. */
       mayShuffle?: true;
     }
@@ -3050,7 +3168,14 @@ export type Effect =
   /** "Untap X target lands" (Candelabra of Tawnos). */
   | { op: 'untapEachChosen'; targetSlot: number }
   /** "Gain control of X target creatures and/or planeswalkers" (Mass Manipulation), for good. */
-  | { op: 'gainControlEachChosen'; targetSlot: number }
+  | {
+      op: 'gainControlEachChosen';
+      targetSlot: number;
+      /** "… until end of turn. Untap those creatures. They gain haste …" (Mass Mutiny). */
+      duration?: 'untilEndOfTurn';
+      untap?: true;
+      grantHaste?: true;
+    }
   | {
       op: 'blinkEachChosen';
       targetSlot: number;
@@ -3324,7 +3449,12 @@ export type Effect =
    * "Each player may draw a card, then each player who drew a card this way gains 1 life" (Kwain):
    * every player chooses in APNAP order, then those cards are drawn, then the life is gained.
    */
-  | { op: 'eachPlayerMayDraw'; drewGainLife?: Value }
+  | {
+      op: 'eachPlayerMayDraw';
+      drewGainLife?: Value;
+      /** "Each of that player's opponents may draw a card" (Heartwood Storyteller). */
+      exceptEventPlayer?: true;
+    }
   /** "Exile any number of target players' graveyards" (Stonespeaker Crystal). */
   | { op: 'exileChosenPlayersGraveyards'; targetSlot: number }
   /** "Target player exiles a card from their graveyard" (Scrabbling Claws): that player chooses. */
@@ -4430,7 +4560,8 @@ export type TriggerHead =
    */
   | {
       when: 'activatesAbility';
-      player: 'you' | 'opponent';
+      /** `'each'`: "an ability of equipped creature is activated", by any player. */
+      player: 'you' | 'opponent' | 'each';
       lifePaid?: true;
       /** "an ability of a creature or land": the permanent whose ability it is (Runic Armasaur). */
       sourceFilter?: Selector;

@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "card": "Another Chance",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "another-chance-mills-first",
+      "title": "Another Chance: milled cards can be returned",
+      "clauses": [1],
+      "instructions": [
+        "Cast Another Chance, mill two cards, then return Scenario Bear and Scenario Ogre."
+      ],
+      "expectedOutcome": "Both creatures go to P1's hand. Island stays in the graveyard.",
+      "seats": {
+        "P1": {
+          "hand": ["Another Chance"],
+          "battlefield": ["Swamp", "Swamp", "Swamp"],
+          "libraryTop": ["Scenario Bear", "Island"],
+          "graveyard": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Another Chance/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Mill/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Ogre/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Bear", "Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

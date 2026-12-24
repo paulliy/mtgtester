@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "card": "Hedge Shredder",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Mill",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Mill three cards."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "hedge-shredder-milled-lands",
+      "title": "Hedge Shredder: lands milled together",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Mill and mill Forest, Scenario Bear and Plains."],
+      "expectedOutcome": "Forest and Plains enter tapped. Scenario Bear stays in the graveyard.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Mill"],
+          "battlefield": ["Hedge Shredder", "Swamp"],
+          "libraryTop": ["Forest", "Scenario Bear", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Mill/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Forest", "Plains"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Forest",
+            "player": "P1",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}

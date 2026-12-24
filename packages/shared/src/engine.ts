@@ -117,6 +117,12 @@ export interface ActionPresentation {
    */
   xFamily?: { key: string; x: number };
   /**
+   * Set when the chosen targets decide the price of this option (Kasmina, Enigmatic Mentor).
+   * Options that share it differ only in which targets they admit and what those cost, so a
+   * client can offer them as one and show the price once the targets are chosen.
+   */
+  priceFamily?: string;
+  /**
    * What the engine's auto-payment would tap for this option. `sourceIds` are permanents in the
    * seat's own projection; `summary` is the names with repeats counted ("Forest ×2, Sol Ring"),
    * empty when the engine named none.
