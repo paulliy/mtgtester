@@ -4407,7 +4407,7 @@ button.primary {
   --strip: 0rem;
   /* An opponent's header, a row of tiles and its lands line, then each open strip of cards. */
   --opponents-min: calc(13rem + 7.5rem * var(--opponent-strips, 0));
-  min-height: max(44rem, calc(var(--opponents-min) + var(--strip) + var(--human-min)));
+  min-height: calc(var(--opponents-min) + var(--strip) + var(--human-min));
   grid-template-rows: minmax(var(--opponents-min), 33fr) auto minmax(var(--human-min), 54fr);
   gap: 0;
 }
