@@ -4896,8 +4896,9 @@ button.primary {
 .object.makes-mana {
   position: relative;
 }
-/* Several colors reach across the tile, so they sit above a creature's power and toughness. */
-.object.makes-mana:has(.corner) > .mana-taps {
+/* Several colors reach across the tile, so they sit above a creature's power and toughness. A small
+   land tile keeps them at the bottom: raised, they would take the click on its middle. */
+.object.makes-mana:has(.corner):not(#player-lands .object) > .mana-taps:has(> :nth-child(2)) {
   bottom: 21%;
 }
 /* All five fit in two rows on the narrowest tile, below its name. */
