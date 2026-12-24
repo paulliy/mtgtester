@@ -10,6 +10,7 @@ import type { Effect, TargetSpec } from '../ability';
 import { allOf, OTHER } from '../selector';
 import { constant } from '../value';
 
+import { parseDynamicCountValue } from './amount';
 import { knowsX, type PlayerVerbOptions } from './player-verb';
 import { parseMassSubject, parseSearchFilter, parseTargetClause } from './subject';
 import { parseAmount } from './words';
@@ -38,6 +39,7 @@ export function parseSharedChoice(
     parsePutFromHand(s, card, opts) ??
     parseAnyOpponentSacrifices(s, card, sentence) ??
     parseDistributeCounters(s, card, opts) ??
+    parseDistributeUntargeted(s, card) ??
     parsePhaseOutGroup(s, opts)
   );
 }
@@ -123,6 +125,29 @@ function parseDistributeCounters(
       total: n === null ? { kind: 'xValue' } : constant(n),
     },
   ];
+}
+
+/**
+ * "Distribute X +1/+1 counters among any number of creatures you control, where X is …"
+ * (Blessing of Frost): no targets, so the division is made as it resolves.
+ */
+function parseDistributeUntargeted(s: string, card: OracleCard): Effect[] | null {
+  const m = s.match(
+    /^distribute (\w+) ([+-]1\/[+-]1) counters among any number of (?!target )(.+? you control)(?:, where x is (.+))?$/,
+  );
+  if (m === null) return null;
+  const selector = parseMassSubject((m[3] as string).replace(/ you control$/, ''), card);
+  const n = parseAmount(m[1] as string);
+  const total =
+    m[4] === undefined
+      ? n === null
+        ? null
+        : constant(n)
+      : m[1] === 'x'
+        ? parseDynamicCountValue(m[4], card)
+        : null;
+  if (selector === null || total === null) return null;
+  return [{ op: 'distributeCounters', counter: m[2] as string, total, selector }];
 }
 
 /** "Any number of other target creatures you control phase out" (Guardian of Faith). */

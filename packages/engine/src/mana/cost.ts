@@ -4,7 +4,7 @@
  * majority of real cards: generic {N}, the five colors, and colorless {C}.
  *
  * Announced {X}, two-color hybrid ({W/U}), and Phyrexian ({G/P}) symbols are modeled.
- * Two-brid ({2/W}) and snow ({S}) remain unsupported; parsing keeps those cards explicit
+ * So is snow ({S}). Two-brid ({2/W}) remains unsupported; parsing keeps those cards explicit
  * rather than substituting a different payment (brief §6.3).
  */
 
@@ -42,13 +42,15 @@ export interface ParsedManaCost {
   hybrid?: Color[][];
   /** Phyrexian pips, each payable with its color or 2 life (CR 107.4f). */
   phyrexian?: Color[];
+  /** Number of {S} pips, each payable with one mana of any type from a snow source (CR 107.4h). */
+  snow?: number;
   /** Internal casting permission: colored pips may be paid with mana of any color. */
   spendAsAnyColor?: true;
 }
 
 export interface ManaCostParseResult {
   cost: ParsedManaCost | null;
-  /** Symbols we cannot model ({2/W}, snow, …); non-empty ⇒ cost is null. */
+  /** Symbols we cannot model ({2/W}, …); non-empty ⇒ cost is null. */
   unsupportedSymbols: string[];
 }
 
@@ -72,6 +74,8 @@ export function parseManaCost(cost: ManaCostString | null): ManaCostParseResult 
         parsed.colored[sym as Color] += 1;
       } else if (sym === 'C') {
         parsed.colorless += 1;
+      } else if (sym === 'S') {
+        parsed.snow = (parsed.snow ?? 0) + 1;
       } else if (sym === 'X') {
         parsed.x = (parsed.x ?? 0) + 1;
       } else if (/^[WUBRG]\/P$/.test(sym)) {
@@ -140,6 +144,7 @@ export function describeManaCost(cost: ParsedManaCost): string {
   if (cost.generic > 0) parts.push(`{${cost.generic}}`);
   for (const c of ALL_COLORS) parts.push(`{${c}}`.repeat(cost.colored[c]));
   parts.push('{C}'.repeat(cost.colorless));
+  parts.push('{S}'.repeat(cost.snow ?? 0));
   if (cost.hybrid) {
     for (const h of cost.hybrid) parts.push(`{${h.join('/')}}`);
   }
@@ -177,7 +182,8 @@ export function manaValueOf(cost: ParsedManaCost | null): number {
     colored +
     cost.colorless +
     (cost.hybrid?.length ?? 0) +
-    (cost.phyrexian?.length ?? 0)
+    (cost.phyrexian?.length ?? 0) +
+    (cost.snow ?? 0)
   );
 }
 
@@ -190,7 +196,8 @@ export function totalPips(cost: ParsedManaCost): number {
     cost.colorless +
     ALL_COLORS.reduce((sum, c) => sum + cost.colored[c], 0) +
     (cost.hybrid?.length ?? 0) +
-    (cost.phyrexian?.length ?? 0)
+    (cost.phyrexian?.length ?? 0) +
+    (cost.snow ?? 0)
   );
 }
 
@@ -284,6 +291,8 @@ export interface ManaSource {
   persistent?: boolean;
   /** "Activate only once each turn": the activation is noted on the permanent. */
   oncePerTurn?: true;
+  /** Its mana comes from a snow permanent and nothing else adds to it: it can pay {S} (CR 107.4h). */
+  snow?: true;
   /** Automatic payment never activates it: only its controller does, by hand (`mana/manual.ts`). */
   handOnly?: true;
   /**
@@ -517,6 +526,8 @@ function planPaymentWith(
   budget: LifeBudget,
   phyrexianLife: number,
 ): PaymentPlan | null {
+  if ((cost.snow ?? 0) > 0)
+    return planWithSnow(cost, poolEntries, sources, allows, budget, phyrexianLife);
   // CR 119.4b: even below zero, no-life payments and Phyrexian pips paid with mana are legal.
   const covers: LifeCheck = (paid) => lifeCovers(budget, paid, phyrexianLife);
   if ((cost.phyrexian?.length ?? 0) > 0) {
@@ -640,6 +651,100 @@ function planPaymentWith(
 }
 
 /**
+ * A payment with {S} pips: set aside one snow mana for each (from the pool first, then from a snow
+ * source that makes a single mana for free), and pay the rest with what remains. Every kind of
+ * snow mana is tried for each pip, the ones that can pay for the fewest other things first.
+ *
+ * A snow source whose ability costs mana or makes several mana pays {S} only once its mana is in
+ * the pool, so a payment that needs one is declared impossible, never mispaid.
+ */
+function planWithSnow(
+  cost: ParsedManaCost,
+  poolEntries: readonly ManaEntry[],
+  sources: readonly ManaSource[],
+  allows: ManaAllowance,
+  budget: LifeBudget,
+  phyrexianLife: number,
+): PaymentPlan | null {
+  const { snow = 0, ...rest } = cost;
+  const entries = poolEntries.filter((entry) => entry.snow === true && entryIsUsable(entry, allows));
+  const snowSources = sources
+    .filter(
+      (source) =>
+        source.snow === true &&
+        source.units.length === 1 &&
+        source.manaCost === undefined &&
+        source.resources === undefined &&
+        source.sacrifices === undefined &&
+        source.taps === undefined &&
+        source.fromHand !== true &&
+        (source.restriction === undefined || allows(source.restriction)),
+    )
+    .sort((a, b) => a.units[0]!.length - b.units[0]!.length);
+  const kindOf = (source: ManaSource): string => {
+    const { cardId, productionSpec: _productionSpec, ...facts } = source;
+    // A permanent with several mana abilities is told apart: setting it aside takes them all.
+    const shared = sources.filter((other) => other.cardId === cardId).length > 1;
+    return JSON.stringify(shared ? [cardId, facts] : facts);
+  };
+  const candidates: { kind: string; entry?: ManaEntry; source?: ManaSource }[] = [
+    ...entries.map((entry) => ({ kind: `pool:${JSON.stringify(entry)}`, entry })),
+    ...snowSources.map((source) => ({ kind: `tap:${kindOf(source)}`, source })),
+  ];
+  const aside: typeof candidates = [];
+  // Candidates are taken in order, and once one of a kind is passed over so are its equals.
+  const choose = (from: number): PaymentPlan | null => {
+    if (aside.length === snow) {
+      const usedEntries = new Set(aside.flatMap(({ entry }) => (entry === undefined ? [] : [entry])));
+      const tapped = aside.flatMap(({ source }) => (source === undefined ? [] : [source]));
+      const usedIds = new Set(tapped.map((source) => source.cardId));
+      const plan = planPaymentWith(
+        rest,
+        poolEntries.filter((entry) => !usedEntries.has(entry)),
+        sources.filter((source) => !usedIds.has(source.cardId)),
+        allows,
+        budget,
+        phyrexianLife,
+      );
+      if (plan === null) return null;
+      const fromPool = { ...plan.fromPool };
+      for (const entry of usedEntries) fromPool[entry.symbol] += 1;
+      return {
+        ...plan,
+        tapSources: [...tapped, ...plan.tapSources],
+        tapCardIds: [...tapped, ...plan.tapSources].map((source) => source.cardId),
+        fromPool,
+        produced: [
+          ...tapped.map((source) => ({
+            cardId: source.cardId,
+            ...(source.activation === undefined ? {} : { activation: source.activation }),
+            symbol: source.units[0]![0]!,
+          })),
+          ...plan.produced,
+        ],
+        ...(plan.resolvedCost === undefined
+          ? {}
+          : { resolvedCost: { ...plan.resolvedCost, snow } }),
+      };
+    }
+    const passed = new Set<string>();
+    for (let i = from; i < candidates.length; i++) {
+      const candidate = candidates[i]!;
+      if (passed.has(candidate.kind)) continue;
+      const id = candidate.source?.cardId;
+      if (id !== undefined && aside.some(({ source }) => source?.cardId === id)) continue;
+      passed.add(candidate.kind);
+      aside.push(candidate);
+      const plan = choose(i + 1);
+      if (plan !== null) return plan;
+      aside.pop();
+    }
+    return null;
+  };
+  return choose(0);
+}
+
+/**
  * The last pass: add cards in hand that make mana by exiling themselves (Spirit Guides), the
  * fewest that work. A card is a real resource, so a payment never exiles one it does not need:
  * every smaller set is tried first, and the board alone has already failed.
@@ -737,6 +842,7 @@ function addCosts(a: ParsedManaCost, b: ParsedManaCost): ParsedManaCost {
     colorless: a.colorless + b.colorless,
     ...(hybrid.length > 0 ? { hybrid } : {}),
     ...(phyrexian.length > 0 ? { phyrexian } : {}),
+    ...((a.snow ?? 0) + (b.snow ?? 0) > 0 ? { snow: (a.snow ?? 0) + (b.snow ?? 0) } : {}),
     ...(a.spendAsAnyColor === true || b.spendAsAnyColor === true
       ? { spendAsAnyColor: true as const }
       : {}),
@@ -1479,6 +1585,7 @@ export function combinedManaCost(a: ParsedManaCost, b: ParsedManaCost): ParsedMa
     ...(x > 0 ? { x } : {}),
     ...(hybrid.length > 0 ? { hybrid } : {}),
     ...(phyrexian.length > 0 ? { phyrexian } : {}),
+    ...((a.snow ?? 0) + (b.snow ?? 0) > 0 ? { snow: (a.snow ?? 0) + (b.snow ?? 0) } : {}),
   };
 }
 

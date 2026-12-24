@@ -1,0 +1,466 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-24",
+  "cards": [
+    {
+      "sha256": "52577978752f1a6afc26ae442c1689ffddd0b8071651f10ddf26192278923290",
+      "card": {
+        "oracleId": "240d650b-97ea-40ad-8c1b-fe1ea52d861f",
+        "scryfallId": "42f01f4d-491e-4f25-a017-a0d9c437ac8c",
+        "name": "Blessing of Frost",
+        "manaCost": "{3}{G}",
+        "cmc": 4,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Snow Sorcery",
+        "supertypes": [
+          "Snow"
+        ],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Distribute X +1/+1 counters among any number of creatures you control, where X is the amount of {S} spent to cast this spell. Then draw a card for each creature you control with power 4 or greater.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "9c2e3eebf7549608faa8e1c84a5895025a9266d800fa8a852fe73096d5b73738",
+      "card": {
+        "oracleId": "4e89bd75-f59d-4f08-be51-5660fbbba3c2",
+        "scryfallId": "09ab8b60-cdb1-43a8-b180-b562bb89b5a1",
+        "name": "Brave the Sands",
+        "manaCost": "{1}{W}",
+        "cmc": 2,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Creatures you control have vigilance.\nEach creature you control can block an additional creature each combat.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f6da2fb6922f7ddb528395a87c77ad73cd64fa1e27631a030faa6c73e91fd5d6",
+      "card": {
+        "oracleId": "285cf707-df0c-4eb9-8f60-5d052ee8eb8c",
+        "scryfallId": "ecc20785-4512-4ef6-8f62-928482cb585f",
+        "name": "Entangler",
+        "manaCost": "{2}{W}{W}",
+        "cmc": 4,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Enchantment — Aura",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [
+          "Aura"
+        ],
+        "oracleText": "Enchant creature\nEnchanted creature can block any number of creatures.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Enchant"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "9592bfbe22a1125042a6e82e8e936535a3ada050bc52167d0e00720d23d9c428",
+      "card": {
+        "oracleId": "f74107d5-fb4a-464b-9251-42b84d91775d",
+        "scryfallId": "e3cd82e5-6072-4334-a493-01ca4ad6b4eb",
+        "name": "Faceless Haven",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Snow Land",
+        "supertypes": [
+          "Snow"
+        ],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: Add {C}.\n{S}{S}{S}: This land becomes a 4/3 creature with vigilance and all creature types until end of turn. It's still a land. ({S} can be paid with one mana from a snow source.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "1bc04c4b85c23978bc878a5256fa206af69fe1244924498672f22c17adf1f6e7",
+      "card": {
+        "oracleId": "85aedc9f-df35-49bc-88c8-23efda9a4b1b",
+        "scryfallId": "a2ae592f-caf6-445a-970b-f8101998e657",
+        "name": "Frost Augur",
+        "manaCost": "{U}",
+        "cmc": 1,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Snow Creature — Human Wizard",
+        "supertypes": [
+          "Snow"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Wizard"
+        ],
+        "oracleText": "{S}, {T}: Look at the top card of your library. If it's a snow card, you may reveal it and put it into your hand. ({S} can be paid with one mana from a snow source.)",
+        "power": "1",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "3e4898dc3a6db13c02fb1717c304906876c60288339baea06e7c98e663e6776d",
+      "card": {
+        "oracleId": "0d9df234-520c-40aa-a37d-070181cf695c",
+        "scryfallId": "e4386e5c-32b1-4096-a93f-fedd1a4801fc",
+        "name": "Graven Lore",
+        "manaCost": "{3}{U}{U}",
+        "cmc": 5,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Snow Instant",
+        "supertypes": [
+          "Snow"
+        ],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Scry X, where X is the amount of {S} spent to cast this spell, then draw three cards. ({S} is mana from a snow source.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Scry"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "1597a24828494684c8f05d959e8a0ffa63bf609f7fadf5fd6e2d8b7eacb47419",
+      "card": {
+        "oracleId": "18050051-63f6-4091-bf67-7a0701a0791d",
+        "scryfallId": "a3152f1f-5d3f-4bc4-9b6f-f2983ab3f691",
+        "name": "Icebind Pillar",
+        "manaCost": "{2}{U}",
+        "cmc": 3,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Snow Artifact",
+        "supertypes": [
+          "Snow"
+        ],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "{S}, {T}: Tap target artifact or creature. ({S} can be paid with one mana from a snow source.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "e88aa066135f6fb98db8f9370d2a1d7c75cf9dc7ee2ca7ebc8458ccb55c2cf58",
+      "card": {
+        "oracleId": "7c05d239-39fc-4d34-a853-e3d591f4a235",
+        "scryfallId": "2d8f7396-23d3-48e2-8686-2b59ccbfc7e5",
+        "name": "Mouth of Ronom",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Snow Land",
+        "supertypes": [
+          "Snow"
+        ],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: Add {C}.\n{4}{S}, {T}, Sacrifice this land: It deals 4 damage to target creature. ({S} can be paid with one mana from a snow source.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f60fc617ec6886f4b71f54082f14fad45e7d335f07f0f464a63e6219b3139740",
+      "card": {
+        "oracleId": "0f98e055-ab61-4314-aae8-9d3c19f66acf",
+        "scryfallId": "19e95422-c6fe-4750-916b-43bf22ae193a",
+        "name": "Scrying Sheets",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Snow Land",
+        "supertypes": [
+          "Snow"
+        ],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [],
+        "oracleText": "{T}: Add {C}.\n{1}{S}, {T}: Look at the top card of your library. If that card is snow, you may reveal it and put it into your hand. ({S} can be paid with one mana from a snow source.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "24566b172e62c16c8307f16ac25744d137d3102373b20278741a90cc62089899",
+      "card": {
+        "oracleId": "fab29bc7-1f0a-4df4-b8f1-c008ce5583d2",
+        "scryfallId": "b65c215d-562d-4c7c-bc9f-b1d741050158",
+        "name": "Search for Glory",
+        "manaCost": "{2}{W}",
+        "cmc": 3,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Snow Sorcery",
+        "supertypes": [
+          "Snow"
+        ],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Search your library for a snow permanent card, a legendary card, or a Saga card, reveal it, put it into your hand, then shuffle. You gain 1 life for each {S} spent to cast this spell. ({S} is mana from a snow source.)",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "1f0841fe77a284ca1a3391c2b1ea2b3bda16a75a31ab4d839743c062e807bbb8",
+      "card": {
+        "oracleId": "c886fa01-bcee-4c73-9c46-2328711fc4f0",
+        "scryfallId": "c09475e9-d6c1-4d4b-905e-40bc30405725",
+        "name": "Thermopod",
+        "manaCost": "{4}{R}",
+        "cmc": 5,
+        "colors": [
+          "R"
+        ],
+        "colorIdentity": [
+          "R"
+        ],
+        "typeLine": "Snow Creature — Slug",
+        "supertypes": [
+          "Snow"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Slug"
+        ],
+        "oracleText": "{S}: This creature gains haste until end of turn. ({S} can be paid with one mana from a snow source.)\nSacrifice a creature: Add {R}.",
+        "power": "4",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "a905865ae591eb42809c04b80b005cebf99a42589d346873fc46d76c98f4e62d",
+      "card": {
+        "oracleId": "5bd1348c-51cc-4426-b995-8bb6d4a5bd2e",
+        "scryfallId": "bb164bd0-6745-4d41-aafe-89673a785f08",
+        "name": "Valor Made Real",
+        "manaCost": "{W}",
+        "cmc": 1,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Instant",
+        "supertypes": [],
+        "types": [
+          "Instant"
+        ],
+        "subtypes": [],
+        "oracleText": "Target creature can block any number of creatures this turn.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "c4ab678059d86d5a489cb33417d74fb988c18cc4844a238f4380fc1a667f26f9",
+      "card": {
+        "oracleId": "a59897cb-7ead-494a-a1d0-c9baf79bf18b",
+        "scryfallId": "5f159193-fcf8-437c-b14a-06718a446a5c",
+        "name": "Wall of Glare",
+        "manaCost": "{1}{W}",
+        "cmc": 2,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Wall",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Wall"
+        ],
+        "oracleText": "Defender (This creature can't attack.)\nThis creature can block any number of creatures.",
+        "power": "0",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Defender"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "bcbb2d0827dd3e2a5c5e20d6f72df388c987bcd397adf65e98bf3687ca2bfcc9",
+      "card": {
+        "oracleId": "232a4128-133e-446d-9f1c-dd3875094473",
+        "scryfallId": "be1ee2d4-5992-4081-9907-4bc26750aff0",
+        "name": "Watcher in the Web",
+        "manaCost": "{4}{G}",
+        "cmc": 5,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Spider",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Spider"
+        ],
+        "oracleText": "Reach (This creature can block creatures with flying.)\nThis creature can block an additional seven creatures each combat.",
+        "power": "2",
+        "toughness": "5",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Reach"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

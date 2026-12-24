@@ -384,6 +384,8 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
       return scopeFact(scope, 'manaSpent');
     case 'treasureManaSpent':
       return scopeFact(scope, 'treasureManaSpent');
+    case 'snowManaSpent':
+      return scopeFact(scope, 'snowManaSpent');
     case 'energyPaid':
       return scopeFact(scope, 'energyPaid');
     case 'dieRolled':

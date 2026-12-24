@@ -546,6 +546,7 @@ function abilityScopeFields(
   if (record['kind'] === 'spell') {
     fields.add('manaSpent');
     fields.add('treasureManaSpent');
+    fields.add('snowManaSpent');
   }
   return fields;
 }

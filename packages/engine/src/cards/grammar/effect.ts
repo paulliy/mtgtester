@@ -1728,7 +1728,7 @@ function parseLookAtTopCore(lower: string, card: OracleCard): Effect[] | null {
   // in an if-clause instead of on the "you may put" and no "put the rest": a card not taken
   // simply stays where it was, which is what `rest: 'topAnyOrder'` means for one card.
   const single = normalized.match(
-    /^look at the top card of your library\. if it's (?:a|an) (.+?), you may reveal it and put it into your hand$/,
+    /^look at the top card of your library\. if (?:it's|that card is) (?:an? )?(.+?), you may reveal it and put it into your hand$/,
   );
   if (single !== null) {
     const filter = parseSearchFilter(single[1] as string, card);
@@ -1737,7 +1737,7 @@ function parseLookAtTopCore(lower: string, card: OracleCard): Effect[] | null {
       {
         op: 'lookAtTopN',
         count: 1,
-        mayPut: { filter, destination: { zone: 'hand' } },
+        mayPut: { filter, destination: { zone: 'hand' }, reveal: true },
         rest: 'topAnyOrder',
       },
     ];
@@ -4583,6 +4583,17 @@ function parseEffectSentenceUntraced(
   if (s === "damage can't be prevented this turn") {
     return [{ op: 'damageCantBePreventedThisTurn' }];
   }
+  {
+    const m = s.match(/^target (.+) can block any number of creatures this turn$/);
+    const clause = m === null ? null : parseTargetClause(m[1] as string);
+    if (clause !== null)
+      return [
+        {
+          op: 'setBlocksAnyNumberThisTurn',
+          target: alloc(clause.kind, clause.filter, clause.controller),
+        },
+      ];
+  }
   if (s === "creatures can't be blocked this turn") {
     return [{ op: 'creaturesCantBeBlockedThisTurn' }];
   }
@@ -6665,6 +6676,12 @@ function parseEffectSentenceUntraced(
       if (count === null) return null;
       return [{ op: 'scry', count }];
     }
+  }
+  // "Scry X, where X is the amount of {S} spent to cast this spell" (Graven Lore).
+  {
+    const m = s.match(/^scry x, where x is ([^,.]+)$/);
+    const count = m === null ? null : parseDynamicCountValue(m[1] as string, card);
+    if (count !== null) return [{ op: 'scry', count }];
   }
   // "<effect>, then <effect>" — two atomic effects sequenced in one printed sentence (Last
   // March: "draw …, then put …"). A fallback tried last, so a whole-sentence pattern above that

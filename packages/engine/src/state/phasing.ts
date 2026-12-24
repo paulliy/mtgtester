@@ -99,6 +99,7 @@ export function phaseOutPermanents(
     permanent.attackingPlaneswalker = null;
     permanent.attackedPlaneswalkerRemoved = false;
     permanent.blocking = null;
+    delete permanent.alsoBlocking;
     permanent.statuses = permanent.statuses.filter(
       (status) => status !== 'attacking' && status !== 'blocking',
     );

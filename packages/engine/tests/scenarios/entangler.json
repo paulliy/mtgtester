@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "card": "Entangler",
+  "supportCards": [
+    {
+      "name": "Scenario Guard",
+      "typeLine": "Creature — Soldier",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "1",
+      "toughness": "6"
+    },
+    {
+      "name": "Scenario Raider",
+      "typeLine": "Creature — Orc",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Scout",
+      "typeLine": "Creature — Orc",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "entangler-two",
+      "title": "Entangler: the enchanted creature blocks both",
+      "clauses": [
+        1,
+        2
+      ],
+      "instructions": [
+        "P2 attacks you with two creatures. Block both with Scenario Guard, which wears Entangler."
+      ],
+      "expectedOutcome": "You still have 40 life.",
+      "turn": {
+        "player": "P2",
+        "number": 5
+      },
+      "seats": {
+        "P2": {
+          "battlefield": [
+            "Scenario Raider",
+            "Scenario Scout"
+          ]
+        },
+        "P1": {
+          "battlefield": [
+            "Scenario Guard",
+            {
+              "card": "Entangler",
+              "attachedTo": {
+                "player": "P1",
+                "card": "Scenario Guard"
+              }
+            }
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "Declare attackers",
+          "targets": [
+            "P1",
+            "P1"
+          ]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare blockers",
+          "targets": [
+            "Scenario Raider"
+          ]
+        },
+        {
+          "player": "P1",
+          "choose": "/also blocks Scenario Scout/"
+        },
+        {
+          "player": "P1",
+          "choose": "/All 1 damage to Scenario Raider/"
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}

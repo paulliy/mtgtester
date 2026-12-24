@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "card": "Watcher in the Web",
+  "supportCards": [
+    {
+      "name": "Scenario Raider",
+      "typeLine": "Creature — Orc",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Scout",
+      "typeLine": "Creature — Orc",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "watcher-in-the-web-two",
+      "title": "Watcher in the Web: block both attackers",
+      "clauses": [
+        2
+      ],
+      "instructions": [
+        "P2 attacks you with two creatures. Block both with Watcher in the Web and put its damage on Scenario Scout."
+      ],
+      "expectedOutcome": "You still have 40 life, and Watcher in the Web and Scenario Scout died.",
+      "turn": {
+        "player": "P2",
+        "number": 5
+      },
+      "seats": {
+        "P2": {
+          "battlefield": [
+            "Scenario Raider",
+            "Scenario Scout"
+          ]
+        },
+        "P1": {
+          "battlefield": [
+            "Watcher in the Web"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "Declare attackers",
+          "targets": [
+            "P1",
+            "P1"
+          ]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare blockers",
+          "targets": [
+            "Scenario Scout"
+          ]
+        },
+        {
+          "player": "P1",
+          "choose": "/also blocks Scenario Raider/"
+        },
+        {
+          "player": "P1",
+          "choose": "/All 2 damage to Scenario Scout/"
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": [
+              "Watcher in the Web"
+            ]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": [
+              "Scenario Scout"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

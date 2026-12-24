@@ -70,6 +70,11 @@ export type RuleStatic =
   | { kind: 'untapLimit'; filter: Selector; max: number; condition?: Condition }
   /** "All creatures able to block enchanted creature do so" (Lure, CR 509.1c). */
   | { kind: 'mustBeBlockedByAll'; filter: Selector }
+  /**
+   * "Each creature you control can block an additional creature each combat" (Brave the Sands),
+   * "can block any number of creatures" (Wall of Glare). Two of these add together (CR 509.1b).
+   */
+  | { kind: 'blocksAdditional'; creatures: Selector; additional: number | 'any' }
   | { kind: 'cantBeSacrificed' }
   /**
    * "Spells and abilities your opponents control can't cause you to sacrifice permanents"

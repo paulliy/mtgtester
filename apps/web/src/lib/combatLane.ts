@@ -24,6 +24,7 @@ export interface LanePermanent {
   attacking: string | null;
   attackingPlaneswalker?: string | null;
   blocking: string | null;
+  alsoBlocking?: readonly string[];
   blockedBy: readonly string[];
   scryfallId?: string | null;
   imageFace?: 'front' | 'back';
@@ -404,6 +405,9 @@ export function buildCombatLane(input: LaneInput): LaneModel | null {
           .filter((p): p is LanePermanent => p !== undefined)
       : [];
 
+  const blocksAttacker = (p: LanePermanent, attackerId: string): boolean =>
+    p.blocking === attackerId || p.alsoBlocking?.includes(attackerId) === true;
+
   /**
    * The creatures still blocking an attacker. `blockedBy` keeps the history; one that left
    * combat (regenerated, say) is still on the battlefield but no longer blocking it.
@@ -411,7 +415,7 @@ export function buildCombatLane(input: LaneInput): LaneModel | null {
   const liveBlockersOf = (attacker: LanePermanent): LanePermanent[] =>
     attacker.blockedBy
       .map((id) => byId.get(id))
-      .filter((p): p is LanePermanent => p !== undefined && p.blocking === attacker.id);
+      .filter((p): p is LanePermanent => p !== undefined && blocksAttacker(p, attacker.id));
   const declaredBlockedOf = (p: LanePermanent) => p.blockedBy.length > 0;
   const waitingOnOthers = (p: LanePermanent) =>
     plan?.kind === 'blockers' && !blockable.has(p.id) && !declaredBlockedOf(p);

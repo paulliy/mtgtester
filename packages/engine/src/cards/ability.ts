@@ -517,6 +517,8 @@ export interface ManaEntry {
   hasteWhen?: ManaHasteGrant;
   /** This mana was produced by a permanent with the Treasure subtype. */
   fromTreasure?: true;
+  /** A snow permanent made this mana (CR 107.4h): it can pay {S}. */
+  snow?: true;
   /** Survives `emptyManaPools` at the end of a step/phase (CR 500.4 exception — Klauth). */
   persistent?: boolean | 'combat';
   /**
@@ -1422,6 +1424,12 @@ export type Effect =
    * a counter-placement replacement applies once to each creature, not once per counter.
    */
   | { op: 'distributeCountersFromSource'; counter: string; selector: Selector }
+  /**
+   * "Distribute X +1/+1 counters among any number of creatures you control" (Blessing of Frost):
+   * new counters divided on resolution among permanents its controller controls. Every permanent
+   * chosen gets at least one, so choosing none is the only way to place fewer than `total`.
+   */
+  | { op: 'distributeCounters'; counter: string; total: Value; selector: Selector }
   | { op: 'mayPayLifeForTriggerPowerAndCounter' }
   | { op: 'vindictiveLichModes' }
   | { op: 'returnExiledAttachedCard' }
@@ -3836,6 +3844,8 @@ export type Effect =
       filter?: Selector;
     }
   | { op: 'setMustBlockThisTurn'; target: EffectRef }
+  /** "Target creature can block any number of creatures this turn" (Valor Made Real). */
+  | { op: 'setBlocksAnyNumberThisTurn'; target: EffectRef }
   /**
    * "After this phase, there is an additional combat phase": inserted directly after the phase
    * that is current as this resolves (CR 500.8). `additionalMain` adds the main phase some cards

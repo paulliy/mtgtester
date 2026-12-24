@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "card": "Search for Glory",
+  "supportCards": [
+    {
+      "name": "Scenario Captain",
+      "typeLine": "Legendary Creature — Human",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Tale",
+      "typeLine": "Enchantment — Saga",
+      "manaCost": "{1}",
+      "oracleText": "I — You gain 1 life."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "search-for-glory-legend",
+      "title": "Search for Glory: find a legend",
+      "clauses": [
+        1
+      ],
+      "instructions": [
+        "Cast Search for Glory with two snow lands and a plain one, and find Scenario Captain."
+      ],
+      "expectedOutcome": "Scenario Captain is in your hand, and you have 42 life.",
+      "seats": {
+        "P1": {
+          "hand": [
+            "Search for Glory"
+          ],
+          "battlefield": [
+            "Snow-Covered Plains",
+            "Snow-Covered Forest",
+            "Plains"
+          ],
+          "libraryTop": [
+            "Scenario Captain",
+            "Scenario Bear"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Search for Glory/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Captain/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": [
+              "Scenario Captain"
+            ]
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 42
+          }
+        }
+      ]
+    }
+  ]
+}

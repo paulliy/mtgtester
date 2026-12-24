@@ -358,6 +358,9 @@ function parseDynamicCountValueUntraced(
     );
     return filter === null || filter === ANY_SPELL ? null : { kind: 'spellsCastThisTurn', filter };
   }
+  // "The amount of {S} spent to cast this spell" (Blessing of Frost, CR 107.4h).
+  if (/^the (?:amount|number) of \{s\} spent to cast this spell$/i.test(text))
+    return { kind: 'snowManaSpent' };
   if (text === 'your life total') return { kind: 'lifeTotal', scope: 'you' };
   if (text === 'the number of card types among cards in your graveyard')
     return { kind: 'cardTypesInYourGraveyard' };
