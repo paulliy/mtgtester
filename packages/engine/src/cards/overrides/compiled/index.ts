@@ -9246,55 +9246,6 @@ const BATCH_CHUNK_005: readonly CompiledCard[] = [
     acceptedBy: 'main-thread',
   },
   {
-    oracleId: '9684447a-5955-4bc7-8ad0-8bb8b316873b',
-    name: 'Throne of the High City',
-    handledLines: ['{4}, {T}, Sacrifice this land: You become the monarch.'],
-    def: {
-      activatedAbilities: [
-        {
-          costs: [
-            {
-              kind: 'mana',
-              cost: {
-                generic: 4,
-                colored: {
-                  W: 0,
-                  U: 0,
-                  B: 0,
-                  R: 0,
-                  G: 0,
-                },
-                colorless: 0,
-              },
-            },
-            {
-              kind: 'tap',
-            },
-            {
-              kind: 'sacrificeSelf',
-            },
-          ],
-          timing: 'any',
-          ability: {
-            kind: 'activated',
-            targets: [],
-            effects: [
-              {
-                op: 'becomeMonarch',
-              },
-            ],
-            description: '{4}, {T}, Sacrifice this land: You become the monarch.',
-          },
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-005',
-    patchSha256: 'a45126c7256146804065035b97bb6da1e89b9b8e3b99262663986a5fa966bda0',
-    behaviorSha256: '3cbb898910841ab6fa37c310f3abc96e6ee08d98d7d92742dceac0be31048f7c',
-    acceptedBy: 'main-thread',
-  },
-  {
     oracleId: 'f00e4df1-13fb-4514-8abb-92954068689a',
     name: 'Tiamat',
     handledLines: [
@@ -25556,37 +25507,6 @@ const BATCH_CHUNK_012: readonly CompiledCard[] = [
     trial: 'docs/reviews/card-compiler-trial-chunk-012',
     patchSha256: 'a800f07d3a68423ea54c88a720e973f515dd5fac1d25583e40ef1c4ed7701576',
     behaviorSha256: '147fdc503598bea181650268ebc096be61541cc30aea9e086f089605086357b9',
-    acceptedBy: 'main-thread',
-  },
-  {
-    oracleId: 'a7894a81-8c0a-4015-8bc1-2698cf5306d1',
-    name: 'Thorn of the Black Rose',
-    handledLines: ['When this creature enters, you become the monarch.'],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'enters',
-            subject: {
-              kind: 'self',
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'becomeMonarch',
-            },
-          ],
-          description: 'When this creature enters, you become the monarch.',
-        },
-      ],
-    },
-    source: 'compiler@claude-haiku-5-5',
-    trial: 'docs/reviews/card-compiler-trial-chunk-012',
-    patchSha256: '2419bdbdff44213a56bcddcbf36593933671fbe3aa0e4f7d718ac2b81c257682',
-    behaviorSha256: '32519f789d8fcfdd70e92f9a4aa1bd783afa21d31f1bf575712459ca56c4f9cc',
     acceptedBy: 'main-thread',
   },
   {

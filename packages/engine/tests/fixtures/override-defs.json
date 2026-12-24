@@ -901,61 +901,6 @@
     }
   },
   {
-    "oracleId": "0389b48a-e64c-44fb-8a41-fd571cba237c",
-    "name": "Strength of Will",
-    "handledLines": [
-      "Until end of turn, target creature you control gains indestructible and \"Whenever this creature is dealt damage, put that many +1/+1 counters on it.\""
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Until end of turn, target creature you control gains indestructible and \"Whenever this creature is dealt damage, put that many +1/+1 counters on it.\"",
-        "effects": [
-          {
-            "keyword": "indestructible",
-            "op": "grantKeywordUntilEot",
-            "target": 0
-          },
-          {
-            "ability": {
-              "description": "Whenever this creature is dealt damage, put that many +1/+1 counters on it.",
-              "effects": [
-                {
-                  "count": {
-                    "kind": "damageDealt"
-                  },
-                  "counter": "+1/+1",
-                  "op": "putCountersEach",
-                  "selector": {
-                    "kind": "self"
-                  }
-                }
-              ],
-              "kind": "triggered",
-              "optional": false,
-              "targets": [],
-              "trigger": {
-                "subject": {
-                  "kind": "self"
-                },
-                "when": "dealtDamage"
-              }
-            },
-            "op": "grantAbilityUntilEot",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "controller": "you",
-            "kind": "creature"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "04260930-ff38-4b35-9ec4-e89196a4f2c7",
     "name": "Zegana, Utopian Speaker",
     "handledLines": [
@@ -13700,49 +13645,6 @@
     }
   },
   {
-    "oracleId": "3e56606d-562e-4c77-9769-213997fea28e",
-    "name": "Cunning Evasion",
-    "handledLines": [
-      "Whenever a creature you control becomes blocked, you may return it to its owner's hand."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever a creature you control becomes blocked, you may return it to its owner's hand.",
-          "effects": [
-            {
-              "op": "returnToHand",
-              "target": "triggerObject"
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            },
-            "when": "becomesBlocked"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "3ed41d2d-211b-4013-8562-8c64d54cc43a",
     "name": "Ramos, Dragon Engine",
     "handledLines": [
@@ -19312,110 +19214,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "5be7a4d5-33b7-464b-8851-d4ad35302e62",
-    "name": "Dragon-Cursed Halls",
-    "handledLines": [
-      "{1}, {T}: Until end of turn, target creature gains \"Whenever this creature deals combat damage to a player, create a Treasure token.\""
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{1}, {T}: Until end of turn, target creature gains \"Whenever this creature deals combat damage to a player, create a Treasure token.\"",
-            "effects": [
-              {
-                "ability": {
-                  "description": "Whenever this creature deals combat damage to a player, create a Treasure token.",
-                  "effects": [
-                    {
-                      "count": {
-                        "kind": "const",
-                        "n": 1
-                      },
-                      "op": "createToken",
-                      "spec": {
-                        "colors": [],
-                        "manaAbilities": [
-                          {
-                            "costs": [
-                              {
-                                "kind": "tap"
-                              },
-                              {
-                                "kind": "sacrificeSelf"
-                              }
-                            ],
-                            "units": [
-                              [
-                                "W",
-                                "U",
-                                "B",
-                                "R",
-                                "G"
-                              ]
-                            ]
-                          }
-                        ],
-                        "name": "Treasure",
-                        "power": null,
-                        "subtypes": [
-                          "Treasure"
-                        ],
-                        "toughness": null,
-                        "typeLine": "Artifact — Treasure",
-                        "types": [
-                          "Artifact"
-                        ]
-                      }
-                    }
-                  ],
-                  "kind": "triggered",
-                  "optional": false,
-                  "targets": [],
-                  "trigger": {
-                    "subject": {
-                      "kind": "self"
-                    },
-                    "when": "dealsCombatDamageToPlayer"
-                  }
-                },
-                "op": "grantAbilityUntilEot",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 1
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "5c5b308c-07d5-422a-8b45-b8b19cb967ca",
@@ -27117,38 +26915,6 @@
     }
   },
   {
-    "oracleId": "8462a2fa-944b-4fff-a161-10345690b56f",
-    "name": "Ichorclaw Myr",
-    "handledLines": [
-      "Whenever this creature becomes blocked, it gets +2/+2 until end of turn."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature becomes blocked, it gets +2/+2 until end of turn.",
-          "effects": [
-            {
-              "op": "pumpUntilEot",
-              "power": 2,
-              "target": "source",
-              "toughness": 2
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "becomesBlocked"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "8485cfaa-1dbf-432b-b5d0-92a6aa6a329b",
     "name": "Tergrid, God of Fright // Tergrid's Lantern",
     "handledLines": [
@@ -30683,53 +30449,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "9684447a-5955-4bc7-8ad0-8bb8b316873b",
-    "name": "Throne of the High City",
-    "handledLines": [
-      "{4}, {T}, Sacrifice this land: You become the monarch."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{4}, {T}, Sacrifice this land: You become the monarch.",
-            "effects": [
-              {
-                "op": "becomeMonarch"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 4
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            },
-            {
-              "kind": "sacrificeSelf"
-            }
-          ],
-          "timing": "any"
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "970dc070-3668-4584-9904-2897b27bb806",
     "name": "Twin Bolt",
     "handledLines": [
@@ -34053,35 +33772,6 @@
         ]
       }
     }
-  },
-  {
-    "oracleId": "a7894a81-8c0a-4015-8bc1-2698cf5306d1",
-    "name": "Thorn of the Black Rose",
-    "handledLines": [
-      "When this creature enters, you become the monarch."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature enters, you become the monarch.",
-          "effects": [
-            {
-              "op": "becomeMonarch"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "a7cac6c3-cbb1-41f4-905d-2eb581e8e2e0",
@@ -43476,49 +43166,6 @@
     }
   },
   {
-    "oracleId": "d22ff377-d282-4a28-9dce-96f25913dc96",
-    "name": "Grazilaxx, Illithid Scholar",
-    "handledLines": [
-      "Whenever a creature you control becomes blocked, you may return it to its owner's hand."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever a creature you control becomes blocked, you may return it to its owner's hand.",
-          "effects": [
-            {
-              "op": "returnToHand",
-              "target": "triggerObject"
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            },
-            "when": "becomesBlocked"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "d2605782-09f1-4d52-b3e7-5ec1442bd9b5",
     "name": "Micromancer",
     "handledLines": [
@@ -44781,8 +44428,7 @@
     "oracleId": "d7ac4be1-dcca-49b6-8ddb-d1b0e6cf2dcf",
     "name": "Queen Marchesa",
     "handledLines": [
-      "unrecognized rules text: \"At the beginning of your upkeep, if an opponent is the monarch, create a 1/1 black Assassin creature token with deathtouch and haste.\"",
-      "unrecognized rules text: \"When ~ enters, you become the monarch.\""
+      "unrecognized rules text: \"At the beginning of your upkeep, if an opponent is the monarch, create a 1/1 black Assassin creature token with deathtouch and haste.\""
     ],
     "def": {
       "triggers": [
@@ -63362,49 +63008,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-cunning-evasion",
-    "name": "Cunning Evasion",
-    "handledLines": [
-      "Whenever a creature you control becomes blocked, you may return it to its owner's hand."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever a creature you control becomes blocked, you may return it to its owner's hand.",
-          "effects": [
-            {
-              "op": "returnToHand",
-              "target": "triggerObject"
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            },
-            "when": "becomesBlocked"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-curious-herd",
     "name": "Curious Herd",
     "handledLines": [
@@ -66191,110 +65794,6 @@
             },
             "layer": 6
           }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-dragon-cursed-halls",
-    "name": "Dragon-Cursed Halls",
-    "handledLines": [
-      "{1}, {T}: Until end of turn, target creature gains \"Whenever this creature deals combat damage to a player, create a Treasure token.\""
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{1}, {T}: Until end of turn, target creature gains \"Whenever this creature deals combat damage to a player, create a Treasure token.\"",
-            "effects": [
-              {
-                "ability": {
-                  "description": "Whenever this creature deals combat damage to a player, create a Treasure token.",
-                  "effects": [
-                    {
-                      "count": {
-                        "kind": "const",
-                        "n": 1
-                      },
-                      "op": "createToken",
-                      "spec": {
-                        "colors": [],
-                        "manaAbilities": [
-                          {
-                            "costs": [
-                              {
-                                "kind": "tap"
-                              },
-                              {
-                                "kind": "sacrificeSelf"
-                              }
-                            ],
-                            "units": [
-                              [
-                                "W",
-                                "U",
-                                "B",
-                                "R",
-                                "G"
-                              ]
-                            ]
-                          }
-                        ],
-                        "name": "Treasure",
-                        "power": null,
-                        "subtypes": [
-                          "Treasure"
-                        ],
-                        "toughness": null,
-                        "typeLine": "Artifact — Treasure",
-                        "types": [
-                          "Artifact"
-                        ]
-                      }
-                    }
-                  ],
-                  "kind": "triggered",
-                  "optional": false,
-                  "targets": [],
-                  "trigger": {
-                    "subject": {
-                      "kind": "self"
-                    },
-                    "when": "dealsCombatDamageToPlayer"
-                  }
-                },
-                "op": "grantAbilityUntilEot",
-                "target": 0
-              }
-            ],
-            "kind": "activated",
-            "targets": [
-              {
-                "kind": "creature"
-              }
-            ]
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 1
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            }
-          ],
-          "timing": "any"
         }
       ]
     },
@@ -73367,49 +72866,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-grazilaxx-illithid-scholar",
-    "name": "Grazilaxx, Illithid Scholar",
-    "handledLines": [
-      "Whenever a creature you control becomes blocked, you may return it to its owner's hand."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever a creature you control becomes blocked, you may return it to its owner's hand.",
-          "effects": [
-            {
-              "op": "returnToHand",
-              "target": "triggerObject"
-            }
-          ],
-          "kind": "triggered",
-          "optional": true,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "permanent",
-              "selector": {
-                "kind": "allOf",
-                "of": [
-                  {
-                    "kind": "controller",
-                    "who": "you"
-                  },
-                  {
-                    "kind": "type",
-                    "value": "Creature"
-                  }
-                ]
-              }
-            },
-            "when": "becomesBlocked"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-great-divide-guide",
     "name": "Great Divide Guide",
     "handledLines": [
@@ -75683,38 +75139,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "oracle-ichorclaw-myr",
-    "name": "Ichorclaw Myr",
-    "handledLines": [
-      "Whenever this creature becomes blocked, it gets +2/+2 until end of turn."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever this creature becomes blocked, it gets +2/+2 until end of turn.",
-          "effects": [
-            {
-              "op": "pumpUntilEot",
-              "power": 2,
-              "target": "source",
-              "toughness": 2
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "becomesBlocked"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-icingdeath-frost-tyrant",
@@ -88830,8 +88254,7 @@
     "oracleId": "oracle-queen-marchesa",
     "name": "Queen Marchesa",
     "handledLines": [
-      "unrecognized rules text: \"At the beginning of your upkeep, if an opponent is the monarch, create a 1/1 black Assassin creature token with deathtouch and haste.\"",
-      "unrecognized rules text: \"When ~ enters, you become the monarch.\""
+      "unrecognized rules text: \"At the beginning of your upkeep, if an opponent is the monarch, create a 1/1 black Assassin creature token with deathtouch and haste.\""
     ],
     "def": {
       "triggers": [
@@ -96997,61 +96420,6 @@
     "compose": "append"
   },
   {
-    "oracleId": "oracle-strength-of-will",
-    "name": "Strength of Will",
-    "handledLines": [
-      "Until end of turn, target creature you control gains indestructible and \"Whenever this creature is dealt damage, put that many +1/+1 counters on it.\""
-    ],
-    "def": {
-      "spellAbility": {
-        "description": "Until end of turn, target creature you control gains indestructible and \"Whenever this creature is dealt damage, put that many +1/+1 counters on it.\"",
-        "effects": [
-          {
-            "keyword": "indestructible",
-            "op": "grantKeywordUntilEot",
-            "target": 0
-          },
-          {
-            "ability": {
-              "description": "Whenever this creature is dealt damage, put that many +1/+1 counters on it.",
-              "effects": [
-                {
-                  "count": {
-                    "kind": "damageDealt"
-                  },
-                  "counter": "+1/+1",
-                  "op": "putCountersEach",
-                  "selector": {
-                    "kind": "self"
-                  }
-                }
-              ],
-              "kind": "triggered",
-              "optional": false,
-              "targets": [],
-              "trigger": {
-                "subject": {
-                  "kind": "self"
-                },
-                "when": "dealtDamage"
-              }
-            },
-            "op": "grantAbilityUntilEot",
-            "target": 0
-          }
-        ],
-        "kind": "spell",
-        "targets": [
-          {
-            "controller": "you",
-            "kind": "creature"
-          }
-        ]
-      }
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-stroke-of-midnight",
     "name": "Stroke of Midnight",
     "handledLines": [],
@@ -99981,35 +99349,6 @@
     "def": {}
   },
   {
-    "oracleId": "oracle-thorn-of-the-black-rose",
-    "name": "Thorn of the Black Rose",
-    "handledLines": [
-      "When this creature enters, you become the monarch."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "When this creature enters, you become the monarch.",
-          "effects": [
-            {
-              "op": "becomeMonarch"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "enters"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "oracle-thought-vessel",
     "name": "Thought Vessel",
     "handledLines": [
@@ -100231,53 +99570,6 @@
             },
             "when": "attacks"
           }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
-    "oracleId": "oracle-throne-of-the-high-city",
-    "name": "Throne of the High City",
-    "handledLines": [
-      "{4}, {T}, Sacrifice this land: You become the monarch."
-    ],
-    "def": {
-      "activatedAbilities": [
-        {
-          "ability": {
-            "description": "{4}, {T}, Sacrifice this land: You become the monarch.",
-            "effects": [
-              {
-                "op": "becomeMonarch"
-              }
-            ],
-            "kind": "activated",
-            "targets": []
-          },
-          "costs": [
-            {
-              "cost": {
-                "colored": {
-                  "B": 0,
-                  "G": 0,
-                  "R": 0,
-                  "U": 0,
-                  "W": 0
-                },
-                "colorless": 0,
-                "generic": 4
-              },
-              "kind": "mana"
-            },
-            {
-              "kind": "tap"
-            },
-            {
-              "kind": "sacrificeSelf"
-            }
-          ],
-          "timing": "any"
         }
       ]
     },

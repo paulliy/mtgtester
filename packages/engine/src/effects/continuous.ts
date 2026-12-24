@@ -1571,14 +1571,22 @@ function finishLayer4(ctx: GameContext, work: WorkMap): void {
   }
 }
 
-/** Layer 7c: +1/+1 and -1/-1 counters. */
+/**
+ * Layer 7c: +1/+1 and -1/-1 counters, and any other +X/+Y counter (CR 122.1a): the -0/-1 counters
+ * of Shield Sphere, the +0/+1 and +1/+0 counters of Dwarven Armorer.
+ */
 function applyCounters(work: WorkMap): void {
   for (const entry of work.values()) {
-    const net = (entry.perm.counters['+1/+1'] ?? 0) - (entry.perm.counters['-1/-1'] ?? 0);
-    entry.chars.power += net;
-    entry.chars.toughness += net;
+    for (const name in entry.perm.counters) {
+      const change = STAT_COUNTER_RE.exec(name);
+      if (change === null) continue;
+      const count = entry.perm.counters[name] ?? 0;
+      entry.chars.power += Number(change[1]) * count;
+      entry.chars.toughness += Number(change[2]) * count;
+    }
   }
 }
+const STAT_COUNTER_RE = /^([+-]\d+)\/([+-]\d+)$/;
 
 /** Did any effect in play read state beyond the permanent itself (for the cache key)? */
 function readsGameState(effects: LayerEffect[]): boolean {

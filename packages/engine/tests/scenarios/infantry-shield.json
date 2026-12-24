@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "card": "Infantry Shield",
+  "supportCards": [
+    {
+      "name": "Scenario Knight",
+      "typeLine": "Creature — Human Warrior",
+      "manaCost": "{W}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "infantry-shield-mobilize",
+      "title": "Infantry Shield: mobilize X",
+      "clauses": [1],
+      "instructions": ["Attack P2 with Scenario Knight, a 2/2 with Infantry Shield attached."],
+      "expectedOutcome": "Two tapped and attacking 1/1 red Warriors are created, so P2 takes 4 damage and has 36 life.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Scenario Knight",
+            {
+              "card": "Infantry Shield",
+              "attachedTo": {
+                "player": "P1",
+                "card": "Scenario Knight"
+              }
+            }
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "Attack P2"
+        },
+        {
+          "player": "P1",
+          "choose": "Attack P2"
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Knight",
+            "player": "P1",
+            "has": ["menace"]
+          }
+        }
+      ]
+    }
+  ]
+}

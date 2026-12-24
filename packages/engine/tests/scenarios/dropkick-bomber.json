@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "card": "Dropkick Bomber",
+  "supportCards": [
+    {
+      "name": "Scenario Goblin",
+      "typeLine": "Creature — Goblin",
+      "manaCost": "{R}",
+      "oracleText": "",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "dropkick-bomber-throw",
+      "title": "Dropkick Bomber: throw a Goblin",
+      "clauses": [1, 2],
+      "instructions": [
+        "Activate Dropkick Bomber with one Mountain, targeting Scenario Goblin, then attack P2 with the Goblin."
+      ],
+      "expectedOutcome": "Scenario Goblin deals 2 damage to P2 and is sacrificed.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Dropkick Bomber", "Scenario Goblin", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Dropkick Bomber.*Until end of turn/",
+          "targets": ["Scenario Goblin"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__", "P2"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Goblin"]
+          }
+        }
+      ]
+    }
+  ]
+}

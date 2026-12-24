@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "card": "Vorpal Sword",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{4}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "vorpal-sword-strike",
+      "title": "Vorpal Sword: strike",
+      "clauses": [1, 2],
+      "instructions": [
+        "Activate Vorpal Sword with eight Swamps, then attack P2 with the equipped Scenario Ogre."
+      ],
+      "expectedOutcome": "Scenario Ogre deals 6 combat damage to P2, and P2 loses the game with 34 life.",
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Scenario Ogre",
+            {
+              "card": "Vorpal Sword",
+              "attachedTo": {
+                "player": "P1",
+                "card": "Scenario Ogre"
+              }
+            },
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Vorpal Sword.*Until end of turn/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "expect": [
+        {
+          "event": {
+            "type": "playerEliminated",
+            "payload": "P2"
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 40
+          }
+        }
+      ]
+    }
+  ]
+}

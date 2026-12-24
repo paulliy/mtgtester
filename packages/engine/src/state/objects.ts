@@ -5623,7 +5623,7 @@ export function queueCastTriggers(ctx: GameContext, spell: EngineStackObject): v
           controllerId: emblem.controllerId,
           ...emblemSource(emblem),
           sourceName: emblem.name,
-          ability,
+          ability: bindTriggeringStackObject(ability, spell.id),
           scope: {
             spellManaValue: manaValue,
             spellColorCount: candidate.colors.length,

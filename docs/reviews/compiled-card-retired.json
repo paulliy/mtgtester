@@ -4132,6 +4132,13 @@
       "reason": "The grammar reads \"this creature fights up to one target creature you don't control\" itself (batch 58)."
     },
     {
+      "name": "Thorn of the Black Rose",
+      "oracleId": "a7894a81-8c0a-4015-8bc1-2698cf5306d1",
+      "patchSha256": "2419bdbdff44213a56bcddcbf36593933671fbe3aa0e4f7d718ac2b81c257682",
+      "batch": "chunk-012",
+      "reason": "the interpreter now reads this line the same way"
+    },
+    {
       "name": "Thousand Winds",
       "oracleId": "81b50d34-d778-4606-80de-0e0780610d1f",
       "patchSha256": "960d2cea68ef99dbaa241c7d657fb5d21e2cb15453762723550002f24f6d8cb3",
@@ -4151,6 +4158,13 @@
       "patchSha256": "d19906b0bbcc59d035718ead3767dbf461b08af146780ac865ef66b9a74fe1e3",
       "batch": "chunk-012",
       "reason": "coverage batch 15: the interpreter now reads the line this patch claimed (artifact and enchantment types as subjects, CR 205.3g/h)"
+    },
+    {
+      "name": "Throne of the High City",
+      "oracleId": "9684447a-5955-4bc7-8ad0-8bb8b316873b",
+      "patchSha256": "a45126c7256146804065035b97bb6da1e89b9b8e3b99262663986a5fa966bda0",
+      "batch": "chunk-005",
+      "reason": "the interpreter now reads this line the same way"
     },
     {
       "name": "Timberwatch Elf",
