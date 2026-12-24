@@ -537,11 +537,14 @@ export function costReductionFor(
     )
       continue;
     if (
-      entry.static.firstMatchingSpellOfTurn === true &&
-      castMatchingSpellThisTurn(ctx, casterId, entry.static.filter, {
-        cardId: entry.sourceCardId,
-        controllerId: entry.controllerId,
-      })
+      (entry.static.firstMatchingSpellOfTurn === true || entry.static.nextMatchingSpell === true) &&
+      castMatchingSpellThisTurn(
+        ctx,
+        casterId,
+        entry.static.filter,
+        { cardId: entry.sourceCardId, controllerId: entry.controllerId },
+        entry.static.afterSpells,
+      )
     )
       continue;
     if (entry.static.excludesSelf === true && entry.sourceCardId === castCardId) continue;
@@ -685,11 +688,14 @@ export function targetedCostReductionFor(
     )
       continue;
     if (
-      entry.static.firstMatchingSpellOfTurn === true &&
-      castMatchingSpellThisTurn(ctx, casterId, entry.static.filter, {
-        cardId: entry.sourceCardId,
-        controllerId: entry.controllerId,
-      })
+      (entry.static.firstMatchingSpellOfTurn === true || entry.static.nextMatchingSpell === true) &&
+      castMatchingSpellThisTurn(
+        ctx,
+        casterId,
+        entry.static.filter,
+        { cardId: entry.sourceCardId, controllerId: entry.controllerId },
+        entry.static.afterSpells,
+      )
     )
       continue;
     const source: SelectorSource = { cardId: entry.sourceCardId, controllerId: entry.controllerId };
@@ -2490,13 +2496,14 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
             },
           };
           // Slots that must name different objects ("two target players", "another target
-          // creature") cannot be offered as independent menus: the cross product would include
+          // creature", a card in the graveyard of another target's controller) cannot be offered as independent menus: the cross product would include
           // one object in both slots, which the engine refuses on activation. Offer one action
           // per legal assignment instead, as a spell's targets are (`legalTargetMenus`).
           const dependent = ability.targets.some(
             (spec, slot) =>
               slotIsActive(activeSlots, slot) &&
               (spec.differentFromSlots !== undefined ||
+                spec.graveyardOwnerSlot !== undefined ||
                 spec.differentPlayerTargetSlots !== undefined),
           );
           if (!dependent) {

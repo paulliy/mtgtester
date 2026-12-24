@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "card": "Moria Scavenger",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "moria-scavenger-amass",
+      "title": "Moria Scavenger: discard a creature",
+      "clauses": [2],
+      "instructions": ["Tap Moria Scavenger, discarding Scenario Bear."],
+      "expectedOutcome": "P1 draws Island and has a 1/1 Orc Army token.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Bear"],
+          "battlefield": ["Moria Scavenger"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Moria Scavenger/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Orc Army",
+            "power": 1,
+            "toughness": 1
+          }
+        }
+      ]
+    }
+  ]
+}

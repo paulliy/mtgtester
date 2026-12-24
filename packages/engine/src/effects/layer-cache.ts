@@ -577,6 +577,7 @@ function foldGameState(ctx: GameContext, includeGameState: boolean): void {
       feed(s.lifeLostThisTurn[player.id] ?? 0);
       feed(s.lifeLostLastTurn?.[player.id] ?? 0);
       feed(s.attackedThisTurnPlayers?.[player.id] === true ? 1 : 0);
+      feed(s.attackersThisTurn?.[player.id]?.length ?? 0);
       feed((s.damageDealtToPlayersThisTurn[player.id] ?? 0) + 0x10000);
       feed(s.createdTokenThisTurn?.[player.id] === true ? 1 : 0);
       feed(s.putCounterOnCreatureThisTurn?.includes(player.id) === true ? 1 : 0);

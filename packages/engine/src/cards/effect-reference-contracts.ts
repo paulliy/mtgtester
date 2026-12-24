@@ -27,6 +27,7 @@ type ReferenceField =
   | 'controlledBy'
   | 'ownedBy'
   | 'relativeToPlayer'
+  | 'damageTarget'
   | 'forPlayer';
 type EffectContracts = {
   [Op in Effect['op']]: Record<
@@ -161,6 +162,11 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   sacrificeNonlandOrDiscardOrLoseLife: { target: player },
   transferCountersFromSource: { target: permanent },
   moveCounters: { from: permanent, to: permanent },
+  moveCounterOfAnyKind: { first: permanent, second: permanent },
+  sacrificeAndReturnTogether: { first: permanent, second: graveyard },
+  exileUntilThenCastFree: { target: optionalRef(player) },
+  grantCastFromGraveyardThisTurn: { target: graveyard },
+  chosenPlayersLoseLifeAndSacrifice: { targetSlot: many(player) },
   moveAllCounters: { from: permanent, to: permanent },
   bolster: {},
   distributeCountersFromSource: {},
@@ -180,7 +186,7 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   exchangeChosenLifeTotals: { targetSlot: many(player) },
   doubleLifeTotal: { target: player },
   setLifeTotal: { target: optionalRef(player) },
-  revealUntil: { target: optionalRef(player) },
+  revealUntil: { target: optionalRef(player), damageTarget: optionalRef(damage) },
   tombBladeHit: { target: player },
   emptyLibraryCreatureOrLose: {},
   exileResolvingSpell: {},
@@ -230,6 +236,7 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   copyStackAbility: {},
   copyTargetAbility: { target: stack },
   createTokenCopyOfEventGroupMember: {},
+  createTokenCopyOfCostObject: {},
   mayReturnEventGroupMemberToHand: {},
   nextCastThisTurn: {},
   copyEachTargetedSpell: { targetSlot: many(spell) },
@@ -352,7 +359,7 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   revealHandAndDiscard: { target: player },
   lookAtHand: { target: player },
   lookAtTopCardOf: { target: player },
-  returnRandomFromGraveyard: {},
+  returnRandomFromGraveyard: { target: optionalRef(player) },
   nextSpellHasPaymentAid: {},
   attachFoundTo: {},
   discardEachPlayer: {},
@@ -413,7 +420,7 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   untapEach: { controlledBy: optionalRef(player) },
   regenerateEach: {},
   untapBoundIf: {},
-  gainControl: {},
+  gainControl: { controlledBy: optionalRef(player) },
   graveyardToBattlefield: { target: { ...graveyard, nonTargetRefs: ['triggerObject'] } },
   reanimateAndLoseLife: { target: graveyard },
   graveyardToHand: { target: graveyard },
@@ -634,6 +641,7 @@ const REFERENCE_FIELDS: ReadonlySet<string> = new Set<ReferenceField>([
   'controlledBy',
   'ownedBy',
   'relativeToPlayer',
+  'damageTarget',
   'forPlayer',
 ]);
 

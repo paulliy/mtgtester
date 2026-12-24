@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "card": "Goblin Charbelcher",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Archer",
+      "typeLine": "Creature — Elf Archer",
+      "manaCost": "{G}",
+      "oracleText": "",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "goblin-charbelcher-mountain",
+      "title": "Goblin Charbelcher: hit a Mountain",
+      "clauses": [1],
+      "instructions": [
+        "Activate Goblin Charbelcher with three Wastes, targeting P2. Keep the revealed cards in order."
+      ],
+      "expectedOutcome": "Two nonland cards and a Mountain are revealed, so P2 takes 4 damage.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Goblin Charbelcher", "Wastes", "Wastes", "Wastes"],
+          "libraryTop": ["Scenario Bear", "Scenario Archer", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Goblin Charbelcher/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Keep the current bottom order/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        }
+      ]
+    }
+  ]
+}

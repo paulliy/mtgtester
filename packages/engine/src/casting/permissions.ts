@@ -54,7 +54,7 @@ export function withGrantedGraveyardCasts(
   def: CardDefinition,
 ): CardDefinition {
   if (card.zone !== 'graveyard') return def;
-  const flashback = withGrantedFlashback(ctx, card, def);
+  const flashback = withCastThisTurn(ctx, card, withGrantedFlashback(ctx, card, def));
   if (def.manaCost === null || !grantedGraveyardCast(ctx, card, 'retrace')) return flashback;
   return {
     ...flashback,
@@ -106,6 +106,30 @@ function withGrantedFlashback(
         manaCost: def.manaCost,
         exileOnResolution: true,
         description: 'Flashback (its mana cost)',
+      },
+    ],
+  };
+}
+
+/**
+ * "You may cast that card this turn" about a graveyard card (Emry, Lurker of the Loch): it is cast
+ * for its costs at its usual time, and goes where it usually would afterwards.
+ */
+function withCastThisTurn(
+  ctx: GameContext,
+  card: EngineCardObject,
+  def: CardDefinition,
+): CardDefinition {
+  if (ctx.state.graveyardCastThisTurn?.[card.cardId] !== true || def.manaCost === null) return def;
+  return {
+    ...def,
+    alternativeCasts: [
+      ...(def.alternativeCasts ?? []),
+      {
+        kind: 'nonMana',
+        from: 'graveyard',
+        manaCost: def.manaCost,
+        description: 'Cast from your graveyard this turn',
       },
     ],
   };

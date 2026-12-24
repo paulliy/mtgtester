@@ -711,7 +711,8 @@ export interface TargetSpec {
    * index of an EARLIER ordinary slot holding the player whose graveyard this searches, instead
    * of the ability's own controller. By the same "count slots are allocated after ordinary
    * slots" convention `count` relies on, that earlier slot is always already chosen by the time
-   * this one is computed.
+   * this one is computed. That slot may hold an artifact instead: "target artifact card in that
+   * player's graveyard" (Goblin Welder) is in its controller's.
    */
   graveyardOwnerSlot?: number;
   graveyardOwnerScope?: 'controller' | 'opponent' | 'any';
@@ -1057,7 +1058,12 @@ export type Effect =
    */
   | { op: 'addSubtypesUntilEot'; target: EffectRef; subtypes: string[] }
   /** Target creature cannot be blocked this turn. */
-  | { op: 'cantBeBlockedUntilEot'; target: EffectRef }
+  | {
+      op: 'cantBeBlockedUntilEot';
+      target: EffectRef;
+      /** "Until your next turn, target creature … can't be blocked" (Sly Instigator). */
+      duration?: 'untilYourNextTurn';
+    }
   /**
    * A combat rule for one permanent, or for each permanent matching `selector` as this resolves
    * (CR 611.2c), until end of turn: "assigns combat damage equal to its toughness rather than its
@@ -1320,6 +1326,11 @@ export type Effect =
    */
   | { op: 'moveCounters'; from: EffectRef; to: EffectRef; counter: string; count: number }
   /**
+   * "Move a counter from target permanent you control onto a second target permanent" (Nesting
+   * Grounds): one counter, of a kind the controller chooses among those on `first` (CR 122.5).
+   */
+  | { op: 'moveCounterOfAnyKind'; first: EffectRef; second: EffectRef }
+  /**
    * "Move all counters from ~ onto target creature" (The Ozolith): every counter of every kind on
    * `from` is removed and that many of each kind put on `to` (CR 122.5), so counter-placement
    * replacements apply to the second half. If either object is gone, or they are the same object,
@@ -1405,11 +1416,43 @@ export type Effect =
       /** "onto the battlefield under your control" (Curse of Unbinding). */
       underYourControl?: true;
       rest: 'bottomRandom' | 'bottomAnyOrder' | 'graveyard' | 'shuffle';
+      /** "~ deals damage to you equal to the number of cards revealed this way" (Audacious Reshapers). */
+      damageYouPerCard?: true;
+      /**
+       * "~ deals damage equal to the number of nonland cards revealed this way to any target. If the
+       * revealed land card was a Mountain, … double that damage instead" (Goblin Charbelcher).
+       */
+      damageTarget?: EffectRef;
+      damageDoubledIfHit?: Selector;
     }
+  /**
+   * "Exile cards from the top of your library until you exile a nonland card. You may cast that card
+   * without paying its mana cost." (Nico Minoru), or from `target`'s (Chaos Wand), whose other
+   * cards may then go to the bottom in a random order.
+   */
+  | { op: 'exileUntilThenCastFree'; target?: EffectRef; until: Selector; restToBottom?: true }
+  /**
+   * Goblin Welder: the player who controls `first` sacrifices it and returns the card `second` from
+   * their graveyard to the battlefield at the same time. Nothing happens unless both are still legal.
+   */
+  | { op: 'sacrificeAndReturnTogether'; first: EffectRef; second: EffectRef }
+  /** "You may cast that card this turn" about a card in your graveyard (Emry), for its costs. */
+  | { op: 'grantCastFromGraveyardThisTurn'; target: EffectRef }
+  /**
+   * "Any number of target players each lose 2 life and sacrifice a creature of their choice"
+   * (Priest of Forgotten Gods): choices in APNAP order, then the sacrifices together (CR 101.4).
+   */
+  | { op: 'chosenPlayersLoseLifeAndSacrifice'; targetSlot: number; life: Value; filter: Selector }
   | { op: 'tombBladeHit'; target: EffectRef }
   | { op: 'emptyLibraryCreatureOrLose' }
   | { op: 'exileResolvingSpell' }
-  | { op: 'millTargetPlayer'; target: EffectRef; count: number | Value }
+  | {
+      op: 'millTargetPlayer';
+      target: EffectRef;
+      count: number | Value;
+      /** "If two cards that share a color were milled this way, repeat this process" (Grindstone). */
+      repeatIfShareColor?: true;
+    }
   /**
    * "Target player mills half their library, rounded down" (Traumatize) / "…rounded up" (Fleet
    * Swallower): the count is that player's library size as the effect resolves.
@@ -1638,6 +1681,11 @@ export type Effect =
    * is copied from its last known information (CR 707.2, 608.2h).
    */
   | { op: 'createTokenCopyOfEventGroupMember'; count: Value }
+  /**
+   * "Create two tokens that are copies of the sacrificed creature" (Cleaver Skaab), "… of the
+   * exiled card" (Osgir): of the one object this ability's cost took, as it last was (CR 608.2h).
+   */
+  | { op: 'createTokenCopyOfCostObject'; count: Value }
   /**
    * "You may return one of those Dragons to its owner's hand" (Zurgo and Ojutai): the controller
    * may choose one permanent of the aggregate group that fired this trigger. Only a member still on
@@ -1929,6 +1977,8 @@ export type Effect =
        * resolution (Wishclaw Talisman searches and shuffles before the gift).
        */
       recipient?: { targetPlayer: number } | { chooseOpponent: true };
+      /** "If they do, you draw a card" (Stiltzkin): only if the permanent changed hands. */
+      ifChanged?: Effect[];
     }
   | {
       op: 'putCounters';
@@ -2193,6 +2243,8 @@ export type Effect =
       to: 'hand' | 'battlefield';
       /** "If it's a creature card, put it onto the battlefield. Otherwise, …" (Deadbridge Chant). */
       battlefieldIf?: Selector;
+      /** "At random from target opponent's graveyard … under your control" (Tariel). */
+      target?: EffectRef;
     }
   /** "The next spell you cast this turn has convoke" (Wand of the Worldsoul). */
   | { op: 'nextSpellHasPaymentAid'; aid: 'convoke' | 'improvise' }
@@ -2367,6 +2419,13 @@ export type Effect =
       exactManaValue?: Value;
       /** "put that card onto the battlefield with an additional +1/+1 counter on it" (Neoform). */
       withCounter?: string;
+      /** "That shares a creature type with the sacrificed creature" (Pyre of Heroes, CR 205.3m). */
+      sharesCreatureTypeWithCostObject?: true;
+      /**
+       * "If that card is legendary, …" (Instrument of the Bards): what happens once a card that
+       * matches was found and moved.
+       */
+      ifFound?: { filter: Selector; then: Effect[] };
     }
   /**
    * "You may sacrifice an artifact, creature, enchantment, land, or planeswalker. If you do, each
@@ -2800,6 +2859,8 @@ export type Effect =
   | {
       op: 'gainControl';
       selector: Selector;
+      /** "All lands target player controls" (Gilt-Leaf Archdruid): limits `selector` to that player. */
+      controlledBy?: EffectRef;
       duration?: GainControlIRDuration;
       untap?: true;
       grantHaste?: true;
@@ -4076,6 +4137,11 @@ export interface SearchDestination {
   zone: 'battlefield' | 'hand' | 'graveyard' | 'libraryTop';
   /** Battlefield only: "put it onto the battlefield **tapped**". */
   tapped?: boolean;
+  /**
+   * "An Aura card and/or an Equipment card" (Axgard Armory): what this one card must be, when each
+   * card the search may find has its own kind.
+   */
+  filter?: Selector;
 }
 
 /**

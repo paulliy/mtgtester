@@ -1,3 +1,4 @@
+import { takesOneObject } from './source-identity';
 import {
   assertDelayedTriggerEvent,
   validateTriggerHead,
@@ -389,7 +390,7 @@ function validateTargets(
         spec.kind !== 'cardInGraveyard' ||
         !integer(spec.graveyardOwnerSlot) ||
         spec.graveyardOwnerSlot >= slot ||
-        dependency?.kind !== 'player' ||
+        (dependency?.kind !== 'player' && dependency?.kind !== 'artifact') ||
         dependency.count !== undefined
       )
         issues.push({
@@ -728,9 +729,13 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
     };
   }
   const needed =
-    typeof record['kind'] === 'string' && Object.hasOwn(VALUE_SCOPE_NEEDS, record['kind'])
-      ? VALUE_SCOPE_NEEDS[record['kind'] as keyof typeof VALUE_SCOPE_NEEDS]
-      : null;
+    record['kind'] === 'costObjectMatches' ||
+    record['op'] === 'createTokenCopyOfCostObject' ||
+    record['sharesCreatureTypeWithCostObject'] === true
+      ? ('costObject' as const)
+      : typeof record['kind'] === 'string' && Object.hasOwn(VALUE_SCOPE_NEEDS, record['kind'])
+        ? VALUE_SCOPE_NEEDS[record['kind'] as keyof typeof VALUE_SCOPE_NEEDS]
+        : null;
   if (
     needed !== null &&
     owningScope?.scopeFields !== undefined &&
@@ -738,7 +743,7 @@ function visit(value: unknown, path: string, issues: AuthoringIssue[], scope?: S
   )
     issues.push({
       path,
-      message: `${String(record['kind'])} reads ${needed}, which this ability's trigger, cast or cost does not provide`,
+      message: `${String(record['kind'] ?? record['op'])} reads ${needed}, which this ability's trigger, cast or cost does not provide`,
     });
   let checkedPermanentPossible = false;
   if (
@@ -1798,6 +1803,8 @@ function nestedScope(
       : key === 'spellAbility'
         ? record['spellAdditionalCosts']
         : [];
+  const costObject =
+    key === 'ability' && takesOneObject(record['costs']) ? ['costObject' as const] : [];
   if (paysOneSacrifice(sacrificeCosts))
     return {
       ...(owningScope ?? { targets: [] }),
@@ -1806,8 +1813,11 @@ function nestedScope(
         'sacrificedToughness',
         'sacrificedManaValue',
         'sacrificedLegendary',
+        ...costObject,
       ],
     };
+  if (costObject.length > 0)
+    return { ...(owningScope ?? { targets: [] }), providedScopeFields: costObject };
   if (
     key === 'ability' &&
     Array.isArray(record['costs']) &&

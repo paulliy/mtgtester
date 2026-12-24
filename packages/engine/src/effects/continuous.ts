@@ -54,6 +54,7 @@ import {
   tapReadCount,
 } from '../cards/selector';
 import { CREATURE_TYPES, LAND_TYPES } from '../cards/creature-types';
+import { FIVE_COLORS } from '../cards/grammar/words';
 import {
   cardsInCountedZone,
   evaluateValue,
@@ -346,8 +347,21 @@ function gatherEffects(ctx: GameContext): LayerEffect[] {
       }
       // "Protection from the chosen color" (Flickering Ward): the concrete color lives on the
       // permanent, not the static op, so resolve it here — the one place both are in scope.
-      if ('addProtectionFromChosenColor' in s.op) {
-        if (source.chosenOption === undefined) continue;
+      if (
+        'addProtectionFromChosenColor' in s.op ||
+        'addProtectionOutsideCommanderIdentity' in s.op
+      ) {
+        let from: Color[];
+        if ('addProtectionFromChosenColor' in s.op) {
+          if (source.chosenOption === undefined) continue;
+          from = [source.chosenOption as Color];
+        } else {
+          // With no commander there is no color identity to be outside of, so it protects from
+          // nothing (Commander's Plate ruling).
+          const player = ctx.state.players.find(({ id }) => id === source.controllerId);
+          if (player === undefined || player.commanderCardIds.length === 0) continue;
+          from = FIVE_COLORS.filter((color) => !player.commanderColorIdentity.includes(color));
+        }
         out.push({
           applies: {
             kind: 'selector',
@@ -359,7 +373,7 @@ function gatherEffects(ctx: GameContext): LayerEffect[] {
               ...enchantedPlayer(ctx, source),
             },
           },
-          op: { layer: 6, addProtection: [source.chosenOption as Color] },
+          op: { layer: 6, addProtection: from },
           timestamp: source.timestamp,
           ...(boardCondition !== undefined ? { condition: boardCondition } : {}),
         });

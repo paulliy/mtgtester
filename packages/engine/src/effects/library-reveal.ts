@@ -3,7 +3,7 @@ import { computeTargetOptions } from '../actions/legal';
 import { freeCardIsCastable, resolveFreeCard } from '../casting/free';
 import type { Effect } from '../cards/ability';
 import type { CardDefinition } from '../cards/definition';
-import { selectMatches } from '../cards/selector';
+import { selectMatches, type Selector } from '../cards/selector';
 import type { GameGen } from '../decisions';
 import { cardOption, plainOption } from '../present';
 import { chooseCard } from './choose';
@@ -314,6 +314,59 @@ export function* discover(
  * number of still-exiled hits in a chosen order, stopping at any time. Lands and uncast hits
  * remain exiled.
  */
+/**
+ * Exile cards from the top of `ownerId`'s library until one matches `until`, then `controllerId`
+ * may cast that card without paying its mana cost. `restToBottom`: what wasn't cast goes to the
+ * bottom of that library in a random order.
+ */
+export function* exileUntilThenCastFree(
+  ctx: GameContext,
+  source: EffectSource,
+  controllerId: PlayerId,
+  ownerId: PlayerId,
+  until: Selector,
+  restToBottom: boolean,
+): GameGen<void> {
+  const owner = playerById(ctx, ownerId);
+  const exiled: EngineCardObject[] = [];
+  let hit: EngineCardObject | undefined;
+  while (hit === undefined) {
+    const top = owner.library[0];
+    if (top === undefined) break;
+    const moved = (yield* moveObject(ctx, top, { zone: 'exile' })) as EngineCardObject | null;
+    if (moved === null) break;
+    exiled.push(moved);
+    if (
+      selectMatches(offBattlefieldCandidate(ctx, moved, ownerId), until, {
+        cardId: source.cardId,
+        controllerId,
+      })
+    )
+      hit = moved;
+  }
+  if (
+    hit !== undefined &&
+    ctx.state.exile.includes(hit) &&
+    freeCardIsCastable(ctx, hit, controllerId)
+  ) {
+    const chosen = yield* chooseCard(ctx, {
+      player: controllerId,
+      cards: [hit],
+      type: 'castFree',
+      verb: 'Cast for free',
+      describe: (card) => `Cast ${card.name} without paying its mana cost`,
+      prompt: `${source.name}: you may cast ${hit.name} without paying its mana cost.`,
+      decline: { type: 'stopCasting', description: "Don't cast it", verb: 'Decline' },
+    });
+    if (chosen !== null) yield* resolveFreeCard(ctx, chosen, controllerId);
+  }
+  if (restToBottom)
+    yield* bottomCards(
+      ctx,
+      exiled.filter((card) => ctx.state.exile.includes(card)),
+    );
+}
+
 export function* exileEachUntilNonlandAndCast(
   ctx: GameContext,
   source: EffectSource,
