@@ -171,3 +171,16 @@ describe('flash', () => {
     expect(extra).toEqual([]);
   });
 });
+
+describe('freeDiscardChain', () => {
+  it('marks Chain of Smog, and no Chain that costs something or does more than discard', () => {
+    const chains = rankedCards().filter((c) =>
+      (c.oracleText ?? '').includes('may copy this spell'),
+    );
+    expect(chains.length).toBeGreaterThan(1);
+    const marked = chains
+      .filter((c) => cardTraits(interpretCard(c)).freeDiscardChain === true)
+      .map((c) => c.name);
+    expect(marked).toEqual(['Chain of Smog']);
+  });
+});

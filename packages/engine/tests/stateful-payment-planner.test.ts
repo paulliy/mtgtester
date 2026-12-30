@@ -890,6 +890,97 @@ describe('a counted amount', () => {
     for (const cost of [...COSTS, '{2}{W}', '{3}', '{4}', '{1}{G}{W}']) agree(ctx, cost);
   });
 
+  const enchantment = (name: string, oracleText: string) =>
+    oracle({
+      name,
+      typeLine: 'Enchantment',
+      manaCost: '{3}{W}',
+      oracleText,
+      power: null,
+      toughness: null,
+    });
+  // Bans every ability but mana abilities (the wording of Faith's Fetters, without an Aura's host).
+  const fetters = () =>
+    enchantment(
+      'Test Fetters',
+      "Activated abilities of creatures can't be activated unless they're mana abilities.",
+    );
+  const wurm = () =>
+    oracle({
+      name: 'Metamorphic Wurm',
+      typeLine: 'Creature — Elephant Wurm',
+      manaCost: '{3}{G}{G}',
+      power: '3',
+      toughness: '3',
+      oracleText:
+        'Threshold — This creature gets +4/+4 as long as there are seven or more cards in your graveyard.',
+    });
+  // "{T}: Put a charge counter on this artifact. Add X mana ...": each activation raises its own X.
+  const autogenerator = () =>
+    artifact(
+      'Empowered Autogenerator',
+      'This artifact enters tapped.\n{T}: Put a charge counter on this artifact. Add X mana of any one color, where X is the number of charge counters on this artifact.',
+    );
+  const relic = () =>
+    artifact(
+      'Relic of Legends',
+      '{T}: Add one mana of any color.\nTap an untapped legendary creature you control: Add one mana of any color.',
+    );
+
+  it('stateful-planner-spares-mana-abilities — a ban that spares mana abilities keeps the bound (random deck 2972)', () => {
+    const ctx = brigidWithTreasure();
+    spawn(ctx, 'P2', fetters());
+    expect(ctx.state.battlefield.some((p) => p.name === 'Test Fetters')).toBe(true);
+    expect(search(ctx, parseManaCost('{13}{W}').cost!, true)).toEqual({ plan: null });
+    expect(search(ctx, parseManaCost('{12}{W}').cost!, true)).not.toEqual({ plan: null });
+  }, 30_000);
+
+  it('stateful-planner-threshold — a graveyard count is fixed for a payment that only taps (random deck 2979)', () => {
+    const definitions = (ctx: GameContext) => [...ctx.defs.values()];
+    const ctx = board((c) => void spawn(c, 'P1', wurm()));
+    expect(characteristicsFixedDuringPayment(definitions(ctx))).toBe(true);
+    // Only a permanent that leaves moves it, and a gate may read the power that gives.
+    expect(departuresCannotAddCapacity(definitions(ctx), true)).toBe(false);
+    expect(leavingPermanentsKeepProduction(definitions(ctx), true)).toBe(false);
+  });
+
+  it('stateful-planner-autogenerator — a counter its own rider adds keeps the bound (random deck 3017)', () => {
+    const ctx = board((c) => {
+      spawn(c, 'P1', island());
+      spawn(c, 'P1', relic());
+      const generator = spawn(c, 'P1', autogenerator());
+      generator.tapped = true;
+      const legend = spawn(
+        c,
+        'P1',
+        oracle({
+          name: 'Test Legend',
+          typeLine: 'Legendary Creature — Human',
+          manaCost: '{1}{W}',
+          power: '2',
+          toughness: '2',
+        }),
+      );
+      legend.tapped = false;
+    });
+    expect(search(ctx, parseManaCost('{3}{W}').cost!, true)).toEqual({ plan: null });
+    expect(search(ctx, parseManaCost('{2}{W}').cost!, true)).not.toEqual({ plan: null });
+  });
+
+  it('stateful-planner-new-bounds-agree — on small boards both searches agree on every cost', () => {
+    for (const extra of [fetters, wurm, autogenerator]) {
+      const ctx = board((c) => {
+        spawn(c, 'P1', orchard());
+        spawn(c, 'P1', treasure());
+        spawn(c, 'P1', plains());
+        const added = spawn(c, 'P1', extra());
+        added.tapped = false;
+        added.counters['charge'] = 1;
+      });
+      for (const cost of [...COSTS, '{2}{W}', '{3}', '{4}', '{5}', '{1}{G}{W}']) agree(ctx, cost);
+    }
+  });
+
   it('stateful-planner-counted-power-agrees — on a small board both searches agree on every cost', () => {
     const ctx = board((c) => {
       spawn(c, 'P1', brigid());

@@ -52,6 +52,7 @@ const FIXED_BY: Record<PolicyFix, string[]> = {
   costChoices: ['altar-the-bears-not-the-angel'],
   commanderValue: ['altar-the-beast-not-the-commander', 'swords-the-commander'],
   crewStop: ['crew-with-two-not-the-team'],
+  chainStop: ['end-the-empty-chain'],
 };
 
 /**

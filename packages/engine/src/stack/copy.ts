@@ -32,6 +32,10 @@ export function applyCopyException(
   }
 }
 
+/** "Copy of Chain of Smog", also for a copy of a copy, which has the same copiable values (CR 707.3). */
+const copyLabel = (label: string): string =>
+  label.startsWith('Copy of ') ? label : `Copy of ${label}`;
+
 /**
  * How the original was paid for, as its copy sees it. The copy uses the objects that paid the
  * original's costs, such as the creature sacrificed to it (CR 707.10), but no mana was spent on it.
@@ -73,7 +77,7 @@ export function queueSpellCopy(
     id,
     sourceId: id,
     card: null,
-    description: `Copy of ${original.description}`,
+    description: copyLabel(original.description),
     controllerId,
     sourceCardId: id,
     sourceOracleId: original.sourceOracleId,
@@ -149,7 +153,7 @@ export function queueReplicateCopy(
     sourceId: copyId,
     controllerId,
     kind: 'spell',
-    description: `Copy of ${spell.name}`,
+    description: copyLabel(spell.name),
     targets,
     card: null,
     ability,
@@ -221,7 +225,7 @@ export function queueAbilityCopy(
     sourceId: original.sourceId as ObjectId,
     controllerId,
     kind: original.kind,
-    description: `Copy of ${original.description}`,
+    description: copyLabel(original.description),
     targets: [...original.targets] as ObjectId[],
     ...(original.countTargets === undefined
       ? {}

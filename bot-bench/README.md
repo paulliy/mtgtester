@@ -292,6 +292,14 @@ A random game showed the bot tapping over a hundred creatures, one decision each
 | ------------ | ---------------------------- | ---------- | ----------------------------------------- |
 | one decision | `crew-with-two-not-the-team` | `crewStop` | Stop tapping once the crew's power is met |
 
+### Added for free Chains
+
+In a random game four bots with empty hands copied Chain of Smog more than 6,000 times.
+
+| Kind         | Case                  | For         | What it tests                                |
+| ------------ | --------------------- | ----------- | -------------------------------------------- |
+| one decision | `end-the-empty-chain` | `chainStop` | Decline a free copy when every hand is empty |
+
 ### Added with ADR 0044
 
 Four positions per escalation trigger. For `scarce-answer`, two where the last answer should be

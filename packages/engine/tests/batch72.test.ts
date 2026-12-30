@@ -344,6 +344,29 @@ describe('batch 72', () => {
         }),
       ).toEqual([]);
     });
+    it('chain-of-smog-name — a copy of a copy is still "Copy of Chain of Smog"', () => {
+      const copyIt = (player: string) => ({
+        player,
+        prompt: 'Copy of Chain of Smog: copy this spell?',
+        choose: 'Copy this spell',
+      });
+      expect(
+        play('Chain of Smog', {
+          seats: { P1: { hand: ['Chain of Smog'], battlefield: lands('Swamp', 2) } },
+          script: [
+            cast('Chain of Smog', 'P2'),
+            P2('Copy this spell'),
+            P2('/P1/'),
+            copyIt('P1'),
+            P1('/P2/'),
+            copyIt('P2'),
+            P2('/P1/'),
+            P1("Don't copy it"),
+          ],
+          expect: [life('P1', 40)],
+        }),
+      ).toEqual([]);
+    });
     it('chain-of-smog-back — two discards each way', () => {
       expect(
         play('Chain of Smog', {

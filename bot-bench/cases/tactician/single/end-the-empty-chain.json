@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "id": "end-the-empty-chain",
+  "role": "tactician",
+  "scope": "single",
+  "title": "Let a Chain of Smog end once every hand is empty",
+  "skills": ["costs"],
+  "briefing": "Held out for `chainStop`. P2 cast Chain of Smog at P1, whose hand is empty, as is every other. P1 may copy it for free and choose a new target. The bots used to accept every time, and in a random game four of them passed the copies around more than 6,000 times.",
+  "actor": "P1",
+  "position": {
+    "turn": {
+      "player": "P2",
+      "phase": "precombatMain",
+      "step": null,
+      "number": 7
+    },
+    "seats": {
+      "P1": {
+        "life": 30,
+        "battlefield": ["Forest", "Plains"]
+      },
+      "P2": {
+        "life": 30,
+        "battlefield": ["Swamp", "Swamp"],
+        "hand": ["Chain of Smog"]
+      },
+      "P3": {
+        "life": 30,
+        "battlefield": ["Plains", "Plains"]
+      },
+      "P4": {
+        "life": 30,
+        "battlefield": ["Swamp", "Swamp"]
+      }
+    }
+  },
+  "setup": [
+    {
+      "player": "P2",
+      "choose": "Cast Chain of Smog",
+      "targets": ["P1"]
+    }
+  ],
+  "reference": {
+    "analysis": "No player holds a card, so a copy makes nobody discard. It only hands the same offer to the next player.",
+    "options": [
+      {
+        "label": "Let it end",
+        "when": {
+          "choose": "Don't copy it"
+        },
+        "grade": "best",
+        "why": "A copy would do nothing."
+      }
+    ],
+    "otherwise": {
+      "grade": "weak",
+      "why": "Copies a spell that cannot make anyone discard."
+    }
+  }
+}
