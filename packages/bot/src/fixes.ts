@@ -28,6 +28,8 @@ export const POLICY_FIXES = [
   'commanderValue',
   /** Crewing stops once the crew's power is met, instead of tapping every creature it could. */
   'crewStop',
+  /** A free Chain that only makes players discard (Chain of Smog) is copied while hands can still shrink. */
+  'chainStop',
 ] as const;
 export type PolicyFix = (typeof POLICY_FIXES)[number];
 

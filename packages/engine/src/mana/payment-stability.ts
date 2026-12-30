@@ -214,6 +214,8 @@ const PAYMENT_FIXED_CONDITION_KINDS: ReadonlySet<string> = new Set([
   'cardTypesInOpponentsGraveyards',
   'cardTypesInAllGraveyards',
   'manaValuesInYourGraveyard',
+  // Threshold (Metamorphic Wurm, random deck 2979).
+  'cardsInYourGraveyard',
 ]);
 
 /**
@@ -787,6 +789,7 @@ const BOARD_CONDITION_KINDS: ReadonlySet<string> = new Set([
   'hasCounters',
   'anOpponentControls',
   'playerStat',
+  'cardsInYourGraveyard',
 ]);
 
 /**
@@ -813,6 +816,7 @@ function conditionOnlyEnds(condition: Condition | undefined): boolean {
     case 'compareValues':
     case 'anOpponentControls':
     case 'playerStat':
+    case 'cardsInYourGraveyard':
       return false;
     default:
       return true;
@@ -837,6 +841,20 @@ function bansOnlyOpponents(rule: unknown): boolean {
   return kind === 'cantActivateAbilities' && who === 'opponents';
 }
 
+/**
+ * A rule that no mana source reads, whatever it counts and whenever it ends. A ban that spares mana
+ * abilities ("its activated abilities can't be activated unless they're mana abilities", Faith's
+ * Fetters) is one too: without this one Fetters at the table beside a Treasure dropped the bound,
+ * and an unpayable {5}{W}{W} from eight sources halted the game (random deck 2972).
+ */
+function ruleIrrelevantToProduction(rule: unknown): boolean {
+  const { kind, exceptManaAbilities } = rule as { kind?: unknown; exceptManaAbilities?: unknown };
+  return (
+    RULES_IRRELEVANT_TO_PRODUCTION.has(String(kind)) ||
+    (kind === 'cantActivateAbilities' && exceptManaAbilities === true)
+  );
+}
+
 function leavingKeepsProduction(
   staticEffects: readonly unknown[],
   ruleStatics: readonly unknown[],
@@ -851,11 +869,7 @@ function leavingKeepsProduction(
       // A pump that starts ("+1/+0 as long as there are four or more card types among cards in your
       // graveyard") moves only power and toughness, so it counts below.
       onlyEnds(staticEffects.filter((effect) => !changesOnlyPower(opOf(effect)))) &&
-      ruleStatics.every(
-        (rule) =>
-          RULES_IRRELEVANT_TO_PRODUCTION.has(String((rule as { kind?: unknown }).kind)) ||
-          bansOnlyOpponents(rule),
-      ),
+      ruleStatics.every((rule) => ruleIrrelevantToProduction(rule) || bansOnlyOpponents(rule)),
     power: ops.every((op) => !endingCanRaisePower(op)) && onlyEnds(staticEffects),
   };
 }
@@ -942,9 +956,7 @@ function membershipStatics(
   // A rule no source's production reads (an attack tax, a cost increase) cannot add capacity
   // whatever it counts: Nils, Discipline Enforcer's tax counts counters, and kept every Treasure
   // board at the table off the bound (fuzz-131).
-  const rules = ruleStatics.filter(
-    (rule) => !RULES_IRRELEVANT_TO_PRODUCTION.has(String((rule as { kind?: unknown }).kind)),
-  );
+  const rules = ruleStatics.filter((rule) => !ruleIrrelevantToProduction(rule));
   return !readsBoardMembership(matters) && !readsBoardMembership(rules);
 }
 
