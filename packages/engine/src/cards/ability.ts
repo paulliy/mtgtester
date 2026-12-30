@@ -1003,6 +1003,61 @@ export type SplitSearchPlace = 'hand' | 'graveyard' | 'battlefieldTapped' | 'lib
  * selector is evaluated once, when the spell resolves, and the resulting set is then fixed
  * (CR 611.2c).
  */
+/** How a created token copy differs from what it copies, and how it enters. */
+export interface TokenCopyFields {
+  /** Who creates it, when not you: "that creature's controller creates …" (Bramble Sovereign). */
+  forPlayer?: EffectRef;
+  exceptNonLegendary?: boolean;
+  addTypes?: string[];
+  /** "it's a Spirit in addition to its other types". */
+  addSubtypes?: string[];
+  /** "it's a 1/1 green Frog" (Croaking Counterpart): its only creature types (CR 707.9b). */
+  setCreatureSubtypes?: string[];
+  /** "… a 1/1 green Frog" sets its colors; "… to its other colors and types" adds one. */
+  setColors?: Color[];
+  addColors?: Color[];
+  /** `except it has "At the beginning of the end step, sacrifice this token."` */
+  addTriggers?: Ability[];
+  powerOverride?: number | Value;
+  toughnessOverride?: number | Value;
+  addKeywords?: KeywordAbility[];
+  /** "Create a tapped and attacking token that's a copy of …": never declared (CR 508.4). */
+  attacking?: true;
+  sacrificeAt?: 'endStep';
+  /** "Except it enters with an additional +1/+1 counter on it" (Littjara Mirrorlake). */
+  withCounters?: Record<string, number>;
+  /** "Create a tapped token that's a copy of …" (Compy Swarm). */
+  tapped?: true;
+  /**
+   * Myriad (CR 702.116a): instead of `count` copies for the controller, for each opponent
+   * other than the source's defending player, the controller may create a copy that's tapped
+   * and attacking that player or a planeswalker they control; the tokens are exiled at end of
+   * combat.
+   */
+  myriad?: true;
+  /**
+   * "Each opponent creates a token that's a copy of it" (Life of the Party): each opponent of
+   * the ability's controller is the creator and controls their own copies, and any
+   * replacement of THEIR token creation applies.
+   */
+  eachOpponent?: true;
+  /**
+   * "The tokens are goaded for the rest of the game": the ability's controller goads each copy
+   * and the goad never expires on its own (CR 701.15, 800.4a).
+   */
+  goadedForRestOfGame?: true;
+}
+
+/** How long, and with what mana, an exiled card may be played by the player who exiled it. */
+export interface ExilePlayTerms {
+  until: 'endOfTurn' | 'endOfYourNextTurn' | 'yourNextEndStep' | 'whileExiled';
+  /** "You may cast that card": a land can't be played. */
+  castOnly?: true;
+  spend?: 'anyColor' | 'anyType';
+  /** "If that spell would be put into a graveyard, exile it instead." */
+  exileAfter?: true;
+}
+
 export type Effect =
   /**
    * "For each color, put a +1/+1 counter on a Dragon you control of that color. If you put +1/+1
@@ -1522,7 +1577,18 @@ export type Effect =
   | { op: 'returnExiledAttachedCard' }
   | { op: 'sacrificeOneCreatureEachPlayer' }
   | { op: 'sacrificeOtherForMana' }
-  | { op: 'livingDeath' }
+  /** `type`: artifact cards and artifacts instead (Scrap Mastery). */
+  | { op: 'livingDeath'; type?: 'Artifact' }
+  /**
+   * "Starting with the next opponent in turn order, each player chooses a creature you don't
+   * control. Destroy the chosen creatures." (Sadistic Shell Game). Not targets.
+   */
+  | { op: 'eachPlayerChoosesThenDestroy'; selector: Selector }
+  /**
+   * "Exile all creatures. Each player creates a … token and puts a number of +1/+1 counters on it
+   * equal to the total power of creatures they controlled that were exiled this way" (Oversimplify).
+   */
+  | { op: 'exileCreaturesForTokens'; spec: TokenSpec }
   | { op: 'exileGraveyardCreateTokens'; target: EffectRef; spec: TokenSpec }
   | { op: 'millAndCreateTokensForCreatures'; spec: TokenSpec }
   | { op: 'returnArtifactCreaturesUpToManaValue'; maxManaValue: number }
@@ -1598,7 +1664,98 @@ export type Effect =
    * without paying its mana cost." (Nico Minoru), or from `target`'s (Chaos Wand), whose other
    * cards may then go to the bottom in a random order.
    */
-  | { op: 'exileUntilThenCastFree'; target?: EffectRef; until: Selector; restToBottom?: true }
+  | {
+      op: 'exileUntilThenCastFree';
+      target?: EffectRef;
+      until: Selector;
+      /** "A legendary nonland card with lesser mana value" (Jodah, the Unifier): below this. */
+      foundBelow?: Value;
+      /** "If that spell's mana value is 8 or less" (Breaching Dragonstorm): below this. */
+      castBelow?: Value;
+      /** "By discarding a card" (The Infamous Cruelclaw) or its mana value in {E} (Amped Raptor). */
+      payInstead?: 'discard' | 'energy';
+      /** "Reveal cards from the top …": they stay in the library (Treasure Keeper). */
+      reveal?: true;
+      /** "If you don't, put that card into your hand". */
+      otherwiseHand?: true;
+      restToBottom?: true;
+    }
+  /**
+   * "Reveal the top card of your library. You may cast it without paying its mana cost if it's a
+   * spell with lesser mana value. If you don't cast it, put it into your hand" (Rashmi, Powerbalance,
+   * Descendants' Path, Yennett), or "look at the top card" (Planetarium of Wan Shi Tong).
+   */
+  | {
+      op: 'castTopCard';
+      see: 'reveal' | 'look';
+      /** "You may reveal the top card of your library." */
+      optional?: true;
+      filter?: Selector;
+      sharesTypeWithYourCreature?: true;
+      castBelow?: Value;
+      /** "If the two spells have the same mana value" (Powerbalance). */
+      castEqual?: Value;
+      /** "If you don't cast it, put it …". */
+      putIfNotCast?: 'hand' | 'libraryBottom';
+      /** "If you don't cast it, draw a card" (Yennett). */
+      ifNotCast?: Effect[];
+      /** "Do this only once each turn": the cast, not the look (Planetarium). */
+      oncePerTurn?: true;
+    }
+  /**
+   * "You may reveal the top card of your library. If you do, counter that spell if it has the same
+   * mana value as the revealed card" (Counterbalance). Bound to the cast spell as the trigger is
+   * queued.
+   */
+  | { op: 'counterCastSpellMatchingTop'; optional?: true }
+  | { op: 'counterStackObjectMatchingTop'; stackObjectId: string; optional?: true }
+  /**
+   * "Exile target instant or sorcery card from a graveyard. Copy that card three times. You may cast
+   * the copies without paying their mana costs" (Mnemonic Deluge, Spelltwine, Mizzix's Mastery), or
+   * a card chosen as this resolves (Wondrous Crucible, Wildfire Devils). CR 707.12.
+   */
+  | {
+      op: 'castCardCopies';
+      from:
+        | 'targets'
+        | 'yourGraveyard'
+        | 'randomFromYourGraveyard'
+        /** "Choose a player at random. That player exiles …": that player picks the card. */
+        | 'randomPlayersGraveyard';
+      target?: EffectRef;
+      secondTarget?: EffectRef;
+      /** Which cards, when they aren't targets. */
+      filter?: Selector;
+      /** "Copy that card three times" (Mnemonic Deluge); one copy when omitted. */
+      copiesEach?: number;
+      /** "Cast the copies if able" (Spelltwine). */
+      mandatory?: true;
+    }
+  /**
+   * "Exile target creature. Until the end of your next turn, you may cast that card" (Hurl Through
+   * Hell), a graveyard card (Dire Fleet Daredevil), every match (Heartless Conscription), or the
+   * card just discarded (Containment Construct).
+   */
+  | ({
+      op: 'exileToPlay';
+      what: 'target' | 'each' | 'discarded';
+      target?: EffectRef;
+      selector?: Selector;
+    } & ExilePlayTerms)
+  /** Florian: look at the top `count`, exile one to play this turn, and bottom the rest. */
+  | { op: 'exileOneOfTopToPlay'; count: Value }
+  /** "You may cast an instant or sorcery spell … from your graveyard" (Sword of Once and Future). */
+  | {
+      op: 'castOneFree';
+      from: 'yourGraveyard' | 'eventPlayersHand';
+      filter?: Selector;
+      castBelow?: Value;
+      exileInstead?: true;
+    }
+  /** "You may cast up to one target … card from that player's graveyard" (Diluvian Primordial). */
+  | { op: 'castChosenFree'; targetSlot: number; exileInstead?: true }
+  /** Mission Briefing: choose a card in your graveyard; you may cast it this turn, then exile it. */
+  | { op: 'chooseGraveyardCast'; filter: Selector }
   /**
    * Goblin Welder: the player who controls `first` sacrifices it and returns the card `second` from
    * their graveyard to the battlefield at the same time. Nothing happens unless both are still legal.
@@ -1859,6 +2016,14 @@ export type Effect =
       perEarlierInstantOrSorcery?: true;
       /** Who copies it: its caster (Bonus Round), or each other player (Hive Mind). */
       by?: 'caster' | 'otherPlayers';
+      /**
+       * "For each other creature you control that the spell could target" (Zada, CR 707.10d): one
+       * copy per matching permanent it did not target, aimed at that permanent. "You" is whoever
+       * copies it.
+       */
+      forEachOther?: Selector;
+      /** "The copy targets ~" / "that token" (Ivy, Frontline Heroism, CR 707.10e). */
+      copyTargets?: 'source' | 'createdToken';
       /** "Except the copy isn't legendary" (The Sixth Doctor). */
       exceptNonLegendary?: true;
     }
@@ -1895,7 +2060,25 @@ export type Effect =
    * "Create two tokens that are copies of the sacrificed creature" (Cleaver Skaab), "… of the
    * exiled card" (Osgir): of the one object this ability's cost took, as it last was (CR 608.2h).
    */
-  | { op: 'createTokenCopyOfCostObject'; count: Value }
+  | ({ op: 'createTokenCopyOfCostObject'; count: Value } & TokenCopyFields)
+  /**
+   * "Exile a creature card from your graveyard. If you do, create a token that's a copy of that
+   * card, except …" (God-Pharaoh's Gift), "exile up to one target …" (Ardyn), or a copy of the card
+   * whose discard fired this trigger (Hashaton). The copy has the card's own copiable values (CR
+   * 707.2), and `then` can speak of the token ("it gains haste until end of turn").
+   */
+  | {
+      op: 'copyCardToken';
+      from: 'hand' | 'graveyard' | 'target' | 'discarded';
+      /** With `hand` and `graveyard`: which cards of yours may be exiled. */
+      selector?: Selector;
+      optional?: true;
+      /** With `target`: the graveyard card, or the slot of "up to one". */
+      target?: EffectRef;
+      targetSlot?: number;
+      copy: TokenCopyFields;
+      then?: Effect[];
+    }
   /**
    * "You may return one of those Dragons to its owner's hand" (Zurgo and Ojutai): the controller
    * may choose one permanent of the aggregate group that fired this trigger. Only a member still on
@@ -1915,6 +2098,10 @@ export type Effect =
       oncePerTurn?: true;
       /** The copies keep the original's targets: no "you may choose new targets" (CR 707.10c). */
       keepTargets?: true;
+      /** One copy per matching permanent the spell did not target (CR 707.10d). */
+      forEachOther?: Selector;
+      /** The permanent the copy targets, instead of a choice (CR 707.10e). */
+      copyTargets?: 'source' | 'createdToken';
       spell: {
         stackObjectId: string;
         oracleId: string;
@@ -3157,52 +3344,7 @@ export type Effect =
    * Copies the referent's **printed** characteristics (CR 707.2), not its current ones: a copy
    * of a pumped Dragon is not pumped, and a copy of one wearing an Equipment is unequipped.
    */
-  | {
-      op: 'createTokenCopyOf';
-      ref: EffectRef;
-      count: Value;
-      /** Who creates it, when not you: "that creature's controller creates …" (Bramble Sovereign). */
-      forPlayer?: EffectRef;
-      exceptNonLegendary?: boolean;
-      addTypes?: string[];
-      /** "it's a Spirit in addition to its other types". */
-      addSubtypes?: string[];
-      /** "it's a 1/1 green Frog" (Croaking Counterpart): its only creature types (CR 707.9b). */
-      setCreatureSubtypes?: string[];
-      /** "… a 1/1 green Frog" sets its colors; "… to its other colors and types" adds one. */
-      setColors?: Color[];
-      addColors?: Color[];
-      /** `except it has "At the beginning of the end step, sacrifice this token."` */
-      addTriggers?: Ability[];
-      powerOverride?: number | Value;
-      toughnessOverride?: number | Value;
-      addKeywords?: KeywordAbility[];
-      /** "Create a tapped and attacking token that's a copy of …": never declared (CR 508.4). */
-      attacking?: true;
-      sacrificeAt?: 'endStep';
-      /** "Except it enters with an additional +1/+1 counter on it" (Littjara Mirrorlake). */
-      withCounters?: Record<string, number>;
-      /** "Create a tapped token that's a copy of …" (Compy Swarm). */
-      tapped?: true;
-      /**
-       * Myriad (CR 702.116a): instead of `count` copies for the controller, for each opponent
-       * other than the source's defending player, the controller may create a copy that's tapped
-       * and attacking that player or a planeswalker they control; the tokens are exiled at end of
-       * combat.
-       */
-      myriad?: true;
-      /**
-       * "Each opponent creates a token that's a copy of it" (Life of the Party): each opponent of
-       * the ability's controller is the creator and controls their own copies, and any
-       * replacement of THEIR token creation applies.
-       */
-      eachOpponent?: true;
-      /**
-       * "The tokens are goaded for the rest of the game": the ability's controller goads each copy
-       * and the goad never expires on its own (CR 701.15, 800.4a).
-       */
-      goadedForRestOfGame?: true;
-    }
+  | ({ op: 'createTokenCopyOf'; ref: EffectRef; count: Value } & TokenCopyFields)
   /**
    * Embalm and eternalize (CR 702.128a, 702.129a): "Create a token that's a copy of it, except
    * it's a white Zombie [with base power and toughness 4/4] and has no mana cost." "It" is the
@@ -3399,6 +3541,8 @@ export type Effect =
       attacking?: true;
       /** "… and attach this Equipment to it" (Deathrender): the source to the card put there. */
       attachSource?: true;
+      /** "A land card from your hand or graveyard" (Dread Tiller). */
+      orGraveyard?: true;
       /** What the rest of the ability says about each card it put there (Sneak Attack). */
       stay?: TemporaryStay;
     }
@@ -3591,7 +3735,8 @@ export type Effect =
       toughness: number;
     }
   | { op: 'untapTargetPlayerCreatures'; targetSlot: number }
-  | { op: 'exileUntilSourceLeaves'; targetSlot: number }
+  /** `mayCast`: you may cast it while it stays exiled, with mana of any type (Hostage Taker). */
+  | { op: 'exileUntilSourceLeaves'; targetSlot: number; mayCast?: true }
   | { op: 'exileEachChosenUntilSourceLeaves'; targetSlot: number }
   | { op: 'destroyTargetAndControllerMaySearchBasicTypedLand'; target: EffectRef }
   | { op: 'exileCreatureAndControllerSearchBasicLand'; target: EffectRef }
@@ -4057,6 +4202,8 @@ export type Effect =
       otherwise?: Effect[];
       /** "A noncreature spell" (Yue, the Moon Spirit): judged for the face being cast. */
       filter?: Selector;
+      /** "With mana value equal to 1 plus …" (In Search of Greatness): exactly this. */
+      castEqual?: Value;
     }
   | { op: 'setMustBlockThisTurn'; target: EffectRef }
   /** "Target creature can block any number of creatures this turn" (Valor Made Real). */
@@ -4068,6 +4215,10 @@ export type Effect =
    * begins, as a triggered ability.
    */
   | { op: 'extraCombatPhase'; additionalMain?: true; untapYourCreatures?: true }
+  /** "There is an additional beginning phase after this phase" (Sphinx of the Second Sun). */
+  | { op: 'extraBeginningPhase' }
+  /** "You get an additional upkeep step after this step" (Paradox Haze): the active player's. */
+  | { op: 'extraUpkeepStep' }
   /** Make the ability's controller the monarch (CR  monarch). */
   | { op: 'becomeMonarch' }
   /**
@@ -4564,7 +4715,11 @@ export type Effect =
   | {
       op: 'returnDepartedSourceToBattlefield';
       fromYourGraveyard?: true;
-      delay?: 'nextEndStep';
+      /** `ownersNextUpkeep`: "at the beginning of their next upkeep" (Phytotitan). */
+      delay?: 'nextEndStep' | 'ownersNextUpkeep';
+      /** "Under its owner's control"; the ability's controller otherwise. */
+      under?: 'owner';
+      tapped?: true;
       attachTo?: 'triggerObject';
     }
   /** The delayed half of the next-end-step returns: the remembered graveyard card. */
@@ -4575,6 +4730,7 @@ export type Effect =
       counter?: string;
       becomes?: CharacteristicChange[];
       returnUnder: 'owner' | 'sourceController';
+      tapped?: true;
       /** The permanent it must enter attached to; gone or illegal, it stays put (CR 303.4i). */
       attachToObjectId?: string;
     }
@@ -4637,7 +4793,13 @@ export type Effect =
        * "Exile the top card of that player's library" (Ragavan): the event player's library, not
        * the controller's. The controller may still cast the card; its owner keeps it.
        */
-      library?: 'eventPlayer';
+      library?: 'eventPlayer' | 'activePlayer' | 'eachOpponent' | EffectRef;
+      /** "Exile the top X cards of their library face down. You may look at …" (Outrageous Robbery). */
+      faceDown?: true;
+      /** "Mana of any type can be spent to cast it" (Blightwing Bandit). */
+      spendAsAnyType?: true;
+      /** "You may play it until your next end step" (Haste Magic): it ends as that step begins. */
+      untilYourNextEndStep?: true;
       /** "If you exiled a land card this way, …" (Bonehoard Dracosaur); `land: false`: a nonland. */
       ifExiled?: { land: boolean; then: Effect[] }[];
     }
@@ -5104,6 +5266,11 @@ export type TriggerHead =
       filter?: Selector;
       /** At least one announced permanent target must match this selector. */
       targetFilter?: Selector;
+      /**
+       * "Targets only this creature" (Zada), "only a single creature" (Ivy): every target the spell
+       * announced is the one permanent `targetFilter` matched, and there is no other.
+       */
+      onlyTarget?: true;
       /** Fire only for this numbered spell by that caster during the current turn. */
       ordinal?: number;
       /**
@@ -5135,7 +5302,7 @@ export type TriggerHead =
    * "At the beginning of each of your main phases" (Frontier Siege's Khans mode) — fires at
    * BOTH precombat and postcombat main, unlike the single-step triggers above.
    */
-  | { when: 'mainPhase'; player: 'you' | 'each' }
+  | { when: 'mainPhase'; player: 'you' | 'each' | 'enchanted' }
   /**
    * "At the beginning of your first main phase" (Black Market Connections) — the PRECOMBAT main
    * only, so it is a separate event from `mainPhase`, which deliberately fires at both.

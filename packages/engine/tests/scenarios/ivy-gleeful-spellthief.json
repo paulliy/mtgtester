@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "card": "Ivy, Gleeful Spellthief",
+  "supportCards": [
+    {
+      "name": "Scenario Mantle",
+      "typeLine": "Enchantment — Aura",
+      "manaCost": "{1}",
+      "oracleText": "Enchant creature\nEnchanted creature gets +2/+2."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "ivy-gleeful-spellthief-steal-the-aura",
+      "title": "Ivy, Gleeful Spellthief: the copy targets Ivy",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Mantle on Scenario Bear, and copy it."],
+      "expectedOutcome": "Scenario Bear and Ivy each have a Scenario Mantle.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Mantle"],
+          "battlefield": ["Ivy, Gleeful Spellthief", "Scenario Bear", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Mantle/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Cast|Pay|Copy|Exile|Put|Add|Do)/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 4,
+            "toughness": 4,
+            "player": "P1"
+          }
+        },
+        {
+          "stats": {
+            "card": "Ivy, Gleeful Spellthief",
+            "power": 4,
+            "toughness": 3,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

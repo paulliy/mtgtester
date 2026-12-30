@@ -203,7 +203,8 @@ export interface AttackDirectionEntry {
 /**
  * "After this phase, there is an additional combat phase" (Lightning Runner, Moraug, Illusionist's
  * Gambit): a combat phase inserted directly after the phase that was current when it was created.
- * No main phase comes with it unless the text says so (`additionalMain`).
+ * No main phase comes with it unless the text says so (`additionalMain`). With `beginning`, the
+ * inserted phase is a beginning phase instead (Sphinx of the Second Sun).
  */
 export interface ExtraCombat {
   id: string;
@@ -217,6 +218,8 @@ export interface ExtraCombat {
   untapAllAtBeginning?: true;
   /** "…followed by an additional main phase" (Seize the Day). */
   additionalMain?: true;
+  /** An additional beginning phase, not a combat phase: untap, upkeep and draw steps. */
+  beginning?: true;
 }
 
 export interface EngineObject extends GameObject {
@@ -625,6 +628,8 @@ export interface EngineCardObject extends EngineObject, CastRecord {
    * grant until a cleanup in a later turn of `playerId` than `grantedTurn`.
    */
   playableThroughNextTurn?: { playerId: PlayerId; grantedTurn: number };
+  /** "Until your next end step" (Haste Magic): the grant ends as that player's end step begins. */
+  playableUntilEndStepOf?: PlayerId;
   /** A temporary cast permission never permits playing a land face. */
   castOnlyUntilEot?: true;
   /** Grenzo: only mana spent casting this exact exiled object receives this permission. */
@@ -1118,6 +1123,8 @@ export interface DelayedTrigger {
    * turn's upkeep" or "the next end step", wrong for "your next upkeep".
    */
   player?: 'you';
+  /** Fires only in this player's step: "at the beginning of their next upkeep" (Phytotitan). */
+  stepPlayerId?: PlayerId;
   /** A `castsSpell` delayed trigger: only its controller's spells matching this filter. */
   castFilter?: Selector;
   /** Removed as soon as it fires ("when you NEXT cast"), whatever its expiry. */
@@ -1241,6 +1248,10 @@ export interface EngineState extends GameState {
   lifeLostLastTurn?: Record<PlayerId, number>;
   /** How many combat phases have begun this turn. */
   combatPhasesThisTurn?: number;
+  /** Upkeep steps begun this turn: "enchanted player's first upkeep each turn" (Paradox Haze). */
+  upkeepsThisTurn?: number;
+  /** Upkeep steps still to come right after this one, or after the untap step (CR 500.8). */
+  additionalUpkeeps?: number;
   /** Life each player gained this turn, summed over every gain event (CR 119.10). */
   lifeGainedThisTurn: Record<PlayerId, number>;
   /** Whether each player has created a token THIS TURN (Idol of Oblivion). Reset at untap step. */
@@ -1416,7 +1427,7 @@ export interface EngineState extends GameState {
    */
   temporaryFlashback?: Record<CardId, true>;
   /** Graveyard cards their owner may cast this turn (Emry). Cleared as `temporaryFlashback` is. */
-  graveyardCastThisTurn?: Record<CardId, true>;
+  graveyardCastThisTurn?: Record<CardId, true | 'exileAfter'>;
 }
 
 /** Everything the engine's flow code operates on. `defs` is immutable per game. */

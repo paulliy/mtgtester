@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "card": "Mindleech Mass",
+  "supportCards": [
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "mindleech-mass-from-their-hand",
+      "title": "Mindleech Mass: a spell from their hand",
+      "clauses": [2],
+      "instructions": ["Attack P2 with Mindleech Mass. Cast Scenario Salve from P2's hand."],
+      "expectedOutcome": "P1 gains 3 life, and Scenario Salve goes to P2's graveyard.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Mindleech Mass"]
+        },
+        "P2": {
+          "hand": ["Scenario Salve", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Cast (?!no )|Pay|Copy|Exile|Put)/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Salve/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 34
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Salve"]
+          }
+        }
+      ]
+    }
+  ]
+}

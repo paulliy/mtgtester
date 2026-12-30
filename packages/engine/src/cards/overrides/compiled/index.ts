@@ -5254,39 +5254,6 @@ const BATCH_CHUNK_003: readonly CompiledCard[] = [
     },
   },
   {
-    oracleId: '3405c8a9-a8d6-4b45-9b64-94141076603b',
-    name: 'Wavebreak Hippocamp',
-    handledLines: ["Whenever you cast your first spell during each opponent's turn, draw a card."],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'castsSpell',
-            caster: 'you',
-            ordinal: 1,
-            condition: {
-              kind: 'notYourTurn',
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'draw',
-              count: {
-                kind: 'const',
-                n: 1,
-              },
-            },
-          ],
-          description:
-            "Whenever you cast your first spell during each opponent's turn, draw a card.",
-        },
-      ],
-    },
-  },
-  {
     oracleId: 'e48a8160-cffe-4e00-a3e9-a59d7fc7b3a2',
     name: 'Weapons Manufacturing',
     handledLines: [
@@ -11747,49 +11714,6 @@ const BATCH_CHUNK_007: readonly CompiledCard[] = [
       entersWithCounters: {
         coin: 3,
       },
-    },
-  },
-  {
-    oracleId: '9ee50bae-47c4-4ae7-a82b-f2a0b366df35',
-    name: "Nymris, Oona's Trickster",
-    handledLines: [
-      "Whenever you cast your first spell during each opponent's turn, look at the top two cards of your library. Put one of those cards into your hand and the other into your graveyard.",
-    ],
-    def: {
-      triggers: [
-        {
-          kind: 'triggered',
-          trigger: {
-            when: 'castsSpell',
-            caster: 'you',
-            ordinal: 1,
-            condition: {
-              kind: 'notYourTurn',
-            },
-          },
-          optional: false,
-          targets: [],
-          effects: [
-            {
-              op: 'lookAtTopN',
-              count: 2,
-              mayPut: {
-                filter: {
-                  kind: 'allOf',
-                  of: [],
-                },
-                destination: {
-                  zone: 'hand',
-                },
-                required: true,
-              },
-              rest: 'graveyard',
-            },
-          ],
-          description:
-            "Whenever you cast your first spell during each opponent's turn, look at the top two cards of your library. Put one of those cards into your hand and the other into your graveyard.",
-        },
-      ],
     },
   },
   {

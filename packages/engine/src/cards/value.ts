@@ -418,6 +418,10 @@ export type Value =
   | { kind: 'spellManaValue' }
   /** "X is the number of colors that spell is" — read from the trigger's cast event. */
   | { kind: 'spellColorCount' }
+  /** "The number of creatures you control that share a creature type with it" (Mana Echoes). */
+  | { kind: 'creaturesSharingTypeWithTriggerObject' }
+  /** "For each creature blocking it" (General Marhault Elsdragon): the event's object. */
+  | { kind: 'blockersOfTriggerObject' }
   /**
    * "The total mana value of other spells you've cast this turn" (Call Forth the Tempest): every
    * spell the controller cast this turn except the resolving one (CR 202.3).
@@ -553,8 +557,8 @@ export type Value =
    * the event's object, as this ability resolves.
    */
   | { kind: 'attackersSharingTypeWithTriggerObject' }
-  /** "The total life lost by all players this turn" (Tainted Sigil). */
-  | { kind: 'totalLifeLostThisTurn' }
+  /** "The total life lost by all players this turn" (Tainted Sigil), or by your opponents (Florian). */
+  | { kind: 'totalLifeLostThisTurn'; who?: 'opponents' }
   /** "The number of cards they've drawn this turn" of a targeted player (Cerebral Vortex). */
   | { kind: 'cardsDrawnThisTurnByTarget'; target: EffectRef }
   | { kind: 'tappedCreaturesControlledByTarget'; target: EffectRef }
@@ -679,6 +683,8 @@ export function isDynamicValue(value: Value): boolean {
     case 'damageDealt':
     case 'triggerCount':
     case 'aurasYouControlledAttachedToTriggerObject':
+    case 'creaturesSharingTypeWithTriggerObject':
+    case 'blockersOfTriggerObject':
     case 'spellManaValue':
     case 'spellColorCount':
     case 'manaSpent':
@@ -900,6 +906,8 @@ export function needsScope(value: Value): boolean {
     case 'damageDealt':
     case 'triggerCount':
     case 'aurasYouControlledAttachedToTriggerObject':
+    case 'creaturesSharingTypeWithTriggerObject':
+    case 'blockersOfTriggerObject':
     case 'spellManaValue':
     case 'spellColorCount':
     case 'manaSpent':
@@ -1235,6 +1243,8 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
     case 'damageDealt':
     case 'triggerCount':
     case 'aurasYouControlledAttachedToTriggerObject':
+    case 'creaturesSharingTypeWithTriggerObject':
+    case 'blockersOfTriggerObject':
     case 'spellManaValue':
     case 'spellColorCount':
     case 'manaSpent':

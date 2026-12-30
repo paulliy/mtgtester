@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "card": "Dread Tiller",
+  "supportCards": [
+    {
+      "name": "Scenario Elf",
+      "typeLine": "Creature — Elf",
+      "manaCost": "{1}",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "dread-tiller-tilled-land",
+      "title": "Dread Tiller: a land from hand or graveyard",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Dread Tiller and put a -1/-1 counter on Scenario Elf, which dies. Put the Plains from your graveyard onto the battlefield."
+      ],
+      "expectedOutcome": "The Plains enters tapped.",
+      "seats": {
+        "P1": {
+          "hand": ["Dread Tiller"],
+          "battlefield": ["Forest", "Forest", "Swamp", "Swamp"],
+          "graveyard": ["Plains"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Elf"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Dread Tiller/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Targets for/",
+          "targets": ["Scenario Elf"]
+        },
+        {
+          "player": "P1",
+          "choose": "Yes"
+        },
+        {
+          "player": "P1",
+          "choose": "/Plains/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Plains"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Plains",
+            "player": "P1",
+            "equals": true
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "lacks": ["Plains"]
+          }
+        }
+      ]
+    }
+  ]
+}

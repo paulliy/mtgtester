@@ -153,7 +153,7 @@ const CAMPAIGN_AUDITED: { slug: string; trial: string }[] = [
     slug,
     trial: 'docs/reviews/card-compiler-trial-chunk-005',
   })),
-  ...['march-of-the-canonized', 'thopter-assembly'].map((slug) => ({
+  ...['march-of-the-canonized', 'scuzzback-scrounger', 'thopter-assembly'].map((slug) => ({
     slug,
     trial: 'docs/reviews/card-compiler-trial-chunk-006',
   })),
@@ -161,7 +161,7 @@ const CAMPAIGN_AUDITED: { slug: string; trial: string }[] = [
     slug,
     trial: 'docs/reviews/card-compiler-trial-chunk-007',
   })),
-  ...['cryptic-trilobite'].map((slug) => ({
+  ...['cryptic-trilobite', 'dream-thief-s-bandana'].map((slug) => ({
     slug,
     trial: 'docs/reviews/card-compiler-trial-chunk-008',
   })),

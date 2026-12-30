@@ -437,6 +437,23 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
       return (scope.triggerObjectFacts?.attachedAuraControllerIds ?? []).filter(
         (controllerId) => controllerId === scope.controllerId,
       ).length;
+    case 'creaturesSharingTypeWithTriggerObject': {
+      const kinds = (eventObjectFacts(ctx, scope)?.candidate.subtypes ?? []).filter((subtype) =>
+        CREATURE_TYPES.includes(subtype),
+      );
+      return ctx.state.battlefield.filter((permanent) => {
+        if (permanent.controllerId !== scope.controllerId) return false;
+        const { types, subtypes } = computeCharacteristics(ctx, permanent);
+        return types.includes('Creature') && subtypes.some((subtype) => kinds.includes(subtype));
+      }).length;
+    }
+    case 'blockersOfTriggerObject': {
+      const blocked = scope.triggerObjectId ?? scope.eventObjectId;
+      return ctx.state.battlefield.filter(
+        (permanent) =>
+          permanent.blocking === blocked || permanent.alsoBlocking?.includes(blocked as never),
+      ).length;
+    }
     case 'triggerCount':
       return scopeFact(scope, 'triggerCount');
     case 'spellManaValue':
@@ -715,7 +732,9 @@ export function evaluateValueIn(ctx: GameContext, value: Value, scope: ValueScop
       ).length;
     }
     case 'totalLifeLostThisTurn':
-      return Object.values(ctx.state.lifeLostThisTurn).reduce((sum, lost) => sum + lost, 0);
+      return (
+        value.who === 'opponents' ? opponentsOf(ctx, scope.controllerId) : ctx.state.players
+      ).reduce((sum, player) => sum + (ctx.state.lifeLostThisTurn[player.id] ?? 0), 0);
     case 'cardsInTargetHand': {
       const targetId = typeof value.target === 'number' ? scope.targets?.[value.target] : undefined;
       return ctx.state.players.find((player) => player.id === targetId)?.hand.length ?? 0;

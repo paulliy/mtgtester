@@ -60,6 +60,8 @@ function legalFreeCastSelections(
    * as part of the total cost (CR 601.2f), so reductions and increases apply to it.
    */
   manaInstead?: ParsedManaCost,
+  /** Other costs paid rather than the mana cost: a discard, {E} equal to its mana value. */
+  costsInstead: (definition: CardDefinition) => readonly AbilityCost[] = () => [],
 ): FreeCastSelection[] {
   const player = ctx.state.players.find((candidate) => candidate.id === controllerId);
   const def = getDefByOracleId(ctx, card.oracleId, card.name);
@@ -171,6 +173,7 @@ function legalFreeCastSelections(
             ...modeAdditionalCosts(definition, modes),
             ...(lifeCost > 0 ? [{ kind: 'payLife' as const, amount: lifeCost }] : []),
             ...(manaInstead === undefined ? [] : [{ kind: 'mana' as const, cost: manaInstead }]),
+            ...costsInstead(definition),
           ];
           for (let i = 0; i < optionalCostCount; i++)
             costs.push({ kind: 'mana', cost: optional!.cost });
@@ -249,6 +252,7 @@ export function freeCardIsCastable(
   lifeCost = 0,
   spellAllowed?: (definition: CardDefinition) => boolean,
   manaInstead?: ParsedManaCost,
+  costsInstead?: (definition: CardDefinition) => readonly AbilityCost[],
 ): boolean {
   return (
     legalFreeCastSelections(
@@ -259,6 +263,7 @@ export function freeCardIsCastable(
       lifeCost,
       spellAllowed,
       manaInstead,
+      costsInstead,
     ).length > 0
   );
 }
@@ -315,6 +320,7 @@ export function* resolveFreeCard(
   exileIfGraveyardFromStack?: true,
   /** A mana cost paid rather than the mana cost (madness). */
   manaInstead?: ParsedManaCost,
+  costsInstead?: (definition: CardDefinition) => readonly AbilityCost[],
 ): GameGen<void> {
   const selections = legalFreeCastSelections(
     ctx,
@@ -324,6 +330,7 @@ export function* resolveFreeCard(
     lifeCost,
     spellAllowed,
     manaInstead,
+    costsInstead,
   );
   if (selections.length === 0) return;
   const outcome = yield {
@@ -414,6 +421,7 @@ export function* resolveFreeCard(
       withoutManaCost: true,
       ...(lifeCost > 0 ? { lifeCost } : {}),
       ...(manaInstead === undefined ? {} : { manaInstead }),
+      ...(costsInstead === undefined ? {} : { costsInstead: costsInstead(selection.definition) }),
       ...(exileIfGraveyardFromStack === true ? { exileIfGraveyardFromStack: true } : {}),
     },
   );

@@ -80,6 +80,8 @@ export const VALUE_SCOPE_NEEDS: Record<Value['kind'], ScopeField | null> = {
   damageDealt: 'damageDealt',
   triggerCount: 'triggerCount',
   aurasYouControlledAttachedToTriggerObject: null,
+  creaturesSharingTypeWithTriggerObject: null,
+  blockersOfTriggerObject: null,
   spellManaValue: 'spellManaValue',
   spellColorCount: 'spellColorCount',
   manaValueOfOtherSpellsCastThisTurn: null,

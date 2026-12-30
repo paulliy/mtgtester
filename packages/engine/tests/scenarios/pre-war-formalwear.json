@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "card": "Pre-War Formalwear",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "pre-war-formalwear-dress-the-dead",
+      "title": "Pre-War Formalwear: return a creature and dress it",
+      "clauses": [1, 2],
+      "instructions": ["Cast Pre-War Formalwear and return Scenario Bear from your graveyard."],
+      "expectedOutcome": "Scenario Bear enters with Pre-War Formalwear attached and is 4/4.",
+      "seats": {
+        "P1": {
+          "hand": ["Pre-War Formalwear"],
+          "battlefield": ["Plains", "Plains", "Plains"],
+          "graveyard": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Pre-War Formalwear/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 4,
+            "toughness": 4,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

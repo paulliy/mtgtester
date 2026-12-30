@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "card": "Scrap Mastery",
+  "supportCards": [
+    {
+      "name": "Scenario Glass",
+      "typeLine": "Artifact",
+      "manaCost": "{2}",
+      "oracleText": "{T}: Add {C}."
+    },
+    {
+      "name": "Scenario Relic",
+      "typeLine": "Artifact",
+      "manaCost": "{3}",
+      "oracleText": "{T}: Add {C}."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "scrap-mastery-trade-artifacts",
+      "title": "Scrap Mastery: graveyard artifacts for the ones in play",
+      "clauses": [1],
+      "instructions": [
+        "Cast Scrap Mastery with Scenario Relic in your graveyard and Scenario Glass in play. P2 has the reverse."
+      ],
+      "expectedOutcome": "Each player's two artifacts trade places.",
+      "seats": {
+        "P1": {
+          "hand": ["Scrap Mastery"],
+          "battlefield": [
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Scenario Glass"
+          ],
+          "graveyard": ["Scenario Relic"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Relic"],
+          "graveyard": ["Scenario Glass"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scrap Mastery/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Relic"],
+            "lacks": ["Scenario Glass"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Glass"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "battlefield",
+            "has": ["Scenario Glass"],
+            "lacks": ["Scenario Relic"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Relic"]
+          }
+        }
+      ]
+    }
+  ]
+}

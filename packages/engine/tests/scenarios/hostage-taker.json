@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "card": "Hostage Taker",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "hostage-taker-cast-the-hostage",
+      "title": "Hostage Taker: you may cast the exiled card",
+      "clauses": [1],
+      "instructions": ["Cast Hostage Taker and exile P2's Scenario Bear, then cast Scenario Bear."],
+      "expectedOutcome": "P1 controls Scenario Bear.",
+      "seats": {
+        "P1": {
+          "hand": ["Hostage Taker"],
+          "battlefield": ["Swamp", "Swamp", "Island", "Island", "Island"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Hostage Taker/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -51876,6 +51876,1127 @@
         }
       ],
       "gameplayAiScenarioIds": []
+    },
+    "516101be-be39-4d84-8fee-d8a79930dd0a": {
+      "name": "Sphinx of the Second Sun",
+      "oracleSha256": "f87df7463be78a4122bee5fc86304441cf43c9e7be45f73105de43f8d2f65087",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "At the beginning of each of your postcombat main phases, there is an additional beginning phase after this phase. (The beginning phase includes the untap, upkeep, and draw steps.)",
+          "implementation": ["interpreter: an additional beginning phase (grammar/echo-forms.ts)"],
+          "engineTestIds": [
+            "cards/sphinx-of-the-second-sun.test.ts::sphinx-of-the-second-sun-second-beginning"
+          ],
+          "viewerScenarioIds": ["sphinx-of-the-second-sun-second-beginning"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "daff0e7b-08f2-435f-97b9-9b000e94ffa8": {
+      "name": "Paradox Haze",
+      "oracleSha256": "dc2592a45f49dba95e71cd53ec6dc6ffce9deed1de5725f7251e7de5a902599d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Enchant player",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "At the beginning of enchanted player's first upkeep each turn, that player gets an additional upkeep step after this step.",
+          "implementation": ["interpreter: an additional upkeep step (grammar/echo-forms.ts)"],
+          "engineTestIds": ["cards/paradox-haze.test.ts::paradox-haze-two-upkeeps"],
+          "viewerScenarioIds": ["paradox-haze-two-upkeeps"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "008cb342-79f5-4df6-a6b7-0e9e22ed693f": {
+      "name": "Coalition Relic",
+      "oracleSha256": "42c7be6d629d78648c76948b7e6f39c7ff6861f6a98f484c67102b43d947ae4d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add one mana of any color.",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "{T}: Put a charge counter on this artifact.",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "At the beginning of your first main phase, remove all charge counters from this artifact. Add one mana of any color for each charge counter removed this way.",
+          "implementation": [
+            "interpreter: a mana of any color per counter (grammar/echo-forms.ts)"
+          ],
+          "engineTestIds": ["cards/coalition-relic.test.ts::coalition-relic-charge-mana"],
+          "viewerScenarioIds": ["coalition-relic-charge-mana"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "9ae13026-960a-4d31-b775-d47209a1e313": {
+      "name": "Ardyn, the Usurper",
+      "oracleSha256": "f02557f68a8d1fad26f9e4da11affc1a79141a975a821a8cf8c9492b8af1d53d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Demons you control have menace, lifelink, and haste.",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Starscourge — At the beginning of combat on your turn, exile up to one target creature card from a graveyard. If you exiled a card this way, create a token that's a copy of that card, except it's a 5/5 black Demon.",
+          "implementation": ["interpreter: a copy that’s a 5/5 Demon (grammar/echo-forms.ts)"],
+          "engineTestIds": ["cards/ardyn-the-usurper.test.ts::ardyn-the-usurper-starscourge"],
+          "viewerScenarioIds": ["ardyn-the-usurper-starscourge"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "369e90e5-a31b-49cc-b594-8a853f244be1": {
+      "name": "Mana Echoes",
+      "oracleSha256": "41e61c350b63a5736582ea34268ad13305d5b6abe8ee432b23ef4139b2921ee7",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever a creature enters, you may add an amount of {C} equal to the number of creatures you control that share a creature type with it.",
+          "implementation": [
+            "interpreter: {C} for each creature sharing a type (grammar/echo-forms.ts)"
+          ],
+          "engineTestIds": ["cards/mana-echoes.test.ts::mana-echoes-shared-type"],
+          "viewerScenarioIds": ["mana-echoes-shared-type"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "9ea14a03-c6a2-49ec-953d-4249a2c27e1d": {
+      "name": "Mirrorwing Dragon",
+      "oracleSha256": "799724b5ade99fd70e9b55641646373f6fe5cf9bfd14c049275af91ba492addd",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever a player casts an instant or sorcery spell that targets only this creature, that player copies that spell for each other creature they control that the spell could target. Each copy targets a different one of those creatures.",
+          "implementation": ["interpreter: a copy for each other creature (grammar/echo-forms.ts)"],
+          "engineTestIds": [
+            "cards/mirrorwing-dragon.test.ts::mirrorwing-dragon-copy-for-each",
+            "batch74.test.ts::mirrorwing-dragon-theirs"
+          ],
+          "viewerScenarioIds": ["mirrorwing-dragon-copy-for-each"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "55ad6a6b-1c44-4397-86ae-dd9221892b22": {
+      "name": "Ivy, Gleeful Spellthief",
+      "oracleSha256": "5c3d4f2087f1804d4dd127594ae03da9e0f8eb01715aa614705868fa1f8db84f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever a player casts a spell that targets only a single creature other than Ivy, you may copy that spell. The copy targets Ivy. (A copy of an Aura spell becomes a token.)",
+          "implementation": ["interpreter: the copy targets Ivy (grammar/echo-forms.ts)"],
+          "engineTestIds": [
+            "cards/ivy-gleeful-spellthief.test.ts::ivy-gleeful-spellthief-steal-the-aura",
+            "batch74.test.ts::ivy-gleeful-spellthief-illegal"
+          ],
+          "viewerScenarioIds": ["ivy-gleeful-spellthief-steal-the-aura"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "88c3fc46-f2f5-440c-80a6-fed5b42cd340": {
+      "name": "Sadistic Shell Game",
+      "oracleSha256": "2abaef9c6410ce12eda1bfeec39f6400d2d2d85e945ce93a1dade61a690e4a0b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Starting with the next opponent in turn order, each player chooses a creature you don't control. Destroy the chosen creatures.",
+          "implementation": ["interpreter: each player chooses (grammar/echo-forms.ts)"],
+          "engineTestIds": ["cards/sadistic-shell-game.test.ts::sadistic-shell-game-each-chooses"],
+          "viewerScenarioIds": ["sadistic-shell-game-each-chooses"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "7f10540f-eaba-4e06-a79e-101f7409ac6c": {
+      "name": "Vastwood Hydra",
+      "oracleSha256": "6cd56d245dfbe95bfa2996c7ba5524b52958d8d59cb8c5c6b26b24f78503e8ec",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This creature enters with X +1/+1 counters on it.",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When this creature dies, you may distribute a number of +1/+1 counters equal to the number of +1/+1 counters on this creature among any number of creatures you control.",
+          "implementation": ["interpreter: distribute its counters (grammar/echo-forms.ts)"],
+          "engineTestIds": ["cards/vastwood-hydra.test.ts::vastwood-hydra-distribute"],
+          "viewerScenarioIds": ["vastwood-hydra-distribute"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ffcffad7-6c33-4265-82c9-04045fdf371b": {
+      "name": "Dread Tiller",
+      "oracleSha256": "9661e6d29b8a74bc09e1ab60235ad0a13b25a8b5b73318a670480337b1ecc9a0",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When this creature enters, put a -1/-1 counter on target creature.",
+          "implementation": ["interpreter: a land from hand or graveyard (grammar/echo-forms.ts)"],
+          "engineTestIds": ["cards/dread-tiller.test.ts::dread-tiller-tilled-land"],
+          "viewerScenarioIds": ["dread-tiller-tilled-land"]
+        },
+        {
+          "oracleText": "Whenever a creature with a -1/-1 counter on it dies, you may put a land card from your hand or graveyard onto the battlefield tapped.",
+          "implementation": ["interpreter: a land from hand or graveyard (grammar/echo-forms.ts)"],
+          "engineTestIds": ["cards/dread-tiller.test.ts::dread-tiller-tilled-land"],
+          "viewerScenarioIds": ["dread-tiller-tilled-land"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a89ad91e-2bc2-45f4-b32c-fb2b67a2019e": {
+      "name": "Curator's Ward",
+      "oracleSha256": "01c71dc78a2dbe6effd7af143d434d30cde330da265def0b7f9eb98ce28a0dba",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Enchant permanent",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Enchanted permanent has hexproof.",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When enchanted permanent leaves the battlefield, if it was historic, draw two cards. (Artifacts, legendaries, and Sagas are historic.)",
+          "implementation": [
+            "interpreter: draw two for a historic permanent (grammar/echo-forms.ts)"
+          ],
+          "engineTestIds": ["cards/curators-ward.test.ts::curators-ward-historic"],
+          "viewerScenarioIds": ["curators-ward-historic"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "08497e8f-3521-48e4-a1e7-c192b485d891": {
+      "name": "Blinkmoth Urn",
+      "oracleSha256": "70b413c2902a89891964de57f91936f7d6ee4d4f73d5bc51ce834277d53cf872",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of each player's first main phase, if this artifact is untapped, that player adds {C} for each artifact they control.",
+          "implementation": ["interpreter: {C} for each artifact (grammar/echo-forms.ts)"],
+          "engineTestIds": ["cards/blinkmoth-urn.test.ts::blinkmoth-urn-colorless-each"],
+          "viewerScenarioIds": ["blinkmoth-urn-colorless-each"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c5782f70-05c6-4df9-812d-7ecbe2dbaaff": {
+      "name": "Pre-War Formalwear",
+      "oracleSha256": "33fd258687e06b1bde79da4d9dd5ee85c7019fc3f7d829fd4b4433703b8c4fe6",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When this Equipment enters, return target creature card with mana value 3 or less from your graveyard to the battlefield and attach this Equipment to it.",
+          "implementation": ["interpreter: return a creature and dress it (grammar/echo-forms.ts)"],
+          "engineTestIds": ["cards/pre-war-formalwear.test.ts::pre-war-formalwear-dress-the-dead"],
+          "viewerScenarioIds": ["pre-war-formalwear-dress-the-dead"]
+        },
+        {
+          "oracleText": "Equipped creature gets +2/+2 and has vigilance.",
+          "implementation": ["interpreter: return a creature and dress it (grammar/echo-forms.ts)"],
+          "engineTestIds": ["cards/pre-war-formalwear.test.ts::pre-war-formalwear-dress-the-dead"],
+          "viewerScenarioIds": ["pre-war-formalwear-dress-the-dead"]
+        },
+        {
+          "oracleText": "Equip {3}",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "06c39c1c-0e34-4ef0-bd06-23245cb9cc59": {
+      "name": "Sister Hospitaller",
+      "oracleSha256": "1c98589913e5df6684ace0e1fa3b0e56f94e3acab7f0648c09990c6133701fd7",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Medicus Ministorum — When this creature enters, return target creature card from your graveyard to the battlefield. You gain life equal to its mana value.",
+          "implementation": ["interpreter: life equal to its mana value (grammar/echo-forms.ts)"],
+          "engineTestIds": ["cards/sister-hospitaller.test.ts::sister-hospitaller-medicus"],
+          "viewerScenarioIds": ["sister-hospitaller-medicus"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "07142ee9-dc2c-4b33-ad20-2f5285225e86": {
+      "name": "Nexus of Becoming",
+      "oracleSha256": "b7bc95cf6105178bb0a2eb0bacc7b577c2f0ee130a721aaaf16425bfba6f32eb",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of combat on your turn, draw a card. Then you may exile an artifact or creature card from your hand. If you do, create a token that's a copy of the exiled card, except it's a 3/3 Golem artifact creature in addition to its other types.",
+          "implementation": ["interpreter: a 3/3 Golem copy (grammar/echo-forms.ts)"],
+          "engineTestIds": ["cards/nexus-of-becoming.test.ts::nexus-of-becoming-becomes-a-golem"],
+          "viewerScenarioIds": ["nexus-of-becoming-becomes-a-golem"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "62dac700-49f7-4745-af67-37d2a81dcebc": {
+      "name": "Scrap Mastery",
+      "oracleSha256": "fb2c3cc64839dd7a73f9916f37ff0e2cf4580c599bf321a4f34070961cae2d19",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Each player exiles all artifact cards from their graveyard, then sacrifices all artifacts they control, then puts all cards they exiled this way onto the battlefield.",
+          "implementation": [
+            "interpreter: graveyard artifacts for the ones in play (grammar/echo-forms.ts)"
+          ],
+          "engineTestIds": ["cards/scrap-mastery.test.ts::scrap-mastery-trade-artifacts"],
+          "viewerScenarioIds": ["scrap-mastery-trade-artifacts"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "db266661-f783-4907-9e52-6963eec05431": {
+      "name": "Hashaton, Scarab's Fist",
+      "oracleSha256": "76ba15b5592b7650cb86b232a428a90956c79aaaaa091ceb4a38cc3fc300393e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever you discard a creature card, you may pay {2}{U}. If you do, create a tapped token that's a copy of that card, except it's a 4/4 black Zombie.",
+          "implementation": [
+            "interpreter: a 4/4 Zombie copy of the discard (grammar/echo-forms.ts)"
+          ],
+          "engineTestIds": [
+            "cards/hashaton-scarabs-fist.test.ts::hashaton-scarabs-fist-embalmed",
+            "batch74.test.ts::hashaton-unpaid"
+          ],
+          "viewerScenarioIds": ["hashaton-scarabs-fist-embalmed"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "25e1d5fe-c2d8-4a11-ad54-bf1626f9ab45": {
+      "name": "Oversimplify",
+      "oracleSha256": "787ccb0afeda00dae314970a7719100ab6b4765d661649ed58f0f602ae8b8c0a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Exile all creatures. Each player creates a 0/0 green and blue Fractal creature token and puts a number of +1/+1 counters on it equal to the total power of creatures they controlled that were exiled this way.",
+          "implementation": ["interpreter: the total power exiled (grammar/echo-forms.ts)"],
+          "engineTestIds": ["cards/oversimplify.test.ts::oversimplify-one-fractal"],
+          "viewerScenarioIds": ["oversimplify-one-fractal"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "3431338b-928a-47f2-bc2f-f3c5d8eda8d0": {
+      "name": "Host of the Hereafter",
+      "oracleSha256": "db7a5303d1b65133862e23d5e7335c8e6d03a784e0cfcb05d46b073c629eaa04",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This creature enters with two +1/+1 counters on it.",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever this creature or another creature you control dies, if it had counters on it, put its counters on up to one target creature you control.",
+          "implementation": [
+            "interpreter: put its counters on another creature (grammar/echo-forms.ts)"
+          ],
+          "engineTestIds": [
+            "cards/host-of-the-hereafter.test.ts::host-of-the-hereafter-pass-them-on"
+          ],
+          "viewerScenarioIds": ["host-of-the-hereafter-pass-them-on"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "991fd651-0cba-41ee-855a-d01a1a7c8f60": {
+      "name": "Anikthea, Hand of Erebos",
+      "oracleSha256": "3ef24447c12e5f5181c1292f4cc1d308139001874e59f0f069eaebb680947677",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Menace",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Other enchantment creatures you control have menace.",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever Anikthea enters or attacks, exile up to one target non-Aura enchantment card from your graveyard. Create a token that's a copy of that card, except it's a 3/3 black Zombie creature in addition to its other types.",
+          "implementation": [
+            "interpreter: an enchantment that’s a 3/3 Zombie (grammar/echo-forms.ts)"
+          ],
+          "engineTestIds": [
+            "cards/anikthea-hand-of-erebos.test.ts::anikthea-hand-of-erebos-risen-shrine"
+          ],
+          "viewerScenarioIds": ["anikthea-hand-of-erebos-risen-shrine"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "9f2d2fda-f098-4375-8fe9-63f929e3928c": {
+      "name": "God-Pharaoh's Gift",
+      "oracleSha256": "eaff51fe88a4c5dbc06d6d4b475cb4baceb4c785b9fd5c5f8b09347f6406cef8",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of combat on your turn, you may exile a creature card from your graveyard. If you do, create a token that's a copy of that card, except it's a 4/4 black Zombie. It gains haste until end of turn.",
+          "implementation": ["interpreter: a hasty 4/4 copy (grammar/echo-forms.ts)"],
+          "engineTestIds": ["cards/god-pharaohs-gift.test.ts::god-pharaohs-gift-eternal"],
+          "viewerScenarioIds": ["god-pharaohs-gift-eternal"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "68cefb44-afad-4638-8fdc-65a099b51d55": {
+      "name": "Jenson Carthalion, Druid Exile",
+      "oracleSha256": "dc1554d761d9413e5e7848e6ab7485641e76e1cfaa5b7c85126c5a2e323c863d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever you cast a multicolored spell, scry 1. If that spell was all colors, create a 4/4 white Angel creature token with flying and vigilance.",
+          "implementation": [
+            "interpreter: an Angel for a spell of all colors (grammar/echo-forms.ts)"
+          ],
+          "engineTestIds": [
+            "cards/jenson-carthalion-druid-exile.test.ts::jenson-carthalion-druid-exile-all-colors"
+          ],
+          "viewerScenarioIds": ["jenson-carthalion-druid-exile-all-colors"]
+        },
+        {
+          "oracleText": "{5}, {T}: Add {W}{U}{B}{R}{G}.",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f49b31ce-910e-446a-b7a7-4274d71e961d": {
+      "name": "General Marhault Elsdragon",
+      "oracleSha256": "43682742dc2de37f7fad41ad4f187bfade2ea123c77b48546b09aaca95551f3a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever a creature you control becomes blocked, it gets +3/+3 until end of turn for each creature blocking it.",
+          "implementation": ["interpreter: for each creature blocking it (grammar/echo-forms.ts)"],
+          "engineTestIds": [
+            "cards/general-marhault-elsdragon.test.ts::general-marhault-elsdragon-double-block"
+          ],
+          "viewerScenarioIds": ["general-marhault-elsdragon-double-block"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "7fc9f7e3-5347-4ea1-9bec-9e04ed78d16a": {
+      "name": "Ori, Plate Stacker",
+      "oracleSha256": "e20ca2caca3643096b84ef828005d9962f74f7d103b1d20fbf0e0eb60caf3739",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When Ori enters, destroy all artifacts and enchantments your opponents control. You gain 1 life for each permanent destroyed this way.",
+          "implementation": ["interpreter: a life for each destroyed (grammar/echo-forms.ts)"],
+          "engineTestIds": ["cards/ori-plate-stacker.test.ts::ori-plate-stacker-stack-the-plates"],
+          "viewerScenarioIds": ["ori-plate-stacker-stack-the-plates"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "2541e0cd-2cc1-4e47-94e3-030c1cb1a6bd": {
+      "name": "Phytotitan",
+      "oracleSha256": "fef5ac86987d0d471202f77e35bcd077d6560c074d0782d11ff4308cbf27fe3d",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When this creature dies, return it to the battlefield tapped under its owner's control at the beginning of their next upkeep.",
+          "implementation": ["interpreter: returns next upkeep (grammar/echo-forms.ts)"],
+          "engineTestIds": ["cards/phytotitan.test.ts::phytotitan-regrows"],
+          "viewerScenarioIds": ["phytotitan-regrows"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d1a60f44-7696-49ee-91fb-cab5b3102962": {
+      "name": "Wurmcoil Engine",
+      "oracleSha256": "807ce18b12d16a40145158f69c48a12568a880ca707d0149535f283efb9e2a68",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Deathtouch, lifelink",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When this creature dies, create a 3/3 colorless Phyrexian Wurm artifact creature token with deathtouch and a 3/3 colorless Phyrexian Wurm artifact creature token with lifelink.",
+          "implementation": ["interpreter: two different Wurms (grammar/choices.ts)"],
+          "engineTestIds": ["cards/wurmcoil-engine.test.ts::wurmcoil-engine-two-wurms"],
+          "viewerScenarioIds": ["wurmcoil-engine-two-wurms"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "01a79429-7d57-4a51-9815-a20905ed4707": {
+      "name": "Rashmi, Eternities Crafter",
+      "oracleSha256": "89c719efbd31f5a14c252af062b645ee074d242526b556a4a6c4c9059e490601",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever you cast your first spell each turn, reveal the top card of your library. You may cast it without paying its mana cost if it's a spell with lesser mana value. If you don't cast it, put it into your hand.",
+          "implementation": [
+            "interpreter: a free spell with lesser mana value (grammar/borrowed-forms.ts)"
+          ],
+          "engineTestIds": [
+            "cards/rashmi-eternities-crafter.test.ts::rashmi-eternities-crafter-lesser-value",
+            "batch75.test.ts::rashmi-not-lesser"
+          ],
+          "viewerScenarioIds": ["rashmi-eternities-crafter-lesser-value"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "8be368dc-6212-4627-989e-077eea78f30d": {
+      "name": "Powerbalance",
+      "oracleSha256": "1530320b7eda6ab4ea98c1c2a25f224e06aa0e26e73a7a97fc53baf1f609448a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever an opponent casts a spell, you may reveal the top card of your library. If you do, you may cast that card without paying its mana cost if the two spells have the same mana value.",
+          "implementation": ["interpreter: the same mana value (grammar/borrowed-forms.ts)"],
+          "engineTestIds": ["cards/powerbalance.test.ts::powerbalance-same-value"],
+          "viewerScenarioIds": ["powerbalance-same-value"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "088dfd02-c0e0-41d1-9923-efe023fb2ad1": {
+      "name": "Counterbalance",
+      "oracleSha256": "9aedbc14278aaa87a31fbd7eae2df4e7e4a16fe719e73b3a654132ffc482d7f1",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever an opponent casts a spell, you may reveal the top card of your library. If you do, counter that spell if it has the same mana value as the revealed card.",
+          "implementation": [
+            "interpreter: counters a spell with the same mana value (grammar/borrowed-forms.ts)"
+          ],
+          "engineTestIds": [
+            "cards/counterbalance.test.ts::counterbalance-countered",
+            "batch75.test.ts::counterbalance-different"
+          ],
+          "viewerScenarioIds": ["counterbalance-countered"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ba13cbdb-8043-4c1b-8a85-084c86886ac8": {
+      "name": "Descendants' Path",
+      "oracleSha256": "067231e7dd277ff112aa851794bb7bb976bff5f4b20911da03e718b4d77e713a",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of your upkeep, reveal the top card of your library. If it's a creature card that shares a creature type with a creature you control, you may cast it without paying its mana cost. If you don't cast it, put it on the bottom of your library.",
+          "implementation": ["interpreter: a creature sharing a type (grammar/borrowed-forms.ts)"],
+          "engineTestIds": [
+            "cards/descendants-path.test.ts::descendants-path-shared-type",
+            "batch75.test.ts::descendants-path-other-type"
+          ],
+          "viewerScenarioIds": ["descendants-path-shared-type"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f89d093d-c815-4df7-a348-2005aa227586": {
+      "name": "Planetarium of Wan Shi Tong",
+      "oracleSha256": "4f5535b7d378352be849dafafecd2eaa7fc64fbfc939a3de7c24dcd794b77963",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{1}, {T}: Scry 2.",
+          "implementation": [
+            "interpreter: casts the top card after a scry (grammar/borrowed-forms.ts)"
+          ],
+          "engineTestIds": [
+            "cards/planetarium-of-wan-shi-tong.test.ts::planetarium-of-wan-shi-tong-after-scry",
+            "batch75.test.ts::planetarium-once"
+          ],
+          "viewerScenarioIds": ["planetarium-of-wan-shi-tong-after-scry"]
+        },
+        {
+          "oracleText": "Whenever you scry or surveil, look at the top card of your library. You may cast that card without paying its mana cost. Do this only once each turn. (Look at the card after you scry or surveil.)",
+          "implementation": [
+            "interpreter: casts the top card after a scry (grammar/borrowed-forms.ts)"
+          ],
+          "engineTestIds": [
+            "cards/planetarium-of-wan-shi-tong.test.ts::planetarium-of-wan-shi-tong-after-scry",
+            "batch75.test.ts::planetarium-once"
+          ],
+          "viewerScenarioIds": ["planetarium-of-wan-shi-tong-after-scry"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "5370ee80-0354-454f-a16e-ec133e432ecb": {
+      "name": "Breaching Dragonstorm",
+      "oracleSha256": "2950527912b96dd5947f43b7342d7c2390602f8cd708471767cfaa822d01b800",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When this enchantment enters, exile cards from the top of your library until you exile a nonland card. You may cast it without paying its mana cost if that spell's mana value is 8 or less. If you don't, put that card into your hand.",
+          "implementation": [
+            "interpreter: a free spell of mana value 8 or less (grammar/borrowed-forms.ts)"
+          ],
+          "engineTestIds": [
+            "cards/breaching-dragonstorm.test.ts::breaching-dragonstorm-eight-or-less"
+          ],
+          "viewerScenarioIds": ["breaching-dragonstorm-eight-or-less"]
+        },
+        {
+          "oracleText": "When a Dragon you control enters, return this enchantment to its owner's hand.",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "490a8045-e160-4ccf-a05e-658ad2b7ac2d": {
+      "name": "Jodah, the Unifier",
+      "oracleSha256": "2d0694c390eb81f72d2a0bb094d59d89be9d539905c6d63873cac12fddc7754c",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Legendary creatures you control get +X/+X, where X is the number of legendary creatures you control.",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever you cast a legendary spell from your hand, exile cards from the top of your library until you exile a legendary nonland card with lesser mana value. You may cast that card without paying its mana cost. Put the rest on the bottom of your library in a random order.",
+          "implementation": [
+            "interpreter: a legendary card with lesser mana value (grammar/borrowed-forms.ts)"
+          ],
+          "engineTestIds": ["cards/jodah-the-unifier.test.ts::jodah-the-unifier-legendary-chain"],
+          "viewerScenarioIds": ["jodah-the-unifier-legendary-chain"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "3ef7e4c3-f87b-442d-8680-39673ede07e3": {
+      "name": "Treasure Keeper",
+      "oracleSha256": "d0cff19718150d7d1739a56ac993896d5a5b1adbe3a71c1b9ca5a443d98e3e70",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When this creature dies, reveal cards from the top of your library until you reveal a nonland card with mana value 3 or less. You may cast that card without paying its mana cost. Put all revealed cards not cast this way on the bottom of your library in a random order.",
+          "implementation": [
+            "interpreter: reveals until mana value 3 or less (grammar/borrowed-forms.ts)"
+          ],
+          "engineTestIds": ["cards/treasure-keeper.test.ts::treasure-keeper-three-or-less"],
+          "viewerScenarioIds": ["treasure-keeper-three-or-less"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "e229d55c-9513-437d-bd67-015ac46aaa18": {
+      "name": "The Infamous Cruelclaw",
+      "oracleSha256": "5e925657ac083072ee19c164a840e76c45702426d6a55d1a765889a853e91b42",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Menace",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever The Infamous Cruelclaw deals combat damage to a player, exile cards from the top of your library until you exile a nonland card. You may cast that card by discarding a card rather than paying its mana cost.",
+          "implementation": ["interpreter: discard instead of paying (grammar/borrowed-forms.ts)"],
+          "engineTestIds": [
+            "cards/the-infamous-cruelclaw.test.ts::the-infamous-cruelclaw-discard-to-cast",
+            "batch75.test.ts::cruelclaw-empty-hand"
+          ],
+          "viewerScenarioIds": ["the-infamous-cruelclaw-discard-to-cast"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "3ed14ea7-ee62-4604-af3b-deafb00108c3": {
+      "name": "Amped Raptor",
+      "oracleSha256": "a7303be2e7dc8fc2932dfda95faff63ebf67e73098b743b61558df305c540738",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "First strike",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When this creature enters, you get {E}{E} (two energy counters). Then if you cast it from your hand, exile cards from the top of your library until you exile a nonland card. You may cast that card by paying an amount of {E} equal to its mana value rather than paying its mana cost.",
+          "implementation": ["interpreter: energy instead of mana (grammar/borrowed-forms.ts)"],
+          "engineTestIds": [
+            "cards/amped-raptor.test.ts::amped-raptor-pay-energy",
+            "batch75.test.ts::amped-raptor-energy"
+          ],
+          "viewerScenarioIds": ["amped-raptor-pay-energy"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "56de4cdc-4db0-48ec-8a16-f66086507233": {
+      "name": "Mnemonic Deluge",
+      "oracleSha256": "2a4729e10438940f39b39437e60735f032bbeb3de348954c5bea84e22e52eff5",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Exile target instant or sorcery card from a graveyard. Copy that card three times. You may cast the copies without paying their mana costs. Exile Mnemonic Deluge.",
+          "implementation": ["interpreter: three copies of one card (grammar/borrowed-forms.ts)"],
+          "engineTestIds": ["cards/mnemonic-deluge.test.ts::mnemonic-deluge-three-copies"],
+          "viewerScenarioIds": ["mnemonic-deluge-three-copies"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "307e68e0-5095-474c-af02-bfcb2e463763": {
+      "name": "Spelltwine",
+      "oracleSha256": "54737a7470cfbfa56ba2c587fa219409c9d94cc4e5735c0f831a37223362369b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Exile target instant or sorcery card from your graveyard and target instant or sorcery card from an opponent's graveyard. Copy those cards. Cast the copies if able without paying their mana costs. Exile Spelltwine.",
+          "implementation": [
+            "interpreter: one of yours and one of theirs (grammar/borrowed-forms.ts)"
+          ],
+          "engineTestIds": ["cards/spelltwine.test.ts::spelltwine-one-from-each"],
+          "viewerScenarioIds": ["spelltwine-one-from-each"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "40362fe0-a1a9-4d76-8c35-eac474b91af5": {
+      "name": "Mizzix's Mastery",
+      "oracleSha256": "4a586376631d19bf07b5ab414785b86826939946e2e6e6ef61dba6a7973b5d93",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Exile target card that's an instant or sorcery from your graveyard. For each card exiled this way, copy it, and you may cast the copy without paying its mana cost. Exile Mizzix's Mastery.",
+          "implementation": ["interpreter: overload copies every card (grammar/borrowed-forms.ts)"],
+          "engineTestIds": ["cards/mizzixs-mastery.test.ts::mizzixs-mastery-overloaded"],
+          "viewerScenarioIds": ["mizzixs-mastery-overloaded"]
+        },
+        {
+          "oracleText": "Overload {5}{R}{R}{R} (You may cast this spell for its overload cost. If you do, change \"target\" in its text to \"each.\")",
+          "implementation": ["interpreter: overload copies every card (grammar/borrowed-forms.ts)"],
+          "engineTestIds": ["cards/mizzixs-mastery.test.ts::mizzixs-mastery-overloaded"],
+          "viewerScenarioIds": ["mizzixs-mastery-overloaded"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d0e80414-abde-4f5e-9539-3efc83aa507f": {
+      "name": "Wondrous Crucible",
+      "oracleSha256": "0b1f2107ace6b5c4a3aa639e3f87395ecb995be4960f16ad5b64ac5308f378a0",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Permanents you control have ward {2}.",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "At the beginning of your end step, mill two cards, then exile a nonland card at random from your graveyard. Copy it. You may cast the copy without paying its mana cost. (A copy of a permanent spell becomes a token.)",
+          "implementation": [
+            "interpreter: a random nonland card, copied (grammar/borrowed-forms.ts)"
+          ],
+          "engineTestIds": ["cards/wondrous-crucible.test.ts::wondrous-crucible-random-copy"],
+          "viewerScenarioIds": ["wondrous-crucible-random-copy"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "b446b485-c10b-4175-bb49-16ac2f9e7718": {
+      "name": "Wildfire Devils",
+      "oracleSha256": "d14398441c09b90621008562620ab94786d16a64915cb0c6b97049126b8a5889",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When this creature enters and at the beginning of your upkeep, choose a player at random. That player exiles an instant or sorcery card from their graveyard. Copy that card. You may cast the copy without paying its mana cost.",
+          "implementation": ["interpreter: a random player’s card (grammar/borrowed-forms.ts)"],
+          "engineTestIds": ["cards/wildfire-devils.test.ts::wildfire-devils-random-player"],
+          "viewerScenarioIds": ["wildfire-devils-random-player"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "4254c048-7207-4ca0-bd20-ebb418d9ed1a": {
+      "name": "Hurl Through Hell",
+      "oracleSha256": "f427ed2fd77ade1e644bc5b86a295cbb8397fd02d8885260c3a26f0c453cdc24",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Exile target creature. Until the end of your next turn, you may cast that card and you may spend mana as though it were mana of any color to cast that spell.",
+          "implementation": [
+            "interpreter: you may cast the exiled creature (grammar/borrowed-forms.ts)"
+          ],
+          "engineTestIds": [
+            "cards/hurl-through-hell.test.ts::hurl-through-hell-cast-their-creature"
+          ],
+          "viewerScenarioIds": ["hurl-through-hell-cast-their-creature"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c5c2d209-e3ef-4b0d-85f5-e7402dcf09eb": {
+      "name": "Hostage Taker",
+      "oracleSha256": "3ccd59bbd13c0a025efdb5e0ede54ca3ad374d86a3a049c13c42f4d7b425f651",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When this creature enters, exile another target creature or artifact until this creature leaves the battlefield. You may cast that card for as long as it remains exiled, and mana of any type can be spent to cast that spell.",
+          "implementation": [
+            "interpreter: you may cast the exiled card (grammar/borrowed-forms.ts)"
+          ],
+          "engineTestIds": [
+            "cards/hostage-taker.test.ts::hostage-taker-cast-the-hostage",
+            "batch75.test.ts::hostage-taker-leaves"
+          ],
+          "viewerScenarioIds": ["hostage-taker-cast-the-hostage"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "7a3e50a5-c163-4c41-b62d-d52c233c55b7": {
+      "name": "Dire Fleet Daredevil",
+      "oracleSha256": "34f0b73dab9fa05a294df89c7e51ef289883daa11657ff9af17fbf629f489ba0",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "First strike",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When this creature enters, exile target instant or sorcery card from an opponent's graveyard. You may cast it this turn, and mana of any type can be spent to cast that spell. If that spell would be put into a graveyard, exile it instead.",
+          "implementation": ["interpreter: cast it, then exile it (grammar/borrowed-forms.ts)"],
+          "engineTestIds": [
+            "cards/dire-fleet-daredevil.test.ts::dire-fleet-daredevil-borrowed-spell"
+          ],
+          "viewerScenarioIds": ["dire-fleet-daredevil-borrowed-spell"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "cb9b317b-bb31-4c19-8b78-0fb9a61324b3": {
+      "name": "Heartless Conscription",
+      "oracleSha256": "5a333a922bccbf5e5f589faee3a8d5f864ba6157b831542dc1e302b687eb03ff",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Exile all creatures. For each card exiled this way, you may play that card for as long as it remains exiled, and mana of any type can be spent to cast that spell. Exile Heartless Conscription.",
+          "implementation": ["interpreter: play every exiled creature (grammar/borrowed-forms.ts)"],
+          "engineTestIds": [
+            "cards/heartless-conscription.test.ts::heartless-conscription-conscripts"
+          ],
+          "viewerScenarioIds": ["heartless-conscription-conscripts"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "54d48e54-be4a-4a78-a778-b28e74ef7134": {
+      "name": "Containment Construct",
+      "oracleSha256": "b300fe31e2c84fa25921d5fa44b6d06b36c6ac049adbc160f17c66a7eebd3fb1",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Whenever you discard a card, you may exile that card from your graveyard. If you do, you may play that card this turn.",
+          "implementation": ["interpreter: play the discarded card (grammar/borrowed-forms.ts)"],
+          "engineTestIds": [
+            "cards/containment-construct.test.ts::containment-construct-play-the-discard",
+            "batch75.test.ts::containment-construct-decline"
+          ],
+          "viewerScenarioIds": ["containment-construct-play-the-discard"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d74a2cbf-4d13-401d-9b3f-bfbde4942afd": {
+      "name": "Florian, Voldaren Scion",
+      "oracleSha256": "03be407c854c9fa5234342e16dc1af7b59c008a1e9089e62d26facd191d68675",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "First strike",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "At the beginning of each of your postcombat main phases, look at the top X cards of your library, where X is the total amount of life your opponents lost this turn. Exile one of those cards and put the rest on the bottom of your library in a random order. You may play the exiled card this turn.",
+          "implementation": ["interpreter: as many cards as life lost (grammar/borrowed-forms.ts)"],
+          "engineTestIds": [
+            "cards/florian-voldaren-scion.test.ts::florian-voldaren-scion-after-combat"
+          ],
+          "viewerScenarioIds": ["florian-voldaren-scion-after-combat"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "6807167a-e290-4259-940e-3cbbfa75d0a1": {
+      "name": "Stolen Strategy",
+      "oracleSha256": "8e4d2031e78ac44e2e39c9be6c2b3a51c712735ae5ed374d05dd8e26565a8d9c",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of your upkeep, exile the top card of each opponent's library. Until end of turn, you may cast spells from among those exiled cards, and you may spend mana as though it were mana of any color to cast those spells.",
+          "implementation": [
+            "interpreter: the top card of each library (grammar/borrowed-forms.ts)"
+          ],
+          "engineTestIds": ["cards/stolen-strategy.test.ts::stolen-strategy-each-opponent"],
+          "viewerScenarioIds": ["stolen-strategy-each-opponent"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "770894c0-01e7-4c1e-bcfb-989eee221dd2": {
+      "name": "Blightwing Bandit",
+      "oracleSha256": "9e40f9fc6d93cb55e61b1c896192aa0be6be227166acec7dcd7b4a9966bbf847",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying, deathtouch",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever you cast your first spell during each opponent's turn, look at the top card of that player's library, then exile it face down. You may play that card for as long as it remains exiled, and mana of any type can be spent to cast it.",
+          "implementation": [
+            "interpreter: the first spell on their turn (grammar/borrowed-forms.ts)"
+          ],
+          "engineTestIds": [
+            "cards/blightwing-bandit.test.ts::blightwing-bandit-on-their-turn",
+            "batch75.test.ts::blightwing-bandit-own-turn"
+          ],
+          "viewerScenarioIds": ["blightwing-bandit-on-their-turn"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "5b194438-6946-45dd-8d77-c9de8c115d09": {
+      "name": "Outrageous Robbery",
+      "oracleSha256": "3f4fe5524cd131bd43c6e245182a4ded1997a1ea449e5450b61aef2fcc7f2498",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Target opponent exiles the top X cards of their library face down. You may look at and play those cards for as long as they remain exiled. If you cast a spell this way, you may spend mana as though it were mana of any type to cast it.",
+          "implementation": ["interpreter: X cards, face down (grammar/borrowed-forms.ts)"],
+          "engineTestIds": ["cards/outrageous-robbery.test.ts::outrageous-robbery-face-down"],
+          "viewerScenarioIds": ["outrageous-robbery-face-down"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "5249dd0d-3bda-452e-ac6e-774c0ebc2e41": {
+      "name": "Haste Magic",
+      "oracleSha256": "e715818e173e757357bef1a308f6fae8c249f81442a769834ca8a4de3c903785",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Target creature gets +3/+1 and gains haste until end of turn. Exile the top card of your library. You may play it until your next end step.",
+          "implementation": ["interpreter: until your next end step (grammar/borrowed-forms.ts)"],
+          "engineTestIds": [
+            "cards/haste-magic.test.ts::haste-magic-until-next-end-step",
+            "batch75.test.ts::haste-magic-expires"
+          ],
+          "viewerScenarioIds": ["haste-magic-until-next-end-step"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "3c5c227a-335b-4995-9821-d4269a0a233a": {
+      "name": "Hugs, Grisly Guardian",
+      "oracleSha256": "44e17b50270773a56da14cecf40c155b6165bc65790a70ab1e1778bf8be86304",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Trample",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When Hugs enters, exile the top X cards of your library. Until the end of your next turn, you may play those cards.",
+          "implementation": ["interpreter: X cards to play (grammar/borrowed-forms.ts)"],
+          "engineTestIds": [
+            "cards/hugs-grisly-guardian.test.ts::hugs-grisly-guardian-x-cards",
+            "batch75.test.ts::hugs-next-turn"
+          ],
+          "viewerScenarioIds": ["hugs-grisly-guardian-x-cards"]
+        },
+        {
+          "oracleText": "You may play an additional land on each of your turns.",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "1e0cf860-6be6-4b4b-9a67-0c19b6018ae1": {
+      "name": "Sword of Once and Future",
+      "oracleSha256": "7fd2e356dd53e64ea288b4e1684670537cdaf4e19435fff058eacb5deaf0323b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Equipped creature gets +2/+2 and has protection from blue and from black.",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever equipped creature deals combat damage to a player, surveil 2. Then you may cast an instant or sorcery spell with mana value 2 or less from your graveyard without paying its mana cost. If that spell would be put into your graveyard, exile it instead.",
+          "implementation": [
+            "interpreter: a small spell from your graveyard (grammar/borrowed-forms.ts)"
+          ],
+          "engineTestIds": [
+            "cards/sword-of-once-and-future.test.ts::sword-of-once-and-future-from-the-graveyard"
+          ],
+          "viewerScenarioIds": ["sword-of-once-and-future-from-the-graveyard"]
+        },
+        {
+          "oracleText": "Equip {2}",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "f21ce158-2925-4658-ab7b-b73718d31965": {
+      "name": "Diluvian Primordial",
+      "oracleSha256": "37aa09d5adf1a5b42ab5be8dd1505b593fab33aa51374ebe3a04d9d71b87f6c6",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "When this creature enters, for each opponent, you may cast up to one target instant or sorcery card from that player's graveyard without paying its mana cost. If a spell cast this way would be put into a graveyard, exile it instead.",
+          "implementation": [
+            "interpreter: one from each opponent’s graveyard (grammar/borrowed-forms.ts)"
+          ],
+          "engineTestIds": [
+            "cards/diluvian-primordial.test.ts::diluvian-primordial-each-graveyard"
+          ],
+          "viewerScenarioIds": ["diluvian-primordial-each-graveyard"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "facc2d6f-3f28-4b87-b643-44fdf939a2b5": {
+      "name": "Mindleech Mass",
+      "oracleSha256": "01ccf730d0aa4d35c4c2d86cf4a8309c2779ac06083e410fea364c24dbc685b0",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Trample",
+          "implementation": ["interpreter: other printed line"],
+          "engineTestIds": [],
+          "viewerScenarioIds": []
+        },
+        {
+          "oracleText": "Whenever this creature deals combat damage to a player, you may look at that player's hand. If you do, you may cast a spell from among those cards without paying its mana cost.",
+          "implementation": ["interpreter: a spell from their hand (grammar/borrowed-forms.ts)"],
+          "engineTestIds": ["cards/mindleech-mass.test.ts::mindleech-mass-from-their-hand"],
+          "viewerScenarioIds": ["mindleech-mass-from-their-hand"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "a7b45840-505d-4b7d-a084-549be08b0c20": {
+      "name": "In Search of Greatness",
+      "oracleSha256": "ed5af4587d02076ecd5aba1c25a6414e244d6f4b36bd7d8f6574e09c15785e78",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "At the beginning of your upkeep, you may cast a permanent spell from your hand with mana value equal to 1 plus the greatest mana value among other permanents you control without paying its mana cost. If you don't, scry 1.",
+          "implementation": ["interpreter: one more than the greatest (grammar/borrowed-forms.ts)"],
+          "engineTestIds": [
+            "cards/in-search-of-greatness.test.ts::in-search-of-greatness-one-greater"
+          ],
+          "viewerScenarioIds": ["in-search-of-greatness-one-greater"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "c3a68018-9eff-47e6-a612-182886d28fe3": {
+      "name": "Mission Briefing",
+      "oracleSha256": "16f919186a153aeb798693190cecf779561a6c1bdcc532e3cf87377c1505f0a4",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Surveil 2, then choose an instant or sorcery card in your graveyard. You may cast it this turn. If that spell would be put into your graveyard, exile it instead. (To surveil 2, look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)",
+          "implementation": [
+            "interpreter: cast a card from your graveyard (grammar/borrowed-forms.ts)"
+          ],
+          "engineTestIds": ["cards/mission-briefing.test.ts::mission-briefing-flashback-like"],
+          "viewerScenarioIds": ["mission-briefing-flashback-like"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
     }
   }
 }

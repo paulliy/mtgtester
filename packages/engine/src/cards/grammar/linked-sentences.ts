@@ -25,6 +25,8 @@ import { mergeCopyForms } from './copy-forms';
 import { mergeMomentForms } from './moment-forms';
 import { mergeRepeatForms } from './repeat-forms';
 import { mergeTotalForms } from './total-forms';
+import { mergeBorrowedForms } from './borrowed-forms';
+import { mergeEchoForms } from './echo-forms';
 import { mergeShareForms } from './share-forms';
 import { mergeGroupForms } from './group-forms';
 import { mergePileForms } from './pile-forms';
@@ -366,6 +368,8 @@ function mergeInsteadParagraph(text: string, fragments: Fragments): string {
 export function mergeLinkedSentences(text: string, fragments: Fragments): string {
   // In this order: a later merge may read a form an earlier one made.
   const merges = [
+    // First: "A. You may cast it. If you don't, B" is one instruction, not a general "if you don't".
+    mergeBorrowedForms,
     mergeWhoCant,
     mergeWhenYouDo,
     mergeRevealUntil,
@@ -387,6 +391,7 @@ export function mergeLinkedSentences(text: string, fragments: Fragments): string
     mergeMomentForms,
     mergeRepeatForms,
     mergeTotalForms,
+    mergeEchoForms,
   ];
   return mergeInsteadParagraph(text, fragments)
     .split('\n')

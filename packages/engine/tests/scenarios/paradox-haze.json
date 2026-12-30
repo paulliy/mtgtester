@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "card": "Paradox Haze",
+  "supportCards": [
+    {
+      "name": "Scenario Bell",
+      "typeLine": "Enchantment",
+      "manaCost": "{1}",
+      "oracleText": "At the beginning of your upkeep, you gain 1 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "paradox-haze-two-upkeeps",
+      "title": "Paradox Haze: an additional upkeep step",
+      "clauses": [2],
+      "instructions": [
+        "Enchant yourself with Paradox Haze and start your turn with Scenario Bell in play."
+      ],
+      "expectedOutcome": "P1 has two upkeeps, so Scenario Bell gains 2 life.",
+      "turn": {
+        "player": "P4"
+      },
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            {
+              "card": "Paradox Haze",
+              "enchantedPlayer": "P1"
+            },
+            "Scenario Bell"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Paradox Haze/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 42
+          }
+        }
+      ]
+    }
+  ]
+}

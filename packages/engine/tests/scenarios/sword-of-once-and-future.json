@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "card": "Sword of Once and Future",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "sword-of-once-and-future-from-the-graveyard",
+      "title": "Sword of Once and Future: a small spell from your graveyard",
+      "clauses": [2],
+      "instructions": [
+        "Attack P2 with the equipped Scenario Bear. Surveil 2, then cast Scenario Salve from your graveyard."
+      ],
+      "expectedOutcome": "P1 gains 3 life, and Scenario Salve is exiled.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Scenario Bear",
+            {
+              "card": "Sword of Once and Future",
+              "attachedTo": {
+                "player": "P1",
+                "card": "Scenario Bear"
+              }
+            }
+          ],
+          "graveyard": ["Scenario Salve"],
+          "libraryTop": ["Island", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/top/i"
+        },
+        {
+          "player": "P1",
+          "choose": "/top/i"
+        },
+        {
+          "player": "P1",
+          "choose": "Keep the current top order"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Salve/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Salve"]
+          }
+        }
+      ]
+    }
+  ]
+}

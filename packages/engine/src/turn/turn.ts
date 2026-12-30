@@ -1,3 +1,4 @@
+import { endPlayUntilEndStep } from '../effects/borrowed-casts';
 import { withReadScope } from '../effects/layer-cache';
 import { phaseInAtUntap } from '../state/phasing';
 import { assertTriggerEventFamily } from '../cards/trigger-contracts';
@@ -105,11 +106,8 @@ export function takeSkip(ctx: GameContext, playerId: PlayerId, part: SkippedPart
   return true;
 }
 
-function* untapStep(ctx: GameContext, skipped: boolean): GameGen<void> {
-  const ap = playerById(ctx, ctx.state.currentTurnPlayer);
-  setPhase(ctx, 'beginning', 'untap');
-  // Phasing in happens during the untap step (CR 502.1), so a skipped step has none.
-  if (!skipped) phaseInAtUntap(ctx, ap.id);
+/** What was counted over the last turn, and what lasted until this one, as the turn begins. */
+function forgetLastTurn(ctx: GameContext, ap: EnginePlayerState): void {
   for (const player of ctx.state.players) {
     player.landsPlayedThisTurn = 0;
     player.cardsDrawnThisTurn = 0;
@@ -128,6 +126,8 @@ function* untapStep(ctx: GameContext, skipped: boolean): GameGen<void> {
   ctx.state.lifeLostLastTurn = ctx.state.lifeLostThisTurn;
   ctx.state.lifeLostThisTurn = {};
   delete ctx.state.combatPhasesThisTurn;
+  delete ctx.state.upkeepsThisTurn;
+  delete ctx.state.additionalUpkeeps;
   ctx.state.lifeGainedThisTurn = {};
   ctx.state.combatDamagePlayersBySource = {};
   ctx.state.creaturesDiedThisTurn = 0;
@@ -226,8 +226,18 @@ function* untapStep(ctx: GameContext, skipped: boolean): GameGen<void> {
     const since = shields?.[ap.id];
     if (since !== undefined && since < ctx.state.turnNumber) delete shields![ap.id];
   }
+}
+
+/** `additional`: an untap step inserted into a turn that is already under way (CR 500.8). */
+function* untapStep(ctx: GameContext, skipped: boolean, additional: boolean): GameGen<void> {
+  const ap = playerById(ctx, ctx.state.currentTurnPlayer);
+  setPhase(ctx, 'beginning', 'untap');
+  // Phasing in happens during the untap step (CR 502.1), so a skipped step has none.
+  if (!skipped) phaseInAtUntap(ctx, ap.id);
+  if (!additional) forgetLastTurn(ctx, ap);
 
   if (skipped) {
+    if (additional) return;
     // The turn still began with them under this player's control (CR 302.6). "Doesn't untap during
     // its controller's next untap step" waits for a step that isn't skipped.
     for (const perm of ctx.state.battlefield)
@@ -329,8 +339,9 @@ function* untapStep(ctx: GameContext, skipped: boolean): GameGen<void> {
     }
     if (exerted || skipsThisStep) barredThisStep.add(perm.id);
     if (perm.controllerId !== ap.id) continue;
-    // CR 302.6: controlled continuously since the turn began → no longer summoning sick.
-    perm.summoningSick = false;
+    // CR 302.6: controlled continuously since the turn began → no longer summoning sick. An
+    // additional untap step comes after that moment, so it changes nothing.
+    if (!additional) perm.summoningSick = false;
     // "Doesn't untap during its controller's next untap step": this is that step, even if the
     // permanent is already untapped, so the effect is used up either way.
     if (perm.skipsNextUntap === true) {
@@ -496,6 +507,7 @@ export function queueStepTriggers(
     // that comes around, whoever the active player is — not at each recipient's own upkeep.
     const scoped =
       (delayed.player === 'you' && delayed.controllerId !== apId) ||
+      (delayed.stepPlayerId !== undefined && delayed.stepPlayerId !== apId) ||
       (delayed.extraTurnId !== undefined && delayed.extraTurnId !== ctx.state.currentExtraTurnId);
     if (delayed.when === when && !scoped) {
       ctx.state.pendingTriggers.push({
@@ -620,6 +632,7 @@ export function beginPostcombatMain(ctx: GameContext): void {
  */
 export function beginEndStep(ctx: GameContext): void {
   setPhase(ctx, 'ending', 'end');
+  endPlayUntilEndStep(ctx, ctx.state.currentTurnPlayer);
   queueStepTriggers(ctx, 'endStep');
   queueMonarchTrigger(ctx);
 }
@@ -772,6 +785,10 @@ export function* runInsertedPhases(ctx: GameContext, phase: Phase): GameGen<void
     const index = ctx.state.extraCombats.findIndex((extra) => extra.after === phase);
     if (index < 0) return;
     const [extra] = ctx.state.extraCombats.splice(index, 1) as [ExtraCombat];
+    if (extra.beginning === true) {
+      yield* runBeginningSteps(ctx, takeSkip(ctx, ctx.state.currentTurnPlayer, 'untapStep'), true);
+      continue;
+    }
     yield* runOneCombat(ctx, extra.id, extra);
     if (extra.additionalMain === true) {
       beginPostcombatMain(ctx);
@@ -780,6 +797,51 @@ export function* runInsertedPhases(ctx: GameContext, phase: Phase): GameGen<void
       yield* runInsertedPhases(ctx, 'postcombatMain');
     }
   }
+}
+
+/**
+ * The untap, upkeep and draw steps of one beginning phase, the turn's own or an additional one.
+ * Additional upkeep steps follow the step that made them (CR 500.8).
+ */
+function* runBeginningSteps(
+  ctx: GameContext,
+  skipsUntap: boolean,
+  additional: boolean,
+): GameGen<void> {
+  const ap = playerById(ctx, ctx.state.currentTurnPlayer);
+  if (!skipsUntap) queueStepTriggers(ctx, 'untapStep');
+  yield* untapStep(ctx, skipsUntap, additional);
+  if (!additional) {
+    delete ctx.state.declareAttackersReachedThisTurn;
+    delete ctx.state.putCounterOnCreatureThisTurn;
+    if (ctx.state.createdTokenThisTurn) {
+      for (const player of ctx.state.players) ctx.state.createdTokenThisTurn[player.id] = false;
+    }
+  }
+  let owed = 1;
+  while (owed > 0) {
+    setStep(ctx, 'upkeep');
+    ctx.state.upkeepsThisTurn = (ctx.state.upkeepsThisTurn ?? 0) + 1;
+    queueStepTriggers(ctx, 'upkeep');
+    queueSuspendUpkeepTriggers(ctx);
+    queueInitiativeUpkeepTrigger(ctx);
+    yield* runPrioritySequence(ctx);
+    emptyManaPools(ctx);
+    owed += (ctx.state.additionalUpkeeps ?? 0) - 1;
+    delete ctx.state.additionalUpkeeps;
+  }
+
+  setStep(ctx, 'draw');
+  // Reset before the turn-based draw, so the active player's own draw is the FIRST one counted
+  // in their draw step. Only the active player has a draw step, so the others' counters are
+  // reset here purely to keep the field meaningless rather than stale for them.
+  for (const player of ctx.state.players) player.cardsDrawnThisDrawStep = 0;
+  queueStepTriggers(ctx, 'drawStep');
+  yield* drawCards(ctx, ap, 1); // multiplayer: first-turn draw included (brief §5.3)
+  yield* runPrioritySequence(ctx);
+  emptyManaPools(ctx);
+  // A phase made in the beginning phase comes right after it, before the first main phase.
+  yield* runInsertedPhases(ctx, 'beginning');
 }
 
 /** The normal turn opening through the first main-phase priority window. */
@@ -796,32 +858,7 @@ export function* runBeginningAndPrecombatMain(ctx: GameContext): GameGen<void> {
     (s.currentExtraTurnId !== undefined &&
       s.extraTurnsWithoutUntap?.includes(s.currentExtraTurnId) === true) ||
     takeSkip(ctx, ap.id, 'untapStep');
-  if (!skipsUntap) queueStepTriggers(ctx, 'untapStep');
-  yield* untapStep(ctx, skipsUntap);
-
-  delete ctx.state.declareAttackersReachedThisTurn;
-  delete ctx.state.putCounterOnCreatureThisTurn;
-  if (ctx.state.createdTokenThisTurn) {
-    for (const player of ctx.state.players) ctx.state.createdTokenThisTurn[player.id] = false;
-  }
-  setStep(ctx, 'upkeep');
-  queueStepTriggers(ctx, 'upkeep');
-  queueSuspendUpkeepTriggers(ctx);
-  queueInitiativeUpkeepTrigger(ctx);
-  yield* runPrioritySequence(ctx);
-  emptyManaPools(ctx);
-
-  setStep(ctx, 'draw');
-  // Reset before the turn-based draw, so the active player's own draw is the FIRST one counted
-  // in their draw step. Only the active player has a draw step, so the others' counters are
-  // reset here purely to keep the field meaningless rather than stale for them.
-  for (const player of ctx.state.players) player.cardsDrawnThisDrawStep = 0;
-  queueStepTriggers(ctx, 'drawStep');
-  yield* drawCards(ctx, ap, 1); // multiplayer: first-turn draw included (brief §5.3)
-  yield* runPrioritySequence(ctx);
-  emptyManaPools(ctx);
-  // A combat phase made in the beginning phase comes right after it, before the first main phase.
-  yield* runInsertedPhases(ctx, 'beginning');
+  yield* runBeginningSteps(ctx, skipsUntap, false);
 
   // Precombat main.
   ctx.state.mainPhasesStartedThisTurn = 1;

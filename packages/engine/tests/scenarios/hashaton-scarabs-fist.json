@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "card": "Hashaton, Scarab's Fist",
+  "supportCards": [
+    {
+      "name": "Scenario Rummage",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Discard a card, then draw a card."
+    },
+    {
+      "name": "Scenario Greeter",
+      "typeLine": "Creature — Elf",
+      "manaCost": "{1}",
+      "power": "1",
+      "toughness": "1",
+      "oracleText": "When this creature enters, you gain 1 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "hashaton-scarabs-fist-embalmed",
+      "title": "Hashaton, Scarab's Fist: a 4/4 Zombie copy of the discard",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Rummage, discard Scenario Greeter and pay {2}{U}."],
+      "expectedOutcome": "P1 gets a tapped 4/4 Zombie copy of Scenario Greeter, which gains 1 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Rummage", "Scenario Greeter"],
+          "battlefield": ["Hashaton, Scarab's Fist", "Island", "Island", "Island", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Rummage/"
+        },
+        {
+          "player": "P1",
+          "choose": "Pay {2}{U}"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Greeter"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Greeter",
+            "power": 4,
+            "toughness": 4,
+            "player": "P1"
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Greeter",
+            "player": "P1",
+            "equals": true
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 41
+          }
+        }
+      ]
+    }
+  ]
+}

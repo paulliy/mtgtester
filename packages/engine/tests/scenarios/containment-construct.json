@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "card": "Containment Construct",
+  "supportCards": [
+    {
+      "name": "Scenario Rummage",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Discard a card, then draw a card."
+    },
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "containment-construct-play-the-discard",
+      "title": "Containment Construct: play the discarded card",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Rummage and discard Scenario Salve. Exile it, then cast it."],
+      "expectedOutcome": "P1 gains 3 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Rummage", "Scenario Salve"],
+          "battlefield": ["Containment Construct", "Swamp", "Swamp"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Rummage/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Cast (?!no )|Pay|Copy|Exile|Put)/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Salve/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        }
+      ]
+    }
+  ]
+}

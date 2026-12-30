@@ -255,6 +255,8 @@ export function targetIsLegal(
     const ownerScope = spec.graveyardOwnerScope ?? 'controller';
     return ctx.state.players.some((player) => {
       if (player.hasLost) return false;
+      // "For each opponent, … from that player's graveyard": one slot for each of them.
+      if (spec.controllerPlayer !== undefined && player.id !== spec.controllerPlayer) return false;
       if (ownerSlot !== undefined && selectedOwner !== undefined) {
         if (player.id !== selectedOwner) return false;
       } else if (ownerSlot === undefined) {

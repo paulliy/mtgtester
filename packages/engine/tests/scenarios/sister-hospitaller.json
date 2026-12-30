@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "card": "Sister Hospitaller",
+  "supportCards": [
+    {
+      "name": "Scenario Colossus",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{5}{G}",
+      "power": "6",
+      "toughness": "6"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "sister-hospitaller-medicus",
+      "title": "Sister Hospitaller: life equal to its mana value",
+      "clauses": [1],
+      "instructions": [
+        "Cast Sister Hospitaller and return Scenario Colossus, which has mana value 6."
+      ],
+      "expectedOutcome": "Scenario Colossus enters and P1 gains 6 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Sister Hospitaller"],
+          "battlefield": ["Plains", "Plains", "Plains", "Swamp", "Swamp", "Swamp"],
+          "graveyard": ["Scenario Colossus"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Sister Hospitaller/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Colossus"]
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 46
+          }
+        }
+      ]
+    }
+  ]
+}
