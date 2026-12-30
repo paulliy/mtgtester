@@ -7,7 +7,7 @@
     "docs/reviews/card-compiler-trial-01",
     "docs/reviews/card-compiler-trial-02"
   ],
-  "multiFeatureCards": 2,
+  "multiFeatureCards": 1,
   "clearedFeatures": [
     "Ability and spell copying with source filters",
     "Ability cost forms",
@@ -37,51 +37,6 @@
   "features": [
     {
       "rank": 1,
-      "feature": "Cast a card from other zones with a rider",
-      "description": "Add cast-from-opponent-graveyard and reveal-top-then-cast-if-equal-mana-value ops.",
-      "cards": 4,
-      "weightedCards": 3.5,
-      "weightedDecks": 153426,
-      "slotShare": 0.00018249,
-      "xmageKnown": 1,
-      "members": [
-        {
-          "name": "Powerbalance",
-          "rank": 2523,
-          "decks": 65568,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema cannot say 'reveal the top card and cast it free only if its mana value equals the opponent's spell's', leaving it on top otherwise: lookAtTopNCastOneFree compares mana value as 'or less' and bottoms the rest."
-        },
-        {
-          "name": "Tinybones, the Pickpocket",
-          "rank": 2616,
-          "decks": 63463,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No effect lets its controller cast a nonland permanent card from the damaged player's graveyard; castForLifeFromZones covers only artifacts from the controller's own zones."
-        },
-        {
-          "name": "The Infamous Cruelclaw",
-          "rank": 7095,
-          "decks": 20597,
-          "weight": 0.5,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No effect exiles cards from the controller's library until a nonland is exiled and then offers casting that card by discarding a card as its alternative cost."
-        },
-        {
-          "name": "Release to the Wind",
-          "rank": 9149,
-          "decks": 14096,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-01",
-          "reason": "The schema has no way to say that the card's owner (not its controller) may cast the exiled card without paying its mana cost for as long as it remains exiled; the exile half alone would be an incomplete card."
-        }
-      ]
-    },
-    {
-      "rank": 2,
       "feature": "Alternative-cost keyword mechanics",
       "description": "Model evoke (sacrifice on entry), ninjutsu-style return, mayhem, buyback, encore and paradigm as alternative casts with their rider ops.",
       "cards": 2,
@@ -105,6 +60,34 @@
           "xmageBucket": "xmage-known-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
           "reason": "Paradigm is modeled only by capstoneParadigm, which requires a minimum mana value exile rule this card does not have."
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "feature": "Cast a card from other zones with a rider",
+      "description": "Add cast-from-opponent-graveyard and reveal-top-then-cast-if-equal-mana-value ops.",
+      "cards": 2,
+      "weightedCards": 2,
+      "weightedDecks": 77559,
+      "slotShare": 0.00009225,
+      "xmageKnown": 1,
+      "members": [
+        {
+          "name": "Tinybones, the Pickpocket",
+          "rank": 2616,
+          "decks": 63463,
+          "xmageBucket": "xmage-known-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "No effect lets its controller cast a nonland permanent card from the damaged player's graveyard; castForLifeFromZones covers only artifacts from the controller's own zones."
+        },
+        {
+          "name": "Release to the Wind",
+          "rank": 9149,
+          "decks": 14096,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-01",
+          "reason": "The schema has no way to say that the card's owner (not its controller) may cast the exiled card without paying its mana cost for as long as it remains exiled; the exile half alone would be an incomplete card."
         }
       ]
     },
@@ -314,42 +297,6 @@
     },
     {
       "rank": 10,
-      "feature": "Per-player scope and chooser on effects",
-      "description": "Add player-scope/chooser fields so each player (or the event player/chosen opponent) performs hand-shuffle, sacrifice choice, return-to-hand, draw, mana and graveyard returns.",
-      "cards": 3,
-      "weightedCards": 3,
-      "weightedDecks": 47116,
-      "slotShare": 0.00005604,
-      "xmageKnown": 1,
-      "members": [
-        {
-          "name": "Blightwing Bandit",
-          "rank": 6114,
-          "decks": 25005,
-          "xmageBucket": "xmage-known-classes",
-          "trial": "docs/reviews/card-compiler-trial-01",
-          "reason": "The card looks at the opponent's library (the active player whose turn it is), but a castsSpell trigger's event player is the caster, and the schema offers no way to name the active opponent as the library owner without an announced target the card does not have."
-        },
-        {
-          "name": "Belbe, Corrupted Observer",
-          "rank": 9849,
-          "decks": 12523,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The mana is added to the active player's pool, but addMana has no recipient field and always credits the ability's controller."
-        },
-        {
-          "name": "Expedited Inheritance",
-          "rank": 11484,
-          "decks": 9588,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-01",
-          "reason": "The schema cannot say that the damaged creature's controller (not this enchantment's controller) exiles and may play the cards until the end of that player's next turn: the only top-of-library exile playable effect is for the ability's controller and lasts until end of turn."
-        }
-      ]
-    },
-    {
-      "rank": 11,
       "feature": "Temporary or permanent characteristic-setting effects",
       "description": "Add set-base-P/T, add/lose types and abilities, set color, and become-copy effects with durations (EOT, until next turn, permanent) and X-valued P/T.",
       "cards": 3,
@@ -385,7 +332,7 @@
       ]
     },
     {
-      "rank": 12,
+      "rank": 11,
       "feature": "Dynamic mana-value comparand in selectors",
       "description": "Let manaValueAtMost/AtLeast/equals take a Value (announced X, count of Shrines, graveyard permanent count, dead target's mana value) instead of a fixed number.",
       "cards": 2,
@@ -413,7 +360,7 @@
       ]
     },
     {
-      "rank": 13,
+      "rank": 12,
       "feature": "Token creation replacement generalization",
       "description": "Generalize tokenCreationReplacement to any token type (Food, Treasure, Clue), add-extra-token and choose-between-token-specs variants.",
       "cards": 1,
@@ -433,44 +380,7 @@
       ]
     },
     {
-      "rank": 14,
-      "feature": "Reveal/exile/mill-until loops with leftovers handling",
-      "description": "Add a repeat-until-predicate reveal/exile/mill op (until creature/land/instant card or N cards) with rest to bottom/graveyard and optional cast or hand.",
-      "cards": 3,
-      "weightedCards": 2.5,
-      "weightedDecks": 31382,
-      "slotShare": 0.00003733,
-      "xmageKnown": 0,
-      "members": [
-        {
-          "name": "The Infamous Cruelclaw",
-          "rank": 7095,
-          "decks": 20597,
-          "weight": 0.5,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No effect exiles cards from the controller's library until a nonland is exiled and then offers casting that card by discarding a card as its alternative cost."
-        },
-        {
-          "name": "Mind Funeral",
-          "rank": 9693,
-          "decks": 12880,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "No effect reveals cards from a library until a stated number of land cards is revealed and then puts all revealed cards into the graveyard."
-        },
-        {
-          "name": "Helm of Obedience",
-          "rank": 12421,
-          "decks": 8203,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema has no repeat-until loop that mills cards until a creature card or X cards are put into the graveyard, followed by a conditional sacrifice and put onto the battlefield."
-        }
-      ]
-    },
-    {
-      "rank": 15,
+      "rank": 13,
       "feature": "Mana spend restrictions by spell/cost predicate",
       "description": "Extend ManaRestriction with predicates: costs containing X, colored spells without X, nonartifact spells only (abilities/artifact spells allowed).",
       "cards": 1,
@@ -490,7 +400,7 @@
       ]
     },
     {
-      "rank": 16,
+      "rank": 14,
       "feature": "Trigger events and filters that do not exist yet",
       "description": "Add trigger events/filters for combat damage to a planeswalker or creature, playing a land, a permanent entering tapped, cycling a card, and a land-entering filter on trigger doubling.",
       "cards": 1,
@@ -510,7 +420,7 @@
       ]
     },
     {
-      "rank": 17,
+      "rank": 15,
       "feature": "Face-down pile split with opponent choice",
       "description": "Add two-pile split where an opponent chooses which pile goes to hand.",
       "cards": 1,
@@ -530,7 +440,35 @@
       ]
     },
     {
-      "rank": 18,
+      "rank": 16,
+      "feature": "Per-player scope and chooser on effects",
+      "description": "Add player-scope/chooser fields so each player (or the event player/chosen opponent) performs hand-shuffle, sacrifice choice, return-to-hand, draw, mana and graveyard returns.",
+      "cards": 2,
+      "weightedCards": 2,
+      "weightedDecks": 22111,
+      "slotShare": 0.0000263,
+      "xmageKnown": 0,
+      "members": [
+        {
+          "name": "Belbe, Corrupted Observer",
+          "rank": 9849,
+          "decks": 12523,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The mana is added to the active player's pool, but addMana has no recipient field and always credits the ability's controller."
+        },
+        {
+          "name": "Expedited Inheritance",
+          "rank": 11484,
+          "decks": 9588,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-01",
+          "reason": "The schema cannot say that the damaged creature's controller (not this enchantment's controller) exiles and may play the cards until the end of that player's next turn: the only top-of-library exile playable effect is for the ability's controller and lasts until end of turn."
+        }
+      ]
+    },
+    {
+      "rank": 17,
       "feature": "Variable-count target slots and chosen-count value",
       "description": "Support 'any number of target' slots, distributing counters among them, and a Value counting the cards/targets chosen.",
       "cards": 2,
@@ -554,6 +492,34 @@
           "xmageBucket": "xmage-custom-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
           "reason": "The schema has no value counting the cards chosen in a variable-count graveyard slot, so 'create that many' Plant Warrior tokens cannot be stated."
+        }
+      ]
+    },
+    {
+      "rank": 18,
+      "feature": "Reveal/exile/mill-until loops with leftovers handling",
+      "description": "Add a repeat-until-predicate reveal/exile/mill op (until creature/land/instant card or N cards) with rest to bottom/graveyard and optional cast or hand.",
+      "cards": 2,
+      "weightedCards": 2,
+      "weightedDecks": 21083,
+      "slotShare": 0.00002508,
+      "xmageKnown": 0,
+      "members": [
+        {
+          "name": "Mind Funeral",
+          "rank": 9693,
+          "decks": 12880,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "No effect reveals cards from a library until a stated number of land cards is revealed and then puts all revealed cards into the graveyard."
+        },
+        {
+          "name": "Helm of Obedience",
+          "rank": 12421,
+          "decks": 8203,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The schema has no repeat-until loop that mills cards until a creature card or X cards are put into the graveyard, followed by a conditional sacrifice and put onto the battlefield."
         }
       ]
     },
@@ -841,6 +807,10 @@
     },
     {
       "name": "Blight Titan",
+      "by": "modeled"
+    },
+    {
+      "name": "Blightwing Bandit",
       "by": "modeled"
     },
     {
@@ -1184,6 +1154,10 @@
       "by": "modeled"
     },
     {
+      "name": "Powerbalance",
+      "by": "modeled"
+    },
+    {
       "name": "Price of Glory",
       "by": "modeled"
     },
@@ -1333,6 +1307,10 @@
     },
     {
       "name": "The Great Mound",
+      "by": "modeled"
+    },
+    {
+      "name": "The Infamous Cruelclaw",
       "by": "modeled"
     },
     {

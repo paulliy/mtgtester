@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "card": "Stolen Strategy",
+  "supportCards": [
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "stolen-strategy-each-opponent",
+      "title": "Stolen Strategy: the top card of each library",
+      "clauses": [1],
+      "instructions": ["Start your turn. P2's top card is Scenario Salve. Cast it."],
+      "expectedOutcome": "P1 gains 3 life. The lands from P3 and P4 stay in exile.",
+      "turn": {
+        "player": "P4"
+      },
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Stolen Strategy", "Mountain"],
+          "libraryTop": ["Island"]
+        },
+        "P2": {
+          "libraryTop": ["Scenario Salve"]
+        },
+        "P3": {
+          "libraryTop": ["Plains"]
+        },
+        "P4": {
+          "libraryTop": ["Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Salve/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "zone": {
+            "player": "P3",
+            "zone": "exile",
+            "has": ["Plains"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P4",
+            "zone": "exile",
+            "has": ["Forest"]
+          }
+        }
+      ]
+    }
+  ]
+}

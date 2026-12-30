@@ -26,6 +26,7 @@ import type { EventHead } from './event-heads';
 import type { PairedOptions } from './paired-forms';
 import { mergeForms } from './pile-forms';
 import {
+  HISTORIC,
   parseCardFilterPhrase,
   parseSearchFilter,
   parseSpellFilter,
@@ -57,16 +58,15 @@ export function mergeEventForms(line: string, fragments: [string, string][]): st
   return mergeForms(FORMS, line, fragments);
 }
 
-type ParseHead = (
-  line: string,
-) => (EventHead & { implicitCondition?: EventHead['eventCondition'] }) | null;
+type FormHead = EventHead & { implicitCondition?: EventHead['eventCondition'] };
+type ParseHead = (line: string) => FormHead | null;
 
 /** Heads made of a plainer head and one more fact about the event. */
 export function parseEventFormHead(
   line: string,
   card: OracleCard,
   parseHead: ParseHead,
-): EventHead | null {
+): FormHead | null {
   const plain = (text: string): EventHead | null => {
     const head = parseHead(text);
     return head === null ||
@@ -90,6 +90,85 @@ export function parseEventFormHead(
       ],
       body: `that player ${untaps[1] as string}`,
     };
+  // "Whenever you cast an instant or sorcery spell that targets only ~" (Zada), "… only a single
+  // creature you control" (Frontline Heroism).
+  const only = line.match(
+    /^whenever (you|a player) casts? an? ((?:.+ )?spell) that targets only (~|this creature|a single ([a-z ]+?)( other than (?:~|this creature))?), (.*)$/,
+  );
+  if (only !== null) {
+    const filter = parseSpellFilter(only[2] as string, card);
+    const single = only[4] === undefined ? SELF : parseSubject(only[4], card);
+    if (filter === null || single === null) return null;
+    return {
+      heads: [
+        {
+          when: 'castsSpell',
+          caster: only[1] === 'you' ? 'you' : 'each',
+          ...(only[2] === 'spell' ? {} : { filter }),
+          targetFilter: only[5] === undefined ? single : allOf(single, OTHER),
+          onlyTarget: true,
+        },
+      ],
+      body: only[6] as string,
+    };
+  }
+  // "At the beginning of each of your postcombat main phases" (Sphinx of the Second Sun, CR 505.1a).
+  const postcombat = line.match(
+    /^at the beginning of each of (your|enchanted player's) postcombat main phases, (.*)$/,
+  );
+  if (postcombat !== null) {
+    if (postcombat[1] !== 'your' && !card.subtypes.includes('Aura')) return null;
+    return {
+      heads: [{ when: 'mainPhase', player: postcombat[1] === 'your' ? 'you' : 'enchanted' }],
+      body: postcombat[2] as string,
+      implicitCondition: { kind: 'postcombatMainPhase' },
+    };
+  }
+  // "When enchanted permanent leaves the battlefield[, if it was historic]" (Curator's Ward).
+  const hostLeaves = line.match(
+    /^when enchanted permanent leaves the battlefield, (if it was historic, )?(.*)$/,
+  );
+  if (hostLeaves !== null) {
+    if (!card.subtypes.includes('Aura')) return null;
+    return {
+      heads: [
+        {
+          when: 'leavesBattlefield',
+          subject: { kind: 'permanent', selector: { kind: 'attachedToSource' } },
+        },
+      ],
+      body: hostLeaves[2] as string,
+      ...(hostLeaves[1] === undefined
+        ? {}
+        : { implicitCondition: { kind: 'triggerObjectMatches', selector: HISTORIC } }),
+    };
+  }
+  // "At the beginning of enchanted player's first upkeep each turn" (Paradox Haze).
+  const firstUpkeep = line.match(
+    /^at the beginning of enchanted player's first upkeep each turn, (.*)$/,
+  );
+  if (firstUpkeep !== null)
+    return card.subtypes.includes('Aura')
+      ? {
+          heads: [{ when: 'upkeep', player: 'enchanted' }],
+          body: firstUpkeep[1] as string,
+          implicitCondition: { kind: 'firstUpkeepThisTurn' },
+        }
+      : null;
+  // "Whenever ~ becomes untapped during your untap step" (The Ninth Doctor).
+  const untapStep = line.match(/^(whenever .+? becomes untapped) during your untap step, (.*)$/);
+  if (untapStep !== null) {
+    const head = plain(`${untapStep[1] as string}, ${untapStep[2] as string}`);
+    return head === null
+      ? null
+      : {
+          ...head,
+          eventCondition: {
+            kind: 'allOf',
+            of: [{ kind: 'yourTurn' }, { kind: 'duringStep', step: 'untap' }],
+          },
+        };
+  }
   // "Whenever an artifact or creature an opponent controls enters untapped" (Charismatic Conqueror).
   const untapped = line.match(/^whenever (an? [^,]+?) enters untapped, (.*)$/);
   if (untapped !== null) {
@@ -157,6 +236,24 @@ export function parseEventFormHead(
       body: head.body,
     };
   }
+  // "Whenever you cast your first spell during each opponent's turn" (Blightwing Bandit): the
+  // active player's turn, so "that player" is the active player.
+  const theirTurns = line.match(
+    /^(whenever you cast your first spell) during each opponent's turn, (.*)$/,
+  );
+  if (theirTurns !== null) {
+    const body = (theirTurns[2] as string).replace(
+      /\bthat player's library\b/g,
+      "the active player's library",
+    );
+    const head = plain(`${theirTurns[1] as string} each turn, ${body}`);
+    if (head === null || /\bthat player\b/.test(body)) return null;
+    return {
+      heads: head.heads,
+      implicitCondition: { kind: 'notYourTurn' },
+      body,
+    };
+  }
   // "Whenever you cast a spell that's white, blue, black, or red" (Questing Druid).
   const colored = line.match(
     /^whenever you cast (an? spell that's [a-z]+(?:, [a-z]+)*, or [a-z]+), (.*)$/,
@@ -186,7 +283,9 @@ export function parseEventFormHead(
     };
   }
   // "When ~ enters and at the beginning of your upkeep, mill a card" (Old Rutstein).
-  const both = line.match(/^(when ~ enters) and (at the beginning of your upkeep), (.*)$/);
+  const both = line.match(
+    /^(when (?:~|this creature) enters) and (at the beginning of your upkeep), (.*)$/,
+  );
   if (both !== null) {
     const [enters, upkeep] = [both[1], both[2]].map((event) => plain(`${event}, ${both[3]}`));
     return enters == null || upkeep == null
@@ -200,6 +299,8 @@ export interface EventFormOptions extends PairedOptions {
   thatMany?: Value;
   targetedTrigger?: boolean;
   departedSelf?: boolean;
+  /** "Whenever you discard a creature card": "that card" is the one discarded. */
+  discardTrigger?: boolean;
   /** The trigger watched a group ("one or more tokens"), which "each of them" names. */
   eventGroup?: boolean;
 }

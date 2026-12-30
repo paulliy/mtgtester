@@ -3026,6 +3026,13 @@
       "reason": "The rules-text grammar reads this line now (batch 51)."
     },
     {
+      "name": "Nymris, Oona's Trickster",
+      "oracleId": "9ee50bae-47c4-4ae7-a82b-f2a0b366df35",
+      "patchSha256": "a878eaabfe77f35981c584d3ddd921115a560a905cd13e1d8a9bda539bc972ad",
+      "batch": "chunk-007",
+      "reason": "The interpreter now reads \"your first spell during each opponent's turn\" itself."
+    },
+    {
       "name": "Oakhame Adversary",
       "oracleId": "3afe4852-d506-45d7-8a19-ddcbc3dd90d4",
       "patchSha256": "6aa7003812be7354d37ef73026ee7d953fc55a228000c65eef5293376fb92c71",
@@ -4781,6 +4788,13 @@
       "patchSha256": "4cf3ef2b87cb00a45f358230ebaa8dfb49b27281bd4f875e2c71a14186507048",
       "batch": "chunk-016",
       "reason": "The grammar now reads this line itself (changeCharacteristics and the shared characteristic grammar)."
+    },
+    {
+      "name": "Wavebreak Hippocamp",
+      "oracleId": "3405c8a9-a8d6-4b45-9b64-94141076603b",
+      "patchSha256": "e764bc12dd2e77fe43d03092f736806d6670a8b912987dbe8510b591bc793eec",
+      "batch": "chunk-003",
+      "reason": "The interpreter now reads \"your first spell during each opponent's turn\" itself."
     },
     {
       "name": "Weaponcraft Enthusiast",

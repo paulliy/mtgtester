@@ -15,6 +15,7 @@ type ReferenceField =
   | 'target'
   | 'first'
   | 'second'
+  | 'secondTarget'
   | 'a'
   | 'ref'
   | 'source'
@@ -175,6 +176,15 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   moveCounterOfAnyKind: { first: permanent, second: permanent },
   sacrificeAndReturnTogether: { first: permanent, second: graveyard },
   exileUntilThenCastFree: { target: optionalRef(player) },
+  castTopCard: {},
+  counterCastSpellMatchingTop: {},
+  counterStackObjectMatchingTop: {},
+  castCardCopies: { target: optionalRef(graveyard), secondTarget: optionalRef(graveyard) },
+  exileToPlay: { target: optionalRef(permanentOrCard) },
+  exileOneOfTopToPlay: {},
+  castOneFree: {},
+  castChosenFree: { targetSlot: many(graveyard) },
+  chooseGraveyardCast: {},
   grantCastFromGraveyardThisTurn: { target: graveyard },
   chosenPlayersLoseLifeAndSacrifice: { targetSlot: many(player) },
   moveAllCounters: { from: permanent, to: permanent },
@@ -264,7 +274,7 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   copyStackAbility: {},
   copyTargetAbility: { target: stack },
   createTokenCopyOfEventGroupMember: {},
-  createTokenCopyOfCostObject: {},
+  createTokenCopyOfCostObject: { forPlayer: optionalRef(player) },
   mayReturnEventGroupMemberToHand: {},
   nextCastThisTurn: {},
   copyEachTargetedSpell: { targetSlot: many(spell) },
@@ -626,6 +636,11 @@ export const EFFECT_REFERENCE_CONTRACTS = {
   setMustBlockThisTurn: { target: permanent },
   setBlocksAnyNumberThisTurn: { target: permanent },
   extraCombatPhase: {},
+  extraBeginningPhase: {},
+  extraUpkeepStep: {},
+  copyCardToken: { target: optionalRef(graveyard), targetSlot: optionalRef(many(graveyard)) },
+  eachPlayerChoosesThenDestroy: {},
+  exileCreaturesForTokens: {},
   becomeMonarch: {},
   endTheTurn: {},
   ringTemptsYou: {},

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "card": "Curator's Ward",
+  "supportCards": [
+    {
+      "name": "Scenario Shatter",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target artifact."
+    },
+    {
+      "name": "Scenario Curio",
+      "typeLine": "Artifact",
+      "manaCost": "{0}",
+      "oracleText": "{T}: Add {C}."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "curators-ward-historic",
+      "title": "Curator's Ward: draw two for a historic permanent",
+      "clauses": [3],
+      "instructions": [
+        "P1's own Scenario Shatter destroys Scenario Curio, which Curator's Ward enchants."
+      ],
+      "expectedOutcome": "Scenario Curio is an artifact, so P1 draws two cards.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Shatter"],
+          "battlefield": [
+            "Scenario Curio",
+            {
+              "card": "Curator's Ward",
+              "attachedTo": {
+                "player": "P1",
+                "card": "Scenario Curio"
+              }
+            },
+            "Mountain"
+          ],
+          "libraryTop": ["Plains", "Swamp", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Shatter/",
+          "targets": ["Scenario Curio"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Plains", "Swamp"],
+            "lacks": ["Forest"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "card": "Anikthea, Hand of Erebos",
+  "supportCards": [
+    {
+      "name": "Scenario Bell",
+      "typeLine": "Enchantment",
+      "manaCost": "{1}",
+      "oracleText": "At the beginning of your upkeep, you gain 1 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "anikthea-hand-of-erebos-risen-shrine",
+      "title": "Anikthea, Hand of Erebos: an enchantment that’s a 3/3 Zombie",
+      "clauses": [3],
+      "instructions": ["Cast Anikthea and target Scenario Bell in your graveyard."],
+      "expectedOutcome": "Scenario Bell is exiled, and P1's token copy is a 3/3 Zombie creature.",
+      "seats": {
+        "P1": {
+          "hand": ["Anikthea, Hand of Erebos"],
+          "battlefield": ["Plains", "Plains", "Swamp", "Swamp", "Forest", "Forest"],
+          "graveyard": ["Scenario Bell"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Anikthea, Hand of Erebos/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Bell/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Bell"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bell",
+            "power": 3,
+            "toughness": 3,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

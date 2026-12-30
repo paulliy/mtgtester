@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "card": "Mirrorwing Dragon",
+  "supportCards": [
+    {
+      "name": "Scenario Growth",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Target creature gets +3/+3 until end of turn."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "mirrorwing-dragon-copy-for-each",
+      "title": "Mirrorwing Dragon: a copy for each other creature",
+      "clauses": [2],
+      "instructions": [
+        "Cast Scenario Growth on Mirrorwing Dragon with Scenario Bear and Scenario Ogre in play."
+      ],
+      "expectedOutcome": "Mirrorwing Dragon, Scenario Bear and Scenario Ogre all get +3/+3. P2's Scenario Ogre doesn't.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Growth"],
+          "battlefield": ["Mirrorwing Dragon", "Scenario Bear", "Scenario Ogre", "Forest"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Growth/",
+          "targets": ["Mirrorwing Dragon"]
+        },
+        {
+          "player": "P1",
+          "choose": "Keep this order"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Mirrorwing Dragon",
+            "power": 7,
+            "toughness": 8,
+            "player": "P1"
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 5,
+            "toughness": 5,
+            "player": "P1"
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Ogre",
+            "power": 6,
+            "toughness": 6,
+            "player": "P1"
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Ogre",
+            "power": 3,
+            "toughness": 3,
+            "player": "P2"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "card": "Haste Magic",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "haste-magic-until-next-end-step",
+      "title": "Haste Magic: until your next end step",
+      "clauses": [1],
+      "instructions": ["Cast Haste Magic on Scenario Bear, then cast the exiled Scenario Salve."],
+      "expectedOutcome": "Scenario Bear is 5/3 and P1 gains 3 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Haste Magic"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Scenario Bear"],
+          "libraryTop": ["Scenario Salve"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Haste Magic/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Salve/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 5,
+            "toughness": 3,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

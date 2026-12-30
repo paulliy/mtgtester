@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "card": "Hugs, Grisly Guardian",
+  "supportCards": [
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "hugs-grisly-guardian-x-cards",
+      "title": "Hugs, Grisly Guardian: X cards to play",
+      "clauses": [2],
+      "instructions": ["Cast Hugs with X = 1, then cast the exiled Scenario Salve."],
+      "expectedOutcome": "P1 gains 3 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Hugs, Grisly Guardian"],
+          "battlefield": ["Mountain", "Mountain", "Mountain", "Forest", "Forest", "Forest"],
+          "libraryTop": ["Scenario Salve"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Hugs.*X ?= ?1/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Salve/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Salve"]
+          }
+        }
+      ]
+    }
+  ]
+}

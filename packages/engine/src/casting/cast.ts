@@ -470,6 +470,8 @@ function* proposeCast(
     lifeCost?: number;
     /** A mana cost paid rather than the mana cost (madness, CR 702.35a). */
     manaInstead?: ParsedManaCost;
+    /** Other costs paid rather than the mana cost: a discard, {E} (Cruelclaw, Amped Raptor). */
+    costsInstead?: readonly AbilityCost[];
     exileIfGraveyardFromStack?: true;
   },
 ): GameGen<void> {
@@ -884,6 +886,7 @@ function* proposeCast(
     ...(resolutionPermission?.manaInstead === undefined
       ? []
       : [{ kind: 'mana' as const, cost: resolutionPermission.manaInstead }]),
+    ...(resolutionPermission?.costsInstead ?? []),
   ];
   // A foretold card is cast on a later turn for its foretell cost (CR 702.143a).
   const foretold =
@@ -918,6 +921,12 @@ function* proposeCast(
 
   // CR 601.2a: the proposed spell leaves its source zone before modes, targets, and cost
   // evaluation. No cast event or cast trigger exists until the complete payment succeeds.
+  // "If that spell would be put into your graveyard, exile it instead" (Mission Briefing), about
+  // the cast that uses this turn's permission.
+  const briefed =
+    resolutionPermission === undefined &&
+    payload.fromGraveyard === true &&
+    ctx.state.graveyardCastThisTurn?.[obj.cardId] === 'exileAfter';
   removeFromCurrentZone(ctx, obj);
   if (obj.zone === 'graveyard') {
     recordCardLeftGraveyard(ctx, obj.ownerId);
@@ -1392,7 +1401,7 @@ function* proposeCast(
   }
 
   Object.assign(spellCard, {
-    ...(resolutionPermission?.exileIfGraveyardFromStack === true || zonePermissionExiles
+    ...(resolutionPermission?.exileIfGraveyardFromStack === true || zonePermissionExiles || briefed
       ? { exileIfGraveyardFromStack: true }
       : {}),
     ...(payload.alternativeCast === 'mdfc' ? { face: 'back' as const } : {}),

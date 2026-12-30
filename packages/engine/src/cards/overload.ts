@@ -137,6 +137,26 @@ export function deriveOverloadAbility(ability: Ability | null): Ability | null {
     if (lowered.length > 0 && lowered.every((effect) => effect !== null))
       return { ...ability, targets: [], effects: lowered };
   }
+  // "Exile each card that's an instant or sorcery from your graveyard. For each card exiled this
+  // way, copy it, …" (Mizzix's Mastery), and the spell's own exile after it.
+  const [copies, ...after] = ability.effects;
+  if (
+    copies?.op === 'castCardCopies' &&
+    copies.from === 'targets' &&
+    copies.target === 0 &&
+    copies.secondTarget === undefined &&
+    target.kind === 'cardInGraveyard' &&
+    target.filter !== undefined &&
+    withinFields(target, { ...targetFields, filter: 'lower' }) &&
+    after.every((effect) => effect.op === 'resolvingSpellExile')
+  ) {
+    const { target: _target, ...rest } = copies;
+    return {
+      ...ability,
+      targets: [],
+      effects: [{ ...rest, from: 'yourGraveyard', filter: target.filter }, ...after],
+    };
+  }
   if (ability.effects.length !== 1) return null;
   const effect = ability.effects[0]!;
   if (!withinFields(target, targetFields)) return null;

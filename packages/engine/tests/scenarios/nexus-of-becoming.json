@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "card": "Nexus of Becoming",
+  "supportCards": [
+    {
+      "name": "Scenario Greeter",
+      "typeLine": "Creature — Elf",
+      "manaCost": "{1}",
+      "power": "1",
+      "toughness": "1",
+      "oracleText": "When this creature enters, you gain 1 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "nexus-of-becoming-becomes-a-golem",
+      "title": "Nexus of Becoming: a 3/3 Golem copy",
+      "clauses": [1],
+      "instructions": [
+        "At the beginning of combat, draw a card, then exile Scenario Greeter from your hand."
+      ],
+      "expectedOutcome": "P1's token copy of Scenario Greeter is a 3/3 Golem, and it gains 1 life as it enters.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Greeter"],
+          "battlefield": ["Nexus of Becoming"],
+          "libraryTop": ["Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Scenario Greeter/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Greeter"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Greeter",
+            "power": 3,
+            "toughness": 3,
+            "player": "P1"
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 41
+          }
+        }
+      ]
+    }
+  ]
+}

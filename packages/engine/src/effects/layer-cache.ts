@@ -560,6 +560,7 @@ function foldGameState(ctx: GameContext, includeGameState: boolean): void {
     feed(Object.keys(s.turnHistory?.combatDamagedByLegendaryCreature ?? {}).length);
     feed(Object.keys(s.turnHistory?.committedCrime ?? {}).length);
     feed(s.combatPhasesThisTurn ?? 0);
+    feed(s.upkeepsThisTurn ?? 0);
     feed(s.excessDamageControllerIds.length);
     for (const player of s.players) {
       // A player who has lost is no opponent (Nighthawk Scavenger's count), from the loss until

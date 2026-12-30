@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "card": "Phytotitan",
+  "supportCards": [
+    {
+      "name": "Scenario Doom",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "phytotitan-regrows",
+      "title": "Phytotitan: returns next upkeep",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Doom on Phytotitan, then play to your next upkeep."],
+      "expectedOutcome": "Phytotitan is back on the battlefield, tapped.",
+      "continue": {
+        "throughUpkeeps": 4
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Doom"],
+          "battlefield": ["Phytotitan", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Doom/",
+          "targets": ["Phytotitan"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Phytotitan"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Phytotitan",
+            "player": "P1",
+            "equals": true
+          }
+        }
+      ]
+    }
+  ]
+}
