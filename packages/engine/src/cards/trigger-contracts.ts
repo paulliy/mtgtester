@@ -270,6 +270,7 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
             'orCopies',
             'sharesCreatureType',
             'manaValueIsCounters',
+            'sameNameInGraveyard',
           ]
         : family === 'attackDeclaration'
           ? ['attacker', 'attacking', 'perDefender', 'minAttackers', 'attackerFilter']

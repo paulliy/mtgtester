@@ -27,6 +27,16 @@ import {
   rollTwoChooseOne,
   topCreatureCard,
 } from './spell-forms';
+import {
+  chooseOneEachThenRandom,
+  chosenByThemReturns,
+  giveUp,
+  opponentTapsCreature,
+  putRandomMissingCounter,
+  revealTopOpponentsMayBin,
+  sharingCreatureType,
+  takesDamage,
+} from './trigger-forms';
 import { PROTECTED_CARD_TYPES, type ProtectionQuality } from '../cards/continuous-types';
 import { playersInTurnOrderFrom } from '../targets/per-player';
 import { withReadScope } from './layer-cache';
@@ -664,7 +674,9 @@ function* destroySimultaneously(
   source: EffectSource,
   affected: readonly EnginePermanent[],
   cantRegenerate: boolean | 'creatures',
-): GameGen<{ id: string; controllerId: string; token: boolean; creature: boolean }[]> {
+): GameGen<
+  { id: string; controllerId: string; token: boolean; creature: boolean; buried: boolean }[]
+> {
   // Read before anything leaves, as indestructible is.
   const noShield = new Set(
     affected
@@ -695,8 +707,9 @@ function* destroySimultaneously(
     token: perm.isToken,
     creature: computeCharacteristics(ctx, perm).types.includes('Creature'),
   }));
-  yield* movePermanentsToGraveyard(ctx, moving);
-  return facts;
+  const buried = new Set<string>();
+  yield* movePermanentsToGraveyard(ctx, moving, undefined, buried);
+  return facts.map((fact) => ({ ...fact, buried: buried.has(fact.id) }));
 }
 
 /** Any engine object with this stable object id, in whatever zone it currently occupies. */
@@ -3667,6 +3680,15 @@ function* executeAbilityEffects(
     const count = amountOf(mayPut.count as Value);
     return count <= 0 ? rest : { ...rest, mayPut: { ...mayPut, count } };
   };
+  /** "A card that shares a creature type with that creature" (Conjurer's Mantle). */
+  const narrowedToEventType = (
+    effect: Extract<Effect, { op: 'lookAtTopN' }>,
+  ): Extract<Effect, { op: 'lookAtTopN' }> => {
+    if (effect.mayPut?.sharesTypeWithEventObject !== true) return effect;
+    const subtypes = eventObjectFacts(ctx, scope)?.candidate.subtypes ?? [];
+    const filter = sharingCreatureType(effect.mayPut.filter, subtypes);
+    return { ...effect, mayPut: { ...effect.mayPut, filter } };
+  };
   /** Resolve an explicitly routed draw recipient without silently falling back to the controller. */
   const drawRecipient = (player: 'controller' | 'eventPlayer' | undefined) => {
     if (player !== 'eventPlayer') return controller;
@@ -5177,15 +5199,10 @@ function* executeAbilityEffects(
           how: 'destroyed',
           objects: facts
             .filter((fact) => !ctx.state.battlefield.some((perm) => perm.id === fact.id))
-            .map(({ id, controllerId, token, creature }) => ({
+            .map(({ controllerId, creature, buried }) => ({
               controllerId: controllerId as PlayerId,
               creature,
-              // A token is put into the graveyard before it ceases to exist (CR 111.7).
-              buried:
-                token ||
-                ctx.state.players.some((player) =>
-                  player.graveyard.some((card) => card.leftBattlefieldObjectId === id),
-                ),
+              buried,
             })),
         };
         break;
@@ -5896,14 +5913,10 @@ function* executeAbilityEffects(
           // "That died this way" leaves out one exiled or put elsewhere instead (Mogg Infestation).
           objects: facts
             .filter((fact) => !ctx.state.battlefield.some((perm) => perm.id === fact.id))
-            .map(({ id, controllerId, token, creature }) => ({
+            .map(({ controllerId, creature, buried }) => ({
               controllerId: controllerId as PlayerId,
               creature,
-              buried:
-                token ||
-                ctx.state.players.some((player) =>
-                  player.graveyard.some((card) => card.leftBattlefieldObjectId === id),
-                ),
+              buried,
             })),
         };
         for (const fact of facts) destroyedIds.add(fact.id);
@@ -8144,12 +8157,15 @@ function* executeAbilityEffects(
         const wanted = amountOf(effect.count);
         for (const player of players) {
           const selectorSource = { cardId: source.cardId, controllerId: controller.id };
+          const filter =
+            effect.lesserThan === undefined
+              ? effect.filter
+              : allOf(effect.filter, {
+                  kind: 'manaValueAtMost',
+                  n: amountOf(effect.lesserThan) - 1,
+                });
           const { hits, rest } = revealFromTopUntil(ctx, player.id, wanted, (card) =>
-            selectMatches(
-              offBattlefieldCandidate(ctx, card, player.id),
-              effect.filter,
-              selectorSource,
-            ),
+            selectMatches(offBattlefieldCandidate(ctx, card, player.id), filter, selectorSource),
           );
           const others = effect.hit === 'rest' ? [...rest, ...hits] : rest;
           const { damageDoubledIfHit } = effect;
@@ -8210,6 +8226,18 @@ function* executeAbilityEffects(
               shuffleLibrary(ctx, player);
               break;
           }
+          if (effect.pumpPerCard !== undefined)
+            yield* runWith(
+              [
+                {
+                  op: 'pumpUntilEot',
+                  target: effect.pumpPerCard,
+                  power: { kind: 'xValue' },
+                  toughness: 0,
+                },
+              ],
+              { x: hits.length + rest.length },
+            );
           if (effect.damageYouPerCard === true)
             yield* dealDamageToObject(ctx, source, controller.id, hits.length + rest.length);
         }
@@ -9428,6 +9456,72 @@ function* executeAbilityEffects(
         });
         break;
       }
+      case 'giveUpThenReflexive': {
+        const given = yield* giveUp(
+          ctx,
+          source,
+          controller,
+          effect,
+          effect.what === 'sacrifice' ? affectedBy(ctx, source, effect.selector) : [],
+        );
+        if (given === 0) break;
+        ctx.state.pendingTriggers.push({
+          controllerId: source.controllerId,
+          sourceCardId: source.cardId,
+          ...(source.id === undefined ? {} : { sourceObjectId: source.id }),
+          sourceOracleId: source.oracleId,
+          sourceName: ctx.defs.get(source.oracleId)?.name ?? source.name,
+          ability: effect.then,
+          scope: { x: given },
+        });
+        break;
+      }
+      case 'takesDamageOr':
+        if (
+          !(yield* takesDamage(
+            ctx,
+            source,
+            ref(effect.target) as unknown as PlayerId,
+            Math.max(0, amountOf(effect.amount)),
+          ))
+        )
+          yield* runWith(effect.otherwise);
+        break;
+      case 'revealTopOpponentsMayBin':
+        yield* revealTopOpponentsMayBin(ctx, source, controller);
+        break;
+      case 'putRandomMissingCounter':
+        yield* putRandomMissingCounter(ctx, source, effect.counters);
+        break;
+      case 'flipCoinEachOpponent': {
+        // Every coin first, then what each one does (CR 608.2c).
+        const flips: { won: boolean; opponent: EnginePlayerState }[] = [];
+        for (const opponent of opponentsOf(ctx, controller.id)) {
+          if (opponent.hasLost) continue;
+          const won = yield* flipCoin(ctx, source, controller);
+          emit(ctx, 'coinFlip', { player: controller.id, source: source.name, won }, controller.id);
+          flips.push({ won, opponent });
+        }
+        for (const { won, opponent } of flips)
+          yield* runWith(won ? effect.onWin : effect.onLose, { eventPlayerId: opponent.id });
+        break;
+      }
+      case 'destroyRandomOfChosen': {
+        const doomed = yield* chooseOneEachThenRandom(
+          ctx,
+          source,
+          controller,
+          affectedBy(ctx, source, effect.filter),
+        );
+        if (doomed !== undefined) yield* destroyPermanent(ctx, source, doomed);
+        break;
+      }
+      case 'opponentsMayTapThen':
+        if (yield* opponentTapsCreature(ctx, source, controller.id)) yield* runWith(effect.then);
+        break;
+      case 'eventPlayerChoosesReturn':
+        yield* chosenByThemReturns(ctx, source, controller, scope.eventPlayerId, effect);
+        break;
       case 'chooseCreatureTypeThen': {
         // "Choose a creature type." on a spell (Kindred Dominance): the controller names it as
         // the spell resolves (CR 608.2d), and every "of the chosen type" after it reads that name.
@@ -11127,7 +11221,11 @@ function* executeAbilityEffects(
         }
         break;
       case 'preventCombatDamageAll':
-        ctx.state.combatDamagePrevention.all = true;
+        if (effect.exceptSource === true)
+          (ctx.state.combatDamagePrevention.exceptSources ??= []).push(
+            source.id ?? (source.cardId as unknown as ObjectId),
+          );
+        else ctx.state.combatDamagePrevention.all = true;
         break;
       case 'createDamageShield': {
         let shieldedId: ObjectId | undefined;
@@ -11808,7 +11906,7 @@ function* executeAbilityEffects(
             ctx,
             source,
             controller,
-            withPickCount(effect),
+            narrowedToEventType(withPickCount(effect)),
             amountOf(effect.count),
             effect.mayPut?.maxManaValue === undefined
               ? undefined
@@ -15719,7 +15817,9 @@ function* executeAbilityEffects(
           controllerId: source.controllerId,
           targetId: exiled.cardId,
           targetObjectId: exiled.id,
-          when: 'endStep',
+          ...(effect.atYourUpkeep === true
+            ? { when: 'upkeep' as const, player: 'you' as const }
+            : { when: 'endStep' as const }),
           ability: {
             kind: 'triggered',
             targets: [],
@@ -15728,6 +15828,7 @@ function* executeAbilityEffects(
                 op: 'returnExiledTriggerObject',
                 returnUnder: effect.returnUnder,
                 ...(effect.tapped === true && { tapped: true as const }),
+                ...(effect.becomes === undefined ? {} : { becomes: effect.becomes }),
                 ...(effect.withCounter !== undefined && { withCounter: effect.withCounter }),
                 ...(effect.counterIfCreature === true && { counterIfCreature: true as const }),
               },
@@ -15748,6 +15849,7 @@ function* executeAbilityEffects(
           zone: 'battlefield',
           controllerId: effect.returnUnder === 'owner' ? card.ownerId : source.controllerId,
           ...(effect.tapped === true && { entersTapped: true }),
+          ...(effect.becomes === undefined ? {} : { becomes: effect.becomes }),
           ...(effect.withCounter !== undefined &&
             (effect.counterIfCreature !== true ||
               getDefByOracleId(ctx, card.oracleId, card.name).types.includes('Creature')) && {
@@ -15837,6 +15939,7 @@ function* executeAbilityEffects(
               {
                 op: 'returnRememberedGraveyardCard',
                 returnUnder: effect.returnUnder,
+                ...(effect.toHand === true ? { toHand: true as const } : {}),
                 ...(effect.counter === undefined ? {} : { counter: effect.counter }),
                 ...(effect.becomes === undefined ? {} : { becomes: effect.becomes }),
               },
@@ -15856,6 +15959,16 @@ function* executeAbilityEffects(
           .flatMap((player) => player.graveyard)
           .find((candidate) => candidate.leftBattlefieldObjectId === remembered);
         if (card === undefined) break;
+        if (
+          effect.onlyIf !== undefined &&
+          !selectMatches(cardZoneCandidate(ctx, card, card.ownerId), effect.onlyIf, source)
+        )
+          break;
+        if (effect.toHand === true) {
+          emit(ctx, 'returnToHand', { target: card.name, source: source.name });
+          yield* moveObject(ctx, card, { zone: 'hand' });
+          break;
+        }
         const returned = yield* moveObject(ctx, card, {
           zone: 'battlefield',
           controllerId: effect.returnUnder === 'owner' ? card.ownerId : source.controllerId,
@@ -18304,7 +18417,9 @@ function* takeGroupFromTop(
       type: 'putFromTop',
       verb: `Put ${where}`,
       prompt: `${source.name}: choose cards to put ${where} (${chosen.length} chosen).`,
-      decline: { type: 'done', description: 'Choose none of these', verb: 'Skip' },
+      ...(mayPut.required === true
+        ? {}
+        : { decline: { type: 'done', description: 'Choose none of these', verb: 'Skip' } }),
     });
     if (card !== null) chosen.push(card);
   }

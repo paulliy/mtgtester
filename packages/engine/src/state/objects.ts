@@ -5873,6 +5873,8 @@ function stackSpellCandidate(
     supertypes: def.supertypes,
     subtypes: offBattlefieldSubtypes(ctx, def, spell.controllerId),
     colors: def.colors,
+    name: def.name,
+    ...(def.hasUnsupportedCost ? {} : { manaCostText: manaCostTextOf(def.manaCost) }),
     power: castSpellPower(ctx, spell),
     manaValue: spellManaValue(def, spell.announcedX),
     keywords: def.keywords,
@@ -5944,6 +5946,13 @@ function queueSpellWatcherTriggers(
         )
           continue;
         if (
+          spec.sameNameInGraveyard === true &&
+          !playerById(ctx, spell.controllerId).graveyard.some(
+            (card) => card.name === candidate.name,
+          )
+        )
+          continue;
+        if (
           spec.sharesCreatureType === true &&
           !computeCharacteristics(ctx, source).subtypes.some(
             (subtype) => CREATURE_TYPES.includes(subtype) && candidate.subtypes.includes(subtype),
@@ -5992,6 +6001,7 @@ function queueSpellWatcherTriggers(
               spellManaValue: manaValue,
               spellColorCount: candidate.colors.length,
               eventPlayerId: spell.controllerId,
+              ...(spec.filter?.kind === 'hasXInCost' ? { x: spell.announcedX ?? 0 } : {}),
               ...(spell.triggerScope?.manaSpent !== undefined
                 ? { manaSpent: spell.triggerScope.manaSpent }
                 : {}),
@@ -6601,6 +6611,8 @@ export function* movePermanentsToGraveyard(
   ctx: GameContext,
   permanents: EnginePermanent[],
   reason?: 'sacrifice',
+  /** Filled with the ids of those that reach a graveyard, tokens included (CR 111.7). */
+  buried?: Set<string>,
 ): GameGen<void> {
   yield* movePermanentsTogether(
     ctx,
@@ -6609,6 +6621,7 @@ export function* movePermanentsToGraveyard(
       : permanents,
     { zone: 'graveyard' },
     reason,
+    buried,
   );
 }
 
@@ -6625,6 +6638,7 @@ export function* movePermanentsTogether(
     | Pick<MoveDestination, 'zone' | 'libraryPosition'>
     | ((permanent: EnginePermanent) => Pick<MoveDestination, 'zone' | 'libraryPosition'>),
   reason?: 'sacrifice',
+  buried?: Set<string>,
 ): GameGen<(EngineCardObject | EnginePermanent | null)[]> {
   if (permanents.length === 0) return [];
   const destinationOf = (permanent: EnginePermanent) =>
@@ -6652,7 +6666,10 @@ export function* movePermanentsTogether(
   );
   // Only what really reaches the graveyard dies.
   const dying = permanents.filter((perm) => destinations.get(perm.id) === 'graveyard');
-  for (const perm of dying) recordCreatureDeath(ctx, perm);
+  for (const perm of dying) {
+    recordCreatureDeath(ctx, perm);
+    buried?.add(perm.id);
+  }
   // Revolt, for each permanent of the event (`queueLeaveBattlefieldTriggers` does the single moves).
   for (const perm of permanents) recordLeftBattlefield(ctx, perm);
   const pendingStart = ctx.state.pendingTriggers.length;
@@ -7088,8 +7105,19 @@ export function* returnExiledUntilLeaves(ctx: GameContext, sourceCardId: CardId)
  * state is true triggers unless it is already waiting or on the stack.
  */
 export function queueStateTriggers(ctx: GameContext): void {
+  // Permanents that were given one (Olivia, Crimson Bride); the layers are read only for these.
+  const granted = new Set(
+    ctx.state.effects
+      .filter((effect) =>
+        effect.changes?.some(
+          ({ op }) => 'addTrigger' in op && op.addTrigger.trigger?.when === 'stateIs',
+        ),
+      )
+      .flatMap((effect) => effect.targetObjectIds ?? []),
+  );
   for (const perm of ctx.state.battlefield) {
     if (
+      !granted.has(perm.id) &&
       !getDefByOracleId(ctx, perm.oracleId, perm.name).triggers.some(
         (ability) => ability.trigger?.when === 'stateIs',
       )

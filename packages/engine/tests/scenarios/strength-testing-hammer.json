@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "card": "Strength-Testing Hammer",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "strength-testing-hammer-rolls-for-power",
+      "title": "Strength-Testing Hammer: +X/+0, then a card",
+      "clauses": [1],
+      "instructions": ["Equip Scenario Bear, attack P2 and roll the die."],
+      "expectedOutcome": "Scenario Bear has the greatest power, so P1 draws Plains.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Strength-Testing Hammer",
+            "Scenario Bear",
+            "Mountain",
+            "Mountain",
+            "Mountain"
+          ],
+          "libraryTop": ["Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Equip/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Plains"]
+          }
+        },
+        {
+          "event": {
+            "type": "dieRolled",
+            "count": 1
+          }
+        }
+      ]
+    }
+  ]
+}

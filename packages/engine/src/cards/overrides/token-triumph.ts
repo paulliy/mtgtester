@@ -1,6 +1,6 @@
 import { CAT_BEAST_2_2_WHITE, SOLDIER_1_1_LIFELINK } from '../tokens';
 import { defineCard } from './index';
-import { TAP, mana, manaCost, spell } from '../templates';
+import { TAP, mana, manaCost, spell, triggered } from '../templates';
 import { constant } from '../value';
 import { HAS_ANY_COUNTER, YOURS, ofSupertype, ofType, allOf, toughnessAtLeast } from '../selector';
 
@@ -182,34 +182,33 @@ export function registerTOKEN_TRIUMPHOverrides(): void {
   defineCard(
     '9a2fdc0e-e0de-47fc-95e4-04e725ddf060',
     'Trostani Discordant',
-    [
-      'When Trostani enters, create two 1/1 white Soldier creature tokens with lifelink.',
-      'At the beginning of your end step, each player gains control of all creatures they own.',
-    ],
+    ['At the beginning of your end step, each player gains control of all creatures they own.'],
     {
       triggers: [
-        {
-          kind: 'triggered',
-          trigger: { when: 'enters', subject: { kind: 'self' } },
-          targets: [],
-          effects: [
-            {
-              op: 'createToken',
-              spec: SOLDIER_1_1_LIFELINK,
-              count: constant(2),
-            },
-          ],
-          description:
-            'When ~ enters, create two 1/1 white and green Soldier creature tokens with lifelink.',
-        },
-        {
-          kind: 'triggered',
-          trigger: { when: 'endStep', player: 'you' },
-          targets: [],
-          effects: [{ op: 'regainControlOfOwnCreatures' }],
-          description:
-            'At the beginning of your end step, each player gains control of all creatures they own.',
-        },
+        triggered(
+          { when: 'enters', subject: { kind: 'self' } },
+          {
+            targets: [],
+            effects: [
+              {
+                op: 'createToken',
+                spec: SOLDIER_1_1_LIFELINK,
+                count: constant(2),
+              },
+            ],
+            description:
+              'When ~ enters, create two 1/1 white and green Soldier creature tokens with lifelink.',
+          },
+        ),
+        triggered(
+          { when: 'endStep', player: 'you' },
+          {
+            targets: [],
+            effects: [{ op: 'regainControlOfOwnCreatures' }],
+            description:
+              'At the beginning of your end step, each player gains control of all creatures they own.',
+          },
+        ),
       ],
     },
   );

@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "card": "Haze Frog",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "haze-frog-prevents-the-others",
+      "title": "Haze Frog: combat damage by other creatures",
+      "clauses": [2],
+      "instructions": ["P2 attacks with Scenario Ogre. Cast Haze Frog before damage."],
+      "expectedOutcome": "P1 loses no life.",
+      "turn": {
+        "player": "P2"
+      },
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Haze Frog"],
+          "battlefield": ["Forest", "Forest", "Forest", "Forest", "Forest"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "Declare attackers",
+          "targets": ["P1"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Haze Frog/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare blockers",
+          "targets": ["__no_block__"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 40
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Haze Frog"]
+          }
+        }
+      ]
+    }
+  ]
+}

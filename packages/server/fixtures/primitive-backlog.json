@@ -264,42 +264,6 @@
     },
     {
       "rank": 9,
-      "feature": "Random selection of permanent, player or card",
-      "description": "Add random-choice ops: random one of chosen permanents, random player per permanent with control change, random card from hand to reveal/cast.",
-      "cards": 3,
-      "weightedCards": 3,
-      "weightedDecks": 49675,
-      "slotShare": 0.00005909,
-      "xmageKnown": 0,
-      "members": [
-        {
-          "name": "Chaos Defiler",
-          "rank": 6240,
-          "decks": 24440,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "'For each opponent, choose a nonland permanent that player controls, then destroy one of them chosen at random' has no schema form."
-        },
-        {
-          "name": "Scrambleverse",
-          "rank": 9392,
-          "decks": 13529,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "Each nonland permanent is given to a player chosen at random, and no schema effect makes a per-permanent random choice of player followed by control change and untap."
-        },
-        {
-          "name": "Wild Evocation",
-          "rank": 10242,
-          "decks": 11706,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The schema cannot reveal a card at random from each player's hand and then cast it without paying its mana cost, or put a land onto the battlefield, as an upkeep trigger for each player."
-        }
-      ]
-    },
-    {
-      "rank": 10,
       "feature": "Temporary or permanent characteristic-setting effects",
       "description": "Add set-base-P/T, add/lose types and abilities, set color, and become-copy effects with durations (EOT, until next turn, permanent) and X-valued P/T.",
       "cards": 3,
@@ -335,7 +299,7 @@
       ]
     },
     {
-      "rank": 11,
+      "rank": 10,
       "feature": "Token creation replacement generalization",
       "description": "Generalize tokenCreationReplacement to any token type (Food, Treasure, Clue), add-extra-token and choose-between-token-specs variants.",
       "cards": 1,
@@ -355,7 +319,7 @@
       ]
     },
     {
-      "rank": 12,
+      "rank": 11,
       "feature": "Mana spend restrictions by spell/cost predicate",
       "description": "Extend ManaRestriction with predicates: costs containing X, colored spells without X, nonartifact spells only (abilities/artifact spells allowed).",
       "cards": 1,
@@ -375,7 +339,7 @@
       ]
     },
     {
-      "rank": 13,
+      "rank": 12,
       "feature": "Trigger events and filters that do not exist yet",
       "description": "Add trigger events/filters for combat damage to a planeswalker or creature, playing a land, a permanent entering tapped, cycling a card, and a land-entering filter on trigger doubling.",
       "cards": 1,
@@ -391,6 +355,34 @@
           "xmageBucket": "xmage-custom-classes",
           "trial": "docs/reviews/card-compiler-trial-01",
           "reason": "The schema has no trigger for a player paying life, so 'whenever you pay life' cannot be expressed, and the amount paid cannot be carried into the counter placement."
+        }
+      ]
+    },
+    {
+      "rank": 13,
+      "feature": "Random selection of permanent, player or card",
+      "description": "Add random-choice ops: random one of chosen permanents, random player per permanent with control change, random card from hand to reveal/cast.",
+      "cards": 2,
+      "weightedCards": 2,
+      "weightedDecks": 25235,
+      "slotShare": 0.00003002,
+      "xmageKnown": 0,
+      "members": [
+        {
+          "name": "Scrambleverse",
+          "rank": 9392,
+          "decks": 13529,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "Each nonland permanent is given to a player chosen at random, and no schema effect makes a per-permanent random choice of player followed by control change and untap."
+        },
+        {
+          "name": "Wild Evocation",
+          "rank": 10242,
+          "decks": 11706,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-02",
+          "reason": "The schema cannot reveal a card at random from each player's hand and then cast it without paying its mana cost, or put a land onto the battlefield, as an upkeep trigger for each player."
         }
       ]
     },
@@ -416,34 +408,6 @@
     },
     {
       "rank": 15,
-      "feature": "Per-player scope and chooser on effects",
-      "description": "Add player-scope/chooser fields so each player (or the event player/chosen opponent) performs hand-shuffle, sacrifice choice, return-to-hand, draw, mana and graveyard returns.",
-      "cards": 2,
-      "weightedCards": 2,
-      "weightedDecks": 22111,
-      "slotShare": 0.0000263,
-      "xmageKnown": 0,
-      "members": [
-        {
-          "name": "Belbe, Corrupted Observer",
-          "rank": 9849,
-          "decks": 12523,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-02",
-          "reason": "The mana is added to the active player's pool, but addMana has no recipient field and always credits the ability's controller."
-        },
-        {
-          "name": "Expedited Inheritance",
-          "rank": 11484,
-          "decks": 9588,
-          "xmageBucket": "xmage-custom-classes",
-          "trial": "docs/reviews/card-compiler-trial-01",
-          "reason": "The schema cannot say that the damaged creature's controller (not this enchantment's controller) exiles and may play the cards until the end of that player's next turn: the only top-of-library exile playable effect is for the ability's controller and lasts until end of turn."
-        }
-      ]
-    },
-    {
-      "rank": 16,
       "feature": "Modern keyword actions (venture, ring tempts, suspect, crime)",
       "description": "Add venture, the Ring tempts you, suspect state and commit-a-crime trigger.",
       "cards": 2,
@@ -471,7 +435,7 @@
       ]
     },
     {
-      "rank": 17,
+      "rank": 16,
       "feature": "Conditional spell cost modification",
       "description": "Extend costReduction/tax with conditions: spell cast from graveyard, target is tapped, spells targeting this creature, spells the drawing player casts.",
       "cards": 2,
@@ -500,7 +464,7 @@
       ]
     },
     {
-      "rank": 18,
+      "rank": 17,
       "feature": "Counters read from events and other permanents",
       "description": "Add Values for number/kind of counters placed in the triggering event and counters on another permanent (token P/T).",
       "cards": 2,
@@ -528,7 +492,7 @@
       ]
     },
     {
-      "rank": 19,
+      "rank": 18,
       "feature": "Counterspell riders",
       "description": "Add counter variants: counter then put on battlefield under your control, counter unless pay X with tap-lands penalty, lose life per creature for countered object's controller.",
       "cards": 1,
@@ -544,6 +508,26 @@
           "xmageBucket": "xmage-custom-classes",
           "trial": "docs/reviews/card-compiler-trial-02",
           "reason": "Tapping all lands with mana abilities that the spell's controller controls and losing all unspent mana, as the consequence of not paying X, has no effect form in the schema."
+        }
+      ]
+    },
+    {
+      "rank": 19,
+      "feature": "Per-player scope and chooser on effects",
+      "description": "Add player-scope/chooser fields so each player (or the event player/chosen opponent) performs hand-shuffle, sacrifice choice, return-to-hand, draw, mana and graveyard returns.",
+      "cards": 1,
+      "weightedCards": 1,
+      "weightedDecks": 9588,
+      "slotShare": 0.0000114,
+      "xmageKnown": 0,
+      "members": [
+        {
+          "name": "Expedited Inheritance",
+          "rank": 11484,
+          "decks": 9588,
+          "xmageBucket": "xmage-custom-classes",
+          "trial": "docs/reviews/card-compiler-trial-01",
+          "reason": "The schema cannot say that the damaged creature's controller (not this enchantment's controller) exiles and may play the cards until the end of that player's next turn: the only top-of-library exile playable effect is for the ability's controller and lasts until end of turn."
         }
       ]
     },
@@ -589,14 +573,6 @@
     }
   ],
   "oneOff": [
-    {
-      "name": "Golbez, Crystal Collector",
-      "rank": 5425,
-      "decks": 28897,
-      "xmageBucket": "xmage-known-classes",
-      "trial": "docs/reviews/card-compiler-trial-02",
-      "reason": "The second half needs the returned card's power after it has left the graveyard, and no value reads a targeted graveyard card's last-known power after it moves to hand."
-    },
     {
       "name": "Swooping Pteranodon",
       "rank": 9422,
@@ -705,6 +681,10 @@
       "by": "modeled"
     },
     {
+      "name": "Belbe, Corrupted Observer",
+      "by": "modeled"
+    },
+    {
       "name": "Bilbo, Fellow Conspirator",
       "by": "modeled"
     },
@@ -758,6 +738,10 @@
     },
     {
       "name": "Cataclysmic Gearhulk",
+      "by": "modeled"
+    },
+    {
+      "name": "Chaos Defiler",
       "by": "modeled"
     },
     {
@@ -922,6 +906,10 @@
     },
     {
       "name": "Go-Shintai of Hidden Cruelty",
+      "by": "modeled"
+    },
+    {
+      "name": "Golbez, Crystal Collector",
       "by": "modeled"
     },
     {

@@ -638,11 +638,6 @@
     },
     {
       "file": "packages/engine/src/cards/overrides/token-triumph.ts",
-      "sha256": "dcba0e774c42e71c1272bc019c6477d934480fdd31dc070aa99e5e380b25761c",
-      "description": "Trostani Discordant"
-    },
-    {
-      "file": "packages/engine/src/cards/overrides/token-triumph.ts",
       "sha256": "82b4b91611db899b763a207e6b9c50fb8705b492600029c29664d7c2a37edeae",
       "description": "Felidar Retreat"
     },

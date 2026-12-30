@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "card": "Basalt Ravager",
+  "supportCards": [
+    {
+      "name": "Scenario Zombie",
+      "typeLine": "Creature — Zombie",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "basalt-ravager-most-in-common",
+      "title": "Basalt Ravager: the most creatures of one type",
+      "clauses": [1],
+      "instructions": [
+        "Cast Basalt Ravager with three Scenario Zombies and a Scenario Bear, and target P2."
+      ],
+      "expectedOutcome": "The largest group is the three Zombies, so P2 loses 3 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Basalt Ravager"],
+          "battlefield": [
+            "Scenario Zombie",
+            "Scenario Zombie",
+            "Scenario Zombie",
+            "Scenario Bear",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Basalt Ravager/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Targets for/",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        }
+      ]
+    }
+  ]
+}

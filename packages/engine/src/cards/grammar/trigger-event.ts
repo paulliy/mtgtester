@@ -35,6 +35,7 @@ import {
 } from '../selector';
 import { noteSlotFailure } from './diagnostics';
 import { parseAnswerHead, parseEachAttackerHead } from './answer-forms';
+import { parseTriggerFormHead } from './trigger-forms';
 import { parseEventFormHead } from './event-forms';
 import { parseEventHead } from './event-heads';
 import { parseShareHead } from './share-forms';
@@ -1148,7 +1149,8 @@ export function parseTriggerHead(
   const event =
     parseEventFormHead(line, card, (text) => parseTriggerHead(text, card)) ??
     parseShareHead(line, (text) => parseTriggerHead(text, card)) ??
-    parseAnswerHead(line, card, (text) => parseTriggerHead(text, card));
+    parseAnswerHead(line, card, (text) => parseTriggerHead(text, card)) ??
+    parseTriggerFormHead(line, (text) => parseTriggerHead(text, card));
   if (event !== null) return { implicitCondition: undefined, eventCondition: undefined, ...event };
   noteSlotFailure('trigger event', line);
   return null;

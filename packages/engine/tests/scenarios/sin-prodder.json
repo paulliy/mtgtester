@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "card": "Sin Prodder",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "sin-prodder-damage-or-a-card",
+      "title": "Sin Prodder: an opponent takes the damage",
+      "clauses": [2],
+      "instructions": ["At your upkeep, reveal Scenario Ogre. P2 has it put into your graveyard."],
+      "expectedOutcome": "Scenario Ogre is in P1's graveyard, and P2 takes 3 damage.",
+      "turn": {
+        "player": "P4"
+      },
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Sin Prodder"],
+          "libraryTop": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "/^Put Scenario Ogre/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "card": "Conjurer's Mantle",
+  "supportCards": [
+    {
+      "name": "Scenario Zombie",
+      "typeLine": "Creature — Zombie",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "conjurers-mantle-shares-a-type",
+      "title": "Conjurer's Mantle: a card with the same creature type",
+      "clauses": [2],
+      "instructions": [
+        "Attack P2 with the equipped Scenario Zombie, then take the other Scenario Zombie."
+      ],
+      "expectedOutcome": "P1 takes Scenario Zombie. Scenario Bear isn't a legal choice and goes to the bottom.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Scenario Zombie", "Conjurer's Mantle", "Plains"],
+          "libraryTop": ["Scenario Bear", "Scenario Zombie", "Plains", "Plains", "Plains", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Equip/",
+          "targets": ["Scenario Zombie"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Zombie/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Zombie"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "library",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        }
+      ]
+    }
+  ]
+}

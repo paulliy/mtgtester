@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "card": "Lily Bowen, Raging Grandma",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "lily-bowen-raging-grandma-doubles",
+      "title": "Lily Bowen, Raging Grandma: doubles her counters",
+      "clauses": [3],
+      "instructions": ["Start your turn with Lily Bowen, who has two +1/+1 counters."],
+      "expectedOutcome": "Lily Bowen has four +1/+1 counters.",
+      "turn": {
+        "player": "P4"
+      },
+      "continue": {
+        "throughPrecombatMains": 1
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Lily Bowen, Raging Grandma"]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "counters": {
+            "card": "Lily Bowen, Raging Grandma",
+            "counter": "+1/+1",
+            "equals": 4,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

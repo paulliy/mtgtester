@@ -4909,6 +4909,13 @@
       "reason": "PR #89's grammar now parses the claimed line; the interpreter's reading was checked equivalent to the patch (filter factoring and redundant scope only)"
     },
     {
+      "name": "Xyris, the Writhing Storm",
+      "oracleId": "8687948c-456b-495b-9b31-f818c65624b6",
+      "patchSha256": "1a6cf4c83d20a34c2df5a488894025d1a865aaf882212cfae01a49bc52905c54",
+      "batch": "chunk-011",
+      "reason": "The grammar reads its combat damage trigger."
+    },
+    {
       "name": "Yahenni, Undying Partisan",
       "oracleId": "fdba89eb-1cf5-46e6-9d09-1adb9bc40fcd",
       "patchSha256": "09fe0e167e07ee6320f15e3e8c56abdcfe66a475b4987c3e3f2e9c7806980831",

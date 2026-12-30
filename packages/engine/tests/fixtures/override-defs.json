@@ -26256,45 +26256,6 @@
     }
   },
   {
-    "oracleId": "8687948c-456b-495b-9b31-f818c65624b6",
-    "name": "Xyris, the Writhing Storm",
-    "handledLines": [
-      "Whenever ~ deals combat damage to a player, you and that player each draw that many cards."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever Xyris deals combat damage to a player, you and that player each draw that many cards.",
-          "effects": [
-            {
-              "count": {
-                "kind": "damageDealt"
-              },
-              "op": "draw"
-            },
-            {
-              "count": {
-                "kind": "damageDealt"
-              },
-              "op": "draw",
-              "player": "eventPlayer"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "dealsCombatDamageToPlayer"
-          }
-        }
-      ]
-    },
-    "compose": "append"
-  },
-  {
     "oracleId": "878b6808-48af-4047-ac35-bfc58bf92e7d",
     "name": "Goblin Bushwhacker",
     "handledLines": [
@@ -30102,8 +30063,7 @@
     "oracleId": "9a2fdc0e-e0de-47fc-95e4-04e725ddf060",
     "name": "Trostani Discordant",
     "handledLines": [
-      "At the beginning of your end step, each player gains control of all creatures they own.",
-      "When Trostani enters, create two 1/1 white Soldier creature tokens with lifelink."
+      "At the beginning of your end step, each player gains control of all creatures they own."
     ],
     "def": {
       "triggers": [
@@ -97152,8 +97112,7 @@
     "oracleId": "oracle-trostani-discordant",
     "name": "Trostani Discordant",
     "handledLines": [
-      "At the beginning of your end step, each player gains control of all creatures they own.",
-      "When Trostani enters, create two 1/1 white Soldier creature tokens with lifelink."
+      "At the beginning of your end step, each player gains control of all creatures they own."
     ],
     "def": {
       "triggers": [
@@ -101912,45 +101871,6 @@
         }
       ]
     }
-  },
-  {
-    "oracleId": "oracle-xyris-the-writhing-storm",
-    "name": "Xyris, the Writhing Storm",
-    "handledLines": [
-      "Whenever ~ deals combat damage to a player, you and that player each draw that many cards."
-    ],
-    "def": {
-      "triggers": [
-        {
-          "description": "Whenever Xyris deals combat damage to a player, you and that player each draw that many cards.",
-          "effects": [
-            {
-              "count": {
-                "kind": "damageDealt"
-              },
-              "op": "draw"
-            },
-            {
-              "count": {
-                "kind": "damageDealt"
-              },
-              "op": "draw",
-              "player": "eventPlayer"
-            }
-          ],
-          "kind": "triggered",
-          "optional": false,
-          "targets": [],
-          "trigger": {
-            "subject": {
-              "kind": "self"
-            },
-            "when": "dealsCombatDamageToPlayer"
-          }
-        }
-      ]
-    },
-    "compose": "append"
   },
   {
     "oracleId": "oracle-yawgmoth-s-vile-offering",
