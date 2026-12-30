@@ -22,6 +22,7 @@ import {
   tapOnlySource,
   tapOtherSource,
 } from '../src/mana/stateful-payment';
+import { engineWork, engineWorkSince } from '../src/work-counters';
 import type { AbilityCost } from '../src/cards/ability';
 import type { ManaUnit } from '../src/mana/cost';
 import { createGame } from '../src/state/game';
@@ -1326,6 +1327,29 @@ describe('sacrifice mana sources', () => {
   const altar = () => artifact("Ashnod's Altar", 'Sacrifice a creature: Add {C}{C}.');
   const fodder = (name: string) =>
     oracle({ name, typeLine: 'Creature — Human', manaCost: '{1}', power: '1', toughness: '1' });
+  it('stateful-planner-sacrifice-sooner — a cost only the Altar completes skips the search without it (random deck 3401)', () => {
+    const ctx = board((c) => {
+      for (let i = 0; i < 6; i++) spawn(c, 'P1', island());
+      spawn(
+        c,
+        'P1',
+        artifact(
+          'Nyx Lotus',
+          'This artifact enters tapped.\n{T}: Choose a color. Add an amount of mana of that color equal to your devotion to that color.',
+        ),
+      ).tapped = false;
+      spawn(c, 'P1', altar());
+      spawn(c, 'P1', fodder('Fodder A'));
+      spawn(c, 'P1', fodder('Fodder B'));
+    });
+    const before = engineWork();
+    // Six Islands make six, so the Altar has to join in.
+    const outcome = search(ctx, parseManaCost('{7}{U}').cost!, true);
+    expect(names(ctx, outcome)).toContain("Ashnod's Altar");
+    // It was 64 states and more: every set of the Islands, then the answer.
+    expect(engineWorkSince(before).manaPlannerStates).toBeLessThan(20);
+    expect(search(ctx, parseManaCost('{10}{U}').cost!, true)).toEqual({ plan: null });
+  });
   const names = (ctx: GameContext, outcome: Outcome): string[] =>
     (outcome as { plan: { tapCardIds: string[] } }).plan.tapCardIds.map(
       (cardId) => ctx.state.battlefield.find((p) => p.cardId === cardId)!.name,

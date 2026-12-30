@@ -433,6 +433,25 @@ function converterPrice(costs: readonly AbilityCost[] | undefined): number | nul
   return totalPips(cost) === cost.generic ? cost.generic : null;
 }
 
+/** Costs the search pays by replaying the activation on a copy of the game. */
+const REPLAYED_COST_KINDS: ReadonlySet<AbilityCost['kind']> = new Set<AbilityCost['kind']>([
+  'tap',
+  'mana',
+  'payLife',
+  'payLifeValue',
+  'payEnergy',
+  'exertSelf',
+  'mill',
+  'removeCounters',
+  'sacrificeSelf',
+  'exileSelf',
+]);
+
+/** A source the search can replay; any other puts the payment outside its scope. */
+const replayable = (source: ManaSource): boolean =>
+  !(source.stateDependentProduction && source.productionSpec === undefined) &&
+  source.costs.every((cost) => REPLAYED_COST_KINDS.has(cost.kind));
+
 /** A selector that matches nothing but creatures. */
 function requiresCreature(selector: Selector): boolean {
   if (selector.kind === 'allOf') return selector.of.some(requiresCreature);
@@ -1103,63 +1122,81 @@ export function searchPayment(
       ceilings.every((units) => units !== null) &&
       !prices.some((price) => Number.isNaN(price))
     ) {
-      // Alternative abilities of one permanent count at the most any one makes. A sacrifice source
-      // with no {T} is different: each copy `manaSourcesFor` lists is one more creature it can
-      // sacrifice (or one more group it can tap, Heritage Druid), so its copies add up.
-      const alternatives = new Map<string, number>();
-      const repeats = new Map<string, number>();
-      for (const [index, source] of availableSources.entries()) {
-        if (prices[index] !== null) continue;
-        const units = ceilings[index]!.length;
-        if (
-          (source.sacrifices !== undefined || source.taps !== undefined) &&
-          !source.costs.some((c) => c.kind === 'tap')
-        )
-          repeats.set(source.cardId, (repeats.get(source.cardId) ?? 0) + units);
-        else alternatives.set(source.cardId, Math.max(alternatives.get(source.cardId) ?? 0, units));
-      }
-      const capacity =
-        [...alternatives.values()].reduce((sum, count) => sum + count, 0) +
-        [...repeats.values()].reduce((sum, count) => sum + count, 0);
-      const converters = availableSources.flatMap((_source, index) =>
-        prices[index] === null ? [] : [{ price: prices[index]!, makes: ceilings[index]!.length }],
-      );
-      // A colored pip that the pool and the other sources cannot make must come out of a converter,
-      // and each use loses the difference between its price and what it makes.
-      let lost = 0;
-      if (converters.length > 0 && lifePips === 0) {
-        let missing = 0;
-        for (const [color, needed] of Object.entries(cost.colored)) {
-          let able = payer.manaEntries.filter((entry) => entry.symbol === color).length;
-          for (const [index, units] of ceilings.entries())
-            if (prices[index] === null)
-              able += units!.filter((unit) => (unit as readonly string[]).includes(color)).length;
-          missing += Math.max(0, needed - able);
+      /** The sources that `counts` picks cannot pay, in any order. */
+      const falls = (counts: (source: ManaSource) => boolean): boolean => {
+        // Alternative abilities of one permanent count at the most any one makes. A sacrifice source
+        // with no {T} is different: each copy `manaSourcesFor` lists is one more creature it can
+        // sacrifice (or one more group it can tap, Heritage Druid), so its copies add up.
+        const alternatives = new Map<string, number>();
+        const repeats = new Map<string, number>();
+        for (const [index, source] of availableSources.entries()) {
+          if (prices[index] !== null || !counts(source)) continue;
+          const units = ceilings[index]!.length;
+          if (
+            (source.sacrifices !== undefined || source.taps !== undefined) &&
+            !source.costs.some((c) => c.kind === 'tap')
+          )
+            repeats.set(source.cardId, (repeats.get(source.cardId) ?? 0) + units);
+          else
+            alternatives.set(source.cardId, Math.max(alternatives.get(source.cardId) ?? 0, units));
         }
-        const uses = Math.ceil(missing / Math.max(1, ...converters.map(({ makes }) => makes)));
-        lost = uses * Math.min(...converters.map(({ price, makes }) => price - makes));
-      }
-      if (payer.manaEntries.length + capacity < totalPips(cost) - lifePips + lost) return null;
-      // The same bound with colors: each source at its ceiling, a dynamic one making any type.
-      // Nothing an activation does can beat that, so if the static solver cannot pay from it,
-      // no order of activations can, and the search would only exhaust its budget proving so.
-      if (
-        lifePips === 0 &&
-        converters.length === 0 &&
-        !staticSolverIncomplete(availableSources, payer.manaEntries) &&
-        planPayment(
-          cost,
-          payer.manaEntries,
-          availableSources.map((source, index) => {
-            // A tapOther source's creature to tap is dropped from the bound: an overestimate.
-            const { taps: _taps, ...withoutTaps } = ceilingSource(source, ceilings[index]!);
-            return withoutTaps;
-          }),
-          allows,
-          lifeCeiling(snapshot, payer),
-        ) === null
-      )
+        const capacity =
+          [...alternatives.values()].reduce((sum, count) => sum + count, 0) +
+          [...repeats.values()].reduce((sum, count) => sum + count, 0);
+        const converters = availableSources.flatMap((source, index) =>
+          prices[index] === null || !counts(source)
+            ? []
+            : [{ price: prices[index]!, makes: ceilings[index]!.length }],
+        );
+        // A colored pip that the pool and the other sources cannot make must come out of a converter,
+        // and each use loses the difference between its price and what it makes.
+        let lost = 0;
+        if (converters.length > 0 && lifePips === 0) {
+          let missing = 0;
+          for (const [color, needed] of Object.entries(cost.colored)) {
+            let able = payer.manaEntries.filter((entry) => entry.symbol === color).length;
+            for (const [index, units] of ceilings.entries())
+              if (prices[index] === null && counts(availableSources[index]!))
+                able += units!.filter((unit) => (unit as readonly string[]).includes(color)).length;
+            missing += Math.max(0, needed - able);
+          }
+          const uses = Math.ceil(missing / Math.max(1, ...converters.map(({ makes }) => makes)));
+          lost = uses * Math.min(...converters.map(({ price, makes }) => price - makes));
+        }
+        if (payer.manaEntries.length + capacity < totalPips(cost) - lifePips + lost) return true;
+        // The same bound with colors: each source at its ceiling, a dynamic one making any type.
+        // Nothing an activation does can beat that, so if the static solver cannot pay from it,
+        // no order of activations can, and the search would only exhaust its budget proving so.
+        return (
+          lifePips === 0 &&
+          converters.length === 0 &&
+          !staticSolverIncomplete(availableSources, payer.manaEntries) &&
+          planPayment(
+            cost,
+            payer.manaEntries,
+            availableSources.flatMap((source, index) => {
+              if (!counts(source)) return [];
+              // A tapOther source's creature to tap is dropped from the bound: an overestimate.
+              const { taps: _taps, ...withoutTaps } = ceilingSource(source, ceilings[index]!);
+              return [withoutTaps];
+            }),
+            allows,
+            lifeCeiling(snapshot, payer),
+          ) === null
+        );
+      };
+      if (falls(() => true)) return null;
+      // Nor can this phase pay when what it can replay or leave to the final payment falls short:
+      // only a source outside its scope could make up the difference. A later phase that covers that
+      // source starts sooner, with the answer unchanged. Without this, eight Islands, Nyx Lotus and
+      // a Phyrexian Altar tried every set of lands, 768 states, before the phase that sacrifices
+      // paid {8}{U}{U}{U} in eight: 40 seconds for one choice (random deck 3401).
+      const inScope = (source: ManaSource): boolean =>
+        source.convoke === true || leftToFinal(source) || replayable(source);
+      if (!availableSources.every(inScope) && falls(inScope)) {
+        outsideScope = true;
         return null;
+      }
     }
     if (++states > bounds.states) {
       if (provablyImpossible()) throw rootImpossible;
@@ -1209,24 +1246,7 @@ export function searchPayment(
         if (deduplicated.has(classKey)) continue;
         deduplicated.add(classKey);
       }
-      if (
-        (candidate.stateDependentProduction && candidate.productionSpec === undefined) ||
-        candidate.costs.some(
-          (c) =>
-            ![
-              'tap',
-              'mana',
-              'payLife',
-              'payLifeValue',
-              'payEnergy',
-              'exertSelf',
-              'mill',
-              'removeCounters',
-              'sacrificeSelf',
-              'exileSelf',
-            ].includes(c.kind),
-        )
-      ) {
+      if (!replayable(candidate)) {
         outsideScope = true;
         continue;
       }
