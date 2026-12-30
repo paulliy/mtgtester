@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "card": "Vexing Radgull",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "vexing-radgull-first-two",
+      "title": "Vexing Radgull: two rad counters",
+      "clauses": [2],
+      "instructions": ["Attack P2 with Vexing Radgull."],
+      "expectedOutcome": "P2 loses 1 life and gets two rad counters.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Vexing Radgull"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 39
+          }
+        },
+        {
+          "event": {
+            "type": "counters",
+            "payload": "\"counter\":\"rad\"",
+            "count": 1
+          }
+        }
+      ]
+    }
+  ]
+}

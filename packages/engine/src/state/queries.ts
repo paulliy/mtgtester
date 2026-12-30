@@ -54,6 +54,7 @@ import type {
   ProductionStep,
 } from '../mana/cost';
 import {
+  anyTypeCost,
   describeManaCost,
   emptyCost,
   manaCostComponent,
@@ -264,6 +265,11 @@ export function hasProtectionFrom(
     if (quality === 'colorless') return source.colors.length === 0;
     const type = protectedCardType(quality);
     if (type !== undefined) return source.types.includes(type);
+    if (quality.startsWith('creature:'))
+      return (
+        source.types.includes('Creature') &&
+        source.subtypes.includes(quality.slice('creature:'.length))
+      );
     if (quality.startsWith('subtype:'))
       return source.subtypes.includes(quality.slice('subtype:'.length));
     return source.colors.includes(quality as Color);
@@ -854,6 +860,13 @@ export function resolveConditionalUnits(
  * pool and the full source list, which is the caller's job (`canPay`). Folding it in here would
  * make mana-source enumeration recursive.
  */
+/** The suspended cards a player owns: in exile with suspend and a time counter (CR 702.62b). */
+export function suspendedCardsOf(ctx: GameContext, playerId: PlayerId): EngineCardObject[] {
+  return ctx.state.exile.filter(
+    (card) => card.ownerId === playerId && (card.timeCounters ?? 0) > 0,
+  );
+}
+
 /** The selector source of a cost `perm`'s own ability pays, with its as-enters choice. */
 export function costSource(perm: EnginePermanent): SelectorSource {
   return {
@@ -1385,12 +1398,14 @@ export function canPayNonManaCosts(
         break;
       }
       case 'removeCountersFromAmong': {
-        const payable = ctx.state.battlefield.some(
-          (candidate) =>
-            candidate.controllerId === perm.controllerId &&
-            (candidate.counters[cost.counter] ?? 0) >= cost.count &&
-            matchesSelector(ctx, candidate, cost.selector, costSource(perm)),
-        );
+        const payable =
+          (cost.orSuspended === true && suspendedCardsOf(ctx, perm.controllerId).length > 0) ||
+          ctx.state.battlefield.some(
+            (candidate) =>
+              candidate.controllerId === perm.controllerId &&
+              (candidate.counters[cost.counter] ?? 0) >= cost.count &&
+              matchesSelector(ctx, candidate, cost.selector, costSource(perm)),
+          );
         if (!payable) return false;
         break;
       }
@@ -1495,6 +1510,8 @@ export function canPayNonManaCosts(
         // Supported only by the spell-cost path, not battlefield activations.
         return false;
       case 'exileCardFromHand':
+      case 'opponentGainsLife':
+      case 'revealCardFromHand':
         return false;
       case 'discardSelf':
       case 'exileSelfFromGraveyard':
@@ -1813,6 +1830,9 @@ function manaSources(
         // Mana a rider adds comes from the rider's own permanent, so only plain production counts.
         ...(chars.supertypes.includes('Snow') && (first.productionSpec?.riders ?? []).length === 0
           ? { snow: true as const }
+          : {}),
+        ...(chars.types.includes('Creature') && (first.productionSpec?.riders ?? []).length === 0
+          ? { creature: true as const }
           : {}),
         ...(first.manualOnly === true || first.onlyAsInstant === true
           ? { handOnly: true as const }
@@ -2482,6 +2502,21 @@ function gameOutcomeRestricted(
   );
 }
 
+/** "Instant and sorcery spells you control have lifelink" (Heartflame Duelist), copies included. */
+export function spellHasLifelink(ctx: GameContext, entry: EngineStackObject): boolean {
+  if (entry.kind !== 'spell') return false;
+  return gatherRuleStatics(ctx).some(
+    ({ static: rule, controllerId, sourceCardId }) =>
+      rule.kind === 'spellsHaveLifelink' &&
+      controllerId === entry.controllerId &&
+      selectMatches(
+        spellCandidate(ctx, entry.controllerId, spellDefinitionOf(ctx, entry), entry.sourceCardId),
+        rule.filter,
+        { cardId: sourceCardId, controllerId },
+      ),
+  );
+}
+
 /** "Instant and sorcery spells you control have split second" (Samut, Tyrant of Naktamun). */
 function splitSecondGranted(
   ctx: GameContext,
@@ -2928,11 +2963,63 @@ export function spellHasConvoke(
 ): boolean {
   return (
     def.ruleStatics.some(
-      (rule) => rule.kind === 'convoke' || rule.kind === 'delve' || rule.kind === 'improvise',
+      (rule) =>
+        rule.kind === 'convoke' ||
+        rule.kind === 'delve' ||
+        rule.kind === 'improvise' ||
+        rule.kind === 'tapCreaturesDiscount',
     ) ||
     spellIsGranted(ctx, playerId, def, 'convoke') ||
     spellIsGranted(ctx, playerId, def, 'improvise')
   );
+}
+
+/** "Your opponents play with their hands revealed" (Telepathy): everyone sees `playerId`'s hand. */
+export function playsWithHandRevealed(ctx: GameContext, playerId: PlayerId): boolean {
+  return gatherRuleStatics(ctx).some(
+    ({ static: rule, controllerId }) =>
+      rule.kind === 'opponentsRevealHands' && controllerId !== playerId,
+  );
+}
+
+/** The opponents of `playerId` whom an effect could still have gain life. */
+export function opponentsWhoCanGainLife(ctx: GameContext, playerId: PlayerId): EnginePlayerState[] {
+  return ctx.state.players.filter(
+    (player) =>
+      player.id !== playerId &&
+      !player.hasLost &&
+      !playerLifeLocked(ctx, player.id) &&
+      !lifeGainProhibited(ctx, player.id),
+  );
+}
+
+/** "You can spend mana of any type to cast creature spells" (Vizier of the Menagerie). */
+function spendsAnyTypeToCast(ctx: GameContext, playerId: PlayerId, spell: SpellBeingCast): boolean {
+  return gatherRuleStatics(ctx).some(
+    ({ static: rule, controllerId, sourceCardId }) =>
+      rule.kind === 'spendAnyTypeToCast' &&
+      controllerId === playerId &&
+      selectMatches(spellCandidate(ctx, playerId, spell.def, spell.cardId), rule.filter, {
+        cardId: sourceCardId,
+        controllerId,
+      }),
+  );
+}
+
+/**
+ * `cost` with what the rules say about the mana paying it: any type of mana (Vizier of the
+ * Menagerie), or only mana creatures made (Myr Superion).
+ */
+export function spellCostAsSpent(
+  ctx: GameContext,
+  playerId: PlayerId,
+  spell: SpellBeingCast,
+  cost: ParsedManaCost,
+): ParsedManaCost {
+  const spent = spendsAnyTypeToCast(ctx, playerId, spell) ? anyTypeCost(cost) : cost;
+  return spell.def.ruleStatics.some((rule) => rule.kind === 'onlyCreatureMana')
+    ? { ...spent, onlyCreatureMana: true }
+    : spent;
 }
 
 /** Does "artifact spells you cast have convoke" (Chief Engineer) or its improvise twin apply? */
@@ -3008,7 +3095,16 @@ export function convokeSourcesFor(
           return [{ cardId: perm.cardId, units: [['C']], costs: [{ kind: 'tap' }], convoke: true }];
         })
       : [];
-  return [...convoke, ...improvise, ...delve];
+  // Explosive Singularity: each creature tapped takes {1} off, which is generic mana it pays.
+  const discount =
+    def !== undefined && def.ruleStatics.some((rule) => rule.kind === 'tapCreaturesDiscount')
+      ? convokeCreatureSources(ctx, playerId).flatMap((source): ManaSource[] =>
+          [...convoke, ...improvise].some((other) => other.cardId === source.cardId)
+            ? []
+            : [{ ...source, units: [['C']] }],
+        )
+      : [];
+  return [...convoke, ...improvise, ...discount, ...delve];
 }
 
 /** The aid a cost's mana component allows, if any. */
@@ -3368,5 +3464,11 @@ export function lifeBudget(ctx: GameContext, player: EnginePlayerState, reserved
     life: playerLifeLocked(ctx, player.id) ? 0 : player.life - reserved,
     factor: lossFactor(ctx, player.id, 'loseLife'),
     moreToPay: reserved > 0,
+    ...(gatherRuleStatics(ctx).some(
+      ({ static: rule, controllerId }) =>
+        rule.kind === 'payLifeForBlackMana' && controllerId === player.id,
+    )
+      ? { blackForLife: true as const }
+      : {}),
   };
 }

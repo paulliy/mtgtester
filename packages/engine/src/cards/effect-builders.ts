@@ -1,3 +1,4 @@
+import type { Value } from './value';
 import type { AbilityCost, AlternativeCast, Effect, SearchDestination } from './ability';
 import type { Selector } from './selector';
 import type { ParsedManaCost } from '../mana/cost';
@@ -127,9 +128,9 @@ export function searchLibraryCards(
 export function graveyardAlternativeCost(
   mechanic: 'flashback' | 'escape',
   manaCost: ParsedManaCost,
-  configuration: { description: string; costs?: AbilityCost[] },
+  configuration: { description: string; costs?: AbilityCost[]; discount?: Value },
 ): AlternativeCast {
-  fields(configuration, ['description', 'costs']);
+  fields(configuration, ['description', 'costs', 'discount']);
   if (!['flashback', 'escape'].includes(mechanic))
     throw new Error('effect builder: unsupported graveyard casting mechanic');
   const issues: { path: string; message: string }[] = [];
@@ -149,6 +150,7 @@ export function graveyardAlternativeCost(
     ...(configuration.costs === undefined || configuration.costs.length === 0
       ? {}
       : { costs: configuration.costs.map((cost) => ({ ...cost })) }),
+    ...(configuration.discount === undefined ? {} : { discount: configuration.discount }),
     ...(mechanic === 'flashback' ? { exileOnResolution: true } : { escaped: true }),
     description: configuration.description,
   };

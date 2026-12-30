@@ -10,6 +10,7 @@
 
 import type { OracleCard } from '@mtg/shared';
 import type { Effect } from '../ability';
+import { allOf, ofType } from '../selector';
 import type { Value } from '../value';
 import { parseDynamicCountValue } from './amount';
 import { parseCounterTotal } from './counter-totals';
@@ -95,12 +96,27 @@ export function parseForEachCount(noun: string, card: OracleCard): Value | null 
   if (text === 'poison counter your opponents have') return { kind: 'poisonCountersOfOpponents' };
   if (/^opponent who has more cards in (?:their )?hand than you$/.test(text))
     return { kind: 'opponentsWithCardsInHand' };
+  // "For each token you control" (For the Common Good).
+  if (/^(?:creature )?token you control$/.test(text))
+    return parseDynamicCountValue(`the number of ${text.replace('token', 'tokens')}`, card);
   // "for each card in your hand / graveyard" (Countervailing Winds): the plural count.
   if (/^card in your (?:hand|graveyard)$/.test(text))
     return parseDynamicCountValue(`the number of cards ${text.slice('card '.length)}`, card);
+  if (text === 'instant and sorcery card in your graveyard')
+    return parseDynamicCountValue(
+      'the number of instant and sorcery cards in your graveyard',
+      card,
+    );
   // "For each time you've cast a commander from the command zone this game" (Font of Magic).
   if (/^time you've cast (?:a|your) commander from the command zone this game$/.test(text))
     return { kind: 'commanderCastCount' };
+  // "For each creature that attacked this turn" (Rowdy Research), whoever controls it.
+  if (text === 'creature that attacked this turn')
+    return {
+      kind: 'countPermanents',
+      selector: allOf(ofType('Creature'), { kind: 'attackedThisTurn' }),
+      scope: 'all',
+    };
   const counters = parseCounterTotal(text, card);
   if (counters !== null) return counters;
   return parseDynamicCountValue(`the number of ${text}`, card);

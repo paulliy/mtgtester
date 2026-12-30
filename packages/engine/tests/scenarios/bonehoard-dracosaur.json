@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "card": "Bonehoard Dracosaur",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "bonehoard-dracosaur-land-and-nonland",
+      "title": "Bonehoard Dracosaur: a land and a nonland",
+      "clauses": [2],
+      "instructions": ["In P1's upkeep, Bonehoard Dracosaur exiles Forest and Scenario Bear."],
+      "expectedOutcome": "P1 creates a Dinosaur for the land and a Treasure for the nonland card.",
+      "continue": {
+        "throughUpkeeps": 4
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Bonehoard Dracosaur"],
+          "libraryTop": ["Forest", "Scenario Bear"]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Forest", "Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Dinosaur", "Treasure"]
+          }
+        }
+      ]
+    }
+  ]
+}

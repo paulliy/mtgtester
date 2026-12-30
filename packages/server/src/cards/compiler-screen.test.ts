@@ -81,8 +81,11 @@ describe('compiler screen: replay of the committed trials', () => {
 
   it('keeps every confirmed rule tied to a refusal whose reason names the gap', () => {
     const screen = loadScreen();
-    for (const rule of screen.active)
-      expect(screen.confirmedBy[rule.id]?.length ?? 0, rule.id).toBeGreaterThan(0);
+    // A list, because no rule is active once the engine covers every gap the trials confirmed.
+    const unconfirmed = screen.active.filter(
+      (rule) => (screen.confirmedBy[rule.id]?.length ?? 0) === 0,
+    );
+    expect(unconfirmed.map((rule) => rule.id)).toEqual([]);
   });
 });
 

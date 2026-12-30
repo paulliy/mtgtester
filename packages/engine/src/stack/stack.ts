@@ -32,7 +32,7 @@ import {
   stackObjectDepth,
 } from '../state/objects';
 import { roomDoorOf } from '../cards/spell-faces';
-import { spellDefinitionOf, stackSourceTraits } from '../state/queries';
+import { spellDefinitionOf, spellHasLifelink, stackSourceTraits } from '../state/queries';
 import type {
   EngineCardObject,
   EngineObject,
@@ -229,8 +229,15 @@ function* resolveTop(ctx: GameContext): GameGen<void> {
           ...(top.kind === 'spell' ? { resolvingStackObject: top } : {}),
           ...(top.sourceColors !== undefined ? { lastKnownColors: top.sourceColors } : {}),
           ...(top.kind === 'spell' ? { lastKnownTypes: stackSourceTraits(ctx, top).types } : {}),
-          ...(top.sourceDamageKeywords !== undefined
-            ? { lastKnownDamageKeywords: top.sourceDamageKeywords }
+          ...(top.sourceDamageKeywords !== undefined || spellHasLifelink(ctx, top)
+            ? {
+                lastKnownDamageKeywords: [
+                  ...new Set([
+                    ...(top.sourceDamageKeywords ?? []),
+                    ...(spellHasLifelink(ctx, top) ? (['lifelink'] as const) : []),
+                  ]),
+                ],
+              }
             : {}),
           ...(top.ninjutsu === undefined ? {} : { ninjutsu: top.ninjutsu }),
         },

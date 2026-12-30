@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "card": "Cloudstone Curio",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{2}{R}",
+      "power": "3",
+      "toughness": "3"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "cloudstone-curio-shared-type",
+      "title": "Cloudstone Curio: a permanent of the same type",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Bear and return Scenario Ogre."],
+      "expectedOutcome": "Scenario Ogre returns to P1's hand. The Forest shares no type with Scenario Bear, so it isn't offered.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Bear"],
+          "battlefield": ["Cloudstone Curio", "Forest", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Ogre/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear", "Forest"]
+          }
+        }
+      ]
+    }
+  ]
+}

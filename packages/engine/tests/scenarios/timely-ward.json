@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "card": "Timely Ward",
+  "supportCards": [
+    {
+      "name": "Scenario Leader",
+      "typeLine": "Legendary Creature — Human",
+      "manaCost": "{3}{G}{W}",
+      "oracleText": "",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Ruin",
+      "typeLine": "Instant",
+      "manaCost": "{B}",
+      "oracleText": "Destroy target creature."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "timely-ward-save-commander",
+      "title": "Timely Ward: save your commander at instant speed",
+      "clauses": [1, 2, 3],
+      "instructions": [
+        "P2 casts Scenario Ruin on your commander, Scenario Leader. Cast Timely Ward on it in response."
+      ],
+      "expectedOutcome": "Scenario Leader survives with indestructible.",
+      "turn": {
+        "player": "P2",
+        "number": 5
+      },
+      "commanders": {
+        "P1": ["Scenario Leader"]
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Timely Ward"],
+          "battlefield": ["Scenario Leader", "Plains", "Plains", "Plains"]
+        },
+        "P2": {
+          "hand": ["Scenario Ruin"],
+          "battlefield": ["Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "/^Cast Scenario Ruin/",
+          "targets": ["Scenario Leader"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Timely Ward/",
+          "targets": ["Scenario Leader"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Leader", "Timely Ward"]
+          }
+        },
+        {
+          "keywords": {
+            "card": "Scenario Leader",
+            "has": ["indestructible"]
+          }
+        }
+      ]
+    }
+  ]
+}

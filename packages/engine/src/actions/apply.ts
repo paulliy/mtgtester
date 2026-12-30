@@ -12,7 +12,11 @@ import {
 } from '../casting/cast';
 
 export { queueWardTriggers, queueBecomesTargetedTriggers } from '../casting/cast';
-import { activationManaSources, activationReservation } from '../mana/activation';
+import {
+  activationManaSources,
+  activationReservation,
+  handReturnChoices,
+} from '../mana/activation';
 
 /**
  * Applying a chosen priority action: playing a land, casting a spell (with auto-payment),
@@ -31,7 +35,7 @@ import {
 
 import { evaluateCondition } from '../cards/condition';
 import { mdfcLandFaceDefinition } from '../cards/spell-faces';
-import type { AbilityCost } from '../cards/definition';
+import type { Ability, AbilityCost } from '../cards/definition';
 import type { DecisionOutcome, GameGen } from '../decisions';
 import {
   payAbilityCosts,
@@ -65,6 +69,7 @@ import {
   activationCostReductionFor,
   manaSourcesFor,
   colorsOf,
+  gatherRuleStatics,
   getDefByOracleId,
   abilityOfPermanent,
   targetingFromDefinition,
@@ -92,6 +97,16 @@ import {
 } from './legal';
 import { breakYieldsForStop } from '../turn/stops';
 import { announceProvisionalUse, provisionalUseOf } from '../state/provisional-use';
+
+/** "Put this card from your hand onto the battlefield" means the card as it is now (CR 400.7). */
+function bindHandSource(ability: Ability, objectId: ObjectId): Ability {
+  return {
+    ...ability,
+    effects: ability.effects.map((effect) =>
+      effect.op === 'putSourceFromHandOntoBattlefield' ? { ...effect, objectId } : effect,
+    ),
+  };
+}
 
 /** Run an activation's cost payment, returning the life paid as part of it (Verrak). */
 function* withLifePaidTally<T>(ctx: GameContext, pay: GameGen<T>): GameGen<[T, number]> {
@@ -324,7 +339,7 @@ function* applyPriorityActionBody(
         const def = getDefByOracleId(ctx, card.oracleId, card.name);
         const activated = zoneActivatedAbilities(ctx, card, 'hand')[payload.index];
         if (activated === undefined) throw new Error('engine bug: activated ability index invalid');
-        const ability = bindAnnouncedX(activated.ability, payload.x ?? 0);
+        const ability = bindHandSource(bindAnnouncedX(activated.ability, payload.x ?? 0), card.id);
 
         // CR 601.2c — targets first, then costs. Same validation as the battlefield path below.
         const targets: ObjectId[] = [];
@@ -386,11 +401,33 @@ function* applyPriorityActionBody(
                 payload.x,
               );
             }
+            // Urban Retreat: which creature is settled first, so no mana ability sacrifices it.
+            const returnable = handReturnChoices(ctx, player, card, activated.costs, manaCost);
+            const returning =
+              returnable === null
+                ? null
+                : yield* chooseCard(ctx, {
+                    player: player.id,
+                    cards: returnable,
+                    type: 'returnToHand',
+                    verb: 'Return',
+                    prompt: `${card.name}: choose a permanent to return to its owner's hand as an activation cost.`,
+                  });
+            if (returnable !== null && returning === null)
+              throw new Error('engine bug: return cost became unpayable');
             if (totalPips(manaCost) > 0) {
-              yield* payManaCost(ctx, player, manaCost, {
-                kind: 'activateAbility',
-                sourceOracleId: card.oracleId,
-              });
+              yield* payManaCost(
+                ctx,
+                player,
+                manaCost,
+                { kind: 'activateAbility', sourceOracleId: card.oracleId },
+                [],
+                new Set(returning === null ? [] : [returning.id]),
+              );
+            }
+            if (returning !== null) {
+              emit(ctx, 'returnToHand', { target: returning.name, source: card.name });
+              yield* moveObject(ctx, returning, { zone: 'hand' });
             }
             if (activated.costs.some((c) => c.kind === 'returnUnblockedAttacker')) {
               // Ninjutsu (CR 702.49a): return an unblocked attacker you control. What it was
@@ -938,6 +975,23 @@ function* applyPriorityActionBody(
       // "Whenever you fully unlock a Room" (CR 709.5i): the Room had one door and got the other.
       if (hadOneDoor && perm.unlockedDoors?.length === 2)
         queuePlayerTriggersForEvent(ctx, 'fullyUnlocksRoom', player.id);
+      return;
+    }
+
+    case 'paySearchTax': {
+      const perm = s.battlefield.find((candidate) => candidate.id === payload.objectId);
+      const rule = gatherRuleStatics(ctx).find(
+        (entry) => entry.static.kind === 'playersCantSearch' && entry.sourceCardId === perm?.cardId,
+      )?.static;
+      if (
+        perm === undefined ||
+        rule?.kind !== 'playersCantSearch' ||
+        perm.searchTaxPaidByThisTurn?.includes(player.id) === true
+      )
+        throw new Error('illegal action: nothing to pay for');
+      yield* payManaCost(ctx, player, rule.ignoreCost);
+      (perm.searchTaxPaidByThisTurn ??= []).push(player.id);
+      emit(ctx, 'searchTaxPaid', { player: player.id, name: perm.name }, player.id);
       return;
     }
 

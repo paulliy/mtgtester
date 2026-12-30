@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "card": "Muraganda Petroglyphs",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Bird",
+      "typeLine": "Creature — Bird",
+      "manaCost": "{1}",
+      "oracleText": "Flying",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "muraganda-petroglyphs-enters",
+      "title": "Muraganda Petroglyphs: only creatures with no abilities",
+      "clauses": [1],
+      "instructions": ["Cast Muraganda Petroglyphs."],
+      "expectedOutcome": "Scenario Bear is a 4/4 and Scenario Bird is still a 1/1.",
+      "seats": {
+        "P1": {
+          "hand": ["Muraganda Petroglyphs"],
+          "battlefield": ["Scenario Bear", "Scenario Bird", "Forest", "Forest", "Forest", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Muraganda Petroglyphs/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 4,
+            "toughness": 4
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Bird",
+            "power": 1,
+            "toughness": 1
+          }
+        }
+      ]
+    }
+  ]
+}

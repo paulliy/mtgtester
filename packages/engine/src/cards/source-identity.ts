@@ -18,6 +18,8 @@ export interface SourceCastState {
   castFromGraveyard?: boolean;
   /** Cast, from a zone that is not its owner's hand (Otterball Antics). */
   castFromElsewhereThanHand?: boolean;
+  /** The zone a resolving spell was cast from; a copy wasn't cast. */
+  spellCastFrom?: string;
 }
 
 /** Private rules facts for one incarnation; never exposed by player/spectator projections. */
@@ -30,6 +32,8 @@ export interface ObjectFacts extends SourceCastState {
   oracleText?: string;
   manaCost?: string | null;
   candidate: SelectorCandidate;
+  /** The cards it was blocking, for "target creature it's blocking" (Tinder Wall). */
+  blockedCardIds?: readonly string[];
   power: number;
   toughness: number;
   manaValue: number;
@@ -205,6 +209,13 @@ export function copiedStandIn(copiable: CopiableState): EnginePermanent {
   } as unknown as EnginePermanent;
 }
 
+/** The cards of the attackers `permanent` is blocking. */
+export function blockedCardIds(ctx: GameContext, permanent: EnginePermanent): string[] {
+  if (permanent.blocking === null) return [];
+  const ids = [permanent.blocking, ...(permanent.alsoBlocking ?? [])];
+  return ctx.state.battlefield.filter((perm) => ids.includes(perm.id)).map((perm) => perm.cardId);
+}
+
 export function captureObjectFacts(ctx: GameContext, permanent: EnginePermanent): ObjectFacts {
   const chars = computeCharacteristics(ctx, permanent);
   const candidate = candidateOf(ctx, permanent, chars);
@@ -261,6 +272,7 @@ export function captureObjectFacts(ctx: GameContext, permanent: EnginePermanent)
     escaped: permanent.escaped === true,
     ...(permanent.evoked === true ? { evoked: true } : {}),
     ...(permanent.impended === true ? { impended: true } : {}),
+    ...(permanent.blocking === null ? {} : { blockedCardIds: blockedCardIds(ctx, permanent) }),
     ...(attachedAuraControllerIds.length === 0 ? {} : { attachedAuraControllerIds }),
     ...(permanent.attachedTo === null ? {} : { attachedToObjectId: permanent.attachedTo }),
     copiable: copiableStateOf(permanent),

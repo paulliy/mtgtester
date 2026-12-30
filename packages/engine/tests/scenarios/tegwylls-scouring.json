@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "card": "Tegwyll's Scouring",
+  "supportCards": [
+    {
+      "name": "Scenario Blimp",
+      "typeLine": "Creature — Bird",
+      "manaCost": "{1}",
+      "oracleText": "Flying",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "tegwylls-scouring-flash",
+      "title": "Tegwyll’s Scouring: tap three flying creatures to cast it on another turn",
+      "clauses": [1, 2],
+      "instructions": ["On P2’s turn, cast Tegwyll’s Scouring and tap your three Scenario Blimps."],
+      "expectedOutcome": "Every creature is destroyed, and you have three Faerie Rogues.",
+      "turn": {
+        "player": "P2",
+        "number": 5
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Tegwyll's Scouring"],
+          "battlefield": [
+            "Scenario Blimp",
+            "Scenario Blimp",
+            "Scenario Blimp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp"
+          ]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Tegwyll's Scouring/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Tap Scenario Blimp/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Tap Scenario Blimp/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Blimp", "Scenario Blimp", "Scenario Blimp"]
+          }
+        },
+        {
+          "event": {
+            "type": "tokenCreated",
+            "count": 3
+          }
+        }
+      ]
+    }
+  ]
+}

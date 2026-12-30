@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "card": "Myr Superion",
+  "supportCards": [
+    {
+      "name": "Scenario Druid",
+      "typeLine": "Creature — Elf Druid",
+      "manaCost": "{1}",
+      "oracleText": "{T}: Add {C}{C}.",
+      "power": "1",
+      "toughness": "1"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "myr-superion-creature-mana",
+      "title": "Myr Superion: mana from creatures only",
+      "clauses": [1],
+      "instructions": ["Cast Myr Superion with Scenario Druid’s mana."],
+      "expectedOutcome": "Scenario Druid is tapped, and your Island isn’t.",
+      "seats": {
+        "P1": {
+          "hand": ["Myr Superion"],
+          "battlefield": ["Island", "Scenario Druid"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Myr Superion/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Myr Superion"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Scenario Druid",
+            "equals": true
+          }
+        },
+        {
+          "tapped": {
+            "card": "Island",
+            "equals": false
+          }
+        }
+      ]
+    }
+  ]
+}

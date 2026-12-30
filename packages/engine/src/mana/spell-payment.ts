@@ -15,9 +15,10 @@ import {
   canBeSacrificedAsCost,
   lifeBudget,
   lossFactor,
+  opponentsWhoCanGainLife,
 } from '../state/queries';
 import type { EnginePlayerState, GameContext } from '../state/types';
-import { planPayment, planWithMostSnow } from './cost';
+import { planPayment, planWithMostColors, planWithMostSnow } from './cost';
 import type { ManaSource, ParsedManaCost, PaymentPlan } from './cost';
 import { needsStatefulManaPayment, planStatefulManaPayment } from './stateful-payment';
 import { countWork } from '../work-counters';
@@ -50,6 +51,7 @@ export interface SpellPaymentChoice {
     | 'returnPermanentToHand'
     | 'removeAnyCounterFromAmong'
     | 'discardCard'
+    | 'revealCardFromHand'
     | 'exileCardFromHand'
     | 'exileOtherCardsFromGraveyard';
   objectId: ObjectId;
@@ -68,7 +70,7 @@ interface ChoiceGroup {
   ordinal: number;
   kind: SpellPaymentChoice['kind'];
   candidates: { id: ObjectId; cardId: string }[];
-  resource: 'tap' | 'consume' | 'counter';
+  resource: 'tap' | 'consume' | 'counter' | 'reveal';
 }
 
 /**
@@ -115,6 +117,12 @@ export function planSpellPayment(
       lifePaid += cost.amount;
       if (cost.amount > 0) lifeNeeded = lifeLost + cost.amount;
       lifeLost += cost.amount * lossMultiplier;
+      continue;
+    }
+    if (cost.kind === 'opponentGainsLife') {
+      // An opponent who can't gain life can't be the one (CR 119.7).
+      if (request.activation === true || opponentsWhoCanGainLife(ctx, player.id).length === 0)
+        return null;
       continue;
     }
     let candidates: ChoiceGroup['candidates'];
@@ -200,6 +208,17 @@ export function planSpellPayment(
               selectMatches(cardZoneCandidate(ctx, card, player.id), cost.selector, source)),
         );
         break;
+      case 'revealCardFromHand':
+        // Revealing it uses nothing up: the card may also be discarded for another cost.
+        if (request.activation === true) return null;
+        kind = cost.kind;
+        resource = 'reveal';
+        candidates = player.hand.filter(
+          (card) =>
+            card.cardId !== request.sourceCardId &&
+            selectMatches(cardZoneCandidate(ctx, card, player.id), cost.selector, source),
+        );
+        break;
       case 'exileOtherCardsFromGraveyard':
         kind = cost.kind;
         count = cost.count;
@@ -240,6 +259,7 @@ export function planSpellPayment(
   const taps = new Set<string>();
   const consumed = new Set<string>();
   const uncountered = new Set<string>();
+  const revealed = new Set<string>();
   const choices: SpellPaymentChoice[] = [];
   const allows = allowanceFor(
     ctx,
@@ -316,6 +336,12 @@ export function planSpellPayment(
       const countsSnowMana =
         request.spellDefinition?.spellAbility !== undefined &&
         JSON.stringify(request.spellDefinition.spellAbility).includes('"snowManaSpent"');
+      const countsColors =
+        request.spellDefinition !== undefined &&
+        JSON.stringify([
+          request.spellDefinition.spellAbility,
+          request.spellDefinition.entersWithCounters,
+        ]).includes('"colorsOfManaSpent"');
       const planWithout = (left: ReadonlySet<string>, tappers: ReadonlyMap<string, string>) =>
         statefulMana
           ? planStatefulManaPayment(
@@ -350,7 +376,7 @@ export function planSpellPayment(
               lifeNeeded,
               request.energyAlternativeCost ?? 0,
             )
-          : (countsSnowMana ? planWithMostSnow : planPayment)(
+          : (countsSnowMana ? planWithMostSnow : countsColors ? planWithMostColors : planPayment)(
               request.mana,
               player.manaEntries,
               usableFrom(player, sources, left, tappers),
@@ -378,7 +404,9 @@ export function planSpellPayment(
     const fixed = prefix.find(
       (choice) => choice.costIndex === group.costIndex && choice.ordinal === group.ordinal,
     );
-    const used = { tap: taps, consume: consumed, counter: uncountered }[group.resource];
+    const used = { tap: taps, consume: consumed, counter: uncountered, reveal: revealed }[
+      group.resource
+    ];
     for (const candidate of group.candidates) {
       if (used.has(candidate.cardId) || (fixed !== undefined && candidate.id !== fixed.objectId))
         continue;
@@ -531,7 +559,9 @@ export function* chooseSpellPayment(
               ? 'Remove a counter from'
               : kind === 'discardCard'
                 ? 'Discard'
-                : 'Exile';
+                : kind === 'revealCardFromHand'
+                  ? 'Reveal'
+                  : 'Exile';
     const chosen = yield* chooseCard(ctx, {
       player: player.id,
       prompt: `${player.id}: choose a card to ${verb.toLowerCase()} as ${request.activation === true ? 'an activation' : 'a spell'} cost.`,

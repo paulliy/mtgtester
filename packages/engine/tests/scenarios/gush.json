@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "card": "Gush",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "gush-return-islands",
+      "title": "Gush: return two Islands instead of paying mana",
+      "clauses": [1, 2],
+      "instructions": ["Cast Gush by returning both of your Islands to your hand."],
+      "expectedOutcome": "You drew two cards, and both Islands are in your hand.",
+      "seats": {
+        "P1": {
+          "hand": ["Gush"],
+          "battlefield": ["Island", "Island"],
+          "libraryTop": ["Forest", "Swamp", "Scenario Bear", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Gush/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Return to hand Island/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island", "Island"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "lacks": ["Island"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Gush"]
+          }
+        }
+      ]
+    }
+  ]
+}

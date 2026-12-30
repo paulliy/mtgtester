@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "card": "Fevered Visions",
+  "supportCards": [
+    {
+      "name": "Scenario Colossus",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{5}{G}",
+      "power": "6",
+      "toughness": "6"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "fevered-visions-opponent-with-four",
+      "title": "Fevered Visions: an opponent with four cards",
+      "clauses": [1],
+      "instructions": ["Pass P2's turn. P2 has three cards in hand and draws a fourth."],
+      "expectedOutcome": "P2 draws a card and is dealt 2 damage.",
+      "turn": {
+        "player": "P2"
+      },
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true,
+        "throughNextTurn": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Fevered Visions"]
+        },
+        "P2": {
+          "hand": ["Scenario Colossus", "Scenario Colossus", "Scenario Colossus"],
+          "libraryTop": ["Forest"]
+        }
+      },
+      "script": [],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        }
+      ]
+    }
+  ]
+}

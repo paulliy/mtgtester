@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "card": "Hive Mind",
+  "supportCards": [
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "hive-mind-others-copy",
+      "title": "Hive Mind: every other player copies it",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Salve."],
+      "expectedOutcome": "Every player gains 3 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Salve"],
+          "battlefield": ["Hive Mind", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Salve/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 43
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 43
+          }
+        },
+        {
+          "life": {
+            "player": "P4",
+            "equals": 43
+          }
+        }
+      ]
+    }
+  ]
+}

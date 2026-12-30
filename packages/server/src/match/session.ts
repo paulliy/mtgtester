@@ -2067,7 +2067,13 @@ export class MatchSession {
       // Making mana by hand alone is no reason to stop, as the engine's own quiet-window rule
       // says (ADR 0030).
       legalActions.every((action) =>
-        ['pass', 'passAndYieldTurn', 'yieldToAbility', 'activateManaAbility'].includes(action.type),
+        [
+          'pass',
+          'passAndYieldTurn',
+          'yieldToAbility',
+          'activateManaAbility',
+          'paySearchTax',
+        ].includes(action.type),
       )
     ) {
       // Only the player's explicit preference removes optional choices. Keep costs, targeting,

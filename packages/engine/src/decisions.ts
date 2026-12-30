@@ -44,6 +44,7 @@ export interface EngineActionOption {
   /**
    * Set on a mana ability activated by hand while mana only a player can make by hand (Wall of
    * Roots) would pay for something not on offer yet: the priority window is worth stopping for.
+   * Also on paying to search despite Leonin Arbiter while something on the stack searches a library.
    */
   unlocksPlay?: true;
 }
@@ -108,7 +109,11 @@ function isPassOption(opt: EngineActionOption): boolean {
  * One marked `unlocksPlay` has something to spend it on.
  */
 export function isQuietPriorityOption(opt: EngineActionOption): boolean {
-  return isPassOption(opt) || (opt.type === 'activateManaAbility' && opt.unlocksPlay !== true);
+  return (
+    isPassOption(opt) ||
+    ((opt.type === 'activateManaAbility' || opt.type === 'paySearchTax') &&
+      opt.unlocksPlay !== true)
+  );
 }
 
 /**

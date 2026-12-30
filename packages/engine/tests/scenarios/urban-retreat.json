@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "card": "Urban Retreat",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "urban-retreat-from-hand",
+      "title": "Urban Retreat: a second land this turn",
+      "clauses": [1, 2, 3],
+      "instructions": [
+        "Activate Urban Retreat in your hand, returning the tapped Scenario Bear, then play a Forest too."
+      ],
+      "expectedOutcome": "Urban Retreat is on the battlefield tapped, and Scenario Bear is in your hand.",
+      "seats": {
+        "P1": {
+          "hand": ["Urban Retreat", "Forest"],
+          "battlefield": [
+            {
+              "card": "Scenario Bear",
+              "tapped": true
+            },
+            "Wastes",
+            "Wastes"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Urban Retreat/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Play Forest/"
+        }
+      ],
+      "expect": [
+        {
+          "tapped": {
+            "card": "Urban Retreat",
+            "equals": true
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Forest"]
+          }
+        }
+      ]
+    }
+  ]
+}

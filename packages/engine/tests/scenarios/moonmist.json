@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "card": "Moonmist",
+  "supportCards": [
+    {
+      "name": "Scenario Wolf",
+      "typeLine": "Creature — Wolf",
+      "manaCost": "{1}",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "moonmist-wolves-only",
+      "title": "Moonmist: only Wolves deal combat damage",
+      "clauses": [1],
+      "instructions": ["Cast Moonmist, then attack P2 with Scenario Wolf and Scenario Bear."],
+      "expectedOutcome": "Only Scenario Wolf's 3 damage is dealt.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Moonmist"],
+          "battlefield": ["Forest", "Forest", "Scenario Wolf", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Moonmist/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        }
+      ]
+    }
+  ]
+}

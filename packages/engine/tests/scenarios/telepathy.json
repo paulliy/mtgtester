@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "card": "Telepathy",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "telepathy-reveal-hands",
+      "title": "Telepathy: see your opponents’ hands",
+      "clauses": [1],
+      "instructions": ["Cast Telepathy, then look at P2’s hand."],
+      "expectedOutcome": "Scenario Bear and Scenario Ogre show in P2’s hand.",
+      "seats": {
+        "P1": {
+          "hand": ["Telepathy"],
+          "battlefield": ["Island"]
+        },
+        "P2": {
+          "hand": ["Scenario Bear", "Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Telepathy/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Telepathy"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "hand",
+            "has": ["Scenario Bear", "Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

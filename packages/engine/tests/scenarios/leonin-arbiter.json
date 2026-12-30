@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "card": "Leonin Arbiter",
+  "supportCards": [
+    {
+      "name": "Scenario Harvest",
+      "typeLine": "Sorcery",
+      "manaCost": "{G}",
+      "oracleText": "Search your library for a creature card, reveal it, put it into your hand, then shuffle."
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "leonin-arbiter-no-search",
+      "title": "Leonin Arbiter: the search finds nothing",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Harvest with your only land."],
+      "expectedOutcome": "Scenario Bear is still in your library.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Harvest"],
+          "battlefield": ["Leonin Arbiter", "Forest"],
+          "libraryTop": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Harvest/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "lacks": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "library",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Harvest"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "leonin-arbiter-pay",
+      "title": "Leonin Arbiter: pay {2} to search",
+      "clauses": [1],
+      "instructions": [
+        "Cast Scenario Harvest. While it waits, pay {2} to ignore Leonin Arbiter, then find Scenario Bear."
+      ],
+      "expectedOutcome": "Scenario Bear is in your hand.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Harvest"],
+          "battlefield": ["Leonin Arbiter", "Forest", "Forest", "Forest"],
+          "libraryTop": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Harvest/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Pay .2.: ignore Leonin Arbiter/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Bear/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Bear"]
+          }
+        }
+      ]
+    }
+  ]
+}

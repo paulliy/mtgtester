@@ -1,0 +1,459 @@
+{
+  "schemaVersion": 1,
+  "source": "packages/server/fixtures/edhrec-pinned-oracle.json",
+  "pinnedAt": "2026-12-24",
+  "cards": [
+    {
+      "sha256": "b5cb69f5cee09a2a19a798244b4f65a41dbba5df4a6408e80232eeceb6384d00",
+      "card": {
+        "oracleId": "8da29533-f389-4bc2-ab9b-b469f893a362",
+        "scryfallId": "ad9d426f-5870-42bb-a589-9218f7e35d62",
+        "name": "Cactus Preserve",
+        "manaCost": null,
+        "cmc": 0,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Land — Desert",
+        "supertypes": [],
+        "types": [
+          "Land"
+        ],
+        "subtypes": [
+          "Desert"
+        ],
+        "oracleText": "This land enters tapped.\n{T}: Add one mana of any type that a land you control could produce.\n{3}: Until end of turn, this land becomes an X/X green Plant creature with reach, where X is the greatest mana value among your commanders. It's still a land.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "3c3c1f4a8d3bae16380cb89a8c85f326debb9abbbdf7da76d0a244a1333b91ca",
+      "card": {
+        "oracleId": "7cea5b12-9483-4142-9efa-735305581e73",
+        "scryfallId": "2b60f18e-4709-4b91-a342-74eb3fca71e1",
+        "name": "Caduceus, Staff of Hermes",
+        "manaCost": "{2}{W}",
+        "cmc": 3,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Legendary Artifact — Equipment",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [
+          "Equipment"
+        ],
+        "oracleText": "Equipped creature has lifelink.\nAs long as you have 30 or more life, equipped creature gets +5/+5 and has indestructible and \"Prevent all damage that would be dealt to this creature.\"\nEquip {W}{W}",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Equip"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "66fab105197b4b99c1e05f944c4674cc45a294a139ecd6b58f77d2a45246b5d9",
+      "card": {
+        "oracleId": "3ca07da2-29a1-40ce-a7f3-4838e95ca1d9",
+        "scryfallId": "811b283f-22f3-47b1-a802-11dc8c25d0ee",
+        "name": "Heartflame Duelist // Heartflame Slash",
+        "manaCost": "{1}{W}",
+        "cmc": 2,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "R",
+          "W"
+        ],
+        "typeLine": "Creature — Human Knight",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Knight"
+        ],
+        "oracleText": "Instant and sorcery spells you control have lifelink.",
+        "power": "3",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "adventure",
+        "commanderLegality": "legal",
+        "isBasicLand": false,
+        "backFace": {
+          "name": "Heartflame Slash",
+          "typeLine": "Instant — Adventure",
+          "oracleText": "Heartflame Slash deals 3 damage to any target. (Then exile this card. You may cast the creature later from exile.)",
+          "manaCost": "{2}{R}",
+          "colors": [
+            "R"
+          ],
+          "power": null,
+          "toughness": null,
+          "loyalty": null,
+          "defense": null
+        }
+      }
+    },
+    {
+      "sha256": "45669ceb2edbccd8e706c10f9dc1b41e471bdd833147f91f1b96a5f7c8a1013f",
+      "card": {
+        "oracleId": "cbe3a4e7-5dbe-4f58-8ee6-a1762b65acfd",
+        "scryfallId": "4f087b1c-97e0-4379-a94d-beac53685314",
+        "name": "K'rrik, Son of Yawgmoth",
+        "manaCost": "{4}{B/P}{B/P}{B/P}",
+        "cmc": 7,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Legendary Creature — Phyrexian Horror Minion",
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Phyrexian",
+          "Horror",
+          "Minion"
+        ],
+        "oracleText": "({B/P} can be paid with either {B} or 2 life.)\nLifelink\nFor each {B} in a cost, you may pay 2 life rather than pay that mana.\nWhenever you cast a black spell, put a +1/+1 counter on K'rrik.",
+        "power": "2",
+        "toughness": "2",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Lifelink"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "71af3b5398d496e1786163fcd27ccf650e7e39eb5f21be5398e549194bd05334",
+      "card": {
+        "oracleId": "43dac6fa-4cdf-49ec-9e11-2e5e8f9f928b",
+        "scryfallId": "290c6036-02a3-43fa-b0d4-af3818794c3c",
+        "name": "Myr Superion",
+        "manaCost": "{2}",
+        "cmc": 2,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact Creature — Myr",
+        "supertypes": [],
+        "types": [
+          "Artifact",
+          "Creature"
+        ],
+        "subtypes": [
+          "Myr"
+        ],
+        "oracleText": "Spend only mana produced by creatures to cast this spell.",
+        "power": "5",
+        "toughness": "6",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "47a75bff53ca247027071120b4db12e5dd155489721b5d59c710c9b16f6f490a",
+      "card": {
+        "oracleId": "58a2d15f-1b4b-4303-b524-8cc0d1b3e7d2",
+        "scryfallId": "66376402-2b5b-4568-a507-e2f1dc367a54",
+        "name": "Painful Truths",
+        "manaCost": "{2}{B}",
+        "cmc": 3,
+        "colors": [
+          "B"
+        ],
+        "colorIdentity": [
+          "B"
+        ],
+        "typeLine": "Sorcery",
+        "supertypes": [],
+        "types": [
+          "Sorcery"
+        ],
+        "subtypes": [],
+        "oracleText": "Converge — You draw X cards and lose X life, where X is the number of colors of mana spent to cast this spell.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Converge"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "d2a298792c60417e02b5d5ae541839623f55cf6fbc53779375a493371c3f895c",
+      "card": {
+        "oracleId": "72e8d67a-41e6-4074-bcbd-b54ead995237",
+        "scryfallId": "e4beb84e-9eb9-48a2-932a-91fbbf218b5b",
+        "name": "Pentad Prism",
+        "manaCost": "{2}",
+        "cmc": 2,
+        "colors": [],
+        "colorIdentity": [],
+        "typeLine": "Artifact",
+        "supertypes": [],
+        "types": [
+          "Artifact"
+        ],
+        "subtypes": [],
+        "oracleText": "Sunburst (This artifact enters with a charge counter on it for each color of mana spent to cast it.)\nRemove a charge counter from this artifact: Add one mana of any color.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Sunburst"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "d579efb08a6f802486ae6567985136df6631d97132886df7d406833229734cc7",
+      "card": {
+        "oracleId": "60dabe9e-4872-4aec-9e8e-35358b3b7dd5",
+        "scryfallId": "3586c558-fb74-41ba-9ce0-0269154a9205",
+        "name": "Riders of Gavony",
+        "manaCost": "{2}{W}{W}",
+        "cmc": 4,
+        "colors": [
+          "W"
+        ],
+        "colorIdentity": [
+          "W"
+        ],
+        "typeLine": "Creature — Human Knight",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Human",
+          "Knight"
+        ],
+        "oracleText": "Vigilance\nAs this creature enters, choose a creature type.\nHuman creatures you control have protection from creatures of the chosen type.",
+        "power": "3",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Vigilance"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "55f57f74b0f2753875f86014ab43609b93560d2446ccf591ab3aca765f33e064",
+      "card": {
+        "oracleId": "cb66c5ec-e7a4-4bd2-b825-6c9b846ba40d",
+        "scryfallId": "45ea8ca1-612d-4984-8572-06710d38bfa6",
+        "name": "Silvergill Adept",
+        "manaCost": "{1}{U}",
+        "cmc": 2,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Creature — Merfolk Wizard",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Merfolk",
+          "Wizard"
+        ],
+        "oracleText": "As an additional cost to cast this spell, reveal a Merfolk card from your hand or pay {3}.\nWhen this creature enters, draw a card.",
+        "power": "2",
+        "toughness": "1",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "f72eae7e8320288940ba60f5df4a67cba3060e83b1d02d7e952d6a862910493e",
+      "card": {
+        "oracleId": "e0aa6ce0-ca31-433b-ac6c-32b8675cdb71",
+        "scryfallId": "72204934-f5aa-4559-8f7e-7b0b223580d0",
+        "name": "Spellskite",
+        "manaCost": "{2}",
+        "cmc": 2,
+        "colors": [],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Artifact Creature — Phyrexian Horror",
+        "supertypes": [],
+        "types": [
+          "Artifact",
+          "Creature"
+        ],
+        "subtypes": [
+          "Phyrexian",
+          "Horror"
+        ],
+        "oracleText": "{U/P}: Change a target of target spell or ability to this creature. ({U/P} can be paid with either {U} or 2 life.)",
+        "power": "0",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "9c11af4997fa88c39148cba51a9f88576979348b68078891107512ebfdf8aab4",
+      "card": {
+        "oracleId": "d2e647ac-717f-46e6-baa8-6a793e7bdc32",
+        "scryfallId": "ce03b4b4-612b-4fc9-b063-b0d367712eaf",
+        "name": "Telepathy",
+        "manaCost": "{U}",
+        "cmc": 1,
+        "colors": [
+          "U"
+        ],
+        "colorIdentity": [
+          "U"
+        ],
+        "typeLine": "Enchantment",
+        "supertypes": [],
+        "types": [
+          "Enchantment"
+        ],
+        "subtypes": [],
+        "oracleText": "Your opponents play with their hands revealed.",
+        "power": null,
+        "toughness": null,
+        "loyalty": null,
+        "defense": null,
+        "keywords": [],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "06f39307b3ea19196cd7c5c6f7e93c5bfb55d60342b830bdb825b0b06f5061c3",
+      "card": {
+        "oracleId": "dd2f698c-b3b4-4dc8-9950-9be03ca7dc9e",
+        "scryfallId": "1e62598f-0a91-4cfd-9a28-c3bda61c9ead",
+        "name": "Tinder Wall",
+        "manaCost": "{G}",
+        "cmc": 1,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G",
+          "R"
+        ],
+        "typeLine": "Creature — Plant Wall",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Plant",
+          "Wall"
+        ],
+        "oracleText": "Defender (This creature can't attack.)\nSacrifice this creature: Add {R}{R}.\n{R}, Sacrifice this creature: It deals 2 damage to target creature it's blocking.",
+        "power": "0",
+        "toughness": "3",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Defender"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    },
+    {
+      "sha256": "577882537bb2a80174d68787202fe46026199ebbf35221edb04c4fc93bdf0ae0",
+      "card": {
+        "oracleId": "1c70b9d8-b04e-48f8-a4e0-12ce077d22f2",
+        "scryfallId": "af57728e-6f64-4df1-bdf8-55137b8d129e",
+        "name": "Tributary Instructor",
+        "manaCost": "{3}{G}",
+        "cmc": 4,
+        "colors": [
+          "G"
+        ],
+        "colorIdentity": [
+          "G"
+        ],
+        "typeLine": "Creature — Merfolk Shaman",
+        "supertypes": [],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Merfolk",
+          "Shaman"
+        ],
+        "oracleText": "Mentor (Whenever this creature attacks, put a +1/+1 counter on target attacking creature with lesser power.)\nWhenever a creature you control with a +1/+1 counter on it dies, draw a card.",
+        "power": "4",
+        "toughness": "4",
+        "loyalty": null,
+        "defense": null,
+        "keywords": [
+          "Mentor"
+        ],
+        "layout": "normal",
+        "commanderLegality": "legal",
+        "isBasicLand": false
+      }
+    }
+  ]
+}

@@ -12,7 +12,7 @@ import { evaluateCondition } from '../cards/condition';
 import { chooseCard } from '../effects/choose';
 import { computeCharacteristics, matchesSelector } from '../effects/continuous';
 import { endCombatCleanup, runCombatPhase } from '../combat/combat';
-import type { EnginePermanent } from '../state/types';
+import type { EnginePermanent, EnginePlayerState } from '../state/types';
 import type { GameGen } from '../decisions';
 import { addSagaLoreCounters, drawCards, endUntilEotEffects } from '../effects/resolve';
 import { emit, debug } from '../log/log';
@@ -114,6 +114,7 @@ function* untapStep(ctx: GameContext, skipped: boolean): GameGen<void> {
     player.landsPlayedThisTurn = 0;
     player.cardsDrawnThisTurn = 0;
     delete player.drawEventsThisTurn;
+    delete player.nextDrawsReplaced;
     delete player.manaSpentThisTurn;
     player.cardsDrawnThisDrawStep = 0;
     player.spellsCastThisTurn = 0;
@@ -152,6 +153,7 @@ function* untapStep(ctx: GameContext, skipped: boolean): GameGen<void> {
     if (perm.attackedThisTurn === true) perm.attackedThisTurn = false;
     if (perm.timesAttackedThisTurn !== undefined) delete perm.timesAttackedThisTurn;
     if (perm.plusCountersPutByThisTurn !== undefined) delete perm.plusCountersPutByThisTurn;
+    if (perm.searchTaxPaidByThisTurn !== undefined) delete perm.searchTaxPaidByThisTurn;
     if (perm.exertedThisTurn !== undefined) delete perm.exertedThisTurn;
     if (perm.damagedByThisTurn !== undefined) delete perm.damagedByThisTurn;
     if (perm.targetedByControllerThisTurn !== undefined) delete perm.targetedByControllerThisTurn;
@@ -580,6 +582,30 @@ function queueMonarchTrigger(ctx: GameContext): void {
   debug(ctx, 'stack', `monarch end-step trigger queued: ${monarchId}`);
 }
 
+/**
+ * CR 728.1: rad counters' inherent ability — "At the beginning of each player's precombat main
+ * phase, if that player has one or more rad counters, that player mills that many cards. For each
+ * nonland card milled this way, that player loses 1 life and removes one rad counter from
+ * themselves." It uses the stack, and with no counters left as it resolves it does nothing.
+ */
+function queueRadiationTrigger(ctx: GameContext, player: EnginePlayerState): void {
+  if ((player.counters?.['rad'] ?? 0) <= 0) return;
+  ctx.state.pendingTriggers.push({
+    controllerId: player.id,
+    sourceCardId: 'radiation',
+    sourceOracleId: '' as never,
+    sourceName: 'Radiation',
+    ability: {
+      kind: 'triggered',
+      targets: [],
+      effects: [{ op: 'radiation' }],
+      description:
+        'Mill cards equal to your rad counters. For each nonland card milled this way, you lose 1 life and remove one rad counter.',
+    },
+  });
+  debug(ctx, 'stack', `radiation trigger queued: ${player.id}`);
+}
+
 /** Begin the postcombat main phase: the phase event, then "at the beginning of your main phase". */
 export function beginPostcombatMain(ctx: GameContext): void {
   setPhase(ctx, 'postcombatMain', null);
@@ -805,6 +831,7 @@ export function* runBeginningAndPrecombatMain(ctx: GameContext): GameGen<void> {
   // "your first main phase" is the precombat one specifically, so it gets its own event
   // alongside the both-mains `mainPhase` above rather than replacing it.
   queueStepTriggers(ctx, 'precombatMain');
+  queueRadiationTrigger(ctx, ap);
   yield* runPrioritySequence(ctx);
   emptyManaPools(ctx);
 }

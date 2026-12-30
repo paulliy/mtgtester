@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "card": "Motivated Pony",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Snack",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Create a Food token."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "motivated-pony-food-bonus",
+      "title": "Motivated Pony: more if a Food entered",
+      "clauses": [2],
+      "instructions": [
+        "Cast Scenario Snack for a Food, then attack P2 with Motivated Pony and Scenario Bear."
+      ],
+      "expectedOutcome": "Each attacker gets +3/+3 in all, and P2 loses 11 life.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Snack"],
+          "battlefield": ["Motivated Pony", "Scenario Bear", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Snack/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 29
+          }
+        }
+      ]
+    }
+  ]
+}

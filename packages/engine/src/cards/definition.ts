@@ -209,6 +209,8 @@ export interface CardDefinition {
    * as-enters choice is made.
    */
   entersWithCountersAfterChoice?: Record<string, import('./value').Value>;
+  /** "As this creature enters, roll X d6": it enters with that many counters (Neverwinter Hydra). */
+  entersWithDiceTotal?: { counter: string; dice: import('./value').Value; sides: number };
   /** Additional counters applied by static replacement effects as another permanent enters. */
   additionalCountersOnEntry?: {
     affects: import('./selector').Selector;

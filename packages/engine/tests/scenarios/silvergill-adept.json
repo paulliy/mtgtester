@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "card": "Silvergill Adept",
+  "supportCards": [
+    {
+      "name": "Scenario Merfolk",
+      "typeLine": "Creature — Merfolk",
+      "manaCost": "{1}{U}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "silvergill-adept-reveal",
+      "title": "Silvergill Adept: reveal another Merfolk",
+      "clauses": [1, 2],
+      "instructions": ["Cast Silvergill Adept with two Islands by revealing Scenario Merfolk."],
+      "expectedOutcome": "You drew a card, and Scenario Merfolk is still in your hand.",
+      "seats": {
+        "P1": {
+          "hand": ["Silvergill Adept", "Scenario Merfolk"],
+          "battlefield": ["Island", "Island"],
+          "libraryTop": ["Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Silvergill Adept/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Silvergill Adept"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Merfolk", "Forest"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "card": "Admiral's Order",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Volley",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target attacking creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "admirals-order-raid",
+      "title": "Admiral’s Order: {U} after attacking",
+      "clauses": [1, 2],
+      "instructions": [
+        "Attack P2 with Scenario Bear. P2 aims Scenario Volley at it. Cast Admiral’s Order with one Island."
+      ],
+      "expectedOutcome": "Scenario Volley is countered, so P2 is at 38 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Admiral's Order"],
+          "battlefield": ["Scenario Bear", "Island"]
+        },
+        "P2": {
+          "hand": ["Scenario Volley"],
+          "battlefield": ["Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P2",
+          "choose": "/^Cast Scenario Volley/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Admiral's Order/",
+          "targets": ["Scenario Volley"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Volley"]
+          }
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      }
+    }
+  ]
+}

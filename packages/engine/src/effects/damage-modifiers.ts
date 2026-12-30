@@ -16,7 +16,7 @@ import { emit } from '../log/log';
 import { cardOption, plainOption, presentedSource } from '../present';
 import { createToken, queuePlayerTriggersForEvent, removeShieldCounter } from '../state/objects';
 import { counterCount } from '../state/counters';
-import { playerProtectedFromEverything } from '../state/phasing';
+import { playerProtectedFromEverything, playerProtectedFromSourceOf } from '../state/phasing';
 import {
   gatherRuleStatics,
   hasProtectionFrom,
@@ -127,11 +127,15 @@ export function collectDamageModifiers(ctx: GameContext, event: DamageEvent): Da
 
   // Protection from everything (Teferi's Protection): all damage to the player is prevented,
   // combat or not, while the player's shield lasts.
-  if (recipient.kind === 'player' && playerProtectedFromEverything(ctx, recipient.player.id)) {
+  if (
+    recipient.kind === 'player' &&
+    playerProtectedFromSourceOf(ctx, recipient.player.id, event.source.controllerId)
+  ) {
+    const everything = playerProtectedFromEverything(ctx, recipient.player.id);
     modifiers.push({
       kind: 'prevention',
       id: 'protectionFromEverything',
-      label: 'Protection from everything: prevent the damage',
+      label: `Protection from ${everything ? 'everything' : 'opponents'}: prevent the damage`,
       reason: 'protectionFromEverything',
       outcomeBearing: false,
     });

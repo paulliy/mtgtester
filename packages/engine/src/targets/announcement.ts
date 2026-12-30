@@ -55,6 +55,9 @@ export function countTargetsCanComplete(
     if (
       (spec.totalManaValueAtMost !== undefined ||
         spec.shareCreatureType === true ||
+        spec.totalPowerAtMost !== undefined ||
+        spec.differentNames === true ||
+        spec.equalToughness === true ||
         spec.differentControllers === true) &&
       picked.some(
         (id, offset) => !withinGroupLimits(ctx, spec, picked.slice(0, offset), [id]).includes(id),

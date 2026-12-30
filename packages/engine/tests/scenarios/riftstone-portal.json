@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "card": "Riftstone Portal",
+  "supportCards": [
+    {
+      "name": "Scenario Growth",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}{G}",
+      "oracleText": "You gain 3 life."
+    },
+    {
+      "name": "Scenario Trinket",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "riftstone-portal-colorless",
+      "title": "Riftstone Portal: colorless mana",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Trinket with Riftstone Portal."],
+      "expectedOutcome": "Scenario Trinket is on the battlefield.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Trinket"],
+          "battlefield": ["Riftstone Portal"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Trinket/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Trinket"]
+          }
+        },
+        {
+          "tapped": {
+            "card": "Riftstone Portal",
+            "equals": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "riftstone-portal-graveyard",
+      "title": "Riftstone Portal: green mana from Islands",
+      "clauses": [2],
+      "instructions": [
+        "Riftstone Portal is in your graveyard. Cast Scenario Growth with two Islands."
+      ],
+      "expectedOutcome": "You have 43 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Growth"],
+          "battlefield": ["Island", "Island"],
+          "graveyard": ["Riftstone Portal"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Growth/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        }
+      ]
+    }
+  ]
+}

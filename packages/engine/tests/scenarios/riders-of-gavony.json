@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "card": "Riders of Gavony",
+  "supportCards": [
+    {
+      "name": "Scenario Squire",
+      "typeLine": "Creature — Human",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "riders-of-gavony-ogres",
+      "title": "Riders of Gavony: Ogres can’t block your Humans",
+      "clauses": [1, 2, 3],
+      "instructions": [
+        "Cast Riders of Gavony and choose Ogre. Then attack P2 with Scenario Squire."
+      ],
+      "expectedOutcome": "Scenario Ogre can’t block, so P2 is at 38 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Riders of Gavony"],
+          "battlefield": ["Scenario Squire", "Plains", "Plains", "Plains", "Plains"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Riders of Gavony/"
+        },
+        {
+          "player": "P1",
+          "choose": "Ogre"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "keywords": {
+            "card": "Riders of Gavony",
+            "has": ["vigilance"]
+          }
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      }
+    }
+  ]
+}

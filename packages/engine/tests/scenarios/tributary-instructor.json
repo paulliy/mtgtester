@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "card": "Tributary Instructor",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Giant",
+      "typeLine": "Creature — Giant",
+      "manaCost": "{2}{G}{G}",
+      "oracleText": "",
+      "power": "5",
+      "toughness": "5"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "tributary-instructor-mentor",
+      "title": "Tributary Instructor: mentor a smaller attacker",
+      "clauses": [1, 2],
+      "instructions": [
+        "Attack P2 with Tributary Instructor and Scenario Bear. P2 blocks Scenario Bear with Scenario Giant."
+      ],
+      "expectedOutcome": "Scenario Bear got a +1/+1 counter, so you drew a card when it died.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Tributary Instructor", "Scenario Bear"],
+          "libraryTop": ["Forest"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Giant"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "P2"]
+        },
+        {
+          "player": "P2",
+          "choose": "Declare blockers",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Forest"]
+          }
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      }
+    }
+  ]
+}

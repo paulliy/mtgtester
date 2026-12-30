@@ -33,6 +33,7 @@ import {
   ofSupertype,
   ofType,
   readsAnnouncedX,
+  withKeyword,
 } from '../selector';
 import { noteSlotFailure } from './diagnostics';
 
@@ -230,11 +231,18 @@ function parseActivationCostsUntraced(costText: string, card?: OracleCard): Abil
     }
     // "Return a land you control to its owner's hand" (Meloku), "Return an Elf you control …"
     // (Wirewood Symbiote).
-    const returned = part.match(/^return an? ([a-z]+) you control to its owner's hand$/);
+    const returned = part.match(/^return an? (tapped )?([a-z]+) you control to its owner's hand$/);
     if (returned !== null) {
-      const noun = card === undefined ? null : permanentNoun(returned[1] as string, card);
+      const noun = card === undefined ? null : permanentNoun(returned[2] as string, card);
       if (noun === null) return null;
-      costs.push({ kind: 'returnPermanentToHand', selector: allOf(noun, YOURS) });
+      costs.push({
+        kind: 'returnPermanentToHand',
+        selector: allOf(
+          noun,
+          YOURS,
+          ...(returned[1] === undefined ? [] : [{ kind: 'tapped' as const }]),
+        ),
+      });
       continue;
     }
     // "Exile a creature you control" (Food Chain).
@@ -345,7 +353,7 @@ function parseActivationCostsUntraced(costText: string, card?: OracleCard): Abil
       continue;
     }
     const tapOthers = part.match(
-      /^tap (two|three|four|five|six|seven|eight|nine|ten) untapped (.+) you control$/,
+      /^tap (two|three|four|five|six|seven|eight|nine|ten) untapped (.+) you control( with flying)?$/,
     );
     if (tapOthers !== null) {
       const count = parseAmount(tapOthers[1] as string) as number;
@@ -358,7 +366,11 @@ function parseActivationCostsUntraced(costText: string, card?: OracleCard): Abil
       if (type === null && subtype === null) return null;
       costs.push({
         kind: 'tapOthers',
-        selector: allOf(type !== null ? ofType(type) : ofSubtype(subtype as string), YOURS),
+        selector: allOf(
+          type !== null ? ofType(type) : ofSubtype(subtype as string),
+          YOURS,
+          ...(tapOthers[3] === undefined ? [] : [withKeyword('flying')]),
+        ),
         count,
         // "{T}, Tap ten untapped Elves you control" (Lathril): the tapped source isn't one of them.
         ...(type === null && /\{t\}/.test(costText) ? {} : { allowSelf: true }),
@@ -540,6 +552,16 @@ function parseActivationCostsUntraced(costText: string, card?: OracleCard): Abil
       costs.push({ kind: 'payEnergy', amount: Number(payEnergy[1]) });
       continue;
     }
+    if (part === 'remove a time counter from a permanent you control or suspended card you own') {
+      costs.push({
+        kind: 'removeCountersFromAmong',
+        counter: 'time',
+        count: 1,
+        selector: YOURS,
+        orSuspended: true,
+      });
+      continue;
+    }
     // "Remove a +1/+1 counter from a creature you control" (Sage of Fables): the counter comes off
     // any matching permanent you control, chosen as the cost is paid.
     const fromAmong = part.match(
@@ -600,17 +622,59 @@ function parseNonManaAlternativeCostUntraced(
   line: string,
   card: OracleCard,
 ): { costs: AbilityCost[]; manaCost?: ParsedManaCost; condition?: Condition } | null {
-  const match = line.match(
-    /^(if it's not your turn, )?you may (.+) rather than pay (?:this spell's|its) mana cost(?: if (.+))?$/,
+  const plain = line.match(
+    /^you may (.+) rather than pay (?:this spell's|its) mana cost(?: if (.+))?$/,
   );
-  if (match === null) return null;
+  // "If you attacked this turn, you may pay {U} rather than pay …" (Admiral's Order).
+  const fronted = line.match(
+    /^if (.+?), you may (.+) rather than pay (?:this spell's|its) mana cost$/,
+  );
+  // "If you control a Forest, rather than pay this spell's mana cost, you may …" (Invigorate).
+  const inverted = line.match(/^if (.+?), rather than pay this spell's mana cost, you may (.+)$/);
+  const payment = plain?.[1] ?? fronted?.[2] ?? inverted?.[2];
+  if (payment === undefined) return null;
   // "... if there are thirteen or more creatures on the battlefield" (Blasphemous Edict): a
   // condition on choosing the alternative cost, checked as the spell is cast.
-  const trailing = match[3] === undefined ? undefined : parseConditionClause(match[3], card);
-  if (trailing === null) return null;
+  const when = plain?.[2] ?? fronted?.[1] ?? inverted?.[1];
+  const condition: Condition | null | undefined =
+    when === undefined
+      ? undefined
+      : when === "it's not your turn"
+        ? { kind: 'notYourTurn' }
+        : parseConditionClause(when, card);
+  if (condition === null) return null;
   const costs: AbilityCost[] = [];
   let manaCost: ParsedManaCost | undefined;
-  for (const part of (match[2] as string).split(' and ')) {
+  const parts = payment
+    // "Discard an Island card and another card" (Foil).
+    .replace(/^(discard an? .+ card) and another card$/, '$1 and discard a card')
+    .split(' and ');
+  for (const part of parts) {
+    // "Return an Island you control to its owner's hand" (Daze), "return two Islands …" (Gush).
+    const returned = part.match(
+      /^return (an?|two|three) ([a-z]+?)(s?) you control to (?:its|their) owner's hand$/,
+    );
+    if (returned !== null) {
+      const count = parseAmount(returned[1] as string);
+      const noun = permanentNoun(returned[2] as string, card);
+      if (count === null || noun === null || count > 1 !== (returned[3] === 's')) return null;
+      for (let i = 0; i < count; i++)
+        costs.push({ kind: 'returnPermanentToHand', selector: allOf(noun, YOURS) });
+      continue;
+    }
+    // "Discard a Plains card" (Abolish).
+    const discarded = part.match(/^discard an? (?:([a-z]+) )?card$/);
+    if (discarded !== null) {
+      const noun = discarded[1] === undefined ? undefined : permanentNoun(discarded[1], card);
+      if (noun === null) return null;
+      costs.push({ kind: 'discardCard', ...(noun === undefined ? {} : { selector: noun }) });
+      continue;
+    }
+    const opponentGains = part.match(/^have an opponent gain (\d+) life$/);
+    if (opponentGains !== null) {
+      costs.push({ kind: 'opponentGainsLife', amount: Number(opponentGains[1]) });
+      continue;
+    }
     // "You may pay {B} rather than pay this spell's mana cost": a replacement mana cost.
     const pay = part.match(/^pay ((?:\{[^}]+\})+)$/);
     if (pay !== null && manaCost === undefined) {
@@ -652,9 +716,6 @@ function parseNonManaAlternativeCostUntraced(
     return null;
   }
   if (costs.length === 0 && manaCost === undefined) return null;
-  if (match[1] !== undefined && trailing !== undefined) return null;
-  const condition: Condition | undefined =
-    match[1] !== undefined ? { kind: 'notYourTurn' } : trailing;
   return {
     costs,
     ...(manaCost !== undefined ? { manaCost } : {}),
@@ -681,6 +742,7 @@ function parseSpellAdditionalCostUntraced(line: string): AbilityCost[] | null {
  */
 export function parseSpellAdditionalCostChoices(
   line: string,
+  card?: OracleCard,
 ): Array<{ description: string; costs: AbilityCost[] }> | null {
   const m = line.match(/^as an additional cost to cast this spell, (.+)$/i);
   if (m === null) return null;
@@ -697,6 +759,17 @@ export function parseSpellAdditionalCostChoices(
       choices.push({
         description: `pay ${(mana[1] as string).toUpperCase()}`,
         costs: [{ kind: 'mana', cost: parsed.cost }],
+      });
+      continue;
+    }
+    // "Reveal a Dinosaur card from your hand" (Thunderherd Migration).
+    const revealed = side.match(/^reveal an? ([a-z]+) card from your hand$/);
+    if (revealed !== null) {
+      const noun = card === undefined ? null : permanentNoun(revealed[1] as string, card);
+      if (noun === null) return null;
+      choices.push({
+        description: side,
+        costs: [{ kind: 'revealCardFromHand', selector: noun }],
       });
       continue;
     }

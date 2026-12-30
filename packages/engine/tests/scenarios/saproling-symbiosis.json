@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "card": "Saproling Symbiosis",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "saproling-symbiosis-flash",
+      "title": "Saproling Symbiosis: cast on another turn for {2} more",
+      "clauses": [1, 2],
+      "instructions": ["On P2’s turn, cast Saproling Symbiosis with six Forests."],
+      "expectedOutcome": "You have two Saprolings, one for each of your creatures.",
+      "turn": {
+        "player": "P2",
+        "number": 5
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Saproling Symbiosis"],
+          "battlefield": [
+            "Scenario Bear",
+            "Scenario Ogre",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Saproling Symbiosis/"
+        }
+      ],
+      "expect": [
+        {
+          "event": {
+            "type": "tokenCreated",
+            "count": 2
+          }
+        }
+      ]
+    }
+  ]
+}

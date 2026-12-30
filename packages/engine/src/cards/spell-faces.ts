@@ -11,6 +11,9 @@ export function selectedSpellDefinition(
   alternative?: AlternativeCast,
 ): CardDefinition {
   if (alternative?.kind === 'bestow') return bestowedDefinition(definition);
+  // Timely Ward cast "as though it had flash if it targets a commander".
+  if (alternative?.kind === 'nonMana' && alternative.ability !== undefined)
+    return { ...definition, spellAbility: alternative.ability };
   if (
     alternative?.kind !== 'adventure' &&
     alternative?.kind !== 'omen' &&

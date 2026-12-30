@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "card": "Abolish",
+  "supportCards": [
+    {
+      "name": "Scenario Trinket",
+      "typeLine": "Artifact",
+      "manaCost": "{1}",
+      "oracleText": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "abolish-discard-plains",
+      "title": "Abolish: discard a Plains instead of paying mana",
+      "clauses": [1, 2],
+      "instructions": ["Cast Abolish on P2’s Scenario Trinket by discarding Plains."],
+      "expectedOutcome": "Scenario Trinket is destroyed, and Plains is in your graveyard.",
+      "seats": {
+        "P1": {
+          "hand": ["Abolish", "Plains"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Trinket"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Abolish/",
+          "targets": ["Scenario Trinket"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Trinket"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Abolish", "Plains"]
+          }
+        }
+      ]
+    }
+  ]
+}

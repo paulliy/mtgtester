@@ -29,9 +29,10 @@ const cardNamed = (name: string): OracleCard => {
   return row.card;
 };
 
-/** A real checked patch from the queue: Dragonwing Glider's compiled For Mirrodin! trigger. */
-const GLIDER = 'Dragonwing Glider';
-const GLIDER_PATCH = 'docs/reviews/card-compiler-trial-02/patches/dragonwing-glider.json';
+/** A real checked patch from the queue: Trenzalore Clocktower's compiled activated ability. */
+const CLOCKTOWER = 'Trenzalore Clocktower';
+const CLOCKTOWER_PATCH =
+  'docs/reviews/card-compiler-trial-chunk-005/patches/trenzalore-clocktower.json';
 
 const sha = (text: string): string => createHash('sha256').update(text).digest('hex');
 
@@ -49,23 +50,23 @@ interface Entry {
 
 /** A temporary repository root holding a queue, its patch files and an optional demotion list. */
 function fixtureRoot(
-  build: (glider: Entry, patchText: string) => { entries: Entry[]; demoted?: unknown },
+  build: (clocktower: Entry, patchText: string) => { entries: Entry[]; demoted?: unknown },
 ): string {
   const root = mkdtempSync(join(tmpdir(), 'provisional-'));
-  const patchText = readFileSync(join(REPO, GLIDER_PATCH), 'utf8');
+  const patchText = readFileSync(join(REPO, CLOCKTOWER_PATCH), 'utf8');
   mkdirSync(join(root, 'patches'), { recursive: true });
-  writeFileSync(join(root, 'patches/glider.json'), patchText);
-  const glider: Entry = {
-    name: GLIDER,
-    oracleId: cardNamed(GLIDER).oracleId,
+  writeFileSync(join(root, 'patches/clocktower.json'), patchText);
+  const clocktower: Entry = {
+    name: CLOCKTOWER,
+    oracleId: cardNamed(CLOCKTOWER).oracleId,
     source: 'compiler@test',
     status: 'compiled-checked',
     handledLines: (JSON.parse(patchText) as { handledLines: string[] }).handledLines,
-    patch: 'patches/glider.json',
+    patch: 'patches/clocktower.json',
     patchSha256: sha(patchText),
     review: null,
   };
-  const { entries, demoted } = build(glider, patchText);
+  const { entries, demoted } = build(clocktower, patchText);
   mkdirSync(join(root, 'docs/reviews'), { recursive: true });
   writeFileSync(
     join(root, 'docs/reviews/compiled-card-queue.json'),
@@ -76,22 +77,22 @@ function fixtureRoot(
   return root;
 }
 
-const cards = (): OracleCard[] => [cardNamed(GLIDER)];
+const cards = (): OracleCard[] => [cardNamed(CLOCKTOWER)];
 
 describe('loadProvisionalCatalog', () => {
   it('admits a checked entry whose patch bytes still match, marked provisional', () => {
-    expect(interpretCard(cardNamed(GLIDER)).modeled).toBe(false);
+    expect(interpretCard(cardNamed(CLOCKTOWER)).modeled).toBe(false);
     const catalog = loadProvisionalCatalog(cards(), {
       root: fixtureRoot((b) => ({ entries: [b] })),
     });
-    expect(catalog.admitted.map((a) => a.name)).toEqual([GLIDER]);
-    const def = catalog.definitions.get(cardNamed(GLIDER).oracleId);
+    expect(catalog.admitted.map((a) => a.name)).toEqual([CLOCKTOWER]);
+    const def = catalog.definitions.get(cardNamed(CLOCKTOWER).oracleId);
     expect(def?.modeled).toBe(true);
     expect(def?.trust).toBe('provisional');
     expect(def?.trustSource).toBe('compiler@test');
     expect(catalog.admitted[0]?.source).toBe(def?.trustSource);
     // The registry is left as it was: the card is still unmodeled for everyone else.
-    expect(interpretCard(cardNamed(GLIDER)).modeled).toBe(false);
+    expect(interpretCard(cardNamed(CLOCKTOWER)).modeled).toBe(false);
   });
 
   it.each<[string, (b: Entry) => Partial<Entry>]>([
@@ -177,21 +178,21 @@ describe('opting in', () => {
     loadProvisionalCatalog(cards(), { root: fixtureRoot((b) => ({ entries: [b] })) });
 
   it('adds provisional cards to the pool only when a catalog is given, and marks them', () => {
-    const glider = cardNamed(GLIDER);
-    expect(buildSupportedPool([glider]).cards).toHaveLength(0);
-    expect(buildSupportedPool([glider]).provisional).toBeUndefined();
-    const pool = buildSupportedPool([glider], catalog());
-    expect(pool.cards.map((c) => [c.card.name, c.provisional])).toEqual([[GLIDER, true]]);
+    const clocktower = cardNamed(CLOCKTOWER);
+    expect(buildSupportedPool([clocktower]).cards).toHaveLength(0);
+    expect(buildSupportedPool([clocktower]).provisional).toBeUndefined();
+    const pool = buildSupportedPool([clocktower], catalog());
+    expect(pool.cards.map((c) => [c.card.name, c.provisional])).toEqual([[CLOCKTOWER, true]]);
   });
 
   it('pre-flights a deck as playable only with the catalog', () => {
-    const glider = cardNamed(GLIDER);
-    expect(unmodeledCardNames([glider])).toEqual([GLIDER]);
-    expect(unmodeledCardNames([glider], catalog())).toEqual([]);
+    const clocktower = cardNamed(CLOCKTOWER);
+    expect(unmodeledCardNames([clocktower])).toEqual([CLOCKTOWER]);
+    expect(unmodeledCardNames([clocktower], catalog())).toEqual([]);
   });
 
   it('opts a game in only for the provisional cards its decks hold', () => {
-    const glider = cardNamed(GLIDER);
+    const clocktower = cardNamed(CLOCKTOWER);
     const player = (cardsInDeck: OracleCard[]) => ({
       id: 'P1',
       deckId: 'd',
@@ -199,12 +200,12 @@ describe('opting in', () => {
       cards: cardsInDeck,
     });
     expect(provisionalGameConfig(catalog(), [player([])])).toEqual({});
-    expect(provisionalGameConfig(undefined, [player([glider])])).toEqual({});
-    const config = provisionalGameConfig(catalog(), [player([glider])]);
+    expect(provisionalGameConfig(undefined, [player([clocktower])])).toEqual({});
+    const config = provisionalGameConfig(catalog(), [player([clocktower])]);
     expect(config.allowProvisional).toBe(true);
-    expect(config.provisionalDefinitions?.map((d) => d.name)).toEqual([GLIDER]);
-    expect(provisionalReplayPins(catalog(), [player([glider])])).toEqual([
-      expect.objectContaining({ oracleId: glider.oracleId, source: 'compiler@test' }),
+    expect(config.provisionalDefinitions?.map((d) => d.name)).toEqual([CLOCKTOWER]);
+    expect(provisionalReplayPins(catalog(), [player([clocktower])])).toEqual([
+      expect.objectContaining({ oracleId: clocktower.oracleId, source: 'compiler@test' }),
     ]);
   });
 });

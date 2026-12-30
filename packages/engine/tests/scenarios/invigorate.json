@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "card": "Invigorate",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "invigorate-give-life",
+      "title": "Invigorate: an opponent gains 3 life instead",
+      "clauses": [1, 2],
+      "instructions": [
+        "Cast Invigorate on Scenario Bear without paying mana, and have P2 gain 3 life."
+      ],
+      "expectedOutcome": "Scenario Bear is 6/6, and P2 is at 43 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Invigorate"],
+          "battlefield": ["Forest", "Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Invigorate/",
+          "targets": ["Scenario Bear"]
+        },
+        {
+          "player": "P1",
+          "choose": "/P2/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 6,
+            "toughness": 6
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 43
+          }
+        }
+      ]
+    }
+  ]
+}

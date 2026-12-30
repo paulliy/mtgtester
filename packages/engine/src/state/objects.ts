@@ -4,16 +4,18 @@ import { EngineBudgetError } from '../errors';
 import { CLUE, FOOD, TREASURE } from '../cards/tokens';
 import { counterCount, expireCounterBoundAttackRestrictions, setCounterCount } from './counters';
 import { offBattlefieldSubtypes, offBattlefieldTypes } from './off-battlefield-types';
-import { playerProtectedFromEverything } from './phasing';
+import { playerProtectedFromSourceOf } from './phasing';
 import { roomDefinition, selectedPermanentDefinition } from '../cards/spell-faces';
 import type { RoomDoor } from '../cards/spell-faces';
 import { assertTriggerEventFamily } from '../cards/trigger-contracts';
 import {
   attackedPlaneswalker,
   keptCastChoices,
+  playsWithHandRevealed,
   spellDefinitionOf,
   canBeSacrificed,
   isModified,
+  playersInApnapOrder,
 } from './queries';
 /**
  * Object identity and zone movement (CR 400.7, brief §5.2). A card changing zones becomes
@@ -55,6 +57,7 @@ import { optionAt } from '../decisions';
 import { plainOption } from '../present';
 import { chooseCard } from '../effects/choose';
 import { chooseCounterReplacementOrder } from '../effects/counter-replacement-order';
+import { rollDice } from '../effects/dice';
 import { evaluateValueIn } from '../effects/values';
 import {
   candidateOf,
@@ -239,8 +242,10 @@ export function knownHandOf(
   viewer: EnginePlayerState,
   owner: EnginePlayerState,
 ): EngineCardObject[] {
+  if (viewer.hasLost || owner.id === viewer.id) return [];
+  if (playsWithHandRevealed(ctx, owner.id)) return [...owner.hand];
   const entries = viewer.knownHandCards;
-  if (entries === undefined || viewer.hasLost || owner.id === viewer.id) return [];
+  if (entries === undefined) return [];
   const ids = new Set(entries.filter((entry) => entry.owner === owner.id).map((e) => e.objectId));
   return owner.hand.filter((card) => ids.has(card.id));
 }
@@ -916,6 +921,7 @@ export function makePermanent(
       : {}),
     // Mana from a Treasure spent to cast it: none when it was not cast, or cast without any.
     treasureManaSpent: (obj as EngineCardObject).treasureManaSpentToCast ?? 0,
+    colorsOfManaSpent: (obj as EngineCardObject).colorsOfManaSpentToCast ?? 0,
     // How the spell that becomes it was cast (impending's time counters, CR 702.176a): the spell
     // has left the stack, and the permanent isn't on the battlefield yet.
     sourceCastState: enteringCastState(obj),
@@ -3548,7 +3554,7 @@ function enchantableHosts(
     // this implementation were not yet battlefield objects.
     if (host !== undefined && ctx.enteringTogether?.has(host.cardId) === true) return false;
     return host === undefined
-      ? !playerProtectedFromEverything(ctx, id)
+      ? !playerProtectedFromSourceOf(ctx, id, controllerId)
       : !hasProtectionFrom(ctx, host, def);
   });
 }
@@ -3738,12 +3744,22 @@ function* chooseAsItEnters(
   // "Enters with a fellowship counter on it for each creature you control of the chosen type"
   // (Banner of Kinship): part of the same entry, counted once the type is known.
   const byChoice = chars.loseAbilities ? undefined : def?.entersWithCountersAfterChoice;
-  for (const [counter, value] of Object.entries(byChoice ?? {})) {
-    const amount = evaluateValueIn(ctx, value, {
-      controllerId: perm.controllerId,
-      sourceCardId: perm.cardId,
-      notYetEntered: new Set([...(ctx.enteringTogether ?? []), perm.cardId]),
-    });
+  const scope = {
+    controllerId: perm.controllerId,
+    sourceCardId: perm.cardId,
+    notYetEntered: new Set([...(ctx.enteringTogether ?? []), perm.cardId]),
+  };
+  const chosenTotals = Object.entries(byChoice ?? {}).map(
+    ([counter, value]) => [counter, evaluateValueIn(ctx, value, scope)] as const,
+  );
+  // "As this creature enters, roll X d6" (Neverwinter Hydra).
+  const dice = chars.loseAbilities ? undefined : def?.entersWithDiceTotal;
+  if (dice !== undefined) {
+    const count = evaluateValueIn(ctx, dice.dice, { ...scope, x: perm.announcedX ?? 0 });
+    const rolls = rollDice(ctx, perm.controllerId, perm.name, count, dice.sides);
+    chosenTotals.push([dice.counter, rolls.reduce((sum, roll) => sum + roll, 0)]);
+  }
+  for (const [counter, amount] of chosenTotals) {
     if (amount <= 0) continue;
     const count = yield* chooseCounterReplacementOrder(
       ctx,
@@ -3844,6 +3860,7 @@ export function* createTokenGroups(
       withCounters?: Record<string, number>;
     }[];
   }[],
+  tapped = false,
 ): GameGen<EnginePermanent[]> {
   const orders = new Map<PlayerId, string[]>();
   const living = creators.filter(({ id }) =>
@@ -3873,7 +3890,7 @@ export function* createTokenGroups(
   const outer = ctx.enteringTogether;
   try {
     for (const [index, plan] of plans.entries()) {
-      const made = createPlannedTokens(ctx, plan.groups, plan.id, false, totals[index]).created;
+      const made = createPlannedTokens(ctx, plan.groups, plan.id, tapped, totals[index]).created;
       created.push(...made);
       ctx.enteringTogether = new Set([
         ...(ctx.enteringTogether ?? []),
@@ -5260,6 +5277,7 @@ function queueObjectEventTriggers(
             ability.effects.some(
               (effect) =>
                 effect.op === 'createTokenCopyOfEventGroupMember' ||
+                (effect.op === 'createTokenCopiesOfEach' && effect.eventGroup === true) ||
                 effect.op === 'mayReturnEventGroupMemberToHand',
             )
               ? { eventGroupIds: group.map((subject) => subject.permanent.id) }
@@ -5988,7 +6006,7 @@ export function queueCastTriggers(ctx: GameContext, spell: EngineStackObject): v
           controllerId: emblem.controllerId,
           ...emblemSource(emblem),
           sourceName: emblem.name,
-          ability: bindTriggeringStackObject(ability, spell.id),
+          ability: bindCastSpell(ctx, ability, spell),
           scope: {
             spellManaValue: manaValue,
             spellColorCount: candidate.colors.length,
@@ -6119,12 +6137,36 @@ function bindCastSpell(ctx: GameContext, unbound: Ability, spell: EngineStackObj
     (effect.op === 'conditionalEffect' && [...effect.then, ...effect.else].some(copies));
   if (!ability.effects.some(copies)) return ability;
   const snapshot = castSpellSnapshot(ctx, spell);
+  const copyCount = (effect: Extract<Effect, { op: 'copyCastSpell' }>): number => {
+    if (effect.perEarlierInstantOrSorcery === true)
+      // The spells its caster cast before it, by when each was cast, however they have left.
+      return (playerById(ctx, spell.controllerId).spellsCastThisTurnRecords ?? [])
+        .slice(0, -1)
+        .filter(({ candidate }) =>
+          candidate.types.some((type) => type === 'Instant' || type === 'Sorcery'),
+        ).length;
+    if (effect.times === undefined) return 1;
+    if (effect.times.kind !== 'const')
+      throw new Error('engine bug: a delayed spell copy count was never fixed');
+    return effect.times.n;
+  };
   const bind = (effect: Effect): Effect =>
     effect.op === 'copyCastSpell'
       ? {
           op: 'replicateCopies' as const,
-          count: 1,
+          count: copyCount(effect),
           spell: snapshot,
+          ...(effect.by === undefined
+            ? {}
+            : {
+                copiers:
+                  effect.by === 'caster'
+                    ? [spell.controllerId]
+                    : playersInApnapOrder(ctx)
+                        .map((player) => player.id)
+                        .filter((id) => id !== spell.controllerId),
+              }),
+          ...(effect.exceptNonLegendary === true ? { exceptNonLegendary: true as const } : {}),
           ...(effect.optional === true ? { optional: true as const } : {}),
           ...(effect.oncePerTurn === true ? { oncePerTurn: true as const } : {}),
           ...(effect.keepTargets === true ? { keepTargets: true as const } : {}),

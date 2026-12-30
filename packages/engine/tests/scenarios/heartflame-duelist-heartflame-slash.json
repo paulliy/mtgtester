@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "card": "Heartflame Duelist // Heartflame Slash",
+  "supportCards": [
+    {
+      "name": "Scenario Spark",
+      "typeLine": "Instant",
+      "manaCost": "{R}",
+      "oracleText": "Scenario Spark deals 3 damage to any target."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "heartflame-duelist-lifelink",
+      "title": "Heartflame Duelist: gain life from a burn spell",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Spark at P2."],
+      "expectedOutcome": "P2 is at 37 life, and you’re at 43.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Spark"],
+          "battlefield": ["Heartflame Duelist // Heartflame Slash", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Spark/",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        }
+      ]
+    }
+  ]
+}

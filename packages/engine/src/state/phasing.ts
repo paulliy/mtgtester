@@ -51,6 +51,32 @@ export function playerProtectedFromEverything(ctx: GameContext, playerId: Player
   );
 }
 
+/**
+ * Is this player protected from what `sourceControllerId` controls: from everything, or from each
+ * of their opponents (Absolute Virtue, CR 702.16k)?
+ */
+export function playerProtectedFromSourceOf(
+  ctx: GameContext,
+  playerId: PlayerId,
+  sourceControllerId: PlayerId,
+): boolean {
+  return (
+    playerProtectedFromEverything(ctx, playerId) ||
+    (sourceControllerId !== playerId &&
+      // Asked for every player target offered, and almost no card has this static.
+      ctx.state.battlefield.some((perm) =>
+        ctx.defs
+          .get(perm.oracleId)
+          ?.ruleStatics.some((rule) => rule.kind === 'controllerProtectedFromOpponents'),
+      ) &&
+      gatherRuleStatics(ctx).some(
+        (entry) =>
+          entry.static.kind === 'controllerProtectedFromOpponents' &&
+          entry.controllerId === playerId,
+      ))
+  );
+}
+
 /** CR 702.26: keep the same object, counters, attachments and choices; no zone-change event. */
 export function phaseOutControlledPermanents(ctx: GameContext, playerId: PlayerId): void {
   phaseOutPermanents(

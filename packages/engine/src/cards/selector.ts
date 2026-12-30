@@ -24,13 +24,13 @@ import { assertNever } from '../utils/assert-never';
  * Two leaves break that and are therefore **event-only**: legal in a trigger's subject, a
  * `Condition`, or a resolving spell's "each", and illegal inside a continuous effect.
  * `selectorIsEventOnly` marks them and `gatherEffects` enforces the ban. `hasKeyword` is the one
- * exception: an effect applied only in layer 7 may read keywords, which layer 6 has finished
+ * exception: an effect applied in layer 7 may read keywords, which layer 6 has finished, and one
+ * in layer 6 may too, because dependency (CR 613.8) orders that layer
  * (`selectorIsEventOnlyInLayer`).
  *
  * - `powerAtLeast` reads sublayer 7d's own output. Allowing it in a layer would mean one pump
  *   effect could change another's affected set, reinstating the dependency analysis 7d skips.
- * - `hasKeyword` reads layer 6's output. Allowing it in a layer-6 effect would let one keyword
- *   grant change another's affected set.
+ * - `hasKeyword` reads layer 6's output, so an effect in an earlier layer can't use it.
  *
  * The distinction is real, not bookkeeping: "5 damage to each creature without flying" asks its
  * question once, at a moment when keywords are already fully computed; a static ability would
@@ -77,6 +77,8 @@ export interface SelectorCandidate {
   readonly hasTapAbility?: boolean;
   /** Whether it has a mana ability (CR 605.1), on the battlefield or as a card (Moonsilver Key). */
   readonly hasManaAbility?: boolean;
+  /** It has no abilities at all, printed or granted. */
+  readonly hasNoAbilities?: boolean;
   /** EVENT-ONLY: whether its controller controls another permanent with the same name. */
   readonly sharesNameWithAnother?: boolean;
   /** Token-ness (CR 111.1). NOT event-only: no layer can change it. */
@@ -168,6 +170,8 @@ export interface SelectorSource {
   chosenOption?: string;
   /** The source's power, or its last-known power once it has left, for `powerAtMostSource`. */
   sourcePower?: number;
+  /** The attackers the source blocks, or last blocked, by card, for `blockedBySource`. */
+  sourceBlocks?: readonly string[];
   /** The source permanent's current name, for `sameNameAsSource`. */
   sourceName?: string;
 }
@@ -240,6 +244,8 @@ export type Selector =
    * unknown source power matches nothing.
    */
   | { kind: 'powerAtMostSource'; /** "with power less than ~'s power" (Lena) */ strict?: true }
+  /** "Target creature it's blocking" (Tinder Wall): the source, or as it last was once it has left. */
+  | { kind: 'blockedBySource' }
   /** "with mana value less than or equal to ~'s power" (Carmen): last known once it has left. */
   | { kind: 'manaValueAtMostSourcePower' }
   /** "with mana value 4 or less" (Sunforger) — not event-only: mana value is a printed
@@ -319,6 +325,8 @@ export type Selector =
   | { kind: 'hasTapAbility' }
   /** "an artifact card with a mana ability" (Moonsilver Key). */
   | { kind: 'hasManaAbility' }
+  /** "Creatures with no abilities" (Muraganda Petroglyphs), printed or granted. */
+  | { kind: 'hasNoAbilities' }
   /** "that doesn't have the same name as another permanent you control" (Yenna), negated. */
   | { kind: 'sharesNameWithAnother' }
   /** "a creature spell that has an Adventure" (Edgewall Innkeeper, CR 715.2): the spell's card. */
@@ -521,13 +529,18 @@ export const ENTERED_THIS_TURN: Selector = { kind: 'enteredThisTurn' };
  */
 /**
  * Whether `selector` may not be the affected set of a continuous effect applied in `layer`.
+ * Within layer 6, effects that depend on one another's keywords are ordered by CR 613.8, so
+ * "creatures you control with first strike have double strike" (Kwende) may read them.
  * Keywords are final once layer 6 is done (CR 613.1f), and an effect that applies only in layer 7
  * determines its affected set there (CR 613.6), so "other creatures you control with flying get
  * +1/+1" (Empyrean Eagle) may read them. Every other event-only leaf stays banned.
  */
 export function selectorIsEventOnlyInLayer(selector: Selector, layer: number): boolean {
-  if (layer < 7) return selectorIsEventOnly(selector);
+  if (layer === 6 && selector.kind === 'hasKeyword') return false;
+  if (layer < 6) return selectorIsEventOnly(selector);
   switch (selector.kind) {
+    case 'hasNoAbilities':
+      return layer < 7;
     case 'hasKeyword':
       return false;
     case 'allOf':
@@ -551,6 +564,7 @@ export function selectorIsEventOnly(selector: Selector): boolean {
     case 'powerEqualsToughness':
     case 'hasTapAbility':
     case 'hasManaAbility':
+    case 'hasNoAbilities':
     case 'sharesNameWithAnother':
     case 'hasAdventure':
     case 'toughnessAtLeast':
@@ -617,6 +631,7 @@ export function selectorIsEventOnly(selector: Selector): boolean {
     case 'enchantedByAnotherAura':
     case 'attachedToPermanentYouControl':
     case 'isEquipped':
+    case 'blockedBySource':
       return false;
     default:
       assertNever(selector, 'selector classification');
@@ -705,12 +720,19 @@ export function selectMatches(
       return candidate.hasAdventure === true;
     case 'hasTapAbility':
       return candidate.hasTapAbility === true;
+    case 'hasNoAbilities':
+      return candidate.hasNoAbilities === true;
     case 'hasManaAbility':
       return candidate.hasManaAbility === true;
     case 'sharesNameWithAnother':
       return candidate.sharesNameWithAnother === true;
     case 'powerEqualsToughness':
       return candidate.power !== undefined && candidate.power === candidate.toughness;
+    case 'blockedBySource':
+      return (
+        candidate.combatRole === 'attacking' &&
+        source.sourceBlocks?.includes(candidate.cardId) === true
+      );
     case 'manaValueAtMostSourcePower':
       return (
         source.sourcePower !== undefined &&
@@ -852,6 +874,21 @@ export function selectorReadsSourceIdentity(selector: Selector): boolean {
       return selector.of.some(selectorReadsSourceIdentity);
     case 'not':
       return selectorReadsSourceIdentity(selector.of);
+    default:
+      return false;
+  }
+}
+
+/** Does `selector` ask what its source is blocking (so the caller must supply it)? */
+export function selectorReadsSourceBlocks(selector: Selector): boolean {
+  switch (selector.kind) {
+    case 'blockedBySource':
+      return true;
+    case 'allOf':
+    case 'anyOf':
+      return selector.of.some(selectorReadsSourceBlocks);
+    case 'not':
+      return selectorReadsSourceBlocks(selector.of);
     default:
       return false;
   }

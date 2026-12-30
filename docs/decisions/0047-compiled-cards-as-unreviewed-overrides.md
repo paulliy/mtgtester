@@ -30,8 +30,8 @@ that were run on that one patch.
 
 1. **A compiled card may enter the card pool as `implemented-unreviewed`.** It is registered as an
    `'append'` override from the generated module
-   `packages/engine/src/cards/overrides/compiled/index.ts`, with its batch, source, trial and
-   reviewed patch hash. It is one module, not one per batch, because the viewer-evidence
+   `packages/engine/src/cards/overrides/compiled/index.ts`; its source, trial and reviewed patch
+   hash are in `provenance.ts` beside it, which the engine doesn't load. It is one module, not one per batch, because the viewer-evidence
    generators list every engine source they depend on.
    It is never reported as reviewed or as meeting the completion standard, and nothing in this ADR
    changes what `implemented-reviewed` requires.

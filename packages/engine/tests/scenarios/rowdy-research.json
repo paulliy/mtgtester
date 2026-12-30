@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "card": "Rowdy Research",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "rowdy-research-attackers",
+      "title": "Rowdy Research: two attackers take off {2}",
+      "clauses": [1, 2],
+      "instructions": [
+        "Attack P2 with both Scenario Bears, then cast Rowdy Research with five Islands."
+      ],
+      "expectedOutcome": "You drew three cards.",
+      "seats": {
+        "P1": {
+          "hand": ["Rowdy Research"],
+          "battlefield": [
+            "Scenario Bear",
+            "Scenario Bear",
+            "Island",
+            "Island",
+            "Island",
+            "Island",
+            "Island"
+          ],
+          "libraryTop": ["Forest", "Swamp", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Rowdy Research/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Forest", "Swamp", "Plains"]
+          }
+        }
+      ],
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      }
+    }
+  ]
+}

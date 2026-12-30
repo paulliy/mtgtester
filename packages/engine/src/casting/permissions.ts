@@ -1,6 +1,10 @@
 import type { PlayerId } from '@mtg/shared';
 import { evaluateCondition } from '../cards/condition';
+import type { AlternativeCast } from '../cards/ability';
 import type { CardDefinition } from '../cards/definition';
+import type { ParsedManaCost } from '../mana/cost';
+import { subtractGeneric } from '../mana/cost';
+import { evaluateValueIn } from '../effects/values';
 import { retraceCast } from '../cards/grammar/zone-grants';
 import type { EngineCardObject, EnginePlayerState, GameContext } from '../state/types';
 import { grantedGraveyardCast } from '../state/zone-grants';
@@ -155,4 +159,17 @@ export function mayCastWarped(
     card.warpedTurn !== undefined &&
     card.warpedTurn < ctx.state.turnNumber
   );
+}
+
+/** What casting `cardId` by `alternative` costs in mana, with that way's own discount taken off. */
+export function alternativeManaCost(
+  ctx: GameContext,
+  playerId: PlayerId,
+  cardId: string,
+  alternative: AlternativeCast,
+): ParsedManaCost {
+  const { manaCost, discount } = alternative;
+  if (discount === undefined) return manaCost;
+  const amount = evaluateValueIn(ctx, discount, { controllerId: playerId, sourceCardId: cardId });
+  return subtractGeneric(manaCost, Math.max(0, amount));
 }
