@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "card": "Smoldering Egg // Ashmouth Dragon",
+  "supportCards": [
+    {
+      "name": "Scenario Epic",
+      "typeLine": "Sorcery",
+      "manaCost": "{5}",
+      "oracleText": "You gain 5 life."
+    },
+    {
+      "name": "Scenario Feast",
+      "typeLine": "Sorcery",
+      "manaCost": "{2}",
+      "oracleText": "You gain 2 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "smoldering-egg-hatches",
+      "title": "Smoldering Egg // Ashmouth Dragon: seven mana hatches it",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Epic and Scenario Feast, spending seven mana."],
+      "expectedOutcome": "The Egg's seventh ember counter turns it into Ashmouth Dragon.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Epic", "Scenario Feast"],
+          "battlefield": [
+            "Smoldering Egg // Ashmouth Dragon",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Epic/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Feast/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Ashmouth Dragon"]
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 47
+          }
+        }
+      ]
+    }
+  ]
+}

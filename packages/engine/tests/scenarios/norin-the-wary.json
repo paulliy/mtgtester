@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "card": "Norin the Wary",
+  "supportCards": [
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "norin-the-wary-runs-away",
+      "title": "Norin the Wary: exiled until the end step",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Salve. Norin is exiled, then returns at the end step."],
+      "expectedOutcome": "Norin leaves, comes back, and is on the battlefield.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Salve"],
+          "battlefield": ["Norin the Wary", "Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Salve/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Norin the Wary"]
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "event": {
+            "type": "zoneChange",
+            "payload": "Norin"
+          }
+        }
+      ]
+    }
+  ]
+}

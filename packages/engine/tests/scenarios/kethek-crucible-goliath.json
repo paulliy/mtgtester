@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "card": "Kethek, Crucible Goliath",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "kethek-crucible-goliath-lesser-mana-value",
+      "title": "Kethek, Crucible Goliath: the first cheaper creature",
+      "clauses": [1],
+      "instructions": ["At your end step, sacrifice Scenario Ogre (mana value 3)."],
+      "expectedOutcome": "Scenario Bear is the first nonlegendary creature card with lesser mana value, so it enters.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Kethek, Crucible Goliath", "Scenario Ogre"],
+          "libraryTop": ["Plains", "Scenario Ogre", "Scenario Bear", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__", "__no_attack__"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Ogre/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Ogre"]
+          }
+        }
+      ]
+    }
+  ]
+}

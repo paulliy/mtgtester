@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "card": "Atraxa, Grand Unifier",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Relic",
+      "typeLine": "Artifact",
+      "manaCost": "{3}",
+      "oracleText": "{T}: Add {C}."
+    },
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    },
+    {
+      "name": "Scenario Mend",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "You gain 1 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "atraxa-grand-unifier-one-of-each-type",
+      "title": "Atraxa, Grand Unifier: a card of each type",
+      "clauses": [2],
+      "instructions": ["Cast Atraxa, then take one card of each type from the top ten."],
+      "expectedOutcome": "P1 takes a creature, an artifact, an instant, a sorcery and a land. The second Plains goes to the bottom.",
+      "seats": {
+        "P1": {
+          "hand": ["Atraxa, Grand Unifier"],
+          "battlefield": ["Plains", "Island", "Swamp", "Forest", "Forest", "Forest", "Forest"],
+          "libraryTop": [
+            "Scenario Ogre",
+            "Scenario Relic",
+            "Scenario Salve",
+            "Scenario Mend",
+            "Plains",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Atraxa, Grand Unifier/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Relic/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Ogre/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Mend/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Plains/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Salve/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Ogre", "Scenario Relic", "Scenario Salve", "Scenario Mend", "Plains"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -272,6 +272,8 @@ export type Selector =
    * so {X} or no mana cost at all never matches. Not event-only, as for the mana value.
    */
   | { kind: 'manaCostIs'; manaCosts: string[] }
+  /** "With {X} in its mana cost" (Geometer's Arthropod). */
+  | { kind: 'hasXInCost' }
   /** Does the permanent have any counter of any kind on it (Rishkar, Peema Renegade)? Not
    * event-only: counters are real state, not a layer's derived output. */
   | { kind: 'hasAnyCounter' }
@@ -618,6 +620,7 @@ export function selectorIsEventOnly(selector: Selector): boolean {
     case 'toughnessAtMostX':
     case 'manaValueParity':
     case 'manaCostIs':
+    case 'hasXInCost':
     case 'hasAnyCounter':
     case 'hasCounter':
     case 'isToken':
@@ -785,6 +788,8 @@ export function selectMatches(
     case 'toughnessAtMostX':
     case 'powerAtMostX':
       return false;
+    case 'hasXInCost':
+      return candidate.manaCostText?.includes('{X}') === true;
     case 'manaCostIs':
       return (
         typeof candidate.manaCostText === 'string' &&

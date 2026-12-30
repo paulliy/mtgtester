@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "card": "Olivia, Crimson Bride",
+  "supportCards": [
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Scenario Doom",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "olivia-crimson-bride-attacks-with-her",
+      "title": "Olivia, Crimson Bride: returned attacking, then exiled",
+      "clauses": [2],
+      "instructions": [
+        "Attack P2 with Olivia, returning Scenario Ogre, then destroy Olivia after combat."
+      ],
+      "expectedOutcome": "P2 loses 7 life. Without a legendary Vampire, Scenario Ogre is exiled.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Doom"],
+          "battlefield": ["Olivia, Crimson Bride", "Swamp"],
+          "graveyard": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "Attack P2"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Doom/",
+          "targets": ["Olivia, Crimson Bride"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "exile",
+            "has": ["Scenario Ogre"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Olivia, Crimson Bride"]
+          }
+        }
+      ]
+    }
+  ]
+}

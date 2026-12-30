@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "card": "Owlin Spiralmancer",
+  "supportCards": [
+    {
+      "name": "Scenario Surge",
+      "typeLine": "Sorcery",
+      "manaCost": "{X}{1}",
+      "oracleText": "You gain X life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "owlin-spiralmancer-copies-the-first",
+      "title": "Owlin Spiralmancer: a copy of the first {X} spell",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Surge with X = 2 and copy it."],
+      "expectedOutcome": "P1 gains 2 life twice.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Surge"],
+          "battlefield": ["Owlin Spiralmancer", "Island", "Island", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Cast Scenario Surge.*X ?= ?2\\b/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Pay|Copy|Exile|Put|Add|Do|Return|Sacrifice|Look)/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 44
+          }
+        }
+      ]
+    }
+  ]
+}

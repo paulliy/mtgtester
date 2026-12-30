@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "card": "Geometer's Arthropod",
+  "supportCards": [
+    {
+      "name": "Scenario Surge",
+      "typeLine": "Sorcery",
+      "manaCost": "{X}{1}",
+      "oracleText": "You gain X life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "geometers-arthropod-look-at-x",
+      "title": "Geometer's Arthropod: look at X cards",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Surge with X = 2, then take Island from the top two cards."],
+      "expectedOutcome": "P1 takes Island and gains 2 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Surge"],
+          "battlefield": ["Geometer's Arthropod", "Forest", "Forest", "Forest"],
+          "libraryTop": ["Plains", "Island", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Cast Scenario Surge.*X ?= ?2\\b/"
+        },
+        {
+          "player": "P1",
+          "choose": "/Island/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 42
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -408,6 +408,8 @@ export type Value =
   | { kind: 'creaturesThatConvoked' }
   /** "the greatest number of creatures a player controls" (Investigator's Journal). */
   | { kind: 'mostOnePlayerControls'; selector: Selector }
+  /** "The greatest number of creatures you control that have a creature type in common". */
+  | { kind: 'mostSharingCreatureType' }
   /** Number of times an optional additional cost was paid for the resolving/entering spell. */
   | {
       kind: 'optionalCostCount';
@@ -691,6 +693,7 @@ export function isDynamicValue(value: Value): boolean {
     case 'minusX':
     case 'creaturesThatConvoked':
     case 'mostOnePlayerControls':
+    case 'mostSharingCreatureType':
     case 'optionalCostCount':
     case 'damageDealt':
     case 'triggerCount':
@@ -916,6 +919,7 @@ export function needsScope(value: Value): boolean {
     case 'minusX':
     case 'creaturesThatConvoked':
     case 'mostOnePlayerControls':
+    case 'mostSharingCreatureType':
     case 'optionalCostCount':
     case 'damageDealt':
     case 'triggerCount':
@@ -1255,6 +1259,7 @@ export function evaluateValue(ctx: GameContext, value: Value, scope?: LayerValue
     case 'minusX':
     case 'creaturesThatConvoked':
     case 'mostOnePlayerControls':
+    case 'mostSharingCreatureType':
     case 'optionalCostCount':
     case 'damageDealt':
     case 'triggerCount':

@@ -505,6 +505,76 @@
       }
     },
     {
+      "id": "minas-morgul-dark-fortress",
+      "name": "Minas Morgul, Dark Fortress",
+      "expected": "different",
+      "origin": "chunk 002 audit: the Wraith type is a static of the land, not of the resolved ability",
+      "def": {
+        "activatedAbilities": [
+          {
+            "costs": [
+              {
+                "kind": "mana",
+                "cost": {
+                  "generic": 3,
+                  "colored": {
+                    "W": 0,
+                    "U": 0,
+                    "B": 1,
+                    "R": 0,
+                    "G": 0
+                  },
+                  "colorless": 0
+                }
+              },
+              {
+                "kind": "tap"
+              }
+            ],
+            "timing": "any",
+            "ability": {
+              "kind": "activated",
+              "targets": [
+                {
+                  "kind": "creature"
+                }
+              ],
+              "effects": [
+                {
+                  "op": "putCounters",
+                  "target": 0,
+                  "counter": "shadow",
+                  "count": 1
+                }
+              ],
+              "description": "{3}{B}, {T}: Put a shadow counter on target creature."
+            }
+          }
+        ],
+        "staticEffects": [
+          {
+            "affects": {
+              "kind": "allOf",
+              "of": [
+                {
+                  "kind": "type",
+                  "value": "Creature"
+                },
+                {
+                  "kind": "hasCounter",
+                  "counter": "shadow"
+                }
+              ]
+            },
+            "op": {
+              "layer": 4,
+              "addSubtypes": ["Wraith"]
+            }
+          }
+        ]
+      }
+    },
+    {
       "id": "scuzzback-scrounger",
       "name": "Scuzzback Scrounger",
       "expected": "same",
@@ -834,320 +904,6 @@
       }
     },
     {
-      "id": "prompto-argentum",
-      "name": "Prompto Argentum",
-      "expected": "same",
-      "origin": "pilot chunk audit: correct",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "castsSpell",
-              "caster": "you",
-              "filter": {
-                "kind": "not",
-                "of": {
-                  "kind": "type",
-                  "value": "Creature"
-                }
-              },
-              "condition": {
-                "kind": "compareValues",
-                "left": {
-                  "kind": "manaSpent"
-                },
-                "cmp": ">=",
-                "right": {
-                  "kind": "const",
-                  "n": 4
-                }
-              }
-            },
-            "optional": false,
-            "targets": [],
-            "effects": [
-              {
-                "op": "createToken",
-                "spec": {
-                  "name": "Treasure",
-                  "typeLine": "Artifact — Treasure",
-                  "types": ["Artifact"],
-                  "subtypes": ["Treasure"],
-                  "colors": [],
-                  "power": null,
-                  "toughness": null,
-                  "manaAbilities": [
-                    {
-                      "units": [["W", "U", "B", "R", "G"]],
-                      "costs": [
-                        {
-                          "kind": "tap"
-                        },
-                        {
-                          "kind": "sacrificeSelf"
-                        }
-                      ]
-                    }
-                  ]
-                },
-                "count": {
-                  "kind": "const",
-                  "n": 1
-                }
-              }
-            ],
-            "description": "Selfie Shot — Whenever you cast a noncreature spell, if at least four mana was spent to cast it, create a Treasure token."
-          }
-        ]
-      }
-    },
-    {
-      "id": "prompto-argentum~drop-effect-n",
-      "name": "Prompto Argentum",
-      "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: drop effect 0",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "castsSpell",
-              "caster": "you",
-              "filter": {
-                "kind": "not",
-                "of": {
-                  "kind": "type",
-                  "value": "Creature"
-                }
-              },
-              "condition": {
-                "kind": "compareValues",
-                "left": {
-                  "kind": "manaSpent"
-                },
-                "cmp": ">=",
-                "right": {
-                  "kind": "const",
-                  "n": 4
-                }
-              }
-            },
-            "optional": false,
-            "targets": [],
-            "effects": [],
-            "description": "Selfie Shot — Whenever you cast a noncreature spell, if at least four mana was spent to cast it, create a Treasure token."
-          }
-        ]
-      }
-    },
-    {
-      "id": "goblin-kaboomist",
-      "name": "Goblin Kaboomist",
-      "expected": "same",
-      "origin": "pilot chunk audit: correct",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "upkeep",
-              "player": "you"
-            },
-            "optional": false,
-            "targets": [],
-            "effects": [
-              {
-                "op": "createToken",
-                "count": {
-                  "kind": "const",
-                  "n": 1
-                },
-                "spec": {
-                  "name": "Land Mine",
-                  "typeLine": "Token Artifact",
-                  "types": ["Artifact"],
-                  "subtypes": [],
-                  "colors": [],
-                  "power": null,
-                  "toughness": null,
-                  "activatedAbilities": [
-                    {
-                      "costs": [
-                        {
-                          "kind": "mana",
-                          "cost": {
-                            "generic": 0,
-                            "colored": {
-                              "W": 0,
-                              "U": 0,
-                              "B": 0,
-                              "R": 1,
-                              "G": 0
-                            },
-                            "colorless": 0
-                          }
-                        },
-                        {
-                          "kind": "sacrificeSelf"
-                        }
-                      ],
-                      "timing": "any",
-                      "ability": {
-                        "kind": "activated",
-                        "targets": [
-                          {
-                            "kind": "creature",
-                            "filter": {
-                              "kind": "allOf",
-                              "of": [
-                                {
-                                  "kind": "combatRole",
-                                  "role": "attacking"
-                                },
-                                {
-                                  "kind": "not",
-                                  "of": {
-                                    "kind": "hasKeyword",
-                                    "keyword": "flying"
-                                  }
-                                }
-                              ]
-                            }
-                          }
-                        ],
-                        "effects": [
-                          {
-                            "op": "dealDamage",
-                            "target": 0,
-                            "amount": {
-                              "kind": "const",
-                              "n": 2
-                            }
-                          }
-                        ],
-                        "description": "{R}, Sacrifice this token: This token deals 2 damage to target attacking creature without flying."
-                      }
-                    }
-                  ]
-                }
-              },
-              {
-                "op": "flipCoin",
-                "onWin": [],
-                "onLose": [
-                  {
-                    "op": "dealDamage",
-                    "target": "source",
-                    "amount": {
-                      "kind": "const",
-                      "n": 2
-                    }
-                  }
-                ]
-              }
-            ],
-            "description": "At the beginning of your upkeep, create a colorless artifact token named Land Mine with \"{R}, Sacrifice this token: This token deals 2 damage to target attacking creature without flying.\" Then flip a coin. If you lose the flip, this creature deals 2 damage to itself."
-          }
-        ]
-      }
-    },
-    {
-      "id": "goblin-kaboomist~widen-target-n-to-its-kind-drop-filter-",
-      "name": "Goblin Kaboomist",
-      "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0].effects[0].spec.activatedAbilities[0].ability: widen target 0 to its kind (drop filter)",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "upkeep",
-              "player": "you"
-            },
-            "optional": false,
-            "targets": [],
-            "effects": [
-              {
-                "op": "createToken",
-                "count": {
-                  "kind": "const",
-                  "n": 1
-                },
-                "spec": {
-                  "name": "Land Mine",
-                  "typeLine": "Token Artifact",
-                  "types": ["Artifact"],
-                  "subtypes": [],
-                  "colors": [],
-                  "power": null,
-                  "toughness": null,
-                  "activatedAbilities": [
-                    {
-                      "costs": [
-                        {
-                          "kind": "mana",
-                          "cost": {
-                            "generic": 0,
-                            "colored": {
-                              "W": 0,
-                              "U": 0,
-                              "B": 0,
-                              "R": 1,
-                              "G": 0
-                            },
-                            "colorless": 0
-                          }
-                        },
-                        {
-                          "kind": "sacrificeSelf"
-                        }
-                      ],
-                      "timing": "any",
-                      "ability": {
-                        "kind": "activated",
-                        "targets": [
-                          {
-                            "kind": "creature"
-                          }
-                        ],
-                        "effects": [
-                          {
-                            "op": "dealDamage",
-                            "target": 0,
-                            "amount": {
-                              "kind": "const",
-                              "n": 2
-                            }
-                          }
-                        ],
-                        "description": "{R}, Sacrifice this token: This token deals 2 damage to target attacking creature without flying."
-                      }
-                    }
-                  ]
-                }
-              },
-              {
-                "op": "flipCoin",
-                "onWin": [],
-                "onLose": [
-                  {
-                    "op": "dealDamage",
-                    "target": "source",
-                    "amount": {
-                      "kind": "const",
-                      "n": 2
-                    }
-                  }
-                ]
-              }
-            ],
-            "description": "At the beginning of your upkeep, create a colorless artifact token named Land Mine with \"{R}, Sacrifice this token: This token deals 2 damage to target attacking creature without flying.\" Then flip a coin. If you lose the flip, this creature deals 2 damage to itself."
-          }
-        ]
-      }
-    },
-    {
       "id": "vincent-vengeful-atoner",
       "name": "Vincent, Vengeful Atoner",
       "expected": "same",
@@ -1189,10 +945,10 @@
       }
     },
     {
-      "id": "vincent-vengeful-atoner~flip-optional-to-true",
+      "id": "vincent-vengeful-atoner~drop-effect-n",
       "name": "Vincent, Vengeful Atoner",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: flip optional to true",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: drop effect 0",
       "def": {
         "triggers": [
           {
@@ -1214,16 +970,9 @@
                 }
               }
             },
-            "optional": true,
+            "optional": false,
             "targets": [],
-            "effects": [
-              {
-                "op": "damageEachOtherOpponent",
-                "amount": {
-                  "kind": "damageDealt"
-                }
-              }
-            ],
+            "effects": [],
             "description": "Chaos — Whenever Vincent deals combat damage to an opponent, it deals that much damage to each other opponent if Vincent's power is 7 or greater."
           }
         ]
@@ -1925,10 +1674,10 @@
       }
     },
     {
-      "id": "aether-membrane~drop-effect-n",
+      "id": "aether-membrane~flip-optional-to-true",
       "name": "Aether Membrane",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: drop effect 0",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: flip optional to true",
       "def": {
         "triggers": [
           {
@@ -1939,9 +1688,13 @@
                 "kind": "self"
               }
             },
-            "optional": false,
+            "optional": true,
             "targets": [],
-            "effects": [],
+            "effects": [
+              {
+                "op": "returnBlockedCreatureAtEndOfCombat"
+              }
+            ],
             "description": "Whenever this creature blocks a creature, return that creature to its owner's hand at end of combat."
           }
         ]
@@ -2237,80 +1990,6 @@
       }
     },
     {
-      "id": "sergeant-john-benton",
-      "name": "Sergeant John Benton",
-      "expected": "same",
-      "origin": "pilot chunk audit: correct",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "dealsCombatDamageToPlayer",
-              "subject": {
-                "kind": "self"
-              }
-            },
-            "optional": false,
-            "targets": [],
-            "effects": [
-              {
-                "op": "draw",
-                "count": {
-                  "kind": "damageDealt"
-                }
-              },
-              {
-                "op": "draw",
-                "count": {
-                  "kind": "damageDealt"
-                },
-                "player": "eventPlayer"
-              }
-            ],
-            "description": "Share Intelligence — Whenever Sergeant John Benton deals combat damage to a player, you and that player each draw that many cards."
-          }
-        ]
-      }
-    },
-    {
-      "id": "sergeant-john-benton~flip-optional-to-true",
-      "name": "Sergeant John Benton",
-      "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: flip optional to true",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "dealsCombatDamageToPlayer",
-              "subject": {
-                "kind": "self"
-              }
-            },
-            "optional": true,
-            "targets": [],
-            "effects": [
-              {
-                "op": "draw",
-                "count": {
-                  "kind": "damageDealt"
-                }
-              },
-              {
-                "op": "draw",
-                "count": {
-                  "kind": "damageDealt"
-                },
-                "player": "eventPlayer"
-              }
-            ],
-            "description": "Share Intelligence — Whenever Sergeant John Benton deals combat damage to a player, you and that player each draw that many cards."
-          }
-        ]
-      }
-    },
-    {
       "id": "enigma-sphinx",
       "name": "Enigma Sphinx",
       "expected": "same",
@@ -2359,94 +2038,6 @@
             "targets": [],
             "effects": [],
             "description": "When this creature is put into your graveyard from the battlefield, put it into your library third from the top."
-          }
-        ]
-      }
-    },
-    {
-      "id": "oathkeeper-takeno-s-daisho",
-      "name": "Oathkeeper, Takeno's Daisho",
-      "expected": "same",
-      "origin": "pilot chunk audit: correct",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "dies",
-              "subject": {
-                "kind": "permanent",
-                "selector": {
-                  "kind": "attachedToSource"
-                }
-              }
-            },
-            "optional": false,
-            "targets": [],
-            "effects": [
-              {
-                "op": "conditionalEffect",
-                "condition": {
-                  "kind": "triggerObjectMatches",
-                  "selector": {
-                    "kind": "subtype",
-                    "value": "Samurai"
-                  }
-                },
-                "then": [
-                  {
-                    "op": "graveyardToBattlefield",
-                    "target": "triggerObject"
-                  }
-                ],
-                "else": []
-              }
-            ],
-            "description": "Whenever equipped creature dies, return that card to the battlefield under your control if it's a Samurai card."
-          }
-        ]
-      }
-    },
-    {
-      "id": "oathkeeper-takeno-s-daisho~flip-optional-to-true",
-      "name": "Oathkeeper, Takeno's Daisho",
-      "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: flip optional to true",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "dies",
-              "subject": {
-                "kind": "permanent",
-                "selector": {
-                  "kind": "attachedToSource"
-                }
-              }
-            },
-            "optional": true,
-            "targets": [],
-            "effects": [
-              {
-                "op": "conditionalEffect",
-                "condition": {
-                  "kind": "triggerObjectMatches",
-                  "selector": {
-                    "kind": "subtype",
-                    "value": "Samurai"
-                  }
-                },
-                "then": [
-                  {
-                    "op": "graveyardToBattlefield",
-                    "target": "triggerObject"
-                  }
-                ],
-                "else": []
-              }
-            ],
-            "description": "Whenever equipped creature dies, return that card to the battlefield under your control if it's a Samurai card."
           }
         ]
       }
@@ -2828,74 +2419,6 @@
               }
             ],
             "description": "Whenever one or more land cards are put into your graveyard from anywhere for the first time each turn, create a 1/1 green Insect creature token."
-          }
-        ]
-      }
-    },
-    {
-      "id": "su-chi-cave-guard",
-      "name": "Su-Chi Cave Guard",
-      "expected": "same",
-      "origin": "pilot chunk audit: correct",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "dies",
-              "subject": {
-                "kind": "self"
-              }
-            },
-            "optional": false,
-            "targets": [],
-            "effects": [
-              {
-                "op": "addMana",
-                "amount": {
-                  "kind": "const",
-                  "n": 8
-                },
-                "colors": [],
-                "fixedSymbols": ["C", "C", "C", "C", "C", "C", "C", "C"],
-                "persistent": true
-              }
-            ],
-            "description": "When this creature dies, add eight {C}. Until end of turn, you don't lose this mana as steps and phases end."
-          }
-        ]
-      }
-    },
-    {
-      "id": "su-chi-cave-guard~const-n-n",
-      "name": "Su-Chi Cave Guard",
-      "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0].effects[0].amount: const 8 - 1",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "dies",
-              "subject": {
-                "kind": "self"
-              }
-            },
-            "optional": false,
-            "targets": [],
-            "effects": [
-              {
-                "op": "addMana",
-                "amount": {
-                  "kind": "const",
-                  "n": 7
-                },
-                "colors": [],
-                "fixedSymbols": ["C", "C", "C", "C", "C", "C", "C", "C"],
-                "persistent": true
-              }
-            ],
-            "description": "When this creature dies, add eight {C}. Until end of turn, you don't lose this mana as steps and phases end."
           }
         ]
       }

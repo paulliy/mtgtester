@@ -129,6 +129,7 @@ import { parseCopyForm } from './copy-forms';
 import { ASKS_BY_ITSELF_RE, parseRepeatSentence } from './repeat-forms';
 import { parseAnswerSentence } from './answer-forms';
 import { parseSpellFormSentence } from './spell-forms';
+import { parseTriggerFormBody, parseTriggerFormCondition } from './trigger-forms';
 import { readTokenAbility } from './token-abilities';
 import { parseBorrowedSentence } from './borrowed-forms';
 import { parseEchoSentence } from './echo-forms';
@@ -7159,7 +7160,10 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     body = iff[2] as string;
   } else if (iff !== null) {
     const event = parseEventCondition(iff[1] as string, heads, card);
-    const parsed = event?.condition ?? parseConditionClause(iff[1] as string, card);
+    const parsed =
+      event?.condition ??
+      parseConditionClause(iff[1] as string, card) ??
+      parseTriggerFormCondition(iff[1] as string, heads, card);
     if (parsed === null) return null;
     if (event !== null) heads = event.heads;
     condition = parsed;
@@ -7276,6 +7280,35 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
   // when it goes on the stack, after this one has resolved.
   let reflexive: Effect[] | null = null;
   let reflexiveThen: Ability | undefined;
+  const form = fromGraveyard
+    ? null
+    : parseTriggerFormBody(body, {
+        card,
+        heads,
+        line: lower,
+        sentence: (text, alloc, more) => parseEffectSentence(text, alloc, card, more),
+        condition: (text) => parseConditionClause(text, card),
+        reflexive: (text, xBound) => parseReflexiveAbility(text, card, xBound),
+      });
+  if (form !== null) {
+    if (doOnceEachTurn && form.optional !== true) return null;
+    return heads.map((head) => ({
+      kind: 'triggered' as const,
+      trigger: {
+        ...head,
+        ...(condition === undefined ? {} : { condition }),
+        ...(eventCondition === undefined ? {} : { eventCondition }),
+      } as TriggerSpec,
+      optional: form.optional === true,
+      targets: form.targets,
+      effects: form.effects,
+      ...(triggersOncePerTurn ? { triggersOncePerTurn: true as const } : {}),
+      ...(doOnceEachTurn ? { doOnceEachTurn: true as const } : {}),
+      description: line,
+    }));
+  }
+  // "Transform her" (Casal), about the card itself.
+  body = body.replace(/\. if you do, transform (?:her|him)(?=\.?$)/, '. if you do, transform ~');
   {
     const m = body
       // "You may sacrifice another creature. When you do, ~ deals damage equal to that creature's

@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "card": "Talion's Messenger",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "talions-messenger-loot-and-counter",
+      "title": "Talion's Messenger: a counter for the discard",
+      "clauses": [2],
+      "instructions": ["Attack P2 with Talion's Messenger, then discard Island."],
+      "expectedOutcome": "P1 draws Plains, discards Island, and Talion's Messenger gets a +1/+1 counter.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Island"],
+          "battlefield": ["Talion's Messenger"],
+          "libraryTop": ["Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Island/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Plains"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Island"]
+          }
+        },
+        {
+          "counters": {
+            "card": "Talion's Messenger",
+            "counter": "+1/+1",
+            "equals": 1,
+            "player": "P1"
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        }
+      ]
+    }
+  ]
+}

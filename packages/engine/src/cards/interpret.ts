@@ -357,6 +357,12 @@ function substituteSelfName(text: string, name: string, legendary: boolean): str
   if (shortAt > 0) {
     const short = name.slice(0, shortAt);
     if (out.includes(short)) out = out.replace(new RegExp(`\\b${escape(short)}\\b`, 'g'), '~');
+  } else if (name.includes(' ')) {
+    // "When Lobelia enters" (Lobelia Sackville-Baggins): the first name alone, where a trigger
+    // uses it as one.
+    const first = escape(name.slice(0, name.indexOf(' ')));
+    if (new RegExp(`\\bWhen(?:ever)? ${first} (?:enters|attacks|dies|deals|or|and)\\b`).test(out))
+      out = out.replace(new RegExp(`\\b${first}\\b`, 'g'), '~');
   }
   return out.replace(SELF_REFERENCE_RE, '~');
 }

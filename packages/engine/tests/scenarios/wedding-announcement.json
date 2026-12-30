@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "card": "Wedding Announcement // Wedding Festivity",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "wedding-announcement-draws-after-two-attack",
+      "title": "Wedding Announcement // Wedding Festivity: two attackers draw a card",
+      "clauses": [1],
+      "instructions": ["Attack P2 with two Scenario Bears, then go to your end step."],
+      "expectedOutcome": "P1 draws Plains instead of creating a Human, and the invitation counter is there.",
+      "continue": {
+        "throughCombat": true,
+        "toPostcombatMain": true,
+        "toEndStep": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": [
+            "Wedding Announcement // Wedding Festivity",
+            "Scenario Bear",
+            "Scenario Bear"
+          ],
+          "libraryTop": ["Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "P2"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Plains"]
+          }
+        },
+        {
+          "counters": {
+            "card": "Wedding Announcement",
+            "counter": "invitation",
+            "equals": 1,
+            "player": "P1"
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        }
+      ]
+    }
+  ]
+}

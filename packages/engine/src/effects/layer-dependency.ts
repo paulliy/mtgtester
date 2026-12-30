@@ -42,6 +42,7 @@ export function selectorReads(selector: Selector): number {
     case 'manaValueIsX':
     case 'manaValueAtMostX':
     case 'manaCostIs':
+    case 'hasXInCost':
     case 'hasAnyCounter':
     case 'hasCounter':
     case 'isToken':

@@ -95,11 +95,13 @@ describe('the browser bundle of the session code', () => {
     expect(offenders).toEqual([]);
   });
 
-  it('stays under 0.75 MB gzipped', () => {
-    // 0.62 MB when this guard was added; the server bundle with the model code was 0.96 MB.
+  it('stays under 0.85 MB gzipped', () => {
+    // 0.62 MB when this guard was added; the server bundle with the model code was 0.96 MB. Every
+    // card the rules engine learns adds code here: 0.75 MB lasted until 8,155 of 8,972 cards. The
+    // test above, not this number, is what catches model code.
     const file = join(out, 'dist', 'entry.js');
     expect(statSync(file).size).toBeGreaterThan(0);
-    expect(gzipSync(readFileSync(file)).byteLength).toBeLessThan(750_000);
+    expect(gzipSync(readFileSync(file)).byteLength).toBeLessThan(850_000);
   });
 });
 

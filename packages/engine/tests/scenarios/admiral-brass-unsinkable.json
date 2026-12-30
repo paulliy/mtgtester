@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "card": "Admiral Brass, Unsinkable",
+  "supportCards": [
+    {
+      "name": "Scenario Pirate",
+      "typeLine": "Creature — Pirate",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "admiral-brass-unsinkable-pirate-returns",
+      "title": "Admiral Brass, Unsinkable: a 4/4 Pirate with haste",
+      "clauses": [2],
+      "instructions": [
+        "At the beginning of combat, return Scenario Pirate from your graveyard, then attack P2 with it."
+      ],
+      "expectedOutcome": "Scenario Pirate returns as a 4/4 with haste and a finality counter. P2 loses 4 life.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Admiral Brass, Unsinkable"],
+          "graveyard": ["Scenario Pirate"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Pay|Copy|Exile|Put|Add|Do|Return|Sacrifice|Look)/"
+        },
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["__no_attack__", "P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        },
+        {
+          "counters": {
+            "card": "Scenario Pirate",
+            "counter": "finality",
+            "equals": 1,
+            "player": "P1"
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Pirate",
+            "power": 4,
+            "toughness": 4,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}
