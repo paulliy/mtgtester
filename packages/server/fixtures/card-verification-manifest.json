@@ -51065,6 +51065,385 @@
       ],
       "gameplayAiScenarioIds": []
     },
+    "add020f8-a6ae-4ce1-8d4e-f48f3fd14767": {
+      "name": "Osgir, the Reconstructor",
+      "oracleSha256": "94254c3490eccc572cf291716a18e4e6b37c6dac602638107463cceaab63c92b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Vigilance",
+          "implementation": ["interpreter: vigilance"],
+          "engineTestIds": ["cards/osgir-the-reconstructor.test.ts::osgir-pump"],
+          "viewerScenarioIds": ["osgir-pump"]
+        },
+        {
+          "oracleText": "{1}, Sacrifice an artifact: Target creature you control gets +2/+0 until end of turn.",
+          "implementation": ["interpreter: +2/+0 for {1} and a sacrificed artifact"],
+          "engineTestIds": ["cards/osgir-the-reconstructor.test.ts::osgir-pump"],
+          "viewerScenarioIds": ["osgir-pump"]
+        },
+        {
+          "oracleText": "{X}, {T}, Exile an artifact card with mana value X from your graveyard: Create two tokens that are copies of the exiled card. Activate only as a sorcery.",
+          "implementation": [
+            "interpreter: two token copies of an exiled artifact card with mana value X"
+          ],
+          "engineTestIds": [
+            "cards/osgir-the-reconstructor.test.ts::osgir-two-copies",
+            "costs-and-copies.test.ts::osgir-x-matches — Osgir, the Reconstructor: X is the exiled card’s mana value"
+          ],
+          "viewerScenarioIds": ["osgir-two-copies"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "73970475-f899-4e93-8498-286240181295": {
+      "name": "Dollhouse of Horrors",
+      "oracleSha256": "0fac3e226880fe8a8aeb34e6ca4be759210ed6f3b0e23d317528042ef9074e74",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{1}, {T}, Exile a creature card from your graveyard: Create a token that's a copy of the exiled card, except it's a 0/0 Construct artifact in addition to its other types and it has \"This token gets +1/+1 for each Construct you control.\" It gains haste until end of turn. Activate only as a sorcery.",
+          "implementation": [
+            "interpreter: a hasty 0/0 Construct artifact copy of the exiled creature card that grows with your Constructs"
+          ],
+          "engineTestIds": [
+            "cards/dollhouse-of-horrors.test.ts::dollhouse-of-horrors-lancer",
+            "costs-and-copies.test.ts::dollhouse-counts-constructs — Dollhouse of Horrors: each token counts every Construct you control",
+            "costs-and-copies.test.ts::dollhouse-haste-ends — Dollhouse of Horrors: the haste ends with the turn"
+          ],
+          "viewerScenarioIds": ["dollhouse-of-horrors-lancer"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "0d2fa39a-9cac-4a1f-bb1e-b6162e6d5169": {
+      "name": "Lazotep Quarry",
+      "oracleSha256": "332559842888bf4e1ab7b1951363a7955d4a4b1403833eee2d7541c45a58c94f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}: Add {C}.",
+          "implementation": ["interpreter: {C}"],
+          "engineTestIds": ["cards/lazotep-quarry.test.ts::lazotep-quarry-zombie"],
+          "viewerScenarioIds": ["lazotep-quarry-zombie"]
+        },
+        {
+          "oracleText": "{T}, Sacrifice a creature: Add one mana of any color.",
+          "implementation": ["interpreter: one mana of any color for a sacrificed creature"],
+          "engineTestIds": ["cards/lazotep-quarry.test.ts::lazotep-quarry-mana"],
+          "viewerScenarioIds": ["lazotep-quarry-mana"]
+        },
+        {
+          "oracleText": "{X}{2}, {T}, Sacrifice a Desert: Exile target creature card with mana value X from your graveyard. Create a token that's a copy of it, except it's a 4/4 black Zombie. Activate only as a sorcery.",
+          "implementation": [
+            "interpreter: a 4/4 black Zombie copy of an exiled creature card with mana value X"
+          ],
+          "engineTestIds": [
+            "cards/lazotep-quarry.test.ts::lazotep-quarry-zombie",
+            "costs-and-copies.test.ts::lazotep-quarry-sacrifices-itself — Lazotep Quarry: it can be the Desert, and the copy is only black and only a Zombie"
+          ],
+          "viewerScenarioIds": ["lazotep-quarry-zombie"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "69d994f2-b8f6-425f-9655-977c2144d40c": {
+      "name": "Trinisphere",
+      "oracleSha256": "1b75c3a8c604693384357d7f5a0c2a497b96fe8b94a8c9cbf67d39117cd5f208",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "As long as this artifact is untapped, each spell that would cost less than three mana to cast costs three mana to cast. (Additional mana in the cost may be paid with any color of mana or colorless mana. For example, a spell that would cost {1}{B} to cast costs {2}{B} to cast instead.)",
+          "implementation": ["interpreter: spells cost at least three mana while it’s untapped"],
+          "engineTestIds": [
+            "cards/trinisphere.test.ts::trinisphere-three-mana",
+            "costs-and-copies.test.ts::trinisphere-everyone — Trinisphere: it taxes every player, and free spells too",
+            "costs-and-copies.test.ts::trinisphere-tapped — Trinisphere: it does nothing while tapped",
+            "costs-and-copies.test.ts::trinisphere-three-or-more — Trinisphere: a spell that costs three or more is unchanged"
+          ],
+          "viewerScenarioIds": ["trinisphere-three-mana"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "ef1e2d3d-e977-4729-9430-eba6242e5dfe": {
+      "name": "Rain of Riches",
+      "oracleSha256": "2a95b08440b7111035a227430cf1538994a3f0f97cfd4e6d4abb882407fedd9e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "When this enchantment enters, create two Treasure tokens.",
+          "implementation": ["interpreter: two Treasure tokens on entering"],
+          "engineTestIds": ["cards/rain-of-riches.test.ts::rain-of-riches-cascade"],
+          "viewerScenarioIds": ["rain-of-riches-cascade"]
+        },
+        {
+          "oracleText": "The first spell you cast each turn that mana from a Treasure was spent to cast has cascade. (When you cast the spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)",
+          "implementation": [
+            "interpreter: cascade for the first spell each turn cast with mana from a Treasure"
+          ],
+          "engineTestIds": [
+            "cards/rain-of-riches.test.ts::rain-of-riches-cascade",
+            "costs-and-copies.test.ts::rain-of-riches-first-only — Rain of Riches: only the first such spell each turn, whatever was cast before it",
+            "costs-and-copies.test.ts::rain-of-riches-needs-treasure — Rain of Riches: a spell cast without Treasure mana doesn’t cascade"
+          ],
+          "viewerScenarioIds": ["rain-of-riches-cascade"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "8a446307-d9ff-4854-90e6-9cdff5b77aa6": {
+      "name": "Dark Apostle",
+      "oracleSha256": "bb9d07c641188e015aae2265145ba74041fdb3afa23f887cf3f028f2a05bf5e6",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Gift of Chaos — {3}, {T}: The next noncreature spell you cast this turn has cascade. (When you cast that spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)",
+          "implementation": ["interpreter: the next noncreature spell cast this turn has cascade"],
+          "engineTestIds": [
+            "cards/dark-apostle.test.ts::dark-apostle-cascade",
+            "costs-and-copies.test.ts::dark-apostle-next-only — Dark Apostle: a creature spell doesn’t use it up, and the second noncreature spell has no cascade"
+          ],
+          "viewerScenarioIds": ["dark-apostle-cascade"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "8dedb9a7-0afa-4dff-b124-2344c170f11a": {
+      "name": "Abaddon the Despoiler",
+      "oracleSha256": "116caf37d38d7ba9cbf1d01bb3f82248763c30ada0a2b00b9af38173afd67cda",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Trample",
+          "implementation": ["interpreter: trample"],
+          "engineTestIds": ["cards/abaddon-the-despoiler.test.ts::abaddon-trample"],
+          "viewerScenarioIds": ["abaddon-trample"]
+        },
+        {
+          "oracleText": "Mark of Chaos Ascendant — During your turn, spells you cast from your hand with mana value X or less have cascade, where X is the total amount of life your opponents have lost this turn.",
+          "implementation": [
+            "interpreter: spells from hand have cascade up to the life opponents lost this turn, on its controller’s turn"
+          ],
+          "engineTestIds": [
+            "cards/abaddon-the-despoiler.test.ts::abaddon-cascade",
+            "costs-and-copies.test.ts::abaddon-limit — Abaddon the Despoiler: a spell above the life lost, or with no life lost, has no cascade"
+          ],
+          "viewerScenarioIds": ["abaddon-cascade"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d3564614-4463-4683-83f0-07561ab3431c": {
+      "name": "Forsworn Paladin",
+      "oracleSha256": "312716370578e505bbcb0aff6344a4ec359ce93c0bd8e207238cfaa21622a06b",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Menace",
+          "implementation": ["interpreter: menace"],
+          "engineTestIds": ["cards/forsworn-paladin.test.ts::forsworn-paladin-menace"],
+          "viewerScenarioIds": ["forsworn-paladin-menace"]
+        },
+        {
+          "oracleText": "{1}{B}, {T}, Pay 1 life: Create a Treasure token.",
+          "implementation": ["interpreter: a Treasure token"],
+          "engineTestIds": ["cards/forsworn-paladin.test.ts::forsworn-paladin-treasure"],
+          "viewerScenarioIds": ["forsworn-paladin-treasure"]
+        },
+        {
+          "oracleText": "{2}{B}: Target creature gets +2/+0 until end of turn. If mana from a Treasure was spent to activate this ability, that creature also gains deathtouch until end of turn.",
+          "implementation": ["interpreter: +2/+0, and deathtouch if Treasure mana paid for it"],
+          "engineTestIds": [
+            "cards/forsworn-paladin.test.ts::forsworn-paladin-treasure",
+            "costs-and-copies.test.ts::forsworn-paladin-no-treasure — Forsworn Paladin: without Treasure mana there’s no deathtouch"
+          ],
+          "viewerScenarioIds": ["forsworn-paladin-treasure"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "5b6f2770-e774-4a77-801f-a3fda093c3dd": {
+      "name": "Human Torch, Johnny Storm",
+      "oracleSha256": "0e27e7745ff6ff1ad97d745569c47e3b27d52c31cfdf07bea65fe96555f8b7d4",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "Flying",
+          "implementation": ["interpreter: flying"],
+          "engineTestIds": ["cards/human-torch-johnny-storm.test.ts::human-torch-power-up"],
+          "viewerScenarioIds": ["human-torch-power-up"]
+        },
+        {
+          "oracleText": "Whenever you draw a card, if you control another Hero, Human Torch deals 1 damage to target opponent.",
+          "implementation": [
+            "interpreter: 1 damage to target opponent on each draw while you control another Hero"
+          ],
+          "engineTestIds": ["cards/human-torch-johnny-storm.test.ts::human-torch-draw"],
+          "viewerScenarioIds": ["human-torch-draw"]
+        },
+        {
+          "oracleText": "Power-up — {6}{R}: Put three +1/+1 counters on Human Torch. (Activate each power-up ability only once. Reduce the cost by his mana cost if he entered this turn.)",
+          "implementation": ["interpreter: power-up {6}{R}, three +1/+1 counters"],
+          "engineTestIds": [
+            "cards/human-torch-johnny-storm.test.ts::human-torch-power-up",
+            "costs-and-copies.test.ts::power-up-discount — Human Torch, Johnny Storm: the turn he enters, his mana cost comes off",
+            "costs-and-copies.test.ts::power-up-once — Human Torch, Johnny Storm: it can be activated only once"
+          ],
+          "viewerScenarioIds": ["human-torch-power-up"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "de8ccd32-f537-4a11-8dc4-e48836a0b139": {
+      "name": "Sidewinder Sliver",
+      "oracleSha256": "ecd540702f9e1d0241e90f61017b826c94a61eddd6078ba8779faa9dc147f201",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "All Sliver creatures have flanking. (Whenever a creature without flanking blocks a Sliver, the blocking creature gets -1/-1 until end of turn.)",
+          "implementation": ["interpreter: every Sliver creature has flanking"],
+          "engineTestIds": [
+            "cards/sidewinder-sliver.test.ts::sidewinder-sliver-flanking",
+            "costs-and-copies.test.ts::flanking-each-blocker — Sidewinder Sliver: one trigger for each blocker, and for each instance",
+            "costs-and-copies.test.ts::flanking-flanker — Sidewinder Sliver: a blocker with flanking isn’t weakened"
+          ],
+          "viewerScenarioIds": ["sidewinder-sliver-flanking"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "46ce3698-e4e6-44e9-8b99-2b12a703e91e": {
+      "name": "Keen-Eyed Curator",
+      "oracleSha256": "c139e5665dfa83c3a130a17e0e014dcb3ed4ce96160df0b196274df7796d216e",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "As long as there are four or more card types among cards exiled with this creature, it gets +4/+4 and has trample.",
+          "implementation": [
+            "interpreter: +4/+4 and trample with four card types among cards exiled with it"
+          ],
+          "engineTestIds": [
+            "cards/keen-eyed-curator.test.ts::keen-eyed-curator-four-types",
+            "costs-and-copies.test.ts::keen-eyed-curator-linked — Keen-Eyed Curator: only cards it exiled itself count"
+          ],
+          "viewerScenarioIds": ["keen-eyed-curator-four-types"]
+        },
+        {
+          "oracleText": "{1}: Exile target card from a graveyard.",
+          "implementation": ["interpreter: exile target card from a graveyard, linked to it"],
+          "engineTestIds": ["cards/keen-eyed-curator.test.ts::keen-eyed-curator-four-types"],
+          "viewerScenarioIds": ["keen-eyed-curator-four-types"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "d6cd4aa1-ff3a-4453-8735-e5ace5cbe386": {
+      "name": "Baba Lysaga, Night Witch",
+      "oracleSha256": "4975805c6ba8a61142bb4e780ee32b512f34c9f5acfc18d99340d1c4447b0195",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{T}, Sacrifice up to three permanents: If there were three or more card types among the sacrificed permanents, each opponent loses 3 life, you gain 3 life, and you draw three cards.",
+          "implementation": [
+            "interpreter: sacrifice up to three permanents; with three card types among them, drain 3 and draw three"
+          ],
+          "engineTestIds": [
+            "cards/baba-lysaga-night-witch.test.ts::baba-lysaga-three-types",
+            "costs-and-copies.test.ts::baba-lysaga-two-types — Baba Lysaga, Night Witch: fewer than three card types do nothing, and four permanents can’t be sacrificed",
+            "costs-and-copies.test.ts::baba-lysaga-one-artifact-creature — Baba Lysaga, Night Witch: one permanent can bring two card types",
+            "costs-and-copies.test.ts::baba-lysaga-none — Baba Lysaga, Night Witch: sacrificing nothing is allowed and does nothing"
+          ],
+          "viewerScenarioIds": ["baba-lysaga-three-types"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "648bd03d-247e-4d6f-87a9-12a67688cbf5": {
+      "name": "Scroll Rack",
+      "oracleSha256": "f6742c98fddbb61248132cf7b93f56d693c39c5ea7b8daa1799dbabb3ae6c7c6",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{1}, {T}: Exile any number of cards from your hand face down. Put that many cards from the top of your library into your hand. Then look at the exiled cards and put them on top of your library in any order.",
+          "implementation": [
+            "interpreter: swap any number of hand cards with the top of the library"
+          ],
+          "engineTestIds": [
+            "cards/scroll-rack.test.ts::scroll-rack-swap",
+            "costs-and-copies.test.ts::scroll-rack-none — Scroll Rack: exiling nothing changes nothing",
+            "costs-and-copies.test.ts::scroll-rack-order — Scroll Rack: the exiled cards go back in the order you choose"
+          ],
+          "viewerScenarioIds": ["scroll-rack-swap"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "add46292-470e-47fa-a261-4884d02e65fe": {
+      "name": "Horizon Stone",
+      "oracleSha256": "fc12621b235bdceaf7a9e440ffe1c815d1a05676a125beaff56a3d59c68a2189",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "If you would lose unspent mana, that mana becomes colorless instead.",
+          "implementation": ["interpreter: unspent mana becomes colorless instead of being lost"],
+          "engineTestIds": [
+            "cards/horizon-stone.test.ts::horizon-stone-keeps-mana",
+            "costs-and-copies.test.ts::horizon-stone-colorless — Horizon Stone: kept mana is colorless, and without the Stone it’s lost"
+          ],
+          "viewerScenarioIds": ["horizon-stone-keeps-mana"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "26005003-afcb-4c32-a760-be950246ff0f": {
+      "name": "Planar Nexus",
+      "oracleSha256": "0b772b329615d95b0319f31061406991da4efa08c3b1dcb34754bb8bb4389b87",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "This land is every nonbasic land type. (Nonbasic land types include Cave, Desert, Gate, Lair, Locus, Mine, Power-Plant, Sphere, Tower, and Urza's.)",
+          "implementation": ["interpreter: every nonbasic land type, in every zone"],
+          "engineTestIds": [
+            "cards/planar-nexus.test.ts::planar-nexus-desert",
+            "costs-and-copies.test.ts::planar-nexus-types — Planar Nexus: it has the nonbasic land types everywhere, and no basic ones"
+          ],
+          "viewerScenarioIds": ["planar-nexus-desert"]
+        },
+        {
+          "oracleText": "{T}: Add {C}.",
+          "implementation": ["interpreter: {C}"],
+          "engineTestIds": ["cards/planar-nexus.test.ts::planar-nexus-any-color"],
+          "viewerScenarioIds": ["planar-nexus-any-color"]
+        },
+        {
+          "oracleText": "{1}, {T}: Add one mana of any color.",
+          "implementation": ["interpreter: one mana of any color for {1}"],
+          "engineTestIds": ["cards/planar-nexus.test.ts::planar-nexus-any-color"],
+          "viewerScenarioIds": ["planar-nexus-any-color"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
+    "550b8bee-1773-427b-b300-aaceff243e11": {
+      "name": "Retribution of the Ancients",
+      "oracleSha256": "cff2616afe6cb8544401b2ce9dcffd64086ee6e7672fc5ff4b0fccf789f6562f",
+      "implementationStatus": "implemented-unreviewed",
+      "clauses": [
+        {
+          "oracleText": "{B}, Remove X +1/+1 counters from among creatures you control: Target creature gets -X/-X until end of turn.",
+          "implementation": [
+            "interpreter: -X/-X for X +1/+1 counters removed from among your creatures"
+          ],
+          "engineTestIds": [
+            "cards/retribution-of-the-ancients.test.ts::retribution-three-counters",
+            "costs-and-copies.test.ts::retribution-among — Retribution of the Ancients: the counters can come off several creatures, never an opponent’s"
+          ],
+          "viewerScenarioIds": ["retribution-three-counters"]
+        }
+      ],
+      "gameplayAiScenarioIds": []
+    },
     "77b24f10-93af-44b9-af78-3a2f5ab32251": {
       "name": "Shakedown Heavy",
       "oracleSha256": "60c48edd3d2d312392544df55323bbe5c47824f5872760cbee157a6b111d23e7",

@@ -3632,10 +3632,7 @@ function* executeAbilityEffects(
     return answer.index === 0;
   };
   /** The token a "copy of `original`, except …" effect of this ability makes (CR 707.2, 707.9). */
-  const copySpecOf = (
-    original: EnginePermanent,
-    options: Partial<Extract<Effect, { op: 'createTokenCopyOf' }>>,
-  ) => {
+  const copySpecOf = (original: EnginePermanent, options: TokenCopyOptions) => {
     const copied = tokenSpecCopying(ctx, original, options.exceptNonLegendary === true);
     const definition = copied.copyDefinition;
     const baseSpec: typeof copied =
@@ -7251,7 +7248,9 @@ function* executeAbilityEffects(
                   effect.ruleStatics,
                   chosen === undefined ? [] : [chosen],
                 ).map((rule) =>
-                  (rule.kind === 'castAsThoughFlash' || rule.kind === 'costReduction') &&
+                  (rule.kind === 'castAsThoughFlash' ||
+                    rule.kind === 'costReduction' ||
+                    rule.kind === 'spellsHaveCascade') &&
                   rule.nextMatchingSpell === true
                     ? {
                         ...rule,
@@ -8840,6 +8839,21 @@ function* executeAbilityEffects(
         for (const { player, cards } of picks)
           for (const card of cards) yield* discardCard(ctx, card, player.id, 'effect');
         for (const { player, cards } of picks) yield* drawCards(ctx, player, cards.length);
+        break;
+      }
+      case 'swapHandCardsWithLibraryTop': {
+        const chosen = yield* chooseAnyFromHand(ctx, source, controller.id, 'exile');
+        const exiled: EngineCardObject[] = [];
+        for (const card of chosen) {
+          const moved = yield* moveObject(ctx, card, { zone: 'exile', faceDown: true });
+          if (moved !== null && moved.zone === 'exile') exiled.push(moved as EngineCardObject);
+        }
+        // Putting cards into a hand isn't drawing them (CR 121.5).
+        for (const card of controller.library.slice(0, exiled.length))
+          yield* moveObject(ctx, card, { zone: 'hand' });
+        const ordered = yield* orderForLibrary(ctx, source, controller, exiled, 'top');
+        for (const card of [...ordered].reverse())
+          yield* moveObject(ctx, card, { zone: 'library', libraryPosition: 'top' });
         break;
       }
       case 'eachPlayerMayDiscardHandThenDraw': {
@@ -12371,8 +12385,12 @@ function* executeAbilityEffects(
       case 'createTokenCopyOf':
       case 'createTokenCopyOfCostObject':
       case 'createTokenCopyOfEventGroupMember': {
-        const copyOptions: Partial<Extract<Effect, { op: 'createTokenCopyOf' }>> =
-          effect.op === 'createTokenCopyOf' ? effect : {};
+        const copyOptions: TokenCopyOptions =
+          effect.op === 'createTokenCopyOf'
+            ? effect
+            : effect.op === 'createTokenCopyOfCostObject'
+              ? effect
+              : {};
         let original: EnginePermanent | undefined;
         if (effect.op === 'createTokenCopyOfEventGroupMember') {
           original = yield* chooseEventGroupMember(ctx, controller.id, source.name, scope);
@@ -19638,7 +19656,7 @@ export function* payManaCost(
             manaRestrictionAllows(ctx, entry.uncounterableWhen, purpose, player.id)),
       ),
     treasureManaSpent:
-      purpose.kind === 'castSpell'
+      purpose.kind === 'castSpell' || purpose.kind === 'activateAbility'
         ? spent.filter((entry) => entry.fromTreasure === true).length
         : 0,
     snowManaSpent:
@@ -19677,6 +19695,9 @@ export interface CostPaymentFacts {
   sacrificedToughness?: number;
   sacrificedManaValue?: number;
   sacrificedLegendary?: number;
+  sacrificedCardTypes?: number;
+  /** How much of the mana came from Treasures (Forsworn Paladin). */
+  treasureManaSpent?: number;
   costObject?: CostObject;
   /** What the creature returned for a Sneak cost was attacking. */
   returnedAttacker?: AttackedDefender;
@@ -19738,6 +19759,7 @@ function* payAbilityCostsNow(
   let stationPower: number | undefined;
   let sacrificed: SacrificedFacts | undefined;
   let costObject: CostObject | undefined;
+  const sacrificedTypes = new Set<string>();
   for (const [costIndex, cost] of costs.entries()) {
     switch (cost.kind) {
       case 'tap':
@@ -19883,8 +19905,11 @@ function* payAbilityCostsNow(
               sacrificed = sacrificedFactsOf(ctx, eligible[0]);
               costObject = permanentCostObject(ctx, eligible[0]);
             }
-            for (const chosen of eligible)
+            for (const chosen of eligible) {
+              for (const type of computeCharacteristics(ctx, chosen).types)
+                sacrificedTypes.add(type);
               emit(ctx, 'sacrifice', { name: chosen.name, cardId: chosen.cardId }, player.id);
+            }
             yield* movePermanentsToGraveyard(ctx, eligible, 'sacrifice');
             break;
           }
@@ -19914,6 +19939,7 @@ function* payAbilityCostsNow(
             sacrificed = sacrificedFactsOf(ctx, chosen);
             costObject = permanentCostObject(ctx, chosen);
           }
+          for (const type of computeCharacteristics(ctx, chosen).types) sacrificedTypes.add(type);
           emit(ctx, 'sacrifice', { name: chosen.name, cardId: chosen.cardId }, player.id);
           yield* moveObject(ctx, chosen, { zone: 'graveyard', reason: 'sacrifice' });
         }
@@ -19947,6 +19973,13 @@ function* payAbilityCostsNow(
         break;
       }
       case 'removeCountersFromAmong': {
+        // "From among": one counter at a time, each off any of them.
+        if (cost.fromSeveral === true && cost.count > 1) {
+          const one = { ...cost, count: 1 };
+          for (let i = 0; i < cost.count; i++)
+            yield* payAbilityCosts(ctx, player, perm, [one], tapEvent, announcedX);
+          break;
+        }
         const options: (EnginePermanent | EngineCardObject)[] = [
           ...ctx.state.battlefield.filter(
             (candidate) =>
@@ -20309,6 +20342,7 @@ function* payAbilityCostsNow(
   return {
     ...(stationPower === undefined ? {} : { stationPower }),
     ...sacrificedFacts(sacrificed),
+    ...(sacrificedTypes.size === 0 ? {} : { sacrificedCardTypes: sacrificedTypes.size }),
     ...(costObject === undefined ? {} : { costObject }),
   };
 }
@@ -20657,7 +20691,8 @@ function bindChosenSubtype<T>(effects: T[], types: readonly string[]): T[] {
 
 /** "Legendary Creature — Dragon" with Artifact added: "Legendary Artifact Creature — Dragon". */
 /** A copy's creature types after "it's a 1/1 green Frog" or "… a Spirit in addition to …". */
-type TokenCopyOptions = Partial<Extract<Effect, { op: 'createTokenCopyOf' }>>;
+type TokenCopyOptions = Partial<Omit<Extract<Effect, { op: 'createTokenCopyOf' }>, 'op'>> &
+  Pick<ApplyCopyOptions, 'addStaticEffects'>;
 
 /** A copy given its own creature types doesn't copy changeling, which defines them (CR 707.9d). */
 function withoutReplacedKeywords<T extends string>(
@@ -20685,15 +20720,18 @@ function withCopyExceptions<T extends CardDefinition | BackFace>(
     colors: [...new Set([...(options.setColors ?? face.colors), ...(options.addColors ?? [])])],
     keywords: withoutReplacedKeywords(face.keywords, options),
     triggers: [...face.triggers, ...(options.addTriggers ?? [])],
-    staticEffects: face.staticEffects.filter(
-      ({ op }) =>
-        !(options.powerOverride !== undefined && op.layer === 7 && op.sublayer === 'a') &&
-        !(
-          options.setCreatureSubtypes !== undefined &&
-          op.layer === 4 &&
-          op.addAllCreatureTypes === true
-        ),
-    ),
+    staticEffects: [
+      ...face.staticEffects.filter(
+        ({ op }) =>
+          !(options.powerOverride !== undefined && op.layer === 7 && op.sublayer === 'a') &&
+          !(
+            options.setCreatureSubtypes !== undefined &&
+            op.layer === 4 &&
+            op.addAllCreatureTypes === true
+          ),
+      ),
+      ...(options.addStaticEffects ?? []),
+    ],
   };
 }
 

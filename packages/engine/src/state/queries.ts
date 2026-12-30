@@ -54,12 +54,14 @@ import type {
   ProductionStep,
 } from '../mana/cost';
 import {
+  addGeneric,
   anyTypeCost,
   describeManaCost,
   emptyCost,
   manaCostComponent,
   manaCostTextOf,
   subtractGeneric,
+  subtractManaCost,
   totalPips,
 } from '../mana/cost';
 import { orderByKeepValue } from '../mana/tap-preference';
@@ -970,7 +972,7 @@ export function wardIsSilenced(ctx: GameContext, permanent: EnginePermanent): bo
 export function hasOwnRuleStatic(
   ctx: GameContext,
   playerId: PlayerId,
-  kind: 'loyaltyTwiceEachTurn' | 'equipAtInstantSpeed',
+  kind: 'loyaltyTwiceEachTurn' | 'equipAtInstantSpeed' | 'unspentManaBecomesColorless',
 ): boolean {
   return gatherRuleStatics(ctx).some(
     (entry) => entry.static.kind === kind && entry.controllerId === playerId,
@@ -1398,6 +1400,17 @@ export function canPayNonManaCosts(
         break;
       }
       case 'removeCountersFromAmong': {
+        if (cost.fromSeveral === true) {
+          const left = ctx.state.battlefield
+            .filter(
+              (candidate) =>
+                candidate.controllerId === perm.controllerId &&
+                matchesSelector(ctx, candidate, cost.selector, costSource(perm)),
+            )
+            .reduce((sum, candidate) => sum + (candidate.counters[cost.counter] ?? 0), 0);
+          if (left < cost.count) return false;
+          break;
+        }
         const payable =
           (cost.orSuspended === true && suspendedCardsOf(ctx, perm.controllerId).length > 0) ||
           ctx.state.battlefield.some(
@@ -2695,7 +2708,7 @@ export function activationCostReductionFor(
   controllerId: PlayerId,
   permanent: EnginePermanent,
   /** Its facts a reduction may name; a mana ability (CR 605.1a) has neither. */
-  ability: Partial<Pick<ActivatedAbility, 'boast' | 'costReduction'>>,
+  ability: Partial<Pick<ActivatedAbility, 'boast' | 'costReduction' | 'powerUp'>>,
   statics: readonly RuleStaticEntry[] = gatherRuleStatics(ctx),
 ): (cost: ParsedManaCost) => ParsedManaCost {
   let generic = 0;
@@ -2741,18 +2754,30 @@ export function activationCostReductionFor(
       }),
     );
   }
+  // Power-up (CR 702.193a): its permanent's mana cost comes off on the turn it entered.
+  const ownManaCost =
+    ability.powerUp === true && permanent.enteredTurnNumber === ctx.state.turnNumber
+      ? getDefByOracleId(ctx, permanent.oracleId, permanent.name).manaCost
+      : null;
   // The reductions that stop at one mana go first: the player orders them (CR 601.2f), and that
   // order is never worse.
-  return (cost) =>
-    subtractGeneric(
+  return (cost) => {
+    const reduced = subtractGeneric(
       floored.reduce(
-        (reduced, { amount, floor }) =>
-          subtractGeneric(reduced, Math.min(amount, Math.max(0, totalPips(reduced) - floor))),
+        (left, { amount, floor }) =>
+          subtractGeneric(left, Math.min(amount, Math.max(0, totalPips(left) - floor))),
         cost,
       ),
       generic,
     );
+    return ownManaCost === null ? reduced : subtractManaCost(reduced, ownManaCost);
+  };
 }
+
+/** Abilities a permanent may activate only once, ever: exhaust and power-up. */
+export const activatesOnlyOnce = (
+  ability: Pick<ActivatedAbility, 'exhaust' | 'powerUp'>,
+): boolean => ability.exhaust === true || ability.powerUp === true;
 
 /** A mana ability's costs, with activation discounts taken off its (single) mana cost. */
 function discountedManaCosts(
@@ -3006,6 +3031,21 @@ function spendsAnyTypeToCast(ctx: GameContext, playerId: PlayerId, spell: SpellB
   );
 }
 
+/** A spell's total cost, brought up to what an untapped Trinisphere asks with generic mana. */
+export function raisedToMinimum(ctx: GameContext, cost: ParsedManaCost): ParsedManaCost {
+  const minimum = Math.max(
+    0,
+    ...gatherRuleStatics(ctx).map(({ static: rule, sourceCardId }) =>
+      rule.kind === 'spellsCostAtLeast' &&
+      ctx.state.battlefield.some((perm) => perm.cardId === sourceCardId && !perm.tapped)
+        ? rule.minimumMana
+        : 0,
+    ),
+  );
+  const missing = minimum - totalPips(cost);
+  return missing > 0 ? addGeneric(cost, missing) : cost;
+}
+
 /**
  * `cost` with what the rules say about the mana paying it: any type of mana (Vizier of the
  * Menagerie), or only mana creatures made (Myr Superion).
@@ -3014,8 +3054,9 @@ export function spellCostAsSpent(
   ctx: GameContext,
   playerId: PlayerId,
   spell: SpellBeingCast,
-  cost: ParsedManaCost,
+  total: ParsedManaCost,
 ): ParsedManaCost {
+  const cost = raisedToMinimum(ctx, total);
   const spent = spendsAnyTypeToCast(ctx, playerId, spell) ? anyTypeCost(cost) : cost;
   return spell.def.ruleStatics.some((rule) => rule.kind === 'onlyCreatureMana')
     ? { ...spent, onlyCreatureMana: true }

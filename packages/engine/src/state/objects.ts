@@ -89,6 +89,7 @@ import {
 } from './queries';
 import type {
   CardId,
+  CastSpellRecord,
   ControlChange,
   ControlChangeDuration,
   CopyLayer,
@@ -5118,6 +5119,14 @@ function queueObjectEventTriggers(
         }
         if ('forMana' in spec && spec.forMana === true && s.forMana !== true) return false;
         if ('noncombat' in spec && spec.noncombat === true && s.noncombat !== true) return false;
+        if ('blockerWithoutKeyword' in spec && spec.blockerWithoutKeyword !== undefined) {
+          const blocker = ctx.state.battlefield.find((perm) => perm.id === s.blockedObjectId);
+          if (
+            blocker === undefined ||
+            computeCharacteristics(ctx, blocker).keywords.includes(spec.blockerWithoutKeyword)
+          )
+            return false;
+        }
         if (
           'damagedBySourceThisTurn' in spec &&
           spec.damagedBySourceThisTurn === true &&
@@ -5883,6 +5892,7 @@ export function queueCastTriggers(ctx: GameContext, spell: EngineStackObject): v
     candidate,
     manaValue,
     ...(castFromZone === undefined ? {} : { castFromZone }),
+    ...((spell.card?.treasureManaSpentToCast ?? 0) > 0 ? { treasureManaSpent: true } : {}),
   });
   // "Your fourth NONCREATURE spell each turn" numbers the spells that match the filter, not
   // every spell cast: a creature spell cast first does not use up "first noncreature".
@@ -6212,25 +6222,34 @@ function bindCastSpell(ctx: GameContext, unbound: Ability, spell: EngineStackObj
  * How many times statics give this just-cast spell cascade ("Sliver spells you cast have cascade",
  * CR 702.85c: each instance triggers separately). Its own cast is already on the turn's record.
  */
-function grantedCascades(ctx: GameContext, spell: EngineStackObject, def: CardDefinition): number {
+function grantedCascades(ctx: GameContext, spell: EngineStackObject): number {
   const grants = gatherRuleStatics(ctx).flatMap((entry) =>
     entry.static.kind === 'spellsHaveCascade' && entry.controllerId === spell.controllerId
       ? [{ entry, rule: entry.static }]
       : [],
   );
   if (grants.length === 0) return 0;
-  const candidate = stackSpellCandidate(ctx, spell, def);
   const castThisTurn = playerById(ctx, spell.controllerId).spellsCastThisTurnRecords ?? [];
+  const own = castThisTurn.find((record) => record.objectId === spell.sourceId);
+  if (own === undefined) return 0;
   return grants.reduce((total, { entry, rule }) => {
     const view = ruleStaticView(ctx, entry);
-    const matches = (spellCandidate: SelectorCandidate, zone: Zone | undefined): boolean =>
-      (rule.castFrom === undefined || zone === rule.castFrom) &&
-      (rule.filter === undefined || selectMatches(spellCandidate, rule.filter, view));
-    if (!matches(candidate, spell.card?.castFromZone)) return total;
+    const matches = (record: CastSpellRecord): boolean =>
+      (rule.castFrom === undefined || record.castFromZone === rule.castFrom) &&
+      (rule.treasureManaSpent !== true || record.treasureManaSpent === true) &&
+      (rule.filter === undefined || selectMatches(record.candidate, rule.filter, view));
+    if (!matches(own)) return total;
     if (rule.commanderOnly === true && spell.card?.isCommander !== true) return total;
+    if (rule.yourTurnOnly === true && ctx.state.currentTurnPlayer !== spell.controllerId)
+      return total;
     if (
-      rule.firstEachTurn === true &&
-      castThisTurn.filter((record) => matches(record.candidate, record.castFromZone)).length !== 1
+      rule.maxManaValue !== undefined &&
+      own.manaValue > evaluateValueIn(ctx, rule.maxManaValue, view)
+    )
+      return total;
+    if (
+      (rule.firstEachTurn === true || rule.nextMatchingSpell === true) &&
+      castThisTurn.slice(rule.afterSpells ?? 0).filter(matches).length !== 1
     )
       return total;
     return total + (rule.times ?? 1);
@@ -6295,8 +6314,7 @@ export function queueKeywordCastTriggers(ctx: GameContext, spell: EngineStackObj
       });
   }
   const cascadeCount =
-    def.keywords.filter((keyword) => keyword === 'cascade').length +
-    grantedCascades(ctx, spell, def);
+    def.keywords.filter((keyword) => keyword === 'cascade').length + grantedCascades(ctx, spell);
   if (cascadeCount === 0) return;
 
   const manaValue = spellManaValue(def, spell.announcedX);

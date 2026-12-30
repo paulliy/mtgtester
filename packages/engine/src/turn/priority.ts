@@ -21,7 +21,7 @@ import type { PriorityActionPayload } from '../actions/legal';
 import { drainPool } from '../mana/pool';
 import { checkpointBoard, priorityCheckpoint } from '../sba/sba';
 import { resolveTopOfStack } from '../stack/stack';
-import { playersInApnapOrder } from '../state/queries';
+import { hasOwnRuleStatic, playersInApnapOrder } from '../state/queries';
 import { playerById } from '../state/objects';
 import type { EnginePlayerState, GameContext } from '../state/types';
 
@@ -118,7 +118,8 @@ function shouldAutoPassPriority(ctx: GameContext, player: EnginePlayerState): bo
  */
 export function emptyManaPools(ctx: GameContext, includePersistent = false): void {
   for (const p of ctx.state.players) {
-    drainPool(p, includePersistent);
+    if (p.manaEntries.length === 0) continue;
+    drainPool(p, includePersistent, hasOwnRuleStatic(ctx, p.id, 'unspentManaBecomesColorless'));
   }
 }
 

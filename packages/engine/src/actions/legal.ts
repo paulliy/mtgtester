@@ -126,11 +126,13 @@ import {
   abilityOfPermanent,
   targetingFromDefinition,
   preparedCopyHolder,
+  activatesOnlyOnce,
   activationCostReductionFor,
   unblockedAttackersOf,
   lifeBudget,
   castMatchingSpellThisTurn,
   hasOwnRuleStatic,
+  raisedToMinimum,
   spellCostAsSpent,
 } from '../state/queries';
 import { spellManaValue, faceDownSpellOracleId } from '../state/objects';
@@ -1333,11 +1335,14 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
         cardId: obj.cardId,
       });
       const unreduced = addGeneric(FACE_DOWN_COST, increase);
-      const cost = subtractGeneric(
-        faceDownReduction.colored === undefined
-          ? unreduced
-          : subtractColored(unreduced, faceDownReduction.colored),
-        faceDownReduction.generic,
+      const cost = raisedToMinimum(
+        ctx,
+        subtractGeneric(
+          faceDownReduction.colored === undefined
+            ? unreduced
+            : subtractColored(unreduced, faceDownReduction.colored),
+          faceDownReduction.generic,
+        ),
       );
       // Convoke or improvise granted to the vanilla face-down spell helps pay (Inspiring Statuary).
       const faceDownDef = getDefByOracleId(ctx, faceDownId, 'face-down spell');
@@ -2509,8 +2514,9 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
         perm.activationsThisTurn.includes(index)
       )
         continue;
-      // CR 702.177: an exhaust ability can be activated only once for this object, ever.
-      if (activated.exhaust === true && perm.exhaustedAbilities?.includes(index) === true) continue;
+      // CR 702.177, 702.193: an exhaust or power-up ability is activated only once by this object.
+      if (activatesOnlyOnce(activated) && perm.exhaustedAbilities?.includes(index) === true)
+        continue;
       // CR 606.3 — a loyalty ability (one with a loyalty cost) may be activated only if no
       // loyalty ability of this permanent has already been activated this turn. The restriction
       // is on the *permanent*, not the specific ability, so any prior activation this turn
@@ -2562,7 +2568,8 @@ function priorityOptions(ctx: GameContext, player: EnginePlayerState): EngineAct
         );
         xChoices.push(...[...values].sort((a, b) => a - b).filter(payableAt));
       } else if (xSymbols === 0) {
-        for (let x = activated.minX ?? 0; payableAt(x); x++) xChoices.push(x);
+        const most = activated.maxX ?? Infinity;
+        for (let x = activated.minX ?? 0; x <= most && payableAt(x); x++) xChoices.push(x);
       } else {
         for (let x = activated.minX ?? 0; ; x++) {
           if (!canPay(reducedWithX(x), player.manaEntries, usable, allows, lifeBudget(ctx, player)))

@@ -22,6 +22,7 @@ import { planSpellPayment } from '../mana/spell-payment';
 import {
   getDefByOracleId,
   castingSpellsBlockedFor,
+  raisedToMinimum,
   spellCostIncreaseFor,
   targetingFromDefinition,
 } from '../state/queries';
@@ -186,9 +187,12 @@ function legalFreeCastSelections(
                 }) +
                 targetingCostIncreaseFor(preview, controllerId, chosen),
             );
-            return subtractGeneric(
-              reduction.colored === undefined ? total : subtractColored(total, reduction.colored),
-              reduction.generic,
+            return raisedToMinimum(
+              preview,
+              subtractGeneric(
+                reduction.colored === undefined ? total : subtractColored(total, reduction.colored),
+                reduction.generic,
+              ),
             );
           };
           for (const targets of targetAssignments) {

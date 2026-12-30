@@ -14,7 +14,8 @@ const removesX = (cost: AbilityCost): boolean =>
 
 const countIsX = (cost: AbilityCost): boolean =>
   cost.kind === 'tapXOthers' ||
-  (cost.kind === 'sacrificeOther' && cost.countIsX === true) ||
+  ((cost.kind === 'sacrificeOther' || cost.kind === 'removeCountersFromAmong') &&
+    cost.countIsX === true) ||
   removesX(cost);
 
 /** Whether a cost takes X permanents or counters. */
@@ -46,6 +47,10 @@ export function costsAtX(costs: readonly AbilityCost[], x: number): readonly Abi
   if (!costsCountX(costs) && !costsMatchX(costs)) return costs;
   return costs.flatMap((cost): AbilityCost[] => {
     if (cost.kind === 'removeCounters' && removesX(cost)) return [{ ...cost, count: x }];
+    if (cost.kind === 'removeCountersFromAmong' && cost.countIsX === true) {
+      const { countIsX: _x, ...fixed } = cost;
+      return x === 0 ? [] : [{ ...fixed, count: x }];
+    }
     if (cost.kind !== 'sacrificeOther' || cost.countIsX !== true) return [bindAnnouncedX(cost, x)];
     const { countIsX: _announced, ...fixed } = bindAnnouncedX(cost, x);
     return x === 0 ? [] : [{ ...fixed, count: x }];

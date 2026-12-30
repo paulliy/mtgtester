@@ -21,6 +21,7 @@ import {
   ofSupertype,
   ofType,
   OTHER,
+  SELF as THIS,
   YOURS,
   type Selector,
 } from '../selector';
@@ -78,6 +79,12 @@ function readsCostObject(effects: readonly Effect[]): boolean {
   );
 }
 
+const CONSTRUCTS_YOU_CONTROL: Value = {
+  kind: 'countPermanents',
+  selector: ofSubtype('Construct'),
+  scope: 'you',
+};
+
 const BLOCKS: readonly (readonly [RegExp, Block])[] = [
   // Urban Retreat: the ability functions only from the hand.
   [
@@ -108,6 +115,67 @@ const BLOCKS: readonly (readonly [RegExp, Block])[] = [
       return count === null
         ? null
         : [{ op: 'createTokenCopyOfCostObject', count: constant(count) }];
+    },
+  ],
+  // Osgir, the Reconstructor.
+  [
+    /^create (\w+) tokens that are copies of the exiled card$/,
+    (m) => {
+      const count = parseAmount(m[1] as string);
+      return count === null
+        ? null
+        : [{ op: 'createTokenCopyOfCostObject', count: constant(count) }];
+    },
+  ],
+  // Dollhouse of Horrors.
+  [
+    /^create a token that's a copy of the exiled card, except it's a 0\/0 construct artifact in addition to its other types and it has "~ gets \+1\/\+1 for each construct you control\.?"\.? it gains haste until end of turn$/,
+    () => [
+      {
+        op: 'createTokenCopyOfCostObject',
+        count: constant(1),
+        powerOverride: 0,
+        toughnessOverride: 0,
+        addTypes: ['Artifact'],
+        addSubtypes: ['Construct'],
+        addStaticEffects: [
+          {
+            affects: THIS,
+            op: {
+              layer: 7,
+              sublayer: 'd',
+              power: CONSTRUCTS_YOU_CONTROL,
+              toughness: CONSTRUCTS_YOU_CONTROL,
+            },
+          },
+        ],
+      },
+      { op: 'grantCreatedTokensKeywordUntilEot', keyword: 'haste' },
+    ],
+  ],
+  // Lazotep Quarry: the token copies the card as it is in exile (CR 707.2).
+  [
+    new RegExp(
+      `^exile target creature card with mana value ${ANNOUNCED_X} from your graveyard\\. create a token that's a copy of it, except it's a 4\\/4 black zombie$`,
+    ),
+    (_m, slot) => {
+      const target = slot({
+        kind: 'cardInGraveyard',
+        graveyardOwnerScope: 'controller',
+        filter: allOf(ofType('Creature'), { kind: 'manaValueIsX' }),
+      });
+      return [
+        { op: 'exileCard', target },
+        {
+          op: 'createTokenCopyOf',
+          ref: target,
+          count: constant(1),
+          powerOverride: 4,
+          toughnessOverride: 4,
+          setColors: ['B'],
+          setCreatureSubtypes: ['Zombie'],
+        },
+      ];
     },
   ],
   // Pyre of Heroes.
@@ -492,6 +560,73 @@ const BLOCKS: readonly (readonly [RegExp, Block])[] = [
       return filter === null || amount === null
         ? null
         : thisTurn({ kind: 'costReduction', amount, filter, nextMatchingSpell: true });
+    },
+  ],
+  // Scroll Rack.
+  [
+    /^exile any number of cards from your hand face down\. put that many cards from the top of your library into your hand\. then look at the exiled cards and put them on top of your library in any order$/,
+    () => [{ op: 'swapHandCardsWithLibraryTop' }],
+  ],
+  // Baba Lysaga, Night Witch.
+  [
+    /^if there were (\w+) or more card types among the sacrificed permanents, each opponent loses (\d+) life, you gain (\d+) life, and you draw (\w+) cards$/,
+    (m) => {
+      const types = parseAmount(m[1] as string);
+      const cards = parseAmount(m[4] as string);
+      return types === null || cards === null
+        ? null
+        : [
+            {
+              op: 'conditionalEffect',
+              condition: {
+                kind: 'compareValues',
+                left: { kind: 'sacrificedCardTypes' },
+                cmp: '>=',
+                right: constant(types),
+              },
+              then: [
+                { op: 'eachOpponentLosesLife', amount: Number(m[2]) },
+                { op: 'gainLife', amount: constant(Number(m[3])) },
+                { op: 'draw', count: constant(cards) },
+              ],
+              else: [],
+            },
+          ];
+    },
+  ],
+  // Forsworn Paladin.
+  [
+    /^target creature gets \+(\d+)\/\+(\d+) until end of turn\. if mana from a treasure was spent to activate this ability, that creature also gains deathtouch until end of turn$/,
+    (m, slot) => {
+      const target = slot({ kind: 'creature' });
+      return [
+        { op: 'pumpUntilEot', target, power: Number(m[1]), toughness: Number(m[2]) },
+        {
+          op: 'conditionalEffect',
+          condition: {
+            kind: 'compareValues',
+            left: { kind: 'treasureManaSpent' },
+            cmp: '>=',
+            right: constant(1),
+          },
+          then: [{ op: 'grantKeywordUntilEot', target, keyword: 'deathtouch' }],
+          else: [],
+        },
+      ];
+    },
+  ],
+  // Dark Apostle.
+  [
+    /^the next (.+ )?spell you cast this turn has cascade$/,
+    (m, _slot, card) => {
+      const filter = m[1] === undefined ? undefined : parseSpellFilter(`${m[1]}spells`, card);
+      return filter === null
+        ? null
+        : thisTurn({
+            kind: 'spellsHaveCascade',
+            nextMatchingSpell: true,
+            ...(filter === undefined ? {} : { filter }),
+          });
     },
   ],
   // Priest of Forgotten Gods.

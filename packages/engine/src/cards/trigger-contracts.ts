@@ -231,6 +231,7 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
           'attackingPlayerIsEventPlayer',
           'subjectControllerIsEventPlayer',
           'objectIsDamaged',
+          'blockerWithoutKeyword',
           'toEnchantedPlayer',
           'withOtherAttackers',
           'alone',
@@ -513,6 +514,14 @@ export function validateTriggerHead(value: unknown, path: string, issues: Author
           path: `${path}.${field}`,
           message: `${field} requires a ${event} event`,
         });
+    if (
+      head['blockerWithoutKeyword'] !== undefined &&
+      (typeof head['blockerWithoutKeyword'] !== 'string' || head['when'] !== 'blockedByCreature')
+    )
+      issues.push({
+        path: `${path}.blockerWithoutKeyword`,
+        message: 'a keyword the blocker lacks requires a blockedByCreature event',
+      });
     if (head['oncePerTurn'] !== undefined && head['oncePerTurn'] !== true)
       issues.push({ path: `${path}.oncePerTurn`, message: 'once each turn is a flag' });
   } else if (family === 'cast') {

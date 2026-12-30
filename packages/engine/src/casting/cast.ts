@@ -73,6 +73,7 @@ import {
   preparedCopyHolder,
   spellDefinitionOf,
   wardIsSilenced,
+  raisedToMinimum,
   spellCostAsSpent,
 } from '../state/queries';
 import type {
@@ -1512,9 +1513,12 @@ function* castFaceDown(
     generic:
       3 + spellCostIncreaseFor(ctx, player.id, 'hand', { def: faceDownDef, cardId: obj.cardId }),
   };
-  const cost = subtractGeneric(
-    reduction.colored === undefined ? base : subtractColored(base, reduction.colored),
-    reduction.generic,
+  const cost = raisedToMinimum(
+    ctx,
+    subtractGeneric(
+      reduction.colored === undefined ? base : subtractColored(base, reduction.colored),
+      reduction.generic,
+    ),
   );
   // Granted convoke or improvise (Chief Engineer, Inspiring Statuary) covers a face-down spell too.
   const aided = spellHasConvoke(ctx, player.id, faceDownDef)

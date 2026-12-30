@@ -203,7 +203,7 @@ describe('interpretation', () => {
       "This creature can't be blocked except by creatures with flying or reach.",
       'Desertwalk',
       'Legendary landwalk',
-      'Flanking',
+      'Banding',
       'Landwalk of the chosen type',
     ]) {
       const def = interpretCard(

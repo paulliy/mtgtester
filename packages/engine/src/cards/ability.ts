@@ -106,6 +106,12 @@ export type AbilityCost =
       selector: Selector;
       /** "… or suspended card you own" (Rift Elemental): a time counter from one in exile. */
       orSuspended?: true;
+      /**
+       * "Remove X +1/+1 counters from among creatures you control" (Retribution of the Ancients):
+       * X announced, and the counters may come off several of them.
+       */
+      countIsX?: true;
+      fromSeveral?: true;
     }
   /**
    * "Remove a counter from a permanent you control" (O'aka, Fain, Soul Diviner): one counter of
@@ -280,6 +286,8 @@ export interface ActivatedAbility {
   anyPlayer?: true;
   /** "X can't be 0" (Katara, Water Tribe's Hope): the least X that may be announced. */
   minX?: number;
+  /** "Sacrifice up to three permanents" (Baba Lysaga): X is how many, at most this. */
+  maxX?: number;
   /** Zone from which the ability is activated (default: battlefield). */
   zone?: 'hand' | 'battlefield' | 'graveyard';
   /** Boast (CR 702.146): "Activate only if this creature attacked this turn." */
@@ -294,6 +302,11 @@ export interface ActivatedAbility {
    * never reset, so a permanent that leaves and returns is a new object that may exhaust again.
    */
   exhaust?: true;
+  /**
+   * Power-up (CR 702.193): activated only once, like exhaust, and for less by the permanent's mana
+   * cost if it entered this turn (`activationCostReductionFor`).
+   */
+  powerUp?: true;
   /**
    * "This ability costs {1} less to activate for each Shrine you control" (Sanctum of Tranquil
    * Light, Boseiju's channel): a generic-mana reduction of THIS ability's cost only, evaluated as
@@ -615,6 +628,8 @@ export const IMPLEMENTED_KEYWORDS = [
   // Decayed (CR 702.147a): it can't block (`canBlock`), and when it attacks it is sacrificed at end
   // of combat (`DECAYED_TRIGGER`, which comes with the keyword wherever it is granted).
   'decayed',
+  // Flanking (CR 702.25a): `FLANKING_TRIGGER` comes with the keyword wherever it is granted.
+  'flanking',
 ] as const;
 export type KeywordAbility = (typeof IMPLEMENTED_KEYWORDS)[number];
 
@@ -1895,7 +1910,16 @@ export type Effect =
    * "Create two tokens that are copies of the sacrificed creature" (Cleaver Skaab), "… of the
    * exiled card" (Osgir): of the one object this ability's cost took, as it last was (CR 608.2h).
    */
-  | { op: 'createTokenCopyOfCostObject'; count: Value }
+  | {
+      op: 'createTokenCopyOfCostObject';
+      count: Value;
+      /** "Except it's a 0/0 Construct artifact in addition to its other types …" (Dollhouse). */
+      powerOverride?: number;
+      toughnessOverride?: number;
+      addTypes?: string[];
+      addSubtypes?: string[];
+      addStaticEffects?: StaticEffect[];
+    }
   /**
    * "You may return one of those Dragons to its owner's hand" (Zurgo and Ojutai): the controller
    * may choose one permanent of the aggregate group that fired this trigger. Only a member still on
@@ -2114,6 +2138,12 @@ export type Effect =
   | { op: 'parley'; perLand?: Effect[]; perNonland?: Effect[] }
   /** "Discard any number of cards, then draw that many cards" (Flux: `each` player at once). */
   | { op: 'discardAnyNumberThenDraw'; who: 'you' | 'each' }
+  /**
+   * "Exile any number of cards from your hand face down. Put that many cards from the top of your
+   * library into your hand. Then look at the exiled cards and put them on top of your library in
+   * any order" (Scroll Rack).
+   */
+  | { op: 'swapHandCardsWithLibraryTop' }
   /** "Double the amount of each type of unspent mana you have" (Doubling Cube, CR 701.10f). */
   | { op: 'doubleUnspentMana' }
   /**
@@ -5022,6 +5052,8 @@ export type TriggerHead =
        * Sliver), so the event object is it rather than the creature that dealt it.
        */
       objectIsDamaged?: true;
+      /** `blockedByCreature`: "by a creature without flanking" (CR 702.25a). */
+      blockerWithoutKeyword?: KeywordAbility;
       /** `dealsCombatDamageToPlayer`: only damage to the player this Aura enchants (a Curse). */
       toEnchantedPlayer?: true;
       /**
@@ -5366,6 +5398,24 @@ export interface Ability {
    */
   targetsX?: Value;
 }
+
+/**
+ * Flanking (CR 702.25a): "Whenever this creature becomes blocked by a creature without flanking,
+ * the blocking creature gets -1/-1 until end of turn."
+ */
+export const FLANKING_TRIGGER: Ability = {
+  kind: 'triggered',
+  trigger: {
+    when: 'blockedByCreature',
+    subject: { kind: 'self' },
+    objectIsOpposing: true,
+    blockerWithoutKeyword: 'flanking',
+  },
+  optional: false,
+  targets: [],
+  effects: [{ op: 'pumpUntilEot', target: 'triggerObject', power: -1, toughness: -1 }],
+  description: 'Flanking',
+};
 
 /** The triggered half of decayed (CR 702.147a). */
 export const DECAYED_TRIGGER: Ability = {
