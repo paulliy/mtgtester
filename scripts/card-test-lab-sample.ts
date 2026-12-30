@@ -4,6 +4,7 @@
  *   index --write   rewrite the committed scenario fingerprint index
  *   index --check   fail when the committed index differs from the current scenarios
  *   select --seed <sha> --out <path> [--base <sha>] [--sample] [--latest] [--per-family <n>]
+ *          [--part <k>/<n>]
  *                   write the selection a sampled Playwright lab run plays (`LAB_SELECTION`)
  *
  * The index maps each scenario ID to a fingerprint of what the scenario sets up: its metadata
@@ -40,6 +41,7 @@ import {
   formatLabIndex,
   isEnginePrimitiveSource,
   parseLabIndex,
+  parseLabPart,
   parseUnifiedDiff,
   selectLabScenarios,
   specTests,
@@ -162,6 +164,8 @@ function runSelect(args: string[]): void {
   const sample = args.includes('--sample');
   const latestWanted = args.includes('--latest');
   const perFamily = Number(option(args, '--per-family') ?? '1');
+  const partArg = option(args, '--part');
+  const part = partArg === undefined ? undefined : parseLabPart(partArg);
   const notes: string[] = [];
 
   const scenarios = collectScenarios();
@@ -198,7 +202,8 @@ function runSelect(args: string[]): void {
       if (isEnginePrimitiveSource(file.path))
         for (const literal of literals) engineLiterals.add(literal);
     }
-  } else if (baseArg === undefined) notes.push('No --base: only the sample runs.');
+  } else if (baseArg === undefined && part === undefined)
+    notes.push('No --base: only the sample runs.');
 
   const allCapabilities = new Set(scenarios.flatMap(({ capabilities }) => capabilities));
   const touchedCapabilities = capabilitiesNamed(allCapabilities, engineLiterals);
@@ -243,6 +248,7 @@ function runSelect(args: string[]): void {
     latest,
     sample,
     perFamily,
+    ...(part === undefined ? {} : { part }),
   });
   const file: LabSelectionFile = {
     schemaVersion: 1,
@@ -279,7 +285,7 @@ function runSelect(args: string[]): void {
     appendFileSync(
       summary,
       `### ${headline}\n\n${notes.map((note) => `- ${note}`).join('\n')}\n\n` +
-        `Reproduce locally: \`bun run lab:select --seed ${seed}${base ? ` --base ${base}` : ''}${sample ? ' --sample' : ''}${latestWanted ? ' --latest' : ''} --out lab-selection.json && LAB_SELECTION=lab-selection.json bun run test:e2e\`\n\n` +
+        `Reproduce locally: \`bun run lab:select --seed ${seed}${base ? ` --base ${base}` : ''}${sample ? ' --sample' : ''}${latestWanted ? ' --latest' : ''}${partArg === undefined ? '' : ` --part ${partArg}`} --out lab-selection.json && LAB_SELECTION=lab-selection.json bun run test:e2e\`\n\n` +
         `<details><summary>Selected scenarios</summary>\n\n| Scenario | Reasons |\n| --- | --- |\n${rows}\n\n</details>\n`,
     );
   }

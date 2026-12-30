@@ -97,5 +97,9 @@ every capability plays nearly every scenario. A sample per family does not.
 - A scenario edit that the fingerprint does not see (a scripted opponent's choice in a shared
   builder) and that names no scenario in its diff is not targeted. It still runs whenever the
   sample draws it, and in each weekly run.
-- Local runs, evidence generation and the weekly run are unchanged: without `LAB_SELECTION` every
-  test runs and every completeness check demands the whole catalog.
+- Local runs and evidence generation are unchanged: without `LAB_SELECTION` every test runs and
+  every completeness check demands the whole catalog.
+- A full lab in CI (the weekly run and `ci:lab-verbose`) plays as four parts side by side, because
+  one job outgrew its 150 minutes. `lab:select --part 2/4` selects every fourth scenario, and each
+  completeness check then demands that part. The parts together play every scenario. Raise the count
+  in `ci.yml` when a part nears its limit.
