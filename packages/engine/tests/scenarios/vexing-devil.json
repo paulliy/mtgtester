@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "card": "Vexing Devil",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "vexing-devil-takes-the-damage",
+      "title": "Vexing Devil: an opponent takes 4 damage",
+      "clauses": [1],
+      "instructions": ["Cast Vexing Devil. P2 chooses to take 4 damage."],
+      "expectedOutcome": "P2 is at 36 life, and Vexing Devil is sacrificed.",
+      "seats": {
+        "P1": {
+          "hand": ["Vexing Devil"],
+          "battlefield": ["Mountain"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Vexing Devil/"
+        },
+        {
+          "player": "P2",
+          "choose": "/4 damage/"
+        },
+        {
+          "player": "P3",
+          "choose": "Decline"
+        },
+        {
+          "player": "P4",
+          "choose": "Decline"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Vexing Devil"]
+          }
+        }
+      ]
+    }
+  ]
+}

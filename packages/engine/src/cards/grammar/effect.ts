@@ -126,6 +126,9 @@ import {
 import { parseEventFormSentence, parseMillBlock } from './event-forms';
 import { parseCopyForm } from './copy-forms';
 import { ASKS_BY_ITSELF_RE, parseRepeatSentence } from './repeat-forms';
+import { parseAnswerSentence } from './answer-forms';
+import { parseSpellFormSentence } from './spell-forms';
+import { readTokenAbility } from './token-abilities';
 import { parseBorrowedSentence } from './borrowed-forms';
 import { parseEchoSentence } from './echo-forms';
 import { CHOICE_IS_DECLINE_RE, parseTotalSentence } from './total-forms';
@@ -593,7 +596,7 @@ export function parseTokenFace(phrase: string, card: OracleCard): TokenSpec | nu
     rest = rest.slice('colorless '.length).trim();
   } else {
     for (;;) {
-      const colorMatch = rest.match(/^(white|blue|black|red|green)(?: and )?(.*)$/i);
+      const colorMatch = rest.match(/^(white|blue|black|red|green)(?:,? and |, )?(.*)$/i);
       if (colorMatch === null || !colorMatch[1]) break;
       const c = COLOR_WORDS[colorMatch[1].toLowerCase()];
       if (c !== undefined) colors.push(c);
@@ -971,6 +974,44 @@ export function parseCreateTokenSentence(
     }
   }
 
+  // "… token with flying, indestructible, and "…"" (Dragon Egg, The Sentry): keywords beside a
+  // quoted ability, read as the token with each.
+  {
+    const both = s.match(/^(create .+? tokens?) with ([a-z]+(?:[a-z ,]*[a-z])?),? and "(.+)"$/i);
+    if (both !== null && !/^toxic /.test(both[2] as string)) {
+      const plain = parseCreateTokenSentence(
+        `${both[1] as string} with ${(both[2] as string).replace(/, ([a-z ]+)$/, ' and $1')}`,
+        card,
+        opts,
+      );
+      const quoted = parseCreateTokenSentence(
+        `${both[1] as string} with "${both[3] as string}"`,
+        card,
+        opts,
+      );
+      const [first, ...rest] = plain ?? [];
+      const [second, ...others] = quoted ?? [];
+      if (first?.op !== 'createToken' || second?.op !== 'createToken') return null;
+      if (rest.length > 0 || others.length > 0 || first.spec.triggers !== undefined) return null;
+      const { keywords } = first.spec;
+      return [
+        { ...second, spec: { ...second.spec, ...(keywords === undefined ? {} : { keywords }) } },
+      ];
+    }
+  }
+  // "Create two 2/2 … creature tokens named Blue Horror with "…"" (Pink Horror).
+  {
+    const named = s.match(/^(create .+? tokens?)( named [^"]+?)( with ".+")$/i);
+    if (named !== null) {
+      const plain = parseCreateTokenSentence(`${named[1]}${named[2]}`, card, opts);
+      const quoted = parseCreateTokenSentence(`${named[1]}${named[3]}`, card, opts);
+      const [first, ...rest] = plain ?? [];
+      const [second, ...others] = quoted ?? [];
+      if (first?.op !== 'createToken' || second?.op !== 'createToken') return null;
+      if (rest.length > 0 || others.length > 0) return null;
+      return [{ ...second, spec: { ...second.spec, name: first.spec.name } }];
+    }
+  }
   // "Create a 0/1 red Kobold creature token named Kobolds of Kher Keep" (Kher Keep): the same token
   // under its own name, read back from the printed text for its casing.
   {
@@ -1148,7 +1189,19 @@ export function parseCreateTokenSentence(
   if (granted !== undefined && m[5] !== undefined) return null;
   if (granted !== undefined) {
     const triggers = parseTriggerLine(granted.replace(/^this token /i, 'this creature '), card);
-    if (triggers === null) return null;
+    if (triggers === null) {
+      const abilities = readTokenAbility(granted, card);
+      return abilities === null
+        ? null
+        : [
+            {
+              op: 'createToken',
+              spec: { ...spec, ...abilities },
+              count,
+              ...(tapped ? { tapped: true } : {}),
+            },
+          ];
+    }
     // A token with a granted trigger never matches the catalog (no cataloged token carries one),
     // so this is not canonicalized — spelled out for symmetry with the two branches above.
     return [
@@ -2122,10 +2175,13 @@ export function parseReflexiveAbility(
     if (countSlotSeen) ordinaryAfterCount = true;
     targets.push(
       kind === 'cardInGraveyard'
-        ? graveyardCardTarget(
-            graveyardOwnerScope ?? 'controller',
-            filter === undefined ? {} : { filter },
-          )
+        ? {
+            ...graveyardCardTarget(
+              graveyardOwnerScope ?? 'controller',
+              filter === undefined ? {} : { filter },
+            ),
+            ...extra,
+          }
         : {
             kind,
             ...(filter !== undefined ? { filter } : {}),
@@ -2210,10 +2266,13 @@ export function parseModalSpellBlock(
   const alloc: SlotAllocator = (kind, filter, controller, graveyardOwnerScope, extra) => {
     targets.push(
       kind === 'cardInGraveyard'
-        ? graveyardCardTarget(
-            graveyardOwnerScope ?? 'controller',
-            filter === undefined ? {} : { filter },
-          )
+        ? {
+            ...graveyardCardTarget(
+              graveyardOwnerScope ?? 'controller',
+              filter === undefined ? {} : { filter },
+            ),
+            ...extra,
+          }
         : {
             kind,
             ...(filter !== undefined ? { filter } : {}),
@@ -5727,19 +5786,29 @@ function parseEffectSentenceUntraced(
   }
   // "it deals X damage divided as you choose among any number of target creatures and/or
   // planeswalkers your opponents control, where X is the number of lands you control" (Ureni,
-  // the Song Unending). Planeswalkers are not a target kind this engine has (scope cut,
-  // under-permissive — see ADR 0010): only the creature half is offered.
+  // the Song Unending), "it deals 5 damage …" (Dragonlord Atarka).
   {
     const m = s.match(
-      /^it deals x damage divided as you choose among any number of target creatures(?: and\/or planeswalkers)? your opponents control, where x is the number of lands you control$/,
+      /^(?:it|~) deals (?:x|(\d+)) damage divided as you choose among any number of target creatures( and\/or planeswalkers)? your opponents control(, where x is the number of lands you control)?$/,
     );
-    if (m && opts.allocCount !== undefined) {
-      const slot = opts.allocCount('creature', { min: 0, max: Infinity }, 'opponent');
+    if (m && opts.allocCount !== undefined && (m[1] === undefined) === (m[3] !== undefined)) {
+      const slot =
+        m[2] === undefined
+          ? opts.allocCount('creature', { min: 0, max: Infinity }, 'opponent')
+          : opts.allocCount(
+              'permanent',
+              { min: 0, max: Infinity },
+              'opponent',
+              anyOf(ofType('Creature'), ofType('Planeswalker')),
+            );
       return [
         {
           op: 'dealDamageDivided',
           targetSlot: slot,
-          total: { kind: 'countPermanents', selector: ofType('Land'), scope: 'you' },
+          total:
+            m[1] !== undefined
+              ? constant(Number(m[1]))
+              : { kind: 'countPermanents', selector: ofType('Land'), scope: 'you' },
         },
       ];
     }
@@ -7368,10 +7437,13 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
   const alloc: SlotAllocator = (kind, filter, controller, graveyardOwnerScope, extra) => {
     targets.push(
       kind === 'cardInGraveyard'
-        ? graveyardCardTarget(
-            graveyardOwnerScope ?? 'controller',
-            filter === undefined ? {} : { filter },
-          )
+        ? {
+            ...graveyardCardTarget(
+              graveyardOwnerScope ?? 'controller',
+              filter === undefined ? {} : { filter },
+            ),
+            ...extra,
+          }
         : {
             kind,
             ...(filter !== undefined ? { filter } : {}),
@@ -7402,7 +7474,10 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
       'subject' in firstHead &&
       (firstHead.subject.kind === 'permanent' || namesDamagedCreature(firstHead)),
     selfSubject: heads.every(
-      (head) => 'subject' in head && head.subject.kind === 'self' && !namesDamagedCreature(head),
+      (head) =>
+        // A state trigger is about its own source (Dark Depths).
+        head.when === 'stateIs' ||
+        ('subject' in head && head.subject.kind === 'self' && !namesDamagedCreature(head)),
     ),
     ...(fromGraveyard ? { sourceInGraveyard: true } : {}),
     eventPlayer: heads.every(
@@ -7460,6 +7535,7 @@ export function parseTriggerLine(line: string, card: OracleCard): Ability[] | nu
     ),
     allocCount,
     eventGroup: heads.every((head) => 'aggregate' in head && head.aggregate === true),
+    ...(heads.every((head) => head.when === 'attackDeclared') ? { attackGroup: true } : {}),
     ...(reflexiveThen === undefined ? {} : { reflexiveThen }),
     ...(paidX === null ? {} : { xBound: true }),
     // Its X counts targets, not an announced number, and nothing else in the body reads it.
@@ -7825,6 +7901,22 @@ export function parseEffectSentence(
     (text, more) => parseEffectSentence(text, args[1], args[2], { ...args[3], ...more }),
   );
   if (borrowed !== null) return borrowed;
+  const oneOff = parseSpellFormSentence(
+    args[0].toLowerCase().replace(/’/g, "'").replace(/\.$/, ''),
+    args[1],
+    args[2],
+    args[3] ?? {},
+    (text, more) => parseEffectSentence(text, args[1], args[2], { ...args[3], ...more }),
+  );
+  if (oneOff !== null) return oneOff;
+  const answered = parseAnswerSentence(
+    args[0].toLowerCase().replace(/’/g, "'").replace(/\.$/, ''),
+    args[1],
+    args[2],
+    args[3] ?? {},
+    (text, more) => parseEffectSentence(text, args[1], args[2], { ...args[3], ...more }),
+  );
+  if (answered !== null) return answered;
   // A merged "A. If C, B instead." is read as that choice or not at all.
   if (/; if [^,]+, instead /i.test(args[0]))
     return parseInsteadSentence(
@@ -8892,12 +8984,21 @@ function parseBecomesCopySentence(
     untilEot = true;
     object = object.slice(0, -' until end of turn'.length);
   }
+  const untilNextTurn = !untilEot && object.endsWith(' until your next turn');
+  if (untilNextTurn) {
+    if (!s.startsWith('target ')) return null;
+    object = object.slice(0, -' until your next turn'.length);
+  }
   const exceptions =
     m[3] === undefined
       ? {}
       : parseCopyExceptions(m[3], card, { activated: opts.quotedActivated ?? null });
   if (exceptions === null) return null;
-  const rider = { ...(untilEot ? { untilEot: true } : {}), ...exceptions };
+  const rider = {
+    ...(untilEot ? { untilEot: true } : {}),
+    ...(untilNextTurn ? { untilNextTurn: true } : {}),
+    ...exceptions,
+  };
   const subject = m[1] as string;
   const isSpell = card.types.includes('Instant') || card.types.includes('Sorcery');
   const self =

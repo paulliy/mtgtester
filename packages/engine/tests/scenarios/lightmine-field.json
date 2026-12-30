@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "card": "Lightmine Field",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Hulk",
+      "typeLine": "Creature — Beast",
+      "manaCost": "{2}{G}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "lightmine-field-number-of-attackers",
+      "title": "Lightmine Field: each attacker takes that much",
+      "clauses": [1],
+      "instructions": ["Attack P2 with Scenario Bear and Scenario Hulk."],
+      "expectedOutcome": "Each takes 2 damage. Scenario Bear dies, and Scenario Hulk hits P2 for 4.",
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Lightmine Field", "Scenario Bear", "Scenario Hulk"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "Declare attackers",
+          "targets": ["P2", "P2"]
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Bear"]
+          }
+        },
+        {
+          "life": {
+            "player": "P2",
+            "equals": 36
+          }
+        }
+      ]
+    }
+  ]
+}

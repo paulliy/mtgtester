@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "card": "Invoke Justice",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Scenario Ogre",
+      "typeLine": "Creature — Ogre",
+      "manaCost": "{3}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "invoke-justice-distribute-four",
+      "title": "Invoke Justice: four counters among them",
+      "clauses": [1],
+      "instructions": [
+        "Cast Invoke Justice on Scenario Ogre and yourself. Put one counter on Scenario Bear and three on Scenario Ogre."
+      ],
+      "expectedOutcome": "Scenario Bear is 3/3, and Scenario Ogre is 7/7.",
+      "seats": {
+        "P1": {
+          "hand": ["Invoke Justice"],
+          "battlefield": ["Scenario Bear", "Plains", "Plains", "Plains", "Plains", "Plains"],
+          "graveyard": ["Scenario Ogre"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Invoke Justice/",
+          "targets": ["Scenario Ogre", "P1"]
+        },
+        {
+          "player": "P1",
+          "choose": "/on Scenario Bear/"
+        },
+        {
+          "player": "P1",
+          "choose": "/on Scenario Ogre/"
+        },
+        {
+          "player": "P1",
+          "choose": "/on Scenario Ogre/"
+        },
+        {
+          "player": "P1",
+          "choose": "/on Scenario Ogre/"
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Scenario Bear",
+            "power": 3,
+            "toughness": 3,
+            "player": "P1"
+          }
+        },
+        {
+          "stats": {
+            "card": "Scenario Ogre",
+            "power": 7,
+            "toughness": 7,
+            "player": "P1"
+          }
+        }
+      ]
+    }
+  ]
+}

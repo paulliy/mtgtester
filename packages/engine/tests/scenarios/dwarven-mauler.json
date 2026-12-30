@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "card": "Dwarven Mauler",
+  "supportCards": [
+    {
+      "name": "Scenario Blade",
+      "typeLine": "Artifact — Equipment",
+      "manaCost": "{1}",
+      "oracleText": "Equipped creature gets +1/+1.\nEquip {3}"
+    },
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{1}",
+      "oracleText": "",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "dwarven-mauler-cheap-equip",
+      "title": "Dwarven Mauler: first in line for the gear",
+      "clauses": [1],
+      "instructions": ["Equip Scenario Blade to Dwarven Mauler for one mana."],
+      "expectedOutcome": "Dwarven Mauler is 3/2.",
+      "seats": {
+        "P1": {
+          "battlefield": ["Dwarven Mauler", "Scenario Bear", "Scenario Blade", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Scenario Blade: Equip/",
+          "targets": ["Dwarven Mauler"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "Dwarven Mauler",
+            "power": 3,
+            "toughness": 2
+          }
+        }
+      ]
+    }
+  ]
+}

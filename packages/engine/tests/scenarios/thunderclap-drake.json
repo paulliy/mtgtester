@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "card": "Thunderclap Drake",
+  "supportCards": [
+    {
+      "name": "Scenario Leader",
+      "typeLine": "Legendary Creature — Human",
+      "manaCost": "{3}{G}{W}",
+      "oracleText": "",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Scenario Blaze",
+      "typeLine": "Sorcery",
+      "manaCost": "{R}{R}",
+      "oracleText": "Scenario Blaze deals 3 damage to target player."
+    },
+    {
+      "name": "Scenario Growth",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}{G}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "thunderclap-drake-commander-copies",
+      "title": "Thunderclap Drake: echo the commander",
+      "clauses": [3],
+      "instructions": [
+        "Cast Scenario Leader from the command zone.",
+        "Sacrifice Thunderclap Drake, then cast Scenario Blaze on P2 and aim the copy at P3."
+      ],
+      "expectedOutcome": "P2 and P3 are both at 37 life.",
+      "commanders": {
+        "P1": ["Scenario Leader"]
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Blaze"],
+          "battlefield": [
+            "Thunderclap Drake",
+            "Forest",
+            "Forest",
+            "Plains",
+            "Plains",
+            "Plains",
+            "Island",
+            "Island",
+            "Island",
+            "Mountain",
+            "Mountain"
+          ]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Leader/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Thunderclap Drake: /"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Blaze/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/P3/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 37
+          }
+        },
+        {
+          "life": {
+            "player": "P3",
+            "equals": 37
+          }
+        }
+      ]
+    },
+    {
+      "id": "thunderclap-drake-discount",
+      "title": "Thunderclap Drake: cheaper spells",
+      "clauses": [1, 2],
+      "instructions": ["Cast Scenario Growth for one green mana."],
+      "expectedOutcome": "You’re at 43 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Growth"],
+          "battlefield": ["Thunderclap Drake", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Growth/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        }
+      ]
+    }
+  ]
+}

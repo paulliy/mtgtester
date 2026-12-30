@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "card": "Reinterpret",
+  "supportCards": [
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    },
+    {
+      "name": "Scenario Mend",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "You gain 1 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "reinterpret-free-spell",
+      "title": "Reinterpret: a free spell after countering",
+      "clauses": [1],
+      "instructions": [
+        "P2 casts Scenario Salve. Counter it with Reinterpret, then cast Scenario Mend for free."
+      ],
+      "expectedOutcome": "Scenario Salve is countered, and P1 gains 1 life.",
+      "turn": {
+        "player": "P2"
+      },
+      "seats": {
+        "P1": {
+          "hand": ["Reinterpret", "Scenario Mend"],
+          "battlefield": ["Island", "Island", "Mountain", "Mountain"]
+        },
+        "P2": {
+          "hand": ["Scenario Salve"],
+          "battlefield": ["Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "/^Cast Scenario Salve/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Reinterpret/",
+          "targets": ["Scenario Salve"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Mend/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 40
+          }
+        },
+        {
+          "life": {
+            "player": "P1",
+            "equals": 41
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Scenario Salve"]
+          }
+        }
+      ]
+    }
+  ]
+}

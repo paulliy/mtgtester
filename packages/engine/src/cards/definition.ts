@@ -165,6 +165,11 @@ export interface CardDefinition {
    * with N +1/+1 counters on it for each.
    */
   devour?: number;
+  /**
+   * "As this creature enters, remove all counters from all permanents. This creature enters with a
+   * +1/+1 counter on it for each counter removed this way." (Thief of Blood)
+   */
+  entersTakingCounters?: true;
   /** "Enters with your choice of a trample counter or a menace counter on it": the kinds offered. */
   entersWithCounterOfChoice?: string[];
   /**
@@ -246,6 +251,8 @@ export interface CardDefinition {
    * such a cast a minimal (zero-effect) stack `Ability` so `protectedFromCounter` can see it.
    */
   spellCantBeCountered?: boolean;
+  /** "X can't be 0" (Mind Grind): the least X that may be announced. */
+  minX?: number;
   /** Alternative casting costs/modes (e.g. Overload). */
   alternativeCasts?: import('./ability').AlternativeCast[];
   /**

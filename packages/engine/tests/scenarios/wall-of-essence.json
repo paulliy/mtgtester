@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "card": "Wall of Essence",
+  "supportCards": [
+    {
+      "name": "Scenario Bear",
+      "typeLine": "Creature — Bear",
+      "manaCost": "{G}",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "wall-of-essence-gains-combat-damage",
+      "title": "Wall of Essence: life for combat damage",
+      "clauses": [2],
+      "instructions": ["P2 attacks you with Scenario Bear. Block with Wall of Essence."],
+      "expectedOutcome": "P1 gains 2 life.",
+      "turn": {
+        "player": "P2"
+      },
+      "continue": {
+        "throughCombat": true
+      },
+      "seats": {
+        "P1": {
+          "battlefield": ["Wall of Essence"]
+        },
+        "P2": {
+          "battlefield": ["Scenario Bear"]
+        }
+      },
+      "script": [
+        {
+          "player": "P2",
+          "choose": "Declare attackers",
+          "targets": ["P1"]
+        },
+        {
+          "player": "P1",
+          "choose": "Declare blockers",
+          "targets": ["Scenario Bear"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 42
+          }
+        }
+      ]
+    }
+  ]
+}

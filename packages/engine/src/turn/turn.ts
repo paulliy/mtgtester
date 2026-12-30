@@ -22,6 +22,7 @@ import { TurnEndedSignal } from '../signals';
 import {
   additionalTypedTriggerCopies,
   discardCard,
+  endCopiesUntilNextTurn,
   expireRegenerationShields,
   graveyardWatchers,
   playerById,
@@ -174,6 +175,12 @@ function forgetLastTurn(ctx: GameContext, ap: EnginePlayerState): void {
     }
   }
 
+  // "Until your next turn" copies (Shapesharer), on phased-out permanents too.
+  for (const perm of [
+    ...ctx.state.battlefield,
+    ...(ctx.state.phasedOut ?? []).map((record) => record.permanent),
+  ])
+    endCopiesUntilNextTurn(ctx, perm, ap.id);
   delete ap.noMaximumHandSizeUntilNextTurn;
   // "Until your next turn" (Kardur) ends as that player's next turn begins.
   if (ctx.state.attackRequirements !== undefined)
@@ -189,6 +196,14 @@ function forgetLastTurn(ctx: GameContext, ap: EnginePlayerState): void {
     ctx.state.effects = ctx.state.effects.filter(
       (entry) =>
         entry.expires?.kind !== 'untilNextTurn' ||
+        entry.expires.playerId !== ap.id ||
+        entry.expires.setTurn >= ctx.state.turnNumber,
+    );
+
+  if (ctx.state.noncreatureSpellBans !== undefined)
+    ctx.state.noncreatureSpellBans = ctx.state.noncreatureSpellBans.filter(
+      (entry) =>
+        entry.expires.kind !== 'untilNextTurn' ||
         entry.expires.playerId !== ap.id ||
         entry.expires.setTurn >= ctx.state.turnNumber,
     );
@@ -398,7 +413,8 @@ export function queueStepTriggers(
     | 'precombatMain'
     | 'secondMainPhase'
     | 'beginningOfCombat'
-    | 'endOfCombat',
+    | 'endOfCombat'
+    | 'cleanupStep',
 ): void {
   assertTriggerEventFamily(when, 'step');
   const apId = ctx.state.currentTurnPlayer;
@@ -642,6 +658,8 @@ export function* cleanupStep(ctx: GameContext): GameGen<void> {
   const ap = playerById(ctx, ctx.state.currentTurnPlayer);
   for (;;) {
     setStep(ctx, 'cleanup');
+    // They wait for the turn-based actions, then give players priority (CR 514.3a).
+    queueStepTriggers(ctx, 'cleanupStep');
 
     // Discard to maximum hand size (CR 514.1) — which card is an AI decision.
     for (;;) {

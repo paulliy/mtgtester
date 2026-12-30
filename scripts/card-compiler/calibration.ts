@@ -114,6 +114,10 @@ const TRIAL_02_AUDITED = [
   'guardian-of-faith',
   'exsanguinator-cavalry',
   'the-fifth-doctor',
+  // Read against their printed text on 2026-12-30, to refill the set.
+  'pilfer',
+  'haunt-the-network',
+  'demonic-counsel',
 ];
 
 /**

@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "card": "Moonstone, Harsh Mistress",
+  "supportCards": [
+    {
+      "name": "Scenario Rummage",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "Discard a card, then draw a card."
+    },
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "moonstone-harsh-mistress-play-the-discard",
+      "title": "Moonstone, Harsh Mistress: play the discarded card",
+      "clauses": [2],
+      "instructions": [
+        "Cast Scenario Rummage and discard Scenario Salve. Exile it with Moonstone, then cast it."
+      ],
+      "expectedOutcome": "P1 gains 3 life.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Rummage", "Scenario Salve"],
+          "battlefield": ["Moonstone, Harsh Mistress", "Swamp", "Swamp"],
+          "libraryTop": ["Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Rummage/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^(Yes|Use|Cast (?!no )|Pay|Copy|Exile|Put)/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Salve/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Salve"]
+          }
+        }
+      ]
+    }
+  ]
+}

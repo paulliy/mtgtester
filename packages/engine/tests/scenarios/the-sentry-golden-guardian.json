@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "card": "The Sentry, Golden Guardian",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "the-sentry-golden-guardian-the-void",
+      "title": "The Sentry, Golden Guardian: an opponent gets The Void",
+      "clauses": [2],
+      "instructions": ["Cast The Sentry and choose P2."],
+      "expectedOutcome": "P2 creates The Void, a legendary 5/5.",
+      "seats": {
+        "P1": {
+          "hand": ["The Sentry, Golden Guardian"],
+          "battlefield": ["Plains", "Plains", "Plains", "Plains"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast The Sentry/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Targets for The Sentry/",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "stats": {
+            "card": "The Void",
+            "power": 5,
+            "toughness": 5,
+            "player": "P2"
+          }
+        }
+      ]
+    }
+  ]
+}

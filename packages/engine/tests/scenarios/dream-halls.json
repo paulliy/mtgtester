@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "card": "Dream Halls",
+  "supportCards": [
+    {
+      "name": "Scenario Tide",
+      "typeLine": "Sorcery",
+      "manaCost": "{4}{U}{U}",
+      "oracleText": "You gain 3 life."
+    },
+    {
+      "name": "Scenario Pupil",
+      "typeLine": "Creature — Human Wizard",
+      "manaCost": "{1}{U}",
+      "oracleText": "",
+      "power": "1",
+      "toughness": "1"
+    },
+    {
+      "name": "Scenario Hydra",
+      "typeLine": "Creature — Hydra",
+      "manaCost": "{5}{R}{G}",
+      "oracleText": "",
+      "power": "6",
+      "toughness": "6"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "dream-halls-discard-to-cast",
+      "title": "Dream Halls: think it, cast it",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Tide by discarding Scenario Pupil, another blue card."],
+      "expectedOutcome": "You’re at 43 life, and both cards are in your graveyard.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Tide", "Scenario Pupil", "Scenario Hydra"],
+          "battlefield": ["Dream Halls"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Tide.*discarding/"
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P1",
+            "equals": 43
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "graveyard",
+            "has": ["Scenario Tide", "Scenario Pupil"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "hand",
+            "has": ["Scenario Hydra"]
+          }
+        }
+      ]
+    }
+  ]
+}

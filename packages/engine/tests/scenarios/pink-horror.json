@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "card": "Pink Horror",
+  "supportCards": [
+    {
+      "name": "Scenario Doom",
+      "typeLine": "Instant",
+      "manaCost": "{1}",
+      "oracleText": "Destroy target creature."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "pink-horror-two-blue-horrors",
+      "title": "Pink Horror: splits into two Blue Horrors",
+      "clauses": [2],
+      "instructions": ["Cast Scenario Doom on Pink Horror and aim its ability at P2."],
+      "expectedOutcome": "P2 takes 2 damage, and P1 creates two 2/2 Blue Horrors.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Doom"],
+          "battlefield": ["Pink Horror", "Swamp"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Doom/",
+          "targets": ["Pink Horror"]
+        },
+        {
+          "player": "P1",
+          "choose": "/^Targets for Pink/",
+          "targets": ["P2"]
+        }
+      ],
+      "expect": [
+        {
+          "life": {
+            "player": "P2",
+            "equals": 38
+          }
+        },
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Blue Horror", "Blue Horror"]
+          }
+        }
+      ]
+    }
+  ]
+}

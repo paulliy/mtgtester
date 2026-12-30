@@ -166,6 +166,345 @@
       }
     },
     {
+      "id": "pilfer",
+      "name": "Pilfer",
+      "expected": "same",
+      "origin": "trial 02 audit: correct",
+      "def": {
+        "spellAbility": {
+          "kind": "spell",
+          "targets": [
+            {
+              "kind": "player",
+              "controller": "opponent"
+            }
+          ],
+          "effects": [
+            {
+              "op": "revealHandAndDiscard",
+              "target": 0,
+              "filter": {
+                "kind": "not",
+                "of": {
+                  "kind": "type",
+                  "value": "Land"
+                }
+              }
+            }
+          ],
+          "description": "Target opponent reveals their hand. You choose a nonland card from it. That player discards that card."
+        }
+      }
+    },
+    {
+      "id": "pilfer~widen-target-n-to-its-kind-drop-controller-",
+      "name": "Pilfer",
+      "expected": "different",
+      "origin": "broken variant of the trial 02 audit's correct patch: spellAbility: widen target 0 to its kind (drop controller)",
+      "def": {
+        "spellAbility": {
+          "kind": "spell",
+          "targets": [
+            {
+              "kind": "player"
+            }
+          ],
+          "effects": [
+            {
+              "op": "revealHandAndDiscard",
+              "target": 0,
+              "filter": {
+                "kind": "not",
+                "of": {
+                  "kind": "type",
+                  "value": "Land"
+                }
+              }
+            }
+          ],
+          "description": "Target opponent reveals their hand. You choose a nonland card from it. That player discards that card."
+        }
+      }
+    },
+    {
+      "id": "haunt-the-network",
+      "name": "Haunt the Network",
+      "expected": "same",
+      "origin": "trial 02 audit: correct",
+      "def": {
+        "spellAbility": {
+          "kind": "spell",
+          "targets": [
+            {
+              "kind": "player",
+              "controller": "opponent"
+            }
+          ],
+          "effects": [
+            {
+              "op": "createToken",
+              "spec": {
+                "name": "Thopter",
+                "typeLine": "Token Artifact Creature — Thopter",
+                "types": ["Artifact", "Creature"],
+                "subtypes": ["Thopter"],
+                "colors": [],
+                "power": 1,
+                "toughness": 1,
+                "keywords": ["flying"]
+              },
+              "count": {
+                "kind": "const",
+                "n": 2
+              }
+            },
+            {
+              "op": "loseLifeTarget",
+              "target": 0,
+              "amount": {
+                "kind": "countPermanents",
+                "selector": {
+                  "kind": "allOf",
+                  "of": [
+                    {
+                      "kind": "controller",
+                      "who": "you"
+                    },
+                    {
+                      "kind": "type",
+                      "value": "Artifact"
+                    }
+                  ]
+                },
+                "scope": "you"
+              }
+            },
+            {
+              "op": "gainLife",
+              "amount": {
+                "kind": "countPermanents",
+                "selector": {
+                  "kind": "allOf",
+                  "of": [
+                    {
+                      "kind": "controller",
+                      "who": "you"
+                    },
+                    {
+                      "kind": "type",
+                      "value": "Artifact"
+                    }
+                  ]
+                },
+                "scope": "you"
+              }
+            }
+          ],
+          "description": "Choose target opponent. Create two 1/1 colorless Thopter artifact creature tokens with flying. Then the chosen player loses X life and you gain X life, where X is the number of artifacts you control."
+        }
+      }
+    },
+    {
+      "id": "haunt-the-network~const-n-n",
+      "name": "Haunt the Network",
+      "expected": "different",
+      "origin": "broken variant of the trial 02 audit's correct patch: spellAbility.effects[0].count: const 2 + 1",
+      "def": {
+        "spellAbility": {
+          "kind": "spell",
+          "targets": [
+            {
+              "kind": "player",
+              "controller": "opponent"
+            }
+          ],
+          "effects": [
+            {
+              "op": "createToken",
+              "spec": {
+                "name": "Thopter",
+                "typeLine": "Token Artifact Creature — Thopter",
+                "types": ["Artifact", "Creature"],
+                "subtypes": ["Thopter"],
+                "colors": [],
+                "power": 1,
+                "toughness": 1,
+                "keywords": ["flying"]
+              },
+              "count": {
+                "kind": "const",
+                "n": 3
+              }
+            },
+            {
+              "op": "loseLifeTarget",
+              "target": 0,
+              "amount": {
+                "kind": "countPermanents",
+                "selector": {
+                  "kind": "allOf",
+                  "of": [
+                    {
+                      "kind": "controller",
+                      "who": "you"
+                    },
+                    {
+                      "kind": "type",
+                      "value": "Artifact"
+                    }
+                  ]
+                },
+                "scope": "you"
+              }
+            },
+            {
+              "op": "gainLife",
+              "amount": {
+                "kind": "countPermanents",
+                "selector": {
+                  "kind": "allOf",
+                  "of": [
+                    {
+                      "kind": "controller",
+                      "who": "you"
+                    },
+                    {
+                      "kind": "type",
+                      "value": "Artifact"
+                    }
+                  ]
+                },
+                "scope": "you"
+              }
+            }
+          ],
+          "description": "Choose target opponent. Create two 1/1 colorless Thopter artifact creature tokens with flying. Then the chosen player loses X life and you gain X life, where X is the number of artifacts you control."
+        }
+      }
+    },
+    {
+      "id": "demonic-counsel",
+      "name": "Demonic Counsel",
+      "expected": "same",
+      "origin": "trial 02 audit: correct",
+      "def": {
+        "spellAbility": {
+          "kind": "spell",
+          "targets": [],
+          "effects": [
+            {
+              "op": "conditionalEffect",
+              "condition": {
+                "kind": "compareValues",
+                "left": {
+                  "kind": "cardTypesInYourGraveyard"
+                },
+                "cmp": ">=",
+                "right": {
+                  "kind": "const",
+                  "n": 4
+                }
+              },
+              "then": [
+                {
+                  "op": "searchLibrary",
+                  "filter": {
+                    "kind": "allOf",
+                    "of": []
+                  },
+                  "destinations": [
+                    {
+                      "zone": "hand"
+                    }
+                  ]
+                }
+              ],
+              "else": [
+                {
+                  "op": "searchLibrary",
+                  "filter": {
+                    "kind": "subtype",
+                    "value": "Demon"
+                  },
+                  "destinations": [
+                    {
+                      "zone": "hand"
+                    }
+                  ],
+                  "reveal": true
+                }
+              ]
+            },
+            {
+              "op": "shuffle"
+            }
+          ],
+          "description": "If there are four or more card types among cards in your graveyard, instead search your library for any card, put it into your hand, then shuffle."
+        }
+      }
+    },
+    {
+      "id": "demonic-counsel~const-n-n",
+      "name": "Demonic Counsel",
+      "expected": "different",
+      "origin": "broken variant of the trial 02 audit's correct patch: spellAbility.effects[0].condition.right: const 4 - 1",
+      "def": {
+        "spellAbility": {
+          "kind": "spell",
+          "targets": [],
+          "effects": [
+            {
+              "op": "conditionalEffect",
+              "condition": {
+                "kind": "compareValues",
+                "left": {
+                  "kind": "cardTypesInYourGraveyard"
+                },
+                "cmp": ">=",
+                "right": {
+                  "kind": "const",
+                  "n": 3
+                }
+              },
+              "then": [
+                {
+                  "op": "searchLibrary",
+                  "filter": {
+                    "kind": "allOf",
+                    "of": []
+                  },
+                  "destinations": [
+                    {
+                      "zone": "hand"
+                    }
+                  ]
+                }
+              ],
+              "else": [
+                {
+                  "op": "searchLibrary",
+                  "filter": {
+                    "kind": "subtype",
+                    "value": "Demon"
+                  },
+                  "destinations": [
+                    {
+                      "zone": "hand"
+                    }
+                  ],
+                  "reveal": true
+                }
+              ]
+            },
+            {
+              "op": "shuffle"
+            }
+          ],
+          "description": "If there are four or more card types among cards in your graveyard, instead search your library for any card, put it into your hand, then shuffle."
+        }
+      }
+    },
+    {
       "id": "minas-morgul-dark-fortress",
       "name": "Minas Morgul, Dark Fortress",
       "expected": "different",
@@ -634,10 +973,10 @@
       }
     },
     {
-      "id": "prompto-argentum~const-n-n",
+      "id": "prompto-argentum~drop-effect-n",
       "name": "Prompto Argentum",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0].trigger.condition.right: const 4 + 1",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: drop effect 0",
       "def": {
         "triggers": [
           {
@@ -660,43 +999,13 @@
                 "cmp": ">=",
                 "right": {
                   "kind": "const",
-                  "n": 5
+                  "n": 4
                 }
               }
             },
             "optional": false,
             "targets": [],
-            "effects": [
-              {
-                "op": "createToken",
-                "spec": {
-                  "name": "Treasure",
-                  "typeLine": "Artifact — Treasure",
-                  "types": ["Artifact"],
-                  "subtypes": ["Treasure"],
-                  "colors": [],
-                  "power": null,
-                  "toughness": null,
-                  "manaAbilities": [
-                    {
-                      "units": [["W", "U", "B", "R", "G"]],
-                      "costs": [
-                        {
-                          "kind": "tap"
-                        },
-                        {
-                          "kind": "sacrificeSelf"
-                        }
-                      ]
-                    }
-                  ]
-                },
-                "count": {
-                  "kind": "const",
-                  "n": 1
-                }
-              }
-            ],
+            "effects": [],
             "description": "Selfie Shot — Whenever you cast a noncreature spell, if at least four mana was spent to cast it, create a Treasure token."
           }
         ]
@@ -814,10 +1123,10 @@
       }
     },
     {
-      "id": "goblin-kaboomist~const-n-n",
+      "id": "goblin-kaboomist~widen-target-n-to-its-kind-drop-filter-",
       "name": "Goblin Kaboomist",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0].effects[0].count: const 1 - 1",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0].effects[0].spec.activatedAbilities[0].ability: widen target 0 to its kind (drop filter)",
       "def": {
         "triggers": [
           {
@@ -833,7 +1142,7 @@
                 "op": "createToken",
                 "count": {
                   "kind": "const",
-                  "n": 0
+                  "n": 1
                 },
                 "spec": {
                   "name": "Land Mine",
@@ -869,23 +1178,7 @@
                         "kind": "activated",
                         "targets": [
                           {
-                            "kind": "creature",
-                            "filter": {
-                              "kind": "allOf",
-                              "of": [
-                                {
-                                  "kind": "combatRole",
-                                  "role": "attacking"
-                                },
-                                {
-                                  "kind": "not",
-                                  "of": {
-                                    "kind": "hasKeyword",
-                                    "keyword": "flying"
-                                  }
-                                }
-                              ]
-                            }
+                            "kind": "creature"
                           }
                         ],
                         "effects": [
@@ -966,10 +1259,10 @@
       }
     },
     {
-      "id": "vincent-vengeful-atoner~drop-effect-n",
+      "id": "vincent-vengeful-atoner~flip-optional-to-true",
       "name": "Vincent, Vengeful Atoner",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: drop effect 0",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: flip optional to true",
       "def": {
         "triggers": [
           {
@@ -991,9 +1284,16 @@
                 }
               }
             },
-            "optional": false,
+            "optional": true,
             "targets": [],
-            "effects": [],
+            "effects": [
+              {
+                "op": "damageEachOtherOpponent",
+                "amount": {
+                  "kind": "damageDealt"
+                }
+              }
+            ],
             "description": "Chaos — Whenever Vincent deals combat damage to an opponent, it deals that much damage to each other opponent if Vincent's power is 7 or greater."
           }
         ]
@@ -1695,10 +1995,10 @@
       }
     },
     {
-      "id": "aether-membrane~flip-optional-to-true",
+      "id": "aether-membrane~drop-effect-n",
       "name": "Aether Membrane",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: flip optional to true",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: drop effect 0",
       "def": {
         "triggers": [
           {
@@ -1709,13 +2009,9 @@
                 "kind": "self"
               }
             },
-            "optional": true,
+            "optional": false,
             "targets": [],
-            "effects": [
-              {
-                "op": "returnBlockedCreatureAtEndOfCombat"
-              }
-            ],
+            "effects": [],
             "description": "Whenever this creature blocks a creature, return that creature to its owner's hand at end of combat."
           }
         ]
@@ -1891,160 +2187,6 @@
       }
     },
     {
-      "id": "dragon-egg",
-      "name": "Dragon Egg",
-      "expected": "same",
-      "origin": "pilot chunk audit: correct",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "dies",
-              "subject": {
-                "kind": "self"
-              }
-            },
-            "optional": false,
-            "targets": [],
-            "effects": [
-              {
-                "op": "createToken",
-                "spec": {
-                  "name": "Dragon",
-                  "typeLine": "Token Creature — Dragon",
-                  "types": ["Creature"],
-                  "subtypes": ["Dragon"],
-                  "colors": ["R"],
-                  "power": 2,
-                  "toughness": 2,
-                  "keywords": ["flying"],
-                  "activatedAbilities": [
-                    {
-                      "costs": [
-                        {
-                          "kind": "mana",
-                          "cost": {
-                            "generic": 0,
-                            "colored": {
-                              "W": 0,
-                              "U": 0,
-                              "B": 0,
-                              "R": 1,
-                              "G": 0
-                            },
-                            "colorless": 0
-                          }
-                        }
-                      ],
-                      "timing": "any",
-                      "ability": {
-                        "kind": "activated",
-                        "targets": [],
-                        "effects": [
-                          {
-                            "op": "pumpEachUntilEot",
-                            "selector": {
-                              "kind": "self"
-                            },
-                            "power": 1,
-                            "toughness": 0
-                          }
-                        ],
-                        "description": "{R}: This token gets +1/+0 until end of turn."
-                      }
-                    }
-                  ]
-                },
-                "count": {
-                  "kind": "const",
-                  "n": 1
-                }
-              }
-            ],
-            "description": "When this creature dies, create a 2/2 red Dragon creature token with flying and \"{R}: This token gets +1/+0 until end of turn.\""
-          }
-        ]
-      }
-    },
-    {
-      "id": "dragon-egg~const-n-n",
-      "name": "Dragon Egg",
-      "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0].effects[0].count: const 1 - 1",
-      "def": {
-        "triggers": [
-          {
-            "kind": "triggered",
-            "trigger": {
-              "when": "dies",
-              "subject": {
-                "kind": "self"
-              }
-            },
-            "optional": false,
-            "targets": [],
-            "effects": [
-              {
-                "op": "createToken",
-                "spec": {
-                  "name": "Dragon",
-                  "typeLine": "Token Creature — Dragon",
-                  "types": ["Creature"],
-                  "subtypes": ["Dragon"],
-                  "colors": ["R"],
-                  "power": 2,
-                  "toughness": 2,
-                  "keywords": ["flying"],
-                  "activatedAbilities": [
-                    {
-                      "costs": [
-                        {
-                          "kind": "mana",
-                          "cost": {
-                            "generic": 0,
-                            "colored": {
-                              "W": 0,
-                              "U": 0,
-                              "B": 0,
-                              "R": 1,
-                              "G": 0
-                            },
-                            "colorless": 0
-                          }
-                        }
-                      ],
-                      "timing": "any",
-                      "ability": {
-                        "kind": "activated",
-                        "targets": [],
-                        "effects": [
-                          {
-                            "op": "pumpEachUntilEot",
-                            "selector": {
-                              "kind": "self"
-                            },
-                            "power": 1,
-                            "toughness": 0
-                          }
-                        ],
-                        "description": "{R}: This token gets +1/+0 until end of turn."
-                      }
-                    }
-                  ]
-                },
-                "count": {
-                  "kind": "const",
-                  "n": 0
-                }
-              }
-            ],
-            "description": "When this creature dies, create a 2/2 red Dragon creature token with flying and \"{R}: This token gets +1/+0 until end of turn.\""
-          }
-        ]
-      }
-    },
-    {
       "id": "koth-the-geomancer",
       "name": "Koth, the Geomancer",
       "expected": "same",
@@ -2202,10 +2344,10 @@
       }
     },
     {
-      "id": "sergeant-john-benton~drop-effect-n",
+      "id": "sergeant-john-benton~flip-optional-to-true",
       "name": "Sergeant John Benton",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: drop effect 0",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: flip optional to true",
       "def": {
         "triggers": [
           {
@@ -2216,9 +2358,15 @@
                 "kind": "self"
               }
             },
-            "optional": false,
+            "optional": true,
             "targets": [],
             "effects": [
+              {
+                "op": "draw",
+                "count": {
+                  "kind": "damageDealt"
+                }
+              },
               {
                 "op": "draw",
                 "count": {
@@ -2262,10 +2410,10 @@
       }
     },
     {
-      "id": "enigma-sphinx~flip-optional-to-true",
+      "id": "enigma-sphinx~drop-effect-n",
       "name": "Enigma Sphinx",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: flip optional to true",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: drop effect 0",
       "def": {
         "triggers": [
           {
@@ -2277,14 +2425,9 @@
               },
               "leavesTo": ["graveyard"]
             },
-            "optional": true,
+            "optional": false,
             "targets": [],
-            "effects": [
-              {
-                "op": "putDepartedSourceIntoLibrary",
-                "fromTop": 3
-              }
-            ],
+            "effects": [],
             "description": "When this creature is put into your graveyard from the battlefield, put it into your library third from the top."
           }
         ]
@@ -2335,10 +2478,10 @@
       }
     },
     {
-      "id": "oathkeeper-takeno-s-daisho~drop-effect-n",
+      "id": "oathkeeper-takeno-s-daisho~flip-optional-to-true",
       "name": "Oathkeeper, Takeno's Daisho",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: drop effect 0",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0]: flip optional to true",
       "def": {
         "triggers": [
           {
@@ -2352,9 +2495,27 @@
                 }
               }
             },
-            "optional": false,
+            "optional": true,
             "targets": [],
-            "effects": [],
+            "effects": [
+              {
+                "op": "conditionalEffect",
+                "condition": {
+                  "kind": "triggerObjectMatches",
+                  "selector": {
+                    "kind": "subtype",
+                    "value": "Samurai"
+                  }
+                },
+                "then": [
+                  {
+                    "op": "graveyardToBattlefield",
+                    "target": "triggerObject"
+                  }
+                ],
+                "else": []
+              }
+            ],
             "description": "Whenever equipped creature dies, return that card to the battlefield under your control if it's a Samurai card."
           }
         ]
@@ -2779,7 +2940,7 @@
       "id": "su-chi-cave-guard~const-n-n",
       "name": "Su-Chi Cave Guard",
       "expected": "different",
-      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0].effects[0].amount: const 8 + 1",
+      "origin": "broken variant of the pilot chunk audit's correct patch: triggers[0].effects[0].amount: const 8 - 1",
       "def": {
         "triggers": [
           {
@@ -2797,7 +2958,7 @@
                 "op": "addMana",
                 "amount": {
                   "kind": "const",
-                  "n": 9
+                  "n": 7
                 },
                 "colors": [],
                 "fixedSymbols": ["C", "C", "C", "C", "C", "C", "C", "C"],

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "card": "Mind Grind",
+  "supportCards": [],
+  "scenarios": [
+    {
+      "id": "mind-grind-until-x-lands",
+      "title": "Mind Grind: reveals until X lands",
+      "clauses": [1, 2],
+      "instructions": ["Cast Mind Grind with X = 1."],
+      "expectedOutcome": "Each opponent mills cards until they reveal a land. P2 mills only Plains.",
+      "seats": {
+        "P1": {
+          "hand": ["Mind Grind"],
+          "battlefield": ["Island", "Swamp", "Swamp"]
+        },
+        "P2": {
+          "libraryTop": ["Plains", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/Cast Mind Grind.*X ?= ?1\\b/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "has": ["Plains"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "graveyard",
+            "lacks": ["Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

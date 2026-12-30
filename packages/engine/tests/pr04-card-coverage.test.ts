@@ -2458,8 +2458,7 @@ describe('The Fantasticar', () => {
     expect(def.triggers[1]!.optional).toBe(true);
     expect(def.triggers[1]!.effects).toMatchObject([
       {
-        op: 'sacrificeOneThen',
-        selector: { kind: 'self' },
+        op: 'sacrificeSourceThen',
         then: [
           {
             op: 'createToken',

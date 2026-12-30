@@ -29,7 +29,12 @@ import {
 } from '../state/queries';
 import type { EngineCardObject, GameContext } from '../state/types';
 import { castSpell } from './cast';
-import { casualtyCosts, casualtyLabel } from './permissions';
+import {
+  casualtyCosts,
+  casualtyLabel,
+  withCountedCosts,
+  withGrantedReplicate,
+} from './permissions';
 import { evaluateCondition } from '../cards/condition';
 import { selectedSpellDefinition } from '../cards/spell-faces';
 import type { CardDefinition } from '../cards/definition';
@@ -69,7 +74,12 @@ function legalFreeCastSelections(
   costsInstead: (definition: CardDefinition) => readonly AbilityCost[] = () => [],
 ): FreeCastSelection[] {
   const player = ctx.state.players.find((candidate) => candidate.id === controllerId);
-  const def = getDefByOracleId(ctx, card.oracleId, card.name);
+  const def = withGrantedReplicate(
+    ctx,
+    card,
+    getDefByOracleId(ctx, card.oracleId, card.name),
+    controllerId,
+  );
   requireModeled(def, 'configuring a free cast');
   if (
     player === undefined ||
@@ -117,6 +127,8 @@ function legalFreeCastSelections(
   for (const { definition: printed, ...variant } of variants) {
     // Cast without paying its mana cost, a spell's X is 0 (CR 107.3b).
     const definition = bindSpellX(printed, 0);
+    // … so one whose X can't be 0 can't be cast that way (Mind Grind).
+    if ((definition.minX ?? 0) > 0) continue;
     if (!spellAllowed(definition)) continue;
     if (castingSpellsBlockedFor(ctx, controllerId, definition, card)) continue;
     // "Cast this spell only during an opponent's turn" holds however it is cast (CR 601.3), so a
@@ -183,7 +195,7 @@ function legalFreeCastSelections(
           optionalCostCount++
         ) {
           const costs: AbilityCost[] = [
-            ...(definition.spellAdditionalCosts ?? []),
+            ...(withCountedCosts(ctx, definition, controllerId).spellAdditionalCosts ?? []),
             ...additionalCostChoiceCosts(definition, additionalCostChoice),
             ...modeAdditionalCosts(definition, modes),
             ...(lifeCost > 0 ? [{ kind: 'payLife' as const, amount: lifeCost }] : []),
@@ -191,7 +203,7 @@ function legalFreeCastSelections(
             ...costsInstead(definition),
           ];
           for (let i = 0; i < optionalCostCount; i++)
-            costs.push({ kind: 'mana', cost: optional!.cost });
+            costs.push({ kind: 'mana', cost: withX(optional!.cost, 0) });
           costs.push(...casualties.slice(0, casualtyPaid));
           const commanderTax =
             card.zone === 'command' ? 2 * (previewPlayer.commanderCastCount[card.cardId] ?? 0) : 0;
@@ -332,7 +344,7 @@ function freeCastXChoices(
   if (definition.announcesX !== true || definition.manaCost?.x !== undefined) return [0];
   const player = ctx.state.players.find((candidate) => candidate.id === controllerId)!;
   const costs: AbilityCost[] = [
-    ...(definition.spellAdditionalCosts ?? []),
+    ...(withCountedCosts(ctx, definition, controllerId).spellAdditionalCosts ?? []),
     ...additionalCostChoiceCosts(definition, selection.additionalCostChoice),
     ...modeAdditionalCosts(definition, selection.modes),
     ...(lifeCost > 0 ? [{ kind: 'payLife' as const, amount: lifeCost }] : []),

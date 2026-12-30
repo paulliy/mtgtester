@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "card": "Deep-Cavern Bat",
+  "supportCards": [
+    {
+      "name": "Scenario Salve",
+      "typeLine": "Sorcery",
+      "manaCost": "{1}",
+      "oracleText": "You gain 3 life."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "deep-cavern-bat-exile-from-hand",
+      "title": "Deep-Cavern Bat: exiles a card from their hand",
+      "clauses": [2],
+      "instructions": ["Cast Deep-Cavern Bat and exile Scenario Salve from P2's hand."],
+      "expectedOutcome": "Scenario Salve is in exile.",
+      "seats": {
+        "P1": {
+          "hand": ["Deep-Cavern Bat"],
+          "battlefield": ["Swamp", "Swamp"]
+        },
+        "P2": {
+          "hand": ["Scenario Salve", "Island"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Deep-Cavern Bat/"
+        },
+        {
+          "player": "P1",
+          "choose": "/^Targets for Deep/",
+          "targets": ["P2"]
+        },
+        {
+          "player": "P1",
+          "choose": "/Scenario Salve/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "exile",
+            "has": ["Scenario Salve"]
+          }
+        },
+        {
+          "zone": {
+            "player": "P2",
+            "zone": "hand",
+            "has": ["Island"]
+          }
+        }
+      ]
+    }
+  ]
+}

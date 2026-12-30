@@ -3,6 +3,7 @@
  * play each card's main line; these are the cases next to it.
  */
 import { describe, expect, it } from 'vitest';
+import type { EnginePlayerState } from '../src/state/types';
 import { parseCardScenarioFile } from '../src/testing/card-scenario';
 import { runScenario, scenarioFailures } from './scenario/runner';
 
@@ -25,6 +26,7 @@ const SUPPORT = [
   spell('Scenario Mend', 'Instant', 'You gain 1 life.'),
   spell('Scenario Salve', 'Sorcery', 'You gain 3 life.'),
   spell('Scenario Peek', 'Instant', 'Scry 1.'),
+  spell('Scenario Emptying', 'Sorcery', 'Mill thirteen cards. Mill thirteen cards.'),
   spell('Scenario Doom', 'Instant', 'Destroy target creature.'),
   spell('Scenario Rummage', 'Sorcery', 'Discard a card, then draw a card.'),
   spell('Scenario Boon', 'Sorcery', 'You gain 2 life.', '{2}'),
@@ -156,6 +158,20 @@ describe('batch 75', () => {
         }),
       ).toEqual([]);
     });
+    it('yennett-empty-library — with no card to cast you still draw, and lose the game', () => {
+      play('Yennett, Cryptic Sovereign', {
+        continue: { throughCombat: true },
+        seats: {
+          P1: {
+            hand: ['Scenario Emptying'],
+            battlefield: ['Yennett, Cryptic Sovereign', 'Island'],
+          },
+        },
+        script: [P1('/^Cast Scenario Emptying/'), P1('Declare attackers', ['P2'])],
+        expect: [life('P1', 40)],
+      });
+      expect(lastRun!.engine.getState().players[0]!.hasLost).toBe(true);
+    });
     it('yennett-odd — an odd mana value is cast', () => {
       expect(
         play('Yennett, Cryptic Sovereign', {
@@ -170,6 +186,25 @@ describe('batch 75', () => {
           expect: [life('P1', 43), zone('P1', 'library', ['Island'])],
         }),
       ).toEqual([]);
+    });
+    it('planetarium-land — the player sees a land it can’t cast', () => {
+      expect(
+        play('Planetarium of Wan Shi Tong', {
+          seats: {
+            P1: {
+              hand: ['Scenario Peek'],
+              battlefield: ['Planetarium of Wan Shi Tong', 'Island'],
+              libraryTop: ['Scenario Salve', 'Swamp'],
+            },
+          },
+          script: [cast('Scenario Peek'), P1('/bottom/i')],
+          expect: [zone('P1', 'library', ['Scenario Salve', 'Swamp'])],
+        }),
+      ).toEqual([]);
+      const state = lastRun!.engine.getState();
+      const player = state.players[0]! as EnginePlayerState;
+      expect(player.knownLibraryTops).toEqual([{ owner: 'P1', objectId: player.library[0]!.id }]);
+      expect(player.library[0]!.name).toBe('Swamp');
     });
     it('planetarium-once — a scry and then a surveil use it once a turn', () => {
       expect(

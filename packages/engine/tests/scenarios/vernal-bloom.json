@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "card": "Vernal Bloom",
+  "supportCards": [
+    {
+      "name": "Scenario Hulk",
+      "typeLine": "Creature — Beast",
+      "manaCost": "{2}{G}",
+      "power": "4",
+      "toughness": "4"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "vernal-bloom-an-extra-green",
+      "title": "Vernal Bloom: an extra {G} from each Forest",
+      "clauses": [1],
+      "instructions": ["Cast Scenario Hulk, which costs {2}{G}, with two Forests."],
+      "expectedOutcome": "Scenario Hulk enters the battlefield.",
+      "seats": {
+        "P1": {
+          "hand": ["Scenario Hulk"],
+          "battlefield": ["Vernal Bloom", "Forest", "Forest"]
+        }
+      },
+      "script": [
+        {
+          "player": "P1",
+          "choose": "/^Cast Scenario Hulk/"
+        }
+      ],
+      "expect": [
+        {
+          "zone": {
+            "player": "P1",
+            "zone": "battlefield",
+            "has": ["Scenario Hulk"]
+          }
+        }
+      ]
+    }
+  ]
+}

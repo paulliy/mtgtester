@@ -7,7 +7,6 @@ import {
   TAP,
   spell,
   ATTACHED,
-  onCast,
   onEtb,
   onEndStep,
   onUpkeep,
@@ -379,23 +378,6 @@ export function registerCoveragePr09Overrides(): void {
               'That opponent exiles their top card; you may cast a nonland card exiled this way for free',
           },
         ),
-      ],
-    },
-    'PR09 composes exact library, casting, and keyword instructions through the production engine.',
-  );
-  replaceCard(
-    '6e27956e-ba2f-41a9-8e39-ec54424591b6',
-    'Monstrous Vortex',
-    [
-      'unrecognized rules text: "Whenever you cast a creature spell with power 5 or greater, discover X, where X is that spell\'s mana value."',
-    ],
-    {
-      triggers: [
-        triggered(onCast('you', allOf(ofType('Creature'), { kind: 'powerAtLeast', n: 5 })), {
-          effects: [{ op: 'discover', count: { kind: 'spellManaValue' } }],
-          description:
-            'Discover X, where X is the mana value of the creature spell with power five or greater',
-        }),
       ],
     },
     'PR09 composes exact library, casting, and keyword instructions through the production engine.',
